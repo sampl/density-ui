@@ -13,14 +13,12 @@ Prefer to use custom data attributes for setting styles. Use a `dn` prefix (for 
 
 ## Exports
 
-- A minified CSS file for the Density global styles
-- A separate CSS reset to be included before Density (optional)
+- A CSS file for the Density global styles, including a standard CSS reset
 
 ## TODO
 
 ## Private alpha
 
-- Import a standard CSS reset
 - Set up CSS build step (minification, some kind of mixins?)
 - Semantic styles for button-like stuff etc
 - Color CSS variables
@@ -33,5 +31,6 @@ Prefer to use custom data attributes for setting styles. Use a `dn` prefix (for 
 
 ## Later
 
+- Separate the CSS reset into an optional export?
 - Alternate class-based API?
 - Data viz package

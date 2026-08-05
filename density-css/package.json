@@ -1,0 +1,23 @@
+{
+  "name": "density-css",
+  "version": "0.0.0",
+  "description": "CSS core for Density, a design system for data-dense user interfaces.",
+  "license": "UNLICENSED",
+  "style": "./index.css",
+  "files": [
+    "index.css",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "style": "./index.css",
+      "default": "./index.css"
+    }
+  },
+  "scripts": {
+    "spellcheck": "cspell . --no-progress"
+  },
+  "dependencies": {
+    "modern-normalize": "^3.0.1"
+  }
+}
