@@ -1,0 +1,13 @@
+:root {
+  --dn-color-accent: #1456f1;
+  --dn-color-accent-hover: #0f47cf;
+  --dn-color-accent-active: #0b38a6;
+  --dn-color-border: #c7ccd8;
+  --dn-color-border-strong: #98a1b3;
+  --dn-color-focus: #1456f1;
+  --dn-color-surface: #ffffff;
+  --dn-color-surface-hover: #f6f7fa;
+  --dn-color-surface-active: #eceff5;
+  --dn-color-text: #111827;
+  --dn-color-text-inverted: #ffffff;
+}

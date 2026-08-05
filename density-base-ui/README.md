@@ -4,20 +4,20 @@ React components built with Base UI for Density, a design system for data-dense 
 
 ## Architecture
 
-- Wraps Base UI components with small default styles
-- Exports `Button` and `Input` components
-- Does not import `density-css` yet
+- Wraps Base UI components with Density presentation attributes
+- Uses `density-presentation` and `density-hierarchy` component props that render to `data-dn-*` CSS attributes
+- Imports `density-css` so wrapped components receive the shared styles
+- Exports `Button`, `Input`, `Textarea`, and `Tabs` components
+- `Textarea` uses a native textarea element until Base UI provides a textarea primitive
 
 ## TODO
 
 ### Private alpha
 
-- Use density-css instead of custom css
 - Add component: popover
 - Add component: field
 - Add component: checkbox
 - Add component: select
-- Add component: tabs
 - Add component: menu
 - Add component: dialog
 - Add component: tooltip

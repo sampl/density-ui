@@ -19,7 +19,8 @@
     "spellcheck": "cspell . --no-progress"
   },
   "dependencies": {
-    "@base-ui/react": "^1.6.0"
+    "@base-ui/react": "^1.6.0",
+    "density-css": "workspace:*"
   },
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0",
