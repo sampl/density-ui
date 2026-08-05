@@ -1,0 +1,33 @@
+{
+  "name": "density-base-ui",
+  "version": "0.0.0",
+  "description": "React components for Density built on Base UI.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "ts": "tsc --noEmit",
+    "spellcheck": "cspell . --no-progress"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.6.0"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "typescript": "^5.9.3"
+  }
+}
