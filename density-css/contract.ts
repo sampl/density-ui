@@ -1,5 +1,10 @@
-export const densityHierarchies = ["primary", "secondary"] as const;
-export type DensityHierarchy = (typeof densityHierarchies)[number];
+export const densityEmphases = [
+  "primary",
+  "secondary",
+  "outline",
+  "ghost",
+] as const;
+export type DensityEmphasis = (typeof densityEmphases)[number];
 
 export const densityPresentations = ["button", "input"] as const;
 export type DensityPresentation = (typeof densityPresentations)[number];

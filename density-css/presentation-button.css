@@ -35,48 +35,88 @@
   outline: 0;
 }
 
-:where([data-dn-presentation="button"][data-dn-hierarchy="primary"]) {
-  background: var(--dn-color-accent);
-  border-color: var(--dn-color-accent);
+:where([data-dn-presentation="button"][data-dn-emphasis="primary"]) {
+  background: var(--dn-color-control-primary);
+  border-color: var(--dn-color-control-primary);
   color: var(--dn-color-text-inverted);
 }
 
-:where([data-dn-presentation="button"][data-dn-hierarchy="primary"]):hover {
-  background: var(--dn-color-accent-hover);
-  border-color: var(--dn-color-accent-hover);
+:where([data-dn-presentation="button"][data-dn-emphasis="primary"]):hover {
+  background: var(--dn-color-control-primary-hover);
+  border-color: var(--dn-color-control-primary-hover);
 }
 
-:where([data-dn-presentation="button"][data-dn-hierarchy="primary"]):active,
+:where([data-dn-presentation="button"][data-dn-emphasis="primary"]):active,
 :where(
-  [data-dn-presentation="button"][data-dn-hierarchy="primary"][data-pressed]
+  [data-dn-presentation="button"][data-dn-emphasis="primary"][data-pressed]
 ),
 :where(
-  [data-dn-presentation="button"][data-dn-hierarchy="primary"][data-selected]
+  [data-dn-presentation="button"][data-dn-emphasis="primary"][data-selected]
 ) {
-  background: var(--dn-color-accent-active);
-  border-color: var(--dn-color-accent-active);
+  background: var(--dn-color-control-primary-active);
+  border-color: var(--dn-color-control-primary-active);
 }
 
-:where([data-dn-presentation="button"][data-dn-hierarchy="secondary"]) {
-  background: var(--dn-color-surface);
+:where([data-dn-presentation="button"][data-dn-emphasis="secondary"]) {
+  background: var(--dn-color-surface-hover);
   border-color: var(--dn-color-border);
   color: var(--dn-color-text);
 }
 
-:where([data-dn-presentation="button"][data-dn-hierarchy="secondary"]):hover {
+:where([data-dn-presentation="button"][data-dn-emphasis="secondary"]):hover {
+  background: var(--dn-color-surface-active);
+  border-color: var(--dn-color-border-strong);
+}
+
+:where([data-dn-presentation="button"][data-dn-emphasis="secondary"]):active,
+:where(
+  [data-dn-presentation="button"][data-dn-emphasis="secondary"][data-pressed]
+),
+:where(
+  [data-dn-presentation="button"][data-dn-emphasis="secondary"][data-selected]
+) {
+  background: var(--dn-color-surface-active);
+  border-color: var(--dn-color-border-strong);
+}
+
+:where([data-dn-presentation="button"][data-dn-emphasis="outline"]) {
+  background: transparent;
+  border-color: var(--dn-color-border);
+  color: var(--dn-color-text);
+}
+
+:where([data-dn-presentation="button"][data-dn-emphasis="outline"]):hover {
   background: var(--dn-color-surface-hover);
   border-color: var(--dn-color-border-strong);
 }
 
-:where([data-dn-presentation="button"][data-dn-hierarchy="secondary"]):active,
+:where([data-dn-presentation="button"][data-dn-emphasis="outline"]):active,
 :where(
-  [data-dn-presentation="button"][data-dn-hierarchy="secondary"][data-pressed]
+  [data-dn-presentation="button"][data-dn-emphasis="outline"][data-pressed]
 ),
 :where(
-  [data-dn-presentation="button"][data-dn-hierarchy="secondary"][data-selected]
+  [data-dn-presentation="button"][data-dn-emphasis="outline"][data-selected]
 ) {
   background: var(--dn-color-surface-active);
   border-color: var(--dn-color-border-strong);
+}
+
+:where([data-dn-presentation="button"][data-dn-emphasis="ghost"]) {
+  background: transparent;
+  border-color: transparent;
+  color: var(--dn-color-text);
+}
+
+:where([data-dn-presentation="button"][data-dn-emphasis="ghost"]):hover {
+  background: var(--dn-color-surface-hover);
+}
+
+:where([data-dn-presentation="button"][data-dn-emphasis="ghost"]):active,
+:where([data-dn-presentation="button"][data-dn-emphasis="ghost"][data-pressed]),
+:where(
+  [data-dn-presentation="button"][data-dn-emphasis="ghost"][data-selected]
+) {
+  background: var(--dn-color-surface-active);
 }
 
 :where(

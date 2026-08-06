@@ -7,14 +7,14 @@ The CSS core for Density, a design system for data-dense user interfaces
 Prefer to use custom data attributes for setting styles. Use a `dn` prefix (for "Density"). The public attribute vocabulary is owned by this package and exported from `density-css/contract` for component packages to reuse.
 
 ```css
-[data-dn-hierarchy="primary"] { ... } /* Good */
-.dn-hierarchy-primary { ... } /* Bad */
+[data-dn-emphasis="primary"] { ... } /* Good */
+.dn-emphasis-primary { ... } /* Bad */
 ```
 
 Density currently supports:
 
 - `data-dn-presentation` for the control shape: `button` or `input`
-- `data-dn-hierarchy` for button-like emphasis: `primary` or `secondary`
+- `data-dn-emphasis` for control emphasis: `primary`, `secondary`, `outline`, or `ghost`
 - `data-dn-size` for control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
 
 The default component size is `md`. Buttons and single-line inputs with the same `data-dn-size` use the same height. Multiline text fields share the same size typography while keeping their own multiline sizing.
@@ -28,7 +28,7 @@ The default component size is `md`. Buttons and single-line inputs with the same
 - Attribute-driven presentation styles:
   - `[data-dn-presentation="button"]` for button-like controls
   - `[data-dn-presentation="input"]` for input-like controls
-- Button-like controls support `[data-dn-hierarchy="primary"]` and `[data-dn-hierarchy="secondary"]`
+- Button-like and input-like controls support `[data-dn-emphasis]`
 - Button-like and input-like controls support `[data-dn-size]`
 - Input-like controls share focus, disabled, size typography, and textarea sizing behavior
 

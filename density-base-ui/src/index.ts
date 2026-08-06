@@ -2,7 +2,7 @@ import "density-css";
 
 export { Button } from "./Button";
 export type {
-  ButtonHierarchy,
+  ButtonEmphasis,
   ButtonPresentation,
   ButtonProps,
   ButtonSize,
@@ -15,7 +15,7 @@ export type {
   TabsListProps,
   TabsPanelProps,
   TabsRootProps,
-  TabsTabHierarchy,
+  TabsTabEmphasis,
   TabsTabPresentation,
   TabsTabProps,
   TabsTabSize,

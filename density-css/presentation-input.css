@@ -29,6 +29,26 @@
   resize: vertical;
 }
 
+:where([data-dn-presentation="input"][data-dn-emphasis="primary"]) {
+  background: var(--dn-color-surface);
+  border-color: var(--dn-color-border);
+}
+
+:where([data-dn-presentation="input"][data-dn-emphasis="secondary"]) {
+  background: var(--dn-color-surface-hover);
+  border-color: var(--dn-color-border);
+}
+
+:where([data-dn-presentation="input"][data-dn-emphasis="outline"]) {
+  background: transparent;
+  border-color: var(--dn-color-border);
+}
+
+:where([data-dn-presentation="input"][data-dn-emphasis="ghost"]) {
+  background: transparent;
+  border-color: transparent;
+}
+
 :where([data-dn-presentation="input"]):focus {
   border-color: var(--dn-color-focus);
   box-shadow: var(--dn-shadow-focus);
