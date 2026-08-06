@@ -21,7 +21,7 @@ Density currently supports:
 
 The default component size is `md`. Buttons and single-line inputs with the same `data-dn-size` use the same height. Multiline text fields share the same size typography while keeping their own multiline sizing.
 
-Color values are defined only in `colors.css`. Other CSS files must use color variables, enforced by Stylelint. Light mode is the default, and `data-density-color-mode="light"` or `data-density-color-mode="dark"` can be set on any ancestor to theme that subtree.
+Color values are defined only in `src/colors.css`. Other CSS files must use color variables, enforced by Stylelint. Light mode is the default, and `data-density-color-mode="light"` or `data-density-color-mode="dark"` can be set on any ancestor to theme that subtree.
 
 ## Exports
 

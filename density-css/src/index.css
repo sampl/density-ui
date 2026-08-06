@@ -1,7 +1,12 @@
+/* Dependencies */
 @import "modern-normalize/modern-normalize.css";
+
+/* Core */
 @import "./colors.css";
 @import "./tokens.css";
 @import "./sizes.css";
+
+/* Presentation */
 @import "./presentation-button.css";
 @import "./presentation-card.css";
 @import "./presentation-input.css";

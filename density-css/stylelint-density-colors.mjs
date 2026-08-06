@@ -1,4 +1,4 @@
-const stylelint = require("stylelint");
+import stylelint from "stylelint";
 
 const ruleName = "density/no-literal-colors-outside-colors";
 const messages = stylelint.utils.ruleMessages(ruleName, {
@@ -19,7 +19,7 @@ const literalColorPattern = new RegExp(
   "i",
 );
 
-module.exports = stylelint.createPlugin(ruleName, (enabled) => {
+const rule = stylelint.createPlugin(ruleName, (enabled) => {
   return (root, result) => {
     if (!enabled || root.source?.input.file?.endsWith("colors.css")) {
       return;
@@ -43,5 +43,8 @@ module.exports = stylelint.createPlugin(ruleName, (enabled) => {
   };
 });
 
-module.exports.ruleName = ruleName;
-module.exports.messages = messages;
+rule.ruleName = ruleName;
+rule.messages = messages;
+
+export default rule;
+export { ruleName, messages };

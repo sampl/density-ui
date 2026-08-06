@@ -3,23 +3,17 @@
   "version": "0.0.0",
   "description": "CSS core for Density, a design system for data-dense user interfaces.",
   "license": "UNLICENSED",
-  "style": "./index.css",
+  "style": "./src/index.css",
   "files": [
-    "colors.css",
     "contract.ts",
-    "index.css",
-    "presentation-button.css",
-    "presentation-card.css",
-    "presentation-input.css",
     "README.md",
-    "sizes.css",
-    "tokens.css"
+    "src"
   ],
   "exports": {
     ".": {
       "types": "./contract.ts",
-      "style": "./index.css",
-      "default": "./index.css"
+      "style": "./src/index.css",
+      "default": "./src/index.css"
     },
     "./contract": {
       "types": "./contract.ts",
