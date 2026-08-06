@@ -30,6 +30,8 @@ export type {
 } from "./Checkbox";
 export { CheckboxGroup } from "./CheckboxGroup";
 export type { CheckboxGroupProps } from "./CheckboxGroup";
+export { ChatMessage } from "./ChatMessage";
+export type { ChatMessageAuthor, ChatMessageProps } from "./ChatMessage";
 export { Combobox } from "./Combobox";
 export type {
   ComboboxArrowProps,

@@ -36,6 +36,7 @@ Supported components:
 - `ButtonGroup`
 - `Checkbox`
 - `CheckboxGroup`
+- `ChatMessage`
 - `Combobox`
 - `ContextMenu`
 - `Dialog`
