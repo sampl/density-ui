@@ -18,6 +18,7 @@ Density currently supports:
 - `data-dn-emphasis` for control emphasis: `primary`, `secondary`, `outline`, or `ghost`
 - `data-dn-level` for background depth: `1`, `2`, `3`, `4`, `5`, `6`, or `7`
 - `data-dn-size` for control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
+- `data-dn-mac-traffic-lights` and `data-dn-mac-traffic-light` for macOS-style window controls
 
 The default component size is `md`. Buttons and single-line inputs with the same `data-dn-size` use the same height. Multiline text fields share the same size typography while keeping their own multiline sizing.
 
@@ -39,6 +40,7 @@ Color values are defined only in `src/colors.css`. Other CSS files must use colo
 - Button-like and input-like controls support `[data-dn-emphasis]`
 - Button-like and input-like controls support `[data-dn-size]`
 - Input-like controls share focus, disabled, size typography, and textarea sizing behavior
+- Mac traffic lights support `[data-dn-size]` and per-action button styling
 
 Density CSS uses attribute selector blocks as mixin-like style entrypoints for now. Native CSS mixins are still emerging, so reusable presentation styles live behind stable `data-dn-*` attributes that components can keep using if the internals later move to native mixins. Presentation selectors use `:where()` to keep their specificity at zero, which makes these defaults easier for product code to override.
 

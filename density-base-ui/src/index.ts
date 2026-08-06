@@ -45,6 +45,8 @@ export type {
 } from "./Checkbox";
 export { CheckboxGroup } from "./CheckboxGroup";
 export type { CheckboxGroupProps } from "./CheckboxGroup";
+export { ChatMessage } from "./ChatMessage";
+export type { ChatMessageAuthor, ChatMessageProps } from "./ChatMessage";
 export { Combobox } from "./Combobox";
 export type {
   ComboboxArrowProps,
@@ -115,6 +117,12 @@ export type {
 } from "./Drawer";
 export { Input } from "./Input";
 export type { InputPresentation, InputProps, InputSize } from "./Input";
+export { MacTrafficLights } from "./MacTrafficLights";
+export type {
+  MacTrafficLightAction,
+  MacTrafficLightsProps,
+  MacTrafficLightsSize,
+} from "./MacTrafficLights";
 export { Radio } from "./Radio";
 export type {
   RadioGroupProps,
