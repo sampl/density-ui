@@ -30,12 +30,18 @@ Controls default to `density-size="md"`. Button-like controls default to `densit
 
 Supported components:
 
+- `AlertDialog`
 - `Button`
 - `ButtonGroup`
 - `Checkbox`
 - `CheckboxGroup`
 - `Combobox`
+- `ContextMenu`
+- `Dialog`
+- `Drawer`
 - `Input`
+- `Popover`
+- `PreviewCard`
 - `Radio`
 - `Select`
 - `Slider`
@@ -43,6 +49,7 @@ Supported components:
 - `Switch`
 - `Tabs`
 - `Textarea`
+- `Tooltip`
 - `Toolbar`
 - `Toggle`
 - `ToggleGroup`
@@ -51,14 +58,11 @@ Supported components:
 
 ### Private alpha
 
+- Decide where component-owned styles live, then migrate overlay and popover surface styles into `density-css` or `density-base-ui` instead of website examples
 - Add component: accordion
-- Add component: alert dialog
 - Add component: autocomplete
 - Add component: avatar
 - Add component: collapsible
-- Add component: context menu
-- Add component: dialog
-- Add component: drawer
 - Add component: field
 - Add component: fieldset
 - Add component: form
@@ -68,13 +72,10 @@ Supported components:
 - Add component: navigation menu
 - Add component: number field
 - Add component: otp field
-- Add component: popover
-- Add component: preview card
 - Add component: progress
 - Add component: scroll area
 - Add component: separator
 - Add component: toast
-- Add component: tooltip
 
 ### Public beta
 
