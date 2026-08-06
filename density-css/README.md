@@ -14,7 +14,7 @@ Prefer to use custom data attributes for setting styles. Use a `dn` prefix (for 
 Density currently supports:
 
 - `data-density-color-mode` for color mode: `light` or `dark`
-- `data-dn-presentation` for the element shape: `button`, `card`, or `input`
+- `data-dn-presentation` for the element shape: `button`, `button-group`, `card`, or `input`
 - `data-dn-emphasis` for control emphasis: `primary`, `secondary`, `outline`, or `ghost`
 - `data-dn-level` for background depth: `1`, `2`, `3`, `4`, `5`, `6`, or `7`
 - `data-dn-size` for control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
@@ -31,6 +31,7 @@ Color values are defined only in `src/colors.css`. Other CSS files must use colo
 - A typed contract module for Density attribute values
 - Attribute-driven presentation styles:
   - `[data-dn-presentation="button"]` for button-like controls
+  - `[data-dn-presentation="button-group"]` for grouped button-like controls
   - `[data-dn-presentation="card"]` for card-like surfaces
   - `[data-dn-presentation="input"]` for input-like controls
 - Light and dark color mode variables through `[data-density-color-mode]`

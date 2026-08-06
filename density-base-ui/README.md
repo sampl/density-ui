@@ -23,7 +23,7 @@ Density props map directly to Density CSS attributes:
 - `density-level` renders `data-dn-level`
 - `density-size` renders `data-dn-size`
 
-Controls default to `density-size="md"`. Button-like controls default to `density-presentation="button"` and input-like controls default to `density-presentation="input"`.
+Controls default to `density-size="md"`. Button-like controls default to `density-presentation="button"`, button and toggle groups default to `density-presentation="button-group"`, and input-like controls default to `density-presentation="input"`.
 
 `Toolbar.Root` defaults to `density-level="3"` and `density-size="lg"`. Toolbar buttons and inputs default to `density-size="lg"`.
 

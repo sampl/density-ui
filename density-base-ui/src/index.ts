@@ -19,7 +19,11 @@ export type {
   ButtonSize,
 } from "./Button";
 export { ButtonGroup } from "./ButtonGroup";
-export type { ButtonGroupProps, ButtonGroupSize } from "./ButtonGroup";
+export type {
+  ButtonGroupPresentation,
+  ButtonGroupProps,
+  ButtonGroupSize,
+} from "./ButtonGroup";
 export { AlertDialog } from "./AlertDialog";
 export type {
   AlertDialogButtonEmphasis,
@@ -234,7 +238,11 @@ export type {
   ToggleSize,
 } from "./Toggle";
 export { ToggleGroup } from "./ToggleGroup";
-export type { ToggleGroupProps, ToggleGroupSize } from "./ToggleGroup";
+export type {
+  ToggleGroupPresentation,
+  ToggleGroupProps,
+  ToggleGroupSize,
+} from "./ToggleGroup";
 export { Popover } from "./Popover";
 export type {
   PopoverButtonEmphasis,
