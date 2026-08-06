@@ -29,6 +29,9 @@ Density CSS uses attribute selector blocks as mixin-like style entrypoints for n
 
 - Set up CSS build step (minification, some kind of mixins?)
 - Expand color CSS variables beyond the first control palette
+- Mixin-type style for "card" for use in cards, popovers, dropdowns, etc
+- Components and presentation types for badge/pill, tooltips
+- CSS variable tokens for shadow sizes, border radius sizes, background layer depth
 
 ## Public beta
 
