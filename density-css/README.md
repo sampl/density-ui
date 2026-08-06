@@ -13,8 +13,9 @@ Prefer to use custom data attributes for setting styles. Use a `dn` prefix (for 
 
 Density currently supports:
 
-- `data-dn-presentation` for the control shape: `button` or `input`
+- `data-dn-presentation` for the element shape: `button`, `card`, or `input`
 - `data-dn-emphasis` for control emphasis: `primary`, `secondary`, `outline`, or `ghost`
+- `data-dn-level` for light background depth: `1`, `2`, `3`, `4`, `5`, `6`, or `7`
 - `data-dn-size` for control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
 
 The default component size is `md`. Buttons and single-line inputs with the same `data-dn-size` use the same height. Multiline text fields share the same size typography while keeping their own multiline sizing.
@@ -27,7 +28,9 @@ The default component size is `md`. Buttons and single-line inputs with the same
 - A typed contract module for Density attribute values
 - Attribute-driven presentation styles:
   - `[data-dn-presentation="button"]` for button-like controls
+  - `[data-dn-presentation="card"]` for card-like surfaces
   - `[data-dn-presentation="input"]` for input-like controls
+- Light background level styles from `[data-dn-level="1"]` through `[data-dn-level="7"]`
 - Button-like and input-like controls support `[data-dn-emphasis]`
 - Button-like and input-like controls support `[data-dn-size]`
 - Input-like controls share focus, disabled, size typography, and textarea sizing behavior
@@ -40,9 +43,8 @@ Density CSS uses attribute selector blocks as mixin-like style entrypoints for n
 
 - Set up CSS build step (minification, some kind of mixins?)
 - Expand color CSS variables beyond the first control palette
-- Mixin-type style for "card" for use in cards, popovers, dropdowns, etc
 - Components and presentation types for badge/pill, tooltips
-- CSS variable tokens for shadow sizes, border radius sizes, background layer depth
+- CSS variable tokens for shadow sizes and border radius sizes
 
 ## Public beta
 

@@ -9,6 +9,7 @@
     "contract.ts",
     "index.css",
     "presentation-button.css",
+    "presentation-card.css",
     "presentation-input.css",
     "README.md",
     "sizes.css",

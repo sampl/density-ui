@@ -6,8 +6,11 @@ export const densityEmphases = [
 ] as const;
 export type DensityEmphasis = (typeof densityEmphases)[number];
 
-export const densityPresentations = ["button", "input"] as const;
+export const densityPresentations = ["button", "card", "input"] as const;
 export type DensityPresentation = (typeof densityPresentations)[number];
+
+export const densityLevels = ["1", "2", "3", "4", "5", "6", "7"] as const;
+export type DensityLevel = (typeof densityLevels)[number];
 
 export const densitySizes = [
   "2xs",

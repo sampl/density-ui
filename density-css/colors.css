@@ -8,9 +8,44 @@
   --dn-color-control-primary-hover: #1f2937;
   --dn-color-control-primary-active: #374151;
   --dn-color-focus: #1456f1;
+  --dn-color-level-1: #ffffff;
+  --dn-color-level-2: #fbfbfc;
+  --dn-color-level-3: #f7f8fa;
+  --dn-color-level-4: #f3f4f7;
+  --dn-color-level-5: #eef0f4;
+  --dn-color-level-6: #e9ecf1;
+  --dn-color-level-7: #e4e8ee;
   --dn-color-surface: #ffffff;
   --dn-color-surface-hover: #f6f7fa;
   --dn-color-surface-active: #eceff5;
   --dn-color-text: #111827;
   --dn-color-text-inverted: #ffffff;
+}
+
+:where([data-dn-level="1"]) {
+  background: var(--dn-color-level-1);
+}
+
+:where([data-dn-level="2"]) {
+  background: var(--dn-color-level-2);
+}
+
+:where([data-dn-level="3"]) {
+  background: var(--dn-color-level-3);
+}
+
+:where([data-dn-level="4"]) {
+  background: var(--dn-color-level-4);
+}
+
+:where([data-dn-level="5"]) {
+  background: var(--dn-color-level-5);
+}
+
+:where([data-dn-level="6"]) {
+  background: var(--dn-color-level-6);
+}
+
+:where([data-dn-level="7"]) {
+  background: var(--dn-color-level-7);
 }
