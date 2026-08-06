@@ -20,6 +20,12 @@
   --dn-color-level-5: #eef0f4;
   --dn-color-level-6: #e9ecf1;
   --dn-color-level-7: #e4e8ee;
+  --dn-color-mac-traffic-close: #ff5f57;
+  --dn-color-mac-traffic-close-border: #e2463f;
+  --dn-color-mac-traffic-minimize: #ffbd2e;
+  --dn-color-mac-traffic-minimize-border: #e0a120;
+  --dn-color-mac-traffic-zoom: #28c840;
+  --dn-color-mac-traffic-zoom-border: #1dad2b;
   --dn-color-surface: #ffffff;
   --dn-color-surface-hover: #f6f7fa;
   --dn-color-surface-active: #eceff5;
@@ -49,6 +55,12 @@
   --dn-color-level-5: #262d3b;
   --dn-color-level-6: #2d3545;
   --dn-color-level-7: #353e50;
+  --dn-color-mac-traffic-close: #ff5f57;
+  --dn-color-mac-traffic-close-border: #e2463f;
+  --dn-color-mac-traffic-minimize: #ffbd2e;
+  --dn-color-mac-traffic-minimize-border: #e0a120;
+  --dn-color-mac-traffic-zoom: #28c840;
+  --dn-color-mac-traffic-zoom-border: #1dad2b;
   --dn-color-surface: #151922;
   --dn-color-surface-hover: #202633;
   --dn-color-surface-active: #2d3545;

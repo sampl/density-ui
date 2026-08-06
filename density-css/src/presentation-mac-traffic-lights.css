@@ -1,0 +1,36 @@
+:where([data-dn-mac-traffic-lights]) {
+  align-items: center;
+  display: inline-flex;
+  gap: calc(var(--dn-size-control-gap) * 0.72);
+  height: var(--dn-size-control-height);
+}
+
+:where([data-dn-mac-traffic-light]) {
+  appearance: none;
+  border: 1px solid;
+  border-radius: 999px;
+  box-sizing: border-box;
+  cursor: default;
+  display: block;
+  flex: 0 0 auto;
+  height: calc(var(--dn-size-control-height) * 0.42);
+  min-height: 0.625rem;
+  min-width: 0.625rem;
+  padding: 0;
+  width: calc(var(--dn-size-control-height) * 0.42);
+}
+
+:where([data-dn-mac-traffic-light="close"]) {
+  background: var(--dn-color-mac-traffic-close);
+  border-color: var(--dn-color-mac-traffic-close-border);
+}
+
+:where([data-dn-mac-traffic-light="minimize"]) {
+  background: var(--dn-color-mac-traffic-minimize);
+  border-color: var(--dn-color-mac-traffic-minimize-border);
+}
+
+:where([data-dn-mac-traffic-light="zoom"]) {
+  background: var(--dn-color-mac-traffic-zoom);
+  border-color: var(--dn-color-mac-traffic-zoom-border);
+}

@@ -11,6 +11,7 @@ React components built with Base UI for Density, a design system for data-dense 
 - Exports wrappers for Base UI controls plus a small native `ButtonGroup`
 - `Textarea` uses a native textarea element until Base UI provides a textarea primitive
 - `ButtonGroup` uses a native `div` because Base UI does not provide a button group primitive
+- `MacTrafficLights` uses native button elements for macOS-style window controls
 - `StatusBar` uses the Base UI toolbar primitive for bottom-of-page status surfaces
 
 ## API
@@ -40,6 +41,7 @@ Supported components:
 - `Dialog`
 - `Drawer`
 - `Input`
+- `MacTrafficLights`
 - `Popover`
 - `PreviewCard`
 - `Radio`
