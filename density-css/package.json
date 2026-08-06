@@ -6,13 +6,19 @@
   "style": "./index.css",
   "files": [
     "colors.css",
+    "contract.ts",
     "index.css",
     "README.md"
   ],
   "exports": {
     ".": {
+      "types": "./contract.ts",
       "style": "./index.css",
       "default": "./index.css"
+    },
+    "./contract": {
+      "types": "./contract.ts",
+      "import": "./contract.ts"
     }
   },
   "scripts": {

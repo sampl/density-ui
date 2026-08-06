@@ -7,17 +7,23 @@ import type {
   TabsRootProps as BaseTabsRootProps,
   TabsTabProps as BaseTabsTabProps,
 } from "@base-ui/react/tabs";
-
-import type { ButtonHierarchy } from "./Button";
+import type {
+  DensityHierarchy,
+  DensityPresentation,
+  DensitySize,
+} from "density-css/contract";
 
 export type TabsRootProps = BaseTabsRootProps;
 export type TabsListProps = BaseTabsListProps;
 export type TabsPanelProps = BaseTabsPanelProps;
 export type TabsIndicatorProps = BaseTabsIndicatorProps;
-export type TabsTabPresentation = "button";
+export type TabsTabHierarchy = DensityHierarchy;
+export type TabsTabPresentation = Extract<DensityPresentation, "button">;
+export type TabsTabSize = DensitySize;
 export type TabsTabProps = BaseTabsTabProps & {
-  "density-hierarchy"?: ButtonHierarchy;
+  "density-hierarchy"?: TabsTabHierarchy;
   "density-presentation"?: TabsTabPresentation;
+  "density-size"?: TabsTabSize;
 };
 
 const TabsRoot = React.forwardRef<
@@ -41,6 +47,7 @@ const TabsTab = React.forwardRef<
   const {
     "density-hierarchy": hierarchy = "secondary",
     "density-presentation": presentation = "button",
+    "density-size": size = "md",
     ...tabProps
   } = props;
 
@@ -49,6 +56,7 @@ const TabsTab = React.forwardRef<
       ref={ref}
       data-dn-hierarchy={hierarchy}
       data-dn-presentation={presentation}
+      data-dn-size={size}
       {...tabProps}
     />
   );
