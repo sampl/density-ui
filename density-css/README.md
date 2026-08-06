@@ -45,16 +45,16 @@ Density CSS uses attribute selector blocks as mixin-like style entrypoints for n
 
 ## Private alpha
 
-- Set up CSS build step (minification, some kind of mixins?)
 - Components and presentation types for badge/pill, tooltips
 - CSS variable tokens for shadow sizes and border radius sizes
 
 ## Public beta
 
-- Dark mode
+- Set up CSS build step (minification, some kind of mixins?)
 
 ## Launch
 
+- Visual debug mode
 - Final QA
 
 ## Later
