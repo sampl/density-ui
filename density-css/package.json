@@ -8,7 +8,11 @@
     "colors.css",
     "contract.ts",
     "index.css",
-    "README.md"
+    "presentation-button.css",
+    "presentation-input.css",
+    "README.md",
+    "sizes.css",
+    "tokens.css"
   ],
   "exports": {
     ".": {

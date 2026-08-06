@@ -1,0 +1,88 @@
+:where([data-dn-presentation="button"]) {
+  align-items: center;
+  appearance: none;
+  border: 1px solid var(--dn-color-border);
+  border-radius: var(--dn-radius-control);
+  box-sizing: border-box;
+  cursor: default;
+  display: inline-flex;
+  font-family: var(--dn-font-family);
+  font-size: var(--dn-size-control-font);
+  font-weight: 400;
+  gap: var(--dn-size-control-gap);
+  height: var(--dn-size-control-height);
+  justify-content: center;
+  line-height: var(--dn-size-control-line);
+  padding: 0 calc(var(--dn-size-control-height) * 0.3125);
+  text-decoration: none;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    color 120ms ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+[data-dn-presentation="button"][data-dn-size] {
+  font-size: var(--dn-size-control-font);
+  height: var(--dn-size-control-height);
+  line-height: var(--dn-size-control-line);
+}
+
+:where([data-dn-presentation="button"]):focus-visible {
+  box-shadow: var(--dn-shadow-focus);
+  outline: 0;
+}
+
+:where([data-dn-presentation="button"][data-dn-hierarchy="primary"]) {
+  background: var(--dn-color-accent);
+  border-color: var(--dn-color-accent);
+  color: var(--dn-color-text-inverted);
+}
+
+:where([data-dn-presentation="button"][data-dn-hierarchy="primary"]):hover {
+  background: var(--dn-color-accent-hover);
+  border-color: var(--dn-color-accent-hover);
+}
+
+:where([data-dn-presentation="button"][data-dn-hierarchy="primary"]):active,
+:where(
+  [data-dn-presentation="button"][data-dn-hierarchy="primary"][data-pressed]
+),
+:where(
+  [data-dn-presentation="button"][data-dn-hierarchy="primary"][data-selected]
+) {
+  background: var(--dn-color-accent-active);
+  border-color: var(--dn-color-accent-active);
+}
+
+:where([data-dn-presentation="button"][data-dn-hierarchy="secondary"]) {
+  background: var(--dn-color-surface);
+  border-color: var(--dn-color-border);
+  color: var(--dn-color-text);
+}
+
+:where([data-dn-presentation="button"][data-dn-hierarchy="secondary"]):hover {
+  background: var(--dn-color-surface-hover);
+  border-color: var(--dn-color-border-strong);
+}
+
+:where([data-dn-presentation="button"][data-dn-hierarchy="secondary"]):active,
+:where(
+  [data-dn-presentation="button"][data-dn-hierarchy="secondary"][data-pressed]
+),
+:where(
+  [data-dn-presentation="button"][data-dn-hierarchy="secondary"][data-selected]
+) {
+  background: var(--dn-color-surface-active);
+  border-color: var(--dn-color-border-strong);
+}
+
+:where(
+  [data-dn-presentation="button"]:disabled,
+  [data-dn-presentation="button"][data-disabled]
+) {
+  cursor: not-allowed;
+  opacity: 0.56;
+}

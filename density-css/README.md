@@ -23,6 +23,7 @@ The default component size is `md`. Buttons and single-line inputs with the same
 
 - A CSS file for the Density global styles, including a standard CSS reset
 - A color token file imported by the global CSS entrypoint
+- Focused CSS modules assembled by the global CSS entrypoint
 - A typed contract module for Density attribute values
 - Attribute-driven presentation styles:
   - `[data-dn-presentation="button"]` for button-like controls
