@@ -1,5 +1,16 @@
 import "density-css";
 
+export { Accordion } from "./Accordion";
+export type {
+  AccordionHeaderProps,
+  AccordionItemProps,
+  AccordionPanelProps,
+  AccordionRootProps,
+  AccordionTriggerEmphasis,
+  AccordionTriggerPresentation,
+  AccordionTriggerProps,
+  AccordionTriggerSize,
+} from "./Accordion";
 export { Button } from "./Button";
 export type {
   ButtonEmphasis,
@@ -178,6 +189,17 @@ export type {
   TabsTabProps,
   TabsTabSize,
 } from "./Tabs";
+export { Tree } from "./Tree";
+export type {
+  TreeContentProps,
+  TreeItemProps,
+  TreeLeafProps,
+  TreeRootProps,
+  TreeRowEmphasis,
+  TreeRowPresentation,
+  TreeRowSize,
+  TreeTriggerProps,
+} from "./Tree";
 export { Textarea } from "./Textarea";
 export type {
   TextareaPresentation,

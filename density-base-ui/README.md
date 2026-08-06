@@ -12,6 +12,7 @@ React components built with Base UI for Density, a design system for data-dense 
 - `Textarea` uses a native textarea element until Base UI provides a textarea primitive
 - `ButtonGroup` uses a native `div` because Base UI does not provide a button group primitive
 - `StatusBar` uses the Base UI toolbar primitive for bottom-of-page status surfaces
+- `Tree` composes the accordion wrapper for simple nested disclosure lists
 
 ## API
 
@@ -30,6 +31,7 @@ Controls default to `density-size="md"`. Button-like controls default to `densit
 
 Supported components:
 
+- `Accordion`
 - `AlertDialog`
 - `Button`
 - `ButtonGroup`
@@ -49,6 +51,7 @@ Supported components:
 - `Switch`
 - `Tabs`
 - `Textarea`
+- `Tree`
 - `Tooltip`
 - `Toolbar`
 - `Toggle`
@@ -59,7 +62,6 @@ Supported components:
 ### Private alpha
 
 - Decide where component-owned styles live, then migrate overlay and popover surface styles into `density-css` or `density-base-ui` instead of website examples
-- Add component: accordion
 - Add component: autocomplete
 - Add component: avatar
 - Add component: collapsible
