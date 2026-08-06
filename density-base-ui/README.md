@@ -11,6 +11,7 @@ React components built with Base UI for Density, a design system for data-dense 
 - Exports wrappers for Base UI controls plus a small native `ButtonGroup`
 - `Textarea` uses a native textarea element until Base UI provides a textarea primitive
 - `ButtonGroup` uses a native `div` because Base UI does not provide a button group primitive
+- `StatusBar` uses the Base UI toolbar primitive for bottom-of-page status surfaces
 
 ## API
 
@@ -18,9 +19,14 @@ Density props map directly to Density CSS attributes:
 
 - `density-presentation` renders `data-dn-presentation`
 - `density-emphasis` renders `data-dn-emphasis`
+- `density-level` renders `data-dn-level`
 - `density-size` renders `data-dn-size`
 
 Controls default to `density-size="md"`. Button-like controls default to `density-presentation="button"` and input-like controls default to `density-presentation="input"`.
+
+`Toolbar.Root` defaults to `density-level="3"` and `density-size="lg"`. Toolbar buttons and inputs default to `density-size="lg"`.
+
+`StatusBar.Root` defaults to `density-level="3"` and `density-size="sm"`. Status bar buttons and inputs default to `density-size="sm"`.
 
 Supported components:
 
@@ -33,9 +39,11 @@ Supported components:
 - `Radio`
 - `Select`
 - `Slider`
+- `StatusBar`
 - `Switch`
 - `Tabs`
 - `Textarea`
+- `Toolbar`
 - `Toggle`
 - `ToggleGroup`
 
@@ -66,7 +74,6 @@ Supported components:
 - Add component: scroll area
 - Add component: separator
 - Add component: toast
-- Add component: toolbar
 - Add component: tooltip
 
 ### Public beta

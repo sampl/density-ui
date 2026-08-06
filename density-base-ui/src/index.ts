@@ -101,6 +101,20 @@ export type {
   SliderTrackProps,
   SliderValueProps,
 } from "./Slider";
+export { StatusBar } from "./StatusBar";
+export type {
+  StatusBarButtonEmphasis,
+  StatusBarButtonPresentation,
+  StatusBarButtonProps,
+  StatusBarButtonSize,
+  StatusBarGroupProps,
+  StatusBarInputPresentation,
+  StatusBarInputProps,
+  StatusBarInputSize,
+  StatusBarLinkProps,
+  StatusBarRootProps,
+  StatusBarSeparatorProps,
+} from "./StatusBar";
 export { Switch } from "./Switch";
 export type {
   SwitchRootEmphasis,
@@ -126,6 +140,20 @@ export type {
   TextareaProps,
   TextareaSize,
 } from "./Textarea";
+export { Toolbar } from "./Toolbar";
+export type {
+  ToolbarButtonEmphasis,
+  ToolbarButtonPresentation,
+  ToolbarButtonProps,
+  ToolbarButtonSize,
+  ToolbarGroupProps,
+  ToolbarInputPresentation,
+  ToolbarInputProps,
+  ToolbarInputSize,
+  ToolbarLinkProps,
+  ToolbarRootProps,
+  ToolbarSeparatorProps,
+} from "./Toolbar";
 export { Toggle } from "./Toggle";
 export type {
   ToggleEmphasis,
