@@ -27,9 +27,13 @@
     }
   },
   "scripts": {
+    "lint": "stylelint \"**/*.css\"",
     "spellcheck": "cspell . --no-progress"
   },
   "dependencies": {
     "modern-normalize": "^3.0.1"
+  },
+  "devDependencies": {
+    "stylelint": "latest"
   }
 }

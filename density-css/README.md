@@ -13,12 +13,15 @@ Prefer to use custom data attributes for setting styles. Use a `dn` prefix (for 
 
 Density currently supports:
 
+- `data-density-color-mode` for color mode: `light` or `dark`
 - `data-dn-presentation` for the element shape: `button`, `card`, or `input`
 - `data-dn-emphasis` for control emphasis: `primary`, `secondary`, `outline`, or `ghost`
-- `data-dn-level` for light background depth: `1`, `2`, `3`, `4`, `5`, `6`, or `7`
+- `data-dn-level` for background depth: `1`, `2`, `3`, `4`, `5`, `6`, or `7`
 - `data-dn-size` for control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
 
 The default component size is `md`. Buttons and single-line inputs with the same `data-dn-size` use the same height. Multiline text fields share the same size typography while keeping their own multiline sizing.
+
+Color values are defined only in `colors.css`. Other CSS files must use color variables, enforced by Stylelint. Light mode is the default, and `data-density-color-mode="light"` or `data-density-color-mode="dark"` can be set on any ancestor to theme that subtree.
 
 ## Exports
 
@@ -30,7 +33,8 @@ The default component size is `md`. Buttons and single-line inputs with the same
   - `[data-dn-presentation="button"]` for button-like controls
   - `[data-dn-presentation="card"]` for card-like surfaces
   - `[data-dn-presentation="input"]` for input-like controls
-- Light background level styles from `[data-dn-level="1"]` through `[data-dn-level="7"]`
+- Light and dark color mode variables through `[data-density-color-mode]`
+- Background level styles from `[data-dn-level="1"]` through `[data-dn-level="7"]`
 - Button-like and input-like controls support `[data-dn-emphasis]`
 - Button-like and input-like controls support `[data-dn-size]`
 - Input-like controls share focus, disabled, size typography, and textarea sizing behavior
@@ -42,11 +46,12 @@ Density CSS uses attribute selector blocks as mixin-like style entrypoints for n
 ## Private alpha
 
 - Set up CSS build step (minification, some kind of mixins?)
-- Expand color CSS variables beyond the first control palette
 - Components and presentation types for badge/pill, tooltips
 - CSS variable tokens for shadow sizes and border radius sizes
 
 ## Public beta
+
+- Dark mode
 
 ## Launch
 
