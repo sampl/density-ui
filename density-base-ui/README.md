@@ -8,8 +8,9 @@ React components built with Base UI for Density, a design system for data-dense 
 - Uses `density-presentation`, `density-emphasis`, and `density-size` component props that render to `data-dn-*` CSS attributes
 - Imports the allowed Density attribute values from `density-css`, so the component props stay aligned with the CSS contract
 - Imports `density-css` so wrapped components receive the shared styles
-- Exports `Button`, `Input`, `Textarea`, and `Tabs` components
+- Exports wrappers for Base UI controls plus a small native `ButtonGroup`
 - `Textarea` uses a native textarea element until Base UI provides a textarea primitive
+- `ButtonGroup` uses a native `div` because Base UI does not provide a button group primitive
 
 ## API
 
@@ -19,7 +20,24 @@ Density props map directly to Density CSS attributes:
 - `density-emphasis` renders `data-dn-emphasis`
 - `density-size` renders `data-dn-size`
 
-Controls default to `density-size="md"`. Buttons, inputs, multiline text fields, and `Tabs.Tab` all accept the shared emphasis and size scales from `density-css`.
+Controls default to `density-size="md"`. Button-like controls default to `density-presentation="button"` and input-like controls default to `density-presentation="input"`.
+
+Supported components:
+
+- `Button`
+- `ButtonGroup`
+- `Checkbox`
+- `CheckboxGroup`
+- `Combobox`
+- `Input`
+- `Radio`
+- `Select`
+- `Slider`
+- `Switch`
+- `Tabs`
+- `Textarea`
+- `Toggle`
+- `ToggleGroup`
 
 ## TODO
 
@@ -29,10 +47,7 @@ Controls default to `density-size="md"`. Buttons, inputs, multiline text fields,
 - Add component: alert dialog
 - Add component: autocomplete
 - Add component: avatar
-- Add component: checkbox
-- Add component: checkbox group
 - Add component: collapsible
-- Add component: combobox
 - Add component: context menu
 - Add component: dialog
 - Add component: drawer
@@ -48,15 +63,9 @@ Controls default to `density-size="md"`. Buttons, inputs, multiline text fields,
 - Add component: popover
 - Add component: preview card
 - Add component: progress
-- Add component: radio
 - Add component: scroll area
-- Add component: select
 - Add component: separator
-- Add component: slider
-- Add component: switch
 - Add component: toast
-- Add component: toggle
-- Add component: toggle group
 - Add component: toolbar
 - Add component: tooltip
 
