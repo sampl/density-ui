@@ -14,14 +14,14 @@ Prefer to use custom data attributes for setting styles. Use a `dn` prefix (for 
 Density currently supports:
 
 - `data-density-color-mode` for color mode: `light` or `dark`
-- `data-dn-presentation` for the element shape: `button`, `button-group`, `card`, or `input`
-- `data-dn-emphasis` for control emphasis: `primary`, `secondary`, `outline`, or `ghost`
+- `data-dn-presentation` for the element shape: `button`, `button-group`, `card`, `input`, or `label`
+- `data-dn-emphasis` for presentation emphasis: `primary`, `secondary`, `outline`, or `ghost`; labels support `primary` and `secondary`
 - `data-dn-level` for background depth: `1`, `2`, `3`, `4`, `5`, `6`, or `7`
 - `data-dn-size` for control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
 - `data-dn-mac-traffic-lights` and `data-dn-mac-traffic-light` for macOS-style window controls
 - `data-dn-debug-mode` on `body` for visual diagnostics of Density attributes
 
-The default component size is `md`. Buttons and single-line inputs with the same `data-dn-size` use the same height. Multiline text fields share the same size typography while keeping their own multiline sizing.
+The default component and label size is `md`. Labels use their own typography variables, so a label without `data-dn-size` does not inherit a surrounding control's size. Buttons and single-line inputs with the same `data-dn-size` use the same height. Multiline text fields share the same size typography while keeping their own multiline sizing.
 
 Color values are defined only in `src/colors.css`. Other CSS files must use color variables, enforced by Stylelint. Light mode is the default, and `data-density-color-mode="light"` or `data-density-color-mode="dark"` can be set on any ancestor to theme that subtree.
 
@@ -40,10 +40,11 @@ Primary and secondary button-like styles should not add a separate border color.
   - `[data-dn-presentation="button-group"]` for grouped button-like controls
   - `[data-dn-presentation="card"]` for card-like surfaces
   - `[data-dn-presentation="input"]` for input-like controls
+  - `[data-dn-presentation="label"]` for text-only elements
 - Light and dark color mode variables through `[data-density-color-mode]`
 - Background level styles from `[data-dn-level="1"]` through `[data-dn-level="7"]`
-- Button-like and input-like controls support `[data-dn-emphasis]`
-- Button-like and input-like controls support `[data-dn-size]`
+- Button-like and input-like controls support `[data-dn-emphasis]`; labels support `primary` and `secondary`
+- Button-like controls, input-like controls, and labels support `[data-dn-size]`
 - Input-like controls share focus, disabled, size typography, and textarea sizing behavior
 - Mac traffic lights support `[data-dn-size]` and per-action button styling
 - Debug mode gives Density-marked descendants red text and a 1px red outline when `[data-dn-debug-mode]` is present on `body`

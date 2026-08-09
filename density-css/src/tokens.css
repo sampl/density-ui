@@ -4,8 +4,4 @@
     "Segoe UI", sans-serif;
   --dn-radius-control: 6px;
   --dn-shadow-focus: 0 0 0 3px var(--dn-color-focus-shadow);
-  --dn-size-control-font: 0.875rem;
-  --dn-size-control-gap: 0.375rem;
-  --dn-size-control-height: 1.75rem;
-  --dn-size-control-line: 1.125rem;
 }

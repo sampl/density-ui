@@ -11,6 +11,7 @@ export const densityPresentations = [
   "button-group",
   "card",
   "input",
+  "label",
 ] as const;
 export type DensityPresentation = (typeof densityPresentations)[number];
 

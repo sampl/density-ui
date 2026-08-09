@@ -143,6 +143,7 @@
   --dn-color-surface-hover: #f6f7fa;
   --dn-color-surface-active: #eceff5;
   --dn-color-text: #111827;
+  --dn-color-text-secondary: #4b5563;
   --dn-color-text-inverted: #ffffff;
   color-scheme: light;
 }
@@ -291,6 +292,7 @@
   --dn-color-surface-hover: #202633;
   --dn-color-surface-active: #2d3545;
   --dn-color-text: #f8fafc;
+  --dn-color-text-secondary: #cbd5e1;
   --dn-color-text-inverted: #111827;
   color-scheme: dark;
 }
