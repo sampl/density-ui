@@ -24,6 +24,8 @@ The default component size is `md`. Buttons and single-line inputs with the same
 
 Color values are defined only in `src/colors.css`. Other CSS files must use color variables, enforced by Stylelint. Light mode is the default, and `data-density-color-mode="light"` or `data-density-color-mode="dark"` can be set on any ancestor to theme that subtree.
 
+Button color variables are button-specific by emphasis, state, and channel so each `data-dn-emphasis` value can control its own background, text, border, and icon colors.
+
 ## Exports
 
 - A CSS file for the Density global styles, including a standard CSS reset

@@ -1,9 +1,58 @@
 :where([data-dn-presentation="button"]) {
+  --dn-button-active-background: var(
+    --dn-color-button-secondary-active-background
+  );
+  --dn-button-active-border: var(--dn-color-button-secondary-active-border);
+  --dn-button-active-icon: var(--dn-color-button-secondary-active-icon);
+  --dn-button-active-text: var(--dn-color-button-secondary-active-text);
+  --dn-button-background: var(--dn-color-button-secondary-normal-background);
+  --dn-button-border: var(--dn-color-button-secondary-normal-border);
+  --dn-button-disabled-background: var(
+    --dn-color-button-secondary-disabled-background
+  );
+  --dn-button-disabled-border: var(--dn-color-button-secondary-disabled-border);
+  --dn-button-disabled-icon: var(--dn-color-button-secondary-disabled-icon);
+  --dn-button-disabled-text: var(--dn-color-button-secondary-disabled-text);
+  --dn-button-focus-background: var(
+    --dn-color-button-secondary-focus-background
+  );
+  --dn-button-focus-border: var(--dn-color-button-secondary-focus-border);
+  --dn-button-focus-icon: var(--dn-color-button-secondary-focus-icon);
+  --dn-button-focus-text: var(--dn-color-button-secondary-focus-text);
+  --dn-button-hover-background: var(
+    --dn-color-button-secondary-hover-background
+  );
+  --dn-button-hover-border: var(--dn-color-button-secondary-hover-border);
+  --dn-button-hover-icon: var(--dn-color-button-secondary-hover-icon);
+  --dn-button-hover-text: var(--dn-color-button-secondary-hover-text);
+  --dn-button-icon: var(--dn-color-button-secondary-normal-icon);
+  --dn-button-selected-active-background: var(
+    --dn-color-button-secondary-selected-active-background
+  );
+  --dn-button-selected-active-border: var(
+    --dn-color-button-secondary-selected-active-border
+  );
+  --dn-button-selected-active-icon: var(
+    --dn-color-button-secondary-selected-active-icon
+  );
+  --dn-button-selected-active-text: var(
+    --dn-color-button-secondary-selected-active-text
+  );
+  --dn-button-selected-background: var(
+    --dn-color-button-secondary-selected-background
+  );
+  --dn-button-selected-border: var(--dn-color-button-secondary-selected-border);
+  --dn-button-selected-icon: var(--dn-color-button-secondary-selected-icon);
+  --dn-button-selected-text: var(--dn-color-button-secondary-selected-text);
+  --dn-button-text: var(--dn-color-button-secondary-normal-text);
+
   align-items: center;
   appearance: none;
-  border: 1px solid var(--dn-color-border);
+  background: var(--dn-button-background);
+  border: 1px solid var(--dn-button-border);
   border-radius: var(--dn-radius-control);
   box-sizing: border-box;
+  color: var(--dn-button-text);
   cursor: default;
   display: inline-flex;
   font-family: var(--dn-font-family);
@@ -24,6 +73,10 @@
   white-space: nowrap;
 }
 
+:where([data-dn-presentation="button"] :is(svg, [data-dn-icon])) {
+  color: var(--dn-button-icon);
+}
+
 [data-dn-presentation="button"][data-dn-size] {
   font-size: var(--dn-size-control-font);
   height: var(--dn-size-control-height);
@@ -31,92 +84,242 @@
 }
 
 :where([data-dn-presentation="button"]):focus-visible {
+  --dn-button-background: var(--dn-button-focus-background);
+  --dn-button-border: var(--dn-button-focus-border);
+  --dn-button-icon: var(--dn-button-focus-icon);
+  --dn-button-text: var(--dn-button-focus-text);
+
   box-shadow: var(--dn-shadow-focus);
   outline: 0;
 }
 
 :where([data-dn-presentation="button"][data-dn-emphasis="primary"]) {
-  background: var(--dn-color-control-primary);
-  border-color: var(--dn-color-control-primary);
-  color: var(--dn-color-text-inverted);
-}
-
-:where([data-dn-presentation="button"][data-dn-emphasis="primary"]):hover {
-  background: var(--dn-color-control-primary-hover);
-  border-color: var(--dn-color-control-primary-hover);
-}
-
-:where([data-dn-presentation="button"][data-dn-emphasis="primary"]):active,
-:where(
-  [data-dn-presentation="button"][data-dn-emphasis="primary"][data-pressed]
-),
-:where(
-  [data-dn-presentation="button"][data-dn-emphasis="primary"][data-selected]
-) {
-  background: var(--dn-color-control-primary-active);
-  border-color: var(--dn-color-control-primary-active);
+  --dn-button-active-background: var(
+    --dn-color-button-primary-active-background
+  );
+  --dn-button-active-border: var(--dn-color-button-primary-active-border);
+  --dn-button-active-icon: var(--dn-color-button-primary-active-icon);
+  --dn-button-active-text: var(--dn-color-button-primary-active-text);
+  --dn-button-background: var(--dn-color-button-primary-normal-background);
+  --dn-button-border: var(--dn-color-button-primary-normal-border);
+  --dn-button-disabled-background: var(
+    --dn-color-button-primary-disabled-background
+  );
+  --dn-button-disabled-border: var(--dn-color-button-primary-disabled-border);
+  --dn-button-disabled-icon: var(--dn-color-button-primary-disabled-icon);
+  --dn-button-disabled-text: var(--dn-color-button-primary-disabled-text);
+  --dn-button-focus-background: var(--dn-color-button-primary-focus-background);
+  --dn-button-focus-border: var(--dn-color-button-primary-focus-border);
+  --dn-button-focus-icon: var(--dn-color-button-primary-focus-icon);
+  --dn-button-focus-text: var(--dn-color-button-primary-focus-text);
+  --dn-button-hover-background: var(--dn-color-button-primary-hover-background);
+  --dn-button-hover-border: var(--dn-color-button-primary-hover-border);
+  --dn-button-hover-icon: var(--dn-color-button-primary-hover-icon);
+  --dn-button-hover-text: var(--dn-color-button-primary-hover-text);
+  --dn-button-icon: var(--dn-color-button-primary-normal-icon);
+  --dn-button-selected-active-background: var(
+    --dn-color-button-primary-selected-active-background
+  );
+  --dn-button-selected-active-border: var(
+    --dn-color-button-primary-selected-active-border
+  );
+  --dn-button-selected-active-icon: var(
+    --dn-color-button-primary-selected-active-icon
+  );
+  --dn-button-selected-active-text: var(
+    --dn-color-button-primary-selected-active-text
+  );
+  --dn-button-selected-background: var(
+    --dn-color-button-primary-selected-background
+  );
+  --dn-button-selected-border: var(--dn-color-button-primary-selected-border);
+  --dn-button-selected-icon: var(--dn-color-button-primary-selected-icon);
+  --dn-button-selected-text: var(--dn-color-button-primary-selected-text);
+  --dn-button-text: var(--dn-color-button-primary-normal-text);
 }
 
 :where([data-dn-presentation="button"][data-dn-emphasis="secondary"]) {
-  background: var(--dn-color-surface-hover);
-  border-color: var(--dn-color-border);
-  color: var(--dn-color-text);
-}
-
-:where([data-dn-presentation="button"][data-dn-emphasis="secondary"]):hover {
-  background: var(--dn-color-surface-active);
-  border-color: var(--dn-color-border-strong);
-}
-
-:where([data-dn-presentation="button"][data-dn-emphasis="secondary"]):active,
-:where(
-  [data-dn-presentation="button"][data-dn-emphasis="secondary"][data-pressed]
-),
-:where(
-  [data-dn-presentation="button"][data-dn-emphasis="secondary"][data-selected]
-) {
-  background: var(--dn-color-surface-active);
-  border-color: var(--dn-color-border-strong);
+  --dn-button-active-background: var(
+    --dn-color-button-secondary-active-background
+  );
+  --dn-button-active-border: var(--dn-color-button-secondary-active-border);
+  --dn-button-active-icon: var(--dn-color-button-secondary-active-icon);
+  --dn-button-active-text: var(--dn-color-button-secondary-active-text);
+  --dn-button-background: var(--dn-color-button-secondary-normal-background);
+  --dn-button-border: var(--dn-color-button-secondary-normal-border);
+  --dn-button-disabled-background: var(
+    --dn-color-button-secondary-disabled-background
+  );
+  --dn-button-disabled-border: var(--dn-color-button-secondary-disabled-border);
+  --dn-button-disabled-icon: var(--dn-color-button-secondary-disabled-icon);
+  --dn-button-disabled-text: var(--dn-color-button-secondary-disabled-text);
+  --dn-button-focus-background: var(
+    --dn-color-button-secondary-focus-background
+  );
+  --dn-button-focus-border: var(--dn-color-button-secondary-focus-border);
+  --dn-button-focus-icon: var(--dn-color-button-secondary-focus-icon);
+  --dn-button-focus-text: var(--dn-color-button-secondary-focus-text);
+  --dn-button-hover-background: var(
+    --dn-color-button-secondary-hover-background
+  );
+  --dn-button-hover-border: var(--dn-color-button-secondary-hover-border);
+  --dn-button-hover-icon: var(--dn-color-button-secondary-hover-icon);
+  --dn-button-hover-text: var(--dn-color-button-secondary-hover-text);
+  --dn-button-icon: var(--dn-color-button-secondary-normal-icon);
+  --dn-button-selected-active-background: var(
+    --dn-color-button-secondary-selected-active-background
+  );
+  --dn-button-selected-active-border: var(
+    --dn-color-button-secondary-selected-active-border
+  );
+  --dn-button-selected-active-icon: var(
+    --dn-color-button-secondary-selected-active-icon
+  );
+  --dn-button-selected-active-text: var(
+    --dn-color-button-secondary-selected-active-text
+  );
+  --dn-button-selected-background: var(
+    --dn-color-button-secondary-selected-background
+  );
+  --dn-button-selected-border: var(--dn-color-button-secondary-selected-border);
+  --dn-button-selected-icon: var(--dn-color-button-secondary-selected-icon);
+  --dn-button-selected-text: var(--dn-color-button-secondary-selected-text);
+  --dn-button-text: var(--dn-color-button-secondary-normal-text);
 }
 
 :where([data-dn-presentation="button"][data-dn-emphasis="outline"]) {
-  background: transparent;
-  border-color: var(--dn-color-border);
-  color: var(--dn-color-text);
-}
-
-:where([data-dn-presentation="button"][data-dn-emphasis="outline"]):hover {
-  background: var(--dn-color-surface-hover);
-  border-color: var(--dn-color-border-strong);
-}
-
-:where([data-dn-presentation="button"][data-dn-emphasis="outline"]):active,
-:where(
-  [data-dn-presentation="button"][data-dn-emphasis="outline"][data-pressed]
-),
-:where(
-  [data-dn-presentation="button"][data-dn-emphasis="outline"][data-selected]
-) {
-  background: var(--dn-color-surface-active);
-  border-color: var(--dn-color-border-strong);
+  --dn-button-active-background: var(
+    --dn-color-button-outline-active-background
+  );
+  --dn-button-active-border: var(--dn-color-button-outline-active-border);
+  --dn-button-active-icon: var(--dn-color-button-outline-active-icon);
+  --dn-button-active-text: var(--dn-color-button-outline-active-text);
+  --dn-button-background: var(--dn-color-button-outline-normal-background);
+  --dn-button-border: var(--dn-color-button-outline-normal-border);
+  --dn-button-disabled-background: var(
+    --dn-color-button-outline-disabled-background
+  );
+  --dn-button-disabled-border: var(--dn-color-button-outline-disabled-border);
+  --dn-button-disabled-icon: var(--dn-color-button-outline-disabled-icon);
+  --dn-button-disabled-text: var(--dn-color-button-outline-disabled-text);
+  --dn-button-focus-background: var(--dn-color-button-outline-focus-background);
+  --dn-button-focus-border: var(--dn-color-button-outline-focus-border);
+  --dn-button-focus-icon: var(--dn-color-button-outline-focus-icon);
+  --dn-button-focus-text: var(--dn-color-button-outline-focus-text);
+  --dn-button-hover-background: var(--dn-color-button-outline-hover-background);
+  --dn-button-hover-border: var(--dn-color-button-outline-hover-border);
+  --dn-button-hover-icon: var(--dn-color-button-outline-hover-icon);
+  --dn-button-hover-text: var(--dn-color-button-outline-hover-text);
+  --dn-button-icon: var(--dn-color-button-outline-normal-icon);
+  --dn-button-selected-active-background: var(
+    --dn-color-button-outline-selected-active-background
+  );
+  --dn-button-selected-active-border: var(
+    --dn-color-button-outline-selected-active-border
+  );
+  --dn-button-selected-active-icon: var(
+    --dn-color-button-outline-selected-active-icon
+  );
+  --dn-button-selected-active-text: var(
+    --dn-color-button-outline-selected-active-text
+  );
+  --dn-button-selected-background: var(
+    --dn-color-button-outline-selected-background
+  );
+  --dn-button-selected-border: var(--dn-color-button-outline-selected-border);
+  --dn-button-selected-icon: var(--dn-color-button-outline-selected-icon);
+  --dn-button-selected-text: var(--dn-color-button-outline-selected-text);
+  --dn-button-text: var(--dn-color-button-outline-normal-text);
 }
 
 :where([data-dn-presentation="button"][data-dn-emphasis="ghost"]) {
-  background: transparent;
-  border-color: transparent;
-  color: var(--dn-color-text);
+  --dn-button-active-background: var(--dn-color-button-ghost-active-background);
+  --dn-button-active-border: var(--dn-color-button-ghost-active-border);
+  --dn-button-active-icon: var(--dn-color-button-ghost-active-icon);
+  --dn-button-active-text: var(--dn-color-button-ghost-active-text);
+  --dn-button-background: var(--dn-color-button-ghost-normal-background);
+  --dn-button-border: var(--dn-color-button-ghost-normal-border);
+  --dn-button-disabled-background: var(
+    --dn-color-button-ghost-disabled-background
+  );
+  --dn-button-disabled-border: var(--dn-color-button-ghost-disabled-border);
+  --dn-button-disabled-icon: var(--dn-color-button-ghost-disabled-icon);
+  --dn-button-disabled-text: var(--dn-color-button-ghost-disabled-text);
+  --dn-button-focus-background: var(--dn-color-button-ghost-focus-background);
+  --dn-button-focus-border: var(--dn-color-button-ghost-focus-border);
+  --dn-button-focus-icon: var(--dn-color-button-ghost-focus-icon);
+  --dn-button-focus-text: var(--dn-color-button-ghost-focus-text);
+  --dn-button-hover-background: var(--dn-color-button-ghost-hover-background);
+  --dn-button-hover-border: var(--dn-color-button-ghost-hover-border);
+  --dn-button-hover-icon: var(--dn-color-button-ghost-hover-icon);
+  --dn-button-hover-text: var(--dn-color-button-ghost-hover-text);
+  --dn-button-icon: var(--dn-color-button-ghost-normal-icon);
+  --dn-button-selected-active-background: var(
+    --dn-color-button-ghost-selected-active-background
+  );
+  --dn-button-selected-active-border: var(
+    --dn-color-button-ghost-selected-active-border
+  );
+  --dn-button-selected-active-icon: var(
+    --dn-color-button-ghost-selected-active-icon
+  );
+  --dn-button-selected-active-text: var(
+    --dn-color-button-ghost-selected-active-text
+  );
+  --dn-button-selected-background: var(
+    --dn-color-button-ghost-selected-background
+  );
+  --dn-button-selected-border: var(--dn-color-button-ghost-selected-border);
+  --dn-button-selected-icon: var(--dn-color-button-ghost-selected-icon);
+  --dn-button-selected-text: var(--dn-color-button-ghost-selected-text);
+  --dn-button-text: var(--dn-color-button-ghost-normal-text);
 }
 
-:where([data-dn-presentation="button"][data-dn-emphasis="ghost"]):hover {
-  background: var(--dn-color-surface-hover);
+:where([data-dn-presentation="button"]):hover {
+  --dn-button-background: var(--dn-button-hover-background);
+  --dn-button-border: var(--dn-button-hover-border);
+  --dn-button-icon: var(--dn-button-hover-icon);
+  --dn-button-text: var(--dn-button-hover-text);
 }
 
-:where([data-dn-presentation="button"][data-dn-emphasis="ghost"]):active,
-:where([data-dn-presentation="button"][data-dn-emphasis="ghost"][data-pressed]),
+:where([data-dn-presentation="button"]):focus-visible {
+  --dn-button-background: var(--dn-button-focus-background);
+  --dn-button-border: var(--dn-button-focus-border);
+  --dn-button-icon: var(--dn-button-focus-icon);
+  --dn-button-text: var(--dn-button-focus-text);
+}
+
+:where([data-dn-presentation="button"]):active,
+:where([data-dn-presentation="button"][data-pressed]) {
+  --dn-button-background: var(--dn-button-active-background);
+  --dn-button-border: var(--dn-button-active-border);
+  --dn-button-icon: var(--dn-button-active-icon);
+  --dn-button-text: var(--dn-button-active-text);
+}
+
+:where([data-dn-presentation="button"][data-selected]) {
+  --dn-button-background: var(--dn-button-selected-background);
+  --dn-button-border: var(--dn-button-selected-border);
+  --dn-button-icon: var(--dn-button-selected-icon);
+  --dn-button-text: var(--dn-button-selected-text);
+}
+
+:where([data-dn-presentation="button"][data-selected]):active,
+:where([data-dn-presentation="button"][data-selected][data-pressed]) {
+  --dn-button-background: var(--dn-button-selected-active-background);
+  --dn-button-border: var(--dn-button-selected-active-border);
+  --dn-button-icon: var(--dn-button-selected-active-icon);
+  --dn-button-text: var(--dn-button-selected-active-text);
+}
+
 :where(
-  [data-dn-presentation="button"][data-dn-emphasis="ghost"][data-selected]
+  [data-dn-presentation="button"]:disabled,
+  [data-dn-presentation="button"][data-disabled]
 ) {
-  background: var(--dn-color-surface-active);
+  --dn-button-background: var(--dn-button-disabled-background);
+  --dn-button-border: var(--dn-button-disabled-border);
+  --dn-button-icon: var(--dn-button-disabled-icon);
+  --dn-button-text: var(--dn-button-disabled-text);
 }
 
 :where(
@@ -124,5 +327,4 @@
   [data-dn-presentation="button"][data-disabled]
 ) {
   cursor: not-allowed;
-  opacity: 0.56;
 }
