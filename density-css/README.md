@@ -62,7 +62,7 @@ Color values are defined only in `src/colors.css`. Size and base token values ar
 ## Private alpha
 
 - Components and presentation types for badge/pill, tooltips
-- CSS variable tokens for shadow sizes and border radius sizes
+- CSS variable tokens for shadow sizes and border radius sizes, margin/padding sizes
 
 ## Public beta
 
