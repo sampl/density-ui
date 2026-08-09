@@ -50,6 +50,8 @@ Primary and secondary button-like styles should not add a separate border color.
 
 Density CSS uses attribute selector blocks as mixin-like style entrypoints for now. Native CSS mixins are still emerging, so reusable presentation styles live behind stable `data-dn-*` attributes that components can keep using if the internals later move to native mixins. Presentation selectors use `:where()` to keep their specificity at zero, which makes these defaults easier for product code to override.
 
+Component packages may consume these custom properties from private stylesheets for component-specific anatomy. Keep those rules local until they have more than one real consumer and can be represented by a durable, generic `data-dn-*` API. Do not add public attributes here solely to match one component library's internal DOM structure.
+
 ## TODO
 
 ## Private alpha

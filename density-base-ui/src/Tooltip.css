@@ -1,0 +1,13 @@
+/*
+ * Tooltip uses multiple Base UI primitives. These classes are its private
+ * anatomy styling boundary; shared visual language stays in density-css and
+ * is consumed through its tokens.
+ */
+
+.dn-base-ui-tooltip-popup {
+  max-width: 20rem;
+}
+
+.dn-base-ui-tooltip-arrow {
+  fill: var(--dn-color-level-3);
+}

@@ -4,8 +4,8 @@ The main package for Density, a design system for data-dense user interfaces.
 
 ## Packages
 
-- `/density-css` - CSS core style of Density
-- `/density-base-ui` - React components that use CSS core and Base UI for accessibility etc
+- `/density-css` - shared token and attribute-driven presentation API for Density
+- `/density-base-ui` - accessible React components that consume Density CSS and own their Base UI-specific anatomy styles
 
 ## TODO
 

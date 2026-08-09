@@ -6,6 +6,7 @@ import type {
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
+import "./Popover.css";
 
 export type PopoverButtonEmphasis = DensityEmphasis;
 export type PopoverButtonPresentation = Extract<DensityPresentation, "button">;
@@ -53,21 +54,27 @@ export const Popover = (props: PopoverProps) => {
         {trigger}
       </BasePopover.Trigger>
       <BasePopover.Portal>
-        <BasePopover.Positioner>
+        <BasePopover.Positioner className="dn-base-ui-popover-positioner">
           <BasePopover.Popup
+            className="dn-base-ui-popover-popup"
             data-dn-level={level}
             data-dn-presentation={popupPresentation}
           >
-            <BasePopover.Arrow />
+            <BasePopover.Arrow className="dn-base-ui-popover-arrow" />
             {title != null ? (
-              <BasePopover.Title>{title}</BasePopover.Title>
+              <BasePopover.Title className="dn-base-ui-popover-title">
+                {title}
+              </BasePopover.Title>
             ) : null}
             {description != null ? (
-              <BasePopover.Description>{description}</BasePopover.Description>
+              <BasePopover.Description className="dn-base-ui-popover-description">
+                {description}
+              </BasePopover.Description>
             ) : null}
             {children}
             {closeLabel != null ? (
               <BasePopover.Close
+                className="dn-base-ui-popover-close"
                 data-dn-emphasis="ghost"
                 data-dn-presentation="button"
                 data-dn-size={size}

@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import type { DensityLevel, DensityPresentation } from "density-css/contract";
+import "./Tooltip.css";
 
 export type TooltipPopupLevel = DensityLevel;
 export type TooltipPopupPresentation = Extract<DensityPresentation, "card">;
@@ -28,12 +29,13 @@ export const Tooltip = (props: TooltipProps) => {
       <BaseTooltip.Root {...rootProps}>
         <BaseTooltip.Trigger>{children}</BaseTooltip.Trigger>
         <BaseTooltip.Portal>
-          <BaseTooltip.Positioner>
+          <BaseTooltip.Positioner className="dn-base-ui-tooltip-positioner">
             <BaseTooltip.Popup
+              className="dn-base-ui-tooltip-popup"
               data-dn-level={level}
               data-dn-presentation={presentation}
             >
-              <BaseTooltip.Arrow />
+              <BaseTooltip.Arrow className="dn-base-ui-tooltip-arrow" />
               {content}
             </BaseTooltip.Popup>
           </BaseTooltip.Positioner>

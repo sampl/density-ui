@@ -1,0 +1,30 @@
+/*
+ * Popover uses multiple Base UI primitives. These classes are its private
+ * anatomy styling boundary; shared visual language stays in density-css and
+ * is consumed through its tokens.
+ */
+
+.dn-base-ui-popover-arrow {
+  fill: var(--dn-color-level-3);
+}
+
+.dn-base-ui-popover-popup {
+  display: grid;
+  gap: var(--dn-size-control-gap);
+  max-width: min(28rem, calc(100vw - 2rem));
+}
+
+.dn-base-ui-popover-title {
+  color: var(--dn-color-text);
+  font: inherit;
+  font-weight: 600;
+}
+
+.dn-base-ui-popover-description {
+  color: var(--dn-color-text);
+  font: inherit;
+}
+
+.dn-base-ui-popover-close {
+  justify-self: end;
+}

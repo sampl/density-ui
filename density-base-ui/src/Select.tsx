@@ -5,6 +5,7 @@ import type {
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
+import "./Select.css";
 
 export type SelectButtonEmphasis = DensityEmphasis;
 export type SelectButtonPresentation = Extract<DensityPresentation, "button">;
@@ -56,22 +57,23 @@ export const Select = (props: SelectProps) => {
         <BaseSelect.Icon>{icon}</BaseSelect.Icon>
       </BaseSelect.Trigger>
       <BaseSelect.Portal>
-        <BaseSelect.Positioner>
-          <BaseSelect.Popup>
-            <BaseSelect.List>
+        <BaseSelect.Positioner className="dn-base-ui-select-positioner">
+          <BaseSelect.Popup className="dn-base-ui-select-popup">
+            <BaseSelect.List className="dn-base-ui-select-list">
               {items.map((item) => (
                 <BaseSelect.Item
                   key={item.value}
                   value={item.value}
                   disabled={item.disabled}
+                  className="dn-base-ui-select-item"
                   data-dn-emphasis="ghost"
                   data-dn-presentation="button"
                   data-dn-size={size}
                 >
-                  <BaseSelect.ItemIndicator>
+                  <BaseSelect.ItemIndicator className="dn-base-ui-select-indicator">
                     {indicator}
                   </BaseSelect.ItemIndicator>
-                  <BaseSelect.ItemText>
+                  <BaseSelect.ItemText className="dn-base-ui-select-text">
                     {renderItem ? renderItem(item) : item.label}
                   </BaseSelect.ItemText>
                 </BaseSelect.Item>

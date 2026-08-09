@@ -8,6 +8,7 @@ React components built with Base UI for Density, a design system for data-dense 
 - Uses `density-presentation`, `density-emphasis`, and `density-size` component props that render to `data-dn-*` CSS attributes
 - Imports the allowed Density attribute values from `density-css`, so the component props stay aligned with the CSS contract
 - Imports `density-css` so wrapped components receive the shared styles
+- Owns private component stylesheets for anatomy and interaction details that do not yet belong in the shared CSS API
 - Exports one React component per Density component, even when the implementation composes multiple Base UI primitives
 - `Textarea` uses a native textarea element until Base UI provides a textarea primitive
 - `ButtonGroup` uses a native `div` because Base UI does not provide a button group primitive
@@ -36,6 +37,12 @@ Density props map directly to Density CSS attributes:
 - `density-emphasis` renders `data-dn-emphasis`
 - `density-level` renders `data-dn-level`
 - `density-size` renders `data-dn-size`
+
+## Styles
+
+`density-css` owns the public, attribute-driven visual language: shared tokens and presentation styles that are useful beyond one Base UI component. This package owns Base UI-specific anatomy, positioning, and interaction details in component-local stylesheets such as `src/Tooltip.css`, `src/Popover.css`, and `src/Select.css`.
+
+Component-owned styles live beside the owning component, use `density-css` custom properties for visual values, and use stable `dn-base-ui-*` classes for internal component parts. They must not add new public `data-dn-*` attributes. Move a local rule into `density-css` only after it has a second real consumer and its API can be expressed as a durable, generic Density attribute contract.
 
 Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and `toggleDensityDebugMode`. These helpers are browser-safe and return inactive state when `document.body` is unavailable.
 
@@ -88,7 +95,7 @@ Future components should keep the public API high-level:
 
 ### Private alpha
 
-- Decide where component-owned styles live, then migrate overlay and popover surface styles into `density-css` or `density-base-ui` instead of website examples
+- Add styles for the remaining component anatomy as components need them
 - Add component: autocomplete
 - Add component: avatar
 - Add component: collapsible
