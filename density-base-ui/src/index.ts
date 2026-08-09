@@ -94,6 +94,12 @@ export type {
   MacTrafficLightsProps,
   MacTrafficLightsSize,
 } from "./MacTrafficLights";
+export { PageTabs } from "./PageTabs";
+export type {
+  PageTabsItem,
+  PageTabsProps,
+  PageTabsRenderState,
+} from "./PageTabs";
 export { Popover } from "./Popover";
 export type {
   PopoverButtonEmphasis,
