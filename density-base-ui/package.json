@@ -16,7 +16,7 @@
   },
   "scripts": {
     "ts": "tsc --noEmit",
-    "lint": "eslint .",
+    "lint": "eslint . && stylelint \"src/**/*.css\"",
     "spellcheck": "cspell . --no-progress"
   },
   "dependencies": {
@@ -32,6 +32,7 @@
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
     "eslint": "^9.39.2",
+    "stylelint": "latest",
     "typescript-eslint": "^8.54.0",
     "typescript": "^5.9.3"
   }

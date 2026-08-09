@@ -1,5 +1,6 @@
 import js from "@eslint/js";
 import tseslint from "typescript-eslint";
+import densityTokens from "../density-css/eslint-density-tokens.mjs";
 
 const uncontrolledPropNames = [
   "defaultValue",
@@ -29,6 +30,9 @@ export default tseslint.config(
   {
     files: ["**/*.{ts,tsx}"],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
+    plugins: {
+      density: densityTokens,
+    },
     languageOptions: {
       ecmaVersion: 2020,
       parserOptions: { tsconfigRootDir: import.meta.dirname },
@@ -36,6 +40,7 @@ export default tseslint.config(
     rules: {
       "no-undef": "off",
       "@typescript-eslint/no-empty-object-type": "off",
+      "density/no-rogue-inline-style-tokens": "warn",
       "no-restricted-syntax": [
         "error",
         {

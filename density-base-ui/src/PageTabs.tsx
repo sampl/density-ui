@@ -51,7 +51,7 @@ const tabStyle: React.CSSProperties = {
   color: "color-mix(in srgb, var(--dn-color-text) 64%, transparent)",
   cursor: "pointer",
   font: "inherit",
-  fontSize: "0.8125rem",
+  fontSize: "var(--dn-size-sm-font)",
   lineHeight: 1.2,
   overflow: "hidden",
   textAlign: "left",

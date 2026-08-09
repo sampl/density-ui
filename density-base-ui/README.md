@@ -91,6 +91,10 @@ Future components should keep the public API high-level:
 - Keep Base UI primitive props internal unless exposing them is necessary for controlled state or accessibility
 - Keep Density prop names consistent with this package and `density-css`
 
+## Linting
+
+Linting warns when component styles or inline defaults use hard-coded colors or font sizes instead of Density tokens.
+
 ## TODO
 
 ### Private alpha

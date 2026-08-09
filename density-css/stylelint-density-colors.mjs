@@ -1,9 +1,13 @@
 import stylelint from "stylelint";
 
-const ruleName = "density/no-literal-colors-outside-colors";
+const ruleName = "density/no-rogue-tokens";
 const messages = stylelint.utils.ruleMessages(ruleName, {
-  rejected: (value) =>
-    `Unexpected literal color "${value}". Define color values in colors.css and use variables elsewhere.`,
+  rejectedColor: (value) =>
+    `Unexpected literal color "${value}". Define color values in colors.css and use density-css variables elsewhere.`,
+  rejectedFontSize: (value) =>
+    `Unexpected literal font size "${value}". Define sizes in sizes.css or tokens.css and use density-css variables elsewhere.`,
+  rejectedToken: (property) =>
+    `Unexpected token definition "${property}". Define size tokens in sizes.css or tokens.css.`,
 });
 
 /* cspell:disable */
@@ -18,27 +22,78 @@ const literalColorPattern = new RegExp(
   `${hexColorPattern.source}|${colorFunctionPattern.source}|${namedColorPattern.source}`,
   "i",
 );
+const literalSizePattern = /(?:^|\s|\()[+-]?(?:\d*\.)?\d+(?:px|rem|em)\b/i;
+const sizeTokenPropertyPattern = /^--dn-(?:size|radius)-/;
 
-const rule = stylelint.createPlugin(ruleName, (enabled) => {
+const getFileName = (root) => root.source?.input.file ?? "";
+const isColorTokenFile = (fileName) => fileName.endsWith("colors.css");
+const isSizeTokenFile = (fileName) =>
+  fileName.endsWith("sizes.css") || fileName.endsWith("tokens.css");
+
+const report = ({ declaration, message, result, severity, word }) => {
+  stylelint.utils.report({
+    message,
+    node: declaration,
+    result,
+    ruleName,
+    severity,
+    word,
+  });
+};
+
+const rule = stylelint.createPlugin(ruleName, (enabled, options = {}) => {
   return (root, result) => {
-    if (!enabled || root.source?.input.file?.endsWith("colors.css")) {
+    if (!enabled) {
       return;
     }
 
-    root.walkDecls((declaration) => {
-      const match = declaration.value.match(literalColorPattern);
+    const fileName = getFileName(root);
+    const allowColorLiterals = isColorTokenFile(fileName);
+    const allowSizeLiterals = isSizeTokenFile(fileName);
+    const severity = options.severity;
 
-      if (!match) {
-        return;
+    root.walkDecls((declaration) => {
+      if (!allowColorLiterals) {
+        const colorMatch = declaration.value.match(literalColorPattern);
+
+        if (colorMatch) {
+          report({
+            declaration,
+            message: messages.rejectedColor(colorMatch[0]),
+            result,
+            severity,
+            word: colorMatch[0],
+          });
+        }
       }
 
-      stylelint.utils.report({
-        message: messages.rejected(match[0]),
-        node: declaration,
-        result,
-        ruleName,
-        word: match[0],
-      });
+      if (!allowSizeLiterals && declaration.prop === "font-size") {
+        const fontSizeMatch = declaration.value.match(literalSizePattern);
+
+        if (fontSizeMatch) {
+          report({
+            declaration,
+            message: messages.rejectedFontSize(fontSizeMatch[0].trim()),
+            result,
+            severity,
+            word: fontSizeMatch[0].trim(),
+          });
+        }
+      }
+
+      if (
+        !allowSizeLiterals &&
+        sizeTokenPropertyPattern.test(declaration.prop) &&
+        literalSizePattern.test(declaration.value)
+      ) {
+        report({
+          declaration,
+          message: messages.rejectedToken(declaration.prop),
+          result,
+          severity,
+          word: declaration.prop,
+        });
+      }
     });
   };
 });

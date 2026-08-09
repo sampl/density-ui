@@ -23,7 +23,7 @@ Density currently supports:
 
 The default component and label size is `md`. Labels use their own typography variables, so a label without `data-dn-size` does not inherit a surrounding control's size. Buttons and single-line inputs with the same `data-dn-size` use the same height. Multiline text fields share the same size typography while keeping their own multiline sizing.
 
-Color values are defined only in `src/colors.css`. Other CSS files must use color variables, enforced by Stylelint. Light mode is the default, and `data-density-color-mode="light"` or `data-density-color-mode="dark"` can be set on any ancestor to theme that subtree.
+Light mode is the default, and `data-density-color-mode="light"` or `data-density-color-mode="dark"` can be set on any ancestor to theme that subtree.
 
 Button color variables are button-specific by emphasis, state, and channel so each `data-dn-emphasis` value can control its own background, text, border, and icon colors.
 
@@ -52,6 +52,10 @@ Primary and secondary button-like styles should not add a separate border color.
 Density CSS uses attribute selector blocks as mixin-like style entrypoints for now. Native CSS mixins are still emerging, so reusable presentation styles live behind stable `data-dn-*` attributes that components can keep using if the internals later move to native mixins. Presentation selectors use `:where()` to keep their specificity at zero, which makes these defaults easier for product code to override.
 
 Component packages may consume these custom properties from private stylesheets for component-specific anatomy. Keep those rules local until they have more than one real consumer and can be represented by a durable, generic `data-dn-*` API. Do not add public attributes here solely to match one component library's internal DOM structure.
+
+## Linting
+
+Color values are defined only in `src/colors.css`. Size and base token values are defined only in `src/sizes.css` and `src/tokens.css`. Other CSS files must use Density variables, enforced by Stylelint.
 
 ## TODO
 
