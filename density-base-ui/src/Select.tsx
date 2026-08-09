@@ -68,7 +68,9 @@ export const Select = (props: SelectProps) => {
                   data-dn-presentation="button"
                   data-dn-size={size}
                 >
-                  <BaseSelect.ItemIndicator>{indicator}</BaseSelect.ItemIndicator>
+                  <BaseSelect.ItemIndicator>
+                    {indicator}
+                  </BaseSelect.ItemIndicator>
                   <BaseSelect.ItemText>
                     {renderItem ? renderItem(item) : item.label}
                   </BaseSelect.ItemText>

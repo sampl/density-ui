@@ -66,7 +66,9 @@ export const Drawer = (props: DrawerProps) => {
           data-dn-presentation={popupPresentation}
         >
           <BaseDrawer.Content>
-            {title != null ? <BaseDrawer.Title>{title}</BaseDrawer.Title> : null}
+            {title != null ? (
+              <BaseDrawer.Title>{title}</BaseDrawer.Title>
+            ) : null}
             {description != null ? (
               <BaseDrawer.Description>{description}</BaseDrawer.Description>
             ) : null}

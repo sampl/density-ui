@@ -19,6 +19,8 @@ React components built with Base UI for Density, a design system for data-dense 
 
 Each public component is a single React component with props. Do not export compound parts like `Tabs.Tab` or `Dialog.Popup`.
 
+Interactive state must be controlled by React props. Do not expose uncontrolled public props such as `defaultValue`, `defaultChecked`, `defaultOpen`, `defaultSelected`, `defaultExpanded`, `defaultPressed`, `defaultInputValue`, `defaultSelectedValue`, `defaultSnapPoint`, or `defaultTriggerId`. Action-only components such as `Button` can remain event-only because they do not own persistent UI state.
+
 Use data props for the common path:
 
 - Collection components use `items`
@@ -109,3 +111,6 @@ Future components should keep the public API high-level:
 - Final package QA
 
 ## Later
+
+- Support uncontrolled UI after the controlled APIs are stable
+- Mirror the controlled-only linting rule in TypeScript after the public API shape settles

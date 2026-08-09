@@ -26,6 +26,8 @@ Color values are defined only in `src/colors.css`. Other CSS files must use colo
 
 Button color variables are button-specific by emphasis, state, and channel so each `data-dn-emphasis` value can control its own background, text, border, and icon colors.
 
+Primary and secondary button-like styles should not add a separate border color. If these styles render a border, the border must be transparent or match the current button background so the control reads as a fill, not an outlined color treatment.
+
 ## Exports
 
 - A CSS file for the Density global styles, including a standard CSS reset

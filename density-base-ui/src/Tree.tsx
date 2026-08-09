@@ -27,7 +27,10 @@ export type TreeProps = Omit<
   items: TreeItem[];
   rowStyle?: React.CSSProperties;
   panelStyle?: React.CSSProperties;
-  renderItem?: (item: TreeItem, state: { level: number; branch: boolean }) => React.ReactNode;
+  renderItem?: (
+    item: TreeItem,
+    state: { level: number; branch: boolean },
+  ) => React.ReactNode;
   "density-emphasis"?: TreeRowEmphasis;
   "density-presentation"?: TreeRowPresentation;
   "density-size"?: TreeRowSize;
@@ -96,7 +99,11 @@ function TreeRows(props: {
         }
 
         return (
-          <BaseAccordion.Item key={item.id} value={item.id} disabled={item.disabled}>
+          <BaseAccordion.Item
+            key={item.id}
+            value={item.id}
+            disabled={item.disabled}
+          >
             <BaseAccordion.Header>
               <BaseAccordion.Trigger
                 data-dn-emphasis={densityEmphasis}

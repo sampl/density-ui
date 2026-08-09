@@ -81,7 +81,9 @@ export const Combobox = (props: ComboboxProps) => {
                   data-dn-presentation="button"
                   data-dn-size={size}
                 >
-                  <BaseCombobox.ItemIndicator>{indicator}</BaseCombobox.ItemIndicator>
+                  <BaseCombobox.ItemIndicator>
+                    {indicator}
+                  </BaseCombobox.ItemIndicator>
                   {renderItem ? renderItem(item) : item.label}
                 </BaseCombobox.Item>
               )}

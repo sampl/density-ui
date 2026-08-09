@@ -59,7 +59,9 @@ export const Popover = (props: PopoverProps) => {
             data-dn-presentation={popupPresentation}
           >
             <BasePopover.Arrow />
-            {title != null ? <BasePopover.Title>{title}</BasePopover.Title> : null}
+            {title != null ? (
+              <BasePopover.Title>{title}</BasePopover.Title>
+            ) : null}
             {description != null ? (
               <BasePopover.Description>{description}</BasePopover.Description>
             ) : null}

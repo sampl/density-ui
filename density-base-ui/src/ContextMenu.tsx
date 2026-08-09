@@ -8,7 +8,10 @@ import type {
 } from "density-css/contract";
 
 export type ContextMenuItemEmphasis = DensityEmphasis;
-export type ContextMenuItemPresentation = Extract<DensityPresentation, "button">;
+export type ContextMenuItemPresentation = Extract<
+  DensityPresentation,
+  "button"
+>;
 export type ContextMenuItemSize = DensitySize;
 export type ContextMenuPopupLevel = DensityLevel;
 export type ContextMenuPopupPresentation = Extract<DensityPresentation, "card">;
@@ -31,7 +34,9 @@ export type ContextMenuProps = React.ComponentPropsWithoutRef<
 > & {
   trigger: React.ReactNode;
   items: ContextMenuItem[];
-  renderItem?: (item: Extract<ContextMenuItem, { type?: "item" }>) => React.ReactNode;
+  renderItem?: (
+    item: Extract<ContextMenuItem, { type?: "item" }>,
+  ) => React.ReactNode;
   "density-emphasis"?: ContextMenuItemEmphasis;
   "density-presentation"?: ContextMenuItemPresentation;
   "density-size"?: ContextMenuItemSize;

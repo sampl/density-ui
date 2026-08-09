@@ -16,6 +16,7 @@
   },
   "scripts": {
     "ts": "tsc --noEmit",
+    "lint": "eslint .",
     "spellcheck": "cspell . --no-progress"
   },
   "dependencies": {
@@ -27,8 +28,11 @@
     "react-dom": "^18.2.0 || ^19.0.0"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.1",
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
+    "eslint": "^9.39.2",
+    "typescript-eslint": "^8.54.0",
     "typescript": "^5.9.3"
   }
 }

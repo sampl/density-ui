@@ -47,7 +47,11 @@ export const Accordion = React.forwardRef<
   return (
     <BaseAccordion.Root ref={ref} {...rootProps}>
       {items.map((item) => (
-        <BaseAccordion.Item key={item.id} value={item.id} disabled={item.disabled}>
+        <BaseAccordion.Item
+          key={item.id}
+          value={item.id}
+          disabled={item.disabled}
+        >
           <BaseAccordion.Header>
             <BaseAccordion.Trigger
               data-dn-emphasis={emphasis}

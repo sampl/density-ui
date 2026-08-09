@@ -8,7 +8,10 @@ import type {
 } from "density-css/contract";
 
 export type AlertDialogButtonEmphasis = DensityEmphasis;
-export type AlertDialogButtonPresentation = Extract<DensityPresentation, "button">;
+export type AlertDialogButtonPresentation = Extract<
+  DensityPresentation,
+  "button"
+>;
 export type AlertDialogButtonSize = DensitySize;
 export type AlertDialogPopupLevel = DensityLevel;
 export type AlertDialogPopupPresentation = Extract<DensityPresentation, "card">;
@@ -65,9 +68,13 @@ export const AlertDialog = (props: AlertDialogProps) => {
           data-dn-level={level}
           data-dn-presentation={popupPresentation}
         >
-          {title != null ? <BaseAlertDialog.Title>{title}</BaseAlertDialog.Title> : null}
+          {title != null ? (
+            <BaseAlertDialog.Title>{title}</BaseAlertDialog.Title>
+          ) : null}
           {description != null ? (
-            <BaseAlertDialog.Description>{description}</BaseAlertDialog.Description>
+            <BaseAlertDialog.Description>
+              {description}
+            </BaseAlertDialog.Description>
           ) : null}
           {children}
           {actions ? (
