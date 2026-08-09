@@ -1,91 +1,70 @@
 import * as React from "react";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
-import type {
-  TabsIndicatorProps as BaseTabsIndicatorProps,
-  TabsListProps as BaseTabsListProps,
-  TabsPanelProps as BaseTabsPanelProps,
-  TabsRootProps as BaseTabsRootProps,
-  TabsTabProps as BaseTabsTabProps,
-} from "@base-ui/react/tabs";
+import type { TabsRootProps as BaseTabsRootProps } from "@base-ui/react/tabs";
 import type {
   DensityEmphasis,
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
 
-export type TabsRootProps = BaseTabsRootProps;
-export type TabsListProps = BaseTabsListProps;
-export type TabsPanelProps = BaseTabsPanelProps;
-export type TabsIndicatorProps = BaseTabsIndicatorProps;
 export type TabsTabEmphasis = DensityEmphasis;
 export type TabsTabPresentation = Extract<DensityPresentation, "button">;
 export type TabsTabSize = DensitySize;
-export type TabsTabProps = BaseTabsTabProps & {
+
+export type TabsItem = {
+  id: string;
+  label: React.ReactNode;
+  content: React.ReactNode;
+  disabled?: boolean;
+};
+
+export type TabsProps = Omit<BaseTabsRootProps, "children"> & {
+  items: TabsItem[];
+  renderTab?: (item: TabsItem) => React.ReactNode;
+  renderPanel?: (item: TabsItem) => React.ReactNode;
   "density-emphasis"?: TabsTabEmphasis;
   "density-presentation"?: TabsTabPresentation;
   "density-size"?: TabsTabSize;
 };
 
-const TabsRoot = React.forwardRef<
+export const Tabs = React.forwardRef<
   React.ComponentRef<typeof BaseTabs.Root>,
-  TabsRootProps
->((props, ref) => {
-  return <BaseTabs.Root ref={ref} {...props} />;
-});
-
-const TabsList = React.forwardRef<
-  React.ComponentRef<typeof BaseTabs.List>,
-  TabsListProps
->((props, ref) => {
-  return <BaseTabs.List ref={ref} {...props} />;
-});
-
-const TabsTab = React.forwardRef<
-  React.ComponentRef<typeof BaseTabs.Tab>,
-  TabsTabProps
+  TabsProps
 >((props, ref) => {
   const {
+    items,
+    renderTab,
+    renderPanel,
     "density-emphasis": emphasis = "secondary",
     "density-presentation": presentation = "button",
     "density-size": size = "md",
-    ...tabProps
+    ...rootProps
   } = props;
 
   return (
-    <BaseTabs.Tab
-      ref={ref}
-      data-dn-emphasis={emphasis}
-      data-dn-presentation={presentation}
-      data-dn-size={size}
-      {...tabProps}
-    />
+    <BaseTabs.Root ref={ref} {...rootProps}>
+      <BaseTabs.List>
+        {items.map((item) => (
+          <BaseTabs.Tab
+            key={item.id}
+            value={item.id}
+            disabled={item.disabled}
+            data-dn-emphasis={emphasis}
+            data-dn-presentation={presentation}
+            data-dn-size={size}
+          >
+            {renderTab ? renderTab(item) : item.label}
+          </BaseTabs.Tab>
+        ))}
+        <BaseTabs.Indicator />
+      </BaseTabs.List>
+      {items.map((item) => (
+        <BaseTabs.Panel key={item.id} value={item.id}>
+          {renderPanel ? renderPanel(item) : item.content}
+        </BaseTabs.Panel>
+      ))}
+    </BaseTabs.Root>
   );
 });
 
-const TabsPanel = React.forwardRef<
-  React.ComponentRef<typeof BaseTabs.Panel>,
-  TabsPanelProps
->((props, ref) => {
-  return <BaseTabs.Panel ref={ref} {...props} />;
-});
-
-const TabsIndicator = React.forwardRef<
-  React.ComponentRef<typeof BaseTabs.Indicator>,
-  TabsIndicatorProps
->((props, ref) => {
-  return <BaseTabs.Indicator ref={ref} {...props} />;
-});
-
-TabsRoot.displayName = "Tabs.Root";
-TabsList.displayName = "Tabs.List";
-TabsTab.displayName = "Tabs.Tab";
-TabsPanel.displayName = "Tabs.Panel";
-TabsIndicator.displayName = "Tabs.Indicator";
-
-export const Tabs = {
-  Root: TabsRoot,
-  List: TabsList,
-  Tab: TabsTab,
-  Panel: TabsPanel,
-  Indicator: TabsIndicator,
-};
+Tabs.displayName = "Tabs";

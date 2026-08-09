@@ -1,30 +1,49 @@
+import * as React from "react";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
-import type { DensityLevel, DensityPresentation } from "density-css";
-import React from "react";
+import type {
+  DensityLevel,
+  DensityPresentation,
+} from "density-css/contract";
 
 export type TooltipPopupLevel = DensityLevel;
 export type TooltipPopupPresentation = Extract<DensityPresentation, "card">;
 
-export type TooltipPopupProps = BaseTooltip.Popup.Props & {
+export type TooltipProps = React.ComponentPropsWithoutRef<
+  typeof BaseTooltip.Root
+> & {
+  content: React.ReactNode;
+  children: React.ReactNode;
   "density-level"?: TooltipPopupLevel;
   "density-presentation"?: TooltipPopupPresentation;
 };
 
-const TooltipPopup = React.forwardRef<HTMLDivElement, TooltipPopupProps>((props, ref) => {
-  const { "density-level": level = "3", "density-presentation": presentation = "card", ...popupProps } = props;
+export const Tooltip = (props: TooltipProps) => {
+  const {
+    children,
+    content,
+    "density-level": level = "3",
+    "density-presentation": presentation = "card",
+    ...rootProps
+  } = props;
 
-  return <BaseTooltip.Popup data-dn-level={level} data-dn-presentation={presentation} {...popupProps} ref={ref} />;
-});
-
-TooltipPopup.displayName = "Tooltip.Popup";
-
-export const Tooltip = {
-  Provider: BaseTooltip.Provider,
-  Root: BaseTooltip.Root,
-  Trigger: BaseTooltip.Trigger,
-  Portal: BaseTooltip.Portal,
-  Positioner: BaseTooltip.Positioner,
-  Popup: TooltipPopup,
-  Viewport: BaseTooltip.Viewport,
-  Arrow: BaseTooltip.Arrow,
+  return (
+    <BaseTooltip.Provider>
+      <BaseTooltip.Root {...rootProps}>
+        <BaseTooltip.Trigger>{children}</BaseTooltip.Trigger>
+        <BaseTooltip.Portal>
+          <BaseTooltip.Positioner>
+            <BaseTooltip.Popup
+              data-dn-level={level}
+              data-dn-presentation={presentation}
+            >
+              <BaseTooltip.Arrow />
+              {content}
+            </BaseTooltip.Popup>
+          </BaseTooltip.Positioner>
+        </BaseTooltip.Portal>
+      </BaseTooltip.Root>
+    </BaseTooltip.Provider>
+  );
 };
+
+Tooltip.displayName = "Tooltip";

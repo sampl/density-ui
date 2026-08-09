@@ -1,6 +1,11 @@
+import * as React from "react";
 import { Popover as BasePopover } from "@base-ui/react/popover";
-import type { DensityEmphasis, DensityLevel, DensityPresentation, DensitySize } from "density-css";
-import React from "react";
+import type {
+  DensityEmphasis,
+  DensityLevel,
+  DensityPresentation,
+  DensitySize,
+} from "density-css/contract";
 
 export type PopoverButtonEmphasis = DensityEmphasis;
 export type PopoverButtonPresentation = Extract<DensityPresentation, "button">;
@@ -8,83 +13,71 @@ export type PopoverButtonSize = DensitySize;
 export type PopoverPopupLevel = DensityLevel;
 export type PopoverPopupPresentation = Extract<DensityPresentation, "card">;
 
-export type PopoverTriggerProps = BasePopover.Trigger.Props & {
+export type PopoverProps = React.ComponentPropsWithoutRef<
+  typeof BasePopover.Root
+> & {
+  trigger: React.ReactNode;
+  title?: React.ReactNode;
+  description?: React.ReactNode;
+  children?: React.ReactNode;
+  closeLabel?: React.ReactNode;
   "density-emphasis"?: PopoverButtonEmphasis;
   "density-presentation"?: PopoverButtonPresentation;
   "density-size"?: PopoverButtonSize;
-};
-
-export type PopoverCloseProps = BasePopover.Close.Props & {
-  "density-emphasis"?: PopoverButtonEmphasis;
-  "density-presentation"?: PopoverButtonPresentation;
-  "density-size"?: PopoverButtonSize;
-};
-
-export type PopoverPopupProps = BasePopover.Popup.Props & {
   "density-level"?: PopoverPopupLevel;
-  "density-presentation"?: PopoverPopupPresentation;
+  "density-popup-presentation"?: PopoverPopupPresentation;
 };
 
-const PopoverTrigger = React.forwardRef<HTMLButtonElement, PopoverTriggerProps>((props, ref) => {
+export const Popover = (props: PopoverProps) => {
   const {
+    trigger,
+    title,
+    description,
+    children,
+    closeLabel,
     "density-emphasis": emphasis = "secondary",
     "density-presentation": presentation = "button",
     "density-size": size = "md",
-    ...triggerProps
+    "density-level": level = "3",
+    "density-popup-presentation": popupPresentation = "card",
+    ...rootProps
   } = props;
 
   return (
-    <BasePopover.Trigger
-      data-dn-emphasis={emphasis}
-      data-dn-presentation={presentation}
-      data-dn-size={size}
-      {...triggerProps}
-      ref={ref}
-    />
+    <BasePopover.Root {...rootProps}>
+      <BasePopover.Trigger
+        data-dn-emphasis={emphasis}
+        data-dn-presentation={presentation}
+        data-dn-size={size}
+      >
+        {trigger}
+      </BasePopover.Trigger>
+      <BasePopover.Portal>
+        <BasePopover.Positioner>
+          <BasePopover.Popup
+            data-dn-level={level}
+            data-dn-presentation={popupPresentation}
+          >
+            <BasePopover.Arrow />
+            {title != null ? <BasePopover.Title>{title}</BasePopover.Title> : null}
+            {description != null ? (
+              <BasePopover.Description>{description}</BasePopover.Description>
+            ) : null}
+            {children}
+            {closeLabel != null ? (
+              <BasePopover.Close
+                data-dn-emphasis="ghost"
+                data-dn-presentation="button"
+                data-dn-size={size}
+              >
+                {closeLabel}
+              </BasePopover.Close>
+            ) : null}
+          </BasePopover.Popup>
+        </BasePopover.Positioner>
+      </BasePopover.Portal>
+    </BasePopover.Root>
   );
-});
-
-PopoverTrigger.displayName = "Popover.Trigger";
-
-const PopoverClose = React.forwardRef<HTMLButtonElement, PopoverCloseProps>((props, ref) => {
-  const {
-    "density-emphasis": emphasis = "ghost",
-    "density-presentation": presentation = "button",
-    "density-size": size = "md",
-    ...closeProps
-  } = props;
-
-  return (
-    <BasePopover.Close
-      data-dn-emphasis={emphasis}
-      data-dn-presentation={presentation}
-      data-dn-size={size}
-      {...closeProps}
-      ref={ref}
-    />
-  );
-});
-
-PopoverClose.displayName = "Popover.Close";
-
-const PopoverPopup = React.forwardRef<HTMLDivElement, PopoverPopupProps>((props, ref) => {
-  const { "density-level": level = "3", "density-presentation": presentation = "card", ...popupProps } = props;
-
-  return <BasePopover.Popup data-dn-level={level} data-dn-presentation={presentation} {...popupProps} ref={ref} />;
-});
-
-PopoverPopup.displayName = "Popover.Popup";
-
-export const Popover = {
-  Root: BasePopover.Root,
-  Trigger: PopoverTrigger,
-  Portal: BasePopover.Portal,
-  Positioner: BasePopover.Positioner,
-  Popup: PopoverPopup,
-  Arrow: BasePopover.Arrow,
-  Backdrop: BasePopover.Backdrop,
-  Title: BasePopover.Title,
-  Description: BasePopover.Description,
-  Close: PopoverClose,
-  Viewport: BasePopover.Viewport,
 };
+
+Popover.displayName = "Popover";

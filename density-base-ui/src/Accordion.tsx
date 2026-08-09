@@ -1,94 +1,69 @@
 import * as React from "react";
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
-import type {
-  AccordionHeaderProps as BaseAccordionHeaderProps,
-  AccordionItemProps as BaseAccordionItemProps,
-  AccordionPanelProps as BaseAccordionPanelProps,
-  AccordionRootProps as BaseAccordionRootProps,
-  AccordionTriggerProps as BaseAccordionTriggerProps,
-} from "@base-ui/react/accordion";
+import type { AccordionRootProps as BaseAccordionRootProps } from "@base-ui/react/accordion";
 import type {
   DensityEmphasis,
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
 
-export type AccordionRootProps = BaseAccordionRootProps;
-export type AccordionItemProps = BaseAccordionItemProps;
-export type AccordionHeaderProps = BaseAccordionHeaderProps;
-export type AccordionPanelProps = BaseAccordionPanelProps;
 export type AccordionTriggerEmphasis = DensityEmphasis;
 export type AccordionTriggerPresentation = Extract<
   DensityPresentation,
   "button"
 >;
 export type AccordionTriggerSize = DensitySize;
-export type AccordionTriggerProps = BaseAccordionTriggerProps & {
+
+export type AccordionItem = {
+  id: string;
+  label: React.ReactNode;
+  content: React.ReactNode;
+  disabled?: boolean;
+};
+
+export type AccordionProps = Omit<BaseAccordionRootProps, "children"> & {
+  items: AccordionItem[];
+  renderTrigger?: (item: AccordionItem) => React.ReactNode;
+  renderContent?: (item: AccordionItem) => React.ReactNode;
   "density-emphasis"?: AccordionTriggerEmphasis;
   "density-presentation"?: AccordionTriggerPresentation;
   "density-size"?: AccordionTriggerSize;
 };
 
-const AccordionRoot = React.forwardRef<
+export const Accordion = React.forwardRef<
   React.ComponentRef<typeof BaseAccordion.Root>,
-  AccordionRootProps
->((props, ref) => {
-  return <BaseAccordion.Root ref={ref} {...props} />;
-});
-
-const AccordionItem = React.forwardRef<
-  React.ComponentRef<typeof BaseAccordion.Item>,
-  AccordionItemProps
->((props, ref) => {
-  return <BaseAccordion.Item ref={ref} {...props} />;
-});
-
-const AccordionHeader = React.forwardRef<
-  React.ComponentRef<typeof BaseAccordion.Header>,
-  AccordionHeaderProps
->((props, ref) => {
-  return <BaseAccordion.Header ref={ref} {...props} />;
-});
-
-const AccordionTrigger = React.forwardRef<
-  React.ComponentRef<typeof BaseAccordion.Trigger>,
-  AccordionTriggerProps
+  AccordionProps
 >((props, ref) => {
   const {
+    items,
+    renderTrigger,
+    renderContent,
     "density-emphasis": emphasis = "secondary",
     "density-presentation": presentation = "button",
     "density-size": size = "md",
-    ...triggerProps
+    ...rootProps
   } = props;
 
   return (
-    <BaseAccordion.Trigger
-      ref={ref}
-      data-dn-emphasis={emphasis}
-      data-dn-presentation={presentation}
-      data-dn-size={size}
-      {...triggerProps}
-    />
+    <BaseAccordion.Root ref={ref} {...rootProps}>
+      {items.map((item) => (
+        <BaseAccordion.Item key={item.id} value={item.id} disabled={item.disabled}>
+          <BaseAccordion.Header>
+            <BaseAccordion.Trigger
+              data-dn-emphasis={emphasis}
+              data-dn-presentation={presentation}
+              data-dn-size={size}
+            >
+              {renderTrigger ? renderTrigger(item) : item.label}
+            </BaseAccordion.Trigger>
+          </BaseAccordion.Header>
+          <BaseAccordion.Panel>
+            {renderContent ? renderContent(item) : item.content}
+          </BaseAccordion.Panel>
+        </BaseAccordion.Item>
+      ))}
+    </BaseAccordion.Root>
   );
 });
 
-const AccordionPanel = React.forwardRef<
-  React.ComponentRef<typeof BaseAccordion.Panel>,
-  AccordionPanelProps
->((props, ref) => {
-  return <BaseAccordion.Panel ref={ref} {...props} />;
-});
-
-AccordionRoot.displayName = "Accordion.Root";
-AccordionItem.displayName = "Accordion.Item";
-AccordionHeader.displayName = "Accordion.Header";
-AccordionTrigger.displayName = "Accordion.Trigger";
-AccordionPanel.displayName = "Accordion.Panel";
-
-export const Accordion = {
-  Root: AccordionRoot,
-  Item: AccordionItem,
-  Header: AccordionHeader,
-  Trigger: AccordionTrigger,
-  Panel: AccordionPanel,
-};
+Accordion.displayName = "Accordion";

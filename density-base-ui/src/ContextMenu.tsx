@@ -1,6 +1,11 @@
+import * as React from "react";
 import { ContextMenu as BaseContextMenu } from "@base-ui/react/context-menu";
-import type { DensityEmphasis, DensityLevel, DensityPresentation, DensitySize } from "density-css";
-import React from "react";
+import type {
+  DensityEmphasis,
+  DensityLevel,
+  DensityPresentation,
+  DensitySize,
+} from "density-css/contract";
 
 export type ContextMenuItemEmphasis = DensityEmphasis;
 export type ContextMenuItemPresentation = Extract<DensityPresentation, "button">;
@@ -8,91 +13,77 @@ export type ContextMenuItemSize = DensitySize;
 export type ContextMenuPopupLevel = DensityLevel;
 export type ContextMenuPopupPresentation = Extract<DensityPresentation, "card">;
 
-export type ContextMenuPopupProps = BaseContextMenu.Popup.Props & {
+export type ContextMenuItem =
+  | {
+      type?: "item";
+      id: string;
+      label: React.ReactNode;
+      disabled?: boolean;
+      onClick?: () => void;
+    }
+  | {
+      type: "separator";
+      id: string;
+    };
+
+export type ContextMenuProps = React.ComponentPropsWithoutRef<
+  typeof BaseContextMenu.Root
+> & {
+  trigger: React.ReactNode;
+  items: ContextMenuItem[];
+  renderItem?: (item: Extract<ContextMenuItem, { type?: "item" }>) => React.ReactNode;
+  "density-emphasis"?: ContextMenuItemEmphasis;
+  "density-presentation"?: ContextMenuItemPresentation;
+  "density-size"?: ContextMenuItemSize;
   "density-level"?: ContextMenuPopupLevel;
-  "density-presentation"?: ContextMenuPopupPresentation;
+  "density-popup-presentation"?: ContextMenuPopupPresentation;
 };
 
-export type ContextMenuItemProps = BaseContextMenu.Item.Props & {
-  "density-emphasis"?: ContextMenuItemEmphasis;
-  "density-presentation"?: ContextMenuItemPresentation;
-  "density-size"?: ContextMenuItemSize;
-};
-
-export type ContextMenuSubmenuTriggerProps = BaseContextMenu.SubmenuTrigger.Props & {
-  "density-emphasis"?: ContextMenuItemEmphasis;
-  "density-presentation"?: ContextMenuItemPresentation;
-  "density-size"?: ContextMenuItemSize;
-};
-
-const ContextMenuPopup = React.forwardRef<HTMLDivElement, ContextMenuPopupProps>((props, ref) => {
-  const { "density-level": level = "3", "density-presentation": presentation = "card", ...popupProps } = props;
-
-  return <BaseContextMenu.Popup data-dn-level={level} data-dn-presentation={presentation} {...popupProps} ref={ref} />;
-});
-
-ContextMenuPopup.displayName = "ContextMenu.Popup";
-
-const ContextMenuItem = React.forwardRef<HTMLDivElement, ContextMenuItemProps>((props, ref) => {
+export const ContextMenu = (props: ContextMenuProps) => {
   const {
+    trigger,
+    items,
+    renderItem,
     "density-emphasis": emphasis = "ghost",
     "density-presentation": presentation = "button",
     "density-size": size = "md",
-    ...itemProps
+    "density-level": level = "3",
+    "density-popup-presentation": popupPresentation = "card",
+    ...rootProps
   } = props;
 
   return (
-    <BaseContextMenu.Item
-      data-dn-emphasis={emphasis}
-      data-dn-presentation={presentation}
-      data-dn-size={size}
-      {...itemProps}
-      ref={ref}
-    />
+    <BaseContextMenu.Root {...rootProps}>
+      <BaseContextMenu.Trigger>{trigger}</BaseContextMenu.Trigger>
+      <BaseContextMenu.Portal>
+        <BaseContextMenu.Positioner>
+          <BaseContextMenu.Popup
+            data-dn-level={level}
+            data-dn-presentation={popupPresentation}
+          >
+            {items.map((item) => {
+              if (item.type === "separator") {
+                return <BaseContextMenu.Separator key={item.id} />;
+              }
+
+              return (
+                <BaseContextMenu.Item
+                  key={item.id}
+                  disabled={item.disabled}
+                  onClick={item.onClick}
+                  data-dn-emphasis={emphasis}
+                  data-dn-presentation={presentation}
+                  data-dn-size={size}
+                >
+                  {renderItem ? renderItem(item) : item.label}
+                </BaseContextMenu.Item>
+              );
+            })}
+          </BaseContextMenu.Popup>
+        </BaseContextMenu.Positioner>
+      </BaseContextMenu.Portal>
+    </BaseContextMenu.Root>
   );
-});
-
-ContextMenuItem.displayName = "ContextMenu.Item";
-
-const ContextMenuSubmenuTrigger = React.forwardRef<HTMLDivElement, ContextMenuSubmenuTriggerProps>((props, ref) => {
-  const {
-    "density-emphasis": emphasis = "ghost",
-    "density-presentation": presentation = "button",
-    "density-size": size = "md",
-    ...triggerProps
-  } = props;
-
-  return (
-    <BaseContextMenu.SubmenuTrigger
-      data-dn-emphasis={emphasis}
-      data-dn-presentation={presentation}
-      data-dn-size={size}
-      {...triggerProps}
-      ref={ref}
-    />
-  );
-});
-
-ContextMenuSubmenuTrigger.displayName = "ContextMenu.SubmenuTrigger";
-
-export const ContextMenu = {
-  Root: BaseContextMenu.Root,
-  Trigger: BaseContextMenu.Trigger,
-  Backdrop: BaseContextMenu.Backdrop,
-  Portal: BaseContextMenu.Portal,
-  Positioner: BaseContextMenu.Positioner,
-  Popup: ContextMenuPopup,
-  Arrow: BaseContextMenu.Arrow,
-  Group: BaseContextMenu.Group,
-  GroupLabel: BaseContextMenu.GroupLabel,
-  Item: ContextMenuItem,
-  LinkItem: BaseContextMenu.LinkItem,
-  CheckboxItem: BaseContextMenu.CheckboxItem,
-  CheckboxItemIndicator: BaseContextMenu.CheckboxItemIndicator,
-  RadioGroup: BaseContextMenu.RadioGroup,
-  RadioItem: BaseContextMenu.RadioItem,
-  RadioItemIndicator: BaseContextMenu.RadioItemIndicator,
-  Separator: BaseContextMenu.Separator,
-  SubmenuRoot: BaseContextMenu.SubmenuRoot,
-  SubmenuTrigger: ContextMenuSubmenuTrigger,
 };
+
+ContextMenu.displayName = "ContextMenu";

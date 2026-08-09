@@ -6,25 +6,28 @@ import type {
   DensitySize,
 } from "density-css/contract";
 
-export type SwitchRootEmphasis = DensityEmphasis;
-export type SwitchRootPresentation = Extract<DensityPresentation, "button">;
-export type SwitchRootSize = DensitySize;
-export type SwitchRootProps = React.ComponentPropsWithoutRef<
+export type SwitchEmphasis = DensityEmphasis;
+export type SwitchPresentation = Extract<DensityPresentation, "button">;
+export type SwitchSize = DensitySize;
+
+export type SwitchProps = React.ComponentPropsWithoutRef<
   typeof BaseSwitch.Root
 > & {
-  "density-emphasis"?: SwitchRootEmphasis;
-  "density-presentation"?: SwitchRootPresentation;
-  "density-size"?: SwitchRootSize;
+  label?: React.ReactNode;
+  thumb?: React.ReactNode;
+  "density-emphasis"?: SwitchEmphasis;
+  "density-presentation"?: SwitchPresentation;
+  "density-size"?: SwitchSize;
 };
-export type SwitchThumbProps = React.ComponentPropsWithoutRef<
-  typeof BaseSwitch.Thumb
->;
 
-const SwitchRoot = React.forwardRef<
+export const Switch = React.forwardRef<
   React.ComponentRef<typeof BaseSwitch.Root>,
-  SwitchRootProps
+  SwitchProps
 >((props, ref) => {
   const {
+    children,
+    label,
+    thumb,
     "density-emphasis": emphasis = "secondary",
     "density-presentation": presentation = "button",
     "density-size": size = "md",
@@ -38,21 +41,11 @@ const SwitchRoot = React.forwardRef<
       data-dn-presentation={presentation}
       data-dn-size={size}
       {...rootProps}
-    />
+    >
+      <BaseSwitch.Thumb>{thumb}</BaseSwitch.Thumb>
+      {children ?? label}
+    </BaseSwitch.Root>
   );
 });
 
-const SwitchThumb = React.forwardRef<
-  React.ComponentRef<typeof BaseSwitch.Thumb>,
-  SwitchThumbProps
->((props, ref) => {
-  return <BaseSwitch.Thumb ref={ref} {...props} />;
-});
-
-SwitchRoot.displayName = "Switch.Root";
-SwitchThumb.displayName = "Switch.Thumb";
-
-export const Switch = {
-  Root: SwitchRoot,
-  Thumb: SwitchThumb,
-};
+Switch.displayName = "Switch";

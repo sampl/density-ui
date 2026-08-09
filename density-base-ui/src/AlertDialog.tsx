@@ -1,6 +1,11 @@
+import * as React from "react";
 import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
-import type { DensityEmphasis, DensityLevel, DensityPresentation, DensitySize } from "density-css";
-import React from "react";
+import type {
+  DensityEmphasis,
+  DensityLevel,
+  DensityPresentation,
+  DensitySize,
+} from "density-css/contract";
 
 export type AlertDialogButtonEmphasis = DensityEmphasis;
 export type AlertDialogButtonPresentation = Extract<DensityPresentation, "button">;
@@ -8,81 +13,89 @@ export type AlertDialogButtonSize = DensitySize;
 export type AlertDialogPopupLevel = DensityLevel;
 export type AlertDialogPopupPresentation = Extract<DensityPresentation, "card">;
 
-export type AlertDialogTriggerProps = BaseAlertDialog.Trigger.Props & {
+export type AlertDialogAction = {
+  label: React.ReactNode;
+  "density-emphasis"?: AlertDialogButtonEmphasis;
+};
+
+export type AlertDialogProps = React.ComponentPropsWithoutRef<
+  typeof BaseAlertDialog.Root
+> & {
+  trigger: React.ReactNode;
+  title?: React.ReactNode;
+  description?: React.ReactNode;
+  actions?: AlertDialogAction[];
+  children?: React.ReactNode;
+  cancelLabel?: React.ReactNode;
   "density-emphasis"?: AlertDialogButtonEmphasis;
   "density-presentation"?: AlertDialogButtonPresentation;
   "density-size"?: AlertDialogButtonSize;
-};
-
-export type AlertDialogCloseProps = BaseAlertDialog.Close.Props & {
-  "density-emphasis"?: AlertDialogButtonEmphasis;
-  "density-presentation"?: AlertDialogButtonPresentation;
-  "density-size"?: AlertDialogButtonSize;
-};
-
-export type AlertDialogPopupProps = BaseAlertDialog.Popup.Props & {
   "density-level"?: AlertDialogPopupLevel;
-  "density-presentation"?: AlertDialogPopupPresentation;
+  "density-popup-presentation"?: AlertDialogPopupPresentation;
 };
 
-const AlertDialogTrigger = React.forwardRef<HTMLButtonElement, AlertDialogTriggerProps>((props, ref) => {
+export const AlertDialog = (props: AlertDialogProps) => {
   const {
+    trigger,
+    title,
+    description,
+    actions,
+    children,
+    cancelLabel = "Cancel",
     "density-emphasis": emphasis = "secondary",
     "density-presentation": presentation = "button",
     "density-size": size = "md",
-    ...triggerProps
+    "density-level": level = "3",
+    "density-popup-presentation": popupPresentation = "card",
+    ...rootProps
   } = props;
 
   return (
-    <BaseAlertDialog.Trigger
-      data-dn-emphasis={emphasis}
-      data-dn-presentation={presentation}
-      data-dn-size={size}
-      {...triggerProps}
-      ref={ref}
-    />
+    <BaseAlertDialog.Root {...rootProps}>
+      <BaseAlertDialog.Trigger
+        data-dn-emphasis={emphasis}
+        data-dn-presentation={presentation}
+        data-dn-size={size}
+      >
+        {trigger}
+      </BaseAlertDialog.Trigger>
+      <BaseAlertDialog.Portal>
+        <BaseAlertDialog.Backdrop />
+        <BaseAlertDialog.Popup
+          data-dn-level={level}
+          data-dn-presentation={popupPresentation}
+        >
+          {title != null ? <BaseAlertDialog.Title>{title}</BaseAlertDialog.Title> : null}
+          {description != null ? (
+            <BaseAlertDialog.Description>{description}</BaseAlertDialog.Description>
+          ) : null}
+          {children}
+          {actions ? (
+            <div>
+              {actions.map((action, index) => (
+                <BaseAlertDialog.Close
+                  key={index}
+                  data-dn-emphasis={action["density-emphasis"] ?? "ghost"}
+                  data-dn-presentation="button"
+                  data-dn-size={size}
+                >
+                  {action.label}
+                </BaseAlertDialog.Close>
+              ))}
+            </div>
+          ) : (
+            <BaseAlertDialog.Close
+              data-dn-emphasis="ghost"
+              data-dn-presentation="button"
+              data-dn-size={size}
+            >
+              {cancelLabel}
+            </BaseAlertDialog.Close>
+          )}
+        </BaseAlertDialog.Popup>
+      </BaseAlertDialog.Portal>
+    </BaseAlertDialog.Root>
   );
-});
-
-AlertDialogTrigger.displayName = "AlertDialog.Trigger";
-
-const AlertDialogClose = React.forwardRef<HTMLButtonElement, AlertDialogCloseProps>((props, ref) => {
-  const {
-    "density-emphasis": emphasis = "ghost",
-    "density-presentation": presentation = "button",
-    "density-size": size = "md",
-    ...closeProps
-  } = props;
-
-  return (
-    <BaseAlertDialog.Close
-      data-dn-emphasis={emphasis}
-      data-dn-presentation={presentation}
-      data-dn-size={size}
-      {...closeProps}
-      ref={ref}
-    />
-  );
-});
-
-AlertDialogClose.displayName = "AlertDialog.Close";
-
-const AlertDialogPopup = React.forwardRef<HTMLDivElement, AlertDialogPopupProps>((props, ref) => {
-  const { "density-level": level = "3", "density-presentation": presentation = "card", ...popupProps } = props;
-
-  return <BaseAlertDialog.Popup data-dn-level={level} data-dn-presentation={presentation} {...popupProps} ref={ref} />;
-});
-
-AlertDialogPopup.displayName = "AlertDialog.Popup";
-
-export const AlertDialog = {
-  Root: BaseAlertDialog.Root,
-  Trigger: AlertDialogTrigger,
-  Portal: BaseAlertDialog.Portal,
-  Backdrop: BaseAlertDialog.Backdrop,
-  Popup: AlertDialogPopup,
-  Title: BaseAlertDialog.Title,
-  Description: BaseAlertDialog.Description,
-  Close: AlertDialogClose,
-  Viewport: BaseAlertDialog.Viewport,
 };
+
+AlertDialog.displayName = "AlertDialog";

@@ -6,25 +6,28 @@ import type {
   DensitySize,
 } from "density-css/contract";
 
-export type CheckboxRootEmphasis = DensityEmphasis;
-export type CheckboxRootPresentation = Extract<DensityPresentation, "button">;
-export type CheckboxRootSize = DensitySize;
-export type CheckboxRootProps = React.ComponentPropsWithoutRef<
+export type CheckboxEmphasis = DensityEmphasis;
+export type CheckboxPresentation = Extract<DensityPresentation, "button">;
+export type CheckboxSize = DensitySize;
+
+export type CheckboxProps = React.ComponentPropsWithoutRef<
   typeof BaseCheckbox.Root
 > & {
-  "density-emphasis"?: CheckboxRootEmphasis;
-  "density-presentation"?: CheckboxRootPresentation;
-  "density-size"?: CheckboxRootSize;
+  label?: React.ReactNode;
+  indicator?: React.ReactNode;
+  "density-emphasis"?: CheckboxEmphasis;
+  "density-presentation"?: CheckboxPresentation;
+  "density-size"?: CheckboxSize;
 };
-export type CheckboxIndicatorProps = React.ComponentPropsWithoutRef<
-  typeof BaseCheckbox.Indicator
->;
 
-const CheckboxRoot = React.forwardRef<
+export const Checkbox = React.forwardRef<
   React.ComponentRef<typeof BaseCheckbox.Root>,
-  CheckboxRootProps
+  CheckboxProps
 >((props, ref) => {
   const {
+    children,
+    label,
+    indicator = "✓",
     "density-emphasis": emphasis = "secondary",
     "density-presentation": presentation = "button",
     "density-size": size = "md",
@@ -38,21 +41,11 @@ const CheckboxRoot = React.forwardRef<
       data-dn-presentation={presentation}
       data-dn-size={size}
       {...rootProps}
-    />
+    >
+      <BaseCheckbox.Indicator>{indicator}</BaseCheckbox.Indicator>
+      {children ?? label}
+    </BaseCheckbox.Root>
   );
 });
 
-const CheckboxIndicator = React.forwardRef<
-  React.ComponentRef<typeof BaseCheckbox.Indicator>,
-  CheckboxIndicatorProps
->((props, ref) => {
-  return <BaseCheckbox.Indicator ref={ref} {...props} />;
-});
-
-CheckboxRoot.displayName = "Checkbox.Root";
-CheckboxIndicator.displayName = "Checkbox.Indicator";
-
-export const Checkbox = {
-  Root: CheckboxRoot,
-  Indicator: CheckboxIndicator,
-};
+Checkbox.displayName = "Checkbox";

@@ -7,65 +7,58 @@ import type {
   DensitySize,
 } from "density-css/contract";
 
-export type RadioRootEmphasis = DensityEmphasis;
-export type RadioRootPresentation = Extract<DensityPresentation, "button">;
-export type RadioRootSize = DensitySize;
-export type RadioGroupProps = React.ComponentPropsWithoutRef<
-  typeof BaseRadioGroup
->;
-export type RadioRootProps = React.ComponentPropsWithoutRef<
-  typeof BaseRadio.Root
-> & {
-  "density-emphasis"?: RadioRootEmphasis;
-  "density-presentation"?: RadioRootPresentation;
-  "density-size"?: RadioRootSize;
+export type RadioEmphasis = DensityEmphasis;
+export type RadioPresentation = Extract<DensityPresentation, "button">;
+export type RadioSize = DensitySize;
+
+export type RadioItem = {
+  value: string;
+  label: React.ReactNode;
+  disabled?: boolean;
 };
-export type RadioIndicatorProps = React.ComponentPropsWithoutRef<
-  typeof BaseRadio.Indicator
->;
 
-const RadioGroup = React.forwardRef<
+export type RadioProps = React.ComponentPropsWithoutRef<
+  typeof BaseRadioGroup
+> & {
+  items: RadioItem[];
+  indicator?: React.ReactNode;
+  renderItem?: (item: RadioItem) => React.ReactNode;
+  "density-emphasis"?: RadioEmphasis;
+  "density-presentation"?: RadioPresentation;
+  "density-size"?: RadioSize;
+};
+
+export const Radio = React.forwardRef<
   React.ComponentRef<typeof BaseRadioGroup>,
-  RadioGroupProps
->((props, ref) => {
-  return <BaseRadioGroup ref={ref} {...props} />;
-});
-
-const RadioRoot = React.forwardRef<
-  React.ComponentRef<typeof BaseRadio.Root>,
-  RadioRootProps
+  RadioProps
 >((props, ref) => {
   const {
+    items,
+    indicator = "●",
+    renderItem,
     "density-emphasis": emphasis = "secondary",
     "density-presentation": presentation = "button",
     "density-size": size = "md",
-    ...rootProps
+    ...groupProps
   } = props;
 
   return (
-    <BaseRadio.Root
-      ref={ref}
-      data-dn-emphasis={emphasis}
-      data-dn-presentation={presentation}
-      data-dn-size={size}
-      {...rootProps}
-    />
+    <BaseRadioGroup ref={ref} {...groupProps}>
+      {items.map((item) => (
+        <BaseRadio.Root
+          key={item.value}
+          value={item.value}
+          disabled={item.disabled}
+          data-dn-emphasis={emphasis}
+          data-dn-presentation={presentation}
+          data-dn-size={size}
+        >
+          <BaseRadio.Indicator>{indicator}</BaseRadio.Indicator>
+          {renderItem ? renderItem(item) : item.label}
+        </BaseRadio.Root>
+      ))}
+    </BaseRadioGroup>
   );
 });
 
-const RadioIndicator = React.forwardRef<
-  React.ComponentRef<typeof BaseRadio.Indicator>,
-  RadioIndicatorProps
->((props, ref) => {
-  return <BaseRadio.Indicator ref={ref} {...props} />;
-});
-
-RadioGroup.displayName = "Radio.Group";
-RadioRoot.displayName = "Radio.Root";
-RadioIndicator.displayName = "Radio.Indicator";
-
-export const Radio = {
-  Group: RadioGroup,
-  Root: RadioRoot,
-  Indicator: RadioIndicator,
-};
+Radio.displayName = "Radio";

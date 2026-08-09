@@ -4,18 +4,27 @@ React components built with Base UI for Density, a design system for data-dense 
 
 ## Architecture
 
-- Wraps Base UI components with Density presentation attributes
+- Wraps Base UI components with single React component APIs and Density presentation attributes
 - Uses `density-presentation`, `density-emphasis`, and `density-size` component props that render to `data-dn-*` CSS attributes
 - Imports the allowed Density attribute values from `density-css`, so the component props stay aligned with the CSS contract
 - Imports `density-css` so wrapped components receive the shared styles
-- Exports wrappers for Base UI controls plus a small native `ButtonGroup`
+- Exports one React component per Density component, even when the implementation composes multiple Base UI primitives
 - `Textarea` uses a native textarea element until Base UI provides a textarea primitive
 - `ButtonGroup` uses a native `div` because Base UI does not provide a button group primitive
 - `MacTrafficLights` uses native button elements for macOS-style window controls
-- `StatusBar` uses the Base UI toolbar primitive for bottom-of-page status surfaces
-- `Tree` composes the accordion wrapper for simple nested disclosure lists
+- `Toolbar` and `StatusBar` use native `div` elements with start, middle, and end child slots
+- `Tree` composes Base UI accordion primitives internally for simple nested disclosure lists
 
 ## API
+
+Each public component is a single React component with props. Do not export compound parts like `Tabs.Tab` or `Dialog.Popup`.
+
+Use data props for the common path:
+
+- Collection components use `items`
+- Items use stable `id` or `value`, `label`, and optional component-specific fields like `content`, `children`, `active`, or `disabled`
+- Components that need custom rendering expose focused scoped slots such as `renderItem`, `renderTab`, `renderPanel`, `renderTrigger`, or `renderContent`
+- Overlay components accept `trigger`, `title`, `description`, `children`, and `actions` props instead of exposing portal, backdrop, popup, title, description, and close parts
 
 Density props map directly to Density CSS attributes:
 
@@ -26,9 +35,9 @@ Density props map directly to Density CSS attributes:
 
 Controls default to `density-size="md"`. Button-like controls default to `density-presentation="button"`, button and toggle groups default to `density-presentation="button-group"`, and input-like controls default to `density-presentation="input"`.
 
-`Toolbar.Root` defaults to `density-level="3"` and `density-size="lg"`. Toolbar buttons and inputs default to `density-size="lg"`.
+`Toolbar` defaults to `density-level="3"` and `density-size="lg"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
 
-`StatusBar.Root` defaults to `density-level="3"` and `density-size="sm"`. Status bar buttons and inputs default to `density-size="sm"`.
+`StatusBar` defaults to `density-level="3"` and `density-size="sm"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
 
 Supported components:
 
@@ -60,6 +69,14 @@ Supported components:
 - `Toggle`
 - `ToggleGroup`
 
+Future components should keep the public API high-level:
+
+- Start with the smallest prop shape that covers the docs example
+- Prefer item objects over JSX children for repeated rows, options, tabs, and menu items
+- Add render props only when callers need to customize labels or content without controlling internal Base UI anatomy
+- Keep Base UI primitive props internal unless exposing them is necessary for controlled state or accessibility
+- Keep Density prop names consistent with this package and `density-css`
+
 ## TODO
 
 ### Private alpha
@@ -84,7 +101,6 @@ Supported components:
 
 ### Public beta
 
-- Redo API to be more high-level
 - Compare vs other design systems?
 - Set up npm package
 
