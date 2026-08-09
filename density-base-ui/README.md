@@ -15,6 +15,7 @@ React components built with Base UI for Density, a design system for data-dense 
 - `PageTabs` uses native button elements for document-style page tab strips
 - `Toolbar` and `StatusBar` use native `div` elements with start, middle, and end child slots
 - `Tree` composes Base UI accordion primitives internally for simple nested disclosure lists
+- Debug mode helpers set or remove `data-dn-debug-mode` on `document.body` for Density CSS diagnostics
 
 ## API
 
@@ -35,6 +36,8 @@ Density props map directly to Density CSS attributes:
 - `density-emphasis` renders `data-dn-emphasis`
 - `density-level` renders `data-dn-level`
 - `density-size` renders `data-dn-size`
+
+Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and `toggleDensityDebugMode`. These helpers are browser-safe and return inactive state when `document.body` is unavailable.
 
 Controls default to `density-size="md"`. Button-like controls default to `density-presentation="button"`, button and toggle groups default to `density-presentation="button-group"`, and input-like controls default to `density-presentation="input"`.
 

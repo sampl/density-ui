@@ -1,0 +1,19 @@
+:where(
+  [data-dn-debug-mode]
+    :is(
+      [data-dn-active],
+      [data-dn-author],
+      [data-dn-emphasis],
+      [data-dn-icon],
+      [data-dn-level],
+      [data-dn-mac-traffic-light],
+      [data-dn-mac-traffic-lights],
+      [data-dn-presentation],
+      [data-dn-size],
+      [data-dn-tree-level],
+      [data-dn-tree-row]
+    )
+) {
+  color: var(--dn-color-debug);
+  outline: 1px solid var(--dn-color-debug);
+}

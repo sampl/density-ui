@@ -123,6 +123,7 @@
   --dn-color-control-primary: #111827;
   --dn-color-control-primary-hover: #1f2937;
   --dn-color-control-primary-active: #374151;
+  --dn-color-debug: #dc2626;
   --dn-color-focus: #1456f1;
   --dn-color-focus-shadow: rgb(20 86 241 / 18%);
   --dn-color-level-1: #ffffff;
@@ -270,6 +271,7 @@
   --dn-color-control-primary: #f8fafc;
   --dn-color-control-primary-hover: #e5e7eb;
   --dn-color-control-primary-active: #cbd5e1;
+  --dn-color-debug: #f87171;
   --dn-color-focus: #7ea2ff;
   --dn-color-focus-shadow: rgb(126 162 255 / 28%);
   --dn-color-level-1: #101318;

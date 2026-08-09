@@ -66,6 +66,11 @@ export type {
   ContextMenuPopupPresentation,
   ContextMenuProps,
 } from "./ContextMenu";
+export {
+  getDensityDebugMode,
+  setDensityDebugMode,
+  toggleDensityDebugMode,
+} from "./debugMode";
 export { Dialog } from "./Dialog";
 export type {
   DialogAction,
