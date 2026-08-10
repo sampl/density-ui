@@ -17,7 +17,8 @@
   "scripts": {
     "ts": "tsc --noEmit",
     "lint": "eslint . && stylelint \"src/**/*.css\"",
-    "spellcheck": "cspell . --no-progress"
+    "spellcheck": "cspell . --no-progress",
+    "test": "vitest run"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
@@ -29,11 +30,15 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.3",
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
     "eslint": "^9.39.2",
+    "jsdom": "26.1.0",
     "stylelint": "latest",
+    "typescript": "^5.9.3",
     "typescript-eslint": "^8.54.0",
-    "typescript": "^5.9.3"
+    "vitest": "2.1.9"
   }
 }

@@ -110,6 +110,14 @@ Future components should keep the public API high-level:
 
 Linting warns when component styles or inline defaults use hard-coded colors or font sizes instead of Density tokens.
 
+## Testing
+
+Runtime component tests use Vitest, jsdom, and Testing Library to exercise public component contracts through user-facing DOM behavior.
+
+The first suite is risk-first: complex overlays, collection controls, tabs, tree navigation, and custom native navigation get interaction coverage, while simpler controls and layout components get focused default-attribute and controlled-state coverage.
+
+Drawer has documented pending test coverage because the component is already known to be broken. Fix Drawer before promoting those tests into active runtime coverage.
+
 ---
 
 ## TODO
@@ -122,7 +130,7 @@ Linting warns when component styles or inline defaults use hard-coded colors or 
 
 ### Private beta
 
-- Add runtime component tests for density-base-ui
+More/better tests
 
 ### Public beta
 
