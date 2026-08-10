@@ -3,15 +3,11 @@ import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import type { AccordionRootProps as BaseAccordionRootProps } from "@base-ui/react/accordion";
 import type {
   DensityEmphasis,
-  DensityPresentation,
   DensitySize,
 } from "density-css/contract";
+import { Item } from "./Item";
 
 export type AccordionTriggerEmphasis = DensityEmphasis;
-export type AccordionTriggerPresentation = Extract<
-  DensityPresentation,
-  "button"
->;
 export type AccordionTriggerSize = DensitySize;
 
 export type AccordionItem = {
@@ -26,7 +22,6 @@ export type AccordionProps = Omit<BaseAccordionRootProps, "children"> & {
   renderTrigger?: (item: AccordionItem) => React.ReactNode;
   renderContent?: (item: AccordionItem) => React.ReactNode;
   "density-emphasis"?: AccordionTriggerEmphasis;
-  "density-presentation"?: AccordionTriggerPresentation;
   "density-size"?: AccordionTriggerSize;
 };
 
@@ -39,7 +34,6 @@ export const Accordion = React.forwardRef<
     renderTrigger,
     renderContent,
     "density-emphasis": emphasis = "secondary",
-    "density-presentation": presentation = "button",
     "density-size": size = "md",
     ...rootProps
   } = props;
@@ -53,13 +47,12 @@ export const Accordion = React.forwardRef<
           disabled={item.disabled}
         >
           <BaseAccordion.Header>
-            <BaseAccordion.Trigger
-              data-dn-emphasis={emphasis}
-              data-dn-presentation={presentation}
-              data-dn-size={size}
-            >
-              {renderTrigger ? renderTrigger(item) : item.label}
-            </BaseAccordion.Trigger>
+            <Item
+              as={BaseAccordion.Trigger}
+              title={renderTrigger ? renderTrigger(item) : item.label}
+              density-emphasis={emphasis}
+              density-size={size}
+            />
           </BaseAccordion.Header>
           <BaseAccordion.Panel>
             {renderContent ? renderContent(item) : item.content}

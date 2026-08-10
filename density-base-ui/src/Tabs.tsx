@@ -3,12 +3,11 @@ import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import type { TabsRootProps as BaseTabsRootProps } from "@base-ui/react/tabs";
 import type {
   DensityEmphasis,
-  DensityPresentation,
   DensitySize,
 } from "density-css/contract";
+import { Item } from "./Item";
 
 export type TabsTabEmphasis = DensityEmphasis;
-export type TabsTabPresentation = Extract<DensityPresentation, "button">;
 export type TabsTabSize = DensitySize;
 
 export type TabsItem = {
@@ -23,7 +22,6 @@ export type TabsProps = Omit<BaseTabsRootProps, "children"> & {
   renderTab?: (item: TabsItem) => React.ReactNode;
   renderPanel?: (item: TabsItem) => React.ReactNode;
   "density-emphasis"?: TabsTabEmphasis;
-  "density-presentation"?: TabsTabPresentation;
   "density-size"?: TabsTabSize;
 };
 
@@ -41,7 +39,6 @@ export const Tabs = React.forwardRef<
     renderTab,
     renderPanel,
     "density-emphasis": emphasis = "secondary",
-    "density-presentation": presentation = "button",
     "density-size": size = "md",
     value,
     ...rootProps
@@ -52,16 +49,15 @@ export const Tabs = React.forwardRef<
     <BaseTabs.Root ref={ref} value={value} {...rootProps}>
       <BaseTabs.List style={tabListStyle}>
         {items.map((item) => (
-          <BaseTabs.Tab
+          <Item
+            as={BaseTabs.Tab}
             key={item.id}
+            title={renderTab ? renderTab(item) : item.label}
             value={item.id}
             disabled={item.disabled}
-            data-dn-emphasis={item.id === activeValue ? emphasis : "ghost"}
-            data-dn-presentation={presentation}
-            data-dn-size={size}
-          >
-            {renderTab ? renderTab(item) : item.label}
-          </BaseTabs.Tab>
+            density-emphasis={item.id === activeValue ? emphasis : "ghost"}
+            density-size={size}
+          />
         ))}
         <BaseTabs.Indicator />
       </BaseTabs.List>

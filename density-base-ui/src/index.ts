@@ -5,7 +5,6 @@ export type {
   AccordionItem,
   AccordionProps,
   AccordionTriggerEmphasis,
-  AccordionTriggerPresentation,
   AccordionTriggerSize,
 } from "./Accordion";
 export { AlertDialog } from "./AlertDialog";
@@ -53,10 +52,8 @@ export type { ChatInputProps } from "./ChatInput";
 export { Combobox } from "./Combobox";
 export type {
   ComboboxButtonEmphasis,
-  ComboboxButtonPresentation,
   ComboboxButtonSize,
   ComboboxInputEmphasis,
-  ComboboxInputPresentation,
   ComboboxInputSize,
   ComboboxItem,
   ComboboxProps,
@@ -100,6 +97,8 @@ export { Fade } from "./Fade";
 export type { FadeDirection, FadeProps } from "./Fade";
 export { Input } from "./Input";
 export type { InputPresentation, InputProps, InputSize } from "./Input";
+export { Item } from "./Item";
+export type { ItemEmphasis, ItemProps, ItemSize } from "./Item";
 export { LoadingSpinner } from "./LoadingSpinner";
 export type {
   LoadingSpinnerEmphasis,
@@ -160,7 +159,6 @@ export type { ScrollAreaOrientation, ScrollAreaProps } from "./ScrollArea";
 export { Select } from "./Select";
 export type {
   SelectButtonEmphasis,
-  SelectButtonPresentation,
   SelectButtonSize,
   SelectItem,
   SelectProps,
@@ -181,7 +179,6 @@ export type {
   TabsItem,
   TabsProps,
   TabsTabEmphasis,
-  TabsTabPresentation,
   TabsTabSize,
 } from "./Tabs";
 export { Textarea } from "./Textarea";
@@ -216,7 +213,6 @@ export type {
   TreeItem,
   TreeProps,
   TreeRowEmphasis,
-  TreeRowPresentation,
   TreeRowSize,
 } from "./Tree";
 export { Stat } from "./Stat";

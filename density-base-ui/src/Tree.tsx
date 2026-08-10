@@ -2,12 +2,11 @@ import * as React from "react";
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import type {
   DensityEmphasis,
-  DensityPresentation,
   DensitySize,
 } from "density-css/contract";
+import { Item } from "./Item";
 
 export type TreeRowEmphasis = DensityEmphasis;
-export type TreeRowPresentation = Extract<DensityPresentation, "button">;
 export type TreeRowSize = DensitySize;
 
 export type TreeItem = {
@@ -32,7 +31,6 @@ export type TreeProps = Omit<
     state: { level: number; branch: boolean },
   ) => React.ReactNode;
   "density-emphasis"?: TreeRowEmphasis;
-  "density-presentation"?: TreeRowPresentation;
   "density-size"?: TreeRowSize;
 };
 
@@ -55,7 +53,6 @@ function TreeRows(props: {
   panelStyle?: React.CSSProperties;
   renderItem?: TreeProps["renderItem"];
   densityEmphasis: TreeRowEmphasis;
-  densityPresentation: TreeRowPresentation;
   densitySize: TreeRowSize;
 }) {
   const {
@@ -65,7 +62,6 @@ function TreeRows(props: {
     panelStyle,
     renderItem,
     densityEmphasis,
-    densityPresentation,
     densitySize,
   } = props;
 
@@ -79,22 +75,21 @@ function TreeRows(props: {
 
         if (!branch) {
           return (
-            <button
+            <Item
               key={item.id}
+              as="button"
               type="button"
+              title={content}
               disabled={item.disabled}
-              data-dn-emphasis={densityEmphasis}
-              data-dn-presentation={densityPresentation}
-              data-dn-size={densitySize}
+              density-emphasis={densityEmphasis}
+              density-size={densitySize}
               data-dn-tree-row=""
               data-dn-tree-level={level}
               data-selected={item.active ? "" : undefined}
               aria-current={item.active ? "page" : undefined}
               style={getTreeRowStyle(level, rowStyle, item.style)}
               onClick={item.onSelect}
-            >
-              {content}
-            </button>
+            />
           );
         }
 
@@ -105,18 +100,17 @@ function TreeRows(props: {
             disabled={item.disabled}
           >
             <BaseAccordion.Header>
-              <BaseAccordion.Trigger
-                data-dn-emphasis={densityEmphasis}
-                data-dn-presentation={densityPresentation}
-                data-dn-size={densitySize}
+              <Item
+                as={BaseAccordion.Trigger}
+                title={content}
+                density-emphasis={densityEmphasis}
+                density-size={densitySize}
                 data-dn-tree-row=""
                 data-dn-tree-level={level}
                 data-selected={item.active ? "" : undefined}
                 aria-current={item.active ? "page" : undefined}
                 style={getTreeRowStyle(level, rowStyle, item.style)}
-              >
-                {content}
-              </BaseAccordion.Trigger>
+              />
             </BaseAccordion.Header>
             <BaseAccordion.Panel style={panelStyle}>
               <TreeRows
@@ -126,7 +120,6 @@ function TreeRows(props: {
                 panelStyle={panelStyle}
                 renderItem={renderItem}
                 densityEmphasis={densityEmphasis}
-                densityPresentation={densityPresentation}
                 densitySize={densitySize}
               />
             </BaseAccordion.Panel>
@@ -147,7 +140,6 @@ export const Tree = React.forwardRef<
     panelStyle,
     renderItem,
     "density-emphasis": emphasis = "ghost",
-    "density-presentation": presentation = "button",
     "density-size": size = "sm",
     ...rootProps
   } = props;
@@ -161,7 +153,6 @@ export const Tree = React.forwardRef<
         panelStyle={panelStyle}
         renderItem={renderItem}
         densityEmphasis={emphasis}
-        densityPresentation={presentation}
         densitySize={size}
       />
     </BaseAccordion.Root>

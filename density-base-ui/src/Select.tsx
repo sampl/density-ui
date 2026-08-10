@@ -2,13 +2,12 @@ import * as React from "react";
 import { Select as BaseSelect } from "@base-ui/react/select";
 import type {
   DensityEmphasis,
-  DensityPresentation,
   DensitySize,
 } from "density-css/contract";
+import { Item } from "./Item";
 import "./Select.css";
 
 export type SelectButtonEmphasis = DensityEmphasis;
-export type SelectButtonPresentation = Extract<DensityPresentation, "button">;
 export type SelectButtonSize = DensitySize;
 
 export type SelectItem = {
@@ -27,7 +26,6 @@ export type SelectProps = React.ComponentPropsWithoutRef<
   icon?: React.ReactNode;
   renderItem?: (item: SelectItem) => React.ReactNode;
   "density-emphasis"?: SelectButtonEmphasis;
-  "density-presentation"?: SelectButtonPresentation;
   "density-size"?: SelectButtonSize;
 };
 
@@ -40,43 +38,48 @@ export const Select = (props: SelectProps) => {
     icon = "⌄",
     renderItem,
     "density-emphasis": emphasis = "secondary",
-    "density-presentation": presentation = "button",
     "density-size": size = "md",
     ...rootProps
   } = props;
 
   return (
     <BaseSelect.Root {...rootProps}>
-      <BaseSelect.Trigger
-        data-dn-emphasis={emphasis}
-        data-dn-presentation={presentation}
-        data-dn-size={size}
-      >
-        {triggerLabel}
-        <BaseSelect.Value placeholder={placeholder} />
-        <BaseSelect.Icon>{icon}</BaseSelect.Icon>
-      </BaseSelect.Trigger>
+      <Item
+        as={BaseSelect.Trigger}
+        title={
+          <>
+            {triggerLabel}
+            <BaseSelect.Value placeholder={placeholder} />
+          </>
+        }
+        childrenEnd={<BaseSelect.Icon>{icon}</BaseSelect.Icon>}
+        density-emphasis={emphasis}
+        density-size={size}
+      />
       <BaseSelect.Portal>
         <BaseSelect.Positioner className="dn-base-ui-select-positioner">
           <BaseSelect.Popup className="dn-base-ui-select-popup">
             <BaseSelect.List className="dn-base-ui-select-list">
               {items.map((item) => (
-                <BaseSelect.Item
+                <Item
+                  as={BaseSelect.Item}
                   key={item.value}
+                  title={
+                    <BaseSelect.ItemText className="dn-base-ui-select-text">
+                      {renderItem ? renderItem(item) : item.label}
+                    </BaseSelect.ItemText>
+                  }
+                  childrenStart={
+                    <BaseSelect.ItemIndicator className="dn-base-ui-select-indicator">
+                      {indicator}
+                    </BaseSelect.ItemIndicator>
+                  }
                   value={item.value}
                   disabled={item.disabled}
                   className="dn-base-ui-select-item"
-                  data-dn-emphasis="ghost"
-                  data-dn-presentation="button"
-                  data-dn-size={size}
-                >
-                  <BaseSelect.ItemIndicator className="dn-base-ui-select-indicator">
-                    {indicator}
-                  </BaseSelect.ItemIndicator>
-                  <BaseSelect.ItemText className="dn-base-ui-select-text">
-                    {renderItem ? renderItem(item) : item.label}
-                  </BaseSelect.ItemText>
-                </BaseSelect.Item>
+                  density-emphasis="ghost"
+                  density-size={size}
+                />
               ))}
             </BaseSelect.List>
           </BaseSelect.Popup>

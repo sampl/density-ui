@@ -73,6 +73,7 @@ Supported components:
 - `Drawer`
 - `Fade`
 - `Input`
+- `Item`
 - `LoadingSpinner`
 - `MacTrafficLights`
 - `PageTabs`
@@ -96,6 +97,8 @@ Supported components:
 - `Toggle`
 - `ToggleGroup`
 - `VerticalGlobalNav`
+
+`Item` is the shared row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"`, while its title and subtitle render nested label presentation spans so text sizing and truncation stay predictable. Its wrapper intentionally grows to fit stacked title/subtitle content instead of inheriting the fixed button height. Use its `as` prop when a Base UI primitive needs Item anatomy without losing its own accessibility and state wiring.
 
 Future components should keep the public API high-level:
 
@@ -124,9 +127,7 @@ Drawer has documented pending test coverage because the component is already kno
 
 ### Private alpha
 
-- Need a resize component to integrate with panels
-- Drawer is broken
-- Add styles for the remaining component anatomy as components need them
+- Need a resize component to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
 
 ### Private beta
 

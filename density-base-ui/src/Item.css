@@ -1,0 +1,45 @@
+/* Item composes button interaction styling with label typography.
+   It overrides the shared button's fixed height so two-line rows expand,
+   while max-width plus minmax(0, 1fr) keeps title/subtitle truncation stable. */
+.dn-base-ui-item {
+  display: inline-grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  justify-content: stretch;
+  gap: 0.5rem;
+  height: auto;
+  min-height: var(--dn-size-control-height);
+  max-width: 100%;
+  text-align: left;
+}
+
+.dn-base-ui-item[data-dn-presentation="button"][data-dn-size] {
+  height: auto;
+  min-height: var(--dn-size-control-height);
+}
+
+.dn-base-ui-item-content {
+  display: grid;
+  min-width: 0;
+  gap: 0.125rem;
+}
+
+.dn-base-ui-item-title,
+.dn-base-ui-item-subtitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dn-base-ui-item-title {
+  font-weight: 500;
+}
+
+.dn-base-ui-item-start,
+.dn-base-ui-item-end {
+  display: inline-grid;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}

@@ -2,15 +2,13 @@ import * as React from "react";
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import type {
   DensityEmphasis,
-  DensityPresentation,
   DensitySize,
 } from "density-css/contract";
+import { Item } from "./Item";
 
 export type ComboboxButtonEmphasis = DensityEmphasis;
-export type ComboboxButtonPresentation = Extract<DensityPresentation, "button">;
 export type ComboboxButtonSize = DensitySize;
 export type ComboboxInputEmphasis = DensityEmphasis;
-export type ComboboxInputPresentation = Extract<DensityPresentation, "input">;
 export type ComboboxInputSize = DensitySize;
 
 export type ComboboxItem = {
@@ -30,7 +28,6 @@ export type ComboboxProps = React.ComponentPropsWithoutRef<
   indicator?: React.ReactNode;
   renderItem?: (item: ComboboxItem) => React.ReactNode;
   "density-emphasis"?: ComboboxInputEmphasis;
-  "density-presentation"?: ComboboxInputPresentation;
   "density-size"?: ComboboxInputSize;
 };
 
@@ -44,7 +41,6 @@ export const Combobox = (props: ComboboxProps) => {
     indicator = "✓",
     renderItem,
     "density-emphasis": emphasis = "primary",
-    "density-presentation": presentation = "input",
     "density-size": size = "md",
     ...rootProps
   } = props;
@@ -56,16 +52,15 @@ export const Combobox = (props: ComboboxProps) => {
         <BaseCombobox.Input
           placeholder={placeholder}
           data-dn-emphasis={emphasis}
-          data-dn-presentation={presentation}
+          data-dn-presentation="input"
           data-dn-size={size}
         />
-        <BaseCombobox.Trigger
-          data-dn-emphasis="secondary"
-          data-dn-presentation="button"
-          data-dn-size={size}
-        >
-          {trigger}
-        </BaseCombobox.Trigger>
+        <Item
+          as={BaseCombobox.Trigger}
+          title={trigger}
+          density-emphasis="secondary"
+          density-size={size}
+        />
       </BaseCombobox.InputGroup>
       <BaseCombobox.Portal>
         <BaseCombobox.Positioner>
@@ -73,19 +68,20 @@ export const Combobox = (props: ComboboxProps) => {
             <BaseCombobox.Empty>{emptyLabel}</BaseCombobox.Empty>
             <BaseCombobox.List>
               {(item: ComboboxItem) => (
-                <BaseCombobox.Item
+                <Item
+                  as={BaseCombobox.Item}
                   key={item.value}
+                  title={renderItem ? renderItem(item) : item.label}
+                  childrenStart={
+                    <BaseCombobox.ItemIndicator>
+                      {indicator}
+                    </BaseCombobox.ItemIndicator>
+                  }
                   value={item}
                   disabled={item.disabled}
-                  data-dn-emphasis="ghost"
-                  data-dn-presentation="button"
-                  data-dn-size={size}
-                >
-                  <BaseCombobox.ItemIndicator>
-                    {indicator}
-                  </BaseCombobox.ItemIndicator>
-                  {renderItem ? renderItem(item) : item.label}
-                </BaseCombobox.Item>
+                  density-emphasis="ghost"
+                  density-size={size}
+                />
               )}
             </BaseCombobox.List>
           </BaseCombobox.Popup>

@@ -3,12 +3,14 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import {
+  Accordion,
   AlertDialog,
   Button,
   Checkbox,
   Combobox,
   Dialog,
   Input,
+  Item,
   PageTabs,
   Panel,
   Select,
@@ -46,6 +48,32 @@ describe("basic controls", () => {
     await user.click(button);
 
     expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("renders Item with title, subtitle, slots, and Density attributes", () => {
+    render(
+      <Item
+        title="Database cluster"
+        subtitle="Primary region"
+        childrenStart={<span aria-label="Start slot">S</span>}
+        childrenEnd={<span aria-label="End slot">E</span>}
+        density-emphasis="primary"
+        density-size="lg"
+      />,
+    );
+
+    const item = screen.getByRole("button", {
+      name: "Start slot Database cluster Primary region End slot",
+    });
+    expect(item.getAttribute("data-dn-presentation")).toBe("button");
+    expect(item.getAttribute("data-dn-emphasis")).toBe("primary");
+    expect(item.getAttribute("data-dn-size")).toBe("lg");
+    expect(
+      screen.getByText("Database cluster").getAttribute("data-dn-presentation"),
+    ).toBe("label");
+    expect(
+      screen.getByText("Primary region").getAttribute("data-dn-presentation"),
+    ).toBe("label");
   });
 
   it("keeps Input and Textarea controlled by React values", async () => {
@@ -242,9 +270,17 @@ describe("collection components", () => {
     const trigger = screen.getByRole("combobox");
     expect(trigger.textContent).toContain("Density");
     expect(trigger.textContent).toContain("compact");
+    expect(trigger.getAttribute("data-dn-presentation")).toBe("button");
 
     await user.click(trigger);
-    await user.click(await screen.findByRole("option", { name: "Comfortable" }));
+    const comfortableOption = await screen.findByRole("option", {
+      name: "Comfortable",
+    });
+    expect(comfortableOption.getAttribute("data-dn-presentation")).toBe(
+      "button",
+    );
+
+    await user.click(comfortableOption);
 
     expect(onValueChange).toHaveBeenCalledWith(
       "comfortable",
@@ -276,7 +312,14 @@ describe("collection components", () => {
     expect(input.getAttribute("placeholder")).toBe("Pick density");
 
     await user.type(input, "comfort");
-    await user.click(await screen.findByRole("option", { name: "Comfortable" }));
+    const comfortableOption = await screen.findByRole("option", {
+      name: "Comfortable",
+    });
+    expect(comfortableOption.getAttribute("data-dn-presentation")).toBe(
+      "button",
+    );
+
+    await user.click(comfortableOption);
 
     expect(onValueChange).toHaveBeenCalledWith(
       { label: "Comfortable", value: "comfortable" },
@@ -309,6 +352,7 @@ describe("collection components", () => {
     const activity = screen.getByRole("tab", { name: "Activity" });
     expect(overview.getAttribute("aria-selected")).toBe("true");
     expect(overview.getAttribute("data-dn-emphasis")).toBe("primary");
+    expect(overview.getAttribute("data-dn-presentation")).toBe("button");
     expect(activity.getAttribute("data-dn-emphasis")).toBe("ghost");
     expect(screen.getByText("Overview panel")).toBeTruthy();
 
@@ -319,6 +363,31 @@ describe("collection components", () => {
       expect.objectContaining({ reason: "none" }),
     );
     expect(screen.queryByText("Activity panel")).toBeNull();
+  });
+
+  it("expands Accordion items through Item-backed triggers", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Accordion
+        items={[
+          {
+            id: "usage",
+            label: "Usage",
+            content: "Usage panel",
+          },
+        ]}
+      />,
+    );
+
+    const trigger = screen.getByRole("button", { name: "Usage" });
+    expect(trigger.getAttribute("data-dn-presentation")).toBe("button");
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+
+    await user.click(trigger);
+
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    expect(screen.getByText("Usage panel")).toBeTruthy();
   });
 
   it("renders Tree branches and respects active, disabled, and selectable rows", async () => {
@@ -348,6 +417,7 @@ describe("collection components", () => {
 
     const branch = screen.getByRole("button", { name: "Workspace" });
     expect(branch.getAttribute("aria-expanded")).toBe("false");
+    expect(branch.getAttribute("data-dn-presentation")).toBe("button");
 
     await user.click(branch);
 
