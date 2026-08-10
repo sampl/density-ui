@@ -6,6 +6,7 @@ import type {
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
+import "./AlertDialog.css";
 
 export type AlertDialogButtonEmphasis = DensityEmphasis;
 export type AlertDialogButtonPresentation = Extract<
@@ -63,22 +64,25 @@ export const AlertDialog = (props: AlertDialogProps) => {
         {trigger}
       </BaseAlertDialog.Trigger>
       <BaseAlertDialog.Portal>
-        <BaseAlertDialog.Backdrop />
+        <BaseAlertDialog.Backdrop className="dn-base-ui-alert-dialog-backdrop" />
         <BaseAlertDialog.Popup
+          className="dn-base-ui-alert-dialog-popup"
           data-dn-level={level}
           data-dn-presentation={popupPresentation}
         >
           {title != null ? (
-            <BaseAlertDialog.Title>{title}</BaseAlertDialog.Title>
+            <BaseAlertDialog.Title className="dn-base-ui-alert-dialog-title">
+              {title}
+            </BaseAlertDialog.Title>
           ) : null}
           {description != null ? (
-            <BaseAlertDialog.Description>
+            <BaseAlertDialog.Description className="dn-base-ui-alert-dialog-description">
               {description}
             </BaseAlertDialog.Description>
           ) : null}
           {children}
           {actions ? (
-            <div>
+            <div className="dn-base-ui-alert-dialog-actions">
               {actions.map((action, index) => (
                 <BaseAlertDialog.Close
                   key={index}
@@ -92,6 +96,7 @@ export const AlertDialog = (props: AlertDialogProps) => {
             </div>
           ) : (
             <BaseAlertDialog.Close
+              className="dn-base-ui-alert-dialog-close"
               data-dn-emphasis="ghost"
               data-dn-presentation="button"
               data-dn-size={size}

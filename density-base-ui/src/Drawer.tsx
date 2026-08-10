@@ -6,6 +6,7 @@ import type {
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
+import "./Drawer.css";
 
 export type DrawerButtonEmphasis = DensityEmphasis;
 export type DrawerButtonPresentation = Extract<DensityPresentation, "button">;
@@ -60,43 +61,51 @@ export const Drawer = (props: DrawerProps) => {
         {trigger}
       </BaseDrawer.Trigger>
       <BaseDrawer.Portal>
-        <BaseDrawer.Backdrop />
-        <BaseDrawer.Popup
-          data-dn-level={level}
-          data-dn-presentation={popupPresentation}
-        >
-          <BaseDrawer.Content>
-            {title != null ? (
-              <BaseDrawer.Title>{title}</BaseDrawer.Title>
-            ) : null}
-            {description != null ? (
-              <BaseDrawer.Description>{description}</BaseDrawer.Description>
-            ) : null}
-            {children}
-            {actions ? (
-              <div>
-                {actions.map((action, index) => (
-                  <BaseDrawer.Close
-                    key={index}
-                    data-dn-emphasis={action["density-emphasis"] ?? "ghost"}
-                    data-dn-presentation="button"
-                    data-dn-size={size}
-                  >
-                    {action.label}
-                  </BaseDrawer.Close>
-                ))}
-              </div>
-            ) : (
-              <BaseDrawer.Close
-                data-dn-emphasis="ghost"
-                data-dn-presentation="button"
-                data-dn-size={size}
-              >
-                {closeLabel}
-              </BaseDrawer.Close>
-            )}
-          </BaseDrawer.Content>
-        </BaseDrawer.Popup>
+        <BaseDrawer.Backdrop className="dn-base-ui-drawer-backdrop" />
+        <BaseDrawer.Viewport className="dn-base-ui-drawer-viewport">
+          <BaseDrawer.Popup
+            className="dn-base-ui-drawer-popup"
+            data-dn-level={level}
+            data-dn-presentation={popupPresentation}
+          >
+            <BaseDrawer.Content className="dn-base-ui-drawer-content">
+              {title != null ? (
+                <BaseDrawer.Title className="dn-base-ui-drawer-title">
+                  {title}
+                </BaseDrawer.Title>
+              ) : null}
+              {description != null ? (
+                <BaseDrawer.Description className="dn-base-ui-drawer-description">
+                  {description}
+                </BaseDrawer.Description>
+              ) : null}
+              {children}
+              {actions ? (
+                <div className="dn-base-ui-drawer-actions">
+                  {actions.map((action, index) => (
+                    <BaseDrawer.Close
+                      key={index}
+                      data-dn-emphasis={action["density-emphasis"] ?? "ghost"}
+                      data-dn-presentation="button"
+                      data-dn-size={size}
+                    >
+                      {action.label}
+                    </BaseDrawer.Close>
+                  ))}
+                </div>
+              ) : (
+                <BaseDrawer.Close
+                  className="dn-base-ui-drawer-close"
+                  data-dn-emphasis="ghost"
+                  data-dn-presentation="button"
+                  data-dn-size={size}
+                >
+                  {closeLabel}
+                </BaseDrawer.Close>
+              )}
+            </BaseDrawer.Content>
+          </BaseDrawer.Popup>
+        </BaseDrawer.Viewport>
       </BaseDrawer.Portal>
     </BaseDrawer.Root>
   );

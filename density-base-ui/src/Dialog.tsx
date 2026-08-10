@@ -6,6 +6,7 @@ import type {
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
+import "./Dialog.css";
 
 export type DialogButtonEmphasis = DensityEmphasis;
 export type DialogButtonPresentation = Extract<DensityPresentation, "button">;
@@ -60,18 +61,25 @@ export const Dialog = (props: DialogProps) => {
         {trigger}
       </BaseDialog.Trigger>
       <BaseDialog.Portal>
-        <BaseDialog.Backdrop />
+        <BaseDialog.Backdrop className="dn-base-ui-dialog-backdrop" />
         <BaseDialog.Popup
+          className="dn-base-ui-dialog-popup"
           data-dn-level={level}
           data-dn-presentation={popupPresentation}
         >
-          {title != null ? <BaseDialog.Title>{title}</BaseDialog.Title> : null}
+          {title != null ? (
+            <BaseDialog.Title className="dn-base-ui-dialog-title">
+              {title}
+            </BaseDialog.Title>
+          ) : null}
           {description != null ? (
-            <BaseDialog.Description>{description}</BaseDialog.Description>
+            <BaseDialog.Description className="dn-base-ui-dialog-description">
+              {description}
+            </BaseDialog.Description>
           ) : null}
           {children}
           {actions ? (
-            <div>
+            <div className="dn-base-ui-dialog-actions">
               {actions.map((action, index) => (
                 <BaseDialog.Close
                   key={index}
@@ -85,6 +93,7 @@ export const Dialog = (props: DialogProps) => {
             </div>
           ) : (
             <BaseDialog.Close
+              className="dn-base-ui-dialog-close"
               data-dn-emphasis="ghost"
               data-dn-presentation="button"
               data-dn-size={size}

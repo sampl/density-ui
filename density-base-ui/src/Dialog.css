@@ -1,0 +1,45 @@
+/*
+ * Dialog uses multiple Base UI primitives. These classes are its private
+ * anatomy styling boundary; shared visual language stays in density-css and
+ * is consumed through its tokens.
+ */
+
+.dn-base-ui-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--dn-color-text) 22%, transparent);
+}
+
+.dn-base-ui-dialog-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: min(28rem, calc(100vw - 2rem));
+  gap: var(--dn-size-control-gap);
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  transform: translate(-50%, -50%);
+}
+
+.dn-base-ui-dialog-title {
+  color: var(--dn-color-text);
+  font: inherit;
+  font-weight: 600;
+}
+
+.dn-base-ui-dialog-description {
+  color: var(--dn-color-text);
+  font: inherit;
+}
+
+.dn-base-ui-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dn-size-control-gap);
+  justify-content: flex-end;
+}
+
+.dn-base-ui-dialog-close {
+  justify-self: end;
+}
