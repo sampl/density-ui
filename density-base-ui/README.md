@@ -100,11 +100,13 @@ Future components should keep the public API high-level:
 
 Linting warns when component styles or inline defaults use hard-coded colors or font sizes instead of Density tokens.
 
+---
+
 ## TODO
 
 ### Private alpha
 
-- Add a fade component that takes a layers/level property and creates a gradient fade from that level background color to transparent. Add optional children that appear above the fade. Use this for the article on the trading example.
+- Add a fade component that takes a layers/level property and creates a gradient fade from that level background color to transparent. Add optional children that appear above the fade. The fade should have a direction prop, ie fade-out-top, fade-out-bottom etc to indicate its direction. Use a fade at the bottom of the article on the Trading example in density-www.
 - Need a resize component to integrate with panels
 - Drawer is broken
 - For the AI input box component - give the wrapper a presentation=input, and use a one-off text area inside. Add a large button icon for the send button inside the presentation=input div
