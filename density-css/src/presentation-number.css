@@ -1,0 +1,5 @@
+:where([data-dn-presentation="number"]) {
+  font-family: var(--dn-font-family-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}

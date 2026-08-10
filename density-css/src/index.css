@@ -12,6 +12,8 @@
 @import "./presentation-card.css";
 @import "./presentation-input.css";
 @import "./presentation-label.css";
+@import "./presentation-number.css";
+@import "./presentation-table.css";
 @import "./presentation-mac-traffic-lights.css";
 
 /* Debug */

@@ -14,7 +14,7 @@ Prefer to use custom data attributes for setting styles. Use a `dn` prefix (for 
 Density currently supports:
 
 - `data-density-color-mode` for color mode: `light` or `dark`
-- `data-dn-presentation` for the element shape: `button`, `button-group`, `card`, `input`, or `label`
+- `data-dn-presentation` for the element shape: `button`, `button-group`, `card`, `input`, `label`, `number`, or `table`
 - `data-dn-emphasis` for presentation emphasis: `primary`, `secondary`, `outline`, or `ghost`; labels support `primary` and `secondary`
 - `data-dn-level` for background depth: `1`, `2`, `3`, `4`, `5`, `6`, or `7`
 - `data-dn-size` for control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
@@ -41,6 +41,8 @@ Primary and secondary button-like styles should not add a separate border color.
   - `[data-dn-presentation="card"]` for card-like surfaces
   - `[data-dn-presentation="input"]` for input-like controls
   - `[data-dn-presentation="label"]` for text-only elements
+  - `[data-dn-presentation="number"]` for monospaced tabular numbers
+  - `[data-dn-presentation="table"]` for dense basic tables with horizontal row borders
 - Light and dark color mode variables through `[data-density-color-mode]`
 - Background level styles from `[data-dn-level="1"]` through `[data-dn-level="7"]`
 - Button-like and input-like controls support `[data-dn-emphasis]`; labels support `primary` and `secondary`
