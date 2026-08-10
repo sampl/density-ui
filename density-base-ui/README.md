@@ -77,6 +77,7 @@ Supported components:
 - `Radio`
 - `Select`
 - `Slider`
+- `Stat`
 - `StatusBar`
 - `Switch`
 - `Tabs`
