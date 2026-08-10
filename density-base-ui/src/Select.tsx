@@ -5,6 +5,7 @@ import type {
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
+import { Field, type FieldOrientation } from "./Field";
 import "./Select.css";
 
 export type SelectButtonEmphasis = DensityEmphasis;
@@ -21,6 +22,12 @@ export type SelectProps = React.ComponentPropsWithoutRef<
   typeof BaseSelect.Root
 > & {
   items: SelectItem[];
+  id?: string;
+  "aria-describedby"?: string;
+  "aria-labelledby"?: string;
+  label?: React.ReactNode;
+  hint?: React.ReactNode;
+  fieldOrientation?: FieldOrientation;
   placeholder?: React.ReactNode;
   triggerLabel?: React.ReactNode;
   indicator?: React.ReactNode;
@@ -34,6 +41,9 @@ export type SelectProps = React.ComponentPropsWithoutRef<
 export const Select = (props: SelectProps) => {
   const {
     items,
+    label,
+    hint,
+    fieldOrientation,
     placeholder,
     triggerLabel,
     indicator = "✓",
@@ -42,20 +52,36 @@ export const Select = (props: SelectProps) => {
     "density-emphasis": emphasis = "secondary",
     "density-presentation": presentation = "button",
     "density-size": size = "md",
+    id,
+    "aria-describedby": ariaDescribedBy,
+    "aria-labelledby": ariaLabelledBy,
     ...rootProps
   } = props;
 
+  const trigger = (
+    <BaseSelect.Trigger
+      id={id}
+      aria-describedby={ariaDescribedBy}
+      aria-labelledby={ariaLabelledBy}
+      data-dn-emphasis={emphasis}
+      data-dn-presentation={presentation}
+      data-dn-size={size}
+    >
+      {triggerLabel}
+      <BaseSelect.Value placeholder={placeholder} />
+      <BaseSelect.Icon>{icon}</BaseSelect.Icon>
+    </BaseSelect.Trigger>
+  );
+
   return (
     <BaseSelect.Root {...rootProps}>
-      <BaseSelect.Trigger
-        data-dn-emphasis={emphasis}
-        data-dn-presentation={presentation}
-        data-dn-size={size}
-      >
-        {triggerLabel}
-        <BaseSelect.Value placeholder={placeholder} />
-        <BaseSelect.Icon>{icon}</BaseSelect.Icon>
-      </BaseSelect.Trigger>
+      {label != null || hint != null ? (
+        <Field label={label} hint={hint} orientation={fieldOrientation}>
+          {trigger}
+        </Field>
+      ) : (
+        trigger
+      )}
       <BaseSelect.Portal>
         <BaseSelect.Positioner className="dn-base-ui-select-positioner">
           <BaseSelect.Popup className="dn-base-ui-select-popup">

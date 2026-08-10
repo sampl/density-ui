@@ -1,0 +1,23 @@
+.dn-base-ui-field {
+  display: grid;
+  gap: var(--dn-size-control-gap);
+}
+
+.dn-base-ui-field[data-dn-field-orientation="vertical"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.dn-base-ui-field[data-dn-field-orientation="horizontal"] {
+  align-items: start;
+  grid-template-columns: max-content minmax(0, 1fr);
+}
+
+.dn-base-ui-field-control {
+  display: grid;
+  gap: calc(var(--dn-size-control-gap) * 0.75);
+  min-width: 0;
+}
+
+.dn-base-ui-field-label {
+  width: fit-content;
+}

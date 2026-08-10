@@ -6,11 +6,14 @@ import {
   AlertDialog,
   Button,
   Checkbox,
+  CheckboxGroup,
   Combobox,
   Dialog,
+  Field,
   Input,
   PageTabs,
   Panel,
+  Radio,
   Select,
   StatusBar,
   Switch,
@@ -122,6 +125,141 @@ describe("basic controls", () => {
 
     expect(onCheckboxChange).toHaveBeenCalledTimes(1);
     expect(onSwitchChange).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("field labels and hints", () => {
+  it("associates a generated field label and hint with its control", () => {
+    render(
+      <Field label="Project name" hint="Use the customer-facing name.">
+        <Input value="Beacon" onChange={() => {}} />
+      </Field>,
+    );
+
+    const input = screen.getByRole("textbox", { name: "Project name" });
+    const label = screen.getByText("Project name");
+    const hint = screen.getByText("Use the customer-facing name.");
+
+    expect(input.id).toBeTruthy();
+    expect(label.getAttribute("data-dn-presentation")).toBe("label");
+    expect(label.getAttribute("data-dn-size")).toBe("sm");
+    expect(label.getAttribute("data-dn-emphasis")).toBe("primary");
+    expect(label.getAttribute("for")).toBe(input.id);
+    expect(hint.getAttribute("data-dn-presentation")).toBe("label");
+    expect(hint.getAttribute("data-dn-size")).toBe("sm");
+    expect(hint.getAttribute("data-dn-emphasis")).toBe("secondary");
+    expect(input.getAttribute("aria-describedby")).toBe(hint.id);
+  });
+
+  it("preserves explicit control ids and omits describedby without a hint", () => {
+    render(
+      <Field label="Project code">
+        <Input id="project-code" value="BEA" onChange={() => {}} />
+      </Field>,
+    );
+
+    const input = screen.getByRole("textbox", { name: "Project code" });
+    const label = screen.getByText("Project code");
+
+    expect(input.id).toBe("project-code");
+    expect(label.getAttribute("for")).toBe("project-code");
+    expect(input.hasAttribute("aria-describedby")).toBe(false);
+  });
+
+  it("merges existing describedby ids with the generated hint id", () => {
+    render(
+      <>
+        <span id="external-description">External description</span>
+        <Field hint="Internal hint">
+          <Input
+            aria-describedby="external-description"
+            value=""
+            onChange={() => {}}
+          />
+        </Field>
+      </>,
+    );
+
+    const input = screen.getByRole("textbox");
+    const hint = screen.getByText("Internal hint");
+
+    expect(input.getAttribute("aria-describedby")).toBe(
+      `external-description ${hint.id}`,
+    );
+  });
+
+  it("adds label and hint props to built-in text, composite, boolean, and group controls", () => {
+    render(
+      <>
+        <Input
+          label="Client name"
+          hint="Shown on invoices."
+          value=""
+          onChange={() => {}}
+        />
+        <Select
+          label="Density mode"
+          hint="Applies to the workspace."
+          items={densityItems}
+          value="compact"
+          onValueChange={() => {}}
+        />
+        <Checkbox label="Archive setting" checked={false}>
+          Include archived projects
+        </Checkbox>
+        <Radio
+          label="Default density"
+          items={densityItems}
+          value="compact"
+          onValueChange={() => {}}
+        />
+      </>,
+    );
+
+    expect(screen.getByRole("textbox", { name: "Client name" })).toBeTruthy();
+    expect(
+      screen.getByRole("combobox", { name: "Density mode" }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("checkbox", { name: "Archive setting" }).textContent,
+    ).toContain("Include archived projects");
+    expect(
+      screen.getByRole("radiogroup", { name: "Default density" }),
+    ).toBeTruthy();
+    expect(screen.getByText("Shown on invoices.")).toBeTruthy();
+    expect(screen.getByText("Applies to the workspace.")).toBeTruthy();
+  });
+
+  it("keeps unlabelled controls on their existing root elements", () => {
+    render(
+      <>
+        <Input aria-label="Standalone input" value="" onChange={() => {}} />
+        <Checkbox aria-label="Standalone checkbox" checked={false} />
+        <Switch aria-label="Standalone switch" checked={false} />
+        <CheckboxGroup
+          aria-label="Standalone group"
+          items={densityItems}
+          value={[]}
+        />
+      </>,
+    );
+
+    expect(
+      screen
+        .getByRole("textbox", { name: "Standalone input" })
+        .getAttribute("data-dn-presentation"),
+    ).toBe("input");
+    expect(
+      screen
+        .getByRole("checkbox", { name: "Standalone checkbox" })
+        .getAttribute("data-dn-presentation"),
+    ).toBe("button");
+    expect(
+      screen
+        .getByRole("switch", { name: "Standalone switch" })
+        .getAttribute("data-dn-presentation"),
+    ).toBe("button");
+    expect(screen.getByRole("group", { name: "Standalone group" })).toBeTruthy();
   });
 });
 

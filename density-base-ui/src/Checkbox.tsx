@@ -5,6 +5,7 @@ import type {
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
+import { Field, type FieldOrientation } from "./Field";
 
 export type CheckboxEmphasis = DensityEmphasis;
 export type CheckboxPresentation = Extract<DensityPresentation, "button">;
@@ -14,6 +15,8 @@ export type CheckboxProps = React.ComponentPropsWithoutRef<
   typeof BaseCheckbox.Root
 > & {
   label?: React.ReactNode;
+  hint?: React.ReactNode;
+  fieldOrientation?: FieldOrientation;
   indicator?: React.ReactNode;
   "density-emphasis"?: CheckboxEmphasis;
   "density-presentation"?: CheckboxPresentation;
@@ -27,6 +30,8 @@ export const Checkbox = React.forwardRef<
   const {
     children,
     label,
+    hint,
+    fieldOrientation,
     indicator = "✓",
     "density-emphasis": emphasis = "secondary",
     "density-presentation": presentation = "button",
@@ -34,7 +39,7 @@ export const Checkbox = React.forwardRef<
     ...rootProps
   } = props;
 
-  return (
+  const checkbox = (
     <BaseCheckbox.Root
       ref={ref}
       data-dn-emphasis={emphasis}
@@ -43,8 +48,18 @@ export const Checkbox = React.forwardRef<
       {...rootProps}
     >
       <BaseCheckbox.Indicator>{indicator}</BaseCheckbox.Indicator>
-      {children ?? label}
+      {children}
     </BaseCheckbox.Root>
+  );
+
+  if (label == null && hint == null) {
+    return checkbox;
+  }
+
+  return (
+    <Field label={label} hint={hint} orientation={fieldOrientation}>
+      {checkbox}
+    </Field>
   );
 });
 

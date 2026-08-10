@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Slider as BaseSlider } from "@base-ui/react/slider";
 import type { DensitySize } from "density-css/contract";
+import { Field, type FieldOrientation } from "./Field";
 
 export type SliderSize = DensitySize;
 
@@ -8,6 +9,8 @@ export type SliderProps = React.ComponentPropsWithoutRef<
   typeof BaseSlider.Root
 > & {
   label?: React.ReactNode;
+  hint?: React.ReactNode;
+  fieldOrientation?: FieldOrientation;
   showValue?: boolean;
   valueLabel?: React.ReactNode;
   renderValue?: () => React.ReactNode;
@@ -21,6 +24,8 @@ export const Slider = React.forwardRef<
   const {
     children,
     label,
+    hint,
+    fieldOrientation,
     showValue = false,
     valueLabel,
     renderValue,
@@ -28,11 +33,10 @@ export const Slider = React.forwardRef<
     ...rootProps
   } = props;
 
-  return (
+  const slider = (
     <BaseSlider.Root ref={ref} data-dn-size={size} {...rootProps}>
       {children ?? (
         <>
-          {label != null ? <BaseSlider.Label>{label}</BaseSlider.Label> : null}
           {showValue ? (
             <BaseSlider.Value>
               {renderValue
@@ -51,6 +55,16 @@ export const Slider = React.forwardRef<
         </>
       )}
     </BaseSlider.Root>
+  );
+
+  if (label == null && hint == null) {
+    return slider;
+  }
+
+  return (
+    <Field label={label} hint={hint} orientation={fieldOrientation}>
+      {slider}
+    </Field>
   );
 });
 

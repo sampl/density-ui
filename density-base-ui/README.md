@@ -20,6 +20,7 @@ React components built with Base UI for Density, a design system for data-dense 
 - `Tree` composes Base UI accordion primitives internally for simple nested disclosure lists
 - `VerticalGlobalNav` uses native button elements inside `Panel` for app-wide icon navigation
 - Debug mode helpers set or remove `data-dn-debug-mode` on `document.body` for Density CSS diagnostics
+- `Field` uses native elements for shared form labels, hints, and vertical or horizontal field layout
 
 ## API
 
@@ -51,6 +52,10 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 
 Controls default to `density-size="md"`. Button-like controls default to `density-presentation="button"`, button and toggle groups default to `density-presentation="button-group"`, and input-like controls default to `density-presentation="input"`.
 
+`Field` accepts one control child and optional `label`, `hint`, and `orientation` props. It renders labels as `data-dn-presentation="label"` with `density-size="sm"` and `density-emphasis="primary"`, renders hints with secondary emphasis, and wires generated ids plus `aria-describedby` into the child. Built-in form controls accept `label`, `hint`, and `fieldOrientation`; they only render a `Field` wrapper when a label or hint is provided.
+
+For `Checkbox` and `Switch`, `label` is the outer field label. Use `children` for inline clickable control text.
+
 `Toolbar` defaults to `density-level="3"` and `density-size="lg"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
 
 `StatusBar` defaults to `density-level="3"` and `density-size="sm"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
@@ -72,6 +77,7 @@ Supported components:
 - `Dialog`
 - `Drawer`
 - `Fade`
+- `Field`
 - `Input`
 - `LoadingSpinner`
 - `MacTrafficLights`
@@ -138,7 +144,6 @@ More/better tests
 - Add component: navigation menu
 - Add component: autocomplete
 - Add component: collapsible
-- Add component: field
 - Add component: fieldset
 - Add component: form
 - Add component: menu

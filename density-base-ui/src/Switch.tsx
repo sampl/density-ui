@@ -5,6 +5,7 @@ import type {
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
+import { Field, type FieldOrientation } from "./Field";
 
 export type SwitchEmphasis = DensityEmphasis;
 export type SwitchPresentation = Extract<DensityPresentation, "button">;
@@ -14,6 +15,8 @@ export type SwitchProps = React.ComponentPropsWithoutRef<
   typeof BaseSwitch.Root
 > & {
   label?: React.ReactNode;
+  hint?: React.ReactNode;
+  fieldOrientation?: FieldOrientation;
   thumb?: React.ReactNode;
   "density-emphasis"?: SwitchEmphasis;
   "density-presentation"?: SwitchPresentation;
@@ -27,6 +30,8 @@ export const Switch = React.forwardRef<
   const {
     children,
     label,
+    hint,
+    fieldOrientation,
     thumb,
     "density-emphasis": emphasis = "secondary",
     "density-presentation": presentation = "button",
@@ -34,7 +39,7 @@ export const Switch = React.forwardRef<
     ...rootProps
   } = props;
 
-  return (
+  const switchControl = (
     <BaseSwitch.Root
       ref={ref}
       data-dn-emphasis={emphasis}
@@ -43,8 +48,18 @@ export const Switch = React.forwardRef<
       {...rootProps}
     >
       <BaseSwitch.Thumb>{thumb}</BaseSwitch.Thumb>
-      {children ?? label}
+      {children}
     </BaseSwitch.Root>
+  );
+
+  if (label == null && hint == null) {
+    return switchControl;
+  }
+
+  return (
+    <Field label={label} hint={hint} orientation={fieldOrientation}>
+      {switchControl}
+    </Field>
   );
 });
 

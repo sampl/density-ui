@@ -6,6 +6,7 @@ import type {
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
+import { Field, type FieldOrientation } from "./Field";
 
 export type RadioEmphasis = DensityEmphasis;
 export type RadioPresentation = Extract<DensityPresentation, "button">;
@@ -21,6 +22,9 @@ export type RadioProps = React.ComponentPropsWithoutRef<
   typeof BaseRadioGroup
 > & {
   items: RadioItem[];
+  label?: React.ReactNode;
+  hint?: React.ReactNode;
+  fieldOrientation?: FieldOrientation;
   indicator?: React.ReactNode;
   renderItem?: (item: RadioItem) => React.ReactNode;
   "density-emphasis"?: RadioEmphasis;
@@ -34,6 +38,9 @@ export const Radio = React.forwardRef<
 >((props, ref) => {
   const {
     items,
+    label,
+    hint,
+    fieldOrientation,
     indicator = "●",
     renderItem,
     "density-emphasis": emphasis = "secondary",
@@ -42,7 +49,7 @@ export const Radio = React.forwardRef<
     ...groupProps
   } = props;
 
-  return (
+  const radioGroup = (
     <BaseRadioGroup ref={ref} {...groupProps}>
       {items.map((item) => (
         <BaseRadio.Root
@@ -58,6 +65,16 @@ export const Radio = React.forwardRef<
         </BaseRadio.Root>
       ))}
     </BaseRadioGroup>
+  );
+
+  if (label == null && hint == null) {
+    return radioGroup;
+  }
+
+  return (
+    <Field label={label} hint={hint} orientation={fieldOrientation}>
+      {radioGroup}
+    </Field>
   );
 });
 
