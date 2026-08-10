@@ -16,7 +16,7 @@ const wrapperStyle: React.CSSProperties = {
   gap: "0.5rem",
   boxSizing: "border-box",
   padding:
-    "calc(var(--dn-size-control-height) * 0.1875) calc(var(--dn-size-control-height) * 0.25)",
+    "calc(var(--dn-size-control-height) * 0.3125) calc(var(--dn-size-control-height) * 0.375)",
   width: "100%",
 };
 
