@@ -1,0 +1,47 @@
+.dn-base-ui-scroll-area {
+  position: relative;
+  overflow: hidden;
+  color: var(--dn-color-text);
+}
+
+.dn-base-ui-scroll-area-viewport {
+  width: 100%;
+  height: 100%;
+}
+
+.dn-base-ui-scroll-area-content {
+  min-width: 100%;
+}
+
+.dn-base-ui-scroll-area-scrollbar {
+  display: flex;
+  touch-action: none;
+  user-select: none;
+  background: var(--dn-color-surface);
+  transition: background 120ms ease;
+}
+
+.dn-base-ui-scroll-area-scrollbar:hover {
+  background: var(--dn-color-surface-hover);
+}
+
+.dn-base-ui-scroll-area-scrollbar[data-orientation="vertical"] {
+  width: 0.625rem;
+  padding: 0.125rem;
+}
+
+.dn-base-ui-scroll-area-scrollbar[data-orientation="horizontal"] {
+  flex-direction: column;
+  height: 0.625rem;
+  padding: 0.125rem;
+}
+
+.dn-base-ui-scroll-area-thumb {
+  flex: 1;
+  border-radius: var(--dn-radius-control);
+  background: var(--dn-color-border-strong);
+}
+
+.dn-base-ui-scroll-area-corner {
+  background: var(--dn-color-surface);
+}

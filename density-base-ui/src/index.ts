@@ -100,6 +100,12 @@ export { Fade } from "./Fade";
 export type { FadeDirection, FadeProps } from "./Fade";
 export { Input } from "./Input";
 export type { InputPresentation, InputProps, InputSize } from "./Input";
+export { LoadingSpinner } from "./LoadingSpinner";
+export type {
+  LoadingSpinnerEmphasis,
+  LoadingSpinnerProps,
+  LoadingSpinnerSize,
+} from "./LoadingSpinner";
 export { MacTrafficLights } from "./MacTrafficLights";
 export type {
   MacTrafficLightAction,
@@ -139,6 +145,8 @@ export type {
   PreviewCardTriggerPresentation,
   PreviewCardTriggerSize,
 } from "./PreviewCard";
+export { Progress } from "./Progress";
+export type { ProgressEmphasis, ProgressProps, ProgressSize } from "./Progress";
 export { Radio } from "./Radio";
 export type {
   RadioEmphasis,
@@ -147,6 +155,8 @@ export type {
   RadioProps,
   RadioSize,
 } from "./Radio";
+export { ScrollArea } from "./ScrollArea";
+export type { ScrollAreaOrientation, ScrollAreaProps } from "./ScrollArea";
 export { Select } from "./Select";
 export type {
   SelectButtonEmphasis,

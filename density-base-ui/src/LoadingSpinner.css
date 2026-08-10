@@ -1,0 +1,38 @@
+.dn-base-ui-loading-spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dn-size-control-gap);
+  color: var(--dn-color-text);
+  font-size: var(--dn-size-control-font);
+  line-height: var(--dn-size-control-line);
+  vertical-align: middle;
+}
+
+.dn-base-ui-loading-spinner-indicator {
+  width: calc(var(--dn-size-control-font) * 1.2);
+  height: calc(var(--dn-size-control-font) * 1.2);
+  border: max(0.125rem, calc(var(--dn-size-control-font) * 0.12)) solid
+    var(--dn-color-border);
+  border-top-color: var(--dn-color-border-strong);
+  border-radius: 50%;
+  animation: dn-base-ui-loading-spinner-spin 720ms linear infinite;
+}
+
+.dn-base-ui-loading-spinner-label {
+  color: var(--dn-color-text-secondary);
+}
+
+.dn-base-ui-loading-spinner-label-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@keyframes dn-base-ui-loading-spinner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

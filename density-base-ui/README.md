@@ -73,13 +73,16 @@ Supported components:
 - `Drawer`
 - `Fade`
 - `Input`
+- `LoadingSpinner`
 - `MacTrafficLights`
 - `PageTabs`
 - `Panel`
 - `WindowMockup`
 - `Popover`
 - `PreviewCard`
+- `Progress`
 - `Radio`
+- `ScrollArea`
 - `Select`
 - `Slider`
 - `Stat`
@@ -96,6 +99,7 @@ Supported components:
 
 Future components should keep the public API high-level:
 
+- Any new components need corresponding docs in the documentation package
 - Start with the smallest prop shape that covers the docs example
 - Prefer item objects over JSX children for repeated rows, options, tabs, and menu items
 - Add render props only when callers need to customize labels or content without controlling internal Base UI anatomy
@@ -115,9 +119,10 @@ Linting warns when component styles or inline defaults use hard-coded colors or 
 - Need a resize component to integrate with panels
 - Drawer is broken
 - Add styles for the remaining component anatomy as components need them
-- Add component: progress
-- Add component: loading spinner
-- Add component: scroll area
+
+### Private beta
+
+- Add runtime component tests for density-base-ui
 
 ### Public beta
 
