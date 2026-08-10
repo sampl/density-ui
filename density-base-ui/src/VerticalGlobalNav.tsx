@@ -1,6 +1,6 @@
 import type { DensityLevel, DensitySize } from "density-css/contract";
 import * as React from "react";
-import { Panel, type PanelLayer } from "./Panel";
+import { Panel } from "./Panel";
 
 export type VerticalGlobalNavItem = {
   id: string;
@@ -85,7 +85,7 @@ export const VerticalGlobalNav = React.forwardRef<
     <Panel
       ref={ref}
       role={role}
-      layer={Number(densityLevel) as PanelLayer}
+      density-level={densityLevel}
       size={densitySize}
       style={{ ...rootStyle, ...style }}
       {...props}

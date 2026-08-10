@@ -55,7 +55,7 @@ Controls default to `density-size="md"`. Button-like controls default to `densit
 
 `StatusBar` defaults to `density-level="3"` and `density-size="sm"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
 
-`Panel` defaults to `size="md"`, `layer={1}`, and `direction="column"`. It applies padding from the Density size token and writes `data-dn-size` and `data-dn-level`. Set `border` to use an inset outline without changing layout dimensions.
+`Panel` defaults to `size="md"`, `density-level="1"`, and `direction="column"`. It applies padding from the Density size token and writes `data-dn-size` and `data-dn-level`. Set `border` to use an inset outline without changing layout dimensions.
 
 Supported components:
 
