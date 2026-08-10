@@ -27,6 +27,11 @@ export type TabsProps = Omit<BaseTabsRootProps, "children"> & {
   "density-size"?: TabsTabSize;
 };
 
+const tabListStyle: React.CSSProperties = {
+  display: "inline-flex",
+  gap: 1,
+};
+
 export const Tabs = React.forwardRef<
   React.ComponentRef<typeof BaseTabs.Root>,
   TabsProps
@@ -45,7 +50,7 @@ export const Tabs = React.forwardRef<
 
   return (
     <BaseTabs.Root ref={ref} value={value} {...rootProps}>
-      <BaseTabs.List>
+      <BaseTabs.List style={tabListStyle}>
         {items.map((item) => (
           <BaseTabs.Tab
             key={item.id}

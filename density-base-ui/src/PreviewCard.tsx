@@ -19,7 +19,7 @@ export type PreviewCardPopupPresentation = Extract<DensityPresentation, "card">;
 export type PreviewCardProps = React.ComponentPropsWithoutRef<
   typeof BasePreviewCard.Root
 > & {
-  href: string;
+  href?: string;
   trigger?: React.ReactNode;
   title?: React.ReactNode;
   summary?: React.ReactNode;

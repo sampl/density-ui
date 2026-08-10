@@ -6,14 +6,13 @@
 .dn-base-ui-avatar {
   align-items: center;
   background: var(--dn-color-level-4);
-  border: 1px solid var(--dn-color-border);
   border-radius: 9999px;
   box-sizing: border-box;
   color: var(--dn-color-text);
   display: inline-grid;
   flex: 0 0 auto;
-  font-size: var(--dn-size-control-font);
-  font-weight: 700;
+  font-size: calc(var(--dn-size-control-font) * 0.85);
+  font-weight: 500;
   height: var(--dn-size-control-height);
   justify-content: center;
   line-height: 1;
