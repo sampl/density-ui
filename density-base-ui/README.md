@@ -14,6 +14,7 @@ React components built with Base UI for Density, a design system for data-dense 
 - `ButtonGroup` uses a native `div` because Base UI does not provide a button group primitive
 - `MacTrafficLights` uses native button elements for macOS-style window controls
 - `PageTabs` uses native button elements for document-style page tab strips
+- `Panel` uses a native `div` for padded flex layout containers
 - `Toolbar` and `StatusBar` use native `div` elements with start, middle, and end child slots
 - `Tree` composes Base UI accordion primitives internally for simple nested disclosure lists
 - Debug mode helpers set or remove `data-dn-debug-mode` on `document.body` for Density CSS diagnostics
@@ -52,6 +53,8 @@ Controls default to `density-size="md"`. Button-like controls default to `densit
 
 `StatusBar` defaults to `density-level="3"` and `density-size="sm"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
 
+`Panel` defaults to `size="md"`, `layer={1}`, and `direction="column"`. It applies padding from the Density size token and writes `data-dn-size` and `data-dn-level`. Set `border` to use an inset outline without changing layout dimensions.
+
 Supported components:
 
 - `Accordion`
@@ -68,6 +71,7 @@ Supported components:
 - `Input`
 - `MacTrafficLights`
 - `PageTabs`
+- `Panel`
 - `Popover`
 - `PreviewCard`
 - `Radio`

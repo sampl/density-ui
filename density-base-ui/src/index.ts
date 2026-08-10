@@ -105,6 +105,13 @@ export type {
   PageTabsProps,
   PageTabsRenderState,
 } from "./PageTabs";
+export { Panel } from "./Panel";
+export type {
+  PanelDirection,
+  PanelLayer,
+  PanelProps,
+  PanelSize,
+} from "./Panel";
 export { Popover } from "./Popover";
 export type {
   PopoverButtonEmphasis,
