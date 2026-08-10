@@ -98,6 +98,8 @@ export type {
   MacTrafficLightsProps,
   MacTrafficLightsSize,
 } from "./MacTrafficLights";
+export { WindowMockup } from "./WindowMockup";
+export type { WindowMockupProps } from "./WindowMockup";
 export { PageTabs } from "./PageTabs";
 export type {
   PageTabsItem,

@@ -16,6 +16,7 @@ React components built with Base UI for Density, a design system for data-dense 
 - `PageTabs` uses native button elements for document-style page tab strips
 - `Panel` uses a native `div` for padded flex layout containers
 - `Toolbar` and `StatusBar` use native `div` elements with start, middle, and end child slots
+- `WindowMockup` uses a native `div` for empty desktop app window previews
 - `Tree` composes Base UI accordion primitives internally for simple nested disclosure lists
 - `VerticalGlobalNav` uses native button elements inside `Panel` for app-wide icon navigation
 - Debug mode helpers set or remove `data-dn-debug-mode` on `document.body` for Density CSS diagnostics
@@ -74,6 +75,7 @@ Supported components:
 - `MacTrafficLights`
 - `PageTabs`
 - `Panel`
+- `WindowMockup`
 - `Popover`
 - `PreviewCard`
 - `Radio`
