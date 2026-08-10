@@ -200,3 +200,5 @@ export type {
   TreeRowPresentation,
   TreeRowSize,
 } from "./Tree";
+export { Stat } from "./Stat";
+export type { StatProps, StatSize } from "./Stat";
