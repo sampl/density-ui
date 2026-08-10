@@ -6,12 +6,16 @@ import type {
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
+import { Field, type FieldOrientation } from "./Field";
 
 export type InputEmphasis = DensityEmphasis;
 export type InputPresentation = Extract<DensityPresentation, "input">;
 export type InputSize = DensitySize;
 
 export type InputProps = BaseInputProps & {
+  label?: React.ReactNode;
+  hint?: React.ReactNode;
+  fieldOrientation?: FieldOrientation;
   "density-emphasis"?: InputEmphasis;
   "density-presentation"?: InputPresentation;
   "density-size"?: InputSize;
@@ -22,13 +26,16 @@ export const Input = React.forwardRef<
   InputProps
 >((props, ref) => {
   const {
+    label,
+    hint,
+    fieldOrientation,
     "density-emphasis": emphasis = "primary",
     "density-presentation": presentation = "input",
     "density-size": size = "md",
     ...inputProps
   } = props;
 
-  return (
+  const input = (
     <BaseInput
       ref={ref}
       data-dn-emphasis={emphasis}
@@ -36,6 +43,16 @@ export const Input = React.forwardRef<
       data-dn-size={size}
       {...inputProps}
     />
+  );
+
+  if (label == null && hint == null) {
+    return input;
+  }
+
+  return (
+    <Field label={label} hint={hint} orientation={fieldOrientation}>
+      {input}
+    </Field>
   );
 });
 

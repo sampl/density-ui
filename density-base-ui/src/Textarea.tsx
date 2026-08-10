@@ -4,6 +4,7 @@ import type {
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
+import { Field, type FieldOrientation } from "./Field";
 
 export type TextareaEmphasis = DensityEmphasis;
 export type TextareaPresentation = Extract<DensityPresentation, "input">;
@@ -11,6 +12,9 @@ export type TextareaSize = DensitySize;
 
 export type TextareaProps =
   React.TextareaHTMLAttributes<HTMLTextAreaElement> & {
+    label?: React.ReactNode;
+    hint?: React.ReactNode;
+    fieldOrientation?: FieldOrientation;
     "density-emphasis"?: TextareaEmphasis;
     "density-presentation"?: TextareaPresentation;
     "density-size"?: TextareaSize;
@@ -19,13 +23,16 @@ export type TextareaProps =
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
   (props, ref) => {
     const {
+      label,
+      hint,
+      fieldOrientation,
       "density-emphasis": emphasis = "primary",
       "density-presentation": presentation = "input",
       "density-size": size = "md",
       ...textareaProps
     } = props;
 
-    return (
+    const textarea = (
       <textarea
         ref={ref}
         data-dn-emphasis={emphasis}
@@ -33,6 +40,16 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         data-dn-size={size}
         {...textareaProps}
       />
+    );
+
+    if (label == null && hint == null) {
+      return textarea;
+    }
+
+    return (
+      <Field label={label} hint={hint} orientation={fieldOrientation}>
+        {textarea}
+      </Field>
     );
   },
 );

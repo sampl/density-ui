@@ -95,6 +95,8 @@ export type {
 } from "./Drawer";
 export { Fade } from "./Fade";
 export type { FadeDirection, FadeProps } from "./Fade";
+export { Field } from "./Field";
+export type { FieldOrientation, FieldProps } from "./Field";
 export { Input } from "./Input";
 export type { InputPresentation, InputProps, InputSize } from "./Input";
 export { Item } from "./Item";
