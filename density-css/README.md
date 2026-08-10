@@ -57,6 +57,8 @@ Component packages may consume these custom properties from private stylesheets 
 
 Color values are defined only in `src/colors.css`. Size and base token values are defined only in `src/sizes.css` and `src/tokens.css`. Other CSS files must use Density variables, enforced by Stylelint.
 
+---
+
 ## TODO
 
 ## Private alpha

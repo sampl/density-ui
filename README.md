@@ -1,18 +1,20 @@
 # Density UI
 
-The main package for Density, a design system for data-dense user interfaces.
+The main package for Density, a design system for data-dense user interfaces. This README represents docs for the repo itself and general todos; all package-level TODOs live in their respective package README files.
 
 ## Packages
 
 - `/density-css` - shared token and attribute-driven presentation API for Density
 - `/density-base-ui` - accessible React components that consume Density CSS and own their Base UI-specific anatomy styles
 
+---
+
 ## TODO
 
 ## Private alpha
 
 - Add linters
-- Add AGENTS.md prompts
+- Add shared AGENTS.md prompts for each package
 
 ## Public beta
 
