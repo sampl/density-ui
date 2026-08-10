@@ -30,9 +30,9 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
         data-dn-level={layer}
         data-dn-size={size}
         style={{
-          ...style,
           display: "flex",
           flexDirection: direction,
+          gap: "var(--dn-size-control-gap)",
           padding: "var(--dn-size-control-gap)",
           ...(border
             ? {
@@ -40,6 +40,7 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
                 outlineOffset: "-1px",
               }
             : {}),
+          ...style,
         }}
         {...panelProps}
       />
