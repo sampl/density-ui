@@ -15,6 +15,8 @@ export type ButtonProps = BaseButtonProps & {
   "density-emphasis"?: ButtonEmphasis;
   "density-presentation"?: ButtonPresentation;
   "density-size"?: ButtonSize;
+  rounded?: boolean;
+  square?: boolean;
 };
 
 export const Button = React.forwardRef<
@@ -25,8 +27,22 @@ export const Button = React.forwardRef<
     "density-emphasis": emphasis = "secondary",
     "density-presentation": presentation = "button",
     "density-size": size = "md",
+    rounded = false,
+    square = false,
+    style,
     ...buttonProps
   } = props;
+
+  const shapeStyle: React.CSSProperties = {
+    ...(rounded ? { borderRadius: 9999 } : null),
+    ...(square ? { aspectRatio: "1 / 1", padding: 0 } : null),
+  };
+  const buttonStyle: ButtonProps["style"] =
+    rounded || square
+      ? typeof style === "function"
+        ? (state) => ({ ...style(state), ...shapeStyle })
+        : { ...style, ...shapeStyle }
+      : style;
 
   return (
     <BaseButton
@@ -34,6 +50,7 @@ export const Button = React.forwardRef<
       data-dn-emphasis={emphasis}
       data-dn-presentation={presentation}
       data-dn-size={size}
+      style={buttonStyle}
       {...buttonProps}
     />
   );
