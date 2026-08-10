@@ -1,0 +1,20 @@
+:where([data-dn-presentation="table"]) {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+:where([data-dn-presentation="table"] th),
+:where([data-dn-presentation="table"] td) {
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+:where([data-dn-presentation="table"] th) {
+  font-weight: 600;
+}
+
+:where([data-dn-presentation="table"] tr + tr) {
+  border-top: 1px solid var(--dn-color-border);
+}
