@@ -38,18 +38,20 @@ export const Tabs = React.forwardRef<
     "density-emphasis": emphasis = "secondary",
     "density-presentation": presentation = "button",
     "density-size": size = "md",
+    value,
     ...rootProps
   } = props;
+  const activeValue = value ?? items.find((item) => !item.disabled)?.id;
 
   return (
-    <BaseTabs.Root ref={ref} {...rootProps}>
+    <BaseTabs.Root ref={ref} value={value} {...rootProps}>
       <BaseTabs.List>
         {items.map((item) => (
           <BaseTabs.Tab
             key={item.id}
             value={item.id}
             disabled={item.disabled}
-            data-dn-emphasis={emphasis}
+            data-dn-emphasis={item.id === activeValue ? emphasis : "ghost"}
             data-dn-presentation={presentation}
             data-dn-size={size}
           >

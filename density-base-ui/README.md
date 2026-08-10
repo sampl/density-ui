@@ -115,14 +115,14 @@ Linting warns when component styles or inline defaults use hard-coded colors or 
 - Need a resize component to integrate with panels
 - Drawer is broken
 - Add styles for the remaining component anatomy as components need them
-- Add component: navigation menu
-- Add component: number field
 - Add component: progress
+- Add component: loading spinner
 - Add component: scroll area
-- For the tabs component (not page tabs), non-active tabs should have a ghost button style.
 
 ### Public beta
 
+- Add component: number input field
+- Add component: navigation menu
 - Add component: autocomplete
 - Add component: collapsible
 - Add component: field
