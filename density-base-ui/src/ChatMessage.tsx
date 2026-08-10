@@ -1,9 +1,11 @@
 import * as React from "react";
 
 export type ChatMessageAuthor = "user" | "agent";
+export type ChatMessageSize = "sm" | "md";
 
 export type ChatMessageProps = React.HTMLAttributes<HTMLElement> & {
   author: ChatMessageAuthor;
+  size?: ChatMessageSize;
 };
 
 const chatMessageBaseStyle: React.CSSProperties = {
@@ -14,30 +16,51 @@ const chatMessageBaseStyle: React.CSSProperties = {
   lineHeight: 1.45,
 };
 
-const chatMessageAuthorStyles: Record<ChatMessageAuthor, React.CSSProperties> = {
-  agent: {
-    marginRight: "auto",
+const chatMessageAuthorStyles: Record<ChatMessageAuthor, React.CSSProperties> =
+  {
+    agent: {
+      marginRight: "auto",
+    },
+    user: {
+      width: "fit-content",
+      marginLeft: "auto",
+      padding: "0.75rem",
+      background: "var(--dn-color-level-3)",
+    },
+  };
+
+const chatMessageSizeStyles: Record<ChatMessageSize, React.CSSProperties> = {
+  sm: {
+    maxWidth: "26rem",
+    fontSize: "var(--dn-size-xs-font)",
+    lineHeight: 1.4,
   },
-  user: {
-    width: "fit-content",
-    marginLeft: "auto",
-    padding: "0.75rem",
-    background: "var(--dn-color-level-3)",
-  },
+  md: {},
 };
+
+const chatMessageUserSizeStyles: Record<ChatMessageSize, React.CSSProperties> =
+  {
+    sm: {
+      padding: "0.5rem",
+    },
+    md: {},
+  };
 
 export const ChatMessage = React.forwardRef<HTMLElement, ChatMessageProps>(
   (props, ref) => {
-    const { author, style, ...messageProps } = props;
+    const { author, size = "md", style, ...messageProps } = props;
 
     return (
       <article
         ref={ref}
         {...messageProps}
         data-dn-author={author}
+        data-dn-size={size}
         style={{
           ...chatMessageBaseStyle,
           ...chatMessageAuthorStyles[author],
+          ...chatMessageSizeStyles[size],
+          ...(author === "user" ? chatMessageUserSizeStyles[size] : null),
           ...style,
         }}
       />

@@ -43,7 +43,11 @@ export type {
 export { CheckboxGroup } from "./CheckboxGroup";
 export type { CheckboxGroupItem, CheckboxGroupProps } from "./CheckboxGroup";
 export { ChatMessage } from "./ChatMessage";
-export type { ChatMessageAuthor, ChatMessageProps } from "./ChatMessage";
+export type {
+  ChatMessageAuthor,
+  ChatMessageProps,
+  ChatMessageSize,
+} from "./ChatMessage";
 export { Combobox } from "./Combobox";
 export type {
   ComboboxButtonEmphasis,
