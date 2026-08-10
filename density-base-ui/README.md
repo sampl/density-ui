@@ -17,6 +17,7 @@ React components built with Base UI for Density, a design system for data-dense 
 - `Panel` uses a native `div` for padded flex layout containers
 - `Toolbar` and `StatusBar` use native `div` elements with start, middle, and end child slots
 - `Tree` composes Base UI accordion primitives internally for simple nested disclosure lists
+- `VerticalGlobalNav` uses native button elements inside `Panel` for app-wide icon navigation
 - Debug mode helpers set or remove `data-dn-debug-mode` on `document.body` for Density CSS diagnostics
 
 ## API
@@ -88,6 +89,7 @@ Supported components:
 - `Toolbar`
 - `Toggle`
 - `ToggleGroup`
+- `VerticalGlobalNav`
 
 Future components should keep the public API high-level:
 
@@ -109,7 +111,6 @@ Linting warns when component styles or inline defaults use hard-coded colors or 
 - Need a resize component to integrate with panels
 - Drawer is broken
 - For the AI input box component - give the wrapper a presentation=input, and use a one-off text area inside. Add a large button icon for the send button inside the presentation=input div
-- The ide example in density-www has a left sidebar, let’s ensure this is a density-base-ui component under “navigation” (under components) and call it vertical global nav. It should wrap panel.
 - Add styles for the remaining component anatomy as components need them
 - Add component: navigation menu
 - Add component: number field

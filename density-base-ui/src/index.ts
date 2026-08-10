@@ -41,10 +41,7 @@ export type {
   CheckboxSize,
 } from "./Checkbox";
 export { CheckboxGroup } from "./CheckboxGroup";
-export type {
-  CheckboxGroupItem,
-  CheckboxGroupProps,
-} from "./CheckboxGroup";
+export type { CheckboxGroupItem, CheckboxGroupProps } from "./CheckboxGroup";
 export { ChatMessage } from "./ChatMessage";
 export type { ChatMessageAuthor, ChatMessageProps } from "./ChatMessage";
 export { Combobox } from "./Combobox";
@@ -204,3 +201,9 @@ export type {
 } from "./Tree";
 export { Stat } from "./Stat";
 export type { StatProps, StatSize } from "./Stat";
+export { VerticalGlobalNav } from "./VerticalGlobalNav";
+export type {
+  VerticalGlobalNavItem,
+  VerticalGlobalNavProps,
+  VerticalGlobalNavRenderState,
+} from "./VerticalGlobalNav";
