@@ -28,7 +28,6 @@ const rootStyle: React.CSSProperties = {
   display: "flex",
   alignItems: "end",
   minWidth: 0,
-  overflow: "hidden",
   borderBottom: "1px solid var(--dn-color-border)",
   background: "var(--dn-color-level-2)",
 };
@@ -63,7 +62,7 @@ const activeTabStyle: React.CSSProperties = {
   background: "var(--dn-color-level-1)",
   borderBottomColor: "var(--dn-color-level-1)",
   color: "var(--dn-color-text)",
-  fontWeight: 600,
+  fontWeight: 500,
   zIndex: 1,
 };
 
