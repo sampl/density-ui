@@ -40,6 +40,7 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
           flexDirection: direction,
           gap: "var(--dn-size-control-gap)",
           padding: "var(--dn-size-control-gap)",
+          width: "100%",
           ...(border
             ? {
                 outline: "1px solid var(--dn-color-border)",
