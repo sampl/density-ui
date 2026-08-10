@@ -10,6 +10,17 @@ import "./Item.css";
 export type ItemEmphasis = DensityEmphasis;
 export type ItemSize = DensitySize;
 
+const itemSubtitleSizeBySize: Record<ItemSize, ItemSize> = {
+  "2xs": "2xs",
+  xs: "2xs",
+  sm: "xs",
+  md: "sm",
+  lg: "md",
+  xl: "lg",
+  "2xl": "xl",
+  "3xl": "2xl",
+};
+
 type ItemOwnProps = {
   title: React.ReactNode;
   subtitle?: React.ReactNode;
@@ -40,6 +51,7 @@ export const Item = React.forwardRef<HTMLElement, ItemProps>((props, ref) => {
     ...itemProps
   } = props;
   const Component = (as ?? "button") as React.ElementType;
+  const subtitleSize = itemSubtitleSizeBySize[size];
   const itemClassName = className
     ? `dn-base-ui-item ${className}`
     : "dn-base-ui-item";
@@ -69,7 +81,7 @@ export const Item = React.forwardRef<HTMLElement, ItemProps>((props, ref) => {
             className="dn-base-ui-item-subtitle"
             data-dn-emphasis="secondary"
             data-dn-presentation="label"
-            data-dn-size={size}
+            data-dn-size={subtitleSize}
           >
             {subtitle}
           </span>

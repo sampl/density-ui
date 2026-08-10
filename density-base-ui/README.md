@@ -98,7 +98,7 @@ Supported components:
 - `ToggleGroup`
 - `VerticalGlobalNav`
 
-`Item` is the shared row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"`, while its title and subtitle render nested label presentation spans so text sizing and truncation stay predictable. Its wrapper intentionally grows to fit stacked title/subtitle content instead of inheriting the fixed button height. Use its `as` prop when a Base UI primitive needs Item anatomy without losing its own accessibility and state wiring.
+`Item` is the shared row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"`, while its title and subtitle render nested label presentation spans so text sizing and truncation stay predictable. The subtitle renders one Density size smaller than the Item size, clamped at `2xs`. Its wrapper intentionally grows to fit stacked title/subtitle content instead of inheriting the fixed button height. Use its `as` prop when a Base UI primitive needs Item anatomy without losing its own accessibility and state wiring.
 
 Future components should keep the public API high-level:
 
