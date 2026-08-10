@@ -103,9 +103,22 @@ Linting warns when component styles or inline defaults use hard-coded colors or 
 
 ### Private alpha
 
+- Add a fade component that takes a layers/level property and creates a gradient fade from that level background color to transparent. Add optional children that appear above the fade. Use this for the article on the trading example.
+- Need a resize component to integrate with panels
+- Drawer is broken
+- For the AI input box component - give the wrapper a presentation=input, and use a one-off text area inside. Add a large button icon for the send button inside the presentation=input div
+- The ide example in density-www has a left sidebar, let’s ensure this is a density-base-ui component under “navigation” (under components) and call it vertical global nav. It should wrap panel.
+- Add an avatar component to density base ui, and use it in the AI chat example left sidebar at the bottom. Add a top toolbar to the trading terminal that contains the tabs, and add the avatar to the upper right there. Add it to the bottom of the IDE example left sidebar.
 - Add styles for the remaining component anatomy as components need them
-- Add component: autocomplete
 - Add component: avatar
+- Add component: navigation menu
+- Add component: number field
+- Add component: progress
+- Add component: scroll area
+
+### Public beta
+
+- Add component: autocomplete
 - Add component: collapsible
 - Add component: field
 - Add component: fieldset
@@ -113,16 +126,9 @@ Linting warns when component styles or inline defaults use hard-coded colors or 
 - Add component: menu
 - Add component: menubar
 - Add component: meter
-- Add component: navigation menu
-- Add component: number field
 - Add component: otp field
-- Add component: progress
-- Add component: scroll area
 - Add component: separator
 - Add component: toast
-
-### Public beta
-
 - Compare vs other design systems?
 - Set up npm package
 
