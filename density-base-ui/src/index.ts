@@ -18,6 +18,8 @@ export type {
   AlertDialogPopupPresentation,
   AlertDialogProps,
 } from "./AlertDialog";
+export { Avatar } from "./Avatar";
+export type { AvatarProps, AvatarSize } from "./Avatar";
 export { Button } from "./Button";
 export type {
   ButtonEmphasis,

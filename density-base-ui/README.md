@@ -59,6 +59,7 @@ Supported components:
 
 - `Accordion`
 - `AlertDialog`
+- `Avatar`
 - `Button`
 - `ButtonGroup`
 - `Checkbox`
@@ -109,9 +110,7 @@ Linting warns when component styles or inline defaults use hard-coded colors or 
 - Drawer is broken
 - For the AI input box component - give the wrapper a presentation=input, and use a one-off text area inside. Add a large button icon for the send button inside the presentation=input div
 - The ide example in density-www has a left sidebar, let’s ensure this is a density-base-ui component under “navigation” (under components) and call it vertical global nav. It should wrap panel.
-- Add an avatar component to density base ui, and use it in the AI chat example left sidebar at the bottom. Add a top toolbar to the trading terminal that contains the tabs, and add the avatar to the upper right there. Add it to the bottom of the IDE example left sidebar.
 - Add styles for the remaining component anatomy as components need them
-- Add component: avatar
 - Add component: navigation menu
 - Add component: number field
 - Add component: progress

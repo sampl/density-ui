@@ -1,0 +1,40 @@
+/*
+ * Avatar owns circular image/fallback anatomy locally; shared colors and size
+ * values still come from density-css tokens.
+ */
+
+.dn-base-ui-avatar {
+  align-items: center;
+  background: var(--dn-color-level-4);
+  border: 1px solid var(--dn-color-border);
+  border-radius: 9999px;
+  box-sizing: border-box;
+  color: var(--dn-color-text);
+  display: inline-grid;
+  flex: 0 0 auto;
+  font-size: var(--dn-size-control-font);
+  font-weight: 700;
+  height: var(--dn-size-control-height);
+  justify-content: center;
+  line-height: 1;
+  overflow: hidden;
+  text-transform: uppercase;
+  user-select: none;
+  vertical-align: middle;
+  width: var(--dn-size-control-height);
+}
+
+.dn-base-ui-avatar-image {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.dn-base-ui-avatar-fallback {
+  align-items: center;
+  display: inline-grid;
+  height: 100%;
+  justify-content: center;
+  width: 100%;
+}
