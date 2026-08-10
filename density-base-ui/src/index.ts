@@ -220,7 +220,7 @@ export type {
   TreeRowSize,
 } from "./Tree";
 export { Stat } from "./Stat";
-export type { StatProps, StatSize } from "./Stat";
+export type { StatEmphasis, StatProps, StatSize } from "./Stat";
 export { VerticalGlobalNav } from "./VerticalGlobalNav";
 export type {
   VerticalGlobalNavItem,
