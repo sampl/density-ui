@@ -44,6 +44,8 @@ export { CheckboxGroup } from "./CheckboxGroup";
 export type { CheckboxGroupItem, CheckboxGroupProps } from "./CheckboxGroup";
 export { ChatMessage } from "./ChatMessage";
 export type { ChatMessageAuthor, ChatMessageProps } from "./ChatMessage";
+export { ChatInput } from "./ChatInput";
+export type { ChatInputProps } from "./ChatInput";
 export { Combobox } from "./Combobox";
 export type {
   ComboboxButtonEmphasis,

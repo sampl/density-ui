@@ -21,7 +21,7 @@ Density currently supports:
 - `data-dn-mac-traffic-lights` and `data-dn-mac-traffic-light` for macOS-style window controls
 - `data-dn-debug-mode` on `body` for visual diagnostics of Density attributes
 
-The default component and label size is `md`. Labels use their own typography variables, so a label without `data-dn-size` does not inherit a surrounding control's size. Buttons and single-line inputs with the same `data-dn-size` use the same height. Multiline text fields share the same size typography while keeping their own multiline sizing.
+The default component and label size is `md`. Labels use their own typography variables, so a label without `data-dn-size` does not inherit a surrounding control's size. Buttons and single-line inputs with the same `data-dn-size` use the same minimum height. Multiline text fields share the same size typography while keeping their own multiline sizing.
 
 Light mode is the default, and `data-density-color-mode="light"` or `data-density-color-mode="dark"` can be set on any ancestor to theme that subtree.
 

@@ -1,0 +1,114 @@
+import * as React from "react";
+import type { DensityEmphasis, DensitySize } from "density-css/contract";
+import { Button } from "./Button";
+
+export type ChatInputProps =
+  React.TextareaHTMLAttributes<HTMLTextAreaElement> & {
+    "density-emphasis"?: DensityEmphasis;
+    "density-size"?: DensitySize;
+    optionsContent?: React.ReactNode;
+  };
+
+const wrapperStyle: React.CSSProperties = {
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "stretch",
+  gap: "0.5rem",
+  boxSizing: "border-box",
+  padding:
+    "calc(var(--dn-size-control-height) * 0.1875) calc(var(--dn-size-control-height) * 0.25)",
+  width: "100%",
+};
+
+const textareaStyle: React.CSSProperties = {
+  width: "100%",
+  minWidth: 0,
+  minHeight: "2rem",
+  fieldSizing: "content",
+  resize: "none",
+  overflowY: "auto",
+  border: 0,
+  outline: 0,
+  padding: 0,
+  background: "transparent",
+  color: "inherit",
+  font: "inherit",
+};
+
+const controlsRowStyle: React.CSSProperties = {
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "flex-end",
+  gap: "0.5rem",
+  width: "100%",
+};
+
+const optionsStyle: React.CSSProperties = {
+  flex: "0 0 auto",
+};
+
+const sendIconStyle: React.CSSProperties = {
+  display: "block",
+};
+
+export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
+  (props, ref) => {
+    const {
+      "density-emphasis": emphasis = "primary",
+      "density-size": size = "md",
+      optionsContent,
+      rows = 1,
+      style,
+      ...textareaProps
+    } = props;
+
+    return (
+      <div
+        data-dn-emphasis={emphasis}
+        data-dn-presentation="input"
+        data-dn-size={size}
+        density-presentation="input"
+        style={wrapperStyle}
+      >
+        <textarea
+          ref={ref}
+          rows={rows}
+          style={{ ...textareaStyle, ...style }}
+          {...textareaProps}
+        />
+        <div style={controlsRowStyle}>
+          {optionsContent ? (
+            <div style={optionsStyle}>{optionsContent}</div>
+          ) : null}
+          <Button
+            aria-label="Send message"
+            density-emphasis="primary"
+            density-size="lg"
+            rounded
+            square
+            type="submit"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              focusable="false"
+              height="18"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              style={sendIconStyle}
+              viewBox="0 0 24 24"
+              width="18"
+            >
+              <path d="m12 19 0-14" />
+              <path d="m5 12 7-7 7 7" />
+            </svg>
+          </Button>
+        </div>
+      </div>
+    );
+  },
+);
+
+ChatInput.displayName = "ChatInput";

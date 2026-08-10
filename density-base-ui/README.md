@@ -114,7 +114,6 @@ Linting warns when component styles or inline defaults use hard-coded colors or 
 
 - Need a resize component to integrate with panels
 - Drawer is broken
-- For the AI input box component - give the wrapper a presentation=input, and use a one-off text area inside. Add a large button icon for the send button inside the presentation=input div
 - Add styles for the remaining component anatomy as components need them
 - Add component: navigation menu
 - Add component: number field
