@@ -71,6 +71,7 @@ Supported components:
 - `ContextMenu`
 - `Dialog`
 - `Drawer`
+- `Fade`
 - `Input`
 - `MacTrafficLights`
 - `PageTabs`
@@ -111,7 +112,6 @@ Linting warns when component styles or inline defaults use hard-coded colors or 
 
 ### Private alpha
 
-- Add a fade component that takes a layers/level property and creates a gradient fade from that level background color to transparent. Add optional children that appear above the fade. The fade should have a direction prop, ie fade-out-top, fade-out-bottom etc to indicate its direction. Use a fade at the bottom of the article on the Trading example in density-www.
 - Need a resize component to integrate with panels
 - Drawer is broken
 - For the AI input box component - give the wrapper a presentation=input, and use a one-off text area inside. Add a large button icon for the send button inside the presentation=input div
@@ -120,6 +120,7 @@ Linting warns when component styles or inline defaults use hard-coded colors or 
 - Add component: number field
 - Add component: progress
 - Add component: scroll area
+- For the tabs component (not page tabs), non-active tabs should have a ghost button style.
 
 ### Public beta
 

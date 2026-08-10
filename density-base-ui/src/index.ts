@@ -90,6 +90,8 @@ export type {
   DrawerPopupPresentation,
   DrawerProps,
 } from "./Drawer";
+export { Fade } from "./Fade";
+export type { FadeDirection, FadeProps } from "./Fade";
 export { Input } from "./Input";
 export type { InputPresentation, InputProps, InputSize } from "./Input";
 export { MacTrafficLights } from "./MacTrafficLights";

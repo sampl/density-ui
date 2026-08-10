@@ -1,0 +1,70 @@
+.dn-base-ui-fade {
+  --dn-fade-size: 64px;
+
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  pointer-events: none;
+}
+
+.dn-base-ui-fade[data-dn-fade-direction="fade-out-top"] {
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: var(--dn-fade-size);
+}
+
+.dn-base-ui-fade[data-dn-fade-direction="fade-out-right"] {
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: var(--dn-fade-size);
+}
+
+.dn-base-ui-fade[data-dn-fade-direction="fade-out-bottom"] {
+  inset-block-end: 0;
+  inset-inline: 0;
+  height: var(--dn-fade-size);
+}
+
+.dn-base-ui-fade[data-dn-fade-direction="fade-out-left"] {
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--dn-fade-size);
+}
+
+.dn-base-ui-fade-gradient,
+.dn-base-ui-fade-content {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+}
+
+.dn-base-ui-fade-gradient {
+  pointer-events: none;
+}
+
+.dn-base-ui-fade-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  pointer-events: auto;
+}
+
+.dn-base-ui-fade[data-dn-fade-direction="fade-out-top"]
+  .dn-base-ui-fade-gradient {
+  background: linear-gradient(to bottom, var(--dn-fade-color), transparent);
+}
+
+.dn-base-ui-fade[data-dn-fade-direction="fade-out-right"]
+  .dn-base-ui-fade-gradient {
+  background: linear-gradient(to left, var(--dn-fade-color), transparent);
+}
+
+.dn-base-ui-fade[data-dn-fade-direction="fade-out-bottom"]
+  .dn-base-ui-fade-gradient {
+  background: linear-gradient(to top, var(--dn-fade-color), transparent);
+}
+
+.dn-base-ui-fade[data-dn-fade-direction="fade-out-left"]
+  .dn-base-ui-fade-gradient {
+  background: linear-gradient(to right, var(--dn-fade-color), transparent);
+}
