@@ -5,12 +5,14 @@ import "./LoadingSpinner.css";
 
 export type LoadingSpinnerEmphasis = DensityEmphasis;
 export type LoadingSpinnerSize = DensitySize;
+export type LoadingSpinnerOrientation = "horizontal" | "vertical";
 
 export type LoadingSpinnerProps = React.HTMLAttributes<HTMLSpanElement> & {
   label?: React.ReactNode;
   showLabel?: boolean;
   emphasis?: LoadingSpinnerEmphasis;
   size?: LoadingSpinnerSize;
+  orientation?: LoadingSpinnerOrientation;
 };
 
 export function LoadingSpinner({
@@ -19,6 +21,7 @@ export function LoadingSpinner({
   showLabel = false,
   emphasis: densityEmphasis,
   size: densitySize,
+  orientation = "horizontal",
   ...props
 }: LoadingSpinnerProps) {
   const hasLabel = label !== undefined && label !== null;
@@ -30,8 +33,9 @@ export function LoadingSpinner({
       className={["dn-base-ui-loading-spinner", className]
         .filter(Boolean)
         .join(" ")}
-      data-density-emphasis={densityEmphasis}
-      data-density-size={densitySize}
+      data-dn-emphasis={densityEmphasis}
+      data-dn-orientation={orientation}
+      data-dn-size={densitySize}
       role={hasLabel ? "status" : undefined}
     >
       <span className="dn-base-ui-loading-spinner-indicator" />

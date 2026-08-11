@@ -39,6 +39,9 @@ describe("Combobox", () => {
     expect(comfortableOption.getAttribute("data-dn-presentation")).toBe(
       "button",
     );
+    expect(
+      comfortableOption.classList.contains("dn-base-ui-combobox-item"),
+    ).toBe(true);
 
     await user.click(comfortableOption);
 
@@ -51,6 +54,31 @@ describe("Combobox", () => {
     await user.type(input, "missing");
 
     expect(await screen.findByText("No density found")).toBeTruthy();
+  });
+
+  it("does not call onValueChange for disabled options", async () => {
+    const onValueChange = vi.fn();
+    const user = userEvent.setup();
+
+    render(
+      <Combobox
+        items={densityItems}
+        placeholder="Pick density"
+        value=""
+        onValueChange={onValueChange}
+      />,
+    );
+
+    await user.type(screen.getByRole("combobox"), "disabled");
+
+    const disabledOption = await screen.findByRole("option", {
+      name: "Disabled",
+    });
+    expect(disabledOption.getAttribute("aria-disabled")).toBe("true");
+
+    await user.click(disabledOption);
+
+    expect(onValueChange).not.toHaveBeenCalled();
   });
 
   it("applies explicit padding to the popup", async () => {

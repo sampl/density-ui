@@ -128,6 +128,7 @@ export type { ListItemProps, ListItemSize } from "./ListItem";
 export { LoadingSpinner } from "./LoadingSpinner";
 export type {
   LoadingSpinnerEmphasis,
+  LoadingSpinnerOrientation,
   LoadingSpinnerProps,
   LoadingSpinnerSize,
 } from "./LoadingSpinner";

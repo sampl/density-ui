@@ -8,6 +8,7 @@ import type {
 } from "density-css/contract";
 import { Field, type FieldOrientation } from "./Field";
 import { ListItem } from "./ListItem";
+import "./Combobox.css";
 
 export type ComboboxButtonEmphasis = DensityEmphasis;
 export type ComboboxButtonSize = DensitySize;
@@ -47,8 +48,9 @@ const ComboboxInputGroup = (props: ComboboxInputGroupProps) => {
   } = props;
 
   return (
-    <BaseCombobox.InputGroup>
+    <BaseCombobox.InputGroup className="dn-base-ui-combobox-input-group">
       <BaseCombobox.Input
+        className="dn-base-ui-combobox-input"
         id={id}
         aria-describedby={ariaDescribedBy}
         aria-labelledby={ariaLabelledBy}
@@ -59,6 +61,7 @@ const ComboboxInputGroup = (props: ComboboxInputGroupProps) => {
       />
       <ListItem
         as={BaseCombobox.Trigger}
+        className="dn-base-ui-combobox-trigger"
         title={trigger}
         size={size}
       />
@@ -136,15 +139,18 @@ export const Combobox = (props: ComboboxProps) => {
             data-dn-presentation={popupPresentation}
             data-dn-padding={padding}
           >
-            <BaseCombobox.Empty>{emptyLabel}</BaseCombobox.Empty>
-            <BaseCombobox.List>
+            <BaseCombobox.Empty className="dn-base-ui-combobox-empty">
+              {emptyLabel}
+            </BaseCombobox.Empty>
+            <BaseCombobox.List className="dn-base-ui-combobox-list">
               {(item: ComboboxItem) => (
                 <ListItem
                   as={BaseCombobox.Item}
                   key={item.value}
+                  className="dn-base-ui-combobox-item"
                   title={renderItem ? renderItem(item) : item.label}
                   childrenStart={
-                    <BaseCombobox.ItemIndicator>
+                    <BaseCombobox.ItemIndicator className="dn-base-ui-combobox-item-indicator">
                       {indicator}
                     </BaseCombobox.ItemIndicator>
                   }

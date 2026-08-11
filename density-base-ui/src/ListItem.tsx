@@ -1,5 +1,5 @@
 import * as React from "react";
-import type { DensitySize } from "density-css/contract";
+import type { DensityEmphasis, DensitySize } from "density-css/contract";
 import "./ListItem.css";
 
 // ListItem is the shared row anatomy for button-like controls that need more than
@@ -8,6 +8,7 @@ import "./ListItem.css";
 // Consumers can swap the root with `as` so Base UI primitives keep their
 // accessibility behavior and state wiring.
 export type ListItemSize = DensitySize;
+export type ListItemEmphasis = DensityEmphasis;
 
 const listItemSubtitleSizeBySize: Record<ListItemSize, ListItemSize> = {
   "2xs": "2xs",
@@ -50,6 +51,10 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
     } = props;
     const Component = (as ?? "button") as React.ElementType;
     const subtitleSize = listItemSubtitleSizeBySize[size];
+    const listItemDataProps = listItemProps as {
+      "data-dn-emphasis"?: ListItemEmphasis;
+    };
+    const emphasis = listItemDataProps["data-dn-emphasis"] ?? "ghost";
     const listItemClassName = className
       ? `dn-base-ui-list-item ${className}`
       : "dn-base-ui-list-item";
@@ -59,7 +64,7 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
         ref={ref}
         className={listItemClassName}
         {...listItemProps}
-        data-dn-emphasis="ghost"
+        data-dn-emphasis={emphasis}
         data-dn-presentation="button"
         data-dn-size={size}
       >

@@ -70,7 +70,11 @@ export const RadioGroup = React.forwardRef<
               {indicator}
             </BaseRadio.Indicator>
           </span>
-          {renderItem ? renderItem(item) : item.label}
+          {renderItem ? (
+            renderItem(item)
+          ) : (
+            <span data-dn-presentation="label">{item.label}</span>
+          )}
         </BaseRadio.Root>
       ))}
     </BaseRadioGroup>

@@ -7,6 +7,8 @@ import type {
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
+import { ListItem } from "./ListItem";
+import "./ContextMenu.css";
 
 export type ContextMenuItemEmphasis = DensityEmphasis;
 export type ContextMenuItemPresentation = Extract<
@@ -70,26 +72,49 @@ export const ContextMenu = (props: ContextMenuProps) => {
       <BaseContextMenu.Portal>
         <BaseContextMenu.Positioner>
           <BaseContextMenu.Popup
+            className="dn-base-ui-context-menu-popup"
             data-dn-depth={depth}
             data-dn-presentation={popupPresentation}
             data-dn-padding={padding}
           >
             {items.map((item) => {
               if (item.type === "separator") {
-                return <BaseContextMenu.Separator key={item.id} />;
+                return (
+                  <BaseContextMenu.Separator
+                    key={item.id}
+                    className="dn-base-ui-context-menu-separator"
+                  />
+                );
+              }
+
+              if (renderItem) {
+                return (
+                  <BaseContextMenu.Item
+                    key={item.id}
+                    className="dn-base-ui-context-menu-item"
+                    disabled={item.disabled}
+                    onClick={item.onClick}
+                    data-dn-emphasis={emphasis}
+                    data-dn-presentation={presentation}
+                    data-dn-size={size}
+                  >
+                    {renderItem(item)}
+                  </BaseContextMenu.Item>
+                );
               }
 
               return (
-                <BaseContextMenu.Item
+                <ListItem
+                  as={BaseContextMenu.Item}
                   key={item.id}
+                  className="dn-base-ui-context-menu-item"
+                  title={item.label}
                   disabled={item.disabled}
                   onClick={item.onClick}
                   data-dn-emphasis={emphasis}
                   data-dn-presentation={presentation}
-                  data-dn-size={size}
-                >
-                  {renderItem ? renderItem(item) : item.label}
-                </BaseContextMenu.Item>
+                  size={size}
+                />
               );
             })}
           </BaseContextMenu.Popup>

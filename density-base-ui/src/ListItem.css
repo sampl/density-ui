@@ -6,7 +6,7 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   justify-content: stretch;
-  gap: 0.5rem;
+  gap: var(--dn-size-control-gap);
   height: auto;
   min-height: var(--dn-size-control-height);
   max-width: 100%;

@@ -8,12 +8,18 @@
   vertical-align: middle;
 }
 
+.dn-base-ui-loading-spinner[data-dn-orientation="vertical"] {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
 .dn-base-ui-loading-spinner-indicator {
   width: calc(var(--dn-size-control-font) * 1.2);
   height: calc(var(--dn-size-control-font) * 1.2);
   border: max(0.125rem, calc(var(--dn-size-control-font) * 0.12)) solid
     var(--dn-color-border);
-  border-top-color: var(--dn-color-border-strong);
+  border-top-color: var(--dn-color-accent);
   border-radius: 50%;
   animation: dn-base-ui-loading-spinner-spin 720ms linear infinite;
 }

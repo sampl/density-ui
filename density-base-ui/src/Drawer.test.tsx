@@ -31,6 +31,12 @@ describe("Drawer", () => {
           .closest(".dn-base-ui-drawer-popup")
           ?.getAttribute("data-dn-presentation"),
       ).toBe("overlay");
+      expect(
+        screen
+          .getByText("Drawer content")
+          .closest(".dn-base-ui-drawer-content")
+          ?.classList.contains("dn-base-ui-drawer-content"),
+      ).toBe(true);
     },
   );
 });

@@ -2,20 +2,28 @@
   display: inline-grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: var(--dn-size-control-gap);
+  gap: calc(var(--dn-size-control-gap) * 0.875);
+  color: var(--dn-color-text);
+  font-size: var(--dn-size-control-font);
+  line-height: var(--dn-size-control-line);
   text-align: left;
 }
 
 .dn-base-ui-radio-control {
   display: grid;
   place-items: center;
-  width: 1em;
-  min-width: 1em;
-  height: 1em;
-  border: 1px solid var(--dn-color-border-strong);
+  width: calc(var(--dn-size-control-font) * 1.08);
+  min-width: calc(var(--dn-size-control-font) * 1.08);
+  height: calc(var(--dn-size-control-font) * 1.08);
+  border: 1px solid var(--dn-color-border);
   border-radius: 999px;
+  background: var(--dn-color-surface);
   color: transparent;
   line-height: 1;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease;
 }
 
 .dn-base-ui-radio-indicator {
@@ -30,9 +38,28 @@
 
 .dn-base-ui-radio[data-checked] .dn-base-ui-radio-control {
   border-color: var(--dn-color-accent);
-  background: var(--dn-color-surface-active);
+  background: color-mix(
+    in srgb,
+    var(--dn-color-accent) 12%,
+    var(--dn-color-surface)
+  );
+}
+
+.dn-base-ui-radio:focus-visible {
+  outline: 0;
+}
+
+.dn-base-ui-radio:focus-visible .dn-base-ui-radio-control {
+  border-color: var(--dn-color-focus);
+  box-shadow: var(--dn-shadow-focus);
 }
 
 .dn-base-ui-radio[data-disabled] .dn-base-ui-radio-control {
   border-color: var(--dn-color-border);
+  background: var(--dn-color-surface-hover);
+}
+
+.dn-base-ui-radio[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.7;
 }
