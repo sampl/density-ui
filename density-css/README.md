@@ -14,7 +14,7 @@ Prefer to use custom data attributes for setting styles. Use a `dn` prefix (for 
 Density currently supports:
 
 - `data-density-color-mode` for color mode: `light` or `dark`
-- `data-dn-presentation` for the element shape: `button`, `button-group`, `card`, `input`, `label`, `number`, `overlay`, or `table`
+- `data-dn-presentation` for the element shape: `button`, `button-group`, `card`, `input`, `label`, `number`, `overlay`, `panel`, or `table`
 - `data-dn-emphasis` for presentation emphasis: `primary`, `secondary`, `outline`, or `ghost`; labels support `primary` and `secondary`
 - `data-dn-depth` for background depth: `1`, `2`, `3`, `4`, `5`, `6`, or `7`
 - `data-dn-size` for control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
@@ -34,6 +34,8 @@ Primary and secondary button-like styles should not add a separate border color.
 
 Input-like secondary styles keep their 1px border transparent so controls keep stable dimensions without reading as outlined. Dark mode primary input-like styles use the same background and transparent border as secondary input-like styles so the surface fill carries the control shape.
 
+Panel styles use `data-dn-border` to draw a full 1px outline. The outline does not affect layout dimensions, and adjoining panels can share the same edge area without doubling layout borders.
+
 ## Exports
 
 - A CSS file for the Density global styles, including a standard CSS reset
@@ -48,6 +50,7 @@ Input-like secondary styles keep their 1px border transparent so controls keep s
   - `[data-dn-presentation="label"]` for text-only elements
   - `[data-dn-presentation="number"]` for monospaced tabular numbers
   - `[data-dn-presentation="overlay"]` for floating overlay surfaces without visible borders
+  - `[data-dn-presentation="panel"]` for layout panels with optional outline borders
   - `[data-dn-presentation="table"]` for dense basic tables with horizontal row borders
 - Light and dark color mode variables through `[data-density-color-mode]`
 - Theme-aware chart series, signed-value, axis, grid, and label color variables
@@ -55,6 +58,7 @@ Input-like secondary styles keep their 1px border transparent so controls keep s
 - Button-like and input-like controls support `[data-dn-emphasis]`; labels support `primary` and `secondary`
 - Button-like controls, input-like controls, labels, and numbers support `[data-dn-size]`
 - Layout and overlay components can use `[data-dn-padding]` with `--dn-size-control-pad` for a padding scale independent from their control size
+- Panel-like layouts can use `[data-dn-border]` for full outline borders that do not affect layout dimensions
 - Input-like controls share focus, disabled, size typography, and textarea sizing behavior
 - Mac traffic lights support `[data-dn-size]` and per-action button styling
 - Debug mode gives Density-marked descendants red text and a 1px red outline when `[data-dn-debug-mode]` is present on `body`

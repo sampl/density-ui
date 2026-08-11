@@ -7,15 +7,8 @@ import type {
 
 export type PanelDirection = "row" | "column";
 export type PanelDepth = DensityDepth;
-export type PanelBorder = boolean | "top" | "right" | "bottom" | "left";
+export type PanelBorder = boolean;
 export type PanelSize = DensitySize;
-
-const panelBorderShadows: Record<Exclude<PanelBorder, boolean>, string> = {
-  top: "inset 0 1px 0 0 var(--dn-color-border)",
-  right: "inset -1px 0 0 0 var(--dn-color-border)",
-  bottom: "inset 0 -1px 0 0 var(--dn-color-border)",
-  left: "inset 1px 0 0 0 var(--dn-color-border)",
-};
 
 export type PanelProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> & {
   border?: PanelBorder;
@@ -43,19 +36,15 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
     },
     ref,
   ) {
-    const borderShadow =
-      border === true
-        ? "inset 0 0 0 1px var(--dn-color-border)"
-        : border === false
-          ? undefined
-          : panelBorderShadows[border];
     const resolvedPadding = padding ?? "md";
 
     return (
       <div
         ref={ref}
+        data-dn-border={border ? "" : undefined}
         data-dn-depth={depth}
         data-dn-padding={resolvedPadding}
+        data-dn-presentation="panel"
         data-dn-size={size}
         title={nativeTitle}
         style={{
@@ -64,7 +53,6 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
           gap: "var(--dn-size-control-gap)",
           padding: "var(--dn-size-control-pad)",
           width: "100%",
-          boxShadow: borderShadow,
           ...style,
         }}
         {...panelProps}

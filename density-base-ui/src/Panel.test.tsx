@@ -15,21 +15,23 @@ describe("Panel", () => {
     expect(panel.getAttribute("data-dn-depth")).toBe("2");
     expect(panel.getAttribute("data-dn-size")).toBe("xl");
     expect(panel.getAttribute("data-dn-padding")).toBe("md");
+    expect(panel.getAttribute("data-dn-presentation")).toBe("panel");
+    expect(panel.hasAttribute("data-dn-border")).toBe(true);
     expect(panel.style.flexDirection).toBe("row");
-    expect(panel.style.boxShadow).toContain("inset 0 0 0 1px");
+    expect(panel.style.boxShadow).toBe("");
   });
 
-  it("renders an explicit flush layout with a side border", () => {
+  it("renders an explicit flush layout without a border", () => {
     const { container } = render(
-      <Panel border="bottom" padding="none">
+      <Panel border={false} padding="none">
         Status content
       </Panel>,
     );
 
     const panel = container.firstElementChild as HTMLElement;
     expect(panel.getAttribute("data-dn-padding")).toBe("none");
+    expect(panel.hasAttribute("data-dn-border")).toBe(false);
     expect(panel.style.padding).toBe("var(--dn-size-control-pad)");
-    expect(panel.style.boxShadow).toContain("inset 0 -1px 0 0");
   });
 
   it("defaults to depth 1", () => {
@@ -37,6 +39,13 @@ describe("Panel", () => {
 
     const panel = container.firstElementChild as HTMLElement;
     expect(panel.getAttribute("data-dn-depth")).toBe("1");
+    expect(panel.hasAttribute("data-dn-border")).toBe(false);
+  });
+
+  it("does not support one-sided border values", () => {
+    <Panel />;
+    // @ts-expect-error Panel borders are full outlines only.
+    <Panel border="bottom" />;
   });
 
   it.each(densityPaddings)(

@@ -1,0 +1,3 @@
+:where([data-dn-presentation="panel"][data-dn-border]) {
+  outline: 1px solid var(--dn-color-border);
+}
