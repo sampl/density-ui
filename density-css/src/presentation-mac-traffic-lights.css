@@ -34,3 +34,8 @@
   background: var(--dn-color-mac-traffic-zoom);
   border-color: var(--dn-color-mac-traffic-zoom-border);
 }
+
+:where([data-dn-mac-traffic-light-variant="gray"]) {
+  background: var(--dn-color-level-3);
+  border-color: var(--dn-color-border);
+}

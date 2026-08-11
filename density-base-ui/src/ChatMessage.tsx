@@ -24,7 +24,8 @@ const chatMessageAuthorStyles: Record<ChatMessageAuthor, React.CSSProperties> =
     user: {
       width: "fit-content",
       marginLeft: "auto",
-      padding: "0.75rem",
+      padding:
+        "calc(var(--dn-size-control-gap) * 1.25) calc(var(--dn-size-control-gap) * 1.5)",
       background: "var(--dn-color-level-3)",
     },
   };
@@ -41,7 +42,8 @@ const chatMessageSizeStyles: Record<ChatMessageSize, React.CSSProperties> = {
 const chatMessageUserSizeStyles: Record<ChatMessageSize, React.CSSProperties> =
   {
     sm: {
-      padding: "0.5rem",
+      padding:
+        "var(--dn-size-control-gap) calc(var(--dn-size-control-gap) * 1.25)",
     },
     md: {},
   };

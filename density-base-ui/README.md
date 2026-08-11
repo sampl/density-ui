@@ -24,7 +24,7 @@ React components built with Base UI for Density, a design system for data-dense 
 
 ## API
 
-Each public component is a single React component with props. Do not export compound parts like `Tabs.Tab` or `Dialog.Popup`.
+Each public component is a single React component with props. Do not export compound parts like `SectionTabs.Tab` or `Dialog.Popup`.
 
 Interactive state must be controlled by React props. Do not expose uncontrolled public props such as `defaultValue`, `defaultChecked`, `defaultOpen`, `defaultSelected`, `defaultExpanded`, `defaultPressed`, `defaultInputValue`, `defaultSelectedValue`, `defaultSnapPoint`, or `defaultTriggerId`. Action-only components such as `Button` can remain event-only because they do not own persistent UI state.
 
@@ -100,7 +100,7 @@ Supported components:
 - `Stat`
 - `StatusBar`
 - `Switch`
-- `Tabs`
+- `SectionTabs`
 - `Textarea`
 - `Tree`
 - `Tooltip`
@@ -144,7 +144,7 @@ Let’s use prop names like “emphasis” instead of “density-emphasis”. Th
 
 Add a new component called Page Navigation with options for horizontal or vertical menus.
 
-Rename plain tabs to Section Tabs to distinguish from Page Tabs
+Plain tabs are named SectionTabs to distinguish them from PageTabs.
 
 Add a vertical / horizontal prop to the stat component. Currently it’s all inline but the vertical option should stack the items (keep number and unit on the same line with baseline align).
 

@@ -1,24 +1,34 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Tabs } from "./index";
+import * as React from "react";
+import { SectionTabs } from "./index";
 
-describe("Tabs", () => {
-  it("keeps Tabs controlled and reports tab changes", async () => {
+describe("SectionTabs", () => {
+  it("renders SectionTabs and changes the active panel", async () => {
       const onValueChange = vi.fn();
       const user = userEvent.setup();
 
-      render(
-        <Tabs
-          value="overview"
-          onValueChange={onValueChange}
-          density-emphasis="primary"
-          items={[
-            { id: "overview", label: "Overview", content: "Overview panel" },
-            { id: "activity", label: "Activity", content: "Activity panel" },
-          ]}
-        />,
-      );
+      function ControlledSectionTabs() {
+        const [value, setValue] = React.useState("overview");
+
+        return (
+          <SectionTabs
+            value={value}
+            onValueChange={(nextValue, eventDetails) => {
+              onValueChange(nextValue, eventDetails);
+              setValue(nextValue);
+            }}
+            density-emphasis="primary"
+            items={[
+              { id: "overview", label: "Overview", content: "Overview panel" },
+              { id: "activity", label: "Activity", content: "Activity panel" },
+            ]}
+          />
+        );
+      }
+
+      render(<ControlledSectionTabs />);
 
       const overview = screen.getByRole("tab", { name: "Overview" });
       const activity = screen.getByRole("tab", { name: "Activity" });
@@ -34,6 +44,6 @@ describe("Tabs", () => {
         "activity",
         expect.objectContaining({ reason: "none" }),
       );
-      expect(screen.queryByText("Activity panel")).toBeNull();
+      expect(screen.getByText("Activity panel")).toBeTruthy();
     });
 });

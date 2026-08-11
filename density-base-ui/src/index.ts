@@ -111,6 +111,7 @@ export type {
   MacTrafficLightAction,
   MacTrafficLightsProps,
   MacTrafficLightsSize,
+  MacTrafficLightsVariant,
 } from "./MacTrafficLights";
 export { WindowMockup } from "./WindowMockup";
 export type { WindowMockupProps } from "./WindowMockup";
@@ -174,13 +175,13 @@ export type {
   SwitchProps,
   SwitchSize,
 } from "./Switch";
-export { Tabs } from "./Tabs";
+export { SectionTabs } from "./SectionTabs";
 export type {
-  TabsItem,
-  TabsProps,
-  TabsTabEmphasis,
-  TabsTabSize,
-} from "./Tabs";
+  SectionTabsItem,
+  SectionTabsProps,
+  SectionTabsTabEmphasis,
+  SectionTabsTabSize,
+} from "./SectionTabs";
 export { Textarea } from "./Textarea";
 export type {
   TextareaPresentation,
@@ -216,7 +217,7 @@ export type {
   TreeRowSize,
 } from "./Tree";
 export { Stat } from "./Stat";
-export type { StatEmphasis, StatProps, StatSize } from "./Stat";
+export type { StatEmphasis, StatOrientation, StatProps, StatSize } from "./Stat";
 export { VerticalGlobalNav } from "./VerticalGlobalNav";
 export type {
   VerticalGlobalNavItem,

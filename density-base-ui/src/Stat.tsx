@@ -3,9 +3,11 @@ import type { DensityEmphasis, DensitySize } from "density-css/contract";
 
 export type StatSize = DensitySize;
 export type StatEmphasis = Extract<DensityEmphasis, "primary" | "secondary">;
+export type StatOrientation = "horizontal" | "vertical";
 
 export type StatProps = React.HTMLAttributes<HTMLSpanElement> & {
   label?: string;
+  orientation?: StatOrientation;
   unit?: string;
   value: string;
   "density-emphasis"?: StatEmphasis;
@@ -16,6 +18,7 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
   (props, ref) => {
     const {
       label,
+      orientation = "horizontal",
       unit,
       value,
       "density-emphasis": emphasis = "primary",
@@ -32,8 +35,19 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
       <span
         ref={ref}
         data-dn-emphasis={emphasis}
+        data-dn-orientation={orientation}
         data-dn-size={size}
-        style={{ color, ...style }}
+        style={{
+          color,
+          display: "inline-flex",
+          alignItems: orientation === "vertical" ? "flex-start" : "baseline",
+          flexDirection: orientation === "vertical" ? "column" : "row",
+          gap:
+            orientation === "vertical"
+              ? "calc(var(--dn-size-control-gap) * 0.25)"
+              : "calc(var(--dn-size-control-gap) * 0.5)",
+          ...style,
+        }}
         {...statProps}
       >
         {label != null ? (
@@ -41,14 +55,22 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
             {label}
           </span>
         ) : null}
-        {label != null ? " " : null}
-        <span data-dn-presentation="number">{value}</span>
-        {unit != null ? " " : null}
-        {unit != null ? (
-          <span data-dn-emphasis={emphasis} data-dn-presentation="label">
-            {unit}
-          </span>
-        ) : null}
+        <span
+          data-dn-stat-value-group
+          style={{
+            alignItems: "baseline",
+            display: "inline-flex",
+            gap: "calc(var(--dn-size-control-gap) * 0.5)",
+            whiteSpace: "nowrap",
+          }}
+        >
+          <span data-dn-presentation="number">{value}</span>
+          {unit != null ? (
+            <span data-dn-emphasis={emphasis} data-dn-presentation="label">
+              {unit}
+            </span>
+          ) : null}
+        </span>
       </span>
     );
   },
