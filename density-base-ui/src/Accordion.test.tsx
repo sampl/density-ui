@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { Accordion } from "./index";
 
 describe("Accordion", () => {
-  it("expands Accordion items through Item-backed triggers", async () => {
+  it("expands Accordion items through ListItem-backed triggers", async () => {
       const user = userEvent.setup();
 
       render(

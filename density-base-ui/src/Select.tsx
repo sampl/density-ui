@@ -5,7 +5,7 @@ import type {
   DensitySize,
 } from "density-css/contract";
 import { Field, type FieldOrientation } from "./Field";
-import { Item } from "./Item";
+import { ListItem } from "./ListItem";
 import "./Select.css";
 
 export type SelectButtonEmphasis = DensityEmphasis;
@@ -56,7 +56,7 @@ export const Select = (props: SelectProps) => {
   } = props;
 
   const trigger = (
-    <Item
+    <ListItem
       as={BaseSelect.Trigger}
       id={id}
       aria-describedby={ariaDescribedBy}
@@ -87,7 +87,7 @@ export const Select = (props: SelectProps) => {
           <BaseSelect.Popup className="dn-base-ui-select-popup">
             <BaseSelect.List className="dn-base-ui-select-list">
               {items.map((item) => (
-                <Item
+                <ListItem
                   as={BaseSelect.Item}
                   key={item.value}
                   title={

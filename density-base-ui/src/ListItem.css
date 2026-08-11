@@ -1,7 +1,7 @@
-/* Item composes button interaction styling with label typography.
+/* ListItem composes button interaction styling with label typography.
    It overrides the shared button's fixed height so two-line rows expand,
    while max-width plus minmax(0, 1fr) keeps title/subtitle truncation stable. */
-.dn-base-ui-item {
+.dn-base-ui-list-item {
   display: inline-grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -13,31 +13,31 @@
   text-align: left;
 }
 
-.dn-base-ui-item[data-dn-presentation="button"][data-dn-size] {
+.dn-base-ui-list-item[data-dn-presentation="button"][data-dn-size] {
   height: auto;
   min-height: var(--dn-size-control-height);
 }
 
-.dn-base-ui-item-content {
+.dn-base-ui-list-item-content {
   display: grid;
   min-width: 0;
   gap: 0.125rem;
 }
 
-.dn-base-ui-item-title,
-.dn-base-ui-item-subtitle {
+.dn-base-ui-list-item-title,
+.dn-base-ui-list-item-subtitle {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.dn-base-ui-item-title {
+.dn-base-ui-list-item-title {
   font-weight: 500;
 }
 
-.dn-base-ui-item-start,
-.dn-base-ui-item-end {
+.dn-base-ui-list-item-start,
+.dn-base-ui-list-item-end {
   display: inline-grid;
   align-items: center;
   justify-content: center;

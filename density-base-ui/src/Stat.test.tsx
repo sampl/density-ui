@@ -3,6 +3,14 @@ import { render, screen } from "@testing-library/react";
 import { Stat } from "./index";
 
 describe("Stat", () => {
+  it("applies density size to label, value, and unit", () => {
+    render(<Stat label="Revenue" unit="USD" value="$42k" density-size="xl" />);
+
+    expect(screen.getByText("Revenue").getAttribute("data-dn-size")).toBe("xl");
+    expect(screen.getByText("$42k").getAttribute("data-dn-size")).toBe("xl");
+    expect(screen.getByText("USD").getAttribute("data-dn-size")).toBe("xl");
+  });
+
   it("stacks vertical labels while keeping value and unit grouped", () => {
     render(
       <Stat label="Latency" orientation="vertical" unit="ms" value="15" />,
