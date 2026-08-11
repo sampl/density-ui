@@ -1,5 +1,6 @@
 import * as React from "react";
 import { bin, scaleLinear } from "d3";
+import { getChartAxisLabelSize } from "./ChartAxes";
 import { ChartFrame } from "./ChartFrame";
 import { ChartTooltip, useChartTooltip } from "./ChartTooltip";
 import { getYScale } from "./chartScales";
@@ -12,6 +13,7 @@ export function Histogram({ data, ...props }: HistogramProps) {
   const spark = props.spark ?? false;
   const densitySize = props["size"] ?? "sm";
   const emphasis = props.emphasis ?? "secondary";
+  const axisLabelSize = getChartAxisLabelSize(densitySize);
   const { tooltip, hideTooltip, showTooltip } = useChartTooltip();
   if (data.length === 0)
     return <ChartFrame {...props} emptyMessage="No data available." />;
@@ -71,7 +73,7 @@ export function Histogram({ data, ...props }: HistogramProps) {
                       <text
                         data-dn-emphasis={emphasis}
                         data-dn-presentation="label"
-                        data-dn-size={densitySize}
+                        data-dn-size={axisLabelSize}
                         x={-8}
                         y={yScale(tick)}
                         textAnchor="end"
@@ -85,10 +87,11 @@ export function Histogram({ data, ...props }: HistogramProps) {
               {bins.map((bucket, index) => {
                 const start = bucket.x0 ?? 0;
                 const end = bucket.x1 ?? start;
-                const label = `${start.toLocaleString()}–${end.toLocaleString()}: ${bucket.length.toLocaleString()}`;
+                const label = `${start.toLocaleString()}–${end.toLocaleString()}`;
+                const value = bucket.length.toLocaleString();
                 return (
                   <rect
-                    aria-label={label}
+                    aria-label={`${label}: ${value}`}
                     className="dn-base-ui-chart-mark"
                     data-dn-chart-mark="histogram"
                     height={yScale(0) - yScale(bucket.length)}
@@ -99,8 +102,10 @@ export function Histogram({ data, ...props }: HistogramProps) {
                     x={xScale(start)}
                     y={yScale(bucket.length)}
                     onBlur={hideTooltip}
-                    onFocus={(event) => showTooltip(label, event)}
-                    onMouseEnter={(event) => showTooltip(label, event)}
+                    onFocus={(event) => showTooltip({ label, value }, event)}
+                    onMouseEnter={(event) =>
+                      showTooltip({ label, value }, event)
+                    }
                     onMouseLeave={hideTooltip}
                   />
                 );

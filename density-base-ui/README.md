@@ -151,6 +151,8 @@ Add a new component called Page Navigation with options for horizontal or vertic
 
 Add padding support to chart frames without changing chart mark geometry.
 
+Add a public `ChartAxis` component with a Density-owned API that does not expose internal D3 scale types.
+
 Add a vertical / horizontal prop to the stat component. Currently it’s all inline but the vertical option should stack the items (keep number and unit on the same line with baseline align).
 
 Add card header utility for accordion? Should take title, subtitle, childrenStart, childrenEnd. Utility for children start/end? View util?

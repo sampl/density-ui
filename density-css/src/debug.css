@@ -17,3 +17,22 @@
   color: var(--dn-color-debug);
   outline: 1px solid var(--dn-color-debug);
 }
+
+:where(
+  [data-dn-debug-mode]
+    :is([data-dn-chart-mark], .dn-base-ui-chart-area)
+) {
+  fill: var(--dn-color-debug);
+  outline: 1px solid var(--dn-color-debug);
+}
+
+:where(
+  [data-dn-debug-mode]
+    :is(
+      .dn-base-ui-chart-axis,
+      .dn-base-ui-chart-grid,
+      .dn-base-ui-chart-line
+    )
+) {
+  stroke: var(--dn-color-debug);
+}

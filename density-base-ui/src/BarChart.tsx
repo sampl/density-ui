@@ -66,34 +66,31 @@ export function BarChart({ data, ...props }: BarChartProps) {
                   yScale={yScale}
                 />
               ) : null}
-              {data.map((datum) => (
-                <rect
-                  aria-label={`${datum.label}: ${datum.value.toLocaleString()}`}
-                  className="dn-base-ui-chart-mark"
-                  data-dn-chart-mark="bar"
-                  height={Math.max(0, yScale(0) - yScale(datum.value))}
-                  key={datum.label}
-                  role="img"
-                  tabIndex={0}
-                  width={xScale.bandwidth()}
-                  x={xScale(datum.label)}
-                  y={Math.min(yScale(0), yScale(datum.value))}
-                  onBlur={hideTooltip}
-                  onFocus={(event) =>
-                    showTooltip(
-                      `${datum.label}: ${datum.value.toLocaleString()}`,
-                      event,
-                    )
-                  }
-                  onMouseEnter={(event) =>
-                    showTooltip(
-                      `${datum.label}: ${datum.value.toLocaleString()}`,
-                      event,
-                    )
-                  }
-                  onMouseLeave={hideTooltip}
-                />
-              ))}
+              {data.map((datum) => {
+                const value = datum.value.toLocaleString();
+                return (
+                  <rect
+                    aria-label={`${datum.label}: ${value}`}
+                    className="dn-base-ui-chart-mark"
+                    data-dn-chart-mark="bar"
+                    height={Math.max(0, yScale(0) - yScale(datum.value))}
+                    key={datum.label}
+                    role="img"
+                    tabIndex={0}
+                    width={xScale.bandwidth()}
+                    x={xScale(datum.label)}
+                    y={Math.min(yScale(0), yScale(datum.value))}
+                    onBlur={hideTooltip}
+                    onFocus={(event) =>
+                      showTooltip({ label: datum.label, value }, event)
+                    }
+                    onMouseEnter={(event) =>
+                      showTooltip({ label: datum.label, value }, event)
+                    }
+                    onMouseLeave={hideTooltip}
+                  />
+                );
+              })}
             </g>
           </svg>
         );

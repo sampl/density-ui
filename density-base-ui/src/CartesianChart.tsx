@@ -33,8 +33,12 @@ export function CartesianChart({
     return <ChartFrame {...props} emptyMessage="No data available." />;
   if (fallbackXScale == null || yScale == null)
     return <ChartFrame {...props} emptyMessage="Chart data is invalid." />;
-  const format = (datum: (typeof data)[number]) =>
+  const getAccessibleLabel = (datum: (typeof data)[number]) =>
     `${datum.label ?? String(datum.x)}: ${datum.y.toLocaleString()}`;
+  const getTooltipValue = (datum: (typeof data)[number]) => ({
+    label: datum.label ?? String(datum.x),
+    value: datum.y.toLocaleString(),
+  });
 
   return (
     <ChartFrame
@@ -101,7 +105,7 @@ export function CartesianChart({
               ) : null}
               {data.map((datum, index) => (
                 <circle
-                  aria-label={format(datum)}
+                  aria-label={getAccessibleLabel(datum)}
                   className="dn-base-ui-chart-mark"
                   cx={x(datum)}
                   cy={yScale(datum.y)}
@@ -111,8 +115,10 @@ export function CartesianChart({
                   role="img"
                   tabIndex={0}
                   onBlur={hideTooltip}
-                  onFocus={(event) => showTooltip(format(datum), event)}
-                  onMouseEnter={(event) => showTooltip(format(datum), event)}
+                  onFocus={(event) => showTooltip(getTooltipValue(datum), event)}
+                  onMouseEnter={(event) =>
+                    showTooltip(getTooltipValue(datum), event)
+                  }
                   onMouseLeave={hideTooltip}
                 />
               ))}

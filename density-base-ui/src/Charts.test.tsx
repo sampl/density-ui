@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
+import * as densityBaseUi from "./index";
 import {
   AreaChart,
   BarChart,
@@ -115,18 +117,52 @@ describe("charts", () => {
         title="Revenue"
       />,
     );
-    const labels = container.querySelectorAll('[data-dn-presentation="label"]');
-    expect(labels.length).toBeGreaterThan(0);
-    labels.forEach((label) => {
+    const title = screen.getByText("Revenue");
+    const axisLabels = container.querySelectorAll(
+      '.dn-base-ui-chart-axes [data-dn-presentation="label"]',
+    );
+
+    expect(title.getAttribute("data-dn-emphasis")).toBe("primary");
+    expect(title.getAttribute("data-dn-size")).toBe("lg");
+    expect(axisLabels.length).toBeGreaterThan(0);
+    axisLabels.forEach((label) => {
       expect(label.getAttribute("data-dn-emphasis")).toBe("primary");
-      expect(label.getAttribute("data-dn-size")).toBe("lg");
+      expect(label.getAttribute("data-dn-size")).toBe("md");
     });
   });
 
-  it("shows a tooltip for keyboard-focused marks", () => {
+  it("renders vertical Stat values in tooltips for keyboard-focused marks", () => {
     render(<ScatterPlot aria-label="Scatter" data={cartesianData} />);
     fireEvent.focus(screen.getByLabelText("1: 2"));
-    expect(screen.getByRole("status").textContent).toContain("1: 2");
+    const tooltip = screen.getByRole("status");
+    const stat = tooltip.querySelector("[data-dn-orientation]");
+    const value = tooltip.querySelector('[data-dn-presentation="number"]');
+
+    expect(tooltip.textContent).toContain("1");
+    expect(tooltip.textContent).toContain("2");
+    expect(stat?.getAttribute("data-dn-orientation")).toBe("vertical");
+    expect(value?.textContent).toBe("2");
+    expect(value?.closest("[data-dn-stat-value-group]")).toBeTruthy();
+  });
+
+  it("keeps ChartAxis private for now", () => {
+    expect(densityBaseUi).not.toHaveProperty("ChartAxis");
+    expect(densityBaseUi).not.toHaveProperty("ChartAxes");
+  });
+
+  it("colors SVG chart elements in debug mode", () => {
+    const debugCss = readFileSync(
+      "../density-css/src/debug.css",
+      "utf8",
+    );
+
+    expect(debugCss).toContain("[data-dn-chart-mark]");
+    expect(debugCss).toContain(".dn-base-ui-chart-area");
+    expect(debugCss).toContain(".dn-base-ui-chart-axis");
+    expect(debugCss).toContain(".dn-base-ui-chart-grid");
+    expect(debugCss).toContain(".dn-base-ui-chart-line");
+    expect(debugCss).toContain("fill: var(--dn-color-debug)");
+    expect(debugCss).toContain("stroke: var(--dn-color-debug)");
   });
 
   it("renders accessible empty and invalid states", () => {

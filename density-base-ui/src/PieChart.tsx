@@ -42,7 +42,8 @@ export function PieChart({
           >
             <g transform={`translate(${width / 2}, ${height / 2})`}>
               {slices.map((slice, index) => {
-                const label = `${slice.data.label}: ${slice.data.value.toLocaleString()}`;
+                const value = slice.data.value.toLocaleString();
+                const label = `${slice.data.label}: ${value}`;
                 return (
                   <path
                     aria-label={label}
@@ -54,8 +55,12 @@ export function PieChart({
                     role="img"
                     tabIndex={0}
                     onBlur={hideTooltip}
-                    onFocus={(event) => showTooltip(label, event)}
-                    onMouseEnter={(event) => showTooltip(label, event)}
+                    onFocus={(event) =>
+                      showTooltip({ label: slice.data.label, value }, event)
+                    }
+                    onMouseEnter={(event) =>
+                      showTooltip({ label: slice.data.label, value }, event)
+                    }
                     onMouseLeave={hideTooltip}
                   />
                 );
