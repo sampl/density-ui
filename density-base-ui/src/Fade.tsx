@@ -37,7 +37,6 @@ export const Fade = React.forwardRef<HTMLDivElement, FadeProps>(function Fade(
       ref={ref}
       className={["dn-base-ui-fade", className].filter(Boolean).join(" ")}
       data-dn-fade-direction={direction}
-      data-dn-level={densityLevel}
       style={fadeStyle}
       {...fadeProps}
     >

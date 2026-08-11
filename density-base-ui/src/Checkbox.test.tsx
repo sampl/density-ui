@@ -15,6 +15,9 @@ describe("Checkbox", () => {
     expect(checkbox.getAttribute("aria-checked")).toBe("true");
     expect(checkbox.hasAttribute("data-dn-presentation")).toBe(false);
     expect(checkbox.querySelector(".dn-base-ui-checkbox-control")).toBeTruthy();
+    expect(
+      screen.getByText("Enable review").getAttribute("data-dn-presentation"),
+    ).toBe("label");
 
     await user.click(checkbox);
 
