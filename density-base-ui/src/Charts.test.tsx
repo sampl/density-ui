@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import {
   AreaChart,
   BarChart,
@@ -18,7 +18,41 @@ const valueData = [
   { label: "Two", value: 4 },
 ];
 
+let observedChartWidth: number | null = null;
+
+class ResizeObserverMock {
+  private readonly callback: ResizeObserverCallback;
+
+  constructor(callback: ResizeObserverCallback) {
+    this.callback = callback;
+  }
+
+  observe() {
+    if (observedChartWidth == null) return;
+    this.callback(
+      [
+        {
+          contentRect: { width: observedChartWidth },
+        } as ResizeObserverEntry,
+      ],
+      this as ResizeObserver,
+    );
+  }
+
+  disconnect() {}
+
+  unobserve() {}
+}
+
 describe("charts", () => {
+  beforeEach(() => {
+    observedChartWidth = null;
+    Object.defineProperty(globalThis, "ResizeObserver", {
+      configurable: true,
+      value: ResizeObserverMock,
+    });
+  });
+
   it.each([
     ["scatter", <ScatterPlot aria-label="Scatter" data={cartesianData} />],
     ["line", <LineChart aria-label="Line" data={cartesianData} />],
@@ -53,11 +87,22 @@ describe("charts", () => {
     ["line", <LineChart aria-label="Line" data={cartesianData} />],
     ["bar", <BarChart aria-label="Bar" data={valueData} />],
     ["histogram", <Histogram aria-label="Histogram" data={[1, 2, 3, 4]} />],
-  ])("stretches %s marks across the available chart width", (_kind, chart) => {
+    ["pie", <PieChart aria-label="Pie" data={valueData} />],
+  ])("keeps %s SVG geometry proportional", (_kind, chart) => {
     const { container } = render(chart);
     expect(
       container.querySelector("svg")?.getAttribute("preserveAspectRatio"),
-    ).toBe("none");
+    ).toBeNull();
+  });
+
+  it("recalculates D3 geometry from the observed chart width", () => {
+    observedChartWidth = 720;
+    const { container } = render(
+      <BarChart aria-label="Bar" data={valueData} />,
+    );
+    expect(container.querySelector("svg")?.getAttribute("viewBox")).toBe(
+      "0 0 720 240",
+    );
   });
 
   it("applies Density size and emphasis to chart labels", () => {

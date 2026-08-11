@@ -1,21 +1,17 @@
 import * as React from "react";
 import { bin, scaleLinear } from "d3";
-import { ChartFrame, SPARK_HEIGHT } from "./ChartFrame";
+import { ChartFrame } from "./ChartFrame";
 import { ChartTooltip, useChartTooltip } from "./ChartTooltip";
 import { getYScale } from "./chartScales";
 import type { ChartProps } from "./chartTypes";
 
 export type HistogramProps = ChartProps & { data: number[] };
-const WIDTH = 480;
 const MARGIN = { bottom: 28, left: 38, right: 8, top: 8 };
 
 export function Histogram({ data, ...props }: HistogramProps) {
   const spark = props.spark ?? false;
   const densitySize = props["size"] ?? "sm";
   const emphasis = props.emphasis ?? "secondary";
-  const height = spark ? SPARK_HEIGHT : (props.height ?? 240);
-  const plotHeight = height - (spark ? 0 : MARGIN.top + MARGIN.bottom);
-  const plotWidth = WIDTH - (spark ? 0 : MARGIN.left + MARGIN.right);
   const { tooltip, hideTooltip, showTooltip } = useChartTooltip();
   if (data.length === 0)
     return <ChartFrame {...props} emptyMessage="No data available." />;
@@ -25,82 +21,95 @@ export function Histogram({ data, ...props }: HistogramProps) {
   const maximum = Math.max(...data);
   const domain: [number, number] =
     minimum === maximum ? [minimum - 1, maximum + 1] : [minimum, maximum];
-  const xScale = scaleLinear().domain(domain).range([0, plotWidth]);
   const bins = bin<number, number>().domain(domain).thresholds(10)(data);
-  const yScale = getYScale(
-    bins.map((value) => value.length),
-    plotHeight,
-  )!;
   return (
-    <ChartFrame {...props}>
-      <svg
-        aria-label={props["aria-label"]}
-        className="dn-base-ui-chart-svg"
-        height={height}
-        preserveAspectRatio="none"
-        role="img"
-        viewBox={`0 0 ${WIDTH} ${height}`}
-      >
-        <g
-          transform={`translate(${spark ? 0 : MARGIN.left}, ${spark ? 0 : MARGIN.top})`}
-        >
-          {!spark ? (
-            <>
-              <line
-                className="dn-base-ui-chart-axis"
-                x1={0}
-                x2={plotWidth}
-                y1={plotHeight}
-                y2={plotHeight}
-              />
-              {yScale.ticks(4).map((tick) => (
-                <g key={tick}>
+    <ChartFrame
+      {...props}
+      renderChart={({ height, width }) => {
+        const plotHeight = Math.max(
+          1,
+          height - (spark ? 0 : MARGIN.top + MARGIN.bottom),
+        );
+        const plotWidth = Math.max(
+          1,
+          width - (spark ? 0 : MARGIN.left + MARGIN.right),
+        );
+        const xScale = scaleLinear().domain(domain).range([0, plotWidth]);
+        const yScale = getYScale(
+          bins.map((value) => value.length),
+          plotHeight,
+        )!;
+        return (
+          <svg
+            aria-label={props["aria-label"]}
+            className="dn-base-ui-chart-svg"
+            height={height}
+            role="img"
+            viewBox={`0 0 ${width} ${height}`}
+          >
+            <g
+              transform={`translate(${spark ? 0 : MARGIN.left}, ${spark ? 0 : MARGIN.top})`}
+            >
+              {!spark ? (
+                <>
                   <line
-                    className="dn-base-ui-chart-grid"
+                    className="dn-base-ui-chart-axis"
                     x1={0}
                     x2={plotWidth}
-                    y1={yScale(tick)}
-                    y2={yScale(tick)}
+                    y1={plotHeight}
+                    y2={plotHeight}
                   />
-                  <text
-                    data-dn-emphasis={emphasis}
-                    data-dn-presentation="label"
-                    data-dn-size={densitySize}
-                    x={-8}
-                    y={yScale(tick)}
-                    textAnchor="end"
-                  >
-                    {tick}
-                  </text>
-                </g>
-              ))}
-            </>
-          ) : null}
-          {bins.map((bucket, index) => {
-            const start = bucket.x0 ?? 0;
-            const end = bucket.x1 ?? start;
-            const label = `${start.toLocaleString()}–${end.toLocaleString()}: ${bucket.length.toLocaleString()}`;
-            return (
-              <rect
-                aria-label={label}
-                className="dn-base-ui-chart-mark"
-                data-dn-chart-mark="histogram"
-                height={yScale(0) - yScale(bucket.length)}
-                key={index}
-                role="img"
-                tabIndex={0}
-                width={Math.max(0, xScale(end) - xScale(start) - 1)}
-                x={xScale(start)}
-                y={yScale(bucket.length)}
-                onBlur={hideTooltip}
-                onFocus={(event) => showTooltip(label, event)}
-                onMouseEnter={(event) => showTooltip(label, event)}
-                onMouseLeave={hideTooltip}
-              />
-            );
-          })}
-        </g>
-      </svg>
+                  {yScale.ticks(4).map((tick) => (
+                    <g key={tick}>
+                      <line
+                        className="dn-base-ui-chart-grid"
+                        x1={0}
+                        x2={plotWidth}
+                        y1={yScale(tick)}
+                        y2={yScale(tick)}
+                      />
+                      <text
+                        data-dn-emphasis={emphasis}
+                        data-dn-presentation="label"
+                        data-dn-size={densitySize}
+                        x={-8}
+                        y={yScale(tick)}
+                        textAnchor="end"
+                      >
+                        {tick}
+                      </text>
+                    </g>
+                  ))}
+                </>
+              ) : null}
+              {bins.map((bucket, index) => {
+                const start = bucket.x0 ?? 0;
+                const end = bucket.x1 ?? start;
+                const label = `${start.toLocaleString()}–${end.toLocaleString()}: ${bucket.length.toLocaleString()}`;
+                return (
+                  <rect
+                    aria-label={label}
+                    className="dn-base-ui-chart-mark"
+                    data-dn-chart-mark="histogram"
+                    height={yScale(0) - yScale(bucket.length)}
+                    key={index}
+                    role="img"
+                    tabIndex={0}
+                    width={Math.max(0, xScale(end) - xScale(start) - 1)}
+                    x={xScale(start)}
+                    y={yScale(bucket.length)}
+                    onBlur={hideTooltip}
+                    onFocus={(event) => showTooltip(label, event)}
+                    onMouseEnter={(event) => showTooltip(label, event)}
+                    onMouseLeave={hideTooltip}
+                  />
+                );
+              })}
+            </g>
+          </svg>
+        );
+      }}
+    >
       <ChartTooltip
         densitySize={densitySize}
         emphasis={emphasis}

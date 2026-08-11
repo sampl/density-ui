@@ -5,10 +5,40 @@ import "./Chart.css";
 export const CHART_WIDTH = 480;
 export const SPARK_HEIGHT = 32;
 
-type ChartFrameProps = ChartProps & {
+export type ChartDimensions = {
+  height: number;
+  width: number;
+};
+
+type ChartFrameProps = Omit<ChartProps, "children"> & {
   children?: React.ReactNode;
   emptyMessage?: string;
+  renderChart?: (dimensions: ChartDimensions) => React.ReactNode;
 };
+
+function useChartDimensions(height: number) {
+  const frameRef = React.useRef<HTMLDivElement>(null);
+  const [width, setWidth] = React.useState(CHART_WIDTH);
+
+  React.useEffect(() => {
+    const frame = frameRef.current;
+    if (frame == null || typeof ResizeObserver === "undefined") return;
+
+    const updateWidth = (nextWidth: number) => {
+      if (nextWidth > 0) setWidth(Math.round(nextWidth));
+    };
+    updateWidth(frame.getBoundingClientRect().width);
+
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry == null) return;
+      updateWidth(entry.contentRect.width);
+    });
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, []);
+
+  return { dimensions: { height, width }, frameRef };
+}
 
 export function ChartFrame({
   children,
@@ -17,15 +47,18 @@ export function ChartFrame({
   emphasis = "secondary",
   emptyMessage,
   height = 240,
+  renderChart,
   spark = false,
   style,
   title,
   ...props
 }: ChartFrameProps) {
   const chartHeight = spark ? SPARK_HEIGHT : height;
+  const { dimensions, frameRef } = useChartDimensions(chartHeight);
   return (
     <div
       {...props}
+      ref={frameRef}
       className={[
         "dn-base-ui-chart",
         spark ? "dn-base-ui-chart-spark" : "",
@@ -65,7 +98,10 @@ export function ChartFrame({
           {emptyMessage}
         </div>
       ) : (
-        children
+        <>
+          {renderChart?.(dimensions)}
+          {children}
+        </>
       )}
     </div>
   );
