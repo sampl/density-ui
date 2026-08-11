@@ -23,7 +23,14 @@ describe("PageTabs", () => {
     const draft = screen.getByRole("tab", { name: "Draft" });
     const preview = screen.getByRole("tab", { name: "Preview" });
     const locked = screen.getByRole("tab", { name: "Locked" });
-    expect(screen.getByRole("tablist")).toBeTruthy();
+    const tablist = screen.getByRole("tablist");
+    expect(tablist).toBeTruthy();
+    expect(tablist.getAttribute("data-dn-depth")).toBeNull();
+    expect(tablist.style.background).toBe("");
+    expect(tablist.style.marginBottom).toBe("-1px");
+    expect(draft.getAttribute("data-dn-depth")).toBe("1");
+    expect(draft.style.background).toBe("var(--dn-color-depth-1)");
+    expect(draft.style.borderBottomColor).toBe("var(--dn-color-depth-1)");
     expect(draft.getAttribute("aria-selected")).toBe("true");
     expect(draft.getAttribute("data-dn-active")).toBe("");
     expect(locked.hasAttribute("disabled")).toBe(true);

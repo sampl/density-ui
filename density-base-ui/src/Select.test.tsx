@@ -22,6 +22,7 @@ describe("Select", () => {
     expect(trigger.textContent).toContain("Density");
     expect(trigger.textContent).toContain("compact");
     expect(trigger.getAttribute("data-dn-presentation")).toBe("button");
+    expect(trigger.querySelector("svg")).toBeTruthy();
 
     await user.click(trigger);
     const comfortableOption = await screen.findByRole("option", {
@@ -45,5 +46,20 @@ describe("Select", () => {
     expect(disabledOption.getAttribute("aria-disabled")).toBe("true");
 
     expect(onValueChange).toHaveBeenCalledTimes(1);
+  });
+
+  it("allows the default Select caret icon to be overridden", () => {
+    render(
+      <Select
+        items={densityItems}
+        value="compact"
+        onValueChange={() => {}}
+        icon={<span>Custom</span>}
+      />,
+    );
+
+    const trigger = screen.getByRole("combobox");
+    expect(trigger.querySelector("svg")).toBeNull();
+    expect(screen.getByText("Custom").textContent).toBe("Custom");
   });
 });

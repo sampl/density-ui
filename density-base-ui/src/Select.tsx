@@ -33,6 +33,24 @@ export type SelectProps = React.ComponentPropsWithoutRef<
   size?: SelectButtonSize;
 };
 
+const defaultSelectIcon = (
+  <svg
+    aria-hidden="true"
+    className="dn-base-ui-select-caret"
+    fill="none"
+    focusable="false"
+    viewBox="0 0 16 16"
+  >
+    <path
+      d="M4 6l4 4 4-4"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.5"
+    />
+  </svg>
+);
+
 export const Select = (props: SelectProps) => {
   const {
     items,
@@ -42,7 +60,7 @@ export const Select = (props: SelectProps) => {
     placeholder,
     triggerLabel,
     indicator = "✓",
-    icon = "⌄",
+    icon = defaultSelectIcon,
     renderItem,
     size: size = "md",
     id,
@@ -64,7 +82,11 @@ export const Select = (props: SelectProps) => {
           <BaseSelect.Value placeholder={placeholder} />
         </>
       }
-      childrenEnd={<BaseSelect.Icon>{icon}</BaseSelect.Icon>}
+      childrenEnd={
+        <BaseSelect.Icon className="dn-base-ui-select-icon">
+          {icon}
+        </BaseSelect.Icon>
+      }
       size={size}
     />
   );

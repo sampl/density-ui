@@ -31,8 +31,9 @@ const rootStyle: React.CSSProperties = {
   display: "flex",
   alignItems: "end",
   minWidth: 0,
+  marginTop: "-1px",
+  marginBottom: "-1px",
   borderBottom: "1px solid var(--dn-color-border)",
-  background: "var(--dn-color-depth-2)",
 };
 
 const tabStyle: React.CSSProperties = {
@@ -49,7 +50,6 @@ const tabStyle: React.CSSProperties = {
   padding: "0.5rem 0.875rem",
   border: "1px solid var(--dn-color-border)",
   borderLeft: 0,
-  background: "var(--dn-color-depth-2)",
   color: "color-mix(in srgb, var(--dn-color-text) 64%, transparent)",
   cursor: "pointer",
   font: "inherit",
@@ -62,8 +62,6 @@ const tabStyle: React.CSSProperties = {
 };
 
 const activeTabStyle: React.CSSProperties = {
-  background: "var(--dn-color-depth-1)",
-  borderBottomColor: "var(--dn-color-depth-1)",
   color: "var(--dn-color-text)",
   fontWeight: 500,
   zIndex: 1,
@@ -93,7 +91,6 @@ export const PageTabs = React.forwardRef<HTMLDivElement, PageTabsProps>(
       <div
         ref={ref}
         role={role}
-        data-dn-depth={densityDepth}
         data-dn-size={densitySize}
         style={{ ...style, ...rootStyle }}
         {...props}
@@ -110,10 +107,17 @@ export const PageTabs = React.forwardRef<HTMLDivElement, PageTabsProps>(
               aria-selected={active}
               aria-disabled={disabled}
               data-dn-active={active ? "" : undefined}
+              data-dn-depth={densityDepth}
               disabled={disabled}
               style={{
                 ...tabStyle,
+                background: `var(--dn-color-depth-${densityDepth})`,
                 ...(active ? activeTabStyle : {}),
+                ...(active
+                  ? {
+                      borderBottomColor: `var(--dn-color-depth-${densityDepth})`,
+                    }
+                  : {}),
                 ...(disabled ? disabledTabStyle : {}),
               }}
               onClick={() => {

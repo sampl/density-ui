@@ -23,6 +23,21 @@
   gap: calc(var(--dn-size-control-gap) / 2);
 }
 
+.dn-base-ui-select-icon {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 1em;
+  height: 1em;
+  color: currentColor;
+}
+
+.dn-base-ui-select-caret {
+  display: block;
+  width: 1em;
+  height: 1em;
+}
+
 .dn-base-ui-select-item {
   display: grid;
   grid-template-columns: 1em minmax(0, 1fr);
