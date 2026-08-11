@@ -14,13 +14,15 @@ const panelBorderShadows: Record<Exclude<PanelBorder, boolean>, string> = {
   left: "inset 1px 0 0 0 var(--dn-color-border)",
 };
 
-export type PanelProps = React.HTMLAttributes<HTMLDivElement> & {
+export type PanelProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> & {
   border?: PanelBorder;
   direction?: PanelDirection;
   "density-level"?: PanelLevel;
   layer?: PanelLayer;
+  nativeTitle?: string;
   padding?: boolean;
   size?: PanelSize;
+  title?: React.ReactNode;
 };
 
 export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
@@ -30,9 +32,12 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
       direction = "column",
       "density-level": densityLevel,
       layer,
+      nativeTitle,
       padding = true,
       size = "md",
       style,
+      title,
+      children,
       ...panelProps
     },
     ref,
@@ -51,6 +56,7 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
         ref={ref}
         data-dn-level={resolvedDensityLevel}
         data-dn-size={size}
+        title={nativeTitle}
         style={{
           display: "flex",
           flexDirection: direction,
@@ -61,7 +67,18 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
           ...style,
         }}
         {...panelProps}
-      />
+      >
+        {title != null ? (
+          <span
+            data-dn-emphasis="secondary"
+            data-dn-presentation="label"
+            data-dn-size="2xs"
+          >
+            {title}
+          </span>
+        ) : null}
+        {children}
+      </div>
     );
   },
 );

@@ -67,7 +67,7 @@ For `Checkbox` and `Switch`, `label` is the outer field label. Use `children` fo
 
 `VerticalGlobalNav` keeps selected items marked with `aria-current="page"` and `data-dn-active`, and renders enabled navigation buttons with button presentation, ghost emphasis, and compact Density sizing.
 
-`Panel` defaults to `size="md"`, `density-level="1"`, `direction="column"`, `padding={true}`, and full width. It applies padding from the Density size token and writes `data-dn-size` and `data-dn-level`. Set `padding={false}` for flush layout wrappers. Set `border` to `true`, `top`, `right`, `bottom`, or `left` to use inset shadows without changing layout dimensions.
+`Panel` defaults to `size="md"`, `density-level="1"`, `direction="column"`, `padding={true}`, and full width. It applies padding from the Density size token and writes `data-dn-size` and `data-dn-level`. Use `title` for a visible compact panel heading and `nativeTitle` for the native DOM title attribute. Set `padding={false}` for flush layout wrappers. Set `border` to `true`, `top`, `right`, `bottom`, or `left` to use inset shadows without changing layout dimensions.
 
 Supported components:
 
