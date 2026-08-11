@@ -49,7 +49,9 @@ describe("VerticalGlobalNav", () => {
     render(
       <VerticalGlobalNav
         activeId="home"
-        items={[{ id: "home", label: "Home", icon: <span aria-hidden>H</span> }]}
+        items={[
+          { id: "home", label: "Home", icon: <span aria-hidden>H</span> },
+        ]}
         padding="none"
       />,
     );

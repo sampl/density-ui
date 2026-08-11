@@ -46,25 +46,48 @@ export type DensityItemRender<Item> = (
   state: DensityRenderItemState,
 ) => React.ReactNode;
 
-export function getDensityButtonAttributes(props: DensityButtonProps, defaults?: DensityButtonProps) {
+export function getDensityButtonAttributes(
+  props: DensityButtonProps,
+  defaults?: DensityButtonProps,
+) {
   return {
-    "data-dn-emphasis": props["density-emphasis"] ?? defaults?.["density-emphasis"] ?? "secondary",
-    "data-dn-presentation": props["density-presentation"] ?? defaults?.["density-presentation"] ?? "button",
+    "data-dn-emphasis":
+      props["density-emphasis"] ??
+      defaults?.["density-emphasis"] ??
+      "secondary",
+    "data-dn-presentation":
+      props["density-presentation"] ??
+      defaults?.["density-presentation"] ??
+      "button",
     "data-dn-size": props["density-size"] ?? defaults?.["density-size"] ?? "md",
   };
 }
 
-export function getDensityInputAttributes(props: DensityInputProps, defaults?: DensityInputProps) {
+export function getDensityInputAttributes(
+  props: DensityInputProps,
+  defaults?: DensityInputProps,
+) {
   return {
-    "data-dn-emphasis": props["density-emphasis"] ?? defaults?.["density-emphasis"] ?? "primary",
-    "data-dn-presentation": props["density-presentation"] ?? defaults?.["density-presentation"] ?? "input",
+    "data-dn-emphasis":
+      props["density-emphasis"] ?? defaults?.["density-emphasis"] ?? "primary",
+    "data-dn-presentation":
+      props["density-presentation"] ??
+      defaults?.["density-presentation"] ??
+      "input",
     "data-dn-size": props["density-size"] ?? defaults?.["density-size"] ?? "md",
   };
 }
 
-export function getDensityCardAttributes(props: DensityCardProps, defaults?: DensityCardProps) {
+export function getDensityCardAttributes(
+  props: DensityCardProps,
+  defaults?: DensityCardProps,
+) {
   return {
-    "data-dn-level": props["density-level"] ?? defaults?.["density-level"] ?? "3",
-    "data-dn-presentation": props["density-presentation"] ?? defaults?.["density-presentation"] ?? "card",
+    "data-dn-level":
+      props["density-level"] ?? defaults?.["density-level"] ?? "3",
+    "data-dn-presentation":
+      props["density-presentation"] ??
+      defaults?.["density-presentation"] ??
+      "card",
   };
 }

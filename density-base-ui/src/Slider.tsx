@@ -53,7 +53,7 @@ export const Slider = React.forwardRef<
                 ? () => renderValue()
                 : valueLabel != null
                   ? () => valueLabel
-              : undefined}
+                  : undefined}
             </BaseSlider.Value>
           ) : null}
           <BaseSlider.Control className="dn-base-ui-slider-control">

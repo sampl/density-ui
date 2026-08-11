@@ -1,9 +1,6 @@
 import * as React from "react";
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
-import type {
-  DensityEmphasis,
-  DensitySize,
-} from "density-css/contract";
+import type { DensityEmphasis, DensitySize } from "density-css/contract";
 import { Field, type FieldOrientation } from "./Field";
 import { ListItem } from "./ListItem";
 

@@ -8,7 +8,13 @@ describe("Checkbox", () => {
     const user = userEvent.setup();
     const onCheckboxChange = vi.fn();
 
-    render(<Checkbox checked={true} label="Enable review" onCheckedChange={onCheckboxChange} />);
+    render(
+      <Checkbox
+        checked={true}
+        label="Enable review"
+        onCheckedChange={onCheckboxChange}
+      />,
+    );
 
     const checkbox = screen.getByRole("checkbox", { name: "Enable review" });
 

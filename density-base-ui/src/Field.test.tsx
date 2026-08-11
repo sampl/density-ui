@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Checkbox, CheckboxGroup, Field, Input, Radio, Select, Switch } from "./index";
+import {
+  Checkbox,
+  CheckboxGroup,
+  Field,
+  Input,
+  Radio,
+  Select,
+  Switch,
+} from "./index";
 import { densityItems } from "./test/componentFixtures";
 
 describe("field labels and hints", () => {
@@ -92,9 +100,7 @@ describe("field labels and hints", () => {
     );
 
     expect(screen.getByRole("textbox", { name: "Client name" })).toBeTruthy();
-    expect(
-      screen.getByRole("combobox", { name: "Density mode" }),
-    ).toBeTruthy();
+    expect(screen.getByRole("combobox", { name: "Density mode" })).toBeTruthy();
     expect(
       screen.getByRole("checkbox", { name: "Archive setting" }).textContent,
     ).toContain("Include archived projects");
@@ -134,6 +140,8 @@ describe("field labels and hints", () => {
         .getByRole("switch", { name: "Standalone switch" })
         .hasAttribute("data-dn-presentation"),
     ).toBe(false);
-    expect(screen.getByRole("group", { name: "Standalone group" })).toBeTruthy();
+    expect(
+      screen.getByRole("group", { name: "Standalone group" }),
+    ).toBeTruthy();
   });
 });

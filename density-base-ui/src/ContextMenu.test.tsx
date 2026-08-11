@@ -15,8 +15,8 @@ describe("ContextMenu", () => {
       screen.getByRole("button", { name: "Open context menu" }),
     );
 
-    expect((await screen.findByRole("menu")).getAttribute("data-dn-padding")).toBe(
-      "sm",
-    );
+    expect(
+      (await screen.findByRole("menu")).getAttribute("data-dn-padding"),
+    ).toBe("sm");
   });
 });

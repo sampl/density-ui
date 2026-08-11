@@ -8,14 +8,24 @@ describe("Switch", () => {
     const user = userEvent.setup();
     const onSwitchChange = vi.fn();
 
-    render(<Switch checked={false} label="Publish" onCheckedChange={onSwitchChange} />);
+    render(
+      <Switch
+        checked={false}
+        label="Publish"
+        onCheckedChange={onSwitchChange}
+      />,
+    );
 
     const switchControl = screen.getByRole("switch", { name: "Publish" });
 
     expect(switchControl.getAttribute("aria-checked")).toBe("false");
     expect(switchControl.hasAttribute("data-dn-presentation")).toBe(false);
-    expect(switchControl.querySelector(".dn-base-ui-switch-track")).toBeTruthy();
-    expect(switchControl.querySelector(".dn-base-ui-switch-thumb")).toBeTruthy();
+    expect(
+      switchControl.querySelector(".dn-base-ui-switch-track"),
+    ).toBeTruthy();
+    expect(
+      switchControl.querySelector(".dn-base-ui-switch-thumb"),
+    ).toBeTruthy();
 
     await user.click(switchControl);
 

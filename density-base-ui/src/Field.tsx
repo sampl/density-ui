@@ -35,10 +35,7 @@ export const Field = (props: FieldProps) => {
   });
 
   return (
-    <div
-      className="dn-base-ui-field"
-      data-dn-field-orientation={orientation}
-    >
+    <div className="dn-base-ui-field" data-dn-field-orientation={orientation}>
       {label != null ? (
         <label
           className="dn-base-ui-field-label"

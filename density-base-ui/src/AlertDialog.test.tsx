@@ -5,37 +5,37 @@ import { AlertDialog } from "./index";
 
 describe("AlertDialog", () => {
   it("opens and closes AlertDialog through cancel action", async () => {
-      const user = userEvent.setup();
+    const user = userEvent.setup();
 
-      render(
-        <AlertDialog
-          trigger="Delete"
-          title="Delete project"
-          description="This cannot be undone"
-          actions={[{ label: "Delete forever", "density-emphasis": "primary" }]}
-          cancelLabel="Keep project"
-        >
-          Confirm destructive action
-        </AlertDialog>,
-      );
+    render(
+      <AlertDialog
+        trigger="Delete"
+        title="Delete project"
+        description="This cannot be undone"
+        actions={[{ label: "Delete forever", "density-emphasis": "primary" }]}
+        cancelLabel="Keep project"
+      >
+        Confirm destructive action
+      </AlertDialog>,
+    );
 
-      await user.click(screen.getByRole("button", { name: "Delete" }));
+    await user.click(screen.getByRole("button", { name: "Delete" }));
 
-      const dialog = await screen.findByRole("alertdialog", {
-        name: "Delete project",
-      });
-      expect(dialog.getAttribute("data-dn-padding")).toBe("md");
-      expect(dialog.textContent).toContain("This cannot be undone");
-      expect(dialog.textContent).toContain("Confirm destructive action");
-
-      await user.click(screen.getByRole("button", { name: "Delete forever" }));
-
-      await waitFor(() => {
-        expect(
-          screen.queryByRole("alertdialog", { name: "Delete project" }),
-        ).toBeNull();
-      });
+    const dialog = await screen.findByRole("alertdialog", {
+      name: "Delete project",
     });
+    expect(dialog.getAttribute("data-dn-padding")).toBe("md");
+    expect(dialog.textContent).toContain("This cannot be undone");
+    expect(dialog.textContent).toContain("Confirm destructive action");
+
+    await user.click(screen.getByRole("button", { name: "Delete forever" }));
+
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("alertdialog", { name: "Delete project" }),
+      ).toBeNull();
+    });
+  });
 
   it("applies explicit padding to the visible popup", async () => {
     const user = userEvent.setup();

@@ -1,10 +1,7 @@
 import * as React from "react";
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import type { AccordionRootProps as BaseAccordionRootProps } from "@base-ui/react/accordion";
-import type {
-  DensityEmphasis,
-  DensitySize,
-} from "density-css/contract";
+import type { DensityEmphasis, DensitySize } from "density-css/contract";
 import { ListItem } from "./ListItem";
 
 export type AccordionTriggerEmphasis = DensityEmphasis;

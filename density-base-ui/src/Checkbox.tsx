@@ -50,9 +50,7 @@ export const Checkbox = React.forwardRef<
           {indicator}
         </BaseCheckbox.Indicator>
       </span>
-      {children ? (
-        <span data-dn-presentation="label">{children}</span>
-      ) : null}
+      {children ? <span data-dn-presentation="label">{children}</span> : null}
     </BaseCheckbox.Root>
   );
 

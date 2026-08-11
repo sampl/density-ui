@@ -43,10 +43,7 @@ export const CheckboxGroup = React.forwardRef<
     className,
     ...groupProps
   } = props;
-  const groupClassName = [
-    "dn-base-ui-choice-group",
-    className,
-  ]
+  const groupClassName = ["dn-base-ui-choice-group", className]
     .filter(Boolean)
     .join(" ");
 

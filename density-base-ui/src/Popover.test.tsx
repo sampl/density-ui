@@ -7,21 +7,28 @@ describe("Popover", () => {
   it.each([
     [undefined, "md"],
     ["none", "none"],
-  ] as const)("applies %s padding to its popup", async (padding, expectedPadding) => {
-    const user = userEvent.setup();
+  ] as const)(
+    "applies %s padding to its popup",
+    async (padding, expectedPadding) => {
+      const user = userEvent.setup();
 
-    render(
-      <Popover trigger="Open popover" title="Project details" padding={padding}>
-        Popover content
-      </Popover>,
-    );
+      render(
+        <Popover
+          trigger="Open popover"
+          title="Project details"
+          padding={padding}
+        >
+          Popover content
+        </Popover>,
+      );
 
-    await user.click(screen.getByRole("button", { name: "Open popover" }));
+      await user.click(screen.getByRole("button", { name: "Open popover" }));
 
-    expect(
-      (await screen.findByText("Popover content"))
-        .closest(".dn-base-ui-popover-popup")
-        ?.getAttribute("data-dn-padding"),
-    ).toBe(expectedPadding);
-  });
+      expect(
+        (await screen.findByText("Popover content"))
+          .closest(".dn-base-ui-popover-popup")
+          ?.getAttribute("data-dn-padding"),
+      ).toBe(expectedPadding);
+    },
+  );
 });

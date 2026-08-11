@@ -19,7 +19,10 @@ export type PageTabsProps = Omit<
   items: PageTabsItem[];
   activeId: string;
   onActiveIdChange?: (id: string) => void;
-  renderTab?: (item: PageTabsItem, state: PageTabsRenderState) => React.ReactNode;
+  renderTab?: (
+    item: PageTabsItem,
+    state: PageTabsRenderState,
+  ) => React.ReactNode;
   "density-level"?: DensityLevel;
   "density-size"?: DensitySize;
 };

@@ -11,7 +11,12 @@ describe("Input", () => {
     render(
       <>
         <label htmlFor="density-name">Name</label>
-        <Input id="density-name" value="Ada" onChange={onInputChange} density-size="lg" />
+        <Input
+          id="density-name"
+          value="Ada"
+          onChange={onInputChange}
+          density-size="lg"
+        />
       </>,
     );
 

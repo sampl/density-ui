@@ -11,7 +11,11 @@ describe("Textarea", () => {
     render(
       <>
         <label htmlFor="density-notes">Notes</label>
-        <Textarea id="density-notes" value="First line" onChange={onTextareaChange} />
+        <Textarea
+          id="density-notes"
+          value="First line"
+          onChange={onTextareaChange}
+        />
       </>,
     );
 

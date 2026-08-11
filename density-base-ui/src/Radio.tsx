@@ -1,10 +1,7 @@
 import * as React from "react";
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
-import type {
-  DensityEmphasis,
-  DensitySize,
-} from "density-css/contract";
+import type { DensityEmphasis, DensitySize } from "density-css/contract";
 import { Field, type FieldOrientation } from "./Field";
 import "./Radio.css";
 
@@ -48,10 +45,7 @@ export const RadioGroup = React.forwardRef<
     className,
     ...groupProps
   } = props;
-  const groupClassName = [
-    "dn-base-ui-choice-group",
-    className,
-  ]
+  const groupClassName = ["dn-base-ui-choice-group", className]
     .filter(Boolean)
     .join(" ");
 
