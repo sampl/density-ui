@@ -133,11 +133,34 @@ Drawer has documented pending test coverage because the component is already kno
 
 ### Private alpha
 
+Base the padding of the chat message on the standard spacing variable we use and make it smaller.
+
+Help me style my form components: radio, slider etc. Use simple, standard modern css styles and density color vars. Verify your work in the browser.
+
+Ensure we have components for checkbox groups (likely exists) and radio groups (likely not). Each should have a size option and a bordered option (put each option in a card).
+
+Let’s use prop names like “emphasis” instead of “density-emphasis”. They will still map to props like data-dn-emphasis, just change the component prop name only.
+
+Add a new component called Page Navigation with options for horizontal or vertical menus.
+
+Rename plain tabs to Section Tabs to distinguish from Page Tabs
+
+Add a vertical / horizontal prop to the stat component. Currently it’s all inline but the vertical option should stack the items (keep number and unit on the same line with baseline align).
+
+Add card header utility for accordion? Should take title, subtitle, childrenStart, childrenEnd. Utility for children start/end? View util?
+
+Add an option for traffic light grey circles.
+
+Panels have separate padding prop. Without the padding prop default to the size to determine padding.
+
 - Need a resize component to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
 
 ### Private beta
 
-More/better tests
+- Allow passing baseUI props as base-ui-select-props etc.
+- Data table with multiselect table rows
+- Chart default: grid of dotted lines on both axes
+- More/better tests
 
 ### Public beta
 
