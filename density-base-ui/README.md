@@ -11,6 +11,7 @@ React components built with Base UI for Density, a design system for data-dense 
 - Owns private component stylesheets for anatomy and interaction details that do not yet belong in the shared CSS API
 - Exports one React component per Density component, even when the implementation composes multiple Base UI primitives
 - `Textarea` uses a native textarea element until Base UI provides a textarea primitive
+- `Badge`, `Content`, and `Timeline` use native elements for compact status labels, rich text blocks, and ordered activity streams
 - `ButtonGroup` uses a native `div` because Base UI does not provide a button group primitive
 - `MacTrafficLights` uses native button elements for macOS-style window controls
 - `PageTabs` uses native button elements for document-style page tab strips
@@ -76,6 +77,7 @@ Supported components:
 - `Accordion`
 - `AlertDialog`
 - `Avatar`
+- `Badge`
 - `Button`
 - `BarChart`
 - `ButtonGroup`
@@ -84,6 +86,7 @@ Supported components:
 - `ChatMessage`
 - `Combobox`
 - `ContextMenu`
+- `Content`
 - `Dialog`
 - `Drawer`
 - `Fade`
@@ -113,6 +116,7 @@ Supported components:
 - `Switch`
 - `SectionTabs`
 - `Textarea`
+- `Timeline`
 - `Tree`
 - `Tooltip`
 - `Toolbar`
@@ -123,6 +127,8 @@ Supported components:
 `ListItem` is the shared row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"` and `data-dn-emphasis="ghost"`, while its title and subtitle render nested label presentation spans so text sizing and truncation stay predictable. The subtitle renders one Density size smaller than the ListItem size, clamped at `2xs`. Its wrapper intentionally grows to fit stacked title/subtitle content instead of inheriting the fixed button height. Use its `as` prop when a Base UI primitive needs ListItem anatomy without losing its own accessibility and state wiring.
 
 Charts accept data objects rather than SVG children. Cartesian charts use `{ x, y, label? }`, value charts use `{ label, value }`, and histograms accept numeric values. All require `aria-label`, support an optional visible title and semantic chart color, and offer a `spark` mode that hides axes and uses a compact height while retaining mark tooltips. Charts measure their rendered width and recalculate D3 geometry instead of stretching SVG marks; pie charts use the measured frame to preserve circular geometry. Charts accept `size` (default `sm`) and `emphasis` (default `secondary`); visible titles, axes, empty states, and tooltips use these props through the shared label presentation contract.
+
+`Badge` renders short status text with `data-dn-presentation="badge"`. `Content` renders prose-like children with `data-dn-presentation="content"` and an optional `as` element. `Timeline` renders ordered item data with title, optional detail, optional metadata, and optional start/end slots.
 
 Future components should keep the public API high-level:
 

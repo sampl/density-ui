@@ -44,13 +44,13 @@ export const Select = (props: SelectProps) => {
     indicator = "✓",
     icon = "⌄",
     renderItem,
-    emphasis: emphasis = "secondary",
     size: size = "md",
     id,
     "aria-describedby": ariaDescribedBy,
     "aria-labelledby": ariaLabelledBy,
     ...rootProps
   } = props;
+  delete rootProps.emphasis;
 
   const trigger = (
     <ListItem

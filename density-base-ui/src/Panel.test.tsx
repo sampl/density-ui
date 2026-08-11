@@ -42,10 +42,11 @@ describe("Panel", () => {
     expect(panel.hasAttribute("data-dn-border")).toBe(false);
   });
 
-  it("does not support one-sided border values", () => {
-    <Panel />;
-    // @ts-expect-error Panel borders are full outlines only.
-    <Panel border="bottom" />;
+  it("renders side border values to the Density border attribute", () => {
+    const { container } = render(<Panel border="bottom" />);
+
+    const panel = container.firstElementChild as HTMLElement;
+    expect(panel.getAttribute("data-dn-border")).toBe("bottom");
   });
 
   it.each(densityPaddings)(

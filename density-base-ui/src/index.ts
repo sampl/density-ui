@@ -41,6 +41,8 @@ export type {
 } from "./AlertDialog";
 export { Avatar } from "./Avatar";
 export type { AvatarProps, AvatarSize } from "./Avatar";
+export { Badge } from "./Badge";
+export type { BadgeEmphasis, BadgeProps, BadgeSize } from "./Badge";
 export { Button } from "./Button";
 export type {
   ButtonEmphasis,
@@ -86,6 +88,8 @@ export type {
   ContextMenuPadding,
   ContextMenuProps,
 } from "./ContextMenu";
+export { Content } from "./Content";
+export type { ContentEmphasis, ContentProps, ContentSize } from "./Content";
 export {
   getDensityDebugMode,
   setDensityDebugMode,
@@ -211,6 +215,8 @@ export type {
   TextareaProps,
   TextareaSize,
 } from "./Textarea";
+export { Timeline } from "./Timeline";
+export type { TimelineItem, TimelineProps, TimelineSize } from "./Timeline";
 export { Toggle } from "./Toggle";
 export type {
   ToggleEmphasis,

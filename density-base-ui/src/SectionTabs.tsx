@@ -35,12 +35,11 @@ export const SectionTabs = React.forwardRef<
     items,
     renderTab,
     renderPanel,
-    emphasis: emphasis = "secondary",
     size: size = "md",
     value,
     ...rootProps
   } = props;
-  const activeValue = value ?? items.find((item) => !item.disabled)?.id;
+  delete rootProps.emphasis;
 
   return (
     <BaseTabs.Root ref={ref} value={value} {...rootProps}>

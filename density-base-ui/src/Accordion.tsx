@@ -30,10 +30,10 @@ export const Accordion = React.forwardRef<
     items,
     renderTrigger,
     renderContent,
-    emphasis: emphasis = "secondary",
     size: size = "md",
     ...rootProps
   } = props;
+  delete rootProps.emphasis;
 
   return (
     <BaseAccordion.Root ref={ref} {...rootProps}>

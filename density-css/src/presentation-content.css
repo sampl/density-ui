@@ -1,0 +1,85 @@
+:where([data-dn-presentation="content"]) {
+  color: var(--dn-color-text);
+  font-family: var(--dn-font-family);
+  font-size: var(--dn-size-label-font);
+  line-height: var(--dn-size-label-line);
+}
+
+:where([data-dn-presentation="content"][data-dn-emphasis="primary"]) {
+  color: var(--dn-color-text);
+}
+
+:where([data-dn-presentation="content"][data-dn-emphasis="secondary"]) {
+  color: var(--dn-color-text-secondary);
+}
+
+:where([data-dn-presentation="content"] > :first-child) {
+  margin-top: 0;
+}
+
+:where([data-dn-presentation="content"] > :last-child) {
+  margin-bottom: 0;
+}
+
+:where([data-dn-presentation="content"] :is(h1, h2, h3, h4, h5, h6)) {
+  color: var(--dn-color-text);
+  font-weight: 650;
+  line-height: 1.15;
+  margin: 0 0 var(--dn-size-control-gap);
+}
+
+:where([data-dn-presentation="content"] :is(p, ul, ol, blockquote)) {
+  margin: 0 0 var(--dn-size-control-gap);
+}
+
+:where([data-dn-presentation="content"] :is(ul, ol)) {
+  padding-left: calc(var(--dn-size-control-height) * 0.5);
+}
+
+:where([data-dn-presentation="content"] :is(li + li)) {
+  margin-top: calc(var(--dn-size-control-gap) * 0.5);
+}
+
+:where([data-dn-presentation="content"] :is(a)) {
+  color: var(--dn-color-accent);
+}
+
+:where([data-dn-presentation="content"][data-dn-size="2xs"]) {
+  --dn-size-label-font: var(--dn-size-2xs-font);
+  --dn-size-label-line: var(--dn-size-2xs-line);
+}
+
+:where([data-dn-presentation="content"][data-dn-size="xs"]) {
+  --dn-size-label-font: var(--dn-size-xs-font);
+  --dn-size-label-line: var(--dn-size-xs-line);
+}
+
+:where([data-dn-presentation="content"][data-dn-size="sm"]) {
+  --dn-size-label-font: var(--dn-size-sm-font);
+  --dn-size-label-line: var(--dn-size-sm-line);
+}
+
+:where([data-dn-presentation="content"][data-dn-size="md"]) {
+  --dn-size-label-font: var(--dn-size-md-font);
+  --dn-size-label-line: var(--dn-size-md-line);
+}
+
+:where([data-dn-presentation="content"][data-dn-size="lg"]) {
+  --dn-size-label-font: var(--dn-size-lg-font);
+  --dn-size-label-line: var(--dn-size-lg-line);
+}
+
+:where([data-dn-presentation="content"][data-dn-size="xl"]) {
+  --dn-size-label-font: var(--dn-size-xl-font);
+  --dn-size-label-line: var(--dn-size-xl-line);
+}
+
+:where([data-dn-presentation="content"][data-dn-size="2xl"]) {
+  --dn-size-label-font: var(--dn-size-2xl-font);
+  --dn-size-label-line: var(--dn-size-2xl-line);
+}
+
+:where([data-dn-presentation="content"][data-dn-size="3xl"]) {
+  --dn-size-label-font: var(--dn-size-3xl-font);
+  --dn-size-label-line: var(--dn-size-3xl-line);
+}

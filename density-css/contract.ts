@@ -7,9 +7,11 @@ export const densityEmphases = [
 export type DensityEmphasis = (typeof densityEmphases)[number];
 
 export const densityPresentations = [
+  "badge",
   "button",
   "button-group",
   "card",
+  "content",
   "input",
   "label",
   "number",

@@ -1,0 +1,80 @@
+:where([data-dn-presentation="badge"]) {
+  align-items: center;
+  background: var(--dn-color-surface-hover);
+  border: 1px solid transparent;
+  border-radius: var(--dn-radius-control);
+  box-sizing: border-box;
+  color: var(--dn-color-text-secondary);
+  display: inline-flex;
+  font-family: var(--dn-font-family);
+  font-size: var(--dn-size-label-font);
+  font-weight: 500;
+  gap: calc(var(--dn-size-control-gap) * 0.5);
+  line-height: var(--dn-size-label-line);
+  max-width: 100%;
+  min-height: calc(var(--dn-size-control-height) * 0.75);
+  padding: 0 calc(var(--dn-size-control-height) * 0.1875);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+:where([data-dn-presentation="badge"][data-dn-emphasis="primary"]) {
+  background: var(--dn-color-control-primary);
+  color: var(--dn-color-button-primary-normal-text);
+}
+
+:where([data-dn-presentation="badge"][data-dn-emphasis="secondary"]) {
+  background: var(--dn-color-surface-hover);
+  color: var(--dn-color-text-secondary);
+}
+
+:where([data-dn-presentation="badge"][data-dn-emphasis="outline"]) {
+  background: transparent;
+  border-color: var(--dn-color-border);
+  color: var(--dn-color-text);
+}
+
+:where([data-dn-presentation="badge"][data-dn-emphasis="ghost"]) {
+  background: transparent;
+  color: var(--dn-color-text-secondary);
+}
+
+:where([data-dn-presentation="badge"][data-dn-size="2xs"]) {
+  --dn-size-label-font: var(--dn-size-2xs-font);
+  --dn-size-label-line: var(--dn-size-2xs-line);
+}
+
+:where([data-dn-presentation="badge"][data-dn-size="xs"]) {
+  --dn-size-label-font: var(--dn-size-xs-font);
+  --dn-size-label-line: var(--dn-size-xs-line);
+}
+
+:where([data-dn-presentation="badge"][data-dn-size="sm"]) {
+  --dn-size-label-font: var(--dn-size-sm-font);
+  --dn-size-label-line: var(--dn-size-sm-line);
+}
+
+:where([data-dn-presentation="badge"][data-dn-size="md"]) {
+  --dn-size-label-font: var(--dn-size-md-font);
+  --dn-size-label-line: var(--dn-size-md-line);
+}
+
+:where([data-dn-presentation="badge"][data-dn-size="lg"]) {
+  --dn-size-label-font: var(--dn-size-lg-font);
+  --dn-size-label-line: var(--dn-size-lg-line);
+}
+
+:where([data-dn-presentation="badge"][data-dn-size="xl"]) {
+  --dn-size-label-font: var(--dn-size-xl-font);
+  --dn-size-label-line: var(--dn-size-xl-line);
+}
+
+:where([data-dn-presentation="badge"][data-dn-size="2xl"]) {
+  --dn-size-label-font: var(--dn-size-2xl-font);
+  --dn-size-label-line: var(--dn-size-2xl-line);
+}
+
+:where([data-dn-presentation="badge"][data-dn-size="3xl"]) {
+  --dn-size-label-font: var(--dn-size-3xl-font);
+  --dn-size-label-line: var(--dn-size-3xl-line);
+}
