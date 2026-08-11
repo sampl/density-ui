@@ -1,14 +1,14 @@
 import * as React from "react";
 import type {
   DensityEmphasis,
-  DensityLevel,
+  DensityDepth,
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
 
 export type DensityComponentProps = {
   emphasis?: DensityEmphasis;
-  level?: DensityLevel;
+  depth?: DensityDepth;
   presentation?: DensityPresentation;
   size?: DensitySize;
 };
@@ -25,7 +25,7 @@ export type DensityButtonGroupProps = {
 };
 
 export type DensityCardProps = {
-  level?: DensityLevel;
+  depth?: DensityDepth;
   presentation?: Extract<DensityPresentation, "card">;
 };
 
@@ -77,7 +77,7 @@ export function getDensityCardAttributes(
   defaults?: DensityCardProps,
 ) {
   return {
-    "data-dn-level": props["level"] ?? defaults?.["level"] ?? "3",
+    "data-dn-depth": props["depth"] ?? defaults?.["depth"] ?? "1",
     "data-dn-presentation":
       props["presentation"] ?? defaults?.["presentation"] ?? "card",
   };

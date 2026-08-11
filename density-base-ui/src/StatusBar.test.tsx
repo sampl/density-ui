@@ -10,8 +10,8 @@ describe("StatusBar", () => {
       </StatusBar>,
     );
 
-    const statusBar = screen.getByText("Editing").closest("[data-dn-level]");
-    expect(statusBar?.getAttribute("data-dn-level")).toBe("3");
+    const statusBar = screen.getByText("Editing").closest("[data-dn-depth]");
+    expect(statusBar?.getAttribute("data-dn-depth")).toBe("1");
     expect(statusBar?.getAttribute("data-dn-size")).toBe("sm");
     expect(statusBar?.getAttribute("data-dn-padding")).toBe("md");
     expect((statusBar as HTMLElement | null)?.style.padding).toBe(

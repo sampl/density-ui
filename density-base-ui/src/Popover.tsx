@@ -2,7 +2,7 @@ import * as React from "react";
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import type {
   DensityEmphasis,
-  DensityLevel,
+  DensityDepth,
   DensityPadding,
   DensityPresentation,
   DensitySize,
@@ -12,7 +12,7 @@ import "./Popover.css";
 export type PopoverButtonEmphasis = DensityEmphasis;
 export type PopoverButtonPresentation = Extract<DensityPresentation, "button">;
 export type PopoverButtonSize = DensitySize;
-export type PopoverPopupLevel = DensityLevel;
+export type PopoverPopupDepth = DensityDepth;
 export type PopoverPopupPresentation = Extract<DensityPresentation, "card">;
 export type PopoverPadding = DensityPadding;
 
@@ -27,7 +27,7 @@ export type PopoverProps = React.ComponentPropsWithoutRef<
   emphasis?: PopoverButtonEmphasis;
   presentation?: PopoverButtonPresentation;
   size?: PopoverButtonSize;
-  level?: PopoverPopupLevel;
+  depth?: PopoverPopupDepth;
   popupPresentation?: PopoverPopupPresentation;
   padding?: PopoverPadding;
 };
@@ -42,7 +42,7 @@ export const Popover = (props: PopoverProps) => {
     emphasis: emphasis = "secondary",
     presentation: presentation = "button",
     size: size = "md",
-    level: level = "3",
+    depth = "1",
     popupPresentation: popupPresentation = "card",
     padding = "md",
     ...rootProps
@@ -61,7 +61,7 @@ export const Popover = (props: PopoverProps) => {
         <BasePopover.Positioner className="dn-base-ui-popover-positioner">
           <BasePopover.Popup
             className="dn-base-ui-popover-popup"
-            data-dn-level={level}
+            data-dn-depth={depth}
             data-dn-presentation={popupPresentation}
             data-dn-padding={padding}
           >

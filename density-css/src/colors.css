@@ -165,13 +165,13 @@
   --dn-color-debug: #dc2626;
   --dn-color-focus: #1456f1;
   --dn-color-focus-shadow: rgb(20 86 241 / 18%);
-  --dn-color-level-1: #ffffff;
-  --dn-color-level-2: #fbfbfc;
-  --dn-color-level-3: #f7f8fa;
-  --dn-color-level-4: #f3f4f7;
-  --dn-color-level-5: #eef0f4;
-  --dn-color-level-6: #e9ecf1;
-  --dn-color-level-7: #e4e8ee;
+  --dn-color-depth-1: #ffffff;
+  --dn-color-depth-2: #fbfbfc;
+  --dn-color-depth-3: #f7f8fa;
+  --dn-color-depth-4: #f3f4f7;
+  --dn-color-depth-5: #eef0f4;
+  --dn-color-depth-6: #e9ecf1;
+  --dn-color-depth-7: #e4e8ee;
   --dn-color-mac-traffic-close: #ff5f57;
   --dn-color-mac-traffic-close-border: #e2463f;
   --dn-color-mac-traffic-minimize: #ffbd2e;
@@ -353,13 +353,13 @@
   --dn-color-debug: #d18484;
   --dn-color-focus: #91a8d3;
   --dn-color-focus-shadow: rgb(145 168 211 / 24%);
-  --dn-color-level-1: #111315;
-  --dn-color-level-2: #16191d;
-  --dn-color-level-3: #1b1f24;
-  --dn-color-level-4: #21262c;
-  --dn-color-level-5: #282d34;
-  --dn-color-level-6: #303640;
-  --dn-color-level-7: #39404a;
+  --dn-color-depth-1: #111315;
+  --dn-color-depth-2: #16191d;
+  --dn-color-depth-3: #1b1f24;
+  --dn-color-depth-4: #21262c;
+  --dn-color-depth-5: #282d34;
+  --dn-color-depth-6: #303640;
+  --dn-color-depth-7: #39404a;
   --dn-color-mac-traffic-close: #ff5f57;
   --dn-color-mac-traffic-close-border: #e2463f;
   --dn-color-mac-traffic-minimize: #ffbd2e;
@@ -375,30 +375,30 @@
   color-scheme: dark;
 }
 
-:where([data-dn-level="1"]) {
-  background: var(--dn-color-level-1);
+:where([data-dn-depth="1"]) {
+  background: var(--dn-color-depth-1);
 }
 
-:where([data-dn-level="2"]) {
-  background: var(--dn-color-level-2);
+:where([data-dn-depth="2"]) {
+  background: var(--dn-color-depth-2);
 }
 
-:where([data-dn-level="3"]) {
-  background: var(--dn-color-level-3);
+:where([data-dn-depth="3"]) {
+  background: var(--dn-color-depth-3);
 }
 
-:where([data-dn-level="4"]) {
-  background: var(--dn-color-level-4);
+:where([data-dn-depth="4"]) {
+  background: var(--dn-color-depth-4);
 }
 
-:where([data-dn-level="5"]) {
-  background: var(--dn-color-level-5);
+:where([data-dn-depth="5"]) {
+  background: var(--dn-color-depth-5);
 }
 
-:where([data-dn-level="6"]) {
-  background: var(--dn-color-level-6);
+:where([data-dn-depth="6"]) {
+  background: var(--dn-color-depth-6);
 }
 
-:where([data-dn-level="7"]) {
-  background: var(--dn-color-level-7);
+:where([data-dn-depth="7"]) {
+  background: var(--dn-color-depth-7);
 }

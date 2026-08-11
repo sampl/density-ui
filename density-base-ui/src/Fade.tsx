@@ -1,5 +1,5 @@
 import * as React from "react";
-import type { DensityLevel } from "density-css/contract";
+import type { DensityDepth } from "density-css/contract";
 
 import "./Fade.css";
 
@@ -12,7 +12,7 @@ export type FadeStyle = React.CSSProperties & {
 
 export type FadeProps = Omit<React.HTMLAttributes<HTMLDivElement>, "style"> & {
   direction?: FadeDirection;
-  level?: DensityLevel;
+  depth?: DensityDepth;
   style?: FadeStyle;
 };
 
@@ -21,14 +21,14 @@ export const Fade = React.forwardRef<HTMLDivElement, FadeProps>(function Fade(
     children,
     className,
     direction = "fade-out-bottom",
-    level: densityLevel = "1",
+    depth: densityDepth = "1",
     style,
     ...fadeProps
   },
   ref,
 ) {
   const fadeStyle: FadeStyle & { "--dn-fade-color": string } = {
-    "--dn-fade-color": `var(--dn-color-level-${densityLevel})`,
+    "--dn-fade-color": `var(--dn-color-depth-${densityDepth})`,
     ...style,
   };
 

@@ -2,7 +2,7 @@ import * as React from "react";
 import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
 import type {
   DensityEmphasis,
-  DensityLevel,
+  DensityDepth,
   DensityPadding,
   DensityPresentation,
   DensitySize,
@@ -14,7 +14,7 @@ export type PreviewCardTriggerPresentation = Extract<
   "button"
 >;
 export type PreviewCardTriggerSize = DensitySize;
-export type PreviewCardPopupLevel = DensityLevel;
+export type PreviewCardPopupDepth = DensityDepth;
 export type PreviewCardPopupPresentation = Extract<DensityPresentation, "card">;
 export type PreviewCardPadding = DensityPadding;
 
@@ -29,7 +29,7 @@ export type PreviewCardProps = React.ComponentPropsWithoutRef<
   emphasis?: PreviewCardTriggerEmphasis;
   presentation?: PreviewCardTriggerPresentation;
   size?: PreviewCardTriggerSize;
-  level?: PreviewCardPopupLevel;
+  depth?: PreviewCardPopupDepth;
   popupPresentation?: PreviewCardPopupPresentation;
   padding?: PreviewCardPadding;
 };
@@ -44,7 +44,7 @@ export const PreviewCard = (props: PreviewCardProps) => {
     emphasis: emphasis = "ghost",
     presentation: presentation = "button",
     size: size = "md",
-    level: level = "3",
+    depth = "1",
     popupPresentation: popupPresentation = "card",
     padding = "md",
     ...rootProps
@@ -63,7 +63,7 @@ export const PreviewCard = (props: PreviewCardProps) => {
       <BasePreviewCard.Portal>
         <BasePreviewCard.Positioner>
           <BasePreviewCard.Popup
-            data-dn-level={level}
+            data-dn-depth={depth}
             data-dn-presentation={popupPresentation}
             data-dn-padding={padding}
             style={{ padding: "var(--dn-size-control-pad)" }}

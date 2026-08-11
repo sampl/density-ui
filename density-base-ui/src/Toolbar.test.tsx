@@ -10,8 +10,8 @@ describe("Toolbar", () => {
       </Toolbar>,
     );
 
-    const toolbar = screen.getByText("Middle tools").closest("[data-dn-level]");
-    expect(toolbar?.getAttribute("data-dn-level")).toBe("3");
+    const toolbar = screen.getByText("Middle tools").closest("[data-dn-depth]");
+    expect(toolbar?.getAttribute("data-dn-depth")).toBe("1");
     expect(toolbar?.getAttribute("data-dn-size")).toBe("lg");
     expect(toolbar?.getAttribute("data-dn-padding")).toBe("md");
     expect((toolbar as HTMLElement | null)?.style.padding).toBe(

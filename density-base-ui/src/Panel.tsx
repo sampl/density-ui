@@ -1,13 +1,12 @@
 import * as React from "react";
 import type {
-  DensityLevel,
+  DensityDepth,
   DensityPadding,
   DensitySize,
 } from "density-css/contract";
 
 export type PanelDirection = "row" | "column";
-export type PanelLayer = 1 | 2 | 3 | 4 | 5 | 6 | 7;
-export type PanelLevel = DensityLevel;
+export type PanelDepth = DensityDepth;
 export type PanelBorder = boolean | "top" | "right" | "bottom" | "left";
 export type PanelSize = DensitySize;
 
@@ -20,9 +19,8 @@ const panelBorderShadows: Record<Exclude<PanelBorder, boolean>, string> = {
 
 export type PanelProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> & {
   border?: PanelBorder;
+  depth?: PanelDepth;
   direction?: PanelDirection;
-  level?: PanelLevel;
-  layer?: PanelLayer;
   nativeTitle?: string;
   padding?: DensityPadding;
   size?: PanelSize;
@@ -33,9 +31,8 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
   function Panel(
     {
       border = false,
+      depth = "1",
       direction = "column",
-      level: densityLevel,
-      layer,
       nativeTitle,
       padding,
       size = "md",
@@ -46,8 +43,6 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
     },
     ref,
   ) {
-    const resolvedDensityLevel =
-      densityLevel ?? (layer === undefined ? "1" : String(layer));
     const borderShadow =
       border === true
         ? "inset 0 0 0 1px var(--dn-color-border)"
@@ -59,7 +54,7 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
     return (
       <div
         ref={ref}
-        data-dn-level={resolvedDensityLevel}
+        data-dn-depth={depth}
         data-dn-padding={resolvedPadding}
         data-dn-size={size}
         title={nativeTitle}

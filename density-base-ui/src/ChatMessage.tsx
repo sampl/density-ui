@@ -26,7 +26,7 @@ const chatMessageAuthorStyles: Record<ChatMessageAuthor, React.CSSProperties> =
     user: {
       width: "fit-content",
       marginLeft: "auto",
-      background: "var(--dn-color-level-3)",
+      background: "var(--dn-color-depth-3)",
     },
   };
 

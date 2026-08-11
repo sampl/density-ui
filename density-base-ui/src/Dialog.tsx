@@ -2,7 +2,7 @@ import * as React from "react";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import type {
   DensityEmphasis,
-  DensityLevel,
+  DensityDepth,
   DensityPadding,
   DensityPresentation,
   DensitySize,
@@ -12,7 +12,7 @@ import "./Dialog.css";
 export type DialogButtonEmphasis = DensityEmphasis;
 export type DialogButtonPresentation = Extract<DensityPresentation, "button">;
 export type DialogButtonSize = DensitySize;
-export type DialogPopupLevel = DensityLevel;
+export type DialogPopupDepth = DensityDepth;
 export type DialogPopupPresentation = Extract<DensityPresentation, "card">;
 export type DialogPadding = DensityPadding;
 
@@ -33,7 +33,7 @@ export type DialogProps = React.ComponentPropsWithoutRef<
   emphasis?: DialogButtonEmphasis;
   presentation?: DialogButtonPresentation;
   size?: DialogButtonSize;
-  level?: DialogPopupLevel;
+  depth?: DialogPopupDepth;
   popupPresentation?: DialogPopupPresentation;
   padding?: DialogPadding;
 };
@@ -49,7 +49,7 @@ export const Dialog = (props: DialogProps) => {
     emphasis: emphasis = "secondary",
     presentation: presentation = "button",
     size: size = "md",
-    level: level = "3",
+    depth = "1",
     popupPresentation: popupPresentation = "card",
     padding = "md",
     ...rootProps
@@ -68,7 +68,7 @@ export const Dialog = (props: DialogProps) => {
         <BaseDialog.Backdrop className="dn-base-ui-dialog-backdrop" />
         <BaseDialog.Popup
           className="dn-base-ui-dialog-popup"
-          data-dn-level={level}
+          data-dn-depth={depth}
           data-dn-presentation={popupPresentation}
           data-dn-padding={padding}
         >

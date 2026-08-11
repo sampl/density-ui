@@ -2,7 +2,7 @@ import * as React from "react";
 import { ContextMenu as BaseContextMenu } from "@base-ui/react/context-menu";
 import type {
   DensityEmphasis,
-  DensityLevel,
+  DensityDepth,
   DensityPadding,
   DensityPresentation,
   DensitySize,
@@ -14,7 +14,7 @@ export type ContextMenuItemPresentation = Extract<
   "button"
 >;
 export type ContextMenuItemSize = DensitySize;
-export type ContextMenuPopupLevel = DensityLevel;
+export type ContextMenuPopupDepth = DensityDepth;
 export type ContextMenuPopupPresentation = Extract<DensityPresentation, "card">;
 export type ContextMenuPadding = DensityPadding;
 
@@ -42,7 +42,7 @@ export type ContextMenuProps = React.ComponentPropsWithoutRef<
   emphasis?: ContextMenuItemEmphasis;
   presentation?: ContextMenuItemPresentation;
   size?: ContextMenuItemSize;
-  level?: ContextMenuPopupLevel;
+  depth?: ContextMenuPopupDepth;
   popupPresentation?: ContextMenuPopupPresentation;
   padding?: ContextMenuPadding;
 };
@@ -55,7 +55,7 @@ export const ContextMenu = (props: ContextMenuProps) => {
     emphasis: emphasis = "ghost",
     presentation: presentation = "button",
     size: size = "md",
-    level: level = "3",
+    depth = "1",
     popupPresentation: popupPresentation = "card",
     padding = "sm",
     ...rootProps
@@ -67,7 +67,7 @@ export const ContextMenu = (props: ContextMenuProps) => {
       <BaseContextMenu.Portal>
         <BaseContextMenu.Positioner>
           <BaseContextMenu.Popup
-            data-dn-level={level}
+            data-dn-depth={depth}
             data-dn-presentation={popupPresentation}
             data-dn-padding={padding}
             style={{ padding: "var(--dn-size-control-pad)" }}

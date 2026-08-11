@@ -1,4 +1,4 @@
-import type { DensityLevel, DensitySize } from "density-css/contract";
+import type { DensityDepth, DensitySize } from "density-css/contract";
 import * as React from "react";
 
 export type PageTabsItem = {
@@ -23,7 +23,7 @@ export type PageTabsProps = Omit<
     item: PageTabsItem,
     state: PageTabsRenderState,
   ) => React.ReactNode;
-  level?: DensityLevel;
+  depth?: DensityDepth;
   size?: DensitySize;
 };
 
@@ -32,7 +32,7 @@ const rootStyle: React.CSSProperties = {
   alignItems: "end",
   minWidth: 0,
   borderBottom: "1px solid var(--dn-color-border)",
-  background: "var(--dn-color-level-2)",
+  background: "var(--dn-color-depth-2)",
 };
 
 const tabStyle: React.CSSProperties = {
@@ -49,7 +49,7 @@ const tabStyle: React.CSSProperties = {
   padding: "0.5rem 0.875rem",
   border: "1px solid var(--dn-color-border)",
   borderLeft: 0,
-  background: "var(--dn-color-level-2)",
+  background: "var(--dn-color-depth-2)",
   color: "color-mix(in srgb, var(--dn-color-text) 64%, transparent)",
   cursor: "pointer",
   font: "inherit",
@@ -62,8 +62,8 @@ const tabStyle: React.CSSProperties = {
 };
 
 const activeTabStyle: React.CSSProperties = {
-  background: "var(--dn-color-level-1)",
-  borderBottomColor: "var(--dn-color-level-1)",
+  background: "var(--dn-color-depth-1)",
+  borderBottomColor: "var(--dn-color-depth-1)",
   color: "var(--dn-color-text)",
   fontWeight: 500,
   zIndex: 1,
@@ -81,7 +81,7 @@ export const PageTabs = React.forwardRef<HTMLDivElement, PageTabsProps>(
       activeId,
       onActiveIdChange,
       renderTab,
-      level: densityLevel = "3",
+      depth: densityDepth = "1",
       size: densitySize = "md",
       role = "tablist",
       style,
@@ -93,7 +93,7 @@ export const PageTabs = React.forwardRef<HTMLDivElement, PageTabsProps>(
       <div
         ref={ref}
         role={role}
-        data-dn-level={densityLevel}
+        data-dn-depth={densityDepth}
         data-dn-size={densitySize}
         style={{ ...style, ...rootStyle }}
         {...props}

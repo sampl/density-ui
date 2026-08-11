@@ -17,8 +17,8 @@ export const densityPresentations = [
 ] as const;
 export type DensityPresentation = (typeof densityPresentations)[number];
 
-export const densityLevels = ["1", "2", "3", "4", "5", "6", "7"] as const;
-export type DensityLevel = (typeof densityLevels)[number];
+export const densityDepths = ["1", "2", "3", "4", "5", "6", "7"] as const;
+export type DensityDepth = (typeof densityDepths)[number];
 
 export const densityColorModes = ["light", "dark"] as const;
 export type DensityColorMode = (typeof densityColorModes)[number];

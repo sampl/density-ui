@@ -2,7 +2,7 @@ import * as React from "react";
 import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
 import type {
   DensityEmphasis,
-  DensityLevel,
+  DensityDepth,
   DensityPadding,
   DensityPresentation,
   DensitySize,
@@ -15,7 +15,7 @@ export type AlertDialogButtonPresentation = Extract<
   "button"
 >;
 export type AlertDialogButtonSize = DensitySize;
-export type AlertDialogPopupLevel = DensityLevel;
+export type AlertDialogPopupDepth = DensityDepth;
 export type AlertDialogPopupPresentation = Extract<DensityPresentation, "card">;
 export type AlertDialogPadding = DensityPadding;
 
@@ -36,7 +36,7 @@ export type AlertDialogProps = React.ComponentPropsWithoutRef<
   emphasis?: AlertDialogButtonEmphasis;
   presentation?: AlertDialogButtonPresentation;
   size?: AlertDialogButtonSize;
-  level?: AlertDialogPopupLevel;
+  depth?: AlertDialogPopupDepth;
   popupPresentation?: AlertDialogPopupPresentation;
   padding?: AlertDialogPadding;
 };
@@ -52,7 +52,7 @@ export const AlertDialog = (props: AlertDialogProps) => {
     emphasis: emphasis = "secondary",
     presentation: presentation = "button",
     size: size = "md",
-    level: level = "3",
+    depth = "1",
     popupPresentation: popupPresentation = "card",
     padding = "md",
     ...rootProps
@@ -71,7 +71,7 @@ export const AlertDialog = (props: AlertDialogProps) => {
         <BaseAlertDialog.Backdrop className="dn-base-ui-alert-dialog-backdrop" />
         <BaseAlertDialog.Popup
           className="dn-base-ui-alert-dialog-popup"
-          data-dn-level={level}
+          data-dn-depth={depth}
           data-dn-presentation={popupPresentation}
           data-dn-padding={padding}
         >

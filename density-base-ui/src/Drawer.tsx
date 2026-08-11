@@ -2,7 +2,7 @@ import * as React from "react";
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import type {
   DensityEmphasis,
-  DensityLevel,
+  DensityDepth,
   DensityPadding,
   DensityPresentation,
   DensitySize,
@@ -12,7 +12,7 @@ import "./Drawer.css";
 export type DrawerButtonEmphasis = DensityEmphasis;
 export type DrawerButtonPresentation = Extract<DensityPresentation, "button">;
 export type DrawerButtonSize = DensitySize;
-export type DrawerPopupLevel = DensityLevel;
+export type DrawerPopupDepth = DensityDepth;
 export type DrawerPopupPresentation = Extract<DensityPresentation, "card">;
 export type DrawerPadding = DensityPadding;
 
@@ -33,7 +33,7 @@ export type DrawerProps = React.ComponentPropsWithoutRef<
   emphasis?: DrawerButtonEmphasis;
   presentation?: DrawerButtonPresentation;
   size?: DrawerButtonSize;
-  level?: DrawerPopupLevel;
+  depth?: DrawerPopupDepth;
   popupPresentation?: DrawerPopupPresentation;
   padding?: DrawerPadding;
 };
@@ -49,7 +49,7 @@ export const Drawer = (props: DrawerProps) => {
     emphasis: emphasis = "secondary",
     presentation: presentation = "button",
     size: size = "md",
-    level: level = "3",
+    depth = "1",
     popupPresentation: popupPresentation = "card",
     padding = "md",
     ...rootProps
@@ -69,7 +69,7 @@ export const Drawer = (props: DrawerProps) => {
         <BaseDrawer.Viewport className="dn-base-ui-drawer-viewport">
           <BaseDrawer.Popup
             className="dn-base-ui-drawer-popup"
-            data-dn-level={level}
+            data-dn-depth={depth}
             data-dn-presentation={popupPresentation}
           >
             <BaseDrawer.Content

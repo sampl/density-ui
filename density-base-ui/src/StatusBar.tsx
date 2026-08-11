@@ -1,6 +1,6 @@
 import * as React from "react";
 import type {
-  DensityLevel,
+  DensityDepth,
   DensityPadding,
   DensitySize,
 } from "density-css/contract";
@@ -8,7 +8,7 @@ import type {
 export type StatusBarProps = React.HTMLAttributes<HTMLDivElement> & {
   childrenStart?: React.ReactNode;
   childrenEnd?: React.ReactNode;
-  level?: DensityLevel;
+  depth?: DensityDepth;
   size?: DensitySize;
   padding?: DensityPadding;
 };
@@ -34,7 +34,7 @@ export const StatusBar = React.forwardRef<HTMLDivElement, StatusBarProps>(
       children,
       childrenStart,
       childrenEnd,
-      level: level = "3",
+      depth = "1",
       size: size = "sm",
       padding = "md",
       style,
@@ -44,7 +44,7 @@ export const StatusBar = React.forwardRef<HTMLDivElement, StatusBarProps>(
     return (
       <div
         ref={ref}
-        data-dn-level={level}
+        data-dn-depth={depth}
         data-dn-padding={padding}
         data-dn-size={size}
         style={{

@@ -40,7 +40,7 @@ Density props map directly to Density CSS attributes:
 
 - `presentation` renders `data-dn-presentation`
 - `emphasis` renders `data-dn-emphasis`
-- `level` renders `data-dn-level`
+- `depth` renders `data-dn-depth`
 - `size` renders `data-dn-size`
 
 ## Styles
@@ -61,13 +61,13 @@ For `Checkbox` and `Switch`, `label` is the outer field label. Use `children` fo
 
 `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Slider`, and `Switch` use private component styles for their control anatomy while keeping colors, spacing, focus, and sizing driven by Density CSS variables.
 
-`Toolbar` defaults to `level="3"`, `size="lg"`, and `padding="md"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
+`Toolbar` defaults to `depth="1"`, `size="lg"`, and `padding="md"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
 
-`StatusBar` defaults to `level="3"`, `size="sm"`, and `padding="md"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
+`StatusBar` defaults to `depth="1"`, `size="sm"`, and `padding="md"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
 
 `VerticalGlobalNav` keeps selected items marked with `aria-current="page"` and `data-dn-active`, and renders enabled navigation buttons with button presentation, ghost emphasis, and compact Density sizing.
 
-`Panel` defaults to `size="md"`, `level="1"`, `direction="column"`, and `padding="md"`. Its `padding` prop accepts `none` or any Density size, independently from `size`. Use `title` for a visible compact panel heading and `nativeTitle` for the native DOM title attribute. Set `padding="none"` for flush layout wrappers. Set `border` to `true`, `top`, `right`, `bottom`, or `left` to use inset shadows without changing layout dimensions.
+`Panel` defaults to `size="md"`, `depth="1"`, `direction="column"`, and `padding="md"`. Its `padding` prop accepts `none` or any Density size, independently from `size`. Use `title` for a visible compact panel heading and `nativeTitle` for the native DOM title attribute. Set `padding="none"` for flush layout wrappers. Set `border` to `true`, `top`, `right`, `bottom`, or `left` to use inset shadows without changing layout dimensions.
 
 Supported components:
 

@@ -36,6 +36,6 @@
 }
 
 :where([data-dn-mac-traffic-light-variant="gray"]) {
-  background: var(--dn-color-level-3);
+  background: var(--dn-color-depth-3);
   border-color: var(--dn-color-border);
 }

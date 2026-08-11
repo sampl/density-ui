@@ -1,13 +1,13 @@
 import * as React from "react";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import type {
-  DensityLevel,
+  DensityDepth,
   DensityPadding,
   DensityPresentation,
 } from "density-css/contract";
 import "./Tooltip.css";
 
-export type TooltipPopupLevel = DensityLevel;
+export type TooltipPopupDepth = DensityDepth;
 export type TooltipPopupPresentation = Extract<DensityPresentation, "card">;
 export type TooltipPadding = DensityPadding;
 
@@ -16,7 +16,7 @@ export type TooltipProps = React.ComponentPropsWithoutRef<
 > & {
   content: React.ReactNode;
   children: React.ReactNode;
-  level?: TooltipPopupLevel;
+  depth?: TooltipPopupDepth;
   presentation?: TooltipPopupPresentation;
   padding?: TooltipPadding;
 };
@@ -25,7 +25,7 @@ export const Tooltip = (props: TooltipProps) => {
   const {
     children,
     content,
-    level: level = "3",
+    depth = "1",
     presentation: presentation = "card",
     padding = "sm",
     ...rootProps
@@ -39,7 +39,7 @@ export const Tooltip = (props: TooltipProps) => {
           <BaseTooltip.Positioner className="dn-base-ui-tooltip-positioner">
             <BaseTooltip.Popup
               className="dn-base-ui-tooltip-popup"
-              data-dn-level={level}
+              data-dn-depth={depth}
               data-dn-presentation={presentation}
               data-dn-padding={padding}
             >
