@@ -1,5 +1,26 @@
 import "density-css";
 
+export { AreaChart } from "./AreaChart";
+export type { AreaChartProps } from "./AreaChart";
+export { BarChart } from "./BarChart";
+export type { BarChartProps } from "./BarChart";
+export type {
+  CartesianChartDatum,
+  ChartColor,
+  ChartEmphasis,
+  ChartProps,
+  ChartSize,
+  ValueChartDatum,
+} from "./chartTypes";
+export { Histogram } from "./Histogram";
+export type { HistogramProps } from "./Histogram";
+export { LineChart } from "./LineChart";
+export type { LineChartProps } from "./LineChart";
+export { PieChart } from "./PieChart";
+export type { PieChartProps } from "./PieChart";
+export { ScatterPlot } from "./ScatterPlot";
+export type { ScatterPlotProps } from "./ScatterPlot";
+
 export { Accordion } from "./Accordion";
 export type {
   AccordionItem,
@@ -33,11 +54,7 @@ export type {
   ButtonGroupSize,
 } from "./ButtonGroup";
 export { Checkbox } from "./Checkbox";
-export type {
-  CheckboxEmphasis,
-  CheckboxProps,
-  CheckboxSize,
-} from "./Checkbox";
+export type { CheckboxEmphasis, CheckboxProps, CheckboxSize } from "./Checkbox";
 export { CheckboxGroup } from "./CheckboxGroup";
 export type { CheckboxGroupItem, CheckboxGroupProps } from "./CheckboxGroup";
 export { ChatMessage } from "./ChatMessage";
@@ -170,11 +187,7 @@ export type { SliderProps, SliderSize } from "./Slider";
 export { StatusBar } from "./StatusBar";
 export type { StatusBarProps } from "./StatusBar";
 export { Switch } from "./Switch";
-export type {
-  SwitchEmphasis,
-  SwitchProps,
-  SwitchSize,
-} from "./Switch";
+export type { SwitchEmphasis, SwitchProps, SwitchSize } from "./Switch";
 export { SectionTabs } from "./SectionTabs";
 export type {
   SectionTabsItem,
@@ -210,14 +223,14 @@ export type {
   TooltipProps,
 } from "./Tooltip";
 export { Tree } from "./Tree";
-export type {
-  TreeItem,
-  TreeProps,
-  TreeRowEmphasis,
-  TreeRowSize,
-} from "./Tree";
+export type { TreeItem, TreeProps, TreeRowEmphasis, TreeRowSize } from "./Tree";
 export { Stat } from "./Stat";
-export type { StatEmphasis, StatOrientation, StatProps, StatSize } from "./Stat";
+export type {
+  StatEmphasis,
+  StatOrientation,
+  StatProps,
+  StatSize,
+} from "./Stat";
 export { VerticalGlobalNav } from "./VerticalGlobalNav";
 export type {
   VerticalGlobalNavItem,

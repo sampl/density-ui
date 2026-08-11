@@ -1,0 +1,46 @@
+import type * as React from "react";
+import type { DensityEmphasis, DensitySize } from "density-css/contract";
+
+export type ChartColor =
+  | "chart-1"
+  | "chart-2"
+  | "chart-3"
+  | "chart-4"
+  | "chart-5"
+  | "chart-6"
+  | "positive"
+  | "negative"
+  | "neutral";
+
+export type ChartEmphasis = DensityEmphasis;
+export type ChartSize = DensitySize;
+
+export type CartesianChartDatum = {
+  label?: string;
+  x: Date | number | string;
+  y: number;
+};
+
+export type ValueChartDatum = {
+  label: string;
+  value: number;
+};
+
+export type ChartProps = Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  "color" | "title"
+> & {
+  /** A concise accessible summary of the chart's purpose. */
+  "aria-label": string;
+  color?: ChartColor;
+  /** Controls the Density label size used by visible chart annotations. */
+  "density-size"?: ChartSize;
+  /** Controls the Density label color used by visible chart annotations. */
+  emphasis?: ChartEmphasis;
+  height?: number;
+  spark?: boolean;
+  title?: string;
+};
+
+export type CartesianChartProps = ChartProps & { data: CartesianChartDatum[] };
+export type ValueChartProps = ChartProps & { data: ValueChartDatum[] };

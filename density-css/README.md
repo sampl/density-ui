@@ -27,6 +27,8 @@ Light mode is the default, and `data-density-color-mode="light"` or `data-densit
 
 Button color variables are button-specific by emphasis, state, and channel so each `data-dn-emphasis` value can control its own background, text, border, and icon colors.
 
+Chart colors are custom properties, not presentation attributes. Use `--dn-color-chart-series-1` through `--dn-color-chart-series-6` for ordered categorical data, `--dn-color-chart-positive` and `--dn-color-chart-negative` for signed or status data, and `--dn-color-chart-axis`, `--dn-color-chart-grid`, and `--dn-color-chart-label` for chart anatomy. These tokens resolve for both Density color modes; chart components should not introduce literal colors or derive their own theme palette.
+
 Primary and secondary button-like styles should not add a separate border color. If these styles render a border, the border must be transparent or match the current button background so the control reads as a fill, not an outlined color treatment.
 
 ## Exports
@@ -44,6 +46,7 @@ Primary and secondary button-like styles should not add a separate border color.
   - `[data-dn-presentation="number"]` for monospaced tabular numbers
   - `[data-dn-presentation="table"]` for dense basic tables with horizontal row borders
 - Light and dark color mode variables through `[data-density-color-mode]`
+- Theme-aware chart series, signed-value, axis, grid, and label color variables
 - Background level styles from `[data-dn-level="1"]` through `[data-dn-level="7"]`
 - Button-like and input-like controls support `[data-dn-emphasis]`; labels support `primary` and `secondary`
 - Button-like controls, input-like controls, and labels support `[data-dn-size]`

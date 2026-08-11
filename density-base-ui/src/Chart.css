@@ -1,0 +1,92 @@
+.dn-base-ui-chart {
+  color: var(--dn-color-text-secondary);
+  min-width: 0;
+  position: relative;
+  width: 100%;
+}
+.dn-base-ui-chart-title {
+  font-family: var(--dn-font-family);
+  margin-block-end: var(--dn-size-control-gap);
+}
+.dn-base-ui-chart-svg {
+  display: block;
+  height: var(--dn-base-ui-chart-height);
+  overflow: visible;
+  width: 100%;
+}
+.dn-base-ui-chart svg text {
+  fill: currentColor;
+  font-family: var(--dn-font-family);
+  font-size: var(--dn-size-label-font);
+}
+.dn-base-ui-chart-grid {
+  stroke: var(--dn-color-chart-grid);
+  stroke-dasharray: 2 2;
+}
+.dn-base-ui-chart-axis {
+  stroke: var(--dn-color-chart-axis);
+}
+.dn-base-ui-chart-mark {
+  cursor: default;
+  fill: var(--dn-chart-color, var(--dn-color-chart-series-1));
+  outline: none;
+  stroke: none;
+}
+.dn-base-ui-chart-mark:focus {
+  stroke: var(--dn-color-focus);
+  stroke-width: 2;
+}
+.dn-base-ui-chart-line {
+  fill: none;
+  stroke: var(--dn-chart-color, var(--dn-color-chart-series-1));
+  stroke-width: 2;
+}
+.dn-base-ui-chart-area {
+  fill: var(--dn-chart-color, var(--dn-color-chart-series-1));
+  fill-opacity: 0.2;
+  stroke: none;
+}
+.dn-base-ui-chart-empty {
+  align-items: center;
+  display: flex;
+  height: var(--dn-base-ui-chart-height);
+  justify-content: center;
+}
+.dn-base-ui-chart-tooltip {
+  background: var(--dn-color-level-1);
+  border: 0;
+  border-radius: var(--dn-radius-control);
+  font-family: var(--dn-font-family);
+  padding: var(--dn-size-control-gap);
+  pointer-events: none;
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 6px));
+  white-space: nowrap;
+}
+.dn-base-ui-chart[data-dn-chart-color="chart-1"] {
+  --dn-chart-color: var(--dn-color-chart-series-1);
+}
+.dn-base-ui-chart[data-dn-chart-color="chart-2"] {
+  --dn-chart-color: var(--dn-color-chart-series-2);
+}
+.dn-base-ui-chart[data-dn-chart-color="chart-3"] {
+  --dn-chart-color: var(--dn-color-chart-series-3);
+}
+.dn-base-ui-chart[data-dn-chart-color="chart-4"] {
+  --dn-chart-color: var(--dn-color-chart-series-4);
+}
+.dn-base-ui-chart[data-dn-chart-color="chart-5"] {
+  --dn-chart-color: var(--dn-color-chart-series-5);
+}
+.dn-base-ui-chart[data-dn-chart-color="chart-6"] {
+  --dn-chart-color: var(--dn-color-chart-series-6);
+}
+.dn-base-ui-chart[data-dn-chart-color="positive"] {
+  --dn-chart-color: var(--dn-color-chart-positive);
+}
+.dn-base-ui-chart[data-dn-chart-color="negative"] {
+  --dn-chart-color: var(--dn-color-chart-negative);
+}
+.dn-base-ui-chart[data-dn-chart-color="neutral"] {
+  --dn-chart-color: var(--dn-color-chart-label);
+}

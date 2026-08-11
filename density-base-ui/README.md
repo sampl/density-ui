@@ -21,6 +21,7 @@ React components built with Base UI for Density, a design system for data-dense 
 - `VerticalGlobalNav` uses native button elements inside `Panel` for app-wide icon navigation
 - Debug mode helpers set or remove `data-dn-debug-mode` on `document.body` for Density CSS diagnostics
 - `Field` uses native elements for shared form labels, hints, and vertical or horizontal field layout
+- Charts are responsive SVG wrappers backed by D3 scales and shapes; their frame, scales, axes, tooltip, and empty state are private shared modules
 
 ## API
 
@@ -72,6 +73,7 @@ Supported components:
 - `AlertDialog`
 - `Avatar`
 - `Button`
+- `BarChart`
 - `ButtonGroup`
 - `Checkbox`
 - `CheckboxGroup`
@@ -81,20 +83,25 @@ Supported components:
 - `Dialog`
 - `Drawer`
 - `Fade`
+- `AreaChart`
 - `Field`
 - `Input`
+- `Histogram`
 - `Item`
 - `LoadingSpinner`
+- `LineChart`
 - `MacTrafficLights`
 - `PageTabs`
 - `Panel`
 - `WindowMockup`
 - `Popover`
+- `PieChart`
 - `PreviewCard`
 - `Progress`
 - `Radio`
 - `RadioGroup`
 - `ScrollArea`
+- `ScatterPlot`
 - `Select`
 - `Slider`
 - `Stat`
@@ -110,6 +117,8 @@ Supported components:
 - `VerticalGlobalNav`
 
 `Item` is the shared row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"`, while its title and subtitle render nested label presentation spans so text sizing and truncation stay predictable. The subtitle renders one Density size smaller than the Item size, clamped at `2xs`. Its wrapper intentionally grows to fit stacked title/subtitle content instead of inheriting the fixed button height. Use its `as` prop when a Base UI primitive needs Item anatomy without losing its own accessibility and state wiring.
+
+Charts accept data objects rather than SVG children. Cartesian charts use `{ x, y, label? }`, value charts use `{ label, value }`, and histograms accept numeric values. All require `aria-label`, support an optional visible title and semantic chart color, and offer a `spark` mode that hides axes and uses a compact height while retaining mark tooltips. Cartesian charts stretch their marks to the full responsive width; pie charts preserve their circular geometry. Charts accept `density-size` (default `sm`) and `emphasis` (default `secondary`); visible titles, axes, empty states, and tooltips use these props through the shared label presentation contract.
 
 Future components should keep the public API high-level:
 
@@ -159,6 +168,7 @@ Panels have separate padding prop. Without the padding prop default to the size 
 ### Private beta
 
 - Allow passing baseUI props as base-ui-select-props etc.
+- Add a public `Legend` component for charts.
 - Data table with multiselect table rows
 - Chart default: grid of dotted lines on both axes
 - More/better tests
