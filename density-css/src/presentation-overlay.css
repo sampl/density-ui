@@ -1,0 +1,20 @@
+:where([data-dn-presentation="overlay"]) {
+  background: var(--dn-color-surface);
+  border: 0;
+  border-radius: var(--dn-radius-control);
+  box-shadow:
+    0 1px 1px var(--dn-color-card-shadow-subtle),
+    0 8px 24px var(--dn-color-card-shadow);
+  box-sizing: border-box;
+  color: var(--dn-color-text);
+  font-family: var(--dn-font-family);
+  padding: var(--dn-size-control-pad);
+}
+
+:where([data-dn-presentation="overlay"]) > :first-child {
+  margin-top: 0;
+}
+
+:where([data-dn-presentation="overlay"]) > :last-child {
+  margin-bottom: 0;
+}

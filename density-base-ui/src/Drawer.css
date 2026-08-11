@@ -20,16 +20,18 @@
 }
 
 .dn-base-ui-drawer-popup {
+  display: flex;
+  flex-direction: column;
   height: 100%;
 }
 
 .dn-base-ui-drawer-content {
   display: flex;
-  height: 100%;
+  flex: 1;
   flex-direction: column;
   gap: var(--dn-size-control-gap);
+  min-height: 0;
   overflow: auto;
-  padding: var(--dn-size-control-pad);
 }
 
 .dn-base-ui-drawer-title {

@@ -13,7 +13,7 @@ export type PopoverButtonEmphasis = DensityEmphasis;
 export type PopoverButtonPresentation = Extract<DensityPresentation, "button">;
 export type PopoverButtonSize = DensitySize;
 export type PopoverPopupDepth = DensityDepth;
-export type PopoverPopupPresentation = Extract<DensityPresentation, "card">;
+export type PopoverPopupPresentation = Extract<DensityPresentation, "overlay">;
 export type PopoverPadding = DensityPadding;
 
 export type PopoverProps = React.ComponentPropsWithoutRef<
@@ -43,7 +43,7 @@ export const Popover = (props: PopoverProps) => {
     presentation: presentation = "button",
     size: size = "md",
     depth = "1",
-    popupPresentation: popupPresentation = "card",
+    popupPresentation: popupPresentation = "overlay",
     padding = "md",
     ...rootProps
   } = props;

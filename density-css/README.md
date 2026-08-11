@@ -14,7 +14,7 @@ Prefer to use custom data attributes for setting styles. Use a `dn` prefix (for 
 Density currently supports:
 
 - `data-density-color-mode` for color mode: `light` or `dark`
-- `data-dn-presentation` for the element shape: `button`, `button-group`, `card`, `input`, `label`, `number`, or `table`
+- `data-dn-presentation` for the element shape: `button`, `button-group`, `card`, `input`, `label`, `number`, `overlay`, or `table`
 - `data-dn-emphasis` for presentation emphasis: `primary`, `secondary`, `outline`, or `ghost`; labels support `primary` and `secondary`
 - `data-dn-depth` for background depth: `1`, `2`, `3`, `4`, `5`, `6`, or `7`
 - `data-dn-size` for control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
@@ -47,13 +47,14 @@ Input-like secondary styles keep their 1px border transparent so controls keep s
   - `[data-dn-presentation="input"]` for input-like controls
   - `[data-dn-presentation="label"]` for text-only elements
   - `[data-dn-presentation="number"]` for monospaced tabular numbers
+  - `[data-dn-presentation="overlay"]` for floating overlay surfaces without visible borders
   - `[data-dn-presentation="table"]` for dense basic tables with horizontal row borders
 - Light and dark color mode variables through `[data-density-color-mode]`
 - Theme-aware chart series, signed-value, axis, grid, and label color variables
 - Background depth styles from `[data-dn-depth="1"]` through `[data-dn-depth="7"]`
 - Button-like and input-like controls support `[data-dn-emphasis]`; labels support `primary` and `secondary`
 - Button-like controls, input-like controls, labels, and numbers support `[data-dn-size]`
-- Layout components can use `[data-dn-padding]` with `--dn-size-control-pad` for a padding scale independent from their control size
+- Layout and overlay components can use `[data-dn-padding]` with `--dn-size-control-pad` for a padding scale independent from their control size
 - Input-like controls share focus, disabled, size typography, and textarea sizing behavior
 - Mac traffic lights support `[data-dn-size]` and per-action button styling
 - Debug mode gives Density-marked descendants red text and a 1px red outline when `[data-dn-debug-mode]` is present on `body`

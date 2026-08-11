@@ -1,17 +1,9 @@
 /*
- * WindowMockup owns its app-window shell locally; shared surface, border, and
- * shadow colors still come from density-css tokens.
+ * WindowMockup owns its app-window shell layout locally; shared surface styling
+ * stays in density-css and is consumed through presentation attributes.
  */
 
 .dn-base-ui-window-mockup {
-  background: var(--dn-color-surface);
-  border: 1px solid var(--dn-color-card-border);
-  border-radius: 18px;
-  box-shadow:
-    0 34px 86px color-mix(in srgb, var(--dn-color-text) 18%, transparent),
-    0 18px 44px color-mix(in srgb, var(--dn-color-text) 12%, transparent),
-    0 6px 18px var(--dn-color-card-shadow);
-  box-sizing: border-box;
   display: flex;
   min-height: 14rem;
   overflow: hidden;

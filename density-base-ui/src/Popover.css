@@ -12,7 +12,6 @@
   display: grid;
   gap: var(--dn-size-control-gap);
   max-width: min(28rem, calc(100vw - 2rem));
-  padding: var(--dn-size-control-pad);
 }
 
 .dn-base-ui-popover-title {

@@ -16,7 +16,10 @@ export type AlertDialogButtonPresentation = Extract<
 >;
 export type AlertDialogButtonSize = DensitySize;
 export type AlertDialogPopupDepth = DensityDepth;
-export type AlertDialogPopupPresentation = Extract<DensityPresentation, "card">;
+export type AlertDialogPopupPresentation = Extract<
+  DensityPresentation,
+  "overlay"
+>;
 export type AlertDialogPadding = DensityPadding;
 
 export type AlertDialogAction = {
@@ -53,7 +56,7 @@ export const AlertDialog = (props: AlertDialogProps) => {
     presentation: presentation = "button",
     size: size = "md",
     depth = "1",
-    popupPresentation: popupPresentation = "card",
+    popupPresentation: popupPresentation = "overlay",
     padding = "md",
     ...rootProps
   } = props;

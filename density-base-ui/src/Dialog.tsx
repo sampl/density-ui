@@ -13,7 +13,7 @@ export type DialogButtonEmphasis = DensityEmphasis;
 export type DialogButtonPresentation = Extract<DensityPresentation, "button">;
 export type DialogButtonSize = DensitySize;
 export type DialogPopupDepth = DensityDepth;
-export type DialogPopupPresentation = Extract<DensityPresentation, "card">;
+export type DialogPopupPresentation = Extract<DensityPresentation, "overlay">;
 export type DialogPadding = DensityPadding;
 
 export type DialogAction = {
@@ -50,7 +50,7 @@ export const Dialog = (props: DialogProps) => {
     presentation: presentation = "button",
     size: size = "md",
     depth = "1",
-    popupPresentation: popupPresentation = "card",
+    popupPresentation: popupPresentation = "overlay",
     padding = "md",
     ...rootProps
   } = props;

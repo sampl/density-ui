@@ -135,7 +135,11 @@ export type {
   MacTrafficLightsVariant,
 } from "./MacTrafficLights";
 export { WindowMockup } from "./WindowMockup";
-export type { WindowMockupProps } from "./WindowMockup";
+export type {
+  WindowMockupPadding,
+  WindowMockupPresentation,
+  WindowMockupProps,
+} from "./WindowMockup";
 export { PageTabs } from "./PageTabs";
 export type {
   PageTabsItem,

@@ -23,6 +23,7 @@ describe("Dialog", () => {
     const dialog = await screen.findByRole("dialog", {
       name: "Edit project",
     });
+    expect(dialog.getAttribute("data-dn-presentation")).toBe("overlay");
     expect(dialog.getAttribute("data-dn-padding")).toBe("md");
     expect(dialog.textContent).toContain("Change project settings");
     expect(dialog.textContent).toContain("Project settings form");

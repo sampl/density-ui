@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { ContextMenu } from "./index";
 
 describe("ContextMenu", () => {
-  it("uses compact padding on the popup by default", async () => {
+  it("uses overlay presentation and compact padding on the popup by default", async () => {
     render(
       <ContextMenu
         trigger={<button type="button">Open context menu</button>}
@@ -15,8 +15,8 @@ describe("ContextMenu", () => {
       screen.getByRole("button", { name: "Open context menu" }),
     );
 
-    expect(
-      (await screen.findByRole("menu")).getAttribute("data-dn-padding"),
-    ).toBe("sm");
+    const menu = await screen.findByRole("menu");
+    expect(menu.getAttribute("data-dn-presentation")).toBe("overlay");
+    expect(menu.getAttribute("data-dn-padding")).toBe("sm");
   });
 });

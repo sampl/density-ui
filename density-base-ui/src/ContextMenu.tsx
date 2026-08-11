@@ -15,7 +15,10 @@ export type ContextMenuItemPresentation = Extract<
 >;
 export type ContextMenuItemSize = DensitySize;
 export type ContextMenuPopupDepth = DensityDepth;
-export type ContextMenuPopupPresentation = Extract<DensityPresentation, "card">;
+export type ContextMenuPopupPresentation = Extract<
+  DensityPresentation,
+  "overlay"
+>;
 export type ContextMenuPadding = DensityPadding;
 
 export type ContextMenuItem =
@@ -56,7 +59,7 @@ export const ContextMenu = (props: ContextMenuProps) => {
     presentation: presentation = "button",
     size: size = "md",
     depth = "1",
-    popupPresentation: popupPresentation = "card",
+    popupPresentation: popupPresentation = "overlay",
     padding = "sm",
     ...rootProps
   } = props;
@@ -70,7 +73,6 @@ export const ContextMenu = (props: ContextMenuProps) => {
             data-dn-depth={depth}
             data-dn-presentation={popupPresentation}
             data-dn-padding={padding}
-            style={{ padding: "var(--dn-size-control-pad)" }}
           >
             {items.map((item) => {
               if (item.type === "separator") {

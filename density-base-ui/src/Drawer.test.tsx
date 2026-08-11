@@ -8,7 +8,7 @@ describe("Drawer", () => {
     [undefined, "md"],
     ["none", "none"],
   ] as const)(
-    "applies %s padding to its scrollable Content",
+    "applies %s padding to its popup",
     async (padding, expectedPadding) => {
       const user = userEvent.setup();
 
@@ -22,9 +22,15 @@ describe("Drawer", () => {
 
       expect(
         (await screen.findByText("Drawer content"))
-          .closest(".dn-base-ui-drawer-content")
+          .closest(".dn-base-ui-drawer-popup")
           ?.getAttribute("data-dn-padding"),
       ).toBe(expectedPadding);
+      expect(
+        screen
+          .getByText("Drawer content")
+          .closest(".dn-base-ui-drawer-popup")
+          ?.getAttribute("data-dn-presentation"),
+      ).toBe("overlay");
     },
   );
 });

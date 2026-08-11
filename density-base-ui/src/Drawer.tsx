@@ -13,7 +13,7 @@ export type DrawerButtonEmphasis = DensityEmphasis;
 export type DrawerButtonPresentation = Extract<DensityPresentation, "button">;
 export type DrawerButtonSize = DensitySize;
 export type DrawerPopupDepth = DensityDepth;
-export type DrawerPopupPresentation = Extract<DensityPresentation, "card">;
+export type DrawerPopupPresentation = Extract<DensityPresentation, "overlay">;
 export type DrawerPadding = DensityPadding;
 
 export type DrawerAction = {
@@ -50,7 +50,7 @@ export const Drawer = (props: DrawerProps) => {
     presentation: presentation = "button",
     size: size = "md",
     depth = "1",
-    popupPresentation: popupPresentation = "card",
+    popupPresentation: popupPresentation = "overlay",
     padding = "md",
     ...rootProps
   } = props;
@@ -71,11 +71,9 @@ export const Drawer = (props: DrawerProps) => {
             className="dn-base-ui-drawer-popup"
             data-dn-depth={depth}
             data-dn-presentation={popupPresentation}
+            data-dn-padding={padding}
           >
-            <BaseDrawer.Content
-              className="dn-base-ui-drawer-content"
-              data-dn-padding={padding}
-            >
+            <BaseDrawer.Content className="dn-base-ui-drawer-content">
               {title != null ? (
                 <BaseDrawer.Title className="dn-base-ui-drawer-title">
                   {title}
