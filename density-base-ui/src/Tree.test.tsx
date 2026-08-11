@@ -51,4 +51,59 @@ describe("Tree", () => {
     expect(onSelect).toHaveBeenCalledTimes(1);
     expect(onDisabledSelect).not.toHaveBeenCalled();
   });
+
+  it("stacks root rows and nested children by default", async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <Tree
+        items={[
+          {
+            id: "root",
+            label: "Workspace",
+            children: [
+              { id: "first", label: "First page" },
+              { id: "second", label: "Second page" },
+            ],
+          },
+        ]}
+      />,
+    );
+
+    const treeRoot = container.firstElementChild as HTMLElement | null;
+    expect(treeRoot?.style.display).toBe("grid");
+
+    await user.click(screen.getByRole("button", { name: "Workspace" }));
+
+    const firstPage = await screen.findByRole("button", {
+      name: "First page",
+    });
+    expect(firstPage.parentElement?.style.display).toBe("grid");
+  });
+
+  it("lets callers override the default Tree stack styles", async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <Tree
+        style={{ display: "flex" }}
+        panelStyle={{ display: "flex" }}
+        items={[
+          {
+            id: "root",
+            label: "Workspace",
+            children: [{ id: "child", label: "Child page" }],
+          },
+        ]}
+      />,
+    );
+
+    const treeRoot = container.firstElementChild as HTMLElement | null;
+    expect(treeRoot?.style.display).toBe("flex");
+
+    await user.click(screen.getByRole("button", { name: "Workspace" }));
+
+    const childPage = await screen.findByRole("button", {
+      name: "Child page",
+    });
+    expect(childPage.parentElement?.style.display).toBe("flex");
+  });
 });

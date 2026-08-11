@@ -69,6 +69,8 @@ For `Checkbox` and `Switch`, `label` is the outer field label. Use `children` fo
 
 `Panel` defaults to `size="md"`, `depth="1"`, `direction="column"`, and `padding="md"`. Its `padding` prop accepts `none` or any Density size, independently from `size`. Use `title` for a visible compact panel heading and `nativeTitle` for the native DOM title attribute. Set `padding="none"` for flush layout wrappers. Set `border` to `true`, `top`, `right`, `bottom`, or `left` to use inset shadows without changing layout dimensions.
 
+`Tree` stacks root rows and nested children vertically by default, while still allowing callers to override root and panel layout styles.
+
 Supported components:
 
 - `Accordion`

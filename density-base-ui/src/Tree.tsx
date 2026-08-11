@@ -31,6 +31,10 @@ export type TreeProps = Omit<
   size?: TreeRowSize;
 };
 
+const treeStackStyle = {
+  display: "grid",
+} satisfies React.CSSProperties;
+
 function getTreeRowStyle(
   level: number,
   rowStyle: React.CSSProperties | undefined,
@@ -109,7 +113,7 @@ function TreeRows(props: {
                 style={getTreeRowStyle(level, rowStyle, item.style)}
               />
             </BaseAccordion.Header>
-            <BaseAccordion.Panel style={panelStyle}>
+            <BaseAccordion.Panel style={{ ...treeStackStyle, ...panelStyle }}>
               <TreeRows
                 items={item.children ?? []}
                 level={level + 1}
@@ -138,11 +142,16 @@ export const Tree = React.forwardRef<
     renderItem,
     emphasis: emphasis = "ghost",
     size: size = "sm",
+    style,
     ...rootProps
   } = props;
 
   return (
-    <BaseAccordion.Root ref={ref} {...rootProps}>
+    <BaseAccordion.Root
+      ref={ref}
+      style={{ ...treeStackStyle, ...style }}
+      {...rootProps}
+    >
       <TreeRows
         items={items}
         level={0}
