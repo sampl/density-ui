@@ -52,7 +52,6 @@ export const SectionTabs = React.forwardRef<
             title={renderTab ? renderTab(item) : item.label}
             value={item.id}
             disabled={item.disabled}
-            emphasis={item.id === activeValue ? emphasis : "ghost"}
             size={size}
           />
         ))}

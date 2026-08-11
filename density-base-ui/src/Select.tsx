@@ -65,7 +65,6 @@ export const Select = (props: SelectProps) => {
         </>
       }
       childrenEnd={<BaseSelect.Icon>{icon}</BaseSelect.Icon>}
-      emphasis={emphasis}
       size={size}
     />
   );
@@ -100,7 +99,6 @@ export const Select = (props: SelectProps) => {
                   value={item.value}
                   disabled={item.disabled}
                   className="dn-base-ui-select-item"
-                  emphasis="ghost"
                   size={size}
                 />
               ))}

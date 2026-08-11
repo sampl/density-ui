@@ -1,5 +1,5 @@
 import * as React from "react";
-import type { DensityEmphasis, DensitySize } from "density-css/contract";
+import type { DensitySize } from "density-css/contract";
 import "./ListItem.css";
 
 // ListItem is the shared row anatomy for button-like controls that need more than
@@ -7,7 +7,6 @@ import "./ListItem.css";
 // interaction states, while nested label spans own title/subtitle typography.
 // Consumers can swap the root with `as` so Base UI primitives keep their
 // accessibility behavior and state wiring.
-export type ListItemEmphasis = DensityEmphasis;
 export type ListItemSize = DensitySize;
 
 const listItemSubtitleSizeBySize: Record<ListItemSize, ListItemSize> = {
@@ -26,7 +25,6 @@ type ListItemOwnProps = {
   subtitle?: React.ReactNode;
   childrenStart?: React.ReactNode;
   childrenEnd?: React.ReactNode;
-  emphasis?: ListItemEmphasis;
   size?: ListItemSize;
 };
 
@@ -46,7 +44,6 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
       subtitle,
       childrenStart,
       childrenEnd,
-      emphasis: emphasis = "secondary",
       size: size = "md",
       className,
       ...listItemProps
@@ -62,7 +59,7 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
         ref={ref}
         className={listItemClassName}
         {...listItemProps}
-        data-dn-emphasis={emphasis}
+        data-dn-emphasis="ghost"
         data-dn-presentation="button"
         data-dn-size={size}
       >

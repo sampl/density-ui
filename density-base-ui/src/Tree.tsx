@@ -82,7 +82,6 @@ function TreeRows(props: {
               type="button"
               title={content}
               disabled={item.disabled}
-              emphasis={densityEmphasis}
               size={densitySize}
               data-dn-tree-row=""
               data-dn-tree-level={level}
@@ -104,7 +103,6 @@ function TreeRows(props: {
               <ListItem
                 as={BaseAccordion.Trigger}
                 title={content}
-                emphasis={densityEmphasis}
                 size={densitySize}
                 data-dn-tree-row=""
                 data-dn-tree-level={level}

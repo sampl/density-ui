@@ -60,7 +60,6 @@ const ComboboxInputGroup = (props: ComboboxInputGroupProps) => {
       <ListItem
         as={BaseCombobox.Trigger}
         title={trigger}
-        emphasis="secondary"
         size={size}
       />
     </BaseCombobox.InputGroup>
@@ -151,7 +150,6 @@ export const Combobox = (props: ComboboxProps) => {
                   }
                   value={item}
                   disabled={item.disabled}
-                  emphasis="ghost"
                   size={size}
                 />
               )}

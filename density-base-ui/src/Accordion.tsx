@@ -47,7 +47,6 @@ export const Accordion = React.forwardRef<
             <ListItem
               as={BaseAccordion.Trigger}
               title={renderTrigger ? renderTrigger(item) : item.label}
-              emphasis={emphasis}
               size={size}
             />
           </BaseAccordion.Header>
