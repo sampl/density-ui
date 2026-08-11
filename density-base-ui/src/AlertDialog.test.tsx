@@ -1,0 +1,38 @@
+import { describe, expect, it } from "vitest";
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { AlertDialog } from "./index";
+
+describe("AlertDialog", () => {
+  it("opens and closes AlertDialog through cancel action", async () => {
+      const user = userEvent.setup();
+
+      render(
+        <AlertDialog
+          trigger="Delete"
+          title="Delete project"
+          description="This cannot be undone"
+          actions={[{ label: "Delete forever", "density-emphasis": "primary" }]}
+          cancelLabel="Keep project"
+        >
+          Confirm destructive action
+        </AlertDialog>,
+      );
+
+      await user.click(screen.getByRole("button", { name: "Delete" }));
+
+      const dialog = await screen.findByRole("alertdialog", {
+        name: "Delete project",
+      });
+      expect(dialog.textContent).toContain("This cannot be undone");
+      expect(dialog.textContent).toContain("Confirm destructive action");
+
+      await user.click(screen.getByRole("button", { name: "Delete forever" }));
+
+      await waitFor(() => {
+        expect(
+          screen.queryByRole("alertdialog", { name: "Delete project" }),
+        ).toBeNull();
+      });
+    });
+});
