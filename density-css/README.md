@@ -79,6 +79,16 @@ Color values are defined only in `src/colors.css`. Size and base token values ar
 
 ## Private alpha
 
+Colors
+
+- Reduce the saturation colors of the lighter colors in light mode.
+- Change the colors for the switch, focused input, etc. to not use Blue by default
+- Document the css variables in density in docs. Let’s explore options for making them typed, or at least linter restricted.
+- Make the dark mode colors overall a bit lighter
+
+Misc
+
+- I want props like data-dn-size to be inherited by children in the DOM tree. For example, if I give a small size property to a panel component and then add buttons and an input to that panel, I want them to be the same small size, even if I don’t add size attributes to the button and the input.
 - Components and presentation types for tooltips
 - CSS variable tokens for shadow sizes and border radius sizes, margin/padding sizes
 

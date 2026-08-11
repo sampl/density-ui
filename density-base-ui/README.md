@@ -155,17 +155,39 @@ Drawer has documented pending test coverage because the component is already kno
 
 ## TODO
 
-Add a new component called Page Navigation with options for horizontal or vertical menus.
+Components
 
-Add padding support to chart frames without changing chart mark geometry.
+- The chat input should take a border prop. If it’s false then don’t use a presentation=input wrapper. If it’s true (default) then render inside a presentation=“input”. Pass false to the chat input in the IDE example in density-www
+- make the circles on the timeline a little larger and closer to the top of the row
+- Button groups should have a gap of 1px between buttons, like section tabs?
+- Remove the renderItem API for the radio ideally
+- Add an “active” prop to the ListItems in combo boxes, select lists etc when they are selected instead of the text “selected” we have now
+- Give the chat input a submitEmphasis prop, and use it for the submit button emphasis. In the IDE full app example pass a secondary value to this prop
+- The histogram should default to not grouping data, use thin bars instead
+- The pie chart example uses the same color for all items so the whole chart is just orange
+- Accordions should render Panel components for their children.
+- Dialogs, alert dialogs, and drawers should have a much larger default padding
+- Area charts should have fill that fades from a color to transparent when it reaches the bottom
+- Chat messages should use one level of depth lower for the user messages than its depth prop, unless its depth prop is 0 in which case use 1. Use a utility for finding this and extract it to its own file. Find places where we find a size relative to another size (list item for ex) and extract that logic to the same file.
 
-Add a public `ChartAxis` component with a Density-owned API that does not expose internal D3 scale types.
+Charts
 
-Add a vertical / horizontal prop to the stat component. Currently it’s all inline but the vertical option should stack the items (keep number and unit on the same line with baseline align).
+- Add padding support to chart frames without changing chart mark geometry.
+- Add a public `ChartAxis` component with a Density-owned API that does not expose internal D3 scale types.
+
+New components
+
+- Add a new component called Page Navigation with options for horizontal or vertical menus.
+- Need a resize component to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
 
 Add card header utility for accordion? Should take title, subtitle, childrenStart, childrenEnd. Utility for children start/end? View util?
 
-Need a resize component to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
+---
+
+Please help me investigate. I’m considering whether or not I should make the Panel component an abstract View component that handles background color, font color, borders, orientation of either vertical or horizontal, etc. Some things I want to do:
+
+- have a utility that handles taking children, children start, and children and props. This utility could be used or combined with the existing Toolbar. It could be used in ItemList—which may just be a combo of this utility and a presentation=button
+- Vertical Global Nav may just be a Toolbar with a vertical orientation.
 
 ### Private beta
 
@@ -174,6 +196,7 @@ Need a resize component to integrate with Panel using [https://github.com/bvaugh
 - Data table with multiselect table rows
 - Chart default: grid of dotted lines on both axes
 - More/better tests
+- Remove the “attribute” column from props tables in component pages? Or at least link to the attribute in the styles section.
 
 ### Public beta
 
