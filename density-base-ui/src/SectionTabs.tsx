@@ -5,7 +5,7 @@ import type {
   DensityEmphasis,
   DensitySize,
 } from "density-css/contract";
-import { Item } from "./Item";
+import { ListItem } from "./ListItem";
 
 export type SectionTabsTabEmphasis = DensityEmphasis;
 export type SectionTabsTabSize = DensitySize;
@@ -49,7 +49,7 @@ export const SectionTabs = React.forwardRef<
     <BaseTabs.Root ref={ref} value={value} {...rootProps}>
       <BaseTabs.List style={tabListStyle}>
         {items.map((item) => (
-          <Item
+          <ListItem
             as={BaseTabs.Tab}
             key={item.id}
             title={renderTab ? renderTab(item) : item.label}

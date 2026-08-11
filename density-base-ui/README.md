@@ -14,7 +14,7 @@ React components built with Base UI for Density, a design system for data-dense 
 - `ButtonGroup` uses a native `div` because Base UI does not provide a button group primitive
 - `MacTrafficLights` uses native button elements for macOS-style window controls
 - `PageTabs` uses native button elements for document-style page tab strips
-- `Panel` uses a native `div` for padded flex layout containers
+- `Panel` uses a native `div` for flex layout containers with optional padding
 - `Toolbar` and `StatusBar` use native `div` elements with start, middle, and end child slots
 - `WindowMockup` uses a native `div` for empty desktop app window previews
 - `Tree` composes Base UI accordion primitives internally for simple nested disclosure lists
@@ -65,7 +65,9 @@ For `Checkbox` and `Switch`, `label` is the outer field label. Use `children` fo
 
 `StatusBar` defaults to `density-level="3"` and `density-size="sm"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
 
-`Panel` defaults to `size="md"`, `density-level="1"`, `direction="column"`, and full width. It applies padding from the Density size token and writes `data-dn-size` and `data-dn-level`. Set `border` to use an inset outline without changing layout dimensions.
+`VerticalGlobalNav` keeps selected items marked with `aria-current="page"` and `data-dn-active`, and renders enabled navigation buttons with button presentation, ghost emphasis, and compact Density sizing.
+
+`Panel` defaults to `size="md"`, `density-level="1"`, `direction="column"`, `padding={true}`, and full width. It applies padding from the Density size token and writes `data-dn-size` and `data-dn-level`. Set `padding={false}` for flush layout wrappers. Set `border` to `true`, `top`, `right`, `bottom`, or `left` to use inset shadows without changing layout dimensions.
 
 Supported components:
 
@@ -87,7 +89,7 @@ Supported components:
 - `Field`
 - `Input`
 - `Histogram`
-- `Item`
+- `ListItem`
 - `LoadingSpinner`
 - `LineChart`
 - `MacTrafficLights`
@@ -116,7 +118,7 @@ Supported components:
 - `ToggleGroup`
 - `VerticalGlobalNav`
 
-`Item` is the shared row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"`, while its title and subtitle render nested label presentation spans so text sizing and truncation stay predictable. The subtitle renders one Density size smaller than the Item size, clamped at `2xs`. Its wrapper intentionally grows to fit stacked title/subtitle content instead of inheriting the fixed button height. Use its `as` prop when a Base UI primitive needs Item anatomy without losing its own accessibility and state wiring.
+`ListItem` is the shared row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"`, while its title and subtitle render nested label presentation spans so text sizing and truncation stay predictable. The subtitle renders one Density size smaller than the ListItem size, clamped at `2xs`. Its wrapper intentionally grows to fit stacked title/subtitle content instead of inheriting the fixed button height. Use its `as` prop when a Base UI primitive needs ListItem anatomy without losing its own accessibility and state wiring.
 
 Charts accept data objects rather than SVG children. Cartesian charts use `{ x, y, label? }`, value charts use `{ label, value }`, and histograms accept numeric values. All require `aria-label`, support an optional visible title and semantic chart color, and offer a `spark` mode that hides axes and uses a compact height while retaining mark tooltips. Cartesian charts stretch their marks to the full responsive width; pie charts preserve their circular geometry. Charts accept `density-size` (default `sm`) and `emphasis` (default `secondary`); visible titles, axes, empty states, and tooltips use these props through the shared label presentation contract.
 
@@ -160,8 +162,6 @@ Add a vertical / horizontal prop to the stat component. Currently it’s all inl
 Add card header utility for accordion? Should take title, subtitle, childrenStart, childrenEnd. Utility for children start/end? View util?
 
 Add an option for traffic light grey circles.
-
-Panels have separate padding prop. Without the padding prop default to the size to determine padding.
 
 - Need a resize component to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
 

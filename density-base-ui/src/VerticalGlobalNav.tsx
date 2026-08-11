@@ -40,10 +40,8 @@ const rootStyle: React.CSSProperties = {
 const itemStyle: React.CSSProperties = {
   appearance: "none",
   alignItems: "center",
-  background: "transparent",
   border: 0,
   boxSizing: "border-box",
-  color: "color-mix(in srgb, var(--dn-color-text) 64%, transparent)",
   cursor: "pointer",
   display: "inline-grid",
   font: "inherit",
@@ -102,6 +100,8 @@ export const VerticalGlobalNav = React.forwardRef<
             aria-disabled={disabled}
             aria-label={item.label}
             data-dn-active={active ? "" : undefined}
+            data-dn-emphasis="ghost"
+            data-dn-presentation="button"
             data-dn-size={densitySize}
             disabled={disabled}
             title={item.label}

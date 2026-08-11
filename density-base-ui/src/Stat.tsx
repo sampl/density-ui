@@ -51,7 +51,11 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
         {...statProps}
       >
         {label != null ? (
-          <span data-dn-emphasis={emphasis} data-dn-presentation="label">
+          <span
+            data-dn-emphasis={emphasis}
+            data-dn-presentation="label"
+            data-dn-size={size}
+          >
             {label}
           </span>
         ) : null}
@@ -64,9 +68,15 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
             whiteSpace: "nowrap",
           }}
         >
-          <span data-dn-presentation="number">{value}</span>
+          <span data-dn-presentation="number" data-dn-size={size}>
+            {value}
+          </span>
           {unit != null ? (
-            <span data-dn-emphasis={emphasis} data-dn-presentation="label">
+            <span
+              data-dn-emphasis={emphasis}
+              data-dn-presentation="label"
+              data-dn-size={size}
+            >
               {unit}
             </span>
           ) : null}

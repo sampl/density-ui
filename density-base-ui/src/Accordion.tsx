@@ -5,7 +5,7 @@ import type {
   DensityEmphasis,
   DensitySize,
 } from "density-css/contract";
-import { Item } from "./Item";
+import { ListItem } from "./ListItem";
 
 export type AccordionTriggerEmphasis = DensityEmphasis;
 export type AccordionTriggerSize = DensitySize;
@@ -47,7 +47,7 @@ export const Accordion = React.forwardRef<
           disabled={item.disabled}
         >
           <BaseAccordion.Header>
-            <Item
+            <ListItem
               as={BaseAccordion.Trigger}
               title={renderTrigger ? renderTrigger(item) : item.label}
               density-emphasis={emphasis}

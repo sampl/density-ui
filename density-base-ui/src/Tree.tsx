@@ -4,7 +4,7 @@ import type {
   DensityEmphasis,
   DensitySize,
 } from "density-css/contract";
-import { Item } from "./Item";
+import { ListItem } from "./ListItem";
 
 export type TreeRowEmphasis = DensityEmphasis;
 export type TreeRowSize = DensitySize;
@@ -75,7 +75,7 @@ function TreeRows(props: {
 
         if (!branch) {
           return (
-            <Item
+            <ListItem
               key={item.id}
               as="button"
               type="button"
@@ -100,7 +100,7 @@ function TreeRows(props: {
             disabled={item.disabled}
           >
             <BaseAccordion.Header>
-              <Item
+              <ListItem
                 as={BaseAccordion.Trigger}
                 title={content}
                 density-emphasis={densityEmphasis}

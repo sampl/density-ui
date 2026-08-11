@@ -21,7 +21,7 @@ Density currently supports:
 - `data-dn-mac-traffic-lights` and `data-dn-mac-traffic-light` for macOS-style window controls
 - `data-dn-debug-mode` on `body` for visual diagnostics of Density attributes
 
-The default component and label size is `md`. Labels use their own typography variables, so a label without `data-dn-size` does not inherit a surrounding control's size. Buttons and single-line inputs with the same `data-dn-size` use the same minimum height. Multiline text fields share the same size typography while keeping their own multiline sizing.
+The default component, label, and number size is `md`. Labels and numbers use their own typography variables, so they need their own `data-dn-size` instead of inheriting a surrounding control's size. Buttons and single-line inputs with the same `data-dn-size` use the same minimum height. Multiline text fields share the same size typography while keeping their own multiline sizing.
 
 Light mode is the default, and `data-density-color-mode="light"` or `data-density-color-mode="dark"` can be set on any ancestor to theme that subtree.
 
@@ -30,6 +30,8 @@ Button color variables are button-specific by emphasis, state, and channel so ea
 Chart colors are custom properties, not presentation attributes. Use `--dn-color-chart-series-1` through `--dn-color-chart-series-6` for ordered categorical data, `--dn-color-chart-positive` and `--dn-color-chart-negative` for signed or status data, and `--dn-color-chart-axis`, `--dn-color-chart-grid`, and `--dn-color-chart-label` for chart anatomy. These tokens resolve for both Density color modes; chart components should not introduce literal colors or derive their own theme palette.
 
 Primary and secondary button-like styles should not add a separate border color. If these styles render a border, the border must be transparent or match the current button background so the control reads as a fill, not an outlined color treatment.
+
+Input-like secondary styles keep their 1px border transparent so controls keep stable dimensions without reading as outlined. Dark mode primary input-like styles use the same background and transparent border as secondary input-like styles so the surface fill carries the control shape.
 
 ## Exports
 
@@ -49,7 +51,7 @@ Primary and secondary button-like styles should not add a separate border color.
 - Theme-aware chart series, signed-value, axis, grid, and label color variables
 - Background level styles from `[data-dn-level="1"]` through `[data-dn-level="7"]`
 - Button-like and input-like controls support `[data-dn-emphasis]`; labels support `primary` and `secondary`
-- Button-like controls, input-like controls, and labels support `[data-dn-size]`
+- Button-like controls, input-like controls, labels, and numbers support `[data-dn-size]`
 - Input-like controls share focus, disabled, size typography, and textarea sizing behavior
 - Mac traffic lights support `[data-dn-size]` and per-action button styling
 - Debug mode gives Density-marked descendants red text and a 1px red outline when `[data-dn-debug-mode]` is present on `body`

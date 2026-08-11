@@ -35,9 +35,19 @@ textarea[data-dn-presentation="input"] {
   border-color: var(--dn-color-border);
 }
 
+/* Keep the border slot for focus without drawing a resting outline. */
 :where([data-dn-presentation="input"][data-dn-emphasis="secondary"]) {
   background: var(--dn-color-surface-hover);
-  border-color: var(--dn-color-border);
+  border-color: transparent;
+}
+
+/* In dark mode, primary reads cleaner as a filled field than an outlined one. */
+:where(
+  [data-density-color-mode="dark"]
+    [data-dn-presentation="input"][data-dn-emphasis="primary"]
+) {
+  background: var(--dn-color-surface-hover);
+  border-color: transparent;
 }
 
 :where([data-dn-presentation="input"][data-dn-emphasis="outline"]) {

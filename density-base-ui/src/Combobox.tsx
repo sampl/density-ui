@@ -5,7 +5,7 @@ import type {
   DensitySize,
 } from "density-css/contract";
 import { Field, type FieldOrientation } from "./Field";
-import { Item } from "./Item";
+import { ListItem } from "./ListItem";
 
 export type ComboboxButtonEmphasis = DensityEmphasis;
 export type ComboboxButtonSize = DensitySize;
@@ -50,7 +50,7 @@ const ComboboxInputGroup = (props: ComboboxInputGroupProps) => {
         data-dn-presentation="input"
         data-dn-size={size}
       />
-      <Item
+      <ListItem
         as={BaseCombobox.Trigger}
         title={trigger}
         density-emphasis="secondary"
@@ -125,7 +125,7 @@ export const Combobox = (props: ComboboxProps) => {
             <BaseCombobox.Empty>{emptyLabel}</BaseCombobox.Empty>
             <BaseCombobox.List>
               {(item: ComboboxItem) => (
-                <Item
+                <ListItem
                   as={BaseCombobox.Item}
                   key={item.value}
                   title={renderItem ? renderItem(item) : item.label}
