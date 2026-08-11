@@ -14,7 +14,7 @@ React components built with Base UI for Density, a design system for data-dense 
 - `ButtonGroup` uses a native `div` because Base UI does not provide a button group primitive
 - `MacTrafficLights` uses native button elements for macOS-style window controls
 - `PageTabs` uses native button elements for document-style page tab strips
-- `Panel` uses a native `div` for padded flex layout containers
+- `Panel` uses a native `div` for flex layout containers with optional padding
 - `Toolbar` and `StatusBar` use native `div` elements with start, middle, and end child slots
 - `WindowMockup` uses a native `div` for empty desktop app window previews
 - `Tree` composes Base UI accordion primitives internally for simple nested disclosure lists
@@ -64,7 +64,9 @@ For `Checkbox` and `Switch`, `label` is the outer field label. Use `children` fo
 
 `StatusBar` defaults to `density-level="3"` and `density-size="sm"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
 
-`Panel` defaults to `size="md"`, `density-level="1"`, `direction="column"`, and full width. It applies padding from the Density size token and writes `data-dn-size` and `data-dn-level`. Set `border` to use an inset outline without changing layout dimensions.
+`VerticalGlobalNav` keeps selected items marked with `aria-current="page"` and `data-dn-active`, and renders enabled navigation buttons with button presentation, ghost emphasis, and compact Density sizing.
+
+`Panel` defaults to `size="md"`, `density-level="1"`, `direction="column"`, `padding={true}`, and full width. It applies padding from the Density size token and writes `data-dn-size` and `data-dn-level`. Set `padding={false}` for flush layout wrappers. Set `border` to `true`, `top`, `right`, `bottom`, or `left` to use inset shadows without changing layout dimensions.
 
 Supported components:
 
@@ -151,8 +153,6 @@ Add a vertical / horizontal prop to the stat component. Currently it’s all inl
 Add card header utility for accordion? Should take title, subtitle, childrenStart, childrenEnd. Utility for children start/end? View util?
 
 Add an option for traffic light grey circles.
-
-Panels have separate padding prop. Without the padding prop default to the size to determine padding.
 
 - Need a resize component to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
 

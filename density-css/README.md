@@ -29,6 +29,8 @@ Button color variables are button-specific by emphasis, state, and channel so ea
 
 Primary and secondary button-like styles should not add a separate border color. If these styles render a border, the border must be transparent or match the current button background so the control reads as a fill, not an outlined color treatment.
 
+Input-like secondary styles keep their 1px border transparent so controls keep stable dimensions without reading as outlined. Dark mode primary input-like styles use the same background and transparent border as secondary input-like styles so the surface fill carries the control shape.
+
 ## Exports
 
 - A CSS file for the Density global styles, including a standard CSS reset

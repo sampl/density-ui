@@ -14,6 +14,18 @@ describe("Panel", () => {
     expect(panel.getAttribute("data-dn-level")).toBe("2");
     expect(panel.getAttribute("data-dn-size")).toBe("xl");
     expect(panel.style.flexDirection).toBe("row");
-    expect(panel.style.outline).toContain("1px");
+    expect(panel.style.boxShadow).toContain("inset 0 0 0 1px");
+  });
+
+  it("renders optional padding and side border contracts", () => {
+    const { container } = render(
+      <Panel border="bottom" padding={false}>
+        Status content
+      </Panel>,
+    );
+
+    const panel = container.firstElementChild as HTMLElement;
+    expect(panel.style.padding).toBe("");
+    expect(panel.style.boxShadow).toContain("inset 0 -1px 0 0");
   });
 });
