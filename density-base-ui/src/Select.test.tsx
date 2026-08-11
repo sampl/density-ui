@@ -1,0 +1,47 @@
+import { describe, expect, it, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { Select } from "./index";
+import { densityItems } from "./test/componentFixtures";
+
+describe("Select", () => {
+  it("renders Select value and calls onValueChange for enabled options", async () => {
+      const onValueChange = vi.fn();
+      const user = userEvent.setup();
+
+      render(
+        <Select
+          items={densityItems}
+          value="compact"
+          onValueChange={onValueChange}
+          triggerLabel="Density"
+        />,
+      );
+
+      const trigger = screen.getByRole("combobox");
+      expect(trigger.textContent).toContain("Density");
+      expect(trigger.textContent).toContain("compact");
+      expect(trigger.getAttribute("data-dn-presentation")).toBe("button");
+
+      await user.click(trigger);
+      const comfortableOption = await screen.findByRole("option", {
+        name: "Comfortable",
+      });
+      expect(comfortableOption.getAttribute("data-dn-presentation")).toBe(
+        "button",
+      );
+
+      await user.click(comfortableOption);
+
+      expect(onValueChange).toHaveBeenCalledWith(
+        "comfortable",
+        expect.objectContaining({ reason: "item-press" }),
+      );
+
+      await user.click(trigger);
+      const disabledOption = await screen.findByRole("option", { name: "Disabled" });
+      expect(disabledOption.getAttribute("aria-disabled")).toBe("true");
+
+      expect(onValueChange).toHaveBeenCalledTimes(1);
+    });
+});

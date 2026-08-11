@@ -1,0 +1,23 @@
+import { describe, expect, it, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { Checkbox } from "./index";
+
+describe("Checkbox", () => {
+  it("renders controlled Checkbox state", async () => {
+    const user = userEvent.setup();
+    const onCheckboxChange = vi.fn();
+
+    render(<Checkbox checked={true} label="Enable review" onCheckedChange={onCheckboxChange} />);
+
+    const checkbox = screen.getByRole("checkbox", { name: "Enable review" });
+
+    expect(checkbox.getAttribute("aria-checked")).toBe("true");
+    expect(checkbox.hasAttribute("data-dn-presentation")).toBe(false);
+    expect(checkbox.querySelector(".dn-base-ui-checkbox-control")).toBeTruthy();
+
+    await user.click(checkbox);
+
+    expect(onCheckboxChange).toHaveBeenCalledTimes(1);
+  });
+});

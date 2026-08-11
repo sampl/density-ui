@@ -1,0 +1,8 @@
+.dn-base-ui-choice-group {
+  display: grid;
+  align-items: stretch;
+  gap: var(--dn-size-control-gap);
+  color: var(--dn-color-text);
+  font-size: var(--dn-size-control-font);
+  line-height: var(--dn-size-control-line);
+}

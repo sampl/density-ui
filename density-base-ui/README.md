@@ -24,7 +24,7 @@ React components built with Base UI for Density, a design system for data-dense 
 
 ## API
 
-Each public component is a single React component with props. Do not export compound parts like `Tabs.Tab` or `Dialog.Popup`.
+Each public component is a single React component with props. Do not export compound parts like `SectionTabs.Tab` or `Dialog.Popup`.
 
 Interactive state must be controlled by React props. Do not expose uncontrolled public props such as `defaultValue`, `defaultChecked`, `defaultOpen`, `defaultSelected`, `defaultExpanded`, `defaultPressed`, `defaultInputValue`, `defaultSelectedValue`, `defaultSnapPoint`, or `defaultTriggerId`. Action-only components such as `Button` can remain event-only because they do not own persistent UI state.
 
@@ -50,11 +50,15 @@ Component-owned styles live beside the owning component, use `density-css` custo
 
 Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and `toggleDensityDebugMode`. These helpers are browser-safe and return inactive state when `document.body` is unavailable.
 
-Controls default to `density-size="md"`. Button-like controls default to `density-presentation="button"`, button and toggle groups default to `density-presentation="button-group"`, and input-like controls default to `density-presentation="input"`.
+Controls default to `density-size="md"`. Button-like controls default to `density-presentation="button"`, button and toggle groups default to `density-presentation="button-group"`, and input-like controls default to `density-presentation="input"`. Checkbox, radio, and switch controls do not render a Density presentation attribute because their anatomy is component-owned.
 
 `Field` accepts one control child and optional `label`, `hint`, and `orientation` props. It renders labels as `data-dn-presentation="label"` with `density-size="sm"` and `density-emphasis="primary"`, renders hints with secondary emphasis, and wires generated ids plus `aria-describedby` into the child. Built-in form controls accept `label`, `hint`, and `fieldOrientation`; they only render a `Field` wrapper when a label or hint is provided.
 
 For `Checkbox` and `Switch`, `label` is the outer field label. Use `children` for inline clickable control text.
+
+`CheckboxGroup` and `RadioGroup` accept `density-size` for the option size. `Radio` remains available as a compatibility alias for `RadioGroup`.
+
+`Checkbox`, `CheckboxGroup`, `RadioGroup`, `Slider`, and `Switch` use private component styles for their control anatomy while keeping colors, spacing, focus, and sizing driven by Density CSS variables.
 
 `Toolbar` defaults to `density-level="3"` and `density-size="lg"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
 
@@ -89,13 +93,14 @@ Supported components:
 - `PreviewCard`
 - `Progress`
 - `Radio`
+- `RadioGroup`
 - `ScrollArea`
 - `Select`
 - `Slider`
 - `Stat`
 - `StatusBar`
 - `Switch`
-- `Tabs`
+- `SectionTabs`
 - `Textarea`
 - `Tree`
 - `Tooltip`
@@ -123,7 +128,7 @@ Linting warns when component styles or inline defaults use hard-coded colors or 
 
 Runtime component tests use Vitest, jsdom, and Testing Library to exercise public component contracts through user-facing DOM behavior.
 
-The first suite is risk-first: complex overlays, collection controls, tabs, tree navigation, and custom native navigation get interaction coverage, while simpler controls and layout components get focused default-attribute and controlled-state coverage.
+Runtime tests are split into focused component files, with shared field-label integration coverage kept together.
 
 Drawer has documented pending test coverage because the component is already known to be broken. Fix Drawer before promoting those tests into active runtime coverage.
 
@@ -133,11 +138,30 @@ Drawer has documented pending test coverage because the component is already kno
 
 ### Private alpha
 
+Base the padding of the chat message on the standard spacing variable we use and make it smaller.
+
+Let’s use prop names like “emphasis” instead of “density-emphasis”. They will still map to props like data-dn-emphasis, just change the component prop name only.
+
+Add a new component called Page Navigation with options for horizontal or vertical menus.
+
+Plain tabs are named SectionTabs to distinguish them from PageTabs.
+
+Add a vertical / horizontal prop to the stat component. Currently it’s all inline but the vertical option should stack the items (keep number and unit on the same line with baseline align).
+
+Add card header utility for accordion? Should take title, subtitle, childrenStart, childrenEnd. Utility for children start/end? View util?
+
+Add an option for traffic light grey circles.
+
+Panels have separate padding prop. Without the padding prop default to the size to determine padding.
+
 - Need a resize component to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
 
 ### Private beta
 
-More/better tests
+- Allow passing baseUI props as base-ui-select-props etc.
+- Data table with multiselect table rows
+- Chart default: grid of dotted lines on both axes
+- More/better tests
 
 ### Public beta
 

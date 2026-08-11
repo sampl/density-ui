@@ -7,22 +7,22 @@ import type {
 } from "density-css/contract";
 import { Item } from "./Item";
 
-export type TabsTabEmphasis = DensityEmphasis;
-export type TabsTabSize = DensitySize;
+export type SectionTabsTabEmphasis = DensityEmphasis;
+export type SectionTabsTabSize = DensitySize;
 
-export type TabsItem = {
+export type SectionTabsItem = {
   id: string;
   label: React.ReactNode;
   content: React.ReactNode;
   disabled?: boolean;
 };
 
-export type TabsProps = Omit<BaseTabsRootProps, "children"> & {
-  items: TabsItem[];
-  renderTab?: (item: TabsItem) => React.ReactNode;
-  renderPanel?: (item: TabsItem) => React.ReactNode;
-  "density-emphasis"?: TabsTabEmphasis;
-  "density-size"?: TabsTabSize;
+export type SectionTabsProps = Omit<BaseTabsRootProps, "children"> & {
+  items: SectionTabsItem[];
+  renderTab?: (item: SectionTabsItem) => React.ReactNode;
+  renderPanel?: (item: SectionTabsItem) => React.ReactNode;
+  "density-emphasis"?: SectionTabsTabEmphasis;
+  "density-size"?: SectionTabsTabSize;
 };
 
 const tabListStyle: React.CSSProperties = {
@@ -30,9 +30,9 @@ const tabListStyle: React.CSSProperties = {
   gap: 1,
 };
 
-export const Tabs = React.forwardRef<
+export const SectionTabs = React.forwardRef<
   React.ComponentRef<typeof BaseTabs.Root>,
-  TabsProps
+  SectionTabsProps
 >((props, ref) => {
   const {
     items,
@@ -70,4 +70,4 @@ export const Tabs = React.forwardRef<
   );
 });
 
-Tabs.displayName = "Tabs";
+SectionTabs.displayName = "SectionTabs";

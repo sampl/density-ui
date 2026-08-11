@@ -1,8 +1,10 @@
 import * as React from "react";
 import { CheckboxGroup as BaseCheckboxGroup } from "@base-ui/react/checkbox-group";
+import type { DensitySize } from "density-css/contract";
 import { Checkbox } from "./Checkbox";
 import type { CheckboxProps } from "./Checkbox";
 import { Field, type FieldOrientation } from "./Field";
+import "./CheckboxGroup.css";
 
 export type CheckboxGroupItem = {
   value: string;
@@ -18,6 +20,7 @@ export type CheckboxGroupProps = React.ComponentPropsWithoutRef<
   fieldOrientation?: FieldOrientation;
   items?: CheckboxGroupItem[];
   renderItem?: (item: CheckboxGroupItem) => React.ReactNode;
+  "density-size"?: DensitySize;
   checkboxProps?: Omit<
     CheckboxProps,
     "value" | "children" | "label" | "hint" | "fieldOrientation"
@@ -36,11 +39,24 @@ export const CheckboxGroup = React.forwardRef<
     items,
     renderItem,
     checkboxProps,
+    "density-size": size = "md",
+    className,
     ...groupProps
   } = props;
+  const groupClassName = [
+    "dn-base-ui-choice-group",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   const checkboxGroup = (
-    <BaseCheckboxGroup ref={ref} {...groupProps}>
+    <BaseCheckboxGroup
+      ref={ref}
+      className={groupClassName}
+      data-dn-size={size}
+      {...groupProps}
+    >
       {children ??
         items?.map((item) => (
           <Checkbox
@@ -48,6 +64,7 @@ export const CheckboxGroup = React.forwardRef<
             value={item.value}
             disabled={item.disabled}
             {...checkboxProps}
+            density-size={checkboxProps?.["density-size"] ?? size}
           >
             {renderItem ? renderItem(item) : item.label}
           </Checkbox>

@@ -1,0 +1,36 @@
+.dn-base-ui-checkbox {
+  display: inline-grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--dn-size-control-gap);
+  text-align: left;
+}
+
+.dn-base-ui-checkbox-control {
+  display: grid;
+  place-items: center;
+  width: 1em;
+  min-width: 1em;
+  height: 1em;
+  border: 1px solid var(--dn-color-border-strong);
+  border-radius: calc(var(--dn-radius-control) / 2);
+  color: transparent;
+  line-height: 1;
+}
+
+.dn-base-ui-checkbox-indicator {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.dn-base-ui-checkbox[data-checked] .dn-base-ui-checkbox-control {
+  color: var(--dn-color-accent);
+  border-color: var(--dn-color-accent);
+  background: var(--dn-color-surface-active);
+}
+
+.dn-base-ui-checkbox[data-disabled] .dn-base-ui-checkbox-control {
+  border-color: var(--dn-color-border);
+}

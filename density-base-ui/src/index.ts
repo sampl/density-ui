@@ -35,7 +35,6 @@ export type {
 export { Checkbox } from "./Checkbox";
 export type {
   CheckboxEmphasis,
-  CheckboxPresentation,
   CheckboxProps,
   CheckboxSize,
 } from "./Checkbox";
@@ -112,6 +111,7 @@ export type {
   MacTrafficLightAction,
   MacTrafficLightsProps,
   MacTrafficLightsSize,
+  MacTrafficLightsVariant,
 } from "./MacTrafficLights";
 export { WindowMockup } from "./WindowMockup";
 export type { WindowMockupProps } from "./WindowMockup";
@@ -148,11 +148,11 @@ export type {
 } from "./PreviewCard";
 export { Progress } from "./Progress";
 export type { ProgressEmphasis, ProgressProps, ProgressSize } from "./Progress";
-export { Radio } from "./Radio";
+export { Radio, RadioGroup } from "./Radio";
 export type {
   RadioEmphasis,
+  RadioGroupProps,
   RadioItem,
-  RadioPresentation,
   RadioProps,
   RadioSize,
 } from "./Radio";
@@ -172,17 +172,16 @@ export type { StatusBarProps } from "./StatusBar";
 export { Switch } from "./Switch";
 export type {
   SwitchEmphasis,
-  SwitchPresentation,
   SwitchProps,
   SwitchSize,
 } from "./Switch";
-export { Tabs } from "./Tabs";
+export { SectionTabs } from "./SectionTabs";
 export type {
-  TabsItem,
-  TabsProps,
-  TabsTabEmphasis,
-  TabsTabSize,
-} from "./Tabs";
+  SectionTabsItem,
+  SectionTabsProps,
+  SectionTabsTabEmphasis,
+  SectionTabsTabSize,
+} from "./SectionTabs";
 export { Textarea } from "./Textarea";
 export type {
   TextareaPresentation,
@@ -218,7 +217,7 @@ export type {
   TreeRowSize,
 } from "./Tree";
 export { Stat } from "./Stat";
-export type { StatEmphasis, StatProps, StatSize } from "./Stat";
+export type { StatEmphasis, StatOrientation, StatProps, StatSize } from "./Stat";
 export { VerticalGlobalNav } from "./VerticalGlobalNav";
 export type {
   VerticalGlobalNavItem,

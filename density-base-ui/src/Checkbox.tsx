@@ -1,14 +1,10 @@
 import * as React from "react";
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
-import type {
-  DensityEmphasis,
-  DensityPresentation,
-  DensitySize,
-} from "density-css/contract";
+import type { DensityEmphasis, DensitySize } from "density-css/contract";
 import { Field, type FieldOrientation } from "./Field";
+import "./Checkbox.css";
 
 export type CheckboxEmphasis = DensityEmphasis;
-export type CheckboxPresentation = Extract<DensityPresentation, "button">;
 export type CheckboxSize = DensitySize;
 
 export type CheckboxProps = React.ComponentPropsWithoutRef<
@@ -19,7 +15,6 @@ export type CheckboxProps = React.ComponentPropsWithoutRef<
   fieldOrientation?: FieldOrientation;
   indicator?: React.ReactNode;
   "density-emphasis"?: CheckboxEmphasis;
-  "density-presentation"?: CheckboxPresentation;
   "density-size"?: CheckboxSize;
 };
 
@@ -34,20 +29,27 @@ export const Checkbox = React.forwardRef<
     fieldOrientation,
     indicator = "✓",
     "density-emphasis": emphasis = "secondary",
-    "density-presentation": presentation = "button",
     "density-size": size = "md",
+    className,
     ...rootProps
   } = props;
+  const rootClassName = ["dn-base-ui-checkbox", className]
+    .filter(Boolean)
+    .join(" ");
 
   const checkbox = (
     <BaseCheckbox.Root
       ref={ref}
+      className={rootClassName}
       data-dn-emphasis={emphasis}
-      data-dn-presentation={presentation}
       data-dn-size={size}
       {...rootProps}
     >
-      <BaseCheckbox.Indicator>{indicator}</BaseCheckbox.Indicator>
+      <span aria-hidden className="dn-base-ui-checkbox-control">
+        <BaseCheckbox.Indicator className="dn-base-ui-checkbox-indicator">
+          {indicator}
+        </BaseCheckbox.Indicator>
+      </span>
       {children}
     </BaseCheckbox.Root>
   );
