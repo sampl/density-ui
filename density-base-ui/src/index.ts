@@ -35,7 +35,6 @@ export type {
 export { Checkbox } from "./Checkbox";
 export type {
   CheckboxEmphasis,
-  CheckboxPresentation,
   CheckboxProps,
   CheckboxSize,
 } from "./Checkbox";
@@ -148,11 +147,11 @@ export type {
 } from "./PreviewCard";
 export { Progress } from "./Progress";
 export type { ProgressEmphasis, ProgressProps, ProgressSize } from "./Progress";
-export { Radio } from "./Radio";
+export { Radio, RadioGroup } from "./Radio";
 export type {
   RadioEmphasis,
+  RadioGroupProps,
   RadioItem,
-  RadioPresentation,
   RadioProps,
   RadioSize,
 } from "./Radio";
@@ -172,7 +171,6 @@ export type { StatusBarProps } from "./StatusBar";
 export { Switch } from "./Switch";
 export type {
   SwitchEmphasis,
-  SwitchPresentation,
   SwitchProps,
   SwitchSize,
 } from "./Switch";

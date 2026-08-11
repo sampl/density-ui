@@ -1,14 +1,10 @@
 import * as React from "react";
 import { Switch as BaseSwitch } from "@base-ui/react/switch";
-import type {
-  DensityEmphasis,
-  DensityPresentation,
-  DensitySize,
-} from "density-css/contract";
+import type { DensityEmphasis, DensitySize } from "density-css/contract";
 import { Field, type FieldOrientation } from "./Field";
+import "./Switch.css";
 
 export type SwitchEmphasis = DensityEmphasis;
-export type SwitchPresentation = Extract<DensityPresentation, "button">;
 export type SwitchSize = DensitySize;
 
 export type SwitchProps = React.ComponentPropsWithoutRef<
@@ -19,7 +15,6 @@ export type SwitchProps = React.ComponentPropsWithoutRef<
   fieldOrientation?: FieldOrientation;
   thumb?: React.ReactNode;
   "density-emphasis"?: SwitchEmphasis;
-  "density-presentation"?: SwitchPresentation;
   "density-size"?: SwitchSize;
 };
 
@@ -34,21 +29,30 @@ export const Switch = React.forwardRef<
     fieldOrientation,
     thumb,
     "density-emphasis": emphasis = "secondary",
-    "density-presentation": presentation = "button",
     "density-size": size = "md",
+    className,
     ...rootProps
   } = props;
+  const rootClassName = ["dn-base-ui-switch", className]
+    .filter(Boolean)
+    .join(" ");
 
   const switchControl = (
     <BaseSwitch.Root
       ref={ref}
+      className={rootClassName}
       data-dn-emphasis={emphasis}
-      data-dn-presentation={presentation}
       data-dn-size={size}
       {...rootProps}
     >
-      <BaseSwitch.Thumb>{thumb}</BaseSwitch.Thumb>
-      {children}
+      <span aria-hidden className="dn-base-ui-switch-track">
+        <BaseSwitch.Thumb className="dn-base-ui-switch-thumb">
+          {thumb}
+        </BaseSwitch.Thumb>
+      </span>
+      {children == null ? null : (
+        <span className="dn-base-ui-switch-label">{children}</span>
+      )}
     </BaseSwitch.Root>
   );
 

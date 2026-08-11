@@ -3,13 +3,12 @@ import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import type {
   DensityEmphasis,
-  DensityPresentation,
   DensitySize,
 } from "density-css/contract";
 import { Field, type FieldOrientation } from "./Field";
+import "./Radio.css";
 
 export type RadioEmphasis = DensityEmphasis;
-export type RadioPresentation = Extract<DensityPresentation, "button">;
 export type RadioSize = DensitySize;
 
 export type RadioItem = {
@@ -18,7 +17,7 @@ export type RadioItem = {
   disabled?: boolean;
 };
 
-export type RadioProps = React.ComponentPropsWithoutRef<
+export type RadioGroupProps = React.ComponentPropsWithoutRef<
   typeof BaseRadioGroup
 > & {
   items: RadioItem[];
@@ -28,13 +27,14 @@ export type RadioProps = React.ComponentPropsWithoutRef<
   indicator?: React.ReactNode;
   renderItem?: (item: RadioItem) => React.ReactNode;
   "density-emphasis"?: RadioEmphasis;
-  "density-presentation"?: RadioPresentation;
   "density-size"?: RadioSize;
 };
 
-export const Radio = React.forwardRef<
+export type RadioProps = RadioGroupProps;
+
+export const RadioGroup = React.forwardRef<
   React.ComponentRef<typeof BaseRadioGroup>,
-  RadioProps
+  RadioGroupProps
 >((props, ref) => {
   const {
     items,
@@ -44,23 +44,38 @@ export const Radio = React.forwardRef<
     indicator = "●",
     renderItem,
     "density-emphasis": emphasis = "secondary",
-    "density-presentation": presentation = "button",
     "density-size": size = "md",
+    className,
     ...groupProps
   } = props;
+  const groupClassName = [
+    "dn-base-ui-choice-group",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   const radioGroup = (
-    <BaseRadioGroup ref={ref} {...groupProps}>
+    <BaseRadioGroup
+      ref={ref}
+      className={groupClassName}
+      data-dn-size={size}
+      {...groupProps}
+    >
       {items.map((item) => (
         <BaseRadio.Root
           key={item.value}
+          className="dn-base-ui-radio"
           value={item.value}
           disabled={item.disabled}
           data-dn-emphasis={emphasis}
-          data-dn-presentation={presentation}
           data-dn-size={size}
         >
-          <BaseRadio.Indicator>{indicator}</BaseRadio.Indicator>
+          <span aria-hidden className="dn-base-ui-radio-control">
+            <BaseRadio.Indicator className="dn-base-ui-radio-indicator">
+              {indicator}
+            </BaseRadio.Indicator>
+          </span>
           {renderItem ? renderItem(item) : item.label}
         </BaseRadio.Root>
       ))}
@@ -77,5 +92,12 @@ export const Radio = React.forwardRef<
     </Field>
   );
 });
+
+RadioGroup.displayName = "RadioGroup";
+
+export const Radio = React.forwardRef<
+  React.ComponentRef<typeof BaseRadioGroup>,
+  RadioProps
+>((props, ref) => <RadioGroup ref={ref} {...props} />);
 
 Radio.displayName = "Radio";

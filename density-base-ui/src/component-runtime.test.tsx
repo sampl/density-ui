@@ -16,7 +16,9 @@ import {
   PageTabs,
   Panel,
   Radio,
+  RadioGroup,
   Select,
+  Slider,
   StatusBar,
   Switch,
   Tabs,
@@ -187,15 +189,119 @@ describe("basic controls", () => {
     });
     const switchControl = screen.getByRole("switch", { name: "Publish" });
     expect(checkbox.getAttribute("aria-checked")).toBe("true");
-    expect(checkbox.getAttribute("data-dn-presentation")).toBe("button");
+    expect(checkbox.hasAttribute("data-dn-presentation")).toBe(false);
+    expect(
+      checkbox.querySelector(".dn-base-ui-checkbox-control"),
+    ).toBeTruthy();
     expect(switchControl.getAttribute("aria-checked")).toBe("false");
-    expect(switchControl.getAttribute("data-dn-presentation")).toBe("button");
+    expect(switchControl.hasAttribute("data-dn-presentation")).toBe(false);
+    expect(
+      switchControl.querySelector(".dn-base-ui-switch-track"),
+    ).toBeTruthy();
+    expect(
+      switchControl.querySelector(".dn-base-ui-switch-thumb"),
+    ).toBeTruthy();
 
     await user.click(checkbox);
     await user.click(switchControl);
 
     expect(onCheckboxChange).toHaveBeenCalledTimes(1);
     expect(onSwitchChange).toHaveBeenCalledTimes(1);
+  });
+
+  it("renders CheckboxGroup size and checkbox options", () => {
+    render(
+      <CheckboxGroup
+        aria-label="Selectable phases"
+        density-size="lg"
+        items={densityItems}
+        value={["compact"]}
+      />,
+    );
+
+    const group = screen.getByRole("group", { name: "Selectable phases" });
+    const compact = screen.getByRole("checkbox", { name: "Compact" });
+    const disabled = screen.getByRole("checkbox", { name: "Disabled" });
+
+    expect(group.getAttribute("data-dn-size")).toBe("lg");
+    expect(compact.getAttribute("data-dn-size")).toBe("lg");
+    expect(compact.hasAttribute("data-dn-presentation")).toBe(false);
+    expect(compact.getAttribute("aria-checked")).toBe("true");
+    expect(disabled.getAttribute("aria-disabled")).toBe("true");
+  });
+
+  it("renders RadioGroup size, radio controls, and controlled changes", async () => {
+    const onValueChange = vi.fn();
+    const user = userEvent.setup();
+
+    render(
+      <RadioGroup
+        aria-label="Default density"
+        density-size="sm"
+        items={densityItems}
+        value="compact"
+        onValueChange={onValueChange}
+      />,
+    );
+
+    const group = screen.getByRole("radiogroup", { name: "Default density" });
+    const compact = screen.getByRole("radio", { name: "Compact" });
+    const comfortable = screen.getByRole("radio", { name: "Comfortable" });
+
+    expect(group.getAttribute("data-dn-size")).toBe("sm");
+    expect(compact.getAttribute("data-dn-size")).toBe("sm");
+    expect(compact.hasAttribute("data-dn-presentation")).toBe(false);
+    expect(
+      compact.querySelector(".dn-base-ui-radio-control"),
+    ).toBeTruthy();
+    expect(
+      comfortable.querySelector(".dn-base-ui-radio-control"),
+    ).toBeTruthy();
+    expect(compact.getAttribute("aria-checked")).toBe("true");
+
+    await user.click(comfortable);
+
+    expect(onValueChange).toHaveBeenCalledWith(
+      "comfortable",
+      expect.any(Object),
+    );
+  });
+
+  it("keeps Radio as a compatibility alias for RadioGroup", () => {
+    render(
+      <Radio
+        aria-label="Alias density"
+        items={densityItems}
+        value="comfortable"
+        onValueChange={() => {}}
+      />,
+    );
+
+    expect(screen.getByRole("radiogroup", { name: "Alias density" })).toBeTruthy();
+    expect(screen.getByRole("radio", { name: "Comfortable" })).toBeTruthy();
+  });
+
+  it("renders Slider label, value, and styled anatomy", () => {
+    render(
+      <Slider
+        density-size="lg"
+        label="Zoom"
+        max={100}
+        min={0}
+        showValue
+        value={55}
+        onValueChange={() => {}}
+      />,
+    );
+
+    const slider = screen.getByRole("slider", { name: "Zoom" });
+    const root = slider.closest(".dn-base-ui-slider");
+
+    expect(root?.getAttribute("data-dn-size")).toBe("lg");
+    expect(root?.querySelector(".dn-base-ui-slider-value")).toBeTruthy();
+    expect(root?.querySelector(".dn-base-ui-slider-track")).toBeTruthy();
+    expect(root?.querySelector(".dn-base-ui-slider-indicator")).toBeTruthy();
+    expect(root?.querySelector(".dn-base-ui-slider-thumb")).toBeTruthy();
   });
 });
 
@@ -323,13 +429,13 @@ describe("field labels and hints", () => {
     expect(
       screen
         .getByRole("checkbox", { name: "Standalone checkbox" })
-        .getAttribute("data-dn-presentation"),
-    ).toBe("button");
+        .hasAttribute("data-dn-presentation"),
+    ).toBe(false);
     expect(
       screen
         .getByRole("switch", { name: "Standalone switch" })
-        .getAttribute("data-dn-presentation"),
-    ).toBe("button");
+        .hasAttribute("data-dn-presentation"),
+    ).toBe(false);
     expect(screen.getByRole("group", { name: "Standalone group" })).toBeTruthy();
   });
 });

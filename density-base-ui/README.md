@@ -50,11 +50,15 @@ Component-owned styles live beside the owning component, use `density-css` custo
 
 Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and `toggleDensityDebugMode`. These helpers are browser-safe and return inactive state when `document.body` is unavailable.
 
-Controls default to `density-size="md"`. Button-like controls default to `density-presentation="button"`, button and toggle groups default to `density-presentation="button-group"`, and input-like controls default to `density-presentation="input"`.
+Controls default to `density-size="md"`. Button-like controls default to `density-presentation="button"`, button and toggle groups default to `density-presentation="button-group"`, and input-like controls default to `density-presentation="input"`. Checkbox, radio, and switch controls do not render a Density presentation attribute because their anatomy is component-owned.
 
 `Field` accepts one control child and optional `label`, `hint`, and `orientation` props. It renders labels as `data-dn-presentation="label"` with `density-size="sm"` and `density-emphasis="primary"`, renders hints with secondary emphasis, and wires generated ids plus `aria-describedby` into the child. Built-in form controls accept `label`, `hint`, and `fieldOrientation`; they only render a `Field` wrapper when a label or hint is provided.
 
 For `Checkbox` and `Switch`, `label` is the outer field label. Use `children` for inline clickable control text.
+
+`CheckboxGroup` and `RadioGroup` accept `density-size` for the option size. `Radio` remains available as a compatibility alias for `RadioGroup`.
+
+`Checkbox`, `CheckboxGroup`, `RadioGroup`, `Slider`, and `Switch` use private component styles for their control anatomy while keeping colors, spacing, focus, and sizing driven by Density CSS variables.
 
 `Toolbar` defaults to `density-level="3"` and `density-size="lg"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
 
@@ -89,6 +93,7 @@ Supported components:
 - `PreviewCard`
 - `Progress`
 - `Radio`
+- `RadioGroup`
 - `ScrollArea`
 - `Select`
 - `Slider`
@@ -134,10 +139,6 @@ Drawer has documented pending test coverage because the component is already kno
 ### Private alpha
 
 Base the padding of the chat message on the standard spacing variable we use and make it smaller.
-
-Help me style my form components: radio, slider etc. Use simple, standard modern css styles and density color vars. Verify your work in the browser.
-
-Ensure we have components for checkbox groups (likely exists) and radio groups (likely not). Each should have a size option and a bordered option (put each option in a card).
 
 Let’s use prop names like “emphasis” instead of “density-emphasis”. They will still map to props like data-dn-emphasis, just change the component prop name only.
 

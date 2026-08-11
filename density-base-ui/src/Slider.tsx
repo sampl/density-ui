@@ -2,6 +2,7 @@ import * as React from "react";
 import { Slider as BaseSlider } from "@base-ui/react/slider";
 import type { DensitySize } from "density-css/contract";
 import { Field, type FieldOrientation } from "./Field";
+import "./Slider.css";
 
 export type SliderSize = DensitySize;
 
@@ -30,26 +31,35 @@ export const Slider = React.forwardRef<
     valueLabel,
     renderValue,
     "density-size": size = "md",
+    className,
     ...rootProps
   } = props;
+  const rootClassName = ["dn-base-ui-slider", className]
+    .filter(Boolean)
+    .join(" ");
 
   const slider = (
-    <BaseSlider.Root ref={ref} data-dn-size={size} {...rootProps}>
+    <BaseSlider.Root
+      ref={ref}
+      className={rootClassName}
+      data-dn-size={size}
+      {...rootProps}
+    >
       {children ?? (
         <>
           {showValue ? (
-            <BaseSlider.Value>
+            <BaseSlider.Value className="dn-base-ui-slider-value">
               {renderValue
                 ? () => renderValue()
                 : valueLabel != null
                   ? () => valueLabel
-                  : undefined}
+              : undefined}
             </BaseSlider.Value>
           ) : null}
-          <BaseSlider.Control>
-            <BaseSlider.Track>
-              <BaseSlider.Indicator />
-              <BaseSlider.Thumb />
+          <BaseSlider.Control className="dn-base-ui-slider-control">
+            <BaseSlider.Track className="dn-base-ui-slider-track">
+              <BaseSlider.Indicator className="dn-base-ui-slider-indicator" />
+              <BaseSlider.Thumb className="dn-base-ui-slider-thumb" />
             </BaseSlider.Track>
           </BaseSlider.Control>
         </>

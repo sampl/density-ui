@@ -1,0 +1,38 @@
+.dn-base-ui-radio {
+  display: inline-grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--dn-size-control-gap);
+  text-align: left;
+}
+
+.dn-base-ui-radio-control {
+  display: grid;
+  place-items: center;
+  width: 1em;
+  min-width: 1em;
+  height: 1em;
+  border: 1px solid var(--dn-color-border-strong);
+  border-radius: 999px;
+  color: transparent;
+  line-height: 1;
+}
+
+.dn-base-ui-radio-indicator {
+  display: block;
+  width: 0.45em;
+  height: 0.45em;
+  overflow: hidden;
+  color: transparent;
+  background: var(--dn-color-accent);
+  border-radius: 999px;
+}
+
+.dn-base-ui-radio[data-checked] .dn-base-ui-radio-control {
+  border-color: var(--dn-color-accent);
+  background: var(--dn-color-surface-active);
+}
+
+.dn-base-ui-radio[data-disabled] .dn-base-ui-radio-control {
+  border-color: var(--dn-color-border);
+}
