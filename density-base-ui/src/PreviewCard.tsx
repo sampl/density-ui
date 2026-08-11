@@ -3,6 +3,7 @@ import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
 import type {
   DensityEmphasis,
   DensityLevel,
+  DensityPadding,
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
@@ -15,6 +16,7 @@ export type PreviewCardTriggerPresentation = Extract<
 export type PreviewCardTriggerSize = DensitySize;
 export type PreviewCardPopupLevel = DensityLevel;
 export type PreviewCardPopupPresentation = Extract<DensityPresentation, "card">;
+export type PreviewCardPadding = DensityPadding;
 
 export type PreviewCardProps = React.ComponentPropsWithoutRef<
   typeof BasePreviewCard.Root
@@ -29,6 +31,7 @@ export type PreviewCardProps = React.ComponentPropsWithoutRef<
   "density-size"?: PreviewCardTriggerSize;
   "density-level"?: PreviewCardPopupLevel;
   "density-popup-presentation"?: PreviewCardPopupPresentation;
+  padding?: PreviewCardPadding;
 };
 
 export const PreviewCard = (props: PreviewCardProps) => {
@@ -43,6 +46,7 @@ export const PreviewCard = (props: PreviewCardProps) => {
     "density-size": size = "md",
     "density-level": level = "3",
     "density-popup-presentation": popupPresentation = "card",
+    padding = "md",
     ...rootProps
   } = props;
 
@@ -61,6 +65,8 @@ export const PreviewCard = (props: PreviewCardProps) => {
           <BasePreviewCard.Popup
             data-dn-level={level}
             data-dn-presentation={popupPresentation}
+            data-dn-padding={padding}
+            style={{ padding: "var(--dn-size-control-pad)" }}
           >
             <BasePreviewCard.Arrow />
             {title != null ? <strong>{title}</strong> : null}

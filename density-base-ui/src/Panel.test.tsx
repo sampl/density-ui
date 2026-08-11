@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
+import { densityPaddings } from "density-css/contract";
 import { Panel } from "./index";
 
 describe("Panel", () => {
@@ -13,21 +14,34 @@ describe("Panel", () => {
     const panel = container.firstElementChild as HTMLElement;
     expect(panel.getAttribute("data-dn-level")).toBe("2");
     expect(panel.getAttribute("data-dn-size")).toBe("xl");
+    expect(panel.getAttribute("data-dn-padding")).toBe("md");
     expect(panel.style.flexDirection).toBe("row");
     expect(panel.style.boxShadow).toContain("inset 0 0 0 1px");
   });
 
-  it("renders optional padding and side border contracts", () => {
+  it("renders an explicit flush layout with a side border", () => {
     const { container } = render(
-      <Panel border="bottom" padding={false}>
+      <Panel border="bottom" padding="none">
         Status content
       </Panel>,
     );
 
     const panel = container.firstElementChild as HTMLElement;
-    expect(panel.style.padding).toBe("");
+    expect(panel.getAttribute("data-dn-padding")).toBe("none");
+    expect(panel.style.padding).toBe("var(--dn-size-control-pad)");
     expect(panel.style.boxShadow).toContain("inset 0 -1px 0 0");
   });
+
+  it.each(densityPaddings)(
+    "resolves %s padding independently from its size",
+    (padding) => {
+      const { container } = render(<Panel padding={padding} size="xs" />);
+
+      const panel = container.firstElementChild as HTMLElement;
+      expect(panel.getAttribute("data-dn-padding")).toBe(padding);
+      expect(panel.style.padding).toBe("var(--dn-size-control-pad)");
+    },
+  );
 
   it("renders a visible title and native title attribute separately", () => {
     const { container, getByText } = render(

@@ -3,6 +3,7 @@ import { Popover as BasePopover } from "@base-ui/react/popover";
 import type {
   DensityEmphasis,
   DensityLevel,
+  DensityPadding,
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
@@ -13,6 +14,7 @@ export type PopoverButtonPresentation = Extract<DensityPresentation, "button">;
 export type PopoverButtonSize = DensitySize;
 export type PopoverPopupLevel = DensityLevel;
 export type PopoverPopupPresentation = Extract<DensityPresentation, "card">;
+export type PopoverPadding = DensityPadding;
 
 export type PopoverProps = React.ComponentPropsWithoutRef<
   typeof BasePopover.Root
@@ -27,6 +29,7 @@ export type PopoverProps = React.ComponentPropsWithoutRef<
   "density-size"?: PopoverButtonSize;
   "density-level"?: PopoverPopupLevel;
   "density-popup-presentation"?: PopoverPopupPresentation;
+  padding?: PopoverPadding;
 };
 
 export const Popover = (props: PopoverProps) => {
@@ -41,6 +44,7 @@ export const Popover = (props: PopoverProps) => {
     "density-size": size = "md",
     "density-level": level = "3",
     "density-popup-presentation": popupPresentation = "card",
+    padding = "md",
     ...rootProps
   } = props;
 
@@ -59,6 +63,7 @@ export const Popover = (props: PopoverProps) => {
             className="dn-base-ui-popover-popup"
             data-dn-level={level}
             data-dn-presentation={popupPresentation}
+            data-dn-padding={padding}
           >
             <BasePopover.Arrow className="dn-base-ui-popover-arrow" />
             {title != null ? (

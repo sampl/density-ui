@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { densityPaddings } from "density-css/contract";
 import { ChatMessage } from "./index";
 
 describe("ChatMessage", () => {
-  it("keeps author and size attributes while using token padding for user bubbles", () => {
+  it("applies default token padding only to user bubbles", () => {
     render(
       <>
         <ChatMessage author="agent">Agent reply</ChatMessage>
@@ -18,10 +19,30 @@ describe("ChatMessage", () => {
 
     expect(agentMessage.getAttribute("data-dn-author")).toBe("agent");
     expect(agentMessage.getAttribute("data-dn-size")).toBe("md");
+    expect(agentMessage.getAttribute("data-dn-padding")).toBeNull();
     expect(agentMessage.style.padding).toBe("");
     expect(userMessage.getAttribute("data-dn-author")).toBe("user");
     expect(userMessage.getAttribute("data-dn-size")).toBe("sm");
-    expect(userMessage.style.padding).toContain("--dn-size-control-gap");
+    expect(userMessage.getAttribute("data-dn-padding")).toBe("md");
+    expect(userMessage.style.padding).toBe("var(--dn-size-control-pad)");
     expect(userMessage.style.marginLeft).toBe("auto");
+  });
+
+  it("supports every explicit padding value on user bubbles", () => {
+    render(
+      <>
+        {densityPaddings.map((padding) => (
+          <ChatMessage key={padding} author="user" padding={padding}>
+            {padding} user reply
+          </ChatMessage>
+        ))}
+      </>,
+    );
+
+    for (const padding of densityPaddings) {
+      const userMessage = screen.getByText(`${padding} user reply`);
+      expect(userMessage.getAttribute("data-dn-padding")).toBe(padding);
+      expect(userMessage.style.padding).toBe("var(--dn-size-control-pad)");
+    }
   });
 });

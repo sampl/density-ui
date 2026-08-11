@@ -19,6 +19,43 @@
   --dn-size-control-gap: 0.375rem;
   --dn-size-control-height: 1.75rem;
   --dn-size-control-line: var(--dn-size-md-line);
+  --dn-size-control-pad: 0.375rem;
+}
+
+:where([data-dn-padding="none"]) {
+  --dn-size-control-pad: 0;
+}
+
+:where([data-dn-padding="2xs"]) {
+  --dn-size-control-pad: 0.25rem;
+}
+
+:where([data-dn-padding="xs"]) {
+  --dn-size-control-pad: 0.25rem;
+}
+
+:where([data-dn-padding="sm"]) {
+  --dn-size-control-pad: 0.3125rem;
+}
+
+:where([data-dn-padding="md"]) {
+  --dn-size-control-pad: 0.375rem;
+}
+
+:where([data-dn-padding="lg"]) {
+  --dn-size-control-pad: 0.4375rem;
+}
+
+:where([data-dn-padding="xl"]) {
+  --dn-size-control-pad: 0.5rem;
+}
+
+:where([data-dn-padding="2xl"]) {
+  --dn-size-control-pad: 0.5625rem;
+}
+
+:where([data-dn-padding="3xl"]) {
+  --dn-size-control-pad: 0.625rem;
 }
 
 :where([data-dn-size="2xs"]) {

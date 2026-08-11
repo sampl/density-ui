@@ -6,6 +6,7 @@
 
 .dn-base-ui-tooltip-popup {
   max-width: 20rem;
+  padding: var(--dn-size-control-pad);
 }
 
 .dn-base-ui-tooltip-arrow {

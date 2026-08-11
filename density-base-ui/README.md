@@ -61,13 +61,13 @@ For `Checkbox` and `Switch`, `label` is the outer field label. Use `children` fo
 
 `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Slider`, and `Switch` use private component styles for their control anatomy while keeping colors, spacing, focus, and sizing driven by Density CSS variables.
 
-`Toolbar` defaults to `density-level="3"` and `density-size="lg"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
+`Toolbar` defaults to `density-level="3"`, `density-size="lg"`, and `padding="md"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
 
-`StatusBar` defaults to `density-level="3"` and `density-size="sm"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
+`StatusBar` defaults to `density-level="3"`, `density-size="sm"`, and `padding="md"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
 
 `VerticalGlobalNav` keeps selected items marked with `aria-current="page"` and `data-dn-active`, and renders enabled navigation buttons with button presentation, ghost emphasis, and compact Density sizing.
 
-`Panel` defaults to `size="md"`, `density-level="1"`, `direction="column"`, `padding={true}`, and full width. It applies padding from the Density size token and writes `data-dn-size` and `data-dn-level`. Use `title` for a visible compact panel heading and `nativeTitle` for the native DOM title attribute. Set `padding={false}` for flush layout wrappers. Set `border` to `true`, `top`, `right`, `bottom`, or `left` to use inset shadows without changing layout dimensions.
+`Panel` defaults to `size="md"`, `density-level="1"`, `direction="column"`, and `padding="md"`. Its `padding` prop accepts `none` or any Density size, independently from `size`. Use `title` for a visible compact panel heading and `nativeTitle` for the native DOM title attribute. Set `padding="none"` for flush layout wrappers. Set `border` to `true`, `top`, `right`, `bottom`, or `left` to use inset shadows without changing layout dimensions.
 
 Supported components:
 
@@ -149,21 +149,17 @@ Drawer has documented pending test coverage because the component is already kno
 
 ### Private alpha
 
-Base the padding of the chat message on the standard spacing variable we use and make it smaller.
-
 Let’s use prop names like “emphasis” instead of “density-emphasis”. They will still map to props like data-dn-emphasis, just change the component prop name only.
 
 Add a new component called Page Navigation with options for horizontal or vertical menus.
 
-Plain tabs are named SectionTabs to distinguish them from PageTabs.
+Add padding support to chart frames without changing chart mark geometry.
 
 Add a vertical / horizontal prop to the stat component. Currently it’s all inline but the vertical option should stack the items (keep number and unit on the same line with baseline align).
 
 Add card header utility for accordion? Should take title, subtitle, childrenStart, childrenEnd. Utility for children start/end? View util?
 
-Add an option for traffic light grey circles.
-
-- Need a resize component to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
+Need a resize component to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
 
 ### Private beta
 

@@ -1,5 +1,9 @@
 import * as React from "react";
-import type { DensityLevel, DensitySize } from "density-css/contract";
+import type {
+  DensityLevel,
+  DensityPadding,
+  DensitySize,
+} from "density-css/contract";
 
 export type PanelDirection = "row" | "column";
 export type PanelLayer = 1 | 2 | 3 | 4 | 5 | 6 | 7;
@@ -20,7 +24,7 @@ export type PanelProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> & {
   "density-level"?: PanelLevel;
   layer?: PanelLayer;
   nativeTitle?: string;
-  padding?: boolean;
+  padding?: DensityPadding;
   size?: PanelSize;
   title?: React.ReactNode;
 };
@@ -33,7 +37,7 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
       "density-level": densityLevel,
       layer,
       nativeTitle,
-      padding = true,
+      padding,
       size = "md",
       style,
       title,
@@ -50,18 +54,20 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
         : border === false
           ? undefined
           : panelBorderShadows[border];
+    const resolvedPadding = padding ?? "md";
 
     return (
       <div
         ref={ref}
         data-dn-level={resolvedDensityLevel}
+        data-dn-padding={resolvedPadding}
         data-dn-size={size}
         title={nativeTitle}
         style={{
           display: "flex",
           flexDirection: direction,
           gap: "var(--dn-size-control-gap)",
-          padding: padding ? "var(--dn-size-control-gap)" : undefined,
+          padding: "var(--dn-size-control-pad)",
           width: "100%",
           boxShadow: borderShadow,
           ...style,

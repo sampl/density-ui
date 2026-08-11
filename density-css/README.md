@@ -18,6 +18,7 @@ Density currently supports:
 - `data-dn-emphasis` for presentation emphasis: `primary`, `secondary`, `outline`, or `ghost`; labels support `primary` and `secondary`
 - `data-dn-level` for background depth: `1`, `2`, `3`, `4`, `5`, `6`, or `7`
 - `data-dn-size` for control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
+- `data-dn-padding` for layout inset: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
 - `data-dn-mac-traffic-lights` and `data-dn-mac-traffic-light` for macOS-style window controls
 - `data-dn-debug-mode` on `body` for visual diagnostics of Density attributes
 
@@ -52,6 +53,7 @@ Input-like secondary styles keep their 1px border transparent so controls keep s
 - Background level styles from `[data-dn-level="1"]` through `[data-dn-level="7"]`
 - Button-like and input-like controls support `[data-dn-emphasis]`; labels support `primary` and `secondary`
 - Button-like controls, input-like controls, labels, and numbers support `[data-dn-size]`
+- Layout components can use `[data-dn-padding]` with `--dn-size-control-pad` for a padding scale independent from their control size
 - Input-like controls share focus, disabled, size typography, and textarea sizing behavior
 - Mac traffic lights support `[data-dn-size]` and per-action button styling
 - Debug mode gives Density-marked descendants red text and a 1px red outline when `[data-dn-debug-mode]` is present on `body`

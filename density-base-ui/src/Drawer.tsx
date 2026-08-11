@@ -3,6 +3,7 @@ import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import type {
   DensityEmphasis,
   DensityLevel,
+  DensityPadding,
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
@@ -13,6 +14,7 @@ export type DrawerButtonPresentation = Extract<DensityPresentation, "button">;
 export type DrawerButtonSize = DensitySize;
 export type DrawerPopupLevel = DensityLevel;
 export type DrawerPopupPresentation = Extract<DensityPresentation, "card">;
+export type DrawerPadding = DensityPadding;
 
 export type DrawerAction = {
   label: React.ReactNode;
@@ -33,6 +35,7 @@ export type DrawerProps = React.ComponentPropsWithoutRef<
   "density-size"?: DrawerButtonSize;
   "density-level"?: DrawerPopupLevel;
   "density-popup-presentation"?: DrawerPopupPresentation;
+  padding?: DrawerPadding;
 };
 
 export const Drawer = (props: DrawerProps) => {
@@ -48,6 +51,7 @@ export const Drawer = (props: DrawerProps) => {
     "density-size": size = "md",
     "density-level": level = "3",
     "density-popup-presentation": popupPresentation = "card",
+    padding = "md",
     ...rootProps
   } = props;
 
@@ -68,7 +72,10 @@ export const Drawer = (props: DrawerProps) => {
             data-dn-level={level}
             data-dn-presentation={popupPresentation}
           >
-            <BaseDrawer.Content className="dn-base-ui-drawer-content">
+            <BaseDrawer.Content
+              className="dn-base-ui-drawer-content"
+              data-dn-padding={padding}
+            >
               {title != null ? (
                 <BaseDrawer.Title className="dn-base-ui-drawer-title">
                   {title}

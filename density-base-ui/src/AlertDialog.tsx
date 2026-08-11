@@ -3,6 +3,7 @@ import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
 import type {
   DensityEmphasis,
   DensityLevel,
+  DensityPadding,
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
@@ -16,6 +17,7 @@ export type AlertDialogButtonPresentation = Extract<
 export type AlertDialogButtonSize = DensitySize;
 export type AlertDialogPopupLevel = DensityLevel;
 export type AlertDialogPopupPresentation = Extract<DensityPresentation, "card">;
+export type AlertDialogPadding = DensityPadding;
 
 export type AlertDialogAction = {
   label: React.ReactNode;
@@ -36,6 +38,7 @@ export type AlertDialogProps = React.ComponentPropsWithoutRef<
   "density-size"?: AlertDialogButtonSize;
   "density-level"?: AlertDialogPopupLevel;
   "density-popup-presentation"?: AlertDialogPopupPresentation;
+  padding?: AlertDialogPadding;
 };
 
 export const AlertDialog = (props: AlertDialogProps) => {
@@ -51,6 +54,7 @@ export const AlertDialog = (props: AlertDialogProps) => {
     "density-size": size = "md",
     "density-level": level = "3",
     "density-popup-presentation": popupPresentation = "card",
+    padding = "md",
     ...rootProps
   } = props;
 
@@ -69,6 +73,7 @@ export const AlertDialog = (props: AlertDialogProps) => {
           className="dn-base-ui-alert-dialog-popup"
           data-dn-level={level}
           data-dn-presentation={popupPresentation}
+          data-dn-padding={padding}
         >
           {title != null ? (
             <BaseAlertDialog.Title className="dn-base-ui-alert-dialog-title">

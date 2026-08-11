@@ -36,6 +36,7 @@ export type {
   AlertDialogButtonSize,
   AlertDialogPopupLevel,
   AlertDialogPopupPresentation,
+  AlertDialogPadding,
   AlertDialogProps,
 } from "./AlertDialog";
 export { Avatar } from "./Avatar";
@@ -82,6 +83,7 @@ export type {
   ContextMenuItemSize,
   ContextMenuPopupLevel,
   ContextMenuPopupPresentation,
+  ContextMenuPadding,
   ContextMenuProps,
 } from "./ContextMenu";
 export {
@@ -97,6 +99,7 @@ export type {
   DialogButtonSize,
   DialogPopupLevel,
   DialogPopupPresentation,
+  DialogPadding,
   DialogProps,
 } from "./Dialog";
 export { Drawer } from "./Drawer";
@@ -107,6 +110,7 @@ export type {
   DrawerButtonSize,
   DrawerPopupLevel,
   DrawerPopupPresentation,
+  DrawerPadding,
   DrawerProps,
 } from "./Drawer";
 export { Fade } from "./Fade";
@@ -156,12 +160,14 @@ export type {
   PopoverButtonSize,
   PopoverPopupLevel,
   PopoverPopupPresentation,
+  PopoverPadding,
   PopoverProps,
 } from "./Popover";
 export { PreviewCard } from "./PreviewCard";
 export type {
   PreviewCardPopupLevel,
   PreviewCardPopupPresentation,
+  PreviewCardPadding,
   PreviewCardProps,
   PreviewCardTriggerEmphasis,
   PreviewCardTriggerPresentation,
@@ -222,6 +228,7 @@ export { Toolbar } from "./Toolbar";
 export type { ToolbarProps } from "./Toolbar";
 export { Tooltip } from "./Tooltip";
 export type {
+  TooltipPadding,
   TooltipPopupLevel,
   TooltipPopupPresentation,
   TooltipProps,

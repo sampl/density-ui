@@ -1,4 +1,8 @@
-import type { DensityLevel, DensitySize } from "density-css/contract";
+import type {
+  DensityLevel,
+  DensityPadding,
+  DensitySize,
+} from "density-css/contract";
 import * as React from "react";
 import { Panel } from "./Panel";
 
@@ -27,6 +31,7 @@ export type VerticalGlobalNavProps = Omit<
   ) => React.ReactNode;
   "density-level"?: DensityLevel;
   "density-size"?: DensitySize;
+  padding?: DensityPadding;
 };
 
 const rootStyle: React.CSSProperties = {
@@ -73,6 +78,7 @@ export const VerticalGlobalNav = React.forwardRef<
     renderItem,
     "density-level": densityLevel = "2",
     "density-size": densitySize = "sm",
+    padding,
     role = "navigation",
     style,
     ...props
@@ -84,6 +90,7 @@ export const VerticalGlobalNav = React.forwardRef<
       ref={ref}
       role={role}
       density-level={densityLevel}
+      padding={padding ?? "md"}
       size={densitySize}
       style={{ ...rootStyle, ...style }}
       {...props}

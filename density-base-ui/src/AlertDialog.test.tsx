@@ -24,6 +24,7 @@ describe("AlertDialog", () => {
       const dialog = await screen.findByRole("alertdialog", {
         name: "Delete project",
       });
+      expect(dialog.getAttribute("data-dn-padding")).toBe("md");
       expect(dialog.textContent).toContain("This cannot be undone");
       expect(dialog.textContent).toContain("Confirm destructive action");
 
@@ -35,4 +36,26 @@ describe("AlertDialog", () => {
         ).toBeNull();
       });
     });
+
+  it("applies explicit padding to the visible popup", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <AlertDialog
+        trigger="Open flush alert"
+        title="Flush alert"
+        padding="none"
+      >
+        Flush content
+      </AlertDialog>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Open flush alert" }));
+
+    expect(
+      (
+        await screen.findByRole("alertdialog", { name: "Flush alert" })
+      ).getAttribute("data-dn-padding"),
+    ).toBe("none");
+  });
 });

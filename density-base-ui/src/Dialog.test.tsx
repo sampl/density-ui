@@ -23,6 +23,7 @@ describe("Dialog", () => {
       const dialog = await screen.findByRole("dialog", {
         name: "Edit project",
       });
+      expect(dialog.getAttribute("data-dn-padding")).toBe("md");
       expect(dialog.textContent).toContain("Change project settings");
       expect(dialog.textContent).toContain("Project settings form");
       expect(screen.getByRole("button", { name: "Save changes" })).toBeTruthy();
@@ -33,4 +34,22 @@ describe("Dialog", () => {
         expect(screen.queryByRole("dialog", { name: "Edit project" })).toBeNull();
       });
     });
+
+  it("applies explicit padding to the visible popup", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Dialog trigger="Open flush dialog" title="Flush dialog" padding="none">
+        Flush content
+      </Dialog>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Open flush dialog" }));
+
+    expect(
+      (await screen.findByRole("dialog", { name: "Flush dialog" })).getAttribute(
+        "data-dn-padding",
+      ),
+    ).toBe("none");
+  });
 });

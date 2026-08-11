@@ -1,5 +1,9 @@
 import * as React from "react";
-import type { DensityEmphasis, DensitySize } from "density-css/contract";
+import type {
+  DensityEmphasis,
+  DensityPadding,
+  DensitySize,
+} from "density-css/contract";
 import { Button } from "./Button";
 
 export type ChatInputProps =
@@ -7,6 +11,7 @@ export type ChatInputProps =
     "density-emphasis"?: DensityEmphasis;
     "density-size"?: DensitySize;
     optionsContent?: React.ReactNode;
+    padding?: DensityPadding;
   };
 
 const wrapperStyle: React.CSSProperties = {
@@ -15,8 +20,6 @@ const wrapperStyle: React.CSSProperties = {
   alignItems: "stretch",
   gap: "0.5rem",
   boxSizing: "border-box",
-  padding:
-    "calc(var(--dn-size-control-height) * 0.3125) calc(var(--dn-size-control-height) * 0.375)",
   width: "100%",
 };
 
@@ -57,6 +60,7 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
       "density-emphasis": emphasis = "primary",
       "density-size": size = "md",
       optionsContent,
+      padding = "md",
       rows = 1,
       style,
       ...textareaProps
@@ -65,10 +69,11 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
     return (
       <div
         data-dn-emphasis={emphasis}
+        data-dn-padding={padding}
         data-dn-presentation="input"
         data-dn-size={size}
         density-presentation="input"
-        style={wrapperStyle}
+        style={{ ...wrapperStyle, padding: "var(--dn-size-control-pad)" }}
       >
         <textarea
           ref={ref}

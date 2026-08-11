@@ -28,7 +28,9 @@ describe("VerticalGlobalNav", () => {
     const home = screen.getByRole("button", { name: "Home" });
     const docs = screen.getByRole("button", { name: "Docs" });
     const admin = screen.getByRole("button", { name: "Admin" });
-    expect(screen.getByRole("navigation")).toBeTruthy();
+    const navigation = screen.getByRole("navigation");
+    expect(navigation.getAttribute("data-dn-padding")).toBe("md");
+    expect(navigation.style.padding).toBe("var(--dn-size-control-pad)");
     expect(home.getAttribute("aria-current")).toBe("page");
     expect(home.getAttribute("data-dn-active")).toBe("");
     expect(home.getAttribute("data-dn-presentation")).toBe("button");
@@ -41,5 +43,19 @@ describe("VerticalGlobalNav", () => {
 
     expect(onActiveIdChange).toHaveBeenCalledWith("docs");
     expect(onActiveIdChange).toHaveBeenCalledTimes(1);
+  });
+
+  it("supports an explicit flush layout", () => {
+    render(
+      <VerticalGlobalNav
+        activeId="home"
+        items={[{ id: "home", label: "Home", icon: <span aria-hidden>H</span> }]}
+        padding="none"
+      />,
+    );
+
+    const navigation = screen.getByRole("navigation");
+    expect(navigation.getAttribute("data-dn-padding")).toBe("none");
+    expect(navigation.style.padding).toBe("var(--dn-size-control-pad)");
   });
 });

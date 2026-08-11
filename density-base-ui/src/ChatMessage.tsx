@@ -1,10 +1,12 @@
 import * as React from "react";
+import type { DensityPadding } from "density-css/contract";
 
 export type ChatMessageAuthor = "user" | "agent";
 export type ChatMessageSize = "sm" | "md";
 
 export type ChatMessageProps = React.HTMLAttributes<HTMLElement> & {
   author: ChatMessageAuthor;
+  padding?: DensityPadding;
   size?: ChatMessageSize;
 };
 
@@ -24,8 +26,6 @@ const chatMessageAuthorStyles: Record<ChatMessageAuthor, React.CSSProperties> =
     user: {
       width: "fit-content",
       marginLeft: "auto",
-      padding:
-        "calc(var(--dn-size-control-gap) * 1.25) calc(var(--dn-size-control-gap) * 1.5)",
       background: "var(--dn-color-level-3)",
     },
   };
@@ -39,30 +39,30 @@ const chatMessageSizeStyles: Record<ChatMessageSize, React.CSSProperties> = {
   md: {},
 };
 
-const chatMessageUserSizeStyles: Record<ChatMessageSize, React.CSSProperties> =
-  {
-    sm: {
-      padding:
-        "var(--dn-size-control-gap) calc(var(--dn-size-control-gap) * 1.25)",
-    },
-    md: {},
-  };
-
 export const ChatMessage = React.forwardRef<HTMLElement, ChatMessageProps>(
   (props, ref) => {
-    const { author, size = "md", style, ...messageProps } = props;
+    const {
+      author,
+      padding = "md",
+      size = "md",
+      style,
+      ...messageProps
+    } = props;
 
     return (
       <article
         ref={ref}
         {...messageProps}
         data-dn-author={author}
+        data-dn-padding={author === "user" ? padding : undefined}
         data-dn-size={size}
         style={{
           ...chatMessageBaseStyle,
           ...chatMessageAuthorStyles[author],
           ...chatMessageSizeStyles[size],
-          ...(author === "user" ? chatMessageUserSizeStyles[size] : null),
+          ...(author === "user"
+            ? { padding: "var(--dn-size-control-pad)" }
+            : null),
           ...style,
         }}
       />

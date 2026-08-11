@@ -3,6 +3,7 @@ import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import type {
   DensityEmphasis,
   DensityLevel,
+  DensityPadding,
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
@@ -13,6 +14,7 @@ export type DialogButtonPresentation = Extract<DensityPresentation, "button">;
 export type DialogButtonSize = DensitySize;
 export type DialogPopupLevel = DensityLevel;
 export type DialogPopupPresentation = Extract<DensityPresentation, "card">;
+export type DialogPadding = DensityPadding;
 
 export type DialogAction = {
   label: React.ReactNode;
@@ -33,6 +35,7 @@ export type DialogProps = React.ComponentPropsWithoutRef<
   "density-size"?: DialogButtonSize;
   "density-level"?: DialogPopupLevel;
   "density-popup-presentation"?: DialogPopupPresentation;
+  padding?: DialogPadding;
 };
 
 export const Dialog = (props: DialogProps) => {
@@ -48,6 +51,7 @@ export const Dialog = (props: DialogProps) => {
     "density-size": size = "md",
     "density-level": level = "3",
     "density-popup-presentation": popupPresentation = "card",
+    padding = "md",
     ...rootProps
   } = props;
 
@@ -66,6 +70,7 @@ export const Dialog = (props: DialogProps) => {
           className="dn-base-ui-dialog-popup"
           data-dn-level={level}
           data-dn-presentation={popupPresentation}
+          data-dn-padding={padding}
         >
           {title != null ? (
             <BaseDialog.Title className="dn-base-ui-dialog-title">

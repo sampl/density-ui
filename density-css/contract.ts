@@ -34,3 +34,6 @@ export const densitySizes = [
   "3xl",
 ] as const;
 export type DensitySize = (typeof densitySizes)[number];
+
+export const densityPaddings = ["none", ...densitySizes] as const;
+export type DensityPadding = (typeof densityPaddings)[number];
