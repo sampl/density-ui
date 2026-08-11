@@ -43,6 +43,7 @@ textarea[data-dn-presentation="input"] {
 
 /* In dark mode, primary reads cleaner as a filled field than an outlined one. */
 :where(
+  [data-density-color-mode="dark"][data-dn-presentation="input"][data-dn-emphasis="primary"],
   [data-density-color-mode="dark"]
     [data-dn-presentation="input"][data-dn-emphasis="primary"]
 ) {
