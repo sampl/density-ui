@@ -16,8 +16,8 @@ export type TooltipProps = React.ComponentPropsWithoutRef<
 > & {
   content: React.ReactNode;
   children: React.ReactNode;
-  "density-level"?: TooltipPopupLevel;
-  "density-presentation"?: TooltipPopupPresentation;
+  level?: TooltipPopupLevel;
+  presentation?: TooltipPopupPresentation;
   padding?: TooltipPadding;
 };
 
@@ -25,8 +25,8 @@ export const Tooltip = (props: TooltipProps) => {
   const {
     children,
     content,
-    "density-level": level = "3",
-    "density-presentation": presentation = "card",
+    level: level = "3",
+    presentation: presentation = "card",
     padding = "sm",
     ...rootProps
   } = props;

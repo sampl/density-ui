@@ -14,8 +14,8 @@ export type SwitchProps = React.ComponentPropsWithoutRef<
   hint?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
   thumb?: React.ReactNode;
-  "density-emphasis"?: SwitchEmphasis;
-  "density-size"?: SwitchSize;
+  emphasis?: SwitchEmphasis;
+  size?: SwitchSize;
 };
 
 export const Switch = React.forwardRef<
@@ -28,8 +28,8 @@ export const Switch = React.forwardRef<
     hint,
     fieldOrientation,
     thumb,
-    "density-emphasis": emphasis = "secondary",
-    "density-size": size = "md",
+    emphasis: emphasis = "secondary",
+    size: size = "md",
     className,
     ...rootProps
   } = props;

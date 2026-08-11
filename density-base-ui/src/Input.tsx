@@ -12,13 +12,13 @@ export type InputEmphasis = DensityEmphasis;
 export type InputPresentation = Extract<DensityPresentation, "input">;
 export type InputSize = DensitySize;
 
-export type InputProps = BaseInputProps & {
+export type InputProps = Omit<BaseInputProps, "size"> & {
   label?: React.ReactNode;
   hint?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
-  "density-emphasis"?: InputEmphasis;
-  "density-presentation"?: InputPresentation;
-  "density-size"?: InputSize;
+  emphasis?: InputEmphasis;
+  presentation?: InputPresentation;
+  size?: InputSize;
 };
 
 export const Input = React.forwardRef<
@@ -29,9 +29,9 @@ export const Input = React.forwardRef<
     label,
     hint,
     fieldOrientation,
-    "density-emphasis": emphasis = "primary",
-    "density-presentation": presentation = "input",
-    "density-size": size = "md",
+    emphasis: emphasis = "primary",
+    presentation: presentation = "input",
+    size: size = "md",
     ...inputProps
   } = props;
 

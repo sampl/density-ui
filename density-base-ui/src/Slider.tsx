@@ -15,7 +15,7 @@ export type SliderProps = React.ComponentPropsWithoutRef<
   showValue?: boolean;
   valueLabel?: React.ReactNode;
   renderValue?: () => React.ReactNode;
-  "density-size"?: SliderSize;
+  size?: SliderSize;
 };
 
 export const Slider = React.forwardRef<
@@ -30,7 +30,7 @@ export const Slider = React.forwardRef<
     showValue = false,
     valueLabel,
     renderValue,
-    "density-size": size = "md",
+    size: size = "md",
     className,
     ...rootProps
   } = props;

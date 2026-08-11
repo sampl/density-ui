@@ -15,7 +15,7 @@ describe("Input", () => {
           id="density-name"
           value="Ada"
           onChange={onInputChange}
-          density-size="lg"
+          size="lg"
         />
       </>,
     );

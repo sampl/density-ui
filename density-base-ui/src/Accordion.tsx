@@ -18,8 +18,8 @@ export type AccordionProps = Omit<BaseAccordionRootProps, "children"> & {
   items: AccordionItem[];
   renderTrigger?: (item: AccordionItem) => React.ReactNode;
   renderContent?: (item: AccordionItem) => React.ReactNode;
-  "density-emphasis"?: AccordionTriggerEmphasis;
-  "density-size"?: AccordionTriggerSize;
+  emphasis?: AccordionTriggerEmphasis;
+  size?: AccordionTriggerSize;
 };
 
 export const Accordion = React.forwardRef<
@@ -30,8 +30,8 @@ export const Accordion = React.forwardRef<
     items,
     renderTrigger,
     renderContent,
-    "density-emphasis": emphasis = "secondary",
-    "density-size": size = "md",
+    emphasis: emphasis = "secondary",
+    size: size = "md",
     ...rootProps
   } = props;
 
@@ -47,8 +47,8 @@ export const Accordion = React.forwardRef<
             <ListItem
               as={BaseAccordion.Trigger}
               title={renderTrigger ? renderTrigger(item) : item.label}
-              density-emphasis={emphasis}
-              density-size={size}
+              emphasis={emphasis}
+              size={size}
             />
           </BaseAccordion.Header>
           <BaseAccordion.Panel>

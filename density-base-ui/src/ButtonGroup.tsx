@@ -8,15 +8,15 @@ export type ButtonGroupPresentation = Extract<
 export type ButtonGroupSize = DensitySize;
 
 export type ButtonGroupProps = React.HTMLAttributes<HTMLDivElement> & {
-  "density-presentation"?: ButtonGroupPresentation;
-  "density-size"?: ButtonGroupSize;
+  presentation?: ButtonGroupPresentation;
+  size?: ButtonGroupSize;
 };
 
 export const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>(
   (props, ref) => {
     const {
-      "density-presentation": presentation = "button-group",
-      "density-size": size = "md",
+      presentation: presentation = "button-group",
+      size: size = "md",
       role = "group",
       ...groupProps
     } = props;

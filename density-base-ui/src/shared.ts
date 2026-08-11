@@ -7,32 +7,32 @@ import type {
 } from "density-css/contract";
 
 export type DensityComponentProps = {
-  "density-emphasis"?: DensityEmphasis;
-  "density-level"?: DensityLevel;
-  "density-presentation"?: DensityPresentation;
-  "density-size"?: DensitySize;
+  emphasis?: DensityEmphasis;
+  level?: DensityLevel;
+  presentation?: DensityPresentation;
+  size?: DensitySize;
 };
 
 export type DensityButtonProps = {
-  "density-emphasis"?: DensityEmphasis;
-  "density-presentation"?: Extract<DensityPresentation, "button">;
-  "density-size"?: DensitySize;
+  emphasis?: DensityEmphasis;
+  presentation?: Extract<DensityPresentation, "button">;
+  size?: DensitySize;
 };
 
 export type DensityButtonGroupProps = {
-  "density-presentation"?: Extract<DensityPresentation, "button-group">;
-  "density-size"?: DensitySize;
+  presentation?: Extract<DensityPresentation, "button-group">;
+  size?: DensitySize;
 };
 
 export type DensityCardProps = {
-  "density-level"?: DensityLevel;
-  "density-presentation"?: Extract<DensityPresentation, "card">;
+  level?: DensityLevel;
+  presentation?: Extract<DensityPresentation, "card">;
 };
 
 export type DensityInputProps = {
-  "density-emphasis"?: DensityEmphasis;
-  "density-presentation"?: Extract<DensityPresentation, "input">;
-  "density-size"?: DensitySize;
+  emphasis?: DensityEmphasis;
+  presentation?: Extract<DensityPresentation, "input">;
+  size?: DensitySize;
 };
 
 export type DensityRenderItemState = {
@@ -52,14 +52,10 @@ export function getDensityButtonAttributes(
 ) {
   return {
     "data-dn-emphasis":
-      props["density-emphasis"] ??
-      defaults?.["density-emphasis"] ??
-      "secondary",
+      props["emphasis"] ?? defaults?.["emphasis"] ?? "secondary",
     "data-dn-presentation":
-      props["density-presentation"] ??
-      defaults?.["density-presentation"] ??
-      "button",
-    "data-dn-size": props["density-size"] ?? defaults?.["density-size"] ?? "md",
+      props["presentation"] ?? defaults?.["presentation"] ?? "button",
+    "data-dn-size": props["size"] ?? defaults?.["size"] ?? "md",
   };
 }
 
@@ -69,12 +65,10 @@ export function getDensityInputAttributes(
 ) {
   return {
     "data-dn-emphasis":
-      props["density-emphasis"] ?? defaults?.["density-emphasis"] ?? "primary",
+      props["emphasis"] ?? defaults?.["emphasis"] ?? "primary",
     "data-dn-presentation":
-      props["density-presentation"] ??
-      defaults?.["density-presentation"] ??
-      "input",
-    "data-dn-size": props["density-size"] ?? defaults?.["density-size"] ?? "md",
+      props["presentation"] ?? defaults?.["presentation"] ?? "input",
+    "data-dn-size": props["size"] ?? defaults?.["size"] ?? "md",
   };
 }
 
@@ -83,11 +77,8 @@ export function getDensityCardAttributes(
   defaults?: DensityCardProps,
 ) {
   return {
-    "data-dn-level":
-      props["density-level"] ?? defaults?.["density-level"] ?? "3",
+    "data-dn-level": props["level"] ?? defaults?.["level"] ?? "3",
     "data-dn-presentation":
-      props["density-presentation"] ??
-      defaults?.["density-presentation"] ??
-      "card",
+      props["presentation"] ?? defaults?.["presentation"] ?? "card",
   };
 }

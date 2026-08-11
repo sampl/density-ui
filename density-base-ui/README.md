@@ -5,7 +5,7 @@ React components built with Base UI for Density, a design system for data-dense 
 ## Architecture
 
 - Wraps Base UI components with single React component APIs and Density presentation attributes
-- Uses `density-presentation`, `density-emphasis`, and `density-size` component props that render to `data-dn-*` CSS attributes
+- Uses `presentation`, `emphasis`, and `size` component props that render to `data-dn-*` CSS attributes
 - Imports the allowed Density attribute values from `density-css`, so the component props stay aligned with the CSS contract
 - Imports `density-css` so wrapped components receive the shared styles
 - Owns private component stylesheets for anatomy and interaction details that do not yet belong in the shared CSS API
@@ -38,10 +38,10 @@ Use data props for the common path:
 
 Density props map directly to Density CSS attributes:
 
-- `density-presentation` renders `data-dn-presentation`
-- `density-emphasis` renders `data-dn-emphasis`
-- `density-level` renders `data-dn-level`
-- `density-size` renders `data-dn-size`
+- `presentation` renders `data-dn-presentation`
+- `emphasis` renders `data-dn-emphasis`
+- `level` renders `data-dn-level`
+- `size` renders `data-dn-size`
 
 ## Styles
 
@@ -51,23 +51,23 @@ Component-owned styles live beside the owning component, use `density-css` custo
 
 Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and `toggleDensityDebugMode`. These helpers are browser-safe and return inactive state when `document.body` is unavailable.
 
-Controls default to `density-size="md"`. Button-like controls default to `density-presentation="button"`, button and toggle groups default to `density-presentation="button-group"`, and input-like controls default to `density-presentation="input"`. Checkbox, radio, and switch controls do not render a Density presentation attribute because their anatomy is component-owned.
+Controls default to `size="md"`. Button-like controls default to `presentation="button"`, button and toggle groups default to `presentation="button-group"`, and input-like controls default to `presentation="input"`. Checkbox, radio, and switch controls do not render a Density presentation attribute because their anatomy is component-owned.
 
-`Field` accepts one control child and optional `label`, `hint`, and `orientation` props. It renders labels as `data-dn-presentation="label"` with `density-size="sm"` and `density-emphasis="primary"`, renders hints with secondary emphasis, and wires generated ids plus `aria-describedby` into the child. Built-in form controls accept `label`, `hint`, and `fieldOrientation`; they only render a `Field` wrapper when a label or hint is provided.
+`Field` accepts one control child and optional `label`, `hint`, and `orientation` props. It renders labels as `data-dn-presentation="label"` with `size="sm"` and `emphasis="primary"`, renders hints with secondary emphasis, and wires generated ids plus `aria-describedby` into the child. Built-in form controls accept `label`, `hint`, and `fieldOrientation`; they only render a `Field` wrapper when a label or hint is provided.
 
 For `Checkbox` and `Switch`, `label` is the outer field label. Use `children` for inline clickable control text.
 
-`CheckboxGroup` and `RadioGroup` accept `density-size` for the option size. `Radio` remains available as a compatibility alias for `RadioGroup`.
+`CheckboxGroup` and `RadioGroup` accept `size` for the option size. `Radio` remains available as a compatibility alias for `RadioGroup`.
 
 `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Slider`, and `Switch` use private component styles for their control anatomy while keeping colors, spacing, focus, and sizing driven by Density CSS variables.
 
-`Toolbar` defaults to `density-level="3"`, `density-size="lg"`, and `padding="md"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
+`Toolbar` defaults to `level="3"`, `size="lg"`, and `padding="md"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
 
-`StatusBar` defaults to `density-level="3"`, `density-size="sm"`, and `padding="md"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
+`StatusBar` defaults to `level="3"`, `size="sm"`, and `padding="md"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
 
 `VerticalGlobalNav` keeps selected items marked with `aria-current="page"` and `data-dn-active`, and renders enabled navigation buttons with button presentation, ghost emphasis, and compact Density sizing.
 
-`Panel` defaults to `size="md"`, `density-level="1"`, `direction="column"`, and `padding="md"`. Its `padding` prop accepts `none` or any Density size, independently from `size`. Use `title` for a visible compact panel heading and `nativeTitle` for the native DOM title attribute. Set `padding="none"` for flush layout wrappers. Set `border` to `true`, `top`, `right`, `bottom`, or `left` to use inset shadows without changing layout dimensions.
+`Panel` defaults to `size="md"`, `level="1"`, `direction="column"`, and `padding="md"`. Its `padding` prop accepts `none` or any Density size, independently from `size`. Use `title` for a visible compact panel heading and `nativeTitle` for the native DOM title attribute. Set `padding="none"` for flush layout wrappers. Set `border` to `true`, `top`, `right`, `bottom`, or `left` to use inset shadows without changing layout dimensions.
 
 Supported components:
 
@@ -120,7 +120,7 @@ Supported components:
 
 `ListItem` is the shared row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"`, while its title and subtitle render nested label presentation spans so text sizing and truncation stay predictable. The subtitle renders one Density size smaller than the ListItem size, clamped at `2xs`. Its wrapper intentionally grows to fit stacked title/subtitle content instead of inheriting the fixed button height. Use its `as` prop when a Base UI primitive needs ListItem anatomy without losing its own accessibility and state wiring.
 
-Charts accept data objects rather than SVG children. Cartesian charts use `{ x, y, label? }`, value charts use `{ label, value }`, and histograms accept numeric values. All require `aria-label`, support an optional visible title and semantic chart color, and offer a `spark` mode that hides axes and uses a compact height while retaining mark tooltips. Cartesian charts stretch their marks to the full responsive width; pie charts preserve their circular geometry. Charts accept `density-size` (default `sm`) and `emphasis` (default `secondary`); visible titles, axes, empty states, and tooltips use these props through the shared label presentation contract.
+Charts accept data objects rather than SVG children. Cartesian charts use `{ x, y, label? }`, value charts use `{ label, value }`, and histograms accept numeric values. All require `aria-label`, support an optional visible title and semantic chart color, and offer a `spark` mode that hides axes and uses a compact height while retaining mark tooltips. Cartesian charts stretch their marks to the full responsive width; pie charts preserve their circular geometry. Charts accept `size` (default `sm`) and `emphasis` (default `secondary`); visible titles, axes, empty states, and tooltips use these props through the shared label presentation contract.
 
 Future components should keep the public API high-level:
 
@@ -146,10 +146,6 @@ Drawer has documented pending test coverage because the component is already kno
 ---
 
 ## TODO
-
-### Private alpha
-
-Let’s use prop names like “emphasis” instead of “density-emphasis”. They will still map to props like data-dn-emphasis, just change the component prop name only.
 
 Add a new component called Page Navigation with options for horizontal or vertical menus.
 

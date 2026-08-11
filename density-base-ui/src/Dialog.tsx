@@ -18,7 +18,7 @@ export type DialogPadding = DensityPadding;
 
 export type DialogAction = {
   label: React.ReactNode;
-  "density-emphasis"?: DialogButtonEmphasis;
+  emphasis?: DialogButtonEmphasis;
 };
 
 export type DialogProps = React.ComponentPropsWithoutRef<
@@ -30,11 +30,11 @@ export type DialogProps = React.ComponentPropsWithoutRef<
   actions?: DialogAction[];
   children?: React.ReactNode;
   closeLabel?: React.ReactNode;
-  "density-emphasis"?: DialogButtonEmphasis;
-  "density-presentation"?: DialogButtonPresentation;
-  "density-size"?: DialogButtonSize;
-  "density-level"?: DialogPopupLevel;
-  "density-popup-presentation"?: DialogPopupPresentation;
+  emphasis?: DialogButtonEmphasis;
+  presentation?: DialogButtonPresentation;
+  size?: DialogButtonSize;
+  level?: DialogPopupLevel;
+  popupPresentation?: DialogPopupPresentation;
   padding?: DialogPadding;
 };
 
@@ -46,11 +46,11 @@ export const Dialog = (props: DialogProps) => {
     actions,
     children,
     closeLabel = "Close",
-    "density-emphasis": emphasis = "secondary",
-    "density-presentation": presentation = "button",
-    "density-size": size = "md",
-    "density-level": level = "3",
-    "density-popup-presentation": popupPresentation = "card",
+    emphasis: emphasis = "secondary",
+    presentation: presentation = "button",
+    size: size = "md",
+    level: level = "3",
+    popupPresentation: popupPresentation = "card",
     padding = "md",
     ...rootProps
   } = props;
@@ -88,7 +88,7 @@ export const Dialog = (props: DialogProps) => {
               {actions.map((action, index) => (
                 <BaseDialog.Close
                   key={index}
-                  data-dn-emphasis={action["density-emphasis"] ?? "ghost"}
+                  data-dn-emphasis={action["emphasis"] ?? "ghost"}
                   data-dn-presentation="button"
                   data-dn-size={size}
                 >

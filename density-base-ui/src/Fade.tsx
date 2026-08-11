@@ -12,7 +12,7 @@ export type FadeStyle = React.CSSProperties & {
 
 export type FadeProps = Omit<React.HTMLAttributes<HTMLDivElement>, "style"> & {
   direction?: FadeDirection;
-  "density-level"?: DensityLevel;
+  level?: DensityLevel;
   style?: FadeStyle;
 };
 
@@ -21,7 +21,7 @@ export const Fade = React.forwardRef<HTMLDivElement, FadeProps>(function Fade(
     children,
     className,
     direction = "fade-out-bottom",
-    "density-level": densityLevel = "1",
+    level: densityLevel = "1",
     style,
     ...fadeProps
   },

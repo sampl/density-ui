@@ -9,7 +9,7 @@ describe("Button", () => {
     const user = userEvent.setup();
 
     render(
-      <Button density-emphasis="primary" density-size="sm" onClick={onClick}>
+      <Button emphasis="primary" size="sm" onClick={onClick}>
         Save
       </Button>,
     );

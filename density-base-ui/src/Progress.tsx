@@ -17,8 +17,8 @@ export type ProgressProps = Omit<
     formattedValue: string | null,
     value: number | null,
   ) => React.ReactNode;
-  "density-emphasis"?: ProgressEmphasis;
-  "density-size"?: ProgressSize;
+  emphasis?: ProgressEmphasis;
+  size?: ProgressSize;
 };
 
 export function Progress({
@@ -27,8 +27,8 @@ export function Progress({
   renderValue,
   showValue = false,
   value,
-  "density-emphasis": densityEmphasis,
-  "density-size": densitySize,
+  emphasis: densityEmphasis,
+  size: densitySize,
   ...props
 }: ProgressProps) {
   return (

@@ -29,8 +29,8 @@ export type SelectProps = React.ComponentPropsWithoutRef<
   indicator?: React.ReactNode;
   icon?: React.ReactNode;
   renderItem?: (item: SelectItem) => React.ReactNode;
-  "density-emphasis"?: SelectButtonEmphasis;
-  "density-size"?: SelectButtonSize;
+  emphasis?: SelectButtonEmphasis;
+  size?: SelectButtonSize;
 };
 
 export const Select = (props: SelectProps) => {
@@ -44,8 +44,8 @@ export const Select = (props: SelectProps) => {
     indicator = "✓",
     icon = "⌄",
     renderItem,
-    "density-emphasis": emphasis = "secondary",
-    "density-size": size = "md",
+    emphasis: emphasis = "secondary",
+    size: size = "md",
     id,
     "aria-describedby": ariaDescribedBy,
     "aria-labelledby": ariaLabelledBy,
@@ -65,8 +65,8 @@ export const Select = (props: SelectProps) => {
         </>
       }
       childrenEnd={<BaseSelect.Icon>{icon}</BaseSelect.Icon>}
-      density-emphasis={emphasis}
-      density-size={size}
+      emphasis={emphasis}
+      size={size}
     />
   );
 
@@ -100,8 +100,8 @@ export const Select = (props: SelectProps) => {
                   value={item.value}
                   disabled={item.disabled}
                   className="dn-base-ui-select-item"
-                  density-emphasis="ghost"
-                  density-size={size}
+                  emphasis="ghost"
+                  size={size}
                 />
               ))}
             </BaseSelect.List>

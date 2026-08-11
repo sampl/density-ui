@@ -26,11 +26,11 @@ export type PreviewCardProps = React.ComponentPropsWithoutRef<
   title?: React.ReactNode;
   summary?: React.ReactNode;
   children?: React.ReactNode;
-  "density-emphasis"?: PreviewCardTriggerEmphasis;
-  "density-presentation"?: PreviewCardTriggerPresentation;
-  "density-size"?: PreviewCardTriggerSize;
-  "density-level"?: PreviewCardPopupLevel;
-  "density-popup-presentation"?: PreviewCardPopupPresentation;
+  emphasis?: PreviewCardTriggerEmphasis;
+  presentation?: PreviewCardTriggerPresentation;
+  size?: PreviewCardTriggerSize;
+  level?: PreviewCardPopupLevel;
+  popupPresentation?: PreviewCardPopupPresentation;
   padding?: PreviewCardPadding;
 };
 
@@ -41,11 +41,11 @@ export const PreviewCard = (props: PreviewCardProps) => {
     title,
     summary,
     children,
-    "density-emphasis": emphasis = "ghost",
-    "density-presentation": presentation = "button",
-    "density-size": size = "md",
-    "density-level": level = "3",
-    "density-popup-presentation": popupPresentation = "card",
+    emphasis: emphasis = "ghost",
+    presentation: presentation = "button",
+    size: size = "md",
+    level: level = "3",
+    popupPresentation: popupPresentation = "card",
     padding = "md",
     ...rootProps
   } = props;

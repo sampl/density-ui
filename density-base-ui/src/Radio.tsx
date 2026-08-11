@@ -23,8 +23,8 @@ export type RadioGroupProps = React.ComponentPropsWithoutRef<
   fieldOrientation?: FieldOrientation;
   indicator?: React.ReactNode;
   renderItem?: (item: RadioItem) => React.ReactNode;
-  "density-emphasis"?: RadioEmphasis;
-  "density-size"?: RadioSize;
+  emphasis?: RadioEmphasis;
+  size?: RadioSize;
 };
 
 export type RadioProps = RadioGroupProps;
@@ -40,8 +40,8 @@ export const RadioGroup = React.forwardRef<
     fieldOrientation,
     indicator = "●",
     renderItem,
-    "density-emphasis": emphasis = "secondary",
-    "density-size": size = "md",
+    emphasis: emphasis = "secondary",
+    size: size = "md",
     className,
     ...groupProps
   } = props;

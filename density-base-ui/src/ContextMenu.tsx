@@ -39,11 +39,11 @@ export type ContextMenuProps = React.ComponentPropsWithoutRef<
   renderItem?: (
     item: Extract<ContextMenuItem, { type?: "item" }>,
   ) => React.ReactNode;
-  "density-emphasis"?: ContextMenuItemEmphasis;
-  "density-presentation"?: ContextMenuItemPresentation;
-  "density-size"?: ContextMenuItemSize;
-  "density-level"?: ContextMenuPopupLevel;
-  "density-popup-presentation"?: ContextMenuPopupPresentation;
+  emphasis?: ContextMenuItemEmphasis;
+  presentation?: ContextMenuItemPresentation;
+  size?: ContextMenuItemSize;
+  level?: ContextMenuPopupLevel;
+  popupPresentation?: ContextMenuPopupPresentation;
   padding?: ContextMenuPadding;
 };
 
@@ -52,11 +52,11 @@ export const ContextMenu = (props: ContextMenuProps) => {
     trigger,
     items,
     renderItem,
-    "density-emphasis": emphasis = "ghost",
-    "density-presentation": presentation = "button",
-    "density-size": size = "md",
-    "density-level": level = "3",
-    "density-popup-presentation": popupPresentation = "card",
+    emphasis: emphasis = "ghost",
+    presentation: presentation = "button",
+    size: size = "md",
+    level: level = "3",
+    popupPresentation: popupPresentation = "card",
     padding = "sm",
     ...rootProps
   } = props;

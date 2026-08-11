@@ -10,8 +10,8 @@ export type StatProps = React.HTMLAttributes<HTMLSpanElement> & {
   orientation?: StatOrientation;
   unit?: string;
   value: string;
-  "density-emphasis"?: StatEmphasis;
-  "density-size"?: StatSize;
+  emphasis?: StatEmphasis;
+  size?: StatSize;
 };
 
 export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
@@ -21,8 +21,8 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
       orientation = "horizontal",
       unit,
       value,
-      "density-emphasis": emphasis = "primary",
-      "density-size": size = "md",
+      emphasis: emphasis = "primary",
+      size: size = "md",
       style,
       ...statProps
     } = props;

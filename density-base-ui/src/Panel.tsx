@@ -21,7 +21,7 @@ const panelBorderShadows: Record<Exclude<PanelBorder, boolean>, string> = {
 export type PanelProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> & {
   border?: PanelBorder;
   direction?: PanelDirection;
-  "density-level"?: PanelLevel;
+  level?: PanelLevel;
   layer?: PanelLayer;
   nativeTitle?: string;
   padding?: DensityPadding;
@@ -34,7 +34,7 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
     {
       border = false,
       direction = "column",
-      "density-level": densityLevel,
+      level: densityLevel,
       layer,
       nativeTitle,
       padding,

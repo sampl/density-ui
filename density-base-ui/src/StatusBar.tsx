@@ -8,8 +8,8 @@ import type {
 export type StatusBarProps = React.HTMLAttributes<HTMLDivElement> & {
   childrenStart?: React.ReactNode;
   childrenEnd?: React.ReactNode;
-  "density-level"?: DensityLevel;
-  "density-size"?: DensitySize;
+  level?: DensityLevel;
+  size?: DensitySize;
   padding?: DensityPadding;
 };
 
@@ -34,8 +34,8 @@ export const StatusBar = React.forwardRef<HTMLDivElement, StatusBarProps>(
       children,
       childrenStart,
       childrenEnd,
-      "density-level": level = "3",
-      "density-size": size = "sm",
+      level: level = "3",
+      size: size = "sm",
       padding = "md",
       style,
       ...statusBarProps

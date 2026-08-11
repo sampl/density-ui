@@ -12,7 +12,7 @@ export function PieChart({
   ...props
 }: PieChartProps) {
   const height = props.spark ? SPARK_HEIGHT : (props.height ?? 240);
-  const densitySize = props["density-size"] ?? "sm";
+  const densitySize = props["size"] ?? "sm";
   const emphasis = props.emphasis ?? "secondary";
   const { tooltip, hideTooltip, showTooltip } = useChartTooltip();
   if (data.length === 0)

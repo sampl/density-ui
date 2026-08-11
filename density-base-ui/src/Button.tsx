@@ -12,9 +12,9 @@ export type ButtonPresentation = Extract<DensityPresentation, "button">;
 export type ButtonSize = DensitySize;
 
 export type ButtonProps = BaseButtonProps & {
-  "density-emphasis"?: ButtonEmphasis;
-  "density-presentation"?: ButtonPresentation;
-  "density-size"?: ButtonSize;
+  emphasis?: ButtonEmphasis;
+  presentation?: ButtonPresentation;
+  size?: ButtonSize;
   rounded?: boolean;
   square?: boolean;
 };
@@ -24,9 +24,9 @@ export const Button = React.forwardRef<
   ButtonProps
 >((props, ref) => {
   const {
-    "density-emphasis": emphasis = "secondary",
-    "density-presentation": presentation = "button",
-    "density-size": size = "md",
+    emphasis: emphasis = "secondary",
+    presentation: presentation = "button",
+    size: size = "md",
     rounded = false,
     square = false,
     style,

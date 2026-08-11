@@ -9,7 +9,7 @@ export type MacTrafficLightsProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "children"
 > & {
-  "density-size"?: MacTrafficLightsSize;
+  size?: MacTrafficLightsSize;
   variant?: MacTrafficLightsVariant;
   closeLabel?: string;
   minimizeLabel?: string;
@@ -31,7 +31,7 @@ export const MacTrafficLights = React.forwardRef<
 >((props, ref) => {
   const {
     "aria-label": ariaLabel = "Window controls",
-    "density-size": size = "md",
+    size: size = "md",
     variant = "color",
     closeLabel = "Close",
     minimizeLabel = "Minimize",

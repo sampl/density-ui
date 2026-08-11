@@ -6,7 +6,7 @@ describe("Slider", () => {
   it("renders Slider label, value, and styled anatomy", () => {
     render(
       <Slider
-        density-size="lg"
+        size="lg"
         label="Zoom"
         max={100}
         min={0}

@@ -9,16 +9,16 @@ export type LoadingSpinnerSize = DensitySize;
 export type LoadingSpinnerProps = React.HTMLAttributes<HTMLSpanElement> & {
   label?: React.ReactNode;
   showLabel?: boolean;
-  "density-emphasis"?: LoadingSpinnerEmphasis;
-  "density-size"?: LoadingSpinnerSize;
+  emphasis?: LoadingSpinnerEmphasis;
+  size?: LoadingSpinnerSize;
 };
 
 export function LoadingSpinner({
   className,
   label,
   showLabel = false,
-  "density-emphasis": densityEmphasis,
-  "density-size": densitySize,
+  emphasis: densityEmphasis,
+  size: densitySize,
   ...props
 }: LoadingSpinnerProps) {
   const hasLabel = label !== undefined && label !== null;

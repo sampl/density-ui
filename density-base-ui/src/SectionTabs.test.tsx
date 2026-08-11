@@ -19,7 +19,7 @@ describe("SectionTabs", () => {
             onValueChange(nextValue, eventDetails);
             setValue(nextValue);
           }}
-          density-emphasis="primary"
+          emphasis="primary"
           items={[
             { id: "overview", label: "Overview", content: "Overview panel" },
             { id: "activity", label: "Activity", content: "Activity panel" },

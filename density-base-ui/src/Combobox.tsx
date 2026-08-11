@@ -21,8 +21,8 @@ type ComboboxInputGroupProps = {
   "aria-labelledby"?: string;
   placeholder?: string;
   trigger: React.ReactNode;
-  "density-emphasis": ComboboxInputEmphasis;
-  "density-size": ComboboxInputSize;
+  emphasis: ComboboxInputEmphasis;
+  size: ComboboxInputSize;
 };
 
 const ComboboxInputGroup = (props: ComboboxInputGroupProps) => {
@@ -32,8 +32,8 @@ const ComboboxInputGroup = (props: ComboboxInputGroupProps) => {
     "aria-labelledby": ariaLabelledBy,
     placeholder,
     trigger,
-    "density-emphasis": emphasis,
-    "density-size": size,
+    emphasis: emphasis,
+    size: size,
   } = props;
 
   return (
@@ -50,8 +50,8 @@ const ComboboxInputGroup = (props: ComboboxInputGroupProps) => {
       <ListItem
         as={BaseCombobox.Trigger}
         title={trigger}
-        density-emphasis="secondary"
-        density-size={size}
+        emphasis="secondary"
+        size={size}
       />
     </BaseCombobox.InputGroup>
   );
@@ -72,8 +72,8 @@ export type ComboboxProps = React.ComponentPropsWithoutRef<
   trigger?: React.ReactNode;
   indicator?: React.ReactNode;
   renderItem?: (item: ComboboxItem) => React.ReactNode;
-  "density-emphasis"?: ComboboxInputEmphasis;
-  "density-size"?: ComboboxInputSize;
+  emphasis?: ComboboxInputEmphasis;
+  size?: ComboboxInputSize;
 };
 
 export const Combobox = (props: ComboboxProps) => {
@@ -87,8 +87,8 @@ export const Combobox = (props: ComboboxProps) => {
     trigger = "⌄",
     indicator = "✓",
     renderItem,
-    "density-emphasis": emphasis = "primary",
-    "density-size": size = "md",
+    emphasis: emphasis = "primary",
+    size: size = "md",
     id,
     "aria-describedby": ariaDescribedBy,
     "aria-labelledby": ariaLabelledBy,
@@ -102,8 +102,8 @@ export const Combobox = (props: ComboboxProps) => {
       aria-labelledby={ariaLabelledBy}
       placeholder={placeholder}
       trigger={trigger}
-      density-emphasis={emphasis}
-      density-size={size}
+      emphasis={emphasis}
+      size={size}
     />
   );
 
@@ -133,8 +133,8 @@ export const Combobox = (props: ComboboxProps) => {
                   }
                   value={item}
                   disabled={item.disabled}
-                  density-emphasis="ghost"
-                  density-size={size}
+                  emphasis="ghost"
+                  size={size}
                 />
               )}
             </BaseCombobox.List>

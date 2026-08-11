@@ -17,9 +17,9 @@ export type ToggleProps<Value extends string = string> =
     label?: React.ReactNode;
     hint?: React.ReactNode;
     fieldOrientation?: FieldOrientation;
-    "density-emphasis"?: ToggleEmphasis;
-    "density-presentation"?: TogglePresentation;
-    "density-size"?: ToggleSize;
+    emphasis?: ToggleEmphasis;
+    presentation?: TogglePresentation;
+    size?: ToggleSize;
   };
 
 export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
@@ -28,9 +28,9 @@ export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
       label,
       hint,
       fieldOrientation,
-      "density-emphasis": emphasis = "secondary",
-      "density-presentation": presentation = "button",
-      "density-size": size = "md",
+      emphasis: emphasis = "secondary",
+      presentation: presentation = "button",
+      size: size = "md",
       ...toggleProps
     } = props;
 

@@ -8,8 +8,8 @@ import type {
 export type ToolbarProps = React.HTMLAttributes<HTMLDivElement> & {
   childrenStart?: React.ReactNode;
   childrenEnd?: React.ReactNode;
-  "density-level"?: DensityLevel;
-  "density-size"?: DensitySize;
+  level?: DensityLevel;
+  size?: DensitySize;
   padding?: DensityPadding;
 };
 
@@ -34,8 +34,8 @@ export const Toolbar = React.forwardRef<HTMLDivElement, ToolbarProps>(
       children,
       childrenStart,
       childrenEnd,
-      "density-level": level = "3",
-      "density-size": size = "lg",
+      level: level = "3",
+      size: size = "lg",
       padding = "md",
       style,
       ...toolbarProps

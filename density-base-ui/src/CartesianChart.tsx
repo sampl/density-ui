@@ -15,7 +15,7 @@ export function CartesianChart({
   ...props
 }: CartesianChartProps & { kind: CartesianKind }) {
   const spark = props.spark ?? false;
-  const densitySize = props["density-size"] ?? "sm";
+  const densitySize = props["size"] ?? "sm";
   const emphasis = props.emphasis ?? "secondary";
   const height = spark ? SPARK_HEIGHT : (props.height ?? 240);
   const plotHeight = height - (spark ? 0 : MARGIN.top + MARGIN.bottom);

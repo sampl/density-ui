@@ -26,8 +26,8 @@ type ListItemOwnProps = {
   subtitle?: React.ReactNode;
   childrenStart?: React.ReactNode;
   childrenEnd?: React.ReactNode;
-  "density-emphasis"?: ListItemEmphasis;
-  "density-size"?: ListItemSize;
+  emphasis?: ListItemEmphasis;
+  size?: ListItemSize;
 };
 
 export type ListItemProps = ListItemOwnProps & {
@@ -46,8 +46,8 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
       subtitle,
       childrenStart,
       childrenEnd,
-      "density-emphasis": emphasis = "secondary",
-      "density-size": size = "md",
+      emphasis: emphasis = "secondary",
+      size: size = "md",
       className,
       ...listItemProps
     } = props;

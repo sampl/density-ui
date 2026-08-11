@@ -15,9 +15,9 @@ export type TextareaProps =
     label?: React.ReactNode;
     hint?: React.ReactNode;
     fieldOrientation?: FieldOrientation;
-    "density-emphasis"?: TextareaEmphasis;
-    "density-presentation"?: TextareaPresentation;
-    "density-size"?: TextareaSize;
+    emphasis?: TextareaEmphasis;
+    presentation?: TextareaPresentation;
+    size?: TextareaSize;
   };
 
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
@@ -26,9 +26,9 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       label,
       hint,
       fieldOrientation,
-      "density-emphasis": emphasis = "primary",
-      "density-presentation": presentation = "input",
-      "density-size": size = "md",
+      emphasis: emphasis = "primary",
+      presentation: presentation = "input",
+      size: size = "md",
       ...textareaProps
     } = props;
 

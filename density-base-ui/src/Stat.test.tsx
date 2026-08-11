@@ -4,7 +4,7 @@ import { Stat } from "./index";
 
 describe("Stat", () => {
   it("applies density size to label, value, and unit", () => {
-    render(<Stat label="Revenue" unit="USD" value="$42k" density-size="xl" />);
+    render(<Stat label="Revenue" unit="USD" value="$42k" size="xl" />);
 
     expect(screen.getByText("Revenue").getAttribute("data-dn-size")).toBe("xl");
     expect(screen.getByText("$42k").getAttribute("data-dn-size")).toBe("xl");

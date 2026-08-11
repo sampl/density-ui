@@ -23,8 +23,8 @@ export type PageTabsProps = Omit<
     item: PageTabsItem,
     state: PageTabsRenderState,
   ) => React.ReactNode;
-  "density-level"?: DensityLevel;
-  "density-size"?: DensitySize;
+  level?: DensityLevel;
+  size?: DensitySize;
 };
 
 const rootStyle: React.CSSProperties = {
@@ -81,8 +81,8 @@ export const PageTabs = React.forwardRef<HTMLDivElement, PageTabsProps>(
       activeId,
       onActiveIdChange,
       renderTab,
-      "density-level": densityLevel = "3",
-      "density-size": densitySize = "md",
+      level: densityLevel = "3",
+      size: densitySize = "md",
       role = "tablist",
       style,
       ...props

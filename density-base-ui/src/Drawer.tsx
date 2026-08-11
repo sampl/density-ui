@@ -18,7 +18,7 @@ export type DrawerPadding = DensityPadding;
 
 export type DrawerAction = {
   label: React.ReactNode;
-  "density-emphasis"?: DrawerButtonEmphasis;
+  emphasis?: DrawerButtonEmphasis;
 };
 
 export type DrawerProps = React.ComponentPropsWithoutRef<
@@ -30,11 +30,11 @@ export type DrawerProps = React.ComponentPropsWithoutRef<
   actions?: DrawerAction[];
   children?: React.ReactNode;
   closeLabel?: React.ReactNode;
-  "density-emphasis"?: DrawerButtonEmphasis;
-  "density-presentation"?: DrawerButtonPresentation;
-  "density-size"?: DrawerButtonSize;
-  "density-level"?: DrawerPopupLevel;
-  "density-popup-presentation"?: DrawerPopupPresentation;
+  emphasis?: DrawerButtonEmphasis;
+  presentation?: DrawerButtonPresentation;
+  size?: DrawerButtonSize;
+  level?: DrawerPopupLevel;
+  popupPresentation?: DrawerPopupPresentation;
   padding?: DrawerPadding;
 };
 
@@ -46,11 +46,11 @@ export const Drawer = (props: DrawerProps) => {
     actions,
     children,
     closeLabel = "Close",
-    "density-emphasis": emphasis = "secondary",
-    "density-presentation": presentation = "button",
-    "density-size": size = "md",
-    "density-level": level = "3",
-    "density-popup-presentation": popupPresentation = "card",
+    emphasis: emphasis = "secondary",
+    presentation: presentation = "button",
+    size: size = "md",
+    level: level = "3",
+    popupPresentation: popupPresentation = "card",
     padding = "md",
     ...rootProps
   } = props;
@@ -92,7 +92,7 @@ export const Drawer = (props: DrawerProps) => {
                   {actions.map((action, index) => (
                     <BaseDrawer.Close
                       key={index}
-                      data-dn-emphasis={action["density-emphasis"] ?? "ghost"}
+                      data-dn-emphasis={action["emphasis"] ?? "ghost"}
                       data-dn-presentation="button"
                       data-dn-size={size}
                     >

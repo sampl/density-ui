@@ -12,7 +12,7 @@ describe("RadioGroup", () => {
     render(
       <RadioGroup
         aria-label="Default density"
-        density-size="sm"
+        size="sm"
         items={densityItems}
         value="compact"
         onValueChange={onValueChange}

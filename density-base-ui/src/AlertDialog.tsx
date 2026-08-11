@@ -21,7 +21,7 @@ export type AlertDialogPadding = DensityPadding;
 
 export type AlertDialogAction = {
   label: React.ReactNode;
-  "density-emphasis"?: AlertDialogButtonEmphasis;
+  emphasis?: AlertDialogButtonEmphasis;
 };
 
 export type AlertDialogProps = React.ComponentPropsWithoutRef<
@@ -33,11 +33,11 @@ export type AlertDialogProps = React.ComponentPropsWithoutRef<
   actions?: AlertDialogAction[];
   children?: React.ReactNode;
   cancelLabel?: React.ReactNode;
-  "density-emphasis"?: AlertDialogButtonEmphasis;
-  "density-presentation"?: AlertDialogButtonPresentation;
-  "density-size"?: AlertDialogButtonSize;
-  "density-level"?: AlertDialogPopupLevel;
-  "density-popup-presentation"?: AlertDialogPopupPresentation;
+  emphasis?: AlertDialogButtonEmphasis;
+  presentation?: AlertDialogButtonPresentation;
+  size?: AlertDialogButtonSize;
+  level?: AlertDialogPopupLevel;
+  popupPresentation?: AlertDialogPopupPresentation;
   padding?: AlertDialogPadding;
 };
 
@@ -49,11 +49,11 @@ export const AlertDialog = (props: AlertDialogProps) => {
     actions,
     children,
     cancelLabel = "Cancel",
-    "density-emphasis": emphasis = "secondary",
-    "density-presentation": presentation = "button",
-    "density-size": size = "md",
-    "density-level": level = "3",
-    "density-popup-presentation": popupPresentation = "card",
+    emphasis: emphasis = "secondary",
+    presentation: presentation = "button",
+    size: size = "md",
+    level: level = "3",
+    popupPresentation: popupPresentation = "card",
     padding = "md",
     ...rootProps
   } = props;
@@ -91,7 +91,7 @@ export const AlertDialog = (props: AlertDialogProps) => {
               {actions.map((action, index) => (
                 <BaseAlertDialog.Close
                   key={index}
-                  data-dn-emphasis={action["density-emphasis"] ?? "ghost"}
+                  data-dn-emphasis={action["emphasis"] ?? "ghost"}
                   data-dn-presentation="button"
                   data-dn-size={size}
                 >

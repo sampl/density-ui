@@ -8,7 +8,7 @@ describe("CheckboxGroup", () => {
     render(
       <CheckboxGroup
         aria-label="Selectable phases"
-        density-size="lg"
+        size="lg"
         items={densityItems}
         value={["compact"]}
       />,

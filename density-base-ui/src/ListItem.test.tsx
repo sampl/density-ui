@@ -10,8 +10,8 @@ describe("ListItem", () => {
         subtitle="Primary region"
         childrenStart={<span aria-label="Start slot">S</span>}
         childrenEnd={<span aria-label="End slot">E</span>}
-        density-emphasis="primary"
-        density-size="lg"
+        emphasis="primary"
+        size="lg"
       />,
     );
 
@@ -54,7 +54,7 @@ describe("ListItem", () => {
             key={size}
             title={`${size} title`}
             subtitle={`${size} subtitle`}
-            density-size={size as keyof typeof expectedSubtitleSizeBySize}
+            size={size as keyof typeof expectedSubtitleSizeBySize}
           />
         ))}
       </>,

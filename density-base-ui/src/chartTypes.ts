@@ -34,7 +34,7 @@ export type ChartProps = Omit<
   "aria-label": string;
   color?: ChartColor;
   /** Controls the Density label size used by visible chart annotations. */
-  "density-size"?: ChartSize;
+  size?: ChartSize;
   /** Controls the Density label color used by visible chart annotations. */
   emphasis?: ChartEmphasis;
   height?: number;

@@ -12,7 +12,7 @@ describe("Dialog", () => {
         trigger="Open dialog"
         title="Edit project"
         description="Change project settings"
-        actions={[{ label: "Save changes", "density-emphasis": "primary" }]}
+        actions={[{ label: "Save changes", emphasis: "primary" }]}
       >
         Project settings form
       </Dialog>,

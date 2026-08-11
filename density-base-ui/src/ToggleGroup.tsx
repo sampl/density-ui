@@ -11,15 +11,15 @@ export type ToggleGroupSize = DensitySize;
 
 export type ToggleGroupProps<Value extends string = string> =
   BaseToggleGroupProps<Value> & {
-    "density-presentation"?: ToggleGroupPresentation;
-    "density-size"?: ToggleGroupSize;
+    presentation?: ToggleGroupPresentation;
+    size?: ToggleGroupSize;
   };
 
 export const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
   (props, ref) => {
     const {
-      "density-presentation": presentation = "button-group",
-      "density-size": size = "md",
+      presentation: presentation = "button-group",
+      size: size = "md",
       ...groupProps
     } = props;
 

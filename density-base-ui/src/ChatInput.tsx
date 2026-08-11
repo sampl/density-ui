@@ -8,8 +8,8 @@ import { Button } from "./Button";
 
 export type ChatInputProps =
   React.TextareaHTMLAttributes<HTMLTextAreaElement> & {
-    "density-emphasis"?: DensityEmphasis;
-    "density-size"?: DensitySize;
+    emphasis?: DensityEmphasis;
+    size?: DensitySize;
     optionsContent?: React.ReactNode;
     padding?: DensityPadding;
   };
@@ -57,8 +57,8 @@ const sendIconStyle: React.CSSProperties = {
 export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
   (props, ref) => {
     const {
-      "density-emphasis": emphasis = "primary",
-      "density-size": size = "md",
+      emphasis: emphasis = "primary",
+      size: size = "md",
       optionsContent,
       padding = "md",
       rows = 1,
@@ -72,7 +72,6 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
         data-dn-padding={padding}
         data-dn-presentation="input"
         data-dn-size={size}
-        density-presentation="input"
         style={{ ...wrapperStyle, padding: "var(--dn-size-control-pad)" }}
       >
         <textarea
@@ -87,8 +86,8 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
           ) : null}
           <Button
             aria-label="Send message"
-            density-emphasis="primary"
-            density-size="lg"
+            emphasis="primary"
+            size="lg"
             rounded
             square
             type="submit"

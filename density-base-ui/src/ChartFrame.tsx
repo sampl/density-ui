@@ -13,7 +13,7 @@ type ChartFrameProps = ChartProps & {
 export function ChartFrame({
   children,
   className,
-  "density-size": size = "sm",
+  size: size = "sm",
   emphasis = "secondary",
   emptyMessage,
   height = 240,

@@ -14,8 +14,8 @@ export type CheckboxProps = React.ComponentPropsWithoutRef<
   hint?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
   indicator?: React.ReactNode;
-  "density-emphasis"?: CheckboxEmphasis;
-  "density-size"?: CheckboxSize;
+  emphasis?: CheckboxEmphasis;
+  size?: CheckboxSize;
 };
 
 export const Checkbox = React.forwardRef<
@@ -28,8 +28,8 @@ export const Checkbox = React.forwardRef<
     hint,
     fieldOrientation,
     indicator = "✓",
-    "density-emphasis": emphasis = "secondary",
-    "density-size": size = "md",
+    emphasis: emphasis = "secondary",
+    size: size = "md",
     className,
     ...rootProps
   } = props;

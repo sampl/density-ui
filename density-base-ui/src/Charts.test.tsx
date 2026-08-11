@@ -66,7 +66,7 @@ describe("charts", () => {
         aria-label="Trend"
         data={cartesianData}
         emphasis="primary"
-        density-size="lg"
+        size="lg"
         title="Revenue"
       />,
     );

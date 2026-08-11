@@ -12,7 +12,7 @@ describe("AlertDialog", () => {
         trigger="Delete"
         title="Delete project"
         description="This cannot be undone"
-        actions={[{ label: "Delete forever", "density-emphasis": "primary" }]}
+        actions={[{ label: "Delete forever", emphasis: "primary" }]}
         cancelLabel="Keep project"
       >
         Confirm destructive action

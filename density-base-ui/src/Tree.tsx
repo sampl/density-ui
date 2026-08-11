@@ -27,8 +27,8 @@ export type TreeProps = Omit<
     item: TreeItem,
     state: { level: number; branch: boolean },
   ) => React.ReactNode;
-  "density-emphasis"?: TreeRowEmphasis;
-  "density-size"?: TreeRowSize;
+  emphasis?: TreeRowEmphasis;
+  size?: TreeRowSize;
 };
 
 function getTreeRowStyle(
@@ -78,8 +78,8 @@ function TreeRows(props: {
               type="button"
               title={content}
               disabled={item.disabled}
-              density-emphasis={densityEmphasis}
-              density-size={densitySize}
+              emphasis={densityEmphasis}
+              size={densitySize}
               data-dn-tree-row=""
               data-dn-tree-level={level}
               data-selected={item.active ? "" : undefined}
@@ -100,8 +100,8 @@ function TreeRows(props: {
               <ListItem
                 as={BaseAccordion.Trigger}
                 title={content}
-                density-emphasis={densityEmphasis}
-                density-size={densitySize}
+                emphasis={densityEmphasis}
+                size={densitySize}
                 data-dn-tree-row=""
                 data-dn-tree-level={level}
                 data-selected={item.active ? "" : undefined}
@@ -136,8 +136,8 @@ export const Tree = React.forwardRef<
     rowStyle,
     panelStyle,
     renderItem,
-    "density-emphasis": emphasis = "ghost",
-    "density-size": size = "sm",
+    emphasis: emphasis = "ghost",
+    size: size = "sm",
     ...rootProps
   } = props;
 

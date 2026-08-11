@@ -18,8 +18,8 @@ export type SectionTabsProps = Omit<BaseTabsRootProps, "children"> & {
   items: SectionTabsItem[];
   renderTab?: (item: SectionTabsItem) => React.ReactNode;
   renderPanel?: (item: SectionTabsItem) => React.ReactNode;
-  "density-emphasis"?: SectionTabsTabEmphasis;
-  "density-size"?: SectionTabsTabSize;
+  emphasis?: SectionTabsTabEmphasis;
+  size?: SectionTabsTabSize;
 };
 
 const tabListStyle: React.CSSProperties = {
@@ -35,8 +35,8 @@ export const SectionTabs = React.forwardRef<
     items,
     renderTab,
     renderPanel,
-    "density-emphasis": emphasis = "secondary",
-    "density-size": size = "md",
+    emphasis: emphasis = "secondary",
+    size: size = "md",
     value,
     ...rootProps
   } = props;
@@ -52,8 +52,8 @@ export const SectionTabs = React.forwardRef<
             title={renderTab ? renderTab(item) : item.label}
             value={item.id}
             disabled={item.disabled}
-            density-emphasis={item.id === activeValue ? emphasis : "ghost"}
-            density-size={size}
+            emphasis={item.id === activeValue ? emphasis : "ghost"}
+            size={size}
           />
         ))}
         <BaseTabs.Indicator />

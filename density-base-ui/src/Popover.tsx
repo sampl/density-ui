@@ -24,11 +24,11 @@ export type PopoverProps = React.ComponentPropsWithoutRef<
   description?: React.ReactNode;
   children?: React.ReactNode;
   closeLabel?: React.ReactNode;
-  "density-emphasis"?: PopoverButtonEmphasis;
-  "density-presentation"?: PopoverButtonPresentation;
-  "density-size"?: PopoverButtonSize;
-  "density-level"?: PopoverPopupLevel;
-  "density-popup-presentation"?: PopoverPopupPresentation;
+  emphasis?: PopoverButtonEmphasis;
+  presentation?: PopoverButtonPresentation;
+  size?: PopoverButtonSize;
+  level?: PopoverPopupLevel;
+  popupPresentation?: PopoverPopupPresentation;
   padding?: PopoverPadding;
 };
 
@@ -39,11 +39,11 @@ export const Popover = (props: PopoverProps) => {
     description,
     children,
     closeLabel,
-    "density-emphasis": emphasis = "secondary",
-    "density-presentation": presentation = "button",
-    "density-size": size = "md",
-    "density-level": level = "3",
-    "density-popup-presentation": popupPresentation = "card",
+    emphasis: emphasis = "secondary",
+    presentation: presentation = "button",
+    size: size = "md",
+    level: level = "3",
+    popupPresentation: popupPresentation = "card",
     padding = "md",
     ...rootProps
   } = props;

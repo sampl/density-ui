@@ -29,8 +29,8 @@ export type VerticalGlobalNavProps = Omit<
     item: VerticalGlobalNavItem,
     state: VerticalGlobalNavRenderState,
   ) => React.ReactNode;
-  "density-level"?: DensityLevel;
-  "density-size"?: DensitySize;
+  level?: DensityLevel;
+  size?: DensitySize;
   padding?: DensityPadding;
 };
 
@@ -76,8 +76,8 @@ export const VerticalGlobalNav = React.forwardRef<
     activeId,
     onActiveIdChange,
     renderItem,
-    "density-level": densityLevel = "2",
-    "density-size": densitySize = "sm",
+    level: densityLevel = "2",
+    size: densitySize = "sm",
     padding,
     role = "navigation",
     style,
@@ -89,7 +89,7 @@ export const VerticalGlobalNav = React.forwardRef<
     <Panel
       ref={ref}
       role={role}
-      density-level={densityLevel}
+      level={densityLevel}
       padding={padding ?? "md"}
       size={densitySize}
       style={{ ...rootStyle, ...style }}
