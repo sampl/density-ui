@@ -17,8 +17,6 @@ export type SectionTabsItem = {
 
 export type SectionTabsProps = Omit<BaseTabsRootProps, "children"> & {
   items: SectionTabsItem[];
-  renderTab?: (item: SectionTabsItem) => React.ReactNode;
-  renderPanel?: (item: SectionTabsItem) => React.ReactNode;
   emphasis?: SectionTabsTabEmphasis;
   size?: SectionTabsTabSize;
 };
@@ -32,8 +30,7 @@ export const SectionTabs = React.forwardRef<
   React.ComponentRef<typeof BaseTabs.Root>,
   SectionTabsProps
 >((props, ref) => {
-  const { items, renderTab, renderPanel, emphasis, size, value, ...rootProps } =
-    props;
+  const { items, emphasis, size, value, ...rootProps } = props;
 
   return (
     <BaseTabs.Root ref={ref} value={value} {...rootProps}>
@@ -42,7 +39,7 @@ export const SectionTabs = React.forwardRef<
           <ListItem
             as={BaseTabs.Tab}
             key={item.id}
-            title={renderTab ? renderTab(item) : item.label}
+            title={item.label}
             value={item.id}
             disabled={item.disabled}
             className="dn-base-ui-section-tabs-tab"
@@ -54,7 +51,7 @@ export const SectionTabs = React.forwardRef<
       </BaseTabs.List>
       {items.map((item) => (
         <BaseTabs.Panel key={item.id} value={item.id}>
-          {renderPanel ? renderPanel(item) : item.content}
+          {item.content}
         </BaseTabs.Panel>
       ))}
     </BaseTabs.Root>

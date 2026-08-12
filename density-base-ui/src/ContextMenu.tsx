@@ -41,9 +41,6 @@ export type ContextMenuProps = React.ComponentPropsWithoutRef<
 > & {
   trigger: React.ReactNode;
   items: ContextMenuItem[];
-  renderItem?: (
-    item: Extract<ContextMenuItem, { type?: "item" }>,
-  ) => React.ReactNode;
   emphasis?: ContextMenuItemEmphasis;
   presentation?: ContextMenuItemPresentation;
   size?: ContextMenuItemSize;
@@ -56,7 +53,6 @@ export const ContextMenu = (props: ContextMenuProps) => {
   const {
     trigger,
     items,
-    renderItem,
     emphasis,
     presentation: presentation = "button",
     size,
@@ -84,22 +80,6 @@ export const ContextMenu = (props: ContextMenuProps) => {
                     key={item.id}
                     className="dn-base-ui-context-menu-separator"
                   />
-                );
-              }
-
-              if (renderItem) {
-                return (
-                  <BaseContextMenu.Item
-                    key={item.id}
-                    className="dn-base-ui-context-menu-item"
-                    disabled={item.disabled}
-                    onClick={item.onClick}
-                    data-dn-emphasis={emphasis}
-                    data-dn-presentation={presentation}
-                    data-dn-size={size}
-                  >
-                    {renderItem(item)}
-                  </BaseContextMenu.Item>
                 );
               }
 

@@ -79,7 +79,6 @@ export type ComboboxProps = React.ComponentPropsWithoutRef<
   placeholder?: string;
   emptyLabel?: React.ReactNode;
   trigger?: React.ReactNode;
-  renderItem?: (item: ComboboxItem) => React.ReactNode;
   emphasis?: ComboboxInputEmphasis;
   size?: ComboboxInputSize;
   popupPresentation?: ComboboxPopupPresentation;
@@ -95,7 +94,6 @@ export const Combobox = (props: ComboboxProps) => {
     placeholder,
     emptyLabel = "No results",
     trigger = "⌄",
-    renderItem,
     emphasis,
     size,
     popupPresentation: popupPresentation = "overlay",
@@ -149,7 +147,7 @@ export const Combobox = (props: ComboboxProps) => {
                       as="div"
                       active={state.selected}
                       className="dn-base-ui-combobox-item"
-                      title={renderItem ? renderItem(item) : item.label}
+                      title={item.label}
                       size={size}
                     />
                   )}

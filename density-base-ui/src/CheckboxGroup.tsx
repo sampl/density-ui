@@ -19,7 +19,6 @@ export type CheckboxGroupProps = React.ComponentPropsWithoutRef<
   hint?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
   items?: CheckboxGroupItem[];
-  renderItem?: (item: CheckboxGroupItem) => React.ReactNode;
   size?: DensitySize;
   checkboxProps?: Omit<
     CheckboxProps,
@@ -37,7 +36,6 @@ export const CheckboxGroup = React.forwardRef<
     hint,
     fieldOrientation,
     items,
-    renderItem,
     checkboxProps,
     size,
     className,
@@ -63,7 +61,7 @@ export const CheckboxGroup = React.forwardRef<
             {...checkboxProps}
             size={checkboxProps?.["size"] ?? size}
           >
-            {renderItem ? renderItem(item) : item.label}
+            {item.label}
           </Checkbox>
         ))}
     </BaseCheckboxGroup>

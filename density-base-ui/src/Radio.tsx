@@ -22,7 +22,6 @@ export type RadioGroupProps = React.ComponentPropsWithoutRef<
   hint?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
   indicator?: React.ReactNode;
-  renderItem?: (item: RadioItem) => React.ReactNode;
   emphasis?: RadioEmphasis;
   size?: RadioSize;
 };
@@ -39,7 +38,6 @@ export const RadioGroup = React.forwardRef<
     hint,
     fieldOrientation,
     indicator = "●",
-    renderItem,
     emphasis,
     size,
     className,
@@ -70,11 +68,7 @@ export const RadioGroup = React.forwardRef<
               {indicator}
             </BaseRadio.Indicator>
           </span>
-          {renderItem ? (
-            renderItem(item)
-          ) : (
-            <span data-dn-presentation="label">{item.label}</span>
-          )}
+          <span data-dn-presentation="label">{item.label}</span>
         </BaseRadio.Root>
       ))}
     </BaseRadioGroup>

@@ -22,7 +22,6 @@ Use data props for the common path:
 
 - Collection components use `items`
 - Items use stable `id` or `value`, `label`, and optional component-specific fields like `content`, `children`, `active`, or `disabled`
-- Components that need custom rendering expose focused scoped slots such as `renderItem`, `renderTab`, `renderPanel`, `renderTrigger`, or `renderContent`
 - Overlay components accept `trigger`, `title`, `description`, `children`, and `actions` props instead of exposing portal, backdrop, popup, title, description, and close parts
 
 Density props map directly to Density CSS attributes:
@@ -103,7 +102,6 @@ Future components should keep the public API high-level:
 - Any new components need corresponding docs in the documentation package
 - Start with the smallest prop shape that covers the docs example
 - Prefer item objects over JSX children for repeated rows, options, tabs, and menu items
-- Add render props only when callers need to customize labels or content without controlling internal Base UI anatomy
 - Keep Base UI primitive props internal unless exposing them is necessary for controlled state or accessibility
 - Keep Density prop names consistent with this package and `density-css`
 
@@ -125,12 +123,13 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 
 ### Private beta
 
-Look for components that offer a renderFoo prop, ie renderValue on Slider, and remove support for all of these including their examples. Run any ambiguous ones by me first. add custom render props as a TODO in the readme for later
-
-Component edits
+Tree component
 
 - Replace Tree's accordion-based internal foundation with a dedicated headless tree primitive once the chosen library can preserve Density's controlled API, independent selection and expansion, keyboard behavior, and neutral start/end item slots.
 - Define and test the next Tree interaction contract for independently selected and expanded branches, including whether labels select/navigate and chevrons exclusively expand/collapse. Preserve the current rendered examples until a replacement implementation has been visually verified.
+
+Other component edits
+
 - Add configurable Drawer sides after the responsive right-side desktop and bottom-sheet mobile behavior has been validated in product use.
 - Charts should change the axis labels to match the chart size, not just the chart title
 
@@ -147,7 +146,6 @@ Component fixes
 
 - Add keyboard navigation and responsive behavior to Toolbar when a real caller establishes the required interaction contract.
 - Chat messages should use one level of depth lower for the user messages than its depth prop, unless its depth prop is 0 in which case use 1. Use a utility for finding this and extract it to its own file. Find places where we find a size relative to another size, such as ListItem subtitle size, and extract that logic to the same file.
-- Remove the renderItem API for the radio ideally
 - Allow passing baseUI props as base-ui-select-props etc.
 - Add a public `Legend` component for charts.
 - Data table with multiselect table rows
@@ -189,5 +187,6 @@ Misc
 
 ## Later
 
+- Reconsider custom render props after the simpler component APIs stabilize
 - Support uncontrolled UI after the controlled APIs are stable
 - Mirror the controlled-only linting rule in TypeScript after the public API shape settles

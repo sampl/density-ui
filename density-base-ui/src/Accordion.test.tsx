@@ -43,14 +43,13 @@ describe("Accordion", () => {
     expect(trigger.getAttribute("data-dn-depth")).toBe("1");
   });
 
-  it("uses shared depths and preserves item slots with default and custom trigger content", async () => {
+  it("uses shared depths and preserves item slots with default trigger content", async () => {
     const user = userEvent.setup();
 
     render(
       <Accordion
         headerDepth="3"
         panelDepth="4"
-        renderTrigger={(item) => <strong>{item.label}</strong>}
         value={["settings", "advanced"]}
         onValueChange={() => {}}
         items={[

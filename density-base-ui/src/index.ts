@@ -157,7 +157,6 @@ export { PageTabs } from "./PageTabs";
 export type {
   PageTabsItem,
   PageTabsProps,
-  PageTabsRenderState,
 } from "./PageTabs";
 export { PageNavigation } from "./PageNavigation";
 export type {

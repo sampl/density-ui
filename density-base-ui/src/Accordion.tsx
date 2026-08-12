@@ -23,8 +23,6 @@ export type AccordionItem = {
 
 export type AccordionProps = Omit<BaseAccordionRootProps, "children"> & {
   items: AccordionItem[];
-  renderTrigger?: (item: AccordionItem) => React.ReactNode;
-  renderContent?: (item: AccordionItem) => React.ReactNode;
   headerDepth?: AccordionHeaderDepth;
   panelDepth?: AccordionPanelDepth;
   size?: AccordionTriggerSize;
@@ -36,8 +34,6 @@ export const Accordion = React.forwardRef<
 >((props, ref) => {
   const {
     items,
-    renderTrigger,
-    renderContent,
     headerDepth = "1",
     panelDepth = "2",
     size,
@@ -71,7 +67,7 @@ export const Accordion = React.forwardRef<
               className="dn-base-ui-accordion-header"
               data-dn-depth={headerDepth}
               data-dn-border=""
-              title={renderTrigger ? renderTrigger(item) : item.label}
+              title={item.label}
               childrenStart={item.childrenStart}
               childrenEnd={item.childrenEnd}
               size={size}
@@ -83,7 +79,7 @@ export const Accordion = React.forwardRef<
               padding={item.panelPadding ?? "sm"}
               border
             >
-              {renderContent ? renderContent(item) : item.content}
+              {item.content}
             </Panel>
           </BaseAccordion.Panel>
         </BaseAccordion.Item>

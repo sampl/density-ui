@@ -8,11 +8,6 @@ export type PageTabsItem = {
   disabled?: boolean;
 };
 
-export type PageTabsRenderState = {
-  active: boolean;
-  disabled: boolean;
-};
-
 export type PageTabsProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "children" | "onChange"
@@ -20,10 +15,6 @@ export type PageTabsProps = Omit<
   items: PageTabsItem[];
   activeId: string;
   onActiveIdChange?: (id: string) => void;
-  renderTab?: (
-    item: PageTabsItem,
-    state: PageTabsRenderState,
-  ) => React.ReactNode;
   depth?: DensityDepth;
   size?: DensitySize;
 };
@@ -37,7 +28,6 @@ export const PageTabs = React.forwardRef<HTMLDivElement, PageTabsProps>(
       items,
       activeId,
       onActiveIdChange,
-      renderTab,
       depth: densityDepth = "1",
       size: densitySize = "md",
       role = "tablist",
@@ -77,7 +67,7 @@ export const PageTabs = React.forwardRef<HTMLDivElement, PageTabsProps>(
                 }
               }}
             >
-              {renderTab ? renderTab(item, { active, disabled }) : item.label}
+              {item.label}
             </button>
           );
         })}

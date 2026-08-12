@@ -15,13 +15,12 @@ export type TimelineItem = {
 
 export type TimelineProps = React.OlHTMLAttributes<HTMLOListElement> & {
   items: TimelineItem[];
-  renderItem?: (item: TimelineItem) => React.ReactNode;
   size?: TimelineSize;
 };
 
 export const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
   function Timeline(
-    { className, items, renderItem, size, ...timelineProps },
+    { className, items, size, ...timelineProps },
     ref,
   ) {
     const timelineClassName = className
@@ -37,10 +36,7 @@ export const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
       >
         {items.map((item) => (
           <li key={item.id} className="dn-base-ui-timeline-item">
-            {renderItem ? (
-              renderItem(item)
-            ) : (
-              <>
+            <>
                 {item.childrenStart != null ? (
                   <span
                     className="dn-base-ui-timeline-marker"
@@ -88,8 +84,7 @@ export const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
                 {item.childrenEnd != null ? (
                   <span>{item.childrenEnd}</span>
                 ) : null}
-              </>
-            )}
+            </>
           </li>
         ))}
       </ol>

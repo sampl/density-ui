@@ -14,7 +14,6 @@ export type SliderProps = React.ComponentPropsWithoutRef<
   fieldOrientation?: FieldOrientation;
   showValue?: boolean;
   valueLabel?: React.ReactNode;
-  renderValue?: () => React.ReactNode;
   size?: SliderSize;
 };
 
@@ -29,7 +28,6 @@ export const Slider = React.forwardRef<
     fieldOrientation,
     showValue = false,
     valueLabel,
-    renderValue,
     size,
     className,
     ...rootProps
@@ -49,11 +47,7 @@ export const Slider = React.forwardRef<
         <>
           {showValue ? (
             <BaseSlider.Value className="dn-base-ui-slider-value">
-              {renderValue
-                ? () => renderValue()
-                : valueLabel != null
-                  ? () => valueLabel
-                  : undefined}
+              {valueLabel != null ? () => valueLabel : undefined}
             </BaseSlider.Value>
           ) : null}
           <BaseSlider.Control className="dn-base-ui-slider-control">

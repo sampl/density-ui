@@ -27,7 +27,6 @@ export type SelectProps = React.ComponentPropsWithoutRef<
   placeholder?: React.ReactNode;
   triggerLabel?: React.ReactNode;
   icon?: React.ReactNode;
-  renderItem?: (item: SelectItem) => React.ReactNode;
   emphasis?: SelectButtonEmphasis;
   size?: SelectButtonSize;
 };
@@ -59,7 +58,6 @@ export const Select = (props: SelectProps) => {
     placeholder,
     triggerLabel,
     icon = defaultSelectIcon,
-    renderItem,
     emphasis,
     size,
     id,
@@ -116,7 +114,7 @@ export const Select = (props: SelectProps) => {
                       className="dn-base-ui-select-item"
                       title={
                         <BaseSelect.ItemText className="dn-base-ui-select-text">
-                          {renderItem ? renderItem(item) : item.label}
+                          {item.label}
                         </BaseSelect.ItemText>
                       }
                       size={size}

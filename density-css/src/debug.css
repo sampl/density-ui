@@ -14,25 +14,18 @@
       [data-dn-tree-row]
     )
 ) {
-  color: var(--dn-color-debug);
-  outline: 1px solid var(--dn-color-debug);
+  color: var(--dn-color-debug) !important;
+  outline: 1px solid var(--dn-color-debug) !important;
+}
+
+:where([data-dn-debug-mode] :is([data-dn-chart-mark], .dn-base-ui-chart-area)) {
+  fill: var(--dn-color-debug) !important;
+  outline: 1px solid var(--dn-color-debug) !important;
 }
 
 :where(
   [data-dn-debug-mode]
-    :is([data-dn-chart-mark], .dn-base-ui-chart-area)
+    :is(.dn-base-ui-chart-axis, .dn-base-ui-chart-grid, .dn-base-ui-chart-line)
 ) {
-  fill: var(--dn-color-debug);
-  outline: 1px solid var(--dn-color-debug);
-}
-
-:where(
-  [data-dn-debug-mode]
-    :is(
-      .dn-base-ui-chart-axis,
-      .dn-base-ui-chart-grid,
-      .dn-base-ui-chart-line
-    )
-) {
-  stroke: var(--dn-color-debug);
+  stroke: var(--dn-color-debug) !important;
 }

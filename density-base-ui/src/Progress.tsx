@@ -13,10 +13,6 @@ export type ProgressProps = Omit<
 > & {
   label?: React.ReactNode;
   showValue?: boolean;
-  renderValue?: (
-    formattedValue: string | null,
-    value: number | null,
-  ) => React.ReactNode;
   emphasis?: ProgressEmphasis;
   size?: ProgressSize;
 };
@@ -24,7 +20,6 @@ export type ProgressProps = Omit<
 export function Progress({
   className,
   label,
-  renderValue,
   showValue = false,
   value,
   emphasis: densityEmphasis,
@@ -48,11 +43,7 @@ export function Progress({
           )}
           {showValue && (
             <BaseProgress.Value className="dn-base-ui-progress-value">
-              {(formattedValue, currentValue) =>
-                renderValue
-                  ? renderValue(formattedValue, currentValue)
-                  : formattedValue
-              }
+              {(formattedValue) => formattedValue}
             </BaseProgress.Value>
           )}
         </div>

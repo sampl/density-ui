@@ -23,10 +23,6 @@ export type TreeProps = Omit<
   items: TreeItem[];
   rowStyle?: React.CSSProperties;
   panelStyle?: React.CSSProperties;
-  renderItem?: (
-    item: TreeItem,
-    state: { level: number; branch: boolean },
-  ) => React.ReactNode;
   emphasis?: TreeRowEmphasis;
   size?: TreeRowSize;
 };
@@ -52,7 +48,6 @@ function TreeRows(props: {
   level: number;
   rowStyle?: React.CSSProperties;
   panelStyle?: React.CSSProperties;
-  renderItem?: TreeProps["renderItem"];
   densityEmphasis?: TreeRowEmphasis;
   densitySize?: TreeRowSize;
 }) {
@@ -61,7 +56,6 @@ function TreeRows(props: {
     level,
     rowStyle,
     panelStyle,
-    renderItem,
     densityEmphasis,
     densitySize,
   } = props;
@@ -70,17 +64,13 @@ function TreeRows(props: {
     <>
       {items.map((item) => {
         const branch = Boolean(item.children?.length);
-        const content = renderItem
-          ? renderItem(item, { level, branch })
-          : item.label;
-
         if (!branch) {
           return (
             <ListItem
               key={item.id}
               as="button"
               type="button"
-              title={content}
+              title={item.label}
               disabled={item.disabled}
               size={densitySize}
               data-dn-tree-row=""
@@ -102,7 +92,7 @@ function TreeRows(props: {
             <BaseAccordion.Header>
               <ListItem
                 as={BaseAccordion.Trigger}
-                title={content}
+                title={item.label}
                 size={densitySize}
                 data-dn-tree-row=""
                 data-dn-tree-level={level}
@@ -117,7 +107,6 @@ function TreeRows(props: {
                 level={level + 1}
                 rowStyle={rowStyle}
                 panelStyle={panelStyle}
-                renderItem={renderItem}
                 densityEmphasis={densityEmphasis}
                 densitySize={densitySize}
               />
@@ -137,7 +126,6 @@ export const Tree = React.forwardRef<
     items,
     rowStyle,
     panelStyle,
-    renderItem,
     emphasis,
     size,
     style,
@@ -155,7 +143,6 @@ export const Tree = React.forwardRef<
         level={0}
         rowStyle={rowStyle}
         panelStyle={panelStyle}
-        renderItem={renderItem}
         densityEmphasis={emphasis}
         densitySize={size}
       />
