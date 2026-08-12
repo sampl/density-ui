@@ -6,6 +6,8 @@
   "style": "./src/index.css",
   "files": [
     "contract.ts",
+    "variables.d.ts",
+    "variables.mjs",
     "README.md",
     "src"
   ],
@@ -18,11 +20,18 @@
     "./contract": {
       "types": "./contract.ts",
       "import": "./contract.ts"
+    },
+    "./variables": {
+      "types": "./variables.d.ts",
+      "import": "./variables.mjs"
     }
   },
   "scripts": {
+    "check:variables": "node scripts/check-variables.mjs",
+    "report:variables": "node scripts/check-variables.mjs --report",
     "lint": "stylelint \"**/*.css\"",
-    "spellcheck": "cspell . --no-progress"
+    "spellcheck": "cspell . --no-progress",
+    "test": "node --test scripts/*.test.mjs"
   },
   "dependencies": {
     "modern-normalize": "^3.0.1"
