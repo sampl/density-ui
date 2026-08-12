@@ -28,8 +28,8 @@ export const Switch = React.forwardRef<
     hint,
     fieldOrientation,
     thumb,
-    emphasis: emphasis = "secondary",
-    size: size = "md",
+    emphasis,
+    size,
     className,
     ...rootProps
   } = props;

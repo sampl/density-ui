@@ -21,7 +21,7 @@ export type TimelineProps = React.OlHTMLAttributes<HTMLOListElement> & {
 
 export const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
   function Timeline(
-    { className, items, renderItem, size = "sm", ...timelineProps },
+    { className, items, renderItem, size, ...timelineProps },
     ref,
   ) {
     const timelineClassName = className

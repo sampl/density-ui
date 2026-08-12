@@ -31,7 +31,7 @@ export const MacTrafficLights = React.forwardRef<
 >((props, ref) => {
   const {
     "aria-label": ariaLabel = "Window controls",
-    size: size = "md",
+    size,
     variant = "color",
     closeLabel = "Close",
     minimizeLabel = "Minimize",

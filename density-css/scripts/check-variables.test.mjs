@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -7,10 +7,18 @@ import stylelint from "stylelint";
 import { inspectVariables, validateVariables } from "./check-variables.mjs";
 import densityStylelintRule from "../stylelint-density-colors.mjs";
 
-const variable = (name) => ({ name, category: "Test", description: "Test variable.", owner: "test.css", visibility: "public" });
+const variable = (name) => ({
+  name,
+  category: "Test",
+  description: "Test variable.",
+  owner: "test.css",
+  visibility: "public",
+});
 
 const withCss = async (source, variables, callback) => {
-  const directory = await mkdtemp(path.join(os.tmpdir(), "density-css-variables-"));
+  const directory = await mkdtemp(
+    path.join(os.tmpdir(), "density-css-variables-"),
+  );
   try {
     await writeFile(path.join(directory, "test.css"), source);
     await callback({ sourceDirectory: directory, variables });
@@ -20,21 +28,32 @@ const withCss = async (source, variables, callback) => {
 };
 
 test("reports definition-only variables without failing validation", async () => {
-  await withCss(":root { --dn-external: green; }", [variable("--dn-external")], async (options) => {
-    const report = await validateVariables(options);
-    assert.deepEqual(report.errors, []);
-    assert.deepEqual(report.definitionOnly.map(({ name }) => name), ["--dn-external"]);
-  });
+  await withCss(
+    ":root { --dn-external: green; }",
+    [variable("--dn-external")],
+    async (options) => {
+      const report = await validateVariables(options);
+      assert.deepEqual(report.errors, []);
+      assert.deepEqual(
+        report.definitionOnly.map(({ name }) => name),
+        ["--dn-external"],
+      );
+    },
+  );
 });
 
 test("rejects rogue, undocumented, imaginary, and unresolved variables", async () => {
-  await withCss(":root { --rogue: red; --dn-undocumented: blue; } .example { color: var(--dn-missing); }", [variable("--dn-imaginary")], async (options) => {
-    const report = await inspectVariables(options);
-    assert.deepEqual(report.rogueProperties, ["--rogue"]);
-    assert.deepEqual(report.undocumentedDeclarations, ["--dn-undocumented"]);
-    assert.deepEqual(report.imaginaryVariables, ["--dn-imaginary"]);
-    assert.deepEqual(report.undefinedReferences, ["--dn-missing"]);
-  });
+  await withCss(
+    ":root { --rogue: red; --dn-undocumented: blue; } .example { color: var(--dn-missing); }",
+    [variable("--dn-imaginary")],
+    async (options) => {
+      const report = await inspectVariables(options);
+      assert.deepEqual(report.rogueProperties, ["--rogue"]);
+      assert.deepEqual(report.undocumentedDeclarations, ["--dn-undocumented"]);
+      assert.deepEqual(report.imaginaryVariables, ["--dn-imaginary"]);
+      assert.deepEqual(report.undefinedReferences, ["--dn-missing"]);
+    },
+  );
 });
 
 test("Stylelint rejects unknown and non-Density custom properties", async () => {
@@ -49,4 +68,71 @@ test("Stylelint rejects unknown and non-Density custom properties", async () => 
   assert.match(result.report, /--rogue/);
   assert.match(result.report, /--dn-imaginary/);
   assert.match(result.report, /--dn-missing/);
+});
+
+test("size scopes provide inherited current and step-down context", async () => {
+  const source = await readFile(
+    new URL("../src/sizes.css", import.meta.url),
+    "utf8",
+  );
+  const sizeSteps = [
+    ["2xs", "2xs"],
+    ["xs", "2xs"],
+    ["sm", "xs"],
+    ["md", "sm"],
+    ["lg", "md"],
+    ["xl", "lg"],
+    ["2xl", "xl"],
+    ["3xl", "2xl"],
+  ];
+
+  for (const [size, stepDown] of sizeSteps) {
+    const selector = `:where([data-dn-size="${size}"])`;
+    const start = source.indexOf(selector);
+    const end = source.indexOf("\n}", start);
+    const scope = source.slice(start, end);
+
+    assert.ok(start >= 0, `defines a ${size} scope`);
+    assert.match(
+      scope,
+      new RegExp(`--dn-size-current-font: var\\(--dn-size-${size}-font\\)`),
+    );
+    assert.match(
+      scope,
+      new RegExp(
+        `--dn-size-step-down-font: var\\(--dn-size-${stepDown}-font\\)`,
+      ),
+    );
+    assert.match(scope, /--dn-size-current-control-height:/);
+    assert.match(scope, /--dn-size-step-down-control-height:/);
+  }
+});
+
+test("presentation styles consume inherited size and emphasis context", async () => {
+  const sourceDirectory = new URL("../src/", import.meta.url);
+  const [button, content, input, label, number, pill] = await Promise.all(
+    [
+      "presentation-button.css",
+      "presentation-content.css",
+      "presentation-input.css",
+      "presentation-label.css",
+      "presentation-number.css",
+      "presentation-pill.css",
+    ].map((file) => readFile(new URL(file, sourceDirectory), "utf8")),
+  );
+
+  assert.match(button, /:where\(\[data-dn-emphasis="primary"\]\)/);
+  assert.doesNotMatch(button, /:root \{/);
+  assert.match(button, /--dn-button-background,\s*var\(--dn-color-button-secondary-normal-background\)/);
+  assert.match(button, /--dn-color-button-secondary-hover-background/);
+  assert.match(content, /--dn-size-current-font/);
+  assert.match(label, /--dn-size-current-font/);
+  assert.match(number, /--dn-size-current-font/);
+  assert.match(pill, /--dn-size-current-font/);
+  assert.match(button, /--dn-size-current-control-height/);
+  assert.doesNotMatch(button, /--dn-size-control-height/);
+  assert.match(input, /--dn-size-current-control-height/);
+  assert.doesNotMatch(input, /--dn-size-control-height/);
+  assert.match(input, /--dn-emphasis-input-background/);
+  assert.match(pill, /--dn-emphasis-pill-background/);
 });

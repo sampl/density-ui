@@ -51,11 +51,10 @@ export function getDensityButtonAttributes(
   defaults?: DensityButtonProps,
 ) {
   return {
-    "data-dn-emphasis":
-      props["emphasis"] ?? defaults?.["emphasis"] ?? "secondary",
+    "data-dn-emphasis": props["emphasis"] ?? defaults?.["emphasis"],
     "data-dn-presentation":
       props["presentation"] ?? defaults?.["presentation"] ?? "button",
-    "data-dn-size": props["size"] ?? defaults?.["size"] ?? "md",
+    "data-dn-size": props["size"] ?? defaults?.["size"],
   };
 }
 
@@ -64,11 +63,10 @@ export function getDensityInputAttributes(
   defaults?: DensityInputProps,
 ) {
   return {
-    "data-dn-emphasis":
-      props["emphasis"] ?? defaults?.["emphasis"] ?? "primary",
+    "data-dn-emphasis": props["emphasis"] ?? defaults?.["emphasis"],
     "data-dn-presentation":
       props["presentation"] ?? defaults?.["presentation"] ?? "input",
-    "data-dn-size": props["size"] ?? defaults?.["size"] ?? "md",
+    "data-dn-size": props["size"] ?? defaults?.["size"],
   };
 }
 

@@ -24,9 +24,9 @@ export const Button = React.forwardRef<
   ButtonProps
 >((props, ref) => {
   const {
-    emphasis: emphasis = "secondary",
+    emphasis,
     presentation: presentation = "button",
-    size: size = "md",
+    size,
     rounded = false,
     square = false,
     style,

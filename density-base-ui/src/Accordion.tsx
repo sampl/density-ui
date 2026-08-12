@@ -27,13 +27,7 @@ export const Accordion = React.forwardRef<
   React.ComponentRef<typeof BaseAccordion.Root>,
   AccordionProps
 >((props, ref) => {
-  const {
-    items,
-    renderTrigger,
-    renderContent,
-    size: size = "md",
-    ...rootProps
-  } = props;
+  const { items, renderTrigger, renderContent, size, ...rootProps } = props;
   delete rootProps.emphasis;
 
   return (

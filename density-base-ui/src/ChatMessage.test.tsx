@@ -18,7 +18,7 @@ describe("ChatMessage", () => {
     const userMessage = screen.getByText("User reply");
 
     expect(agentMessage.getAttribute("data-dn-author")).toBe("agent");
-    expect(agentMessage.getAttribute("data-dn-size")).toBe("md");
+    expect(agentMessage.hasAttribute("data-dn-size")).toBe(false);
     expect(agentMessage.getAttribute("data-dn-padding")).toBeNull();
     expect(agentMessage.style.padding).toBe("");
     expect(userMessage.getAttribute("data-dn-author")).toBe("user");

@@ -19,15 +19,13 @@ describe("ListItem", () => {
       name: "Start slot Database cluster Primary region End slot",
     });
     expect(item.getAttribute("data-dn-presentation")).toBe("button");
-    expect(item.getAttribute("data-dn-emphasis")).toBe("ghost");
+    expect(item.hasAttribute("data-dn-emphasis")).toBe(false);
     expect(item.getAttribute("data-dn-active")).toBe("");
     expect(item.getAttribute("data-dn-size")).toBe("lg");
     expect(
       screen.getByText("Database cluster").getAttribute("data-dn-presentation"),
     ).toBe("label");
-    expect(
-      screen.getByText("Database cluster").getAttribute("data-dn-size"),
-    ).toBe("lg");
+    expect(screen.getByText("Database cluster").hasAttribute("data-dn-size")).toBe(false);
     expect(
       screen.getByText("Primary region").getAttribute("data-dn-presentation"),
     ).toBe("label");
@@ -65,8 +63,8 @@ describe("ListItem", () => {
       expectedSubtitleSizeBySize,
     )) {
       expect(
-        screen.getByText(`${size} title`).getAttribute("data-dn-size"),
-      ).toBe(size);
+        screen.getByText(`${size} title`).hasAttribute("data-dn-size"),
+      ).toBe(false);
       expect(
         screen.getByText(`${size} subtitle`).getAttribute("data-dn-size"),
       ).toBe(expectedSubtitleSize);

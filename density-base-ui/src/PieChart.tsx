@@ -13,8 +13,8 @@ export function PieChart({
   variant = "doughnut",
   ...props
 }: PieChartProps) {
-  const densitySize = props["size"] ?? "sm";
-  const emphasis = props.emphasis ?? "secondary";
+  const densitySize = props["size"];
+  const emphasis = props.emphasis;
   const { tooltip, hideTooltip, showTooltip } = useChartTooltip();
   if (data.length === 0)
     return <ChartFrame {...props} emptyMessage="No data available." />;

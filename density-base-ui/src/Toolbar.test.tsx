@@ -17,7 +17,7 @@ describe("Toolbar", () => {
     const toolbar = screen.getByText("Middle tools").closest("[data-dn-depth]");
     expect(toolbar?.getAttribute("data-dn-depth")).toBe("1");
     expect(toolbar?.getAttribute("data-dn-presentation")).toBe("toolbar");
-    expect(toolbar?.getAttribute("data-dn-size")).toBe("md");
+    expect(toolbar?.hasAttribute("data-dn-size")).toBe(false);
     expect(toolbar?.getAttribute("aria-label")).toBe("Document actions");
     expect(toolbar?.getAttribute("data-dn-padding")).toBe("md");
     expect((toolbar as HTMLElement | null)?.style.padding).toBe(

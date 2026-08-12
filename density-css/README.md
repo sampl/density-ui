@@ -22,7 +22,9 @@ Density currently supports:
 - `data-dn-mac-traffic-lights` and `data-dn-mac-traffic-light` for macOS-style window controls
 - `data-dn-debug-mode` on `body` for visual diagnostics of Density attributes
 
-The default component, label, and number size is `md`. Labels and numbers use their own typography variables, so they need their own `data-dn-size` instead of inheriting a surrounding control's size. Buttons and single-line inputs with the same `data-dn-size` use the same minimum height. Multiline text fields share the same size typography while keeping their own multiline sizing.
+The root presentation size is `md`. Set `data-dn-size` on an ancestor to scope its light-DOM presentation descendants; an explicit child `data-dn-size` overrides that scope. Each scope exposes current and one-step-down typography and control variables, with `2xs` clamped to itself. Field labels and hints use the step-down typography context. Buttons and single-line inputs at the same size use the same minimum height; multiline text fields share the typography while keeping multiline sizing.
+
+Presentation emphasis works the same way: `data-dn-emphasis` on an ancestor scopes emphasis-aware light-DOM descendants, while an explicit child attribute overrides it. Size and emphasis scopes do not cross React portals or Shadow DOM boundaries, so overlay content must receive explicit context when it renders outside its trigger subtree.
 
 Light mode is the default, and `data-density-color-mode="light"` or `data-density-color-mode="dark"` can be set on any ancestor to theme that subtree.
 
@@ -83,12 +85,6 @@ Review `pnpm report:variables` before removing or reclassifying definition-only 
 ## TODO
 
 ## Private alpha
-
-Inheritance
-
-- Implement inherited Density size and emphasis scopes. `data-dn-size` and `data-dn-emphasis` on an ancestor set custom-property context for all size-aware and emphasis-aware presentation descendants in its light DOM. Explicit child attributes override the scope. Components without explicit props inherit; root presentation defaults remain intact.
-- Field labels and hints inherit one Density step below their Field scope, clamped at `2xs`. Give each size scope explicit current and step-down typography/control variables; do not hard-code Field labels or hints to `sm`.
-- Document size and emphasis scopes in the style docs and Panel docs, including explicit override examples. Scopes do not cross React portals or Shadow DOM; overlay components must receive or forward their own explicit context.
 
 Misc
 

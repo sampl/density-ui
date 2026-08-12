@@ -1,8 +1,8 @@
 :where([data-dn-mac-traffic-lights]) {
   align-items: center;
   display: inline-flex;
-  gap: calc(var(--dn-size-control-gap) * 0.9);
-  height: var(--dn-size-control-height);
+  gap: calc(var(--dn-size-current-control-gap) * 0.9);
+  height: var(--dn-size-current-control-height);
 }
 
 :where([data-dn-mac-traffic-light]) {
@@ -13,11 +13,11 @@
   cursor: default;
   display: block;
   flex: 0 0 auto;
-  height: calc(var(--dn-size-control-height) * 0.42);
+  height: calc(var(--dn-size-current-control-height) * 0.42);
   min-height: 0.625rem;
   min-width: 0.625rem;
   padding: 0;
-  width: calc(var(--dn-size-control-height) * 0.42);
+  width: calc(var(--dn-size-current-control-height) * 0.42);
 }
 
 :where([data-dn-mac-traffic-light="close"]) {

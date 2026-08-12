@@ -11,8 +11,8 @@ export type BarChartProps = ValueChartProps;
 
 export function BarChart({ data, ...props }: BarChartProps) {
   const spark = props.spark ?? false;
-  const densitySize = props["size"] ?? "sm";
-  const emphasis = props.emphasis ?? "secondary";
+  const densitySize = props["size"];
+  const emphasis = props.emphasis;
   const fallbackHeight = spark ? SPARK_HEIGHT : (props.height ?? 240);
   const fallbackPlotHeight =
     fallbackHeight - (spark ? 0 : MARGIN.top + MARGIN.bottom);

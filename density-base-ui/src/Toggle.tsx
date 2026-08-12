@@ -28,9 +28,9 @@ export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
       label,
       hint,
       fieldOrientation,
-      emphasis: emphasis = "secondary",
+      emphasis,
       presentation: presentation = "button",
-      size: size = "md",
+      size,
       ...toggleProps
     } = props;
 

@@ -17,13 +17,7 @@ export type BadgeProps = React.HTMLAttributes<HTMLSpanElement> & {
 
 export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
   function Badge(
-    {
-      children,
-      emphasis = "secondary",
-      presentation = "pill",
-      size = "sm",
-      ...badgeProps
-    },
+    { children, emphasis, presentation = "pill", size, ...badgeProps },
     ref,
   ) {
     return (

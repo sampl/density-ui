@@ -11,8 +11,8 @@ const MARGIN = { bottom: 28, left: 38, right: 8, top: 8 };
 
 export function Histogram({ data, ...props }: HistogramProps) {
   const spark = props.spark ?? false;
-  const densitySize = props["size"] ?? "sm";
-  const emphasis = props.emphasis ?? "secondary";
+  const densitySize = props["size"];
+  const emphasis = props.emphasis;
   const axisLabelSize = getChartAxisLabelSize(densitySize);
   const { tooltip, hideTooltip, showTooltip } = useChartTooltip();
   if (data.length === 0)

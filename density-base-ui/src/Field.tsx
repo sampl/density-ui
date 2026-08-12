@@ -41,7 +41,6 @@ export const Field = (props: FieldProps) => {
           className="dn-base-ui-field-label"
           data-dn-emphasis="primary"
           data-dn-presentation="label"
-          data-dn-size="sm"
           htmlFor={controlId}
           id={labelId}
         >
@@ -52,9 +51,9 @@ export const Field = (props: FieldProps) => {
         {control}
         {hint != null ? (
           <span
+            className="dn-base-ui-field-hint"
             data-dn-emphasis="secondary"
             data-dn-presentation="label"
-            data-dn-size="sm"
             id={hintId}
           >
             {hint}

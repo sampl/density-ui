@@ -17,12 +17,13 @@ export function ChartTooltip({
   emphasis,
   tooltip,
 }: {
-  densitySize: DensitySize;
-  emphasis: DensityEmphasis;
+  densitySize?: DensitySize;
+  emphasis?: DensityEmphasis;
   tooltip: ChartTooltipState;
 }) {
   if (tooltip == null) return null;
-  const statEmphasis = emphasis === "primary" ? "primary" : "secondary";
+  const statEmphasis =
+    emphasis === "primary" || emphasis === "secondary" ? emphasis : undefined;
   return (
     <div
       className="dn-base-ui-chart-tooltip"

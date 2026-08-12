@@ -1,15 +1,15 @@
 :where([data-dn-presentation="input"]) {
   appearance: none;
-  background: var(--dn-color-surface);
-  border: 1px solid var(--dn-color-border);
+  background: var(--dn-emphasis-input-background, var(--dn-color-surface));
+  border: 1px solid var(--dn-emphasis-input-border, var(--dn-color-border));
   border-radius: var(--dn-radius-control);
   box-sizing: border-box;
   color: var(--dn-color-text);
   font-family: var(--dn-font-family);
-  font-size: var(--dn-size-control-font);
-  line-height: var(--dn-size-control-line);
-  min-height: var(--dn-size-control-height);
-  padding: 0 calc(var(--dn-size-control-height) * 0.25);
+  font-size: var(--dn-size-current-control-font);
+  line-height: var(--dn-size-current-control-line);
+  min-height: var(--dn-size-current-control-height);
+  padding: 0 calc(var(--dn-size-current-control-height) * 0.25);
   transition:
     border-color 120ms ease,
     box-shadow 120ms ease;
@@ -17,48 +17,47 @@
 }
 
 [data-dn-presentation="input"][data-dn-size] {
-  font-size: var(--dn-size-control-font);
-  line-height: var(--dn-size-control-line);
-  min-height: var(--dn-size-control-height);
+  font-size: var(--dn-size-current-control-font);
+  line-height: var(--dn-size-current-control-line);
+  min-height: var(--dn-size-current-control-height);
 }
 
 textarea[data-dn-presentation="input"] {
   field-sizing: content;
   height: auto;
   min-height: 4.75rem;
-  padding-block: calc(var(--dn-size-control-height) * 0.1875);
+  padding-block: calc(var(--dn-size-current-control-height) * 0.1875);
   resize: vertical;
 }
 
-:where([data-dn-presentation="input"][data-dn-emphasis="primary"]) {
-  background: var(--dn-color-surface);
-  border-color: var(--dn-color-border);
+:where([data-dn-emphasis="primary"]) {
+  --dn-emphasis-input-background: var(--dn-color-surface);
+  --dn-emphasis-input-border: var(--dn-color-border);
 }
 
 /* Keep the border slot for focus without drawing a resting outline. */
-:where([data-dn-presentation="input"][data-dn-emphasis="secondary"]) {
-  background: var(--dn-color-surface-hover);
-  border-color: transparent;
+:where([data-dn-emphasis="secondary"]) {
+  --dn-emphasis-input-background: var(--dn-color-surface-hover);
+  --dn-emphasis-input-border: transparent;
 }
 
 /* In dark mode, primary reads cleaner as a filled field than an outlined one. */
 :where(
-  [data-density-color-mode="dark"][data-dn-presentation="input"][data-dn-emphasis="primary"],
-  [data-density-color-mode="dark"]
-    [data-dn-presentation="input"][data-dn-emphasis="primary"]
+  [data-density-color-mode="dark"][data-dn-emphasis="primary"],
+  [data-density-color-mode="dark"] [data-dn-emphasis="primary"]
 ) {
-  background: var(--dn-color-surface-hover);
-  border-color: transparent;
+  --dn-emphasis-input-background: var(--dn-color-surface-hover);
+  --dn-emphasis-input-border: transparent;
 }
 
-:where([data-dn-presentation="input"][data-dn-emphasis="outline"]) {
-  background: transparent;
-  border-color: var(--dn-color-border);
+:where([data-dn-emphasis="outline"]) {
+  --dn-emphasis-input-background: transparent;
+  --dn-emphasis-input-border: var(--dn-color-border);
 }
 
-:where([data-dn-presentation="input"][data-dn-emphasis="ghost"]) {
-  background: transparent;
-  border-color: transparent;
+:where([data-dn-emphasis="ghost"]) {
+  --dn-emphasis-input-background: transparent;
+  --dn-emphasis-input-border: transparent;
 }
 
 :where([data-dn-presentation="input"]):focus {

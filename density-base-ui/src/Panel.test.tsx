@@ -39,8 +39,18 @@ describe("Panel", () => {
 
     const panel = container.firstElementChild as HTMLElement;
     expect(panel.getAttribute("data-dn-depth")).toBe("1");
+    expect(panel.hasAttribute("data-dn-size")).toBe(false);
+    expect(panel.hasAttribute("data-dn-emphasis")).toBe(false);
     expect(panel.hasAttribute("data-dn-border")).toBe(false);
     expect(panel.style.flexDirection).toBe("column");
+  });
+
+  it("uses explicit size and emphasis as descendant presentation scopes", () => {
+    const { container } = render(<Panel emphasis="primary" size="lg" />);
+
+    const panel = container.firstElementChild as HTMLElement;
+    expect(panel.getAttribute("data-dn-size")).toBe("lg");
+    expect(panel.getAttribute("data-dn-emphasis")).toBe("primary");
   });
 
   it("uses a vertical orientation when explicitly requested", () => {

@@ -47,16 +47,17 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
       childrenStart,
       childrenEnd,
       active = false,
-      size: size = "md",
+      size,
       className,
       ...listItemProps
     } = props;
     const Component = (as ?? "button") as React.ElementType;
-    const subtitleSize = listItemSubtitleSizeBySize[size];
+    const subtitleSize =
+      size == null ? undefined : listItemSubtitleSizeBySize[size];
     const listItemDataProps = listItemProps as {
       "data-dn-emphasis"?: ListItemEmphasis;
     };
-    const emphasis = listItemDataProps["data-dn-emphasis"] ?? "ghost";
+    const emphasis = listItemDataProps["data-dn-emphasis"];
     const listItemClassName = className
       ? `dn-base-ui-list-item ${className}`
       : "dn-base-ui-list-item";
@@ -78,7 +79,6 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
           <span
             className="dn-base-ui-list-item-title"
             data-dn-presentation="label"
-            data-dn-size={size}
           >
             {title}
           </span>

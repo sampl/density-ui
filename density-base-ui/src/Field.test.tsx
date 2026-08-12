@@ -25,11 +25,11 @@ describe("field labels and hints", () => {
 
     expect(input.id).toBeTruthy();
     expect(label.getAttribute("data-dn-presentation")).toBe("label");
-    expect(label.getAttribute("data-dn-size")).toBe("sm");
+    expect(label.hasAttribute("data-dn-size")).toBe(false);
     expect(label.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(label.getAttribute("for")).toBe(input.id);
     expect(hint.getAttribute("data-dn-presentation")).toBe("label");
-    expect(hint.getAttribute("data-dn-size")).toBe("sm");
+    expect(hint.hasAttribute("data-dn-size")).toBe(false);
     expect(hint.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(input.getAttribute("aria-describedby")).toBe(hint.id);
   });

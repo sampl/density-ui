@@ -41,13 +41,7 @@ const chatMessageSizeStyles: Record<ChatMessageSize, React.CSSProperties> = {
 
 export const ChatMessage = React.forwardRef<HTMLElement, ChatMessageProps>(
   (props, ref) => {
-    const {
-      author,
-      padding = "md",
-      size = "md",
-      style,
-      ...messageProps
-    } = props;
+    const { author, padding = "md", size, style, ...messageProps } = props;
 
     return (
       <article
@@ -59,7 +53,7 @@ export const ChatMessage = React.forwardRef<HTMLElement, ChatMessageProps>(
         style={{
           ...chatMessageBaseStyle,
           ...chatMessageAuthorStyles[author],
-          ...chatMessageSizeStyles[size],
+          ...(size == null ? null : chatMessageSizeStyles[size]),
           ...(author === "user"
             ? { padding: "var(--dn-size-control-pad)" }
             : null),

@@ -43,8 +43,8 @@ function useChartDimensions(height: number) {
 export function ChartFrame({
   children,
   className,
-  size: size = "sm",
-  emphasis = "secondary",
+  size,
+  emphasis,
   emptyMessage,
   height = 240,
   renderChart,

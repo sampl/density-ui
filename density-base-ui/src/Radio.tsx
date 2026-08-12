@@ -40,8 +40,8 @@ export const RadioGroup = React.forwardRef<
     fieldOrientation,
     indicator = "●",
     renderItem,
-    emphasis: emphasis = "secondary",
-    size: size = "md",
+    emphasis,
+    size,
     className,
     ...groupProps
   } = props;

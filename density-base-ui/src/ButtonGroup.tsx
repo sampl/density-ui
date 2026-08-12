@@ -16,7 +16,7 @@ export const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>(
   (props, ref) => {
     const {
       presentation: presentation = "button-group",
-      size: size = "md",
+      size,
       role = "group",
       ...groupProps
     } = props;

@@ -14,10 +14,7 @@ export type ComboboxButtonEmphasis = DensityEmphasis;
 export type ComboboxButtonSize = DensitySize;
 export type ComboboxInputEmphasis = DensityEmphasis;
 export type ComboboxInputSize = DensitySize;
-export type ComboboxPopupPresentation = Extract<
-  DensityPresentation,
-  "overlay"
->;
+export type ComboboxPopupPresentation = Extract<DensityPresentation, "overlay">;
 export type ComboboxPadding = DensityPadding;
 
 export type ComboboxItem = {
@@ -32,8 +29,8 @@ type ComboboxInputGroupProps = {
   "aria-labelledby"?: string;
   placeholder?: string;
   trigger: React.ReactNode;
-  emphasis: ComboboxInputEmphasis;
-  size: ComboboxInputSize;
+  emphasis?: ComboboxInputEmphasis;
+  size?: ComboboxInputSize;
 };
 
 const ComboboxInputGroup = (props: ComboboxInputGroupProps) => {
@@ -99,8 +96,8 @@ export const Combobox = (props: ComboboxProps) => {
     emptyLabel = "No results",
     trigger = "⌄",
     renderItem,
-    emphasis: emphasis = "primary",
-    size: size = "md",
+    emphasis,
+    size,
     popupPresentation: popupPresentation = "overlay",
     padding = "sm",
     id,

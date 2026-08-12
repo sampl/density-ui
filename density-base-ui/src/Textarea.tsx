@@ -26,9 +26,9 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       label,
       hint,
       fieldOrientation,
-      emphasis: emphasis = "primary",
+      emphasis,
       presentation: presentation = "input",
-      size: size = "md",
+      size,
       ...textareaProps
     } = props;
 

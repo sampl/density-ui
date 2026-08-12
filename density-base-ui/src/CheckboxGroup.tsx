@@ -39,7 +39,7 @@ export const CheckboxGroup = React.forwardRef<
     items,
     renderItem,
     checkboxProps,
-    size: size = "md",
+    size,
     className,
     ...groupProps
   } = props;

@@ -11,16 +11,7 @@ export type ContentProps = React.HTMLAttributes<HTMLElement> & {
 };
 
 export const Content = React.forwardRef<HTMLElement, ContentProps>(
-  function Content(
-    {
-      as,
-      children,
-      emphasis = "primary",
-      size = "md",
-      ...contentProps
-    },
-    ref,
-  ) {
+  function Content({ as, children, emphasis, size, ...contentProps }, ref) {
     const Component = (as ?? "div") as React.ElementType;
 
     return (

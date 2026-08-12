@@ -53,8 +53,8 @@ function TreeRows(props: {
   rowStyle?: React.CSSProperties;
   panelStyle?: React.CSSProperties;
   renderItem?: TreeProps["renderItem"];
-  densityEmphasis: TreeRowEmphasis;
-  densitySize: TreeRowSize;
+  densityEmphasis?: TreeRowEmphasis;
+  densitySize?: TreeRowSize;
 }) {
   const {
     items,
@@ -138,8 +138,8 @@ export const Tree = React.forwardRef<
     rowStyle,
     panelStyle,
     renderItem,
-    emphasis: emphasis = "ghost",
-    size: size = "sm",
+    emphasis,
+    size,
     style,
     ...rootProps
   } = props;

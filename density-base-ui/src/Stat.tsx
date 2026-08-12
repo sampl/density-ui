@@ -21,16 +21,11 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
       orientation = "horizontal",
       unit,
       value,
-      emphasis: emphasis = "primary",
-      size: size = "md",
+      emphasis,
+      size,
       style,
       ...statProps
     } = props;
-    const color =
-      emphasis === "secondary"
-        ? "var(--dn-color-text-secondary)"
-        : "var(--dn-color-text)";
-
     return (
       <span
         ref={ref}
@@ -38,7 +33,6 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
         data-dn-orientation={orientation}
         data-dn-size={size}
         style={{
-          color,
           display: "inline-flex",
           alignItems: orientation === "vertical" ? "flex-start" : "baseline",
           flexDirection: orientation === "vertical" ? "column" : "row",
@@ -51,11 +45,7 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
         {...statProps}
       >
         {label != null ? (
-          <span
-            data-dn-emphasis={emphasis}
-            data-dn-presentation="label"
-            data-dn-size={size}
-          >
+          <span data-dn-emphasis={emphasis} data-dn-presentation="label">
             {label}
           </span>
         ) : null}
@@ -68,15 +58,9 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
             whiteSpace: "nowrap",
           }}
         >
-          <span data-dn-presentation="number" data-dn-size={size}>
-            {value}
-          </span>
+          <span data-dn-presentation="number">{value}</span>
           {unit != null ? (
-            <span
-              data-dn-emphasis={emphasis}
-              data-dn-presentation="label"
-              data-dn-size={size}
-            >
+            <span data-dn-emphasis={emphasis} data-dn-presentation="label">
               {unit}
             </span>
           ) : null}

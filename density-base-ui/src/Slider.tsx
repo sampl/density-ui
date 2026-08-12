@@ -30,7 +30,7 @@ export const Slider = React.forwardRef<
     showValue = false,
     valueLabel,
     renderValue,
-    size: size = "md",
+    size,
     className,
     ...rootProps
   } = props;

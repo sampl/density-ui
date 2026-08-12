@@ -51,13 +51,13 @@ Component-owned styles live beside the owning component, use `density-css` custo
 
 Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and `toggleDensityDebugMode`. These helpers are browser-safe and return inactive state when `document.body` is unavailable.
 
-Controls default to `size="md"`. Button-like controls default to `presentation="button"`, overlay surfaces use the shared `presentation="overlay"` contract from `density-css`, button and toggle groups default to `presentation="button-group"`, and input-like controls default to `presentation="input"`. Checkbox, radio, and switch controls do not render a Density presentation attribute because their anatomy is component-owned.
+Controls use the root `md` presentation context unless an ancestor supplies a size scope. Button-like controls default to `presentation="button"`, overlay surfaces use the shared `presentation="overlay"` contract from `density-css`, button and toggle groups default to `presentation="button-group"`, and input-like controls default to `presentation="input"`. Checkbox, radio, and switch controls do not render a Density presentation attribute because their anatomy is component-owned.
 
 `ChatInput` renders a textarea composer with a submit button. It defaults to a bordered `presentation="input"` wrapper with `padding="md"`, accepts `border={false}` for a flush composer, and lets callers set `submitEmphasis` independently from the input emphasis.
 
 `Dialog`, `AlertDialog`, and `Drawer` use `presentation="overlay"`, `depth="1"`, and `padding="xl"` for their popup surfaces by default.
 
-`Field` accepts one control child and optional `label`, `hint`, and `orientation` props. It renders labels as `data-dn-presentation="label"` with `size="sm"` and `emphasis="primary"`, renders hints with secondary emphasis, and wires generated ids plus `aria-describedby` into the child. Built-in form controls accept `label`, `hint`, and `fieldOrientation`; they only render a `Field` wrapper when a label or hint is provided.
+`Field` accepts one control child and optional `label`, `hint`, and `orientation` props. Labels and hints use the inherited Field size stepped down once (clamped at `2xs`), with primary and secondary emphasis respectively, and generated ids plus `aria-describedby` on the child. Built-in form controls accept `label`, `hint`, and `fieldOrientation`; they only render a `Field` wrapper when a label or hint is provided.
 
 For `Checkbox` and `Switch`, `label` is the outer field label. Use `children` for inline clickable control text.
 
@@ -67,7 +67,7 @@ For `Checkbox` and `Switch`, `label` is the outer field label. Use `children` fo
 
 `Toolbar` defaults to `orientation="horizontal"`, `depth="1"`, `size="md"`, and `padding="md"`. Use `childrenStart`, `childrenMiddle`, and `childrenEnd` to place arbitrary content into start, centered middle, and end slots. With `orientation="vertical"`, those slots become top, centered middle, and bottom. Toolbar does not manage item selection, keyboard navigation, or responsive behavior; callers provide any required semantics, state, and buttons or links.
 
-`Panel` defaults to `size="md"`, `depth="1"`, `orientation="vertical"`, and `padding="md"`. Its `padding` prop accepts `none` or any Density size, independently from `size`. Use `title` for a visible compact panel heading and `nativeTitle` for the native DOM title attribute. Set `padding="none"` for flush layout wrappers. Set `border` to `true` for a full outline border that does not change layout dimensions.
+`Panel` defaults to `depth="1"`, `orientation="vertical"`, and `padding="md"`. Omit `size` and `emphasis` to inherit ancestor presentation scopes; supply either prop to establish an explicit scope for its descendants. Its `padding` prop accepts `none` or any Density size, independently from `size`. Use `title` for a visible compact panel heading and `nativeTitle` for the native DOM title attribute. Set `padding="none"` for flush layout wrappers. Set `border` to `true` for a full outline border that does not change layout dimensions.
 
 `Accordion` renders `Panel` around each expanded item's content so disclosure content uses the same panel presentation contract as standalone panels.
 
@@ -188,7 +188,7 @@ Component fixes
 New components
 
 - Accordion triggers should default to small Toolbars. Add a separate component called Collapsible, also based on Base UI, for a button trigger styled collapsible component similar to accordion.
-- Add a new component called Page Navigation with options for a horizontal menu. Update the readme to add a TODO for vertical menus later.
+- Add a new component called Page Navigation with options for a horizontal menu. Update the readme to add a TODO for vertical menus later. Use this on the Trading example, CMS, and Metrics dashboard
 - Need a resize component to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
 - Add a Skeleton component for loading states. Use it in the native Window component examples, and also in Field instead of a real input box.
 

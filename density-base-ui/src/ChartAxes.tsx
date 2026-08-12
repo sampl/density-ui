@@ -2,22 +2,20 @@ import { format, type ScaleLinear } from "d3";
 import type { DensityEmphasis, DensitySize } from "density-css/contract";
 import type { CartesianScale } from "./chartScales";
 
-const CHART_AXIS_LABEL_SIZE_BY_DENSITY_SIZE: Record<
-  DensitySize,
-  DensitySize
-> = {
-  "2xl": "xl",
-  "2xs": "2xs",
-  "3xl": "2xl",
-  lg: "md",
-  md: "sm",
-  sm: "xs",
-  xl: "lg",
-  xs: "2xs",
-};
+const CHART_AXIS_LABEL_SIZE_BY_DENSITY_SIZE: Record<DensitySize, DensitySize> =
+  {
+    "2xl": "xl",
+    "2xs": "2xs",
+    "3xl": "2xl",
+    lg: "md",
+    md: "sm",
+    sm: "xs",
+    xl: "lg",
+    xs: "2xs",
+  };
 
-export function getChartAxisLabelSize(size: DensitySize) {
-  return CHART_AXIS_LABEL_SIZE_BY_DENSITY_SIZE[size];
+export function getChartAxisLabelSize(size: DensitySize | undefined) {
+  return size == null ? undefined : CHART_AXIS_LABEL_SIZE_BY_DENSITY_SIZE[size];
 }
 
 export function ChartAxes({
@@ -28,8 +26,8 @@ export function ChartAxes({
   xScale,
   yScale,
 }: {
-  densitySize: DensitySize;
-  emphasis: DensityEmphasis;
+  densitySize?: DensitySize;
+  emphasis?: DensityEmphasis;
   height: number;
   width: number;
   xScale: CartesianScale;

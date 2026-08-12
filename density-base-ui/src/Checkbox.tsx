@@ -28,8 +28,8 @@ export const Checkbox = React.forwardRef<
     hint,
     fieldOrientation,
     indicator = "✓",
-    emphasis: emphasis = "secondary",
-    size: size = "md",
+    emphasis,
+    size,
     className,
     ...rootProps
   } = props;

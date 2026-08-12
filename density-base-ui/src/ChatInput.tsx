@@ -59,8 +59,8 @@ const sendIconStyle: React.CSSProperties = {
 export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
   (props, ref) => {
     const {
-      emphasis: emphasis = "primary",
-      size: size = "md",
+      emphasis,
+      size,
       border = true,
       optionsContent,
       padding = "md",
@@ -84,10 +84,7 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
       : null;
 
     return (
-      <div
-        {...borderedDataProps}
-        style={{ ...wrapperStyle, ...borderedStyle }}
-      >
+      <div {...borderedDataProps} style={{ ...wrapperStyle, ...borderedStyle }}>
         <textarea
           ref={ref}
           rows={rows}

@@ -22,3 +22,9 @@
   font-weight: 500;
   width: fit-content;
 }
+
+.dn-base-ui-field-label,
+.dn-base-ui-field-hint {
+  font-size: var(--dn-size-step-down-font);
+  line-height: var(--dn-size-step-down-line);
+}

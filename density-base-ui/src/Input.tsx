@@ -29,9 +29,9 @@ export const Input = React.forwardRef<
     label,
     hint,
     fieldOrientation,
-    emphasis: emphasis = "primary",
+    emphasis,
     presentation: presentation = "input",
-    size: size = "md",
+    size,
     ...inputProps
   } = props;
 

@@ -28,7 +28,8 @@ const transparentBorderDeclarationMatches = (element: HTMLElement) =>
 
       return (
         element.matches(rule.selectorText) &&
-        rule.style.getPropertyValue("border-color") === "transparent"
+        rule.style.getPropertyValue("--dn-emphasis-input-border") ===
+          "transparent"
       );
     }),
   );
@@ -42,7 +43,8 @@ const filledBackgroundDeclarationMatches = (element: HTMLElement) =>
 
       return (
         element.matches(rule.selectorText) &&
-        rule.style.background === "var(--dn-color-surface-hover)"
+        rule.style.getPropertyValue("--dn-emphasis-input-background") ===
+          "var(--dn-color-surface-hover)"
       );
     }),
   );

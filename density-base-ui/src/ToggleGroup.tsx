@@ -19,7 +19,7 @@ export const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
   (props, ref) => {
     const {
       presentation: presentation = "button-group",
-      size: size = "md",
+      size,
       ...groupProps
     } = props;
 

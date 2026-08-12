@@ -31,14 +31,7 @@ export const SectionTabs = React.forwardRef<
   React.ComponentRef<typeof BaseTabs.Root>,
   SectionTabsProps
 >((props, ref) => {
-  const {
-    items,
-    renderTab,
-    renderPanel,
-    size: size = "md",
-    value,
-    ...rootProps
-  } = props;
+  const { items, renderTab, renderPanel, size, value, ...rootProps } = props;
   delete rootProps.emphasis;
 
   return (

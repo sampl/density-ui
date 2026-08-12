@@ -6,9 +6,9 @@ describe("Stat", () => {
   it("applies density size to label, value, and unit", () => {
     render(<Stat label="Revenue" unit="USD" value="$42k" size="xl" />);
 
-    expect(screen.getByText("Revenue").getAttribute("data-dn-size")).toBe("xl");
-    expect(screen.getByText("$42k").getAttribute("data-dn-size")).toBe("xl");
-    expect(screen.getByText("USD").getAttribute("data-dn-size")).toBe("xl");
+    expect(screen.getByText("Revenue").hasAttribute("data-dn-size")).toBe(false);
+    expect(screen.getByText("$42k").hasAttribute("data-dn-size")).toBe(false);
+    expect(screen.getByText("USD").hasAttribute("data-dn-size")).toBe(false);
   });
 
   it("stacks vertical labels while keeping value and unit grouped", () => {

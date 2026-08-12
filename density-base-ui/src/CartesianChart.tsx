@@ -16,8 +16,8 @@ export function CartesianChart({
 }: CartesianChartProps & { kind: CartesianKind }) {
   const areaGradientId = React.useId().replace(/:/g, "");
   const spark = props.spark ?? false;
-  const densitySize = props["size"] ?? "sm";
-  const emphasis = props.emphasis ?? "secondary";
+  const densitySize = props["size"];
+  const emphasis = props.emphasis;
   const fallbackHeight = spark ? SPARK_HEIGHT : (props.height ?? 240);
   const fallbackPlotHeight =
     fallbackHeight - (spark ? 0 : MARGIN.top + MARGIN.bottom);
@@ -141,7 +141,9 @@ export function CartesianChart({
                   role="img"
                   tabIndex={0}
                   onBlur={hideTooltip}
-                  onFocus={(event) => showTooltip(getTooltipValue(datum), event)}
+                  onFocus={(event) =>
+                    showTooltip(getTooltipValue(datum), event)
+                  }
                   onMouseEnter={(event) =>
                     showTooltip(getTooltipValue(datum), event)
                   }

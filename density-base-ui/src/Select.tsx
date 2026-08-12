@@ -60,7 +60,7 @@ export const Select = (props: SelectProps) => {
     triggerLabel,
     icon = defaultSelectIcon,
     renderItem,
-    size: size = "md",
+    size,
     id,
     "aria-describedby": ariaDescribedBy,
     "aria-labelledby": ariaLabelledBy,

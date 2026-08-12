@@ -1,6 +1,7 @@
 import * as React from "react";
 import type {
   DensityDepth,
+  DensityEmphasis,
   DensityPadding,
   DensitySize,
 } from "density-css/contract";
@@ -13,6 +14,7 @@ export type PanelSize = DensitySize;
 export type PanelProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> & {
   border?: PanelBorder;
   depth?: PanelDepth;
+  emphasis?: DensityEmphasis;
   orientation?: PanelOrientation;
   nativeTitle?: string;
   padding?: DensityPadding;
@@ -25,10 +27,11 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
     {
       border = false,
       depth = "1",
+      emphasis,
       orientation = "vertical",
       nativeTitle,
       padding,
-      size = "md",
+      size,
       style,
       title,
       children,
@@ -44,6 +47,7 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
         ref={ref}
         data-dn-border={borderAttribute}
         data-dn-depth={depth}
+        data-dn-emphasis={emphasis}
         data-dn-padding={resolvedPadding}
         data-dn-presentation="panel"
         data-dn-size={size}
@@ -59,11 +63,7 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
         {...panelProps}
       >
         {title != null ? (
-          <span
-            data-dn-emphasis="secondary"
-            data-dn-presentation="label"
-            data-dn-size="2xs"
-          >
+          <span data-dn-emphasis="secondary" data-dn-presentation="label">
             {title}
           </span>
         ) : null}
