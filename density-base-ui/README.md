@@ -95,7 +95,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Toggle`
 - `ToggleGroup`
 - `Tooltip` uses pill presentation for its popup surface.
-- `Tree` is a neutral, controlled nested disclosure list built from Base UI accordion primitives. It stacks root rows and nested children vertically by default, uses ghost button presentation for every row, and supports optional start and end item content for consumer-owned icons, badges, and actions. Selection and expansion are independent: selected rows receive a fill and the standard focus outline identifies keyboard focus; chevrons alone communicate branch state. Consumers such as the IDE own file and folder icon choices.
+- `Tree` is a neutral, controlled nested disclosure list built from Base UI accordion primitives. It keeps root rows and nested children flush and full width by default. Rows are transparent unless an item supplies `depth`; optional `childrenStart` and `childrenEnd` content stays outside the chevron-only disclosure trigger, so consumer actions cannot change branch state. Labels can use `onSelect` independently from expansion, while chevrons alone communicate and control branch state. Consumers such as the IDE own file and folder icon choices.
 - `WindowMockup` uses a native `div` for empty desktop app window previews.
 
 Future components should keep the public API high-level:
@@ -132,6 +132,7 @@ Component edits
 - Replace Tree's accordion-based internal foundation with a dedicated headless tree primitive once the chosen library can preserve Density's controlled API, independent selection and expansion, keyboard behavior, and neutral start/end item slots.
 - Define and test the next Tree interaction contract for independently selected and expanded branches, including whether labels select/navigate and chevrons exclusively expand/collapse. Preserve the current rendered examples until a replacement implementation has been visually verified.
 - Add configurable Drawer sides after the responsive right-side desktop and bottom-sheet mobile behavior has been validated in product use.
+- Charts should change the axis labels to match the chart size, not just the chart title
 
 ---
 
