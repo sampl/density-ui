@@ -25,8 +25,10 @@ export type { ScatterPlotProps } from "./ScatterPlot";
 export { Accordion } from "./Accordion";
 export type {
   AccordionItem,
+  AccordionHeaderDepth,
+  AccordionPanelDepth,
+  AccordionPanelPadding,
   AccordionProps,
-  AccordionTriggerEmphasis,
   AccordionTriggerSize,
 } from "./Accordion";
 export { AlertDialog } from "./AlertDialog";

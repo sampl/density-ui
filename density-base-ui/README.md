@@ -48,7 +48,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 
 ## Components
 
-- `Accordion` is controlled through `value` and `onValueChange`. Its compact toolbar-like headers use `data-dn-presentation="button"`, include optional start and end content, and show a subtle fill while open. Header and expanded-panel emphasis are configured separately. Expanded content renders in `Panel` with `padding="sm"` by default; callers may set panel padding to `none` for flush sidebar compositions.
+- `Accordion` is controlled through `value` and `onValueChange`, fills its available width, and keeps its square-edged triggers flush with each other and their panels. Its compact toolbar-like headers use `data-dn-presentation="button"`, include a panel-style border, support optional start and end content, and use depth `1` by default. Expanded content renders in a bordered `Panel` at depth `2` with `padding="sm"` by default; callers may set per-item panel padding to `none` for flush sidebar compositions.
 - `AlertDialog` uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default.
 - `AreaChart` accepts data objects rather than SVG children, requires `aria-label`, uses responsive SVG/D3 internals, and supports a zero-baseline or padded data-range y-axis.
 - `Avatar`
@@ -125,7 +125,7 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 
 ### Private beta
 
-Look for components that offer a renderFoo prop, ie renderValue on Slider, and remove support for all of these including their examples. Run any ambiguous ones by me first.
+Look for components that offer a renderFoo prop, ie renderValue on Slider, and remove support for all of these including their examples. Run any ambiguous ones by me first. add custom render props as a TODO in the readme for later
 
 Component edits
 
