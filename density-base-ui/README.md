@@ -48,7 +48,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 
 ## Components
 
-- `Accordion` renders `Panel` around each expanded item's content so disclosure content uses the same panel presentation contract as standalone panels.
+- `Accordion` is controlled through `value` and `onValueChange`. Its compact toolbar-like headers use `data-dn-presentation="button"`, include optional start and end content, and show a subtle fill while open. Header and expanded-panel emphasis are configured separately. Expanded content renders in `Panel` with `padding="sm"` by default; callers may set panel padding to `none` for flush sidebar compositions.
 - `AlertDialog` uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default.
 - `AreaChart` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
 - `Avatar`
@@ -95,7 +95,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Toggle`
 - `ToggleGroup`
 - `Tooltip` uses pill presentation for its popup surface.
-- `Tree` composes Base UI accordion primitives internally for simple nested disclosure lists. It stacks root rows and nested children vertically by default, while allowing callers to override root and panel layout styles.
+- `Tree` is a neutral, controlled nested disclosure list built from Base UI accordion primitives. It stacks root rows and nested children vertically by default, uses ghost button presentation for every row, and supports optional start and end item content for consumer-owned icons, badges, and actions. Selection and expansion are independent: selected rows receive a fill and the standard focus outline identifies keyboard focus; chevrons alone communicate branch state. Consumers such as the IDE own file and folder icon choices.
 - `WindowMockup` uses a native `div` for empty desktop app window previews.
 
 Future components should keep the public API high-level:
@@ -128,6 +128,8 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 Component edits
 
 - Fix and test size inheritance for grouped controls. `ToggleGroup size="xs"` should make child `Toggle` text, height, and padding match an explicit `Toggle size="xs"` without passing size to every child. The ToggleGroup size docs demo and the Metrics dashboard both showed grouped toggle text staying too large relative to button sizing, so add durable presentation-style coverage for inherited size scopes before changing examples.
+- Replace Tree's accordion-based internal foundation with a dedicated headless tree primitive once the chosen library can preserve Density's controlled API, independent selection and expansion, keyboard behavior, and neutral start/end item slots.
+- Define and test the next Tree interaction contract for independently selected and expanded branches, including whether labels select/navigate and chevrons exclusively expand/collapse.
 
 Charts
 
@@ -155,7 +157,7 @@ Component fixes
 
 New components
 
-- Accordion triggers should default to small Toolbars. Add a separate component called Collapsible, also based on Base UI, for a button trigger styled collapsible component similar to accordion.
+- Add a separate component called Collapsible, also based on Base UI, for a button trigger styled collapsible component similar to accordion.
 - Add advanced vertical PageNavigation patterns for nested, collapsible, or richer sidebar menus.
 - Need a resize component to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
 - Add a Skeleton component for loading states. Use it in the native Window component examples, and also in Field instead of a real input box.
