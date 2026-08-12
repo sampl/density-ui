@@ -86,7 +86,8 @@ Review `pnpm report:variables` before removing or reclassifying definition-only 
 
 ## Private alpha
 
-- DONE FOR NOW
+- Change debug styling so it removes fill color too, and make the dark mode debug color more saturated red like the light color.
+- Add svg line thickness styles related to the size prop so very small size wrappers enforce thin lines and larger size wrappers encorce somewhat thicker ones (but never very thick)
 
 ---
 

@@ -128,19 +128,18 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 Component edits
 
 - Replace Tree's accordion-based internal foundation with a dedicated headless tree primitive once the chosen library can preserve Density's controlled API, independent selection and expansion, keyboard behavior, and neutral start/end item slots.
-- Define and test the next Tree interaction contract for independently selected and expanded branches, including whether labels select/navigate and chevrons exclusively expand/collapse.
+- Define and test the next Tree interaction contract for independently selected and expanded branches, including whether labels select/navigate and chevrons exclusively expand/collapse. Preserve the current rendered examples until a replacement implementation has been visually verified.
 - add more content to "Content continues beneath the fade." so we can actually see the fade
 - page navigation styles - "selected" nav items should not be outlined but look more like secondary emphasis buttons. we should have selected states for all button emphasis types separate from active or focused
 - page tab styles - there's a weird underline happening, ask me if you can't see it
 - progress should support different colors for the progress bar inner element based on emphasis
-- section tabs should each be as wide as they need to be to accommodate their content, do not truncate execept for quite wide content
+- section tabs should each be as wide as they need to be to accommodate their content, do not truncate except for quite wide content
 - select lists should have the chevron on the very end, not in the middle-ish. maybe a flexbox bug?
 - the numbers on stats seem to have lost their color recently, they should match the text color of the parent (like the labels) unless overridden
 - do not support a custom thumb prop on Switch. the Switch also seems to be not responding to emphasis or size props, please verify in browser
-
-Charts
-
-- DONE FOR NOW
+- childrenStart on a Timeline item should replace the timeline dot
+- Panels currently scroll. Let’s use ScrollArea for scrolling panels.
+- Drawer should have a side prop and be draggable with a handle to close on mobile.
 
 ---
 
@@ -168,6 +167,8 @@ New components
 - Add advanced vertical PageNavigation patterns for nested, collapsible, or richer sidebar menus.
 - Need a resize component to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
 - Add a Skeleton component for loading states. Use it in the native Window component examples, and also in Field instead of a real input box.
+- Chat reasoning
+- Chat embed files list
 
 - Add component: number input field
 - Add component: navigation menu
