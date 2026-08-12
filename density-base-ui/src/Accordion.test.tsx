@@ -26,6 +26,10 @@ describe("Accordion", () => {
     await user.click(trigger);
 
     expect(trigger.getAttribute("aria-expanded")).toBe("true");
-    expect(screen.getByText("Usage panel")).toBeTruthy();
+    expect(
+      screen
+        .getByText("Usage panel")
+        .closest('[data-dn-presentation="panel"]'),
+    ).toBeTruthy();
   });
 });

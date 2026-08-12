@@ -82,7 +82,6 @@ export type ComboboxProps = React.ComponentPropsWithoutRef<
   placeholder?: string;
   emptyLabel?: React.ReactNode;
   trigger?: React.ReactNode;
-  indicator?: React.ReactNode;
   renderItem?: (item: ComboboxItem) => React.ReactNode;
   emphasis?: ComboboxInputEmphasis;
   size?: ComboboxInputSize;
@@ -99,7 +98,6 @@ export const Combobox = (props: ComboboxProps) => {
     placeholder,
     emptyLabel = "No results",
     trigger = "⌄",
-    indicator = "✓",
     renderItem,
     emphasis: emphasis = "primary",
     size: size = "md",
@@ -144,19 +142,20 @@ export const Combobox = (props: ComboboxProps) => {
             </BaseCombobox.Empty>
             <BaseCombobox.List className="dn-base-ui-combobox-list">
               {(item: ComboboxItem) => (
-                <ListItem
-                  as={BaseCombobox.Item}
+                <BaseCombobox.Item
                   key={item.value}
-                  className="dn-base-ui-combobox-item"
-                  title={renderItem ? renderItem(item) : item.label}
-                  childrenStart={
-                    <BaseCombobox.ItemIndicator className="dn-base-ui-combobox-item-indicator">
-                      {indicator}
-                    </BaseCombobox.ItemIndicator>
-                  }
                   value={item}
                   disabled={item.disabled}
-                  size={size}
+                  render={(itemProps, state) => (
+                    <ListItem
+                      {...itemProps}
+                      as="div"
+                      active={state.selected}
+                      className="dn-base-ui-combobox-item"
+                      title={renderItem ? renderItem(item) : item.label}
+                      size={size}
+                    />
+                  )}
                 />
               )}
             </BaseCombobox.List>

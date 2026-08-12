@@ -1,31 +1,82 @@
-import { describe, expect, it } from "vitest";
+import * as React from "react";
 import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 import { Toolbar } from "./index";
 
 describe("Toolbar", () => {
-  it("renders Toolbar Density layout contracts", () => {
+  it("renders the default horizontal three-slot layout", () => {
     render(
-      <Toolbar childrenStart="Left tools" childrenEnd="Right tools">
-        Middle tools
-      </Toolbar>,
+      <Toolbar
+        aria-label="Document actions"
+        childrenEnd="End tools"
+        childrenMiddle="Middle tools"
+        childrenStart="Start tools"
+      />,
     );
 
     const toolbar = screen.getByText("Middle tools").closest("[data-dn-depth]");
     expect(toolbar?.getAttribute("data-dn-depth")).toBe("1");
-    expect(toolbar?.getAttribute("data-dn-size")).toBe("lg");
+    expect(toolbar?.getAttribute("data-dn-presentation")).toBe("toolbar");
+    expect(toolbar?.getAttribute("data-dn-size")).toBe("md");
+    expect(toolbar?.getAttribute("aria-label")).toBe("Document actions");
     expect(toolbar?.getAttribute("data-dn-padding")).toBe("md");
     expect((toolbar as HTMLElement | null)?.style.padding).toBe(
       "var(--dn-size-control-pad)",
     );
-    expect(screen.getByText("Left tools")).toBeTruthy();
-    expect(screen.getByText("Right tools")).toBeTruthy();
+    expect((toolbar as HTMLElement | null)?.style.gridTemplateColumns).toBe(
+      "1fr auto 1fr",
+    );
+    expect((toolbar as HTMLElement | null)?.style.gridTemplateRows).toBe("");
+
+    const slots = Array.from(toolbar?.children ?? []);
+    expect(slots.map((slot) => slot.textContent)).toEqual([
+      "Start tools",
+      "Middle tools",
+      "End tools",
+    ]);
+    expect((slots[0] as HTMLElement).style.justifySelf).toBe("start");
+    expect((slots[1] as HTMLElement).style.justifySelf).toBe("center");
+    expect((slots[2] as HTMLElement).style.justifySelf).toBe("end");
   });
 
-  it("supports an explicit flush layout", () => {
-    const { container } = render(<Toolbar padding="none" />);
+  it("renders vertical slots as top, middle, and bottom", () => {
+    render(
+      <Toolbar
+        childrenEnd="Bottom tools"
+        childrenMiddle="Middle tools"
+        childrenStart="Top tools"
+        orientation="vertical"
+      />,
+    );
+
+    const toolbar = screen.getByText("Middle tools").closest("[data-dn-depth]");
+    expect((toolbar as HTMLElement | null)?.style.gridTemplateColumns).toBe("");
+    expect((toolbar as HTMLElement | null)?.style.gridTemplateRows).toBe(
+      "1fr auto 1fr",
+    );
+
+    const slots = Array.from(toolbar?.children ?? []);
+    expect(slots.map((slot) => slot.textContent)).toEqual([
+      "Top tools",
+      "Middle tools",
+      "Bottom tools",
+    ]);
+    expect((slots[0] as HTMLElement).style.alignSelf).toBe("start");
+    expect((slots[1] as HTMLElement).style.alignSelf).toBe("center");
+    expect((slots[2] as HTMLElement).style.alignSelf).toBe("end");
+  });
+
+  it("supports explicit Density layout props and ref forwarding", () => {
+    const toolbarRef = React.createRef<HTMLDivElement>();
+    const { container } = render(
+      <Toolbar depth="3" padding="none" ref={toolbarRef} size="lg" />,
+    );
 
     const toolbar = container.firstElementChild as HTMLElement;
+    expect(toolbarRef.current).toBe(toolbar);
+    expect(toolbar.getAttribute("data-dn-depth")).toBe("3");
     expect(toolbar.getAttribute("data-dn-padding")).toBe("none");
+    expect(toolbar.getAttribute("data-dn-size")).toBe("lg");
     expect(toolbar.style.padding).toBe("var(--dn-size-control-pad)");
   });
 });

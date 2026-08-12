@@ -154,7 +154,7 @@ export type {
 export { Panel } from "./Panel";
 export type {
   PanelDepth,
-  PanelDirection,
+  PanelOrientation,
   PanelProps,
   PanelSize,
 } from "./Panel";
@@ -230,7 +230,7 @@ export type {
   ToggleGroupSize,
 } from "./ToggleGroup";
 export { Toolbar } from "./Toolbar";
-export type { ToolbarProps } from "./Toolbar";
+export type { ToolbarOrientation, ToolbarProps } from "./Toolbar";
 export { Tooltip } from "./Tooltip";
 export type {
   TooltipPadding,

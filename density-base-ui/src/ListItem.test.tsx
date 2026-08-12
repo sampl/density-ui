@@ -10,6 +10,7 @@ describe("ListItem", () => {
         subtitle="Primary region"
         childrenStart={<span aria-label="Start slot">S</span>}
         childrenEnd={<span aria-label="End slot">E</span>}
+        active
         size="lg"
       />,
     );
@@ -19,6 +20,7 @@ describe("ListItem", () => {
     });
     expect(item.getAttribute("data-dn-presentation")).toBe("button");
     expect(item.getAttribute("data-dn-emphasis")).toBe("ghost");
+    expect(item.getAttribute("data-dn-active")).toBe("");
     expect(item.getAttribute("data-dn-size")).toBe("lg");
     expect(
       screen.getByText("Database cluster").getAttribute("data-dn-presentation"),

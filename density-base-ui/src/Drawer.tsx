@@ -51,7 +51,7 @@ export const Drawer = (props: DrawerProps) => {
     size: size = "md",
     depth = "1",
     popupPresentation: popupPresentation = "overlay",
-    padding = "md",
+    padding = "xl",
     ...rootProps
   } = props;
 

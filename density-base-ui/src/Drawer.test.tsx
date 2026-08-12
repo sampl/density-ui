@@ -5,7 +5,7 @@ import { Drawer } from "./index";
 
 describe("Drawer", () => {
   it.each([
-    [undefined, "md"],
+    [undefined, "xl"],
     ["none", "none"],
   ] as const)(
     "applies %s padding to its popup",

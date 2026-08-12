@@ -5,15 +5,15 @@ import type {
   DensitySize,
 } from "density-css/contract";
 
-export type PanelDirection = "row" | "column";
+export type PanelOrientation = "horizontal" | "vertical";
 export type PanelDepth = DensityDepth;
-export type PanelBorder = boolean | "top" | "right" | "bottom" | "left";
+export type PanelBorder = boolean;
 export type PanelSize = DensitySize;
 
 export type PanelProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> & {
   border?: PanelBorder;
   depth?: PanelDepth;
-  direction?: PanelDirection;
+  orientation?: PanelOrientation;
   nativeTitle?: string;
   padding?: DensityPadding;
   size?: PanelSize;
@@ -25,7 +25,7 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
     {
       border = false,
       depth = "1",
-      direction = "column",
+      orientation = "vertical",
       nativeTitle,
       padding,
       size = "md",
@@ -37,7 +37,7 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
     ref,
   ) {
     const resolvedPadding = padding ?? "md";
-    const borderAttribute = border === true ? "" : border || undefined;
+    const borderAttribute = border ? "" : undefined;
 
     return (
       <div
@@ -50,7 +50,7 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
         title={nativeTitle}
         style={{
           display: "flex",
-          flexDirection: direction,
+          flexDirection: orientation === "horizontal" ? "row" : "column",
           gap: "var(--dn-size-control-gap)",
           padding: "var(--dn-size-control-pad)",
           width: "100%",

@@ -31,6 +31,16 @@ describe("Select", () => {
     expect(comfortableOption.getAttribute("data-dn-presentation")).toBe(
       "button",
     );
+    expect(
+      (
+        await screen.findByRole("option", {
+          name: "Compact",
+        })
+      ).getAttribute("data-dn-active"),
+    ).toBe("");
+    expect(
+      screen.getByRole("option", { name: "Compact" }).textContent,
+    ).toBe("Compact");
 
     await user.click(comfortableOption);
 
