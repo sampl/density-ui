@@ -2,7 +2,7 @@
    It overrides the shared button's fixed height so two-line rows expand,
    while max-width plus minmax(0, 1fr) keeps title/subtitle truncation stable. */
 .dn-base-ui-list-item {
-  display: inline-grid;
+  display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   justify-content: stretch;

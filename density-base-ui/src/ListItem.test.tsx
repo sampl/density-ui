@@ -1,6 +1,9 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { ListItem } from "./index";
+
+const listItemStyles = readFileSync("./src/ListItem.css", "utf8");
 
 describe("ListItem", () => {
   it("renders ListItem with title, subtitle, slots, and Density attributes", () => {
@@ -86,5 +89,16 @@ describe("ListItem", () => {
         .getByRole("button", { name: "Explicit" })
         .getAttribute("data-dn-emphasis"),
     ).toBe("secondary");
+  });
+
+  it("uses a full-width grid row by default", () => {
+    render(<ListItem title="Full-width row" />);
+
+    const item = screen.getByRole("button", { name: "Full-width row" });
+
+    expect(item.classList.contains("dn-base-ui-list-item")).toBe(true);
+    expect(listItemStyles).toMatch(
+      /\.dn-base-ui-list-item\s*\{[^}]*display:\s*grid;[^}]*width:\s*100%;[^}]*max-width:\s*100%;/s,
+    );
   });
 });

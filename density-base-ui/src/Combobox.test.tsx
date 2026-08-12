@@ -5,6 +5,20 @@ import { Combobox } from "./index";
 import { densityItems } from "./test/componentFixtures";
 
 describe("Combobox", () => {
+  it("renders without a manual dropdown button", () => {
+    render(
+      <Combobox
+        items={densityItems}
+        placeholder="Pick density"
+        value=""
+        onValueChange={() => {}}
+      />,
+    );
+
+    expect(screen.getByRole("combobox")).toBeTruthy();
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
   it("filters Combobox options and calls onValueChange for an enabled option", async () => {
     const onValueChange = vi.fn();
     const user = userEvent.setup();

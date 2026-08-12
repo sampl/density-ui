@@ -78,8 +78,6 @@ export { ChatInput } from "./ChatInput";
 export type { ChatInputProps } from "./ChatInput";
 export { Combobox } from "./Combobox";
 export type {
-  ComboboxButtonEmphasis,
-  ComboboxButtonSize,
   ComboboxInputEmphasis,
   ComboboxInputSize,
   ComboboxItem,

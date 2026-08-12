@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import {
@@ -11,7 +12,26 @@ import {
 } from "./index";
 import { densityItems } from "./test/componentFixtures";
 
+const fieldStyles = readFileSync("./src/Field.css", "utf8");
+
 describe("field labels and hints", () => {
+  it("centers horizontal field labels against their controls", () => {
+    render(
+      <Field label="Project code" orientation="horizontal">
+        <Input value="BEA" onChange={() => {}} />
+      </Field>,
+    );
+
+    const label = screen.getByText("Project code");
+
+    expect(label.closest(".dn-base-ui-field")?.getAttribute("data-dn-field-orientation")).toBe(
+      "horizontal",
+    );
+    expect(fieldStyles).toMatch(
+      /\[data-dn-field-orientation="horizontal"\][\s\S]*?>\s*\.dn-base-ui-field-label\s*\{[\s\S]*?padding-block-start:\s*calc\([\s\S]*?var\(--dn-size-current-control-height\)[\s\S]*?var\(--dn-size-step-down-line\)[\s\S]*?\/\s*2[\s\S]*?\);/,
+    );
+  });
+
   it("associates a generated field label and hint with its control", () => {
     render(
       <Field label="Project name" hint="Use the customer-facing name.">

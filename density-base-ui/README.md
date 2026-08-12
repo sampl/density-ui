@@ -59,7 +59,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `CheckboxGroup` accepts `size` for the option size and uses private control anatomy styles.
 - `ChatInput` renders a textarea composer with a submit button. It defaults to a bordered `presentation="input"` wrapper with `padding="md"`, accepts `border={false}` for a flush composer, and lets callers set `submitEmphasis` independently from input emphasis.
 - `ChatMessage`
-- `Combobox`
+- `Combobox` uses its text input as the only open and filter control; it has no separate dropdown button.
 - `Content` renders prose-like children with `data-dn-presentation="content"` and an optional `as` element.
 - `ContextMenu`
 - `Dialog` uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default.
@@ -70,7 +70,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Histogram` accepts numeric values, requires `aria-label`, and uses responsive SVG/D3 internals.
 - `Input` defaults to `presentation="input"`.
 - `LineChart` accepts data objects rather than SVG children, requires `aria-label`, uses responsive SVG/D3 internals, and supports a zero-baseline or padded data-range y-axis.
-- `ListItem` is the shared row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"` and `data-dn-emphasis="ghost"`, while title and subtitle use nested label spans for predictable sizing and truncation. The subtitle renders one size smaller than the ListItem size, clamped at `2xs`; use `as` when a Base UI primitive needs ListItem anatomy without losing its accessibility behavior.
+- `ListItem` is the shared full-width row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"` and `data-dn-emphasis="ghost"`, while title and subtitle use nested label spans for predictable sizing and truncation. The subtitle renders one size smaller than the ListItem size, clamped at `2xs`; use `as` when a Base UI primitive needs ListItem anatomy without losing its accessibility behavior.
 - `LoadingSpinner` renders a size-aware progress indicator with an optional accessible label.
 - `MacTrafficLights` uses native button elements for macOS-style window controls.
 - `PageNavigation` uses a native `nav` landmark and a list of native anchors or buttons for app and page menus. It owns horizontal and vertical layout, controlled active state, disabled items, and leading or trailing item content. Items hug their contents rather than stretching across their grid. Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons.
@@ -134,14 +134,11 @@ Other component edits
 - Add configurable Drawer sides after the responsive right-side desktop and bottom-sheet mobile behavior has been validated in product use.
 - Add optional time and actions React Node to chat messages and show it underneath. In the examples add small ghost buttons for copy and refresh in the actions prop.
 - Support secondary text prop for checkboxes, checkbox groups, and radios
-- Remove the open button from the combo box
-- For horizontal orientation of field, move the label down a bit so it’s even with the inputs
 - Grill me about what I want from the content wrapper component
 - Fix dialog styles. Do we need all the dialog props? Separate the triggers from the dialog, no trigger prop. the only way to trigger a dialog is a controlled state.
 - Drawer - all example drawers should have the same Lorem ipsum text and then a full width button that’s says “ok”. Allow drawer dragging from anywhere in the drawer
 - Field needs error states
 - Inputs need prefixes and suffixes, icons (like search)
-- List item should be full width by default
 - Define a controlled, trigger-free `Popover` and `PreviewCard` anchoring contract, then remove their trigger props without losing accessible positioning.
 - Select dropdown items get cut off, please investigate. Select with primary emphasis has unreadable text in dark mode, it’s not inheriting text correctly
 - remove combobox emphasis for the popover, only the target if anything

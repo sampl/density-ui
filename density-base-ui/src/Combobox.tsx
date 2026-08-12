@@ -10,8 +10,6 @@ import { Field, type FieldOrientation } from "./Field";
 import { ListItem } from "./ListItem";
 import "./Combobox.css";
 
-export type ComboboxButtonEmphasis = DensityEmphasis;
-export type ComboboxButtonSize = DensitySize;
 export type ComboboxInputEmphasis = DensityEmphasis;
 export type ComboboxInputSize = DensitySize;
 export type ComboboxPopupPresentation = Extract<DensityPresentation, "overlay">;
@@ -28,7 +26,6 @@ type ComboboxInputGroupProps = {
   "aria-describedby"?: string;
   "aria-labelledby"?: string;
   placeholder?: string;
-  trigger: React.ReactNode;
   emphasis?: ComboboxInputEmphasis;
   size?: ComboboxInputSize;
 };
@@ -39,13 +36,12 @@ const ComboboxInputGroup = (props: ComboboxInputGroupProps) => {
     "aria-describedby": ariaDescribedBy,
     "aria-labelledby": ariaLabelledBy,
     placeholder,
-    trigger,
     emphasis: emphasis,
     size: size,
   } = props;
 
   return (
-    <BaseCombobox.InputGroup className="dn-base-ui-combobox-input-group">
+    <BaseCombobox.InputGroup>
       <BaseCombobox.Input
         className="dn-base-ui-combobox-input"
         id={id}
@@ -55,12 +51,6 @@ const ComboboxInputGroup = (props: ComboboxInputGroupProps) => {
         data-dn-emphasis={emphasis}
         data-dn-presentation="input"
         data-dn-size={size}
-      />
-      <ListItem
-        as={BaseCombobox.Trigger}
-        className="dn-base-ui-combobox-trigger"
-        title={trigger}
-        size={size}
       />
     </BaseCombobox.InputGroup>
   );
@@ -78,7 +68,6 @@ export type ComboboxProps = React.ComponentPropsWithoutRef<
   fieldOrientation?: FieldOrientation;
   placeholder?: string;
   emptyLabel?: React.ReactNode;
-  trigger?: React.ReactNode;
   emphasis?: ComboboxInputEmphasis;
   size?: ComboboxInputSize;
   popupPresentation?: ComboboxPopupPresentation;
@@ -93,7 +82,6 @@ export const Combobox = (props: ComboboxProps) => {
     fieldOrientation,
     placeholder,
     emptyLabel = "No results",
-    trigger = "⌄",
     emphasis,
     size,
     popupPresentation: popupPresentation = "overlay",
@@ -110,7 +98,6 @@ export const Combobox = (props: ComboboxProps) => {
       aria-describedby={ariaDescribedBy}
       aria-labelledby={ariaLabelledBy}
       placeholder={placeholder}
-      trigger={trigger}
       emphasis={emphasis}
       size={size}
     />

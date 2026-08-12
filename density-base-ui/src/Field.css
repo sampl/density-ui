@@ -12,6 +12,13 @@
   grid-template-columns: max-content minmax(0, 1fr);
 }
 
+.dn-base-ui-field[data-dn-field-orientation="horizontal"]
+  > .dn-base-ui-field-label {
+  padding-block-start: calc(
+    (var(--dn-size-current-control-height) - var(--dn-size-step-down-line)) / 2
+  );
+}
+
 .dn-base-ui-field-control {
   display: grid;
   gap: calc(var(--dn-size-control-gap) * 0.75);
