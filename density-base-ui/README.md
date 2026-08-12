@@ -10,19 +10,7 @@ React components built with Base UI for Density, a design system for data-dense 
 - Imports `density-css` so wrapped components receive the shared styles
 - Owns private component stylesheets for anatomy and interaction details that do not yet belong in the shared CSS API
 - Exports one React component per Density component, even when the implementation composes multiple Base UI primitives
-- `Textarea` uses a native textarea element until Base UI provides a textarea primitive
-- `Badge`, `Content`, and `Timeline` use native elements for compact status labels, rich text blocks, and ordered activity streams
-- `ButtonGroup` uses a native `div` because Base UI does not provide a button group primitive
-- `MacTrafficLights` uses native button elements for macOS-style window controls
-- `PageNavigation` uses native nav, anchor, and button elements for app and page navigation menus
-- `PageTabs` uses native button elements for document-style page tab strips
-- `Panel` uses a native `div` for flex layout containers with optional padding
-- `Toolbar` uses a native `div` with start, middle, and end child slots in horizontal or vertical layouts
-- `WindowMockup` uses a native `div` for empty desktop app window previews
-- `Tree` composes Base UI accordion primitives internally for simple nested disclosure lists
 - Debug mode helpers set or remove `data-dn-debug-mode` on `document.body` for Density CSS diagnostics
-- `Field` uses native elements for shared form labels, hints, and vertical or horizontal field layout
-- Charts are responsive SVG wrappers backed by D3 scales and shapes; their frame, scales, axes, tooltip, and empty state are private shared modules
 
 ## API
 
@@ -48,8 +36,6 @@ Density props map directly to Density CSS attributes:
 
 `size` and `emphasis` are inherited presentation scopes in the light DOM. When a size-aware or emphasis-aware component omits either prop, it uses the nearest ancestor `data-dn-size` or `data-dn-emphasis` value; without a scope, Density's root presentation defaults apply. Supplying a prop renders an explicit child attribute and overrides the ancestor scope.
 
-Fields inherit their surrounding size context. Their labels and hints render one Density size smaller, clamped at `2xs`; an explicitly sized control remains an independent override. Panels only establish a size or emphasis scope when the corresponding prop is supplied, so an unscoped Panel continues its parent context.
-
 Scopes do not cross React portals or Shadow DOM. Give overlay content explicit `size` and `emphasis` props when it must match a surrounding scope.
 
 ## Styles
@@ -60,87 +46,57 @@ Component-owned styles live beside the owning component, use `density-css` custo
 
 Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and `toggleDensityDebugMode`. These helpers are browser-safe and return inactive state when `document.body` is unavailable.
 
-Controls use the root `md` presentation context unless an ancestor supplies a size scope. Button-like controls default to `presentation="button"`, overlay surfaces use the shared `presentation="overlay"` contract from `density-css`, button and toggle groups default to `presentation="button-group"`, and input-like controls default to `presentation="input"`. Checkbox, radio, and switch controls do not render a Density presentation attribute because their anatomy is component-owned.
+## Components
 
-`ChatInput` renders a textarea composer with a submit button. It defaults to a bordered `presentation="input"` wrapper with `padding="md"`, accepts `border={false}` for a flush composer, and lets callers set `submitEmphasis` independently from the input emphasis.
-
-`Dialog`, `AlertDialog`, and `Drawer` use `presentation="overlay"`, `depth="1"`, and `padding="xl"` for their popup surfaces by default.
-
-`Field` accepts one control child and optional `label`, `hint`, and `orientation` props. Labels and hints use the inherited Field size stepped down once (clamped at `2xs`), with primary and secondary emphasis respectively, and generated ids plus `aria-describedby` on the child. Built-in form controls accept `label`, `hint`, and `fieldOrientation`; they only render a `Field` wrapper when a label or hint is provided.
-
-For `Checkbox` and `Switch`, `label` is the outer field label. Use `children` for inline clickable control text.
-
-`CheckboxGroup` and `RadioGroup` accept `size` for the option size. `Radio` remains available as a compatibility alias for `RadioGroup`.
-
-`Checkbox`, `CheckboxGroup`, `RadioGroup`, `Slider`, and `Switch` use private component styles for their control anatomy while keeping colors, spacing, focus, and sizing driven by Density CSS variables.
-
-`Toolbar` defaults to `orientation="horizontal"`, `depth="1"`, `size="md"`, and `padding="md"`. Use `childrenStart`, `childrenMiddle`, and `childrenEnd` to place arbitrary content into start, centered middle, and end slots. With `orientation="vertical"`, those slots become top, centered middle, and bottom. Toolbar does not manage item selection, keyboard navigation, or responsive behavior; callers provide any required semantics, state, and buttons or links.
-
-`PageNavigation` renders semantic page or app menus with a native `nav` landmark and a list of native anchors or buttons. Use it for product sections, dashboards, and sidebar navigation. It owns horizontal and vertical layout, controlled active state, disabled items, and leading or trailing item content. Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons. Use `PageTabs` instead for document-style tab strips such as editor buffers or terminal pages.
-
-`Panel` defaults to `depth="1"`, `orientation="vertical"`, and `padding="md"`. Omit `size` and `emphasis` to inherit ancestor presentation scopes; supply either prop to establish an explicit scope for its descendants. Its `padding` prop accepts `none` or any Density size, independently from `size`. Use `title` for a visible compact panel heading and `nativeTitle` for the native DOM title attribute. Set `padding="none"` for flush layout wrappers. Set `border` to `true` for a full outline border that does not change layout dimensions.
-
-`Accordion` renders `Panel` around each expanded item's content so disclosure content uses the same panel presentation contract as standalone panels.
-
-`Tree` stacks root rows and nested children vertically by default, while still allowing callers to override root and panel layout styles.
-
-Supported components:
-
-- `Accordion`
-- `AlertDialog`
+- `Accordion` renders `Panel` around each expanded item's content so disclosure content uses the same panel presentation contract as standalone panels.
+- `AlertDialog` uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default.
+- `AreaChart` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
 - `Avatar`
-- `Badge`
-- `Button`
-- `BarChart`
-- `ButtonGroup`
-- `Checkbox`
-- `CheckboxGroup`
-- `ChatInput`
+- `Badge` renders short status text with `data-dn-presentation="pill"`.
+- `BarChart` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
+- `Button` uses the root `md` presentation context unless an ancestor supplies a size scope.
+- `ButtonGroup` uses a native `div` because Base UI does not provide a button group primitive, and defaults to `presentation="button-group"`.
+- `Checkbox` uses private control anatomy styles; `label` is the outer field label, and `children` is inline clickable control text.
+- `CheckboxGroup` accepts `size` for the option size and uses private control anatomy styles.
+- `ChatInput` renders a textarea composer with a submit button. It defaults to a bordered `presentation="input"` wrapper with `padding="md"`, accepts `border={false}` for a flush composer, and lets callers set `submitEmphasis` independently from input emphasis.
 - `ChatMessage`
 - `Combobox`
+- `Content` renders prose-like children with `data-dn-presentation="content"` and an optional `as` element.
 - `ContextMenu`
-- `Content`
-- `Dialog`
-- `Drawer`
+- `Dialog` uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default.
+- `Drawer` uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default.
 - `Fade`
-- `AreaChart`
-- `Field`
-- `Input`
-- `Histogram`
-- `ListItem`
+- `Field` uses native elements for labels, hints, and vertical or horizontal field layout. Labels and hints inherit Field size stepped down once, clamped at `2xs`, and generated ids plus `aria-describedby` are added to the child. Built-in form controls accept `label`, `hint`, and `fieldOrientation`; they only render a Field wrapper when a label or hint is provided.
+- `Histogram` accepts numeric values, requires `aria-label`, and uses responsive SVG/D3 internals.
+- `Input` defaults to `presentation="input"`.
+- `LineChart` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
+- `ListItem` is the shared row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"` and `data-dn-emphasis="ghost"`, while title and subtitle use nested label spans for predictable sizing and truncation. The subtitle renders one size smaller than the ListItem size, clamped at `2xs`; use `as` when a Base UI primitive needs ListItem anatomy without losing its accessibility behavior.
 - `LoadingSpinner`
-- `LineChart`
-- `MacTrafficLights`
-- `PageNavigation`
-- `PageTabs`
-- `Panel`
-- `WindowMockup`
+- `MacTrafficLights` uses native button elements for macOS-style window controls.
+- `PageNavigation` uses a native `nav` landmark and a list of native anchors or buttons for app and page menus. It owns horizontal and vertical layout, controlled active state, disabled items, and leading or trailing item content. Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons.
+- `PageTabs` uses native button elements for document-style tab strips such as editor buffers or terminal pages.
+- `Panel` uses a native `div` for flex layout containers. It defaults to `depth="1"`, `orientation="vertical"`, and `padding="md"`; omit `size` and `emphasis` to inherit presentation scopes. `padding` accepts `none` or any Density size, `title` provides a visible compact panel heading, `nativeTitle` maps to the DOM title attribute, and `border` adds a full outline border.
+- `PieChart` accepts data objects rather than SVG children, requires `aria-label`, measures its frame to preserve circular geometry, and uses responsive SVG/D3 internals.
 - `Popover`
-- `PieChart`
 - `PreviewCard`
 - `Progress`
-- `Radio`
-- `RadioGroup`
+- `Radio` remains available as a compatibility alias for `RadioGroup`.
+- `RadioGroup` accepts `size` for the option size and uses private control anatomy styles.
 - `ScrollArea`
-- `ScatterPlot`
-- `Select`
-- `Slider`
-- `Stat`
-- `Switch`
+- `ScatterPlot` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
 - `SectionTabs`
-- `Textarea`
-- `Timeline`
-- `Tree`
-- `Tooltip`
-- `Toolbar`
+- `Select`
+- `Slider` uses private control anatomy styles.
+- `Stat`
+- `Switch` uses private control anatomy styles; `label` is the outer field label, and `children` is inline clickable control text.
+- `Textarea` uses a native textarea element until Base UI provides a textarea primitive.
+- `Timeline` renders ordered item data with title, optional detail, optional metadata, and optional start/end slots.
+- `Toolbar` uses a native `div` with start, middle, and end child slots in horizontal or vertical layouts. It defaults to `orientation="horizontal"`, `depth="1"`, `size="md"`, and `padding="md"`. Toolbar does not manage item selection, keyboard navigation, or responsive behavior; callers provide any required semantics, state, buttons, or links.
 - `Toggle`
 - `ToggleGroup`
-
-`ListItem` is the shared row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"` and `data-dn-emphasis="ghost"`, while its title and subtitle render nested label presentation spans so text sizing and truncation stay predictable. The subtitle renders one Density size smaller than the ListItem size, clamped at `2xs`. Its wrapper intentionally grows to fit stacked title/subtitle content instead of inheriting the fixed button height. Use its `as` prop when a Base UI primitive needs ListItem anatomy without losing its own accessibility and state wiring. Use `active` to render `data-dn-active`; select and combobox options use it for selected state instead of visible selected text.
-
-Charts accept data objects rather than SVG children. Cartesian charts use `{ x, y, label? }`, value charts use `{ label, value }`, and histograms accept numeric values. All require `aria-label`, support an optional visible title and semantic chart color, and offer a `spark` mode that hides axes and uses a compact height while retaining mark tooltips. Charts measure their rendered width and recalculate D3 geometry instead of stretching SVG marks; pie charts use the measured frame to preserve circular geometry. Charts accept `size` (default `sm`) and `emphasis` (default `secondary`); visible titles, axes, empty states, and tooltips use these props through the shared label presentation contract.
-
-`Badge` renders short status text with `data-dn-presentation="pill"`. `Tooltip` uses the same pill presentation for its popup surface. `Content` renders prose-like children with `data-dn-presentation="content"` and an optional `as` element. `Timeline` renders ordered item data with title, optional detail, optional metadata, and optional start/end slots.
+- `Tooltip` uses pill presentation for its popup surface.
+- `Tree` composes Base UI accordion primitives internally for simple nested disclosure lists. It stacks root rows and nested children vertically by default, while allowing callers to override root and panel layout styles.
+- `WindowMockup` uses a native `div` for empty desktop app window previews.
 
 Future components should keep the public API high-level:
 
