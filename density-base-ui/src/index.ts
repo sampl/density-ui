@@ -199,8 +199,6 @@ export type {
 } from "./Select";
 export { Slider } from "./Slider";
 export type { SliderProps, SliderSize } from "./Slider";
-export { StatusBar } from "./StatusBar";
-export type { StatusBarProps } from "./StatusBar";
 export { Switch } from "./Switch";
 export type { SwitchEmphasis, SwitchProps, SwitchSize } from "./Switch";
 export { SectionTabs } from "./SectionTabs";
@@ -249,9 +247,3 @@ export type {
   StatProps,
   StatSize,
 } from "./Stat";
-export { VerticalGlobalNav } from "./VerticalGlobalNav";
-export type {
-  VerticalGlobalNavItem,
-  VerticalGlobalNavProps,
-  VerticalGlobalNavRenderState,
-} from "./VerticalGlobalNav";

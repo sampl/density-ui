@@ -95,7 +95,7 @@ Misc
 
 ## Public beta
 
-- Let children inherit size and emphasis from parent components, so components like StatusBar can set small, de-emphasized text once on the parent instead of repeating label attributes on every child.
+- Let children inherit size and emphasis from parent components, so layout components like Toolbar can set small, de-emphasized text once on the parent instead of repeating label attributes on every child.
 - Set up CSS build step (minification, some kind of mixins?)
 
 ## Launch

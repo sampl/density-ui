@@ -16,10 +16,9 @@ React components built with Base UI for Density, a design system for data-dense 
 - `MacTrafficLights` uses native button elements for macOS-style window controls
 - `PageTabs` uses native button elements for document-style page tab strips
 - `Panel` uses a native `div` for flex layout containers with optional padding
-- `Toolbar` and `StatusBar` use native `div` elements with start, middle, and end child slots
+- `Toolbar` uses a native `div` with start, middle, and end child slots
 - `WindowMockup` uses a native `div` for empty desktop app window previews
 - `Tree` composes Base UI accordion primitives internally for simple nested disclosure lists
-- `VerticalGlobalNav` uses native button elements inside `Panel` for app-wide icon navigation
 - Debug mode helpers set or remove `data-dn-debug-mode` on `document.body` for Density CSS diagnostics
 - `Field` uses native elements for shared form labels, hints, and vertical or horizontal field layout
 - Charts are responsive SVG wrappers backed by D3 scales and shapes; their frame, scales, axes, tooltip, and empty state are private shared modules
@@ -63,10 +62,6 @@ For `Checkbox` and `Switch`, `label` is the outer field label. Use `children` fo
 `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Slider`, and `Switch` use private component styles for their control anatomy while keeping colors, spacing, focus, and sizing driven by Density CSS variables.
 
 `Toolbar` defaults to `depth="1"`, `size="lg"`, and `padding="md"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
-
-`StatusBar` defaults to `depth="1"`, `size="sm"`, and `padding="md"`. Use `childrenStart`, `children`, and `childrenEnd` to place content into start, middle, and end slots.
-
-`VerticalGlobalNav` keeps selected items marked with `aria-current="page"` and `data-dn-active`, and renders enabled navigation buttons with button presentation, ghost emphasis, and compact Density sizing.
 
 `Panel` defaults to `size="md"`, `depth="1"`, `direction="column"`, and `padding="md"`. Its `padding` prop accepts `none` or any Density size, independently from `size`. Use `title` for a visible compact panel heading and `nativeTitle` for the native DOM title attribute. Set `padding="none"` for flush layout wrappers. Set `border` to `true` for a full outline border that does not change layout dimensions.
 
@@ -112,7 +107,6 @@ Supported components:
 - `Select`
 - `Slider`
 - `Stat`
-- `StatusBar`
 - `Switch`
 - `SectionTabs`
 - `Textarea`
@@ -122,7 +116,6 @@ Supported components:
 - `Toolbar`
 - `Toggle`
 - `ToggleGroup`
-- `VerticalGlobalNav`
 
 `ListItem` is the shared row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"` and `data-dn-emphasis="ghost"`, while its title and subtitle render nested label presentation spans so text sizing and truncation stay predictable. The subtitle renders one Density size smaller than the ListItem size, clamped at `2xs`. Its wrapper intentionally grows to fit stacked title/subtitle content instead of inheriting the fixed button height. Use its `as` prop when a Base UI primitive needs ListItem anatomy without losing its own accessibility and state wiring.
 
@@ -187,7 +180,6 @@ Add card header utility for accordion? Should take title, subtitle, childrenStar
 Please help me investigate. I’m considering whether or not I should make the Panel component an abstract View component that handles background color, font color, borders, orientation of either vertical or horizontal, etc. Some things I want to do:
 
 - have a utility that handles taking children, children start, and children and props. This utility could be used or combined with the existing Toolbar. It could be used in ItemList—which may just be a combo of this utility and a presentation=button
-- Vertical Global Nav may just be a Toolbar with a vertical orientation.
 
 ### Private beta
 
