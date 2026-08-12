@@ -81,10 +81,7 @@ Color values are defined only in `src/colors.css`. Size and base token values ar
 
 Colors
 
-- Reduce the saturation colors of the lighter colors in light mode.
-- Change the colors for the switch, focused input, etc. to not use Blue by default
 - Document the css variables in density in docs. Let’s explore options for making them typed, or at least linter restricted.
-- Make the dark mode colors overall a bit lighter
 
 Misc
 
