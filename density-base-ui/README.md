@@ -125,6 +125,8 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 
 ### Private beta
 
+Look for components that offer a renderFoo prop, ie renderValue on Slider, and remove support for all of these including their examples. Run any ambiguous ones by me first.
+
 Component edits
 
 - Replace Tree's accordion-based internal foundation with a dedicated headless tree primitive once the chosen library can preserve Density's controlled API, independent selection and expansion, keyboard behavior, and neutral start/end item slots.
@@ -134,6 +136,7 @@ Component edits
 - page tab styles - there's a weird underline happening, ask me if you can't see it
 - Panels currently scroll. Let’s use ScrollArea for scrolling panels.
 - Drawer should have a side prop and be draggable with a handle to close on mobile.
+- Remove the border on the slider scrubber
 
 ---
 
