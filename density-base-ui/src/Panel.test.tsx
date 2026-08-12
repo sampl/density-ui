@@ -50,13 +50,6 @@ describe("Panel", () => {
     expect(panel.style.flexDirection).toBe("column");
   });
 
-  it("renders side border values to the Density border attribute", () => {
-    const { container } = render(<Panel border="bottom" />);
-
-    const panel = container.firstElementChild as HTMLElement;
-    expect(panel.getAttribute("data-dn-border")).toBe("bottom");
-  });
-
   it.each(densityPaddings)(
     "resolves %s padding independently from its size",
     (padding) => {

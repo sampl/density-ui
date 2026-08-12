@@ -7,7 +7,7 @@ import type {
 
 export type PanelOrientation = "horizontal" | "vertical";
 export type PanelDepth = DensityDepth;
-export type PanelBorder = boolean | "top" | "right" | "bottom" | "left";
+export type PanelBorder = boolean;
 export type PanelSize = DensitySize;
 
 export type PanelProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> & {
@@ -37,7 +37,7 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
     ref,
   ) {
     const resolvedPadding = padding ?? "md";
-    const borderAttribute = border === true ? "" : border || undefined;
+    const borderAttribute = border ? "" : undefined;
 
     return (
       <div
