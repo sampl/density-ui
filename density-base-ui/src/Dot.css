@@ -1,0 +1,8 @@
+.dn-base-ui-dot {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: calc(var(--dn-size-control-gap) * 0.8);
+  height: calc(var(--dn-size-control-gap) * 0.8);
+  border-radius: 999px;
+  background: currentColor;
+}

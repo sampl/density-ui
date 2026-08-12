@@ -23,14 +23,6 @@
   padding-block-start: calc(var(--dn-size-control-gap) * 1.2);
 }
 
-.dn-base-ui-timeline-marker::before {
-  background: currentColor;
-  border-radius: var(--dn-radius-control);
-  content: "";
-  height: calc(var(--dn-size-control-gap) * 0.8);
-  width: calc(var(--dn-size-control-gap) * 0.8);
-}
-
 .dn-base-ui-timeline-content {
   display: grid;
   gap: calc(var(--dn-size-control-gap) * 0.25);

@@ -1,7 +1,7 @@
 :where([data-dn-mac-traffic-lights]) {
   align-items: center;
   display: inline-flex;
-  gap: calc(var(--dn-size-current-control-gap) * 0.9);
+  gap: calc(var(--dn-size-current-control-gap) * 1.5);
   height: var(--dn-size-current-control-height);
 }
 

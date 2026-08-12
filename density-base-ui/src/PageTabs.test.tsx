@@ -26,6 +26,7 @@ describe("PageTabs", () => {
     const tablist = screen.getByRole("tablist");
     expect(tablist).toBeTruthy();
     expect(tablist.getAttribute("data-dn-depth")).toBeNull();
+    expect(tablist.getAttribute("data-dn-size")).toBe("md");
     expect(tablist.className).toBe("dn-base-ui-page-tabs");
     expect(tablist.style.marginBottom).toBe("");
     expect(draft.getAttribute("data-dn-depth")).toBe("1");
@@ -39,5 +40,20 @@ describe("PageTabs", () => {
 
     expect(onActiveIdChange).toHaveBeenCalledWith("preview");
     expect(onActiveIdChange).toHaveBeenCalledTimes(1);
+  });
+
+  it("places its size on the tablist so tabs use the surrounding size scope", () => {
+    render(
+      <PageTabs
+        activeId="draft"
+        aria-label="Project pages"
+        items={[{ id: "draft", label: "Draft" }]}
+        size="2xl"
+      />,
+    );
+
+    expect(screen.getByRole("tablist").getAttribute("data-dn-size")).toBe(
+      "2xl",
+    );
   });
 });

@@ -2,19 +2,19 @@
   display: inline-grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: calc(var(--dn-size-control-gap) * 0.875);
+  gap: calc(var(--dn-size-current-control-gap) * 0.875);
   color: var(--dn-color-text);
-  font-size: var(--dn-size-control-font);
-  line-height: var(--dn-size-control-line);
+  font-size: var(--dn-size-current-control-font);
+  line-height: var(--dn-size-current-control-line);
   text-align: left;
 }
 
 .dn-base-ui-radio-control {
   display: grid;
   place-items: center;
-  width: calc(var(--dn-size-control-font) * 1.08);
-  min-width: calc(var(--dn-size-control-font) * 1.08);
-  height: calc(var(--dn-size-control-font) * 1.08);
+  width: calc(var(--dn-size-current-control-font) * 1.08);
+  min-width: calc(var(--dn-size-current-control-font) * 1.08);
+  height: calc(var(--dn-size-current-control-font) * 1.08);
   border: 1px solid var(--dn-color-border);
   border-radius: 999px;
   background: var(--dn-color-surface);

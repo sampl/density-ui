@@ -16,16 +16,19 @@ describe("Timeline", () => {
     expect(screen.getByText("Build")).toBeTruthy();
   });
 
-  it("keeps an empty marker for the default dot", () => {
+  it("uses a size-aware Dot for the default marker", () => {
     const { container } = render(
       <Timeline
         aria-label="Activity"
         items={[{ id: "build", title: "Build" }]}
+        size="2xl"
       />,
     );
 
     expect(
-      container.querySelector(".dn-base-ui-timeline-marker")?.textContent,
-    ).toBe("");
+      container
+        .querySelector(".dn-base-ui-timeline-marker .dn-base-ui-dot")
+        ?.getAttribute("data-dn-size"),
+    ).toBe("2xl");
   });
 });

@@ -30,10 +30,31 @@ export const SectionTabs = React.forwardRef<
   React.ComponentRef<typeof BaseTabs.Root>,
   SectionTabsProps
 >((props, ref) => {
-  const { items, emphasis, size, value, ...rootProps } = props;
+  const {
+    items,
+    emphasis,
+    size,
+    value,
+    onValueChange,
+    ...rootProps
+  } = props;
+
+  const handleValueChange = React.useCallback(
+    (nextValue: string, eventDetails: Parameters<
+      NonNullable<typeof onValueChange>
+    >[1]) => {
+      onValueChange?.(nextValue, eventDetails);
+    },
+    [onValueChange],
+  );
 
   return (
-    <BaseTabs.Root ref={ref} value={value} {...rootProps}>
+    <BaseTabs.Root
+      ref={ref}
+      value={value}
+      onValueChange={handleValueChange}
+      {...rootProps}
+    >
       <BaseTabs.List style={tabListStyle}>
         {items.map((item) => (
           <ListItem
@@ -43,7 +64,7 @@ export const SectionTabs = React.forwardRef<
             value={item.id}
             disabled={item.disabled}
             className="dn-base-ui-section-tabs-tab"
-            data-dn-emphasis={emphasis}
+            data-dn-emphasis={item.id === value ? emphasis : undefined}
             size={size}
           />
         ))}

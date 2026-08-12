@@ -16,6 +16,9 @@
     0 1px 1px var(--dn-color-card-shadow-subtle),
     0 2px 6px var(--dn-color-card-shadow);
   font-family: var(--dn-font-family);
+  max-height: min(20rem, calc(100vh - 2rem));
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .dn-base-ui-select-list {
@@ -75,4 +78,5 @@
 
 .dn-base-ui-select-text {
   min-width: 0;
+  color: inherit;
 }

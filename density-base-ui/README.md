@@ -63,6 +63,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Content` renders prose-like children with `data-dn-presentation="content"` and an optional `as` element.
 - `ContextMenu`
 - `Dialog` uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default.
+- `Dot` renders a size-aware decorative status dot.
 - `Drawer` uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default. It is right-sided on desktop and becomes a bottom drawer below `768px`; a visible mobile handle is its only swipe-dismiss surface.
 - `Fade`
 - `Field` uses native elements for labels, hints, and vertical or horizontal field layout. Labels and hints inherit Field size stepped down once, clamped at `2xs`, and generated ids plus `aria-describedby` are added to the child. Built-in form controls accept `label`, `hint`, and `fieldOrientation`; they only render a Field wrapper when a label or hint is provided.
@@ -70,10 +71,10 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Input` defaults to `presentation="input"`.
 - `LineChart` accepts data objects rather than SVG children, requires `aria-label`, uses responsive SVG/D3 internals, and supports a zero-baseline or padded data-range y-axis.
 - `ListItem` is the shared row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"` and `data-dn-emphasis="ghost"`, while title and subtitle use nested label spans for predictable sizing and truncation. The subtitle renders one size smaller than the ListItem size, clamped at `2xs`; use `as` when a Base UI primitive needs ListItem anatomy without losing its accessibility behavior.
-- `LoadingSpinner`
+- `LoadingSpinner` renders a size-aware progress indicator with an optional accessible label.
 - `MacTrafficLights` uses native button elements for macOS-style window controls.
-- `PageNavigation` uses a native `nav` landmark and a list of native anchors or buttons for app and page menus. It owns horizontal and vertical layout, controlled active state, disabled items, and leading or trailing item content. Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons.
-- `PageTabs` uses native button elements for document-style tab strips such as editor buffers or terminal pages.
+- `PageNavigation` uses a native `nav` landmark and a list of native anchors or buttons for app and page menus. It owns horizontal and vertical layout, controlled active state, disabled items, and leading or trailing item content. Items hug their contents rather than stretching across their grid. Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons.
+- `PageTabs` uses native button elements for document-style tab strips such as editor buffers or terminal pages. Tabs hug their labels and use their size prop for their control geometry.
 - `Panel` uses a native `div` for flex layout containers. It defaults to `depth="1"`, `orientation="vertical"`, and `padding="md"`; omit `size` and `emphasis` to inherit presentation scopes. `padding` accepts `none` or any Density size, `title` provides a visible compact panel heading, `nativeTitle` maps to the DOM title attribute, `scroll` wraps its body in `ScrollArea`, and `border` adds a full outline border.
 - `PieChart` accepts data objects rather than SVG children, requires `aria-label`, measures its frame to preserve circular geometry, and uses responsive SVG/D3 internals.
 - `Popover`
@@ -89,7 +90,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Stat` values inherit their surrounding text color unless directly overridden.
 - `Switch` uses private control anatomy styles; `label` is the outer field label, and `children` is inline clickable control text. Its track and thumb respond to `emphasis` and `size`.
 - `Textarea` uses a native textarea element until Base UI provides a textarea primitive.
-- `Timeline` renders ordered item data with title, optional detail, optional metadata, and optional start/end slots. An item's `childrenStart` replaces its default dot.
+- `Timeline` renders ordered item data with title, optional detail, optional metadata, and optional start/end slots. An item's `childrenStart` replaces its default size-aware `Dot`.
 - `Toolbar` uses a native `div` with start, middle, and end child slots in horizontal or vertical layouts. It defaults to `orientation="horizontal"`, `depth="1"`, `size="md"`, and `padding="md"`. Toolbar does not manage item selection, keyboard navigation, or responsive behavior; callers provide any required semantics, state, buttons, or links.
 - `Toggle`
 - `ToggleGroup`
@@ -141,18 +142,8 @@ Other component edits
 - Field needs error states
 - Inputs need prefixes and suffixes, icons (like search)
 - List item should be full width by default
-- Loading spinner doesn’t need a “show label” prop
-- Remove the emphasis prop from loading spinner
-- Loading spinner and slider scrubber should change size with the size prop, like switch etc
-- Mac traffic lights should be further spaced out
-- Page navigation and Page tabs should hug the text content—check grid layout and the browser here, somethings amiss. They should also have examples with various sizes.
-- Size doesn’t appear to affect page tabs
-- Like dialog, Preview cards and popovers should also not contain triggers, but be controlled?
-- Radio group circles and checkbox squares should scale with size
-- Section tabs emphasis prop should only apply to the current tab
+- Define a controlled, trigger-free `Popover` and `PreviewCard` anchoring contract, then remove their trigger props without losing accessible positioning.
 - Select dropdown items get cut off, please investigate. Select with primary emphasis has unreadable text in dark mode, it’s not inheriting text correctly
-- Create a dot component and use it in the timeline. Remove the custom dot form the metrics dashboard full app example. Scale dot with size.
-- Remove label, hint, and field orientation from toggle button since it doesn’t belong on forms
 
 ---
 

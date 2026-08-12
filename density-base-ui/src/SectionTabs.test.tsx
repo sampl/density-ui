@@ -36,7 +36,7 @@ describe("SectionTabs", () => {
     expect(overview.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(overview.getAttribute("data-dn-presentation")).toBe("button");
     expect(overview.className).toContain("dn-base-ui-section-tabs-tab");
-    expect(activity.getAttribute("data-dn-emphasis")).toBe("primary");
+    expect(activity.getAttribute("data-dn-emphasis")).toBe("ghost");
     expect(screen.getByText("Overview panel")).toBeTruthy();
 
     await user.click(activity);
@@ -46,5 +46,7 @@ describe("SectionTabs", () => {
       expect.objectContaining({ reason: "none" }),
     );
     expect(screen.getByText("Activity panel")).toBeTruthy();
+    expect(activity.getAttribute("data-dn-emphasis")).toBe("primary");
+    expect(overview.getAttribute("data-dn-emphasis")).toBe("ghost");
   });
 });

@@ -54,6 +54,7 @@
 }
 
 .dn-base-ui-list-item-title {
+  color: inherit;
   font-weight: 500;
 }
 

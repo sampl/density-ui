@@ -1,6 +1,7 @@
 import * as React from "react";
 import type { DensitySize } from "density-css/contract";
 import "./Timeline.css";
+import { Dot } from "./Dot";
 
 export type TimelineSize = DensitySize;
 
@@ -37,20 +38,10 @@ export const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
         {items.map((item) => (
           <li key={item.id} className="dn-base-ui-timeline-item">
             <>
-                {item.childrenStart != null ? (
-                  <span
-                    className="dn-base-ui-timeline-marker"
-                    aria-hidden="true"
-                  >
-                    {item.childrenStart}
-                  </span>
-                ) : (
-                  <span
-                    className="dn-base-ui-timeline-marker"
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="dn-base-ui-timeline-content">
+              <span className="dn-base-ui-timeline-marker" aria-hidden="true">
+                {item.childrenStart ?? <Dot size={size} />}
+              </span>
+              <span className="dn-base-ui-timeline-content">
                   <span className="dn-base-ui-timeline-title-row">
                     <span
                       className="dn-base-ui-timeline-title"
@@ -80,10 +71,8 @@ export const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
                       {item.detail}
                     </span>
                   ) : null}
-                </span>
-                {item.childrenEnd != null ? (
-                  <span>{item.childrenEnd}</span>
-                ) : null}
+              </span>
+              {item.childrenEnd != null ? <span>{item.childrenEnd}</span> : null}
             </>
           </li>
         ))}

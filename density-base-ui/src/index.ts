@@ -114,6 +114,8 @@ export type {
   DialogPadding,
   DialogProps,
 } from "./Dialog";
+export { Dot } from "./Dot";
+export type { DotProps, DotSize } from "./Dot";
 export { Drawer } from "./Drawer";
 export type {
   DrawerAction,
@@ -135,7 +137,6 @@ export { ListItem } from "./ListItem";
 export type { ListItemProps, ListItemSize } from "./ListItem";
 export { LoadingSpinner } from "./LoadingSpinner";
 export type {
-  LoadingSpinnerEmphasis,
   LoadingSpinnerOrientation,
   LoadingSpinnerProps,
   LoadingSpinnerSize,

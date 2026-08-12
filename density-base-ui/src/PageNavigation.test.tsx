@@ -30,6 +30,8 @@ describe("PageNavigation", () => {
 
     expect(navigation.getAttribute("data-dn-orientation")).toBe("horizontal");
     expect(navigation.getAttribute("data-dn-depth")).toBe("1");
+    expect(navigation.className).toBe("dn-base-ui-page-navigation");
+    expect(navigation.style.width).toBe("");
     expect(overview.getAttribute("aria-current")).toBe("page");
     expect(overview.getAttribute("data-selected")).toBe("");
     expect(overview.getAttribute("data-dn-emphasis")).toBe("secondary");
@@ -91,5 +93,23 @@ describe("PageNavigation", () => {
 
     expect(onActiveIdChange).toHaveBeenCalledWith("traffic");
     expect(onActiveIdChange).toHaveBeenCalledTimes(1);
+  });
+
+  it("passes its explicit size to every item control", () => {
+    render(
+      <PageNavigation
+        activeId="overview"
+        aria-label="Project navigation"
+        items={[{ id: "overview", label: "Overview" }]}
+        size="2xl"
+      />,
+    );
+
+    expect(screen.getByRole("navigation").getAttribute("data-dn-size")).toBe(
+      "2xl",
+    );
+    expect(screen.getByRole("button", { name: "Overview" }).getAttribute(
+      "data-dn-size",
+    )).toBe("2xl");
   });
 });

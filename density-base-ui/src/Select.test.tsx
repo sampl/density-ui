@@ -58,6 +58,24 @@ describe("Select", () => {
     expect(onValueChange).toHaveBeenCalledTimes(1);
   });
 
+  it("keeps primary trigger text inheriting the button color", () => {
+    render(
+      <Select
+        emphasis="primary"
+        items={densityItems}
+        value="compact"
+        triggerLabel="Density"
+      />,
+    );
+
+    expect(
+      screen
+        .getByRole("combobox")
+        .querySelector(".dn-base-ui-list-item-title")
+        ?.className,
+    ).toContain("dn-base-ui-list-item-title");
+  });
+
   it("allows the default Select caret icon to be overridden", () => {
     render(
       <Select

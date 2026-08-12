@@ -6,7 +6,6 @@ import type {
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
-import { Field, type FieldOrientation } from "./Field";
 
 export type ToggleEmphasis = DensityEmphasis;
 export type TogglePresentation = Extract<DensityPresentation, "button">;
@@ -14,9 +13,6 @@ export type ToggleSize = DensitySize;
 
 export type ToggleProps<Value extends string = string> =
   BaseToggleProps<Value> & {
-    label?: React.ReactNode;
-    hint?: React.ReactNode;
-    fieldOrientation?: FieldOrientation;
     emphasis?: ToggleEmphasis;
     presentation?: TogglePresentation;
     size?: ToggleSize;
@@ -25,16 +21,13 @@ export type ToggleProps<Value extends string = string> =
 export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
   (props, ref) => {
     const {
-      label,
-      hint,
-      fieldOrientation,
       emphasis,
       presentation: presentation = "button",
       size,
       ...toggleProps
     } = props;
 
-    const toggle = (
+    return (
       <BaseToggle
         ref={ref}
         data-dn-emphasis={emphasis}
@@ -42,16 +35,6 @@ export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
         data-dn-size={size}
         {...toggleProps}
       />
-    );
-
-    if (label == null && hint == null) {
-      return toggle;
-    }
-
-    return (
-      <Field label={label} hint={hint} orientation={fieldOrientation}>
-        {toggle}
-      </Field>
     );
   },
 );

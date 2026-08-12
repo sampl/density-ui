@@ -16,14 +16,13 @@ describe("LoadingSpinner", () => {
       <LoadingSpinner
         label="Syncing"
         showLabel
-        emphasis="secondary"
         size="sm"
         orientation="vertical"
       />,
     );
 
     const spinner = screen.getByRole("status");
-    expect(spinner.getAttribute("data-dn-emphasis")).toBe("secondary");
+    expect(spinner.hasAttribute("data-dn-emphasis")).toBe(false);
     expect(spinner.getAttribute("data-dn-size")).toBe("sm");
     expect(spinner.getAttribute("data-dn-orientation")).toBe("vertical");
     expect(screen.getByText("Syncing")).toBeTruthy();
