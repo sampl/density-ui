@@ -23,15 +23,22 @@ describe("ListItem", () => {
     expect(item.getAttribute("data-dn-active")).toBe("");
     expect(item.getAttribute("data-dn-size")).toBe("lg");
     expect(
-      screen.getByText("Database cluster").getAttribute("data-dn-presentation"),
-    ).toBe("label");
-    expect(screen.getByText("Database cluster").hasAttribute("data-dn-size")).toBe(false);
+      item.classList.contains("dn-base-ui-list-item-has-subtitle"),
+    ).toBe(true);
+    const title = screen.getByText("Database cluster");
+    const subtitle = screen.getByText("Primary region");
     expect(
-      screen.getByText("Primary region").getAttribute("data-dn-presentation"),
+      title.getAttribute("data-dn-presentation"),
     ).toBe("label");
+    expect(title.hasAttribute("data-dn-size")).toBe(false);
     expect(
-      screen.getByText("Primary region").getAttribute("data-dn-size"),
-    ).toBe("md");
+      subtitle.classList.contains("dn-base-ui-list-item-subtitle"),
+    ).toBe(true);
+    expect(subtitle.getAttribute("data-dn-emphasis")).toBe("secondary");
+    expect(
+      subtitle.getAttribute("data-dn-presentation"),
+    ).toBe("label");
+    expect(subtitle.getAttribute("data-dn-size")).toBe("md");
   });
 
   it("renders ListItem subtitle one Density size smaller than the ListItem size", () => {

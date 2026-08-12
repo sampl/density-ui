@@ -58,9 +58,14 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
       "data-dn-emphasis"?: ListItemEmphasis;
     };
     const emphasis = listItemDataProps["data-dn-emphasis"];
-    const listItemClassName = className
-      ? `dn-base-ui-list-item ${className}`
-      : "dn-base-ui-list-item";
+    const listItemClassNames = ["dn-base-ui-list-item"];
+    if (subtitle != null) {
+      listItemClassNames.push("dn-base-ui-list-item-has-subtitle");
+    }
+    if (className) {
+      listItemClassNames.push(className);
+    }
+    const listItemClassName = listItemClassNames.join(" ");
 
     return (
       <Component
