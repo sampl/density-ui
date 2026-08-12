@@ -30,7 +30,7 @@ describe("ContextMenu", () => {
       true,
     );
     expect(rename.getAttribute("data-dn-presentation")).toBe("button");
-    expect(rename.hasAttribute("data-dn-emphasis")).toBe(false);
+    expect(rename.getAttribute("data-dn-emphasis")).toBe("ghost");
     expect(menu.querySelector(".dn-base-ui-context-menu-separator")).toBeTruthy();
     expect(
       screen.getByRole("menuitem", { name: "Delete" }).getAttribute(

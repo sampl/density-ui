@@ -19,7 +19,7 @@ describe("ListItem", () => {
       name: "Start slot Database cluster Primary region End slot",
     });
     expect(item.getAttribute("data-dn-presentation")).toBe("button");
-    expect(item.hasAttribute("data-dn-emphasis")).toBe(false);
+    expect(item.getAttribute("data-dn-emphasis")).toBe("ghost");
     expect(item.getAttribute("data-dn-active")).toBe("");
     expect(item.getAttribute("data-dn-size")).toBe("lg");
     expect(
@@ -76,5 +76,15 @@ describe("ListItem", () => {
         screen.getByText(`${size} subtitle`).getAttribute("data-dn-size"),
       ).toBe(expectedSubtitleSize);
     }
+  });
+
+  it("lets explicit ListItem emphasis override the ghost default", () => {
+    render(<ListItem title="Explicit" data-dn-emphasis="secondary" />);
+
+    expect(
+      screen
+        .getByRole("button", { name: "Explicit" })
+        .getAttribute("data-dn-emphasis"),
+    ).toBe("secondary");
   });
 });

@@ -9,6 +9,7 @@
   gap: var(--dn-size-control-gap);
   height: auto;
   min-height: var(--dn-size-control-height);
+  width: 100%;
   max-width: 100%;
   text-align: left;
 }
