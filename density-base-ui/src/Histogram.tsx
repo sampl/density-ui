@@ -1,6 +1,5 @@
 import * as React from "react";
 import { scaleLinear } from "d3";
-import { getChartAxisLabelSize } from "./ChartAxes";
 import { ChartFrame } from "./ChartFrame";
 import { ChartTooltip, useChartTooltip } from "./ChartTooltip";
 import { getYScale } from "./chartScales";
@@ -13,7 +12,6 @@ export function Histogram({ data, ...props }: HistogramProps) {
   const spark = props.spark ?? false;
   const densitySize = props["size"];
   const emphasis = props.emphasis;
-  const axisLabelSize = getChartAxisLabelSize(densitySize);
   const { tooltip, hideTooltip, showTooltip } = useChartTooltip();
   if (data.length === 0)
     return <ChartFrame {...props} emptyMessage="No data available." />;
@@ -82,7 +80,7 @@ export function Histogram({ data, ...props }: HistogramProps) {
                       <text
                         data-dn-emphasis={emphasis}
                         data-dn-presentation="label"
-                        data-dn-size={axisLabelSize}
+                        data-dn-size={densitySize}
                         x={-8}
                         y={yScale(tick)}
                         textAnchor="end"

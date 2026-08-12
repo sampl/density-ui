@@ -131,7 +131,6 @@ Tree component
 Other component edits
 
 - Add configurable Drawer sides after the responsive right-side desktop and bottom-sheet mobile behavior has been validated in product use.
-- Charts should change the axis labels to match the chart size, not just the chart title
 
 ---
 
@@ -160,7 +159,7 @@ New components
 - Add a Skeleton component for loading states. Use it in the native Window component examples, and also in Field instead of a real input box.
 - Chat reasoning
 - Chat embed files list
-
+- Button row / form actions component for forms, popovers, drawers etc
 - Add component: number input field
 - Add component: navigation menu
 - Add component: autocomplete

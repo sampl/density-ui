@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
+import { densitySizes } from "density-css/contract";
 import * as densityBaseUi from "./index";
 import {
   AreaChart,
@@ -133,13 +134,13 @@ describe("charts", () => {
     );
   });
 
-  it("applies Density size and emphasis to chart labels", () => {
+  it.each(densitySizes)("applies %s Density size and emphasis to chart labels", (size) => {
     const { container } = render(
       <LineChart
         aria-label="Trend"
         data={cartesianData}
         emphasis="primary"
-        size="lg"
+        size={size}
         title="Revenue"
       />,
     );
@@ -149,12 +150,32 @@ describe("charts", () => {
     );
 
     expect(title.getAttribute("data-dn-emphasis")).toBe("primary");
-    expect(title.getAttribute("data-dn-size")).toBe("lg");
+    expect(title.getAttribute("data-dn-size")).toBe(size);
     expect(axisLabels.length).toBeGreaterThan(0);
     axisLabels.forEach((label) => {
       expect(label.getAttribute("data-dn-emphasis")).toBe("primary");
-      expect(label.getAttribute("data-dn-size")).toBe("md");
+      expect(label.getAttribute("data-dn-size")).toBe(size);
     });
+  });
+
+  it.each(densitySizes)("applies %s Density size to histogram axis labels", (size) => {
+    const { container } = render(
+      <Histogram aria-label="Histogram" data={[1, 2, 3, 4]} size={size} />,
+    );
+    const axisLabels = container.querySelectorAll(
+      'svg [data-dn-presentation="label"]',
+    );
+
+    expect(axisLabels.length).toBeGreaterThan(0);
+    axisLabels.forEach((label) => {
+      expect(label.getAttribute("data-dn-size")).toBe(size);
+    });
+  });
+
+  it("uses each SVG label's local Density font token", () => {
+    const chartCss = readFileSync("./src/Chart.css", "utf8");
+
+    expect(chartCss).toContain("font-size: var(--dn-size-current-font)");
   });
 
   it("renders vertical Stat values in tooltips for keyboard-focused marks", () => {
