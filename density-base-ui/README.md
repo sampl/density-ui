@@ -43,6 +43,14 @@ Density props map directly to Density CSS attributes:
 - `depth` renders `data-dn-depth`
 - `size` renders `data-dn-size`
 
+## Presentation scopes
+
+`size` and `emphasis` are inherited presentation scopes in the light DOM. When a size-aware or emphasis-aware component omits either prop, it uses the nearest ancestor `data-dn-size` or `data-dn-emphasis` value; without a scope, Density's root presentation defaults apply. Supplying a prop renders an explicit child attribute and overrides the ancestor scope.
+
+Fields inherit their surrounding size context. Their labels and hints render one Density size smaller, clamped at `2xs`; an explicitly sized control remains an independent override. Panels only establish a size or emphasis scope when the corresponding prop is supplied, so an unscoped Panel continues its parent context.
+
+Scopes do not cross React portals or Shadow DOM. Give overlay content explicit `size` and `emphasis` props when it must match a surrounding scope.
+
 ## Styles
 
 `density-css` owns the public, attribute-driven visual language: shared tokens and presentation styles that are useful beyond one Base UI component. This package owns Base UI-specific anatomy, positioning, and interaction details in component-local stylesheets such as `src/Tooltip.css`, `src/Popover.css`, and `src/Select.css`.
