@@ -155,9 +155,11 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 
 ## TODO
 
-Components
+### Private beta
 
-- Accordion triggers should default to small Toolbars
+Component edits
+
+- DONE FOR NOW
 
 Charts
 
@@ -165,14 +167,13 @@ Charts
 
 New components
 
-- Add a new component called Page Navigation with options for horizontal or vertical menus.
+- Accordion triggers should default to small Toolbars. Add a separate component called Collapsible, also based on Base UI, for a button trigger styled collapsible component similar to accordion.
+- Add a new component called Page Navigation with options for a horizontal menu. Update the readme to add a TODO for vertical menus later.
 - Need a resize component to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
 
-Add card header utility for accordion? Should take title, subtitle, childrenStart, childrenEnd. Utility for children start/end? View util?
+---
 
-- have a utility that handles taking children, children start, and children and props. This utility could be used or combined with the existing Toolbar. It could be used in ItemList—which may just be a combo of this utility and a presentation=button
-
-### Private beta
+### Public beta
 
 Charts
 
@@ -188,12 +189,13 @@ Components
 - Add a public `Legend` component for charts.
 - Data table with multiselect table rows
 - Chart default: grid of dotted lines on both axes
+- have a utility that handles taking children, children start, and children and props. This utility could be used or combined with the existing Toolbar. It could be used in ItemList—which may just be a combo of this utility and a presentation=button
 
 Misc
 
 - More/better tests
 
-### Public beta
+New components
 
 - Add component: number input field
 - Add component: navigation menu
@@ -207,6 +209,9 @@ Misc
 - Add component: otp field
 - Add component: separator
 - Add component: toast
+
+Misc
+
 - Compare vs other design systems?
 - Set up npm package
 

@@ -76,30 +76,34 @@ Color values are defined only in `src/colors.css`. Size and base token values ar
 
 Every custom property used by Density CSS must use the `--dn-*` namespace and appear in the `density-css/variables` registry. The registry supplies the configuration reference and records each variable's category, description, owning stylesheet, and public or internal visibility. `pnpm check:variables` verifies that the CSS declarations, `var()` references, and registry agree. `pnpm report:variables` lists declared variables that Density CSS does not currently reference; these remain supported external configuration hooks until reviewed.
 
+Review `pnpm report:variables` before removing or reclassifying definition-only configuration hooks.
+
 ---
 
 ## TODO
 
 ## Private alpha
 
-Variables
-
-- Review `pnpm report:variables` before removing or reclassifying definition-only configuration hooks.
-- Review internal configuration aliases and decide which to stabilize as public tokens, keep implementation-private, hide from configuration docs, or remove.
-
-Misc
-
-- I want props like data-dn-size to be inherited by children in the DOM tree. For example, if I give a small size property to a panel component and then add buttons and an input to that panel, I want them to be the same small size, even if I don’t add size attributes to the button and the input.
-- Components and presentation types for tooltips
-- CSS variable tokens for shadow sizes and border radius sizes, margin/padding sizes
-
-## Public beta
-
 Inheritance
 
 - Implement inherited Density size and emphasis scopes. `data-dn-size` and `data-dn-emphasis` on an ancestor set custom-property context for all size-aware and emphasis-aware presentation descendants in its light DOM. Explicit child attributes override the scope. Components without explicit props inherit; root presentation defaults remain intact.
 - Field labels and hints inherit one Density step below their Field scope, clamped at `2xs`. Give each size scope explicit current and step-down typography/control variables; do not hard-code Field labels or hints to `sm`.
 - Document size and emphasis scopes in the style docs and Panel docs, including explicit override examples. Scopes do not cross React portals or Shadow DOM; overlay components must receive or forward their own explicit context.
+
+Misc
+
+- Components and presentation types for tooltips
+- CSS variable tokens for shadow sizes and border radius sizes, margin/padding sizes
+
+---
+
+## Public beta
+
+Variables
+
+- Review internal configuration aliases and decide which to stabilize as public tokens, keep implementation-private, hide from configuration docs, or remove.
+
+Misc
 
 - Set up CSS build step (minification, some kind of mixins?)
 
