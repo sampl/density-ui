@@ -6,7 +6,9 @@ describe("Stat", () => {
   it("applies density size to label, value, and unit", () => {
     render(<Stat label="Revenue" unit="USD" value="$42k" size="xl" />);
 
-    expect(screen.getByText("Revenue").hasAttribute("data-dn-size")).toBe(false);
+    expect(screen.getByText("Revenue").hasAttribute("data-dn-size")).toBe(
+      false,
+    );
     expect(screen.getByText("$42k").hasAttribute("data-dn-size")).toBe(false);
     expect(screen.getByText("USD").hasAttribute("data-dn-size")).toBe(false);
   });
@@ -29,5 +31,15 @@ describe("Stat", () => {
     expect(valueGroup).toBe(unit.closest("[data-dn-stat-value-group]"));
     expect(valueGroup?.style.alignItems).toBe("baseline");
     expect(valueGroup?.style.whiteSpace).toBe("nowrap");
+  });
+
+  it("keeps the value in the same emphasis color scope as its labels", () => {
+    render(
+      <Stat emphasis="secondary" label="Revenue" unit="USD" value="$42k" />,
+    );
+
+    const value = screen.getByText("$42k");
+    expect(value.getAttribute("data-dn-emphasis")).toBe("secondary");
+    expect(value.style.color).toBe("");
   });
 });

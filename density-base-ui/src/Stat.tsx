@@ -1,5 +1,6 @@
 import * as React from "react";
 import type { DensityEmphasis, DensitySize } from "density-css/contract";
+import "./Stat.css";
 
 export type StatSize = DensitySize;
 export type StatEmphasis = Extract<DensityEmphasis, "primary" | "secondary">;
@@ -58,7 +59,9 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
             whiteSpace: "nowrap",
           }}
         >
-          <span data-dn-presentation="number">{value}</span>
+          <span data-dn-emphasis={emphasis} data-dn-presentation="number">
+            {value}
+          </span>
           {unit != null ? (
             <span data-dn-emphasis={emphasis} data-dn-presentation="label">
               {unit}

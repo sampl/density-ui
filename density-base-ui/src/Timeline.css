@@ -31,10 +31,6 @@
   width: calc(var(--dn-size-control-gap) * 0.8);
 }
 
-.dn-base-ui-timeline-marker:has(> *)::before {
-  content: none;
-}
-
 .dn-base-ui-timeline-content {
   display: grid;
   gap: calc(var(--dn-size-control-gap) * 0.25);

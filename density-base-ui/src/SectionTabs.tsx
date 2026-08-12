@@ -3,6 +3,7 @@ import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import type { TabsRootProps as BaseTabsRootProps } from "@base-ui/react/tabs";
 import type { DensityEmphasis, DensitySize } from "density-css/contract";
 import { ListItem } from "./ListItem";
+import "./SectionTabs.css";
 
 export type SectionTabsTabEmphasis = DensityEmphasis;
 export type SectionTabsTabSize = DensitySize;
@@ -31,8 +32,8 @@ export const SectionTabs = React.forwardRef<
   React.ComponentRef<typeof BaseTabs.Root>,
   SectionTabsProps
 >((props, ref) => {
-  const { items, renderTab, renderPanel, size, value, ...rootProps } = props;
-  delete rootProps.emphasis;
+  const { items, renderTab, renderPanel, emphasis, size, value, ...rootProps } =
+    props;
 
   return (
     <BaseTabs.Root ref={ref} value={value} {...rootProps}>
@@ -44,6 +45,8 @@ export const SectionTabs = React.forwardRef<
             title={renderTab ? renderTab(item) : item.label}
             value={item.id}
             disabled={item.disabled}
+            className="dn-base-ui-section-tabs-tab"
+            data-dn-emphasis={emphasis}
             size={size}
           />
         ))}

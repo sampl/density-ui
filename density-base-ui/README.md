@@ -79,18 +79,18 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `PieChart` accepts data objects rather than SVG children, requires `aria-label`, measures its frame to preserve circular geometry, and uses responsive SVG/D3 internals.
 - `Popover`
 - `PreviewCard`
-- `Progress`
+- `Progress` uses its `emphasis` for the indicator color.
 - `Radio` remains available as a compatibility alias for `RadioGroup`.
 - `RadioGroup` accepts `size` for the option size and uses private control anatomy styles.
 - `ScrollArea`
 - `ScatterPlot` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
-- `SectionTabs`
-- `Select`
+- `SectionTabs` tabs size to their labels and truncate labels only beyond `24rem`.
+- `Select` keeps its chevron at the trigger's trailing edge.
 - `Slider` uses private control anatomy styles.
-- `Stat`
-- `Switch` uses private control anatomy styles; `label` is the outer field label, and `children` is inline clickable control text.
+- `Stat` values inherit their surrounding text color unless directly overridden.
+- `Switch` uses private control anatomy styles; `label` is the outer field label, and `children` is inline clickable control text. Its track and thumb respond to `emphasis` and `size`.
 - `Textarea` uses a native textarea element until Base UI provides a textarea primitive.
-- `Timeline` renders ordered item data with title, optional detail, optional metadata, and optional start/end slots.
+- `Timeline` renders ordered item data with title, optional detail, optional metadata, and optional start/end slots. An item's `childrenStart` replaces its default dot.
 - `Toolbar` uses a native `div` with start, middle, and end child slots in horizontal or vertical layouts. It defaults to `orientation="horizontal"`, `depth="1"`, `size="md"`, and `padding="md"`. Toolbar does not manage item selection, keyboard navigation, or responsive behavior; callers provide any required semantics, state, buttons, or links.
 - `Toggle`
 - `ToggleGroup`
@@ -132,12 +132,6 @@ Component edits
 - add more content to "Content continues beneath the fade." so we can actually see the fade
 - page navigation styles - "selected" nav items should not be outlined but look more like secondary emphasis buttons. we should have selected states for all button emphasis types separate from active or focused
 - page tab styles - there's a weird underline happening, ask me if you can't see it
-- progress should support different colors for the progress bar inner element based on emphasis
-- section tabs should each be as wide as they need to be to accommodate their content, do not truncate except for quite wide content
-- select lists should have the chevron on the very end, not in the middle-ish. maybe a flexbox bug?
-- the numbers on stats seem to have lost their color recently, they should match the text color of the parent (like the labels) unless overridden
-- do not support a custom thumb prop on Switch. the Switch also seems to be not responding to emphasis or size props, please verify in browser
-- childrenStart on a Timeline item should replace the timeline dot
 - Panels currently scroll. Let’s use ScrollArea for scrolling panels.
 - Drawer should have a side prop and be draggable with a handle to close on mobile.
 

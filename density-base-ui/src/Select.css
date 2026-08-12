@@ -32,6 +32,11 @@
   color: currentColor;
 }
 
+.dn-base-ui-select-trigger {
+  width: fit-content;
+  max-width: min(24rem, 100%);
+}
+
 .dn-base-ui-select-caret {
   display: block;
   width: 1em;

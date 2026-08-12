@@ -38,3 +38,13 @@
   background: var(--dn-color-border-strong);
   transition: width 160ms ease;
 }
+
+.dn-base-ui-progress[data-dn-emphasis="primary"]
+  .dn-base-ui-progress-indicator {
+  background: var(--dn-color-button-primary-normal-background);
+}
+
+.dn-base-ui-progress[data-dn-emphasis="secondary"]
+  .dn-base-ui-progress-indicator {
+  background: var(--dn-color-button-secondary-normal-background);
+}

@@ -13,7 +13,6 @@ export type SwitchProps = React.ComponentPropsWithoutRef<
   label?: React.ReactNode;
   hint?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
-  thumb?: React.ReactNode;
   emphasis?: SwitchEmphasis;
   size?: SwitchSize;
 };
@@ -27,7 +26,6 @@ export const Switch = React.forwardRef<
     label,
     hint,
     fieldOrientation,
-    thumb,
     emphasis,
     size,
     className,
@@ -46,9 +44,7 @@ export const Switch = React.forwardRef<
       {...rootProps}
     >
       <span aria-hidden className="dn-base-ui-switch-track">
-        <BaseSwitch.Thumb className="dn-base-ui-switch-thumb">
-          {thumb}
-        </BaseSwitch.Thumb>
+        <BaseSwitch.Thumb className="dn-base-ui-switch-thumb" />
       </span>
       {children == null ? null : (
         <span className="dn-base-ui-switch-label">{children}</span>

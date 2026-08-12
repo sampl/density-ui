@@ -38,12 +38,12 @@
   height: max(0.875rem, calc(var(--dn-size-control-height) * 0.56));
   border: 1px solid var(--dn-color-border-strong);
   border-radius: 999px;
-  background: var(--dn-color-surface);
+  background: var(--dn-color-accent);
   box-shadow: 0 1px 1px var(--dn-color-card-shadow-subtle);
 }
 
 .dn-base-ui-slider-thumb:hover {
-  background: var(--dn-color-surface-hover);
+  background: var(--dn-color-accent);
 }
 
 .dn-base-ui-slider-thumb:focus-visible {
@@ -57,6 +57,7 @@
   color: var(--dn-color-text-secondary);
 }
 
-.dn-base-ui-slider[data-disabled] .dn-base-ui-slider-indicator {
+.dn-base-ui-slider[data-disabled] .dn-base-ui-slider-indicator,
+.dn-base-ui-slider[data-disabled] .dn-base-ui-slider-thumb {
   background: var(--dn-color-border-strong);
 }

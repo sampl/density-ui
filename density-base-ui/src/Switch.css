@@ -9,10 +9,10 @@
 .dn-base-ui-switch-track {
   display: flex;
   align-items: center;
-  width: calc(var(--dn-size-control-height) * 1.55);
-  min-width: calc(var(--dn-size-control-height) * 1.55);
-  height: calc(var(--dn-size-control-height) * 0.75);
-  padding: max(0.125rem, calc(var(--dn-size-control-height) * 0.08));
+  width: calc(var(--dn-size-current-control-height) * 1.55);
+  min-width: calc(var(--dn-size-current-control-height) * 1.55);
+  height: calc(var(--dn-size-current-control-height) * 0.75);
+  padding: max(0.125rem, calc(var(--dn-size-current-control-height) * 0.08));
   background: var(--dn-color-surface);
   border: 1px solid var(--dn-color-border-strong);
   border-radius: 999px;
@@ -24,8 +24,8 @@
 .dn-base-ui-switch-thumb {
   display: grid;
   place-items: center;
-  width: calc(var(--dn-size-control-height) * 0.52);
-  height: calc(var(--dn-size-control-height) * 0.52);
+  width: calc(var(--dn-size-current-control-height) * 0.52);
+  height: calc(var(--dn-size-current-control-height) * 0.52);
   background: var(--dn-color-text-secondary);
   border-radius: 999px;
   box-shadow: 0 1px 1px var(--dn-color-card-shadow-subtle);
@@ -42,7 +42,29 @@
 
 .dn-base-ui-switch[data-checked] .dn-base-ui-switch-thumb {
   background: var(--dn-color-accent);
-  transform: translateX(calc(var(--dn-size-control-height) * 0.78));
+  transform: translateX(calc(var(--dn-size-current-control-height) * 0.78));
+}
+
+.dn-base-ui-switch[data-checked][data-dn-emphasis="primary"]
+  .dn-base-ui-switch-track {
+  background: var(--dn-color-button-primary-normal-background);
+  border-color: var(--dn-color-button-primary-normal-background);
+}
+
+.dn-base-ui-switch[data-checked][data-dn-emphasis="primary"]
+  .dn-base-ui-switch-thumb {
+  background: var(--dn-color-button-primary-normal-text);
+}
+
+.dn-base-ui-switch[data-checked][data-dn-emphasis="secondary"]
+  .dn-base-ui-switch-track {
+  background: var(--dn-color-button-secondary-normal-background);
+  border-color: var(--dn-color-button-secondary-normal-background);
+}
+
+.dn-base-ui-switch[data-checked][data-dn-emphasis="secondary"]
+  .dn-base-ui-switch-thumb {
+  background: var(--dn-color-button-secondary-normal-text);
 }
 
 .dn-base-ui-switch[data-disabled] .dn-base-ui-switch-track {

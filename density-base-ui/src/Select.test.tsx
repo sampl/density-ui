@@ -38,9 +38,9 @@ describe("Select", () => {
         })
       ).getAttribute("data-dn-active"),
     ).toBe("");
-    expect(
-      screen.getByRole("option", { name: "Compact" }).textContent,
-    ).toBe("Compact");
+    expect(screen.getByRole("option", { name: "Compact" }).textContent).toBe(
+      "Compact",
+    );
 
     await user.click(comfortableOption);
 
@@ -71,5 +71,20 @@ describe("Select", () => {
     const trigger = screen.getByRole("combobox");
     expect(trigger.querySelector("svg")).toBeNull();
     expect(screen.getByText("Custom").textContent).toBe("Custom");
+  });
+
+  it("forwards emphasis to the intrinsically sized trigger", () => {
+    render(
+      <Select
+        emphasis="primary"
+        items={densityItems}
+        value="compact"
+        onValueChange={() => {}}
+      />,
+    );
+
+    const trigger = screen.getByRole("combobox");
+    expect(trigger.className).toContain("dn-base-ui-select-trigger");
+    expect(trigger.getAttribute("data-dn-emphasis")).toBe("primary");
   });
 });

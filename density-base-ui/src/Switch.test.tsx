@@ -26,9 +26,20 @@ describe("Switch", () => {
     expect(
       switchControl.querySelector(".dn-base-ui-switch-thumb"),
     ).toBeTruthy();
+    expect(
+      switchControl.querySelector(".dn-base-ui-switch-thumb")?.textContent,
+    ).toBe("");
 
     await user.click(switchControl);
 
     expect(onSwitchChange).toHaveBeenCalledTimes(1);
+  });
+
+  it("forwards emphasis and size to the root", () => {
+    render(<Switch checked emphasis="primary" size="xl" />);
+
+    const switchControl = screen.getByRole("switch");
+    expect(switchControl.getAttribute("data-dn-emphasis")).toBe("primary");
+    expect(switchControl.getAttribute("data-dn-size")).toBe("xl");
   });
 });

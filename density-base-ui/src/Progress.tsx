@@ -35,8 +35,8 @@ export function Progress({
     <BaseProgress.Root
       {...props}
       className={["dn-base-ui-progress", className].filter(Boolean).join(" ")}
-      data-density-emphasis={densityEmphasis}
-      data-density-size={densitySize}
+      data-dn-emphasis={densityEmphasis}
+      data-dn-size={densitySize}
       value={value}
     >
       {(label || showValue) && (

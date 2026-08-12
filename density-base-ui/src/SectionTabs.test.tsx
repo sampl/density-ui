@@ -33,9 +33,10 @@ describe("SectionTabs", () => {
     const overview = screen.getByRole("tab", { name: "Overview" });
     const activity = screen.getByRole("tab", { name: "Activity" });
     expect(overview.getAttribute("aria-selected")).toBe("true");
-    expect(overview.getAttribute("data-dn-emphasis")).toBe("ghost");
+    expect(overview.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(overview.getAttribute("data-dn-presentation")).toBe("button");
-    expect(activity.getAttribute("data-dn-emphasis")).toBe("ghost");
+    expect(overview.className).toContain("dn-base-ui-section-tabs-tab");
+    expect(activity.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(screen.getByText("Overview panel")).toBeTruthy();
 
     await user.click(activity);

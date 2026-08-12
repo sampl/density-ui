@@ -41,9 +41,19 @@ export const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
               renderItem(item)
             ) : (
               <>
-                <span className="dn-base-ui-timeline-marker" aria-hidden="true">
-                  {item.childrenStart}
-                </span>
+                {item.childrenStart != null ? (
+                  <span
+                    className="dn-base-ui-timeline-marker"
+                    aria-hidden="true"
+                  >
+                    {item.childrenStart}
+                  </span>
+                ) : (
+                  <span
+                    className="dn-base-ui-timeline-marker"
+                    aria-hidden="true"
+                  />
+                )}
                 <span className="dn-base-ui-timeline-content">
                   <span className="dn-base-ui-timeline-title-row">
                     <span

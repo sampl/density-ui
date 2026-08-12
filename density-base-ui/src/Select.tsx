@@ -60,14 +60,13 @@ export const Select = (props: SelectProps) => {
     triggerLabel,
     icon = defaultSelectIcon,
     renderItem,
+    emphasis,
     size,
     id,
     "aria-describedby": ariaDescribedBy,
     "aria-labelledby": ariaLabelledBy,
     ...rootProps
   } = props;
-  delete rootProps.emphasis;
-
   const trigger = (
     <ListItem
       as={BaseSelect.Trigger}
@@ -85,6 +84,8 @@ export const Select = (props: SelectProps) => {
           {icon}
         </BaseSelect.Icon>
       }
+      className="dn-base-ui-select-trigger"
+      data-dn-emphasis={emphasis}
       size={size}
     />
   );
