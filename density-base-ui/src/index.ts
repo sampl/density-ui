@@ -154,7 +154,7 @@ export type {
 export { Panel } from "./Panel";
 export type {
   PanelDepth,
-  PanelDirection,
+  PanelOrientation,
   PanelProps,
   PanelSize,
 } from "./Panel";
@@ -199,8 +199,6 @@ export type {
 } from "./Select";
 export { Slider } from "./Slider";
 export type { SliderProps, SliderSize } from "./Slider";
-export { StatusBar } from "./StatusBar";
-export type { StatusBarProps } from "./StatusBar";
 export { Switch } from "./Switch";
 export type { SwitchEmphasis, SwitchProps, SwitchSize } from "./Switch";
 export { SectionTabs } from "./SectionTabs";
@@ -232,7 +230,7 @@ export type {
   ToggleGroupSize,
 } from "./ToggleGroup";
 export { Toolbar } from "./Toolbar";
-export type { ToolbarProps } from "./Toolbar";
+export type { ToolbarOrientation, ToolbarProps } from "./Toolbar";
 export { Tooltip } from "./Tooltip";
 export type {
   TooltipPadding,
@@ -249,9 +247,3 @@ export type {
   StatProps,
   StatSize,
 } from "./Stat";
-export { VerticalGlobalNav } from "./VerticalGlobalNav";
-export type {
-  VerticalGlobalNavItem,
-  VerticalGlobalNavProps,
-  VerticalGlobalNavRenderState,
-} from "./VerticalGlobalNav";

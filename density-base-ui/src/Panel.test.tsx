@@ -6,7 +6,7 @@ import { Panel } from "./index";
 describe("Panel", () => {
   it("renders Panel Density layout contracts", () => {
     const { container } = render(
-      <Panel border depth="2" direction="row" size="xl">
+      <Panel border depth="2" orientation="horizontal" size="xl">
         Panel content
       </Panel>,
     );
@@ -40,6 +40,14 @@ describe("Panel", () => {
     const panel = container.firstElementChild as HTMLElement;
     expect(panel.getAttribute("data-dn-depth")).toBe("1");
     expect(panel.hasAttribute("data-dn-border")).toBe(false);
+    expect(panel.style.flexDirection).toBe("column");
+  });
+
+  it("uses a vertical orientation when explicitly requested", () => {
+    const { container } = render(<Panel orientation="vertical" />);
+
+    const panel = container.firstElementChild as HTMLElement;
+    expect(panel.style.flexDirection).toBe("column");
   });
 
   it("renders side border values to the Density border attribute", () => {

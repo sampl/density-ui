@@ -5,19 +5,33 @@ import type {
   DensitySize,
 } from "density-css/contract";
 
-export type ToolbarProps = React.HTMLAttributes<HTMLDivElement> & {
+export type ToolbarProps = Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  "children"
+> & {
   childrenStart?: React.ReactNode;
+  childrenMiddle?: React.ReactNode;
   childrenEnd?: React.ReactNode;
   depth?: DensityDepth;
+  orientation?: ToolbarOrientation;
   size?: DensitySize;
   padding?: DensityPadding;
 };
 
-const rootStyle = {
+export type ToolbarOrientation = "horizontal" | "vertical";
+
+const horizontalRootStyle = {
   alignItems: "center",
   columnGap: "0.5rem",
   display: "grid",
   gridTemplateColumns: "1fr auto 1fr",
+  width: "100%",
+} satisfies React.CSSProperties;
+
+const verticalRootStyle = {
+  display: "grid",
+  gridTemplateRows: "1fr auto 1fr",
+  rowGap: "0.5rem",
   width: "100%",
 } satisfies React.CSSProperties;
 
@@ -31,11 +45,12 @@ const slotStyle = {
 export const Toolbar = React.forwardRef<HTMLDivElement, ToolbarProps>(
   (props, ref) => {
     const {
-      children,
       childrenStart,
+      childrenMiddle,
       childrenEnd,
       depth = "1",
-      size: size = "lg",
+      orientation = "horizontal",
+      size: size = "md",
       padding = "md",
       style,
       ...toolbarProps
@@ -46,26 +61,62 @@ export const Toolbar = React.forwardRef<HTMLDivElement, ToolbarProps>(
         ref={ref}
         data-dn-depth={depth}
         data-dn-padding={padding}
+        data-dn-presentation="toolbar"
         data-dn-size={size}
         style={{
           ...style,
-          ...rootStyle,
+          ...(orientation === "horizontal"
+            ? horizontalRootStyle
+            : verticalRootStyle),
           padding: "var(--dn-size-control-pad)",
         }}
         {...toolbarProps}
       >
         {childrenStart != null ? (
-          <div style={{ ...slotStyle, gridColumn: 1, justifySelf: "start" }}>
+          <div
+            style={
+              orientation === "horizontal"
+                ? { ...slotStyle, gridColumn: 1, justifySelf: "start" }
+                : {
+                    ...slotStyle,
+                    alignSelf: "start",
+                    flexDirection: "column",
+                    gridRow: 1,
+                  }
+            }
+          >
             {childrenStart}
           </div>
         ) : null}
-        {children != null ? (
-          <div style={{ ...slotStyle, gridColumn: 2, justifySelf: "center" }}>
-            {children}
+        {childrenMiddle != null ? (
+          <div
+            style={
+              orientation === "horizontal"
+                ? { ...slotStyle, gridColumn: 2, justifySelf: "center" }
+                : {
+                    ...slotStyle,
+                    alignSelf: "center",
+                    flexDirection: "column",
+                    gridRow: 2,
+                  }
+            }
+          >
+            {childrenMiddle}
           </div>
         ) : null}
         {childrenEnd != null ? (
-          <div style={{ ...slotStyle, gridColumn: 3, justifySelf: "end" }}>
+          <div
+            style={
+              orientation === "horizontal"
+                ? { ...slotStyle, gridColumn: 3, justifySelf: "end" }
+                : {
+                    ...slotStyle,
+                    alignSelf: "end",
+                    flexDirection: "column",
+                    gridRow: 3,
+                  }
+            }
+          >
             {childrenEnd}
           </div>
         ) : null}
