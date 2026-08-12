@@ -127,7 +127,6 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 
 Component edits
 
-- Fix and test size inheritance for grouped controls. `ToggleGroup size="xs"` should make child `Toggle` text, height, and padding match an explicit `Toggle size="xs"` without passing size to every child. The ToggleGroup size docs demo and the Metrics dashboard both showed grouped toggle text staying too large relative to button sizing, so add durable presentation-style coverage for inherited size scopes before changing examples.
 - Replace Tree's accordion-based internal foundation with a dedicated headless tree primitive once the chosen library can preserve Density's controlled API, independent selection and expansion, keyboard behavior, and neutral start/end item slots.
 - Define and test the next Tree interaction contract for independently selected and expanded branches, including whether labels select/navigate and chevrons exclusively expand/collapse.
 

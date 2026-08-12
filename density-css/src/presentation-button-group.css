@@ -3,33 +3,25 @@
   align-items: stretch;
 }
 
-:where(
-  [data-dn-presentation="button-group"] > [data-dn-presentation="button"]
-) {
+[data-dn-presentation="button-group"] > [data-dn-presentation="button"] {
   position: relative;
   border-radius: 0;
 }
 
-:where(
-  [data-dn-presentation="button-group"]
-    > [data-dn-presentation="button"]
-    + [data-dn-presentation="button"]
-) {
+[data-dn-presentation="button-group"]
+  > [data-dn-presentation="button"]
+  + [data-dn-presentation="button"] {
   margin-inline-start: -1px;
 }
 
-:where(
-  [data-dn-presentation="button-group"]
-    > [data-dn-presentation="button"]:first-child
-) {
+[data-dn-presentation="button-group"]
+  > [data-dn-presentation="button"]:first-child {
   border-start-start-radius: var(--dn-radius-control);
   border-end-start-radius: var(--dn-radius-control);
 }
 
-:where(
-  [data-dn-presentation="button-group"]
-    > [data-dn-presentation="button"]:last-child
-) {
+[data-dn-presentation="button-group"]
+  > [data-dn-presentation="button"]:last-child {
   border-start-end-radius: var(--dn-radius-control);
   border-end-end-radius: var(--dn-radius-control);
 }
