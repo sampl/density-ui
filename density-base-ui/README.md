@@ -131,6 +131,28 @@ Tree component
 Other component edits
 
 - Add configurable Drawer sides after the responsive right-side desktop and bottom-sheet mobile behavior has been validated in product use.
+- Add optional time and actions React Node to chat messages and show it underneath. In the examples add small ghost buttons for copy and refresh in the actions prop.
+- Support secondary text prop for checkboxes, checkbox groups, and radios
+- Remove the open button from the combo box
+- For horizontal orientation of field, move the label down a bit so it’s even with the inputs
+- Grill me about what I want from the content wrapper component
+- Fix dialog styles. Do we need all the dialog props? Separate the triggers from the dialog, no trigger prop. the only way to trigger a dialog is a controlled state.
+- Drawer - all example drawers should have the same Lorem ipsum text and then a full width button that’s says “ok”. Allow drawer dragging from anywhere in the drawer
+- Field needs error states
+- Inputs need prefixes and suffixes, icons (like search)
+- List item should be full width by default
+- Loading spinner doesn’t need a “show label” prop
+- Remove the emphasis prop from loading spinner
+- Loading spinner and slider scrubber should change size with the size prop, like switch etc
+- Mac traffic lights should be further spaced out
+- Page navigation and Page tabs should hug the text content—check grid layout and the browser here, somethings amiss. They should also have examples with various sizes.
+- Size doesn’t appear to affect page tabs
+- Like dialog, Preview cards and popovers should also not contain triggers, but be controlled?
+- Radio group circles and checkbox squares should scale with size
+- Section tabs emphasis prop should only apply to the current tab
+- Select dropdown items get cut off, please investigate. Select with primary emphasis has unreadable text in dark mode, it’s not inheriting text correctly
+- Create a dot component and use it in the timeline. Remove the custom dot form the metrics dashboard full app example. Scale dot with size.
+- Remove label, hint, and field orientation from toggle button since it doesn’t belong on forms
 
 ---
 
