@@ -163,9 +163,6 @@ Components
 
 Charts
 
-- The histogram should default to not grouping data, use thin bars instead
-- The pie chart example uses the same color for all items so the whole chart is just orange
-- Area charts should have fill that fades from a color to transparent when it reaches the bottom
 - Add padding support to chart frames without changing chart mark geometry.
 - Add a public `ChartAxis` component with a Density-owned API that does not expose internal D3 scale types.
 

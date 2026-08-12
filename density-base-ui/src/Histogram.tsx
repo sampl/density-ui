@@ -1,5 +1,5 @@
 import * as React from "react";
-import { bin, scaleLinear } from "d3";
+import { scaleLinear } from "d3";
 import { getChartAxisLabelSize } from "./ChartAxes";
 import { ChartFrame } from "./ChartFrame";
 import { ChartTooltip, useChartTooltip } from "./ChartTooltip";
@@ -23,7 +23,12 @@ export function Histogram({ data, ...props }: HistogramProps) {
   const maximum = Math.max(...data);
   const domain: [number, number] =
     minimum === maximum ? [minimum - 1, maximum + 1] : [minimum, maximum];
-  const bins = bin<number, number>().domain(domain).thresholds(10)(data);
+  const observationCounts = Array.from(
+    data.reduce((counts, datum) => {
+      counts.set(datum, (counts.get(datum) ?? 0) + 1);
+      return counts;
+    }, new Map<number, number>()),
+  );
   return (
     <ChartFrame
       {...props}
@@ -38,9 +43,13 @@ export function Histogram({ data, ...props }: HistogramProps) {
         );
         const xScale = scaleLinear().domain(domain).range([0, plotWidth]);
         const yScale = getYScale(
-          bins.map((value) => value.length),
+          observationCounts.map(([, count]) => count),
           plotHeight,
         )!;
+        const barWidth = Math.min(
+          4,
+          Math.max(1, plotWidth / observationCounts.length / 2),
+        );
         return (
           <svg
             aria-label={props["aria-label"]}
@@ -84,23 +93,21 @@ export function Histogram({ data, ...props }: HistogramProps) {
                   ))}
                 </>
               ) : null}
-              {bins.map((bucket, index) => {
-                const start = bucket.x0 ?? 0;
-                const end = bucket.x1 ?? start;
-                const label = `${start.toLocaleString()}–${end.toLocaleString()}`;
-                const value = bucket.length.toLocaleString();
+              {observationCounts.map(([datum, count], index) => {
+                const label = datum.toLocaleString();
+                const value = count.toLocaleString();
                 return (
                   <rect
                     aria-label={`${label}: ${value}`}
                     className="dn-base-ui-chart-mark"
                     data-dn-chart-mark="histogram"
-                    height={yScale(0) - yScale(bucket.length)}
+                    height={yScale(0) - yScale(count)}
                     key={index}
                     role="img"
                     tabIndex={0}
-                    width={Math.max(0, xScale(end) - xScale(start) - 1)}
-                    x={xScale(start)}
-                    y={yScale(bucket.length)}
+                    width={barWidth}
+                    x={xScale(datum) - barWidth / 2}
+                    y={yScale(count)}
                     onBlur={hideTooltip}
                     onFocus={(event) => showTooltip({ label, value }, event)}
                     onMouseEnter={(event) =>

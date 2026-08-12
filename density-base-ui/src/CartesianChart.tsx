@@ -14,6 +14,7 @@ export function CartesianChart({
   kind,
   ...props
 }: CartesianChartProps & { kind: CartesianKind }) {
+  const areaGradientId = React.useId().replace(/:/g, "");
   const spark = props.spark ?? false;
   const densitySize = props["size"] ?? "sm";
   const emphasis = props.emphasis ?? "secondary";
@@ -57,6 +58,7 @@ export function CartesianChart({
           data.map((datum) => datum.y),
           plotHeight,
         )!;
+        const plotTop = spark ? 0 : MARGIN.top;
         const x = (datum: (typeof data)[number]) => {
           const value = xScale(datum.x as never);
           return typeof value === "number"
@@ -78,6 +80,29 @@ export function CartesianChart({
             role="img"
             viewBox={`0 0 ${width} ${height}`}
           >
+            {kind === "area" ? (
+              <defs>
+                <linearGradient
+                  gradientUnits="userSpaceOnUse"
+                  id={areaGradientId}
+                  x1={0}
+                  x2={0}
+                  y1={plotTop}
+                  y2={plotTop + plotHeight}
+                >
+                  <stop
+                    offset="0%"
+                    stopColor="var(--dn-chart-color, var(--dn-color-chart-series-1))"
+                    stopOpacity={0.2}
+                  />
+                  <stop
+                    offset="100%"
+                    stopColor="var(--dn-chart-color, var(--dn-color-chart-series-1))"
+                    stopOpacity={0}
+                  />
+                </linearGradient>
+              </defs>
+            ) : null}
             <g
               transform={`translate(${spark ? 0 : MARGIN.left}, ${spark ? 0 : MARGIN.top})`}
             >
@@ -95,6 +120,7 @@ export function CartesianChart({
                 <path
                   className="dn-base-ui-chart-area"
                   d={pathArea ?? undefined}
+                  fill={`url(#${areaGradientId})`}
                 />
               ) : null}
               {kind !== "scatter" ? (

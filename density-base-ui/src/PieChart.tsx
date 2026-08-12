@@ -4,7 +4,9 @@ import { ChartFrame } from "./ChartFrame";
 import { ChartTooltip, useChartTooltip } from "./ChartTooltip";
 import type { ValueChartProps } from "./chartTypes";
 
-export type PieChartProps = ValueChartProps & { variant?: "doughnut" | "pie" };
+export type PieChartProps = Omit<ValueChartProps, "color"> & {
+  variant?: "doughnut" | "pie";
+};
 
 export function PieChart({
   data,
@@ -53,6 +55,11 @@ export function PieChart({
                     data-dn-chart-slice={index + 1}
                     key={slice.data.label}
                     role="img"
+                    style={
+                      {
+                        fill: `var(--dn-color-chart-series-${(index % 6) + 1})`,
+                      } as React.CSSProperties
+                    }
                     tabIndex={0}
                     onBlur={hideTooltip}
                     onFocus={(event) =>

@@ -9,6 +9,7 @@ import {
   LineChart,
   PieChart,
   ScatterPlot,
+  type PieChartProps,
 } from "./index";
 
 const cartesianData = [
@@ -185,5 +186,61 @@ describe("charts", () => {
     expect(
       container.querySelectorAll('[data-dn-chart-mark="pie"]'),
     ).toHaveLength(2);
+  });
+
+  it("renders each distinct histogram observation as a thin counted bar", () => {
+    const { container } = render(
+      <Histogram aria-label="Histogram" data={[12, 12, 24, 36, 36, 36]} />,
+    );
+    const bars = container.querySelectorAll<SVGRectElement>(
+      '[data-dn-chart-mark="histogram"]',
+    );
+
+    expect(bars).toHaveLength(3);
+    bars.forEach((bar) => {
+      expect(Number(bar.getAttribute("width"))).toBeLessThanOrEqual(4);
+    });
+    expect(bars[0]?.getAttribute("aria-label")).toBe("12: 2");
+    expect(Number(bars[2]?.getAttribute("height"))).toBeGreaterThan(
+      Number(bars[0]?.getAttribute("height")),
+    );
+  });
+
+  it("uses distinct series colors for pie slices, including legacy color props", () => {
+    const { container } = render(
+      <PieChart
+        {...({ color: "negative" } as PieChartProps & { color: "negative" })}
+        aria-label="Pie"
+        data={valueData}
+      />,
+    );
+    const slices = container.querySelectorAll<SVGPathElement>(
+      '[data-dn-chart-mark="pie"]',
+    );
+
+    expect(slices[0]?.style.fill).toBe(
+      "var(--dn-color-chart-series-1)",
+    );
+    expect(slices[1]?.style.fill).toBe(
+      "var(--dn-color-chart-series-2)",
+    );
+  });
+
+  it("fades area chart fills to transparent at the chart baseline", () => {
+    const { container } = render(
+      <AreaChart aria-label="Area" data={cartesianData} />,
+    );
+    const gradient = container.querySelector("linearGradient");
+    const area = container.querySelector(".dn-base-ui-chart-area");
+    const stops = gradient?.querySelectorAll("stop");
+
+    expect(gradient?.getAttribute("gradientUnits")).toBe("userSpaceOnUse");
+    expect(gradient?.getAttribute("y1")).toBe("8");
+    expect(gradient?.getAttribute("y2")).toBe("212");
+    expect(stops?.[0]?.getAttribute("stop-opacity")).toBe("0.2");
+    expect(stops?.[1]?.getAttribute("stop-opacity")).toBe("0");
+    expect(area?.getAttribute("fill")).toBe(
+      `url(#${gradient?.getAttribute("id")})`,
+    );
   });
 });
