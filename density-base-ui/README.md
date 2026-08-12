@@ -127,7 +127,7 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 
 Component edits
 
-- DONE FOR NOW
+- Fix and test size inheritance for grouped controls. `ToggleGroup size="xs"` should make child `Toggle` text, height, and padding match an explicit `Toggle size="xs"` without passing size to every child. The ToggleGroup size docs demo and the Metrics dashboard both showed grouped toggle text staying too large relative to button sizing, so add durable presentation-style coverage for inherited size scopes before changing examples.
 
 Charts
 
@@ -175,6 +175,7 @@ New components
 
 Misc
 
+- break out the files in the root of [src](density/density-ui/density-base-ui/src/) into a src/components folder, and then a deeper folder in there for each component. each component should have a tsx file, a test.tsx test file, and a css file. add a note to the density-base-ui README to add individual readme files for each component (under "later")
 - More/better tests
 - Compare vs other design systems?
 - Set up npm package
