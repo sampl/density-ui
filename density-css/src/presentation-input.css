@@ -9,7 +9,9 @@
   font-size: var(--dn-size-current-control-font);
   line-height: var(--dn-size-current-control-line);
   min-height: var(--dn-size-current-control-height);
-  padding: 0 calc(var(--dn-size-current-control-height) * 0.25);
+  padding:
+    calc(var(--dn-size-current-control-height) * 0.1875)
+    calc(var(--dn-size-current-control-height) * 0.25);
   transition:
     border-color 120ms ease,
     box-shadow 120ms ease;

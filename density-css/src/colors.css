@@ -426,6 +426,10 @@
 }
 
 /* Depth attributes map semantic depth levels to the current color mode. */
+:where([data-dn-depth]) {
+  color: var(--dn-color-text);
+}
+
 :where([data-dn-depth="1"]) {
   background: var(--dn-color-depth-1);
 }

@@ -144,6 +144,7 @@ Other component edits
 - List item should be full width by default
 - Define a controlled, trigger-free `Popover` and `PreviewCard` anchoring contract, then remove their trigger props without losing accessible positioning.
 - Select dropdown items get cut off, please investigate. Select with primary emphasis has unreadable text in dark mode, it’s not inheriting text correctly
+- remove combobox emphasis for the popover, only the target if anything
 
 ---
 
