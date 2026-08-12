@@ -101,4 +101,25 @@ describe("Combobox", () => {
         ?.getAttribute("data-dn-padding"),
     ).toBe("none");
   });
+
+  it("marks the selected option as an active ListItem", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Combobox
+        items={densityItems}
+        placeholder="Pick density"
+        value={densityItems[0]}
+        onValueChange={() => {}}
+      />,
+    );
+
+    await user.click(screen.getByRole("combobox"));
+
+    const compactOption = await screen.findByRole("option", {
+      name: "Compact",
+    });
+    expect(compactOption.getAttribute("data-dn-active")).toBe("");
+    expect(compactOption.textContent).toBe("Compact");
+  });
 });

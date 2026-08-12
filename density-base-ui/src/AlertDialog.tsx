@@ -57,7 +57,7 @@ export const AlertDialog = (props: AlertDialogProps) => {
     size: size = "md",
     depth = "1",
     popupPresentation: popupPresentation = "overlay",
-    padding = "md",
+    padding = "xl",
     ...rootProps
   } = props;
 

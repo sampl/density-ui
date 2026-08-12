@@ -8,10 +8,12 @@ import { Button } from "./Button";
 
 export type ChatInputProps =
   React.TextareaHTMLAttributes<HTMLTextAreaElement> & {
+    border?: boolean;
     emphasis?: DensityEmphasis;
     size?: DensitySize;
     optionsContent?: React.ReactNode;
     padding?: DensityPadding;
+    submitEmphasis?: DensityEmphasis;
   };
 
 const wrapperStyle: React.CSSProperties = {
@@ -59,20 +61,32 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
     const {
       emphasis: emphasis = "primary",
       size: size = "md",
+      border = true,
       optionsContent,
       padding = "md",
+      submitEmphasis = "primary",
       rows = 1,
       style,
       ...textareaProps
     } = props;
+    const borderedDataProps = border
+      ? {
+          "data-dn-emphasis": emphasis,
+          "data-dn-padding": padding,
+          "data-dn-presentation": "input",
+          "data-dn-size": size,
+        }
+      : {
+          "data-dn-size": size,
+        };
+    const borderedStyle = border
+      ? { padding: "var(--dn-size-control-pad)" }
+      : null;
 
     return (
       <div
-        data-dn-emphasis={emphasis}
-        data-dn-padding={padding}
-        data-dn-presentation="input"
-        data-dn-size={size}
-        style={{ ...wrapperStyle, padding: "var(--dn-size-control-pad)" }}
+        {...borderedDataProps}
+        style={{ ...wrapperStyle, ...borderedStyle }}
       >
         <textarea
           ref={ref}
@@ -86,7 +100,7 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
           ) : null}
           <Button
             aria-label="Send message"
-            emphasis="primary"
+            emphasis={submitEmphasis}
             size="lg"
             rounded
             square

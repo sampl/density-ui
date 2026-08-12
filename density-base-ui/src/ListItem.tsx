@@ -26,6 +26,7 @@ type ListItemOwnProps = {
   subtitle?: React.ReactNode;
   childrenStart?: React.ReactNode;
   childrenEnd?: React.ReactNode;
+  active?: boolean;
   size?: ListItemSize;
 };
 
@@ -45,6 +46,7 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
       subtitle,
       childrenStart,
       childrenEnd,
+      active = false,
       size: size = "md",
       className,
       ...listItemProps
@@ -67,6 +69,7 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
         data-dn-emphasis={emphasis}
         data-dn-presentation="button"
         data-dn-size={size}
+        data-dn-active={active ? "" : undefined}
       >
         {childrenStart != null ? (
           <span className="dn-base-ui-list-item-start">{childrenStart}</span>

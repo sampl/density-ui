@@ -53,6 +53,10 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 
 Controls default to `size="md"`. Button-like controls default to `presentation="button"`, overlay surfaces use the shared `presentation="overlay"` contract from `density-css`, button and toggle groups default to `presentation="button-group"`, and input-like controls default to `presentation="input"`. Checkbox, radio, and switch controls do not render a Density presentation attribute because their anatomy is component-owned.
 
+`ChatInput` renders a textarea composer with a submit button. It defaults to a bordered `presentation="input"` wrapper with `padding="md"`, accepts `border={false}` for a flush composer, and lets callers set `submitEmphasis` independently from the input emphasis.
+
+`Dialog`, `AlertDialog`, and `Drawer` use `presentation="overlay"`, `depth="1"`, and `padding="xl"` for their popup surfaces by default.
+
 `Field` accepts one control child and optional `label`, `hint`, and `orientation` props. It renders labels as `data-dn-presentation="label"` with `size="sm"` and `emphasis="primary"`, renders hints with secondary emphasis, and wires generated ids plus `aria-describedby` into the child. Built-in form controls accept `label`, `hint`, and `fieldOrientation`; they only render a `Field` wrapper when a label or hint is provided.
 
 For `Checkbox` and `Switch`, `label` is the outer field label. Use `children` for inline clickable control text.
@@ -64,6 +68,8 @@ For `Checkbox` and `Switch`, `label` is the outer field label. Use `children` fo
 `Toolbar` defaults to `orientation="horizontal"`, `depth="1"`, `size="md"`, and `padding="md"`. Use `childrenStart`, `childrenMiddle`, and `childrenEnd` to place arbitrary content into start, centered middle, and end slots. With `orientation="vertical"`, those slots become top, centered middle, and bottom. Toolbar does not manage item selection, keyboard navigation, or responsive behavior; callers provide any required semantics, state, and buttons or links.
 
 `Panel` defaults to `size="md"`, `depth="1"`, `orientation="vertical"`, and `padding="md"`. Its `padding` prop accepts `none` or any Density size, independently from `size`. Use `title` for a visible compact panel heading and `nativeTitle` for the native DOM title attribute. Set `padding="none"` for flush layout wrappers. Set `border` to `true` for a full outline border that does not change layout dimensions.
+
+`Accordion` renders `Panel` around each expanded item's content so disclosure content uses the same panel presentation contract as standalone panels.
 
 `Tree` stacks root rows and nested children vertically by default, while still allowing callers to override root and panel layout styles.
 
@@ -78,6 +84,7 @@ Supported components:
 - `ButtonGroup`
 - `Checkbox`
 - `CheckboxGroup`
+- `ChatInput`
 - `ChatMessage`
 - `Combobox`
 - `ContextMenu`
@@ -117,7 +124,7 @@ Supported components:
 - `Toggle`
 - `ToggleGroup`
 
-`ListItem` is the shared row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"` and `data-dn-emphasis="ghost"`, while its title and subtitle render nested label presentation spans so text sizing and truncation stay predictable. The subtitle renders one Density size smaller than the ListItem size, clamped at `2xs`. Its wrapper intentionally grows to fit stacked title/subtitle content instead of inheriting the fixed button height. Use its `as` prop when a Base UI primitive needs ListItem anatomy without losing its own accessibility and state wiring.
+`ListItem` is the shared row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"` and `data-dn-emphasis="ghost"`, while its title and subtitle render nested label presentation spans so text sizing and truncation stay predictable. The subtitle renders one Density size smaller than the ListItem size, clamped at `2xs`. Its wrapper intentionally grows to fit stacked title/subtitle content instead of inheriting the fixed button height. Use its `as` prop when a Base UI primitive needs ListItem anatomy without losing its own accessibility and state wiring. Use `active` to render `data-dn-active`; select and combobox options use it for selected state instead of visible selected text.
 
 Charts accept data objects rather than SVG children. Cartesian charts use `{ x, y, label? }`, value charts use `{ label, value }`, and histograms accept numeric values. All require `aria-label`, support an optional visible title and semantic chart color, and offer a `spark` mode that hides axes and uses a compact height while retaining mark tooltips. Charts measure their rendered width and recalculate D3 geometry instead of stretching SVG marks; pie charts use the measured frame to preserve circular geometry. Charts accept `size` (default `sm`) and `emphasis` (default `secondary`); visible titles, axes, empty states, and tooltips use these props through the shared label presentation contract.
 
@@ -142,7 +149,7 @@ Runtime component tests use Vitest, jsdom, and Testing Library to exercise publi
 
 Runtime tests are split into focused component files, with shared field-label integration coverage kept together.
 
-Drawer has documented pending test coverage because the component is already known to be broken. Fix Drawer before promoting those tests into active runtime coverage.
+Drawer has runtime coverage for its popup presentation, padding, and content structure.
 
 ---
 
@@ -150,21 +157,15 @@ Drawer has documented pending test coverage because the component is already kno
 
 Components
 
-- The chat input should take a border prop. If it’s false then don’t use a presentation=input wrapper. If it’s true (default) then render inside a presentation=“input”. Pass false to the chat input in the IDE example in density-www
-- make the circles on the timeline a little larger and closer to the top of the row
-- Button groups should have a gap of 1px between buttons, like section tabs?
-- Remove the renderItem API for the radio ideally
-- Add an “active” prop to the ListItems in combo boxes, select lists etc when they are selected instead of the text “selected” we have now
-- Give the chat input a submitEmphasis prop, and use it for the submit button emphasis. In the IDE full app example pass a secondary value to this prop
-- The histogram should default to not grouping data, use thin bars instead
-- The pie chart example uses the same color for all items so the whole chart is just orange
-- Accordions should render Panel components for their children.
+- Chat messages should use one level of depth lower for the user messages than its depth prop, unless its depth prop is 0 in which case use 1. Use a utility for finding this and extract it to its own file. Find places where we find a size relative to another size, such as ListItem subtitle size, and extract that logic to the same file.
 - Dialogs, alert dialogs, and drawers should have a much larger default padding
-- Area charts should have fill that fades from a color to transparent when it reaches the bottom
-- Chat messages should use one level of depth lower for the user messages than its depth prop, unless its depth prop is 0 in which case use 1. Use a utility for finding this and extract it to its own file. Find places where we find a size relative to another size (list item for ex) and extract that logic to the same file.
+- Accordion triggers should default to small Toolbars
 
 Charts
 
+- The histogram should default to not grouping data, use thin bars instead
+- The pie chart example uses the same color for all items so the whole chart is just orange
+- Area charts should have fill that fades from a color to transparent when it reaches the bottom
 - Add padding support to chart frames without changing chart mark geometry.
 - Add a public `ChartAxis` component with a Density-owned API that does not expose internal D3 scale types.
 
@@ -173,19 +174,15 @@ New components
 - Add a new component called Page Navigation with options for horizontal or vertical menus.
 - Need a resize component to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
 - Add keyboard navigation and responsive behavior to Toolbar when a real caller establishes the required interaction contract.
-- Migrate applicable future status bars and navigation rails to the generic Toolbar.
 
 Add card header utility for accordion? Should take title, subtitle, childrenStart, childrenEnd. Utility for children start/end? View util?
-
----
-
-Please help me investigate. I’m considering whether or not I should make the Panel component an abstract View component that handles background color, font color, borders, orientation of either vertical or horizontal, etc. Some things I want to do:
 
 - have a utility that handles taking children, children start, and children and props. This utility could be used or combined with the existing Toolbar. It could be used in ItemList—which may just be a combo of this utility and a presentation=button
 - Vertical Global Nav may just be a Toolbar with a vertical orientation.
 
 ### Private beta
 
+- Remove the renderItem API for the radio ideally
 - Allow passing baseUI props as base-ui-select-props etc.
 - Add a public `Legend` component for charts.
 - Data table with multiselect table rows

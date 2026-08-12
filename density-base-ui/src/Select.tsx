@@ -26,7 +26,6 @@ export type SelectProps = React.ComponentPropsWithoutRef<
   fieldOrientation?: FieldOrientation;
   placeholder?: React.ReactNode;
   triggerLabel?: React.ReactNode;
-  indicator?: React.ReactNode;
   icon?: React.ReactNode;
   renderItem?: (item: SelectItem) => React.ReactNode;
   emphasis?: SelectButtonEmphasis;
@@ -59,7 +58,6 @@ export const Select = (props: SelectProps) => {
     fieldOrientation,
     placeholder,
     triggerLabel,
-    indicator = "✓",
     icon = defaultSelectIcon,
     renderItem,
     size: size = "md",
@@ -105,23 +103,24 @@ export const Select = (props: SelectProps) => {
           <BaseSelect.Popup className="dn-base-ui-select-popup">
             <BaseSelect.List className="dn-base-ui-select-list">
               {items.map((item) => (
-                <ListItem
-                  as={BaseSelect.Item}
+                <BaseSelect.Item
                   key={item.value}
-                  title={
-                    <BaseSelect.ItemText className="dn-base-ui-select-text">
-                      {renderItem ? renderItem(item) : item.label}
-                    </BaseSelect.ItemText>
-                  }
-                  childrenStart={
-                    <BaseSelect.ItemIndicator className="dn-base-ui-select-indicator">
-                      {indicator}
-                    </BaseSelect.ItemIndicator>
-                  }
                   value={item.value}
                   disabled={item.disabled}
-                  className="dn-base-ui-select-item"
-                  size={size}
+                  render={(itemProps, state) => (
+                    <ListItem
+                      {...itemProps}
+                      as="div"
+                      active={state.selected}
+                      className="dn-base-ui-select-item"
+                      title={
+                        <BaseSelect.ItemText className="dn-base-ui-select-text">
+                          {renderItem ? renderItem(item) : item.label}
+                        </BaseSelect.ItemText>
+                      }
+                      size={size}
+                    />
+                  )}
                 />
               ))}
             </BaseSelect.List>

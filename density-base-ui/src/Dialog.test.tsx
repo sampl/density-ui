@@ -24,7 +24,7 @@ describe("Dialog", () => {
       name: "Edit project",
     });
     expect(dialog.getAttribute("data-dn-presentation")).toBe("overlay");
-    expect(dialog.getAttribute("data-dn-padding")).toBe("md");
+    expect(dialog.getAttribute("data-dn-padding")).toBe("xl");
     expect(dialog.textContent).toContain("Change project settings");
     expect(dialog.textContent).toContain("Project settings form");
     expect(screen.getByRole("button", { name: "Save changes" })).toBeTruthy();

@@ -3,6 +3,7 @@ import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import type { AccordionRootProps as BaseAccordionRootProps } from "@base-ui/react/accordion";
 import type { DensityEmphasis, DensitySize } from "density-css/contract";
 import { ListItem } from "./ListItem";
+import { Panel } from "./Panel";
 
 export type AccordionTriggerEmphasis = DensityEmphasis;
 export type AccordionTriggerSize = DensitySize;
@@ -51,7 +52,9 @@ export const Accordion = React.forwardRef<
             />
           </BaseAccordion.Header>
           <BaseAccordion.Panel>
-            {renderContent ? renderContent(item) : item.content}
+            <Panel padding="md" border={false}>
+              {renderContent ? renderContent(item) : item.content}
+            </Panel>
           </BaseAccordion.Panel>
         </BaseAccordion.Item>
       ))}

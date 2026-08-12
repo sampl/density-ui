@@ -9,25 +9,26 @@
 .dn-base-ui-timeline-item {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: var(--dn-size-control-gap);
+  gap: calc(var(--dn-size-control-gap) * 1.4);
   min-width: 0;
 }
 
 .dn-base-ui-timeline-marker {
-  align-items: center;
+  align-items: start;
   color: var(--dn-color-text-secondary);
   display: inline-grid;
   justify-content: center;
   min-height: var(--dn-size-label-line);
   min-width: var(--dn-size-control-gap);
+  padding-block-start: calc(var(--dn-size-control-gap) * 1.2);
 }
 
 .dn-base-ui-timeline-marker::before {
   background: currentColor;
   border-radius: var(--dn-radius-control);
   content: "";
-  height: calc(var(--dn-size-control-gap) * 0.75);
-  width: calc(var(--dn-size-control-gap) * 0.75);
+  height: calc(var(--dn-size-control-gap) * 0.8);
+  width: calc(var(--dn-size-control-gap) * 0.8);
 }
 
 .dn-base-ui-timeline-marker:has(> *)::before {
