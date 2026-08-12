@@ -14,7 +14,7 @@ Prefer to use custom data attributes for setting styles. Use a `dn` prefix (for 
 Density currently supports:
 
 - `data-density-color-mode` for color mode: `light` or `dark`
-- `data-dn-presentation` for the element shape: `badge`, `button`, `button-group`, `card`, `content`, `input`, `label`, `number`, `overlay`, `panel`, or `table`
+- `data-dn-presentation` for the element shape: `button`, `button-group`, `card`, `content`, `input`, `label`, `number`, `overlay`, `panel`, `pill`, or `table`
 - `data-dn-emphasis` for presentation emphasis: `primary`, `secondary`, `outline`, or `ghost`; labels support `primary` and `secondary`
 - `data-dn-depth` for background depth: `1`, `2`, `3`, `4`, `5`, `6`, or `7`
 - `data-dn-size` for control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
@@ -46,7 +46,6 @@ Panel styles use `data-dn-border` to draw a full 1px outline. The outline does n
 - Attribute-driven presentation styles:
   - `[data-dn-presentation="button"]` for button-like controls
   - `[data-dn-presentation="button-group"]` for grouped button-like controls
-  - `[data-dn-presentation="badge"]` for compact status labels
   - `[data-dn-presentation="card"]` for card-like surfaces
   - `[data-dn-presentation="content"]` for compact rich text blocks
   - `[data-dn-presentation="input"]` for input-like controls
@@ -54,12 +53,13 @@ Panel styles use `data-dn-border` to draw a full 1px outline. The outline does n
   - `[data-dn-presentation="number"]` for monospaced tabular numbers
   - `[data-dn-presentation="overlay"]` for floating overlay surfaces without visible borders
   - `[data-dn-presentation="panel"]` for layout panels with optional outline borders
+  - `[data-dn-presentation="pill"]` for compact inline status labels and tooltips
   - `[data-dn-presentation="table"]` for dense basic tables with horizontal row borders
 - Light and dark color mode variables through `[data-density-color-mode]`
 - Theme-aware chart series, signed-value, axis, grid, and label color variables
 - Background depth styles from `[data-dn-depth="1"]` through `[data-dn-depth="7"]`
 - Button-like and input-like controls support `[data-dn-emphasis]`; labels support `primary` and `secondary`
-- Badge, button-like controls, content, input-like controls, labels, and numbers support `[data-dn-size]`
+- Button-like controls, content, input-like controls, labels, numbers, and pills support `[data-dn-size]`
 - Layout and overlay components can use `[data-dn-padding]` with `--dn-size-control-pad` for a padding scale independent from their control size
 - Panel-like layouts can use `[data-dn-border]` for full outline borders that do not affect layout dimensions
 - Input-like controls share focus, disabled, size typography, and textarea sizing behavior
@@ -92,7 +92,7 @@ Inheritance
 
 Misc
 
-- Components and presentation types for tooltips
+- Create a presentation type for "pill" and use it for Badge and Tooltip components
 - CSS variable tokens for shadow sizes and border radius sizes, margin/padding sizes
 
 ---

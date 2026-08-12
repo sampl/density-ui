@@ -1,4 +1,4 @@
-:where([data-dn-presentation="badge"]) {
+:where([data-dn-presentation="pill"]) {
   align-items: center;
   background: var(--dn-color-surface-hover);
   border: 1px solid transparent;
@@ -18,63 +18,63 @@
   white-space: nowrap;
 }
 
-:where([data-dn-presentation="badge"][data-dn-emphasis="primary"]) {
+:where([data-dn-presentation="pill"][data-dn-emphasis="primary"]) {
   background: var(--dn-color-control-primary);
   color: var(--dn-color-button-primary-normal-text);
 }
 
-:where([data-dn-presentation="badge"][data-dn-emphasis="secondary"]) {
+:where([data-dn-presentation="pill"][data-dn-emphasis="secondary"]) {
   background: var(--dn-color-surface-hover);
   color: var(--dn-color-text-secondary);
 }
 
-:where([data-dn-presentation="badge"][data-dn-emphasis="outline"]) {
+:where([data-dn-presentation="pill"][data-dn-emphasis="outline"]) {
   background: transparent;
   border-color: var(--dn-color-border);
   color: var(--dn-color-text);
 }
 
-:where([data-dn-presentation="badge"][data-dn-emphasis="ghost"]) {
+:where([data-dn-presentation="pill"][data-dn-emphasis="ghost"]) {
   background: transparent;
   color: var(--dn-color-text-secondary);
 }
 
-:where([data-dn-presentation="badge"][data-dn-size="2xs"]) {
+:where([data-dn-presentation="pill"][data-dn-size="2xs"]) {
   --dn-size-label-font: var(--dn-size-2xs-font);
   --dn-size-label-line: var(--dn-size-2xs-line);
 }
 
-:where([data-dn-presentation="badge"][data-dn-size="xs"]) {
+:where([data-dn-presentation="pill"][data-dn-size="xs"]) {
   --dn-size-label-font: var(--dn-size-xs-font);
   --dn-size-label-line: var(--dn-size-xs-line);
 }
 
-:where([data-dn-presentation="badge"][data-dn-size="sm"]) {
+:where([data-dn-presentation="pill"][data-dn-size="sm"]) {
   --dn-size-label-font: var(--dn-size-sm-font);
   --dn-size-label-line: var(--dn-size-sm-line);
 }
 
-:where([data-dn-presentation="badge"][data-dn-size="md"]) {
+:where([data-dn-presentation="pill"][data-dn-size="md"]) {
   --dn-size-label-font: var(--dn-size-md-font);
   --dn-size-label-line: var(--dn-size-md-line);
 }
 
-:where([data-dn-presentation="badge"][data-dn-size="lg"]) {
+:where([data-dn-presentation="pill"][data-dn-size="lg"]) {
   --dn-size-label-font: var(--dn-size-lg-font);
   --dn-size-label-line: var(--dn-size-lg-line);
 }
 
-:where([data-dn-presentation="badge"][data-dn-size="xl"]) {
+:where([data-dn-presentation="pill"][data-dn-size="xl"]) {
   --dn-size-label-font: var(--dn-size-xl-font);
   --dn-size-label-line: var(--dn-size-xl-line);
 }
 
-:where([data-dn-presentation="badge"][data-dn-size="2xl"]) {
+:where([data-dn-presentation="pill"][data-dn-size="2xl"]) {
   --dn-size-label-font: var(--dn-size-2xl-font);
   --dn-size-label-line: var(--dn-size-2xl-line);
 }
 
-:where([data-dn-presentation="badge"][data-dn-size="3xl"]) {
+:where([data-dn-presentation="pill"][data-dn-size="3xl"]) {
   --dn-size-label-font: var(--dn-size-3xl-font);
   --dn-size-label-line: var(--dn-size-3xl-line);
 }

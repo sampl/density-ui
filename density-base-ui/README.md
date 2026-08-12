@@ -128,7 +128,7 @@ Supported components:
 
 Charts accept data objects rather than SVG children. Cartesian charts use `{ x, y, label? }`, value charts use `{ label, value }`, and histograms accept numeric values. All require `aria-label`, support an optional visible title and semantic chart color, and offer a `spark` mode that hides axes and uses a compact height while retaining mark tooltips. Charts measure their rendered width and recalculate D3 geometry instead of stretching SVG marks; pie charts use the measured frame to preserve circular geometry. Charts accept `size` (default `sm`) and `emphasis` (default `secondary`); visible titles, axes, empty states, and tooltips use these props through the shared label presentation contract.
 
-`Badge` renders short status text with `data-dn-presentation="badge"`. `Content` renders prose-like children with `data-dn-presentation="content"` and an optional `as` element. `Timeline` renders ordered item data with title, optional detail, optional metadata, and optional start/end slots.
+`Badge` renders short status text with `data-dn-presentation="pill"`. `Tooltip` uses the same pill presentation for its popup surface. `Content` renders prose-like children with `data-dn-presentation="content"` and an optional `as` element. `Timeline` renders ordered item data with title, optional detail, optional metadata, and optional start/end slots.
 
 Future components should keep the public API high-level:
 

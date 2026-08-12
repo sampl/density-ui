@@ -8,7 +8,7 @@ import type {
 import "./Tooltip.css";
 
 export type TooltipPopupDepth = DensityDepth;
-export type TooltipPopupPresentation = Extract<DensityPresentation, "card">;
+export type TooltipPopupPresentation = Extract<DensityPresentation, "pill">;
 export type TooltipPadding = DensityPadding;
 
 export type TooltipProps = React.ComponentPropsWithoutRef<
@@ -26,7 +26,7 @@ export const Tooltip = (props: TooltipProps) => {
     children,
     content,
     depth = "1",
-    presentation: presentation = "card",
+    presentation: presentation = "pill",
     padding = "sm",
     ...rootProps
   } = props;

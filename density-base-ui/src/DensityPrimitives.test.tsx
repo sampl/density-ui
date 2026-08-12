@@ -11,7 +11,7 @@ describe("Density primitives", () => {
     );
 
     const badge = screen.getByText("Review");
-    expect(badge.getAttribute("data-dn-presentation")).toBe("badge");
+    expect(badge.getAttribute("data-dn-presentation")).toBe("pill");
     expect(badge.getAttribute("data-dn-emphasis")).toBe("outline");
     expect(badge.getAttribute("data-dn-size")).toBe("xs");
   });

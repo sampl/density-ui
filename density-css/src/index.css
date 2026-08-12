@@ -7,7 +7,6 @@
 @import "./sizes.css";
 
 /* Presentation */
-@import "./presentation-badge.css";
 @import "./presentation-button.css";
 @import "./presentation-button-group.css";
 @import "./presentation-card.css";
@@ -17,6 +16,7 @@
 @import "./presentation-number.css";
 @import "./presentation-overlay.css";
 @import "./presentation-panel.css";
+@import "./presentation-pill.css";
 @import "./presentation-table.css";
 @import "./presentation-mac-traffic-lights.css";
 

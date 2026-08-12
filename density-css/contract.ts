@@ -7,7 +7,6 @@ export const densityEmphases = [
 export type DensityEmphasis = (typeof densityEmphases)[number];
 
 export const densityPresentations = [
-  "badge",
   "button",
   "button-group",
   "card",
@@ -17,6 +16,7 @@ export const densityPresentations = [
   "number",
   "overlay",
   "panel",
+  "pill",
   "table",
 ] as const;
 export type DensityPresentation = (typeof densityPresentations)[number];

@@ -42,7 +42,12 @@ export type {
 export { Avatar } from "./Avatar";
 export type { AvatarProps, AvatarSize } from "./Avatar";
 export { Badge } from "./Badge";
-export type { BadgeEmphasis, BadgeProps, BadgeSize } from "./Badge";
+export type {
+  BadgeEmphasis,
+  BadgePresentation,
+  BadgeProps,
+  BadgeSize,
+} from "./Badge";
 export { Button } from "./Button";
 export type {
   ButtonEmphasis,
