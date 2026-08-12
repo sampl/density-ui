@@ -1,5 +1,5 @@
 import { extent, scaleBand, scaleLinear, scaleTime } from "d3";
-import type { CartesianChartDatum } from "./chartTypes";
+import type { CartesianChartDatum, CartesianChartYDomain } from "./chartTypes";
 
 export type CartesianScale =
   | ReturnType<typeof scaleBand<string>>
@@ -46,16 +46,32 @@ export function getCartesianXScale(
   return null;
 }
 
-export function getYScale(values: number[], height: number) {
+export function getYScale(
+  values: number[],
+  height: number,
+  yDomain: CartesianChartYDomain = "zero",
+) {
   if (!values.every(Number.isFinite)) return null;
   const [minimum = 0, maximum = 1] = extent(values);
+  const domain =
+    yDomain === "data"
+      ? paddedDataDomain(minimum, maximum)
+      : paddedDomain(Math.min(0, minimum), maximum);
   return scaleLinear()
-    .domain(paddedDomain(Math.min(0, minimum), maximum))
-    .nice()
+    .domain(domain)
     .range([height, 0]);
 }
 
 function paddedDomain(minimum: number, maximum: number): [number, number] {
   if (minimum === maximum) return [minimum - 1, maximum + 1];
   return [minimum, maximum];
+}
+
+function paddedDataDomain(minimum: number, maximum: number): [number, number] {
+  if (minimum === maximum) {
+    const padding = minimum === 0 ? 1 : Math.abs(minimum) * 0.05;
+    return [minimum - padding, maximum + padding];
+  }
+  const padding = (maximum - minimum) * 0.05;
+  return [minimum - padding, maximum + padding];
 }

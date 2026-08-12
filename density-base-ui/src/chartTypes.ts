@@ -14,6 +14,7 @@ export type ChartColor =
 
 export type ChartEmphasis = DensityEmphasis;
 export type ChartSize = DensitySize;
+export type CartesianChartYDomain = "zero" | "data";
 
 export type CartesianChartDatum = {
   label?: string;
@@ -42,5 +43,9 @@ export type ChartProps = Omit<
   title?: string;
 };
 
-export type CartesianChartProps = ChartProps & { data: CartesianChartDatum[] };
+export type CartesianChartProps = ChartProps & {
+  data: CartesianChartDatum[];
+  /** Whether the y-axis includes zero or zooms to the padded data range. */
+  yDomain?: CartesianChartYDomain;
+};
 export type ValueChartProps = ChartProps & { data: ValueChartDatum[] };

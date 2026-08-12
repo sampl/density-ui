@@ -50,7 +50,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 
 - `Accordion` is controlled through `value` and `onValueChange`. Its compact toolbar-like headers use `data-dn-presentation="button"`, include optional start and end content, and show a subtle fill while open. Header and expanded-panel emphasis are configured separately. Expanded content renders in `Panel` with `padding="sm"` by default; callers may set panel padding to `none` for flush sidebar compositions.
 - `AlertDialog` uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default.
-- `AreaChart` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
+- `AreaChart` accepts data objects rather than SVG children, requires `aria-label`, uses responsive SVG/D3 internals, and supports a zero-baseline or padded data-range y-axis.
 - `Avatar`
 - `Badge` renders short status text with `data-dn-presentation="pill"`.
 - `BarChart` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
@@ -69,7 +69,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Field` uses native elements for labels, hints, and vertical or horizontal field layout. Labels and hints inherit Field size stepped down once, clamped at `2xs`, and generated ids plus `aria-describedby` are added to the child. Built-in form controls accept `label`, `hint`, and `fieldOrientation`; they only render a Field wrapper when a label or hint is provided.
 - `Histogram` accepts numeric values, requires `aria-label`, and uses responsive SVG/D3 internals.
 - `Input` defaults to `presentation="input"`.
-- `LineChart` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
+- `LineChart` accepts data objects rather than SVG children, requires `aria-label`, uses responsive SVG/D3 internals, and supports a zero-baseline or padded data-range y-axis.
 - `ListItem` is the shared row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"` and `data-dn-emphasis="ghost"`, while title and subtitle use nested label spans for predictable sizing and truncation. The subtitle renders one size smaller than the ListItem size, clamped at `2xs`; use `as` when a Base UI primitive needs ListItem anatomy without losing its accessibility behavior.
 - `LoadingSpinner`
 - `MacTrafficLights` uses native button elements for macOS-style window controls.
@@ -129,6 +129,14 @@ Component edits
 
 - Replace Tree's accordion-based internal foundation with a dedicated headless tree primitive once the chosen library can preserve Density's controlled API, independent selection and expansion, keyboard behavior, and neutral start/end item slots.
 - Define and test the next Tree interaction contract for independently selected and expanded branches, including whether labels select/navigate and chevrons exclusively expand/collapse.
+- add more content to "Content continues beneath the fade." so we can actually see the fade
+- page navigation styles - "selected" nav items should not be outlined but look more like secondary emphasis buttons. we should have selected states for all button emphasis types separate from active or focused
+- page tab styles - there's a weird underline happening, ask me if you can't see it
+- progress should support different colors for the progress bar inner element based on emphasis
+- section tabs should each be as wide as they need to be to accommodate their content, do not truncate execept for quite wide content
+- select lists should have the chevron on the very end, not in the middle-ish. maybe a flexbox bug?
+- the numbers on stats seem to have lost their color recently, they should match the text color of the parent (like the labels) unless overridden
+- do not support a custom thumb prop on Switch. the Switch also seems to be not responding to emphasis or size props, please verify in browser
 
 Charts
 

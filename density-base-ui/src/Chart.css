@@ -36,6 +36,15 @@
   stroke: var(--dn-color-focus);
   stroke-width: 2;
 }
+.dn-base-ui-chart-mark[data-dn-chart-mark="line"],
+.dn-base-ui-chart-mark[data-dn-chart-mark="area"] {
+  fill: transparent;
+  stroke: transparent;
+}
+.dn-base-ui-chart-mark[data-dn-chart-mark="line"]:focus,
+.dn-base-ui-chart-mark[data-dn-chart-mark="area"]:focus {
+  stroke: var(--dn-color-focus);
+}
 .dn-base-ui-chart-line {
   fill: none;
   stroke: var(--dn-chart-color, var(--dn-color-chart-series-1));

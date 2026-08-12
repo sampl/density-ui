@@ -11,6 +11,7 @@ import {
   ScatterPlot,
   type PieChartProps,
 } from "./index";
+import { getYScale } from "./chartScales";
 
 const cartesianData = [
   { x: 1, y: 2 },
@@ -58,8 +59,6 @@ describe("charts", () => {
 
   it.each([
     ["scatter", <ScatterPlot aria-label="Scatter" data={cartesianData} />],
-    ["line", <LineChart aria-label="Line" data={cartesianData} />],
-    ["area", <AreaChart aria-label="Area" data={cartesianData} />],
     ["bar", <BarChart aria-label="Bar" data={valueData} />],
     ["histogram", <Histogram aria-label="Histogram" data={[1, 2, 3, 4]} />],
     ["pie", <PieChart aria-label="Pie" data={valueData} />],
@@ -68,6 +67,32 @@ describe("charts", () => {
     expect(
       container.querySelectorAll(`[data-dn-chart-mark="${kind}"]`).length,
     ).toBeGreaterThan(0);
+  });
+
+  it.each([
+    ["line", <LineChart aria-label="Line" data={cartesianData} />],
+    ["area", <AreaChart aria-label="Area" data={cartesianData} />],
+  ])("uses invisible focusable interaction targets for %s charts", (kind, chart) => {
+    const { container } = render(chart);
+    const marks = container.querySelectorAll<SVGCircleElement>(
+      `[data-dn-chart-mark="${kind}"]`,
+    );
+
+    expect(marks).toHaveLength(cartesianData.length);
+    marks.forEach((mark) => {
+      expect(mark.getAttribute("r")).toBe("8");
+      expect(mark.getAttribute("tabindex")).toBe("0");
+    });
+  });
+
+  it("zooms the data y-domain with symmetric five-percent padding", () => {
+    expect(getYScale([100, 200], 100, "data")?.domain()).toEqual([
+      95,
+      205,
+    ]);
+    expect(getYScale([100, 200], 100)?.domain()[0]).toBe(0);
+    expect(getYScale([20, 20], 100, "data")?.domain()).toEqual([19, 21]);
+    expect(getYScale([0, 0], 100, "data")?.domain()).toEqual([-1, 1]);
   });
 
   it("uses the selected semantic color and compact spark layout", () => {
@@ -144,6 +169,12 @@ describe("charts", () => {
     expect(stat?.getAttribute("data-dn-orientation")).toBe("vertical");
     expect(value?.textContent).toBe("2");
     expect(value?.closest("[data-dn-stat-value-group]")).toBeTruthy();
+  });
+
+  it("keeps line chart data available through keyboard tooltips without visible dots", () => {
+    render(<LineChart aria-label="Line" data={cartesianData} />);
+    fireEvent.focus(screen.getByLabelText("1: 2"));
+    expect(screen.getByRole("status").textContent).toContain("2");
   });
 
   it("keeps ChartAxis private for now", () => {
@@ -242,5 +273,15 @@ describe("charts", () => {
     expect(area?.getAttribute("fill")).toBe(
       `url(#${gradient?.getAttribute("id")})`,
     );
+  });
+
+  it("fills data-domain area charts to their lower padded bound", () => {
+    const { container } = render(
+      <AreaChart aria-label="Area" data={cartesianData} yDomain="data" />,
+    );
+    const area = container.querySelector(".dn-base-ui-chart-area");
+    const linePath = area?.getAttribute("d");
+
+    expect(linePath).toContain("L434,204");
   });
 });

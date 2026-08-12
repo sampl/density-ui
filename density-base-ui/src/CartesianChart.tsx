@@ -12,12 +12,14 @@ type CartesianKind = "area" | "line" | "scatter";
 export function CartesianChart({
   data,
   kind,
+  yDomain: yDomainProp,
   ...props
 }: CartesianChartProps & { kind: CartesianKind }) {
   const areaGradientId = React.useId().replace(/:/g, "");
   const spark = props.spark ?? false;
   const densitySize = props["size"];
   const emphasis = props.emphasis;
+  const yDomain = yDomainProp ?? "zero";
   const fallbackHeight = spark ? SPARK_HEIGHT : (props.height ?? 240);
   const fallbackPlotHeight =
     fallbackHeight - (spark ? 0 : MARGIN.top + MARGIN.bottom);
@@ -27,6 +29,7 @@ export function CartesianChart({
   const yScale = getYScale(
     data.map((datum) => datum.y),
     fallbackPlotHeight,
+    yDomain,
   );
   const { tooltip, hideTooltip, showTooltip } = useChartTooltip();
 
@@ -57,6 +60,7 @@ export function CartesianChart({
         const yScale = getYScale(
           data.map((datum) => datum.y),
           plotHeight,
+          yDomain,
         )!;
         const plotTop = spark ? 0 : MARGIN.top;
         const x = (datum: (typeof data)[number]) => {
@@ -70,7 +74,7 @@ export function CartesianChart({
           .y((datum) => yScale(datum.y))(data);
         const pathArea = area<(typeof data)[number]>()
           .x(x)
-          .y0(yScale(0))
+          .y0(yScale(yDomain === "data" ? yScale.domain()[0] : 0))
           .y1((datum) => yScale(datum.y))(data);
         return (
           <svg
@@ -137,7 +141,7 @@ export function CartesianChart({
                   cy={yScale(datum.y)}
                   data-dn-chart-mark={kind}
                   key={index}
-                  r={kind === "scatter" ? 4 : 3}
+                  r={kind === "scatter" ? 4 : 8}
                   role="img"
                   tabIndex={0}
                   onBlur={hideTooltip}
