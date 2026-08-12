@@ -88,4 +88,31 @@ describe("Panel", () => {
       Node.DOCUMENT_POSITION_FOLLOWING,
     );
   });
+
+  it("uses ScrollArea for explicitly scrollable content", () => {
+    const { getByText } = render(
+      <Panel scroll style={{ height: 120 }}>
+        Scrollable panel content
+      </Panel>,
+    );
+
+    expect(
+      getByText("Scrollable panel content").closest(
+        ".dn-base-ui-scroll-area",
+      ),
+    ).not.toBeNull();
+  });
+
+  it("uses a horizontal ScrollArea in horizontal layouts", () => {
+    const { getByText } = render(
+      <Panel scroll orientation="horizontal" style={{ width: 120 }}>
+        Horizontal scrollable content
+      </Panel>,
+    );
+
+    expect(
+      getByText("Horizontal scrollable content")
+        .closest(".dn-base-ui-scroll-area-horizontal"),
+    ).not.toBeNull();
+  });
 });

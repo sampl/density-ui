@@ -167,9 +167,11 @@ export type {
 } from "./PageNavigation";
 export { Panel } from "./Panel";
 export type {
+  PanelBorder,
   PanelDepth,
   PanelOrientation,
   PanelProps,
+  PanelScroll,
   PanelSize,
 } from "./Panel";
 export { Popover } from "./Popover";

@@ -1,5 +1,6 @@
 import type { DensityDepth, DensitySize } from "density-css/contract";
 import * as React from "react";
+import "./PageTabs.css";
 
 export type PageTabsItem = {
   id: string;
@@ -27,50 +28,8 @@ export type PageTabsProps = Omit<
   size?: DensitySize;
 };
 
-const rootStyle: React.CSSProperties = {
-  display: "flex",
-  alignItems: "end",
-  minWidth: 0,
-  marginTop: "-1px",
-  marginBottom: "-1px",
-  borderBottom: "1px solid var(--dn-color-border)",
-};
-
-const tabStyle: React.CSSProperties = {
-  appearance: "none",
-  position: "relative",
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "flex-start",
-  minWidth: 120,
-  maxWidth: "14rem",
-  minHeight: "2rem",
-  margin: 0,
-  marginBottom: "-1px",
-  padding: "0.5rem 0.875rem",
-  border: "1px solid var(--dn-color-border)",
-  borderLeft: 0,
-  color: "color-mix(in srgb, var(--dn-color-text) 64%, transparent)",
-  cursor: "pointer",
-  font: "inherit",
-  fontSize: "var(--dn-size-sm-font)",
-  lineHeight: 1.2,
-  overflow: "hidden",
-  textAlign: "left",
-  textOverflow: "ellipsis",
-  whiteSpace: "nowrap",
-};
-
-const activeTabStyle: React.CSSProperties = {
-  color: "var(--dn-color-text)",
-  fontWeight: 500,
-  zIndex: 1,
-};
-
-const disabledTabStyle: React.CSSProperties = {
-  color: "color-mix(in srgb, var(--dn-color-text) 38%, transparent)",
-  cursor: "not-allowed",
-};
+const getClassName = (className: string | undefined) =>
+  className ? `dn-base-ui-page-tabs ${className}` : "dn-base-ui-page-tabs";
 
 export const PageTabs = React.forwardRef<HTMLDivElement, PageTabsProps>(
   function PageTabs(
@@ -82,6 +41,7 @@ export const PageTabs = React.forwardRef<HTMLDivElement, PageTabsProps>(
       depth: densityDepth = "1",
       size: densitySize = "md",
       role = "tablist",
+      className,
       style,
       ...props
     },
@@ -92,7 +52,8 @@ export const PageTabs = React.forwardRef<HTMLDivElement, PageTabsProps>(
         ref={ref}
         role={role}
         data-dn-size={densitySize}
-        style={{ ...style, ...rootStyle }}
+        className={getClassName(className)}
+        style={style}
         {...props}
       >
         {items.map((item) => {
@@ -109,17 +70,7 @@ export const PageTabs = React.forwardRef<HTMLDivElement, PageTabsProps>(
               data-dn-active={active ? "" : undefined}
               data-dn-depth={densityDepth}
               disabled={disabled}
-              style={{
-                ...tabStyle,
-                background: `var(--dn-color-depth-${densityDepth})`,
-                ...(active ? activeTabStyle : {}),
-                ...(active
-                  ? {
-                      borderBottomColor: `var(--dn-color-depth-${densityDepth})`,
-                    }
-                  : {}),
-                ...(disabled ? disabledTabStyle : {}),
-              }}
+              className="dn-base-ui-page-tabs-tab"
               onClick={() => {
                 if (!disabled) {
                   onActiveIdChange?.(item.id);

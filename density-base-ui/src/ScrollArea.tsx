@@ -27,7 +27,11 @@ export function ScrollArea({
   return (
     <BaseScrollArea.Root
       {...props}
-      className={["dn-base-ui-scroll-area", className]
+      className={[
+        "dn-base-ui-scroll-area",
+        `dn-base-ui-scroll-area-${orientation}`,
+        className,
+      ]
         .filter(Boolean)
         .join(" ")}
     >

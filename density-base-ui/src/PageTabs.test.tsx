@@ -26,11 +26,10 @@ describe("PageTabs", () => {
     const tablist = screen.getByRole("tablist");
     expect(tablist).toBeTruthy();
     expect(tablist.getAttribute("data-dn-depth")).toBeNull();
-    expect(tablist.style.background).toBe("");
-    expect(tablist.style.marginBottom).toBe("-1px");
+    expect(tablist.className).toBe("dn-base-ui-page-tabs");
+    expect(tablist.style.marginBottom).toBe("");
     expect(draft.getAttribute("data-dn-depth")).toBe("1");
-    expect(draft.style.background).toBe("var(--dn-color-depth-1)");
-    expect(draft.style.borderBottomColor).toBe("var(--dn-color-depth-1)");
+    expect(draft.className).toBe("dn-base-ui-page-tabs-tab");
     expect(draft.getAttribute("aria-selected")).toBe("true");
     expect(draft.getAttribute("data-dn-active")).toBe("");
     expect(locked.hasAttribute("disabled")).toBe(true);

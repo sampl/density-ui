@@ -15,6 +15,7 @@ export type ButtonProps = BaseButtonProps & {
   emphasis?: ButtonEmphasis;
   presentation?: ButtonPresentation;
   size?: ButtonSize;
+  selected?: boolean;
   rounded?: boolean;
   square?: boolean;
 };
@@ -27,6 +28,7 @@ export const Button = React.forwardRef<
     emphasis,
     presentation: presentation = "button",
     size,
+    selected = false,
     rounded = false,
     square = false,
     style,
@@ -50,6 +52,7 @@ export const Button = React.forwardRef<
       data-dn-emphasis={emphasis}
       data-dn-presentation={presentation}
       data-dn-size={size}
+      data-selected={selected ? "" : undefined}
       style={buttonStyle}
       {...buttonProps}
     />

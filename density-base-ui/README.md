@@ -54,7 +54,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Avatar`
 - `Badge` renders short status text with `data-dn-presentation="pill"`.
 - `BarChart` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
-- `Button` uses the root `md` presentation context unless an ancestor supplies a size scope.
+- `Button` uses the root `md` presentation context unless an ancestor supplies a size scope. Its controlled `selected` prop applies each emphasis's persistent selected state, separately from pointer active and keyboard focus states.
 - `ButtonGroup` uses a native `div` because Base UI does not provide a button group primitive, and defaults to `presentation="button-group"`.
 - `Checkbox` uses private control anatomy styles; `label` is the outer field label, and `children` is inline clickable control text.
 - `CheckboxGroup` accepts `size` for the option size and uses private control anatomy styles.
@@ -64,7 +64,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Content` renders prose-like children with `data-dn-presentation="content"` and an optional `as` element.
 - `ContextMenu`
 - `Dialog` uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default.
-- `Drawer` uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default.
+- `Drawer` uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default. It is right-sided on desktop and becomes a bottom drawer below `768px`; a visible mobile handle is its only swipe-dismiss surface.
 - `Fade`
 - `Field` uses native elements for labels, hints, and vertical or horizontal field layout. Labels and hints inherit Field size stepped down once, clamped at `2xs`, and generated ids plus `aria-describedby` are added to the child. Built-in form controls accept `label`, `hint`, and `fieldOrientation`; they only render a Field wrapper when a label or hint is provided.
 - `Histogram` accepts numeric values, requires `aria-label`, and uses responsive SVG/D3 internals.
@@ -75,7 +75,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `MacTrafficLights` uses native button elements for macOS-style window controls.
 - `PageNavigation` uses a native `nav` landmark and a list of native anchors or buttons for app and page menus. It owns horizontal and vertical layout, controlled active state, disabled items, and leading or trailing item content. Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons.
 - `PageTabs` uses native button elements for document-style tab strips such as editor buffers or terminal pages.
-- `Panel` uses a native `div` for flex layout containers. It defaults to `depth="1"`, `orientation="vertical"`, and `padding="md"`; omit `size` and `emphasis` to inherit presentation scopes. `padding` accepts `none` or any Density size, `title` provides a visible compact panel heading, `nativeTitle` maps to the DOM title attribute, and `border` adds a full outline border.
+- `Panel` uses a native `div` for flex layout containers. It defaults to `depth="1"`, `orientation="vertical"`, and `padding="md"`; omit `size` and `emphasis` to inherit presentation scopes. `padding` accepts `none` or any Density size, `title` provides a visible compact panel heading, `nativeTitle` maps to the DOM title attribute, `scroll` wraps its body in `ScrollArea`, and `border` adds a full outline border.
 - `PieChart` accepts data objects rather than SVG children, requires `aria-label`, measures its frame to preserve circular geometry, and uses responsive SVG/D3 internals.
 - `Popover`
 - `PreviewCard`
@@ -131,12 +131,7 @@ Component edits
 
 - Replace Tree's accordion-based internal foundation with a dedicated headless tree primitive once the chosen library can preserve Density's controlled API, independent selection and expansion, keyboard behavior, and neutral start/end item slots.
 - Define and test the next Tree interaction contract for independently selected and expanded branches, including whether labels select/navigate and chevrons exclusively expand/collapse. Preserve the current rendered examples until a replacement implementation has been visually verified.
-- add more content to "Content continues beneath the fade." so we can actually see the fade
-- page navigation styles - "selected" nav items should not be outlined but look more like secondary emphasis buttons. we should have selected states for all button emphasis types separate from active or focused
-- page tab styles - there's a weird underline happening, ask me if you can't see it
-- Panels currently scroll. Let’s use ScrollArea for scrolling panels.
-- Drawer should have a side prop and be draggable with a handle to close on mobile.
-- Remove the border on the slider scrubber
+- Add configurable Drawer sides after the responsive right-side desktop and bottom-sheet mobile behavior has been validated in product use.
 
 ---
 

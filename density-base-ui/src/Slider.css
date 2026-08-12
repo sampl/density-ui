@@ -36,7 +36,6 @@
 .dn-base-ui-slider-thumb {
   width: max(0.875rem, calc(var(--dn-size-control-height) * 0.56));
   height: max(0.875rem, calc(var(--dn-size-control-height) * 0.56));
-  border: 1px solid var(--dn-color-border-strong);
   border-radius: 999px;
   background: var(--dn-color-accent);
   box-shadow: 0 1px 1px var(--dn-color-card-shadow-subtle);

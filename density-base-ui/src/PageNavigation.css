@@ -55,7 +55,6 @@
 }
 
 .dn-base-ui-page-navigation-control[aria-current="page"] {
-  border-color: var(--dn-color-border);
   color: var(--dn-color-text);
   font-weight: 500;
 }

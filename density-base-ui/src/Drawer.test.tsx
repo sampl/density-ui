@@ -4,6 +4,27 @@ import userEvent from "@testing-library/user-event";
 import { Drawer } from "./index";
 
 describe("Drawer", () => {
+  it("keeps swipe dismissal on its handle", async () => {
+    const user = userEvent.setup();
+
+    render(<Drawer trigger="Open drawer">Drawer content</Drawer>);
+
+    await user.click(screen.getByRole("button", { name: "Open drawer" }));
+
+    const popup = (await screen.findByText("Drawer content")).closest(
+      ".dn-base-ui-drawer-popup",
+    );
+    expect(
+      popup?.querySelector(".dn-base-ui-drawer-handle"),
+    ).not.toBeNull();
+    expect(
+      screen
+        .getByText("Drawer content")
+        .closest(".dn-base-ui-drawer-content")
+        ?.hasAttribute("data-base-ui-swipe-ignore"),
+    ).toBe(true);
+  });
+
   it.each([
     [undefined, "xl"],
     ["none", "none"],

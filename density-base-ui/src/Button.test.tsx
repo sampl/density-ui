@@ -9,7 +9,7 @@ describe("Button", () => {
     const user = userEvent.setup();
 
     render(
-      <Button emphasis="primary" size="sm" onClick={onClick}>
+      <Button emphasis="primary" selected size="sm" onClick={onClick}>
         Save
       </Button>,
     );
@@ -18,6 +18,7 @@ describe("Button", () => {
     expect(button.getAttribute("data-dn-presentation")).toBe("button");
     expect(button.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(button.getAttribute("data-dn-size")).toBe("sm");
+    expect(button.getAttribute("data-selected")).toBe("");
 
     await user.click(button);
 

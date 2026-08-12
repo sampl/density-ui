@@ -56,7 +56,7 @@ export const Drawer = (props: DrawerProps) => {
   } = props;
 
   return (
-    <BaseDrawer.Root {...rootProps}>
+    <BaseDrawer.Root swipeDirection="down" {...rootProps}>
       <BaseDrawer.Trigger
         data-dn-emphasis={emphasis}
         data-dn-presentation={presentation}
@@ -73,7 +73,14 @@ export const Drawer = (props: DrawerProps) => {
             data-dn-presentation={popupPresentation}
             data-dn-padding={padding}
           >
-            <BaseDrawer.Content className="dn-base-ui-drawer-content">
+            <div
+              aria-hidden="true"
+              className="dn-base-ui-drawer-handle"
+            />
+            <BaseDrawer.Content
+              className="dn-base-ui-drawer-content"
+              data-base-ui-swipe-ignore=""
+            >
               {title != null ? (
                 <BaseDrawer.Title className="dn-base-ui-drawer-title">
                   {title}

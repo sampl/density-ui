@@ -5,11 +5,14 @@ import type {
   DensityPadding,
   DensitySize,
 } from "density-css/contract";
+import { ScrollArea } from "./ScrollArea";
+import "./Panel.css";
 
 export type PanelOrientation = "horizontal" | "vertical";
 export type PanelDepth = DensityDepth;
 export type PanelBorder = boolean;
 export type PanelSize = DensitySize;
+export type PanelScroll = boolean;
 
 export type PanelProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> & {
   border?: PanelBorder;
@@ -18,6 +21,7 @@ export type PanelProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> & {
   orientation?: PanelOrientation;
   nativeTitle?: string;
   padding?: DensityPadding;
+  scroll?: PanelScroll;
   size?: PanelSize;
   title?: React.ReactNode;
 };
@@ -31,6 +35,7 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
       orientation = "vertical",
       nativeTitle,
       padding,
+      scroll = false,
       size,
       style,
       title,
@@ -67,7 +72,16 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
             {title}
           </span>
         ) : null}
-        {children}
+        {scroll ? (
+          <ScrollArea
+            className="dn-base-ui-panel-scroll-area"
+            orientation={orientation === "horizontal" ? "horizontal" : "vertical"}
+          >
+            {children}
+          </ScrollArea>
+        ) : (
+          children
+        )}
       </div>
     );
   },

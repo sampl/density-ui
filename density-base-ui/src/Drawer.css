@@ -25,6 +25,10 @@
   height: 100%;
 }
 
+.dn-base-ui-drawer-handle {
+  display: none;
+}
+
 .dn-base-ui-drawer-content {
   display: flex;
   flex: 1;
@@ -57,4 +61,27 @@
 .dn-base-ui-drawer-close {
   align-self: flex-end;
   margin-top: auto;
+}
+
+@media (max-width: 767px) {
+  .dn-base-ui-drawer-viewport {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    height: min(75dvh, 36rem);
+  }
+
+  .dn-base-ui-drawer-handle {
+    display: block;
+    flex: 0 0 auto;
+    width: 2.5rem;
+    height: 0.25rem;
+    margin: 0.5rem auto 0;
+    border-radius: var(--dn-radius-control);
+    background: var(--dn-color-border-strong);
+    touch-action: pan-x;
+  }
 }
