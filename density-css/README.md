@@ -95,7 +95,12 @@ Misc
 
 ## Public beta
 
-- Let children inherit size and emphasis from parent components, so layout components like Toolbar can set small, de-emphasized text once on the parent instead of repeating label attributes on every child.
+Inheritance
+
+- Implement inherited Density size and emphasis scopes. `data-dn-size` and `data-dn-emphasis` on an ancestor set custom-property context for all size-aware and emphasis-aware presentation descendants in its light DOM. Explicit child attributes override the scope. Components without explicit props inherit; root presentation defaults remain intact.
+- Field labels and hints inherit one Density step below their Field scope, clamped at `2xs`. Give each size scope explicit current and step-down typography/control variables; do not hard-code Field labels or hints to `sm`.
+- Document size and emphasis scopes in the style docs and Panel docs, including explicit override examples. Scopes do not cross React portals or Shadow DOM; overlay components must receive or forward their own explicit context.
+
 - Set up CSS build step (minification, some kind of mixins?)
 
 ## Launch

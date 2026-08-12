@@ -157,20 +157,16 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 
 Components
 
-- Chat messages should use one level of depth lower for the user messages than its depth prop, unless its depth prop is 0 in which case use 1. Use a utility for finding this and extract it to its own file. Find places where we find a size relative to another size, such as ListItem subtitle size, and extract that logic to the same file.
-- Dialogs, alert dialogs, and drawers should have a much larger default padding
 - Accordion triggers should default to small Toolbars
 
 Charts
 
-- Add padding support to chart frames without changing chart mark geometry.
-- Add a public `ChartAxis` component with a Density-owned API that does not expose internal D3 scale types.
+- DONE FOR NOW
 
 New components
 
 - Add a new component called Page Navigation with options for horizontal or vertical menus.
 - Need a resize component to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
-- Add keyboard navigation and responsive behavior to Toolbar when a real caller establishes the required interaction contract.
 
 Add card header utility for accordion? Should take title, subtitle, childrenStart, childrenEnd. Utility for children start/end? View util?
 
@@ -178,13 +174,24 @@ Add card header utility for accordion? Should take title, subtitle, childrenStar
 
 ### Private beta
 
+Charts
+
+- Add padding support to chart frames without changing chart mark geometry.
+- Add a public `ChartAxis` component with a Density-owned API that does not expose internal D3 scale types.
+
+Components
+
+- Add keyboard navigation and responsive behavior to Toolbar when a real caller establishes the required interaction contract.
+- Chat messages should use one level of depth lower for the user messages than its depth prop, unless its depth prop is 0 in which case use 1. Use a utility for finding this and extract it to its own file. Find places where we find a size relative to another size, such as ListItem subtitle size, and extract that logic to the same file.
 - Remove the renderItem API for the radio ideally
 - Allow passing baseUI props as base-ui-select-props etc.
 - Add a public `Legend` component for charts.
 - Data table with multiselect table rows
 - Chart default: grid of dotted lines on both axes
+
+Misc
+
 - More/better tests
-- Remove the “attribute” column from props tables in component pages? Or at least link to the attribute in the styles section.
 
 ### Public beta
 
