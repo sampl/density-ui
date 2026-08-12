@@ -34,7 +34,9 @@ export const Tooltip = (props: TooltipProps) => {
   return (
     <BaseTooltip.Provider>
       <BaseTooltip.Root {...rootProps}>
-        <BaseTooltip.Trigger>{children}</BaseTooltip.Trigger>
+        <BaseTooltip.Trigger className="dn-base-ui-tooltip-trigger">
+          {children}
+        </BaseTooltip.Trigger>
         <BaseTooltip.Portal>
           <BaseTooltip.Positioner className="dn-base-ui-tooltip-positioner">
             <BaseTooltip.Popup

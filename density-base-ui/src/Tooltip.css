@@ -4,6 +4,20 @@
  * is consumed through its tokens.
  */
 
+.dn-base-ui-tooltip-trigger {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: inherit;
+}
+
 .dn-base-ui-tooltip-popup {
   max-width: 20rem;
   padding: var(--dn-size-control-pad);

@@ -21,4 +21,18 @@ describe("Tooltip", () => {
         ?.getAttribute("data-dn-padding"),
     ).toBe("sm");
   });
+
+  it("resets native trigger button styling", () => {
+    render(
+      <Tooltip content="More information">
+        <span>Details</span>
+      </Tooltip>,
+    );
+
+    expect(
+      screen
+        .getByRole("button", { name: "Details" })
+        .classList.contains("dn-base-ui-tooltip-trigger"),
+    ).toBe(true);
+  });
 });
