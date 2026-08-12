@@ -86,10 +86,7 @@ Review `pnpm report:variables` before removing or reclassifying definition-only 
 
 ## Private alpha
 
-Misc
-
-- Create a presentation type for "pill" and use it for Badge and Tooltip components
-- CSS variable tokens for shadow sizes and border radius sizes, margin/padding sizes
+- DONE FOR NOW
 
 ---
 
@@ -97,6 +94,7 @@ Misc
 
 Variables
 
+- CSS variable tokens for shadow sizes and border radius sizes, margin/padding sizes
 - Review internal configuration aliases and decide which to stabilize as public tokens, keep implementation-private, hide from configuration docs, or remove.
 
 Misc

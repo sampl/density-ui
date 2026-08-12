@@ -14,6 +14,7 @@ React components built with Base UI for Density, a design system for data-dense 
 - `Badge`, `Content`, and `Timeline` use native elements for compact status labels, rich text blocks, and ordered activity streams
 - `ButtonGroup` uses a native `div` because Base UI does not provide a button group primitive
 - `MacTrafficLights` uses native button elements for macOS-style window controls
+- `PageNavigation` uses native nav, anchor, and button elements for app and page navigation menus
 - `PageTabs` uses native button elements for document-style page tab strips
 - `Panel` uses a native `div` for flex layout containers with optional padding
 - `Toolbar` uses a native `div` with start, middle, and end child slots in horizontal or vertical layouts
@@ -75,6 +76,8 @@ For `Checkbox` and `Switch`, `label` is the outer field label. Use `children` fo
 
 `Toolbar` defaults to `orientation="horizontal"`, `depth="1"`, `size="md"`, and `padding="md"`. Use `childrenStart`, `childrenMiddle`, and `childrenEnd` to place arbitrary content into start, centered middle, and end slots. With `orientation="vertical"`, those slots become top, centered middle, and bottom. Toolbar does not manage item selection, keyboard navigation, or responsive behavior; callers provide any required semantics, state, and buttons or links.
 
+`PageNavigation` renders semantic page or app menus with a native `nav` landmark and a list of native anchors or buttons. Use it for product sections, dashboards, and sidebar navigation. It owns horizontal and vertical layout, controlled active state, disabled items, and leading or trailing item content. Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons. Use `PageTabs` instead for document-style tab strips such as editor buffers or terminal pages.
+
 `Panel` defaults to `depth="1"`, `orientation="vertical"`, and `padding="md"`. Omit `size` and `emphasis` to inherit ancestor presentation scopes; supply either prop to establish an explicit scope for its descendants. Its `padding` prop accepts `none` or any Density size, independently from `size`. Use `title` for a visible compact panel heading and `nativeTitle` for the native DOM title attribute. Set `padding="none"` for flush layout wrappers. Set `border` to `true` for a full outline border that does not change layout dimensions.
 
 `Accordion` renders `Panel` around each expanded item's content so disclosure content uses the same panel presentation contract as standalone panels.
@@ -108,6 +111,7 @@ Supported components:
 - `LoadingSpinner`
 - `LineChart`
 - `MacTrafficLights`
+- `PageNavigation`
 - `PageTabs`
 - `Panel`
 - `WindowMockup`
@@ -196,7 +200,7 @@ Component fixes
 New components
 
 - Accordion triggers should default to small Toolbars. Add a separate component called Collapsible, also based on Base UI, for a button trigger styled collapsible component similar to accordion.
-- Add a new component called Page Navigation with options for a horizontal menu. Update the readme to add a TODO for vertical menus later. Use this on the Trading example, CMS, and Metrics dashboard
+- Add advanced vertical PageNavigation patterns for nested, collapsible, or richer sidebar menus.
 - Need a resize component to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
 - Add a Skeleton component for loading states. Use it in the native Window component examples, and also in Field instead of a real input box.
 
