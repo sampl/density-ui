@@ -1,4 +1,5 @@
 import stylelint from "stylelint";
+import { densityVariableNames } from "./variables.mjs";
 
 const ruleName = "density/no-rogue-tokens";
 const messages = stylelint.utils.ruleMessages(ruleName, {
@@ -8,6 +9,10 @@ const messages = stylelint.utils.ruleMessages(ruleName, {
     `Unexpected literal font size "${value}". Define sizes in sizes.css or tokens.css and use density-css variables elsewhere.`,
   rejectedToken: (property) =>
     `Unexpected token definition "${property}". Define size tokens in sizes.css or tokens.css.`,
+  rejectedVariableNamespace: (property) =>
+    `Unexpected custom property "${property}". Density custom properties must use the --dn- namespace.`,
+  rejectedVariable: (property) =>
+    `Unknown Density custom property "${property}". Add it to the density-css variable registry before using it.`,
 });
 
 /* cspell:disable */
@@ -24,6 +29,8 @@ const literalColorPattern = new RegExp(
 );
 const literalSizePattern = /(?:^|\s|\()[+-]?(?:\d*\.)?\d+(?:px|rem|em)\b/i;
 const sizeTokenPropertyPattern = /^--dn-(?:size|radius)-/;
+const variableReferencePattern = /var\(\s*(--[A-Za-z0-9_-]+)/g;
+const registeredVariables = new Set(densityVariableNames);
 
 const getFileName = (root) => root.source?.input.file ?? "";
 const isColorTokenFile = (fileName) => fileName.endsWith("colors.css");
@@ -51,8 +58,42 @@ const rule = stylelint.createPlugin(ruleName, (enabled, options = {}) => {
     const allowColorLiterals = isColorTokenFile(fileName);
     const allowSizeLiterals = isSizeTokenFile(fileName);
     const severity = options.severity;
+    const enforceVariableContract = options.enforceVariableContract !== false;
 
     root.walkDecls((declaration) => {
+      if (enforceVariableContract) {
+        const referencedVariables = [...declaration.value.matchAll(variableReferencePattern)].map(
+          (match) => match[1],
+        );
+        const customProperties = [
+          ...(declaration.prop.startsWith("--") ? [declaration.prop] : []),
+          ...referencedVariables,
+        ];
+
+        for (const property of customProperties) {
+          if (!property.startsWith("--dn-")) {
+            report({
+              declaration,
+              message: messages.rejectedVariableNamespace(property),
+              result,
+              severity,
+              word: property,
+            });
+            continue;
+          }
+
+          if (!registeredVariables.has(property)) {
+            report({
+              declaration,
+              message: messages.rejectedVariable(property),
+              result,
+              severity,
+              word: property,
+            });
+          }
+        }
+      }
+
       if (!allowColorLiterals) {
         const colorMatch = declaration.value.match(literalColorPattern);
 

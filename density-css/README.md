@@ -42,6 +42,7 @@ Panel styles use `data-dn-border` to draw a full 1px outline. The outline does n
 - A color token file imported by the global CSS entrypoint
 - Focused CSS modules assembled by the global CSS entrypoint
 - A typed contract module for Density attribute values
+- A typed variable registry for every supported `--dn-*` configuration token
 - Attribute-driven presentation styles:
   - `[data-dn-presentation="button"]` for button-like controls
   - `[data-dn-presentation="button-group"]` for grouped button-like controls
@@ -73,15 +74,18 @@ Component packages may consume these custom properties from private stylesheets 
 
 Color values are defined only in `src/colors.css`. Size and base token values are defined only in `src/sizes.css` and `src/tokens.css`. Other CSS files must use Density variables, enforced by Stylelint.
 
+Every custom property used by Density CSS must use the `--dn-*` namespace and appear in the `density-css/variables` registry. The registry supplies the configuration reference and records each variable's category, description, owning stylesheet, and public or internal visibility. `pnpm check:variables` verifies that the CSS declarations, `var()` references, and registry agree. `pnpm report:variables` lists declared variables that Density CSS does not currently reference; these remain supported external configuration hooks until reviewed.
+
 ---
 
 ## TODO
 
 ## Private alpha
 
-Colors
+Variables
 
-- Document the css variables in density in docs. Let’s explore options for making them typed, or at least linter restricted.
+- Review `pnpm report:variables` before removing or reclassifying definition-only configuration hooks.
+- Review internal configuration aliases and decide which to stabilize as public tokens, keep implementation-private, hide from configuration docs, or remove.
 
 Misc
 
