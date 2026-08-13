@@ -127,6 +127,7 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 
 ### Private alpha
 
+- Restore dialog heading typography by using the shared SiteHeader styles.
 - Replace the "check" text in the checkmark with an SVG in the same place we keep our custom chevron SVG
 - FINAL MANUAL VERIFICATION
 
