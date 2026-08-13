@@ -201,6 +201,8 @@ export type {
 } from "./Radio";
 export { ScrollArea } from "./ScrollArea";
 export type { ScrollAreaOrientation, ScrollAreaProps } from "./ScrollArea";
+export { Skeleton } from "./Skeleton";
+export type { SkeletonProps, SkeletonSize } from "./Skeleton";
 export { Select } from "./Select";
 export type {
   SelectButtonEmphasis,

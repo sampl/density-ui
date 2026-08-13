@@ -86,6 +86,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `ScatterPlot` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
 - `SectionTabs` tabs size to their labels and truncate labels only beyond `24rem`.
 - `Select` keeps its chevron at the trigger's trailing edge.
+- `Skeleton` renders a decorative, size-aware loading placeholder. It fills its available width at control height by default; use `pulse={false}` for a static placeholder.
 - `Slider` uses private control anatomy styles.
 - `Stat` values inherit their surrounding text color unless directly overridden.
 - `Switch` uses private control anatomy styles; `label` is the outer field label, and `children` is inline clickable control text. Its track and thumb respond to `emphasis` and `size`.
@@ -131,17 +132,16 @@ Tree component
 
 Other component edits
 
-- Add configurable Drawer sides after the responsive right-side desktop and bottom-sheet mobile behavior has been validated in product use.
 - Add optional time and actions React Node to chat messages and show it underneath. In the examples add small ghost buttons for copy and refresh in the actions prop.
-- Support secondary text prop for checkboxes, checkbox groups, and radios
 - Grill me about what I want from the content wrapper component
 - Fix dialog styles. Do we need all the dialog props? Separate the triggers from the dialog, no trigger prop. the only way to trigger a dialog is a controlled state.
-- Drawer - all example drawers should have the same Lorem ipsum text and then a full width button that’s says “ok”. Allow drawer dragging from anywhere in the drawer
-- Field needs error states
 - Inputs need prefixes and suffixes, icons (like search)
-- Define a controlled, trigger-free `Popover` and `PreviewCard` anchoring contract, then remove their trigger props without losing accessible positioning.
 - Select dropdown items get cut off, please investigate. Select with primary emphasis has unreadable text in dark mode, it’s not inheriting text correctly
 - remove combobox emphasis for the popover, only the target if anything
+
+New
+
+- Add separator component
 
 ---
 
@@ -149,6 +149,11 @@ Other component edits
 
 Component fixes
 
+- Support for hover only props to most components, as well as a hover target parent prop. This should map to density-css attributes that handle hover visibility and animation in/out.
+- Support secondary text prop for checkboxes, checkbox groups, and radios
+- Drawer - all example drawers should have the same Lorem ipsum text and then a full width button that’s says “ok”. Allow drawer dragging from anywhere in the drawer? Add configurable Drawer sides after the responsive right-side desktop and bottom-sheet mobile behavior has been validated in product use?
+- Field needs error states
+- Define a controlled, trigger-free `Popover` and `PreviewCard` anchoring contract, then remove their trigger props without losing accessible positioning.
 - Add padding support to chart frames without changing chart mark geometry.
 - Add keyboard navigation and responsive behavior to Toolbar when a real caller establishes the required interaction contract.
 - Chat messages should use one level of depth lower for the user messages than its depth prop, unless its depth prop is 0 in which case use 1. Use a utility for finding this and extract it to its own file. Find places where we find a size relative to another size, such as ListItem subtitle size, and extract that logic to the same file.
@@ -164,7 +169,6 @@ New components
 - Data table with multiselect table rows
 - Add a separate component called Collapsible, also based on Base UI, for a button trigger styled collapsible component similar to accordion.
 - Need a resize component to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
-- Add a Skeleton component for loading states. Use it in the native Window component examples, and also in Field examples instead of a real input box.
 - Chat reasoning
 - Chat embed files list
 - Button row / form actions component for forms, popovers, drawers etc

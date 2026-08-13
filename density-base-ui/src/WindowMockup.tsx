@@ -5,10 +5,7 @@ import "./WindowMockup.css";
 export type WindowMockupPresentation = Extract<DensityPresentation, "overlay">;
 export type WindowMockupPadding = DensityPadding;
 
-export type WindowMockupProps = Omit<
-  React.ComponentPropsWithoutRef<"div">,
-  "children"
-> & {
+export type WindowMockupProps = React.ComponentPropsWithoutRef<"div"> & {
   presentation?: WindowMockupPresentation;
   padding?: WindowMockupPadding;
 };
@@ -17,6 +14,7 @@ export const WindowMockup = React.forwardRef<HTMLDivElement, WindowMockupProps>(
   (props, ref) => {
     const {
       className,
+      children,
       presentation: presentation = "overlay",
       padding = "md",
       ...rootProps
@@ -34,7 +32,9 @@ export const WindowMockup = React.forwardRef<HTMLDivElement, WindowMockupProps>(
         data-dn-presentation={presentation}
         data-dn-padding={padding}
         {...rootProps}
-      />
+      >
+        {children}
+      </div>
     );
   },
 );

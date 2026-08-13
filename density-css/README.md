@@ -86,13 +86,13 @@ Review `pnpm report:variables` before removing or reclassifying definition-only 
 
 ## Private alpha
 
-- Change debug styling so it removes fill color too, and make the dark mode debug color more saturated red like the light color.
-- Add svg line thickness styles related to the size prop so very small size wrappers enforce thin lines and larger size wrappers encorce somewhat thicker ones (but never very thick)
-- [density-css](/Users/sampl/Repos/directed-gomez/density/density-ui/density-css/): i'm still not seeing stat numbers colored with a color attr the same way labels are, this should be handled by similar data-dn-presentation label/number styles
+i'm still not seeing stat numbers colored with a color attr the same way labels are, this should be handled by similar data-dn-presentation label/number styles. please verify in browser.
 
 ---
 
 ## Public beta
+
+Improve how we do inheriting size and emphasis props, keepign support for going one or more levels lower or higher than current for things like chat bubbles, borders, etc.
 
 Variables
 

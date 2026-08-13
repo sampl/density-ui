@@ -1,0 +1,33 @@
+import { render } from "@testing-library/react";
+import * as React from "react";
+import { describe, expect, it } from "vitest";
+import { Skeleton } from "./index";
+
+describe("Skeleton", () => {
+  it("renders as a decorative, pulsing placeholder by default", () => {
+    const { container } = render(<Skeleton />);
+    const skeleton = container.querySelector(".dn-base-ui-skeleton");
+
+    expect(skeleton?.tagName).toBe("SPAN");
+    expect(skeleton?.getAttribute("aria-hidden")).toBe("true");
+    expect(skeleton?.getAttribute("data-dn-pulse")).toBe("true");
+  });
+
+  it("supports static placeholders and explicit sizes", () => {
+    const { container } = render(<Skeleton pulse={false} size="lg" />);
+    const skeleton = container.querySelector(".dn-base-ui-skeleton");
+
+    expect(skeleton?.getAttribute("data-dn-pulse")).toBe("false");
+    expect(skeleton?.getAttribute("data-dn-size")).toBe("lg");
+  });
+
+  it("forwards its ref and native span attributes", () => {
+    const ref = React.createRef<HTMLSpanElement>();
+    render(<Skeleton ref={ref} className="custom-skeleton" id="loading-name" />);
+
+    expect(ref.current).toBeInstanceOf(HTMLSpanElement);
+    expect(ref.current?.classList.contains("dn-base-ui-skeleton")).toBe(true);
+    expect(ref.current?.classList.contains("custom-skeleton")).toBe(true);
+    expect(ref.current?.getAttribute("id")).toBe("loading-name");
+  });
+});

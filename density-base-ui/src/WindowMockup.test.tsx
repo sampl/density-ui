@@ -22,4 +22,10 @@ describe("WindowMockup", () => {
         .getAttribute("data-dn-padding"),
     ).toBe("none");
   });
+
+  it("renders children inside the window shell", () => {
+    render(<WindowMockup>Loading preview</WindowMockup>);
+
+    expect(screen.getByText("Loading preview")).toBeInstanceOf(HTMLElement);
+  });
 });
