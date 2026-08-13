@@ -10,17 +10,6 @@ import "./ListItem.css";
 export type ListItemSize = DensitySize;
 export type ListItemEmphasis = DensityEmphasis;
 
-const listItemSubtitleSizeBySize: Record<ListItemSize, ListItemSize> = {
-  "2xs": "2xs",
-  xs: "2xs",
-  sm: "xs",
-  md: "sm",
-  lg: "md",
-  xl: "lg",
-  "2xl": "xl",
-  "3xl": "2xl",
-};
-
 type ListItemOwnProps = {
   title: React.ReactNode;
   subtitle?: React.ReactNode;
@@ -52,8 +41,6 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
       ...listItemProps
     } = props;
     const Component = (as ?? "button") as React.ElementType;
-    const subtitleSize =
-      size == null ? undefined : listItemSubtitleSizeBySize[size];
     const listItemDataProps = listItemProps as {
       "data-dn-emphasis"?: ListItemEmphasis;
     };
@@ -92,7 +79,6 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
               className="dn-base-ui-list-item-subtitle"
               data-dn-emphasis="secondary"
               data-dn-presentation="label"
-              data-dn-size={subtitleSize}
             >
               {subtitle}
             </span>

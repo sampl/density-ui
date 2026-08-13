@@ -58,6 +58,11 @@
   font-weight: 500;
 }
 
+.dn-base-ui-list-item-subtitle {
+  font-size: var(--dn-size-step-down-font);
+  line-height: var(--dn-size-step-down-line);
+}
+
 .dn-base-ui-list-item-start,
 .dn-base-ui-list-item-end {
   display: inline-grid;

@@ -155,6 +155,15 @@ describe("PageNavigation", () => {
     expect(pageNavigationStyles).toMatch(
       /\.dn-base-ui-page-navigation-control\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\);[^}]*\}/s,
     );
+    expect(pageNavigationStyles).toMatch(
+      /\.dn-base-ui-page-navigation\[data-dn-orientation="vertical"\]\s*\.dn-base-ui-page-navigation-list\s*\{[^}]*width:\s*100%;[^}]*align-items:\s*stretch;[^}]*\}/s,
+    );
+    expect(pageNavigationStyles).toMatch(
+      /\.dn-base-ui-page-navigation\[data-dn-orientation="vertical"\]\s*\{[^}]*width:\s*100%;[^}]*\}/s,
+    );
+    expect(pageNavigationStyles).toMatch(
+      /\.dn-base-ui-page-navigation\[data-dn-orientation="vertical"\]\s*\.dn-base-ui-page-navigation-control\s*\{[^}]*width:\s*100%;[^}]*\}/s,
+    );
     expect(pageNavigationStyles).not.toMatch(
       /\.dn-base-ui-page-navigation-control\[aria-current="page"\]\s*\{[^}]*font-weight:/s,
     );

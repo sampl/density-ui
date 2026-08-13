@@ -41,47 +41,54 @@ describe("ListItem", () => {
     );
     expect(subtitle.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(subtitle.getAttribute("data-dn-presentation")).toBe("label");
-    expect(subtitle.getAttribute("data-dn-size")).toBe("md");
+    expect(subtitle.hasAttribute("data-dn-size")).toBe(false);
     expect(labelPresentationStyles).toMatch(
       /\[data-dn-presentation="label"\]\[data-dn-emphasis="secondary"\][\s\S]*--dn-emphasis-label-color: var\(--dn-color-text-secondary\)/,
     );
   });
 
-  it("renders ListItem subtitle one Density size smaller than the ListItem size", () => {
-    const expectedSubtitleSizeBySize = {
-      "2xs": "2xs",
-      xs: "2xs",
-      sm: "xs",
-      md: "sm",
-      lg: "md",
-      xl: "lg",
-      "2xl": "xl",
-      "3xl": "2xl",
-    } as const;
-
+  it("uses relative subtitle typography without creating a nested size scope", () => {
+    const sizes = ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"] as const;
     render(
       <>
-        {Object.keys(expectedSubtitleSizeBySize).map((size) => (
+        {sizes.map((size) => (
           <ListItem
             key={size}
             title={`${size} title`}
             subtitle={`${size} subtitle`}
-            size={size as keyof typeof expectedSubtitleSizeBySize}
+            size={size}
           />
         ))}
       </>,
     );
 
-    for (const [size, expectedSubtitleSize] of Object.entries(
-      expectedSubtitleSizeBySize,
-    )) {
+    for (const size of sizes) {
       expect(
         screen.getByText(`${size} title`).hasAttribute("data-dn-size"),
       ).toBe(false);
       expect(
-        screen.getByText(`${size} subtitle`).getAttribute("data-dn-size"),
-      ).toBe(expectedSubtitleSize);
+        screen.getByText(`${size} subtitle`).hasAttribute("data-dn-size"),
+      ).toBe(false);
     }
+    expect(listItemStyles).toMatch(
+      /\.dn-base-ui-list-item-subtitle\s*\{[^}]*font-size:\s*var\(--dn-size-step-down-font\);[^}]*line-height:\s*var\(--dn-size-step-down-line\);/s,
+    );
+  });
+
+  it("inherits a parent size scope while stepping subtitle typography down", () => {
+    render(
+      <div data-dn-size="lg">
+        <ListItem title="Inherited title" subtitle="Inherited subtitle" />
+      </div>,
+    );
+
+    const item = screen.getByRole("button", {
+      name: "Inherited title Inherited subtitle",
+    });
+    const subtitle = screen.getByText("Inherited subtitle");
+
+    expect(item.hasAttribute("data-dn-size")).toBe(false);
+    expect(subtitle.hasAttribute("data-dn-size")).toBe(false);
   });
 
   it("lets explicit ListItem emphasis override the ghost default", () => {
