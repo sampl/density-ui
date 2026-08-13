@@ -57,7 +57,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `ButtonGroup` uses a native `div` because Base UI does not provide a button group primitive, and defaults to `presentation="button-group"`.
 - `Checkbox` uses private control anatomy styles; `label` is the outer field label, and `children` is inline clickable control text.
 - `CheckboxGroup` accepts `size` for the option size and uses private control anatomy styles.
-- `ChatInput` renders a textarea composer with a submit button. It defaults to a bordered `presentation="input"` wrapper with `padding="md"`, accepts `border={false}` for a flush composer, and lets callers set `submitEmphasis` independently from input emphasis.
+- `ChatInput` renders a textarea composer with a submit button. It defaults to a bordered `presentation="input"` wrapper with `padding="md"`, accepts `border={false}` for a flush composer, lets callers set `submitEmphasis` independently from input emphasis, and provides `childrenStart` and `childrenEnd` control slots; legacy `optionsContent` remains before the end slot.
 - `ChatMessage`
 - `Combobox` uses its text input as the only open and filter control; it has no separate dropdown button.
 - `Content` renders prose-like children with `data-dn-presentation="content"` and an optional `as` element.

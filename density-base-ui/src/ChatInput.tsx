@@ -9,6 +9,8 @@ import { Button } from "./Button";
 export type ChatInputProps =
   React.TextareaHTMLAttributes<HTMLTextAreaElement> & {
     border?: boolean;
+    childrenStart?: React.ReactNode;
+    childrenEnd?: React.ReactNode;
     emphasis?: DensityEmphasis;
     size?: DensitySize;
     optionsContent?: React.ReactNode;
@@ -48,8 +50,20 @@ const controlsRowStyle: React.CSSProperties = {
   width: "100%",
 };
 
+const controlsStartStyle: React.CSSProperties = {
+  display: "flex",
+  alignItems: "center",
+  flex: "0 1 auto",
+  minWidth: 0,
+};
+
 const optionsStyle: React.CSSProperties = {
   flex: "0 0 auto",
+};
+
+const controlsEndStyle: React.CSSProperties = {
+  flex: "0 0 auto",
+  marginLeft: "auto",
 };
 
 const sendIconStyle: React.CSSProperties = {
@@ -62,6 +76,8 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
       emphasis,
       size,
       border = true,
+      childrenStart,
+      childrenEnd,
       optionsContent,
       padding = "md",
       submitEmphasis = "primary",
@@ -92,8 +108,14 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
           {...textareaProps}
         />
         <div style={controlsRowStyle}>
+          {childrenStart != null ? (
+            <div style={controlsStartStyle}>{childrenStart}</div>
+          ) : null}
           {optionsContent ? (
             <div style={optionsStyle}>{optionsContent}</div>
+          ) : null}
+          {childrenEnd != null ? (
+            <div style={controlsEndStyle}>{childrenEnd}</div>
           ) : null}
           <Button
             aria-label="Send message"

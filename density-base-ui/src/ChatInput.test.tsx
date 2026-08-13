@@ -34,6 +34,40 @@ describe("ChatInput", () => {
     ).toBe("secondary");
   });
 
+  it("places control slots around legacy options before the submit button", () => {
+    render(
+      <ChatInput
+        aria-label="Message"
+        childrenEnd={<span>End control</span>}
+        childrenStart={<span>Start control</span>}
+        optionsContent={<span>Legacy option</span>}
+      />,
+    );
+
+    const controls = screen.getByRole("button", { name: "Send message" })
+      .parentElement;
+    expect(controls?.textContent).toBe(
+      "Start controlLegacy optionEnd control",
+    );
+    expect((controls?.firstElementChild as HTMLElement).style.flex).toBe(
+      "0 1 auto",
+    );
+    expect((controls?.children[2] as HTMLElement).style.marginLeft).toBe(
+      "auto",
+    );
+  });
+
+  it("keeps optionsContent available for existing composers", () => {
+    render(
+      <ChatInput
+        aria-label="Message"
+        optionsContent={<button type="button">Draft</button>}
+      />,
+    );
+
+    expect(screen.getByRole("button", { name: "Draft" })).not.toBeNull();
+  });
+
   it("supports every explicit padding value", () => {
     render(
       <>
