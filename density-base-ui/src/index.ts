@@ -203,6 +203,12 @@ export { ScrollArea } from "./ScrollArea";
 export type { ScrollAreaOrientation, ScrollAreaProps } from "./ScrollArea";
 export { Skeleton } from "./Skeleton";
 export type { SkeletonProps, SkeletonSize } from "./Skeleton";
+export { Separator } from "./Separator";
+export type {
+  SeparatorOrientation,
+  SeparatorPresentation,
+  SeparatorProps,
+} from "./Separator";
 export { Select } from "./Select";
 export type {
   SelectButtonEmphasis,

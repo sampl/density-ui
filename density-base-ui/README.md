@@ -85,6 +85,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `ScrollArea`
 - `ScatterPlot` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
 - `SectionTabs` tabs size to their labels and truncate labels only beyond `24rem`.
+- `Separator` wraps Base UI's semantic separator, defaults to horizontal, and accepts `orientation="horizontal"` or `orientation="vertical"`.
 - `Select` keeps its chevron at the trigger's trailing edge.
 - `Skeleton` renders a decorative, size-aware loading placeholder. It fills its available width at control height by default; use `pulse={false}` for a static placeholder.
 - `Slider` uses private control anatomy styles.
@@ -129,22 +130,16 @@ Other component edits
 
 - Add optional time and actions React Node to chat messages and show it underneath. In the examples add small ghost buttons for copy and refresh in the actions prop.
 - Grill me about what I want from the content wrapper component
-- Fix dialog styles. Do we need all the dialog props? Separate the triggers from the dialog, no trigger prop. the only way to trigger a dialog is a controlled state.
-- Inputs need prefixes and suffixes, icons (like search)
 - Select dropdown items get cut off, please investigate. Select with primary emphasis has unreadable text in dark mode, it’s not inheriting text correctly
 - remove combobox emphasis for the popover, only the target if anything
-
-New
-
-- Add separator component
-
----
+- For the tree component: Show a "selected" background color when a tree item is selected similar to our toggle button. check the alignment of parents, the first children seem to not indent. add an option to show a hairline to the left of children to indicate nested groups. also add icons to the left of all file names in the tree in the IDE example, and extend the component to support it if we don't already (should support children start/end in addition to children). make all the tree examples interactive with state. verify in the browser for the IDE example in density-www.
 
 ### Public beta
 
 Component fixes
 
-- Show a "selected" background color when a tree item is selected. verify in the browser for the IDE example in density-www
+- Do we need all the dialog props? Separate the triggers from the dialog, no trigger prop. the only way to trigger a dialog is a controlled state.
+- Inputs need prefixes and suffixes, icons (like search)
 - Support for hover only props to most components, as well as a hover target parent prop. This should map to density-css attributes that handle hover visibility and animation in/out.
 - Support secondary text prop for checkboxes, checkbox groups, and radios
 - Drawer - all example drawers should have the same Lorem ipsum text and then a full width button that’s says “ok”. Allow drawer dragging from anywhere in the drawer? Add configurable Drawer sides after the responsive right-side desktop and bottom-sheet mobile behavior has been validated in product use?
@@ -197,3 +192,4 @@ Misc
 - Reconsider custom render props after the simpler component APIs stabilize
 - Support uncontrolled UI after the controlled APIs are stable
 - Mirror the controlled-only linting rule in TypeScript after the public API shape settles
+- Infer Separator orientation from its context.

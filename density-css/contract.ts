@@ -17,6 +17,7 @@ export const densityPresentations = [
   "overlay",
   "panel",
   "pill",
+  "separator",
   "table",
 ] as const;
 export type DensityPresentation = (typeof densityPresentations)[number];
