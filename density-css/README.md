@@ -86,6 +86,16 @@ Review `pnpm report:variables` before removing or reclassifying definition-only 
 
 ## TODO
 
+### Stranded updates awaiting review
+
+- Restore `376a1c003095` — 2026-08-10 12:36:53 EDT — table presentation styles.
+- Restore `e1a460fe0f65` — 2026-08-10 12:44:22 EDT — number presentation styles; its paired Base UI `Stat` update is tracked in `density-base-ui/README.md`.
+- Restore `6e796b7` — 2026-08-12 10:52:03 EDT — README inheritance TODOs.
+- Restore `95239feb060d` — 2026-08-12 11:20:09 EDT — README API and TODO updates.
+- Restore `5009265` — 2026-08-12 11:28:49 EDT — README variable-review and inheritance-TODO update.
+- Restore `22b3fa9` — 2026-08-12 11:51:30 EDT — README depth-color TODO.
+- Restore `5d4799c6ed69` — 2026-08-12 16:20:17 EDT — number emphasis, debug styling, and button SVG scaling.
+
 ## Private alpha
 
 - We may need to make borders responsive to the background, ie very light with high transparency?

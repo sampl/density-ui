@@ -125,9 +125,13 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 
 ## TODO
 
+### Stranded updates awaiting review
+
+- Restore `e1a460fe0f65` — 2026-08-10 12:44:22 EDT — `Stat` component update; its paired number presentation styles are tracked in `density-css/README.md`.
+- Restore `5b5457711460` — 2026-08-13 13:15:41 EDT — shared dialog heading styles.
+
 ### Private alpha
 
-- Restore dialog heading typography by using the shared SiteHeader styles.
 - Replace the "check" text in the checkmark with an SVG in the same place we keep our custom chevron SVG
 - FINAL MANUAL VERIFICATION
 
