@@ -1,109 +1,106 @@
+import * as React from "react";
 import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Tree } from "./index";
 
-describe("Tree", () => {
-  it("renders Tree branches and respects active, disabled, and selectable rows", async () => {
-    const onSelect = vi.fn();
-    const onDisabledSelect = vi.fn();
-    const user = userEvent.setup();
+function ControlledTree(props: {
+  onSelect?: () => void;
+  onAction?: () => void;
+  disabled?: boolean;
+}) {
+  const [selectedId, setSelectedId] = React.useState<string>();
+  const [expandedIds, setExpandedIds] = React.useState<string[]>([]);
 
+  return (
+    <Tree
+      aria-label="Files"
+      selectedId={selectedId}
+      expandedIds={expandedIds}
+      onSelectedIdChange={setSelectedId}
+      onExpandedIdsChange={setExpandedIds}
+      items={[
+        {
+          id: "src",
+          label: "src",
+          disabled: props.disabled,
+          childrenEnd: props.onAction ? <button onClick={props.onAction}>More</button> : undefined,
+          children: [{ id: "index", label: "index.ts", onSelect: props.onSelect }],
+        },
+      ]}
+    />
+  );
+}
+
+describe("Tree", () => {
+  it("controls selection and expansion independently through branch rows", async () => {
+    const onSelect = vi.fn();
+    const user = userEvent.setup();
+    render(<ControlledTree onSelect={onSelect} />);
+
+    const tree = screen.getByRole("treegrid", { name: "Files" });
+    const branch = screen.getByRole("row", { name: /src/i });
+    expect(tree).toBeTruthy();
+    expect(branch.getAttribute("aria-expanded")).toBe("false");
+    expect(branch.hasAttribute("data-dn-presentation")).toBe(false);
+
+    await user.click(screen.getByText("src"));
+
+    expect(branch.getAttribute("aria-expanded")).toBe("true");
+    expect(branch.getAttribute("data-selected")).toBe("true");
+    const leaf = screen.getByRole("row", { name: /index\.ts/i });
+    await user.click(leaf);
+
+    expect(leaf.getAttribute("data-selected")).toBe("true");
+    expect(branch.getAttribute("aria-expanded")).toBe("true");
+    expect(onSelect).toHaveBeenCalledTimes(1);
+  });
+
+  it("lets chevrons toggle without selecting and keeps embedded actions isolated", async () => {
+    const onAction = vi.fn();
+    const user = userEvent.setup();
+    render(<ControlledTree onAction={onAction} />);
+
+    const branch = screen.getByRole("row", { name: /src/i });
+    await user.click(screen.getByRole("button", { name: /expand src/i }));
+    expect(branch.getAttribute("aria-expanded")).toBe("true");
+    expect(branch.hasAttribute("data-selected")).toBe(false);
+
+    await user.click(screen.getByRole("button", { name: "More" }));
+    expect(onAction).toHaveBeenCalledTimes(1);
+    expect(branch.getAttribute("aria-expanded")).toBe("true");
+    expect(branch.hasAttribute("data-selected")).toBe(false);
+  });
+
+  it("uses tree keyboard navigation and does not activate disabled branches", async () => {
+    const user = userEvent.setup();
+    render(<ControlledTree />);
+
+    const branch = screen.getByRole("row", { name: /src/i });
+    branch.focus();
+    fireEvent.keyDown(branch, { key: "ArrowRight" });
+    expect(branch.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.keyDown(branch, { key: "ArrowLeft" });
+    expect(branch.getAttribute("aria-expanded")).toBe("false");
+
+    render(<ControlledTree disabled />);
+    const disabledBranch = screen.getAllByRole("row", { name: /src/i })[1];
+    await user.click(disabledBranch.querySelector(".dn-base-ui-tree-row")!);
+    expect(disabledBranch.getAttribute("aria-expanded")).toBe("false");
+    expect(disabledBranch.hasAttribute("data-selected")).toBe(false);
+  });
+
+  it("keeps row style overrides on Tree-owned row anatomy", () => {
     render(
       <Tree
-        items={[
-          {
-            id: "root",
-            label: "Workspace",
-            children: [
-              { id: "active", label: "Active page", active: true, onSelect },
-              {
-                id: "disabled",
-                label: "Disabled page",
-                disabled: true,
-                onSelect: onDisabledSelect,
-              },
-            ],
-          },
-        ]}
+        aria-label="Styled files"
+        rowStyle={{ paddingBlock: "0.25rem" }}
+        items={[{ id: "readme", label: "README.md" }]}
       />,
     );
 
-    const branch = screen.getByRole("button", { name: "Workspace" });
-    expect(branch.getAttribute("aria-expanded")).toBe("false");
-    expect(branch.getAttribute("data-dn-presentation")).toBe("button");
-
-    await user.click(branch);
-
-    const activePage = await screen.findByRole("button", {
-      name: "Active page",
-    });
-    const disabledPage = screen.getByRole("button", { name: "Disabled page" });
-    expect(branch.getAttribute("aria-expanded")).toBe("true");
-    expect(activePage.getAttribute("aria-current")).toBe("page");
-    expect(activePage.getAttribute("data-selected")).toBe("");
-    expect(activePage.getAttribute("data-dn-tree-level")).toBe("1");
-    expect(disabledPage.hasAttribute("disabled")).toBe(true);
-
-    await user.click(activePage);
-    await user.click(disabledPage);
-
-    expect(onSelect).toHaveBeenCalledTimes(1);
-    expect(onDisabledSelect).not.toHaveBeenCalled();
-  });
-
-  it("stacks root rows and nested children by default", async () => {
-    const user = userEvent.setup();
-    const { container } = render(
-      <Tree
-        items={[
-          {
-            id: "root",
-            label: "Workspace",
-            children: [
-              { id: "first", label: "First page" },
-              { id: "second", label: "Second page" },
-            ],
-          },
-        ]}
-      />,
-    );
-
-    const treeRoot = container.firstElementChild as HTMLElement | null;
-    expect(treeRoot?.style.display).toBe("grid");
-
-    await user.click(screen.getByRole("button", { name: "Workspace" }));
-
-    const firstPage = await screen.findByRole("button", {
-      name: "First page",
-    });
-    expect(firstPage.parentElement?.style.display).toBe("grid");
-  });
-
-  it("lets callers override the default Tree stack styles", async () => {
-    const user = userEvent.setup();
-    const { container } = render(
-      <Tree
-        style={{ display: "flex" }}
-        panelStyle={{ display: "flex" }}
-        items={[
-          {
-            id: "root",
-            label: "Workspace",
-            children: [{ id: "child", label: "Child page" }],
-          },
-        ]}
-      />,
-    );
-
-    const treeRoot = container.firstElementChild as HTMLElement | null;
-    expect(treeRoot?.style.display).toBe("flex");
-
-    await user.click(screen.getByRole("button", { name: "Workspace" }));
-
-    const childPage = await screen.findByRole("button", {
-      name: "Child page",
-    });
-    expect(childPage.parentElement?.style.display).toBe("flex");
+    const row = screen.getByRole("row", { name: /readme/i });
+    expect(row.querySelector(".dn-base-ui-tree-row")?.getAttribute("data-dn-presentation")).toBe(null);
+    expect(row.querySelector(".dn-base-ui-tree-row")?.getAttribute("style")).toContain("padding-block: 0.25rem");
   });
 });

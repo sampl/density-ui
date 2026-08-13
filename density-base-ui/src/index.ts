@@ -252,7 +252,7 @@ export type {
   TooltipProps,
 } from "./Tooltip";
 export { Tree } from "./Tree";
-export type { TreeItem, TreeProps, TreeRowEmphasis, TreeRowSize } from "./Tree";
+export type { TreeItem, TreeProps, TreeRowDepth, TreeRowSize } from "./Tree";
 export { Stat } from "./Stat";
 export type {
   StatEmphasis,

@@ -96,7 +96,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Toggle`
 - `ToggleGroup`
 - `Tooltip` uses pill presentation for its popup surface.
-- `Tree` is a neutral, controlled nested disclosure list built from Base UI accordion primitives. It keeps root rows and nested children flush and full width by default. Rows are transparent unless an item supplies `depth`; optional `childrenStart` and `childrenEnd` content stays outside the chevron-only disclosure trigger, so consumer actions cannot change branch state. Labels can use `onSelect` independently from expansion, while chevrons alone communicate and control branch state. Consumers such as the IDE own file and folder icon choices.
+- `Tree` is a controlled accessible nested tree built with React Aria Components. `selectedId` and `expandedIds` are independent controlled state. Clicking a branch row selects it and toggles its expansion, while its chevron toggles only expansion. Rows are transparent unless an item supplies `depth`; optional `childrenStart` and `childrenEnd` content keeps embedded controls from activating the row. Consumers such as the IDE own file and folder icon choices.
 - `WindowMockup` uses a native `div` for empty desktop app window previews.
 
 Future components should keep the public API high-level:
@@ -125,11 +125,6 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 
 ### Private beta
 
-Tree component
-
-- Replace Tree's accordion-based internal foundation with a dedicated headless tree primitive once the chosen library can preserve Density's controlled API, independent selection and expansion, keyboard behavior, and neutral start/end item slots.
-- Define and test the next Tree interaction contract for independently selected and expanded branches, including whether labels select/navigate and chevrons exclusively expand/collapse. Preserve the current rendered examples until a replacement implementation has been visually verified.
-
 Other component edits
 
 - Add optional time and actions React Node to chat messages and show it underneath. In the examples add small ghost buttons for copy and refresh in the actions prop.
@@ -149,6 +144,7 @@ New
 
 Component fixes
 
+- Show a "selected" background color when a tree item is selected. verify in the browser for the IDE example in density-www
 - Support for hover only props to most components, as well as a hover target parent prop. This should map to density-css attributes that handle hover visibility and animation in/out.
 - Support secondary text prop for checkboxes, checkbox groups, and radios
 - Drawer - all example drawers should have the same Lorem ipsum text and then a full width button that’s says “ok”. Allow drawer dragging from anywhere in the drawer? Add configurable Drawer sides after the responsive right-side desktop and bottom-sheet mobile behavior has been validated in product use?

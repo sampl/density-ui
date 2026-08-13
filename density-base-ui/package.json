@@ -23,7 +23,9 @@
   "dependencies": {
     "@base-ui/react": "^1.6.0",
     "d3": "^7.9.0",
-    "density-css": "workspace:*"
+    "density-css": "workspace:*",
+    "lucide-react": "^1.29.0",
+    "react-aria-components": "^1.20.0"
   },
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0",
@@ -33,9 +35,9 @@
     "@eslint/js": "^9.39.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.3",
+    "@types/d3": "^7.4.3",
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
-    "@types/d3": "^7.4.3",
     "eslint": "^9.39.2",
     "jsdom": "26.1.0",
     "stylelint": "latest",

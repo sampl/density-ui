@@ -1,0 +1,83 @@
+.dn-base-ui-tree,
+.dn-base-ui-tree-group {
+  display: grid;
+  gap: 0;
+  width: 100%;
+}
+
+.dn-base-ui-tree-row {
+  display: flex;
+  align-items: center;
+  gap: var(--dn-size-control-gap);
+  width: 100%;
+  min-width: 0;
+  padding-block: 0.125rem;
+  padding-inline: 0.25rem;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.dn-base-ui-tree-row[data-dn-depth] {
+  outline: 1px solid var(--dn-color-border);
+}
+
+.dn-base-ui-tree-row[data-dn-depth="1"] { background: var(--dn-color-depth-1); }
+.dn-base-ui-tree-row[data-dn-depth="2"] { background: var(--dn-color-depth-2); }
+.dn-base-ui-tree-row[data-dn-depth="3"] { background: var(--dn-color-depth-3); }
+.dn-base-ui-tree-row[data-dn-depth="4"] { background: var(--dn-color-depth-4); }
+.dn-base-ui-tree-row[data-dn-depth="5"] { background: var(--dn-color-depth-5); }
+.dn-base-ui-tree-row[data-dn-depth="6"] { background: var(--dn-color-depth-6); }
+.dn-base-ui-tree-row[data-dn-depth="7"] { background: var(--dn-color-depth-7); }
+
+.dn-base-ui-tree-item[data-selected] .dn-base-ui-tree-row,
+.dn-base-ui-tree-row:hover {
+  background: var(--dn-color-depth-2);
+}
+
+.dn-base-ui-tree-item[data-focus-visible] .dn-base-ui-tree-row {
+  outline: 2px solid var(--dn-color-focus);
+  outline-offset: -2px;
+}
+
+.dn-base-ui-tree-item[data-disabled] .dn-base-ui-tree-row {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.dn-base-ui-tree-chevron,
+.dn-base-ui-tree-chevron-spacer {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.dn-base-ui-tree-chevron-icon {
+  display: block;
+  transform: rotate(0deg);
+  transition: transform 150ms ease;
+}
+
+.dn-base-ui-tree-item[data-expanded] .dn-base-ui-tree-chevron-icon {
+  transform: rotate(90deg);
+}
+
+.dn-base-ui-tree-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dn-base-ui-tree-start,
+.dn-base-ui-tree-end {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.dn-base-ui-tree-end { margin-inline-start: auto; }

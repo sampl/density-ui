@@ -31,6 +31,22 @@ Object.defineProperty(globalThis, "PointerEvent", {
   value: MouseEvent,
 });
 
+if (!globalThis.CSS) {
+  Object.defineProperty(globalThis, "CSS", {
+    configurable: true,
+    value: {},
+  });
+}
+
+if (!globalThis.CSS.escape) {
+  // React Aria uses CSS.escape to locate focused collection items. jsdom does
+  // not provide it, while supported browsers do.
+  Object.defineProperty(globalThis.CSS, "escape", {
+    configurable: true,
+    value: (value: string) => value.replace(/[^a-zA-Z0-9_-]/g, "\\\\$&"),
+  });
+}
+
 Object.defineProperty(window, "requestAnimationFrame", {
   configurable: true,
   value: (callback: FrameRequestCallback) => window.setTimeout(callback, 0),

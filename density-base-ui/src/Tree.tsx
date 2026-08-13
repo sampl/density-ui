@@ -1,140 +1,206 @@
 import * as React from "react";
-import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
-import type { DensityEmphasis, DensitySize } from "density-css/contract";
-import { ListItem } from "./ListItem";
+import { ChevronRight } from "lucide-react";
+import {
+  Button as AriaButton,
+  Tree as AriaTree,
+  TreeItem,
+  TreeItemContent,
+} from "react-aria-components";
+import type { DensityDepth, DensitySize } from "density-css/contract";
+import "./Tree.css";
 
-export type TreeRowEmphasis = DensityEmphasis;
 export type TreeRowSize = DensitySize;
+export type TreeRowDepth = DensityDepth;
 
 export type TreeItem = {
   id: string;
   label: React.ReactNode;
-  active?: boolean;
-  disabled?: boolean;
-  style?: React.CSSProperties;
   children?: TreeItem[];
+  childrenStart?: React.ReactNode;
+  childrenEnd?: React.ReactNode;
+  disabled?: boolean;
+  depth?: TreeRowDepth;
+  style?: React.CSSProperties;
   onSelect?: () => void;
 };
 
-export type TreeProps = Omit<
-  React.ComponentPropsWithoutRef<typeof BaseAccordion.Root>,
-  "children"
-> & {
+export type TreeProps = {
+  "aria-label": string;
   items: TreeItem[];
+  selectedId?: string;
+  expandedIds?: string[];
+  onSelectedIdChange?: (selectedId: string | undefined) => void;
+  onExpandedIdsChange?: (expandedIds: string[]) => void;
   rowStyle?: React.CSSProperties;
-  panelStyle?: React.CSSProperties;
-  emphasis?: TreeRowEmphasis;
   size?: TreeRowSize;
+  className?: string;
+  style?: React.CSSProperties;
 };
 
-const treeStackStyle = {
-  display: "grid",
-} satisfies React.CSSProperties;
-
 function getTreeRowStyle(
-  level: number,
   rowStyle: React.CSSProperties | undefined,
   itemStyle: React.CSSProperties | undefined,
 ) {
-  return {
-    paddingInlineStart: `calc(0.5rem + ${level} * 0.75rem)`,
-    ...rowStyle,
-    ...itemStyle,
-  } satisfies React.CSSProperties;
+  return { ...rowStyle, ...itemStyle } satisfies React.CSSProperties;
+}
+
+function isInteractiveTarget(target: EventTarget | null) {
+  return (
+    target instanceof Element &&
+    target.closest("button, a, input, select, textarea, [role='button']") != null
+  );
 }
 
 function TreeRows(props: {
   items: TreeItem[];
-  level: number;
+  expandedIds: string[];
+  onExpandedIdsChange?: (expandedIds: string[]) => void;
   rowStyle?: React.CSSProperties;
-  panelStyle?: React.CSSProperties;
-  densityEmphasis?: TreeRowEmphasis;
-  densitySize?: TreeRowSize;
+  size?: TreeRowSize;
 }) {
-  const { items, level, rowStyle, panelStyle, densityEmphasis, densitySize } =
-    props;
+  const {
+    items,
+    expandedIds,
+    onExpandedIdsChange,
+    rowStyle,
+    size,
+  } = props;
 
-  return (
-    <>
-      {items.map((item) => {
-        const branch = Boolean(item.children?.length);
-        if (!branch) {
-          return (
-            <ListItem
-              key={item.id}
-              as="button"
-              type="button"
-              title={item.label}
-              disabled={item.disabled}
-              size={densitySize}
-              data-dn-tree-row=""
-              data-dn-tree-level={level}
-              data-selected={item.active ? "" : undefined}
-              aria-current={item.active ? "page" : undefined}
-              style={getTreeRowStyle(level, rowStyle, item.style)}
-              onClick={item.onSelect}
-            />
-          );
-        }
+  return items.map((item) => {
+    const hasChildren = Boolean(item.children?.length);
+    const expanded = expandedIds.includes(item.id);
+    const toggleExpansion = () => {
+      if (!hasChildren || item.disabled) return;
 
-        return (
-          <BaseAccordion.Item
-            key={item.id}
-            value={item.id}
-            disabled={item.disabled}
+      onExpandedIdsChange?.(
+        expanded
+          ? expandedIds.filter((expandedId) => expandedId !== item.id)
+          : [...expandedIds, item.id],
+      );
+    };
+
+    return (
+      <TreeItem
+        key={item.id}
+        id={item.id}
+        textValue={typeof item.label === "string" ? item.label : item.id}
+        isDisabled={item.disabled}
+        hasChildItems={hasChildren}
+        className="dn-base-ui-tree-item"
+      >
+        <TreeItemContent>
+          <div
+            className="dn-base-ui-tree-row"
+            data-dn-size={size}
+            data-dn-depth={item.depth}
+            data-dn-tree-row=""
+            onClick={(event) => {
+              if (!isInteractiveTarget(event.target)) toggleExpansion();
+            }}
+            style={getTreeRowStyle(rowStyle, item.style)}
           >
-            <BaseAccordion.Header>
-              <ListItem
-                as={BaseAccordion.Trigger}
-                title={item.label}
-                size={densitySize}
-                data-dn-tree-row=""
-                data-dn-tree-level={level}
-                data-selected={item.active ? "" : undefined}
-                aria-current={item.active ? "page" : undefined}
-                style={getTreeRowStyle(level, rowStyle, item.style)}
-              />
-            </BaseAccordion.Header>
-            <BaseAccordion.Panel style={{ ...treeStackStyle, ...panelStyle }}>
-              <TreeRows
-                items={item.children ?? []}
-                level={level + 1}
-                rowStyle={rowStyle}
-                panelStyle={panelStyle}
-                densityEmphasis={densityEmphasis}
-                densitySize={densitySize}
-              />
-            </BaseAccordion.Panel>
-          </BaseAccordion.Item>
-        );
-      })}
-    </>
-  );
+            {hasChildren ? (
+              <AriaButton
+                slot="chevron"
+                className="dn-base-ui-tree-chevron"
+                aria-label={expanded ? "Collapse" : "Expand"}
+              >
+                <ChevronRight
+                  aria-hidden="true"
+                  className="dn-base-ui-tree-chevron-icon"
+                  size={16}
+                  strokeWidth={1.75}
+                />
+              </AriaButton>
+            ) : (
+              <span className="dn-base-ui-tree-chevron-spacer" aria-hidden="true" />
+            )}
+            {item.childrenStart != null ? (
+              <span
+                className="dn-base-ui-tree-start"
+                onClick={(event) => event.stopPropagation()}
+              >
+                {item.childrenStart}
+              </span>
+            ) : null}
+            <span
+              className="dn-base-ui-tree-label"
+              data-dn-presentation="label"
+            >
+              {item.label}
+            </span>
+            {item.childrenEnd != null ? (
+              <span
+                className="dn-base-ui-tree-end"
+                onClick={(event) => event.stopPropagation()}
+              >
+                {item.childrenEnd}
+              </span>
+            ) : null}
+          </div>
+        </TreeItemContent>
+        {hasChildren ? (
+          <TreeRows
+            items={item.children ?? []}
+            expandedIds={expandedIds}
+            onExpandedIdsChange={onExpandedIdsChange}
+            rowStyle={rowStyle}
+            size={size}
+          />
+        ) : null}
+      </TreeItem>
+    );
+  });
 }
 
-export const Tree = React.forwardRef<
-  React.ComponentRef<typeof BaseAccordion.Root>,
-  TreeProps
->((props, ref) => {
-  const { items, rowStyle, panelStyle, emphasis, size, style, ...rootProps } =
-    props;
+export const Tree = React.forwardRef<HTMLDivElement, TreeProps>((props, ref) => {
+  const {
+    items,
+    selectedId,
+    expandedIds = [],
+    onSelectedIdChange,
+    onExpandedIdsChange,
+    rowStyle,
+    size,
+    className,
+    ...treeProps
+  } = props;
+  const itemById = React.useMemo(
+    () => new Map(flattenTreeItems(items).map((item) => [item.id, item])),
+    [items],
+  );
 
   return (
-    <BaseAccordion.Root
+    <AriaTree
       ref={ref}
-      style={{ ...treeStackStyle, ...style }}
-      {...rootProps}
+      {...treeProps}
+      className={["dn-base-ui-tree", className].filter(Boolean).join(" ")}
+      selectionMode="single"
+      selectionBehavior="replace"
+      selectedKeys={selectedId == null ? new Set() : new Set([selectedId])}
+      expandedKeys={new Set(expandedIds)}
+      onSelectionChange={(selection) => {
+        const nextSelectedId = selection === "all" ? undefined : [...selection][0];
+        onSelectedIdChange?.(nextSelectedId as string | undefined);
+        if (nextSelectedId != null) itemById.get(String(nextSelectedId))?.onSelect?.();
+      }}
+      onExpandedChange={(nextExpandedKeys) =>
+        onExpandedIdsChange?.([...nextExpandedKeys].map(String))
+      }
     >
       <TreeRows
         items={items}
-        level={0}
+        expandedIds={expandedIds}
+        onExpandedIdsChange={onExpandedIdsChange}
         rowStyle={rowStyle}
-        panelStyle={panelStyle}
-        densityEmphasis={emphasis}
-        densitySize={size}
+        size={size}
       />
-    </BaseAccordion.Root>
+    </AriaTree>
   );
 });
+
+function flattenTreeItems(items: TreeItem[]): TreeItem[] {
+  return items.flatMap((item) => [item, ...flattenTreeItems(item.children ?? [])]);
+}
 
 Tree.displayName = "Tree";
