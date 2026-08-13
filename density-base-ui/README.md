@@ -147,27 +147,24 @@ Other component edits
 
 ### Public beta
 
-Charts
-
-- Add padding support to chart frames without changing chart mark geometry.
-- Add a public `ChartAxis` component with a Density-owned API that does not expose internal D3 scale types.
-
 Component fixes
 
+- Add padding support to chart frames without changing chart mark geometry.
 - Add keyboard navigation and responsive behavior to Toolbar when a real caller establishes the required interaction contract.
 - Chat messages should use one level of depth lower for the user messages than its depth prop, unless its depth prop is 0 in which case use 1. Use a utility for finding this and extract it to its own file. Find places where we find a size relative to another size, such as ListItem subtitle size, and extract that logic to the same file.
 - Allow passing baseUI props as base-ui-select-props etc.
-- Add a public `Legend` component for charts.
-- Data table with multiselect table rows
 - Chart default: grid of dotted lines on both axes
 - have a utility that handles taking children, children start, and children and props. This utility could be used or combined with the existing Toolbar. It could be used in ItemList—which may just be a combo of this utility and a presentation=button
+- Add advanced vertical PageNavigation patterns for nested, collapsible, or richer sidebar menus.
 
 New components
 
+- Add a public `ChartAxis` component with a Density-owned API that does not expose internal D3 scale types.
+- Add a public `Legend` component for charts.
+- Data table with multiselect table rows
 - Add a separate component called Collapsible, also based on Base UI, for a button trigger styled collapsible component similar to accordion.
-- Add advanced vertical PageNavigation patterns for nested, collapsible, or richer sidebar menus.
 - Need a resize component to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
-- Add a Skeleton component for loading states. Use it in the native Window component examples, and also in Field instead of a real input box.
+- Add a Skeleton component for loading states. Use it in the native Window component examples, and also in Field examples instead of a real input box.
 - Chat reasoning
 - Chat embed files list
 - Button row / form actions component for forms, popovers, drawers etc
