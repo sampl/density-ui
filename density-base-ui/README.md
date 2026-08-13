@@ -47,7 +47,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 
 ## Components
 
-- `Accordion` is controlled through `value` and `onValueChange`, fills its available width, and keeps its square-edged triggers flush with each other and their panels. Its compact toolbar-like headers use `data-dn-presentation="button"`, include a panel-style border, support optional start and end content, and use depth `1` by default. Items hide their rotating disclosure chevron by default; set `chevronPosition` to `start` or `end` to show one. Items may also set their own header depth. Expanded content renders in a bordered `Panel` at depth `2` with `padding="sm"` by default; callers may set per-item panel padding to `none` for flush sidebar compositions.
+- `Accordion` is controlled through `value` and `onValueChange`, fills its available width, and keeps its square-edged triggers flush with each other and their panels. Its compact toolbar-like headers use `data-dn-presentation="button"`, include a panel-style border, support optional start and end content, and use depth `1` by default. Items hide their rotating disclosure chevron by default; set `chevronPosition` to `start` or `end` to show one. Items may also set their own header depth. Expanded content renders in a bordered `Panel` at depth `2` with `padding="sm"` by default; callers may set per-item panel padding to `none` for flush sidebar compositions. Set `fill` when an Accordion fills a height-constrained parent, then set `scroll` on items whose expanded content should fill its available space and scroll independently.
 - `AlertDialog` uses `SectionTitle` for its accessible title, subtitle, and optional header slots, and uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default.
 - `AreaChart` accepts data objects rather than SVG children, requires `aria-label`, uses responsive SVG/D3 internals, and supports a zero-baseline or padded data-range y-axis.
 - `Avatar` uses shared Density sizes and inherits its size scope when omitted.
@@ -82,7 +82,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Progress` uses its `emphasis` for the indicator color.
 - `Radio` remains available as a compatibility alias for `RadioGroup`.
 - `RadioGroup` accepts `size` for the option size and uses private control anatomy styles.
-- `ScrollArea` uses compact, low-contrast scrollbars around overflowing content.
+- `ScrollArea` uses transparent tracks and compact, low-contrast thumbs around overflowing content.
 - `ScatterPlot` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
 - `SectionTabs` tabs size to their labels and truncate labels only beyond `24rem`.
 - `SectionTitle` renders a title, optional subtitle, and optional start and end slots for section and chart headings; its size and emphasis inherit from the nearest presentation scope unless explicitly set.

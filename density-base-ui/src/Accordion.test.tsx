@@ -146,4 +146,46 @@ describe("Accordion", () => {
       .querySelector(".dn-base-ui-accordion-chevron-icon--start");
     expect(startChevron?.previousElementSibling).toBeNull();
   });
+
+  it("fills a bounded accordion and scrolls only marked item content", () => {
+    render(
+      <Accordion
+        fill
+        value={["scrolling", "static"]}
+        onValueChange={() => {}}
+        items={[
+          {
+            id: "scrolling",
+            label: "Scrolling",
+            content: "Scrollable accordion content",
+            scroll: true,
+          },
+          {
+            id: "static",
+            label: "Static",
+            content: "Static accordion content",
+          },
+        ]}
+      />,
+    );
+
+    const scrollingPanel = screen
+      .getByText("Scrollable accordion content")
+      .closest('[data-dn-presentation="panel"]');
+    const staticPanel = screen
+      .getByText("Static accordion content")
+      .closest('[data-dn-presentation="panel"]');
+
+    expect(
+      scrollingPanel
+        ?.closest(".dn-base-ui-accordion-item")
+        ?.classList.contains("dn-base-ui-accordion-item--scroll"),
+    ).toBe(true);
+    expect(
+      scrollingPanel?.querySelector(".dn-base-ui-panel-scroll-area"),
+    ).not.toBeNull();
+    expect(
+      staticPanel?.querySelector(".dn-base-ui-panel-scroll-area"),
+    ).toBeNull();
+  });
 });

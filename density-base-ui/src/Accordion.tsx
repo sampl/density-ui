@@ -26,6 +26,7 @@ export type AccordionItem = {
   chevronPosition?: AccordionChevronPosition;
   depth?: AccordionHeaderDepth;
   panelPadding?: AccordionPanelPadding;
+  scroll?: boolean;
   disabled?: boolean;
 };
 
@@ -33,6 +34,7 @@ export type AccordionProps = Omit<BaseAccordionRootProps, "children"> & {
   items: AccordionItem[];
   headerDepth?: AccordionHeaderDepth;
   panelDepth?: AccordionPanelDepth;
+  fill?: boolean;
   size?: AccordionTriggerSize;
 };
 
@@ -44,6 +46,7 @@ export const Accordion = React.forwardRef<
     items,
     headerDepth = "1",
     panelDepth = "2",
+    fill = false,
     size,
     className,
     ...rootProps
@@ -55,6 +58,7 @@ export const Accordion = React.forwardRef<
       className={(state) =>
         [
           "dn-base-ui-accordion",
+          fill ? "dn-base-ui-accordion--fill" : null,
           typeof className === "function" ? className(state) : className,
         ]
           .filter(Boolean)
@@ -76,7 +80,12 @@ export const Accordion = React.forwardRef<
             key={item.id}
             value={item.id}
             disabled={item.disabled}
-            className="dn-base-ui-accordion-item"
+            className={[
+              "dn-base-ui-accordion-item",
+              item.scroll ? "dn-base-ui-accordion-item--scroll" : null,
+            ]
+              .filter(Boolean)
+              .join(" ")}
           >
             <BaseAccordion.Header>
               <ListItem
@@ -104,6 +113,7 @@ export const Accordion = React.forwardRef<
               <Panel
                 depth={panelDepth}
                 padding={item.panelPadding ?? "sm"}
+                scroll={item.scroll}
                 border
               >
                 {item.content}

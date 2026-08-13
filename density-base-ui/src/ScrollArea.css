@@ -17,12 +17,6 @@
   display: flex;
   touch-action: none;
   user-select: none;
-  background: var(--dn-color-surface);
-  transition: background 120ms ease;
-}
-
-.dn-base-ui-scroll-area-scrollbar:hover {
-  background: var(--dn-color-surface-hover);
 }
 
 .dn-base-ui-scroll-area-scrollbar[data-orientation="vertical"] {
