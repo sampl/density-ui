@@ -125,7 +125,7 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 
 ## TODO
 
-### Private beta
+### Private alpha
 
 - The main text elements in ChatMessage should be smaller by default
 

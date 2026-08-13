@@ -87,14 +87,6 @@ Review `pnpm report:variables` before removing or reclassifying definition-only 
 
 ## Private alpha
 
-i'm still not seeing stat numbers colored with a color attr the same way labels are, this should be handled by similar data-dn-presentation label/number styles. please verify in browser.
-
-when showing all the ListItem sizes, put a realistic title and subtitle in the examples so we can see how they work together.
-
-PageNavigation colors are off, the color is darker when an item is "selected" when it should be the opposite.
-
-Create a SectionTitle component with title, subtitle, children start, children end props. Use this for all the Modal/Dialog components that have a header component (replace with SectionTitle but keep the styles), and also make SectionTitle public. Use SectionTitle for charts too and support the additional props for all charts
-
 We may need to make borders responsive to the background, ie very light with high transparency?
 
 ---
