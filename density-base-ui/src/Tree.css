@@ -12,26 +12,8 @@
 .dn-base-ui-tree-item[data-level="6"] .dn-base-ui-tree-row { padding-inline-start: 2.75rem; }
 .dn-base-ui-tree-item[data-level="7"] .dn-base-ui-tree-row { padding-inline-start: 3.25rem; }
 
-.dn-base-ui-tree--show-child-hairline .dn-base-ui-tree-item[data-level]:not([data-level="1"]) .dn-base-ui-tree-row {
-  position: relative;
-}
-
-.dn-base-ui-tree--show-child-hairline .dn-base-ui-tree-item[data-level]:not([data-level="1"]) .dn-base-ui-tree-row::before {
-  position: absolute;
-  inset-block: 0;
-  width: 1px;
-  background: var(--dn-color-border);
-  content: "";
-}
-
-.dn-base-ui-tree--show-child-hairline .dn-base-ui-tree-item[data-level="2"] .dn-base-ui-tree-row::before { inset-inline-start: 0.5rem; }
-.dn-base-ui-tree--show-child-hairline .dn-base-ui-tree-item[data-level="3"] .dn-base-ui-tree-row::before { inset-inline-start: 1rem; }
-.dn-base-ui-tree--show-child-hairline .dn-base-ui-tree-item[data-level="4"] .dn-base-ui-tree-row::before { inset-inline-start: 1.5rem; }
-.dn-base-ui-tree--show-child-hairline .dn-base-ui-tree-item[data-level="5"] .dn-base-ui-tree-row::before { inset-inline-start: 2rem; }
-.dn-base-ui-tree--show-child-hairline .dn-base-ui-tree-item[data-level="6"] .dn-base-ui-tree-row::before { inset-inline-start: 2.5rem; }
-.dn-base-ui-tree--show-child-hairline .dn-base-ui-tree-item[data-level="7"] .dn-base-ui-tree-row::before { inset-inline-start: 3rem; }
-
 .dn-base-ui-tree-row {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--dn-size-control-gap);
@@ -41,6 +23,24 @@
   padding-inline: 0.25rem;
   border-radius: 0;
   cursor: pointer;
+}
+
+.dn-base-ui-tree-rails {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dn-base-ui-tree-rail {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc((var(--dn-tree-rail-level) - 1) * 0.5rem + 0.25rem);
+  width: 1px;
+  background: var(--dn-color-border);
+}
+
+.dn-base-ui-tree-row > :not(.dn-base-ui-tree-rails) {
+  position: relative;
 }
 
 .dn-base-ui-tree-row[data-dn-depth] {

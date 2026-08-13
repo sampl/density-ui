@@ -34,6 +34,16 @@ describe("ChatInput", () => {
     ).toBe("secondary");
   });
 
+  it("renders the submit button two sizes larger than an explicit input size", () => {
+    render(<ChatInput aria-label="Message" size="sm" />);
+
+    expect(
+      screen
+        .getByRole("button", { name: "Send message" })
+        .getAttribute("data-dn-size"),
+    ).toBe("lg");
+  });
+
   it("places control slots around legacy options before the submit button", () => {
     render(
       <ChatInput

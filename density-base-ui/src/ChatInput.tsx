@@ -70,6 +70,20 @@ const sendIconStyle: React.CSSProperties = {
   display: "block",
 };
 
+const submitButtonSizeByInputSize: Record<DensitySize, DensitySize> = {
+  "2xs": "sm",
+  xs: "md",
+  sm: "lg",
+  md: "xl",
+  lg: "2xl",
+  xl: "3xl",
+  "2xl": "3xl",
+  "3xl": "3xl",
+};
+
+const getSubmitButtonSize = (inputSize: DensitySize | undefined) =>
+  submitButtonSizeByInputSize[inputSize ?? "md"];
+
 export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
   (props, ref) => {
     const {
@@ -120,7 +134,7 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
           <Button
             aria-label="Send message"
             emphasis={submitEmphasis}
-            size="lg"
+            size={getSubmitButtonSize(size)}
             rounded
             square
             type="submit"

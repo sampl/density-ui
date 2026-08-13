@@ -73,4 +73,22 @@ describe("ChatMessage", () => {
         Node.DOCUMENT_POSITION_CONTAINED_BY,
     ).toBeTruthy();
   });
+
+  it("marks user footers for right-aligned metadata and actions", () => {
+    render(
+      <ChatMessage
+        actions={<button type="button">Edit</button>}
+        author="user"
+        time="Just now"
+      >
+        User reply
+      </ChatMessage>,
+    );
+
+    const message = screen.getByText("User reply").closest("article");
+    const footer = screen.getByText("Just now").closest("footer");
+
+    expect(message?.getAttribute("data-dn-author")).toBe("user");
+    expect(footer?.textContent).toContain("Edit");
+  });
 });

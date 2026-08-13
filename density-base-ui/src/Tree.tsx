@@ -59,6 +59,7 @@ function TreeRows(props: {
   rowStyle?: React.CSSProperties;
   showChildHairline?: boolean;
   size?: TreeRowSize;
+  ancestorLevels: number[];
 }) {
   const {
     items,
@@ -67,9 +68,12 @@ function TreeRows(props: {
     rowStyle,
     showChildHairline,
     size,
+    ancestorLevels,
   } = props;
 
   return items.map((item) => {
+    const structuralLevel = ancestorLevels.length + 1;
+    const railLevels = [...ancestorLevels, structuralLevel].filter((level) => level > 1);
     const hasChildren = Boolean(item.children?.length);
     const expanded = expandedIds.includes(item.id);
     const toggleExpansion = () => {
@@ -102,6 +106,17 @@ function TreeRows(props: {
             }}
             style={getTreeRowStyle(rowStyle, item.style)}
           >
+            {showChildHairline && railLevels.length > 0 ? (
+              <span className="dn-base-ui-tree-rails" aria-hidden="true">
+                {railLevels.map((railLevel) => (
+                  <span
+                    key={railLevel}
+                    className="dn-base-ui-tree-rail"
+                    style={{ "--dn-tree-rail-level": railLevel } as React.CSSProperties}
+                  />
+                ))}
+              </span>
+            ) : null}
             {hasChildren ? (
               <AriaButton
                 slot="chevron"
@@ -150,6 +165,7 @@ function TreeRows(props: {
             rowStyle={rowStyle}
             showChildHairline={showChildHairline}
             size={size}
+            ancestorLevels={[...ancestorLevels, structuralLevel]}
           />
         ) : null}
       </TreeItem>
@@ -204,6 +220,7 @@ export const Tree = React.forwardRef<HTMLDivElement, TreeProps>((props, ref) => 
         rowStyle={rowStyle}
         showChildHairline={showChildHairline}
         size={size}
+        ancestorLevels={[]}
       />
     </AriaTree>
   );

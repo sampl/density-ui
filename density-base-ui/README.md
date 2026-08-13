@@ -145,6 +145,7 @@ Component fixes
 - Chart default: grid of dotted lines on both axes
 - have a utility that handles taking children, children start, and children and props. This utility could be used or combined with the existing Toolbar. It could be used in ItemList—which may just be a combo of this utility and a presentation=button
 - Add advanced vertical PageNavigation patterns for nested, collapsible, or richer sidebar menus.
+- Indent prop for tree padding
 
 New components
 

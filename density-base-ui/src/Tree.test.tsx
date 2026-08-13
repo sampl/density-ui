@@ -108,25 +108,50 @@ describe("Tree", () => {
     const { rerender } = render(
       <Tree
         aria-label="Nested files"
-        expandedIds={["src"]}
-        items={[{ id: "src", label: "src", children: [{ id: "index", label: "index.ts" }] }]}
+        expandedIds={["src", "components"]}
+        items={[{
+          id: "src",
+          label: "src",
+          children: [{
+            id: "components",
+            label: "components",
+            children: [{ id: "index", label: "index.ts" }],
+          }],
+        }]}
       />,
     );
 
     expect(screen.getByRole("row", { name: /index\.ts/i })
       .querySelector(".dn-base-ui-tree-row")?.className).toBe("dn-base-ui-tree-row");
+    expect(screen.queryByText("index.ts")?.closest(".dn-base-ui-tree-row")
+      ?.querySelector(".dn-base-ui-tree-rails")).toBeNull();
 
     rerender(
       <Tree
         aria-label="Nested files"
-        expandedIds={["src"]}
+        expandedIds={["src", "components"]}
         showChildHairline
-        items={[{ id: "src", label: "src", children: [{ id: "index", label: "index.ts" }] }]}
+        items={[{
+          id: "src",
+          label: "src",
+          children: [{
+            id: "components",
+            label: "components",
+            children: [{ id: "index", label: "index.ts" }],
+          }],
+        }]}
       />,
     );
 
-    expect(screen.getByRole("treegrid", { name: "Nested files" }).className)
-      .toContain("dn-base-ui-tree--show-child-hairline");
+    const tree = screen.getByRole("treegrid", { name: "Nested files" });
+    const nestedBranch = screen.getByRole("row", { name: /components/i });
+    const nestedLeaf = screen.getByRole("row", { name: /index\.ts/i });
+
+    expect(tree.className).toContain("dn-base-ui-tree--show-child-hairline");
+    expect(nestedBranch.closest(".dn-base-ui-tree-item")?.getAttribute("data-level")).toBe("2");
+    expect(nestedLeaf.closest(".dn-base-ui-tree-item")?.getAttribute("data-level")).toBe("3");
+    expect(nestedBranch.querySelectorAll(".dn-base-ui-tree-rail")).toHaveLength(1);
+    expect(nestedLeaf.querySelectorAll(".dn-base-ui-tree-rail")).toHaveLength(2);
   });
 
   it("renders start and end content without activating the row", async () => {
