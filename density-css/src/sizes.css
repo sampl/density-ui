@@ -74,6 +74,39 @@
   --dn-size-control-pad: 0.625rem;
 }
 
+:where([data-dn-gap="none"]) {
+  gap: 0;
+}
+
+:where([data-dn-gap="2xs"]),
+:where([data-dn-gap="xs"]) {
+  gap: 0.25rem;
+}
+
+:where([data-dn-gap="sm"]) {
+  gap: 0.3125rem;
+}
+
+:where([data-dn-gap="md"]) {
+  gap: 0.375rem;
+}
+
+:where([data-dn-gap="lg"]) {
+  gap: 0.4375rem;
+}
+
+:where([data-dn-gap="xl"]) {
+  gap: 0.5rem;
+}
+
+:where([data-dn-gap="2xl"]) {
+  gap: 0.5625rem;
+}
+
+:where([data-dn-gap="3xl"]) {
+  gap: 0.625rem;
+}
+
 :where([data-dn-size="2xs"]) {
   --dn-size-current-font: var(--dn-size-2xs-font);
   --dn-size-current-line: var(--dn-size-2xs-line);

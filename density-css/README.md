@@ -19,6 +19,7 @@ Density currently supports:
 - `data-dn-depth` for background depth: `1`, `2`, `3`, `4`, `5`, `6`, or `7`
 - `data-dn-size` for control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
 - `data-dn-padding` for layout inset: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
+- `data-dn-gap` for layout spacing: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
 - `data-dn-mac-traffic-lights` and `data-dn-mac-traffic-light` for macOS-style window controls
 - `data-dn-debug-mode` on `body` for visual diagnostics of Density attributes
 
@@ -63,7 +64,7 @@ Panel styles use `data-dn-border` to draw a full 1px outline. The outline does n
 - Background depth styles from `[data-dn-depth="1"]` through `[data-dn-depth="7"]`
 - Button-like and input-like controls support `[data-dn-emphasis]`; labels support `primary` and `secondary`
 - Button-like controls, content, input-like controls, labels, numbers, and pills support `[data-dn-size]`; labels and numbers support primary and secondary emphasis
-- Layout and overlay components can use `[data-dn-padding]` with `--dn-size-control-pad` for a padding scale independent from their control size
+- Layout and overlay components can use `[data-dn-padding]` with `--dn-size-control-pad` for a padding scale independent from their control size, or `[data-dn-gap]` for an explicit layout gap
 - Panel-like layouts can use `[data-dn-border]` for full outline borders that do not affect layout dimensions
 - Input-like controls share focus, disabled, size typography, and textarea sizing behavior
 - Mac traffic lights support `[data-dn-size]` and per-action button styling

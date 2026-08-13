@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
-import { densityPaddings } from "density-css/contract";
+import { densityGaps, densityPaddings } from "density-css/contract";
 import { Panel } from "./index";
 
 describe("Panel", () => {
@@ -70,6 +70,14 @@ describe("Panel", () => {
       expect(panel.style.padding).toBe("var(--dn-size-control-pad)");
     },
   );
+
+  it.each(densityGaps)("renders an explicit %s gap", (gap) => {
+    const { container } = render(<Panel gap={gap} />);
+
+    const panel = container.firstElementChild as HTMLElement;
+    expect(panel.getAttribute("data-dn-gap")).toBe(gap);
+    expect(panel.style.gap).toBe("");
+  });
 
   it("renders a visible title and native title attribute separately", () => {
     const { container, getByText } = render(

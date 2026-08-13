@@ -165,6 +165,7 @@ export { Panel } from "./Panel";
 export type {
   PanelBorder,
   PanelDepth,
+  PanelGap,
   PanelOrientation,
   PanelProps,
   PanelScroll,
