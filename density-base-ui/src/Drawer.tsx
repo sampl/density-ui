@@ -8,6 +8,7 @@ import type {
   DensitySize,
 } from "density-css/contract";
 import "./Drawer.css";
+import { OverlayHeading } from "./OverlayHeading";
 
 export type DrawerButtonEmphasis = DensityEmphasis;
 export type DrawerButtonPresentation = Extract<DensityPresentation, "button">;
@@ -78,16 +79,12 @@ export const Drawer = (props: DrawerProps) => {
               className="dn-base-ui-drawer-content"
               data-base-ui-swipe-ignore=""
             >
-              {title != null ? (
-                <BaseDrawer.Title className="dn-base-ui-drawer-title">
-                  {title}
-                </BaseDrawer.Title>
-              ) : null}
-              {description != null ? (
-                <BaseDrawer.Description className="dn-base-ui-drawer-description">
-                  {description}
-                </BaseDrawer.Description>
-              ) : null}
+              <OverlayHeading
+                title={title}
+                description={description}
+                Title={BaseDrawer.Title}
+                Description={BaseDrawer.Description}
+              />
               {children}
               {actions ? (
                 <div className="dn-base-ui-drawer-actions">

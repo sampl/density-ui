@@ -1,0 +1,20 @@
+/* Private shared heading anatomy for Dialog, Drawer, and AlertDialog. */
+.dn-base-ui-overlay-heading {
+  display: grid;
+  gap: 0.125rem;
+  padding: var(--dn-size-control-pad);
+}
+
+.dn-base-ui-overlay-heading-title {
+  margin: 0 0 0.125rem;
+  color: var(--dn-color-text);
+  font: inherit;
+  font-weight: 600;
+}
+
+.dn-base-ui-overlay-heading-description {
+  margin: 0 0 0.125rem;
+  color: var(--dn-color-text-secondary);
+  font-size: var(--dn-size-step-down-font);
+  line-height: var(--dn-size-step-down-line);
+}

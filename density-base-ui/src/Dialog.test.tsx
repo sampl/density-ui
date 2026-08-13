@@ -29,6 +29,16 @@ describe("Dialog", () => {
     expect(dialog.textContent).toContain("Project settings form");
     expect(screen.getByRole("button", { name: "Save changes" })).toBeTruthy();
 
+    const title = screen.getByText("Edit project");
+    const description = screen.getByText("Change project settings");
+    const heading = title.parentElement;
+    expect(heading?.className).toBe("dn-base-ui-overlay-heading");
+    expect(heading?.getAttribute("data-dn-padding")).toBe("md");
+    expect(heading?.contains(description)).toBe(true);
+    expect(description.className).toBe(
+      "dn-base-ui-overlay-heading-description",
+    );
+
     await user.click(screen.getByRole("button", { name: "Save changes" }));
 
     await waitFor(() => {

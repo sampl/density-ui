@@ -39,17 +39,6 @@
   padding: 0;
 }
 
-.dn-base-ui-drawer-title {
-  color: var(--dn-color-text);
-  font: inherit;
-  font-weight: 600;
-}
-
-.dn-base-ui-drawer-description {
-  color: var(--dn-color-text);
-  font: inherit;
-}
-
 .dn-base-ui-drawer-actions {
   display: flex;
   flex-wrap: wrap;

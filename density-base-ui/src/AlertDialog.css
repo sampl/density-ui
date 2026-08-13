@@ -22,17 +22,6 @@
   transform: translate(-50%, -50%);
 }
 
-.dn-base-ui-alert-dialog-title {
-  color: var(--dn-color-text);
-  font: inherit;
-  font-weight: 600;
-}
-
-.dn-base-ui-alert-dialog-description {
-  color: var(--dn-color-text);
-  font: inherit;
-}
-
 .dn-base-ui-alert-dialog-actions {
   display: flex;
   flex-wrap: wrap;

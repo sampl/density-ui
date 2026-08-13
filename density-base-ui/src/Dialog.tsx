@@ -8,6 +8,7 @@ import type {
   DensitySize,
 } from "density-css/contract";
 import "./Dialog.css";
+import { OverlayHeading } from "./OverlayHeading";
 
 export type DialogButtonEmphasis = DensityEmphasis;
 export type DialogButtonPresentation = Extract<DensityPresentation, "button">;
@@ -72,16 +73,12 @@ export const Dialog = (props: DialogProps) => {
           data-dn-presentation={popupPresentation}
           data-dn-padding={padding}
         >
-          {title != null ? (
-            <BaseDialog.Title className="dn-base-ui-dialog-title">
-              {title}
-            </BaseDialog.Title>
-          ) : null}
-          {description != null ? (
-            <BaseDialog.Description className="dn-base-ui-dialog-description">
-              {description}
-            </BaseDialog.Description>
-          ) : null}
+          <OverlayHeading
+            title={title}
+            description={description}
+            Title={BaseDialog.Title}
+            Description={BaseDialog.Description}
+          />
           {children}
           {actions ? (
             <div className="dn-base-ui-dialog-actions">

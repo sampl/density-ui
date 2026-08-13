@@ -29,6 +29,16 @@ describe("AlertDialog", () => {
     expect(dialog.textContent).toContain("This cannot be undone");
     expect(dialog.textContent).toContain("Confirm destructive action");
 
+    const title = screen.getByText("Delete project");
+    const description = screen.getByText("This cannot be undone");
+    const heading = title.parentElement;
+    expect(heading?.className).toBe("dn-base-ui-overlay-heading");
+    expect(heading?.getAttribute("data-dn-padding")).toBe("md");
+    expect(heading?.contains(description)).toBe(true);
+    expect(description.className).toBe(
+      "dn-base-ui-overlay-heading-description",
+    );
+
     await user.click(screen.getByRole("button", { name: "Delete forever" }));
 
     await waitFor(() => {

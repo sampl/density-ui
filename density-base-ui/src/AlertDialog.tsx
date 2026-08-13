@@ -8,6 +8,7 @@ import type {
   DensitySize,
 } from "density-css/contract";
 import "./AlertDialog.css";
+import { OverlayHeading } from "./OverlayHeading";
 
 export type AlertDialogButtonEmphasis = DensityEmphasis;
 export type AlertDialogButtonPresentation = Extract<
@@ -78,16 +79,12 @@ export const AlertDialog = (props: AlertDialogProps) => {
           data-dn-presentation={popupPresentation}
           data-dn-padding={padding}
         >
-          {title != null ? (
-            <BaseAlertDialog.Title className="dn-base-ui-alert-dialog-title">
-              {title}
-            </BaseAlertDialog.Title>
-          ) : null}
-          {description != null ? (
-            <BaseAlertDialog.Description className="dn-base-ui-alert-dialog-description">
-              {description}
-            </BaseAlertDialog.Description>
-          ) : null}
+          <OverlayHeading
+            title={title}
+            description={description}
+            Title={BaseAlertDialog.Title}
+            Description={BaseAlertDialog.Description}
+          />
           {children}
           {actions ? (
             <div className="dn-base-ui-alert-dialog-actions">

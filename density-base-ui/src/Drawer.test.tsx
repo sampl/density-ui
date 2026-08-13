@@ -23,6 +23,32 @@ describe("Drawer", () => {
     ).toBe(true);
   });
 
+  it("groups its title and description in the shared overlay heading", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Drawer
+        trigger="Open drawer"
+        title="Project details"
+        description="Recent workspace activity"
+      >
+        Drawer content
+      </Drawer>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Open drawer" }));
+
+    const title = await screen.findByText("Project details");
+    const description = screen.getByText("Recent workspace activity");
+    const heading = title.parentElement;
+    expect(heading?.className).toBe("dn-base-ui-overlay-heading");
+    expect(heading?.getAttribute("data-dn-padding")).toBe("md");
+    expect(heading?.contains(description)).toBe(true);
+    expect(description.className).toBe(
+      "dn-base-ui-overlay-heading-description",
+    );
+  });
+
   it.each([
     [undefined, "xl"],
     ["none", "none"],
