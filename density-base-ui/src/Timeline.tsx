@@ -17,13 +17,21 @@ export type TimelineItem = {
 export type TimelineProps = React.OlHTMLAttributes<HTMLOListElement> & {
   items: TimelineItem[];
   size?: TimelineSize;
+  showHairline?: boolean;
 };
 
 export const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
-  function Timeline({ className, items, size, ...timelineProps }, ref) {
-    const timelineClassName = className
-      ? `dn-base-ui-timeline ${className}`
-      : "dn-base-ui-timeline";
+  function Timeline(
+    { className, items, showHairline = false, size, ...timelineProps },
+    ref,
+  ) {
+    const timelineClassName = [
+      "dn-base-ui-timeline",
+      showHairline && "dn-base-ui-timeline--show-hairline",
+      className,
+    ]
+      .filter(Boolean)
+      .join(" ");
 
     return (
       <ol

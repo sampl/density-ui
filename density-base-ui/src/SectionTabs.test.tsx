@@ -1,8 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import * as React from "react";
 import { SectionTabs } from "./index";
+
+const sectionTabsStyles = readFileSync("./src/SectionTabs.css", "utf8");
 
 describe("SectionTabs", () => {
   it("renders SectionTabs and changes the active panel", async () => {
@@ -36,6 +39,7 @@ describe("SectionTabs", () => {
     expect(overview.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(overview.getAttribute("data-dn-presentation")).toBe("button");
     expect(overview.className).toContain("dn-base-ui-section-tabs-tab");
+    expect(overview.className).not.toContain("dn-base-ui-list-item");
     expect(activity.getAttribute("data-dn-emphasis")).toBe("ghost");
     expect(screen.getByText("Overview panel")).toBeTruthy();
 
@@ -48,5 +52,24 @@ describe("SectionTabs", () => {
     expect(screen.getByText("Activity panel")).toBeTruthy();
     expect(activity.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(overview.getAttribute("data-dn-emphasis")).toBe("ghost");
+  });
+
+  it("uses a label-only tab layout that hugs its content", () => {
+    render(
+      <SectionTabs
+        value="overview"
+        items={[
+          { id: "overview", label: "Overview", content: "Overview panel" },
+          { id: "activity", label: "Activity", content: "Activity panel" },
+        ]}
+      />,
+    );
+
+    expect(screen.getByText("Overview").className).toBe(
+      "dn-base-ui-section-tabs-label",
+    );
+    expect(sectionTabsStyles).toMatch(
+      /\.dn-base-ui-section-tabs-tab\s*\{[^}]*display:\s*inline-flex;[^}]*width:\s*fit-content;/s,
+    );
   });
 });

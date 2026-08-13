@@ -1,7 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { PageNavigation } from "./index";
+
+const pageNavigationStyles = readFileSync("./src/PageNavigation.css", "utf8");
 
 describe("PageNavigation", () => {
   it("renders horizontal navigation with controlled button items", async () => {
@@ -29,11 +32,12 @@ describe("PageNavigation", () => {
     const locked = screen.getByRole("button", { name: "Locked" });
 
     expect(navigation.getAttribute("data-dn-orientation")).toBe("horizontal");
-    expect(navigation.getAttribute("data-dn-depth")).toBe("1");
+    expect(navigation.hasAttribute("data-dn-depth")).toBe(false);
     expect(navigation.className).toBe("dn-base-ui-page-navigation");
     expect(navigation.style.width).toBe("");
     expect(overview.getAttribute("aria-current")).toBe("page");
     expect(overview.getAttribute("data-selected")).toBe("");
+    expect(overview.getAttribute("data-dn-depth")).toBe("1");
     expect(overview.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(activity.hasAttribute("data-selected")).toBe(false);
     expect(activity.getAttribute("data-dn-emphasis")).toBe("ghost");
@@ -113,5 +117,50 @@ describe("PageNavigation", () => {
         .getByRole("button", { name: "Overview" })
         .getAttribute("data-dn-size"),
     ).toBe("2xl");
+  });
+
+  it("only adds grid columns and gaps for supplied item slots", () => {
+    render(
+      <PageNavigation
+        activeId="label"
+        aria-label="Slot-aware navigation"
+        items={[
+          { id: "label", label: "Label" },
+          { id: "start", label: "Start", childrenStart: "S" },
+          { id: "end", label: "End", childrenEnd: "E" },
+          {
+            id: "both",
+            label: "Both",
+            childrenStart: "S",
+            childrenEnd: "E",
+          },
+        ]}
+      />,
+    );
+
+    expect(screen.getByRole("button", { name: "Label" }).className).toBe(
+      "dn-base-ui-page-navigation-control",
+    );
+    expect(screen.getByRole("button", { name: "S Start" }).className).toBe(
+      "dn-base-ui-page-navigation-control dn-base-ui-page-navigation-control-has-start",
+    );
+    expect(screen.getByRole("button", { name: "End E" }).className).toBe(
+      "dn-base-ui-page-navigation-control dn-base-ui-page-navigation-control-has-end",
+    );
+    expect(screen.getByRole("button", { name: "S Both E" }).className).toBe(
+      "dn-base-ui-page-navigation-control dn-base-ui-page-navigation-control-has-start dn-base-ui-page-navigation-control-has-end",
+    );
+    expect(pageNavigationStyles).toMatch(
+      /\.dn-base-ui-page-navigation-control\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\);[^}]*\}/s,
+    );
+    expect(pageNavigationStyles).not.toMatch(
+      /\.dn-base-ui-page-navigation-control\[aria-current="page"\]\s*\{[^}]*font-weight:/s,
+    );
+    expect(pageNavigationStyles).toMatch(
+      /\.dn-base-ui-page-navigation-control\s*\{[^}]*color:\s*var\(--dn-color-text-secondary\);/s,
+    );
+    expect(pageNavigationStyles).toMatch(
+      /\.dn-base-ui-page-navigation-control\[aria-current="page"\]\s*\{[^}]*color:\s*var\(--dn-color-text\);/s,
+    );
   });
 });

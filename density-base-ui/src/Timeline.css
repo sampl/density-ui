@@ -13,6 +13,28 @@
   min-width: 0;
 }
 
+.dn-base-ui-timeline--show-hairline .dn-base-ui-timeline-item:not(:last-child) {
+  position: relative;
+}
+
+.dn-base-ui-timeline--show-hairline
+  .dn-base-ui-timeline-item:not(:last-child)::before {
+  position: absolute;
+  z-index: 0;
+  inset-inline-start: calc((var(--dn-size-control-gap) * 0.5) - 0.5px);
+  inset-block-start: calc(var(--dn-size-control-gap) * 1.6);
+  inset-block-end: calc(var(--dn-size-control-gap) * -1.6);
+  width: 1px;
+  background: var(--dn-color-border);
+  content: "";
+}
+
+.dn-base-ui-timeline--show-hairline .dn-base-ui-timeline-marker,
+.dn-base-ui-timeline--show-hairline .dn-base-ui-timeline-content {
+  position: relative;
+  z-index: 1;
+}
+
 .dn-base-ui-timeline-marker {
   align-items: start;
   color: var(--dn-color-text-secondary);

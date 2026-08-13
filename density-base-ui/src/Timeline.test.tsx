@@ -31,4 +31,35 @@ describe("Timeline", () => {
         ?.getAttribute("data-dn-size"),
     ).toBe("2xl");
   });
+
+  it("adds connector hairlines only when requested", () => {
+    const { container, rerender } = render(
+      <Timeline
+        aria-label="Activity"
+        items={[
+          { id: "build", title: "Build" },
+          { id: "deploy", title: "Deploy" },
+        ]}
+      />,
+    );
+
+    expect(
+      container.querySelector(".dn-base-ui-timeline--show-hairline"),
+    ).toBeNull();
+
+    rerender(
+      <Timeline
+        aria-label="Activity"
+        showHairline
+        items={[
+          { id: "build", title: "Build" },
+          { id: "deploy", title: "Deploy" },
+        ]}
+      />,
+    );
+
+    expect(
+      container.querySelector(".dn-base-ui-timeline--show-hairline"),
+    ).toBeTruthy();
+  });
 });

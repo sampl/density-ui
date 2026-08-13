@@ -2,7 +2,6 @@ import * as React from "react";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import type { TabsRootProps as BaseTabsRootProps } from "@base-ui/react/tabs";
 import type { DensityEmphasis, DensitySize } from "density-css/contract";
-import { ListItem } from "./ListItem";
 import "./SectionTabs.css";
 
 export type SectionTabsTabEmphasis = DensityEmphasis;
@@ -51,16 +50,24 @@ export const SectionTabs = React.forwardRef<
     >
       <BaseTabs.List style={tabListStyle}>
         {items.map((item) => (
-          <ListItem
-            as={BaseTabs.Tab}
+          <BaseTabs.Tab
             key={item.id}
-            title={item.label}
             value={item.id}
             disabled={item.disabled}
             className="dn-base-ui-section-tabs-tab"
-            data-dn-emphasis={item.id === value ? emphasis : undefined}
-            size={size}
-          />
+            data-dn-emphasis={
+              item.id === value ? (emphasis ?? "ghost") : "ghost"
+            }
+            data-dn-presentation="button"
+            data-dn-size={size}
+          >
+            <span
+              className="dn-base-ui-section-tabs-label"
+              data-dn-presentation="label"
+            >
+              {item.label}
+            </span>
+          </BaseTabs.Tab>
         ))}
         <BaseTabs.Indicator />
       </BaseTabs.List>

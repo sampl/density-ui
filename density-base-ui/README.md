@@ -82,7 +82,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Progress` uses its `emphasis` for the indicator color.
 - `Radio` remains available as a compatibility alias for `RadioGroup`.
 - `RadioGroup` accepts `size` for the option size and uses private control anatomy styles.
-- `ScrollArea`
+- `ScrollArea` uses compact, low-contrast scrollbars around overflowing content.
 - `ScatterPlot` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
 - `SectionTabs` tabs size to their labels and truncate labels only beyond `24rem`.
 - `Separator` wraps Base UI's semantic separator, defaults to horizontal, and accepts `orientation="horizontal"` or `orientation="vertical"`.
@@ -92,7 +92,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Stat` values inherit their surrounding text color unless directly overridden.
 - `Switch` uses private control anatomy styles; `label` is the outer field label, and `children` is inline clickable control text. Its track and thumb respond to `emphasis` and `size`.
 - `Textarea` uses a native textarea element until Base UI provides a textarea primitive.
-- `Timeline` renders ordered item data with title, optional detail, optional metadata, and optional start/end slots. An item's `childrenStart` replaces its default size-aware `Dot`.
+- `Timeline` renders ordered item data with title, optional detail, optional metadata, and optional start/end slots. An item's `childrenStart` replaces its default size-aware `Dot`; set `showHairline` to connect markers vertically.
 - `Toolbar` uses a native `div` with start, middle, and end child slots in horizontal or vertical layouts. It defaults to `orientation="horizontal"`, `depth="1"`, `size="md"`, and `padding="md"`. Toolbar does not manage item selection, keyboard navigation, or responsive behavior; callers provide any required semantics, state, buttons, or links.
 - `Toggle`
 - `ToggleGroup`

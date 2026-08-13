@@ -30,6 +30,19 @@ const getClassName = (className: string | undefined) =>
     ? `dn-base-ui-page-navigation ${className}`
     : "dn-base-ui-page-navigation";
 
+const getItemControlClassName = (item: PageNavigationItem) => {
+  const classNames = ["dn-base-ui-page-navigation-control"];
+
+  if (item.childrenStart != null) {
+    classNames.push("dn-base-ui-page-navigation-control-has-start");
+  }
+  if (item.childrenEnd != null) {
+    classNames.push("dn-base-ui-page-navigation-control-has-end");
+  }
+
+  return classNames.join(" ");
+};
+
 const renderItemContent = (item: PageNavigationItem) => (
   <>
     {item.childrenStart != null ? (
@@ -69,7 +82,6 @@ export const PageNavigation = React.forwardRef<
     <nav
       ref={ref}
       className={getClassName(className)}
-      data-dn-depth={densityDepth}
       data-dn-orientation={orientation}
       data-dn-size={densitySize}
       {...props}
@@ -86,7 +98,7 @@ export const PageNavigation = React.forwardRef<
             "data-dn-emphasis": active ? "secondary" : "ghost",
             "data-dn-presentation": "button",
             "data-dn-size": densitySize,
-            className: "dn-base-ui-page-navigation-control",
+            className: getItemControlClassName(item),
           };
 
           return (

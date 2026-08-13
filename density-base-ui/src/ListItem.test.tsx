@@ -96,5 +96,8 @@ describe("ListItem", () => {
     expect(listItemStyles).toMatch(
       /\.dn-base-ui-list-item\s*\{[^}]*display:\s*grid;[^}]*width:\s*100%;[^}]*max-width:\s*100%;/s,
     );
+    expect(listItemStyles).toMatch(
+      /\.dn-base-ui-list-item-end\s*\{[^}]*grid-column:\s*3;/s,
+    );
   });
 });

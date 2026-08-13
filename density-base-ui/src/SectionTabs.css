@@ -1,4 +1,14 @@
 .dn-base-ui-section-tabs-tab {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
   width: fit-content;
   max-width: 24rem;
+}
+
+.dn-base-ui-section-tabs-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

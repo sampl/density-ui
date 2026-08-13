@@ -34,14 +34,30 @@
 
 .dn-base-ui-page-navigation-control {
   display: inline-grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: var(--dn-size-control-gap);
   min-width: 0;
   max-width: 100%;
-  color: var(--dn-color-text);
+  color: var(--dn-color-text-secondary);
   text-align: left;
   text-decoration: none;
+}
+
+.dn-base-ui-page-navigation-control-has-start,
+.dn-base-ui-page-navigation-control-has-end {
+  gap: var(--dn-size-control-gap);
+}
+
+.dn-base-ui-page-navigation-control-has-start {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.dn-base-ui-page-navigation-control-has-end {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.dn-base-ui-page-navigation-control-has-start.dn-base-ui-page-navigation-control-has-end {
+  grid-template-columns: auto minmax(0, 1fr) auto;
 }
 
 .dn-base-ui-page-navigation[data-dn-orientation="horizontal"]
@@ -61,7 +77,6 @@
 
 .dn-base-ui-page-navigation-control[aria-current="page"] {
   color: var(--dn-color-text);
-  font-weight: 500;
 }
 
 .dn-base-ui-page-navigation-control[aria-disabled="true"] {

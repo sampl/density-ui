@@ -26,20 +26,20 @@
 }
 
 .dn-base-ui-scroll-area-scrollbar[data-orientation="vertical"] {
-  width: 0.625rem;
-  padding: 0.125rem;
+  width: 0.5rem;
+  padding: 0.0625rem;
 }
 
 .dn-base-ui-scroll-area-scrollbar[data-orientation="horizontal"] {
   flex-direction: column;
-  height: 0.625rem;
-  padding: 0.125rem;
+  height: 0.5rem;
+  padding: 0.0625rem;
 }
 
 .dn-base-ui-scroll-area-thumb {
   flex: 1;
   border-radius: var(--dn-radius-control);
-  background: var(--dn-color-border-strong);
+  background: var(--dn-color-border);
 }
 
 .dn-base-ui-scroll-area-corner {

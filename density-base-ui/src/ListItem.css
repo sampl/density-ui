@@ -65,3 +65,7 @@
   justify-content: center;
   min-width: 0;
 }
+
+.dn-base-ui-list-item-end {
+  grid-column: 3;
+}
