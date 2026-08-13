@@ -30,7 +30,7 @@ describe("Drawer", () => {
       <Drawer
         trigger="Open drawer"
         title="Project details"
-        description="Recent workspace activity"
+      subtitle="Recent workspace activity"
       >
         Drawer content
       </Drawer>,
@@ -40,13 +40,12 @@ describe("Drawer", () => {
 
     const title = await screen.findByText("Project details");
     const description = screen.getByText("Recent workspace activity");
-    const heading = title.parentElement;
-    expect(heading?.className).toBe("dn-base-ui-overlay-heading");
+    const heading = title.closest(".dn-base-ui-section-title");
     expect(heading?.getAttribute("data-dn-padding")).toBe("md");
     expect(heading?.contains(description)).toBe(true);
-    expect(description.className).toBe(
-      "dn-base-ui-overlay-heading-description",
-    );
+    expect(
+      description.closest(".dn-base-ui-section-title-subtitle"),
+    ).toBeTruthy();
   });
 
   it.each([

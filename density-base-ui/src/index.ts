@@ -227,6 +227,8 @@ export type {
   SectionTabsTabEmphasis,
   SectionTabsTabSize,
 } from "./SectionTabs";
+export { SectionTitle } from "./SectionTitle";
+export type { SectionTitleProps } from "./SectionTitle";
 export { Textarea } from "./Textarea";
 export type {
   TextareaPresentation,

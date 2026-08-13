@@ -8,7 +8,7 @@ import type {
   DensitySize,
 } from "density-css/contract";
 import "./Dialog.css";
-import { OverlayHeading } from "./OverlayHeading";
+import { SectionTitle } from "./SectionTitle";
 
 export type DialogButtonEmphasis = DensityEmphasis;
 export type DialogButtonPresentation = Extract<DensityPresentation, "button">;
@@ -27,7 +27,9 @@ export type DialogProps = React.ComponentPropsWithoutRef<
 > & {
   trigger: React.ReactNode;
   title?: React.ReactNode;
-  description?: React.ReactNode;
+  subtitle?: React.ReactNode;
+  childrenStart?: React.ReactNode;
+  childrenEnd?: React.ReactNode;
   actions?: DialogAction[];
   children?: React.ReactNode;
   closeLabel?: React.ReactNode;
@@ -43,7 +45,9 @@ export const Dialog = (props: DialogProps) => {
   const {
     trigger,
     title,
-    description,
+    subtitle,
+    childrenStart,
+    childrenEnd,
     actions,
     children,
     closeLabel = "Close",
@@ -73,11 +77,17 @@ export const Dialog = (props: DialogProps) => {
           data-dn-presentation={popupPresentation}
           data-dn-padding={padding}
         >
-          <OverlayHeading
-            title={title}
-            description={description}
-            Title={BaseDialog.Title}
-            Description={BaseDialog.Description}
+          <SectionTitle
+            title={
+              title != null ? <BaseDialog.Title>{title}</BaseDialog.Title> : null
+            }
+            subtitle={
+              subtitle != null ? (
+                <BaseDialog.Description>{subtitle}</BaseDialog.Description>
+              ) : null
+            }
+            childrenStart={childrenStart}
+            childrenEnd={childrenEnd}
           />
           {children}
           {actions ? (

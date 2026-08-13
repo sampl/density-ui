@@ -116,6 +116,29 @@ describe("Combobox", () => {
     ).toBe("none");
   });
 
+  it("applies emphasis only to the input trigger", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Combobox
+        emphasis="primary"
+        items={densityItems}
+        value=""
+        onValueChange={() => {}}
+      />,
+    );
+
+    expect(screen.getByRole("combobox").getAttribute("data-dn-emphasis")).toBe(
+      "primary",
+    );
+    await user.type(screen.getByRole("combobox"), "compact");
+    expect(
+      (await screen.findByRole("option", { name: "Compact" }))
+        .closest(".dn-base-ui-combobox-popup")
+        ?.getAttribute("data-dn-emphasis"),
+    ).toBeNull();
+  });
+
   it("marks the selected option as an active ListItem", async () => {
     const user = userEvent.setup();
 

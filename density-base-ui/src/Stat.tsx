@@ -1,6 +1,5 @@
 import * as React from "react";
 import type { DensityEmphasis, DensitySize } from "density-css/contract";
-import "./Stat.css";
 
 export type StatSize = DensitySize;
 export type StatEmphasis = Extract<DensityEmphasis, "primary" | "secondary">;

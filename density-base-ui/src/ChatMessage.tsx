@@ -1,5 +1,6 @@
 import * as React from "react";
 import type { DensityPadding } from "density-css/contract";
+import "./ChatMessage.css";
 
 export type ChatMessageAuthor = "user" | "agent";
 export type ChatMessageSize = "sm" | "md";
@@ -8,6 +9,8 @@ export type ChatMessageProps = React.HTMLAttributes<HTMLElement> & {
   author: ChatMessageAuthor;
   padding?: DensityPadding;
   size?: ChatMessageSize;
+  time?: React.ReactNode;
+  actions?: React.ReactNode;
 };
 
 const chatMessageBaseStyle: React.CSSProperties = {
@@ -41,7 +44,16 @@ const chatMessageSizeStyles: Record<ChatMessageSize, React.CSSProperties> = {
 
 export const ChatMessage = React.forwardRef<HTMLElement, ChatMessageProps>(
   (props, ref) => {
-    const { author, padding = "md", size, style, ...messageProps } = props;
+    const {
+      author,
+      padding = "md",
+      size,
+      time,
+      actions,
+      style,
+      children,
+      ...messageProps
+    } = props;
 
     return (
       <article
@@ -59,7 +71,19 @@ export const ChatMessage = React.forwardRef<HTMLElement, ChatMessageProps>(
             : null),
           ...style,
         }}
-      />
+      >
+        <div className="dn-base-ui-chat-message-content">{children}</div>
+        {time != null || actions != null ? (
+          <footer className="dn-base-ui-chat-message-footer">
+            {time != null ? (
+              <time className="dn-base-ui-chat-message-time">{time}</time>
+            ) : null}
+            {actions != null ? (
+              <div className="dn-base-ui-chat-message-actions">{actions}</div>
+            ) : null}
+          </footer>
+        ) : null}
+      </article>
     );
   },
 );

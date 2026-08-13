@@ -1,4 +1,5 @@
 :where([data-dn-presentation="number"]) {
+  color: var(--dn-emphasis-label-color, var(--dn-color-text));
   font-family: var(--dn-font-family-mono);
   font-size: var(--dn-size-current-font);
   font-variant-numeric: tabular-nums;

@@ -3,7 +3,6 @@ import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import type {
   DensityEmphasis,
   DensityPadding,
-  DensityPresentation,
   DensitySize,
 } from "density-css/contract";
 import { Field, type FieldOrientation } from "./Field";
@@ -12,7 +11,6 @@ import "./Combobox.css";
 
 export type ComboboxInputEmphasis = DensityEmphasis;
 export type ComboboxInputSize = DensitySize;
-export type ComboboxPopupPresentation = Extract<DensityPresentation, "overlay">;
 export type ComboboxPadding = DensityPadding;
 
 export type ComboboxItem = {
@@ -70,7 +68,6 @@ export type ComboboxProps = React.ComponentPropsWithoutRef<
   emptyLabel?: React.ReactNode;
   emphasis?: ComboboxInputEmphasis;
   size?: ComboboxInputSize;
-  popupPresentation?: ComboboxPopupPresentation;
   padding?: ComboboxPadding;
 };
 
@@ -84,7 +81,6 @@ export const Combobox = (props: ComboboxProps) => {
     emptyLabel = "No results",
     emphasis,
     size,
-    popupPresentation: popupPresentation = "overlay",
     padding = "sm",
     id,
     "aria-describedby": ariaDescribedBy,
@@ -116,7 +112,7 @@ export const Combobox = (props: ComboboxProps) => {
         <BaseCombobox.Positioner>
           <BaseCombobox.Popup
             className="dn-base-ui-combobox-popup"
-            data-dn-presentation={popupPresentation}
+            data-dn-presentation="overlay"
             data-dn-padding={padding}
           >
             <BaseCombobox.Empty className="dn-base-ui-combobox-empty">

@@ -4,9 +4,10 @@
   position: relative;
   width: 100%;
 }
-.dn-base-ui-chart-title {
+.dn-base-ui-chart > .dn-base-ui-section-title {
   font-family: var(--dn-font-family);
   margin-block-end: var(--dn-size-control-gap);
+  padding: 0;
 }
 .dn-base-ui-chart-svg {
   display: block;

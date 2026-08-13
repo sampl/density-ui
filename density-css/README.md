@@ -15,7 +15,7 @@ Density currently supports:
 
 - `data-density-color-mode` for color mode: `light` or `dark`
 - `data-dn-presentation` for the element shape: `button`, `button-group`, `card`, `content`, `input`, `label`, `number`, `overlay`, `panel`, `pill`, `separator`, or `table`
-- `data-dn-emphasis` for presentation emphasis: `primary`, `secondary`, `outline`, or `ghost`; labels support `primary` and `secondary`
+- `data-dn-emphasis` for presentation emphasis: `primary`, `secondary`, `outline`, or `ghost`; labels and numbers support `primary` and `secondary`
 - `data-dn-depth` for background depth: `1`, `2`, `3`, `4`, `5`, `6`, or `7`
 - `data-dn-size` for control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
 - `data-dn-padding` for layout inset: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
@@ -62,7 +62,7 @@ Panel styles use `data-dn-border` to draw a full 1px outline. The outline does n
 - Theme-aware chart series, signed-value, axis, grid, and label color variables
 - Background depth styles from `[data-dn-depth="1"]` through `[data-dn-depth="7"]`
 - Button-like and input-like controls support `[data-dn-emphasis]`; labels support `primary` and `secondary`
-- Button-like controls, content, input-like controls, labels, numbers, and pills support `[data-dn-size]`
+- Button-like controls, content, input-like controls, labels, numbers, and pills support `[data-dn-size]`; labels and numbers support primary and secondary emphasis
 - Layout and overlay components can use `[data-dn-padding]` with `--dn-size-control-pad` for a padding scale independent from their control size
 - Panel-like layouts can use `[data-dn-border]` for full outline borders that do not affect layout dimensions
 - Input-like controls share focus, disabled, size typography, and textarea sizing behavior
@@ -88,6 +88,12 @@ Review `pnpm report:variables` before removing or reclassifying definition-only 
 ## Private alpha
 
 i'm still not seeing stat numbers colored with a color attr the same way labels are, this should be handled by similar data-dn-presentation label/number styles. please verify in browser.
+
+when showing all the ListItem sizes, put a realistic title and subtitle in the examples so we can see how they work together.
+
+PageNavigation colors are off, the color is darker when an item is "selected" when it should be the opposite.
+
+Create a SectionTitle component with title, subtitle, children start, children end props. Use this for all the Modal/Dialog components that have a header component (replace with SectionTitle but keep the styles), and also make SectionTitle public. Use SectionTitle for charts too and support the additional props for all charts
 
 ---
 

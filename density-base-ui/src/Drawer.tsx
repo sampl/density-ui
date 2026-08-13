@@ -8,7 +8,7 @@ import type {
   DensitySize,
 } from "density-css/contract";
 import "./Drawer.css";
-import { OverlayHeading } from "./OverlayHeading";
+import { SectionTitle } from "./SectionTitle";
 
 export type DrawerButtonEmphasis = DensityEmphasis;
 export type DrawerButtonPresentation = Extract<DensityPresentation, "button">;
@@ -27,7 +27,9 @@ export type DrawerProps = React.ComponentPropsWithoutRef<
 > & {
   trigger: React.ReactNode;
   title?: React.ReactNode;
-  description?: React.ReactNode;
+  subtitle?: React.ReactNode;
+  childrenStart?: React.ReactNode;
+  childrenEnd?: React.ReactNode;
   actions?: DrawerAction[];
   children?: React.ReactNode;
   closeLabel?: React.ReactNode;
@@ -43,7 +45,9 @@ export const Drawer = (props: DrawerProps) => {
   const {
     trigger,
     title,
-    description,
+    subtitle,
+    childrenStart,
+    childrenEnd,
     actions,
     children,
     closeLabel = "Close",
@@ -79,11 +83,17 @@ export const Drawer = (props: DrawerProps) => {
               className="dn-base-ui-drawer-content"
               data-base-ui-swipe-ignore=""
             >
-              <OverlayHeading
-                title={title}
-                description={description}
-                Title={BaseDrawer.Title}
-                Description={BaseDrawer.Description}
+              <SectionTitle
+                title={
+                  title != null ? <BaseDrawer.Title>{title}</BaseDrawer.Title> : null
+                }
+                subtitle={
+                  subtitle != null ? (
+                    <BaseDrawer.Description>{subtitle}</BaseDrawer.Description>
+                  ) : null
+                }
+                childrenStart={childrenStart}
+                childrenEnd={childrenEnd}
               />
               {children}
               {actions ? (

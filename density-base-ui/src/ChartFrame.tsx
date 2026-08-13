@@ -1,5 +1,6 @@
 import * as React from "react";
 import type { ChartProps } from "./chartTypes";
+import { SectionTitle } from "./SectionTitle";
 import "./Chart.css";
 
 export const CHART_WIDTH = 480;
@@ -51,6 +52,9 @@ export function ChartFrame({
   spark = false,
   style,
   title,
+  subtitle,
+  childrenStart,
+  childrenEnd,
   ...props
 }: ChartFrameProps) {
   const chartHeight = spark ? SPARK_HEIGHT : height;
@@ -77,15 +81,15 @@ export function ChartFrame({
         } as React.CSSProperties
       }
     >
-      {title != null && !spark ? (
-        <div
-          className="dn-base-ui-chart-title"
-          data-dn-emphasis={emphasis}
-          data-dn-presentation="label"
-          data-dn-size={size}
-        >
-          {title}
-        </div>
+      {!spark ? (
+        <SectionTitle
+          title={title}
+          subtitle={subtitle}
+          childrenStart={childrenStart}
+          childrenEnd={childrenEnd}
+          emphasis={emphasis}
+          size={size}
+        />
       ) : null}
       {emptyMessage != null ? (
         <div

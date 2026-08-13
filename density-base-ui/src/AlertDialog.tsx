@@ -8,7 +8,7 @@ import type {
   DensitySize,
 } from "density-css/contract";
 import "./AlertDialog.css";
-import { OverlayHeading } from "./OverlayHeading";
+import { SectionTitle } from "./SectionTitle";
 
 export type AlertDialogButtonEmphasis = DensityEmphasis;
 export type AlertDialogButtonPresentation = Extract<
@@ -33,7 +33,9 @@ export type AlertDialogProps = React.ComponentPropsWithoutRef<
 > & {
   trigger: React.ReactNode;
   title?: React.ReactNode;
-  description?: React.ReactNode;
+  subtitle?: React.ReactNode;
+  childrenStart?: React.ReactNode;
+  childrenEnd?: React.ReactNode;
   actions?: AlertDialogAction[];
   children?: React.ReactNode;
   cancelLabel?: React.ReactNode;
@@ -49,7 +51,9 @@ export const AlertDialog = (props: AlertDialogProps) => {
   const {
     trigger,
     title,
-    description,
+    subtitle,
+    childrenStart,
+    childrenEnd,
     actions,
     children,
     cancelLabel = "Cancel",
@@ -79,11 +83,19 @@ export const AlertDialog = (props: AlertDialogProps) => {
           data-dn-presentation={popupPresentation}
           data-dn-padding={padding}
         >
-          <OverlayHeading
-            title={title}
-            description={description}
-            Title={BaseAlertDialog.Title}
-            Description={BaseAlertDialog.Description}
+          <SectionTitle
+            title={
+              title != null ? (
+                <BaseAlertDialog.Title>{title}</BaseAlertDialog.Title>
+              ) : null
+            }
+            subtitle={
+              subtitle != null ? (
+                <BaseAlertDialog.Description>{subtitle}</BaseAlertDialog.Description>
+              ) : null
+            }
+            childrenStart={childrenStart}
+            childrenEnd={childrenEnd}
           />
           {children}
           {actions ? (

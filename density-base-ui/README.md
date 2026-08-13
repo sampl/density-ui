@@ -22,7 +22,7 @@ Use data props for the common path:
 
 - Collection components use `items`
 - Items use stable `id` or `value`, `label`, and optional component-specific fields like `content`, `children`, `active`, or `disabled`
-- Overlay components accept `trigger`, `title`, `description`, `children`, and `actions` props instead of exposing portal, backdrop, popup, title, description, and close parts
+- Overlay components accept `trigger`, `title`, `subtitle`, `children`, and `actions` props instead of exposing portal, backdrop, popup, title, description, and close parts
 
 Density props map directly to Density CSS attributes:
 
@@ -48,7 +48,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 ## Components
 
 - `Accordion` is controlled through `value` and `onValueChange`, fills its available width, and keeps its square-edged triggers flush with each other and their panels. Its compact toolbar-like headers use `data-dn-presentation="button"`, include a panel-style border, support optional start and end content, and use depth `1` by default. Expanded content renders in a bordered `Panel` at depth `2` with `padding="sm"` by default; callers may set per-item panel padding to `none` for flush sidebar compositions.
-- `AlertDialog` uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default.
+- `AlertDialog` uses `SectionTitle` for its accessible title, subtitle, and optional header slots, and uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default.
 - `AreaChart` accepts data objects rather than SVG children, requires `aria-label`, uses responsive SVG/D3 internals, and supports a zero-baseline or padded data-range y-axis.
 - `Avatar`
 - `Badge` renders short status text with `data-dn-presentation="pill"`.
@@ -58,13 +58,13 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Checkbox` uses private control anatomy styles; `label` is the outer field label, and `children` is inline clickable control text.
 - `CheckboxGroup` accepts `size` for the option size and uses private control anatomy styles.
 - `ChatInput` renders a textarea composer with a submit button. It defaults to a bordered `presentation="input"` wrapper with `padding="md"`, accepts `border={false}` for a flush composer, lets callers set `submitEmphasis` independently from input emphasis, and provides `childrenStart` and `childrenEnd` control slots; legacy `optionsContent` remains before the end slot.
-- `ChatMessage`
-- `Combobox` uses its text input as the only open and filter control; it has no separate dropdown button.
-- `Content` renders prose-like children with `data-dn-presentation="content"` and an optional `as` element.
+- `ChatMessage` distinguishes user and agent turns and can render optional time and action content beneath the message body.
+- `Combobox` uses its text input as the only open and filter control; it has no separate dropdown button. Its emphasis applies only to the input, while its popup always uses overlay presentation.
+- `Content` renders prose-like children with `data-dn-presentation="content"`, defaults to an `article` element, and centers a responsive 70-character reading measure.
 - `ContextMenu`
-- `Dialog` uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default.
+- `Dialog` uses `SectionTitle` for its accessible title, subtitle, and optional header slots, and uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default.
 - `Dot` renders a size-aware decorative status dot.
-- `Drawer` uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default. It is right-sided on desktop and becomes a bottom drawer below `768px`; a visible mobile handle is its only swipe-dismiss surface.
+- `Drawer` uses `SectionTitle` for its accessible title, subtitle, and optional header slots, and uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default. It is right-sided on desktop and becomes a bottom drawer below `768px`; a visible mobile handle is its only swipe-dismiss surface.
 - `Fade`
 - `Field` uses native elements for labels, hints, and vertical or horizontal field layout. Labels and hints inherit Field size stepped down once, clamped at `2xs`, and generated ids plus `aria-describedby` are added to the child. Built-in form controls accept `label`, `hint`, and `fieldOrientation`; they only render a Field wrapper when a label or hint is provided.
 - `Histogram` accepts numeric values, requires `aria-label`, and uses responsive SVG/D3 internals.
@@ -85,11 +85,12 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `ScrollArea` uses compact, low-contrast scrollbars around overflowing content.
 - `ScatterPlot` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
 - `SectionTabs` tabs size to their labels and truncate labels only beyond `24rem`.
+- `SectionTitle` renders a title, optional subtitle, and optional start and end slots for section and chart headings; its size and emphasis inherit from the nearest presentation scope unless explicitly set.
 - `Separator` wraps Base UI's semantic separator, defaults to horizontal, and accepts `orientation="horizontal"` or `orientation="vertical"`.
 - `Select` keeps its chevron at the trigger's trailing edge.
 - `Skeleton` renders a decorative, size-aware loading placeholder. It fills its available width at control height by default; use `pulse={false}` for a static placeholder.
 - `Slider` uses private control anatomy styles.
-- `Stat` values inherit their surrounding text color unless directly overridden.
+- `Stat` values use the shared number presentation, so primary and secondary emphasis colors match their labels.
 - `Switch` uses private control anatomy styles; `label` is the outer field label, and `children` is inline clickable control text. Its track and thumb respond to `emphasis` and `size`.
 - `Textarea` uses a native textarea element until Base UI provides a textarea primitive.
 - `Timeline` renders ordered item data with title, optional detail, optional metadata, and optional start/end slots. An item's `childrenStart` replaces its default size-aware `Dot`; set `showHairline` to connect markers vertically.
@@ -125,13 +126,6 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 ## TODO
 
 ### Private beta
-
-Other component edits
-
-- Add optional time and actions React Node to chat messages and show it underneath. In the examples add small ghost buttons for copy and refresh in the actions prop.
-- Grill me about what I want from the content wrapper component
-- Select dropdown items get cut off, please investigate. Select with primary emphasis has unreadable text in dark mode, it’s not inheriting text correctly
-- remove combobox emphasis for the popover, only the target if anything
 
 ### Public beta
 

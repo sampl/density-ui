@@ -135,7 +135,7 @@ describe("charts", () => {
   });
 
   it.each(densitySizes)(
-    "applies %s Density size and emphasis to chart labels",
+    "applies %s Density size and emphasis to chart headings and labels",
     (size) => {
       const { container } = render(
         <LineChart
@@ -144,15 +144,23 @@ describe("charts", () => {
           emphasis="primary"
           size={size}
           title="Revenue"
+          subtitle="Last seven days"
+          childrenStart="Start"
+          childrenEnd="End"
         />,
       );
       const title = screen.getByText("Revenue");
+      const subtitle = screen.getByText("Last seven days");
       const axisLabels = container.querySelectorAll(
         '.dn-base-ui-chart-axes [data-dn-presentation="label"]',
       );
 
-      expect(title.getAttribute("data-dn-emphasis")).toBe("primary");
-      expect(title.getAttribute("data-dn-size")).toBe(size);
+      const heading = title.closest(".dn-base-ui-section-title");
+      expect(heading?.getAttribute("data-dn-emphasis")).toBe("primary");
+      expect(heading?.getAttribute("data-dn-size")).toBe(size);
+      expect(subtitle.closest(".dn-base-ui-section-title")).toBe(heading);
+      expect(screen.getByText("Start")).toBeTruthy();
+      expect(screen.getByText("End")).toBeTruthy();
       expect(axisLabels.length).toBeGreaterThan(0);
       axisLabels.forEach((label) => {
         expect(label.getAttribute("data-dn-emphasis")).toBe("primary");
@@ -160,6 +168,21 @@ describe("charts", () => {
       });
     },
   );
+
+  it("keeps chart headings out of spark charts", () => {
+    render(
+      <LineChart
+        aria-label="Trend"
+        data={cartesianData}
+        spark
+        subtitle="Last seven days"
+        title="Revenue"
+      />,
+    );
+
+    expect(screen.queryByText("Revenue")).toBeNull();
+    expect(screen.queryByText("Last seven days")).toBeNull();
+  });
 
   it.each(densitySizes)(
     "applies %s Density size to histogram axis labels",

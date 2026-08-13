@@ -11,7 +11,7 @@ describe("AlertDialog", () => {
       <AlertDialog
         trigger="Delete"
         title="Delete project"
-        description="This cannot be undone"
+        subtitle="This cannot be undone"
         actions={[{ label: "Delete forever", emphasis: "primary" }]}
         cancelLabel="Keep project"
       >
@@ -31,13 +31,12 @@ describe("AlertDialog", () => {
 
     const title = screen.getByText("Delete project");
     const description = screen.getByText("This cannot be undone");
-    const heading = title.parentElement;
-    expect(heading?.className).toBe("dn-base-ui-overlay-heading");
+    const heading = title.closest(".dn-base-ui-section-title");
     expect(heading?.getAttribute("data-dn-padding")).toBe("md");
     expect(heading?.contains(description)).toBe(true);
-    expect(description.className).toBe(
-      "dn-base-ui-overlay-heading-description",
-    );
+    expect(
+      description.closest(".dn-base-ui-section-title-subtitle"),
+    ).toBeTruthy();
 
     await user.click(screen.getByRole("button", { name: "Delete forever" }));
 

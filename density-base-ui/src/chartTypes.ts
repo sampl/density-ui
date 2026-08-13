@@ -40,7 +40,10 @@ export type ChartProps = Omit<
   emphasis?: ChartEmphasis;
   height?: number;
   spark?: boolean;
-  title?: string;
+  title?: React.ReactNode;
+  subtitle?: React.ReactNode;
+  childrenStart?: React.ReactNode;
+  childrenEnd?: React.ReactNode;
 };
 
 export type CartesianChartProps = ChartProps & {

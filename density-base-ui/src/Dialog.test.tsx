@@ -11,7 +11,7 @@ describe("Dialog", () => {
       <Dialog
         trigger="Open dialog"
         title="Edit project"
-        description="Change project settings"
+        subtitle="Change project settings"
         actions={[{ label: "Save changes", emphasis: "primary" }]}
       >
         Project settings form
@@ -31,13 +31,12 @@ describe("Dialog", () => {
 
     const title = screen.getByText("Edit project");
     const description = screen.getByText("Change project settings");
-    const heading = title.parentElement;
-    expect(heading?.className).toBe("dn-base-ui-overlay-heading");
+    const heading = title.closest(".dn-base-ui-section-title");
     expect(heading?.getAttribute("data-dn-padding")).toBe("md");
     expect(heading?.contains(description)).toBe(true);
-    expect(description.className).toBe(
-      "dn-base-ui-overlay-heading-description",
-    );
+    expect(
+      description.closest(".dn-base-ui-section-title-subtitle"),
+    ).toBeTruthy();
 
     await user.click(screen.getByRole("button", { name: "Save changes" }));
 

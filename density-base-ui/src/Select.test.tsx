@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -68,10 +69,14 @@ describe("Select", () => {
       />,
     );
 
+    const title = screen
+      .getByRole("combobox")
+      .querySelector(".dn-base-ui-list-item-title");
+
+    expect(title?.className).toContain("dn-base-ui-list-item-title");
     expect(
-      screen.getByRole("combobox").querySelector(".dn-base-ui-list-item-title")
-        ?.className,
-    ).toContain("dn-base-ui-list-item-title");
+      readFileSync("../density-css/src/presentation-label.css", "utf8"),
+    ).toContain("--dn-emphasis-label-color: var(--dn-button-text)");
   });
 
   it("allows the default Select caret icon to be overridden", () => {
@@ -102,5 +107,19 @@ describe("Select", () => {
     const trigger = screen.getByRole("combobox");
     expect(trigger.className).toContain("dn-base-ui-select-trigger");
     expect(trigger.getAttribute("data-dn-emphasis")).toBe("primary");
+  });
+
+  it("gives each dropdown item its full ListItem content column", async () => {
+    const user = userEvent.setup();
+
+    render(<Select items={densityItems} value="compact" />);
+
+    await user.click(screen.getByRole("combobox"));
+
+    const option = await screen.findByRole("option", { name: "Comfortable" });
+    expect(option.querySelector(".dn-base-ui-list-item-content")).toBeTruthy();
+    expect(readFileSync("./src/Select.css", "utf8")).not.toMatch(
+      /\.dn-base-ui-select-item\s*\{[^}]*grid-template-columns/,
+    );
   });
 });

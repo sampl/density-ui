@@ -1,5 +1,8 @@
 :where([data-dn-presentation="label"]) {
-  color: var(--dn-emphasis-label-color, var(--dn-color-text));
+  color: var(
+    --dn-emphasis-label-color,
+    var(--dn-button-text, var(--dn-color-text))
+  );
   font-size: var(--dn-size-current-font);
   line-height: var(--dn-size-current-line);
 }
@@ -9,5 +12,16 @@
 }
 
 :where([data-dn-emphasis="secondary"]) {
+  --dn-emphasis-label-color: var(--dn-color-text-secondary);
+}
+
+:where([data-dn-presentation="button"] [data-dn-presentation="label"]) {
+  --dn-emphasis-label-color: var(--dn-button-text);
+}
+
+:where(
+  [data-dn-presentation="button"]
+    [data-dn-presentation="label"][data-dn-emphasis="secondary"]
+) {
   --dn-emphasis-label-color: var(--dn-color-text-secondary);
 }

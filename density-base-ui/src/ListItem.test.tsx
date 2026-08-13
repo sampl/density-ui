@@ -4,6 +4,10 @@ import { render, screen } from "@testing-library/react";
 import { ListItem } from "./index";
 
 const listItemStyles = readFileSync("./src/ListItem.css", "utf8");
+const labelPresentationStyles = readFileSync(
+  "../density-css/src/presentation-label.css",
+  "utf8",
+);
 
 describe("ListItem", () => {
   it("renders ListItem with title, subtitle, slots, and Density attributes", () => {
@@ -38,6 +42,9 @@ describe("ListItem", () => {
     expect(subtitle.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(subtitle.getAttribute("data-dn-presentation")).toBe("label");
     expect(subtitle.getAttribute("data-dn-size")).toBe("md");
+    expect(labelPresentationStyles).toMatch(
+      /\[data-dn-presentation="label"\]\[data-dn-emphasis="secondary"\][\s\S]*--dn-emphasis-label-color: var\(--dn-color-text-secondary\)/,
+    );
   });
 
   it("renders ListItem subtitle one Density size smaller than the ListItem size", () => {

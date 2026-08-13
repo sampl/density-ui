@@ -131,6 +131,10 @@ test("presentation styles consume inherited size and emphasis context", async ()
   assert.match(content, /--dn-size-current-font/);
   assert.match(label, /--dn-size-current-font/);
   assert.match(number, /--dn-size-current-font/);
+  assert.match(
+    number,
+    /color: var\(--dn-emphasis-label-color, var\(--dn-color-text\)\)/,
+  );
   assert.match(pill, /--dn-size-current-font/);
   assert.match(button, /--dn-size-current-control-height/);
   assert.doesNotMatch(button, /--dn-size-control-height/);

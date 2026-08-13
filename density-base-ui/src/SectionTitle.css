@@ -1,0 +1,30 @@
+.dn-base-ui-section-title {
+  align-items: start;
+  display: grid;
+  column-gap: var(--dn-size-control-gap);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding: var(--dn-size-control-pad);
+  width: 100%;
+}
+
+.dn-base-ui-section-title-content {
+  min-width: 0;
+}
+
+.dn-base-ui-section-title-title {
+  color: var(--dn-color-text);
+  font-weight: 600;
+  margin: 0 0 0.125rem;
+}
+
+.dn-base-ui-section-title-subtitle {
+  color: var(--dn-color-text-secondary);
+  font-size: var(--dn-size-step-down-font);
+  line-height: var(--dn-size-step-down-line);
+  margin: 0 0 0.125rem;
+}
+
+.dn-base-ui-section-title-start,
+.dn-base-ui-section-title-end {
+  align-self: center;
+}

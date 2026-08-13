@@ -38,9 +38,9 @@ describe("PageNavigation", () => {
     expect(overview.getAttribute("aria-current")).toBe("page");
     expect(overview.getAttribute("data-selected")).toBe("");
     expect(overview.getAttribute("data-dn-depth")).toBe("1");
-    expect(overview.getAttribute("data-dn-emphasis")).toBe("secondary");
+    expect(overview.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(activity.hasAttribute("data-selected")).toBe(false);
-    expect(activity.getAttribute("data-dn-emphasis")).toBe("ghost");
+    expect(activity.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(locked.hasAttribute("disabled")).toBe(true);
     expect(locked.getAttribute("aria-disabled")).toBe("true");
 

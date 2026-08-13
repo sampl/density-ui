@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Badge, Content, Timeline } from "./index";
@@ -16,6 +17,12 @@ describe("Density primitives", () => {
     expect(badge.getAttribute("data-dn-size")).toBe("xs");
   });
 
+  it("renders Content as an article by default", () => {
+    render(<Content aria-label="Default content">Preview</Content>);
+
+    expect(screen.getByLabelText("Default content").tagName).toBe("ARTICLE");
+  });
+
   it("renders Content with a custom element", () => {
     render(
       <Content as="article" aria-label="Preview" size="sm">
@@ -27,6 +34,22 @@ describe("Density primitives", () => {
     expect(content.tagName).toBe("ARTICLE");
     expect(content.getAttribute("data-dn-presentation")).toBe("content");
     expect(content.getAttribute("data-dn-size")).toBe("sm");
+  });
+
+  it("uses readable text tokens and the standard border for Content prose", () => {
+    const contentStyles = readFileSync(
+      "../density-css/src/presentation-content.css",
+      "utf8",
+    );
+
+    expect(contentStyles).toContain(
+      "border-top: 1px solid var(--dn-color-border)",
+    );
+    expect(contentStyles).toContain("color: var(--dn-color-text-secondary)");
+    expect(contentStyles).toContain("color: var(--dn-color-text);");
+    expect(contentStyles).toContain(
+      '[data-dn-emphasis="secondary"] [data-dn-presentation="content"]',
+    );
   });
 
   it("renders Timeline items as an ordered list", () => {
