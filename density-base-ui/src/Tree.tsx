@@ -32,6 +32,7 @@ export type TreeProps = {
   onSelectedIdChange?: (selectedId: string | undefined) => void;
   onExpandedIdsChange?: (expandedIds: string[]) => void;
   rowStyle?: React.CSSProperties;
+  showChildHairline?: boolean;
   size?: TreeRowSize;
   className?: string;
   style?: React.CSSProperties;
@@ -56,6 +57,7 @@ function TreeRows(props: {
   expandedIds: string[];
   onExpandedIdsChange?: (expandedIds: string[]) => void;
   rowStyle?: React.CSSProperties;
+  showChildHairline?: boolean;
   size?: TreeRowSize;
 }) {
   const {
@@ -63,6 +65,7 @@ function TreeRows(props: {
     expandedIds,
     onExpandedIdsChange,
     rowStyle,
+    showChildHairline,
     size,
   } = props;
 
@@ -145,6 +148,7 @@ function TreeRows(props: {
             expandedIds={expandedIds}
             onExpandedIdsChange={onExpandedIdsChange}
             rowStyle={rowStyle}
+            showChildHairline={showChildHairline}
             size={size}
           />
         ) : null}
@@ -161,6 +165,7 @@ export const Tree = React.forwardRef<HTMLDivElement, TreeProps>((props, ref) => 
     onSelectedIdChange,
     onExpandedIdsChange,
     rowStyle,
+    showChildHairline,
     size,
     className,
     ...treeProps
@@ -174,7 +179,11 @@ export const Tree = React.forwardRef<HTMLDivElement, TreeProps>((props, ref) => 
     <AriaTree
       ref={ref}
       {...treeProps}
-      className={["dn-base-ui-tree", className].filter(Boolean).join(" ")}
+      className={[
+        "dn-base-ui-tree",
+        showChildHairline && "dn-base-ui-tree--show-child-hairline",
+        className,
+      ].filter(Boolean).join(" ")}
       selectionMode="single"
       selectionBehavior="replace"
       selectedKeys={selectedId == null ? new Set() : new Set([selectedId])}
@@ -193,6 +202,7 @@ export const Tree = React.forwardRef<HTMLDivElement, TreeProps>((props, ref) => 
         expandedIds={expandedIds}
         onExpandedIdsChange={onExpandedIdsChange}
         rowStyle={rowStyle}
+        showChildHairline={showChildHairline}
         size={size}
       />
     </AriaTree>

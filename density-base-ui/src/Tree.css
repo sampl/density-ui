@@ -5,6 +5,32 @@
   width: 100%;
 }
 
+.dn-base-ui-tree-item[data-level="2"] .dn-base-ui-tree-row { padding-inline-start: 0.75rem; }
+.dn-base-ui-tree-item[data-level="3"] .dn-base-ui-tree-row { padding-inline-start: 1.25rem; }
+.dn-base-ui-tree-item[data-level="4"] .dn-base-ui-tree-row { padding-inline-start: 1.75rem; }
+.dn-base-ui-tree-item[data-level="5"] .dn-base-ui-tree-row { padding-inline-start: 2.25rem; }
+.dn-base-ui-tree-item[data-level="6"] .dn-base-ui-tree-row { padding-inline-start: 2.75rem; }
+.dn-base-ui-tree-item[data-level="7"] .dn-base-ui-tree-row { padding-inline-start: 3.25rem; }
+
+.dn-base-ui-tree--show-child-hairline .dn-base-ui-tree-item[data-level]:not([data-level="1"]) .dn-base-ui-tree-row {
+  position: relative;
+}
+
+.dn-base-ui-tree--show-child-hairline .dn-base-ui-tree-item[data-level]:not([data-level="1"]) .dn-base-ui-tree-row::before {
+  position: absolute;
+  inset-block: 0;
+  width: 1px;
+  background: var(--dn-color-border);
+  content: "";
+}
+
+.dn-base-ui-tree--show-child-hairline .dn-base-ui-tree-item[data-level="2"] .dn-base-ui-tree-row::before { inset-inline-start: 0.5rem; }
+.dn-base-ui-tree--show-child-hairline .dn-base-ui-tree-item[data-level="3"] .dn-base-ui-tree-row::before { inset-inline-start: 1rem; }
+.dn-base-ui-tree--show-child-hairline .dn-base-ui-tree-item[data-level="4"] .dn-base-ui-tree-row::before { inset-inline-start: 1.5rem; }
+.dn-base-ui-tree--show-child-hairline .dn-base-ui-tree-item[data-level="5"] .dn-base-ui-tree-row::before { inset-inline-start: 2rem; }
+.dn-base-ui-tree--show-child-hairline .dn-base-ui-tree-item[data-level="6"] .dn-base-ui-tree-row::before { inset-inline-start: 2.5rem; }
+.dn-base-ui-tree--show-child-hairline .dn-base-ui-tree-item[data-level="7"] .dn-base-ui-tree-row::before { inset-inline-start: 3rem; }
+
 .dn-base-ui-tree-row {
   display: flex;
   align-items: center;
@@ -29,9 +55,15 @@
 .dn-base-ui-tree-row[data-dn-depth="6"] { background: var(--dn-color-depth-6); }
 .dn-base-ui-tree-row[data-dn-depth="7"] { background: var(--dn-color-depth-7); }
 
-.dn-base-ui-tree-item[data-selected] .dn-base-ui-tree-row,
 .dn-base-ui-tree-row:hover {
   background: var(--dn-color-depth-2);
+}
+
+.dn-base-ui-tree-item[data-selected] .dn-base-ui-tree-row {
+  background: var(
+    --dn-button-selected-background,
+    var(--dn-color-button-secondary-selected-background)
+  );
 }
 
 .dn-base-ui-tree-item[data-focus-visible] .dn-base-ui-tree-row {

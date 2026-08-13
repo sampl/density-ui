@@ -97,7 +97,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Toggle`
 - `ToggleGroup`
 - `Tooltip` uses pill presentation for its popup surface.
-- `Tree` is a controlled accessible nested tree built with React Aria Components. `selectedId` and `expandedIds` are independent controlled state. Clicking a branch row selects it and toggles its expansion, while its chevron toggles only expansion. Rows are transparent unless an item supplies `depth`; optional `childrenStart` and `childrenEnd` content keeps embedded controls from activating the row. Consumers such as the IDE own file and folder icon choices.
+- `Tree` is a controlled accessible nested tree built with React Aria Components. `selectedId` and `expandedIds` are independent controlled state. Clicking a branch row selects it and toggles its expansion, while its chevron toggles only expansion. Rows are transparent unless an item supplies `depth`; selected rows use the selected button treatment. Nested groups indent their children, and `showChildHairline` adds a hairline beside each group. Optional `childrenStart` and `childrenEnd` content keeps embedded controls from activating the row. Consumers such as the IDE own file and folder icon choices.
 - `WindowMockup` uses a native `div` for empty desktop app window previews.
 
 Future components should keep the public API high-level:
@@ -132,7 +132,6 @@ Other component edits
 - Grill me about what I want from the content wrapper component
 - Select dropdown items get cut off, please investigate. Select with primary emphasis has unreadable text in dark mode, it’s not inheriting text correctly
 - remove combobox emphasis for the popover, only the target if anything
-- For the tree component: Show a "selected" background color when a tree item is selected similar to our toggle button. check the alignment of parents, the first children seem to not indent. add an option to show a hairline to the left of children to indicate nested groups. also add icons to the left of all file names in the tree in the IDE example, and extend the component to support it if we don't already (should support children start/end in addition to children). make all the tree examples interactive with state. verify in the browser for the IDE example in density-www.
 
 ### Public beta
 

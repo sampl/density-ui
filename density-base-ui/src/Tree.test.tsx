@@ -103,4 +103,53 @@ describe("Tree", () => {
     expect(row.querySelector(".dn-base-ui-tree-row")?.getAttribute("data-dn-presentation")).toBe(null);
     expect(row.querySelector(".dn-base-ui-tree-row")?.getAttribute("style")).toContain("padding-block: 0.25rem");
   });
+
+  it("indents nested groups and optionally shows their hairline", () => {
+    const { rerender } = render(
+      <Tree
+        aria-label="Nested files"
+        expandedIds={["src"]}
+        items={[{ id: "src", label: "src", children: [{ id: "index", label: "index.ts" }] }]}
+      />,
+    );
+
+    expect(screen.getByRole("row", { name: /index\.ts/i })
+      .querySelector(".dn-base-ui-tree-row")?.className).toBe("dn-base-ui-tree-row");
+
+    rerender(
+      <Tree
+        aria-label="Nested files"
+        expandedIds={["src"]}
+        showChildHairline
+        items={[{ id: "src", label: "src", children: [{ id: "index", label: "index.ts" }] }]}
+      />,
+    );
+
+    expect(screen.getByRole("treegrid", { name: "Nested files" }).className)
+      .toContain("dn-base-ui-tree--show-child-hairline");
+  });
+
+  it("renders start and end content without activating the row", async () => {
+    const onStart = vi.fn();
+    const onEnd = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <Tree
+        aria-label="Slotted files"
+        items={[{
+          id: "readme",
+          label: "README.md",
+          childrenStart: <button onClick={onStart}>Icon</button>,
+          childrenEnd: <button onClick={onEnd}>More</button>,
+        }]}
+      />,
+    );
+
+    const row = screen.getByRole("row", { name: /readme/i });
+    await user.click(screen.getByRole("button", { name: "Icon" }));
+    await user.click(screen.getByRole("button", { name: "More" }));
+    expect(onStart).toHaveBeenCalledTimes(1);
+    expect(onEnd).toHaveBeenCalledTimes(1);
+    expect(row.hasAttribute("data-selected")).toBe(false);
+  });
 });
