@@ -18,7 +18,6 @@ const chatMessageBaseStyle: React.CSSProperties = {
   boxSizing: "border-box",
   maxWidth: "34rem",
   color: "var(--dn-color-text)",
-  lineHeight: 1.45,
 };
 
 const chatMessageAuthorStyles: Record<ChatMessageAuthor, React.CSSProperties> =
@@ -32,15 +31,6 @@ const chatMessageAuthorStyles: Record<ChatMessageAuthor, React.CSSProperties> =
       background: "var(--dn-color-depth-3)",
     },
   };
-
-const chatMessageSizeStyles: Record<ChatMessageSize, React.CSSProperties> = {
-  sm: {
-    maxWidth: "26rem",
-    fontSize: "var(--dn-size-xs-font)",
-    lineHeight: 1.4,
-  },
-  md: {},
-};
 
 export const ChatMessage = React.forwardRef<HTMLElement, ChatMessageProps>(
   (props, ref) => {
@@ -65,7 +55,6 @@ export const ChatMessage = React.forwardRef<HTMLElement, ChatMessageProps>(
         style={{
           ...chatMessageBaseStyle,
           ...chatMessageAuthorStyles[author],
-          ...(size == null ? null : chatMessageSizeStyles[size]),
           ...(author === "user"
             ? { padding: "var(--dn-size-control-pad)" }
             : null),

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { densityPaddings } from "density-css/contract";
@@ -26,6 +27,40 @@ describe("ChatMessage", () => {
     expect(userMessage?.getAttribute("data-dn-padding")).toBe("md");
     expect(userMessage?.style.padding).toBe("var(--dn-size-control-pad)");
     expect(userMessage?.style.marginLeft).toBe("auto");
+  });
+
+  it("uses step-down typography for message content without adding a size scope", () => {
+    const chatMessageStyles = readFileSync("./src/ChatMessage.css", "utf8");
+
+    const { container } = render(
+      <ChatMessage author="agent">Agent reply</ChatMessage>,
+    );
+
+    const message = screen.getByText("Agent reply").closest("article");
+    const content = container.querySelector(
+      ".dn-base-ui-chat-message-content",
+    );
+
+    expect(message?.hasAttribute("data-dn-size")).toBe(false);
+    expect(content?.textContent).toBe("Agent reply");
+    expect(chatMessageStyles).toMatch(
+      /\.dn-base-ui-chat-message-content\s*\{[^}]*font-size: var\(--dn-size-step-down-font\);[^}]*line-height: var\(--dn-size-step-down-line\);/s,
+    );
+  });
+
+  it("uses explicit small size only as a presentation scope", () => {
+    render(
+      <ChatMessage author="user" size="sm">
+        User reply
+      </ChatMessage>,
+    );
+
+    const message = screen.getByText("User reply").closest("article");
+
+    expect(message?.getAttribute("data-dn-size")).toBe("sm");
+    expect(message?.style.maxWidth).toBe("34rem");
+    expect(message?.style.fontSize).toBe("");
+    expect(message?.style.lineHeight).toBe("");
   });
 
   it("supports every explicit padding value on user bubbles", () => {

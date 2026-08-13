@@ -1,5 +1,4 @@
 import * as React from "react";
-import { ChevronRight } from "lucide-react";
 import {
   Button as AriaButton,
   Tree as AriaTree,
@@ -8,6 +7,7 @@ import {
 } from "react-aria-components";
 import type { DensityDepth, DensitySize } from "density-css/contract";
 import "./Tree.css";
+import { ChevronRight } from "./ChevronRight";
 
 export type TreeRowSize = DensitySize;
 export type TreeRowDepth = DensityDepth;
@@ -138,12 +138,7 @@ function TreeRows(props: {
                 aria-label={expanded ? "Collapse" : "Expand"}
               >
                 {chevronPosition === "none" ? null : (
-                  <ChevronRight
-                    aria-hidden="true"
-                    className="dn-base-ui-tree-chevron-icon"
-                    size={16}
-                    strokeWidth={1.75}
-                  />
+                  <ChevronRight className="dn-base-ui-tree-chevron-icon" />
                 )}
               </AriaButton>
             ) : (
@@ -180,12 +175,7 @@ function TreeRows(props: {
                 className="dn-base-ui-tree-chevron dn-base-ui-tree-chevron--end"
                 aria-label={expanded ? "Collapse" : "Expand"}
               >
-                <ChevronRight
-                  aria-hidden="true"
-                  className="dn-base-ui-tree-chevron-icon"
-                  size={16}
-                  strokeWidth={1.75}
-                />
+                <ChevronRight className="dn-base-ui-tree-chevron-icon" />
               </AriaButton>
             ) : null}
           </div>

@@ -58,7 +58,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Checkbox` uses private control anatomy styles; `label` is the outer field label, and `children` is inline clickable control text.
 - `CheckboxGroup` accepts `size` for the option size and uses private control anatomy styles.
 - `ChatInput` renders a textarea composer with a submit button. It defaults to a bordered `presentation="input"` wrapper with `padding="md"`, accepts `border={false}` for a flush composer, lets callers set `submitEmphasis` independently from input emphasis, and provides `childrenStart` and `childrenEnd` control slots; legacy `optionsContent` remains before the end slot.
-- `ChatMessage` distinguishes user and agent turns and can render optional time and action content beneath the message body.
+- `ChatMessage` distinguishes user and agent turns, renders its body one typography size below the surrounding size scope (clamped at `2xs`), and can render optional time and action content beneath it.
 - `Combobox` uses its text input as the only open and filter control; it has no separate dropdown button. Its emphasis applies only to the input, while its popup always uses overlay presentation.
 - `Content` renders prose-like children with `data-dn-presentation="content"`, defaults to an `article` element, and centers a responsive 70-character reading measure.
 - `ContextMenu`
@@ -127,7 +127,7 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 
 ### Private alpha
 
-- The main text elements in ChatMessage should be smaller by default
+- DONE FOR NOW
 
 ---
 

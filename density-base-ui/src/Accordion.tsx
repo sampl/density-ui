@@ -1,13 +1,13 @@
 import * as React from "react";
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import type { AccordionRootProps as BaseAccordionRootProps } from "@base-ui/react/accordion";
-import { ChevronRight } from "lucide-react";
 import type {
   DensityDepth,
   DensityPadding,
   DensitySize,
 } from "density-css/contract";
 import "./Accordion.css";
+import { ChevronRight } from "./ChevronRight";
 import { ListItem } from "./ListItem";
 import { Panel } from "./Panel";
 
@@ -67,10 +67,7 @@ export const Accordion = React.forwardRef<
         const chevron =
           chevronPosition === "none" ? null : (
             <ChevronRight
-              aria-hidden="true"
               className={`dn-base-ui-accordion-chevron-icon dn-base-ui-accordion-chevron-icon--${chevronPosition}`}
-              size={16}
-              strokeWidth={1.75}
             />
           );
 

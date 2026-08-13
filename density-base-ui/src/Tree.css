@@ -117,8 +117,11 @@
 
 .dn-base-ui-tree-chevron-icon {
   display: block;
+  height: 0.75rem;
+  opacity: 0.5;
   transform: rotate(0deg);
   transition: transform 150ms ease;
+  width: 0.75rem;
 }
 
 .dn-base-ui-tree-chevron--hidden {
