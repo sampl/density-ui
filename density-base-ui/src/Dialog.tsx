@@ -74,8 +74,10 @@ export const Dialog = (props: DialogProps) => {
         <BaseDialog.Popup
           className="dn-base-ui-dialog-popup"
           data-dn-depth={depth}
+          data-dn-emphasis={emphasis}
           data-dn-presentation={popupPresentation}
           data-dn-padding={padding}
+          data-dn-size={size}
         >
           <SectionTitle
             title={
@@ -88,6 +90,8 @@ export const Dialog = (props: DialogProps) => {
             }
             childrenStart={childrenStart}
             childrenEnd={childrenEnd}
+            emphasis={emphasis}
+            size={size}
           />
           {children}
           {actions ? (

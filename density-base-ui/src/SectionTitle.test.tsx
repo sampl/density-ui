@@ -62,5 +62,12 @@ describe("SectionTitle", () => {
     expect(sectionTitleStyles).toMatch(
       /\.dn-base-ui-section-title-subtitle\s*\{[^}]*font-size: var\(--dn-size-step-down-font\);[^}]*line-height: var\(--dn-size-step-down-line\);/s,
     );
+    expect(sectionTitleStyles).toContain("font-weight: 500");
+    expect(sectionTitleStyles).toContain(
+      ".dn-base-ui-section-title-title > :where(h1, h2, h3, h4, h5, h6)",
+    );
+    expect(sectionTitleStyles).toContain(
+      ".dn-base-ui-section-title-subtitle > p",
+    );
   });
 });

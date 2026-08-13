@@ -13,6 +13,8 @@ describe("Dialog", () => {
         title="Edit project"
         subtitle="Change project settings"
         actions={[{ label: "Save changes", emphasis: "primary" }]}
+        emphasis="secondary"
+        size="lg"
       >
         Project settings form
       </Dialog>,
@@ -25,6 +27,8 @@ describe("Dialog", () => {
     });
     expect(dialog.getAttribute("data-dn-presentation")).toBe("overlay");
     expect(dialog.getAttribute("data-dn-padding")).toBe("xl");
+    expect(dialog.getAttribute("data-dn-emphasis")).toBe("secondary");
+    expect(dialog.getAttribute("data-dn-size")).toBe("lg");
     expect(dialog.textContent).toContain("Change project settings");
     expect(dialog.textContent).toContain("Project settings form");
     expect(screen.getByRole("button", { name: "Save changes" })).toBeTruthy();
@@ -33,7 +37,11 @@ describe("Dialog", () => {
     const description = screen.getByText("Change project settings");
     const heading = title.closest(".dn-base-ui-section-title");
     expect(heading?.getAttribute("data-dn-padding")).toBe("md");
+    expect(heading?.getAttribute("data-dn-emphasis")).toBe("secondary");
+    expect(heading?.getAttribute("data-dn-size")).toBe("lg");
     expect(heading?.contains(description)).toBe(true);
+    expect(title.tagName).toBe("H2");
+    expect(description.tagName).toBe("P");
     expect(
       description.closest(".dn-base-ui-section-title-subtitle"),
     ).toBeTruthy();

@@ -13,8 +13,16 @@
 
 .dn-base-ui-section-title-title {
   color: var(--dn-color-text);
-  font-weight: 600;
+  font-weight: 500;
   margin: 0 0 0.125rem;
+}
+
+.dn-base-ui-section-title-title > :where(h1, h2, h3, h4, h5, h6),
+.dn-base-ui-section-title-subtitle > p {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  margin: 0;
 }
 
 .dn-base-ui-section-title-subtitle {

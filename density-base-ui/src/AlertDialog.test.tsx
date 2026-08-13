@@ -14,6 +14,8 @@ describe("AlertDialog", () => {
         subtitle="This cannot be undone"
         actions={[{ label: "Delete forever", emphasis: "primary" }]}
         cancelLabel="Keep project"
+        emphasis="secondary"
+        size="lg"
       >
         Confirm destructive action
       </AlertDialog>,
@@ -26,6 +28,8 @@ describe("AlertDialog", () => {
     });
     expect(dialog.getAttribute("data-dn-presentation")).toBe("overlay");
     expect(dialog.getAttribute("data-dn-padding")).toBe("xl");
+    expect(dialog.getAttribute("data-dn-emphasis")).toBe("secondary");
+    expect(dialog.getAttribute("data-dn-size")).toBe("lg");
     expect(dialog.textContent).toContain("This cannot be undone");
     expect(dialog.textContent).toContain("Confirm destructive action");
 
@@ -33,7 +37,11 @@ describe("AlertDialog", () => {
     const description = screen.getByText("This cannot be undone");
     const heading = title.closest(".dn-base-ui-section-title");
     expect(heading?.getAttribute("data-dn-padding")).toBe("md");
+    expect(heading?.getAttribute("data-dn-emphasis")).toBe("secondary");
+    expect(heading?.getAttribute("data-dn-size")).toBe("lg");
     expect(heading?.contains(description)).toBe(true);
+    expect(title.tagName).toBe("H2");
+    expect(description.tagName).toBe("P");
     expect(
       description.closest(".dn-base-ui-section-title-subtitle"),
     ).toBeTruthy();

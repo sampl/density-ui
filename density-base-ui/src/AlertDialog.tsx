@@ -80,8 +80,10 @@ export const AlertDialog = (props: AlertDialogProps) => {
         <BaseAlertDialog.Popup
           className="dn-base-ui-alert-dialog-popup"
           data-dn-depth={depth}
+          data-dn-emphasis={emphasis}
           data-dn-presentation={popupPresentation}
           data-dn-padding={padding}
+          data-dn-size={size}
         >
           <SectionTitle
             title={
@@ -96,6 +98,8 @@ export const AlertDialog = (props: AlertDialogProps) => {
             }
             childrenStart={childrenStart}
             childrenEnd={childrenEnd}
+            emphasis={emphasis}
+            size={size}
           />
           {children}
           {actions ? (

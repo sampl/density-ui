@@ -75,8 +75,10 @@ export const Drawer = (props: DrawerProps) => {
           <BaseDrawer.Popup
             className="dn-base-ui-drawer-popup"
             data-dn-depth={depth}
+            data-dn-emphasis={emphasis}
             data-dn-presentation={popupPresentation}
             data-dn-padding={padding}
+            data-dn-size={size}
           >
             <div aria-hidden="true" className="dn-base-ui-drawer-handle" />
             <BaseDrawer.Content
@@ -94,6 +96,8 @@ export const Drawer = (props: DrawerProps) => {
                 }
                 childrenStart={childrenStart}
                 childrenEnd={childrenEnd}
+                emphasis={emphasis}
+                size={size}
               />
               {children}
               {actions ? (

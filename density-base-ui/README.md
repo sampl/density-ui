@@ -125,11 +125,6 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 
 ## TODO
 
-### Stranded updates awaiting review
-
-- Restore `e1a460fe0f65` — 2026-08-10 12:44:22 EDT — `Stat` component update; its paired number presentation styles are tracked in `density-css/README.md`.
-- Restore `5b5457711460` — 2026-08-13 13:15:41 EDT — shared dialog heading styles.
-
 ### Private alpha
 
 - Replace the "check" text in the checkmark with an SVG in the same place we keep our custom chevron SVG
@@ -141,6 +136,7 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 
 Component fixes
 
+- animate numbers, and make number presentation and stat components not monospace by default
 - Avatar sizes should work
 - Do we need all the dialog props? Separate the triggers from the dialog, no trigger prop. the only way to trigger a dialog is a controlled state.
 - Inputs need prefixes and suffixes, icons (like search)
@@ -150,6 +146,8 @@ Component fixes
 - Field needs error states
 - Define a controlled, trigger-free `Popover` and `PreviewCard` anchoring contract, then remove their trigger props without losing accessible positioning.
 - Add padding support to chart frames without changing chart mark geometry.
+- Eliminate chart resize flashes: measure chart frames before the browser paints, reserve each chart’s final frame during SSR/hydration, and reveal SVG geometry only after a positive container measurement.
+- Make chart axis tick density responsive to the measured plot size: use a shared pixel-spacing tick budget for D3 continuous/time scales, and sample categorical domains while preserving the first and last labels.
 - Add keyboard navigation and responsive behavior to Toolbar when a real caller establishes the required interaction contract.
 - Chat messages should use one level of depth lower for the user messages than its depth prop, unless its depth prop is 0 in which case use 1. Use a utility for finding this and extract it to its own file. Find places where we find a size relative to another size, such as ListItem subtitle size, and extract that logic to the same file.
 - Allow passing baseUI props as base-ui-select-props etc.
