@@ -127,7 +127,8 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 
 ### Private alpha
 
-- DONE FOR NOW
+- Replace the "check" text in the checkmark with an SVG in the same place we keep our custom chevron SVG
+- FINAL MANUAL VERIFICATION
 
 ---
 

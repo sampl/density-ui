@@ -87,7 +87,9 @@ Review `pnpm report:variables` before removing or reclassifying definition-only 
 
 ## Private alpha
 
-We may need to make borders responsive to the background, ie very light with high transparency?
+- We may need to make borders responsive to the background, ie very light with high transparency?
+- Figure out how to make text colors less bright sometimes, like label emphasis
+- FINAL MANUAL VERIFICATION
 
 ---
 
