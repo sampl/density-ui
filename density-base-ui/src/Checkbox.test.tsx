@@ -22,11 +22,20 @@ describe("Checkbox", () => {
     expect(checkbox.hasAttribute("data-dn-presentation")).toBe(false);
     expect(checkbox.querySelector(".dn-base-ui-checkbox-control")).toBeTruthy();
     expect(
+      checkbox.querySelector(".dn-base-ui-checkbox-indicator svg"),
+    ).toBeTruthy();
+    expect(
       screen.getByText("Enable review").getAttribute("data-dn-presentation"),
     ).toBe("label");
 
     await user.click(checkbox);
 
     expect(onCheckboxChange).toHaveBeenCalledTimes(1);
+  });
+
+  it("allows the default checkmark icon to be overridden", () => {
+    render(<Checkbox checked indicator={<span>Selected</span>} aria-label="Option" />);
+
+    expect(screen.getByText("Selected")).toBeTruthy();
   });
 });

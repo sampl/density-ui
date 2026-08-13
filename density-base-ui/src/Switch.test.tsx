@@ -19,6 +19,7 @@ describe("Switch", () => {
     const switchControl = screen.getByRole("switch", { name: "Publish" });
 
     expect(switchControl.getAttribute("aria-checked")).toBe("false");
+    expect(switchControl.hasAttribute("data-dn-emphasis")).toBe(false);
     expect(switchControl.hasAttribute("data-dn-presentation")).toBe(false);
     expect(
       switchControl.querySelector(".dn-base-ui-switch-track"),
@@ -36,10 +37,10 @@ describe("Switch", () => {
   });
 
   it("forwards emphasis and size to the root", () => {
-    render(<Switch checked emphasis="primary" size="xl" />);
+    render(<Switch checked emphasis="outline" size="xl" />);
 
     const switchControl = screen.getByRole("switch");
-    expect(switchControl.getAttribute("data-dn-emphasis")).toBe("primary");
+    expect(switchControl.getAttribute("data-dn-emphasis")).toBe("outline");
     expect(switchControl.getAttribute("data-dn-size")).toBe("xl");
   });
 });

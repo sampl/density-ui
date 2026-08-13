@@ -90,6 +90,7 @@ Review `pnpm report:variables` before removing or reclassifying definition-only 
 
 - We may need to make borders responsive to the background, ie very light with high transparency?
 - Figure out how to make text colors less bright sometimes, like label emphasis
+- There should be less space between chevrons and content and the sides of the container on accordions and trees
 - FINAL MANUAL VERIFICATION
 
 ---

@@ -109,7 +109,7 @@ describe("charts", () => {
     expect(chart?.dataset.dnChartColor).toBe("positive");
     expect(chart?.dataset.dnChartSpark).toBe("true");
     expect(container.querySelector(".dn-base-ui-chart-axes")).toBeNull();
-    expect(container.querySelector("svg")?.getAttribute("height")).toBe("32");
+expect(container.querySelector("svg")?.getAttribute("height")).toBe("16");
   });
 
   it.each([

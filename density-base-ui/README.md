@@ -91,7 +91,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Skeleton` renders a decorative, size-aware loading placeholder. It fills its available width at control height by default; use `pulse={false}` for a static placeholder.
 - `Slider` uses private control anatomy styles.
 - `Stat` values use the shared number presentation, so primary and secondary emphasis colors match their labels.
-- `Switch` uses private control anatomy styles; `label` is the outer field label, and `children` is inline clickable control text. Its track and thumb respond to `emphasis` and `size`.
+- `Switch` uses private control anatomy styles; `label` is the outer field label, and `children` is inline clickable control text. Its track and thumb respond to `emphasis` and `size`; omitted emphasis uses a neutral filled track, while `outline` uses a bordered track.
 - `Textarea` uses a native textarea element until Base UI provides a textarea primitive.
 - `Timeline` renders ordered item data with title, optional detail, optional metadata, and optional start/end slots. An item's `childrenStart` replaces its default size-aware `Dot`; set `showHairline` to connect markers vertically.
 - `Toolbar` uses a native `div` with start, middle, and end child slots in horizontal or vertical layouts. It defaults to `orientation="horizontal"`, `depth="1"`, `size="md"`, and `padding="md"`. Toolbar does not manage item selection, keyboard navigation, or responsive behavior; callers provide any required semantics, state, buttons, or links.
@@ -127,7 +127,6 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 
 ### Private alpha
 
-- Replace the "check" text in the checkmark with an SVG in the same place we keep our custom chevron SVG
 - FINAL MANUAL VERIFICATION
 
 ---
@@ -139,6 +138,7 @@ Component fixes
 - animate numbers, and make number presentation and stat components not monospace by default
 - Avatar sizes should work
 - Do we need all the dialog props? Separate the triggers from the dialog, no trigger prop. the only way to trigger a dialog is a controlled state.
+- Dialog should use Close to close it, drawer and popover too
 - Inputs need prefixes and suffixes, icons (like search)
 - Support for hover only props to most components, as well as a hover target parent prop. This should map to density-css attributes that handle hover visibility and animation in/out.
 - Support secondary text prop for checkboxes, checkbox groups, and radios

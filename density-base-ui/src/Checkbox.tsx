@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import type { DensityEmphasis, DensitySize } from "density-css/contract";
+import { Checkmark } from "./Checkmark";
 import { Field, type FieldOrientation } from "./Field";
 import "./Checkbox.css";
 
@@ -27,7 +28,7 @@ export const Checkbox = React.forwardRef<
     label,
     hint,
     fieldOrientation,
-    indicator = "✓",
+    indicator = <Checkmark />,
     emphasis,
     size,
     className,

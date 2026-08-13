@@ -69,6 +69,8 @@ export { Checkbox } from "./Checkbox";
 export type { CheckboxEmphasis, CheckboxProps, CheckboxSize } from "./Checkbox";
 export { CheckboxGroup } from "./CheckboxGroup";
 export type { CheckboxGroupItem, CheckboxGroupProps } from "./CheckboxGroup";
+export { Close } from "./Close";
+export type { CloseProps } from "./Close";
 export { ChatMessage } from "./ChatMessage";
 export type {
   ChatMessageAuthor,

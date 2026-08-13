@@ -4,7 +4,7 @@ import { SectionTitle } from "./SectionTitle";
 import "./Chart.css";
 
 export const CHART_WIDTH = 480;
-export const SPARK_HEIGHT = 32;
+export const SPARK_HEIGHT = 16;
 
 export type ChartDimensions = {
   height: number;
