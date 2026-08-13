@@ -19,6 +19,7 @@
   gap: calc(var(--dn-size-control-gap) * 0.5);
 }
 
-.dn-base-ui-chat-message[data-dn-author="user"] .dn-base-ui-chat-message-footer {
+.dn-base-ui-chat-message[data-dn-author="user"]
+  .dn-base-ui-chat-message-footer {
   justify-content: flex-end;
 }

@@ -23,7 +23,9 @@ describe("Skeleton", () => {
 
   it("forwards its ref and native span attributes", () => {
     const ref = React.createRef<HTMLSpanElement>();
-    render(<Skeleton ref={ref} className="custom-skeleton" id="loading-name" />);
+    render(
+      <Skeleton ref={ref} className="custom-skeleton" id="loading-name" />,
+    );
 
     expect(ref.current).toBeInstanceOf(HTMLSpanElement);
     expect(ref.current?.classList.contains("dn-base-ui-skeleton")).toBe(true);

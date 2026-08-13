@@ -37,9 +37,7 @@ describe("ChatMessage", () => {
     );
 
     const message = screen.getByText("Agent reply").closest("article");
-    const content = container.querySelector(
-      ".dn-base-ui-chat-message-content",
-    );
+    const content = container.querySelector(".dn-base-ui-chat-message-content");
 
     expect(message?.hasAttribute("data-dn-size")).toBe(false);
     expect(content?.textContent).toBe("Agent reply");

@@ -93,7 +93,9 @@ export const AlertDialog = (props: AlertDialogProps) => {
             }
             subtitle={
               subtitle != null ? (
-                <BaseAlertDialog.Description>{subtitle}</BaseAlertDialog.Description>
+                <BaseAlertDialog.Description>
+                  {subtitle}
+                </BaseAlertDialog.Description>
               ) : null
             }
             childrenStart={childrenStart}

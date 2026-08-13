@@ -54,11 +54,10 @@ describe("ChatInput", () => {
       />,
     );
 
-    const controls = screen.getByRole("button", { name: "Send message" })
-      .parentElement;
-    expect(controls?.textContent).toBe(
-      "Start controlLegacy optionEnd control",
-    );
+    const controls = screen.getByRole("button", {
+      name: "Send message",
+    }).parentElement;
+    expect(controls?.textContent).toBe("Start controlLegacy optionEnd control");
     expect((controls?.firstElementChild as HTMLElement).style.flex).toBe(
       "0 1 auto",
     );

@@ -22,7 +22,9 @@ describe("Separator", () => {
 
   it("forwards its ref and native div attributes", () => {
     const ref = React.createRef<HTMLDivElement>();
-    render(<Separator ref={ref} className="custom-separator" id="section-break" />);
+    render(
+      <Separator ref={ref} className="custom-separator" id="section-break" />,
+    );
 
     expect(ref.current).toBeInstanceOf(HTMLDivElement);
     expect(ref.current?.classList.contains("custom-separator")).toBe(true);

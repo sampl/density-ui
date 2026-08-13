@@ -87,7 +87,9 @@ export const Drawer = (props: DrawerProps) => {
             >
               <SectionTitle
                 title={
-                  title != null ? <BaseDrawer.Title>{title}</BaseDrawer.Title> : null
+                  title != null ? (
+                    <BaseDrawer.Title>{title}</BaseDrawer.Title>
+                  ) : null
                 }
                 subtitle={
                   subtitle != null ? (

@@ -81,7 +81,9 @@ export const Dialog = (props: DialogProps) => {
         >
           <SectionTitle
             title={
-              title != null ? <BaseDialog.Title>{title}</BaseDialog.Title> : null
+              title != null ? (
+                <BaseDialog.Title>{title}</BaseDialog.Title>
+              ) : null
             }
             subtitle={
               subtitle != null ? (
