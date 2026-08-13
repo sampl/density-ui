@@ -108,8 +108,10 @@ describe("PageNavigation", () => {
     expect(screen.getByRole("navigation").getAttribute("data-dn-size")).toBe(
       "2xl",
     );
-    expect(screen.getByRole("button", { name: "Overview" }).getAttribute(
-      "data-dn-size",
-    )).toBe("2xl");
+    expect(
+      screen
+        .getByRole("button", { name: "Overview" })
+        .getAttribute("data-dn-size"),
+    ).toBe("2xl");
   });
 });

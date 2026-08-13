@@ -31,11 +31,13 @@ describe("ContextMenu", () => {
     );
     expect(rename.getAttribute("data-dn-presentation")).toBe("button");
     expect(rename.getAttribute("data-dn-emphasis")).toBe("ghost");
-    expect(menu.querySelector(".dn-base-ui-context-menu-separator")).toBeTruthy();
     expect(
-      screen.getByRole("menuitem", { name: "Delete" }).getAttribute(
-        "aria-disabled",
-      ),
+      menu.querySelector(".dn-base-ui-context-menu-separator"),
+    ).toBeTruthy();
+    expect(
+      screen
+        .getByRole("menuitem", { name: "Delete" })
+        .getAttribute("aria-disabled"),
     ).toBe("true");
   });
 

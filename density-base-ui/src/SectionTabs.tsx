@@ -30,19 +30,13 @@ export const SectionTabs = React.forwardRef<
   React.ComponentRef<typeof BaseTabs.Root>,
   SectionTabsProps
 >((props, ref) => {
-  const {
-    items,
-    emphasis,
-    size,
-    value,
-    onValueChange,
-    ...rootProps
-  } = props;
+  const { items, emphasis, size, value, onValueChange, ...rootProps } = props;
 
   const handleValueChange = React.useCallback(
-    (nextValue: string, eventDetails: Parameters<
-      NonNullable<typeof onValueChange>
-    >[1]) => {
+    (
+      nextValue: string,
+      eventDetails: Parameters<NonNullable<typeof onValueChange>>[1],
+    ) => {
       onValueChange?.(nextValue, eventDetails);
     },
     [onValueChange],

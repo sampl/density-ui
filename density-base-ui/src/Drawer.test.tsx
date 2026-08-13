@@ -14,9 +14,7 @@ describe("Drawer", () => {
     const popup = (await screen.findByText("Drawer content")).closest(
       ".dn-base-ui-drawer-popup",
     );
-    expect(
-      popup?.querySelector(".dn-base-ui-drawer-handle"),
-    ).not.toBeNull();
+    expect(popup?.querySelector(".dn-base-ui-drawer-handle")).not.toBeNull();
     expect(
       screen
         .getByText("Drawer content")

@@ -69,9 +69,7 @@ describe("Select", () => {
     );
 
     expect(
-      screen
-        .getByRole("combobox")
-        .querySelector(".dn-base-ui-list-item-title")
+      screen.getByRole("combobox").querySelector(".dn-base-ui-list-item-title")
         ?.className,
     ).toContain("dn-base-ui-list-item-title");
   });

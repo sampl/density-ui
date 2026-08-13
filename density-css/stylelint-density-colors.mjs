@@ -62,9 +62,9 @@ const rule = stylelint.createPlugin(ruleName, (enabled, options = {}) => {
 
     root.walkDecls((declaration) => {
       if (enforceVariableContract) {
-        const referencedVariables = [...declaration.value.matchAll(variableReferencePattern)].map(
-          (match) => match[1],
-        );
+        const referencedVariables = [
+          ...declaration.value.matchAll(variableReferencePattern),
+        ].map((match) => match[1]);
         const customProperties = [
           ...(declaration.prop.startsWith("--") ? [declaration.prop] : []),
           ...referencedVariables,

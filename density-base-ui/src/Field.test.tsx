@@ -24,9 +24,11 @@ describe("field labels and hints", () => {
 
     const label = screen.getByText("Project code");
 
-    expect(label.closest(".dn-base-ui-field")?.getAttribute("data-dn-field-orientation")).toBe(
-      "horizontal",
-    );
+    expect(
+      label
+        .closest(".dn-base-ui-field")
+        ?.getAttribute("data-dn-field-orientation"),
+    ).toBe("horizontal");
     expect(fieldStyles).toMatch(
       /\[data-dn-field-orientation="horizontal"\][\s\S]*?>\s*\.dn-base-ui-field-label\s*\{[\s\S]*?padding-block-start:\s*calc\([\s\S]*?var\(--dn-size-current-control-height\)[\s\S]*?var\(--dn-size-step-down-line\)[\s\S]*?\/\s*2[\s\S]*?\);/,
     );

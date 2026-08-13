@@ -73,10 +73,7 @@ export const Drawer = (props: DrawerProps) => {
             data-dn-presentation={popupPresentation}
             data-dn-padding={padding}
           >
-            <div
-              aria-hidden="true"
-              className="dn-base-ui-drawer-handle"
-            />
+            <div aria-hidden="true" className="dn-base-ui-drawer-handle" />
             <BaseDrawer.Content
               className="dn-base-ui-drawer-content"
               data-base-ui-swipe-ignore=""

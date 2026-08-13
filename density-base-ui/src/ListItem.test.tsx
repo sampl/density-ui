@@ -25,22 +25,18 @@ describe("ListItem", () => {
     expect(item.getAttribute("data-dn-emphasis")).toBe("ghost");
     expect(item.getAttribute("data-dn-active")).toBe("");
     expect(item.getAttribute("data-dn-size")).toBe("lg");
-    expect(
-      item.classList.contains("dn-base-ui-list-item-has-subtitle"),
-    ).toBe(true);
+    expect(item.classList.contains("dn-base-ui-list-item-has-subtitle")).toBe(
+      true,
+    );
     const title = screen.getByText("Database cluster");
     const subtitle = screen.getByText("Primary region");
-    expect(
-      title.getAttribute("data-dn-presentation"),
-    ).toBe("label");
+    expect(title.getAttribute("data-dn-presentation")).toBe("label");
     expect(title.hasAttribute("data-dn-size")).toBe(false);
-    expect(
-      subtitle.classList.contains("dn-base-ui-list-item-subtitle"),
-    ).toBe(true);
+    expect(subtitle.classList.contains("dn-base-ui-list-item-subtitle")).toBe(
+      true,
+    );
     expect(subtitle.getAttribute("data-dn-emphasis")).toBe("secondary");
-    expect(
-      subtitle.getAttribute("data-dn-presentation"),
-    ).toBe("label");
+    expect(subtitle.getAttribute("data-dn-presentation")).toBe("label");
     expect(subtitle.getAttribute("data-dn-size")).toBe("md");
   });
 

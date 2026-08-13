@@ -123,7 +123,10 @@ test("presentation styles consume inherited size and emphasis context", async ()
 
   assert.match(button, /:where\(\[data-dn-emphasis="primary"\]\)/);
   assert.doesNotMatch(button, /:root \{/);
-  assert.match(button, /--dn-button-background,\s*var\(--dn-color-button-secondary-normal-background\)/);
+  assert.match(
+    button,
+    /--dn-button-background,\s*var\(--dn-color-button-secondary-normal-background\)/,
+  );
   assert.match(button, /--dn-color-button-secondary-hover-background/);
   assert.match(content, /--dn-size-current-font/);
   assert.match(label, /--dn-size-current-font/);

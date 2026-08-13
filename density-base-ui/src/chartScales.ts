@@ -57,9 +57,7 @@ export function getYScale(
     yDomain === "data"
       ? paddedDataDomain(minimum, maximum)
       : paddedDomain(Math.min(0, minimum), maximum);
-  return scaleLinear()
-    .domain(domain)
-    .range([height, 0]);
+  return scaleLinear().domain(domain).range([height, 0]);
 }
 
 function paddedDomain(minimum: number, maximum: number): [number, number] {

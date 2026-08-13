@@ -73,24 +73,24 @@ describe("charts", () => {
   it.each([
     ["line", <LineChart aria-label="Line" data={cartesianData} />],
     ["area", <AreaChart aria-label="Area" data={cartesianData} />],
-  ])("uses invisible focusable interaction targets for %s charts", (kind, chart) => {
-    const { container } = render(chart);
-    const marks = container.querySelectorAll<SVGCircleElement>(
-      `[data-dn-chart-mark="${kind}"]`,
-    );
+  ])(
+    "uses invisible focusable interaction targets for %s charts",
+    (kind, chart) => {
+      const { container } = render(chart);
+      const marks = container.querySelectorAll<SVGCircleElement>(
+        `[data-dn-chart-mark="${kind}"]`,
+      );
 
-    expect(marks).toHaveLength(cartesianData.length);
-    marks.forEach((mark) => {
-      expect(mark.getAttribute("r")).toBe("8");
-      expect(mark.getAttribute("tabindex")).toBe("0");
-    });
-  });
+      expect(marks).toHaveLength(cartesianData.length);
+      marks.forEach((mark) => {
+        expect(mark.getAttribute("r")).toBe("8");
+        expect(mark.getAttribute("tabindex")).toBe("0");
+      });
+    },
+  );
 
   it("zooms the data y-domain with symmetric five-percent padding", () => {
-    expect(getYScale([100, 200], 100, "data")?.domain()).toEqual([
-      95,
-      205,
-    ]);
+    expect(getYScale([100, 200], 100, "data")?.domain()).toEqual([95, 205]);
     expect(getYScale([100, 200], 100)?.domain()[0]).toBe(0);
     expect(getYScale([20, 20], 100, "data")?.domain()).toEqual([19, 21]);
     expect(getYScale([0, 0], 100, "data")?.domain()).toEqual([-1, 1]);
@@ -134,43 +134,49 @@ describe("charts", () => {
     );
   });
 
-  it.each(densitySizes)("applies %s Density size and emphasis to chart labels", (size) => {
-    const { container } = render(
-      <LineChart
-        aria-label="Trend"
-        data={cartesianData}
-        emphasis="primary"
-        size={size}
-        title="Revenue"
-      />,
-    );
-    const title = screen.getByText("Revenue");
-    const axisLabels = container.querySelectorAll(
-      '.dn-base-ui-chart-axes [data-dn-presentation="label"]',
-    );
+  it.each(densitySizes)(
+    "applies %s Density size and emphasis to chart labels",
+    (size) => {
+      const { container } = render(
+        <LineChart
+          aria-label="Trend"
+          data={cartesianData}
+          emphasis="primary"
+          size={size}
+          title="Revenue"
+        />,
+      );
+      const title = screen.getByText("Revenue");
+      const axisLabels = container.querySelectorAll(
+        '.dn-base-ui-chart-axes [data-dn-presentation="label"]',
+      );
 
-    expect(title.getAttribute("data-dn-emphasis")).toBe("primary");
-    expect(title.getAttribute("data-dn-size")).toBe(size);
-    expect(axisLabels.length).toBeGreaterThan(0);
-    axisLabels.forEach((label) => {
-      expect(label.getAttribute("data-dn-emphasis")).toBe("primary");
-      expect(label.getAttribute("data-dn-size")).toBe(size);
-    });
-  });
+      expect(title.getAttribute("data-dn-emphasis")).toBe("primary");
+      expect(title.getAttribute("data-dn-size")).toBe(size);
+      expect(axisLabels.length).toBeGreaterThan(0);
+      axisLabels.forEach((label) => {
+        expect(label.getAttribute("data-dn-emphasis")).toBe("primary");
+        expect(label.getAttribute("data-dn-size")).toBe(size);
+      });
+    },
+  );
 
-  it.each(densitySizes)("applies %s Density size to histogram axis labels", (size) => {
-    const { container } = render(
-      <Histogram aria-label="Histogram" data={[1, 2, 3, 4]} size={size} />,
-    );
-    const axisLabels = container.querySelectorAll(
-      'svg [data-dn-presentation="label"]',
-    );
+  it.each(densitySizes)(
+    "applies %s Density size to histogram axis labels",
+    (size) => {
+      const { container } = render(
+        <Histogram aria-label="Histogram" data={[1, 2, 3, 4]} size={size} />,
+      );
+      const axisLabels = container.querySelectorAll(
+        'svg [data-dn-presentation="label"]',
+      );
 
-    expect(axisLabels.length).toBeGreaterThan(0);
-    axisLabels.forEach((label) => {
-      expect(label.getAttribute("data-dn-size")).toBe(size);
-    });
-  });
+      expect(axisLabels.length).toBeGreaterThan(0);
+      axisLabels.forEach((label) => {
+        expect(label.getAttribute("data-dn-size")).toBe(size);
+      });
+    },
+  );
 
   it("uses each SVG label's local Density font token", () => {
     const chartCss = readFileSync("./src/Chart.css", "utf8");
@@ -204,10 +210,7 @@ describe("charts", () => {
   });
 
   it("colors SVG chart elements in debug mode", () => {
-    const debugCss = readFileSync(
-      "../density-css/src/debug.css",
-      "utf8",
-    );
+    const debugCss = readFileSync("../density-css/src/debug.css", "utf8");
 
     expect(debugCss).toContain("[data-dn-chart-mark]");
     expect(debugCss).toContain(".dn-base-ui-chart-area");
@@ -270,12 +273,8 @@ describe("charts", () => {
       '[data-dn-chart-mark="pie"]',
     );
 
-    expect(slices[0]?.style.fill).toBe(
-      "var(--dn-color-chart-series-1)",
-    );
-    expect(slices[1]?.style.fill).toBe(
-      "var(--dn-color-chart-series-2)",
-    );
+    expect(slices[0]?.style.fill).toBe("var(--dn-color-chart-series-1)");
+    expect(slices[1]?.style.fill).toBe("var(--dn-color-chart-series-2)");
   });
 
   it("fades area chart fills to transparent at the chart baseline", () => {

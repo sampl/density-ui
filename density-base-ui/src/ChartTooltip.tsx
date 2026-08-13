@@ -9,8 +9,7 @@ export type ChartTooltipValue = {
 };
 
 export type ChartTooltipState =
-  | (ChartTooltipValue & { x: number; y: number })
-  | null;
+  (ChartTooltipValue & { x: number; y: number }) | null;
 
 export function ChartTooltip({
   densitySize,

@@ -97,9 +97,7 @@ describe("Panel", () => {
     );
 
     expect(
-      getByText("Scrollable panel content").closest(
-        ".dn-base-ui-scroll-area",
-      ),
+      getByText("Scrollable panel content").closest(".dn-base-ui-scroll-area"),
     ).not.toBeNull();
   });
 
@@ -111,8 +109,9 @@ describe("Panel", () => {
     );
 
     expect(
-      getByText("Horizontal scrollable content")
-        .closest(".dn-base-ui-scroll-area-horizontal"),
+      getByText("Horizontal scrollable content").closest(
+        ".dn-base-ui-scroll-area-horizontal",
+      ),
     ).not.toBeNull();
   });
 });

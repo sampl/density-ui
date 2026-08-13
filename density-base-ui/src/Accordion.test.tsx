@@ -32,10 +32,9 @@ describe("Accordion", () => {
     await user.click(trigger);
 
     expect(trigger.getAttribute("aria-expanded")).toBe("true");
-    const panel =
-      screen
-        .getByText("Usage panel")
-        .closest('[data-dn-presentation="panel"]');
+    const panel = screen
+      .getByText("Usage panel")
+      .closest('[data-dn-presentation="panel"]');
     expect(panel).toBeTruthy();
     expect(panel?.getAttribute("data-dn-depth")).toBe("2");
     expect(panel?.getAttribute("data-dn-padding")).toBe("sm");

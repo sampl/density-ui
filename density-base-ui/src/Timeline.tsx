@@ -20,10 +20,7 @@ export type TimelineProps = React.OlHTMLAttributes<HTMLOListElement> & {
 };
 
 export const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
-  function Timeline(
-    { className, items, size, ...timelineProps },
-    ref,
-  ) {
+  function Timeline({ className, items, size, ...timelineProps }, ref) {
     const timelineClassName = className
       ? `dn-base-ui-timeline ${className}`
       : "dn-base-ui-timeline";
@@ -42,37 +39,39 @@ export const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
                 {item.childrenStart ?? <Dot size={size} />}
               </span>
               <span className="dn-base-ui-timeline-content">
-                  <span className="dn-base-ui-timeline-title-row">
-                    <span
-                      className="dn-base-ui-timeline-title"
-                      data-dn-presentation="label"
-                      data-dn-size={size}
-                    >
-                      {item.title}
-                    </span>
-                    {item.meta != null ? (
-                      <span
-                        className="dn-base-ui-timeline-meta"
-                        data-dn-emphasis="secondary"
-                        data-dn-presentation="label"
-                        data-dn-size="xs"
-                      >
-                        {item.meta}
-                      </span>
-                    ) : null}
+                <span className="dn-base-ui-timeline-title-row">
+                  <span
+                    className="dn-base-ui-timeline-title"
+                    data-dn-presentation="label"
+                    data-dn-size={size}
+                  >
+                    {item.title}
                   </span>
-                  {item.detail != null ? (
+                  {item.meta != null ? (
                     <span
-                      className="dn-base-ui-timeline-detail"
+                      className="dn-base-ui-timeline-meta"
                       data-dn-emphasis="secondary"
                       data-dn-presentation="label"
                       data-dn-size="xs"
                     >
-                      {item.detail}
+                      {item.meta}
                     </span>
                   ) : null}
+                </span>
+                {item.detail != null ? (
+                  <span
+                    className="dn-base-ui-timeline-detail"
+                    data-dn-emphasis="secondary"
+                    data-dn-presentation="label"
+                    data-dn-size="xs"
+                  >
+                    {item.detail}
+                  </span>
+                ) : null}
               </span>
-              {item.childrenEnd != null ? <span>{item.childrenEnd}</span> : null}
+              {item.childrenEnd != null ? (
+                <span>{item.childrenEnd}</span>
+              ) : null}
             </>
           </li>
         ))}

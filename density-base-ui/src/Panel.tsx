@@ -75,7 +75,9 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
         {scroll ? (
           <ScrollArea
             className="dn-base-ui-panel-scroll-area"
-            orientation={orientation === "horizontal" ? "horizontal" : "vertical"}
+            orientation={
+              orientation === "horizontal" ? "horizontal" : "vertical"
+            }
           >
             {children}
           </ScrollArea>

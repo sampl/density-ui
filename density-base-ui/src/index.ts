@@ -153,10 +153,7 @@ export type {
   WindowMockupProps,
 } from "./WindowMockup";
 export { PageTabs } from "./PageTabs";
-export type {
-  PageTabsItem,
-  PageTabsProps,
-} from "./PageTabs";
+export type { PageTabsItem, PageTabsProps } from "./PageTabs";
 export { PageNavigation } from "./PageNavigation";
 export type {
   PageNavigationItem,

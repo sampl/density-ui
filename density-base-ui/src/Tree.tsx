@@ -51,14 +51,8 @@ function TreeRows(props: {
   densityEmphasis?: TreeRowEmphasis;
   densitySize?: TreeRowSize;
 }) {
-  const {
-    items,
-    level,
-    rowStyle,
-    panelStyle,
-    densityEmphasis,
-    densitySize,
-  } = props;
+  const { items, level, rowStyle, panelStyle, densityEmphasis, densitySize } =
+    props;
 
   return (
     <>
@@ -122,15 +116,8 @@ export const Tree = React.forwardRef<
   React.ComponentRef<typeof BaseAccordion.Root>,
   TreeProps
 >((props, ref) => {
-  const {
-    items,
-    rowStyle,
-    panelStyle,
-    emphasis,
-    size,
-    style,
-    ...rootProps
-  } = props;
+  const { items, rowStyle, panelStyle, emphasis, size, style, ...rootProps } =
+    props;
 
   return (
     <BaseAccordion.Root

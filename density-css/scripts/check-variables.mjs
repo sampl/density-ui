@@ -3,7 +3,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { densityVariables } from "../variables.mjs";
 
-const packageDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const packageDirectory = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "..",
+);
 const customPropertyPattern = /--[A-Za-z0-9_-]+/g;
 const declarationPattern = /(^|[;{]\s*)(--[A-Za-z0-9_-]+)\s*:/gm;
 const variableReferencePattern = /var\(\s*(--[A-Za-z0-9_-]+)/g;
@@ -12,11 +15,13 @@ const stripComments = (source) => source.replaceAll(/\/\*[\s\S]*?\*\//g, "");
 
 const getCssFiles = async (directory) => {
   const entries = await readdir(directory, { withFileTypes: true });
-  const paths = await Promise.all(entries.map(async (entry) => {
-    const entryPath = path.join(directory, entry.name);
-    if (entry.isDirectory()) return getCssFiles(entryPath);
-    return entry.name.endsWith(".css") ? [entryPath] : [];
-  }));
+  const paths = await Promise.all(
+    entries.map(async (entry) => {
+      const entryPath = path.join(directory, entry.name);
+      if (entry.isDirectory()) return getCssFiles(entryPath);
+      return entry.name.endsWith(".css") ? [entryPath] : [];
+    }),
+  );
   return paths.flat();
 };
 
@@ -27,9 +32,14 @@ const collectMatches = (source, pattern, matchIndex) => {
 };
 
 const formatList = (heading, values) =>
-  values.length === 0 ? "" : `${heading}:\n${values.map((value) => `  - ${value}`).join("\n")}\n`;
+  values.length === 0
+    ? ""
+    : `${heading}:\n${values.map((value) => `  - ${value}`).join("\n")}\n`;
 
-export const inspectVariables = async ({ sourceDirectory = path.join(packageDirectory, "src"), variables = densityVariables } = {}) => {
+export const inspectVariables = async ({
+  sourceDirectory = path.join(packageDirectory, "src"),
+  variables = densityVariables,
+} = {}) => {
   const declarations = new Set();
   const references = new Set();
   const rogueProperties = new Set();
@@ -50,24 +60,51 @@ export const inspectVariables = async ({ sourceDirectory = path.join(packageDire
   const undocumentedDeclarations = [...declarations]
     .filter((name) => name.startsWith("--dn-") && !registered.has(name))
     .sort();
-  const imaginaryVariables = [...registered].filter((name) => !declarations.has(name)).sort();
+  const imaginaryVariables = [...registered]
+    .filter((name) => !declarations.has(name))
+    .sort();
   const undefinedReferences = [...references]
     .filter((name) => name.startsWith("--dn-") && !declarations.has(name))
     .sort();
   const definitionOnly = variables
-    .filter((variable) => declarations.has(variable.name) && !references.has(variable.name))
-    .sort((left, right) => left.owner.localeCompare(right.owner) || left.name.localeCompare(right.name));
+    .filter(
+      (variable) =>
+        declarations.has(variable.name) && !references.has(variable.name),
+    )
+    .sort(
+      (left, right) =>
+        left.owner.localeCompare(right.owner) ||
+        left.name.localeCompare(right.name),
+    );
 
-  return { rogueProperties: [...rogueProperties].sort(), undocumentedDeclarations, imaginaryVariables, undefinedReferences, definitionOnly };
+  return {
+    rogueProperties: [...rogueProperties].sort(),
+    undocumentedDeclarations,
+    imaginaryVariables,
+    undefinedReferences,
+    definitionOnly,
+  };
 };
 
 export const validateVariables = async (options) => {
   const report = await inspectVariables(options);
   const errors = [
-    formatList("Custom properties must use the --dn- namespace", report.rogueProperties),
-    formatList("CSS declarations missing from the registry", report.undocumentedDeclarations),
-    formatList("Registry variables missing from CSS", report.imaginaryVariables),
-    formatList("var() references without a declaration", report.undefinedReferences),
+    formatList(
+      "Custom properties must use the --dn- namespace",
+      report.rogueProperties,
+    ),
+    formatList(
+      "CSS declarations missing from the registry",
+      report.undocumentedDeclarations,
+    ),
+    formatList(
+      "Registry variables missing from CSS",
+      report.imaginaryVariables,
+    ),
+    formatList(
+      "var() references without a declaration",
+      report.undefinedReferences,
+    ),
   ].filter(Boolean);
   return { ...report, errors };
 };
@@ -77,8 +114,12 @@ const printDefinitionOnlyReport = (definitionOnly) => {
     console.log("No definition-only Density variables.");
     return;
   }
-  console.log("Definition-only Density variables (allowed external configuration hooks):");
-  for (const [owner, variables] of Object.entries(Object.groupBy(definitionOnly, (variable) => variable.owner))) {
+  console.log(
+    "Definition-only Density variables (allowed external configuration hooks):",
+  );
+  for (const [owner, variables] of Object.entries(
+    Object.groupBy(definitionOnly, (variable) => variable.owner),
+  )) {
     console.log(`\n${owner}`);
     for (const variable of variables) console.log(`  - ${variable.name}`);
   }
@@ -86,7 +127,8 @@ const printDefinitionOnlyReport = (definitionOnly) => {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const report = await validateVariables();
-  if (process.argv.includes("--report")) printDefinitionOnlyReport(report.definitionOnly);
+  if (process.argv.includes("--report"))
+    printDefinitionOnlyReport(report.definitionOnly);
   if (report.errors.length > 0) {
     console.error(report.errors.join("\n"));
     process.exitCode = 1;

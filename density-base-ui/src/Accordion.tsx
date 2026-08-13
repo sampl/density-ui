@@ -1,7 +1,11 @@
 import * as React from "react";
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import type { AccordionRootProps as BaseAccordionRootProps } from "@base-ui/react/accordion";
-import type { DensityDepth, DensityPadding, DensitySize } from "density-css/contract";
+import type {
+  DensityDepth,
+  DensityPadding,
+  DensitySize,
+} from "density-css/contract";
 import "./Accordion.css";
 import { ListItem } from "./ListItem";
 import { Panel } from "./Panel";
