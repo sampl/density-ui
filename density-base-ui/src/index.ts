@@ -25,6 +25,7 @@ export type { ScatterPlotProps } from "./ScatterPlot";
 export { Accordion } from "./Accordion";
 export type {
   AccordionItem,
+  AccordionChevronPosition,
   AccordionHeaderDepth,
   AccordionPanelDepth,
   AccordionPanelPadding,

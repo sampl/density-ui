@@ -38,7 +38,6 @@
   align-items: center;
   min-width: 0;
   max-width: 100%;
-  color: var(--dn-color-text-secondary);
   text-align: left;
   text-decoration: none;
 }
@@ -73,10 +72,6 @@
   max-width: 100%;
   min-height: var(--dn-size-control-height);
   justify-content: stretch;
-}
-
-.dn-base-ui-page-navigation-control[aria-current="page"] {
-  color: var(--dn-color-text);
 }
 
 .dn-base-ui-page-navigation-control[aria-disabled="true"] {

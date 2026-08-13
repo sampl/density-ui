@@ -1,14 +1,9 @@
 import * as React from "react";
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
+import type { DensitySize } from "density-css/contract";
 import "./Avatar.css";
 
-const avatarSizeAttributes = {
-  small: "sm",
-  medium: "md",
-  large: "lg",
-} as const;
-
-export type AvatarSize = keyof typeof avatarSizeAttributes;
+export type AvatarSize = DensitySize;
 
 export type AvatarProps = Omit<
   React.ComponentPropsWithoutRef<typeof BaseAvatar.Root>,
@@ -30,7 +25,7 @@ export const Avatar = React.forwardRef<
     className,
     delay = 0,
     fallback,
-    size = "medium",
+    size,
     src,
     ...rootProps
   } = props;
@@ -42,7 +37,7 @@ export const Avatar = React.forwardRef<
     <BaseAvatar.Root
       ref={ref}
       className={rootClassName}
-      data-dn-size={avatarSizeAttributes[size]}
+      data-dn-size={size}
       {...rootProps}
     >
       {src != null ? (

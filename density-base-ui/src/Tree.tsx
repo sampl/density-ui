@@ -11,6 +11,7 @@ import "./Tree.css";
 
 export type TreeRowSize = DensitySize;
 export type TreeRowDepth = DensityDepth;
+export type TreeChevronPosition = "start" | "end" | "none";
 
 export type TreeItem = {
   id: string;
@@ -20,6 +21,7 @@ export type TreeItem = {
   childrenEnd?: React.ReactNode;
   disabled?: boolean;
   depth?: TreeRowDepth;
+  chevronPosition?: TreeChevronPosition;
   style?: React.CSSProperties;
   onSelect?: () => void;
 };
@@ -48,7 +50,8 @@ function getTreeRowStyle(
 function isInteractiveTarget(target: EventTarget | null) {
   return (
     target instanceof Element &&
-    target.closest("button, a, input, select, textarea, [role='button']") != null
+    target.closest("button, a, input, select, textarea, [role='button']") !=
+      null
   );
 }
 
@@ -73,8 +76,11 @@ function TreeRows(props: {
 
   return items.map((item) => {
     const structuralLevel = ancestorLevels.length + 1;
-    const railLevels = [...ancestorLevels, structuralLevel].filter((level) => level > 1);
+    const railLevels = [...ancestorLevels, structuralLevel].filter(
+      (level) => level > 1,
+    );
     const hasChildren = Boolean(item.children?.length);
+    const chevronPosition = item.chevronPosition ?? "start";
     const expanded = expandedIds.includes(item.id);
     const toggleExpansion = () => {
       if (!hasChildren || item.disabled) return;
@@ -112,26 +118,39 @@ function TreeRows(props: {
                   <span
                     key={railLevel}
                     className="dn-base-ui-tree-rail"
-                    style={{ "--dn-tree-rail-level": railLevel } as React.CSSProperties}
+                    style={
+                      {
+                        "--dn-tree-rail-level": railLevel,
+                      } as React.CSSProperties
+                    }
                   />
                 ))}
               </span>
             ) : null}
-            {hasChildren ? (
+            {hasChildren && chevronPosition !== "end" ? (
               <AriaButton
                 slot="chevron"
-                className="dn-base-ui-tree-chevron"
+                className={
+                  chevronPosition === "none"
+                    ? "dn-base-ui-tree-chevron dn-base-ui-tree-chevron--hidden"
+                    : "dn-base-ui-tree-chevron"
+                }
                 aria-label={expanded ? "Collapse" : "Expand"}
               >
-                <ChevronRight
-                  aria-hidden="true"
-                  className="dn-base-ui-tree-chevron-icon"
-                  size={16}
-                  strokeWidth={1.75}
-                />
+                {chevronPosition === "none" ? null : (
+                  <ChevronRight
+                    aria-hidden="true"
+                    className="dn-base-ui-tree-chevron-icon"
+                    size={16}
+                    strokeWidth={1.75}
+                  />
+                )}
               </AriaButton>
             ) : (
-              <span className="dn-base-ui-tree-chevron-spacer" aria-hidden="true" />
+              <span
+                className="dn-base-ui-tree-chevron-spacer"
+                aria-hidden="true"
+              />
             )}
             {item.childrenStart != null ? (
               <span
@@ -155,6 +174,20 @@ function TreeRows(props: {
                 {item.childrenEnd}
               </span>
             ) : null}
+            {hasChildren && chevronPosition === "end" ? (
+              <AriaButton
+                slot="chevron"
+                className="dn-base-ui-tree-chevron dn-base-ui-tree-chevron--end"
+                aria-label={expanded ? "Collapse" : "Expand"}
+              >
+                <ChevronRight
+                  aria-hidden="true"
+                  className="dn-base-ui-tree-chevron-icon"
+                  size={16}
+                  strokeWidth={1.75}
+                />
+              </AriaButton>
+            ) : null}
           </div>
         </TreeItemContent>
         {hasChildren ? (
@@ -173,61 +206,70 @@ function TreeRows(props: {
   });
 }
 
-export const Tree = React.forwardRef<HTMLDivElement, TreeProps>((props, ref) => {
-  const {
-    items,
-    selectedId,
-    expandedIds = [],
-    onSelectedIdChange,
-    onExpandedIdsChange,
-    rowStyle,
-    showChildHairline,
-    size,
-    className,
-    ...treeProps
-  } = props;
-  const itemById = React.useMemo(
-    () => new Map(flattenTreeItems(items).map((item) => [item.id, item])),
-    [items],
-  );
+export const Tree = React.forwardRef<HTMLDivElement, TreeProps>(
+  (props, ref) => {
+    const {
+      items,
+      selectedId,
+      expandedIds = [],
+      onSelectedIdChange,
+      onExpandedIdsChange,
+      rowStyle,
+      showChildHairline,
+      size,
+      className,
+      ...treeProps
+    } = props;
+    const itemById = React.useMemo(
+      () => new Map(flattenTreeItems(items).map((item) => [item.id, item])),
+      [items],
+    );
 
-  return (
-    <AriaTree
-      ref={ref}
-      {...treeProps}
-      className={[
-        "dn-base-ui-tree",
-        showChildHairline && "dn-base-ui-tree--show-child-hairline",
-        className,
-      ].filter(Boolean).join(" ")}
-      selectionMode="single"
-      selectionBehavior="replace"
-      selectedKeys={selectedId == null ? new Set() : new Set([selectedId])}
-      expandedKeys={new Set(expandedIds)}
-      onSelectionChange={(selection) => {
-        const nextSelectedId = selection === "all" ? undefined : [...selection][0];
-        onSelectedIdChange?.(nextSelectedId as string | undefined);
-        if (nextSelectedId != null) itemById.get(String(nextSelectedId))?.onSelect?.();
-      }}
-      onExpandedChange={(nextExpandedKeys) =>
-        onExpandedIdsChange?.([...nextExpandedKeys].map(String))
-      }
-    >
-      <TreeRows
-        items={items}
-        expandedIds={expandedIds}
-        onExpandedIdsChange={onExpandedIdsChange}
-        rowStyle={rowStyle}
-        showChildHairline={showChildHairline}
-        size={size}
-        ancestorLevels={[]}
-      />
-    </AriaTree>
-  );
-});
+    return (
+      <AriaTree
+        ref={ref}
+        {...treeProps}
+        className={[
+          "dn-base-ui-tree",
+          showChildHairline && "dn-base-ui-tree--show-child-hairline",
+          className,
+        ]
+          .filter(Boolean)
+          .join(" ")}
+        selectionMode="single"
+        selectionBehavior="replace"
+        selectedKeys={selectedId == null ? new Set() : new Set([selectedId])}
+        expandedKeys={new Set(expandedIds)}
+        onSelectionChange={(selection) => {
+          const nextSelectedId =
+            selection === "all" ? undefined : [...selection][0];
+          onSelectedIdChange?.(nextSelectedId as string | undefined);
+          if (nextSelectedId != null)
+            itemById.get(String(nextSelectedId))?.onSelect?.();
+        }}
+        onExpandedChange={(nextExpandedKeys) =>
+          onExpandedIdsChange?.([...nextExpandedKeys].map(String))
+        }
+      >
+        <TreeRows
+          items={items}
+          expandedIds={expandedIds}
+          onExpandedIdsChange={onExpandedIdsChange}
+          rowStyle={rowStyle}
+          showChildHairline={showChildHairline}
+          size={size}
+          ancestorLevels={[]}
+        />
+      </AriaTree>
+    );
+  },
+);
 
 function flattenTreeItems(items: TreeItem[]): TreeItem[] {
-  return items.flatMap((item) => [item, ...flattenTreeItems(item.children ?? [])]);
+  return items.flatMap((item) => [
+    item,
+    ...flattenTreeItems(item.children ?? []),
+  ]);
 }
 
 Tree.displayName = "Tree";

@@ -95,6 +95,8 @@ PageNavigation colors are off, the color is darker when an item is "selected" wh
 
 Create a SectionTitle component with title, subtitle, children start, children end props. Use this for all the Modal/Dialog components that have a header component (replace with SectionTitle but keep the styles), and also make SectionTitle public. Use SectionTitle for charts too and support the additional props for all charts
 
+We may need to make borders responsive to the background, ie very light with high transparency?
+
 ---
 
 ## Public beta

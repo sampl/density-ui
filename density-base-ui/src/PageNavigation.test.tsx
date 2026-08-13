@@ -38,9 +38,11 @@ describe("PageNavigation", () => {
     expect(overview.getAttribute("aria-current")).toBe("page");
     expect(overview.getAttribute("data-selected")).toBe("");
     expect(overview.getAttribute("data-dn-depth")).toBe("1");
-    expect(overview.getAttribute("data-dn-emphasis")).toBe("primary");
+    expect(overview.getAttribute("data-dn-presentation")).toBe("button");
+    expect(overview.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(activity.hasAttribute("data-selected")).toBe(false);
-    expect(activity.getAttribute("data-dn-emphasis")).toBe("secondary");
+    expect(activity.getAttribute("data-dn-presentation")).toBe("button");
+    expect(activity.getAttribute("data-dn-emphasis")).toBe("ghost");
     expect(locked.hasAttribute("disabled")).toBe(true);
     expect(locked.getAttribute("aria-disabled")).toBe("true");
 
@@ -156,11 +158,8 @@ describe("PageNavigation", () => {
     expect(pageNavigationStyles).not.toMatch(
       /\.dn-base-ui-page-navigation-control\[aria-current="page"\]\s*\{[^}]*font-weight:/s,
     );
-    expect(pageNavigationStyles).toMatch(
-      /\.dn-base-ui-page-navigation-control\s*\{[^}]*color:\s*var\(--dn-color-text-secondary\);/s,
-    );
-    expect(pageNavigationStyles).toMatch(
-      /\.dn-base-ui-page-navigation-control\[aria-current="page"\]\s*\{[^}]*color:\s*var\(--dn-color-text\);/s,
+    expect(pageNavigationStyles).not.toMatch(
+      /\.dn-base-ui-page-navigation-control\s*\{[^}]*color:/s,
     );
   });
 });

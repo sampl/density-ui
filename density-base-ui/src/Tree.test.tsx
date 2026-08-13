@@ -24,8 +24,12 @@ function ControlledTree(props: {
           id: "src",
           label: "src",
           disabled: props.disabled,
-          childrenEnd: props.onAction ? <button onClick={props.onAction}>More</button> : undefined,
-          children: [{ id: "index", label: "index.ts", onSelect: props.onSelect }],
+          childrenEnd: props.onAction ? (
+            <button onClick={props.onAction}>More</button>
+          ) : undefined,
+          children: [
+            { id: "index", label: "index.ts", onSelect: props.onSelect },
+          ],
         },
       ]}
     />
@@ -72,6 +76,56 @@ describe("Tree", () => {
     expect(branch.hasAttribute("data-selected")).toBe(false);
   });
 
+  it("places branch chevrons at either edge or hides their icon", async () => {
+    const onExpandedIdsChange = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <Tree
+        aria-label="Files without chevrons"
+        expandedIds={[]}
+        items={[
+          {
+            id: "src",
+            label: "src",
+            chevronPosition: "none",
+            children: [{ id: "index", label: "index.ts" }],
+          },
+        ]}
+        onExpandedIdsChange={onExpandedIdsChange}
+      />,
+    );
+
+    const branch = screen.getByRole("row", { name: /src/i });
+    expect(screen.getByRole("button", { name: /expand/i })).toBeTruthy();
+    expect(branch.querySelector(".dn-base-ui-tree-chevron-icon")).toBeNull();
+
+    await user.click(branch.querySelector(".dn-base-ui-tree-row")!);
+    expect(onExpandedIdsChange).toHaveBeenCalledWith(["src"]);
+
+    render(
+      <Tree
+        aria-label="Files with end chevrons"
+        expandedIds={[]}
+        items={[
+          {
+            id: "src-end",
+            label: "src",
+            childrenEnd: <span>More</span>,
+            chevronPosition: "end",
+            children: [{ id: "index-end", label: "index.ts" }],
+          },
+        ]}
+        onExpandedIdsChange={onExpandedIdsChange}
+      />,
+    );
+
+    const endBranch = screen.getAllByRole("row", { name: "src" })[1];
+    const endChevron = endBranch.querySelector(".dn-base-ui-tree-chevron--end");
+    expect(endChevron?.previousElementSibling?.textContent).toBe("More");
+    await user.click(endChevron!);
+    expect(onExpandedIdsChange).toHaveBeenLastCalledWith(["src-end"]);
+  });
+
   it("uses tree keyboard navigation and does not activate disabled branches", async () => {
     const user = userEvent.setup();
     render(<ControlledTree />);
@@ -100,8 +154,14 @@ describe("Tree", () => {
     );
 
     const row = screen.getByRole("row", { name: /readme/i });
-    expect(row.querySelector(".dn-base-ui-tree-row")?.getAttribute("data-dn-presentation")).toBe(null);
-    expect(row.querySelector(".dn-base-ui-tree-row")?.getAttribute("style")).toContain("padding-block: 0.25rem");
+    expect(
+      row
+        .querySelector(".dn-base-ui-tree-row")
+        ?.getAttribute("data-dn-presentation"),
+    ).toBe(null);
+    expect(
+      row.querySelector(".dn-base-ui-tree-row")?.getAttribute("style"),
+    ).toContain("padding-block: 0.25rem");
   });
 
   it("indents nested groups and optionally shows their hairline", () => {
@@ -109,37 +169,52 @@ describe("Tree", () => {
       <Tree
         aria-label="Nested files"
         expandedIds={["src", "components"]}
-        items={[{
-          id: "src",
-          label: "src",
-          children: [{
-            id: "components",
-            label: "components",
-            children: [{ id: "index", label: "index.ts" }],
-          }],
-        }]}
+        items={[
+          {
+            id: "src",
+            label: "src",
+            children: [
+              {
+                id: "components",
+                label: "components",
+                children: [{ id: "index", label: "index.ts" }],
+              },
+            ],
+          },
+        ]}
       />,
     );
 
-    expect(screen.getByRole("row", { name: /index\.ts/i })
-      .querySelector(".dn-base-ui-tree-row")?.className).toBe("dn-base-ui-tree-row");
-    expect(screen.queryByText("index.ts")?.closest(".dn-base-ui-tree-row")
-      ?.querySelector(".dn-base-ui-tree-rails")).toBeNull();
+    expect(
+      screen
+        .getByRole("row", { name: /index\.ts/i })
+        .querySelector(".dn-base-ui-tree-row")?.className,
+    ).toBe("dn-base-ui-tree-row");
+    expect(
+      screen
+        .queryByText("index.ts")
+        ?.closest(".dn-base-ui-tree-row")
+        ?.querySelector(".dn-base-ui-tree-rails"),
+    ).toBeNull();
 
     rerender(
       <Tree
         aria-label="Nested files"
         expandedIds={["src", "components"]}
         showChildHairline
-        items={[{
-          id: "src",
-          label: "src",
-          children: [{
-            id: "components",
-            label: "components",
-            children: [{ id: "index", label: "index.ts" }],
-          }],
-        }]}
+        items={[
+          {
+            id: "src",
+            label: "src",
+            children: [
+              {
+                id: "components",
+                label: "components",
+                children: [{ id: "index", label: "index.ts" }],
+              },
+            ],
+          },
+        ]}
       />,
     );
 
@@ -148,10 +223,18 @@ describe("Tree", () => {
     const nestedLeaf = screen.getByRole("row", { name: /index\.ts/i });
 
     expect(tree.className).toContain("dn-base-ui-tree--show-child-hairline");
-    expect(nestedBranch.closest(".dn-base-ui-tree-item")?.getAttribute("data-level")).toBe("2");
-    expect(nestedLeaf.closest(".dn-base-ui-tree-item")?.getAttribute("data-level")).toBe("3");
-    expect(nestedBranch.querySelectorAll(".dn-base-ui-tree-rail")).toHaveLength(1);
-    expect(nestedLeaf.querySelectorAll(".dn-base-ui-tree-rail")).toHaveLength(2);
+    expect(
+      nestedBranch.closest(".dn-base-ui-tree-item")?.getAttribute("data-level"),
+    ).toBe("2");
+    expect(
+      nestedLeaf.closest(".dn-base-ui-tree-item")?.getAttribute("data-level"),
+    ).toBe("3");
+    expect(nestedBranch.querySelectorAll(".dn-base-ui-tree-rail")).toHaveLength(
+      1,
+    );
+    expect(nestedLeaf.querySelectorAll(".dn-base-ui-tree-rail")).toHaveLength(
+      2,
+    );
   });
 
   it("renders start and end content without activating the row", async () => {
@@ -161,12 +244,14 @@ describe("Tree", () => {
     render(
       <Tree
         aria-label="Slotted files"
-        items={[{
-          id: "readme",
-          label: "README.md",
-          childrenStart: <button onClick={onStart}>Icon</button>,
-          childrenEnd: <button onClick={onEnd}>More</button>,
-        }]}
+        items={[
+          {
+            id: "readme",
+            label: "README.md",
+            childrenStart: <button onClick={onStart}>Icon</button>,
+            childrenEnd: <button onClick={onEnd}>More</button>,
+          },
+        ]}
       />,
     );
 

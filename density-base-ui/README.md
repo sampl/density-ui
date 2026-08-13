@@ -47,10 +47,10 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 
 ## Components
 
-- `Accordion` is controlled through `value` and `onValueChange`, fills its available width, and keeps its square-edged triggers flush with each other and their panels. Its compact toolbar-like headers use `data-dn-presentation="button"`, include a panel-style border, support optional start and end content, and use depth `1` by default. Expanded content renders in a bordered `Panel` at depth `2` with `padding="sm"` by default; callers may set per-item panel padding to `none` for flush sidebar compositions.
+- `Accordion` is controlled through `value` and `onValueChange`, fills its available width, and keeps its square-edged triggers flush with each other and their panels. Its compact toolbar-like headers use `data-dn-presentation="button"`, include a panel-style border, support optional start and end content, and use depth `1` by default. Items hide their rotating disclosure chevron by default; set `chevronPosition` to `start` or `end` to show one. Items may also set their own header depth. Expanded content renders in a bordered `Panel` at depth `2` with `padding="sm"` by default; callers may set per-item panel padding to `none` for flush sidebar compositions.
 - `AlertDialog` uses `SectionTitle` for its accessible title, subtitle, and optional header slots, and uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default.
 - `AreaChart` accepts data objects rather than SVG children, requires `aria-label`, uses responsive SVG/D3 internals, and supports a zero-baseline or padded data-range y-axis.
-- `Avatar`
+- `Avatar` uses shared Density sizes and inherits its size scope when omitted.
 - `Badge` renders short status text with `data-dn-presentation="pill"`.
 - `BarChart` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
 - `Button` uses the root `md` presentation context unless an ancestor supplies a size scope. Its controlled `selected` prop applies each emphasis's persistent selected state, separately from pointer active and keyboard focus states.
@@ -73,7 +73,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `ListItem` is the shared full-width row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"` and `data-dn-emphasis="ghost"`, while title and subtitle use nested label spans for predictable sizing and truncation. The subtitle renders one size smaller than the ListItem size, clamped at `2xs`; use `as` when a Base UI primitive needs ListItem anatomy without losing its accessibility behavior.
 - `LoadingSpinner` renders a size-aware progress indicator with an optional accessible label.
 - `MacTrafficLights` uses native button elements for macOS-style window controls.
-- `PageNavigation` uses a native `nav` landmark and a list of native anchors or buttons for app and page menus. It owns horizontal and vertical layout, controlled active state, disabled items, and leading or trailing item content. Items hug their contents rather than stretching across their grid. Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons.
+- `PageNavigation` uses a native `nav` landmark and a list of native anchors or buttons for app and page menus. It owns horizontal and vertical layout, controlled active state, disabled items, and leading or trailing item content. Items hug their contents rather than stretching across their grid. Active items use Button's secondary emphasis; inactive items use ghost emphasis. Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons.
 - `PageTabs` uses native button elements for document-style tab strips such as editor buffers or terminal pages. Tabs hug their labels and use their size prop for their control geometry.
 - `Panel` uses a native `div` for flex layout containers. It defaults to `depth="1"`, `orientation="vertical"`, and `padding="md"`; omit `size` and `emphasis` to inherit presentation scopes. `padding` accepts `none` or any Density size, `title` provides a visible compact panel heading, `nativeTitle` maps to the DOM title attribute, `scroll` wraps its body in `ScrollArea`, and `border` adds a full outline border.
 - `PieChart` accepts data objects rather than SVG children, requires `aria-label`, measures its frame to preserve circular geometry, and uses responsive SVG/D3 internals.
@@ -98,7 +98,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Toggle`
 - `ToggleGroup`
 - `Tooltip` uses pill presentation for its popup surface.
-- `Tree` is a controlled accessible nested tree built with React Aria Components. `selectedId` and `expandedIds` are independent controlled state. Clicking a branch row selects it and toggles its expansion, while its chevron toggles only expansion. Rows are transparent unless an item supplies `depth`; selected rows use the selected button treatment. Nested groups indent their children, and `showChildHairline` adds a hairline beside each group. Optional `childrenStart` and `childrenEnd` content keeps embedded controls from activating the row. Consumers such as the IDE own file and folder icon choices.
+- `Tree` is a controlled accessible nested tree built with React Aria Components. `selectedId` and `expandedIds` are independent controlled state. Clicking a branch row selects it and toggles its expansion, while its default start-positioned chevron toggles only expansion. Branch items may set `chevronPosition` to `start`, `end`, or `none`; `none` hides the icon while retaining the accessible expansion control and aligned rows. Rows are transparent unless an item supplies `depth`; selected rows use the selected button treatment. Nested groups indent their children, and `showChildHairline` adds a hairline beside each group. Optional `childrenStart` and `childrenEnd` content keeps embedded controls from activating the row. Consumers such as the IDE own file and folder icon choices.
 - `WindowMockup` uses a native `div` for empty desktop app window previews.
 
 Future components should keep the public API high-level:
@@ -127,10 +127,15 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 
 ### Private beta
 
+- The main text elements in ChatMessage should be smaller by default
+
+---
+
 ### Public beta
 
 Component fixes
 
+- Avatar sizes should work
 - Do we need all the dialog props? Separate the triggers from the dialog, no trigger prop. the only way to trigger a dialog is a controlled state.
 - Inputs need prefixes and suffixes, icons (like search)
 - Support for hover only props to most components, as well as a hover target parent prop. This should map to density-css attributes that handle hover visibility and animation in/out.
@@ -145,6 +150,7 @@ Component fixes
 - Chart default: grid of dotted lines on both axes
 - have a utility that handles taking children, children start, and children and props. This utility could be used or combined with the existing Toolbar. It could be used in ItemList—which may just be a combo of this utility and a presentation=button
 - Add advanced vertical PageNavigation patterns for nested, collapsible, or richer sidebar menus.
+- Consider making Tree chevrons opt-in by default, and standardize Accordion and Tree interaction presentations with PageNavigation, ListItem, and Button.
 - Indent prop for tree padding
 
 New components

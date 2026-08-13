@@ -93,9 +93,10 @@ export const PageNavigation = React.forwardRef<
           const sharedProps = {
             "aria-current": active ? ("page" as const) : undefined,
             "aria-disabled": disabled ? true : undefined,
+            "data-disabled": disabled ? "" : undefined,
             "data-selected": active ? "" : undefined,
             "data-dn-depth": densityDepth,
-            "data-dn-emphasis": active ? "primary" : "secondary",
+            "data-dn-emphasis": active ? "secondary" : "ghost",
             "data-dn-presentation": "button",
             "data-dn-size": densitySize,
             className: getItemControlClassName(item),

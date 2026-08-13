@@ -28,6 +28,9 @@ describe("Accordion", () => {
     expect(trigger.hasAttribute("data-dn-border")).toBe(true);
     expect(trigger.getAttribute("data-dn-depth")).toBe("1");
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    expect(
+      trigger.querySelector(".dn-base-ui-accordion-chevron-icon"),
+    ).toBeNull();
 
     await user.click(trigger);
 
@@ -40,9 +43,10 @@ describe("Accordion", () => {
     expect(panel?.getAttribute("data-dn-padding")).toBe("sm");
     expect(panel?.hasAttribute("data-dn-border")).toBe(true);
     expect(trigger.getAttribute("data-dn-depth")).toBe("1");
+    expect(trigger.hasAttribute("data-panel-open")).toBe(true);
   });
 
-  it("uses shared depths and preserves item slots with default trigger content", async () => {
+  it("uses shared depths, lets items override header depth, and preserves slots", async () => {
     const user = userEvent.setup();
 
     render(
@@ -57,6 +61,7 @@ describe("Accordion", () => {
             label: "Settings",
             childrenStart: <span>Start icon</span>,
             childrenEnd: <span>End action</span>,
+            depth: "5",
             content: "Settings panel",
             panelPadding: "none",
           },
@@ -75,7 +80,7 @@ describe("Accordion", () => {
     const settingsTrigger = screen.getByRole("button", {
       name: "Start icon Settings End action",
     });
-    expect(settingsTrigger.getAttribute("data-dn-depth")).toBe("3");
+    expect(settingsTrigger.getAttribute("data-dn-depth")).toBe("5");
     expect(screen.getByText("Start icon")).toBeTruthy();
     expect(screen.getByText("End action")).toBeTruthy();
 
@@ -99,7 +104,46 @@ describe("Accordion", () => {
     expect(advancedPanel?.getAttribute("data-dn-padding")).toBe("lg");
 
     await user.click(settingsTrigger);
-    expect(settingsTrigger.getAttribute("data-dn-depth")).toBe("3");
+    expect(settingsTrigger.getAttribute("data-dn-depth")).toBe("5");
     expect(settingsPanel?.getAttribute("data-dn-depth")).toBe("4");
+  });
+
+  it("defaults to no chevron and places explicit chevrons at either edge", () => {
+    render(
+      <Accordion
+        items={[
+          {
+            id: "details",
+            label: "Details",
+            content: "Details panel",
+            chevronPosition: "end",
+          },
+        ]}
+      />,
+    );
+
+    const details = screen.getByRole("button", { name: "Details" });
+    expect(
+      details.querySelector(".dn-base-ui-accordion-chevron-icon--end"),
+    ).toBeTruthy();
+
+    render(
+      <Accordion
+        items={[
+          {
+            id: "start",
+            label: "Start chevron",
+            content: "Start panel",
+            childrenStart: <span>Start content</span>,
+            chevronPosition: "start",
+          },
+        ]}
+      />,
+    );
+
+    const startChevron = screen
+      .getByRole("button", { name: "Start content Start chevron" })
+      .querySelector(".dn-base-ui-accordion-chevron-icon--start");
+    expect(startChevron?.previousElementSibling).toBeNull();
   });
 });

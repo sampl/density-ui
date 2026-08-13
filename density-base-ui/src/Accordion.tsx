@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import type { AccordionRootProps as BaseAccordionRootProps } from "@base-ui/react/accordion";
+import { ChevronRight } from "lucide-react";
 import type {
   DensityDepth,
   DensityPadding,
@@ -14,6 +15,7 @@ export type AccordionHeaderDepth = DensityDepth;
 export type AccordionPanelDepth = DensityDepth;
 export type AccordionPanelPadding = DensityPadding;
 export type AccordionTriggerSize = DensitySize;
+export type AccordionChevronPosition = "start" | "end" | "none";
 
 export type AccordionItem = {
   id: string;
@@ -21,6 +23,8 @@ export type AccordionItem = {
   content: React.ReactNode;
   childrenStart?: React.ReactNode;
   childrenEnd?: React.ReactNode;
+  chevronPosition?: AccordionChevronPosition;
+  depth?: AccordionHeaderDepth;
   panelPadding?: AccordionPanelPadding;
   disabled?: boolean;
 };
@@ -58,36 +62,59 @@ export const Accordion = React.forwardRef<
       }
       {...rootProps}
     >
-      {items.map((item) => (
-        <BaseAccordion.Item
-          key={item.id}
-          value={item.id}
-          disabled={item.disabled}
-          className="dn-base-ui-accordion-item"
-        >
-          <BaseAccordion.Header>
-            <ListItem
-              as={BaseAccordion.Trigger}
-              className="dn-base-ui-accordion-header"
-              data-dn-depth={headerDepth}
-              data-dn-border=""
-              title={item.label}
-              childrenStart={item.childrenStart}
-              childrenEnd={item.childrenEnd}
-              size={size}
+      {items.map((item) => {
+        const chevronPosition = item.chevronPosition ?? "none";
+        const chevron =
+          chevronPosition === "none" ? null : (
+            <ChevronRight
+              aria-hidden="true"
+              className={`dn-base-ui-accordion-chevron-icon dn-base-ui-accordion-chevron-icon--${chevronPosition}`}
+              size={16}
+              strokeWidth={1.75}
             />
-          </BaseAccordion.Header>
-          <BaseAccordion.Panel className="dn-base-ui-accordion-panel">
-            <Panel
-              depth={panelDepth}
-              padding={item.panelPadding ?? "sm"}
-              border
-            >
-              {item.content}
-            </Panel>
-          </BaseAccordion.Panel>
-        </BaseAccordion.Item>
-      ))}
+          );
+
+        return (
+          <BaseAccordion.Item
+            key={item.id}
+            value={item.id}
+            disabled={item.disabled}
+            className="dn-base-ui-accordion-item"
+          >
+            <BaseAccordion.Header>
+              <ListItem
+                as={BaseAccordion.Trigger}
+                className="dn-base-ui-accordion-header"
+                data-dn-depth={item.depth ?? headerDepth}
+                data-dn-border=""
+                title={item.label}
+                childrenStart={
+                  <>
+                    {chevronPosition === "start" ? chevron : null}
+                    {item.childrenStart}
+                  </>
+                }
+                childrenEnd={
+                  <>
+                    {item.childrenEnd}
+                    {chevronPosition === "end" ? chevron : null}
+                  </>
+                }
+                size={size}
+              />
+            </BaseAccordion.Header>
+            <BaseAccordion.Panel className="dn-base-ui-accordion-panel">
+              <Panel
+                depth={panelDepth}
+                padding={item.panelPadding ?? "sm"}
+                border
+              >
+                {item.content}
+              </Panel>
+            </BaseAccordion.Panel>
+          </BaseAccordion.Item>
+        );
+      })}
     </BaseAccordion.Root>
   );
 });

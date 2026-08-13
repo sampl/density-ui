@@ -45,3 +45,20 @@
 .dn-base-ui-accordion-header[data-dn-depth="7"] {
   --dn-button-background: var(--dn-color-depth-7);
 }
+
+.dn-base-ui-accordion-chevron-icon {
+  display: block;
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  transform: rotate(0deg);
+  transition: transform 150ms ease;
+}
+
+.dn-base-ui-accordion-chevron-icon--start {
+  margin-inline-start: 0;
+}
+
+.dn-base-ui-accordion-header[data-panel-open]
+  .dn-base-ui-accordion-chevron-icon {
+  transform: rotate(90deg);
+}
