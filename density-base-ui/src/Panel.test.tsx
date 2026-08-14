@@ -79,22 +79,11 @@ describe("Panel", () => {
     expect(panel.style.gap).toBe("");
   });
 
-  it("renders a visible title and native title attribute separately", () => {
-    const { container, getByText } = render(
-      <Panel title="Project summary" nativeTitle="Project tooltip">
-        <span>Three tasks are ready for review.</span>
-      </Panel>,
-    );
+  it("maps nativeTitle to the native div title attribute", () => {
+    const { container } = render(<Panel nativeTitle="Project tooltip" />);
 
     const panel = container.firstElementChild as HTMLElement;
-    const title = getByText("Project summary");
-    const body = getByText("Three tasks are ready for review.");
     expect(panel.getAttribute("title")).toBe("Project tooltip");
-    expect(title.getAttribute("data-dn-presentation")).toBe("label");
-    expect(title.getAttribute("data-dn-emphasis")).toBe("secondary");
-    expect(title.compareDocumentPosition(body)).toBe(
-      Node.DOCUMENT_POSITION_FOLLOWING,
-    );
   });
 
   it("uses ScrollArea for explicitly scrollable content", () => {

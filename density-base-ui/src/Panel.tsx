@@ -26,7 +26,6 @@ export type PanelProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> & {
   padding?: DensityPadding;
   scroll?: PanelScroll;
   size?: PanelSize;
-  title?: React.ReactNode;
 };
 
 export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
@@ -42,7 +41,6 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
       scroll = false,
       size,
       style,
-      title,
       children,
       ...panelProps
     },
@@ -72,11 +70,6 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
         }}
         {...panelProps}
       >
-        {title != null ? (
-          <span data-dn-emphasis="secondary" data-dn-presentation="label">
-            {title}
-          </span>
-        ) : null}
         {scroll ? (
           <ScrollArea
             className="dn-base-ui-panel-scroll-area"

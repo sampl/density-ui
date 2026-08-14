@@ -33,6 +33,19 @@ describe("Stat", () => {
     expect(valueGroup?.style.whiteSpace).toBe("nowrap");
   });
 
+  it("keeps vertical labels small when the stat value is large", () => {
+    render(
+      <Stat label="Revenue" orientation="vertical" size="3xl" value="$42k" />,
+    );
+
+    expect(screen.getByText("Revenue").getAttribute("data-dn-size")).toBe(
+      "sm",
+    );
+    expect(screen.getByText("$42k").hasAttribute("data-dn-size")).toBe(
+      false,
+    );
+  });
+
   it("keeps the value in the same emphasis color scope as its labels", () => {
     render(
       <Stat emphasis="secondary" label="Revenue" unit="USD" value="$42k" />,
