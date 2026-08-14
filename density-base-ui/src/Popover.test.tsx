@@ -14,15 +14,20 @@ describe("Popover", () => {
 
       render(
         <Popover
-          trigger="Open popover"
+          trigger={<a href="#popover">Open popover</a>}
           title="Project details"
+          subtitle="Last updated today"
           padding={padding}
         >
           Popover content
         </Popover>,
       );
 
-      await user.click(screen.getByRole("button", { name: "Open popover" }));
+      const trigger = screen.getByRole("button", { name: "Open popover" });
+      expect(trigger.tagName).toBe("A");
+      expect(trigger.querySelector("button")).toBeNull();
+      expect(trigger.getAttribute("data-dn-presentation")).toBeNull();
+      await user.click(trigger);
 
       expect(
         (await screen.findByText("Popover content"))
@@ -35,6 +40,16 @@ describe("Popover", () => {
           .closest(".dn-base-ui-popover-popup")
           ?.getAttribute("data-dn-presentation"),
       ).toBe("overlay");
+      expect(
+        screen
+          .getByText("Project details")
+          .closest(".dn-base-ui-section-title"),
+      ).toBeTruthy();
+      expect(
+        screen
+          .getByText("Last updated today")
+          .closest(".dn-base-ui-section-title-subtitle"),
+      ).toBeTruthy();
     },
   );
 });

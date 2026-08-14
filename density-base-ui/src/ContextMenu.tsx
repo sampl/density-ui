@@ -39,7 +39,7 @@ export type ContextMenuItem =
 export type ContextMenuProps = React.ComponentPropsWithoutRef<
   typeof BaseContextMenu.Root
 > & {
-  trigger: React.ReactNode;
+  trigger: React.ReactElement;
   items: ContextMenuItem[];
   emphasis?: ContextMenuItemEmphasis;
   presentation?: ContextMenuItemPresentation;
@@ -64,7 +64,7 @@ export const ContextMenu = (props: ContextMenuProps) => {
 
   return (
     <BaseContextMenu.Root {...rootProps}>
-      <BaseContextMenu.Trigger>{trigger}</BaseContextMenu.Trigger>
+      <BaseContextMenu.Trigger render={trigger} />
       <BaseContextMenu.Portal>
         <BaseContextMenu.Positioner>
           <BaseContextMenu.Popup

@@ -2,32 +2,28 @@ import * as React from "react";
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import type {
   DensityEmphasis,
-  DensityDepth,
   DensityPadding,
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
 import "./Popover.css";
+import { SectionTitle } from "./SectionTitle";
 
 export type PopoverButtonEmphasis = DensityEmphasis;
 export type PopoverButtonPresentation = Extract<DensityPresentation, "button">;
 export type PopoverButtonSize = DensitySize;
-export type PopoverPopupDepth = DensityDepth;
 export type PopoverPopupPresentation = Extract<DensityPresentation, "overlay">;
 export type PopoverPadding = DensityPadding;
 
 export type PopoverProps = React.ComponentPropsWithoutRef<
   typeof BasePopover.Root
 > & {
-  trigger: React.ReactNode;
+  trigger: React.ReactElement;
   title?: React.ReactNode;
-  description?: React.ReactNode;
+  subtitle?: React.ReactNode;
   children?: React.ReactNode;
   closeLabel?: React.ReactNode;
-  emphasis?: PopoverButtonEmphasis;
-  presentation?: PopoverButtonPresentation;
   size?: PopoverButtonSize;
-  depth?: PopoverPopupDepth;
   popupPresentation?: PopoverPopupPresentation;
   padding?: PopoverPadding;
 };
@@ -36,13 +32,10 @@ export const Popover = (props: PopoverProps) => {
   const {
     trigger,
     title,
-    description,
+    subtitle,
     children,
     closeLabel,
-    emphasis,
-    presentation: presentation = "button",
     size,
-    depth = "1",
     popupPresentation: popupPresentation = "overlay",
     padding = "md",
     ...rootProps
@@ -51,31 +44,30 @@ export const Popover = (props: PopoverProps) => {
   return (
     <BasePopover.Root {...rootProps}>
       <BasePopover.Trigger
-        data-dn-emphasis={emphasis}
-        data-dn-presentation={presentation}
-        data-dn-size={size}
-      >
-        {trigger}
-      </BasePopover.Trigger>
+        nativeButton={trigger.type === "button"}
+        render={trigger}
+      />
       <BasePopover.Portal>
         <BasePopover.Positioner className="dn-base-ui-popover-positioner">
           <BasePopover.Popup
             className="dn-base-ui-popover-popup"
-            data-dn-depth={depth}
             data-dn-presentation={popupPresentation}
             data-dn-padding={padding}
           >
             <BasePopover.Arrow className="dn-base-ui-popover-arrow" />
-            {title != null ? (
-              <BasePopover.Title className="dn-base-ui-popover-title">
-                {title}
-              </BasePopover.Title>
-            ) : null}
-            {description != null ? (
-              <BasePopover.Description className="dn-base-ui-popover-description">
-                {description}
-              </BasePopover.Description>
-            ) : null}
+            <SectionTitle
+              title={
+                title != null ? (
+                  <BasePopover.Title>{title}</BasePopover.Title>
+                ) : null
+              }
+              subtitle={
+                subtitle != null ? (
+                  <BasePopover.Description>{subtitle}</BasePopover.Description>
+                ) : null
+              }
+              size={size}
+            />
             {children}
             {closeLabel != null ? (
               <BasePopover.Close

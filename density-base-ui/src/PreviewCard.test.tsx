@@ -14,22 +14,35 @@ describe("PreviewCard", () => {
 
       render(
         <PreviewCard
-          href="/projects/example"
-          trigger="Project preview"
+          trigger={<a href="/projects/example">Project preview</a>}
           title="Project details"
+          subtitle="Last updated today"
           padding={padding}
         >
           Preview content
         </PreviewCard>,
       );
 
-      await user.hover(screen.getByRole("link", { name: "Project preview" }));
+      const trigger = screen.getByRole("link", { name: "Project preview" });
+      expect(trigger.querySelector("a")).toBeNull();
+      expect(trigger.getAttribute("data-dn-presentation")).toBeNull();
+      await user.hover(trigger);
 
       expect(
         (await screen.findByText("Preview content"))
           .closest("[data-dn-padding]")
           ?.getAttribute("data-dn-padding"),
       ).toBe(expectedPadding);
+      expect(
+        screen
+          .getByText("Project details")
+          .closest(".dn-base-ui-section-title"),
+      ).toBeTruthy();
+      expect(
+        screen
+          .getByText("Last updated today")
+          .closest(".dn-base-ui-section-title-subtitle"),
+      ).toBeTruthy();
     },
   );
 });

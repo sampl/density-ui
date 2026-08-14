@@ -2,7 +2,6 @@ import * as React from "react";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import type {
   DensityEmphasis,
-  DensityDepth,
   DensityPadding,
   DensityPresentation,
   DensitySize,
@@ -13,7 +12,6 @@ import { SectionTitle } from "./SectionTitle";
 export type DialogButtonEmphasis = DensityEmphasis;
 export type DialogButtonPresentation = Extract<DensityPresentation, "button">;
 export type DialogButtonSize = DensitySize;
-export type DialogPopupDepth = DensityDepth;
 export type DialogPopupPresentation = Extract<DensityPresentation, "overlay">;
 export type DialogPadding = DensityPadding;
 
@@ -25,7 +23,7 @@ export type DialogAction = {
 export type DialogProps = React.ComponentPropsWithoutRef<
   typeof BaseDialog.Root
 > & {
-  trigger: React.ReactNode;
+  trigger?: React.ReactElement;
   title?: React.ReactNode;
   subtitle?: React.ReactNode;
   childrenStart?: React.ReactNode;
@@ -34,9 +32,7 @@ export type DialogProps = React.ComponentPropsWithoutRef<
   children?: React.ReactNode;
   closeLabel?: React.ReactNode;
   emphasis?: DialogButtonEmphasis;
-  presentation?: DialogButtonPresentation;
   size?: DialogButtonSize;
-  depth?: DialogPopupDepth;
   popupPresentation?: DialogPopupPresentation;
   padding?: DialogPadding;
 };
@@ -52,9 +48,7 @@ export const Dialog = (props: DialogProps) => {
     children,
     closeLabel = "Close",
     emphasis,
-    presentation: presentation = "button",
     size,
-    depth = "1",
     popupPresentation: popupPresentation = "overlay",
     padding = "xl",
     ...rootProps
@@ -62,18 +56,16 @@ export const Dialog = (props: DialogProps) => {
 
   return (
     <BaseDialog.Root {...rootProps}>
-      <BaseDialog.Trigger
-        data-dn-emphasis={emphasis}
-        data-dn-presentation={presentation}
-        data-dn-size={size}
-      >
-        {trigger}
-      </BaseDialog.Trigger>
+      {trigger != null ? (
+        <BaseDialog.Trigger
+          nativeButton={trigger.type === "button"}
+          render={trigger}
+        />
+      ) : null}
       <BaseDialog.Portal>
         <BaseDialog.Backdrop className="dn-base-ui-dialog-backdrop" />
         <BaseDialog.Popup
           className="dn-base-ui-dialog-popup"
-          data-dn-depth={depth}
           data-dn-emphasis={emphasis}
           data-dn-presentation={popupPresentation}
           data-dn-padding={padding}

@@ -16,9 +16,10 @@ describe("ContextMenu", () => {
       />,
     );
 
-    fireEvent.contextMenu(
-      screen.getByRole("button", { name: "Open context menu" }),
-    );
+    const trigger = screen.getByRole("button", { name: "Open context menu" });
+    expect(trigger.querySelector("div")).toBeNull();
+    expect(trigger.getAttribute("data-dn-presentation")).toBeNull();
+    fireEvent.contextMenu(trigger);
 
     const menu = await screen.findByRole("menu");
     expect(menu.getAttribute("data-dn-presentation")).toBe("overlay");

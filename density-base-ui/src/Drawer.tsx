@@ -2,7 +2,6 @@ import * as React from "react";
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import type {
   DensityEmphasis,
-  DensityDepth,
   DensityPadding,
   DensityPresentation,
   DensitySize,
@@ -13,7 +12,6 @@ import { SectionTitle } from "./SectionTitle";
 export type DrawerButtonEmphasis = DensityEmphasis;
 export type DrawerButtonPresentation = Extract<DensityPresentation, "button">;
 export type DrawerButtonSize = DensitySize;
-export type DrawerPopupDepth = DensityDepth;
 export type DrawerPopupPresentation = Extract<DensityPresentation, "overlay">;
 export type DrawerPadding = DensityPadding;
 
@@ -25,7 +23,7 @@ export type DrawerAction = {
 export type DrawerProps = React.ComponentPropsWithoutRef<
   typeof BaseDrawer.Root
 > & {
-  trigger: React.ReactNode;
+  trigger?: React.ReactElement;
   title?: React.ReactNode;
   subtitle?: React.ReactNode;
   childrenStart?: React.ReactNode;
@@ -34,9 +32,7 @@ export type DrawerProps = React.ComponentPropsWithoutRef<
   children?: React.ReactNode;
   closeLabel?: React.ReactNode;
   emphasis?: DrawerButtonEmphasis;
-  presentation?: DrawerButtonPresentation;
   size?: DrawerButtonSize;
-  depth?: DrawerPopupDepth;
   popupPresentation?: DrawerPopupPresentation;
   padding?: DrawerPadding;
 };
@@ -52,9 +48,7 @@ export const Drawer = (props: DrawerProps) => {
     children,
     closeLabel = "Close",
     emphasis,
-    presentation: presentation = "button",
     size,
-    depth = "1",
     popupPresentation: popupPresentation = "overlay",
     padding = "xl",
     ...rootProps
@@ -62,19 +56,17 @@ export const Drawer = (props: DrawerProps) => {
 
   return (
     <BaseDrawer.Root swipeDirection="down" {...rootProps}>
-      <BaseDrawer.Trigger
-        data-dn-emphasis={emphasis}
-        data-dn-presentation={presentation}
-        data-dn-size={size}
-      >
-        {trigger}
-      </BaseDrawer.Trigger>
+      {trigger != null ? (
+        <BaseDrawer.Trigger
+          nativeButton={trigger.type === "button"}
+          render={trigger}
+        />
+      ) : null}
       <BaseDrawer.Portal>
         <BaseDrawer.Backdrop className="dn-base-ui-drawer-backdrop" />
         <BaseDrawer.Viewport className="dn-base-ui-drawer-viewport">
           <BaseDrawer.Popup
             className="dn-base-ui-drawer-popup"
-            data-dn-depth={depth}
             data-dn-emphasis={emphasis}
             data-dn-presentation={popupPresentation}
             data-dn-padding={padding}

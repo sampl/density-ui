@@ -38,7 +38,6 @@ export type {
   AlertDialogButtonEmphasis,
   AlertDialogButtonPresentation,
   AlertDialogButtonSize,
-  AlertDialogPopupDepth,
   AlertDialogPopupPresentation,
   AlertDialogPadding,
   AlertDialogProps,
@@ -110,7 +109,6 @@ export type {
   DialogButtonEmphasis,
   DialogButtonPresentation,
   DialogButtonSize,
-  DialogPopupDepth,
   DialogPopupPresentation,
   DialogPadding,
   DialogProps,
@@ -123,7 +121,6 @@ export type {
   DrawerButtonEmphasis,
   DrawerButtonPresentation,
   DrawerButtonSize,
-  DrawerPopupDepth,
   DrawerPopupPresentation,
   DrawerPadding,
   DrawerProps,
@@ -178,14 +175,12 @@ export type {
   PopoverButtonEmphasis,
   PopoverButtonPresentation,
   PopoverButtonSize,
-  PopoverPopupDepth,
   PopoverPopupPresentation,
   PopoverPadding,
   PopoverProps,
 } from "./Popover";
 export { PreviewCard } from "./PreviewCard";
 export type {
-  PreviewCardPopupDepth,
   PreviewCardPopupPresentation,
   PreviewCardPadding,
   PreviewCardProps,
@@ -259,7 +254,6 @@ export type { ToolbarOrientation, ToolbarProps } from "./Toolbar";
 export { Tooltip } from "./Tooltip";
 export type {
   TooltipPadding,
-  TooltipPopupDepth,
   TooltipPopupPresentation,
   TooltipProps,
 } from "./Tooltip";

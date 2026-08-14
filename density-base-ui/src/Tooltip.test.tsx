@@ -8,49 +8,39 @@ describe("Tooltip", () => {
     const user = userEvent.setup();
 
     render(
-      <Tooltip content="More information">
-        <span>Details</span>
-      </Tooltip>,
+      <Tooltip content="More information" trigger={<span>Details</span>} />,
     );
 
-    await user.hover(screen.getByRole("button", { name: "Details" }));
+    const trigger = screen.getByText("Details");
+    expect(trigger.tagName).toBe("SPAN");
+    expect(trigger.getAttribute("class")).toBeNull();
+    await user.hover(trigger);
 
     expect(
       (await screen.findByText("More information"))
         .closest("[data-dn-padding]")
         ?.getAttribute("data-dn-padding"),
     ).toBe("sm");
+    expect(
+      (await screen.findByText("More information"))
+        .closest(".dn-base-ui-tooltip-popup")
+        ?.getAttribute("data-dn-depth"),
+    ).toBeNull();
   });
 
   it("uses the pill presentation on the popup by default", async () => {
     const user = userEvent.setup();
 
     render(
-      <Tooltip content="More information">
-        <span>Details</span>
-      </Tooltip>,
+      <Tooltip content="More information" trigger={<span>Details</span>} />,
     );
 
-    await user.hover(screen.getByRole("button", { name: "Details" }));
+    await user.hover(screen.getByText("Details"));
 
     expect(
       (await screen.findByText("More information"))
         .closest("[data-dn-presentation]")
         ?.getAttribute("data-dn-presentation"),
     ).toBe("pill");
-  });
-
-  it("resets native trigger button styling", () => {
-    render(
-      <Tooltip content="More information">
-        <span>Details</span>
-      </Tooltip>,
-    );
-
-    expect(
-      screen
-        .getByRole("button", { name: "Details" })
-        .classList.contains("dn-base-ui-tooltip-trigger"),
-    ).toBe(true);
   });
 });

@@ -9,7 +9,7 @@ describe("Dialog", () => {
 
     render(
       <Dialog
-        trigger="Open dialog"
+        trigger={<a href="#dialog">Open dialog</a>}
         title="Edit project"
         subtitle="Change project settings"
         actions={[{ label: "Save changes", emphasis: "primary" }]}
@@ -20,13 +20,18 @@ describe("Dialog", () => {
       </Dialog>,
     );
 
-    await user.click(screen.getByRole("button", { name: "Open dialog" }));
+    const trigger = screen.getByRole("button", { name: "Open dialog" });
+    expect(trigger.tagName).toBe("A");
+    expect(trigger.querySelector("button")).toBeNull();
+    expect(trigger.getAttribute("data-dn-presentation")).toBeNull();
+    await user.click(trigger);
 
     const dialog = await screen.findByRole("dialog", {
       name: "Edit project",
     });
     expect(dialog.getAttribute("data-dn-presentation")).toBe("overlay");
     expect(dialog.getAttribute("data-dn-padding")).toBe("xl");
+    expect(dialog.getAttribute("data-dn-depth")).toBeNull();
     expect(dialog.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(dialog.getAttribute("data-dn-size")).toBe("lg");
     expect(dialog.textContent).toContain("Change project settings");
@@ -57,7 +62,11 @@ describe("Dialog", () => {
     const user = userEvent.setup();
 
     render(
-      <Dialog trigger="Open flush dialog" title="Flush dialog" padding="none">
+      <Dialog
+        trigger={<button type="button">Open flush dialog</button>}
+        title="Flush dialog"
+        padding="none"
+      >
         Flush content
       </Dialog>,
     );
@@ -69,5 +78,18 @@ describe("Dialog", () => {
         await screen.findByRole("dialog", { name: "Flush dialog" })
       ).getAttribute("data-dn-padding"),
     ).toBe("none");
+  });
+
+  it("renders a controlled dialog without a trigger", async () => {
+    render(
+      <Dialog open onOpenChange={() => {}} title="Controlled dialog">
+        Controlled content
+      </Dialog>,
+    );
+
+    expect(
+      await screen.findByRole("dialog", { name: "Controlled dialog" }),
+    ).toBeTruthy();
+    expect(screen.getAllByRole("button", { name: "Close" })).toHaveLength(1);
   });
 });

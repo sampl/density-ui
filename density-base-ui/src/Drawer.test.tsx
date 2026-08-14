@@ -7,13 +7,22 @@ describe("Drawer", () => {
   it("keeps swipe dismissal on its handle", async () => {
     const user = userEvent.setup();
 
-    render(<Drawer trigger="Open drawer">Drawer content</Drawer>);
+    render(
+      <Drawer trigger={<a href="#drawer">Open drawer</a>}>
+        Drawer content
+      </Drawer>,
+    );
 
-    await user.click(screen.getByRole("button", { name: "Open drawer" }));
+    const trigger = screen.getByRole("button", { name: "Open drawer" });
+    expect(trigger.tagName).toBe("A");
+    expect(trigger.querySelector("button")).toBeNull();
+    expect(trigger.getAttribute("data-dn-presentation")).toBeNull();
+    await user.click(trigger);
 
     const popup = (await screen.findByText("Drawer content")).closest(
       ".dn-base-ui-drawer-popup",
     );
+    expect(popup?.getAttribute("data-dn-depth")).toBeNull();
     expect(popup?.querySelector(".dn-base-ui-drawer-handle")).not.toBeNull();
     expect(
       screen
@@ -28,7 +37,7 @@ describe("Drawer", () => {
 
     render(
       <Drawer
-        trigger="Open drawer"
+        trigger={<button type="button">Open drawer</button>}
         title="Project details"
         subtitle="Recent workspace activity"
         emphasis="secondary"
@@ -63,7 +72,11 @@ describe("Drawer", () => {
       const user = userEvent.setup();
 
       render(
-        <Drawer trigger="Open drawer" title="Project details" padding={padding}>
+        <Drawer
+          trigger={<button type="button">Open drawer</button>}
+          title="Project details"
+          padding={padding}
+        >
           Drawer content
         </Drawer>,
       );
@@ -89,4 +102,15 @@ describe("Drawer", () => {
       ).toBe(true);
     },
   );
+
+  it("renders a controlled drawer without a trigger", async () => {
+    render(
+      <Drawer open onOpenChange={() => {}} title="Controlled drawer">
+        Controlled content
+      </Drawer>,
+    );
+
+    expect(await screen.findByText("Controlled content")).toBeTruthy();
+    expect(screen.getAllByRole("button", { name: "Close" })).toHaveLength(1);
+  });
 });

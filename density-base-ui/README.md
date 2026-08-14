@@ -48,7 +48,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 ## Components
 
 - `Accordion` is controlled through `value` and `onValueChange`, fills its available width, and keeps its square-edged triggers flush with each other and their panels. Its compact toolbar-like headers use `data-dn-presentation="button"`, include a panel-style border, support optional start and end content, and use depth `1` by default. Items hide their rotating disclosure chevron by default; set `chevronPosition` to `start` or `end` to show one. Visible chevrons use size-aware alignment at their selected control edge. Items may also set their own header depth. Expanded content renders in a bordered `Panel` at depth `2` with `padding="sm"` by default; callers may set per-item panel padding to `none` for flush sidebar compositions. Set `fill` when an Accordion fills a height-constrained parent, then set `scroll` on items whose expanded content should fill its available space and scroll independently.
-- `AlertDialog` uses `SectionTitle` for its accessible title, subtitle, and optional header slots, and uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default.
+- `AlertDialog` uses `SectionTitle` for its accessible title, subtitle, and optional header slots, and uses `presentation="overlay"` and `padding="xl"` for popup surfaces by default.
 - `AreaChart` accepts data objects rather than SVG children, requires `aria-label`, uses responsive SVG/D3 internals, and supports a zero-baseline or padded data-range y-axis.
 - `Avatar` uses shared Density sizes and inherits its size scope when omitted.
 - `Badge` renders short status text with `data-dn-presentation="pill"`.
@@ -62,9 +62,9 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Combobox` uses its text input as the only open and filter control; it has no separate dropdown button. Its emphasis applies only to the input, while its popup always uses overlay presentation.
 - `Content` renders prose-like children with `data-dn-presentation="content"`, defaults to an `article` element, and centers a responsive 70-character reading measure.
 - `ContextMenu`
-- `Dialog` uses `SectionTitle` for its accessible title, subtitle, and optional header slots, and uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default.
+- `Dialog` uses `SectionTitle` for its accessible title, subtitle, and optional header slots, and uses `presentation="overlay"` and `padding="xl"` for popup surfaces by default.
 - `Dot` renders a size-aware decorative status dot.
-- `Drawer` uses `SectionTitle` for its accessible title, subtitle, and optional header slots, and uses `presentation="overlay"`, `depth="1"`, and `padding="xl"` for popup surfaces by default. It is right-sided on desktop and becomes a bottom drawer below `768px`; a visible mobile handle is its only swipe-dismiss surface.
+- `Drawer` uses `SectionTitle` for its accessible title, subtitle, and optional header slots, and uses `presentation="overlay"` and `padding="xl"` for popup surfaces by default. It is right-sided on desktop and becomes a bottom drawer below `768px`; a visible mobile handle is its only swipe-dismiss surface.
 - `Fade`
 - `Field` uses native elements for labels, hints, and vertical or horizontal field layout. Labels and hints inherit Field size stepped down once, clamped at `2xs`, and generated ids plus `aria-describedby` are added to the child. Built-in form controls accept `label`, `hint`, and `fieldOrientation`; they only render a Field wrapper when a label or hint is provided.
 - `Histogram` accepts numeric values, requires `aria-label`, and uses responsive SVG/D3 internals.
@@ -77,8 +77,8 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `PageTabs` uses native button elements for document-style tab strips such as editor buffers or terminal pages. Tabs hug their labels and use their size prop for their control geometry.
 - `Panel` uses a native `div` for flex layout containers. It defaults to `depth="1"`, `orientation="vertical"`, and `padding="md"`; omit `size` and `emphasis` to inherit presentation scopes. `padding` and `gap` accept `none` or any Density size, `nativeTitle` maps to the DOM title attribute, `scroll` wraps its body in `ScrollArea`, and `border` adds a full outline border.
 - `PieChart` accepts data objects rather than SVG children, requires `aria-label`, measures its frame to preserve circular geometry, and uses responsive SVG/D3 internals.
-- `Popover`
-- `PreviewCard`
+- `Popover` uses `SectionTitle` for its accessible title and subtitle inside an overlay popup.
+- `PreviewCard` uses `SectionTitle` for its optional title and subtitle inside a hover or focus preview.
 - `Progress` uses its `emphasis` for the indicator color.
 - `Radio` remains available as a compatibility alias for `RadioGroup`.
 - `RadioGroup` accepts `size` for the option size and uses private control anatomy styles.
@@ -145,6 +145,7 @@ Component fixes
 - Drawer - all example drawers should have the same Lorem ipsum text and then a full width button that’s says “ok”. Allow drawer dragging from anywhere in the drawer? Add configurable Drawer sides after the responsive right-side desktop and bottom-sheet mobile behavior has been validated in product use?
 - Field needs error states
 - Define a controlled, trigger-free `Popover` and `PreviewCard` anchoring contract, then remove their trigger props without losing accessible positioning.
+- Investigate a trigger-slot API for overlays, including trigger-free anchoring for `Popover` and `PreviewCard`.
 - Add padding support to chart frames without changing chart mark geometry.
 - Eliminate chart resize flashes: measure chart frames before the browser paints, reserve each chart’s final frame during SSR/hydration, and reveal SVG geometry only after a positive container measurement.
 - Make chart axis tick density responsive to the measured plot size: use a shared pixel-spacing tick budget for D3 continuous/time scales, and sample categorical domains while preserving the first and last labels.
@@ -193,6 +194,7 @@ Misc
 
 ## Later
 
+- Restore Dialog, AlertDialog, Drawer, Tooltip, Popover, and PreviewCard depth only when their popup surfaces visibly respect it.
 - Reconsider whether Panel should restore higher-level `title`, `childrenStart`, and `childrenEnd` slots after real layout use establishes their shared anatomy.
 - Reconsider custom render props after the simpler component APIs stabilize
 - Support uncontrolled UI after the controlled APIs are stable

@@ -9,7 +9,7 @@ describe("AlertDialog", () => {
 
     render(
       <AlertDialog
-        trigger="Delete"
+        trigger={<a href="#delete">Delete</a>}
         title="Delete project"
         subtitle="This cannot be undone"
         actions={[{ label: "Delete forever", emphasis: "primary" }]}
@@ -21,13 +21,18 @@ describe("AlertDialog", () => {
       </AlertDialog>,
     );
 
-    await user.click(screen.getByRole("button", { name: "Delete" }));
+    const trigger = screen.getByRole("button", { name: "Delete" });
+    expect(trigger.tagName).toBe("A");
+    expect(trigger.querySelector("button")).toBeNull();
+    expect(trigger.getAttribute("data-dn-presentation")).toBeNull();
+    await user.click(trigger);
 
     const dialog = await screen.findByRole("alertdialog", {
       name: "Delete project",
     });
     expect(dialog.getAttribute("data-dn-presentation")).toBe("overlay");
     expect(dialog.getAttribute("data-dn-padding")).toBe("xl");
+    expect(dialog.getAttribute("data-dn-depth")).toBeNull();
     expect(dialog.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(dialog.getAttribute("data-dn-size")).toBe("lg");
     expect(dialog.textContent).toContain("This cannot be undone");
@@ -60,7 +65,7 @@ describe("AlertDialog", () => {
 
     render(
       <AlertDialog
-        trigger="Open flush alert"
+        trigger={<button type="button">Open flush alert</button>}
         title="Flush alert"
         padding="none"
       >
@@ -75,5 +80,18 @@ describe("AlertDialog", () => {
         await screen.findByRole("alertdialog", { name: "Flush alert" })
       ).getAttribute("data-dn-padding"),
     ).toBe("none");
+  });
+
+  it("renders a controlled alert dialog without a trigger", async () => {
+    render(
+      <AlertDialog open onOpenChange={() => {}} title="Controlled alert">
+        Controlled content
+      </AlertDialog>,
+    );
+
+    expect(
+      await screen.findByRole("alertdialog", { name: "Controlled alert" }),
+    ).toBeTruthy();
+    expect(screen.getAllByRole("button", { name: "Cancel" })).toHaveLength(1);
   });
 });
