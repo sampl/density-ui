@@ -39,6 +39,8 @@ Input-like secondary styles keep their 1px border transparent so controls keep s
 
 Panel styles use `data-dn-border` to draw a full 1px outline. The outline does not affect layout dimensions, and adjoining panels can share the same edge area without doubling layout borders.
 
+A panel is deliberately layout-neutral: it does not set `display`, padding, gap, or a size of its own. It is intended to become a resizable sub-window in complex UIs. Give it the layout mode and any spacing it needs. `data-dn-gap` writes the CSS `gap` property on that element; `data-dn-padding` selects the `--dn-size-control-pad` inset token for a component that consumes it. Neither attribute currently follows the nearest `data-dn-size` scope automatically.
+
 ## Exports
 
 - A CSS file for the Density global styles, including a standard CSS reset
@@ -64,7 +66,7 @@ Panel styles use `data-dn-border` to draw a full 1px outline. The outline does n
 - Background depth styles from `[data-dn-depth="1"]` through `[data-dn-depth="7"]`
 - Button-like and input-like controls support `[data-dn-emphasis]`; labels support `primary` and `secondary`
 - Button-like controls, content, input-like controls, labels, numbers, and pills support `[data-dn-size]`; labels and numbers support primary and secondary emphasis
-- Layout and overlay components can use `[data-dn-padding]` with `--dn-size-control-pad` for a padding scale independent from their control size, or `[data-dn-gap]` for an explicit layout gap
+- Layouts may consume the inheritable inset token selected by `[data-dn-padding]`, while overlays consume it today; `[data-dn-gap]` writes an explicit CSS `gap` value on a layout container. Both use the same named value ladder today, but neither is coupled to `data-dn-size`.
 - Panel-like layouts can use `[data-dn-border]` for full outline borders that do not affect layout dimensions
 - Input-like controls share focus, disabled, size typography, and textarea sizing behavior
 - Mac traffic lights support `[data-dn-size]` and per-action button styling
@@ -91,6 +93,8 @@ Review `pnpm report:variables` before removing or reclassifying definition-only 
 - We may need to make borders responsive to the background, ie very light with high transparency?
 - Figure out how to make text colors less bright sometimes, like label emphasis
 - There should be less space between chevrons and content and the sides of the container on accordions and trees
+- Define size-derived surface rhythm: padding defaults to about 1.5 times the content gap, while `none` remains an immediate override for either value. Decide whether this lives in layout attributes/utilities, components, or both.
+- Make panels resizable sub-windows without giving the panel presentation style a mandatory layout mode.
 - FINAL MANUAL VERIFICATION
 
 ---
@@ -101,7 +105,7 @@ Improve how we do inheriting size and emphasis props, keepign support for going 
 
 Variables
 
-- CSS variable tokens for shadow sizes and border radius sizes, margin/padding sizes
+- CSS variable tokens for shadow sizes, border radius, and semantic surface spacing. Surface padding and content gap should track the current size scope by default, with explicit layout attributes able to override them.
 - Review internal configuration aliases and decide which to stabilize as public tokens, keep implementation-private, hide from configuration docs, or remove.
 
 Misc

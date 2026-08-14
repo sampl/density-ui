@@ -15,6 +15,7 @@
   --dn-size-2xl-line: 1.5rem;
   --dn-size-3xl-font: 1.25rem;
   --dn-size-3xl-line: 1.625rem;
+  /* Root size context: current is md and step-down is sm. Size scopes replace both; 2xs clamps step-down to itself. */
   --dn-size-current-font: var(--dn-size-md-font);
   --dn-size-current-line: var(--dn-size-md-line);
   --dn-size-step-down-font: var(--dn-size-sm-font);
@@ -38,6 +39,7 @@
   --dn-size-number-line: var(--dn-size-current-line);
 }
 
+/* Padding is an independent inherited layout choice; size scopes intentionally do not change it. */
 :where([data-dn-padding="none"]) {
   --dn-size-control-pad: 0;
 }
