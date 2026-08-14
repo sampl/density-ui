@@ -19,6 +19,7 @@
 }
 
 .dn-base-ui-slider-track {
+  overflow: hidden;
   position: relative;
   width: 100%;
   height: max(0.25rem, calc(var(--dn-size-current-control-height) * 0.12));

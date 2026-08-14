@@ -87,7 +87,8 @@
 }
 
 .dn-base-ui-accordion-chevron-icon--start {
-  margin-inline-start: 0;
+  /* Intentionally overlaps nearby whitespace to keep the chevron visually aligned with its edge. */
+  margin-inline-start: calc(var(--dn-size-control-gap) * -0.25);
 }
 
 .dn-base-ui-accordion-header[data-panel-open]

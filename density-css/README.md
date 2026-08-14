@@ -93,18 +93,22 @@ Review `pnpm report:variables` before removing or reclassifying definition-only 
 - We may need to make borders responsive to the background, ie very light with high transparency?
 - Figure out how to make text colors less bright sometimes, like label emphasis
 - There should be less space between chevrons and content and the sides of the container on accordions and trees
-- Define size-derived surface rhythm: padding defaults to about 1.5 times the content gap, while `none` remains an immediate override for either value. Decide whether this lives in layout attributes/utilities, components, or both.
-- Make panels resizable sub-windows without giving the panel presentation style a mandatory layout mode.
+
 - FINAL MANUAL VERIFICATION
 
 ---
 
 ## Public beta
 
-Improve how we do inheriting size and emphasis props, keepign support for going one or more levels lower or higher than current for things like chat bubbles, borders, etc.
+Panels and sizing
+
+- Define size-derived surface rhythm: padding defaults to about 1.5 times the content gap, while `none` remains an immediate override for either value. Decide whether this lives in layout attributes/utilities, components, or both.
+- Make panels resizable sub-windows without giving the panel presentation style a mandatory layout mode.
 
 Variables
 
+- Improve how we do inheriting size and emphasis props, keepign support for going one or more levels lower or higher than current for things like chat bubbles, borders, etc.
+- Organize tokens better. we should have a "theme" sheet that defines all the config tokens from the Configuration page. other tokens can be generated interally, which should have an "INTERNAL" prefix. there may be a separate layer for consuming tokens calculated by the css too
 - CSS variable tokens for shadow sizes, border radius, and semantic surface spacing. Surface padding and content gap should track the current size scope by default, with explicit layout attributes able to override them.
 - Review internal configuration aliases and decide which to stabilize as public tokens, keep implementation-private, hide from configuration docs, or remove.
 

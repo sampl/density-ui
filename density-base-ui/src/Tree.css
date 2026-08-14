@@ -104,6 +104,8 @@
 
 .dn-base-ui-tree-chevron,
 .dn-base-ui-tree-chevron-spacer {
+  /* Intentionally overlaps nearby whitespace to keep the chevron visually aligned with its edge. */
+  margin-inline-start: calc(var(--dn-size-control-gap) * -0.25);
   display: grid;
   flex: 0 0 auto;
   place-items: center;
