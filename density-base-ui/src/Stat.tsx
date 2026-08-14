@@ -46,7 +46,7 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
       >
         {label != null ? (
           <span
-            data-dn-emphasis={emphasis}
+            data-dn-emphasis="secondary"
             data-dn-presentation="label"
             data-dn-size={orientation === "vertical" ? "sm" : undefined}
           >

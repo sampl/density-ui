@@ -9,6 +9,7 @@ export function ChartAxes({
   width,
   xScale,
   yScale,
+  showXAxisLabels = true,
 }: {
   densitySize?: DensitySize;
   emphasis?: DensityEmphasis;
@@ -16,6 +17,7 @@ export function ChartAxes({
   width: number;
   xScale: CartesianScale;
   yScale: ScaleLinear<number, number>;
+  showXAxisLabels?: boolean;
 }) {
   const xTicks = "bandwidth" in xScale ? xScale.domain() : xScale.ticks(5);
   return (
@@ -49,26 +51,30 @@ export function ChartAxes({
         y1={height}
         y2={height}
       />
-      {xTicks.map((tick) => {
-        const scaled = xScale(tick as never);
-        const x =
-          typeof scaled === "number"
-            ? scaled + ("bandwidth" in xScale ? xScale.bandwidth() / 2 : 0)
-            : 0;
-        return (
-          <text
-            data-dn-emphasis={emphasis}
-            data-dn-presentation="label"
-            data-dn-size={densitySize}
-            key={String(tick)}
-            x={x}
-            y={height + 18}
-            textAnchor="middle"
-          >
-            {tick instanceof Date ? tick.toLocaleDateString() : String(tick)}
-          </text>
-        );
-      })}
+      {showXAxisLabels
+        ? xTicks.map((tick) => {
+            const scaled = xScale(tick as never);
+            const x =
+              typeof scaled === "number"
+                ? scaled + ("bandwidth" in xScale ? xScale.bandwidth() / 2 : 0)
+                : 0;
+            return (
+              <text
+                data-dn-emphasis={emphasis}
+                data-dn-presentation="label"
+                data-dn-size={densitySize}
+                key={String(tick)}
+                x={x}
+                y={height + 18}
+                textAnchor="middle"
+              >
+                {tick instanceof Date
+                  ? tick.toLocaleDateString()
+                  : String(tick)}
+              </text>
+            );
+          })
+        : null}
     </g>
   );
 }

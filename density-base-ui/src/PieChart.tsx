@@ -23,14 +23,14 @@ export function PieChart({
     data.every((datum) => datum.value === 0)
   )
     return <ChartFrame {...props} emptyMessage="Chart data is invalid." />;
-  const slices = pie<(typeof data)[number]>().value((datum) => datum.value)(
-    data,
-  );
   return (
     <ChartFrame
       {...props}
       renderChart={({ height, width }) => {
         const radius = Math.max(0, Math.min(width, height) / 2 - 8);
+        const slices = pie<(typeof data)[number]>()
+          .value((datum) => datum.value)
+          .padAngle(radius > 0 ? 1 / radius : 0)(data);
         const path = arc<(typeof slices)[number]>()
           .innerRadius(variant === "doughnut" ? radius * 0.6 : 0)
           .outerRadius(radius);

@@ -109,7 +109,7 @@ describe("charts", () => {
     expect(chart?.dataset.dnChartColor).toBe("positive");
     expect(chart?.dataset.dnChartSpark).toBe("true");
     expect(container.querySelector(".dn-base-ui-chart-axes")).toBeNull();
-expect(container.querySelector("svg")?.getAttribute("height")).toBe("16");
+    expect(container.querySelector("svg")?.getAttribute("height")).toBe("16");
   });
 
   it.each([
@@ -122,6 +122,30 @@ expect(container.querySelector("svg")?.getAttribute("height")).toBe("16");
     expect(
       container.querySelector("svg")?.getAttribute("preserveAspectRatio"),
     ).toBeNull();
+  });
+
+  it("can hide dense bar-chart x-axis labels without removing accessible bars", () => {
+    const { container, rerender } = render(
+      <BarChart aria-label="Bar" data={valueData} />,
+    );
+    expect(screen.getByText("One")).toBeTruthy();
+    expect(screen.getByText("Two")).toBeTruthy();
+
+    rerender(
+      <BarChart aria-label="Bar" data={valueData} showXAxisLabels={false} />,
+    );
+
+    const axisLabels = container.querySelectorAll(
+      '.dn-base-ui-chart-axes [data-dn-presentation="label"]',
+    );
+    expect(
+      Array.from(axisLabels).some((label) => label.textContent === "One"),
+    ).toBe(false);
+    expect(
+      Array.from(axisLabels).some((label) => label.textContent === "Two"),
+    ).toBe(false);
+    expect(container.querySelector(".dn-base-ui-chart-axis")).toBeTruthy();
+    expect(screen.getByLabelText("One: 2")).toBeTruthy();
   });
 
   it("recalculates D3 geometry from the observed chart width", () => {
@@ -160,7 +184,9 @@ expect(container.querySelector("svg")?.getAttribute("height")).toBe("16");
       expect(heading?.getAttribute("data-dn-size")).toBe(size);
       expect(subtitle.closest(".dn-base-ui-section-title")).toBe(heading);
       expect(screen.getByText("Start")).toBeTruthy();
-      expect(screen.getByText("End")).toBeTruthy();
+      expect(screen.getByText("End").className).toBe(
+        "dn-base-ui-section-title-end",
+      );
       expect(axisLabels.length).toBeGreaterThan(0);
       axisLabels.forEach((label) => {
         expect(label.getAttribute("data-dn-emphasis")).toBe("primary");
@@ -205,6 +231,22 @@ expect(container.querySelector("svg")?.getAttribute("height")).toBe("16");
     const chartCss = readFileSync("./src/Chart.css", "utf8");
 
     expect(chartCss).toContain("font-size: var(--dn-size-current-font)");
+  });
+
+  it("uses a thinner shared line stroke for line and area charts", () => {
+    const chartCss = readFileSync("./src/Chart.css", "utf8");
+
+    expect(chartCss).toMatch(
+      /\.dn-base-ui-chart-line\s*\{[^}]*stroke-width: 1\.5;/s,
+    );
+  });
+
+  it("aligns chart heading end content to the trailing edge", () => {
+    const sectionTitleCss = readFileSync("./src/SectionTitle.css", "utf8");
+
+    expect(sectionTitleCss).toMatch(
+      /\.dn-base-ui-section-title-end\s*\{[^}]*justify-self: end;/s,
+    );
   });
 
   it("renders vertical Stat values in tooltips for keyboard-focused marks", () => {

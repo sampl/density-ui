@@ -36,3 +36,7 @@
 .dn-base-ui-section-title-end {
   align-self: center;
 }
+
+.dn-base-ui-section-title-end {
+  justify-self: end;
+}

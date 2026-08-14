@@ -49,7 +49,7 @@
 .dn-base-ui-chart-line {
   fill: none;
   stroke: var(--dn-chart-color, var(--dn-color-chart-series-1));
-  stroke-width: 2;
+  stroke-width: 1.5;
 }
 .dn-base-ui-chart-area {
   stroke: none;

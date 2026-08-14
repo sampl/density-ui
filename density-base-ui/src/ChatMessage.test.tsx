@@ -29,7 +29,7 @@ describe("ChatMessage", () => {
     expect(userMessage?.style.marginLeft).toBe("auto");
   });
 
-  it("uses step-down typography for message content without adding a size scope", () => {
+  it("uses current typography for message content without adding a size scope", () => {
     const chatMessageStyles = readFileSync("./src/ChatMessage.css", "utf8");
 
     const { container } = render(
@@ -42,7 +42,7 @@ describe("ChatMessage", () => {
     expect(message?.hasAttribute("data-dn-size")).toBe(false);
     expect(content?.textContent).toBe("Agent reply");
     expect(chatMessageStyles).toMatch(
-      /\.dn-base-ui-chat-message-content\s*\{[^}]*font-size: var\(--dn-size-step-down-font\);[^}]*line-height: var\(--dn-size-step-down-line\);/s,
+      /\.dn-base-ui-chat-message-content\s*\{[^}]*font-size: var\(--dn-size-current-font\);[^}]*line-height: var\(--dn-size-current-line\);/s,
     );
   });
 

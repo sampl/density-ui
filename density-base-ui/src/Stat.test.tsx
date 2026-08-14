@@ -38,21 +38,20 @@ describe("Stat", () => {
       <Stat label="Revenue" orientation="vertical" size="3xl" value="$42k" />,
     );
 
-    expect(screen.getByText("Revenue").getAttribute("data-dn-size")).toBe(
-      "sm",
-    );
-    expect(screen.getByText("$42k").hasAttribute("data-dn-size")).toBe(
-      false,
-    );
+    expect(screen.getByText("Revenue").getAttribute("data-dn-size")).toBe("sm");
+    expect(screen.getByText("$42k").hasAttribute("data-dn-size")).toBe(false);
   });
 
-  it("keeps the value in the same emphasis color scope as its labels", () => {
-    render(
-      <Stat emphasis="secondary" label="Revenue" unit="USD" value="$42k" />,
-    );
+  it("uses secondary emphasis for labels while values keep the Stat emphasis", () => {
+    render(<Stat emphasis="primary" label="Revenue" unit="USD" value="$42k" />);
 
+    const label = screen.getByText("Revenue");
     const value = screen.getByText("$42k");
-    expect(value.getAttribute("data-dn-emphasis")).toBe("secondary");
+    const unit = screen.getByText("USD");
+
+    expect(label.getAttribute("data-dn-emphasis")).toBe("secondary");
+    expect(value.getAttribute("data-dn-emphasis")).toBe("primary");
+    expect(unit.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(value.style.color).toBe("");
   });
 });

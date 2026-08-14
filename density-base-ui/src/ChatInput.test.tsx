@@ -13,6 +13,28 @@ describe("ChatInput", () => {
     expect(composer.style.padding).toBe("var(--dn-size-control-pad)");
   });
 
+  it("passes emphasis to the composer wrapper", () => {
+    const { container } = render(
+      <ChatInput aria-label="Message" emphasis="ghost" />,
+    );
+
+    const composer = container.firstElementChild as HTMLElement;
+    expect(composer.getAttribute("data-dn-emphasis")).toBe("ghost");
+    expect(composer.getAttribute("data-dn-presentation")).toBe("input");
+    expect(composer.getAttribute("data-dn-padding")).toBe("md");
+  });
+
+  it("retains input presentation and padding with secondary emphasis", () => {
+    const { container } = render(
+      <ChatInput aria-label="Message" emphasis="secondary" />,
+    );
+
+    const composer = container.firstElementChild as HTMLElement;
+    expect(composer.getAttribute("data-dn-emphasis")).toBe("secondary");
+    expect(composer.getAttribute("data-dn-presentation")).toBe("input");
+    expect(composer.getAttribute("data-dn-padding")).toBe("md");
+  });
+
   it("can render without a Density input wrapper", () => {
     const { container } = render(
       <ChatInput aria-label="Message" border={false} />,

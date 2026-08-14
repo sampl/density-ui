@@ -1,6 +1,6 @@
 .dn-base-ui-chat-message-content {
-  font-size: var(--dn-size-step-down-font);
-  line-height: var(--dn-size-step-down-line);
+  font-size: var(--dn-size-current-font);
+  line-height: var(--dn-size-current-line);
 }
 
 .dn-base-ui-chat-message-footer {

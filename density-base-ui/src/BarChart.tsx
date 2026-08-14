@@ -7,9 +7,16 @@ import { getYScale } from "./chartScales";
 import type { ValueChartProps } from "./chartTypes";
 
 const MARGIN = { bottom: 28, left: 38, right: 8, top: 8 };
-export type BarChartProps = ValueChartProps;
+export type BarChartProps = ValueChartProps & {
+  /** Whether to render text labels beneath the x-axis. */
+  showXAxisLabels?: boolean;
+};
 
-export function BarChart({ data, ...props }: BarChartProps) {
+export function BarChart({
+  data,
+  showXAxisLabels = true,
+  ...props
+}: BarChartProps) {
   const spark = props.spark ?? false;
   const densitySize = props["size"];
   const emphasis = props.emphasis;
@@ -64,6 +71,7 @@ export function BarChart({ data, ...props }: BarChartProps) {
                   width={plotWidth}
                   xScale={xScale}
                   yScale={yScale}
+                  showXAxisLabels={showXAxisLabels}
                 />
               ) : null}
               {data.map((datum) => {

@@ -147,6 +147,33 @@ describe("Accordion", () => {
     expect(startChevron?.previousElementSibling).toBeNull();
   });
 
+  it("groups end content before an end chevron", () => {
+    render(
+      <Accordion
+        items={[
+          {
+            id: "details",
+            label: "Details",
+            content: "Details panel",
+            childrenEnd: <span>End action</span>,
+            chevronPosition: "end",
+          },
+        ]}
+      />,
+    );
+
+    const endControls = screen
+      .getByRole("button", { name: "Details End action" })
+      .querySelector(".dn-base-ui-accordion-header-end");
+    expect(endControls?.children).toHaveLength(2);
+    expect(endControls?.firstElementChild?.textContent).toBe("End action");
+    expect(
+      endControls?.lastElementChild?.classList.contains(
+        "dn-base-ui-accordion-chevron-icon--end",
+      ),
+    ).toBe(true);
+  });
+
   it("fills a bounded accordion and scrolls only marked item content", () => {
     render(
       <Accordion
