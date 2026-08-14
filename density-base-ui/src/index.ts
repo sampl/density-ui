@@ -143,7 +143,6 @@ export { MacTrafficLights } from "./MacTrafficLights";
 export type {
   MacTrafficLightAction,
   MacTrafficLightsProps,
-  MacTrafficLightsSize,
   MacTrafficLightsVariant,
 } from "./MacTrafficLights";
 export { WindowMockup } from "./WindowMockup";

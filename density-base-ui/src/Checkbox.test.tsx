@@ -28,6 +28,10 @@ describe("Checkbox", () => {
       screen.getByText("Enable review").getAttribute("data-dn-presentation"),
     ).toBe("label");
 
+    await user.tab();
+
+    expect(document.activeElement).toBe(checkbox);
+
     await user.click(checkbox);
 
     expect(onCheckboxChange).toHaveBeenCalledTimes(1);

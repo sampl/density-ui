@@ -15,14 +15,13 @@
   width: calc(var(--dn-size-current-control-font) * 1.08);
   min-width: calc(var(--dn-size-current-control-font) * 1.08);
   height: calc(var(--dn-size-current-control-font) * 1.08);
-  border: 1px solid var(--dn-color-border);
+  border: 0;
   border-radius: calc(var(--dn-radius-control) / 2);
-  background: var(--dn-color-surface);
+  background: var(--dn-color-surface-hover);
   color: transparent;
   line-height: 1;
   transition:
     background-color 120ms ease,
-    border-color 120ms ease,
     box-shadow 120ms ease,
     color 120ms ease;
 }
@@ -32,17 +31,21 @@
   place-items: center;
   width: 100%;
   height: 100%;
-  transform: scale(0.86);
+  overflow: visible;
+}
+
+.dn-base-ui-checkbox-indicator svg {
+  width: 1.2em;
+  height: 1.2em;
 }
 
 .dn-base-ui-checkbox[data-checked] .dn-base-ui-checkbox-control {
-  border-color: var(--dn-color-accent);
-  background: color-mix(
-    in srgb,
-    var(--dn-color-accent) 14%,
-    var(--dn-color-surface)
-  );
   color: var(--dn-color-accent);
+}
+
+.dn-base-ui-checkbox:not([data-disabled]) > [data-dn-presentation="label"] {
+  cursor: pointer;
+  user-select: none;
 }
 
 .dn-base-ui-checkbox:focus-visible {
@@ -50,13 +53,10 @@
 }
 
 .dn-base-ui-checkbox:focus-visible .dn-base-ui-checkbox-control {
-  border-color: var(--dn-color-focus);
   box-shadow: var(--dn-shadow-focus);
 }
 
 .dn-base-ui-checkbox[data-disabled] .dn-base-ui-checkbox-control {
-  border-color: var(--dn-color-border);
-  background: var(--dn-color-surface-hover);
   color: var(--dn-color-text-secondary);
 }
 

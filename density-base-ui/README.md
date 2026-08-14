@@ -55,7 +55,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `BarChart` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
 - `Button` uses the root `md` presentation context unless an ancestor supplies a size scope. Its controlled `selected` prop applies each emphasis's persistent selected state, separately from pointer active and keyboard focus states.
 - `ButtonGroup` uses a native `div` because Base UI does not provide a button group primitive, and defaults to `presentation="button-group"`.
-- `Checkbox` uses private control anatomy styles; `label` is the outer field label, and `children` is inline clickable control text.
+- `Checkbox` uses private control anatomy styles; its low-contrast filled control keeps a stable size while the selected checkmark can overflow it, and keyboard focus adds a focus ring. `label` is the outer field label, and `children` is inline clickable control text.
 - `CheckboxGroup` accepts `size` for the option size and uses private control anatomy styles.
 - `ChatInput` renders a textarea composer with a submit button. It defaults to a bordered `presentation="input"` wrapper with `padding="md"`, accepts `border={false}` for a flush composer, lets callers set `submitEmphasis` independently from input emphasis, and provides `childrenStart` and `childrenEnd` control slots; legacy `optionsContent` remains before the end slot.
 - `ChatMessage` distinguishes user and agent turns, renders its body one typography size below the surrounding size scope (clamped at `2xs`), and can render optional time and action content beneath it.
@@ -65,14 +65,14 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Dialog` uses `SectionTitle` for its accessible title, subtitle, and optional header slots, and uses `presentation="overlay"` and `padding="xl"` for popup surfaces by default.
 - `Dot` renders a size-aware decorative status dot.
 - `Drawer` uses `SectionTitle` for its accessible title, subtitle, and optional header slots, and uses `presentation="overlay"` and `padding="xl"` for popup surfaces by default. It is right-sided on desktop and becomes a bottom drawer below `768px`; a visible mobile handle is its only swipe-dismiss surface.
-- `Fade`
+- `Fade` fills its positioned parent and constrains its gradient to the requested edge size.
 - `Field` uses native elements for labels, hints, and vertical or horizontal field layout. Labels and hints inherit Field size stepped down once, clamped at `2xs`, and generated ids plus `aria-describedby` are added to the child. Built-in form controls accept `label`, `hint`, and `fieldOrientation`; they only render a Field wrapper when a label or hint is provided.
 - `Histogram` accepts numeric values, requires `aria-label`, and uses responsive SVG/D3 internals.
 - `Input` defaults to `presentation="input"`.
 - `LineChart` accepts data objects rather than SVG children, requires `aria-label`, uses responsive SVG/D3 internals, and supports a zero-baseline or padded data-range y-axis.
 - `ListItem` is the shared full-width row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"` and `data-dn-emphasis="ghost"`, while title and subtitle use nested label spans for predictable sizing and truncation. The subtitle renders one size smaller than the ListItem size, clamped at `2xs`; use `as` when a Base UI primitive needs ListItem anatomy without losing its accessibility behavior.
 - `LoadingSpinner` renders a size-aware progress indicator with an optional accessible label.
-- `MacTrafficLights` uses native button elements for macOS-style window controls.
+- `MacTrafficLights` uses native button elements for macOS-style window controls and inherits its surrounding size scope.
 - `PageNavigation` uses a native `nav` landmark and a list of native anchors or buttons for app and page menus. It owns horizontal and vertical layout, controlled active state, disabled items, and leading or trailing item content. Horizontal items hug their contents, while vertical items fill the navigation width. Active items use Button's secondary emphasis; inactive items use ghost emphasis. Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons.
 - `PageTabs` uses native button elements for document-style tab strips such as editor buffers or terminal pages. Tabs hug their labels and use their size prop for their control geometry.
 - `Panel` uses a native `div` for flex layout containers. It defaults to `depth="1"`, `orientation="vertical"`, and `padding="md"`; omit `size` and `emphasis` to inherit presentation scopes. `padding` and `gap` accept `none` or any Density size, `nativeTitle` maps to the DOM title attribute, `scroll` wraps its body in `ScrollArea`, and `border` adds a full outline border.
@@ -81,7 +81,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `PreviewCard` uses `SectionTitle` for its optional title and subtitle inside a hover or focus preview.
 - `Progress` uses its `emphasis` for the indicator color.
 - `Radio` remains available as a compatibility alias for `RadioGroup`.
-- `RadioGroup` accepts `size` for the option size and uses private control anatomy styles.
+- `RadioGroup` accepts `size` for the option size and uses private control anatomy styles; its low-contrast filled control keeps a stable size while its selected dot can overflow it, and keyboard focus adds a focus ring.
 - `ScrollArea` uses transparent tracks and compact, low-contrast thumbs around overflowing content.
 - `ScatterPlot` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
 - `SectionTabs` tabs size to their labels and truncate labels only beyond `24rem`.

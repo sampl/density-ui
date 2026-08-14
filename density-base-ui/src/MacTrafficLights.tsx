@@ -1,15 +1,12 @@
 import * as React from "react";
-import type { DensitySize } from "density-css/contract";
 
 export type MacTrafficLightAction = "close" | "minimize" | "zoom";
-export type MacTrafficLightsSize = DensitySize;
 export type MacTrafficLightsVariant = "color" | "gray";
 
 export type MacTrafficLightsProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "children"
 > & {
-  size?: MacTrafficLightsSize;
   variant?: MacTrafficLightsVariant;
   closeLabel?: string;
   minimizeLabel?: string;
@@ -31,7 +28,6 @@ export const MacTrafficLights = React.forwardRef<
 >((props, ref) => {
   const {
     "aria-label": ariaLabel = "Window controls",
-    size,
     variant = "color",
     closeLabel = "Close",
     minimizeLabel = "Minimize",
@@ -55,7 +51,6 @@ export const MacTrafficLights = React.forwardRef<
       aria-label={ariaLabel}
       data-dn-mac-traffic-lights
       data-dn-mac-traffic-lights-variant={variant}
-      data-dn-size={size}
       role={role}
       style={style}
       {...rootProps}

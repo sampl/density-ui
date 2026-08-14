@@ -27,8 +27,18 @@ describe("RadioGroup", () => {
     expect(compact.getAttribute("data-dn-size")).toBe("sm");
     expect(compact.hasAttribute("data-dn-presentation")).toBe(false);
     expect(compact.querySelector(".dn-base-ui-radio-control")).toBeTruthy();
+    const compactIndicator = compact.querySelector(
+      ".dn-base-ui-radio-indicator",
+    );
+
+    expect(compactIndicator).toBeTruthy();
+    expect(compactIndicator?.textContent).toBe("");
     expect(comfortable.querySelector(".dn-base-ui-radio-control")).toBeTruthy();
     expect(compact.getAttribute("aria-checked")).toBe("true");
+
+    await user.tab();
+
+    expect(document.activeElement).toBe(compact);
 
     await user.click(comfortable);
 

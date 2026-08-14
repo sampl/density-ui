@@ -37,7 +37,7 @@ export const RadioGroup = React.forwardRef<
     label,
     hint,
     fieldOrientation,
-    indicator = "●",
+    indicator,
     emphasis,
     size,
     className,
