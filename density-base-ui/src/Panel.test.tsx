@@ -31,7 +31,7 @@ describe("Panel", () => {
     const panel = container.firstElementChild as HTMLElement;
     expect(panel.getAttribute("data-dn-padding")).toBe("none");
     expect(panel.hasAttribute("data-dn-border")).toBe(false);
-    expect(panel.style.padding).toBe("var(--dn-size-control-pad)");
+    expect(panel.style.padding).toBe("var(--dn-size-padding)");
   });
 
   it("defaults to depth 1", () => {
@@ -67,7 +67,7 @@ describe("Panel", () => {
 
       const panel = container.firstElementChild as HTMLElement;
       expect(panel.getAttribute("data-dn-padding")).toBe(padding);
-      expect(panel.style.padding).toBe("var(--dn-size-control-pad)");
+      expect(panel.style.padding).toBe("var(--dn-size-padding)");
     },
   );
 

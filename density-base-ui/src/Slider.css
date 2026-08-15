@@ -1,10 +1,10 @@
 .dn-base-ui-slider {
   display: grid;
-  gap: var(--dn-size-current-control-gap);
+  gap: var(--dn-size-current-gap);
   width: 100%;
   color: var(--dn-color-text);
-  font-size: var(--dn-size-current-control-font);
-  line-height: var(--dn-size-current-control-line);
+  font-size: var(--dn-size-current-font);
+  line-height: var(--dn-size-current-line);
 }
 
 .dn-base-ui-slider-value {
@@ -15,14 +15,14 @@
 .dn-base-ui-slider-control {
   display: flex;
   align-items: center;
-  min-height: var(--dn-size-current-control-height);
+  min-height: var(--dn-size-current-height);
 }
 
 .dn-base-ui-slider-track {
   overflow: hidden;
   position: relative;
   width: 100%;
-  height: max(0.25rem, calc(var(--dn-size-current-control-height) * 0.12));
+  height: max(0.25rem, calc(var(--dn-size-current-height) * 0.12));
   border-radius: var(--dn-radius-control);
   background: var(--dn-color-surface);
 }
@@ -35,8 +35,8 @@
 }
 
 .dn-base-ui-slider-thumb {
-  width: calc(var(--dn-size-current-control-height) * 0.56);
-  height: calc(var(--dn-size-current-control-height) * 0.56);
+  width: calc(var(--dn-size-current-height) * 0.56);
+  height: calc(var(--dn-size-current-height) * 0.56);
   border-radius: 999px;
   background: var(--dn-color-accent);
   box-shadow: 0 1px 1px var(--dn-color-card-shadow-subtle);

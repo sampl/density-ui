@@ -6,9 +6,9 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   justify-content: stretch;
-  gap: var(--dn-size-control-gap);
+  gap: var(--dn-size-current-gap);
   height: auto;
-  min-height: var(--dn-size-control-height);
+  min-height: var(--dn-size-current-height);
   width: 100%;
   max-width: 100%;
   text-align: left;
@@ -16,12 +16,12 @@
 
 .dn-base-ui-list-item[data-dn-presentation="button"][data-dn-size] {
   height: auto;
-  min-height: var(--dn-size-current-control-height);
+  min-height: var(--dn-size-current-height);
 }
 
 .dn-base-ui-list-item-has-subtitle {
   min-height: max(
-    var(--dn-size-current-control-height),
+    var(--dn-size-current-height),
     calc(
       var(--dn-size-current-line) + var(--dn-size-step-down-line) + 0.125rem +
         2px
@@ -31,7 +31,7 @@
 
 .dn-base-ui-list-item-has-subtitle[data-dn-presentation="button"][data-dn-size] {
   min-height: max(
-    var(--dn-size-current-control-height),
+    var(--dn-size-current-height),
     calc(
       var(--dn-size-current-line) + var(--dn-size-step-down-line) + 0.125rem +
         2px

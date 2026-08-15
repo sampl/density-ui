@@ -1,10 +1,18 @@
+/* These tests protect the Density CSS variable registry and stylesheet contract. */
+/* They ensure public theme values remain isolated from internal implementation aliases. */
+/* Source assertions cover the inheritable size context consumed by presentations. */
+
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import stylelint from "stylelint";
-import { inspectVariables, validateVariables } from "./check-variables.mjs";
+import {
+  inspectThemeVariables,
+  inspectVariables,
+  validateVariables,
+} from "./check-variables.mjs";
 import densityStylelintRule from "../stylelint-density-colors.mjs";
 
 const variable = (name) => ({
@@ -15,6 +23,7 @@ const variable = (name) => ({
   visibility: "public",
 });
 
+// Creates an isolated CSS source directory and cleans it up after the assertion.
 const withCss = async (source, variables, callback) => {
   const directory = await mkdtemp(
     path.join(os.tmpdir(), "density-css-variables-"),
@@ -40,6 +49,13 @@ test("reports definition-only variables without failing validation", async () =>
       );
     },
   );
+});
+
+test("theme registry exactly matches theme.css declarations", async () => {
+  const report = await inspectThemeVariables();
+
+  assert.deepEqual(report.undocumentedDeclarations, []);
+  assert.deepEqual(report.imaginaryVariables, []);
 });
 
 test("rejects rogue, undocumented, imaginary, and unresolved variables", async () => {
@@ -72,7 +88,7 @@ test("Stylelint rejects unknown and non-Density custom properties", async () => 
 
 test("size scopes provide inherited current and step-down context", async () => {
   const source = await readFile(
-    new URL("../src/sizes.css", import.meta.url),
+    new URL("../src/internal.css", import.meta.url),
     "utf8",
   );
   const sizeSteps = [
@@ -103,8 +119,8 @@ test("size scopes provide inherited current and step-down context", async () => 
         `--dn-size-step-down-font: var\\(--dn-size-${stepDown}-font\\)`,
       ),
     );
-    assert.match(scope, /--dn-size-current-control-height:/);
-    assert.match(scope, /--dn-size-step-down-control-height:/);
+    assert.match(scope, /--dn-size-current-height:/);
+    assert.match(scope, /--dn-size-current-gap:/);
   }
 });
 
@@ -136,10 +152,9 @@ test("presentation styles consume inherited size and emphasis context", async ()
     /color: var\(--dn-emphasis-label-color, var\(--dn-color-text\)\)/,
   );
   assert.match(pill, /--dn-size-current-font/);
-  assert.match(button, /--dn-size-current-control-height/);
-  assert.doesNotMatch(button, /--dn-size-control-height/);
-  assert.match(input, /--dn-size-current-control-height/);
-  assert.doesNotMatch(input, /--dn-size-control-height/);
+  assert.match(button, /--dn-size-current-height/);
+  assert.match(button, /--dn-size-current-font/);
+  assert.match(input, /--dn-size-current-height/);
   assert.match(input, /--dn-emphasis-input-background/);
   assert.match(pill, /--dn-emphasis-pill-background/);
 });

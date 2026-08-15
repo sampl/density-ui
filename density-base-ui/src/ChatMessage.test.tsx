@@ -25,7 +25,7 @@ describe("ChatMessage", () => {
     expect(userMessage?.getAttribute("data-dn-author")).toBe("user");
     expect(userMessage?.getAttribute("data-dn-size")).toBe("sm");
     expect(userMessage?.getAttribute("data-dn-padding")).toBe("md");
-    expect(userMessage?.style.padding).toBe("var(--dn-size-control-pad)");
+    expect(userMessage?.style.padding).toBe("var(--dn-size-padding)");
     expect(userMessage?.style.marginLeft).toBe("auto");
   });
 
@@ -77,7 +77,7 @@ describe("ChatMessage", () => {
         .getByText(`${padding} user reply`)
         .closest("article");
       expect(userMessage?.getAttribute("data-dn-padding")).toBe(padding);
-      expect(userMessage?.style.padding).toBe("var(--dn-size-control-pad)");
+      expect(userMessage?.style.padding).toBe("var(--dn-size-padding)");
     }
   });
 

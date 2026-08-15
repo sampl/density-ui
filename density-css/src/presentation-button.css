@@ -1,3 +1,7 @@
+/* Button presentation styles consume inherited size and emphasis context. */
+/* State aliases keep button anatomy separate from user-configurable theme colors. */
+/* The presentation remains override-friendly through attribute selectors. */
+
 [data-dn-presentation="button"] {
   align-items: center;
   appearance: none;
@@ -13,13 +17,13 @@
   cursor: default;
   display: inline-flex;
   font-family: var(--dn-font-family);
-  font-size: var(--dn-size-current-control-font);
+  font-size: var(--dn-size-current-font);
   font-weight: 400;
-  gap: var(--dn-size-current-control-gap);
-  height: var(--dn-size-current-control-height);
+  gap: var(--dn-size-current-gap);
+  height: var(--dn-size-current-height);
   justify-content: center;
-  line-height: var(--dn-size-current-control-line);
-  padding: 0 calc(var(--dn-size-current-control-height) * 0.3125);
+  line-height: var(--dn-size-current-line);
+  padding: 0 calc(var(--dn-size-current-height) * 0.3125);
   text-decoration: none;
   transition:
     background-color 120ms ease,

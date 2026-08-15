@@ -1,7 +1,10 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { densityVariables } from "../variables.mjs";
+import {
+  densityThemeVariables,
+  densityVariables,
+} from "../variables.mjs";
 
 const packageDirectory = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -10,6 +13,7 @@ const packageDirectory = path.resolve(
 const customPropertyPattern = /--[A-Za-z0-9_-]+/g;
 const declarationPattern = /(^|[;{]\s*)(--[A-Za-z0-9_-]+)\s*:/gm;
 const variableReferencePattern = /var\(\s*(--[A-Za-z0-9_-]+)/g;
+const themeFile = path.join(packageDirectory, "src", "theme.css");
 
 const stripComments = (source) => source.replaceAll(/\/\*[\s\S]*?\*\//g, "");
 
@@ -86,8 +90,29 @@ export const inspectVariables = async ({
   };
 };
 
+export const inspectThemeVariables = async ({
+  sourceFile = themeFile,
+  variables = densityThemeVariables,
+} = {}) => {
+  const source = stripComments(await readFile(sourceFile, "utf8"));
+  const declarations = collectMatches(source, declarationPattern, 2);
+  const documented = new Set(variables.map((variable) => variable.name));
+
+  return {
+    undocumentedDeclarations: [...declarations]
+      .filter((name) => name.startsWith("--dn-") && !documented.has(name))
+      .sort(),
+    imaginaryVariables: [...documented]
+      .filter((name) => !declarations.has(name))
+      .sort(),
+  };
+};
+
 export const validateVariables = async (options) => {
-  const report = await inspectVariables(options);
+  const [report, themeReport] = await Promise.all([
+    inspectVariables(options),
+    inspectThemeVariables(),
+  ]);
   const errors = [
     formatList(
       "Custom properties must use the --dn- namespace",
@@ -105,8 +130,16 @@ export const validateVariables = async (options) => {
       "var() references without a declaration",
       report.undefinedReferences,
     ),
+    formatList(
+      "Theme CSS declarations missing from the theme registry",
+      themeReport.undocumentedDeclarations,
+    ),
+    formatList(
+      "Theme registry variables missing from theme.css",
+      themeReport.imaginaryVariables,
+    ),
   ].filter(Boolean);
-  return { ...report, errors };
+  return { ...report, themeReport, errors };
 };
 
 const printDefinitionOnlyReport = (definitionOnly) => {

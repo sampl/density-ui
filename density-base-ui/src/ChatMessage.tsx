@@ -56,7 +56,7 @@ export const ChatMessage = React.forwardRef<HTMLElement, ChatMessageProps>(
           ...chatMessageBaseStyle,
           ...chatMessageAuthorStyles[author],
           ...(author === "user"
-            ? { padding: "var(--dn-size-control-pad)" }
+            ? { padding: "var(--dn-size-padding)" }
             : null),
           ...style,
         }}

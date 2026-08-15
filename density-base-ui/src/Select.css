@@ -7,7 +7,7 @@
 .dn-base-ui-select-popup {
   min-width: var(--anchor-width);
   max-width: min(24rem, calc(100vw - 2rem));
-  padding: calc(var(--dn-size-control-gap) / 2);
+  padding: calc(var(--dn-size-current-gap) / 2);
   color: var(--dn-color-text);
   background: var(--dn-color-surface);
   border: 1px solid var(--dn-color-card-border);
@@ -23,7 +23,7 @@
 
 .dn-base-ui-select-list {
   display: grid;
-  gap: calc(var(--dn-size-control-gap) / 2);
+  gap: calc(var(--dn-size-current-gap) / 2);
 }
 
 .dn-base-ui-select-icon {

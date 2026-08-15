@@ -1,9 +1,9 @@
 .dn-base-ui-section-title {
   align-items: start;
   display: grid;
-  column-gap: var(--dn-size-control-gap);
+  column-gap: var(--dn-size-current-gap);
   grid-template-columns: auto minmax(0, 1fr) auto;
-  padding: var(--dn-size-control-pad);
+  padding: var(--dn-size-padding);
   width: 100%;
 }
 

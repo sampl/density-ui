@@ -6,11 +6,11 @@
   box-sizing: border-box;
   color: var(--dn-color-text);
   font-family: var(--dn-font-family);
-  font-size: var(--dn-size-current-control-font);
-  line-height: var(--dn-size-current-control-line);
-  min-height: var(--dn-size-current-control-height);
-  padding: calc(var(--dn-size-current-control-height) * 0.1875)
-    calc(var(--dn-size-current-control-height) * 0.25);
+  font-size: var(--dn-size-current-font);
+  line-height: var(--dn-size-current-line);
+  min-height: var(--dn-size-current-height);
+  padding: calc(var(--dn-size-current-height) * 0.1875)
+    calc(var(--dn-size-current-height) * 0.25);
   transition:
     border-color 120ms ease,
     box-shadow 120ms ease;
@@ -18,16 +18,16 @@
 }
 
 [data-dn-presentation="input"][data-dn-size] {
-  font-size: var(--dn-size-current-control-font);
-  line-height: var(--dn-size-current-control-line);
-  min-height: var(--dn-size-current-control-height);
+  font-size: var(--dn-size-current-font);
+  line-height: var(--dn-size-current-line);
+  min-height: var(--dn-size-current-height);
 }
 
 textarea[data-dn-presentation="input"] {
   field-sizing: content;
   height: auto;
   min-height: 4.75rem;
-  padding-block: calc(var(--dn-size-current-control-height) * 0.1875);
+  padding-block: calc(var(--dn-size-current-height) * 0.1875);
   resize: vertical;
 }
 

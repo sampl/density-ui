@@ -49,7 +49,7 @@
 
 .dn-base-ui-page-navigation-control-has-start,
 .dn-base-ui-page-navigation-control-has-end {
-  gap: var(--dn-size-control-gap);
+  gap: var(--dn-size-current-gap);
 }
 
 .dn-base-ui-page-navigation-control-has-start {
@@ -67,7 +67,7 @@
 .dn-base-ui-page-navigation[data-dn-orientation="horizontal"]
   .dn-base-ui-page-navigation-control {
   justify-content: center;
-  min-height: var(--dn-size-control-height);
+  min-height: var(--dn-size-current-height);
   padding-inline: 0.75rem;
 }
 
@@ -75,7 +75,7 @@
   .dn-base-ui-page-navigation-control {
   width: 100%;
   max-width: 100%;
-  min-height: var(--dn-size-control-height);
+  min-height: var(--dn-size-current-height);
   justify-content: stretch;
 }
 

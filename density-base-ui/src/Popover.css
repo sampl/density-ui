@@ -10,7 +10,7 @@
 
 .dn-base-ui-popover-popup {
   display: grid;
-  gap: var(--dn-size-control-gap);
+  gap: var(--dn-size-current-gap);
   max-width: min(28rem, calc(100vw - 2rem));
 }
 

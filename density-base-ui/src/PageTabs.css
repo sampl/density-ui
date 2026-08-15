@@ -14,9 +14,9 @@
   justify-content: flex-start;
   min-width: 0;
   max-width: 14rem;
-  min-height: var(--dn-size-control-height);
+  min-height: var(--dn-size-current-height);
   margin: 0 0 -1px;
-  padding: var(--dn-size-control-pad) calc(var(--dn-size-control-pad) * 1.5);
+  padding: var(--dn-size-padding) calc(var(--dn-size-padding) * 1.5);
   appearance: none;
   background: var(--dn-color-depth-1);
   border: 1px solid var(--dn-color-border);
@@ -24,8 +24,8 @@
   color: color-mix(in srgb, var(--dn-color-text) 64%, transparent);
   cursor: pointer;
   font: inherit;
-  font-size: var(--dn-size-control-font);
-  line-height: var(--dn-size-control-line);
+  font-size: var(--dn-size-current-font);
+  line-height: var(--dn-size-current-line);
   overflow: hidden;
   text-align: left;
   text-overflow: ellipsis;

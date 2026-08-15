@@ -6,7 +6,7 @@
 }
 .dn-base-ui-chart > .dn-base-ui-section-title {
   font-family: var(--dn-font-family);
-  margin-block-end: var(--dn-size-control-gap);
+  margin-block-end: var(--dn-size-current-gap);
   padding: 0;
 }
 .dn-base-ui-chart-svg {
@@ -65,7 +65,7 @@
   border: 0;
   border-radius: var(--dn-radius-control);
   font-family: var(--dn-font-family);
-  padding: var(--dn-size-control-gap);
+  padding: var(--dn-size-current-gap);
   pointer-events: none;
   position: absolute;
   transform: translate(-50%, calc(-100% - 6px));

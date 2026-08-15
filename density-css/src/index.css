@@ -1,10 +1,15 @@
+/* Density's global style sheet assembles reset, theme, mechanics, and presentations. */
+/* Import order ensures user-configurable values exist before internal aliases consume them. */
+/* Consumers should import this entrypoint rather than individual implementation files. */
+
 /* Dependencies */
 @import "modern-normalize/modern-normalize.css";
 
+/* Default theme */
+@import "./theme.css";
+
 /* Core */
-@import "./colors.css";
-@import "./tokens.css";
-@import "./sizes.css";
+@import "./internal.css";
 
 /* Presentation */
 @import "./presentation-button.css";

@@ -4,13 +4,13 @@
 
 .dn-base-ui-combobox-popup {
   display: grid;
-  gap: calc(var(--dn-size-control-gap) * 0.35);
+  gap: calc(var(--dn-size-current-gap) * 0.35);
   min-width: var(--anchor-width);
 }
 
 .dn-base-ui-combobox-list {
   display: grid;
-  gap: calc(var(--dn-size-control-gap) * 0.35);
+  gap: calc(var(--dn-size-current-gap) * 0.35);
 }
 
 .dn-base-ui-combobox-item {
@@ -20,14 +20,14 @@
 .dn-base-ui-combobox-item-indicator {
   display: inline-grid;
   place-items: center;
-  min-width: calc(var(--dn-size-control-font) * 1.25);
+  min-width: calc(var(--dn-size-current-font) * 1.25);
   color: var(--dn-color-accent);
 }
 
 .dn-base-ui-combobox-empty {
   color: var(--dn-color-text-secondary);
-  font-size: var(--dn-size-control-font);
-  line-height: var(--dn-size-control-line);
-  padding: calc(var(--dn-size-control-gap) * 0.75)
-    calc(var(--dn-size-control-gap) * 1.25);
+  font-size: var(--dn-size-current-font);
+  line-height: var(--dn-size-current-line);
+  padding: calc(var(--dn-size-current-gap) * 0.75)
+    calc(var(--dn-size-current-gap) * 1.25);
 }

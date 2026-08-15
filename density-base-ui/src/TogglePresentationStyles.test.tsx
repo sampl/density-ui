@@ -23,9 +23,9 @@ const controlSizeProperties = [
 ] as const;
 
 const controlSizeTokens = [
-  "--dn-size-current-control-font",
-  "--dn-size-current-control-height",
-  "--dn-size-current-control-line",
+  "--dn-size-current-font",
+  "--dn-size-current-height",
+  "--dn-size-current-line",
 ] as const;
 
 const groupedControlRadiusProperties = [
@@ -36,10 +36,14 @@ const groupedControlRadiusProperties = [
   "border-end-end-radius",
 ] as const;
 
+const densityThemeCss = readFileSync("../density-css/src/theme.css", "utf8");
+const densityInternalCss = readFileSync("../density-css/src/internal.css", "utf8");
+
 beforeAll(() => {
   const style = document.createElement("style");
   style.textContent = [
-    readFileSync("../density-css/src/sizes.css", "utf8"),
+    densityThemeCss,
+    densityInternalCss,
     readFileSync("../density-css/src/presentation-button.css", "utf8"),
     readFileSync("../density-css/src/presentation-button-group.css", "utf8"),
     readFileSync(
@@ -229,6 +233,15 @@ const winningGroupedControlRadiusDeclarations = (element: HTMLElement) =>
   winningDeclarations(element, groupedControlRadiusProperties);
 
 describe("toggle presentation styles", () => {
+  it("separates public size primitives from derived size context", () => {
+    expect(densityThemeCss).toContain("--dn-size-md-font: 0.875rem;");
+    expect(densityThemeCss).not.toContain("--dn-size-current-font:");
+    expect(densityInternalCss).toContain(
+      "--dn-size-current-font: var(--dn-size-md-font);",
+    );
+    expect(densityInternalCss).not.toContain("--dn-size-md-font: 0.875rem;");
+  });
+
   it.each(densitySizes)(
     "inherits %s group sizing like an explicit child toggle size",
     (size) => {
@@ -260,8 +273,8 @@ describe("toggle presentation styles", () => {
         matchedControlSizeDeclarations(explicitToggle),
       );
       expect(winningControlSizeDeclarations(inheritedToggle)).toMatchObject({
-        "font-size": "var(--dn-size-current-control-font)",
-        "line-height": "var(--dn-size-current-control-line)",
+        "font-size": "var(--dn-size-current-font)",
+        "line-height": "var(--dn-size-current-line)",
       });
     },
   );

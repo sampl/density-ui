@@ -21,7 +21,7 @@ describe("Toolbar", () => {
     expect(toolbar?.getAttribute("aria-label")).toBe("Document actions");
     expect(toolbar?.getAttribute("data-dn-padding")).toBe("md");
     expect((toolbar as HTMLElement | null)?.style.padding).toBe(
-      "var(--dn-size-control-pad)",
+      "var(--dn-size-padding)",
     );
     expect((toolbar as HTMLElement | null)?.style.gridTemplateColumns).toBe(
       "1fr auto 1fr",
@@ -77,6 +77,6 @@ describe("Toolbar", () => {
     expect(toolbar.getAttribute("data-dn-depth")).toBe("3");
     expect(toolbar.getAttribute("data-dn-padding")).toBe("none");
     expect(toolbar.getAttribute("data-dn-size")).toBe("lg");
-    expect(toolbar.style.padding).toBe("var(--dn-size-control-pad)");
+    expect(toolbar.style.padding).toBe("var(--dn-size-padding)");
   });
 });

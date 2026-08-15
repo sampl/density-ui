@@ -10,7 +10,7 @@ describe("ChatInput", () => {
     const composer = container.firstElementChild as HTMLElement;
     expect(composer.getAttribute("data-dn-presentation")).toBe("input");
     expect(composer.getAttribute("data-dn-padding")).toBe("md");
-    expect(composer.style.padding).toBe("var(--dn-size-control-pad)");
+    expect(composer.style.padding).toBe("var(--dn-size-padding)");
   });
 
   it("passes emphasis to the composer wrapper", () => {

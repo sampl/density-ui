@@ -1,14 +1,18 @@
+/* Density's Stylelint rule protects the public token contract in CSS. */
+/* Theme values may be literal; implementation files must consume registered tokens. */
+/* It also prevents accidental custom properties outside the Density namespace. */
+
 import stylelint from "stylelint";
 import { densityVariableNames } from "./variables.mjs";
 
 const ruleName = "density/no-rogue-tokens";
 const messages = stylelint.utils.ruleMessages(ruleName, {
   rejectedColor: (value) =>
-    `Unexpected literal color "${value}". Define color values in colors.css and use density-css variables elsewhere.`,
+    `Unexpected literal color "${value}". Define color values in theme.css and use Density variables elsewhere.`,
   rejectedFontSize: (value) =>
-    `Unexpected literal font size "${value}". Define sizes in sizes.css or tokens.css and use density-css variables elsewhere.`,
+    `Unexpected literal font size "${value}". Define theme values in theme.css and use Density variables elsewhere.`,
   rejectedToken: (property) =>
-    `Unexpected token definition "${property}". Define size tokens in sizes.css or tokens.css.`,
+    `Unexpected token definition "${property}". Define theme tokens in theme.css.`,
   rejectedVariableNamespace: (property) =>
     `Unexpected custom property "${property}". Density custom properties must use the --dn- namespace.`,
   rejectedVariable: (property) =>
@@ -33,9 +37,9 @@ const variableReferencePattern = /var\(\s*(--[A-Za-z0-9_-]+)/g;
 const registeredVariables = new Set(densityVariableNames);
 
 const getFileName = (root) => root.source?.input.file ?? "";
-const isColorTokenFile = (fileName) => fileName.endsWith("colors.css");
+const isThemeFile = (fileName) => fileName.endsWith("theme.css");
 const isSizeTokenFile = (fileName) =>
-  fileName.endsWith("sizes.css") || fileName.endsWith("tokens.css");
+  isThemeFile(fileName) || fileName.endsWith("internal.css");
 
 const report = ({ declaration, message, result, severity, word }) => {
   stylelint.utils.report({
@@ -55,7 +59,7 @@ const rule = stylelint.createPlugin(ruleName, (enabled, options = {}) => {
     }
 
     const fileName = getFileName(root);
-    const allowColorLiterals = isColorTokenFile(fileName);
+    const allowColorLiterals = isThemeFile(fileName);
     const allowSizeLiterals = isSizeTokenFile(fileName);
     const severity = options.severity;
     const enforceVariableContract = options.enforceVariableContract !== false;

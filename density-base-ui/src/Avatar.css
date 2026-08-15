@@ -11,16 +11,16 @@
   color: var(--dn-color-text);
   display: inline-grid;
   flex: 0 0 auto;
-  font-size: calc(var(--dn-size-current-control-font) * 0.85);
+  font-size: calc(var(--dn-size-current-font) * 0.85);
   font-weight: 500;
-  height: var(--dn-size-current-control-height);
+  height: var(--dn-size-current-height);
   justify-content: center;
   line-height: 1;
   overflow: hidden;
   text-transform: uppercase;
   user-select: none;
   vertical-align: middle;
-  width: var(--dn-size-current-control-height);
+  width: var(--dn-size-current-height);
 }
 
 .dn-base-ui-avatar-image {

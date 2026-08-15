@@ -6,9 +6,9 @@
 .dn-base-ui-chat-message-footer {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--dn-size-control-gap);
+  gap: var(--dn-size-current-gap);
   align-items: center;
-  margin-top: calc(var(--dn-size-control-gap) * 0.75);
+  margin-top: calc(var(--dn-size-current-gap) * 0.75);
   color: var(--dn-color-text-secondary);
   font-size: var(--dn-size-xs-font);
   line-height: var(--dn-size-xs-line);
@@ -16,7 +16,7 @@
 
 .dn-base-ui-chat-message-actions {
   display: inline-flex;
-  gap: calc(var(--dn-size-control-gap) * 0.5);
+  gap: calc(var(--dn-size-current-gap) * 0.5);
 }
 
 .dn-base-ui-chat-message[data-dn-author="user"]

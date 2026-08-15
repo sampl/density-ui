@@ -1,6 +1,6 @@
-/* Density color tokens keep theme palettes separate from presentation CSS. */
-/* Tokens are grouped by the component or semantic surface that consumes them. */
-/* Keep raw color values in this file so the color linter can protect the rest of the package. */
+/* User-configurable Density theme values live here. */
+/* This file defines raw colors, typography, shape, and primitive size values. */
+/* Internal aliases and attribute mappings belong in internal.css instead. */
 
 :root,
 :where([data-density-color-mode="light"]) {
@@ -178,9 +178,9 @@
   --dn-color-chart-series-6: #65a30d;
 
   /* Control tokens */
-  --dn-color-control-primary: #111827;
-  --dn-color-control-primary-hover: #1f2937;
-  --dn-color-control-primary-active: #374151;
+  --dn-color-primary: #111827;
+  --dn-color-primary-hover: #1f2937;
+  --dn-color-primary-active: #374151;
 
   /* Diagnostic and focus tokens */
   --dn-color-debug: #dc2626;
@@ -211,7 +211,32 @@
   --dn-color-text: #111827;
   --dn-color-text-secondary: #4b5563;
   --dn-color-text-inverted: #ffffff;
-  color-scheme: light;
+}
+
+:root {
+  --dn-font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --dn-font-family-mono:
+    "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --dn-radius-control: 6px;
+  --dn-size-padding: 0.375rem;
+  --dn-size-2xs-font: 0.6875rem;
+  --dn-size-2xs-line: 0.875rem;
+  --dn-size-xs-font: 0.75rem;
+  --dn-size-xs-line: 1rem;
+  --dn-size-sm-font: 0.8125rem;
+  --dn-size-sm-line: 1rem;
+  --dn-size-md-font: 0.875rem;
+  --dn-size-md-line: 1.125rem;
+  --dn-size-lg-font: 0.9375rem;
+  --dn-size-lg-line: 1.25rem;
+  --dn-size-xl-font: 1rem;
+  --dn-size-xl-line: 1.375rem;
+  --dn-size-2xl-font: 1.125rem;
+  --dn-size-2xl-line: 1.5rem;
+  --dn-size-3xl-font: 1.25rem;
+  --dn-size-3xl-line: 1.625rem;
 }
 
 :where([data-density-color-mode="dark"]) {
@@ -389,9 +414,9 @@
   --dn-color-chart-series-6: #a3e635;
 
   /* Control tokens */
-  --dn-color-control-primary: #f7f7f8;
-  --dn-color-control-primary-hover: #e5e7eb;
-  --dn-color-control-primary-active: #d1d5db;
+  --dn-color-primary: #f7f7f8;
+  --dn-color-primary-hover: #e5e7eb;
+  --dn-color-primary-active: #d1d5db;
 
   /* Diagnostic and focus tokens */
   --dn-color-debug: #d18484;
@@ -422,38 +447,4 @@
   --dn-color-text: #f7f7f8;
   --dn-color-text-secondary: #d1d5db;
   --dn-color-text-inverted: #17191c;
-  color-scheme: dark;
-}
-
-/* Depth attributes map semantic depth levels to the current color mode. */
-:where([data-dn-depth]) {
-  color: var(--dn-color-text);
-}
-
-:where([data-dn-depth="1"]) {
-  background: var(--dn-color-depth-1);
-}
-
-:where([data-dn-depth="2"]) {
-  background: var(--dn-color-depth-2);
-}
-
-:where([data-dn-depth="3"]) {
-  background: var(--dn-color-depth-3);
-}
-
-:where([data-dn-depth="4"]) {
-  background: var(--dn-color-depth-4);
-}
-
-:where([data-dn-depth="5"]) {
-  background: var(--dn-color-depth-5);
-}
-
-:where([data-dn-depth="6"]) {
-  background: var(--dn-color-depth-6);
-}
-
-:where([data-dn-depth="7"]) {
-  background: var(--dn-color-depth-7);
 }

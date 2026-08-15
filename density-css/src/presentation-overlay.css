@@ -8,7 +8,7 @@
   box-sizing: border-box;
   color: var(--dn-color-text);
   font-family: var(--dn-font-family);
-  padding: var(--dn-size-control-pad);
+  padding: var(--dn-size-padding);
 }
 
 :where([data-dn-presentation="overlay"]) > :first-child {

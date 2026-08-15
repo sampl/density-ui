@@ -37,7 +37,7 @@ describe("SectionTitle", () => {
 
     expect(sectionTitleStyles).toContain("width: 100%");
     expect(sectionTitleStyles).toContain(
-      "column-gap: var(--dn-size-control-gap)",
+      "column-gap: var(--dn-size-current-gap)",
     );
   });
 

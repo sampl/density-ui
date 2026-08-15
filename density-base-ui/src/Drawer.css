@@ -33,7 +33,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--dn-size-control-gap);
+  gap: var(--dn-size-current-gap);
   min-height: 0;
   overflow: auto;
   padding: 0;
@@ -42,7 +42,7 @@
 .dn-base-ui-drawer-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--dn-size-control-gap);
+  gap: var(--dn-size-current-gap);
   justify-content: flex-end;
   margin-top: auto;
 }

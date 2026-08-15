@@ -1,17 +1,17 @@
 .dn-base-ui-progress {
   display: flex;
   flex-direction: column;
-  gap: var(--dn-size-control-gap);
+  gap: var(--dn-size-current-gap);
   color: var(--dn-color-text);
-  font-size: var(--dn-size-control-font);
-  line-height: var(--dn-size-control-line);
+  font-size: var(--dn-size-current-font);
+  line-height: var(--dn-size-current-line);
 }
 
 .dn-base-ui-progress-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--dn-size-control-gap);
+  gap: var(--dn-size-current-gap);
 }
 
 .dn-base-ui-progress-label {
@@ -26,7 +26,7 @@
   position: relative;
   overflow: hidden;
   width: 100%;
-  height: max(0.25rem, calc(var(--dn-size-control-height) * 0.12));
+  height: max(0.25rem, calc(var(--dn-size-current-height) * 0.12));
   border-radius: var(--dn-radius-control);
   background: var(--dn-color-surface);
 }

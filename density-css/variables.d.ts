@@ -10,3 +10,5 @@ export interface DensityVariable {
 
 export const densityVariables: readonly DensityVariable[];
 export const densityVariableNames: readonly DensityVariable["name"][];
+export const densityThemeVariables: readonly DensityVariable[];
+export const densityThemeVariableNames: readonly DensityVariable["name"][];

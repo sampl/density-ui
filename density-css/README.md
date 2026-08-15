@@ -39,15 +39,15 @@ Input-like secondary styles keep their 1px border transparent so controls keep s
 
 Panel styles use `data-dn-border` to draw a full 1px outline. The outline does not affect layout dimensions, and adjoining panels can share the same edge area without doubling layout borders.
 
-A panel is deliberately layout-neutral: it does not set `display`, padding, gap, or a size of its own. It is intended to become a resizable sub-window in complex UIs. Give it the layout mode and any spacing it needs. `data-dn-gap` writes the CSS `gap` property on that element; `data-dn-padding` selects the `--dn-size-control-pad` inset token for a component that consumes it. Neither attribute currently follows the nearest `data-dn-size` scope automatically.
+A panel is deliberately layout-neutral: it does not set `display`, padding, gap, or a size of its own. It is intended to become a resizable sub-window in complex UIs. Give it the layout mode and any spacing it needs. `data-dn-gap` writes the CSS `gap` property on that element; `data-dn-padding` selects the `--dn-size-padding` inset token for a component that consumes it. Neither attribute currently follows the nearest `data-dn-size` scope automatically.
 
 ## Exports
 
 - A CSS file for the Density global styles, including a standard CSS reset
-- A color token file imported by the global CSS entrypoint
+- A theme token file containing every user-configurable custom property
 - Focused CSS modules assembled by the global CSS entrypoint
 - A typed contract module for Density attribute values
-- A typed variable registry for every supported `--dn-*` configuration token
+- Typed registries for all Density custom properties and the documented theme subset
 - Attribute-driven presentation styles:
   - `[data-dn-presentation="button"]` for button-like controls
   - `[data-dn-presentation="button-group"]` for grouped button-like controls
@@ -78,9 +78,9 @@ Component packages may consume these custom properties from private stylesheets 
 
 ## Linting
 
-Color values are defined only in `src/colors.css`. Size and base token values are defined only in `src/sizes.css` and `src/tokens.css`. Other CSS files must use Density variables, enforced by Stylelint.
+Every user-configurable custom property is declared in `src/theme.css`. It contains color modes, font families, control radius, the root padding default, and the type scale. `src/internal.css` contains only derived implementation variables and semantic attribute mappings. Other CSS files must use Density variables, enforced by Stylelint.
 
-Every custom property used by Density CSS must use the `--dn-*` namespace and appear in the `density-css/variables` registry. The registry supplies the configuration reference and records each variable's category, description, owning stylesheet, and public or internal visibility. `pnpm check:variables` verifies that the CSS declarations, `var()` references, and registry agree. `pnpm report:variables` lists declared variables that Density CSS does not currently reference; these remain supported external configuration hooks until reviewed.
+Every custom property used by Density CSS must use the `--dn-*` namespace and appear in the `density-css/variables` registry. `densityThemeVariables` is the user-configurable subset and exactly matches the declarations in `src/theme.css`; `densityVariables` also includes internal derived variables for linting. `pnpm check:variables` verifies that CSS declarations, `var()` references, both registries, and `theme.css` agree. `pnpm report:variables` lists declared variables that Density CSS does not currently reference; review these before exposing or removing them.
 
 Review `pnpm report:variables` before removing or reclassifying definition-only configuration hooks.
 
@@ -107,8 +107,7 @@ Panels and sizing
 
 Variables
 
-- Improve how we do inheriting size and emphasis props, keepign support for going one or more levels lower or higher than current for things like chat bubbles, borders, etc.
-- Organize tokens better. we should have a "theme" sheet that defines all the config tokens from the Configuration page. other tokens can be generated interally, which should have an "INTERNAL" prefix. there may be a separate layer for consuming tokens calculated by the css too
+- Improve how we do inheriting size and emphasis props, keeping support for going one or more levels lower or higher than current for things like chat bubbles, borders, etc.
 - CSS variable tokens for shadow sizes, border radius, and semantic surface spacing. Surface padding and content gap should track the current size scope by default, with explicit layout attributes able to override them.
 - Review internal configuration aliases and decide which to stabilize as public tokens, keep implementation-private, hide from configuration docs, or remove.
 

@@ -68,7 +68,7 @@ export const Toolbar = React.forwardRef<HTMLDivElement, ToolbarProps>(
           ...(orientation === "horizontal"
             ? horizontalRootStyle
             : verticalRootStyle),
-          padding: "var(--dn-size-control-pad)",
+          padding: "var(--dn-size-padding)",
         }}
         {...toolbarProps}
       >

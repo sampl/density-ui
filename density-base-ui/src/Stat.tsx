@@ -38,8 +38,8 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
           flexDirection: orientation === "vertical" ? "column" : "row",
           gap:
             orientation === "vertical"
-              ? "calc(var(--dn-size-control-gap) * 0.25)"
-              : "calc(var(--dn-size-control-gap) * 0.5)",
+              ? "calc(var(--dn-size-current-gap) * 0.25)"
+              : "calc(var(--dn-size-current-gap) * 0.5)",
           ...style,
         }}
         {...statProps}
@@ -58,7 +58,7 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
           style={{
             alignItems: "baseline",
             display: "inline-flex",
-            gap: "calc(var(--dn-size-control-gap) * 0.5)",
+            gap: "calc(var(--dn-size-current-gap) * 0.5)",
             whiteSpace: "nowrap",
           }}
         >

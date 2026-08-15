@@ -36,9 +36,9 @@ const colorTokenNames = [
   "chart-series-4",
   "chart-series-5",
   "chart-series-6",
-  "control-primary",
-  "control-primary-active",
-  "control-primary-hover",
+  "primary",
+  "primary-active",
+  "primary-hover",
   "debug",
   "depth-1",
   "depth-2",
@@ -70,31 +70,10 @@ const sizeTokenNames = [
   "3xl-line",
   "2xl-font",
   "2xl-line",
-  "control-font",
-  "control-gap",
-  "control-height",
-  "control-line",
-  "control-pad",
-  "current-font",
-  "current-line",
-  "current-control-font",
-  "current-control-gap",
-  "current-control-height",
-  "current-control-line",
-  "step-down-font",
-  "step-down-line",
-  "step-down-control-font",
-  "step-down-control-gap",
-  "step-down-control-height",
-  "step-down-control-line",
-  "label-font",
-  "label-line",
   "lg-font",
   "lg-line",
   "md-font",
   "md-line",
-  "number-font",
-  "number-line",
   "sm-font",
   "sm-line",
   "xl-font",
@@ -103,9 +82,20 @@ const sizeTokenNames = [
   "xs-line",
 ];
 
+const internalSizeTokenNames = [
+  "current-font",
+  "current-line",
+  "current-gap",
+  "current-height",
+  "step-down-font",
+  "step-down-line",
+];
+
+// Builds consistent documentation from a Density token name and subject.
 const toDescription = (name, subject) =>
   `${subject} ${name.replace(/^--dn-(?:color-|size-)?/, "").replaceAll("-", " ")}.`;
 
+// Creates the immutable metadata record shared by validation and documentation.
 const createVariable = ({
   name,
   category,
@@ -126,7 +116,7 @@ const colorVariables = [
       name: `--dn-color-${name}`,
       category: name.startsWith("chart-") ? "Charts" : "Color",
       description: toDescription(`--dn-color-${name}`, "Configures the"),
-      owner: "src/colors.css",
+      owner: "src/theme.css",
       visibility: "public",
     }),
   ),
@@ -137,7 +127,7 @@ const colorVariables = [
           name: `--dn-color-button-${emphasis}-${state}-${channel}`,
           category: "Button colors",
           description: `Configures the ${channel} color for ${emphasis} buttons in their ${state} state.`,
-          owner: "src/colors.css",
+          owner: "src/theme.css",
           visibility: "public",
         }),
       ),
@@ -145,13 +135,13 @@ const colorVariables = [
   ),
 ];
 
-const foundationVariables = [
+const themeFoundationVariables = [
   ...sizeTokenNames.map((name) =>
     createVariable({
       name: `--dn-size-${name}`,
       category: "Sizing and typography",
       description: toDescription(`--dn-size-${name}`, "Configures the"),
-      owner: "src/sizes.css",
+      owner: "src/theme.css",
       visibility: "public",
     }),
   ),
@@ -159,29 +149,49 @@ const foundationVariables = [
     name: "--dn-font-family",
     category: "Typography",
     description: "Configures the interface font family.",
-    owner: "src/tokens.css",
+    owner: "src/theme.css",
     visibility: "public",
   }),
   createVariable({
     name: "--dn-font-family-mono",
     category: "Typography",
     description: "Configures the monospaced font family.",
-    owner: "src/tokens.css",
+    owner: "src/theme.css",
     visibility: "public",
   }),
   createVariable({
     name: "--dn-radius-control",
     category: "Shape",
     description: "Configures the control corner radius.",
-    owner: "src/tokens.css",
+    owner: "src/theme.css",
     visibility: "public",
   }),
   createVariable({
+    name: "--dn-size-padding",
+    category: "Sizing and typography",
+    description: "Configures the default layout padding.",
+    owner: "src/theme.css",
+    visibility: "public",
+  }),
+];
+
+const internalSizeVariables = internalSizeTokenNames.map((name) =>
+  createVariable({
+    name: `--dn-size-${name}`,
+    category: "Size aliases",
+    description: `Internal inherited size alias for ${name.replaceAll("-", " ")}.`,
+    owner: "src/internal.css",
+    visibility: "internal",
+  }),
+);
+
+const internalTokenVariables = [
+  createVariable({
     name: "--dn-shadow-focus",
     category: "Effects",
-    description: "Configures the focus-ring shadow.",
-    owner: "src/tokens.css",
-    visibility: "public",
+    description: "Internal focus-ring shadow derived from the theme focus color.",
+    owner: "src/internal.css",
+    visibility: "internal",
   }),
 ];
 
@@ -224,13 +234,23 @@ const emphasisAliases = [
   }),
 );
 
-export const densityVariables = Object.freeze([
+export const densityThemeVariables = Object.freeze([
   ...colorVariables,
-  ...foundationVariables,
+  ...themeFoundationVariables,
+]);
+
+export const densityVariables = Object.freeze([
+  ...densityThemeVariables,
+  ...internalSizeVariables,
+  ...internalTokenVariables,
   ...buttonAliases,
   ...emphasisAliases,
 ]);
 
 export const densityVariableNames = Object.freeze(
   densityVariables.map((variable) => variable.name),
+);
+
+export const densityThemeVariableNames = Object.freeze(
+  densityThemeVariables.map((variable) => variable.name),
 );

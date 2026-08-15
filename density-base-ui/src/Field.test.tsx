@@ -30,7 +30,7 @@ describe("field labels and hints", () => {
         ?.getAttribute("data-dn-field-orientation"),
     ).toBe("horizontal");
     expect(fieldStyles).toMatch(
-      /\[data-dn-field-orientation="horizontal"\][\s\S]*?>\s*\.dn-base-ui-field-label\s*\{[\s\S]*?padding-block-start:\s*calc\([\s\S]*?var\(--dn-size-current-control-height\)[\s\S]*?var\(--dn-size-step-down-line\)[\s\S]*?\/\s*2[\s\S]*?\);/,
+      /\[data-dn-field-orientation="horizontal"\][\s\S]*?>\s*\.dn-base-ui-field-label\s*\{[\s\S]*?padding-block-start:\s*calc\([\s\S]*?var\(--dn-size-current-height\)[\s\S]*?var\(--dn-size-step-down-line\)[\s\S]*?\/\s*2[\s\S]*?\);/,
     );
   });
 

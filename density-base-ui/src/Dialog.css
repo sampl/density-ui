@@ -16,7 +16,7 @@
   left: 50%;
   display: grid;
   width: min(28rem, calc(100vw - 2rem));
-  gap: var(--dn-size-control-gap);
+  gap: var(--dn-size-current-gap);
   max-height: calc(100vh - 2rem);
   overflow: auto;
   transform: translate(-50%, -50%);
@@ -25,7 +25,7 @@
 .dn-base-ui-dialog-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--dn-size-control-gap);
+  gap: var(--dn-size-current-gap);
   justify-content: flex-end;
 }
 

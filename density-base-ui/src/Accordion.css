@@ -88,12 +88,12 @@
 .dn-base-ui-accordion-header-end {
   align-items: center;
   display: flex;
-  gap: var(--dn-size-control-gap);
+  gap: var(--dn-size-current-gap);
 }
 
 .dn-base-ui-accordion-chevron-icon--start {
   /* Intentionally overlaps nearby whitespace to keep the chevron visually aligned with its edge. */
-  margin-inline-start: calc(var(--dn-size-control-gap) * -0.25);
+  margin-inline-start: calc(var(--dn-size-current-gap) * -0.25);
 }
 
 .dn-base-ui-accordion-header[data-panel-open]

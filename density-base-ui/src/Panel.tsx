@@ -63,8 +63,8 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
         style={{
           display: "flex",
           flexDirection: orientation === "horizontal" ? "row" : "column",
-          gap: gap == null ? "var(--dn-size-control-gap)" : undefined,
-          padding: "var(--dn-size-control-pad)",
+          gap: gap == null ? "var(--dn-size-current-gap)" : undefined,
+          padding: "var(--dn-size-padding)",
           width: "100%",
           ...style,
         }}

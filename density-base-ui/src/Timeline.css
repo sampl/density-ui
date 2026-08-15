@@ -1,6 +1,6 @@
 .dn-base-ui-timeline {
   display: grid;
-  gap: var(--dn-size-control-gap);
+  gap: var(--dn-size-current-gap);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -9,7 +9,7 @@
 .dn-base-ui-timeline-item {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: calc(var(--dn-size-control-gap) * 1.4);
+  gap: calc(var(--dn-size-current-gap) * 1.4);
   min-width: 0;
 }
 
@@ -21,9 +21,9 @@
   .dn-base-ui-timeline-item:not(:last-child)::before {
   position: absolute;
   z-index: 0;
-  inset-inline-start: calc((var(--dn-size-control-gap) * 0.5) - 0.5px);
-  inset-block-start: calc(var(--dn-size-control-gap) * 1.6);
-  inset-block-end: calc(var(--dn-size-control-gap) * -1.6);
+  inset-inline-start: calc((var(--dn-size-current-gap) * 0.5) - 0.5px);
+  inset-block-start: calc(var(--dn-size-current-gap) * 1.6);
+  inset-block-end: calc(var(--dn-size-current-gap) * -1.6);
   width: 1px;
   background: var(--dn-color-border);
   content: "";
@@ -40,21 +40,21 @@
   color: var(--dn-color-text-secondary);
   display: inline-grid;
   justify-content: center;
-  min-height: var(--dn-size-label-line);
-  min-width: var(--dn-size-control-gap);
-  padding-block-start: calc(var(--dn-size-control-gap) * 1.2);
+  min-height: var(--dn-size-current-line);
+  min-width: var(--dn-size-current-gap);
+  padding-block-start: calc(var(--dn-size-current-gap) * 1.2);
 }
 
 .dn-base-ui-timeline-content {
   display: grid;
-  gap: calc(var(--dn-size-control-gap) * 0.25);
+  gap: calc(var(--dn-size-current-gap) * 0.25);
   min-width: 0;
 }
 
 .dn-base-ui-timeline-title-row {
   align-items: baseline;
   display: flex;
-  gap: var(--dn-size-control-gap);
+  gap: var(--dn-size-current-gap);
   justify-content: space-between;
   min-width: 0;
 }
