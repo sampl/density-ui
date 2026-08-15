@@ -100,6 +100,13 @@ Review `pnpm report:variables` before removing or reclassifying definition-only 
 
 ## Public beta
 
+Real semantic color vars
+
+More style options for page tabs
+Page nav and tabs should live in something that can overflow? Panel? Accordion too? Toolbar?
+
+Or break out lots of utils for start middle end, overflows, etc
+
 Panels and sizing
 
 - Define size-derived surface rhythm: padding defaults to about 1.5 times the content gap, while `none` remains an immediate override for either value. Decide whether this lives in layout attributes/utilities, components, or both.

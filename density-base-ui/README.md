@@ -133,6 +133,25 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 
 ### Public beta
 
+How to handle
+
+- Use more Panels and add more view-like props? Separate from Toolbar
+- Borders, padding/margin, etc
+
+Replace title on panel, show an example with toolbar.
+
+Toolbar - has children start end but more global and centered?
+
+Remove card, add dn border (card, round, border, shadow, inset
+
+More mobile support
+Avatar roundedness - dn-rounded?
+Borderless/padding less inputs
+Alerts
+More tables
+
+Base borders, shadows, even text color on bg color/depth?
+
 Component fixes
 
 - animate numbers, and make number presentation and stat components not monospace by default
@@ -157,6 +176,7 @@ Component fixes
 - Add advanced vertical PageNavigation patterns for nested, collapsible, or richer sidebar menus.
 - Consider making Tree chevrons opt-in by default, and standardize Accordion and Tree interaction presentations with PageNavigation, ListItem, and Button.
 - Indent prop for tree padding
+- Ensure that the section tabs have a padding prop, and that it's set to md for the tabs in the IDE example ("terminal", problems, output)
 
 New components
 
