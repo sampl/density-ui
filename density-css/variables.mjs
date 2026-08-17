@@ -40,6 +40,7 @@ const colorTokenNames = [
   "primary-active",
   "primary-hover",
   "debug",
+  "destructive",
   "depth-1",
   "depth-2",
   "depth-3",

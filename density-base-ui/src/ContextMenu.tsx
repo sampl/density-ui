@@ -29,6 +29,7 @@ export type ContextMenuItem =
       id: string;
       label: React.ReactNode;
       disabled?: boolean;
+      destructive?: boolean;
       onClick?: () => void;
     }
   | {
@@ -94,6 +95,7 @@ export const ContextMenu = (props: ContextMenuProps) => {
                   data-dn-emphasis={emphasis}
                   data-dn-presentation={presentation}
                   size={size}
+                  data-dn-destructive={item.destructive ? "" : undefined}
                 />
               );
             })}

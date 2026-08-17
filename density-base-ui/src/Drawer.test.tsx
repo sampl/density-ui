@@ -113,4 +113,28 @@ describe("Drawer", () => {
     expect(await screen.findByText("Controlled content")).toBeTruthy();
     expect(screen.getAllByRole("button", { name: "Close" })).toHaveLength(1);
   });
+
+  it("marks only destructive actions", async () => {
+    render(
+      <Drawer
+        open
+        onOpenChange={() => {}}
+        actions={[
+          { label: "Cancel" },
+          { label: "Delete project", destructive: true },
+        ]}
+      />,
+    );
+
+    expect(
+      (await screen.findByRole("button", { name: "Delete project" })).getAttribute(
+        "data-dn-destructive",
+      ),
+    ).toBe("");
+    expect(
+      screen.getByRole("button", { name: "Cancel" }).hasAttribute(
+        "data-dn-destructive",
+      ),
+    ).toBe(false);
+  });
 });

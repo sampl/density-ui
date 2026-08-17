@@ -276,6 +276,164 @@
   --dn-button-text: var(--dn-color-text-tertiary);
 }
 
+/* Destructive is local to a button so an action marker cannot recolor descendants. */
+:where([data-dn-presentation="button"][data-dn-destructive]) {
+  --dn-button-active-background: var(--dn-color-destructive);
+  --dn-button-active-border: var(--dn-color-destructive);
+  --dn-button-active-icon: var(--dn-color-text-inverted);
+  --dn-button-active-text: var(--dn-color-text-inverted);
+  --dn-button-background: var(--dn-color-destructive);
+  --dn-button-border: var(--dn-color-destructive);
+  --dn-button-disabled-background: var(--dn-color-destructive);
+  --dn-button-disabled-border: var(--dn-color-destructive);
+  --dn-button-disabled-icon: var(--dn-color-text-inverted);
+  --dn-button-disabled-text: var(--dn-color-text-inverted);
+  --dn-button-focus-background: var(--dn-color-destructive);
+  --dn-button-focus-border: var(--dn-color-destructive);
+  --dn-button-focus-icon: var(--dn-color-text-inverted);
+  --dn-button-focus-text: var(--dn-color-text-inverted);
+  --dn-button-hover-background: var(--dn-color-destructive);
+  --dn-button-hover-border: var(--dn-color-destructive);
+  --dn-button-hover-icon: var(--dn-color-text-inverted);
+  --dn-button-hover-text: var(--dn-color-text-inverted);
+  --dn-button-icon: var(--dn-color-text-inverted);
+  --dn-button-selected-active-background: var(--dn-color-destructive);
+  --dn-button-selected-active-border: var(--dn-color-destructive);
+  --dn-button-selected-active-icon: var(--dn-color-text-inverted);
+  --dn-button-selected-active-text: var(--dn-color-text-inverted);
+  --dn-button-selected-background: var(--dn-color-destructive);
+  --dn-button-selected-border: var(--dn-color-destructive);
+  --dn-button-selected-icon: var(--dn-color-text-inverted);
+  --dn-button-selected-text: var(--dn-color-text-inverted);
+  --dn-button-text: var(--dn-color-text-inverted);
+}
+
+:where(
+  [data-dn-presentation="button"][data-dn-destructive][data-dn-emphasis="outline"]
+) {
+  --dn-button-active-background: color-mix(
+    in srgb,
+    var(--dn-color-destructive) 18%,
+    transparent
+  );
+  --dn-button-active-border: var(--dn-color-destructive);
+  --dn-button-active-icon: var(--dn-color-destructive);
+  --dn-button-active-text: var(--dn-color-destructive);
+  --dn-button-background: transparent;
+  --dn-button-border: var(--dn-color-destructive);
+  --dn-button-disabled-background: transparent;
+  --dn-button-disabled-border: color-mix(
+    in srgb,
+    var(--dn-color-destructive) 45%,
+    transparent
+  );
+  --dn-button-disabled-icon: color-mix(
+    in srgb,
+    var(--dn-color-destructive) 45%,
+    transparent
+  );
+  --dn-button-disabled-text: color-mix(
+    in srgb,
+    var(--dn-color-destructive) 45%,
+    transparent
+  );
+  --dn-button-focus-background: color-mix(
+    in srgb,
+    var(--dn-color-destructive) 10%,
+    transparent
+  );
+  --dn-button-focus-border: var(--dn-color-destructive);
+  --dn-button-focus-icon: var(--dn-color-destructive);
+  --dn-button-focus-text: var(--dn-color-destructive);
+  --dn-button-hover-background: color-mix(
+    in srgb,
+    var(--dn-color-destructive) 10%,
+    transparent
+  );
+  --dn-button-hover-border: var(--dn-color-destructive);
+  --dn-button-hover-icon: var(--dn-color-destructive);
+  --dn-button-hover-text: var(--dn-color-destructive);
+  --dn-button-icon: var(--dn-color-destructive);
+  --dn-button-selected-active-background: color-mix(
+    in srgb,
+    var(--dn-color-destructive) 18%,
+    transparent
+  );
+  --dn-button-selected-active-border: var(--dn-color-destructive);
+  --dn-button-selected-active-icon: var(--dn-color-destructive);
+  --dn-button-selected-active-text: var(--dn-color-destructive);
+  --dn-button-selected-background: color-mix(
+    in srgb,
+    var(--dn-color-destructive) 10%,
+    transparent
+  );
+  --dn-button-selected-border: var(--dn-color-destructive);
+  --dn-button-selected-icon: var(--dn-color-destructive);
+  --dn-button-selected-text: var(--dn-color-destructive);
+  --dn-button-text: var(--dn-color-destructive);
+}
+
+:where(
+  [data-dn-presentation="button"][data-dn-destructive][data-dn-emphasis^="ghost"]
+) {
+  --dn-button-active-background: color-mix(
+    in srgb,
+    var(--dn-color-destructive) 18%,
+    transparent
+  );
+  --dn-button-active-border: transparent;
+  --dn-button-active-icon: var(--dn-color-destructive);
+  --dn-button-active-text: var(--dn-color-destructive);
+  --dn-button-background: transparent;
+  --dn-button-border: transparent;
+  --dn-button-disabled-background: transparent;
+  --dn-button-disabled-border: transparent;
+  --dn-button-disabled-icon: color-mix(
+    in srgb,
+    var(--dn-color-destructive) 45%,
+    transparent
+  );
+  --dn-button-disabled-text: color-mix(
+    in srgb,
+    var(--dn-color-destructive) 45%,
+    transparent
+  );
+  --dn-button-focus-background: color-mix(
+    in srgb,
+    var(--dn-color-destructive) 10%,
+    transparent
+  );
+  --dn-button-focus-border: transparent;
+  --dn-button-focus-icon: var(--dn-color-destructive);
+  --dn-button-focus-text: var(--dn-color-destructive);
+  --dn-button-hover-background: color-mix(
+    in srgb,
+    var(--dn-color-destructive) 10%,
+    transparent
+  );
+  --dn-button-hover-border: transparent;
+  --dn-button-hover-icon: var(--dn-color-destructive);
+  --dn-button-hover-text: var(--dn-color-destructive);
+  --dn-button-icon: var(--dn-color-destructive);
+  --dn-button-selected-active-background: color-mix(
+    in srgb,
+    var(--dn-color-destructive) 18%,
+    transparent
+  );
+  --dn-button-selected-active-border: transparent;
+  --dn-button-selected-active-icon: var(--dn-color-destructive);
+  --dn-button-selected-active-text: var(--dn-color-destructive);
+  --dn-button-selected-background: color-mix(
+    in srgb,
+    var(--dn-color-destructive) 10%,
+    transparent
+  );
+  --dn-button-selected-border: transparent;
+  --dn-button-selected-icon: var(--dn-color-destructive);
+  --dn-button-selected-text: var(--dn-color-destructive);
+  --dn-button-text: var(--dn-color-destructive);
+}
+
 :where([data-dn-presentation="button"]):hover {
   --dn-button-background: var(
     --dn-button-hover-background,

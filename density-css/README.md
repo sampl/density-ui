@@ -16,6 +16,7 @@ Density currently supports:
 - `data-density-color-mode` for color mode: `light` or `dark`
 - `data-dn-presentation` for the element shape: `button`, `button-group`, `card`, `content`, `input`, `label`, `number`, `overlay`, `panel`, `pill`, `separator`, or `table`
 - `data-dn-emphasis` for presentation emphasis: `primary`, `secondary`, `outline`, `ghost-primary`, `ghost-secondary`, or `ghost-tertiary`; the named ghost variants preserve ghost geometry with primary, secondary, or tertiary semantic foreground colors
+- `data-dn-destructive` to mark a button-like action as destructive; it is independent of `data-dn-emphasis` and only changes the button presentation
 - `data-dn-depth` for background depth: `1`, `2`, `3`, `4`, `5`, `6`, or `7`
 - `data-dn-size` for control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
 - `data-dn-padding` for layout inset: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
@@ -34,6 +35,8 @@ Presentation emphasis works the same way: `data-dn-emphasis` on an ancestor scop
 Light mode is the default, and `data-density-color-mode="light"` or `data-density-color-mode="dark"` can be set on any ancestor to theme that subtree.
 
 Button color variables are button-specific by emphasis, state, and channel so each `data-dn-emphasis` value can control its own background, text, border, and icon colors. `ghost-secondary` and `ghost-tertiary` reuse the ghost interaction treatment and derive their foreground colors from `--dn-color-text-secondary` and `--dn-color-text-tertiary`.
+
+`data-dn-destructive` is the CSS-owned boolean DOM attribute for destructive actions. It applies only when the same element has `data-dn-presentation="button"`, and combines with every button emphasis. Set `--dn-color-destructive` in each theme to customize its red default.
 
 Chart colors are custom properties, not presentation attributes. Use `--dn-color-chart-series-1` through `--dn-color-chart-series-6` for ordered categorical data, `--dn-color-chart-positive` and `--dn-color-chart-negative` for signed or status data, and `--dn-color-chart-axis`, `--dn-color-chart-grid`, and `--dn-color-chart-label` for chart anatomy. These tokens resolve for both Density color modes; chart components should not introduce literal colors or derive their own theme palette.
 

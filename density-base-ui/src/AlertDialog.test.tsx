@@ -12,7 +12,8 @@ describe("AlertDialog", () => {
         trigger={<a href="#delete">Delete</a>}
         title="Delete project"
         subtitle="This cannot be undone"
-        actions={[{ label: "Delete forever", emphasis: "primary" }]}
+        actions={[{ label: "Cancel deletion", emphasis: "primary" }]}
+        confirmAction={{ label: "Delete forever", emphasis: "primary" }}
         cancelLabel="Keep project"
         emphasis="secondary"
         size="lg"
@@ -50,6 +51,16 @@ describe("AlertDialog", () => {
     expect(
       description.closest(".dn-base-ui-section-title-subtitle"),
     ).toBeTruthy();
+    expect(
+      screen
+        .getByRole("button", { name: "Cancel deletion" })
+        .hasAttribute("data-dn-destructive"),
+    ).toBe(false);
+    expect(
+      screen
+        .getByRole("button", { name: "Delete forever" })
+        .getAttribute("data-dn-destructive"),
+    ).toBe("");
 
     await user.click(screen.getByRole("button", { name: "Delete forever" }));
 
@@ -58,6 +69,23 @@ describe("AlertDialog", () => {
         screen.queryByRole("alertdialog", { name: "Delete project" }),
       ).toBeNull();
     });
+  });
+
+  it("allows confirmAction to opt out of destructive presentation", async () => {
+    render(
+      <AlertDialog
+        open
+        onOpenChange={() => {}}
+        title="Archive project"
+        confirmAction={{ label: "Archive", destructive: false }}
+      />,
+    );
+
+    expect(
+      (await screen.findByRole("button", { name: "Archive" })).hasAttribute(
+        "data-dn-destructive",
+      ),
+    ).toBe(false);
   });
 
   it("applies explicit padding to the visible popup", async () => {

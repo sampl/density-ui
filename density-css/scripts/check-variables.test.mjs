@@ -58,6 +58,54 @@ test("theme registry exactly matches theme.css declarations", async () => {
   assert.deepEqual(report.imaginaryVariables, []);
 });
 
+test("themes expose a destructive color and buttons scope its use", async () => {
+  const [theme, button] = await Promise.all([
+    readFile(new URL("../src/theme.css", import.meta.url), "utf8"),
+    readFile(new URL("../src/presentation-button.css", import.meta.url), "utf8"),
+  ]);
+
+  assert.equal((theme.match(/--dn-color-destructive:/g) ?? []).length, 2);
+  assert.match(theme, /--dn-color-destructive: #dc2626;/);
+  assert.match(theme, /--dn-color-destructive: #f87171;/);
+  const destructiveStart = button.indexOf(
+    ':where([data-dn-presentation="button"][data-dn-destructive])',
+  );
+  const destructiveEnd = button.indexOf("\n}", destructiveStart);
+  const destructive = button.slice(destructiveStart, destructiveEnd);
+
+  assert.ok(destructiveStart >= 0, "defines a destructive button scope");
+  for (const state of [
+    "",
+    "active-",
+    "disabled-",
+    "focus-",
+    "hover-",
+    "selected-",
+    "selected-active-",
+  ]) {
+    assert.match(
+      destructive,
+      new RegExp(`--dn-button-${state}background: var\\(--dn-color-destructive\\)`),
+    );
+  }
+  assert.match(
+    button,
+    /\[data-dn-destructive\]\[data-dn-emphasis="outline"\][\s\S]*--dn-button-background: transparent;[\s\S]*--dn-button-border: var\(--dn-color-destructive\)/,
+  );
+  assert.match(
+    button,
+    /\[data-dn-destructive\]\[data-dn-emphasis\^="ghost"\][\s\S]*--dn-button-background: transparent;[\s\S]*--dn-button-border: transparent;/,
+  );
+  assert.match(
+    button,
+    /\[data-dn-presentation="button"\]\[data-dn-destructive\][\s\S]*--dn-button-disabled-background: var\(--dn-color-destructive\)/,
+  );
+  assert.doesNotMatch(
+    button,
+    /:where\(\[data-dn-destructive\]\) \{/,
+  );
+});
+
 test("rejects rogue, undocumented, imaginary, and unresolved variables", async () => {
   await withCss(
     ":root { --rogue: red; --dn-undocumented: blue; } .example { color: var(--dn-missing); }",

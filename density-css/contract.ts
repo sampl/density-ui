@@ -8,6 +8,9 @@ export const densityEmphases = [
 ] as const;
 export type DensityEmphasis = (typeof densityEmphases)[number];
 
+/** The boolean DOM attribute that marks a destructive presentation action. */
+export const densityDestructiveAttribute = "data-dn-destructive";
+
 export const densityPresentations = [
   "button",
   "button-group",

@@ -26,6 +26,10 @@ export type AlertDialogAction = {
   emphasis?: AlertDialogButtonEmphasis;
 };
 
+export type AlertDialogConfirmAction = AlertDialogAction & {
+  destructive?: boolean;
+};
+
 export type AlertDialogProps = React.ComponentPropsWithoutRef<
   typeof BaseAlertDialog.Root
 > & {
@@ -35,6 +39,7 @@ export type AlertDialogProps = React.ComponentPropsWithoutRef<
   childrenStart?: React.ReactNode;
   childrenEnd?: React.ReactNode;
   actions?: AlertDialogAction[];
+  confirmAction?: AlertDialogConfirmAction;
   children?: React.ReactNode;
   cancelLabel?: React.ReactNode;
   emphasis?: AlertDialogButtonEmphasis;
@@ -51,6 +56,7 @@ export const AlertDialog = (props: AlertDialogProps) => {
     childrenStart,
     childrenEnd,
     actions,
+    confirmAction,
     children,
     cancelLabel = "Cancel",
     emphasis,
@@ -96,9 +102,9 @@ export const AlertDialog = (props: AlertDialogProps) => {
             size={size}
           />
           {children}
-          {actions ? (
+          {actions != null || confirmAction != null ? (
             <div className="dn-base-ui-alert-dialog-actions">
-              {actions.map((action, index) => (
+              {actions?.map((action, index) => (
                 <BaseAlertDialog.Close
                   key={index}
                   data-dn-emphasis={action["emphasis"] ?? "ghost-primary"}
@@ -108,6 +114,20 @@ export const AlertDialog = (props: AlertDialogProps) => {
                   {action.label}
                 </BaseAlertDialog.Close>
               ))}
+              {confirmAction != null ? (
+                <BaseAlertDialog.Close
+                  data-dn-emphasis={
+                    confirmAction.emphasis ?? "ghost-primary"
+                  }
+                  data-dn-presentation="button"
+                  data-dn-size={size}
+                  data-dn-destructive={
+                    confirmAction.destructive === false ? undefined : ""
+                  }
+                >
+                  {confirmAction.label}
+                </BaseAlertDialog.Close>
+              ) : null}
             </div>
           ) : (
             <BaseAlertDialog.Close

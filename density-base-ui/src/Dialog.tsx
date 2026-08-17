@@ -18,6 +18,7 @@ export type DialogPadding = DensityPadding;
 export type DialogAction = {
   label: React.ReactNode;
   emphasis?: DialogButtonEmphasis;
+  destructive?: boolean;
 };
 
 export type DialogProps = React.ComponentPropsWithoutRef<
@@ -96,6 +97,7 @@ export const Dialog = (props: DialogProps) => {
                   data-dn-emphasis={action["emphasis"] ?? "ghost-primary"}
                   data-dn-presentation="button"
                   data-dn-size={size}
+                  data-dn-destructive={action.destructive ? "" : undefined}
                 >
                   {action.label}
                 </BaseDialog.Close>

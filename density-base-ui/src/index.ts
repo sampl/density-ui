@@ -35,6 +35,7 @@ export type {
 export { AlertDialog } from "./AlertDialog";
 export type {
   AlertDialogAction,
+  AlertDialogConfirmAction,
   AlertDialogButtonEmphasis,
   AlertDialogButtonPresentation,
   AlertDialogButtonSize,

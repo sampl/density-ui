@@ -12,7 +12,10 @@ describe("Dialog", () => {
         trigger={<a href="#dialog">Open dialog</a>}
         title="Edit project"
         subtitle="Change project settings"
-        actions={[{ label: "Save changes", emphasis: "primary" }]}
+        actions={[
+          { label: "Save changes", emphasis: "primary" },
+          { label: "Delete project", destructive: true },
+        ]}
         emphasis="secondary"
         size="lg"
       >
@@ -37,6 +40,16 @@ describe("Dialog", () => {
     expect(dialog.textContent).toContain("Change project settings");
     expect(dialog.textContent).toContain("Project settings form");
     expect(screen.getByRole("button", { name: "Save changes" })).toBeTruthy();
+    expect(
+      screen
+        .getByRole("button", { name: "Delete project" })
+        .getAttribute("data-dn-destructive"),
+    ).toBe("");
+    expect(
+      screen
+        .getByRole("button", { name: "Save changes" })
+        .hasAttribute("data-dn-destructive"),
+    ).toBe(false);
 
     const title = screen.getByText("Edit project");
     const description = screen.getByText("Change project settings");

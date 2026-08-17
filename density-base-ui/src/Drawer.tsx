@@ -18,6 +18,7 @@ export type DrawerPadding = DensityPadding;
 export type DrawerAction = {
   label: React.ReactNode;
   emphasis?: DrawerButtonEmphasis;
+  destructive?: boolean;
 };
 
 export type DrawerProps = React.ComponentPropsWithoutRef<
@@ -102,6 +103,9 @@ export const Drawer = (props: DrawerProps) => {
                       data-dn-emphasis={action["emphasis"] ?? "ghost-primary"}
                       data-dn-presentation="button"
                       data-dn-size={size}
+                      data-dn-destructive={
+                        action.destructive ? "" : undefined
+                      }
                     >
                       {action.label}
                     </BaseDrawer.Close>

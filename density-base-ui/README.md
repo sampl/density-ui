@@ -164,6 +164,8 @@ module.exports = {
 ### Public beta
 
 - Replace Panel with View, which covers Panel's former layout props, or differentiate Panel with resizable edges.
+- Create a `Label` component and replace text elements using `data-dn-label` with `<Label>` once it exists.
+- Replace the disparate dialog, drawer, and alert action APIs with one consistent form-actions component or prop model.
 
 Evaluate shared `children`, `childrenStart`, and `childrenEnd` slots for View, Toolbar, and ListItem.
 
