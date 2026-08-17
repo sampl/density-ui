@@ -1,5 +1,6 @@
 .dn-base-ui-tree,
 .dn-base-ui-tree-group {
+  align-content: start;
   display: grid;
   gap: 0;
   width: 100%;

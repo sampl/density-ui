@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import * as React from "react";
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
@@ -37,6 +38,24 @@ function ControlledTree(props: {
 }
 
 describe("Tree", () => {
+  it("aligns its content to the start of its grid container", () => {
+    const treeStyles = readFileSync("./src/Tree.css", "utf8");
+
+    render(
+      <Tree
+        aria-label="Top-aligned files"
+        items={[{ id: "readme", label: "README.md" }]}
+      />,
+    );
+
+    expect(screen.getByRole("treegrid").className).toContain(
+      "dn-base-ui-tree",
+    );
+    expect(treeStyles).toMatch(
+      /\.dn-base-ui-tree,\s*\.dn-base-ui-tree-group\s*\{[^}]*align-content:\s*start;/s,
+    );
+  });
+
   it("controls selection and expansion independently through branch rows", async () => {
     const onSelect = vi.fn();
     const user = userEvent.setup();
