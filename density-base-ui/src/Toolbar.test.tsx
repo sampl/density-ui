@@ -17,6 +17,7 @@ describe("Toolbar", () => {
     const toolbar = screen.getByText("Middle tools").closest("[data-dn-depth]");
     expect(toolbar?.getAttribute("data-dn-depth")).toBe("1");
     expect(toolbar?.getAttribute("data-dn-presentation")).toBe("toolbar");
+    expect(toolbar?.hasAttribute("data-dn-border")).toBe(false);
     expect(toolbar?.hasAttribute("data-dn-size")).toBe(false);
     expect(toolbar?.getAttribute("aria-label")).toBe("Document actions");
     expect(toolbar?.getAttribute("data-dn-padding")).toBe("md");
@@ -69,12 +70,13 @@ describe("Toolbar", () => {
   it("supports explicit Density layout props and ref forwarding", () => {
     const toolbarRef = React.createRef<HTMLDivElement>();
     const { container } = render(
-      <Toolbar depth="3" padding="none" ref={toolbarRef} size="lg" />,
+      <Toolbar border depth="3" padding="none" ref={toolbarRef} size="lg" />,
     );
 
     const toolbar = container.firstElementChild as HTMLElement;
     expect(toolbarRef.current).toBe(toolbar);
     expect(toolbar.getAttribute("data-dn-depth")).toBe("3");
+    expect(toolbar.hasAttribute("data-dn-border")).toBe(true);
     expect(toolbar.getAttribute("data-dn-padding")).toBe("none");
     expect(toolbar.getAttribute("data-dn-size")).toBe("lg");
     expect(toolbar.style.padding).toBe("var(--dn-size-padding)");

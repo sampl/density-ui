@@ -9,6 +9,7 @@ export type ToolbarProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "children"
 > & {
+  border?: ToolbarBorder;
   childrenStart?: React.ReactNode;
   childrenMiddle?: React.ReactNode;
   childrenEnd?: React.ReactNode;
@@ -18,6 +19,7 @@ export type ToolbarProps = Omit<
   padding?: DensityPadding;
 };
 
+export type ToolbarBorder = boolean;
 export type ToolbarOrientation = "horizontal" | "vertical";
 
 const horizontalRootStyle = {
@@ -45,6 +47,7 @@ const slotStyle = {
 export const Toolbar = React.forwardRef<HTMLDivElement, ToolbarProps>(
   (props, ref) => {
     const {
+      border = false,
       childrenStart,
       childrenMiddle,
       childrenEnd,
@@ -59,6 +62,7 @@ export const Toolbar = React.forwardRef<HTMLDivElement, ToolbarProps>(
     return (
       <div
         ref={ref}
+        data-dn-border={border ? "" : undefined}
         data-dn-depth={depth}
         data-dn-padding={padding}
         data-dn-presentation="toolbar"
