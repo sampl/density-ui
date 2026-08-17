@@ -7,13 +7,14 @@ The main package for Density, a design system for data-dense user interfaces. Th
 - `/density-css` - shared token and attribute-driven presentation API for Density
 - `/density-base-ui` - accessible React components that consume Density CSS and own their Base UI-specific anatomy styles
 
+Keep the package-level Code checks sections current as each linting rule evolves.
+
 ---
 
 ## TODO
 
 ## Private alpha
 
-- Add linters
 - Add shared AGENTS.md prompts for each package
 
 ## Public beta

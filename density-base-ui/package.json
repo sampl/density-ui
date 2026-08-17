@@ -6,19 +6,23 @@
   "type": "module",
   "files": [
     "src",
+    "eslint-density-base-ui.mjs",
     "README.md"
   ],
   "exports": {
     ".": {
       "types": "./src/index.ts",
       "import": "./src/index.ts"
+    },
+    "./eslint-plugin": {
+      "import": "./eslint-density-base-ui.mjs"
     }
   },
   "scripts": {
     "ts": "tsc --noEmit",
     "lint": "eslint . && stylelint \"src/**/*.css\"",
     "spellcheck": "cspell . --no-progress",
-    "test": "vitest run"
+    "test": "vitest run && node --test scripts/*.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
@@ -28,8 +32,14 @@
     "react-aria-components": "^1.20.0"
   },
   "peerDependencies": {
+    "eslint": "^9.0.0",
     "react": "^18.2.0 || ^19.0.0",
     "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",

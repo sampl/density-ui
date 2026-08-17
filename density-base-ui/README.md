@@ -114,17 +114,36 @@ Future components should keep the public API high-level:
 - Keep Base UI primitive props internal unless exposing them is necessary for controlled state or accessibility
 - Keep Density prop names consistent with this package and `density-css`
 
-## Linting
+## Code checks
 
-Linting warns when component styles or inline defaults use hard-coded colors or font sizes instead of Density tokens.
+- Internal contributors run:
+  - `pnpm ts` — checks the public React APIs.
+  - `pnpm lint` — ESLint enforces Base UI's controlled-component contract as an error; Stylelint and the Density CSS ESLint plugin report hard-coded colors and font sizes as warnings while the token contract settles.
+  - `pnpm test` — runs Vitest, jsdom, and Testing Library tests that exercise public contracts through user-facing DOM behavior. Runtime tests are split into focused component files, with shared field-label integration coverage kept together. Drawer has coverage for its popup presentation, padding, and content structure.
+  - `pnpm spellcheck`
 
-## Testing
+- Consumers that want Density token guidance:
+  - Install compatible `eslint` and `stylelint` versions alongside `density-css`.
+  - Add the public plugins to their configs with warning severity by default:
 
-Runtime component tests use Vitest, jsdom, and Testing Library to exercise public component contracts through user-facing DOM behavior.
+```js
+// eslint.config.js
+import densityTokens from "density-css/eslint-plugin";
 
-Runtime tests are split into focused component files, with shared field-label integration coverage kept together.
+export default [{ plugins: { density: densityTokens }, rules: { "density/no-rogue-inline-style-tokens": "warn" } }];
+```
 
-Drawer has runtime coverage for its popup presentation, padding, and content structure.
+```js
+// stylelint.config.cjs
+module.exports = {
+  plugins: ["density-css/stylelint-plugin"],
+  rules: { "density/no-rogue-tokens": [true, { severity: "warning" }] },
+};
+```
+
+- `density-base-ui/eslint-plugin` is an optional authoring plugin for projects that deliberately adopt Base UI's controlled-component API rules; it is not part of the default consumer setup.
+
+> **TODO:** Publish consumer-ready presets, and promote Density token findings in this package from warnings to errors after the remaining styles have been migrated.
 
 ---
 

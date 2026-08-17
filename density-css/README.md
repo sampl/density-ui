@@ -76,17 +76,47 @@ Density CSS uses attribute selector blocks as mixin-like style entrypoints for n
 
 Component packages may consume these custom properties from private stylesheets for component-specific anatomy. Keep those rules local until they have more than one real consumer and can be represented by a durable, generic `data-dn-*` API. Do not add public attributes here solely to match one component library's internal DOM structure.
 
-## Linting
+## Code checks
 
-Every user-configurable custom property is declared in `src/theme.css`. It contains color modes, font families, control radius, the root padding default, and the type scale. `src/internal.css` contains only derived implementation variables and semantic attribute mappings. Other CSS files must use Density variables, enforced by Stylelint.
+Run all of these checks before changing the package:
+
+- `pnpm lint` enforces Density CSS conventions as errors for core maintainers. Every user-configurable custom property is declared in `src/theme.css`; `src/internal.css` contains only derived implementation variables and semantic attribute mappings. Other CSS files must use Density variables.
+- `pnpm check:variables` verifies that CSS declarations, `var()` references, both variable registries, and `theme.css` agree. `pnpm report:variables` lists declared variables that Density CSS does not currently reference; review it before removing or reclassifying definition-only configuration hooks.
+- `pnpm ts` type-checks the typed attribute contract and lint-plugin modules without emitting files.
+- `pnpm test` verifies the variable contract, Stylelint rule behavior, ESLint inline-style token behavior, and the public lint-plugin exports.
+- `pnpm spellcheck` checks package documentation and configuration spelling.
 
 Every custom property used by Density CSS must use the `--dn-*` namespace and appear in the `density-css/variables` registry. `densityThemeVariables` is the user-configurable subset and exactly matches the declarations in `src/theme.css`; `densityVariables` also includes internal derived variables for linting. `pnpm check:variables` verifies that CSS declarations, `var()` references, both registries, and `theme.css` agree. `pnpm report:variables` lists declared variables that Density CSS does not currently reference; review these before exposing or removing them.
 
-Review `pnpm report:variables` before removing or reclassifying definition-only configuration hooks.
+Consumers can install compatible `eslint` and `stylelint` versions with `density-css`, then opt into its plugins at warning level while adopting the system:
+
+```js
+// eslint.config.js
+import densityTokens from "density-css/eslint-plugin";
+
+export default [{
+  plugins: { density: densityTokens },
+  rules: {
+    "density/no-rogue-inline-style-tokens": "warn",
+  },
+}];
+```
+
+```js
+// stylelint.config.mjs
+export default {
+  plugins: ["density-css/stylelint-plugin"],
+  rules: {
+    "density/no-rogue-tokens": [true, { severity: "warning" }],
+  },
+};
+```
 
 ---
 
 ## TODO
+
+- **Publish supported consumer presets for ESLint and Stylelint.** Until then, consumers should configure the exported plugins directly as shown above.
 
 ## Private alpha
 

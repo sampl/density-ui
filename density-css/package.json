@@ -6,6 +6,8 @@
   "style": "./src/index.css",
   "files": [
     "contract.ts",
+    "eslint-density-tokens.mjs",
+    "stylelint-density-colors.mjs",
     "variables.d.ts",
     "variables.mjs",
     "README.md",
@@ -24,6 +26,12 @@
     "./variables": {
       "types": "./variables.d.ts",
       "import": "./variables.mjs"
+    },
+    "./eslint-plugin": {
+      "import": "./eslint-density-tokens.mjs"
+    },
+    "./stylelint-plugin": {
+      "import": "./stylelint-density-colors.mjs"
     }
   },
   "scripts": {
@@ -31,12 +39,27 @@
     "report:variables": "node scripts/check-variables.mjs --report",
     "lint": "stylelint \"**/*.css\"",
     "spellcheck": "cspell . --no-progress",
-    "test": "node --test scripts/*.test.mjs"
+    "test": "node --test scripts/*.test.mjs",
+    "ts": "tsc --noEmit"
   },
   "dependencies": {
     "modern-normalize": "^3.0.1"
   },
   "devDependencies": {
-    "stylelint": "latest"
+    "eslint": "^9.39.2",
+    "stylelint": "latest",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "eslint": ">=9.0.0",
+    "stylelint": ">=16.0.0"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    },
+    "stylelint": {
+      "optional": true
+    }
   }
 }
