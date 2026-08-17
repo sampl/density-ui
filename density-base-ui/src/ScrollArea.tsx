@@ -4,6 +4,7 @@ import * as React from "react";
 import "./ScrollArea.css";
 
 export type ScrollAreaOrientation = "vertical" | "horizontal" | "both";
+export type ScrollAreaScrollbarVisibility = "hover" | "always";
 
 export type ScrollAreaProps = Omit<
   React.ComponentPropsWithoutRef<typeof BaseScrollArea.Root>,
@@ -11,12 +12,14 @@ export type ScrollAreaProps = Omit<
 > & {
   children: React.ReactNode;
   orientation?: ScrollAreaOrientation;
+  scrollbarVisibility?: ScrollAreaScrollbarVisibility;
 };
 
 export function ScrollArea({
   children,
   className,
   orientation = "vertical",
+  scrollbarVisibility = "hover",
   ...props
 }: ScrollAreaProps) {
   const showVerticalScrollbar =
@@ -30,6 +33,7 @@ export function ScrollArea({
       className={[
         "dn-base-ui-scroll-area",
         `dn-base-ui-scroll-area-${orientation}`,
+        `dn-base-ui-scroll-area-scrollbar-${scrollbarVisibility}`,
         className,
       ]
         .filter(Boolean)

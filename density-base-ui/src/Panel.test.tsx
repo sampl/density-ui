@@ -98,7 +98,23 @@ describe("Panel", () => {
     );
 
     expect(
-      getByText("Scrollable panel content").closest(".dn-base-ui-scroll-area"),
+      getByText("Scrollable panel content").closest(
+        ".dn-base-ui-scroll-area-scrollbar-hover",
+      ),
+    ).not.toBeNull();
+  });
+
+  it("can keep scrollbars visible", () => {
+    const { getByText } = render(
+      <Panel scroll scrollbarVisibility="always" style={{ height: 120 }}>
+        Persistent scrollbar panel content
+      </Panel>,
+    );
+
+    expect(
+      getByText("Persistent scrollbar panel content").closest(
+        ".dn-base-ui-scroll-area-scrollbar-always",
+      ),
     ).not.toBeNull();
   });
 

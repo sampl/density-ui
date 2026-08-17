@@ -19,6 +19,20 @@
   user-select: none;
 }
 
+.dn-base-ui-scroll-area-scrollbar-hover .dn-base-ui-scroll-area-scrollbar {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.dn-base-ui-scroll-area-scrollbar-hover:hover .dn-base-ui-scroll-area-scrollbar,
+.dn-base-ui-scroll-area-scrollbar-hover:focus-within .dn-base-ui-scroll-area-scrollbar,
+.dn-base-ui-scroll-area-scrollbar-hover .dn-base-ui-scroll-area-scrollbar[data-hovering],
+.dn-base-ui-scroll-area-scrollbar-hover .dn-base-ui-scroll-area-scrollbar[data-scrolling] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 .dn-base-ui-scroll-area-scrollbar[data-orientation="vertical"] {
   width: 0.5rem;
   padding: 0.0625rem;

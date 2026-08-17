@@ -168,6 +168,7 @@ export type {
   PanelOrientation,
   PanelProps,
   PanelScroll,
+  PanelScrollbarVisibility,
   PanelSize,
 } from "./Panel";
 export { View } from "./View";
@@ -211,7 +212,11 @@ export type {
   RadioSize,
 } from "./Radio";
 export { ScrollArea } from "./ScrollArea";
-export type { ScrollAreaOrientation, ScrollAreaProps } from "./ScrollArea";
+export type {
+  ScrollAreaOrientation,
+  ScrollAreaProps,
+  ScrollAreaScrollbarVisibility,
+} from "./ScrollArea";
 export { Skeleton } from "./Skeleton";
 export type { SkeletonProps, SkeletonSize } from "./Skeleton";
 export { Separator } from "./Separator";

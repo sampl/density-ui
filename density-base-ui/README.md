@@ -80,14 +80,14 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `MacTrafficLights` uses native button elements for macOS-style window controls and inherits its surrounding size scope.
 - `PageNavigation` uses a native `nav` landmark and a list of native anchors or buttons for app and page menus. It owns horizontal and vertical layout, controlled active state, disabled items, and leading or trailing item content. Horizontal items hug their contents, while vertical items fill the navigation width. Active items use Button's secondary emphasis; inactive items use `ghost-primary`. Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons.
 - `PageTabs` uses native button elements for document-style tab strips such as editor buffers or terminal pages. Tabs hug their labels and use their size prop for their control geometry.
-- `Panel` composes `View` for its flex layout and defaults to `depth="1"`, `orientation="vertical"`, and `padding="md"`; omit `size` and `emphasis` to inherit presentation scopes. `padding` and `gap` accept `none` or any Density size, `nativeTitle` maps to the DOM title attribute, `scroll` wraps its body in `ScrollArea`, and `border` adds a full outline border.
+- `Panel` composes `View` for its flex layout and defaults to `depth="1"`, `orientation="vertical"`, and `padding="md"`; omit `size` and `emphasis` to inherit presentation scopes. `padding` and `gap` accept `none` or any Density size, `nativeTitle` maps to the DOM title attribute, `scroll` wraps its body in `ScrollArea`, `scrollbarVisibility` defaults to `hover` and accepts `always` for persistent scrubbers, and `border` adds a full outline border.
 - `PieChart` accepts data objects rather than SVG children, requires `aria-label`, measures its frame to preserve circular geometry, separates slices with a 1px background-revealing gap, and uses responsive SVG/D3 internals.
 - `Popover` uses `SectionTitle` for its accessible title and subtitle inside an overlay popup.
 - `PreviewCard` uses `SectionTitle` for its optional title and subtitle inside a hover or focus preview.
 - `Progress` uses its `emphasis` for the indicator color.
 - `Radio` remains available as a compatibility alias for `RadioGroup`.
 - `RadioGroup` accepts `size` for the option size and uses private control anatomy styles; its low-contrast filled control keeps a stable size while its selected dot can overflow it, and keyboard focus adds a focus ring.
-- `ScrollArea` uses transparent tracks and compact, low-contrast thumbs around overflowing content.
+- `ScrollArea` uses transparent tracks and compact, low-contrast thumbs around overflowing content. `scrollbarVisibility` defaults to `hover`, which reveals scrubbers during hover, scrolling, or keyboard focus; set it to `always` for persistent scrubbers.
 - `ScatterPlot` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
 - `SectionTabs` tabs size to their labels and truncate labels only beyond `24rem`.
 - `SectionTitle` renders a title, optional subtitle, and optional start and end slots for section and chart headings; its size and emphasis inherit from the nearest presentation scope unless explicitly set.
@@ -224,15 +224,15 @@ New components
 - Add component: navigation menu
 - Add component: Properties definition list
 - Add component: autocomplete
-- Add component: collapsible
 - Add component: fieldset
 - Add component: form
 - Add component: menu
 - Add component: menubar
 - Add component: meter
 - Add component: otp field
-- Add component: separator
 - Add component: toast
+- Visual component: number animated
+- Visual component: typed text
 
 Misc
 
