@@ -103,9 +103,7 @@ export const Drawer = (props: DrawerProps) => {
                       data-dn-emphasis={action["emphasis"] ?? "ghost-primary"}
                       data-dn-presentation="button"
                       data-dn-size={size}
-                      data-dn-destructive={
-                        action.destructive ? "" : undefined
-                      }
+                      data-dn-destructive={action.destructive ? "" : undefined}
                     >
                       {action.label}
                     </BaseDrawer.Close>

@@ -14,7 +14,7 @@ pnpm install
 Import the package from the consuming application entry style:
 
 ```ts
-import "density-css"
+import "density-css";
 ```
 
 If the project cannot access the source repository, explain that Density has not been published yet and stop before changing dependencies.

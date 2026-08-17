@@ -12,7 +12,10 @@ beforeAll(() => {
 const matchedDeclarations = (element: HTMLElement, property: string) =>
   Array.from(document.styleSheets).flatMap((styleSheet) =>
     Array.from(styleSheet.cssRules).flatMap((rule) => {
-      if (!(rule instanceof CSSStyleRule) || !element.matches(rule.selectorText)) {
+      if (
+        !(rule instanceof CSSStyleRule) ||
+        !element.matches(rule.selectorText)
+      ) {
         return [];
       }
 

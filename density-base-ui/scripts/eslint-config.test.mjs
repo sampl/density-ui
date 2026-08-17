@@ -32,7 +32,10 @@ test("loads Density CSS lint rules through its public subpath", () => {
   );
 
   assert.equal(baseUiRules.plugins.density, densityTokens);
-  assert.equal(baseUiRules.rules["density/no-rogue-inline-style-tokens"], "warn");
+  assert.equal(
+    baseUiRules.rules["density/no-rogue-inline-style-tokens"],
+    "warn",
+  );
 });
 
 test("rejects uncontrolled Base UI component props", async () => {

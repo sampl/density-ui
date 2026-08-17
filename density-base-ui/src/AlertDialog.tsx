@@ -116,9 +116,7 @@ export const AlertDialog = (props: AlertDialogProps) => {
               ))}
               {confirmAction != null ? (
                 <BaseAlertDialog.Close
-                  data-dn-emphasis={
-                    confirmAction.emphasis ?? "ghost-primary"
-                  }
+                  data-dn-emphasis={confirmAction.emphasis ?? "ghost-primary"}
                   data-dn-presentation="button"
                   data-dn-size={size}
                   data-dn-destructive={

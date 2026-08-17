@@ -24,10 +24,10 @@ export const Checkbox = React.forwardRef<
 >((props, ref) => {
   const {
     children,
-  label,
-  hint,
-  fieldOrientation,
-  emphasis,
+    label,
+    hint,
+    fieldOrientation,
+    emphasis,
     size,
     className,
     ...rootProps
@@ -45,9 +45,9 @@ export const Checkbox = React.forwardRef<
       {...rootProps}
     >
       <span aria-hidden className="dn-base-ui-checkbox-control">
-<BaseCheckbox.Indicator className="dn-base-ui-checkbox-indicator">
-  <Checkmark />
-</BaseCheckbox.Indicator>
+        <BaseCheckbox.Indicator className="dn-base-ui-checkbox-indicator">
+          <Checkmark />
+        </BaseCheckbox.Indicator>
       </span>
       {children ? <span data-dn-presentation="label">{children}</span> : null}
     </BaseCheckbox.Root>

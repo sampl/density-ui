@@ -75,7 +75,7 @@ test("packed package resolves both lint-plugin exports for a consumer", async ()
       [
         'import eslintPlugin from "density-css/eslint-plugin";',
         'import stylelintPlugin from "density-css/stylelint-plugin";',
-        'if (!eslintPlugin.rules || !stylelintPlugin.ruleName) process.exit(1);',
+        "if (!eslintPlugin.rules || !stylelintPlugin.ruleName) process.exit(1);",
       ].join("\n"),
     );
 

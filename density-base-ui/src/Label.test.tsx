@@ -32,7 +32,10 @@ describe("Label", () => {
       </Label>,
     );
 
-    const label = screen.getByRole("heading", { name: "Queue heading", level: 2 });
+    const label = screen.getByRole("heading", {
+      name: "Queue heading",
+      level: 2,
+    });
     expect(labelRef.current).toBe(label);
     expect(label.getAttribute("id")).toBe("queue-heading");
     expect(label.getAttribute("aria-describedby")).toBe("queue-description");
@@ -49,7 +52,9 @@ describe("Label", () => {
       </Label>,
     );
 
-    expect(screen.getByText("Medium title").getAttribute("data-dn-label-title")).toBe("");
+    expect(
+      screen.getByText("Medium title").getAttribute("data-dn-label-title"),
+    ).toBe("");
 
     rerender(
       <Label size="lg" title>
@@ -57,6 +62,8 @@ describe("Label", () => {
       </Label>,
     );
 
-    expect(screen.getByText("Large title").getAttribute("data-dn-label-title")).toBe("");
+    expect(
+      screen.getByText("Large title").getAttribute("data-dn-label-title"),
+    ).toBe("");
   });
 });

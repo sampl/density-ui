@@ -127,14 +127,14 @@ describe("Drawer", () => {
     );
 
     expect(
-      (await screen.findByRole("button", { name: "Delete project" })).getAttribute(
-        "data-dn-destructive",
-      ),
+      (
+        await screen.findByRole("button", { name: "Delete project" })
+      ).getAttribute("data-dn-destructive"),
     ).toBe("");
     expect(
-      screen.getByRole("button", { name: "Cancel" }).hasAttribute(
-        "data-dn-destructive",
-      ),
+      screen
+        .getByRole("button", { name: "Cancel" })
+        .hasAttribute("data-dn-destructive"),
     ).toBe(false);
   });
 });

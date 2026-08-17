@@ -36,5 +36,4 @@ describe("Checkbox", () => {
 
     expect(onCheckboxChange).toHaveBeenCalledTimes(1);
   });
-
 });

@@ -4,9 +4,7 @@ import { ScrollArea } from "./index";
 
 describe("ScrollArea", () => {
   it("hides scrollbars until hover by default", () => {
-    const { getByText } = render(
-      <ScrollArea>Scrollable content</ScrollArea>,
-    );
+    const { getByText } = render(<ScrollArea>Scrollable content</ScrollArea>);
 
     expect(
       getByText("Scrollable content").closest(

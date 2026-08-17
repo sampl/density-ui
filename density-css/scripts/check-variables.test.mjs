@@ -61,7 +61,10 @@ test("theme registry exactly matches theme.css declarations", async () => {
 test("themes expose a destructive color and buttons scope its use", async () => {
   const [theme, button] = await Promise.all([
     readFile(new URL("../src/theme.css", import.meta.url), "utf8"),
-    readFile(new URL("../src/presentation-button.css", import.meta.url), "utf8"),
+    readFile(
+      new URL("../src/presentation-button.css", import.meta.url),
+      "utf8",
+    ),
   ]);
 
   assert.equal((theme.match(/--dn-color-destructive:/g) ?? []).length, 2);
@@ -85,7 +88,9 @@ test("themes expose a destructive color and buttons scope its use", async () => 
   ]) {
     assert.match(
       destructive,
-      new RegExp(`--dn-button-${state}background: var\\(--dn-color-destructive\\)`),
+      new RegExp(
+        `--dn-button-${state}background: var\\(--dn-color-destructive\\)`,
+      ),
     );
   }
   assert.match(
@@ -100,10 +105,7 @@ test("themes expose a destructive color and buttons scope its use", async () => 
     button,
     /\[data-dn-presentation="button"\]\[data-dn-destructive\][\s\S]*--dn-button-disabled-background: var\(--dn-color-destructive\)/,
   );
-  assert.doesNotMatch(
-    button,
-    /:where\(\[data-dn-destructive\]\) \{/,
-  );
+  assert.doesNotMatch(button, /:where\(\[data-dn-destructive\]\) \{/);
 });
 
 test("rejects rogue, undocumented, imaginary, and unresolved variables", async () => {
