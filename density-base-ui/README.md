@@ -80,7 +80,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `MacTrafficLights` uses native button elements for macOS-style window controls and inherits its surrounding size scope.
 - `PageNavigation` uses a native `nav` landmark and a list of native anchors or buttons for app and page menus. It owns horizontal and vertical layout, controlled active state, disabled items, and leading or trailing item content. Horizontal items hug their contents, while vertical items fill the navigation width. Active items use Button's secondary emphasis; inactive items use `ghost-primary`. Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons.
 - `PageTabs` uses native button elements for document-style tab strips such as editor buffers or terminal pages. Tabs hug their labels and use their size prop for their control geometry.
-- `Panel` uses a native `div` for flex layout containers. It defaults to `depth="1"`, `orientation="vertical"`, and `padding="md"`; omit `size` and `emphasis` to inherit presentation scopes. `padding` and `gap` accept `none` or any Density size, `nativeTitle` maps to the DOM title attribute, `scroll` wraps its body in `ScrollArea`, and `border` adds a full outline border.
+- `Panel` composes `View` for its flex layout and defaults to `depth="1"`, `orientation="vertical"`, and `padding="md"`; omit `size` and `emphasis` to inherit presentation scopes. `padding` and `gap` accept `none` or any Density size, `nativeTitle` maps to the DOM title attribute, `scroll` wraps its body in `ScrollArea`, and `border` adds a full outline border.
 - `PieChart` accepts data objects rather than SVG children, requires `aria-label`, measures its frame to preserve circular geometry, separates slices with a 1px background-revealing gap, and uses responsive SVG/D3 internals.
 - `Popover` uses `SectionTitle` for its accessible title and subtitle inside an overlay popup.
 - `PreviewCard` uses `SectionTitle` for its optional title and subtitle inside a hover or focus preview.
@@ -105,6 +105,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Tooltip` uses pill presentation for its popup surface.
 - `Tree` is a controlled accessible nested tree built with React Aria Components. `selectedId` and `expandedIds` are independent controlled state. Clicking a branch row selects it and toggles its expansion, while its default start-positioned chevron toggles only expansion. Branch items may set `chevronPosition` to `start`, `end`, or `none`; `none` hides the icon while retaining the accessible expansion control and aligned rows. Visible chevrons use size-aware alignment at their selected control edge. Rows are transparent unless an item supplies `depth`; selected rows use the selected button treatment. Nested groups indent their children, and `showChildHairline` adds a hairline beside each group. Optional `childrenStart` and `childrenEnd` content keeps embedded controls from activating the row. Consumers such as the IDE own file and folder icon choices.
 - `WindowMockup` uses a native `div` for empty desktop app window previews.
+- `View` is the generic flex or grid layout primitive. It defaults to a vertical flex layout with `padding="md"` and the current size scope's gap; it supports orientation, explicit padding and gap, alignment, justification, flex wrapping, and optional depth or emphasis.
 
 Future components should keep the public API high-level:
 
@@ -130,7 +131,12 @@ Future components should keep the public API high-level:
 // eslint.config.js
 import densityTokens from "density-css/eslint-plugin";
 
-export default [{ plugins: { density: densityTokens }, rules: { "density/no-rogue-inline-style-tokens": "warn" } }];
+export default [
+  {
+    plugins: { density: densityTokens },
+    rules: { "density/no-rogue-inline-style-tokens": "warn" },
+  },
+];
 ```
 
 ```js
@@ -157,12 +163,14 @@ module.exports = {
 
 ### Public beta
 
-How to handle views etc
+- Replace Panel with View, which covers Panel's former layout props, or differentiate Panel with resizable edges.
 
-- Use more Panels and add more view-like props? Separate from Toolbar
+Evaluate shared `children`, `childrenStart`, and `childrenEnd` slots for View, Toolbar, and ListItem.
+
+- Consider `children`, `childrenStart`, and `childrenEnd` slots for View, and using the shared pattern in Toolbar and ListItem.
 - Borders, padding/margin, etc
 
-Toolbar - has children start end but more global and centered?
+Toolbar - consider more global and centered slot behavior after View's slot contract is defined.
 
 Remove card, add dn border (card, round, border, shadow, inset
 

@@ -7,6 +7,7 @@ import type {
   DensitySize,
 } from "density-css/contract";
 import { ScrollArea } from "./ScrollArea";
+import { View } from "./View";
 import "./Panel.css";
 
 export type PanelOrientation = "horizontal" | "vertical";
@@ -50,24 +51,18 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
     const borderAttribute = border ? "" : undefined;
 
     return (
-      <div
+      <View
         ref={ref}
         data-dn-border={borderAttribute}
-        data-dn-depth={depth}
-        data-dn-emphasis={emphasis}
-        data-dn-gap={gap}
-        data-dn-padding={resolvedPadding}
         data-dn-presentation="panel"
-        data-dn-size={size}
+        depth={depth}
+        emphasis={emphasis}
+        gap={gap}
         title={nativeTitle}
-        style={{
-          display: "flex",
-          flexDirection: orientation === "horizontal" ? "row" : "column",
-          gap: gap == null ? "var(--dn-size-current-gap)" : undefined,
-          padding: "var(--dn-size-padding)",
-          width: "100%",
-          ...style,
-        }}
+        style={style}
+        orientation={orientation}
+        padding={resolvedPadding}
+        data-dn-size={size}
         {...panelProps}
       >
         {scroll ? (
@@ -82,7 +77,7 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
         ) : (
           children
         )}
-      </div>
+      </View>
     );
   },
 );

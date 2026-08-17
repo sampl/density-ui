@@ -25,8 +25,8 @@ describe("Button", () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
-  it.each(["ghost-secondary", "ghost-tertiary"] as const)(
-    "accepts the %s reduced-visibility ghost emphasis",
+  it.each(["ghost-primary", "ghost-secondary", "ghost-tertiary"] as const)(
+    "accepts the %s ghost emphasis",
     (emphasis) => {
       render(<Button emphasis={emphasis}>More actions</Button>);
 
@@ -37,4 +37,14 @@ describe("Button", () => {
       ).toBe(emphasis);
     },
   );
+
+  it("rejects the removed ghost emphasis", () => {
+    type GhostIsSupported =
+      "ghost" extends import("density-css/contract").DensityEmphasis
+        ? true
+        : false;
+    const ghostIsSupported: GhostIsSupported = false;
+
+    expect(ghostIsSupported).toBe(false);
+  });
 });

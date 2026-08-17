@@ -15,11 +15,15 @@ Density currently supports:
 
 - `data-density-color-mode` for color mode: `light` or `dark`
 - `data-dn-presentation` for the element shape: `button`, `button-group`, `card`, `content`, `input`, `label`, `number`, `overlay`, `panel`, `pill`, `separator`, or `table`
-- `data-dn-emphasis` for presentation emphasis: `primary`, `secondary`, `outline`, `ghost-primary`, `ghost-secondary`, or `ghost-tertiary`; the ghost variants preserve ghost geometry while using primary, secondary, or tertiary semantic foreground colors
+- `data-dn-emphasis` for presentation emphasis: `primary`, `secondary`, `outline`, `ghost-primary`, `ghost-secondary`, or `ghost-tertiary`; the named ghost variants preserve ghost geometry with primary, secondary, or tertiary semantic foreground colors
 - `data-dn-depth` for background depth: `1`, `2`, `3`, `4`, `5`, `6`, or `7`
 - `data-dn-size` for control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
 - `data-dn-padding` for layout inset: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
 - `data-dn-gap` for layout spacing: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
+- `data-dn-layout` for View layout mode: `flex` or `grid`
+- `data-dn-orientation` for View's primary flow: `horizontal` or `vertical`
+- `data-dn-justify` and `data-dn-align` for View content alignment
+- `data-dn-wrap` to enable flex wrapping on View
 - `data-dn-mac-traffic-lights` and `data-dn-mac-traffic-light` for macOS-style window controls
 - `data-dn-debug-mode` on `body` for visual diagnostics of Density attributes
 
@@ -66,7 +70,7 @@ A panel is deliberately layout-neutral: it does not set `display`, padding, gap,
 - Background depth styles from `[data-dn-depth="1"]` through `[data-dn-depth="7"]`
 - Button-like and input-like controls support `[data-dn-emphasis]`; labels and numbers support primary, secondary, ghost-secondary, and ghost-tertiary emphasis
 - Button-like controls, content, input-like controls, labels, numbers, and pills support `[data-dn-size]`; buttons, inputs, labels, numbers, and pills support the ghost text variants
-- Layouts may consume the inheritable inset token selected by `[data-dn-padding]`, while overlays consume it today; `[data-dn-gap]` writes an explicit CSS `gap` value on a layout container. Both use the same named value ladder today, but neither is coupled to `data-dn-size`.
+- View layouts consume the inset token selected by `[data-dn-padding]`; `[data-dn-gap]` writes an explicit CSS `gap` value on a layout container. A View without an explicit gap uses the current size scope's gap. Grid View orientation selects `grid-auto-flow`, while wrapping only applies to flex layouts.
 - Panel-like layouts can use `[data-dn-border]` for full outline borders that do not affect layout dimensions
 - Input-like controls share focus, disabled, size typography, and textarea sizing behavior
 - Mac traffic lights support `[data-dn-size]` and per-action button styling

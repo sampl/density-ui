@@ -21,6 +21,7 @@ export const densityPresentations = [
   "pill",
   "separator",
   "table",
+  "view",
 ] as const;
 export type DensityPresentation = (typeof densityPresentations)[number];
 
@@ -47,3 +48,28 @@ export type DensityPadding = (typeof densityPaddings)[number];
 
 export const densityGaps = ["none", ...densitySizes] as const;
 export type DensityGap = (typeof densityGaps)[number];
+
+export const densityLayouts = ["flex", "grid"] as const;
+export type DensityLayout = (typeof densityLayouts)[number];
+
+export const densityOrientations = ["horizontal", "vertical"] as const;
+export type DensityOrientation = (typeof densityOrientations)[number];
+
+export const densityJustifications = [
+  "start",
+  "center",
+  "end",
+  "between",
+  "around",
+  "evenly",
+] as const;
+export type DensityJustification = (typeof densityJustifications)[number];
+
+export const densityAlignments = [
+  "start",
+  "center",
+  "end",
+  "stretch",
+  "baseline",
+] as const;
+export type DensityAlignment = (typeof densityAlignments)[number];

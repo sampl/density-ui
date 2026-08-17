@@ -17,7 +17,6 @@ describe("Panel", () => {
     expect(panel.getAttribute("data-dn-padding")).toBe("md");
     expect(panel.getAttribute("data-dn-presentation")).toBe("panel");
     expect(panel.hasAttribute("data-dn-border")).toBe(true);
-    expect(panel.style.flexDirection).toBe("row");
     expect(panel.style.boxShadow).toBe("");
   });
 
@@ -31,7 +30,6 @@ describe("Panel", () => {
     const panel = container.firstElementChild as HTMLElement;
     expect(panel.getAttribute("data-dn-padding")).toBe("none");
     expect(panel.hasAttribute("data-dn-border")).toBe(false);
-    expect(panel.style.padding).toBe("var(--dn-size-padding)");
   });
 
   it("defaults to depth 1", () => {
@@ -42,7 +40,15 @@ describe("Panel", () => {
     expect(panel.hasAttribute("data-dn-size")).toBe(false);
     expect(panel.hasAttribute("data-dn-emphasis")).toBe(false);
     expect(panel.hasAttribute("data-dn-border")).toBe(false);
-    expect(panel.style.flexDirection).toBe("column");
+    expect(panel.style.width).toBe("100%");
+  });
+
+  it("allows callers to override View's default width", () => {
+    const { container } = render(<Panel style={{ width: 120 }} />);
+
+    expect((container.firstElementChild as HTMLElement).style.width).toBe(
+      "120px",
+    );
   });
 
   it("uses explicit size and emphasis as descendant presentation scopes", () => {
@@ -57,7 +63,7 @@ describe("Panel", () => {
     const { container } = render(<Panel orientation="vertical" />);
 
     const panel = container.firstElementChild as HTMLElement;
-    expect(panel.style.flexDirection).toBe("column");
+    expect(panel.getAttribute("data-dn-orientation")).toBe("vertical");
   });
 
   it.each(densityPaddings)(
@@ -67,7 +73,6 @@ describe("Panel", () => {
 
       const panel = container.firstElementChild as HTMLElement;
       expect(panel.getAttribute("data-dn-padding")).toBe(padding);
-      expect(panel.style.padding).toBe("var(--dn-size-padding)");
     },
   );
 
@@ -76,7 +81,6 @@ describe("Panel", () => {
 
     const panel = container.firstElementChild as HTMLElement;
     expect(panel.getAttribute("data-dn-gap")).toBe(gap);
-    expect(panel.style.gap).toBe("");
   });
 
   it("maps nativeTitle to the native div title attribute", () => {

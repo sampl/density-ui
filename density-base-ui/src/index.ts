@@ -169,6 +169,18 @@ export type {
   PanelScroll,
   PanelSize,
 } from "./Panel";
+export { View } from "./View";
+export type {
+  ViewAlign,
+  ViewDepth,
+  ViewEmphasis,
+  ViewGap,
+  ViewJustify,
+  ViewLayout,
+  ViewOrientation,
+  ViewPadding,
+  ViewProps,
+} from "./View";
 export { Popover } from "./Popover";
 export type {
   PopoverButtonEmphasis,

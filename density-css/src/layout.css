@@ -1,0 +1,80 @@
+/* View layout attributes are presentation-neutral so Panel can share them. */
+:where([data-dn-layout="flex"]) {
+  display: flex;
+}
+
+:where([data-dn-layout="grid"]) {
+  display: grid;
+}
+
+:where([data-dn-layout="flex"][data-dn-orientation="horizontal"]) {
+  flex-direction: row;
+}
+
+:where([data-dn-layout="flex"][data-dn-orientation="vertical"]) {
+  flex-direction: column;
+}
+
+:where([data-dn-layout="grid"][data-dn-orientation="horizontal"]) {
+  grid-auto-flow: column;
+}
+
+:where([data-dn-layout="grid"][data-dn-orientation="vertical"]) {
+  grid-auto-flow: row;
+}
+
+:where([data-dn-layout="flex"][data-dn-wrap]) {
+  flex-wrap: wrap;
+}
+
+:where([data-dn-layout][data-dn-justify="start"]) {
+  justify-content: flex-start;
+}
+
+:where([data-dn-layout][data-dn-justify="center"]) {
+  justify-content: center;
+}
+
+:where([data-dn-layout][data-dn-justify="end"]) {
+  justify-content: flex-end;
+}
+
+:where([data-dn-layout][data-dn-justify="between"]) {
+  justify-content: space-between;
+}
+
+:where([data-dn-layout][data-dn-justify="around"]) {
+  justify-content: space-around;
+}
+
+:where([data-dn-layout][data-dn-justify="evenly"]) {
+  justify-content: space-evenly;
+}
+
+:where([data-dn-layout][data-dn-align="start"]) {
+  align-items: flex-start;
+}
+
+:where([data-dn-layout][data-dn-align="center"]) {
+  align-items: center;
+}
+
+:where([data-dn-layout][data-dn-align="end"]) {
+  align-items: flex-end;
+}
+
+:where([data-dn-layout][data-dn-align="stretch"]) {
+  align-items: stretch;
+}
+
+:where([data-dn-layout][data-dn-align="baseline"]) {
+  align-items: baseline;
+}
+
+:where([data-dn-layout]:not([data-dn-gap])) {
+  gap: var(--dn-size-current-gap);
+}
+
+:where([data-dn-layout]) {
+  padding: var(--dn-size-padding);
+}
