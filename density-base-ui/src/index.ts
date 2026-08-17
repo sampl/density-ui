@@ -132,6 +132,8 @@ export { Field } from "./Field";
 export type { FieldOrientation, FieldProps } from "./Field";
 export { Input } from "./Input";
 export type { InputPresentation, InputProps, InputSize } from "./Input";
+export { Label } from "./Label";
+export type { LabelEmphasis, LabelProps } from "./Label";
 export { ListItem } from "./ListItem";
 export type { ListItemProps, ListItemSize } from "./ListItem";
 export { LoadingSpinner } from "./LoadingSpinner";

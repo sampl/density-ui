@@ -20,6 +20,7 @@ import densityStylelintPlugin from "density-css/stylelint-plugin";
 test("publishes lint plugins through supported package exports", () => {
   assert.deepEqual(Object.keys(densityEslintPlugin.rules), [
     "no-rogue-inline-style-tokens",
+    "no-ui-text-style-overrides",
   ]);
   assert.equal(typeof densityStylelintPlugin, "object");
   assert.ok(densityStylelintPlugin.ruleName);
@@ -117,6 +118,33 @@ ruleTester.run(
       {
         code: 'const element = <div style={{ fontSize: "14px" }} />;',
         errors: [{ message: /Unexpected literal font size "14px"/ }],
+      },
+    ],
+  },
+);
+
+ruleTester.run(
+  "density/no-ui-text-style-overrides",
+  densityEslintPlugin.rules["no-ui-text-style-overrides"],
+  {
+    valid: [
+      {
+        code: 'const styles = { table: { fontSize: "var(--dn-size-sm-font)" } };',
+        options: [{ allowedStyleNames: ["table"] }],
+      },
+      {
+        code: 'const styles = { editor: { fontSize: "var(--dn-size-sm-font)" } };',
+        options: [{ allowedStyleNames: ["editor"] }],
+      },
+    ],
+    invalid: [
+      {
+        code: 'const styles = { title: { fontSize: "var(--dn-size-lg-font)" } };',
+        errors: [{ message: /Unexpected fontSize override in app UI text/ }],
+      },
+      {
+        code: "const styles = { label: { fontWeight: 600 } };",
+        errors: [{ message: /Unexpected fontWeight override in app UI text/ }],
       },
     ],
   },

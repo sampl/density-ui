@@ -74,6 +74,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Field` uses native elements for labels, hints, and vertical or horizontal field layout. Labels and hints inherit Field size stepped down once, clamped at `2xs`, and generated ids plus `aria-describedby` are added to the child. Built-in form controls accept `label`, `hint`, and `fieldOrientation`; they only render a Field wrapper when a label or hint is provided.
 - `Histogram` accepts numeric values, requires `aria-label`, and uses responsive SVG/D3 internals.
 - `Input` defaults to `presentation="input"`.
+- `Label` renders Density label typography as a span by default, supports semantic elements through `as`, inherits or sets `size` and `emphasis` presentation scopes, and applies size-aware title typography with `title`. Use Label for app UI text, Stat for numeric presentation, and Content for long-form copy.
 - `LineChart` accepts data objects rather than SVG children, requires `aria-label`, uses responsive SVG/D3 internals, and supports a zero-baseline or padded data-range y-axis.
 - `ListItem` is the shared full-width row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"` and `data-dn-emphasis="ghost-primary"`, while title and subtitle use nested label spans for predictable sizing and truncation. The subtitle renders one size smaller than the ListItem size, clamped at `2xs`; use `as` when a Base UI primitive needs ListItem anatomy without losing its accessibility behavior.
 - `LoadingSpinner` renders a size-aware progress indicator with an optional accessible label.
@@ -164,7 +165,6 @@ module.exports = {
 ### Public beta
 
 - Replace Panel with View, which covers Panel's former layout props, or differentiate Panel with resizable edges.
-- Create a `Label` component and replace text elements using `data-dn-label` with `<Label>` once it exists.
 - Replace the disparate dialog, drawer, and alert action APIs with one consistent form-actions component or prop model.
 
 Evaluate shared `children`, `childrenStart`, and `childrenEnd` slots for View, Toolbar, and ListItem.

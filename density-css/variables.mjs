@@ -87,6 +87,8 @@ const sizeTokenNames = [
 const internalSizeTokenNames = [
   "current-font",
   "current-line",
+  "current-title-font-weight",
+  "current-title-line",
   "current-gap",
   "current-height",
   "step-down-font",

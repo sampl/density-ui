@@ -70,6 +70,38 @@ const isStyleObject = (node) => {
   return false;
 };
 
+const isWithinStyleObject = (node) => {
+  let currentNode = node;
+
+  while (currentNode) {
+    if (currentNode.type === "ObjectExpression" && isStyleObject(currentNode)) {
+      return true;
+    }
+
+    currentNode = currentNode.parent;
+  }
+
+  return false;
+};
+
+const getStyleName = (node) => {
+  let currentNode = node;
+
+  while (currentNode) {
+    if (currentNode.type === "Property") {
+      const propertyName = getPropertyName(currentNode.key);
+
+      if (propertyName) {
+        return propertyName;
+      }
+    }
+
+    currentNode = currentNode.parent;
+  }
+
+  return null;
+};
+
 const reportRogueStyleProperty = (context, property, propertyName, value) => {
   if (colorKeyPattern.test(propertyName) && literalColorPattern.test(value)) {
     context.report({
@@ -145,8 +177,63 @@ const noRogueInlineStyleTokens = {
   },
 };
 
+const noUiTextStyleOverrides = {
+  meta: {
+    type: "problem",
+    docs: {
+      description:
+        "keep app UI text sizing and weight inside Density presentations",
+    },
+    schema: [
+      {
+        type: "object",
+        properties: {
+          allowedStyleNames: {
+            type: "array",
+            items: { type: "string" },
+            uniqueItems: true,
+          },
+        },
+        additionalProperties: false,
+      },
+    ],
+  },
+  create(context) {
+    const allowedStyleNames = new Set(
+      context.options[0]?.allowedStyleNames ?? [],
+    );
+
+    return {
+      Property(node) {
+        const propertyName = getPropertyName(node.key);
+
+        if (
+          !["fontSize", "fontWeight"].includes(propertyName) ||
+          !isWithinStyleObject(node)
+        ) {
+          return;
+        }
+
+        const styleName = getStyleName(node.parent);
+
+        if (styleName && allowedStyleNames.has(styleName)) {
+          return;
+        }
+
+        context.report({
+          node,
+          message:
+            "Unexpected {{ propertyName }} override in app UI text. Use the Label component's size, emphasis, or title API instead.",
+          data: { propertyName },
+        });
+      },
+    };
+  },
+};
+
 export default {
   rules: {
     "no-rogue-inline-style-tokens": noRogueInlineStyleTokens,
+    "no-ui-text-style-overrides": noUiTextStyleOverrides,
   },
 };

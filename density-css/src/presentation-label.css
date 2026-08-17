@@ -3,8 +3,15 @@
     --dn-emphasis-label-color,
     var(--dn-button-text, var(--dn-color-text))
   );
+  font-family: var(--dn-font-family);
   font-size: var(--dn-size-current-font);
   line-height: var(--dn-size-current-line);
+}
+
+:where([data-dn-presentation="label"][data-dn-label-title]) {
+  font-weight: var(--dn-size-current-title-font-weight);
+  line-height: var(--dn-size-current-title-line);
+  margin: 0;
 }
 
 :where([data-dn-emphasis="primary"]) {
