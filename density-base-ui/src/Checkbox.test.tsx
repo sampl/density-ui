@@ -38,7 +38,13 @@ describe("Checkbox", () => {
   });
 
   it("allows the default checkmark icon to be overridden", () => {
-    render(<Checkbox checked indicator={<span>Selected</span>} aria-label="Option" />);
+    render(
+      <Checkbox
+        checked
+        indicator={<span>Selected</span>}
+        aria-label="Option"
+      />,
+    );
 
     expect(screen.getByText("Selected")).toBeTruthy();
   });

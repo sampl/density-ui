@@ -7,10 +7,7 @@ import { Switch } from "./index";
 const switchStyle = document.createElement("style");
 
 beforeAll(() => {
-  switchStyle.textContent = readFileSync(
-    resolve("src/Switch.css"),
-    "utf8",
-  );
+  switchStyle.textContent = readFileSync(resolve("src/Switch.css"), "utf8");
   document.head.append(switchStyle);
 });
 
@@ -89,9 +86,7 @@ describe("Switch presentation styles", () => {
     const switchControl = screen.getByRole("switch", {
       name: "Default Switch",
     });
-    const switchTrack = switchControl.querySelector(
-      ".dn-base-ui-switch-track",
-    );
+    const switchTrack = switchControl.querySelector(".dn-base-ui-switch-track");
 
     expect(switchControl.hasAttribute("data-dn-emphasis")).toBe(false);
     expect(switchTrack).not.toBeNull();
@@ -106,8 +101,6 @@ describe("Switch presentation styles", () => {
       .querySelector(".dn-base-ui-switch-track");
 
     expect(switchTrack).not.toBeNull();
-    expect(winningBorderColor(switchTrack!)).toBe(
-      "var(--dn-color-accent)",
-    );
+    expect(winningBorderColor(switchTrack!)).toBe("var(--dn-color-accent)");
   });
 });

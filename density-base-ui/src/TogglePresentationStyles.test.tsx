@@ -37,7 +37,10 @@ const groupedControlRadiusProperties = [
 ] as const;
 
 const densityThemeCss = readFileSync("../density-css/src/theme.css", "utf8");
-const densityInternalCss = readFileSync("../density-css/src/internal.css", "utf8");
+const densityInternalCss = readFileSync(
+  "../density-css/src/internal.css",
+  "utf8",
+);
 
 beforeAll(() => {
   const style = document.createElement("style");

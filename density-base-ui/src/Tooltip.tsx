@@ -1,9 +1,6 @@
 import * as React from "react";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
-import type {
-  DensityPadding,
-  DensityPresentation,
-} from "density-css/contract";
+import type { DensityPadding, DensityPresentation } from "density-css/contract";
 import "./Tooltip.css";
 
 export type TooltipPopupPresentation = Extract<DensityPresentation, "pill">;

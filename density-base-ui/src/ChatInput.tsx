@@ -109,9 +109,7 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
       : {
           "data-dn-size": size,
         };
-    const borderedStyle = border
-      ? { padding: "var(--dn-size-padding)" }
-      : null;
+    const borderedStyle = border ? { padding: "var(--dn-size-padding)" } : null;
 
     return (
       <div {...borderedDataProps} style={{ ...wrapperStyle, ...borderedStyle }}>

@@ -48,9 +48,7 @@ describe("Tree", () => {
       />,
     );
 
-    expect(screen.getByRole("treegrid").className).toContain(
-      "dn-base-ui-tree",
-    );
+    expect(screen.getByRole("treegrid").className).toContain("dn-base-ui-tree");
     expect(treeStyles).toMatch(
       /\.dn-base-ui-tree,\s*\.dn-base-ui-tree-group\s*\{[^}]*align-content:\s*start;/s,
     );

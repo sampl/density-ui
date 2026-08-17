@@ -189,7 +189,8 @@ const internalTokenVariables = [
   createVariable({
     name: "--dn-shadow-focus",
     category: "Effects",
-    description: "Internal focus-ring shadow derived from the theme focus color.",
+    description:
+      "Internal focus-ring shadow derived from the theme focus color.",
     owner: "src/internal.css",
     visibility: "internal",
   }),

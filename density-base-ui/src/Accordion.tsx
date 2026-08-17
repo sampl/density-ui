@@ -100,12 +100,12 @@ export const Accordion = React.forwardRef<
                     {item.childrenStart}
                   </>
                 }
-        childrenEnd={
-          <span className="dn-base-ui-accordion-header-end">
-            {item.childrenEnd}
-            {chevronPosition === "end" ? chevron : null}
-          </span>
-        }
+                childrenEnd={
+                  <span className="dn-base-ui-accordion-header-end">
+                    {item.childrenEnd}
+                    {chevronPosition === "end" ? chevron : null}
+                  </span>
+                }
                 size={size}
               />
             </BaseAccordion.Header>

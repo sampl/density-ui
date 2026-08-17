@@ -1,10 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import {
-  densityThemeVariables,
-  densityVariables,
-} from "../variables.mjs";
+import { densityThemeVariables, densityVariables } from "../variables.mjs";
 
 const packageDirectory = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
