@@ -96,7 +96,7 @@ export const PageNavigation = React.forwardRef<
             "data-disabled": disabled ? "" : undefined,
             "data-selected": active ? "" : undefined,
             "data-dn-depth": densityDepth,
-            "data-dn-emphasis": active ? "secondary" : "ghost",
+            "data-dn-emphasis": active ? "secondary" : "ghost-primary",
             "data-dn-presentation": "button",
             "data-dn-size": densitySize,
             className: getItemControlClassName(item),

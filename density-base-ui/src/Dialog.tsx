@@ -93,7 +93,7 @@ export const Dialog = (props: DialogProps) => {
               {actions.map((action, index) => (
                 <BaseDialog.Close
                   key={index}
-                  data-dn-emphasis={action["emphasis"] ?? "ghost"}
+                  data-dn-emphasis={action["emphasis"] ?? "ghost-primary"}
                   data-dn-presentation="button"
                   data-dn-size={size}
                 >
@@ -104,7 +104,7 @@ export const Dialog = (props: DialogProps) => {
           ) : (
             <BaseDialog.Close
               className="dn-base-ui-dialog-close"
-              data-dn-emphasis="ghost"
+              data-dn-emphasis="ghost-primary"
               data-dn-presentation="button"
               data-dn-size={size}
             >

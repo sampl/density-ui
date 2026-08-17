@@ -23,4 +23,15 @@ describe("label presentation", () => {
       /\[data-dn-presentation="label"\]\[data-dn-emphasis="secondary"\][\s\S]*--dn-emphasis-label-color: var\(--dn-color-text-secondary\)/,
     );
   });
+
+  it("maps ghost text variants to their semantic text colors", () => {
+    assert.match(
+      labelPresentationStyles,
+      /\[data-dn-emphasis="ghost-secondary"\][\s\S]*--dn-emphasis-label-color: var\(--dn-color-text-secondary\)/,
+    );
+    assert.match(
+      labelPresentationStyles,
+      /\[data-dn-emphasis="ghost-tertiary"\][\s\S]*--dn-emphasis-label-color: var\(--dn-color-text-tertiary\)/,
+    );
+  });
 });

@@ -31,6 +31,11 @@ Density props map directly to Density CSS attributes:
 - `depth` renders `data-dn-depth`
 - `size` renders `data-dn-size`
 
+`ghost-primary`, `ghost-secondary`, and `ghost-tertiary` are ghost
+emphases for controls and compact text presentations. They inherit through
+presentation scopes like other emphasis values. Charts and `Content` keep
+their existing semantic emphasis options.
+
 ## Presentation scopes
 
 `size` and `emphasis` are inherited presentation scopes in the light DOM. When a size-aware or emphasis-aware component omits either prop, it uses the nearest ancestor `data-dn-size` or `data-dn-emphasis` value; without a scope, Density's root presentation defaults apply. Supplying a prop renders an explicit child attribute and overrides the ancestor scope.
@@ -53,7 +58,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Avatar` uses shared Density sizes and inherits its size scope when omitted.
 - `Badge` renders short status text with `data-dn-presentation="pill"`.
 - `BarChart` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals. Set `showXAxisLabels={false}` for dense categorical series when bar focus and hover reveal individual labels.
-- `Button` uses the root `md` presentation context unless an ancestor supplies a size scope. Its controlled `selected` prop applies each emphasis's persistent selected state, separately from pointer active and keyboard focus states.
+- `Button` uses the root `md` presentation context unless an ancestor supplies a size scope. Its controlled `selected` prop applies each emphasis's persistent selected state, separately from pointer active and keyboard focus states. `ghost-secondary` and `ghost-tertiary` provide less prominent resting actions while retaining `ghost-primary` interaction treatment.
 - `ButtonGroup` uses a native `div` because Base UI does not provide a button group primitive, and defaults to `presentation="button-group"`.
 - `Checkbox` uses private control anatomy styles; its low-contrast filled control keeps a stable size while the selected checkmark can overflow it, and keyboard focus adds a focus ring. `label` is the outer field label, and `children` is inline clickable control text.
 - `CheckboxGroup` accepts `size` for the option size and uses private control anatomy styles.
@@ -70,10 +75,10 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Histogram` accepts numeric values, requires `aria-label`, and uses responsive SVG/D3 internals.
 - `Input` defaults to `presentation="input"`.
 - `LineChart` accepts data objects rather than SVG children, requires `aria-label`, uses responsive SVG/D3 internals, and supports a zero-baseline or padded data-range y-axis.
-- `ListItem` is the shared full-width row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"` and `data-dn-emphasis="ghost"`, while title and subtitle use nested label spans for predictable sizing and truncation. The subtitle renders one size smaller than the ListItem size, clamped at `2xs`; use `as` when a Base UI primitive needs ListItem anatomy without losing its accessibility behavior.
+- `ListItem` is the shared full-width row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"` and `data-dn-emphasis="ghost-primary"`, while title and subtitle use nested label spans for predictable sizing and truncation. The subtitle renders one size smaller than the ListItem size, clamped at `2xs`; use `as` when a Base UI primitive needs ListItem anatomy without losing its accessibility behavior.
 - `LoadingSpinner` renders a size-aware progress indicator with an optional accessible label.
 - `MacTrafficLights` uses native button elements for macOS-style window controls and inherits its surrounding size scope.
-- `PageNavigation` uses a native `nav` landmark and a list of native anchors or buttons for app and page menus. It owns horizontal and vertical layout, controlled active state, disabled items, and leading or trailing item content. Horizontal items hug their contents, while vertical items fill the navigation width. Active items use Button's secondary emphasis; inactive items use ghost emphasis. Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons.
+- `PageNavigation` uses a native `nav` landmark and a list of native anchors or buttons for app and page menus. It owns horizontal and vertical layout, controlled active state, disabled items, and leading or trailing item content. Horizontal items hug their contents, while vertical items fill the navigation width. Active items use Button's secondary emphasis; inactive items use `ghost-primary`. Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons.
 - `PageTabs` uses native button elements for document-style tab strips such as editor buffers or terminal pages. Tabs hug their labels and use their size prop for their control geometry.
 - `Panel` uses a native `div` for flex layout containers. It defaults to `depth="1"`, `orientation="vertical"`, and `padding="md"`; omit `size` and `emphasis` to inherit presentation scopes. `padding` and `gap` accept `none` or any Density size, `nativeTitle` maps to the DOM title attribute, `scroll` wraps its body in `ScrollArea`, and `border` adds a full outline border.
 - `PieChart` accepts data objects rather than SVG children, requires `aria-label`, measures its frame to preserve circular geometry, separates slices with a 1px background-revealing gap, and uses responsive SVG/D3 internals.

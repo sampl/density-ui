@@ -2,7 +2,9 @@ export const densityEmphases = [
   "primary",
   "secondary",
   "outline",
-  "ghost",
+  "ghost-primary",
+  "ghost-secondary",
+  "ghost-tertiary",
 ] as const;
 export type DensityEmphasis = (typeof densityEmphases)[number];
 

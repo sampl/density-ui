@@ -99,7 +99,7 @@ export const Drawer = (props: DrawerProps) => {
                   {actions.map((action, index) => (
                     <BaseDrawer.Close
                       key={index}
-                      data-dn-emphasis={action["emphasis"] ?? "ghost"}
+                      data-dn-emphasis={action["emphasis"] ?? "ghost-primary"}
                       data-dn-presentation="button"
                       data-dn-size={size}
                     >
@@ -110,7 +110,7 @@ export const Drawer = (props: DrawerProps) => {
               ) : (
                 <BaseDrawer.Close
                   className="dn-base-ui-drawer-close"
-                  data-dn-emphasis="ghost"
+                  data-dn-emphasis="ghost-primary"
                   data-dn-presentation="button"
                   data-dn-size={size}
                 >

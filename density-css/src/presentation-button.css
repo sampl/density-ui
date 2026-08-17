@@ -199,7 +199,11 @@
   --dn-button-text: var(--dn-color-button-outline-normal-text);
 }
 
-:where([data-dn-emphasis="ghost"]) {
+:where(
+  [data-dn-emphasis="ghost-primary"],
+  [data-dn-emphasis="ghost-secondary"],
+  [data-dn-emphasis="ghost-tertiary"]
+) {
   --dn-button-active-background: var(--dn-color-button-ghost-active-background);
   --dn-button-active-border: var(--dn-color-button-ghost-active-border);
   --dn-button-active-icon: var(--dn-color-button-ghost-active-icon);
@@ -240,6 +244,36 @@
   --dn-button-selected-icon: var(--dn-color-button-ghost-selected-icon);
   --dn-button-selected-text: var(--dn-color-button-ghost-selected-text);
   --dn-button-text: var(--dn-color-button-ghost-normal-text);
+}
+
+:where([data-dn-emphasis="ghost-secondary"]) {
+  --dn-button-active-icon: var(--dn-color-text-secondary);
+  --dn-button-active-text: var(--dn-color-text-secondary);
+  --dn-button-focus-icon: var(--dn-color-text-secondary);
+  --dn-button-focus-text: var(--dn-color-text-secondary);
+  --dn-button-hover-icon: var(--dn-color-text-secondary);
+  --dn-button-hover-text: var(--dn-color-text-secondary);
+  --dn-button-icon: var(--dn-color-text-secondary);
+  --dn-button-selected-active-icon: var(--dn-color-text-secondary);
+  --dn-button-selected-active-text: var(--dn-color-text-secondary);
+  --dn-button-selected-icon: var(--dn-color-text-secondary);
+  --dn-button-selected-text: var(--dn-color-text-secondary);
+  --dn-button-text: var(--dn-color-text-secondary);
+}
+
+:where([data-dn-emphasis="ghost-tertiary"]) {
+  --dn-button-active-icon: var(--dn-color-text-tertiary);
+  --dn-button-active-text: var(--dn-color-text-tertiary);
+  --dn-button-focus-icon: var(--dn-color-text-tertiary);
+  --dn-button-focus-text: var(--dn-color-text-tertiary);
+  --dn-button-hover-icon: var(--dn-color-text-tertiary);
+  --dn-button-hover-text: var(--dn-color-text-tertiary);
+  --dn-button-icon: var(--dn-color-text-tertiary);
+  --dn-button-selected-active-icon: var(--dn-color-text-tertiary);
+  --dn-button-selected-active-text: var(--dn-color-text-tertiary);
+  --dn-button-selected-icon: var(--dn-color-text-tertiary);
+  --dn-button-selected-text: var(--dn-color-text-tertiary);
+  --dn-button-text: var(--dn-color-text-tertiary);
 }
 
 :where([data-dn-presentation="button"]):hover {

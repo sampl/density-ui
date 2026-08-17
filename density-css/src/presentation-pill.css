@@ -40,8 +40,16 @@
   --dn-emphasis-pill-color: var(--dn-color-text);
 }
 
-:where([data-dn-emphasis="ghost"]) {
+:where(
+  [data-dn-emphasis="ghost-primary"],
+  [data-dn-emphasis="ghost-secondary"],
+  [data-dn-emphasis="ghost-tertiary"]
+) {
   --dn-emphasis-pill-background: transparent;
   --dn-emphasis-pill-border: transparent;
   --dn-emphasis-pill-color: var(--dn-color-text-secondary);
+}
+
+:where([data-dn-emphasis="ghost-tertiary"]) {
+  --dn-emphasis-pill-color: var(--dn-color-text-tertiary);
 }

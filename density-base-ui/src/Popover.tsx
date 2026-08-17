@@ -72,7 +72,7 @@ export const Popover = (props: PopoverProps) => {
             {closeLabel != null ? (
               <BasePopover.Close
                 className="dn-base-ui-popover-close"
-                data-dn-emphasis="ghost"
+                data-dn-emphasis="ghost-primary"
                 data-dn-presentation="button"
                 data-dn-size={size}
               >

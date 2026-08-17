@@ -15,11 +15,11 @@ describe("ChatInput", () => {
 
   it("passes emphasis to the composer wrapper", () => {
     const { container } = render(
-      <ChatInput aria-label="Message" emphasis="ghost" />,
+      <ChatInput aria-label="Message" emphasis="ghost-primary" />,
     );
 
     const composer = container.firstElementChild as HTMLElement;
-    expect(composer.getAttribute("data-dn-emphasis")).toBe("ghost");
+    expect(composer.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
     expect(composer.getAttribute("data-dn-presentation")).toBe("input");
     expect(composer.getAttribute("data-dn-padding")).toBe("md");
   });

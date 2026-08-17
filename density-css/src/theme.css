@@ -210,6 +210,7 @@
   --dn-color-surface-active: #f3f4f6;
   --dn-color-text: #111827;
   --dn-color-text-secondary: #4b5563;
+  --dn-color-text-tertiary: #6b7280;
   --dn-color-text-inverted: #ffffff;
 }
 
@@ -446,5 +447,6 @@
   --dn-color-surface-active: #3a4047;
   --dn-color-text: #f7f7f8;
   --dn-color-text-secondary: #d1d5db;
+  --dn-color-text-tertiary: #9ca3af;
   --dn-color-text-inverted: #17191c;
 }

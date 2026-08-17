@@ -15,6 +15,14 @@
   --dn-emphasis-label-color: var(--dn-color-text-secondary);
 }
 
+:where([data-dn-emphasis="ghost-secondary"]) {
+  --dn-emphasis-label-color: var(--dn-color-text-secondary);
+}
+
+:where([data-dn-emphasis="ghost-tertiary"]) {
+  --dn-emphasis-label-color: var(--dn-color-text-tertiary);
+}
+
 :where([data-dn-presentation="button"] [data-dn-presentation="label"]) {
   --dn-emphasis-label-color: var(--dn-button-text);
 }
@@ -24,4 +32,18 @@
     [data-dn-presentation="label"][data-dn-emphasis="secondary"]
 ) {
   --dn-emphasis-label-color: var(--dn-color-text-secondary);
+}
+
+:where(
+  [data-dn-presentation="button"]
+    [data-dn-presentation="label"][data-dn-emphasis="ghost-secondary"]
+) {
+  --dn-emphasis-label-color: var(--dn-color-text-secondary);
+}
+
+:where(
+  [data-dn-presentation="button"]
+    [data-dn-presentation="label"][data-dn-emphasis="ghost-tertiary"]
+) {
+  --dn-emphasis-label-color: var(--dn-color-text-tertiary);
 }

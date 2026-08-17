@@ -101,7 +101,7 @@ export const AlertDialog = (props: AlertDialogProps) => {
               {actions.map((action, index) => (
                 <BaseAlertDialog.Close
                   key={index}
-                  data-dn-emphasis={action["emphasis"] ?? "ghost"}
+                  data-dn-emphasis={action["emphasis"] ?? "ghost-primary"}
                   data-dn-presentation="button"
                   data-dn-size={size}
                 >
@@ -112,7 +112,7 @@ export const AlertDialog = (props: AlertDialogProps) => {
           ) : (
             <BaseAlertDialog.Close
               className="dn-base-ui-alert-dialog-close"
-              data-dn-emphasis="ghost"
+              data-dn-emphasis="ghost-primary"
               data-dn-presentation="button"
               data-dn-size={size}
             >

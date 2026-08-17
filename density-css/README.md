@@ -15,7 +15,7 @@ Density currently supports:
 
 - `data-density-color-mode` for color mode: `light` or `dark`
 - `data-dn-presentation` for the element shape: `button`, `button-group`, `card`, `content`, `input`, `label`, `number`, `overlay`, `panel`, `pill`, `separator`, or `table`
-- `data-dn-emphasis` for presentation emphasis: `primary`, `secondary`, `outline`, or `ghost`; labels and numbers support `primary` and `secondary`
+- `data-dn-emphasis` for presentation emphasis: `primary`, `secondary`, `outline`, `ghost-primary`, `ghost-secondary`, or `ghost-tertiary`; the ghost variants preserve ghost geometry while using primary, secondary, or tertiary semantic foreground colors
 - `data-dn-depth` for background depth: `1`, `2`, `3`, `4`, `5`, `6`, or `7`
 - `data-dn-size` for control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
 - `data-dn-padding` for layout inset: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
@@ -29,7 +29,7 @@ Presentation emphasis works the same way: `data-dn-emphasis` on an ancestor scop
 
 Light mode is the default, and `data-density-color-mode="light"` or `data-density-color-mode="dark"` can be set on any ancestor to theme that subtree.
 
-Button color variables are button-specific by emphasis, state, and channel so each `data-dn-emphasis` value can control its own background, text, border, and icon colors.
+Button color variables are button-specific by emphasis, state, and channel so each `data-dn-emphasis` value can control its own background, text, border, and icon colors. `ghost-secondary` and `ghost-tertiary` reuse the ghost interaction treatment and derive their foreground colors from `--dn-color-text-secondary` and `--dn-color-text-tertiary`.
 
 Chart colors are custom properties, not presentation attributes. Use `--dn-color-chart-series-1` through `--dn-color-chart-series-6` for ordered categorical data, `--dn-color-chart-positive` and `--dn-color-chart-negative` for signed or status data, and `--dn-color-chart-axis`, `--dn-color-chart-grid`, and `--dn-color-chart-label` for chart anatomy. These tokens resolve for both Density color modes; chart components should not introduce literal colors or derive their own theme palette.
 
@@ -64,8 +64,8 @@ A panel is deliberately layout-neutral: it does not set `display`, padding, gap,
 - Light and dark color mode variables through `[data-density-color-mode]`
 - Theme-aware chart series, signed-value, axis, grid, and label color variables
 - Background depth styles from `[data-dn-depth="1"]` through `[data-dn-depth="7"]`
-- Button-like and input-like controls support `[data-dn-emphasis]`; labels support `primary` and `secondary`
-- Button-like controls, content, input-like controls, labels, numbers, and pills support `[data-dn-size]`; labels and numbers support primary and secondary emphasis
+- Button-like and input-like controls support `[data-dn-emphasis]`; labels and numbers support primary, secondary, ghost-secondary, and ghost-tertiary emphasis
+- Button-like controls, content, input-like controls, labels, numbers, and pills support `[data-dn-size]`; buttons, inputs, labels, numbers, and pills support the ghost text variants
 - Layouts may consume the inheritable inset token selected by `[data-dn-padding]`, while overlays consume it today; `[data-dn-gap]` writes an explicit CSS `gap` value on a layout container. Both use the same named value ladder today, but neither is coupled to `data-dn-size`.
 - Panel-like layouts can use `[data-dn-border]` for full outline borders that do not affect layout dimensions
 - Input-like controls share focus, disabled, size typography, and textarea sizing behavior

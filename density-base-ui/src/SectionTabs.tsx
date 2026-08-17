@@ -56,7 +56,9 @@ export const SectionTabs = React.forwardRef<
             disabled={item.disabled}
             className="dn-base-ui-section-tabs-tab"
             data-dn-emphasis={
-              item.id === value ? (emphasis ?? "ghost") : "ghost"
+              item.id === value
+                ? (emphasis ?? "ghost-primary")
+                : "ghost-primary"
             }
             data-dn-presentation="button"
             data-dn-size={size}

@@ -26,7 +26,7 @@ describe("ListItem", () => {
       name: "Start slot Database cluster Primary region End slot",
     });
     expect(item.getAttribute("data-dn-presentation")).toBe("button");
-    expect(item.getAttribute("data-dn-emphasis")).toBe("ghost");
+    expect(item.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
     expect(item.getAttribute("data-dn-active")).toBe("");
     expect(item.getAttribute("data-dn-size")).toBe("lg");
     expect(item.classList.contains("dn-base-ui-list-item-has-subtitle")).toBe(
@@ -91,7 +91,7 @@ describe("ListItem", () => {
     expect(subtitle.hasAttribute("data-dn-size")).toBe(false);
   });
 
-  it("lets explicit ListItem emphasis override the ghost default", () => {
+  it("lets explicit ListItem emphasis override the ghost-primary default", () => {
     render(<ListItem title="Explicit" data-dn-emphasis="secondary" />);
 
     expect(

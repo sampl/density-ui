@@ -42,7 +42,7 @@ describe("PageNavigation", () => {
     expect(overview.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(activity.hasAttribute("data-selected")).toBe(false);
     expect(activity.getAttribute("data-dn-presentation")).toBe("button");
-    expect(activity.getAttribute("data-dn-emphasis")).toBe("ghost");
+    expect(activity.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
     expect(locked.hasAttribute("disabled")).toBe(true);
     expect(locked.getAttribute("aria-disabled")).toBe("true");
 

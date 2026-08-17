@@ -61,6 +61,7 @@ const colorTokenNames = [
   "text",
   "text-inverted",
   "text-secondary",
+  "text-tertiary",
 ];
 
 const sizeTokenNames = [
@@ -221,6 +222,7 @@ const emphasisAliases = [
   "--dn-emphasis-content-color",
   "--dn-emphasis-input-background",
   "--dn-emphasis-input-border",
+  "--dn-emphasis-input-color",
   "--dn-emphasis-label-color",
   "--dn-emphasis-pill-background",
   "--dn-emphasis-pill-border",

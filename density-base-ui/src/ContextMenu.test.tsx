@@ -31,7 +31,7 @@ describe("ContextMenu", () => {
       true,
     );
     expect(rename.getAttribute("data-dn-presentation")).toBe("button");
-    expect(rename.getAttribute("data-dn-emphasis")).toBe("ghost");
+    expect(rename.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
     expect(
       menu.querySelector(".dn-base-ui-context-menu-separator"),
     ).toBeTruthy();

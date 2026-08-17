@@ -1,6 +1,7 @@
 import * as React from "react";
-import type { DensityEmphasis, DensitySize } from "density-css/contract";
+import type { DensitySize } from "density-css/contract";
 import { Stat } from "./Stat";
+import type { ChartEmphasis } from "./chartTypes";
 
 export type ChartTooltipValue = {
   label?: string;
@@ -17,7 +18,7 @@ export function ChartTooltip({
   tooltip,
 }: {
   densitySize?: DensitySize;
-  emphasis?: DensityEmphasis;
+  emphasis?: ChartEmphasis;
   tooltip: ChartTooltipState;
 }) {
   if (tooltip == null) return null;

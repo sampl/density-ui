@@ -12,7 +12,14 @@ export type ChartColor =
   | "negative"
   | "neutral";
 
-export type ChartEmphasis = DensityEmphasis;
+/*
+ * Charts keep their existing semantic emphasis options. The reduced ghost
+ * variants are interactive-control treatments, not data-visualization colors.
+ */
+export type ChartEmphasis = Exclude<
+  DensityEmphasis,
+  "ghost-secondary" | "ghost-tertiary"
+>;
 export type ChartSize = DensitySize;
 export type CartesianChartYDomain = "zero" | "data";
 

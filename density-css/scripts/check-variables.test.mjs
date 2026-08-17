@@ -138,6 +138,10 @@ test("presentation styles consume inherited size and emphasis context", async ()
   );
 
   assert.match(button, /:where\(\[data-dn-emphasis="primary"\]\)/);
+  assert.match(button, /\[data-dn-emphasis="ghost-secondary"\]/);
+  assert.match(button, /--dn-color-text-secondary/);
+  assert.match(button, /\[data-dn-emphasis="ghost-tertiary"\]/);
+  assert.match(button, /--dn-color-text-tertiary/);
   assert.doesNotMatch(button, /:root \{/);
   assert.match(
     button,
@@ -156,5 +160,6 @@ test("presentation styles consume inherited size and emphasis context", async ()
   assert.match(button, /--dn-size-current-font/);
   assert.match(input, /--dn-size-current-height/);
   assert.match(input, /--dn-emphasis-input-background/);
+  assert.match(input, /--dn-emphasis-input-color/);
   assert.match(pill, /--dn-emphasis-pill-background/);
 });

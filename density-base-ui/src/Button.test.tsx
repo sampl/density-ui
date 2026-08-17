@@ -24,4 +24,17 @@ describe("Button", () => {
 
     expect(onClick).toHaveBeenCalledTimes(1);
   });
+
+  it.each(["ghost-secondary", "ghost-tertiary"] as const)(
+    "accepts the %s reduced-visibility ghost emphasis",
+    (emphasis) => {
+      render(<Button emphasis={emphasis}>More actions</Button>);
+
+      expect(
+        screen.getByRole("button", { name: "More actions" }).getAttribute(
+          "data-dn-emphasis",
+        ),
+      ).toBe(emphasis);
+    },
+  );
 });

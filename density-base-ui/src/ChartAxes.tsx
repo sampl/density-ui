@@ -1,6 +1,7 @@
 import { format, type ScaleLinear } from "d3";
-import type { DensityEmphasis, DensitySize } from "density-css/contract";
+import type { DensitySize } from "density-css/contract";
 import type { CartesianScale } from "./chartScales";
+import type { ChartEmphasis } from "./chartTypes";
 
 export function ChartAxes({
   densitySize,
@@ -12,7 +13,7 @@ export function ChartAxes({
   showXAxisLabels = true,
 }: {
   densitySize?: DensitySize;
-  emphasis?: DensityEmphasis;
+  emphasis?: ChartEmphasis;
   height: number;
   width: number;
   xScale: CartesianScale;
