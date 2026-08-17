@@ -1,0 +1,4 @@
+interface:
+  display_name: "Density Base UI"
+  short_description: "Build React interfaces with Density Base UI."
+  default_prompt: "Use $density-base-ui to build or update a Density Base UI interface."
