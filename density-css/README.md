@@ -120,6 +120,7 @@ Variables
 
 Misc
 
+- Add header/heading text styles
 - Set up CSS build step (minification, some kind of mixins?)
 
 ## Launch

@@ -31,9 +31,9 @@ describe("Button", () => {
       render(<Button emphasis={emphasis}>More actions</Button>);
 
       expect(
-        screen.getByRole("button", { name: "More actions" }).getAttribute(
-          "data-dn-emphasis",
-        ),
+        screen
+          .getByRole("button", { name: "More actions" })
+          .getAttribute("data-dn-emphasis"),
       ).toBe(emphasis);
     },
   );

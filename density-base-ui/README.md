@@ -138,12 +138,10 @@ Drawer has runtime coverage for its popup presentation, padding, and content str
 
 ### Public beta
 
-How to handle
+How to handle views etc
 
 - Use more Panels and add more view-like props? Separate from Toolbar
 - Borders, padding/margin, etc
-
-Replace title on panel, show an example with toolbar.
 
 Toolbar - has children start end but more global and centered?
 
@@ -185,16 +183,17 @@ Component fixes
 
 New components
 
-- Add a public `ChartAxis` component with a Density-owned API that does not expose internal D3 scale types.
-- Add a public `Legend` component for charts.
-- Data table with multiselect table rows
-- Add a separate component called Collapsible, also based on Base UI, for a button trigger styled collapsible component similar to accordion.
-- Need a resize component to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
-- Chat reasoning
-- Chat embed files list
-- Button row / form actions component for forms, popovers, drawers etc
+- Add component: `ChartAxis` with a Density-owned API that does not expose internal D3 scale types.
+- Add component: `Legend` for charts.
+- Add component: Data table with multiselect table rows
+- Add component: Collapsible, also based on Base UI, for a button trigger styled collapsible component similar to accordion.
+- Add component: resize - to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
+- Add component: Chat reasoning
+- Add component: Chat embed files list
+- Add component: Button row / form actions component for forms, popovers, drawers etc
 - Add component: number input field
 - Add component: navigation menu
+- Add component: Properties definition list
 - Add component: autocomplete
 - Add component: collapsible
 - Add component: fieldset
