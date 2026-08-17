@@ -32,7 +32,6 @@ describe("RadioGroup", () => {
     );
 
     expect(compactIndicator).toBeTruthy();
-    expect(compactIndicator?.textContent).toBe("");
     expect(comfortable.querySelector(".dn-base-ui-radio-control")).toBeTruthy();
     expect(compact.getAttribute("aria-checked")).toBe("true");
 

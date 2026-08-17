@@ -21,7 +21,6 @@ export type RadioGroupProps = React.ComponentPropsWithoutRef<
   label?: React.ReactNode;
   hint?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
-  indicator?: React.ReactNode;
   emphasis?: RadioEmphasis;
   size?: RadioSize;
 };
@@ -37,7 +36,6 @@ export const RadioGroup = React.forwardRef<
     label,
     hint,
     fieldOrientation,
-    indicator,
     emphasis,
     size,
     className,
@@ -64,9 +62,7 @@ export const RadioGroup = React.forwardRef<
           data-dn-size={size}
         >
           <span aria-hidden className="dn-base-ui-radio-control">
-            <BaseRadio.Indicator className="dn-base-ui-radio-indicator">
-              {indicator}
-            </BaseRadio.Indicator>
+            <BaseRadio.Indicator className="dn-base-ui-radio-indicator" />
           </span>
           <span data-dn-presentation="label">{item.label}</span>
         </BaseRadio.Root>
