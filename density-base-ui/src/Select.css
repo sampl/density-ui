@@ -30,20 +30,23 @@
   display: inline-grid;
   flex: 0 0 auto;
   place-items: center;
-  width: 1em;
-  height: 1em;
+  width: 0.75rem;
+  height: 0.75rem;
   color: currentColor;
+  opacity: 0.5;
 }
 
 .dn-base-ui-select-trigger {
+  gap: calc(var(--dn-size-current-gap) / 2);
   width: fit-content;
   max-width: min(24rem, 100%);
 }
 
 .dn-base-ui-select-caret {
   display: block;
-  width: 1em;
-  height: 1em;
+  width: 0.75rem;
+  height: 0.75rem;
+  transform: rotate(90deg);
 }
 
 .dn-base-ui-select-item {

@@ -58,7 +58,7 @@ export const SectionTabs = React.forwardRef<
             data-dn-emphasis={
               item.id === value
                 ? (emphasis ?? "ghost-primary")
-                : "ghost-primary"
+                : "ghost-secondary"
             }
             data-dn-presentation="button"
             data-dn-size={size}

@@ -19,11 +19,11 @@
 
 /* Tell native controls which color scheme applies to their nearest Density scope. */
 :root,
-:where([data-density-color-mode="light"]) {
+:where([data-dn-color-mode="light"]) {
   color-scheme: light;
 }
 
-:where([data-density-color-mode="dark"]) {
+:where([data-dn-color-mode="dark"]) {
   color-scheme: dark;
 }
 

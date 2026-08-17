@@ -40,7 +40,7 @@ describe("SectionTabs", () => {
     expect(overview.getAttribute("data-dn-presentation")).toBe("button");
     expect(overview.className).toContain("dn-base-ui-section-tabs-tab");
     expect(overview.className).not.toContain("dn-base-ui-list-item");
-    expect(activity.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
+    expect(activity.getAttribute("data-dn-emphasis")).toBe("ghost-secondary");
     expect(screen.getByText("Overview panel")).toBeTruthy();
 
     await user.click(activity);
@@ -51,7 +51,7 @@ describe("SectionTabs", () => {
     );
     expect(screen.getByText("Activity panel")).toBeTruthy();
     expect(activity.getAttribute("data-dn-emphasis")).toBe("primary");
-    expect(overview.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
+    expect(overview.getAttribute("data-dn-emphasis")).toBe("ghost-secondary");
   });
 
   it("uses a label-only tab layout that hugs its content", () => {

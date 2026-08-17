@@ -19,12 +19,12 @@
 }
 
 .dn-base-ui-slider-track {
-  overflow: hidden;
+  overflow: visible;
   position: relative;
   width: 100%;
   height: max(0.25rem, calc(var(--dn-size-current-height) * 0.12));
   border-radius: var(--dn-radius-control);
-  background: var(--dn-color-surface);
+  background: var(--dn-color-surface-active);
 }
 
 .dn-base-ui-slider-indicator {

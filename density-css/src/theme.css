@@ -3,7 +3,7 @@
 /* Internal aliases and attribute mappings belong in internal.css instead. */
 
 :root,
-:where([data-density-color-mode="light"]) {
+:where([data-dn-color-mode="light"]) {
   /* Shared palette anchors for accents, borders, and neutral fills. */
   --dn-color-accent: #334155;
   --dn-color-accent-hover: #1f2937;
@@ -241,7 +241,7 @@
   --dn-size-3xl-line: 1.625rem;
 }
 
-:where([data-density-color-mode="dark"]) {
+:where([data-dn-color-mode="dark"]) {
   /* Shared palette anchors for accents, borders, and neutral fills. */
   --dn-color-accent: #d1d5db;
   --dn-color-accent-hover: #e5e7eb;

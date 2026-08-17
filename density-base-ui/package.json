@@ -20,7 +20,7 @@
   },
   "scripts": {
     "ts": "tsc --noEmit",
-    "lint": "eslint . && stylelint \"src/**/*.css\"",
+    "lint": "eslint . && stylelint \"src/**/*.css\" && node scripts/check-legacy-density-attributes.mjs",
     "spellcheck": "cspell . --no-progress",
     "test": "vitest run && node --test scripts/*.test.mjs"
   },

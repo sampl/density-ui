@@ -34,6 +34,9 @@ export type DensityDepth = (typeof densityDepths)[number];
 export const densityColorModes = ["light", "dark"] as const;
 export type DensityColorMode = (typeof densityColorModes)[number];
 
+/** The DOM attribute that scopes a light or dark Density color mode. */
+export const densityColorModeAttribute = "data-dn-color-mode";
+
 export const densitySizes = [
   "2xs",
   "xs",

@@ -1,9 +1,16 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { PreviewCard } from "./index";
 
 describe("PreviewCard", () => {
+  it("uses the card presentation surface background", () => {
+    expect(
+      readFileSync("../density-css/src/presentation-card.css", "utf8"),
+    ).toContain("background: var(--dn-color-surface)");
+  });
+
   it.each([
     [undefined, "md"],
     ["none", "none"],

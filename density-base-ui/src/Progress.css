@@ -28,7 +28,7 @@
   width: 100%;
   height: max(0.25rem, calc(var(--dn-size-current-height) * 0.12));
   border-radius: var(--dn-radius-control);
-  background: var(--dn-color-surface);
+  background: var(--dn-color-surface-active);
 }
 
 .dn-base-ui-progress-indicator {
@@ -47,4 +47,9 @@
 .dn-base-ui-progress[data-dn-emphasis="secondary"]
   .dn-base-ui-progress-indicator {
   background: var(--dn-color-button-secondary-normal-background);
+}
+
+.dn-base-ui-progress[data-dn-emphasis="outline"] .dn-base-ui-progress-track {
+  background: transparent;
+  outline: 1px solid var(--dn-color-border-strong);
 }

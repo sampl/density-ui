@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import { Slider } from "./index";
 
@@ -25,4 +26,13 @@ describe("Slider", () => {
     expect(root?.querySelector(".dn-base-ui-slider-indicator")).toBeTruthy();
     expect(root?.querySelector(".dn-base-ui-slider-thumb")).toBeTruthy();
   });
+});
+
+it("keeps the thumb visible above a contrasting rail", () => {
+  const sliderStyles = readFileSync("./src/Slider.css", "utf8");
+
+  expect(sliderStyles).toMatch(
+    /\.dn-base-ui-slider-track\s*\{[^}]*overflow:\s*visible/s,
+  );
+  expect(sliderStyles).toContain("background: var(--dn-color-surface-active)");
 });

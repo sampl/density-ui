@@ -12,14 +12,7 @@ describe("LoadingSpinner", () => {
   });
 
   it("uses status semantics and Density attrs when labeled", () => {
-    render(
-      <LoadingSpinner
-        label="Syncing"
-        showLabel
-        size="sm"
-        orientation="vertical"
-      />,
-    );
+    render(<LoadingSpinner label="Syncing" size="sm" orientation="vertical" />);
 
     const spinner = screen.getByRole("status");
     expect(spinner.hasAttribute("data-dn-emphasis")).toBe(false);
@@ -28,13 +21,11 @@ describe("LoadingSpinner", () => {
     expect(screen.getByText("Syncing")).toBeTruthy();
   });
 
-  it("keeps labels visually hidden by default", () => {
+  it("renders supplied labels visibly", () => {
     render(<LoadingSpinner label="Loading" />);
 
-    expect(
-      screen
-        .getByText("Loading")
-        .classList.contains("dn-base-ui-loading-spinner-label-hidden"),
-    ).toBe(true);
+    expect(screen.getByText("Loading").className).toBe(
+      "dn-base-ui-loading-spinner-label",
+    );
   });
 });

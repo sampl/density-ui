@@ -13,7 +13,7 @@ Prefer to use custom data attributes for setting styles. Use a `dn` prefix (for 
 
 Density currently supports:
 
-- `data-density-color-mode` for color mode: `light` or `dark`
+- `data-dn-color-mode` for color mode: `light` or `dark`
 - `data-dn-presentation` for the element shape: `button`, `button-group`, `card`, `content`, `input`, `label`, `number`, `overlay`, `panel`, `pill`, `separator`, or `table`
 - `data-dn-emphasis` for presentation emphasis: `primary`, `secondary`, `outline`, `ghost-primary`, `ghost-secondary`, or `ghost-tertiary`; the named ghost variants preserve ghost geometry with primary, secondary, or tertiary semantic foreground colors
 - `data-dn-destructive` to mark a button-like action as destructive; it is independent of `data-dn-emphasis` and only changes the button presentation
@@ -32,7 +32,7 @@ The root presentation size is `md`. Set `data-dn-size` on an ancestor to scope i
 
 Presentation emphasis works the same way: `data-dn-emphasis` on an ancestor scopes emphasis-aware light-DOM descendants, nested scopes replace the inherited aliases, and an explicit child attribute overrides its nearest ancestor. Emphasis aliases resolve against the descendant's color-mode context instead of retaining a light-mode value from an outer scope. Size and emphasis scopes do not cross React portals or Shadow DOM boundaries, so overlay content must receive explicit context when it renders outside its trigger subtree.
 
-Light mode is the default, and `data-density-color-mode="light"` or `data-density-color-mode="dark"` can be set on any ancestor to theme that subtree.
+Light mode is the default, and `data-dn-color-mode="light"` or `data-dn-color-mode="dark"` can be set on any ancestor to theme that subtree.
 
 Button color variables are button-specific by emphasis, state, and channel so each `data-dn-emphasis` value can control its own background, text, border, and icon colors. `ghost-secondary` and `ghost-tertiary` reuse the ghost interaction treatment and derive their foreground colors from `--dn-color-text-secondary` and `--dn-color-text-tertiary`.
 
@@ -68,7 +68,7 @@ A panel is deliberately layout-neutral: it does not set `display`, padding, gap,
   - `[data-dn-presentation="pill"]` for compact inline status labels and tooltips
   - `[data-dn-presentation="separator"]` for horizontal or vertical dividers
   - `[data-dn-presentation="table"]` for dense basic tables with horizontal row borders
-- Light and dark color mode variables through `[data-density-color-mode]`
+- Light and dark color mode variables through `[data-dn-color-mode]`
 - Theme-aware chart series, signed-value, axis, grid, and label color variables
 - Background depth styles from `[data-dn-depth="1"]` through `[data-dn-depth="7"]`
 - Button-like and input-like controls support `[data-dn-emphasis]`; labels and numbers support primary, secondary, ghost-secondary, and ghost-tertiary emphasis
@@ -101,13 +101,15 @@ Consumers can install compatible `eslint` and `stylelint` versions with `density
 // eslint.config.js
 import densityTokens from "density-css/eslint-plugin";
 
-export default [{
-  plugins: { density: densityTokens },
-  rules: {
-    "density/no-rogue-inline-style-tokens": "warn",
-    "density/no-ui-text-style-overrides": "warn",
+export default [
+  {
+    plugins: { density: densityTokens },
+    rules: {
+      "density/no-rogue-inline-style-tokens": "warn",
+      "density/no-ui-text-style-overrides": "warn",
+    },
   },
-}];
+];
 ```
 
 ```js

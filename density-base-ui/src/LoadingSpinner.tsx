@@ -8,7 +8,6 @@ export type LoadingSpinnerOrientation = "horizontal" | "vertical";
 
 export type LoadingSpinnerProps = React.HTMLAttributes<HTMLSpanElement> & {
   label?: React.ReactNode;
-  showLabel?: boolean;
   size?: LoadingSpinnerSize;
   orientation?: LoadingSpinnerOrientation;
 };
@@ -16,7 +15,6 @@ export type LoadingSpinnerProps = React.HTMLAttributes<HTMLSpanElement> & {
 export function LoadingSpinner({
   className,
   label,
-  showLabel = false,
   size: densitySize,
   orientation = "horizontal",
   ...props
@@ -36,15 +34,7 @@ export function LoadingSpinner({
     >
       <span className="dn-base-ui-loading-spinner-indicator" />
       {hasLabel && (
-        <span
-          className={
-            showLabel
-              ? "dn-base-ui-loading-spinner-label"
-              : "dn-base-ui-loading-spinner-label dn-base-ui-loading-spinner-label-hidden"
-          }
-        >
-          {label}
-        </span>
+        <span className="dn-base-ui-loading-spinner-label">{label}</span>
       )}
     </span>
   );

@@ -94,6 +94,17 @@ describe("Select", () => {
     expect(screen.getByText("Custom").textContent).toBe("Custom");
   });
 
+  it("uses the shared low-emphasis chevron styling by default", () => {
+    render(<Select items={densityItems} value="compact" />);
+
+    expect(
+      screen.getByRole("combobox").querySelector(".dn-base-ui-select-caret"),
+    ).toBeTruthy();
+    expect(readFileSync("./src/Select.css", "utf8")).toMatch(
+      /\.dn-base-ui-select-caret\s*\{[^}]*transform:\s*rotate\(90deg\)/s,
+    );
+  });
+
   it("forwards emphasis to the intrinsically sized trigger", () => {
     render(
       <Select

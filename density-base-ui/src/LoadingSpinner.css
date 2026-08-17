@@ -28,15 +28,6 @@
   color: var(--dn-color-text-secondary);
 }
 
-.dn-base-ui-loading-spinner-label-hidden {
-  position: absolute;
-  overflow: hidden;
-  width: 1px;
-  height: 1px;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
 @keyframes dn-base-ui-loading-spinner-spin {
   to {
     transform: rotate(360deg);

@@ -54,7 +54,7 @@ describe("input presentation styles", () => {
     "uses the dark filled %s treatment when color mode is on an ancestor for %s",
     (emphasis, controlName, label) => {
       render(
-        <div data-density-color-mode="dark">
+        <div data-dn-color-mode="dark">
           {controlName === "input" ? (
             <Input
               aria-label={label}
@@ -87,7 +87,7 @@ describe("input presentation styles", () => {
         controlName === "input" ? (
           <Input
             aria-label={label}
-            data-density-color-mode="dark"
+            data-dn-color-mode="dark"
             emphasis={emphasis}
             value=""
             onChange={() => {}}
@@ -95,7 +95,7 @@ describe("input presentation styles", () => {
         ) : (
           <Textarea
             aria-label={label}
-            data-density-color-mode="dark"
+            data-dn-color-mode="dark"
             emphasis={emphasis}
             value=""
             onChange={() => {}}

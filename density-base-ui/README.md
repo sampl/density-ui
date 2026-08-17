@@ -62,7 +62,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `ButtonGroup` uses a native `div` because Base UI does not provide a button group primitive, and defaults to `presentation="button-group"`.
 - `Checkbox` uses private control anatomy styles; its low-contrast filled control keeps a stable size while the selected checkmark can overflow it, and keyboard focus adds a focus ring. `label` is the outer field label, and `children` is inline clickable control text.
 - `CheckboxGroup` accepts `size` for the option size and uses private control anatomy styles.
-- `ChatInput` renders a textarea composer with a submit button. It defaults to a bordered `presentation="input"` wrapper with `padding="md"`, accepts `border={false}` for a flush composer, lets callers set `submitEmphasis` independently from input emphasis, and provides `childrenStart` and `childrenEnd` control slots; legacy `optionsContent` remains before the end slot.
+- `ChatInput` renders a textarea composer with a same-size submit button. It defaults to a bordered `presentation="input"` wrapper with `padding="md"`, accepts `border={false}` for a flush composer, inherits its emphasis for the submit button unless callers set `submitEmphasis`, and provides `childrenStart` and `childrenEnd` control slots; legacy `optionsContent` remains before the end slot.
 - `ChatMessage` distinguishes user and agent turns, renders its body at the surrounding size scope, and can render optional time and action content beneath it in lower typography.
 - `Combobox` uses its text input as the only open and filter control; it has no separate dropdown button. Its emphasis applies only to the input, while its popup always uses overlay presentation.
 - `Content` renders prose-like children with `data-dn-presentation="content"`, defaults to an `article` element, and centers a responsive 70-character reading measure.
@@ -77,7 +77,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Label` renders Density label typography as a span by default, supports semantic elements through `as`, inherits or sets `size` and `emphasis` presentation scopes, and applies size-aware title typography with `title`. Use Label for app UI text, Stat for numeric presentation, and Content for long-form copy.
 - `LineChart` accepts data objects rather than SVG children, requires `aria-label`, uses responsive SVG/D3 internals, and supports a zero-baseline or padded data-range y-axis.
 - `ListItem` is the shared full-width row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"` and `data-dn-emphasis="ghost-primary"`, while title and subtitle use nested label spans for predictable sizing and truncation. The subtitle renders one size smaller than the ListItem size, clamped at `2xs`; use `as` when a Base UI primitive needs ListItem anatomy without losing its accessibility behavior.
-- `LoadingSpinner` renders a size-aware progress indicator with an optional accessible label.
+- `LoadingSpinner` renders a size-aware progress indicator with an optional visible status label.
 - `MacTrafficLights` uses native button elements for macOS-style window controls and inherits its surrounding size scope.
 - `PageNavigation` uses a native `nav` landmark and a list of native anchors or buttons for app and page menus. It owns horizontal and vertical layout, controlled active state, disabled items, and leading or trailing item content. Horizontal items hug their contents, while vertical items fill the navigation width. Active items use Button's secondary emphasis; inactive items use `ghost-primary`. Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons.
 - `PageTabs` uses native button elements for document-style tab strips such as editor buffers or terminal pages. Tabs hug their labels and use their size prop for their control geometry.
@@ -85,17 +85,17 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `PieChart` accepts data objects rather than SVG children, requires `aria-label`, measures its frame to preserve circular geometry, separates slices with a 1px background-revealing gap, and uses responsive SVG/D3 internals.
 - `Popover` uses `SectionTitle` for its accessible title and subtitle inside an overlay popup.
 - `PreviewCard` uses `SectionTitle` for its optional title and subtitle inside a hover or focus preview.
-- `Progress` uses its `emphasis` for the indicator color.
+- `Progress` uses its `emphasis` for the indicator color and keeps its neutral track visible.
 - `Radio` remains available as a compatibility alias for `RadioGroup`.
 - `RadioGroup` accepts `size` for the option size and uses private control anatomy styles; its low-contrast filled control keeps a stable size while its selected dot can overflow it, and keyboard focus adds a focus ring.
 - `ScrollArea` uses transparent tracks and compact, low-contrast thumbs around overflowing content. `scrollbarVisibility` defaults to `hover`, which reveals scrubbers during hover, scrolling, or keyboard focus; set it to `always` for persistent scrubbers.
 - `ScatterPlot` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
-- `SectionTabs` tabs size to their labels and truncate labels only beyond `24rem`.
+- `SectionTabs` tabs size to their labels, give non-selected tabs lower secondary ghost emphasis, and truncate labels only beyond `24rem`.
 - `SectionTitle` renders a title, optional subtitle, and optional start and end slots for section and chart headings; its size and emphasis inherit from the nearest presentation scope unless explicitly set.
 - `Separator` wraps Base UI's semantic separator, defaults to horizontal, and accepts `orientation="horizontal"` or `orientation="vertical"`.
-- `Select` keeps its chevron at the trigger's trailing edge.
+- `Select` keeps the shared low-emphasis disclosure chevron at the trigger's trailing edge.
 - `Skeleton` renders a decorative, size-aware loading placeholder. It fills its available width at control height by default; use `pulse={false}` for a static placeholder.
-- `Slider` uses private control anatomy styles, with a full-span rail and centered thumb.
+- `Slider` uses private control anatomy styles, with a visible full-span rail and centered thumb.
 - `Stat` labels use secondary label color, while values and units use the shared number and label presentations with the Stat emphasis.
 - `Switch` uses private control anatomy styles; `label` is the outer field label, and `children` is inline clickable control text. Its track and thumb respond to `emphasis` and `size`; omitted emphasis uses a neutral filled track, while `outline` uses a bordered track.
 - `Textarea` uses a native textarea element until Base UI provides a textarea primitive.
@@ -120,7 +120,7 @@ Future components should keep the public API high-level:
 
 - Internal contributors run:
   - `pnpm ts` — checks the public React APIs.
-  - `pnpm lint` — ESLint enforces Base UI's controlled-component contract as an error; Stylelint and the Density CSS ESLint plugin report hard-coded colors and font sizes as warnings while the token contract settles.
+  - `pnpm lint` — ESLint enforces Base UI's controlled-component contract as an error; Stylelint and the Density CSS ESLint plugin report hard-coded colors and font sizes as warnings while the token contract settles; the package check rejects legacy Density-prefixed attributes.
   - `pnpm test` — runs Vitest, jsdom, and Testing Library tests that exercise public contracts through user-facing DOM behavior. Runtime tests are split into focused component files, with shared field-label integration coverage kept together. Drawer has coverage for its popup presentation, padding, and content structure.
   - `pnpm spellcheck`
 
@@ -208,6 +208,7 @@ Component fixes
 - Add advanced vertical PageNavigation patterns for nested, collapsible, or richer sidebar menus.
 - Consider making Tree chevrons opt-in by default, and standardize Accordion and Tree interaction presentations with PageNavigation, ListItem, and Button.
 - Indent prop for tree padding
+- Support Tree gaps and child hairlines simultaneously.
 - Ensure that the section tabs have a padding prop, and that it's set to md for the tabs in the IDE example ("terminal", problems, output)
 
 New components
