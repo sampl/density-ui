@@ -23,6 +23,7 @@ describe("SectionTabs", () => {
             setValue(nextValue);
           }}
           emphasis="primary"
+          padding="md"
           items={[
             { id: "overview", label: "Overview", content: "Overview panel" },
             { id: "activity", label: "Activity", content: "Activity panel" },
@@ -38,6 +39,9 @@ describe("SectionTabs", () => {
     expect(overview.getAttribute("aria-selected")).toBe("true");
     expect(overview.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(overview.getAttribute("data-dn-presentation")).toBe("button");
+    expect(screen.getByRole("tablist").getAttribute("data-dn-padding")).toBe(
+      "md",
+    );
     expect(overview.className).toContain("dn-base-ui-section-tabs-tab");
     expect(overview.className).not.toContain("dn-base-ui-list-item");
     expect(activity.getAttribute("data-dn-emphasis")).toBe("ghost-secondary");

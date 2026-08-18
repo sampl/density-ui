@@ -1,7 +1,11 @@
 import * as React from "react";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import type { TabsRootProps as BaseTabsRootProps } from "@base-ui/react/tabs";
-import type { DensityEmphasis, DensitySize } from "density-css/contract";
+import type {
+  DensityEmphasis,
+  DensityPadding,
+  DensitySize,
+} from "density-css/contract";
 import "./SectionTabs.css";
 
 export type SectionTabsTabEmphasis = DensityEmphasis;
@@ -17,6 +21,7 @@ export type SectionTabsItem = {
 export type SectionTabsProps = Omit<BaseTabsRootProps, "children"> & {
   items: SectionTabsItem[];
   emphasis?: SectionTabsTabEmphasis;
+  padding?: DensityPadding;
   size?: SectionTabsTabSize;
 };
 
@@ -29,7 +34,8 @@ export const SectionTabs = React.forwardRef<
   React.ComponentRef<typeof BaseTabs.Root>,
   SectionTabsProps
 >((props, ref) => {
-  const { items, emphasis, size, value, onValueChange, ...rootProps } = props;
+  const { items, emphasis, padding, size, value, onValueChange, ...rootProps } =
+    props;
 
   const handleValueChange = React.useCallback(
     (
@@ -48,7 +54,10 @@ export const SectionTabs = React.forwardRef<
       onValueChange={handleValueChange}
       {...rootProps}
     >
-      <BaseTabs.List style={tabListStyle}>
+      <BaseTabs.List
+        data-dn-padding={padding}
+        style={{ ...tabListStyle, padding: "var(--dn-size-padding)" }}
+      >
         {items.map((item) => (
           <BaseTabs.Tab
             key={item.id}

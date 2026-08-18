@@ -90,7 +90,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `RadioGroup` accepts `size` for the option size and uses private control anatomy styles; its low-contrast filled control keeps a stable size while its selected dot can overflow it, and keyboard focus adds a focus ring.
 - `ScrollArea` uses transparent tracks and compact, low-contrast thumbs around overflowing content. `scrollbarVisibility` defaults to `hover`, which reveals scrubbers during hover, scrolling, or keyboard focus; set it to `always` for persistent scrubbers.
 - `ScatterPlot` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
-- `SectionTabs` tabs size to their labels, give non-selected tabs lower secondary ghost emphasis, and truncate labels only beyond `24rem`.
+- `SectionTabs` tabs size to their labels, give non-selected tabs lower secondary ghost emphasis, and truncate labels only beyond `24rem`. Set `padding` to add size-aware space around the tab bar.
 - `SectionTitle` renders a title, optional subtitle, and optional start and end slots for section and chart headings; its size and emphasis inherit from the nearest presentation scope unless explicitly set.
 - `Separator` wraps Base UI's semantic separator, defaults to horizontal, and accepts `orientation="horizontal"` or `orientation="vertical"`. Its shared `data-dn-presentation="separator"` styling renders identically on a generic element and a native `hr`, so consumers can choose either semantic element without changing the divider color.
 - `Select` keeps the shared low-emphasis disclosure chevron at the trigger's trailing edge.
@@ -193,7 +193,6 @@ General component fixes
 - Consider making Tree chevrons opt-in by default, and standardize Accordion and Tree interaction presentations with PageNavigation, ListItem, and Button.
 - Indent prop for tree padding
 - Support Tree gaps and child hairlines simultaneously.
-- Ensure that the section tabs have a padding prop, and that it's set to md for the tabs in the IDE example ("terminal", problems, output)
 
 Layout
 
