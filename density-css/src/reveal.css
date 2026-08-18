@@ -1,0 +1,15 @@
+@media (hover: hover) {
+  :where(
+    [data-dn-reveal]:not(:hover):not(:focus-within)
+      [data-dn-reveal-target="hover"]
+  ) {
+    display: none !important;
+  }
+
+  :where(
+    [data-dn-reveal]:hover [data-dn-reveal-target="not-hover"],
+    [data-dn-reveal]:focus-within [data-dn-reveal-target="not-hover"]
+  ) {
+    display: none !important;
+  }
+}

@@ -4,6 +4,7 @@ import type {
   DensityDepth,
   DensityEmphasis,
   DensityGap,
+  DensityHoverVisibility,
   DensityJustification,
   DensityLayout,
   DensityOrientation,
@@ -18,6 +19,7 @@ export type ViewJustify = DensityJustification;
 export type ViewLayout = DensityLayout;
 export type ViewOrientation = DensityOrientation;
 export type ViewPadding = DensityPadding;
+export type ViewHoverVisibility = DensityHoverVisibility;
 
 export type ViewProps = React.HTMLAttributes<HTMLDivElement> & {
   align?: ViewAlign;
@@ -29,6 +31,7 @@ export type ViewProps = React.HTMLAttributes<HTMLDivElement> & {
   orientation?: ViewOrientation;
   padding?: ViewPadding;
   wrap?: boolean;
+  hoverVisibility?: ViewHoverVisibility;
 };
 
 export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
@@ -42,6 +45,7 @@ export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
     orientation = "vertical",
     padding = "md",
     wrap = false,
+    hoverVisibility = "always",
     style,
     ...viewProps
   },
@@ -60,6 +64,9 @@ export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
       data-dn-padding={padding}
       data-dn-presentation="view"
       data-dn-wrap={layout === "flex" && wrap ? "" : undefined}
+      data-dn-reveal-target={
+        hoverVisibility === "always" ? undefined : hoverVisibility
+      }
       style={{
         width: "100%",
         ...style,

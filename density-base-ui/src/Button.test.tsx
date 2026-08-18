@@ -62,4 +62,22 @@ describe("Button", () => {
 
     expect(ghostIsSupported).toBe(false);
   });
+
+  it("marks a button as a hover reveal target only when configured", () => {
+    const { rerender } = render(<Button>More actions</Button>);
+
+    expect(
+      screen.getByRole("button", { name: "More actions" }).hasAttribute(
+        "data-dn-reveal-target",
+      ),
+    ).toBe(false);
+
+    rerender(<Button hoverVisibility="hover">More actions</Button>);
+
+    expect(
+      screen
+        .getByRole("button", { name: "More actions" })
+        .getAttribute("data-dn-reveal-target"),
+    ).toBe("hover");
+  });
 });

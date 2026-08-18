@@ -25,6 +25,7 @@ Density currently supports:
 - `data-dn-orientation` for View's primary flow: `horizontal` or `vertical`
 - `data-dn-justify` and `data-dn-align` for View content alignment
 - `data-dn-wrap` to enable flex wrapping on View
+- `data-dn-reveal` to mark a hover/focus reveal host, and `data-dn-reveal-target="hover"` or `data-dn-reveal-target="not-hover"` on any descendant whose visibility follows that host
 - `data-dn-mac-traffic-lights` and `data-dn-mac-traffic-light` for macOS-style window controls
 - `data-dn-debug-mode` on `body` for visual diagnostics of Density attributes
 
@@ -47,6 +48,8 @@ Input-like secondary styles keep their 1px border transparent so controls keep s
 Panel styles use `data-dn-border` to draw a full 1px outline. The outline does not affect layout dimensions, and adjoining panels can share the same edge area without doubling layout borders.
 
 A panel is deliberately layout-neutral: it does not set `display`, padding, gap, or a size of its own. It is intended to become a resizable sub-window in complex UIs. Give it the layout mode and any spacing it needs. `data-dn-gap` writes the CSS `gap` property on that element; `data-dn-padding` selects the `--dn-size-padding` inset token for a component that consumes it. Neither attribute currently follows the nearest `data-dn-size` scope automatically.
+
+Reveal hosts show `hover` targets and hide `not-hover` targets while hovered or focus-within. Hidden targets use `display: none`, so they leave page layout and are unavailable to keyboard and assistive-technology users until revealed. On touch-first devices both target types remain visible.
 
 ## Exports
 
@@ -75,6 +78,7 @@ A panel is deliberately layout-neutral: it does not set `display`, padding, gap,
 - Button-like controls, content, input-like controls, labels, numbers, and pills support `[data-dn-size]`; buttons, inputs, labels, numbers, and pills support the ghost text variants
 - View layouts consume the inset token selected by `[data-dn-padding]`; `[data-dn-gap]` writes an explicit CSS `gap` value on a layout container. A View without an explicit gap uses the current size scope's gap. Grid View orientation selects `grid-auto-flow`, while wrapping only applies to flex layouts.
 - Panel-like layouts can use `[data-dn-border]` for full outline borders that do not affect layout dimensions
+- Any element can use `[data-dn-reveal]` with descendant `[data-dn-reveal-target]` values for hover/focus visibility that removes hidden targets from layout
 - Input-like controls share focus, disabled, size typography, and textarea sizing behavior
 - Mac traffic lights support `[data-dn-size]` and per-action button styling
 - Debug mode gives Density-marked descendants red text and a 1px red outline when `[data-dn-debug-mode]` is present on `body`
@@ -126,6 +130,8 @@ export default {
 
 ## TODO
 
+- Improve reveal accessibility so hover-only targets remain available to keyboard and assistive-technology users without reserving layout space.
+
 ## Public beta
 
 Update this readme to be broken out by config variables, available variables, general properties like size etc, and presentations
@@ -161,7 +167,7 @@ Alternate themes:
 
 Code checks
 
-- Export ability to lint your theme
+- Ensure linting to ensure the theme file(s) are valid, and export plugins or whatever to give the ability for users to lint their themes. Write tests for these lints.
 - **Publish supported consumer presets for ESLint and Stylelint.** Until then, consumers should configure the exported plugins directly as shown above.
 - Add tests for style inheritance logic (does size on a parent affect size correctly)
 - Set up CSS build step (minification, some kind of mixins?)

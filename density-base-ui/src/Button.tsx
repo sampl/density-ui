@@ -3,6 +3,7 @@ import { Button as BaseButton } from "@base-ui/react/button";
 import type { ButtonProps as BaseButtonProps } from "@base-ui/react/button";
 import type {
   DensityEmphasis,
+  DensityHoverVisibility,
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
@@ -10,6 +11,7 @@ import type {
 export type ButtonEmphasis = DensityEmphasis;
 export type ButtonPresentation = Extract<DensityPresentation, "button">;
 export type ButtonSize = DensitySize;
+export type ButtonHoverVisibility = DensityHoverVisibility;
 
 export type ButtonProps = BaseButtonProps & {
   emphasis?: ButtonEmphasis;
@@ -19,6 +21,7 @@ export type ButtonProps = BaseButtonProps & {
   destructive?: boolean;
   rounded?: boolean;
   square?: boolean;
+  hoverVisibility?: ButtonHoverVisibility;
 };
 
 export const Button = React.forwardRef<
@@ -33,6 +36,7 @@ export const Button = React.forwardRef<
     destructive = false,
     rounded = false,
     square = false,
+    hoverVisibility = "always",
     style,
     ...buttonProps
   } = props;
@@ -56,6 +60,9 @@ export const Button = React.forwardRef<
       data-dn-size={size}
       data-dn-destructive={destructive ? "" : undefined}
       data-selected={selected ? "" : undefined}
+      data-dn-reveal-target={
+        hoverVisibility === "always" ? undefined : hoverVisibility
+      }
       style={buttonStyle}
       {...buttonProps}
     />

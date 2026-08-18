@@ -30,6 +30,7 @@ Density props map directly to Density CSS attributes:
 - `emphasis` renders `data-dn-emphasis`
 - `depth` renders `data-dn-depth`
 - `size` renders `data-dn-size`
+- `hoverVisibility` renders `data-dn-reveal-target` for `hover` or `not-hover`; `always` is the default and omits the attribute
 
 `ghost-primary`, `ghost-secondary`, and `ghost-tertiary` are ghost
 emphases for controls and compact text presentations. They inherit through
@@ -41,6 +42,10 @@ their existing semantic emphasis options.
 `size` and `emphasis` are inherited presentation scopes in the light DOM. When a size-aware or emphasis-aware component omits either prop, it uses the nearest ancestor `data-dn-size` or `data-dn-emphasis` value; without a scope, Density's root presentation defaults apply. Supplying a prop renders an explicit child attribute and overrides the ancestor scope.
 
 Scopes do not cross React portals or Shadow DOM. Give overlay content explicit `size` and `emphasis` props when it must match a surrounding scope.
+
+## Hover reveals
+
+`ListItem` always acts as a behaviorally inert reveal host. Give a descendant component `hoverVisibility="hover"` or `"not-hover"` to change its visibility while the row is hovered or contains keyboard focus. Hidden targets use `display: none`, so they leave layout and are unavailable to keyboard and assistive-technology users until revealed. `hoverVisibility="always"` is the default and leaves the child unchanged.
 
 ## Styles
 
@@ -176,7 +181,6 @@ General component fixes
 - Do we need all the dialog props? Separate the triggers from the dialog, no trigger prop. the only way to trigger a dialog is a controlled state.
 - Dialog should use Close to close it, drawer and popover too
 - Inputs need prefixes and suffixes, icons (like search)
-- Support for hover only props to most components, as well as a hover target parent prop. This should map to density-css attributes that handle hover visibility and animation in/out.
 - Support secondary text prop for checkboxes, checkbox groups, and radios
 - Drawer - all example drawers should have the same Lorem ipsum text and then a full width button that’s says “ok”. Allow drawer dragging from anywhere in the drawer? Add configurable Drawer sides after the responsive right-side desktop and bottom-sheet mobile behavior has been validated in product use?
 - Field needs error states
@@ -190,6 +194,7 @@ General component fixes
 - Consider making Tree chevrons opt-in by default, and standardize Accordion and Tree interaction presentations with PageNavigation, ListItem, and Button.
 - Indent prop for tree padding
 - Support Tree gaps and child hairlines simultaneously.
+- Tabs should support childrenEnd for each tab item. in the tab examples, show a Close component with x in the right of some tabs.
 
 Layout
 
@@ -210,7 +215,7 @@ Charts
 
 New components
 
-- Alert comonent
+- Alert component
 - Add a public chart Legend component for identifying multi-series and categorical chart colors.
 - Add component: `ChartAxis` with a Density-owned API that does not expose internal D3 scale types.
 - Add component: `Legend` for charts.

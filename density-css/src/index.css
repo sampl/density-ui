@@ -12,6 +12,9 @@
 @import "./internal.css";
 @import "./layout.css";
 
+/* Behavior */
+@import "./reveal.css";
+
 /* Presentation */
 @import "./presentation-button.css";
 @import "./presentation-button-group.css";

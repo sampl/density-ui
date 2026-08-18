@@ -114,4 +114,14 @@ describe("ListItem", () => {
       /\.dn-base-ui-list-item-end\s*\{[^}]*grid-column:\s*3;/s,
     );
   });
+
+  it("always marks a ListItem as a behaviorally inert reveal host", () => {
+    render(<ListItem title="Draft" />);
+
+    expect(
+      screen.getByRole("button", { name: "Draft" }).getAttribute(
+        "data-dn-reveal",
+      ),
+    ).toBe("");
+  });
 });

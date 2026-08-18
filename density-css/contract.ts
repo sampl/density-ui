@@ -79,3 +79,17 @@ export const densityAlignments = [
   "baseline",
 ] as const;
 export type DensityAlignment = (typeof densityAlignments)[number];
+
+/** The boolean DOM attribute that marks an element as a hover/focus reveal host. */
+export const densityRevealAttribute = "data-dn-reveal";
+
+/** The DOM attribute that selects how a reveal target responds to its host. */
+export const densityRevealTargetAttribute = "data-dn-reveal-target";
+
+export const densityHoverVisibilities = [
+  "always",
+  "hover",
+  "not-hover",
+] as const;
+export type DensityHoverVisibility =
+  (typeof densityHoverVisibilities)[number];

@@ -67,4 +67,22 @@ describe("View", () => {
     expect(view.getAttribute("data-dn-orientation")).toBe("horizontal");
     expect(view.hasAttribute("data-dn-wrap")).toBe(false);
   });
+
+  it("marks a View as a hover reveal target only when configured", () => {
+    const { container, rerender } = render(<View />);
+
+    expect(
+      (container.firstElementChild as HTMLElement).hasAttribute(
+        "data-dn-reveal-target",
+      ),
+    ).toBe(false);
+
+    rerender(<View hoverVisibility="hover" />);
+
+    expect(
+      (container.firstElementChild as HTMLElement).getAttribute(
+        "data-dn-reveal-target",
+      ),
+    ).toBe("hover");
+  });
 });

@@ -48,6 +48,7 @@ export type { AvatarProps, AvatarSize } from "./Avatar";
 export { Badge } from "./Badge";
 export type {
   BadgeEmphasis,
+  BadgeHoverVisibility,
   BadgePresentation,
   BadgeProps,
   BadgeSize,
@@ -55,6 +56,7 @@ export type {
 export { Button } from "./Button";
 export type {
   ButtonEmphasis,
+  ButtonHoverVisibility,
   ButtonPresentation,
   ButtonProps,
   ButtonSize,
@@ -133,7 +135,11 @@ export type { FieldOrientation, FieldProps } from "./Field";
 export { Input } from "./Input";
 export type { InputPresentation, InputProps, InputSize } from "./Input";
 export { Label } from "./Label";
-export type { LabelEmphasis, LabelProps } from "./Label";
+export type {
+  LabelEmphasis,
+  LabelHoverVisibility,
+  LabelProps,
+} from "./Label";
 export { ListItem } from "./ListItem";
 export type { ListItemProps, ListItemSize } from "./ListItem";
 export { LoadingSpinner } from "./LoadingSpinner";
@@ -179,6 +185,7 @@ export type {
   ViewDepth,
   ViewEmphasis,
   ViewGap,
+  ViewHoverVisibility,
   ViewJustify,
   ViewLayout,
   ViewOrientation,

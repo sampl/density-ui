@@ -63,6 +63,7 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
         data-dn-presentation="button"
         data-dn-size={size}
         data-dn-active={active ? "" : undefined}
+        data-dn-reveal=""
       >
         {childrenStart != null ? (
           <span className="dn-base-ui-list-item-start">{childrenStart}</span>
