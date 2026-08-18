@@ -182,9 +182,6 @@ General component fixes
 - Field needs error states
 - Define a controlled, trigger-free `Popover` and `PreviewCard` anchoring contract, then remove their trigger props without losing accessible positioning.
 - Investigate a trigger-slot API for overlays, including trigger-free anchoring for `Popover` and `PreviewCard`.
-- Add padding support to chart frames without changing chart mark geometry.
-- Eliminate chart resize flashes: measure chart frames before the browser paints, reserve each chart’s final frame during SSR/hydration, and reveal SVG geometry only after a positive container measurement.
-- Make chart axis tick density responsive to the measured plot size: use a shared pixel-spacing tick budget for D3 continuous/time scales, and sample categorical domains while preserving the first and last labels.
 - Add keyboard navigation and responsive behavior to Toolbar when a real caller establishes the required interaction contract.
 - Chat messages should use one level of depth lower for the user messages than its depth prop, unless its depth prop is 0 in which case use 1. Use a utility for finding this and extract it to its own file. Find places where we find a size relative to another size, such as ListItem subtitle size, and extract that logic to the same file.
 - Allow passing baseUI props as base-ui-select-props etc.
@@ -207,6 +204,9 @@ Charts
 - Reserve responsive chart frames through SSR and hydration so documentation and full-app previews avoid fallback-size flashes and reliably fill their parent.
 - Document responsive chart-axis tick behavior once Base UI derives D3 continuous/time tick budgets and categorical label sampling from each chart's measured plot space.
 - Chart default: grid of dotted lines on both axes
+- Add padding support to chart frames without changing chart mark geometry.
+- Eliminate chart resize flashes: measure chart frames before the browser paints, reserve each chart’s final frame during SSR/hydration, and reveal SVG geometry only after a positive container measurement.
+- Make chart axis tick density responsive to the measured plot size: use a shared pixel-spacing tick budget for D3 continuous/time scales, and sample categorical domains while preserving the first and last labels.
 
 New components
 
