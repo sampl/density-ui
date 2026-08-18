@@ -1,4 +1,5 @@
 import * as React from "react";
+import { TextAnimation } from "./TextAnimation";
 import type { DensityPadding } from "density-css/contract";
 import "./ChatMessage.css";
 
@@ -6,6 +7,8 @@ export type ChatMessageAuthor = "user" | "agent";
 export type ChatMessageSize = "sm" | "md";
 
 export type ChatMessageProps = React.HTMLAttributes<HTMLElement> & {
+  animationKey?: React.Key;
+  animate?: boolean;
   author: ChatMessageAuthor;
   padding?: DensityPadding;
   size?: ChatMessageSize;
@@ -35,6 +38,8 @@ const chatMessageAuthorStyles: Record<ChatMessageAuthor, React.CSSProperties> =
 export const ChatMessage = React.forwardRef<HTMLElement, ChatMessageProps>(
   (props, ref) => {
     const {
+      animationKey,
+      animate: shouldAnimate = false,
       author,
       padding = "md",
       size,
@@ -59,7 +64,17 @@ export const ChatMessage = React.forwardRef<HTMLElement, ChatMessageProps>(
           ...style,
         }}
       >
-        <div className="dn-base-ui-chat-message-content">{children}</div>
+        <div className="dn-base-ui-chat-message-content">
+          {author === "agent" && typeof children === "string" ? (
+            <TextAnimation
+              animationKey={animationKey}
+              animate={shouldAnimate}
+              text={children}
+            />
+          ) : (
+            children
+          )}
+        </div>
         {time != null || actions != null ? (
           <footer className="dn-base-ui-chat-message-footer">
             {time != null ? (

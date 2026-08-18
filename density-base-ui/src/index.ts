@@ -79,6 +79,10 @@ export type {
   ChatMessageProps,
   ChatMessageSize,
 } from "./ChatMessage";
+export { NumberAnimation } from "./NumberAnimation";
+export type { NumberAnimationProps } from "./NumberAnimation";
+export { TextAnimation } from "./TextAnimation";
+export type { TextAnimationProps } from "./TextAnimation";
 export { ChatInput } from "./ChatInput";
 export type { ChatInputProps } from "./ChatInput";
 export { Combobox } from "./Combobox";
@@ -135,11 +139,7 @@ export type { FieldOrientation, FieldProps } from "./Field";
 export { Input } from "./Input";
 export type { InputPresentation, InputProps, InputSize } from "./Input";
 export { Label } from "./Label";
-export type {
-  LabelEmphasis,
-  LabelHoverVisibility,
-  LabelProps,
-} from "./Label";
+export type { LabelEmphasis, LabelHoverVisibility, LabelProps } from "./Label";
 export { ListItem } from "./ListItem";
 export type { ListItemProps, ListItemSize } from "./ListItem";
 export { LoadingSpinner } from "./LoadingSpinner";

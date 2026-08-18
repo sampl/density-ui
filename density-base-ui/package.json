@@ -29,6 +29,7 @@
     "d3": "^7.9.0",
     "density-css": "workspace:*",
     "lucide-react": "^1.29.0",
+    "motion": "^12.43.0",
     "react-aria-components": "^1.20.0"
   },
   "peerDependencies": {

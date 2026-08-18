@@ -46,6 +46,55 @@ describe("ChatMessage", () => {
     );
   });
 
+  it("animates only opted-in string content from agent messages", () => {
+    const { container } = render(
+      <>
+        <ChatMessage animate author="agent">
+          Agent reply, with another part
+        </ChatMessage>
+        <ChatMessage animate author="user">
+          User reply, with another part
+        </ChatMessage>
+      </>,
+    );
+
+    const agentContent = container.querySelector(
+      '[data-dn-author="agent"] .dn-base-ui-chat-message-content',
+    );
+    const userContent = container.querySelector(
+      '[data-dn-author="user"] .dn-base-ui-chat-message-content',
+    );
+
+    expect(agentContent?.querySelectorAll("span")).toHaveLength(2);
+    expect(userContent?.querySelectorAll("span")).toHaveLength(0);
+  });
+
+  it("forwards animationKey only to agent string content", () => {
+    const { container, rerender } = render(
+      <ChatMessage animate animationKey={0} author="agent">
+        Agent reply, with another part
+      </ChatMessage>,
+    );
+
+    const initialTextPart = container.querySelector("span");
+
+    rerender(
+      <ChatMessage animate animationKey={1} author="agent">
+        Agent reply, with another part
+      </ChatMessage>,
+    );
+
+    expect(container.querySelector("span")).not.toBe(initialTextPart);
+
+    rerender(
+      <ChatMessage animate animationKey={2} author="user">
+        User reply, with another part
+      </ChatMessage>,
+    );
+
+    expect(container.querySelectorAll("span")).toHaveLength(0);
+  });
+
   it("uses explicit small size only as a presentation scope", () => {
     render(
       <ChatMessage author="user" size="sm">

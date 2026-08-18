@@ -54,4 +54,20 @@ describe("Stat", () => {
     expect(unit.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(value.style.color).toBe("");
   });
+
+  it("forwards animationKey only to numeric values", () => {
+    const { container, rerender } = render(
+      <Stat animate animationKey={0} value={42} />,
+    );
+
+    expect(container.textContent).toBe("0");
+
+    rerender(<Stat animate animationKey={1} value={42} />);
+
+    expect(container.textContent).toBe("0");
+
+    rerender(<Stat animate animationKey={2} value="$42" />);
+
+    expect(container.textContent).toBe("$42");
+  });
 });
