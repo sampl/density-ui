@@ -92,7 +92,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `ScatterPlot` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals.
 - `SectionTabs` tabs size to their labels, give non-selected tabs lower secondary ghost emphasis, and truncate labels only beyond `24rem`.
 - `SectionTitle` renders a title, optional subtitle, and optional start and end slots for section and chart headings; its size and emphasis inherit from the nearest presentation scope unless explicitly set.
-- `Separator` wraps Base UI's semantic separator, defaults to horizontal, and accepts `orientation="horizontal"` or `orientation="vertical"`.
+- `Separator` wraps Base UI's semantic separator, defaults to horizontal, and accepts `orientation="horizontal"` or `orientation="vertical"`. Its shared `data-dn-presentation="separator"` styling renders identically on a generic element and a native `hr`, so consumers can choose either semantic element without changing the divider color.
 - `Select` keeps the shared low-emphasis disclosure chevron at the trigger's trailing edge.
 - `Skeleton` renders a decorative, size-aware loading placeholder. It fills its available width at control height by default; use `pulse={false}` for a static placeholder.
 - `Slider` uses private control anatomy styles, with a visible full-span rail and centered thumb.
@@ -156,36 +156,21 @@ module.exports = {
 
 ## TODO
 
-### Private alpha
-
-- FINAL MANUAL VERIFICATION
-
----
-
 ### Public beta
 
-- Replace Panel with View, which covers Panel's former layout props, or differentiate Panel with resizable edges.
+Big questions
+
+- Opacity strategy - Lots of subtle things overlay, like hairlines and checkboxes on backgrounds. Need a strategy for transparent items that ensures they appear correctly.
+- Hover overlays - how will hover work?
+- Resizing panels - document a panel-composition pattern for shared separators so adjacent panels use directional borders instead of overlapping full outlines.
+
+General component fixes
+
+- Do some basic animations - area and line charts should animate in from the left, bar and histogram should animate up from the bottom, each should have an animate Boolean prop default false.
+- Icons on Toolbars for ex should inherit the text color of the parent, is this a density thing or lucide thing?
 - Replace the disparate dialog, drawer, and alert action APIs with one consistent form-actions component or prop model.
-
-Evaluate shared `children`, `childrenStart`, and `childrenEnd` slots for View, Toolbar, and ListItem.
-
-- Consider `children`, `childrenStart`, and `childrenEnd` slots for View, and using the shared pattern in Toolbar and ListItem.
-- Borders, padding/margin, etc
-
-Toolbar - consider more global and centered slot behavior after View's slot contract is defined.
-
-Remove card, add dn border (card, round, border, shadow, inset
-
-More mobile support
-Avatar roundedness - dn-rounded?
-Borderless/padding less inputs
-Alerts
-More tables
-
-Base borders, shadows, even text color on bg color/depth?
-
-Component fixes
-
+- Accordions should transition smoothly.
+- More style options for page tabs
 - animate numbers, and make number presentation and stat components not monospace by default
 - Avatar sizes should work
 - Do we need all the dialog props? Separate the triggers from the dialog, no trigger prop. the only way to trigger a dialog is a controlled state.
@@ -203,7 +188,6 @@ Component fixes
 - Add keyboard navigation and responsive behavior to Toolbar when a real caller establishes the required interaction contract.
 - Chat messages should use one level of depth lower for the user messages than its depth prop, unless its depth prop is 0 in which case use 1. Use a utility for finding this and extract it to its own file. Find places where we find a size relative to another size, such as ListItem subtitle size, and extract that logic to the same file.
 - Allow passing baseUI props as base-ui-select-props etc.
-- Chart default: grid of dotted lines on both axes
 - have a utility that handles taking children, children start, and children and props. This utility could be used or combined with the existing Toolbar. It could be used in ItemList—which may just be a combo of this utility and a presentation=button
 - Add advanced vertical PageNavigation patterns for nested, collapsible, or richer sidebar menus.
 - Consider making Tree chevrons opt-in by default, and standardize Accordion and Tree interaction presentations with PageNavigation, ListItem, and Button.
@@ -211,8 +195,24 @@ Component fixes
 - Support Tree gaps and child hairlines simultaneously.
 - Ensure that the section tabs have a padding prop, and that it's set to md for the tabs in the IDE example ("terminal", problems, output)
 
+Layout
+
+- Consider `children`, `childrenStart`, and `childrenEnd` slots for View, and using the shared pattern in Toolbar and ListItem. Evaluate shared `children`, `childrenStart`, and `childrenEnd` slots for View, Toolbar, and ListItem. Toolbar - consider more global and centered slot behavior after View's slot contract is defined.
+
+More mobile support
+
+- Tests? What?
+
+Charts
+
+- Reserve responsive chart frames through SSR and hydration so documentation and full-app previews avoid fallback-size flashes and reliably fill their parent.
+- Document responsive chart-axis tick behavior once Base UI derives D3 continuous/time tick budgets and categorical label sampling from each chart's measured plot space.
+- Chart default: grid of dotted lines on both axes
+
 New components
 
+- Alert comonent
+- Add a public chart Legend component for identifying multi-series and categorical chart colors.
 - Add component: `ChartAxis` with a Density-owned API that does not expose internal D3 scale types.
 - Add component: `Legend` for charts.
 - Add component: Data table with multiselect table rows
@@ -235,12 +235,25 @@ New components
 - Visual component: number animated
 - Visual component: typed text
 
-Misc
+Visualization
 
-- break out the files in the root of [src](density/density-ui/density-base-ui/src/) into a src/components folder, and then a deeper folder in there for each component. each component should have a tsx file, a test.tsx test file, and a css file. add a note to the density-base-ui README to add individual readme files for each component (under "later")
+- Category colors
+- Legends
+- Chart CSS vars (in and out)
+
+Code checks
+
 - More/better tests
-- Compare vs other design systems?
+
+Publishing
+
 - Set up npm package
+
+Clean/refactor
+
+- Move details of each component from readme to component level readme, keeping a summary of each at the top.
+- Move to all deps to peer deps
+- Add a note to the density-base-ui README to add individual readme files for each component (under "later")
 
 ## Launch
 

@@ -79,7 +79,7 @@ A panel is deliberately layout-neutral: it does not set `display`, padding, gap,
 - Mac traffic lights support `[data-dn-size]` and per-action button styling
 - Debug mode gives Density-marked descendants red text and a 1px red outline when `[data-dn-debug-mode]` is present on `body`
 
-Density CSS uses attribute selector blocks as mixin-like style entrypoints for now. Native CSS mixins are still emerging, so reusable presentation styles live behind stable `data-dn-*` attributes that components can keep using if the internals later move to native mixins. Presentation selectors use `:where()` to keep their specificity at zero, which makes these defaults easier for product code to override.
+Density CSS uses attribute selector blocks as mixin-like style entrypoints for now. Native CSS mixins are still emerging, so reusable presentation styles live behind stable `data-dn-*` attributes that components can keep using if the internals later move to native mixins. Presentation selectors use `:where()` to keep their specificity at zero, which makes these defaults easier for product code to override. The separator presentation explicitly normalizes native `hr` color and border defaults, so any element with `data-dn-presentation="separator"` resolves to the same themed divider color; product rules can still override that result without a specificity escalation.
 
 Component packages may consume these custom properties from private stylesheets for component-specific anatomy. Keep those rules local until they have more than one real consumer and can be represented by a durable, generic `data-dn-*` API. Do not add public attributes here solely to match one component library's internal DOM structure.
 
@@ -126,42 +126,52 @@ export default {
 
 ## TODO
 
-- **Publish supported consumer presets for ESLint and Stylelint.** Until then, consumers should configure the exported plugins directly as shown above.
-
-## Private alpha
-
-- We may need to make borders responsive to the background, ie very light with high transparency?
-- Figure out how to make text colors less bright sometimes, like label emphasis
-- There should be less space between chevrons and content and the sides of the container on accordions and trees
-
-- FINAL MANUAL VERIFICATION
-
----
-
 ## Public beta
 
-Real semantic color vars
+Update this readme to be broken out by config variables, available variables, general properties like size etc, and presentations
 
-More style options for page tabs
-Page nav and tabs should live in something that can overflow? Panel? Accordion too? Toolbar?
+CSS variables
 
-Or break out lots of utils for start middle end, overflows, etc
-
-Panels and sizing
-
-- Define size-derived surface rhythm: padding defaults to about 1.5 times the content gap, while `none` remains an immediate override for either value. Decide whether this lives in layout attributes/utilities, components, or both.
-- Make panels resizable sub-windows without giving the panel presentation style a mandatory layout mode.
-
-Variables
+- We may need to make borders responsive to the background, ie very light with high transparency?
+- Real semantic color vars
+- Create theme variables for a base border radius, various shadow sizes (sm, md, etc)
+- Avatar roundedness - dn-rounded?
 
 - Improve how we do inheriting size and emphasis props, keeping support for going one or more levels lower or higher than current for things like chat bubbles, borders, etc.
-- CSS variable tokens for shadow sizes, border radius, and semantic surface spacing. Surface padding and content gap should track the current size scope by default, with explicit layout attributes able to override them.
 - Review internal configuration aliases and decide which to stabilize as public tokens, keep implementation-private, hide from configuration docs, or remove.
 
-Misc
+Presentations and attributes
 
-- Add header/heading text styles
+- Remove card presentation, add data-dn-border (none, border, shadow, shadow-inset) and data-dn-shadow (none, xs, sm, md, lg, etc)
+- Add Scrubber presentation
+- Table rows with highlighting, the same as list items highlighted
+- Need to create a consistent set of outline/focus styles and align with CSS variables
+
+Layout
+
+- Overflow logic - Page nav and tabs should live in something that can overflow. Panel? Accordion too? Toolbar?
+- Resizable - Make panels resizable sub-windows without giving the panel presentation style a mandatory layout mode.
+
+Alternate themes:
+
+- 98 - windows 98 theme
+- Brutalist
+- Terminal
+- Warm sand vibe
+
+Code checks
+
+- Export ability to lint your theme
+- **Publish supported consumer presets for ESLint and Stylelint.** Until then, consumers should configure the exported plugins directly as shown above.
+- Add tests for style inheritance logic (does size on a parent affect size correctly)
 - Set up CSS build step (minification, some kind of mixins?)
+
+Clean/refactor
+
+- Eventually do we not need presentations if we just have good enough visual primatives? Help me by examining the work that presentation does and identify places that could simply be other dn attributes
+- Prompt - review styles in density-base-ui and suggest ways of abstracting styles out into density-css classes (like we have for size etc)
+- Rename “density-css” to “density-core”
+- CSS mixins with post css?
 
 ## Launch
 
@@ -171,4 +181,3 @@ Misc
 
 - Separate the CSS reset into an optional export?
 - Alternate class-based API?
-- Data viz package
