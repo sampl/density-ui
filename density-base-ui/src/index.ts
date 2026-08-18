@@ -4,6 +4,8 @@ export { AreaChart } from "./AreaChart";
 export type { AreaChartProps } from "./AreaChart";
 export { BarChart } from "./BarChart";
 export type { BarChartProps } from "./BarChart";
+export { ChartAxis } from "./ChartAxis";
+export type { ChartAxisProps, ChartAxisScale } from "./ChartAxis";
 export type {
   CartesianChartDatum,
   CartesianChartYDomain,

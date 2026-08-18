@@ -17,11 +17,14 @@ type ChartFrameProps = Omit<ChartProps, "children"> & {
   renderChart?: (dimensions: ChartDimensions) => React.ReactNode;
 };
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
+
 function useChartDimensions(height: number) {
   const frameRef = React.useRef<HTMLDivElement>(null);
   const [width, setWidth] = React.useState(CHART_WIDTH);
 
-  React.useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const frame = frameRef.current;
     if (frame == null || typeof ResizeObserver === "undefined") return;
 
@@ -48,6 +51,7 @@ export function ChartFrame({
   emphasis,
   emptyMessage,
   height = 240,
+  padding,
   renderChart,
   spark = false,
   style,
@@ -62,7 +66,6 @@ export function ChartFrame({
   return (
     <div
       {...props}
-      ref={frameRef}
       className={[
         "dn-base-ui-chart",
         spark ? "dn-base-ui-chart-spark" : "",
@@ -73,6 +76,7 @@ export function ChartFrame({
       data-dn-chart-color={props.color ?? "chart-1"}
       data-dn-chart-spark={spark || undefined}
       data-dn-emphasis={emphasis}
+      data-dn-padding={padding}
       data-dn-size={size}
       style={
         {
@@ -91,22 +95,24 @@ export function ChartFrame({
           size={size}
         />
       ) : null}
-      {emptyMessage != null ? (
-        <div
-          className="dn-base-ui-chart-empty"
-          data-dn-emphasis={emphasis}
-          data-dn-presentation="label"
-          data-dn-size={size}
-          role="status"
-        >
-          {emptyMessage}
-        </div>
-      ) : (
-        <>
-          {renderChart?.(dimensions)}
-          {children}
-        </>
-      )}
+      <div className="dn-base-ui-chart-body" ref={frameRef}>
+        {emptyMessage != null ? (
+          <div
+            className="dn-base-ui-chart-empty"
+            data-dn-emphasis={emphasis}
+            data-dn-presentation="label"
+            data-dn-size={size}
+            role="status"
+          >
+            {emptyMessage}
+          </div>
+        ) : (
+          <>
+            {renderChart?.(dimensions)}
+            {children}
+          </>
+        )}
+      </div>
     </div>
   );
 }

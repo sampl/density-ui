@@ -1,5 +1,9 @@
 import type * as React from "react";
-import type { DensityEmphasis, DensitySize } from "density-css/contract";
+import type {
+  DensityEmphasis,
+  DensityPadding,
+  DensitySize,
+} from "density-css/contract";
 
 export type ChartColor =
   | "chart-1"
@@ -46,6 +50,8 @@ export type ChartProps = Omit<
   /** Controls the Density label color used by visible chart annotations. */
   emphasis?: ChartEmphasis;
   height?: number;
+  /** Outer spacing around the frame; does not affect plotted mark geometry. */
+  padding?: DensityPadding;
   spark?: boolean;
   title?: React.ReactNode;
   subtitle?: React.ReactNode;

@@ -1,6 +1,7 @@
 import { format, type ScaleLinear } from "d3";
 import type { DensitySize } from "density-css/contract";
 import type { CartesianScale } from "./chartScales";
+import { getCategoricalTickValues, getTickCount } from "./chartTicks";
 import type { ChartEmphasis } from "./chartTypes";
 
 export function ChartAxes({
@@ -20,10 +21,13 @@ export function ChartAxes({
   yScale: ScaleLinear<number, number>;
   showXAxisLabels?: boolean;
 }) {
-  const xTicks = "bandwidth" in xScale ? xScale.domain() : xScale.ticks(5);
+  const xTicks =
+    "bandwidth" in xScale
+      ? getCategoricalTickValues(xScale.domain(), width)
+      : xScale.ticks(getTickCount(width));
   return (
     <g className="dn-base-ui-chart-axes">
-      {yScale.ticks(4).map((tick: number) => (
+      {yScale.ticks(getTickCount(height)).map((tick: number) => (
         <g key={tick}>
           <line
             className="dn-base-ui-chart-grid"
@@ -52,19 +56,26 @@ export function ChartAxes({
         y1={height}
         y2={height}
       />
-      {showXAxisLabels
-        ? xTicks.map((tick) => {
-            const scaled = xScale(tick as never);
-            const x =
-              typeof scaled === "number"
-                ? scaled + ("bandwidth" in xScale ? xScale.bandwidth() / 2 : 0)
-                : 0;
-            return (
+      {xTicks.map((tick) => {
+        const scaled = xScale(tick as never);
+        const x =
+          typeof scaled === "number"
+            ? scaled + ("bandwidth" in xScale ? xScale.bandwidth() / 2 : 0)
+            : 0;
+        return (
+          <g key={String(tick)}>
+            <line
+              className="dn-base-ui-chart-grid"
+              x1={x}
+              x2={x}
+              y1={0}
+              y2={height}
+            />
+            {showXAxisLabels ? (
               <text
                 data-dn-emphasis={emphasis}
                 data-dn-presentation="label"
                 data-dn-size={densitySize}
-                key={String(tick)}
                 x={x}
                 y={height + 18}
                 textAnchor="middle"
@@ -73,9 +84,10 @@ export function ChartAxes({
                   ? tick.toLocaleDateString()
                   : String(tick)}
               </text>
-            );
-          })
-        : null}
+            ) : null}
+          </g>
+        );
+      })}
     </g>
   );
 }

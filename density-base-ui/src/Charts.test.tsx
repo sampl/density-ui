@@ -6,6 +6,7 @@ import * as densityBaseUi from "./index";
 import {
   AreaChart,
   BarChart,
+  ChartAxis,
   Histogram,
   LineChart,
   PieChart,
@@ -13,6 +14,7 @@ import {
   type PieChartProps,
 } from "./index";
 import { getYScale } from "./chartScales";
+import { getCategoricalTickValues, getTickCount } from "./chartTicks";
 
 const cartesianData = [
   { x: 1, y: 2 },
@@ -269,9 +271,157 @@ describe("charts", () => {
     expect(screen.getByRole("status").textContent).toContain("2");
   });
 
-  it("keeps ChartAxis private for now", () => {
-    expect(densityBaseUi).not.toHaveProperty("ChartAxis");
+  it("keeps ChartAxes private for now", () => {
     expect(densityBaseUi).not.toHaveProperty("ChartAxes");
+  });
+
+  it("derives tick counts and categorical thinning from measured pixel space", () => {
+    expect(getTickCount(64)).toBe(2);
+    expect(getTickCount(640)).toBe(10);
+
+    const domain = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
+    expect(getCategoricalTickValues(domain, 64)).toEqual(["a", "j"]);
+    expect(getCategoricalTickValues(domain, 640)).toEqual(domain);
+  });
+
+  it("increases vertical gridline count as measured width grows", () => {
+    const countVerticalGridlines = (container: HTMLElement) =>
+      Array.from(
+        container.querySelectorAll<SVGLineElement>(".dn-base-ui-chart-grid"),
+      ).filter((line) => line.getAttribute("x1") === line.getAttribute("x2"))
+        .length;
+
+    const narrow = render(<LineChart aria-label="Line" data={cartesianData} />);
+    const narrowCount = countVerticalGridlines(narrow.container);
+    narrow.unmount();
+
+    observedChartWidth = 2000;
+    const wide = render(<LineChart aria-label="Line" data={cartesianData} />);
+    const wideCount = countVerticalGridlines(wide.container);
+
+    expect(wideCount).toBeGreaterThan(narrowCount);
+  });
+
+  it("thins categorical x-axis labels while preserving the first and last", () => {
+    const manyCategories = Array.from({ length: 20 }, (_, index) => ({
+      label: `Category ${index}`,
+      value: index + 1,
+    }));
+    observedChartWidth = 300;
+    const { container } = render(
+      <BarChart aria-label="Bar" data={manyCategories} />,
+    );
+    const axisLabels = Array.from(
+      container.querySelectorAll(
+        '.dn-base-ui-chart-axes [data-dn-presentation="label"]',
+      ),
+    ).filter((label) => label.textContent?.startsWith("Category"));
+
+    expect(axisLabels.length).toBeLessThan(manyCategories.length);
+    expect(axisLabels[0]?.textContent).toBe("Category 0");
+    expect(axisLabels[axisLabels.length - 1]?.textContent).toBe(
+      "Category 19",
+    );
+  });
+
+  it("renders vertical gridlines for histograms even without x-axis labels", () => {
+    const { container } = render(
+      <Histogram aria-label="Histogram" data={[1, 2, 3, 4]} />,
+    );
+    const verticalGridlines = Array.from(
+      container.querySelectorAll<SVGLineElement>(".dn-base-ui-chart-grid"),
+    ).filter((line) => line.getAttribute("x1") === line.getAttribute("x2"));
+
+    expect(verticalGridlines.length).toBeGreaterThan(0);
+  });
+
+  it("renders a padding attribute on the chart frame without changing plotted mark geometry", () => {
+    const plain = render(<BarChart aria-label="Bar" data={valueData} />);
+    const plainBars = Array.from(
+      plain.container.querySelectorAll('[data-dn-chart-mark="bar"]'),
+    ).map((bar) => bar.outerHTML);
+    plain.unmount();
+
+    const padded = render(
+      <BarChart aria-label="Bar" data={valueData} padding="lg" />,
+    );
+    const paddedBars = Array.from(
+      padded.container.querySelectorAll('[data-dn-chart-mark="bar"]'),
+    ).map((bar) => bar.outerHTML);
+
+    expect(
+      padded.container
+        .querySelector(".dn-base-ui-chart")
+        ?.getAttribute("data-dn-padding"),
+    ).toBe("lg");
+    expect(paddedBars).toEqual(plainBars);
+  });
+
+  it("consumes the shared padding token for chart frames", () => {
+    const chartCss = readFileSync("./src/Chart.css", "utf8");
+
+    expect(chartCss).toMatch(
+      /\.dn-base-ui-chart\[data-dn-padding\]\s*\{[^}]*padding: var\(--dn-size-padding\);/s,
+    );
+  });
+
+  it("renders a standalone ChartAxis for linear scales with grid and labels", () => {
+    const { container } = render(
+      <svg>
+        <ChartAxis
+          orientation="bottom"
+          scale={{ kind: "linear", domain: [0, 100] }}
+          length={200}
+          crossLength={100}
+        />
+      </svg>,
+    );
+
+    expect(container.querySelector(".dn-base-ui-chart-axis")).toBeTruthy();
+    expect(
+      container.querySelectorAll(".dn-base-ui-chart-grid").length,
+    ).toBeGreaterThan(0);
+  });
+
+  it("hides ChartAxis grid and labels when disabled", () => {
+    const { container } = render(
+      <svg>
+        <ChartAxis
+          orientation="left"
+          scale={{ kind: "linear", domain: [0, 100] }}
+          length={200}
+          crossLength={100}
+          showGrid={false}
+          showLabels={false}
+        />
+      </svg>,
+    );
+
+    expect(container.querySelector(".dn-base-ui-chart-grid")).toBeNull();
+    expect(
+      container.querySelector('[data-dn-presentation="label"]'),
+    ).toBeNull();
+  });
+
+  it("thins ChartAxis band domains while preserving the first and last label", () => {
+    const domain = Array.from({ length: 20 }, (_, index) => `Item ${index}`);
+    const { container } = render(
+      <svg>
+        <ChartAxis
+          orientation="bottom"
+          scale={{ kind: "band", domain }}
+          length={300}
+          crossLength={100}
+        />
+      </svg>,
+    );
+    const labels = container.querySelectorAll(
+      '[data-dn-presentation="label"]',
+    );
+
+    expect(labels.length).toBeLessThan(domain.length);
+    expect(labels[0]?.textContent).toBe("Item 0");
+    expect(labels[labels.length - 1]?.textContent).toBe("Item 19");
   });
 
   it("colors SVG chart elements in debug mode", () => {

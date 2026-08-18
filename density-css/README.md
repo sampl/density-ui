@@ -148,6 +148,7 @@ CSS variables
 
 Presentations and attributes
 
+- shrink line height and/or gap on vertical title/subtitle pairs like in list item. use a utility component for this? use a css attribute for these?
 - Remove card presentation, add data-dn-border (none, border, shadow, shadow-inset) and data-dn-shadow (none, xs, sm, md, lg, etc)
 - Add Scrubber presentation
 - Table rows with highlighting, the same as list items highlighted

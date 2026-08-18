@@ -1,5 +1,6 @@
 import * as React from "react";
 import { scaleLinear } from "d3";
+import { ChartAxes } from "./ChartAxes";
 import { ChartFrame } from "./ChartFrame";
 import { ChartTooltip, useChartTooltip } from "./ChartTooltip";
 import { getYScale } from "./chartScales";
@@ -60,36 +61,15 @@ export function Histogram({ data, ...props }: HistogramProps) {
               transform={`translate(${spark ? 0 : MARGIN.left}, ${spark ? 0 : MARGIN.top})`}
             >
               {!spark ? (
-                <>
-                  <line
-                    className="dn-base-ui-chart-axis"
-                    x1={0}
-                    x2={plotWidth}
-                    y1={plotHeight}
-                    y2={plotHeight}
-                  />
-                  {yScale.ticks(4).map((tick) => (
-                    <g key={tick}>
-                      <line
-                        className="dn-base-ui-chart-grid"
-                        x1={0}
-                        x2={plotWidth}
-                        y1={yScale(tick)}
-                        y2={yScale(tick)}
-                      />
-                      <text
-                        data-dn-emphasis={emphasis}
-                        data-dn-presentation="label"
-                        data-dn-size={densitySize}
-                        x={-8}
-                        y={yScale(tick)}
-                        textAnchor="end"
-                      >
-                        {tick}
-                      </text>
-                    </g>
-                  ))}
-                </>
+                <ChartAxes
+                  densitySize={densitySize}
+                  emphasis={emphasis}
+                  height={plotHeight}
+                  width={plotWidth}
+                  xScale={xScale}
+                  yScale={yScale}
+                  showXAxisLabels={false}
+                />
               ) : null}
               {observationCounts.map(([datum, count], index) => {
                 const label = datum.toLocaleString();

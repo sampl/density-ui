@@ -9,6 +9,9 @@
   margin-block-end: var(--dn-size-current-gap);
   padding: 0;
 }
+.dn-base-ui-chart[data-dn-padding] {
+  padding: var(--dn-size-padding);
+}
 .dn-base-ui-chart-svg {
   display: block;
   height: var(--dn-base-ui-chart-height);
