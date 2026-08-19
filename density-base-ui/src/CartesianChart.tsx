@@ -19,7 +19,9 @@ export function CartesianChart({
   const spark = props.spark ?? false;
   const densitySize = props["size"];
   const emphasis = props.emphasis;
-  const yDomain = yDomainProp ?? "zero";
+  // Spark charts are tiny trend indicators; a zero baseline flattens most of
+  // their visible variation, so they always zoom to the observed data range.
+  const yDomain = spark ? "data" : (yDomainProp ?? "zero");
   const fallbackHeight = spark ? SPARK_HEIGHT : (props.height ?? 240);
   const fallbackPlotHeight =
     fallbackHeight - (spark ? 0 : MARGIN.top + MARGIN.bottom);

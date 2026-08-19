@@ -59,13 +59,12 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 
 - `Accordion` is controlled through `value` and `onValueChange`, fills its available width, and keeps its square-edged triggers flush with each other and their panels. Its compact toolbar-like headers use `data-dn-presentation="button"`, include a panel-style border, support optional start and end content, and use depth `1` by default. Items hide their rotating disclosure chevron by default; set `chevronPosition` to `start` or `end` to show one. End content and an end chevron share an aligned trailing control group, in that order. Visible chevrons use size-aware alignment at their selected control edge. Items may also set their own header depth. Expanded content renders in a bordered `Panel` at depth `2` with `padding="sm"` by default; callers may set per-item panel padding to `none` for flush sidebar compositions. Set `fill` when an Accordion fills a height-constrained parent, then set `scroll` on items whose expanded content should fill its available space and scroll independently.
 - `AlertDialog` uses `SectionTitle` for its accessible title, subtitle, and optional header slots, and uses `presentation="overlay"` and `padding="xl"` for popup surfaces by default.
-- `AreaChart` accepts data objects rather than SVG children, requires `aria-label`, supports a zero-baseline or padded data-range y-axis, and uses responsive SVG/D3 internals that measure before paint to avoid resize flashes, accept `padding`, and default to a dotted grid on both axes with a shared pixel-spacing tick budget.
+- `AreaChart` accepts data objects rather than SVG children, requires `aria-label`, supports a zero-baseline or padded data-range y-axis (`spark` always uses the data range), and uses responsive SVG/D3 internals that measure before paint to avoid resize flashes, accept `padding`, and default to a dotted grid on both axes with a shared pixel-spacing tick budget.
 - `Avatar` uses shared Density sizes and inherits its size scope when omitted.
 - `Badge` renders short status text with `data-dn-presentation="pill"`.
 - `BarChart` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals that measure before paint to avoid resize flashes, accept `padding`, and default to a dotted grid on both axes with a shared pixel-spacing tick budget. Set `showXAxisLabels={false}` for dense categorical series when bar focus and hover reveal individual labels.
 - `Button` uses the root `md` presentation context unless an ancestor supplies a size scope. Its controlled `selected` prop applies each emphasis's persistent selected state, separately from pointer active and keyboard focus states. `ghost-secondary` and `ghost-tertiary` provide less prominent resting actions while retaining `ghost-primary` interaction treatment.
 - `ButtonGroup` uses a native `div` because Base UI does not provide a button group primitive, and defaults to `presentation="button-group"`.
-- `ChartAxis` renders a single axis (`orientation="bottom"` or `"left"`) from a Density-owned scale description — never a raw D3 scale — for composing custom charts beyond the six built-in chart types; it shares the same tick-budget and dotted-grid defaults as the built-in charts.
 - `Checkbox` uses private control anatomy styles; its low-contrast filled control keeps a stable size while the selected checkmark can overflow it, and keyboard focus adds a focus ring. `label` is the outer field label, and `children` is inline clickable control text.
 - `CheckboxGroup` accepts `size` for the option size and uses private control anatomy styles.
 - `ChatInput` renders a textarea composer with a same-size submit button. It defaults to a bordered `presentation="input"` wrapper with `padding="md"`, accepts `border={false}` for a flush composer, inherits its emphasis for the submit button unless callers set `submitEmphasis`, and provides `childrenStart` and `childrenEnd` control slots; legacy `optionsContent` remains before the end slot.
@@ -81,7 +80,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Histogram` accepts numeric values, requires `aria-label`, and uses responsive SVG/D3 internals that measure before paint to avoid resize flashes, accept `padding`, and default to a dotted grid on both axes with a shared pixel-spacing tick budget.
 - `Input` defaults to `presentation="input"`.
 - `Label` renders Density label typography as a span by default, supports semantic elements through `as`, inherits or sets `size` and `emphasis` presentation scopes, and applies size-aware title typography with `title`. Use Label for app UI text, Stat for numeric presentation, and Content for long-form copy.
-- `LineChart` accepts data objects rather than SVG children, requires `aria-label`, supports a zero-baseline or padded data-range y-axis, and uses responsive SVG/D3 internals that measure before paint to avoid resize flashes, accept `padding`, and default to a dotted grid on both axes with a shared pixel-spacing tick budget.
+- `LineChart` accepts data objects rather than SVG children, requires `aria-label`, supports a zero-baseline or padded data-range y-axis (`spark` always uses the data range), and uses responsive SVG/D3 internals that measure before paint to avoid resize flashes, accept `padding`, and default to a dotted grid on both axes with a shared pixel-spacing tick budget.
 - `ListItem` is the shared full-width row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"` and `data-dn-emphasis="ghost-primary"`, while title and subtitle use nested label spans for predictable sizing and truncation. The subtitle renders one size smaller than the ListItem size, clamped at `2xs`; use `as` when a Base UI primitive needs ListItem anatomy without losing its accessibility behavior.
 - `LoadingSpinner` renders a size-aware progress indicator with an optional visible status label.
 - `MacTrafficLights` uses native button elements for macOS-style window controls and inherits its surrounding size scope.
@@ -96,7 +95,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Radio` remains available as a compatibility alias for `RadioGroup`.
 - `RadioGroup` accepts `size` for the option size and uses private control anatomy styles; its low-contrast filled control keeps a stable size while its selected dot can overflow it, and keyboard focus adds a focus ring.
 - `ScrollArea` uses transparent tracks and compact, low-contrast thumbs around overflowing content. `scrollbarVisibility` defaults to `hover`, which reveals scrubbers during hover, scrolling, or keyboard focus; set it to `always` for persistent scrubbers.
-- `ScatterPlot` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals that measure before paint to avoid resize flashes, accept `padding`, and default to a dotted grid on both axes with a shared pixel-spacing tick budget.
+- `ScatterPlot` accepts data objects rather than SVG children, requires `aria-label`, supports a zero-baseline or padded data-range y-axis (`spark` always uses the data range), and uses responsive SVG/D3 internals that measure before paint to avoid resize flashes, accept `padding`, and default to a dotted grid on both axes with a shared pixel-spacing tick budget.
 - `SectionTabs` tabs size to their labels, give non-selected tabs lower secondary ghost emphasis, and truncate labels only beyond `24rem`. Set `padding` to add size-aware space around the tab bar.
 - `SectionTitle` renders a title, optional subtitle, and optional start and end slots for section and chart headings; its size and emphasis inherit from the nearest presentation scope unless explicitly set.
 - `Separator` wraps Base UI's semantic separator, defaults to horizontal, and accepts `orientation="horizontal"` or `orientation="vertical"`. Its shared `data-dn-presentation="separator"` styling renders identically on a generic element and a native `hr`, so consumers can choose either semantic element without changing the divider color.
@@ -209,12 +208,13 @@ More mobile support
 
 Charts
 
-- Charts require client JS to measure their exact pixel width; pages that never hydrate (e.g. static SSR-only previews) render at a fixed 480px design width instead of filling their real container.
+- Charts render nothing but a loading spinner until client JS measures their real width; pages that never hydrate (e.g. static SSR-only previews) show that spinner indefinitely instead of a chart.
 
 New components
 
 - Alert component
 - Add a public chart Legend component for identifying multi-series and categorical chart colors.
+- Add component: `ChartAxis` with a Density-owned API that does not expose internal D3 scale types.
 - Add component: `Legend` for charts.
 - Add component: Data table with multiselect table rows
 - Add component: Collapsible, also based on Base UI, for a button trigger styled collapsible component similar to accordion.

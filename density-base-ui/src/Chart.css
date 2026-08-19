@@ -57,7 +57,8 @@
 .dn-base-ui-chart-area {
   stroke: none;
 }
-.dn-base-ui-chart-empty {
+.dn-base-ui-chart-empty,
+.dn-base-ui-chart-loading {
   align-items: center;
   display: flex;
   height: var(--dn-base-ui-chart-height);

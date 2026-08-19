@@ -24,11 +24,18 @@ export type ChartAxisProps = {
   emphasis?: ChartEmphasis;
 };
 
-function buildScale(scale: ChartAxisScale, length: number) {
+function buildScale(
+  scale: ChartAxisScale,
+  length: number,
+  orientation: "bottom" | "left",
+) {
+  // Left axes plot numbers/dates bottom-to-top, so larger values land at a
+  // smaller pixel y — an inverted range, same as chartScales.ts's getYScale.
+  const range: [number, number] =
+    orientation === "left" ? [length, 0] : [0, length];
   if (scale.kind === "linear")
-    return scaleLinear().domain(scale.domain).range([0, length]);
-  if (scale.kind === "time")
-    return scaleTime().domain(scale.domain).range([0, length]);
+    return scaleLinear().domain(scale.domain).range(range);
+  if (scale.kind === "time") return scaleTime().domain(scale.domain).range(range);
   return scaleBand<string>().domain(scale.domain).range([0, length]).padding(0.2);
 }
 
@@ -49,7 +56,7 @@ export function ChartAxis({
   densitySize,
   emphasis,
 }: ChartAxisProps) {
-  const builtScale = buildScale(scale, length);
+  const builtScale = buildScale(scale, length, orientation);
   const isBand = scale.kind === "band";
   const isLeft = orientation === "left";
   const tickValues: (Date | number | string)[] = isBand

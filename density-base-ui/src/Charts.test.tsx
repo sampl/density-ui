@@ -6,13 +6,14 @@ import * as densityBaseUi from "./index";
 import {
   AreaChart,
   BarChart,
-  ChartAxis,
   Histogram,
   LineChart,
   PieChart,
   ScatterPlot,
   type PieChartProps,
 } from "./index";
+import { ChartAxis } from "./ChartAxis";
+import { CHART_WIDTH } from "./ChartFrame";
 import { getYScale } from "./chartScales";
 import { getCategoricalTickValues, getTickCount } from "./chartTicks";
 
@@ -35,11 +36,10 @@ class ResizeObserverMock {
   }
 
   observe() {
-    if (observedChartWidth == null) return;
     this.callback(
       [
         {
-          contentRect: { width: observedChartWidth },
+          contentRect: { width: observedChartWidth ?? CHART_WIDTH },
         } as ResizeObserverEntry,
       ],
       this as ResizeObserver,
@@ -271,7 +271,62 @@ describe("charts", () => {
     expect(screen.getByRole("status").textContent).toContain("2");
   });
 
-  it("keeps ChartAxes private for now", () => {
+  it("shows a loading spinner instead of chart marks until the frame has a positive width measurement", () => {
+    class NeverMeasuresResizeObserver {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    }
+    Object.defineProperty(globalThis, "ResizeObserver", {
+      configurable: true,
+      value: NeverMeasuresResizeObserver,
+    });
+
+    const { container } = render(
+      <LineChart aria-label="Line" data={cartesianData} />,
+    );
+
+    expect(container.querySelector("svg")).toBeNull();
+    expect(screen.getByRole("status").getAttribute("aria-label")).toBe(
+      "Loading chart",
+    );
+  });
+
+  it("forces spark charts to the data-range y-axis regardless of the yDomain prop", () => {
+    const sparkData = [
+      { x: 1, y: 100 },
+      { x: 2, y: 200 },
+    ];
+    const zeroSpark = render(
+      <LineChart aria-label="Trend" data={sparkData} spark yDomain="zero" />,
+    );
+    const zeroPath = zeroSpark.container
+      .querySelector(".dn-base-ui-chart-line")
+      ?.getAttribute("d");
+    zeroSpark.unmount();
+
+    const dataSpark = render(
+      <LineChart aria-label="Trend" data={sparkData} spark yDomain="data" />,
+    );
+    const dataPath = dataSpark.container
+      .querySelector(".dn-base-ui-chart-line")
+      ?.getAttribute("d");
+    dataSpark.unmount();
+
+    expect(zeroPath).toBe(dataPath);
+
+    const nonSparkZero = render(
+      <LineChart aria-label="Trend" data={sparkData} yDomain="zero" />,
+    );
+    const nonSparkZeroPath = nonSparkZero.container
+      .querySelector(".dn-base-ui-chart-line")
+      ?.getAttribute("d");
+
+    expect(nonSparkZeroPath).not.toBe(dataPath);
+  });
+
+  it("keeps ChartAxis private for now", () => {
+    expect(densityBaseUi).not.toHaveProperty("ChartAxis");
     expect(densityBaseUi).not.toHaveProperty("ChartAxes");
   });
 
@@ -381,6 +436,30 @@ describe("charts", () => {
     expect(
       container.querySelectorAll(".dn-base-ui-chart-grid").length,
     ).toBeGreaterThan(0);
+  });
+
+  it("plots left ChartAxis values bottom-to-top so larger values land higher", () => {
+    const { container } = render(
+      <svg>
+        <ChartAxis
+          orientation="left"
+          scale={{ kind: "linear", domain: [0, 100] }}
+          length={200}
+          crossLength={100}
+        />
+      </svg>,
+    );
+    const gridlines = Array.from(
+      container.querySelectorAll<SVGLineElement>(".dn-base-ui-chart-grid"),
+    );
+    const yByTick = new Map(
+      gridlines.map((line) => [
+        Number(line.nextElementSibling?.textContent),
+        Number(line.getAttribute("y1")),
+      ]),
+    );
+
+    expect(yByTick.get(0)).toBeGreaterThan(yByTick.get(100) ?? 0);
   });
 
   it("hides ChartAxis grid and labels when disabled", () => {

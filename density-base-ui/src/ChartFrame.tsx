@@ -1,5 +1,6 @@
 import * as React from "react";
 import type { ChartProps } from "./chartTypes";
+import { LoadingSpinner } from "./LoadingSpinner";
 import { SectionTitle } from "./SectionTitle";
 import "./Chart.css";
 
@@ -23,13 +24,17 @@ const useIsomorphicLayoutEffect =
 function useChartDimensions(height: number) {
   const frameRef = React.useRef<HTMLDivElement>(null);
   const [width, setWidth] = React.useState(CHART_WIDTH);
+  const [hasMeasured, setHasMeasured] = React.useState(false);
 
   useIsomorphicLayoutEffect(() => {
     const frame = frameRef.current;
     if (frame == null || typeof ResizeObserver === "undefined") return;
 
     const updateWidth = (nextWidth: number) => {
-      if (nextWidth > 0) setWidth(Math.round(nextWidth));
+      if (nextWidth > 0) {
+        setWidth(Math.round(nextWidth));
+        setHasMeasured(true);
+      }
     };
     updateWidth(frame.getBoundingClientRect().width);
 
@@ -41,7 +46,7 @@ function useChartDimensions(height: number) {
     return () => observer.disconnect();
   }, []);
 
-  return { dimensions: { height, width }, frameRef };
+  return { dimensions: { height, width }, frameRef, hasMeasured };
 }
 
 export function ChartFrame({
@@ -62,7 +67,7 @@ export function ChartFrame({
   ...props
 }: ChartFrameProps) {
   const chartHeight = spark ? SPARK_HEIGHT : height;
-  const { dimensions, frameRef } = useChartDimensions(chartHeight);
+  const { dimensions, frameRef, hasMeasured } = useChartDimensions(chartHeight);
   return (
     <div
       {...props}
@@ -106,11 +111,21 @@ export function ChartFrame({
           >
             {emptyMessage}
           </div>
-        ) : (
+        ) : hasMeasured ? (
           <>
             {renderChart?.(dimensions)}
             {children}
           </>
+        ) : (
+          <div
+            aria-label="Loading chart"
+            className="dn-base-ui-chart-loading"
+            data-dn-emphasis={emphasis}
+            data-dn-size={size}
+            role="status"
+          >
+            <LoadingSpinner size={size} />
+          </div>
         )}
       </div>
     </div>

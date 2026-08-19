@@ -6,7 +6,23 @@ afterEach(() => {
 });
 
 class TestResizeObserver {
-  observe() {}
+  private readonly callback: ResizeObserverCallback;
+
+  constructor(callback: ResizeObserverCallback) {
+    this.callback = callback;
+  }
+
+  observe() {
+    // jsdom never lays out elements, so chart frames that wait for a real
+    // measurement would otherwise be stuck on their loading state forever.
+    // Fire once with a stand-in width (matches ChartFrame's CHART_WIDTH
+    // fallback) so tests see rendered chart content by default.
+    this.callback(
+      [{ contentRect: { width: 480 } } as ResizeObserverEntry],
+      this as unknown as ResizeObserver,
+    );
+  }
+
   unobserve() {}
   disconnect() {}
 }
