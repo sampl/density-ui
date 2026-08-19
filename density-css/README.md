@@ -143,6 +143,7 @@ CSS variables
 - Real semantic color vars
 - Create theme variables for a base border radius, various shadow sizes (sm, md, etc)
 - Avatar roundedness - dn-rounded?
+- Add a data-dn-border property. In the docs, show it combined with data-dn-shadow and data-dn-rounded options. The border should support: Full-bleed, Bordered, Framed (two borders)
 
 - Improve how we do inheriting size and emphasis props, keeping support for going one or more levels lower or higher than current for things like chat bubbles, borders, etc.
 - Review internal configuration aliases and decide which to stabilize as public tokens, keep implementation-private, hide from configuration docs, or remove.

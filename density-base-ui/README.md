@@ -166,14 +166,17 @@ module.exports = {
 
 ### Public beta
 
+by default, select lists should be standard weight font, not heavier
+remove the gap between the textarea and buttons on chat input component
+
 Big questions
 
 - Opacity strategy - Lots of subtle things overlay, like hairlines and checkboxes on backgrounds. Need a strategy for transparent items that ensures they appear correctly.
-- Hover overlays - how will hover work?
 - Resizing panels - document a panel-composition pattern for shared separators so adjacent panels use directional borders instead of overlapping full outlines.
 
 General component fixes
 
+- Rename: SectionTabs should just be Tabs, SectionTitle should just be Heading
 - Do some basic animations - area and line charts should animate in from the left, bar and histogram should animate up from the bottom, each should have an animate Boolean prop default false.
 - Icons on Toolbars for ex should inherit the text color of the parent, is this a density thing or lucide thing?
 - Replace the disparate dialog, drawer, and alert action APIs with one consistent form-actions component or prop model.
@@ -198,10 +201,6 @@ General component fixes
 - Support Tree gaps and child hairlines simultaneously.
 - Tabs should support childrenEnd for each tab item. in the tab examples, show a Close component with x in the right of some tabs.
 
-Layout
-
-- Consider `children`, `childrenStart`, and `childrenEnd` slots for View, and using the shared pattern in Toolbar and ListItem. Evaluate shared `children`, `childrenStart`, and `childrenEnd` slots for View, Toolbar, and ListItem. Toolbar - consider more global and centered slot behavior after View's slot contract is defined.
-
 More mobile support
 
 - Tests? What?
@@ -210,10 +209,16 @@ Charts
 
 - Charts render nothing but a loading spinner until client JS measures their real width; pages that never hydrate (e.g. static SSR-only previews) show that spinner indefinitely instead of a chart.
 
+Command component
+
+- Use command palette to build a quick-search. Use componentIndex.json to search. Do not include components not built in Density. Add a seach icon to the website nav with a CMD+K keyboard shortcut on it.
+- Build a command component based on https://ui.shadcn.com/docs/components/base/command
+- Add "alias" field to list of components and put common aliases for each component, ie "Alert" should also pop up for searching "Banner", Input should be a result for "Text input", "Text field" etc.
+
 New components
 
-- Alert component
-- Add a public chart Legend component for identifying multi-series and categorical chart colors.
+- Add component: Alert
+- Add component: `Legend` component for identifying multi-series and categorical chart colors.
 - Add component: `ChartAxis` with a Density-owned API that does not expose internal D3 scale types.
 - Add component: `Legend` for charts.
 - `Table` still needs sorting, bulk/multiselect row selection, and row-highlighting parity with `ListItem`'s emphasis-driven hover for selection states (see the matching `density-css` TODO for table row highlighting)
@@ -261,6 +266,10 @@ Clean/refactor
 - Final package QA
 
 ## Later
+
+Layout
+
+- Consider `children`, `childrenStart`, and `childrenEnd` slots for View, and using the shared pattern in Toolbar and ListItem. Evaluate shared `children`, `childrenStart`, and `childrenEnd` slots for View, Toolbar, and ListItem. Toolbar - consider more global and centered slot behavior after View's slot contract is defined.
 
 - Restore Dialog, AlertDialog, Drawer, Tooltip, Popover, and PreviewCard depth only when their popup surfaces visibly respect it.
 - Reconsider whether Panel should restore higher-level `title`, `childrenStart`, and `childrenEnd` slots after real layout use establishes their shared anatomy.
