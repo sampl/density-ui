@@ -102,7 +102,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Select` keeps the shared low-emphasis disclosure chevron at the trigger's trailing edge.
 - `Skeleton` renders a decorative, size-aware loading placeholder. It fills its available width at control height by default; use `pulse={false}` for a static placeholder.
 - `Slider` uses private control anatomy styles, with a visible full-span rail and centered thumb.
-- `Stat` labels use secondary label color, while values and units use the shared number and label presentations with the Stat emphasis. Numeric values can count up from zero with `animate` and replay when `animationKey` changes; string values stay static for formatted values.
+- `Stat` labels use secondary label color, while values and units use the shared number and label presentations with the Stat emphasis. Numeric values can count up from zero with `animate` and replay when `animationKey` changes; string values stay static for formatted values. The value uses the base typeface by default; set `monospace` for monospaced tabular digits.
 - `Switch` uses private control anatomy styles; `label` is the outer field label, and `children` is inline clickable control text. Its track and thumb respond to `emphasis` and `size`; omitted emphasis uses a neutral filled track, while `outline` uses a bordered track.
 - `Table` renders `columns` and `rows` data as a native table, always wraps it in a horizontal `ScrollArea`, and is `size`-aware with header text one step down from body text. `dividers`, `zebra`, `hover`, and `border` are opt-in.
 - `TextAnimation` reveals comma-separated text parts when `animate` is set; change `animationKey` to replay an enabled animation.
@@ -179,7 +179,6 @@ General component fixes
 - Replace the disparate dialog, drawer, and alert action APIs with one consistent form-actions component or prop model.
 - Accordions should transition smoothly.
 - More style options for page tabs
-- animate numbers, and make number presentation and stat components not monospace by default
 - Avatar sizes should work
 - Do we need all the dialog props? Separate the triggers from the dialog, no trigger prop. the only way to trigger a dialog is a controlled state.
 - Dialog should use Close to close it, drawer and popover too

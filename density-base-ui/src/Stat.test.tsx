@@ -55,6 +55,18 @@ describe("Stat", () => {
     expect(value.style.color).toBe("");
   });
 
+  it("only renders the value in the monospace typeface when requested", () => {
+    const { rerender } = render(<Stat label="Revenue" value="$42k" />);
+    expect(screen.getByText("$42k").hasAttribute("data-dn-font-family")).toBe(
+      false,
+    );
+
+    rerender(<Stat label="Revenue" monospace value="$42k" />);
+    expect(screen.getByText("$42k").getAttribute("data-dn-font-family")).toBe(
+      "mono",
+    );
+  });
+
   it("forwards animationKey only to numeric values", () => {
     const { container, rerender } = render(
       <Stat animate animationKey={0} value={42} />,

@@ -10,6 +10,7 @@ export type StatProps = React.HTMLAttributes<HTMLSpanElement> & {
   animationKey?: React.Key;
   animate?: boolean;
   label?: string;
+  monospace?: boolean;
   orientation?: StatOrientation;
   unit?: string;
   value: number | string;
@@ -23,6 +24,7 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
       animationKey,
       animate: shouldAnimate = false,
       label,
+      monospace = false,
       orientation = "horizontal",
       unit,
       value,
@@ -67,7 +69,11 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
             whiteSpace: "nowrap",
           }}
         >
-          <span data-dn-emphasis={emphasis} data-dn-presentation="number">
+          <span
+            data-dn-emphasis={emphasis}
+            data-dn-font-family={monospace ? "mono" : undefined}
+            data-dn-presentation="number"
+          >
             {typeof value === "number" ? (
               <NumberAnimation
                 animationKey={animationKey}

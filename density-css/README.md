@@ -17,6 +17,7 @@ Density currently supports:
 - `data-dn-presentation` for the element shape: `button`, `button-group`, `card`, `content`, `input`, `label`, `number`, `overlay`, `panel`, `pill`, `separator`, or `table`
 - `data-dn-emphasis` for presentation emphasis: `primary`, `secondary`, `outline`, `ghost-primary`, `ghost-secondary`, or `ghost-tertiary`; the named ghost variants preserve ghost geometry with primary, secondary, or tertiary semantic foreground colors
 - `data-dn-destructive` to mark a button-like action as destructive; it is independent of `data-dn-emphasis` and only changes the button presentation
+- `data-dn-font-family` for the number presentation's typeface: `default` or `mono`
 - `data-dn-depth` for background depth: `1`, `2`, `3`, `4`, `5`, `6`, or `7`
 - `data-dn-size` for control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
 - `data-dn-padding` for layout inset: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
@@ -65,7 +66,7 @@ Reveal hosts show `hover` targets and hide `not-hover` targets while hovered or 
   - `[data-dn-presentation="content"]` for compact rich text blocks
   - `[data-dn-presentation="input"]` for input-like controls
   - `[data-dn-presentation="label"]` for text-only elements
-  - `[data-dn-presentation="number"]` for monospaced tabular numbers
+  - `[data-dn-presentation="number"]` for tabular numbers, with `data-dn-font-family="mono"` for monospaced digits
   - `[data-dn-presentation="overlay"]` for floating overlay surfaces without visible borders
   - `[data-dn-presentation="panel"]` for layout panels with optional outline borders
   - `[data-dn-presentation="pill"]` for compact inline status labels and tooltips

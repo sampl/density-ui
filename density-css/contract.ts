@@ -11,6 +11,9 @@ export type DensityEmphasis = (typeof densityEmphases)[number];
 /** The boolean DOM attribute that marks a destructive presentation action. */
 export const densityDestructiveAttribute = "data-dn-destructive";
 
+export const densityFontFamilies = ["default", "mono"] as const;
+export type DensityFontFamily = (typeof densityFontFamilies)[number];
+
 export const densityPresentations = [
   "button",
   "button-group",
@@ -91,5 +94,4 @@ export const densityHoverVisibilities = [
   "hover",
   "not-hover",
 ] as const;
-export type DensityHoverVisibility =
-  (typeof densityHoverVisibilities)[number];
+export type DensityHoverVisibility = (typeof densityHoverVisibilities)[number];
