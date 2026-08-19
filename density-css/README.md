@@ -70,7 +70,7 @@ Reveal hosts show `hover` targets and hide `not-hover` targets while hovered or 
   - `[data-dn-presentation="panel"]` for layout panels with optional outline borders
   - `[data-dn-presentation="pill"]` for compact inline status labels and tooltips
   - `[data-dn-presentation="separator"]` for horizontal or vertical dividers
-  - `[data-dn-presentation="table"]` for dense basic tables with horizontal row borders
+  - `[data-dn-presentation="table"]` for dense basic tables with opt-in `[data-dn-dividers]` row borders, `[data-dn-zebra]` striping, and `[data-dn-row-hover]` highlighting
 - Light and dark color mode variables through `[data-dn-color-mode]`
 - Theme-aware chart series, signed-value, axis, grid, and label color variables
 - Background depth styles from `[data-dn-depth="1"]` through `[data-dn-depth="7"]`

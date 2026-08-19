@@ -292,3 +292,11 @@ export type {
   StatProps,
   StatSize,
 } from "./Stat";
+export { Table } from "./Table";
+export type {
+  TableColumn,
+  TableProps,
+  TableRow,
+  TableScrollbarVisibility,
+  TableSize,
+} from "./Table";

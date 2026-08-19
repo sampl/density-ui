@@ -104,6 +104,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Slider` uses private control anatomy styles, with a visible full-span rail and centered thumb.
 - `Stat` labels use secondary label color, while values and units use the shared number and label presentations with the Stat emphasis. Numeric values can count up from zero with `animate` and replay when `animationKey` changes; string values stay static for formatted values.
 - `Switch` uses private control anatomy styles; `label` is the outer field label, and `children` is inline clickable control text. Its track and thumb respond to `emphasis` and `size`; omitted emphasis uses a neutral filled track, while `outline` uses a bordered track.
+- `Table` renders `columns` and `rows` data as a native table, always wraps it in a horizontal `ScrollArea`, and is `size`-aware with header text one step down from body text. `dividers`, `zebra`, `hover`, and `border` are opt-in.
 - `TextAnimation` reveals comma-separated text parts when `animate` is set; change `animationKey` to replay an enabled animation.
 - `Textarea` uses a native textarea element until Base UI provides a textarea primitive.
 - `Timeline` renders ordered item data with title, optional detail, optional metadata, and optional start/end slots. An item's `childrenStart` replaces its default size-aware `Dot`; set `showHairline` to connect markers vertically.
@@ -216,7 +217,7 @@ New components
 - Add a public chart Legend component for identifying multi-series and categorical chart colors.
 - Add component: `ChartAxis` with a Density-owned API that does not expose internal D3 scale types.
 - Add component: `Legend` for charts.
-- Add component: Data table with multiselect table rows
+- `Table` still needs sorting, bulk/multiselect row selection, and row-highlighting parity with `ListItem`'s emphasis-driven hover for selection states (see the matching `density-css` TODO for table row highlighting)
 - Add component: Collapsible, also based on Base UI, for a button trigger styled collapsible component similar to accordion.
 - Add component: resize - to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
 - Add component: Chat reasoning

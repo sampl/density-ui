@@ -1,0 +1,9 @@
+.dn-base-ui-table-wrapper {
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--dn-radius-control);
+}
+
+.dn-base-ui-table-wrapper[data-dn-border] {
+  outline: 1px solid var(--dn-color-border);
+}
