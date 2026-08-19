@@ -214,32 +214,37 @@ Command component
 - Use command palette to build a quick-search. Use componentIndex.json to search. Do not include components not built in Density. Add a seach icon to the website nav with a CMD+K keyboard shortcut on it.
 - Build a command component based on https://ui.shadcn.com/docs/components/base/command
 - Add "alias" field to list of components and put common aliases for each component, ie "Alert" should also pop up for searching "Banner", Input should be a result for "Text input", "Text field" etc.
+- `Table` still needs sorting, bulk/multiselect row selection, and row-highlighting parity with `ListItem`'s emphasis-driven hover for selection states (see the matching `density-css` TODO for table row highlighting)
 
 New components
 
 - Add component: Alert
-- Add component: `Legend` component for identifying multi-series and categorical chart colors.
-- Add component: `ChartAxis` with a Density-owned API that does not expose internal D3 scale types.
-- Add component: `Legend` for charts.
-- `Table` still needs sorting, bulk/multiselect row selection, and row-highlighting parity with `ListItem`'s emphasis-driven hover for selection states (see the matching `density-css` TODO for table row highlighting)
-- Add component: Collapsible, also based on Base UI, for a button trigger styled collapsible component similar to accordion.
-- Add component: resize - to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
+- Add component: Autocomplete
+- Add component: Breadcrumbs
+- Add component: Button row / form actions component for forms, popovers, drawers etc
+- Add component: Calendar
+- Add component: ChartAxis with a Density-owned API that does not expose internal D3 scale types.
 - Add component: Chat reasoning
 - Add component: Chat embed files list
-- Add component: Button row / form actions component for forms, popovers, drawers etc
-- Add component: number input field
-- Add component: navigation menu
+- Add component: Collapsible, also based on Base UI, for a button trigger styled collapsible component similar to accordion.
+- Add component: Dropdown
+- Add component: Fieldset
+- Add component: File upload
+- Add component: Form
+- Add component: Input - Text field
+- Add component: Legend for charts etc
+- Add component: Menu
+- Add component: Menubar
+- Add component: Menu item
+- Add component: Meter
+- Add component: Navigation menu
+- Add component: Number input field
+- Add component: Otp field
+- Add component: Pagination
+- Add component: Pin field / OTP
 - Add component: Properties definition list
-- Add component: autocomplete
-- Add component: fieldset
-- Add component: form
-- Add component: menu
-- Add component: menubar
-- Add component: meter
-- Add component: otp field
-- Add component: toast
-- Visual component: number animated
-- Visual component: typed text
+- Add component: Resize - to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
+- Add component: Toast
 
 Visualization
 
