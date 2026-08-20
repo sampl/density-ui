@@ -1,10 +1,13 @@
 import { ScrollArea as BaseScrollArea } from "@base-ui/react/scroll-area";
 import * as React from "react";
 
+import { Button } from "../Button/Button";
+import { ChevronRight } from "../shared/icons/ChevronRight";
 import "./ScrollArea.css";
 
 export type ScrollAreaOrientation = "vertical" | "horizontal" | "both";
 export type ScrollAreaScrollbarVisibility = "hover" | "always";
+export type ScrollAreaScrollAnchor = "top" | "bottom";
 
 export type ScrollAreaProps = Omit<
   React.ComponentPropsWithoutRef<typeof BaseScrollArea.Root>,
@@ -13,6 +16,8 @@ export type ScrollAreaProps = Omit<
   children: React.ReactNode;
   orientation?: ScrollAreaOrientation;
   scrollbarVisibility?: ScrollAreaScrollbarVisibility;
+  scrollAnchor?: ScrollAreaScrollAnchor;
+  showReturnToBottom?: boolean;
 };
 
 export function ScrollArea({
@@ -20,12 +25,87 @@ export function ScrollArea({
   className,
   orientation = "vertical",
   scrollbarVisibility = "hover",
+  scrollAnchor = "top",
+  showReturnToBottom = false,
   ...props
 }: ScrollAreaProps) {
+  const viewportRef = React.useRef<HTMLDivElement>(null);
+  const contentRef = React.useRef<HTMLDivElement>(null);
+  const shouldStickToBottomRef = React.useRef(scrollAnchor === "bottom");
+  const [isAwayFromBottom, setIsAwayFromBottom] = React.useState(false);
   const showVerticalScrollbar =
     orientation === "vertical" || orientation === "both";
   const showHorizontalScrollbar =
     orientation === "horizontal" || orientation === "both";
+
+  React.useEffect(() => {
+    const viewport = viewportRef.current;
+    const content = contentRef.current;
+
+    if (!viewport) {
+      return;
+    }
+
+    const isAtBottom = () =>
+      viewport.scrollTop + viewport.clientHeight >= viewport.scrollHeight - 1;
+
+    const updateBottomState = () => {
+      const atBottom = isAtBottom();
+      shouldStickToBottomRef.current = atBottom;
+      setIsAwayFromBottom(!atBottom);
+    };
+
+    const scrollToBottom = () => {
+      viewport.scrollTop = viewport.scrollHeight;
+      shouldStickToBottomRef.current = true;
+      setIsAwayFromBottom(false);
+    };
+
+    const animationFrame = requestAnimationFrame(() => {
+      if (scrollAnchor === "bottom") {
+        scrollToBottom();
+        return;
+      }
+
+      updateBottomState();
+    });
+
+    viewport.addEventListener("scroll", updateBottomState, { passive: true });
+
+    const resizeObserver =
+      typeof ResizeObserver === "undefined"
+        ? undefined
+        : new ResizeObserver(() => {
+            if (scrollAnchor === "bottom" && shouldStickToBottomRef.current) {
+              scrollToBottom();
+              return;
+            }
+
+            updateBottomState();
+          });
+
+    resizeObserver?.observe(viewport);
+    if (content) {
+      resizeObserver?.observe(content);
+    }
+
+    return () => {
+      cancelAnimationFrame(animationFrame);
+      viewport.removeEventListener("scroll", updateBottomState);
+      resizeObserver?.disconnect();
+    };
+  }, [scrollAnchor]);
+
+  const returnToBottom = () => {
+    const viewport = viewportRef.current;
+    if (!viewport) {
+      return;
+    }
+
+    viewport.scrollTop = viewport.scrollHeight;
+    shouldStickToBottomRef.current = true;
+    setIsAwayFromBottom(false);
+  };
 
   return (
     <BaseScrollArea.Root
@@ -39,11 +119,29 @@ export function ScrollArea({
         .filter(Boolean)
         .join(" ")}
     >
-      <BaseScrollArea.Viewport className="dn-base-ui-scroll-area-viewport">
-        <BaseScrollArea.Content className="dn-base-ui-scroll-area-content">
+      <BaseScrollArea.Viewport
+        className="dn-base-ui-scroll-area-viewport"
+        ref={viewportRef}
+      >
+        <BaseScrollArea.Content
+          className="dn-base-ui-scroll-area-content"
+          ref={contentRef}
+        >
           {children}
         </BaseScrollArea.Content>
       </BaseScrollArea.Viewport>
+      {showReturnToBottom && isAwayFromBottom ? (
+        <Button
+          aria-label="Return to bottom"
+          className="dn-base-ui-scroll-area-return-to-bottom"
+          data-dn-border="border"
+          onClick={returnToBottom}
+          radius="full"
+          square
+        >
+          <ChevronRight className="dn-base-ui-scroll-area-return-to-bottom-icon" />
+        </Button>
+      ) : null}
       {showVerticalScrollbar && (
         <BaseScrollArea.Scrollbar
           className="dn-base-ui-scroll-area-scrollbar"

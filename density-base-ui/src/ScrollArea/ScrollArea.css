@@ -13,6 +13,18 @@
   min-width: 100%;
 }
 
+.dn-base-ui-scroll-area-return-to-bottom {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  z-index: 1;
+  transform: translateX(-50%);
+}
+
+.dn-base-ui-scroll-area-return-to-bottom-icon {
+  transform: rotate(90deg);
+}
+
 .dn-base-ui-scroll-area-scrollbar {
   display: flex;
   touch-action: none;

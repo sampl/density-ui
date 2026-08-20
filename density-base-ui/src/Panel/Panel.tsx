@@ -9,6 +9,7 @@ import type {
 } from "density-css/contract";
 import {
   ScrollArea,
+  type ScrollAreaScrollAnchor,
   type ScrollAreaScrollbarVisibility,
 } from "../ScrollArea/ScrollArea";
 import { View } from "../View/View";
@@ -20,6 +21,7 @@ export type PanelGap = DensityGap;
 export type PanelBorder = DensityBorder;
 export type PanelSize = DensitySize;
 export type PanelScroll = boolean;
+export type PanelScrollAnchor = ScrollAreaScrollAnchor;
 export type PanelScrollbarVisibility = ScrollAreaScrollbarVisibility;
 
 export type PanelProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> & {
@@ -31,7 +33,9 @@ export type PanelProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> & {
   nativeTitle?: string;
   padding?: DensityPadding;
   scroll?: PanelScroll;
+  scrollAnchor?: PanelScrollAnchor;
   scrollbarVisibility?: PanelScrollbarVisibility;
+  showReturnToBottom?: boolean;
   size?: PanelSize;
 };
 
@@ -46,7 +50,9 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
       nativeTitle,
       padding,
       scroll = false,
+      scrollAnchor,
       scrollbarVisibility = "hover",
+      showReturnToBottom,
       size,
       style,
       children,
@@ -75,7 +81,9 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
             orientation={
               orientation === "horizontal" ? "horizontal" : "vertical"
             }
+            scrollAnchor={scrollAnchor}
             scrollbarVisibility={scrollbarVisibility}
+            showReturnToBottom={showReturnToBottom}
           >
             {children}
           </ScrollArea>

@@ -179,6 +179,7 @@ export type {
   PanelOrientation,
   PanelProps,
   PanelScroll,
+  PanelScrollAnchor,
   PanelScrollbarVisibility,
   PanelSize,
 } from "./Panel/Panel";
@@ -230,6 +231,7 @@ export { ScrollArea } from "./ScrollArea/ScrollArea";
 export type {
   ScrollAreaOrientation,
   ScrollAreaProps,
+  ScrollAreaScrollAnchor,
   ScrollAreaScrollbarVisibility,
 } from "./ScrollArea/ScrollArea";
 export { Skeleton } from "./Skeleton/Skeleton";

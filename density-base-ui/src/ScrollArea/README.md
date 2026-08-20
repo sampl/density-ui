@@ -1,5 +1,7 @@
 # ScrollArea
 
+`scrollAnchor="bottom"` starts at the latest content and follows later content while the user remains at the bottom. `showReturnToBottom` adds a return action after the user scrolls away.
+
 ## Intended use
 
 Scrollable content with compact scrollbars.

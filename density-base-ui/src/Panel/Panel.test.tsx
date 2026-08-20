@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { render } from "@testing-library/react";
+import { fireEvent, render, waitFor } from "@testing-library/react";
 import { densityGaps, densityPaddings } from "density-css/contract";
 import { Panel } from "../index";
 
@@ -129,5 +129,39 @@ describe("Panel", () => {
         ".dn-base-ui-scroll-area-horizontal",
       ),
     ).not.toBeNull();
+  });
+});
+
+describe("Panel scroll anchoring", () => {
+  it("forwards bottom anchoring and the return action", async () => {
+    const { getByText, getByRole } = render(
+      <Panel scroll scrollAnchor="bottom" showReturnToBottom>
+        Scrollable content
+      </Panel>,
+    );
+
+    const viewport = getByText("Scrollable content").closest(
+      ".dn-base-ui-scroll-area-viewport",
+    ) as HTMLDivElement;
+
+    Object.defineProperties(viewport, {
+      clientHeight: { configurable: true, value: 100 },
+      getAnimations: { configurable: true, value: () => [] },
+      scrollHeight: { configurable: true, value: 400 },
+    });
+
+    await waitFor(() => {
+      expect(viewport.scrollTop).toBe(400);
+    });
+
+    viewport.scrollTop = 0;
+    fireEvent.scroll(viewport);
+
+    const returnToBottom = await waitFor(() =>
+      getByRole("button", { name: "Return to bottom" }),
+    );
+    fireEvent.click(returnToBottom);
+
+    expect(viewport.scrollTop).toBe(400);
   });
 });
