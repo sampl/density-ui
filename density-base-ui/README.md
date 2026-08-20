@@ -226,6 +226,7 @@ New components
 - Add component: ChartAxis with a Density-owned API that does not expose internal D3 scale types.
 - Add component: Chat reasoning
 - Add component: Chat embed files list
+- Add component: Code blocks, inline code
 - Add component: Collapsible, also based on Base UI, for a button trigger styled collapsible component similar to accordion.
 - Add component: Dropdown
 - Add component: Fieldset
