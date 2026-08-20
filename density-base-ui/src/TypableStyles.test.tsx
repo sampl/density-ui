@@ -29,9 +29,7 @@ describe("typable styles", () => {
     expect(typableCss).toMatch(
       /--dn-typable-background:\s*var\(\s*--dn-typable-normal-background,\s*var\(--dn-color-surface\)\s*\)/,
     );
-    expect(typableBaseRule).not.toContain(
-      "--dn-typable-normal-background:",
-    );
+    expect(typableBaseRule).not.toContain("--dn-typable-normal-background:");
   });
 
   it("resolves focus and disabled channels without self-referential aliases", () => {
@@ -54,7 +52,11 @@ describe("typable styles", () => {
   it("keeps a parent emphasis available to an unadorned input", () => {
     render(
       <div data-dn-emphasis="secondary">
-        <Input aria-label="Inherited emphasis input" value="" onChange={() => {}} />
+        <Input
+          aria-label="Inherited emphasis input"
+          value=""
+          onChange={() => {}}
+        />
       </div>,
     );
 

@@ -1,10 +1,7 @@
 import * as React from "react";
 import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import type { ToggleProps as BaseToggleProps } from "@base-ui/react/toggle";
-import type {
-  DensityEmphasis,
-  DensitySize,
-} from "density-css/contract";
+import type { DensityEmphasis, DensitySize } from "density-css/contract";
 import "./Toggle.css";
 
 export type ToggleEmphasis = DensityEmphasis;
@@ -18,20 +15,13 @@ export type ToggleProps<Value extends string = string> =
 
 export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
   (props, ref) => {
-    const {
-      emphasis,
-      size,
-      className,
-      ...toggleProps
-    } = props;
+    const { emphasis, size, className, ...toggleProps } = props;
 
     return (
       <BaseToggle
         ref={ref}
         className={
-          className
-            ? `dn-base-ui-toggle ${className}`
-            : "dn-base-ui-toggle"
+          className ? `dn-base-ui-toggle ${className}` : "dn-base-ui-toggle"
         }
         data-dn-emphasis={emphasis}
         data-dn-clickable=""

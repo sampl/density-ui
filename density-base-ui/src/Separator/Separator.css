@@ -1,2 +1,12 @@
-.dn-base-ui-separator { width: 100%; height: 1px; margin: 0; border: 0; background: var(--dn-color-border); }
-.dn-base-ui-separator[aria-orientation="vertical"] { align-self: stretch; width: 1px; height: auto; }
+.dn-base-ui-separator {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--dn-color-border);
+}
+.dn-base-ui-separator[aria-orientation="vertical"] {
+  align-self: stretch;
+  width: 1px;
+  height: auto;
+}

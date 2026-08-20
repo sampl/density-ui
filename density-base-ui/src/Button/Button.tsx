@@ -44,12 +44,11 @@ export const Button = React.forwardRef<
   const shapeStyle: React.CSSProperties = {
     ...(square ? { aspectRatio: "1 / 1", padding: 0 } : null),
   };
-  const buttonStyle: ButtonProps["style"] =
-    square
-      ? typeof style === "function"
-        ? (state) => ({ ...style(state), ...shapeStyle })
-        : { ...style, ...shapeStyle }
-      : style;
+  const buttonStyle: ButtonProps["style"] = square
+    ? typeof style === "function"
+      ? (state) => ({ ...style(state), ...shapeStyle })
+      : { ...style, ...shapeStyle }
+    : style;
 
   return (
     <BaseButton

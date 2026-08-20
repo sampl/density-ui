@@ -35,7 +35,8 @@ describe("ToggleGroup", () => {
 
     const group = screen.getByRole("group");
     const dayToggle = screen.getByRole("button", { name: "Day" });
-    const weekToggle = screen.getByRole("button", { name: "Week" });    expect(group.getAttribute("data-dn-size")).toBe("xs");
+    const weekToggle = screen.getByRole("button", { name: "Week" });
+    expect(group.getAttribute("data-dn-size")).toBe("xs");
     expect(dayToggle.hasAttribute("data-dn-size")).toBe(false);
     expect(weekToggle.hasAttribute("data-dn-size")).toBe(false);
   });

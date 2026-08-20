@@ -179,25 +179,23 @@ const themeFoundationVariables = [
     owner: "src/theme.css",
     visibility: "public",
   }),
-  ...["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "full"].map(
-    (size) =>
-      createVariable({
-        name: `--dn-radius-${size}`,
-        category: "Shape",
-        description: `Configures the ${size} corner radius.`,
-        owner: "src/theme.css",
-        visibility: "public",
-      }),
+  ...["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "full"].map((size) =>
+    createVariable({
+      name: `--dn-radius-${size}`,
+      category: "Shape",
+      description: `Configures the ${size} corner radius.`,
+      owner: "src/theme.css",
+      visibility: "public",
+    }),
   ),
-  ...["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"].map(
-    (size) =>
-      createVariable({
-        name: `--dn-shadow-${size}`,
-        category: "Effects",
-        description: `Configures the ${size} surface shadow.`,
-        owner: "src/theme.css",
-        visibility: "public",
-      }),
+  ...["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"].map((size) =>
+    createVariable({
+      name: `--dn-shadow-${size}`,
+      category: "Effects",
+      description: `Configures the ${size} surface shadow.`,
+      owner: "src/theme.css",
+      visibility: "public",
+    }),
   ),
   createVariable({
     name: "--dn-radius-control",
@@ -258,17 +256,16 @@ const clickableAliases = clickableAliasStates.flatMap((state) =>
   ),
 );
 
-const typableAliases = ["", "normal-", "focus-", "disabled-"].flatMap(
-  (state) =>
-    ["background", "border", "foreground"].map((channel) =>
-      createVariable({
-        name: `--dn-typable-${state}${channel}`,
-        category: "Typable aliases",
-        description: `Internal ${channel} alias for the typable ${state ? state.slice(0, -1) : "default"} state.`,
-        owner: "src/typable.css",
-        visibility: "internal",
-      }),
-    ),
+const typableAliases = ["", "normal-", "focus-", "disabled-"].flatMap((state) =>
+  ["background", "border", "foreground"].map((channel) =>
+    createVariable({
+      name: `--dn-typable-${state}${channel}`,
+      category: "Typable aliases",
+      description: `Internal ${channel} alias for the typable ${state ? state.slice(0, -1) : "default"} state.`,
+      owner: "src/typable.css",
+      visibility: "internal",
+    }),
+  ),
 );
 
 export const densityThemeVariables = Object.freeze([

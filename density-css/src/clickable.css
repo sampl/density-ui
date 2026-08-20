@@ -7,69 +7,333 @@
   box-sizing: border-box;
   color: var(--dn-clickable-foreground);
   cursor: pointer;
-  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, outline-color 120ms ease;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease,
+    outline-color 120ms ease;
   user-select: none;
 }
 
-:where([data-dn-clickable]:not([data-dn-typable]) :is(svg, [data-dn-icon])) { color: currentColor; }
-:where([data-dn-clickable]:not([data-dn-typable])):focus-visible { outline: 2px solid var(--dn-color-focus); outline-offset: 2px; }
-:where([data-dn-clickable]:not([data-dn-typable]):disabled, [data-dn-clickable]:not([data-dn-typable])[data-disabled]) { cursor: not-allowed; }
+:where([data-dn-clickable]:not([data-dn-typable]) :is(svg, [data-dn-icon])) {
+  color: currentColor;
+}
+:where([data-dn-clickable]:not([data-dn-typable])):focus-visible {
+  outline: 2px solid var(--dn-color-focus);
+  outline-offset: 2px;
+}
+:where(
+  [data-dn-clickable]:not([data-dn-typable]):disabled,
+  [data-dn-clickable]:not([data-dn-typable])[data-disabled]
+) {
+  cursor: not-allowed;
+}
 
 :where([data-dn-clickable]:not([data-dn-typable])) {
-  --dn-clickable-background: var(--dn-clickable-normal-background, var(--dn-color-clickable-secondary-normal-background));
-  --dn-clickable-border: var(--dn-clickable-normal-border, var(--dn-color-clickable-secondary-normal-border));
-  --dn-clickable-foreground: var(--dn-clickable-normal-foreground, var(--dn-color-clickable-secondary-normal-foreground));
+  --dn-clickable-background: var(
+    --dn-clickable-normal-background,
+    var(--dn-color-clickable-secondary-normal-background)
+  );
+  --dn-clickable-border: var(
+    --dn-clickable-normal-border,
+    var(--dn-color-clickable-secondary-normal-border)
+  );
+  --dn-clickable-foreground: var(
+    --dn-clickable-normal-foreground,
+    var(--dn-color-clickable-secondary-normal-foreground)
+  );
 }
 
 :where([data-dn-emphasis="primary"]) {
-  --dn-clickable-normal-background: var(--dn-color-clickable-primary-normal-background); --dn-clickable-normal-border: var(--dn-color-clickable-primary-normal-border); --dn-clickable-normal-foreground: var(--dn-color-clickable-primary-normal-foreground);
-  --dn-clickable-hover-background: var(--dn-color-clickable-primary-hover-background); --dn-clickable-hover-border: var(--dn-color-clickable-primary-hover-border); --dn-clickable-hover-foreground: var(--dn-color-clickable-primary-hover-foreground);
-  --dn-clickable-focus-background: var(--dn-color-clickable-primary-focus-background); --dn-clickable-focus-border: var(--dn-color-clickable-primary-focus-border); --dn-clickable-focus-foreground: var(--dn-color-clickable-primary-focus-foreground);
-  --dn-clickable-active-background: var(--dn-color-clickable-primary-active-background); --dn-clickable-active-border: var(--dn-color-clickable-primary-active-border); --dn-clickable-active-foreground: var(--dn-color-clickable-primary-active-foreground);
-  --dn-clickable-selected-background: var(--dn-color-clickable-primary-selected-background); --dn-clickable-selected-border: var(--dn-color-clickable-primary-selected-border); --dn-clickable-selected-foreground: var(--dn-color-clickable-primary-selected-foreground);
-  --dn-clickable-selected-active-background: var(--dn-color-clickable-primary-selected-active-background); --dn-clickable-selected-active-border: var(--dn-color-clickable-primary-selected-active-border); --dn-clickable-selected-active-foreground: var(--dn-color-clickable-primary-selected-active-foreground);
-  --dn-clickable-disabled-background: var(--dn-color-clickable-primary-disabled-background); --dn-clickable-disabled-border: var(--dn-color-clickable-primary-disabled-border); --dn-clickable-disabled-foreground: var(--dn-color-clickable-primary-disabled-foreground);
+  --dn-clickable-normal-background: var(
+    --dn-color-clickable-primary-normal-background
+  );
+  --dn-clickable-normal-border: var(--dn-color-clickable-primary-normal-border);
+  --dn-clickable-normal-foreground: var(
+    --dn-color-clickable-primary-normal-foreground
+  );
+  --dn-clickable-hover-background: var(
+    --dn-color-clickable-primary-hover-background
+  );
+  --dn-clickable-hover-border: var(--dn-color-clickable-primary-hover-border);
+  --dn-clickable-hover-foreground: var(
+    --dn-color-clickable-primary-hover-foreground
+  );
+  --dn-clickable-focus-background: var(
+    --dn-color-clickable-primary-focus-background
+  );
+  --dn-clickable-focus-border: var(--dn-color-clickable-primary-focus-border);
+  --dn-clickable-focus-foreground: var(
+    --dn-color-clickable-primary-focus-foreground
+  );
+  --dn-clickable-active-background: var(
+    --dn-color-clickable-primary-active-background
+  );
+  --dn-clickable-active-border: var(--dn-color-clickable-primary-active-border);
+  --dn-clickable-active-foreground: var(
+    --dn-color-clickable-primary-active-foreground
+  );
+  --dn-clickable-selected-background: var(
+    --dn-color-clickable-primary-selected-background
+  );
+  --dn-clickable-selected-border: var(
+    --dn-color-clickable-primary-selected-border
+  );
+  --dn-clickable-selected-foreground: var(
+    --dn-color-clickable-primary-selected-foreground
+  );
+  --dn-clickable-selected-active-background: var(
+    --dn-color-clickable-primary-selected-active-background
+  );
+  --dn-clickable-selected-active-border: var(
+    --dn-color-clickable-primary-selected-active-border
+  );
+  --dn-clickable-selected-active-foreground: var(
+    --dn-color-clickable-primary-selected-active-foreground
+  );
+  --dn-clickable-disabled-background: var(
+    --dn-color-clickable-primary-disabled-background
+  );
+  --dn-clickable-disabled-border: var(
+    --dn-color-clickable-primary-disabled-border
+  );
+  --dn-clickable-disabled-foreground: var(
+    --dn-color-clickable-primary-disabled-foreground
+  );
 }
 
 :where([data-dn-emphasis="secondary"]) {
-  --dn-clickable-normal-background: var(--dn-color-clickable-secondary-normal-background); --dn-clickable-normal-border: var(--dn-color-clickable-secondary-normal-border); --dn-clickable-normal-foreground: var(--dn-color-clickable-secondary-normal-foreground);
-  --dn-clickable-hover-background: var(--dn-color-clickable-secondary-hover-background); --dn-clickable-hover-border: var(--dn-color-clickable-secondary-hover-border); --dn-clickable-hover-foreground: var(--dn-color-clickable-secondary-hover-foreground);
-  --dn-clickable-focus-background: var(--dn-color-clickable-secondary-focus-background); --dn-clickable-focus-border: var(--dn-color-clickable-secondary-focus-border); --dn-clickable-focus-foreground: var(--dn-color-clickable-secondary-focus-foreground);
-  --dn-clickable-active-background: var(--dn-color-clickable-secondary-active-background); --dn-clickable-active-border: var(--dn-color-clickable-secondary-active-border); --dn-clickable-active-foreground: var(--dn-color-clickable-secondary-active-foreground);
-  --dn-clickable-selected-background: var(--dn-color-clickable-secondary-selected-background); --dn-clickable-selected-border: var(--dn-color-clickable-secondary-selected-border); --dn-clickable-selected-foreground: var(--dn-color-clickable-secondary-selected-foreground);
-  --dn-clickable-selected-active-background: var(--dn-color-clickable-secondary-selected-active-background); --dn-clickable-selected-active-border: var(--dn-color-clickable-secondary-selected-active-border); --dn-clickable-selected-active-foreground: var(--dn-color-clickable-secondary-selected-active-foreground);
-  --dn-clickable-disabled-background: var(--dn-color-clickable-secondary-disabled-background); --dn-clickable-disabled-border: var(--dn-color-clickable-secondary-disabled-border); --dn-clickable-disabled-foreground: var(--dn-color-clickable-secondary-disabled-foreground);
+  --dn-clickable-normal-background: var(
+    --dn-color-clickable-secondary-normal-background
+  );
+  --dn-clickable-normal-border: var(
+    --dn-color-clickable-secondary-normal-border
+  );
+  --dn-clickable-normal-foreground: var(
+    --dn-color-clickable-secondary-normal-foreground
+  );
+  --dn-clickable-hover-background: var(
+    --dn-color-clickable-secondary-hover-background
+  );
+  --dn-clickable-hover-border: var(--dn-color-clickable-secondary-hover-border);
+  --dn-clickable-hover-foreground: var(
+    --dn-color-clickable-secondary-hover-foreground
+  );
+  --dn-clickable-focus-background: var(
+    --dn-color-clickable-secondary-focus-background
+  );
+  --dn-clickable-focus-border: var(--dn-color-clickable-secondary-focus-border);
+  --dn-clickable-focus-foreground: var(
+    --dn-color-clickable-secondary-focus-foreground
+  );
+  --dn-clickable-active-background: var(
+    --dn-color-clickable-secondary-active-background
+  );
+  --dn-clickable-active-border: var(
+    --dn-color-clickable-secondary-active-border
+  );
+  --dn-clickable-active-foreground: var(
+    --dn-color-clickable-secondary-active-foreground
+  );
+  --dn-clickable-selected-background: var(
+    --dn-color-clickable-secondary-selected-background
+  );
+  --dn-clickable-selected-border: var(
+    --dn-color-clickable-secondary-selected-border
+  );
+  --dn-clickable-selected-foreground: var(
+    --dn-color-clickable-secondary-selected-foreground
+  );
+  --dn-clickable-selected-active-background: var(
+    --dn-color-clickable-secondary-selected-active-background
+  );
+  --dn-clickable-selected-active-border: var(
+    --dn-color-clickable-secondary-selected-active-border
+  );
+  --dn-clickable-selected-active-foreground: var(
+    --dn-color-clickable-secondary-selected-active-foreground
+  );
+  --dn-clickable-disabled-background: var(
+    --dn-color-clickable-secondary-disabled-background
+  );
+  --dn-clickable-disabled-border: var(
+    --dn-color-clickable-secondary-disabled-border
+  );
+  --dn-clickable-disabled-foreground: var(
+    --dn-color-clickable-secondary-disabled-foreground
+  );
 }
 
 :where([data-dn-emphasis="outline"]) {
-  --dn-clickable-normal-background: var(--dn-color-clickable-outline-normal-background); --dn-clickable-normal-border: var(--dn-color-clickable-outline-normal-border); --dn-clickable-normal-foreground: var(--dn-color-clickable-outline-normal-foreground);
-  --dn-clickable-hover-background: var(--dn-color-clickable-outline-hover-background); --dn-clickable-hover-border: var(--dn-color-clickable-outline-hover-border); --dn-clickable-hover-foreground: var(--dn-color-clickable-outline-hover-foreground);
-  --dn-clickable-focus-background: var(--dn-color-clickable-outline-focus-background); --dn-clickable-focus-border: var(--dn-color-clickable-outline-focus-border); --dn-clickable-focus-foreground: var(--dn-color-clickable-outline-focus-foreground);
-  --dn-clickable-active-background: var(--dn-color-clickable-outline-active-background); --dn-clickable-active-border: var(--dn-color-clickable-outline-active-border); --dn-clickable-active-foreground: var(--dn-color-clickable-outline-active-foreground);
-  --dn-clickable-selected-background: var(--dn-color-clickable-outline-selected-background); --dn-clickable-selected-border: var(--dn-color-clickable-outline-selected-border); --dn-clickable-selected-foreground: var(--dn-color-clickable-outline-selected-foreground);
-  --dn-clickable-selected-active-background: var(--dn-color-clickable-outline-selected-active-background); --dn-clickable-selected-active-border: var(--dn-color-clickable-outline-selected-active-border); --dn-clickable-selected-active-foreground: var(--dn-color-clickable-outline-selected-active-foreground);
-  --dn-clickable-disabled-background: var(--dn-color-clickable-outline-disabled-background); --dn-clickable-disabled-border: var(--dn-color-clickable-outline-disabled-border); --dn-clickable-disabled-foreground: var(--dn-color-clickable-outline-disabled-foreground);
+  --dn-clickable-normal-background: var(
+    --dn-color-clickable-outline-normal-background
+  );
+  --dn-clickable-normal-border: var(--dn-color-clickable-outline-normal-border);
+  --dn-clickable-normal-foreground: var(
+    --dn-color-clickable-outline-normal-foreground
+  );
+  --dn-clickable-hover-background: var(
+    --dn-color-clickable-outline-hover-background
+  );
+  --dn-clickable-hover-border: var(--dn-color-clickable-outline-hover-border);
+  --dn-clickable-hover-foreground: var(
+    --dn-color-clickable-outline-hover-foreground
+  );
+  --dn-clickable-focus-background: var(
+    --dn-color-clickable-outline-focus-background
+  );
+  --dn-clickable-focus-border: var(--dn-color-clickable-outline-focus-border);
+  --dn-clickable-focus-foreground: var(
+    --dn-color-clickable-outline-focus-foreground
+  );
+  --dn-clickable-active-background: var(
+    --dn-color-clickable-outline-active-background
+  );
+  --dn-clickable-active-border: var(--dn-color-clickable-outline-active-border);
+  --dn-clickable-active-foreground: var(
+    --dn-color-clickable-outline-active-foreground
+  );
+  --dn-clickable-selected-background: var(
+    --dn-color-clickable-outline-selected-background
+  );
+  --dn-clickable-selected-border: var(
+    --dn-color-clickable-outline-selected-border
+  );
+  --dn-clickable-selected-foreground: var(
+    --dn-color-clickable-outline-selected-foreground
+  );
+  --dn-clickable-selected-active-background: var(
+    --dn-color-clickable-outline-selected-active-background
+  );
+  --dn-clickable-selected-active-border: var(
+    --dn-color-clickable-outline-selected-active-border
+  );
+  --dn-clickable-selected-active-foreground: var(
+    --dn-color-clickable-outline-selected-active-foreground
+  );
+  --dn-clickable-disabled-background: var(
+    --dn-color-clickable-outline-disabled-background
+  );
+  --dn-clickable-disabled-border: var(
+    --dn-color-clickable-outline-disabled-border
+  );
+  --dn-clickable-disabled-foreground: var(
+    --dn-color-clickable-outline-disabled-foreground
+  );
 }
 
 :where([data-dn-emphasis^="ghost"]) {
-  --dn-clickable-normal-background: var(--dn-color-clickable-ghost-normal-background); --dn-clickable-normal-border: var(--dn-color-clickable-ghost-normal-border); --dn-clickable-normal-foreground: var(--dn-color-clickable-ghost-normal-foreground);
-  --dn-clickable-hover-background: var(--dn-color-clickable-ghost-hover-background); --dn-clickable-hover-border: var(--dn-color-clickable-ghost-hover-border); --dn-clickable-hover-foreground: var(--dn-color-clickable-ghost-hover-foreground);
-  --dn-clickable-focus-background: var(--dn-color-clickable-ghost-focus-background); --dn-clickable-focus-border: var(--dn-color-clickable-ghost-focus-border); --dn-clickable-focus-foreground: var(--dn-color-clickable-ghost-focus-foreground);
-  --dn-clickable-active-background: var(--dn-color-clickable-ghost-active-background); --dn-clickable-active-border: var(--dn-color-clickable-ghost-active-border); --dn-clickable-active-foreground: var(--dn-color-clickable-ghost-active-foreground);
-  --dn-clickable-selected-background: var(--dn-color-clickable-ghost-selected-background); --dn-clickable-selected-border: var(--dn-color-clickable-ghost-selected-border); --dn-clickable-selected-foreground: var(--dn-color-clickable-ghost-selected-foreground);
-  --dn-clickable-selected-active-background: var(--dn-color-clickable-ghost-selected-active-background); --dn-clickable-selected-active-border: var(--dn-color-clickable-ghost-selected-active-border); --dn-clickable-selected-active-foreground: var(--dn-color-clickable-ghost-selected-active-foreground);
-  --dn-clickable-disabled-background: var(--dn-color-clickable-ghost-disabled-background); --dn-clickable-disabled-border: var(--dn-color-clickable-ghost-disabled-border); --dn-clickable-disabled-foreground: var(--dn-color-clickable-ghost-disabled-foreground);
+  --dn-clickable-normal-background: var(
+    --dn-color-clickable-ghost-normal-background
+  );
+  --dn-clickable-normal-border: var(--dn-color-clickable-ghost-normal-border);
+  --dn-clickable-normal-foreground: var(
+    --dn-color-clickable-ghost-normal-foreground
+  );
+  --dn-clickable-hover-background: var(
+    --dn-color-clickable-ghost-hover-background
+  );
+  --dn-clickable-hover-border: var(--dn-color-clickable-ghost-hover-border);
+  --dn-clickable-hover-foreground: var(
+    --dn-color-clickable-ghost-hover-foreground
+  );
+  --dn-clickable-focus-background: var(
+    --dn-color-clickable-ghost-focus-background
+  );
+  --dn-clickable-focus-border: var(--dn-color-clickable-ghost-focus-border);
+  --dn-clickable-focus-foreground: var(
+    --dn-color-clickable-ghost-focus-foreground
+  );
+  --dn-clickable-active-background: var(
+    --dn-color-clickable-ghost-active-background
+  );
+  --dn-clickable-active-border: var(--dn-color-clickable-ghost-active-border);
+  --dn-clickable-active-foreground: var(
+    --dn-color-clickable-ghost-active-foreground
+  );
+  --dn-clickable-selected-background: var(
+    --dn-color-clickable-ghost-selected-background
+  );
+  --dn-clickable-selected-border: var(
+    --dn-color-clickable-ghost-selected-border
+  );
+  --dn-clickable-selected-foreground: var(
+    --dn-color-clickable-ghost-selected-foreground
+  );
+  --dn-clickable-selected-active-background: var(
+    --dn-color-clickable-ghost-selected-active-background
+  );
+  --dn-clickable-selected-active-border: var(
+    --dn-color-clickable-ghost-selected-active-border
+  );
+  --dn-clickable-selected-active-foreground: var(
+    --dn-color-clickable-ghost-selected-active-foreground
+  );
+  --dn-clickable-disabled-background: var(
+    --dn-color-clickable-ghost-disabled-background
+  );
+  --dn-clickable-disabled-border: var(
+    --dn-color-clickable-ghost-disabled-border
+  );
+  --dn-clickable-disabled-foreground: var(
+    --dn-color-clickable-ghost-disabled-foreground
+  );
 }
 
-:where([data-dn-emphasis="ghost-secondary"]) { --dn-clickable-normal-foreground: var(--dn-color-text-secondary); --dn-clickable-hover-foreground: var(--dn-color-text-secondary); --dn-clickable-focus-foreground: var(--dn-color-text-secondary); --dn-clickable-active-foreground: var(--dn-color-text-secondary); --dn-clickable-selected-foreground: var(--dn-color-text-secondary); --dn-clickable-selected-active-foreground: var(--dn-color-text-secondary); }
-:where([data-dn-emphasis="ghost-tertiary"]) { --dn-clickable-normal-foreground: var(--dn-color-text-tertiary); --dn-clickable-hover-foreground: var(--dn-color-text-tertiary); --dn-clickable-focus-foreground: var(--dn-color-text-tertiary); --dn-clickable-active-foreground: var(--dn-color-text-tertiary); --dn-clickable-selected-foreground: var(--dn-color-text-tertiary); --dn-clickable-selected-active-foreground: var(--dn-color-text-tertiary); }
+:where([data-dn-emphasis="ghost-secondary"]) {
+  --dn-clickable-normal-foreground: var(--dn-color-text-secondary);
+  --dn-clickable-hover-foreground: var(--dn-color-text-secondary);
+  --dn-clickable-focus-foreground: var(--dn-color-text-secondary);
+  --dn-clickable-active-foreground: var(--dn-color-text-secondary);
+  --dn-clickable-selected-foreground: var(--dn-color-text-secondary);
+  --dn-clickable-selected-active-foreground: var(--dn-color-text-secondary);
+}
+:where([data-dn-emphasis="ghost-tertiary"]) {
+  --dn-clickable-normal-foreground: var(--dn-color-text-tertiary);
+  --dn-clickable-hover-foreground: var(--dn-color-text-tertiary);
+  --dn-clickable-focus-foreground: var(--dn-color-text-tertiary);
+  --dn-clickable-active-foreground: var(--dn-color-text-tertiary);
+  --dn-clickable-selected-foreground: var(--dn-color-text-tertiary);
+  --dn-clickable-selected-active-foreground: var(--dn-color-text-tertiary);
+}
 
-:where([data-dn-clickable]:not([data-dn-typable])):hover { --dn-clickable-background: var(--dn-clickable-hover-background); --dn-clickable-border: var(--dn-clickable-hover-border); --dn-clickable-foreground: var(--dn-clickable-hover-foreground); }
-:where([data-dn-clickable]:not([data-dn-typable])):focus-visible { --dn-clickable-background: var(--dn-clickable-focus-background); --dn-clickable-border: var(--dn-clickable-focus-border); --dn-clickable-foreground: var(--dn-clickable-focus-foreground); }
-:where([data-dn-clickable]:not([data-dn-typable])):active, :where([data-dn-clickable]:not([data-dn-typable])[data-pressed]) { --dn-clickable-background: var(--dn-clickable-active-background); --dn-clickable-border: var(--dn-clickable-active-border); --dn-clickable-foreground: var(--dn-clickable-active-foreground); }
-:where([data-dn-clickable]:not([data-dn-typable])[data-selected]) { --dn-clickable-background: var(--dn-clickable-selected-background); --dn-clickable-border: var(--dn-clickable-selected-border); --dn-clickable-foreground: var(--dn-clickable-selected-foreground); }
-:where([data-dn-clickable]:not([data-dn-typable])[data-selected]):active, :where([data-dn-clickable]:not([data-dn-typable])[data-selected][data-pressed]) { --dn-clickable-background: var(--dn-clickable-selected-active-background); --dn-clickable-border: var(--dn-clickable-selected-active-border); --dn-clickable-foreground: var(--dn-clickable-selected-active-foreground); }
-:where([data-dn-clickable]:not([data-dn-typable]):disabled, [data-dn-clickable]:not([data-dn-typable])[data-disabled]) { --dn-clickable-background: var(--dn-clickable-disabled-background); --dn-clickable-border: var(--dn-clickable-disabled-border); --dn-clickable-foreground: var(--dn-clickable-disabled-foreground); }
+:where([data-dn-clickable]:not([data-dn-typable])):hover {
+  --dn-clickable-background: var(--dn-clickable-hover-background);
+  --dn-clickable-border: var(--dn-clickable-hover-border);
+  --dn-clickable-foreground: var(--dn-clickable-hover-foreground);
+}
+:where([data-dn-clickable]:not([data-dn-typable])):focus-visible {
+  --dn-clickable-background: var(--dn-clickable-focus-background);
+  --dn-clickable-border: var(--dn-clickable-focus-border);
+  --dn-clickable-foreground: var(--dn-clickable-focus-foreground);
+}
+:where([data-dn-clickable]:not([data-dn-typable])):active,
+:where([data-dn-clickable]:not([data-dn-typable])[data-pressed]) {
+  --dn-clickable-background: var(--dn-clickable-active-background);
+  --dn-clickable-border: var(--dn-clickable-active-border);
+  --dn-clickable-foreground: var(--dn-clickable-active-foreground);
+}
+:where([data-dn-clickable]:not([data-dn-typable])[data-selected]) {
+  --dn-clickable-background: var(--dn-clickable-selected-background);
+  --dn-clickable-border: var(--dn-clickable-selected-border);
+  --dn-clickable-foreground: var(--dn-clickable-selected-foreground);
+}
+:where([data-dn-clickable]:not([data-dn-typable])[data-selected]):active,
+:where(
+  [data-dn-clickable]:not([data-dn-typable])[data-selected][data-pressed]
+) {
+  --dn-clickable-background: var(--dn-clickable-selected-active-background);
+  --dn-clickable-border: var(--dn-clickable-selected-active-border);
+  --dn-clickable-foreground: var(--dn-clickable-selected-active-foreground);
+}
+:where(
+  [data-dn-clickable]:not([data-dn-typable]):disabled,
+  [data-dn-clickable]:not([data-dn-typable])[data-disabled]
+) {
+  --dn-clickable-background: var(--dn-clickable-disabled-background);
+  --dn-clickable-border: var(--dn-clickable-disabled-border);
+  --dn-clickable-foreground: var(--dn-clickable-disabled-foreground);
+}
 
 /* Destructive state intentionally overrides the current emphasis and every interactive state. */
 :where([data-dn-clickable]:not([data-dn-typable])[data-dn-destructive]) {

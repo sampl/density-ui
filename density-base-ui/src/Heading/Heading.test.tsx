@@ -13,7 +13,8 @@ describe("Heading", () => {
         childrenStart="Start"
         childrenEnd="End"
       />,
-    );    expect(screen.getByText("Start")).toBeTruthy();
+    );
+    expect(screen.getByText("Start")).toBeTruthy();
     expect(screen.getByText("End")).toBeTruthy();
     expect(
       container

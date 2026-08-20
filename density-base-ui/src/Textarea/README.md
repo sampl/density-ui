@@ -7,4 +7,3 @@ Multi-line text entry.
 ## Implementation details
 
 Textarea uses a native textarea element until Base UI provides a textarea primitive.
-

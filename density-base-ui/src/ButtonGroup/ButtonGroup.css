@@ -22,11 +22,12 @@
   border-start-end-radius: var(--dn-radius-sm);
 }
 
-.dn-base-ui-button-group > [data-dn-clickable]:is(
-  :focus-visible,
-  :active,
-  [data-pressed],
-  [data-selected]
-) {
+.dn-base-ui-button-group
+  > [data-dn-clickable]:is(
+    :focus-visible,
+    :active,
+    [data-pressed],
+    [data-selected]
+  ) {
   z-index: 1;
 }

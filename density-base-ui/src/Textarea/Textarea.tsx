@@ -1,8 +1,5 @@
 import * as React from "react";
-import type {
-  DensityEmphasis,
-  DensitySize,
-} from "density-css/contract";
+import type { DensityEmphasis, DensitySize } from "density-css/contract";
 import { Field, type FieldOrientation } from "../Field/Field";
 import "./Textarea.css";
 
@@ -35,9 +32,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     const textarea = (
       <textarea
         ref={ref}
-        className={["dn-base-ui-textarea", className]
-          .filter(Boolean)
-          .join(" ")}
+        className={["dn-base-ui-textarea", className].filter(Boolean).join(" ")}
         data-dn-emphasis={emphasis}
         data-dn-typable=""
         data-dn-radius="sm"

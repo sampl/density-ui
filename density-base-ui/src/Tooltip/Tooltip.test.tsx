@@ -35,5 +35,6 @@ describe("Tooltip", () => {
       <Tooltip content="More information" trigger={<span>Details</span>} />,
     );
 
-    await user.hover(screen.getByText("Details"));  });
+    await user.hover(screen.getByText("Details"));
+  });
 });

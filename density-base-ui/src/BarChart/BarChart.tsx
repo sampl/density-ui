@@ -4,7 +4,10 @@ import { ChartAxes } from "../charts/shared/ChartAxes";
 import { ChartFrame, SPARK_HEIGHT } from "../charts/shared/ChartFrame";
 import { ChartTooltip, useChartTooltip } from "../charts/shared/ChartTooltip";
 import { getYScale } from "../charts/shared/chartScales";
-import type { ChartAnimationProps, ValueChartProps } from "../charts/shared/chartTypes";
+import type {
+  ChartAnimationProps,
+  ValueChartProps,
+} from "../charts/shared/chartTypes";
 
 const MARGIN = { bottom: 28, left: 38, right: 8, top: 8 };
 export type BarChartProps = ValueChartProps &

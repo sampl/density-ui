@@ -10,7 +10,8 @@ describe("Density primitives", () => {
       </Badge>,
     );
 
-    const badge = screen.getByText("Review");    expect(badge.getAttribute("data-dn-emphasis")).toBe("outline");
+    const badge = screen.getByText("Review");
+    expect(badge.getAttribute("data-dn-emphasis")).toBe("outline");
     expect(badge.getAttribute("data-dn-size")).toBe("xs");
   });
 
@@ -42,7 +43,8 @@ describe("Density primitives", () => {
     );
 
     const content = screen.getByLabelText("Preview");
-    expect(content.tagName).toBe("ARTICLE");    expect(content.getAttribute("data-dn-size")).toBe("sm");
+    expect(content.tagName).toBe("ARTICLE");
+    expect(content.getAttribute("data-dn-size")).toBe("sm");
   });
 
   it("renders Timeline items as an ordered list", () => {

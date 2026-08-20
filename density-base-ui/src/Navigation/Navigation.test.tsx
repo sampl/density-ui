@@ -4,7 +4,10 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Navigation } from "../index";
 
-const navigationStyles = readFileSync("./src/Navigation/Navigation.css", "utf8");
+const navigationStyles = readFileSync(
+  "./src/Navigation/Navigation.css",
+  "utf8",
+);
 
 describe("Navigation", () => {
   it("renders horizontal navigation with controlled button items", async () => {
@@ -137,11 +140,12 @@ describe("Navigation", () => {
     );
 
     const overview = screen.getByRole("button", { name: "Overview" });
-    const activity = screen.getByRole("button", { name: "Activity" });    expect(overview.getAttribute("data-dn-depth")).toBe("4");
+    const activity = screen.getByRole("button", { name: "Activity" });
+    expect(overview.getAttribute("data-dn-depth")).toBe("4");
     expect(activity.hasAttribute("data-dn-depth")).toBe(false);
-    expect(screen.getByRole("list").getAttribute("data-dn-navigation-variant")).toBe(
-      "physical-tab",
-    );
+    expect(
+      screen.getByRole("list").getAttribute("data-dn-navigation-variant"),
+    ).toBe("physical-tab");
     expect(screen.getByRole("list").hasAttribute("data-dn-gap")).toBe(false);
   });
 

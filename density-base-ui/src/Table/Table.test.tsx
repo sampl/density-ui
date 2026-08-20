@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { Table } from "../index";
 
-
 const columns = [
   { key: "name", header: "Name" },
   { key: "role", header: "Role" },
@@ -17,7 +16,9 @@ describe("Table", () => {
     render(<Table columns={columns} rows={rows} />);
 
     const columnHeaders = screen.getAllByRole("columnheader");
-    expect(screen.getByRole("table").classList.contains("dn-base-ui-table")).toBe(true);
+    expect(
+      screen.getByRole("table").classList.contains("dn-base-ui-table"),
+    ).toBe(true);
     expect(columnHeaders.map((header) => header.textContent)).toEqual([
       "Name",
       "Role",
@@ -58,7 +59,14 @@ describe("Table", () => {
     expect(wrapper.getAttribute("data-dn-radius")).toBe("sm");
 
     rerender(
-      <Table columns={columns} rows={rows} dividers zebra hover border="border" />,
+      <Table
+        columns={columns}
+        rows={rows}
+        dividers
+        zebra
+        hover
+        border="border"
+      />,
     );
     const toggledTable = screen.getByRole("table");
     const toggledWrapper = toggledTable.closest(
@@ -104,5 +112,4 @@ describe("Table", () => {
         ?.classList.contains("custom-table-class"),
     ).toBe(true);
   });
-
 });

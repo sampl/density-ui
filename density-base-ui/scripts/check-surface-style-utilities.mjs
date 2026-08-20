@@ -47,7 +47,9 @@ for (const cssFile of await findCssFiles(sourceDirectory)) {
   const source = await readFile(cssFile, "utf8");
 
   for (const [index, line] of source.split("\n").entries()) {
-    const property = line.match(/^\s*(border|border-radius|box-shadow)\s*:/)?.[1];
+    const property = line.match(
+      /^\s*(border|border-radius|box-shadow)\s*:/,
+    )?.[1];
     if (property && !allowedDeclarations.has(`${filePath}:${property}`)) {
       violations.push(`${filePath}:${index + 1} (${property})`);
     }

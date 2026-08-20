@@ -50,8 +50,6 @@ describe("Alert", () => {
       </div>,
     );
 
-    expect(screen.getByRole("status").getAttribute("data-dn-size")).toBe(
-      "lg",
-    );
+    expect(screen.getByRole("status").getAttribute("data-dn-size")).toBe("lg");
   });
 });

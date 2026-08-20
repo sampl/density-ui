@@ -40,9 +40,9 @@ describe("Input", () => {
     );
 
     expect(
-      screen.getByRole("textbox", { name: "Standard input" }).getAttribute(
-        "data-dn-emphasis",
-      ),
+      screen
+        .getByRole("textbox", { name: "Standard input" })
+        .getAttribute("data-dn-emphasis"),
     ).toBeNull();
 
     rerender(
@@ -55,9 +55,9 @@ describe("Input", () => {
     );
 
     expect(
-      screen.getByRole("textbox", { name: "Primary input" }).getAttribute(
-        "data-dn-emphasis",
-      ),
+      screen
+        .getByRole("textbox", { name: "Primary input" })
+        .getAttribute("data-dn-emphasis"),
     ).toBe("primary");
   });
 });

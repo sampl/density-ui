@@ -69,7 +69,13 @@ describe("Toolbar", () => {
   it("supports explicit Density layout props and ref forwarding", () => {
     const toolbarRef = React.createRef<HTMLDivElement>();
     const { container } = render(
-      <Toolbar border="border" depth="3" padding="none" ref={toolbarRef} size="lg" />,
+      <Toolbar
+        border="border"
+        depth="3"
+        padding="none"
+        ref={toolbarRef}
+        size="lg"
+      />,
     );
 
     const toolbar = container.firstElementChild as HTMLElement;

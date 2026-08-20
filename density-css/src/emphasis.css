@@ -1,7 +1,11 @@
 /* Emphasis is an inherited foreground context for text and icons. Interaction
    primitives import after this file and replace the foreground on their own
    elements with their state-specific channels. */
-:where([data-dn-emphasis="primary"], [data-dn-emphasis="outline"], [data-dn-emphasis="ghost-primary"]) {
+:where(
+  [data-dn-emphasis="primary"],
+  [data-dn-emphasis="outline"],
+  [data-dn-emphasis="ghost-primary"]
+) {
   color: var(--dn-color-text);
 }
 

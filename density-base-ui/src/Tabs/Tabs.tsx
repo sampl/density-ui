@@ -109,9 +109,7 @@ export const Tabs = React.forwardRef<
             data-dn-emphasis={
               selected ? (emphasis ?? "ghost-primary") : "ghost-secondary"
             }
-            data-dn-depth={
-              tabStyle === "paper" && selected ? depth : undefined
-            }
+            data-dn-depth={tabStyle === "paper" && selected ? depth : undefined}
             data-dn-clickable=""
             data-dn-radius={tabStyle === "button" ? "sm" : "none"}
             data-dn-tabs-style={tabStyle}
@@ -119,9 +117,7 @@ export const Tabs = React.forwardRef<
             data-dn-size={size}
             data-selected={selected ? "" : undefined}
           >
-            <span className="dn-base-ui-tabs-label">
-              {item.label}
-            </span>
+            <span className="dn-base-ui-tabs-label">{item.label}</span>
           </BaseTabs.Tab>
         );
       })}

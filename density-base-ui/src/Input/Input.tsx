@@ -1,10 +1,7 @@
 import * as React from "react";
 import { Input as BaseInput } from "@base-ui/react/input";
 import type { InputProps as BaseInputProps } from "@base-ui/react/input";
-import type {
-  DensityEmphasis,
-  DensitySize,
-} from "density-css/contract";
+import type { DensityEmphasis, DensitySize } from "density-css/contract";
 import { Field, type FieldOrientation } from "../Field/Field";
 import "./Input.css";
 

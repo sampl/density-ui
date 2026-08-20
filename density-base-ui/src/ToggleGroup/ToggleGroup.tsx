@@ -13,19 +13,14 @@ export type ToggleGroupProps<Value extends string = string> =
 
 export const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
   (props, ref) => {
-    const {
-      size,
-      className,
-      ...groupProps
-    } = props;
+    const { size, className, ...groupProps } = props;
 
     return (
       <BaseToggleGroup
         ref={ref}
-        className={[
-          "dn-base-ui-toggle-group",
-          className,
-        ].filter(Boolean).join(" ")}
+        className={["dn-base-ui-toggle-group", className]
+          .filter(Boolean)
+          .join(" ")}
         data-dn-size={size}
         {...groupProps}
       />

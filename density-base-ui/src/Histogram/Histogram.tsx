@@ -4,7 +4,10 @@ import { ChartAxes } from "../charts/shared/ChartAxes";
 import { ChartFrame } from "../charts/shared/ChartFrame";
 import { ChartTooltip, useChartTooltip } from "../charts/shared/ChartTooltip";
 import { getYScale } from "../charts/shared/chartScales";
-import type { ChartAnimationProps, ChartProps } from "../charts/shared/chartTypes";
+import type {
+  ChartAnimationProps,
+  ChartProps,
+} from "../charts/shared/chartTypes";
 
 export type HistogramProps = ChartProps &
   ChartAnimationProps & {

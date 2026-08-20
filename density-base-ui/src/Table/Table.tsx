@@ -1,6 +1,9 @@
 import * as React from "react";
 import type { DensityBorder, DensitySize } from "density-css/contract";
-import { ScrollArea, type ScrollAreaScrollbarVisibility } from "../ScrollArea/ScrollArea";
+import {
+  ScrollArea,
+  type ScrollAreaScrollbarVisibility,
+} from "../ScrollArea/ScrollArea";
 import "./Table.css";
 
 export type TableSize = DensitySize;

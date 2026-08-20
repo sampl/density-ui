@@ -162,10 +162,7 @@ export type {
   MacTrafficLightsVariant,
 } from "./MacTrafficLights/MacTrafficLights";
 export { Window } from "./Window/Window";
-export type {
-  WindowPadding,
-  WindowProps,
-} from "./Window/Window";
+export type { WindowPadding, WindowProps } from "./Window/Window";
 export { Tabs } from "./Tabs/Tabs";
 export type { TabsItem, TabsProps, TabsTabStyle } from "./Tabs/Tabs";
 export { Navigation } from "./Navigation/Navigation";
@@ -256,10 +253,7 @@ export type { SwitchEmphasis, SwitchProps, SwitchSize } from "./Switch/Switch";
 export { Heading } from "./Heading/Heading";
 export type { HeadingProps } from "./Heading/Heading";
 export { Textarea } from "./Textarea/Textarea";
-export type {
-  TextareaProps,
-  TextareaSize,
-} from "./Textarea/Textarea";
+export type { TextareaProps, TextareaSize } from "./Textarea/Textarea";
 export { Toast } from "./Toast/Toast";
 export type { ToastDepth, ToastProps, ToastSize } from "./Toast/Toast";
 export { Timeline } from "./Timeline/Timeline";
@@ -269,11 +263,7 @@ export type {
   TimelineSize,
 } from "./Timeline/Timeline";
 export { Toggle } from "./Toggle/Toggle";
-export type {
-  ToggleEmphasis,
-  ToggleProps,
-  ToggleSize,
-} from "./Toggle/Toggle";
+export type { ToggleEmphasis, ToggleProps, ToggleSize } from "./Toggle/Toggle";
 export { ToggleGroup } from "./ToggleGroup/ToggleGroup";
 export type {
   ToggleGroupProps,
@@ -282,10 +272,7 @@ export type {
 export { Toolbar } from "./Toolbar/Toolbar";
 export type { ToolbarOrientation, ToolbarProps } from "./Toolbar/Toolbar";
 export { Tooltip } from "./Tooltip/Tooltip";
-export type {
-  TooltipPadding,
-  TooltipProps,
-} from "./Tooltip/Tooltip";
+export type { TooltipPadding, TooltipProps } from "./Tooltip/Tooltip";
 export { Tree } from "./Tree/Tree";
 export type {
   TreeItem,

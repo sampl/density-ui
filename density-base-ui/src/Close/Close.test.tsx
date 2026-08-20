@@ -26,7 +26,9 @@ describe("Close", () => {
     render(<Close radius="none" />);
 
     expect(
-      screen.getByRole("button", { name: "Close" }).getAttribute("data-dn-radius"),
+      screen
+        .getByRole("button", { name: "Close" })
+        .getAttribute("data-dn-radius"),
     ).toBe("none");
   });
 

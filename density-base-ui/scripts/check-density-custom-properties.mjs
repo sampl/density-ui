@@ -18,7 +18,8 @@ const findSourceFiles = async (directory) => {
 
   for (const entry of entries) {
     const entryPath = join(directory, entry.name);
-    if (entry.isDirectory()) sourceFiles.push(...(await findSourceFiles(entryPath)));
+    if (entry.isDirectory())
+      sourceFiles.push(...(await findSourceFiles(entryPath)));
     if (
       entry.isFile() &&
       sourceExtensions.has(entry.name.slice(entry.name.lastIndexOf("."))) &&
@@ -38,7 +39,10 @@ for (const sourceFile of await findSourceFiles(sourceDirectory)) {
 
   for (const propertyUse of propertyUses) {
     const property = propertyUse[1];
-    if (!property.startsWith("--dn-") && !allowedExternalProperties.has(property)) {
+    if (
+      !property.startsWith("--dn-") &&
+      !allowedExternalProperties.has(property)
+    ) {
       violations.push(`${relative(sourceDirectory, sourceFile)} (${property})`);
     }
   }

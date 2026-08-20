@@ -301,7 +301,8 @@ describe("clickable styles", () => {
 
   it("keeps clickable anchor colors ahead of a later generic anchor reset", () => {
     const reset = document.createElement("style");
-    reset.textContent = "a { background: transparent; border: 0; color: inherit; }";
+    reset.textContent =
+      "a { background: transparent; border: 0; color: inherit; }";
     document.head.append(reset);
 
     try {
@@ -332,5 +333,4 @@ describe("clickable styles", () => {
       reset.remove();
     }
   });
-
 });

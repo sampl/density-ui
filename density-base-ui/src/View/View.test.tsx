@@ -6,7 +6,8 @@ import { View } from "../index";
 describe("View", () => {
   it("renders the default vertical flex layout", () => {
     const { container } = render(<View />);
-    const view = container.firstElementChild as HTMLElement;    expect(view.getAttribute("data-dn-layout")).toBe("flex");
+    const view = container.firstElementChild as HTMLElement;
+    expect(view.getAttribute("data-dn-layout")).toBe("flex");
     expect(view.getAttribute("data-dn-orientation")).toBe("vertical");
     expect(view.getAttribute("data-dn-padding")).toBe("md");
     expect(view.hasAttribute("data-dn-gap")).toBe(false);

@@ -7,4 +7,3 @@ Part-to-whole data charts.
 ## Implementation details
 
 PieChart accepts data objects rather than SVG children, requires `aria-label`, measures its frame before paint to preserve circular geometry and avoid resize flashes, separates slices with a 1px background-revealing gap, accepts `padding`, and uses responsive SVG/D3 internals.
-

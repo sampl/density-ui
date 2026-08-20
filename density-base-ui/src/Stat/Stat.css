@@ -1,3 +1,14 @@
-.dn-base-ui-stat-label, .dn-base-ui-stat-unit, .dn-base-ui-stat-value { font-family: var(--dn-font-family); font-size: var(--dn-size-current-font); line-height: var(--dn-size-current-line); }
-.dn-base-ui-stat-value[data-dn-font-family="mono"] { font-family: var(--dn-font-family-mono); }
-.dn-base-ui-stat-value { font-feature-settings: "tnum"; font-variant-numeric: tabular-nums; }
+.dn-base-ui-stat-label,
+.dn-base-ui-stat-unit,
+.dn-base-ui-stat-value {
+  font-family: var(--dn-font-family);
+  font-size: var(--dn-size-current-font);
+  line-height: var(--dn-size-current-line);
+}
+.dn-base-ui-stat-value[data-dn-font-family="mono"] {
+  font-family: var(--dn-font-family-mono);
+}
+.dn-base-ui-stat-value {
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}

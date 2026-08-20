@@ -53,9 +53,7 @@ const renderItemContent = (item: NavigationItem) => (
     {item.childrenStart != null ? (
       <span className="dn-base-ui-navigation-start">{item.childrenStart}</span>
     ) : null}
-  <span className="dn-base-ui-navigation-label">
-      {item.label}
-    </span>
+    <span className="dn-base-ui-navigation-label">{item.label}</span>
     {item.childrenEnd != null ? (
       <span className="dn-base-ui-navigation-end">{item.childrenEnd}</span>
     ) : null}

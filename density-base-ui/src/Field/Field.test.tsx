@@ -48,9 +48,11 @@ describe("field labels and hints", () => {
     const label = screen.getByText("Project name");
     const hint = screen.getByText("Use the customer-facing name.");
 
-    expect(input.id).toBeTruthy();    expect(label.hasAttribute("data-dn-size")).toBe(false);
+    expect(input.id).toBeTruthy();
+    expect(label.hasAttribute("data-dn-size")).toBe(false);
     expect(label.getAttribute("data-dn-emphasis")).toBe("primary");
-    expect(label.getAttribute("for")).toBe(input.id);    expect(hint.hasAttribute("data-dn-size")).toBe(false);
+    expect(label.getAttribute("for")).toBe(input.id);
+    expect(hint.hasAttribute("data-dn-size")).toBe(false);
     expect(hint.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(input.getAttribute("aria-describedby")).toBe(hint.id);
   });
@@ -212,7 +214,8 @@ describe("field labels and hints", () => {
           value={[]}
         />
       </>,
-    );    expect(
+    );
+    expect(
       screen
         .getByRole("checkbox", { name: "Standalone checkbox" })
         .hasAttribute("data-dn-clickable"),

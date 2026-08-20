@@ -29,7 +29,8 @@ describe("Tabs", () => {
       />,
     );
 
-    const tabList = screen.getByRole("tablist");    expect(tabList.hasAttribute("data-dn-padding")).toBe(false);
+    const tabList = screen.getByRole("tablist");
+    expect(tabList.hasAttribute("data-dn-padding")).toBe(false);
     expect(tabList.classList.contains("dn-base-ui-tabs-list")).toBe(true);
     expect((tabList as HTMLElement).style.padding).toBe("");
     expect(tabsStyles).toMatch(
@@ -62,10 +63,14 @@ describe("Tabs", () => {
     );
 
     expect(
-      screen.getByRole("tab", { name: "Overview" }).getAttribute("data-dn-depth"),
+      screen
+        .getByRole("tab", { name: "Overview" })
+        .getAttribute("data-dn-depth"),
     ).toBe("1");
     expect(
-      screen.getByRole("tab", { name: "Activity" }).getAttribute("data-dn-depth"),
+      screen
+        .getByRole("tab", { name: "Activity" })
+        .getAttribute("data-dn-depth"),
     ).toBeNull();
 
     rerender(
@@ -79,10 +84,14 @@ describe("Tabs", () => {
     );
 
     expect(
-      screen.getByRole("tab", { name: "Overview" }).getAttribute("data-dn-depth"),
+      screen
+        .getByRole("tab", { name: "Overview" })
+        .getAttribute("data-dn-depth"),
     ).toBe("4");
     expect(
-      screen.getByRole("tab", { name: "Activity" }).getAttribute("data-dn-depth"),
+      screen
+        .getByRole("tab", { name: "Activity" })
+        .getAttribute("data-dn-depth"),
     ).toBeNull();
   });
 
@@ -94,23 +103,45 @@ describe("Tabs", () => {
     expect(screen.getByRole("tablist").getAttribute("data-dn-tabs-style")).toBe(
       "button",
     );
-    expect(screen.getByRole("tab", { name: "Overview" }).getAttribute("data-dn-radius")).toBe("sm");
+    expect(
+      screen
+        .getByRole("tab", { name: "Overview" })
+        .getAttribute("data-dn-radius"),
+    ).toBe("sm");
 
     rerender(
-      <Tabs aria-label="Project sections" items={items} tabStyle="paper" value="overview" />,
+      <Tabs
+        aria-label="Project sections"
+        items={items}
+        tabStyle="paper"
+        value="overview"
+      />,
     );
     expect(screen.getByRole("tablist").getAttribute("data-dn-tabs-style")).toBe(
       "paper",
     );
-    expect(screen.getByRole("tab", { name: "Overview" }).getAttribute("data-dn-radius")).toBe("none");
+    expect(
+      screen
+        .getByRole("tab", { name: "Overview" })
+        .getAttribute("data-dn-radius"),
+    ).toBe("none");
 
     rerender(
-      <Tabs aria-label="Project sections" items={items} tabStyle="underline" value="overview" />,
+      <Tabs
+        aria-label="Project sections"
+        items={items}
+        tabStyle="underline"
+        value="overview"
+      />,
     );
     expect(screen.getByRole("tablist").getAttribute("data-dn-tabs-style")).toBe(
       "underline",
     );
-    expect(screen.getByRole("tab", { name: "Overview" }).getAttribute("data-dn-radius")).toBe("none");
+    expect(
+      screen
+        .getByRole("tab", { name: "Overview" })
+        .getAttribute("data-dn-radius"),
+    ).toBe("none");
   });
 
   it("places vertical tab panels beside the list without changing document tabs", () => {

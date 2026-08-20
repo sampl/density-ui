@@ -40,18 +40,10 @@ export function Heading({
       ) : null}
       <div className="dn-base-ui-heading-content">
         {title != null ? (
-          <div
-            className="dn-base-ui-heading-title"
-          >
-            {title}
-          </div>
+          <div className="dn-base-ui-heading-title">{title}</div>
         ) : null}
         {subtitle != null ? (
-          <div
-            className="dn-base-ui-heading-subtitle"
-          >
-            {subtitle}
-          </div>
+          <div className="dn-base-ui-heading-subtitle">{subtitle}</div>
         ) : null}
       </div>
       {childrenEnd != null ? (

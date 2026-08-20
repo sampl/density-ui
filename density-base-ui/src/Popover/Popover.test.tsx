@@ -33,7 +33,8 @@ describe("Popover", () => {
         (await screen.findByText("Popover content"))
           .closest(".dn-base-ui-popover-popup")
           ?.getAttribute("data-dn-padding"),
-      ).toBe(expectedPadding);      expect(
+      ).toBe(expectedPadding);
+      expect(
         screen
           .getByText("Popover content")
           .closest(".dn-base-ui-popover-popup")

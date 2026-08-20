@@ -7,7 +7,10 @@ import type {
   DensityPadding,
   DensitySize,
 } from "density-css/contract";
-import { ScrollArea, type ScrollAreaScrollbarVisibility } from "../ScrollArea/ScrollArea";
+import {
+  ScrollArea,
+  type ScrollAreaScrollbarVisibility,
+} from "../ScrollArea/ScrollArea";
 import { View } from "../View/View";
 import "./Panel.css";
 

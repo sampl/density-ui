@@ -155,11 +155,7 @@ function TreeRows(props: {
                 {item.childrenStart}
               </span>
             ) : null}
-            <span
-              className="dn-base-ui-tree-label"
-            >
-              {item.label}
-            </span>
+            <span className="dn-base-ui-tree-label">{item.label}</span>
             {item.childrenEnd != null ? (
               <span
                 className="dn-base-ui-tree-end"

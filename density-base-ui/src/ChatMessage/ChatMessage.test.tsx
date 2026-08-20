@@ -30,7 +30,10 @@ describe("ChatMessage", () => {
   });
 
   it("uses current typography for message content without adding a size scope", () => {
-    const chatMessageStyles = readFileSync("./src/ChatMessage/ChatMessage.css", "utf8");
+    const chatMessageStyles = readFileSync(
+      "./src/ChatMessage/ChatMessage.css",
+      "utf8",
+    );
 
     const { container } = render(
       <ChatMessage author="agent">Agent reply</ChatMessage>,

@@ -14,12 +14,7 @@ export type TooltipProps = React.ComponentPropsWithoutRef<
 };
 
 export const Tooltip = (props: TooltipProps) => {
-  const {
-    trigger,
-    content,
-    padding = "sm",
-    ...rootProps
-  } = props;
+  const { trigger, content, padding = "sm", ...rootProps } = props;
 
   return (
     <BaseTooltip.Provider>

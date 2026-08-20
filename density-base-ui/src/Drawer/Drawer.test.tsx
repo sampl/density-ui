@@ -85,7 +85,8 @@ describe("Drawer", () => {
         (await screen.findByText("Drawer content"))
           .closest(".dn-base-ui-drawer-popup")
           ?.getAttribute("data-dn-padding"),
-      ).toBe(expectedPadding);      expect(
+      ).toBe(expectedPadding);
+      expect(
         screen
           .getByText("Drawer content")
           .closest(".dn-base-ui-drawer-content")

@@ -254,9 +254,7 @@ describe("charts", () => {
       const { container } = render(
         <Histogram aria-label="Histogram" data={[1, 2, 3, 4]} size={size} />,
       );
-      const axisLabels = container.querySelectorAll(
-        "svg text",
-      );
+      const axisLabels = container.querySelectorAll("svg text");
 
       expect(axisLabels.length).toBeGreaterThan(0);
       axisLabels.forEach((label) => {
@@ -414,9 +412,7 @@ describe("charts", () => {
       <BarChart aria-label="Bar" data={manyCategories} />,
     );
     const axisLabels = Array.from(
-      container.querySelectorAll(
-        ".dn-base-ui-chart-axes text",
-      ),
+      container.querySelectorAll(".dn-base-ui-chart-axes text"),
     ).filter((label) => label.textContent?.startsWith("Category"));
 
     expect(axisLabels.length).toBeLessThan(manyCategories.length);
@@ -522,9 +518,7 @@ describe("charts", () => {
     );
 
     expect(container.querySelector(".dn-base-ui-chart-grid")).toBeNull();
-    expect(
-      container.querySelector(".dn-base-ui-chart-axes text"),
-    ).toBeNull();
+    expect(container.querySelector(".dn-base-ui-chart-axes text")).toBeNull();
   });
 
   it("thins ChartAxis band domains while preserving the first and last label", () => {

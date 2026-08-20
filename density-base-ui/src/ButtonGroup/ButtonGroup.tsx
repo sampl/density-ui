@@ -10,12 +10,7 @@ export type ButtonGroupProps = React.HTMLAttributes<HTMLDivElement> & {
 
 export const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>(
   (props, ref) => {
-    const {
-      size,
-      role = "group",
-      className,
-      ...groupProps
-    } = props;
+    const { size, role = "group", className, ...groupProps } = props;
 
     return (
       <div

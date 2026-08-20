@@ -12,10 +12,7 @@ export type SeparatorProps = Omit<
 };
 
 export const Separator = React.forwardRef<HTMLDivElement, SeparatorProps>(
-  function Separator(
-    { orientation = "horizontal", className, ...props },
-    ref,
-  ) {
+  function Separator({ orientation = "horizontal", className, ...props }, ref) {
     return (
       <BaseSeparator
         ref={ref}

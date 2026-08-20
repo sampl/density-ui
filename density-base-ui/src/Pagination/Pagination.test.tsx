@@ -66,7 +66,10 @@ describe("Pagination", () => {
   });
 
   it("consumes an inherited size scope for pagination status typography", () => {
-    const paginationStyles = readFileSync("./src/Pagination/Pagination.css", "utf8");
+    const paginationStyles = readFileSync(
+      "./src/Pagination/Pagination.css",
+      "utf8",
+    );
     render(
       <div data-dn-size="lg">
         <Pagination onPageChange={vi.fn()} page={2} totalPages={3} />

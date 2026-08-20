@@ -31,7 +31,8 @@ describe("Dialog", () => {
 
     const dialog = await screen.findByRole("dialog", {
       name: "Edit project",
-    });    expect(dialog.getAttribute("data-dn-padding")).toBe("xl");
+    });
+    expect(dialog.getAttribute("data-dn-padding")).toBe("xl");
     expect(dialog.getAttribute("data-dn-depth")).toBeNull();
     expect(dialog.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(dialog.getAttribute("data-dn-size")).toBe("lg");

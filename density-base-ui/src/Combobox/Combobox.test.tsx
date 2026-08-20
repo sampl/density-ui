@@ -62,7 +62,8 @@ describe("Combobox", () => {
     await user.type(input, "comfort");
     const comfortableOption = await screen.findByRole("option", {
       name: "Comfortable",
-    });    expect(
+    });
+    expect(
       comfortableOption
         .closest(".dn-base-ui-combobox-popup")
         ?.getAttribute("data-dn-padding"),

@@ -8,6 +8,8 @@ describe("Content", () => {
   it("marks its prose root for component-owned typography", () => {
     render(<Content>Read me</Content>);
 
-    expect(screen.getByText("Read me").classList.contains("dn-base-ui-content")).toBe(true);
+    expect(
+      screen.getByText("Read me").classList.contains("dn-base-ui-content"),
+    ).toBe(true);
   });
 });
