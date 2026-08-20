@@ -35,13 +35,17 @@ describe("Accordion", () => {
     await user.click(trigger);
 
     expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    const panelWrapper = screen
+      .getByText("Usage panel")
+      .closest(".dn-base-ui-accordion-panel");
     const panel = screen
       .getByText("Usage panel")
       .closest(".dn-base-ui-accordion-panel > *");
+    expect(panelWrapper?.getAttribute("data-dn-border")).toBe("border");
     expect(panel).toBeTruthy();
     expect(panel?.getAttribute("data-dn-depth")).toBe("2");
     expect(panel?.getAttribute("data-dn-padding")).toBe("sm");
-    expect(panel?.getAttribute("data-dn-border")).toBe("border");
+    expect(panel?.getAttribute("data-dn-border")).toBe("none");
     expect(trigger.getAttribute("data-dn-depth")).toBe("1");
     expect(trigger.hasAttribute("data-panel-open")).toBe(true);
   });
@@ -65,6 +69,72 @@ describe("Accordion", () => {
       .closest(".dn-base-ui-accordion-panel");
     expect(panel).toBeTruthy();
     expect(panel?.getAttribute("hidden")).toBe("until-found");
+  });
+
+  it("removes borders from both the header and expanded content when disabled", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Accordion
+        border={false}
+        items={[
+          {
+            id: "usage",
+            label: "Usage without borders",
+            content: "Usage panel without borders",
+          },
+        ]}
+      />,
+    );
+
+    const trigger = screen.getByRole("button", {
+      name: "Usage without borders",
+    });
+    expect(trigger.getAttribute("data-dn-border")).toBe("none");
+
+    await user.click(trigger);
+
+    const panelWrapper = screen
+      .getByText("Usage panel without borders")
+      .closest(".dn-base-ui-accordion-panel");
+    const panel = screen
+      .getByText("Usage panel without borders")
+      .closest(".dn-base-ui-accordion-panel > *");
+    expect(panelWrapper?.getAttribute("data-dn-border")).toBe("none");
+    expect(panel?.getAttribute("data-dn-border")).toBe("none");
+  });
+
+  it("adds borders to both the header and expanded content when enabled", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Accordion
+        border
+        items={[
+          {
+            id: "usage",
+            label: "Usage with borders",
+            content: "Usage panel with borders",
+          },
+        ]}
+      />,
+    );
+
+    const trigger = screen.getByRole("button", {
+      name: "Usage with borders",
+    });
+    expect(trigger.getAttribute("data-dn-border")).toBe("border");
+
+    await user.click(trigger);
+
+    const panelWrapper = screen
+      .getByText("Usage panel with borders")
+      .closest(".dn-base-ui-accordion-panel");
+    const panel = screen
+      .getByText("Usage panel with borders")
+      .closest(".dn-base-ui-accordion-panel > *");
+    expect(panelWrapper?.getAttribute("data-dn-border")).toBe("border");
+    expect(panel?.getAttribute("data-dn-border")).toBe("none");
   });
 
   it("uses shared depths, lets items override header depth, and preserves slots", async () => {

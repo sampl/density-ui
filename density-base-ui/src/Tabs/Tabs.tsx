@@ -14,6 +14,8 @@ import "./Tabs.css";
 export type TabsItem = {
   id: string;
   label: React.ReactNode;
+  childrenStart?: React.ReactNode;
+  childrenEnd?: React.ReactNode;
   content?: React.ReactNode;
   disabled?: boolean;
 };
@@ -56,6 +58,15 @@ const getRootClassName = (
     orientation === "vertical" && "dn-base-ui-tabs-vertical",
     hasContent && "dn-base-ui-tabs-with-content",
     className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+const getTabClassName = (item: TabsItem) =>
+  [
+    "dn-base-ui-tabs-tab",
+    item.childrenStart != null && "dn-base-ui-tabs-tab-has-start",
+    item.childrenEnd != null && "dn-base-ui-tabs-tab-has-end",
   ]
     .filter(Boolean)
     .join(" ");
@@ -105,7 +116,7 @@ export const Tabs = React.forwardRef<
             key={item.id}
             value={item.id}
             disabled={item.disabled}
-            className="dn-base-ui-tabs-tab"
+            className={getTabClassName(item)}
             data-dn-emphasis={
               selected ? (emphasis ?? "ghost-primary") : "ghost-secondary"
             }
@@ -117,7 +128,15 @@ export const Tabs = React.forwardRef<
             data-dn-size={size}
             data-selected={selected ? "" : undefined}
           >
+            {item.childrenStart != null ? (
+              <span className="dn-base-ui-tabs-start">
+                {item.childrenStart}
+              </span>
+            ) : null}
             <span className="dn-base-ui-tabs-label">{item.label}</span>
+            {item.childrenEnd != null ? (
+              <span className="dn-base-ui-tabs-end">{item.childrenEnd}</span>
+            ) : null}
           </BaseTabs.Tab>
         );
       })}

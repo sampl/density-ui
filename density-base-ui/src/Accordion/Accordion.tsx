@@ -34,6 +34,7 @@ export type AccordionProps = Omit<BaseAccordionRootProps, "children"> & {
   items: AccordionItem[];
   headerDepth?: AccordionHeaderDepth;
   panelDepth?: AccordionPanelDepth;
+  border?: boolean;
   fill?: boolean;
   size?: AccordionTriggerSize;
 };
@@ -46,6 +47,7 @@ export const Accordion = React.forwardRef<
     items,
     headerDepth = "1",
     panelDepth = "2",
+    border = true,
     fill = false,
     size,
     className,
@@ -92,7 +94,7 @@ export const Accordion = React.forwardRef<
                 as={BaseAccordion.Trigger}
                 className="dn-base-ui-accordion-header"
                 data-dn-depth={item.depth ?? headerDepth}
-                data-dn-border="border"
+                data-dn-border={border ? "border" : "none"}
                 data-dn-radius="none"
                 title={item.label}
                 childrenStart={
@@ -110,12 +112,15 @@ export const Accordion = React.forwardRef<
                 size={size}
               />
             </BaseAccordion.Header>
-            <BaseAccordion.Panel className="dn-base-ui-accordion-panel">
+            <BaseAccordion.Panel
+              className="dn-base-ui-accordion-panel"
+              data-dn-border={border ? "border" : "none"}
+            >
               <Panel
                 depth={panelDepth}
                 padding={item.panelPadding ?? "sm"}
                 scroll={item.scroll}
-                border="border"
+                border="none"
               >
                 {item.content}
               </Panel>

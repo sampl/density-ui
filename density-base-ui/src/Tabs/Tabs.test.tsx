@@ -19,6 +19,43 @@ describe("Tabs", () => {
     expect(overview.getAttribute("data-dn-radius")).toBe("sm");
   });
 
+  it("renders tab start content, labels, and end content in order", () => {
+    render(
+      <Tabs
+        aria-label="Project sections"
+        items={[
+          {
+            id: "overview",
+            label: "Overview",
+            childrenStart: <span data-testid="overview-start">Start</span>,
+            childrenEnd: <span data-testid="overview-end">End</span>,
+          },
+          {
+            id: "activity",
+            label: "Activity",
+            childrenStart: <span data-testid="activity-start">Status</span>,
+          },
+          {
+            id: "settings",
+            label: "Settings",
+            childrenEnd: <span data-testid="settings-end">Close</span>,
+          },
+        ]}
+        value="overview"
+      />,
+    );
+
+    expect(screen.getByRole("tab", { name: "Start Overview End" }).textContent).toBe(
+      "StartOverviewEnd",
+    );
+    expect(screen.getByRole("tab", { name: "Status Activity" }).textContent).toBe(
+      "StatusActivity",
+    );
+    expect(screen.getByRole("tab", { name: "Settings Close" }).textContent).toBe(
+      "SettingsClose",
+    );
+  });
+
   it("keeps paper tab wrappers flush by default and forwards explicit padding", () => {
     const { rerender } = render(
       <Tabs

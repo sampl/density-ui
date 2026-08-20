@@ -188,6 +188,7 @@ Big questions
 
 General component fixes
 
+- Tabs should support an IDE-style close button through a `dismissable` prop, with valid sibling tab and close controls rather than nested buttons.
 - Combine `AreaChart`, `BarChart`, `Histogram`, `LineChart`, `PieChart`, and `ScatterPlot` into one `Chart` component.
 - Combine `Label`, `NumberAnimation`, and `TextAnimation` into one `Text` component.
 - Make `MacTrafficLights` part of `Window`.
@@ -209,7 +210,6 @@ General component fixes
 - Consider making Tree chevrons opt-in by default, and standardize Accordion and Tree interaction presentations with Navigation, ListItem, and Button.
 - Indent prop for tree padding
 - Support Tree gaps and child hairlines simultaneously.
-- Tabs should support childrenEnd for each tab item. in the tab examples, show a Close component with x in the right of some tabs.
 - `Table` still needs sorting, bulk/multiselect row selection, and row-highlighting parity with `ListItem`'s emphasis-driven hover for selection states (see the matching `density-css` TODO for table row highlighting)
 
 More mobile support
