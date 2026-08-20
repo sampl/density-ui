@@ -2,6 +2,7 @@ import * as React from "react";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import type { TabsRootProps as BaseTabsRootProps } from "@base-ui/react/tabs";
 import type {
+  DensityDepth,
   DensityEmphasis,
   DensityGap,
   DensityOrientation,
@@ -31,6 +32,7 @@ export type TabsProps = Omit<
     >[1],
   ) => void;
   emphasis?: DensityEmphasis;
+  depth?: DensityDepth;
   gap?: DensityGap;
   orientation?: DensityOrientation;
   padding?: DensityPadding;
@@ -66,6 +68,7 @@ export const Tabs = React.forwardRef<
     value,
     onValueChange,
     emphasis,
+    depth = "1",
     gap,
     orientation = "horizontal",
     padding,
@@ -106,6 +109,9 @@ export const Tabs = React.forwardRef<
             className="dn-base-ui-tabs-tab"
             data-dn-emphasis={
               selected ? (emphasis ?? "ghost-primary") : "ghost-secondary"
+            }
+            data-dn-depth={
+              tabStyle === "physical-tab" && selected ? depth : undefined
             }
             data-dn-presentation={tabStyle}
             data-dn-active={selected ? "" : undefined}

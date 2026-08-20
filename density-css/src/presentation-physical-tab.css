@@ -1,9 +1,11 @@
-/* Physical tab strips own their shared edge; controls sit on the surrounding surface. */
+/* Physical tab strips overlap shared borders and join their selected surface. */
 
 :where([data-dn-presentation="physical-tabs"]) {
   display: inline-flex;
   align-items: end;
-  border-block-end: 1px solid var(--dn-color-border);
+  width: 100%;
+  box-shadow: inset 0 -1px 0 var(--dn-color-border);
+  margin-block-end: -1px;
   padding: var(--dn-size-padding);
 }
 
@@ -20,8 +22,9 @@
 :where([data-dn-presentation="physical-tabs"][data-dn-orientation="vertical"]) {
   align-items: stretch;
   flex-direction: column;
-  border-block-end: 0;
-  border-inline-end: 1px solid var(--dn-color-border);
+  box-shadow: inset -1px 0 0 var(--dn-color-border);
+  margin-block-end: 0;
+  margin-inline-end: -1px;
 }
 
 :where([data-dn-presentation="physical-tab"]) {
@@ -51,28 +54,12 @@
 }
 
 :where(
-  [data-dn-presentation="physical-tabs"]:not(
-      [data-dn-orientation="vertical"]
-    ):not([data-dn-gap])
+  [data-dn-presentation="physical-tabs"]:not([data-dn-orientation="vertical"]):not(
+      [data-dn-gap]
+    )
     [data-dn-presentation="physical-tab"]
 ) {
-  margin-block-end: 0;
-  border-block-end: 0;
-  border-inline-start: 0;
-}
-
-:where(
-  [data-dn-presentation="physical-tabs"]:not(
-      [data-dn-orientation="vertical"]
-    ):not([data-dn-gap])
-    > [data-dn-presentation="physical-tab"]:first-child,
-  [data-dn-presentation="physical-tabs"]:not(
-      [data-dn-orientation="vertical"]
-    ):not([data-dn-gap])
-    > li:first-child
-    > [data-dn-presentation="physical-tab"]
-) {
-  border-inline-start: 1px solid var(--dn-color-border);
+  margin-inline-end: -1px;
 }
 
 :where(
@@ -89,8 +76,7 @@
     )
     [data-dn-presentation="physical-tab"]
 ) {
-  margin-inline-end: 0;
-  border-inline-end: 0;
+  margin-block-end: -1px;
 }
 
 :where([data-dn-presentation="physical-tab"][data-dn-depth="1"]) {
@@ -123,151 +109,83 @@
 
 :where([data-dn-presentation="physical-tab"][data-selected]) {
   z-index: 1;
+  border-block-end-color: var(--dn-color-depth-1);
   color: var(--dn-color-text);
   font-weight: 500;
 }
 
-:where(
-  [data-dn-presentation="physical-tabs"]:not(
-      [data-dn-orientation="vertical"]
-    ):not([data-dn-gap])
-    [data-dn-presentation="physical-tab"][data-selected]
-) {
-  margin-block-end: -1px;
-  border-block-end: 1px solid var(--dn-color-border);
-}
-
-:where(
-  [data-dn-presentation="physical-tabs"][data-dn-orientation="vertical"]:not(
-      [data-dn-gap]
-    )
-    [data-dn-presentation="physical-tab"][data-selected]
-) {
-  margin-inline-end: -1px;
-  border-inline-end: 1px solid var(--dn-color-border);
-}
-
-:where(
-  [data-dn-presentation="physical-tabs"]:not(
-      [data-dn-orientation="vertical"]
-    ):not([data-dn-gap])
-    [data-dn-presentation="physical-tab"][data-selected][data-dn-depth="1"]
-) {
+:where([data-dn-presentation="physical-tab"][data-selected][data-dn-depth="1"]) {
   border-block-end-color: var(--dn-color-depth-1);
 }
 
-:where(
-  [data-dn-presentation="physical-tabs"]:not(
-      [data-dn-orientation="vertical"]
-    ):not([data-dn-gap])
-    [data-dn-presentation="physical-tab"][data-selected][data-dn-depth="2"]
-) {
+:where([data-dn-presentation="physical-tab"][data-selected][data-dn-depth="2"]) {
   border-block-end-color: var(--dn-color-depth-2);
 }
 
-:where(
-  [data-dn-presentation="physical-tabs"]:not(
-      [data-dn-orientation="vertical"]
-    ):not([data-dn-gap])
-    [data-dn-presentation="physical-tab"][data-selected][data-dn-depth="3"]
-) {
+:where([data-dn-presentation="physical-tab"][data-selected][data-dn-depth="3"]) {
   border-block-end-color: var(--dn-color-depth-3);
 }
 
-:where(
-  [data-dn-presentation="physical-tabs"]:not(
-      [data-dn-orientation="vertical"]
-    ):not([data-dn-gap])
-    [data-dn-presentation="physical-tab"][data-selected][data-dn-depth="4"]
-) {
+:where([data-dn-presentation="physical-tab"][data-selected][data-dn-depth="4"]) {
   border-block-end-color: var(--dn-color-depth-4);
 }
 
-:where(
-  [data-dn-presentation="physical-tabs"]:not(
-      [data-dn-orientation="vertical"]
-    ):not([data-dn-gap])
-    [data-dn-presentation="physical-tab"][data-selected][data-dn-depth="5"]
-) {
+:where([data-dn-presentation="physical-tab"][data-selected][data-dn-depth="5"]) {
   border-block-end-color: var(--dn-color-depth-5);
 }
 
-:where(
-  [data-dn-presentation="physical-tabs"]:not(
-      [data-dn-orientation="vertical"]
-    ):not([data-dn-gap])
-    [data-dn-presentation="physical-tab"][data-selected][data-dn-depth="6"]
-) {
+:where([data-dn-presentation="physical-tab"][data-selected][data-dn-depth="6"]) {
   border-block-end-color: var(--dn-color-depth-6);
 }
 
-:where(
-  [data-dn-presentation="physical-tabs"]:not(
-      [data-dn-orientation="vertical"]
-    ):not([data-dn-gap])
-    [data-dn-presentation="physical-tab"][data-selected][data-dn-depth="7"]
-) {
+:where([data-dn-presentation="physical-tab"][data-selected][data-dn-depth="7"]) {
   border-block-end-color: var(--dn-color-depth-7);
 }
 
 :where(
-  [data-dn-presentation="physical-tabs"][data-dn-orientation="vertical"]:not(
-      [data-dn-gap]
-    )
-    [data-dn-presentation="physical-tab"][data-selected][data-dn-depth="1"]
+  [data-dn-presentation="physical-tabs"][data-dn-orientation="vertical"]
+    [data-dn-presentation="physical-tab"][data-selected]
 ) {
   border-inline-end-color: var(--dn-color-depth-1);
 }
 
 :where(
-  [data-dn-presentation="physical-tabs"][data-dn-orientation="vertical"]:not(
-      [data-dn-gap]
-    )
+  [data-dn-presentation="physical-tabs"][data-dn-orientation="vertical"]
     [data-dn-presentation="physical-tab"][data-selected][data-dn-depth="2"]
 ) {
   border-inline-end-color: var(--dn-color-depth-2);
 }
 
 :where(
-  [data-dn-presentation="physical-tabs"][data-dn-orientation="vertical"]:not(
-      [data-dn-gap]
-    )
+  [data-dn-presentation="physical-tabs"][data-dn-orientation="vertical"]
     [data-dn-presentation="physical-tab"][data-selected][data-dn-depth="3"]
 ) {
   border-inline-end-color: var(--dn-color-depth-3);
 }
 
 :where(
-  [data-dn-presentation="physical-tabs"][data-dn-orientation="vertical"]:not(
-      [data-dn-gap]
-    )
+  [data-dn-presentation="physical-tabs"][data-dn-orientation="vertical"]
     [data-dn-presentation="physical-tab"][data-selected][data-dn-depth="4"]
 ) {
   border-inline-end-color: var(--dn-color-depth-4);
 }
 
 :where(
-  [data-dn-presentation="physical-tabs"][data-dn-orientation="vertical"]:not(
-      [data-dn-gap]
-    )
+  [data-dn-presentation="physical-tabs"][data-dn-orientation="vertical"]
     [data-dn-presentation="physical-tab"][data-selected][data-dn-depth="5"]
 ) {
   border-inline-end-color: var(--dn-color-depth-5);
 }
 
 :where(
-  [data-dn-presentation="physical-tabs"][data-dn-orientation="vertical"]:not(
-      [data-dn-gap]
-    )
+  [data-dn-presentation="physical-tabs"][data-dn-orientation="vertical"]
     [data-dn-presentation="physical-tab"][data-selected][data-dn-depth="6"]
 ) {
   border-inline-end-color: var(--dn-color-depth-6);
 }
 
 :where(
-  [data-dn-presentation="physical-tabs"][data-dn-orientation="vertical"]:not(
-      [data-dn-gap]
-    )
+  [data-dn-presentation="physical-tabs"][data-dn-orientation="vertical"]
     [data-dn-presentation="physical-tab"][data-selected][data-dn-depth="7"]
 ) {
   border-inline-end-color: var(--dn-color-depth-7);

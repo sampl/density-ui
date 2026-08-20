@@ -95,7 +95,8 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
             "aria-disabled": disabled ? true : undefined,
             "data-disabled": disabled ? "" : undefined,
             "data-selected": active ? "" : undefined,
-            "data-dn-depth": densityDepth,
+            "data-dn-depth":
+              tabStyle === "physical-tab" && !active ? undefined : densityDepth,
             "data-dn-emphasis": active ? "secondary" : "ghost-primary",
             "data-dn-presentation": tabStyle,
             "data-dn-size": densitySize,

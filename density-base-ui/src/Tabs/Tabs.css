@@ -1,6 +1,7 @@
 .dn-base-ui-tabs-list {
   display: inline-flex;
   align-items: center;
+  width: 100%;
   padding: var(--dn-size-padding);
 }
 

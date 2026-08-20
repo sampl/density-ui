@@ -26,6 +26,9 @@ describe("Tabs", () => {
     expect(tabList.getAttribute("data-dn-presentation")).toBe("physical-tabs");
     expect(tabList.hasAttribute("data-dn-padding")).toBe(false);
     expect((tabList as HTMLElement).style.padding).toBe("");
+    expect(tabsStyles).toMatch(
+      /\.dn-base-ui-tabs-list\s*\{[^}]*width:\s*100%;/s,
+    );
 
     rerender(
       <Tabs
@@ -40,6 +43,41 @@ describe("Tabs", () => {
     expect(screen.getByRole("tablist").getAttribute("data-dn-padding")).toBe(
       "md",
     );
+  });
+
+  it("gives only the selected physical tab its parent depth", () => {
+    const { rerender } = render(
+      <Tabs
+        aria-label="Project sections"
+        items={items}
+        tabStyle="physical-tab"
+        value="overview"
+      />,
+    );
+
+    expect(
+      screen.getByRole("tab", { name: "Overview" }).getAttribute("data-dn-depth"),
+    ).toBe("1");
+    expect(
+      screen.getByRole("tab", { name: "Activity" }).getAttribute("data-dn-depth"),
+    ).toBeNull();
+
+    rerender(
+      <Tabs
+        aria-label="Project sections"
+        depth="4"
+        items={items}
+        tabStyle="physical-tab"
+        value="overview"
+      />,
+    );
+
+    expect(
+      screen.getByRole("tab", { name: "Overview" }).getAttribute("data-dn-depth"),
+    ).toBe("4");
+    expect(
+      screen.getByRole("tab", { name: "Activity" }).getAttribute("data-dn-depth"),
+    ).toBeNull();
   });
 
   it("places vertical tab panels beside the list without changing document tabs", () => {

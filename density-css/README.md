@@ -77,12 +77,12 @@ Reveal hosts show `hover` targets and hide `not-hover` targets while hovered or 
   - `[data-dn-presentation="label"]` for text-only elements
   - `[data-dn-presentation="number"]` for tabular numbers, with `data-dn-font-family="mono"` for monospaced digits
   - `[data-dn-presentation="overlay"]` for floating overlay surfaces without visible borders
-  - `[data-dn-presentation="physical-tabs"]` for a horizontal or vertical document-tab strip with a shared edge and no padding or gap by default; give it `data-dn-padding` or `data-dn-gap` to opt in to either
-  - `[data-dn-presentation="physical-tab"]` for the raised, depth-aware controls inside a physical tab strip
+  - `[data-dn-presentation="physical-tabs"]` for a horizontal or vertical document-tab strip with an inset shared edge and no padding or gap by default; give it `data-dn-padding` or `data-dn-gap` to opt in to either
+  - `[data-dn-presentation="physical-tab"]` for full-border, depth-aware controls that overlap their shared borders inside a physical tab strip
   - `[data-dn-presentation="pill"]` for compact inline status labels and tooltips
   - `[data-dn-presentation="separator"]` for horizontal or vertical dividers
   - `[data-dn-presentation="table"]` for dense basic tables with opt-in `[data-dn-dividers]` row borders, `[data-dn-zebra]` striping, and `[data-dn-row-hover]` highlighting
-  - `[data-dn-presentation="underline-tabs"]` for text tabs with a selected underline
+  - `[data-dn-presentation="underline-tabs"]` for text tabs with a selected underline and the shared button hover surface
 - Light and dark color mode variables through `[data-dn-color-mode]`
 - Theme-aware chart series, signed-value, axis, grid, and label color variables
 - Background depth styles from `[data-dn-depth="1"]` through `[data-dn-depth="7"]`

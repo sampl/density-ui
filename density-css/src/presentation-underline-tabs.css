@@ -13,7 +13,7 @@
   appearance: none;
   background: transparent;
   border: 0;
-  border-block-end: 2px solid transparent;
+  border-block-end: 1px solid transparent;
   color: var(--dn-color-text-secondary);
   cursor: pointer;
   font-family: var(--dn-font-family);
@@ -31,6 +31,13 @@
   border-block-end-color: var(--dn-color-text);
   color: var(--dn-color-text);
   font-weight: 500;
+}
+
+:where([data-dn-presentation="underline-tabs"]):hover {
+  background: var(
+    --dn-button-hover-background,
+    var(--dn-color-button-secondary-hover-background)
+  );
 }
 
 :where(

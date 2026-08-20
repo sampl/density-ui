@@ -126,16 +126,21 @@ describe("Navigation", () => {
       <Navigation
         activeId="overview"
         aria-label="Project navigation"
+        depth="4"
         tabStyle="physical-tab"
-        items={[{ id: "overview", label: "Overview" }]}
+        items={[
+          { id: "overview", label: "Overview" },
+          { id: "activity", label: "Activity" },
+        ]}
       />,
     );
 
-    expect(
-      screen
-        .getByRole("button", { name: "Overview" })
-        .getAttribute("data-dn-presentation"),
-    ).toBe("physical-tab");
+    const overview = screen.getByRole("button", { name: "Overview" });
+    const activity = screen.getByRole("button", { name: "Activity" });
+
+    expect(overview.getAttribute("data-dn-presentation")).toBe("physical-tab");
+    expect(overview.getAttribute("data-dn-depth")).toBe("4");
+    expect(activity.hasAttribute("data-dn-depth")).toBe(false);
     expect(screen.getByRole("list").getAttribute("data-dn-presentation")).toBe(
       "physical-tabs",
     );

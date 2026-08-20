@@ -45,6 +45,13 @@ test("physical tab strips default to no padding while respecting an explicit pad
   );
 });
 
+test("physical tab strips fill their available width", () => {
+  assert.match(
+    physicalTabStyles,
+    /display:\s*inline-flex;\s*align-items:\s*end;\s*width:\s*100%;/,
+  );
+});
+
 test("tab controls use fixed-height padding independently from their wrappers", () => {
   const controlPadding =
     /padding:\s*0\s+calc\(var\(--dn-size-current-height\)\s*\*\s*0\.3125\);/;
@@ -64,7 +71,7 @@ test("tab controls use fixed-height padding independently from their wrappers", 
 test("physical tabs support depth-aware selected surfaces in both orientations", () => {
   assert.match(
     physicalTabStyles,
-    /physical-tabs"\]:not\(\[data-dn-orientation="vertical"\]\)[\s\S]*?physical-tab"\]\[data-selected\]\[data-dn-depth="1"\][\s\S]*?border-block-end-color:\s*var\(--dn-color-depth-1\);/,
+    /physical-tab"\]\[data-selected\]\[data-dn-depth="1"\][\s\S]*?border-block-end-color:\s*var\(--dn-color-depth-1\);/,
   );
   assert.match(
     physicalTabStyles,
@@ -72,47 +79,62 @@ test("physical tabs support depth-aware selected surfaces in both orientations",
   );
 });
 
-test("only selected no-gap physical tabs cover their strip edge", () => {
+test("physical tabs retain full borders while no-gap tabs overlap shared edges", () => {
   assert.match(
     physicalTabStyles,
-    /margin-block-end:\s*0;\s*border-block-end:\s*0;/,
+    /background:\s*var\(--dn-color-depth-1\);\s*border:\s*1px solid var\(--dn-color-border\);/,
   );
   assert.match(
     physicalTabStyles,
-    /margin-block-end:\s*-1px;\s*border-block-end:\s*1px solid var\(--dn-color-border\);/,
+    /box-shadow:\s*inset 0 -1px 0 var\(--dn-color-border\);\s*margin-block-end:\s*-1px;/,
   );
   assert.match(
     physicalTabStyles,
-    /margin-inline-end:\s*0;\s*border-inline-end:\s*0;/,
+    /margin-inline-end:\s*-1px;/,
   );
   assert.match(
     physicalTabStyles,
-    /margin-inline-end:\s*-1px;\s*border-inline-end:\s*1px solid var\(--dn-color-border\);/,
+    /box-shadow:\s*inset -1px 0 0 var\(--dn-color-border\);\s*margin-block-end:\s*0;\s*margin-inline-end:\s*-1px;/,
   );
   assert.match(
     physicalTabStyles,
-    /\[data-dn-presentation="physical-tabs"\][\s\S]*?:not\([\s\S]*?\[data-dn-gap\][\s\S]*?\)[\s\S]*?data-dn-depth="1"/,
+    /physical-tabs"\]:not\(\[data-dn-orientation="vertical"\]\):not\([\s\S]*?\[data-dn-gap\][\s\S]*?\)[\s\S]*?margin-inline-end:\s*-1px;/,
+  );
+  assert.match(
+    physicalTabStyles,
+    /physical-tabs"\]\[data-dn-orientation="vertical"\]:not\([\s\S]*?\[data-dn-gap\][\s\S]*?\)[\s\S]*?margin-block-end:\s*-1px;/,
   );
 });
 
 test("physical tab strips support controls nested in navigation list items", () => {
   assert.match(
     physicalTabStyles,
-    /> li:first-child > \[data-dn-presentation="physical-tab"\]/,
+    /physical-tabs"\]:not\(\[data-dn-orientation="vertical"\]\):not\([\s\S]*?\[data-dn-gap\][\s\S]*?\)[\s\S]*?\[data-dn-presentation="physical-tab"\]/,
   );
   assert.match(
     physicalTabStyles,
-    /physical-tabs"\]:not\(\[data-dn-orientation="vertical"\]\):not\([\s\S]*?\[data-dn-gap\][\s\S]*?\)[\s\S]*?\[data-dn-presentation="physical-tab"\]\[data-selected\]\[data-dn-depth="1"\]/,
+    /\[data-dn-presentation="physical-tab"\]\[data-selected\]\[data-dn-depth="1"\]/,
   );
   assert.match(
     physicalTabStyles,
-    /physical-tabs"\]\[data-dn-orientation="vertical"\]:not\([\s\S]*?\[data-dn-gap\][\s\S]*?\)[\s\S]*?\[data-dn-presentation="physical-tab"\]\[data-selected\]\[data-dn-depth="7"\]/,
+    /physical-tabs"\]\[data-dn-orientation="vertical"\][\s\S]*?\[data-dn-presentation="physical-tab"\]\[data-selected\]\[data-dn-depth="7"\]/,
   );
 });
 
 test("underline tabs mark selected controls with an underline", () => {
   assert.match(
     underlineTabStyles,
+    /border-block-end:\s*1px solid transparent;/,
+  );
+  assert.match(
+    underlineTabStyles,
     /\[data-dn-presentation="underline-tabs"\]\[data-selected\][\s\S]*?border-block-end-color:\s*var\(--dn-color-text\);/,
+  );
+});
+
+test("underline tabs use the button hover background", () => {
+  assert.match(
+    underlineTabStyles,
+    /\[data-dn-presentation="underline-tabs"\]\):hover[\s\S]*?background:\s*var\(\s*--dn-button-hover-background,\s*var\(--dn-color-button-secondary-hover-background\)/,
   );
 });
