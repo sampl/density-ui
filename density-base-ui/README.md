@@ -53,7 +53,7 @@ Scopes do not cross React portals or Shadow DOM. Give overlay content explicit `
 
 ## Styles
 
-`density-css` owns the public, attribute-driven visual language: shared tokens and presentation styles that are useful beyond one Base UI component. This package owns Base UI-specific anatomy, positioning, and interaction details in component-local stylesheets such as `src/Tooltip.css`, `src/Popover.css`, and `src/Select.css`.
+`density-css` owns the public, attribute-driven visual language: shared tokens and presentation styles that are useful beyond one Base UI component. This package owns Base UI-specific anatomy, positioning, and interaction details in component-local stylesheets such as `src/Tooltip/Tooltip.css`, `src/Popover/Popover.css`, and `src/Select/Select.css`. Component-local CSS is optional: keep it only for anatomy and interactions that `density-css` cannot yet express, and reduce it as `density-css` matures.
 
 Component-owned styles live beside the owning component, use `density-css` custom properties for visual values, and use stable `dn-base-ui-*` classes for internal component parts. They must not add new public `data-dn-*` attributes. Move a local rule into `density-css` only after it has a second real consumer and its API can be expressed as a durable, generic Density attribute contract.
 
@@ -61,63 +61,64 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 
 ## Components
 
-- `Accordion` is controlled through `value` and `onValueChange`, fills its available width, and keeps its square-edged triggers flush with each other and their panels. Its compact toolbar-like headers use `data-dn-presentation="button"`, include a panel-style border, support optional start and end content, and use depth `1` by default. Items hide their rotating disclosure chevron by default; set `chevronPosition` to `start` or `end` to show one. End content and an end chevron share an aligned trailing control group, in that order. Visible chevrons use size-aware alignment at their selected control edge. Items may also set their own header depth. Expanded content renders in a bordered `Panel` at depth `2` with `padding="sm"` by default and transitions smoothly when opening and closing; callers may set per-item panel padding to `none` for flush sidebar compositions. Set `fill` when an Accordion fills a height-constrained parent, then set `scroll` on items whose expanded content should fill its available space and scroll independently.
-- `AlertDialog` uses `Heading` for its accessible title, subtitle, and optional header slots, and uses `presentation="overlay"` and `padding="xl"` for popup surfaces by default.
-- `AreaChart` accepts data objects rather than SVG children, requires `aria-label`, supports a zero-baseline or padded data-range y-axis (`spark` always uses the data range), and uses responsive SVG/D3 internals that measure before paint to avoid resize flashes, accept `padding`, and default to a dotted grid on both axes with a shared pixel-spacing tick budget. Set `animate` to draw its trend line from start to end; it defaults to `false`.
-- `Avatar` uses shared Density sizes and inherits its size scope when omitted.
-- `Badge` renders short status text with `data-dn-presentation="pill"`.
-- `BarChart` accepts data objects rather than SVG children, requires `aria-label`, and uses responsive SVG/D3 internals that measure before paint to avoid resize flashes, accept `padding`, and default to a dotted grid on both axes with a shared pixel-spacing tick budget. Set `animate` to reveal bars from the bottom; it defaults to `false`. Set `showXAxisLabels={false}` for dense categorical series when bar focus and hover reveal individual labels.
-- `Button` uses the root `md` presentation context unless an ancestor supplies a size scope. Its controlled `selected` prop applies each emphasis's persistent selected state, separately from pointer active and keyboard focus states. `ghost-secondary` and `ghost-tertiary` provide less prominent resting actions while retaining `ghost-primary` interaction treatment.
-- `ButtonGroup` uses a native `div` because Base UI does not provide a button group primitive, and defaults to `presentation="button-group"`.
-- `Checkbox` uses private control anatomy styles; its low-contrast filled control keeps a stable size while the selected checkmark can overflow it, and keyboard focus adds a focus ring. `label` is the outer field label, and `children` is inline clickable control text.
-- `CheckboxGroup` accepts `size` for the option size and uses private control anatomy styles.
-- `ChatInput` renders a textarea composer with a same-size submit button. It defaults to a bordered `presentation="input"` wrapper with `padding="md"`, accepts `border={false}` for a flush composer, inherits its emphasis for the submit button unless callers set `submitEmphasis`, and provides `childrenStart` and `childrenEnd` control slots; legacy `optionsContent` remains before the end slot.
-- `ChatMessage` distinguishes user and agent turns, renders its body at the surrounding size scope, can animate string content by comma-separated parts with `animate`, can replay an enabled animation when `animationKey` changes, and can render optional time and action content beneath it in lower typography.
-- `Combobox` uses its text input as the only open and filter control; it has no separate dropdown button. Its emphasis applies only to the input, while its popup always uses overlay presentation.
-- `Content` renders prose-like children with `data-dn-presentation="content"`, defaults to an `article` element, and centers a responsive 70-character reading measure.
-- `ContextMenu` composes Base UI's right-click and long-press menu behavior with Density item styling. Its consumer-owned trigger must forward its ref and every received prop to the interactive DOM root so Base UI can attach its interaction handlers.
-- `Dialog` uses `Heading` for its accessible title, subtitle, and optional header slots, and uses `presentation="overlay"` and `padding="xl"` for popup surfaces by default.
-- `Dot` renders a size-aware decorative status dot.
-- `Drawer` uses `Heading` for its accessible title, subtitle, and optional header slots, and uses `presentation="overlay"` and `padding="xl"` for popup surfaces by default. It is right-sided on desktop and becomes a bottom drawer below `768px`; a visible mobile handle is its only swipe-dismiss surface.
-- `Fade` fills its positioned parent and constrains its gradient to the requested edge size.
-- `Field` uses native elements for labels, hints, error messages, and vertical or horizontal field layout. Labels and supporting text inherit Field size stepped down once, clamped at `2xs`, and generated ids plus `aria-describedby` are added to the child. Set `errorMessage` to replace the hint, mark the control invalid, and give its outline and supporting text destructive color. Built-in form controls accept `label`, `hint`, `errorMessage`, and `fieldOrientation`; they render a Field wrapper when any supporting prop is provided.
-- `Histogram` accepts numeric values, requires `aria-label`, and uses responsive SVG/D3 internals that measure before paint to avoid resize flashes, accept `padding`, and default to a dotted grid on both axes with a shared pixel-spacing tick budget. Set `animate` to reveal bars from the bottom; it defaults to `false`.
-- `Input` defaults to `presentation="input"`.
-- `Label` renders Density label typography as a span by default, supports semantic elements through `as`, inherits or sets `size` and `emphasis` presentation scopes, and applies size-aware title typography with `title`. Use Label for app UI text, Stat for numeric presentation, and Content for long-form copy.
-- `LineChart` accepts data objects rather than SVG children, requires `aria-label`, supports a zero-baseline or padded data-range y-axis (`spark` always uses the data range), and uses responsive SVG/D3 internals that measure before paint to avoid resize flashes, accept `padding`, and default to a dotted grid on both axes with a shared pixel-spacing tick budget. Set `animate` to draw its line from start to end; it defaults to `false`.
-- `ListItem` is the shared full-width row primitive for button-like list rows, tabs, accordion targets, select targets, and combobox targets. It always renders the outer control with `data-dn-presentation="button"` and `data-dn-emphasis="ghost-primary"`, while title and subtitle use nested label spans for predictable sizing and truncation. The subtitle renders one size smaller than the ListItem size, clamped at `2xs`; use `as` when a Base UI primitive needs ListItem anatomy without losing its accessibility behavior.
-- `Spinner` renders a size-aware progress indicator with an optional visible status label.
-- `MacTrafficLights` uses native button elements for macOS-style window controls and inherits its surrounding size scope.
-- `NumberAnimation` counts a numeric value from zero when `animate` is set; change `animationKey` to replay an enabled animation.
-- `Navigation` uses a native `nav` landmark and a list of native anchors or buttons for app and page menus. It owns horizontal and vertical layout, controlled active state, disabled items, and leading or trailing item content. Horizontal items hug their contents, while vertical items fill the navigation width. Active items use Button's secondary emphasis; inactive items use `ghost-primary`. Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons. Its `tabStyle` defaults to `button` and accepts the shared `physical-tab` and `underline-tabs` presentations.
-- `Panel` composes `View` for its flex layout and defaults to `depth="1"`, `orientation="vertical"`, and `padding="md"`; omit `size` and `emphasis` to inherit presentation scopes. `padding` and `gap` accept `none` or any Density size, `nativeTitle` maps to the DOM title attribute, `scroll` wraps its body in `ScrollArea`, `scrollbarVisibility` defaults to `hover` and accepts `always` for persistent scrubbers, and `border` adds a full outline border.
-- `PieChart` accepts data objects rather than SVG children, requires `aria-label`, measures its frame before paint to preserve circular geometry and avoid resize flashes, separates slices with a 1px background-revealing gap, accepts `padding`, and uses responsive SVG/D3 internals.
-- `Popover` uses `Heading` for its accessible title and subtitle inside an overlay popup.
-- `PreviewCard` uses `Heading` for its optional title and subtitle inside a hover or focus preview.
-- `Progress` uses its `emphasis` for the indicator color and keeps its neutral track visible.
-- `Radio` remains available as a compatibility alias for `RadioGroup`.
-- `RadioGroup` accepts `size` for the option size and uses private control anatomy styles; its low-contrast filled control keeps a stable size while its selected dot can overflow it, and keyboard focus adds a focus ring.
-- `ScrollArea` uses transparent tracks and compact, low-contrast thumbs around overflowing content. `scrollbarVisibility` defaults to `hover`, which reveals scrubbers during hover, scrolling, or keyboard focus; set it to `always` for persistent scrubbers.
-- `ScatterPlot` accepts data objects rather than SVG children, requires `aria-label`, supports a zero-baseline or padded data-range y-axis (`spark` always uses the data range), and uses responsive SVG/D3 internals that measure before paint to avoid resize flashes, accept `padding`, and default to a dotted grid on both axes with a shared pixel-spacing tick budget.
-- `Tabs` is the controlled tab primitive for selectable sections and document navigation. Its items have optional panels; it accepts horizontal or vertical orientation, typed `gap`, `padding`, `size`, emphasis, and the shared button, physical-tab, or underline-tabs presentations. Use `value` and `onValueChange`, and omit item content for document navigation.
-- `Heading` renders a title, optional subtitle, and optional start and end slots for section and chart headings; its size and emphasis inherit from the nearest presentation scope unless explicitly set.
-- `Separator` wraps Base UI's semantic separator, defaults to horizontal, and accepts `orientation="horizontal"` or `orientation="vertical"`. Its shared `data-dn-presentation="separator"` styling renders identically on a generic element and a native `hr`, so consumers can choose either semantic element without changing the divider color.
-- `Select` keeps the shared low-emphasis disclosure chevron at the trigger's trailing edge.
-- `Skeleton` renders a decorative, size-aware loading placeholder. It fills its available width at control height by default; use `pulse={false}` for a static placeholder.
-- `Slider` uses private control anatomy styles, with a visible full-span rail and centered thumb.
-- `Stat` labels use secondary label color, while values and units use the shared number and label presentations with the Stat emphasis. Numeric values can count up from zero with `animate` and replay when `animationKey` changes; string values stay static for formatted values. The value uses the base typeface by default; set `monospace` for monospaced tabular digits.
-- `Switch` uses private control anatomy styles; `label` is the outer field label, and `children` is inline clickable control text. Its track and thumb respond to `emphasis` and `size`; omitted emphasis uses a neutral filled track, while `outline` uses a bordered track.
-- `Table` renders `columns` and `rows` data as a native table, always wraps it in a horizontal `ScrollArea`, and is `size`-aware with header text one step down from body text. `dividers`, `zebra`, `hover`, and `border` are opt-in.
-- `TextAnimation` reveals comma-separated text parts when `animate` is set; change `animationKey` to replay an enabled animation.
-- `Textarea` uses a native textarea element until Base UI provides a textarea primitive.
-- `Timeline` renders ordered item data with title, optional detail, optional metadata, and optional start/end slots. An item's `childrenStart` replaces its default size-aware `Dot`; set `showHairline` to connect markers vertically.
-- `Toolbar` uses a native `div` with start, middle, and end child slots in horizontal or vertical layouts. It defaults to `orientation="horizontal"`, `depth="1"`, `size="md"`, and `padding="md"`. Toolbar does not manage item selection, keyboard navigation, or responsive behavior; callers provide any required semantics, state, buttons, or links.
-- `Toggle`
-- `ToggleGroup`
-- `Tooltip` uses pill presentation for its popup surface.
-- `Tree` is a controlled accessible nested tree built with React Aria Components. `selectedId` and `expandedIds` are independent controlled state. Clicking a branch row selects it and toggles its expansion, while its default start-positioned chevron toggles only expansion. Branch items may set `chevronPosition` to `start`, `end`, or `none`; `none` hides the icon while retaining the accessible expansion control and aligned rows. Visible chevrons use size-aware alignment at their selected control edge. Rows are transparent unless an item supplies `depth`; selected rows use the selected button treatment. Nested groups indent their children, and `showChildHairline` adds a hairline beside each group. Optional `childrenStart` and `childrenEnd` content keeps embedded controls from activating the row. Consumers such as the IDE own file and folder icon choices.
-- `Window` uses a native `div` for empty desktop app window previews.
-- `View` is the generic flex or grid layout primitive. It defaults to a vertical flex layout with `padding="md"` and the current size scope's gap; it supports orientation, explicit padding and gap, alignment, justification, flex wrapping, and optional depth or emphasis.
+- `Accordion` — Expandable, controlled sections for dense layouts.
+- `AlertDialog` — Modal confirmation dialogs for consequential actions.
+- `AreaChart` — Trend charts with filled areas.
+- `Avatar` — User or entity identity images.
+- `Badge` — Short status, category, or count labels.
+- `BarChart` — Categorical value comparisons.
+- `Button` — Actions, commands, and selectable controls.
+- `ButtonGroup` — Visually grouped related buttons.
+- `ChatInput` — Message composers with inline controls.
+- `ChatMessage` — Chat conversation turns.
+- `Checkbox` — Independent multi-select choices.
+- `CheckboxGroup` — Groups of related multi-select choices.
+- `Close` — Standard close or dismiss actions.
+- `Combobox` — Filterable selection from a list.
+- `Content` — Long-form prose and reading content.
+- `ContextMenu` — Right-click and long-press action menus.
+- `Dialog` — General-purpose modal dialogs.
+- `Dot` — Decorative status markers.
+- `Drawer` — Responsive side or bottom-sheet panels.
+- `Fade` — Edge fades for overflowing or layered content.
+- `Field` — Labels, hints, errors, and layout for form controls.
+- `Heading` — Section, panel, and chart headings.
+- `Histogram` — Distribution charts for numeric values.
+- `Input` — Single-line text entry.
+- `Label` — Short UI text, captions, and titles.
+- `LineChart` — Trends across continuous or ordered data.
+- `ListItem` — Full-width rows in lists, menus, and navigations.
+- `MacTrafficLights` — macOS-style window controls.
+- `Navigation` — App and page navigation menus.
+- `NumberAnimation` — Animated numeric values.
+- `Panel` — Contained, optionally scrollable layout regions.
+- `PieChart` — Part-to-whole data charts.
+- `Popover` — Anchored overlay content.
+- `PreviewCard` — Hover or focus previews of related content.
+- `Progress` — Progress toward a known completion value.
+- `Radio` — Compatibility alias for radio-group selection.
+- `RadioGroup` — Single-select choices from a related set.
+- `ScrollArea` — Scrollable content with compact scrollbars.
+- `ScatterPlot` — Relationships between paired numeric values.
+- `Select` — Single selection from a fixed list.
+- `Separator` — Visual and semantic division between content.
+- `Skeleton` — Loading placeholders for pending content.
+- `Slider` — Choosing a numeric value from a range.
+- `Spinner` — Indeterminate loading status.
+- `Stat` — Compact labeled metrics.
+- `Switch` — On/off settings and preferences.
+- `Table` — Structured tabular data.
+- `Tabs` — Selectable sections and document navigation.
+- `TextAnimation` — Animated, staged text reveals.
+- `Textarea` — Multi-line text entry.
+- `Timeline` — Ordered events and activity history.
+- `Toggle` — A pressable control for an on/off or selected state.
+- `ToggleGroup` — Groups of related toggle controls.
+- `Toolbar` — Compact horizontal or vertical action bars.
+- `Tooltip` — Brief contextual descriptions for controls.
+- `Tree` — Controlled nested hierarchical navigation and selection.
+- `View` — Generic flex or grid layout.
+- `Window` — Desktop application window previews.
 
 Future components should keep the public API high-level:
 

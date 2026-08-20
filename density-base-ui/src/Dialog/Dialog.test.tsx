@@ -1,0 +1,106 @@
+import { describe, expect, it } from "vitest";
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { Dialog } from "../index";
+
+describe("Dialog", () => {
+  it("opens and closes Dialog through its public trigger and close controls", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Dialog
+        trigger={<a href="#dialog">Open dialog</a>}
+        title="Edit project"
+        subtitle="Change project settings"
+        actions={[
+          { label: "Save changes", emphasis: "primary" },
+          { label: "Delete project", destructive: true },
+        ]}
+        emphasis="secondary"
+        size="lg"
+      >
+        Project settings form
+      </Dialog>,
+    );
+
+    const trigger = screen.getByRole("button", { name: "Open dialog" });
+    expect(trigger.tagName).toBe("A");
+    expect(trigger.querySelector("button")).toBeNull();
+    expect(trigger.getAttribute("data-dn-presentation")).toBeNull();
+    await user.click(trigger);
+
+    const dialog = await screen.findByRole("dialog", {
+      name: "Edit project",
+    });
+    expect(dialog.getAttribute("data-dn-presentation")).toBe("overlay");
+    expect(dialog.getAttribute("data-dn-padding")).toBe("xl");
+    expect(dialog.getAttribute("data-dn-depth")).toBeNull();
+    expect(dialog.getAttribute("data-dn-emphasis")).toBe("secondary");
+    expect(dialog.getAttribute("data-dn-size")).toBe("lg");
+    expect(dialog.textContent).toContain("Change project settings");
+    expect(dialog.textContent).toContain("Project settings form");
+    expect(screen.getByRole("button", { name: "Save changes" })).toBeTruthy();
+    expect(
+      screen
+        .getByRole("button", { name: "Delete project" })
+        .getAttribute("data-dn-destructive"),
+    ).toBe("");
+    expect(
+      screen
+        .getByRole("button", { name: "Save changes" })
+        .hasAttribute("data-dn-destructive"),
+    ).toBe(false);
+
+    const title = screen.getByText("Edit project");
+    const description = screen.getByText("Change project settings");
+    const heading = title.closest(".dn-base-ui-heading");
+    expect(heading?.getAttribute("data-dn-padding")).toBe("md");
+    expect(heading?.getAttribute("data-dn-emphasis")).toBe("secondary");
+    expect(heading?.getAttribute("data-dn-size")).toBe("lg");
+    expect(heading?.contains(description)).toBe(true);
+    expect(title.tagName).toBe("H2");
+    expect(description.tagName).toBe("P");
+    expect(description.closest(".dn-base-ui-heading-subtitle")).toBeTruthy();
+
+    await user.click(screen.getByRole("button", { name: "Save changes" }));
+
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog", { name: "Edit project" })).toBeNull();
+    });
+  });
+
+  it("applies explicit padding to the visible popup", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Dialog
+        trigger={<button type="button">Open flush dialog</button>}
+        title="Flush dialog"
+        padding="none"
+      >
+        Flush content
+      </Dialog>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Open flush dialog" }));
+
+    expect(
+      (
+        await screen.findByRole("dialog", { name: "Flush dialog" })
+      ).getAttribute("data-dn-padding"),
+    ).toBe("none");
+  });
+
+  it("renders a controlled dialog without a trigger", async () => {
+    render(
+      <Dialog open onOpenChange={() => {}} title="Controlled dialog">
+        Controlled content
+      </Dialog>,
+    );
+
+    expect(
+      await screen.findByRole("dialog", { name: "Controlled dialog" }),
+    ).toBeTruthy();
+    expect(screen.getAllByRole("button", { name: "Close" })).toHaveLength(1);
+  });
+});

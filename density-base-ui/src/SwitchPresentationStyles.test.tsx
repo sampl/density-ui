@@ -7,7 +7,7 @@ import { Switch } from "./index";
 const switchStyle = document.createElement("style");
 
 beforeAll(() => {
-  switchStyle.textContent = readFileSync(resolve("src/Switch.css"), "utf8");
+  switchStyle.textContent = readFileSync(resolve("src/Switch/Switch.css"), "utf8");
   document.head.append(switchStyle);
 });
 

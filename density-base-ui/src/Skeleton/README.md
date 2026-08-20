@@ -1,0 +1,10 @@
+# Skeleton
+
+## Intended use
+
+Loading placeholders for pending content.
+
+## Implementation details
+
+Skeleton renders a decorative, size-aware loading placeholder. It fills its available width at control height by default; use `pulse={false}` for a static placeholder.
+

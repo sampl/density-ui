@@ -3,5 +3,7 @@ words:
   - Combobox
   - gridline
   - gridlines
+  - navigations
+  - pressable
   - roundedness
   - scrollbars

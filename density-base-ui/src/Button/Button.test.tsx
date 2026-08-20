@@ -1,0 +1,83 @@
+import { describe, expect, it, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { Button } from "../index";
+
+describe("Button", () => {
+  it("renders Button with Density attributes and click behavior", async () => {
+    const onClick = vi.fn();
+    const user = userEvent.setup();
+
+    render(
+      <Button emphasis="primary" selected size="sm" onClick={onClick}>
+        Save
+      </Button>,
+    );
+
+    const button = screen.getByRole("button", { name: "Save" });
+    expect(button.getAttribute("data-dn-presentation")).toBe("button");
+    expect(button.getAttribute("data-dn-emphasis")).toBe("primary");
+    expect(button.getAttribute("data-dn-size")).toBe("sm");
+    expect(button.getAttribute("data-selected")).toBe("");
+
+    await user.click(button);
+
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(["ghost-primary", "ghost-secondary", "ghost-tertiary"] as const)(
+    "accepts the %s ghost emphasis",
+    (emphasis) => {
+      render(<Button emphasis={emphasis}>More actions</Button>);
+
+      expect(
+        screen
+          .getByRole("button", { name: "More actions" })
+          .getAttribute("data-dn-emphasis"),
+      ).toBe(emphasis);
+    },
+  );
+
+  it.each(["primary", "secondary", "outline", "ghost-primary"] as const)(
+    "renders destructive independently from %s emphasis",
+    (emphasis) => {
+      render(
+        <Button destructive emphasis={emphasis}>
+          Delete
+        </Button>,
+      );
+
+      const button = screen.getByRole("button", { name: "Delete" });
+      expect(button.getAttribute("data-dn-emphasis")).toBe(emphasis);
+      expect(button.getAttribute("data-dn-destructive")).toBe("");
+    },
+  );
+
+  it("rejects the removed ghost emphasis", () => {
+    type GhostIsSupported =
+      "ghost" extends import("density-css/contract").DensityEmphasis
+        ? true
+        : false;
+    const ghostIsSupported: GhostIsSupported = false;
+
+    expect(ghostIsSupported).toBe(false);
+  });
+
+  it("marks a button as a hover reveal target only when configured", () => {
+    const { rerender } = render(<Button>More actions</Button>);
+
+    expect(
+      screen
+        .getByRole("button", { name: "More actions" })
+        .hasAttribute("data-dn-reveal-target"),
+    ).toBe(false);
+
+    rerender(<Button hoverVisibility="hover">More actions</Button>);
+
+    expect(
+      screen
+        .getByRole("button", { name: "More actions" })
+        .getAttribute("data-dn-reveal-target"),
+    ).toBe("hover");
+  });
+});

@@ -1,0 +1,82 @@
+import * as React from "react";
+import { Slider as BaseSlider } from "@base-ui/react/slider";
+import type { DensitySize } from "density-css/contract";
+import { Field, type FieldOrientation } from "../Field/Field";
+import "./Slider.css";
+
+export type SliderSize = DensitySize;
+
+export type SliderProps = React.ComponentPropsWithoutRef<
+  typeof BaseSlider.Root
+> & {
+  label?: React.ReactNode;
+  hint?: React.ReactNode;
+  errorMessage?: React.ReactNode;
+  fieldOrientation?: FieldOrientation;
+  showValue?: boolean;
+  valueLabel?: React.ReactNode;
+  size?: SliderSize;
+};
+
+export const Slider = React.forwardRef<
+  React.ComponentRef<typeof BaseSlider.Root>,
+  SliderProps
+>((props, ref) => {
+  const {
+    children,
+    label,
+    hint,
+    errorMessage,
+    fieldOrientation,
+    showValue = false,
+    valueLabel,
+    size,
+    className,
+    ...rootProps
+  } = props;
+  const rootClassName = ["dn-base-ui-slider", className]
+    .filter(Boolean)
+    .join(" ");
+
+  const slider = (
+    <BaseSlider.Root
+      ref={ref}
+      className={rootClassName}
+      data-dn-size={size}
+      {...rootProps}
+    >
+      {children ?? (
+        <>
+          {showValue ? (
+            <BaseSlider.Value className="dn-base-ui-slider-value">
+              {valueLabel != null ? () => valueLabel : undefined}
+            </BaseSlider.Value>
+          ) : null}
+          <BaseSlider.Control className="dn-base-ui-slider-control">
+            <BaseSlider.Track className="dn-base-ui-slider-track">
+              <BaseSlider.Indicator className="dn-base-ui-slider-indicator" />
+              <BaseSlider.Thumb className="dn-base-ui-slider-thumb" />
+            </BaseSlider.Track>
+          </BaseSlider.Control>
+        </>
+      )}
+    </BaseSlider.Root>
+  );
+
+  if (label == null && hint == null && errorMessage == null) {
+    return slider;
+  }
+
+  return (
+    <Field
+      label={label}
+      hint={hint}
+      errorMessage={errorMessage}
+      orientation={fieldOrientation}
+    >
+      {slider}
+    </Field>
+  );
+});
+
+Slider.displayName = "Slider";
