@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import { readFileSync } from "node:fs";
 import * as React from "react";
 import { describe, expect, it } from "vitest";
 import { Separator } from "../index";
@@ -17,6 +18,17 @@ describe("Separator", () => {
 
     expect(screen.getByRole("separator").getAttribute("aria-orientation")).toBe(
       "vertical",
+    );
+  });
+
+  it("uses a full-height hairline for vertical separators", () => {
+    const separatorStyles = readFileSync(
+      "./src/Separator/Separator.css",
+      "utf8",
+    );
+
+    expect(separatorStyles).toMatch(
+      /\.dn-base-ui-separator\[aria-orientation="vertical"\]\s*\{[^}]*align-self:\s*stretch;[^}]*width:\s*1px;[^}]*height:\s*auto/s,
     );
   });
 

@@ -58,3 +58,20 @@
 .dn-base-ui-slider[data-disabled] .dn-base-ui-slider-thumb {
   background: var(--dn-color-border-strong);
 }
+
+.dn-base-ui-slider[data-orientation="vertical"] {
+  width: fit-content;
+  height: 100%;
+}
+
+.dn-base-ui-slider[data-orientation="vertical"] .dn-base-ui-slider-control {
+  justify-content: center;
+  width: var(--dn-size-current-height);
+  min-height: 0;
+  height: 100%;
+}
+
+.dn-base-ui-slider[data-orientation="vertical"] .dn-base-ui-slider-track {
+  width: max(0.25rem, calc(var(--dn-size-current-height) * 0.12));
+  height: 100%;
+}
