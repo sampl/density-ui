@@ -17,12 +17,23 @@ describe("Button", () => {
     const button = screen.getByRole("button", { name: "Save" });
     expect(button.getAttribute("data-dn-presentation")).toBe("button");
     expect(button.getAttribute("data-dn-emphasis")).toBe("primary");
+    expect(button.getAttribute("data-dn-radius")).toBe("sm");
     expect(button.getAttribute("data-dn-size")).toBe("sm");
     expect(button.getAttribute("data-selected")).toBe("");
 
     await user.click(button);
 
     expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("forwards a Radius utility value", () => {
+    render(<Button radius="full">Round action</Button>);
+
+    expect(
+      screen
+        .getByRole("button", { name: "Round action" })
+        .getAttribute("data-dn-radius"),
+    ).toBe("full");
   });
 
   it.each(["ghost-primary", "ghost-secondary", "ghost-tertiary"] as const)(

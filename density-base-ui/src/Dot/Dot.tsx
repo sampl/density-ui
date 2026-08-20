@@ -21,6 +21,7 @@ export const Dot = React.forwardRef<HTMLSpanElement, DotProps>(function Dot(
       ref={ref}
       aria-hidden="true"
       className={dotClassName}
+      data-dn-radius="full"
       data-dn-size={size}
       {...props}
     />

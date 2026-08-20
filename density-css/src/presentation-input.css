@@ -2,7 +2,6 @@
   appearance: none;
   background: var(--dn-emphasis-input-background, var(--dn-color-surface));
   border: 1px solid var(--dn-emphasis-input-border, var(--dn-color-border));
-  border-radius: var(--dn-radius-control);
   box-sizing: border-box;
   color: var(--dn-emphasis-input-color, var(--dn-color-text));
   font-family: var(--dn-font-family);
@@ -15,6 +14,12 @@
     border-color 120ms ease,
     box-shadow 120ms ease;
   width: 100%;
+}
+
+/* Presentation-only inputs retain the standard control shape; an explicit
+   surface utility remains the authoritative radius when callers provide one. */
+:where([data-dn-presentation="input"]:not([data-dn-radius])) {
+  border-radius: var(--dn-radius-sm);
 }
 
 [data-dn-presentation="input"][data-dn-size] {

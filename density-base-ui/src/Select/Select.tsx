@@ -71,6 +71,7 @@ export const Select = (props: SelectProps) => {
       }
       className="dn-base-ui-select-trigger"
       data-dn-emphasis={emphasis}
+      data-dn-radius="sm"
       size={size}
     />
   );
@@ -91,7 +92,11 @@ export const Select = (props: SelectProps) => {
       )}
       <BaseSelect.Portal>
         <BaseSelect.Positioner className="dn-base-ui-select-positioner">
-          <BaseSelect.Popup className="dn-base-ui-select-popup">
+          <BaseSelect.Popup
+            className="dn-base-ui-select-popup"
+            data-dn-radius="sm"
+            data-dn-shadow="md"
+          >
             <BaseSelect.List className="dn-base-ui-select-list">
               {items.map((item) => (
                 <BaseSelect.Item
@@ -104,6 +109,7 @@ export const Select = (props: SelectProps) => {
                       as="div"
                       active={state.selected}
                       className="dn-base-ui-select-item"
+                      data-dn-radius="xs"
                       title={
                         <BaseSelect.ItemText className="dn-base-ui-select-text">
                           {item.label}

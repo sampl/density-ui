@@ -27,7 +27,6 @@
   overflow: hidden;
   width: 100%;
   height: max(0.25rem, calc(var(--dn-size-current-height) * 0.12));
-  border-radius: var(--dn-radius-control);
   background: var(--dn-color-surface-active);
 }
 

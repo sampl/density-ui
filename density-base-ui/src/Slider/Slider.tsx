@@ -53,9 +53,16 @@ export const Slider = React.forwardRef<
             </BaseSlider.Value>
           ) : null}
           <BaseSlider.Control className="dn-base-ui-slider-control">
-            <BaseSlider.Track className="dn-base-ui-slider-track">
+            <BaseSlider.Track
+              className="dn-base-ui-slider-track"
+              data-dn-radius="sm"
+            >
               <BaseSlider.Indicator className="dn-base-ui-slider-indicator" />
-              <BaseSlider.Thumb className="dn-base-ui-slider-thumb" />
+              <BaseSlider.Thumb
+                className="dn-base-ui-slider-thumb"
+                data-dn-radius="full"
+                data-dn-shadow="2xs"
+              />
             </BaseSlider.Track>
           </BaseSlider.Control>
         </>

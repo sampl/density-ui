@@ -60,6 +60,91 @@
   background: var(--dn-color-depth-7);
 }
 
+/* Surface utilities stay layout-safe and apply with zero selector specificity. */
+:where([data-dn-border="none"]) {
+  outline: 0;
+}
+
+:where([data-dn-border="border"]) {
+  outline: 1px solid var(--dn-color-border);
+}
+
+:where([data-dn-radius="none"]) {
+  border-radius: 0;
+}
+
+:where([data-dn-radius="2xs"]) {
+  border-radius: var(--dn-radius-2xs);
+}
+
+:where([data-dn-radius="xs"]) {
+  border-radius: var(--dn-radius-xs);
+}
+
+:where([data-dn-radius="sm"]) {
+  border-radius: var(--dn-radius-sm);
+}
+
+:where([data-dn-radius="md"]) {
+  border-radius: var(--dn-radius-md);
+}
+
+:where([data-dn-radius="lg"]) {
+  border-radius: var(--dn-radius-lg);
+}
+
+:where([data-dn-radius="xl"]) {
+  border-radius: var(--dn-radius-xl);
+}
+
+:where([data-dn-radius="2xl"]) {
+  border-radius: var(--dn-radius-2xl);
+}
+
+:where([data-dn-radius="3xl"]) {
+  border-radius: var(--dn-radius-3xl);
+}
+
+:where([data-dn-radius="full"]) {
+  border-radius: var(--dn-radius-full);
+}
+
+:where([data-dn-shadow="none"]) {
+  box-shadow: none;
+}
+
+:where([data-dn-shadow="2xs"]) {
+  box-shadow: var(--dn-shadow-2xs);
+}
+
+:where([data-dn-shadow="xs"]) {
+  box-shadow: var(--dn-shadow-xs);
+}
+
+:where([data-dn-shadow="sm"]) {
+  box-shadow: var(--dn-shadow-sm);
+}
+
+:where([data-dn-shadow="md"]) {
+  box-shadow: var(--dn-shadow-md);
+}
+
+:where([data-dn-shadow="lg"]) {
+  box-shadow: var(--dn-shadow-lg);
+}
+
+:where([data-dn-shadow="xl"]) {
+  box-shadow: var(--dn-shadow-xl);
+}
+
+:where([data-dn-shadow="2xl"]) {
+  box-shadow: var(--dn-shadow-2xl);
+}
+
+:where([data-dn-shadow="3xl"]) {
+  box-shadow: var(--dn-shadow-3xl);
+}
+
 /* Padding attributes override the public inset token independently of size scopes. */
 :where([data-dn-padding="none"]) {
   --dn-size-padding: 0;

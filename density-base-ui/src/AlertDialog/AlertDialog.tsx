@@ -81,6 +81,8 @@ export const AlertDialog = (props: AlertDialogProps) => {
           data-dn-emphasis={emphasis}
           data-dn-presentation={popupPresentation}
           data-dn-padding={padding}
+          data-dn-radius="sm"
+          data-dn-shadow="md"
           data-dn-size={size}
         >
           <Heading

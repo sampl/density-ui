@@ -174,6 +174,59 @@ test("size scopes provide inherited current and step-down context", async () => 
   }
 });
 
+test("surface utilities expose every public border, radius, and shadow value", async () => {
+  const [contract, internal, theme] = await Promise.all([
+    readFile(new URL("../contract.ts", import.meta.url), "utf8"),
+    readFile(new URL("../src/internal.css", import.meta.url), "utf8"),
+    readFile(new URL("../src/theme.css", import.meta.url), "utf8"),
+  ]);
+  const radiusValues = [
+    "none",
+    "2xs",
+    "xs",
+    "sm",
+    "md",
+    "lg",
+    "xl",
+    "2xl",
+    "3xl",
+    "full",
+  ];
+  const shadowValues = [
+    "none",
+    "2xs",
+    "xs",
+    "sm",
+    "md",
+    "lg",
+    "xl",
+    "2xl",
+    "3xl",
+  ];
+
+  assert.match(contract, /export const densityBorders = \["none", "border"\]/);
+  assert.match(contract, /export type DensityBorder/);
+  assert.match(contract, /export type DensityRadius/);
+  assert.match(contract, /export type DensityShadow/);
+  for (const value of ["none", "border"])
+    assert.match(internal, new RegExp(`data-dn-border="${value}"`));
+  for (const value of radiusValues) {
+    assert.match(internal, new RegExp(`data-dn-radius="${value}"`));
+    if (value !== "none")
+      assert.match(theme, new RegExp(`--dn-radius-${value}:`));
+  }
+  for (const value of shadowValues) {
+    assert.match(internal, new RegExp(`data-dn-shadow="${value}"`));
+    if (value !== "none")
+      assert.match(theme, new RegExp(`--dn-shadow-${value}:`));
+  }
+  assert.match(
+    internal,
+    /:where\(\[data-dn-border="border"\]\) \{\n  outline: 1px solid var\(--dn-color-border\);/,
+  );
+  assert.match(internal, /--dn-radius-sm\);/);
+});
+
 test("presentation styles consume inherited size and emphasis context", async () => {
   const sourceDirectory = new URL("../src/", import.meta.url);
   const [button, content, input, label, number, pill] = await Promise.all(

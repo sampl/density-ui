@@ -10,7 +10,7 @@ export const Close = React.forwardRef<
 >((props, ref) => {
   const {
     "aria-label": ariaLabel = "Close",
-    rounded = true,
+    radius = "full",
     ...buttonProps
   } = props;
 
@@ -18,7 +18,7 @@ export const Close = React.forwardRef<
     <Button
       ref={ref}
       aria-label={ariaLabel}
-      rounded={rounded}
+      radius={radius}
       square
       {...buttonProps}
     >

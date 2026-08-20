@@ -25,7 +25,7 @@ describe("Accordion", () => {
       "dn-base-ui-accordion custom-accordion",
     );
     expect(trigger.getAttribute("data-dn-presentation")).toBe("button");
-    expect(trigger.hasAttribute("data-dn-border")).toBe(true);
+    expect(trigger.getAttribute("data-dn-border")).toBe("border");
     expect(trigger.getAttribute("data-dn-depth")).toBe("1");
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
     expect(
@@ -37,11 +37,11 @@ describe("Accordion", () => {
     expect(trigger.getAttribute("aria-expanded")).toBe("true");
     const panel = screen
       .getByText("Usage panel")
-      .closest('[data-dn-presentation="panel"]');
+      .closest(".dn-base-ui-accordion-panel > *");
     expect(panel).toBeTruthy();
     expect(panel?.getAttribute("data-dn-depth")).toBe("2");
     expect(panel?.getAttribute("data-dn-padding")).toBe("sm");
-    expect(panel?.hasAttribute("data-dn-border")).toBe(true);
+    expect(panel?.getAttribute("data-dn-border")).toBe("border");
     expect(trigger.getAttribute("data-dn-depth")).toBe("1");
     expect(trigger.hasAttribute("data-panel-open")).toBe(true);
   });
@@ -107,7 +107,7 @@ describe("Accordion", () => {
 
     const settingsPanel = screen
       .getByText("Settings panel")
-      .closest('[data-dn-presentation="panel"]');
+      .closest(".dn-base-ui-accordion-panel > *");
     expect(settingsPanel?.getAttribute("data-dn-depth")).toBe("4");
     expect(settingsPanel?.getAttribute("data-dn-padding")).toBe("none");
 
@@ -120,7 +120,7 @@ describe("Accordion", () => {
 
     const advancedPanel = screen
       .getByText("Advanced panel")
-      .closest('[data-dn-presentation="panel"]');
+      .closest(".dn-base-ui-accordion-panel > *");
     expect(advancedPanel?.getAttribute("data-dn-depth")).toBe("4");
     expect(advancedPanel?.getAttribute("data-dn-padding")).toBe("lg");
 
@@ -219,10 +219,10 @@ describe("Accordion", () => {
 
     const scrollingPanel = screen
       .getByText("Scrollable accordion content")
-      .closest('[data-dn-presentation="panel"]');
+      .closest(".dn-base-ui-accordion-panel > *");
     const staticPanel = screen
       .getByText("Static accordion content")
-      .closest('[data-dn-presentation="panel"]');
+      .closest(".dn-base-ui-accordion-panel > *");
 
     expect(
       scrollingPanel

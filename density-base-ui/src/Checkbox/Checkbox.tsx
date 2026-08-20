@@ -46,7 +46,12 @@ export const Checkbox = React.forwardRef<
       data-dn-size={size}
       {...rootProps}
     >
-      <span aria-hidden className="dn-base-ui-checkbox-control">
+      <span
+        aria-hidden
+        className="dn-base-ui-checkbox-control"
+        data-dn-border="none"
+        data-dn-radius="xs"
+      >
         <BaseCheckbox.Indicator className="dn-base-ui-checkbox-indicator">
           <Checkmark />
         </BaseCheckbox.Indicator>

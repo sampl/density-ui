@@ -6,7 +6,7 @@ import { Panel } from "../index";
 describe("Panel", () => {
   it("renders Panel Density layout contracts", () => {
     const { container } = render(
-      <Panel border depth="2" orientation="horizontal" size="xl">
+      <Panel border="border" depth="2" orientation="horizontal" size="xl">
         Panel content
       </Panel>,
     );
@@ -15,21 +15,20 @@ describe("Panel", () => {
     expect(panel.getAttribute("data-dn-depth")).toBe("2");
     expect(panel.getAttribute("data-dn-size")).toBe("xl");
     expect(panel.getAttribute("data-dn-padding")).toBe("md");
-    expect(panel.getAttribute("data-dn-presentation")).toBe("panel");
-    expect(panel.hasAttribute("data-dn-border")).toBe(true);
+    expect(panel.getAttribute("data-dn-border")).toBe("border");
     expect(panel.style.boxShadow).toBe("");
   });
 
   it("renders an explicit flush layout without a border", () => {
     const { container } = render(
-      <Panel border={false} padding="none">
+      <Panel border="none" padding="none">
         Status content
       </Panel>,
     );
 
     const panel = container.firstElementChild as HTMLElement;
     expect(panel.getAttribute("data-dn-padding")).toBe("none");
-    expect(panel.hasAttribute("data-dn-border")).toBe(false);
+    expect(panel.getAttribute("data-dn-border")).toBe("none");
   });
 
   it("defaults to depth 1", () => {
@@ -39,7 +38,7 @@ describe("Panel", () => {
     expect(panel.getAttribute("data-dn-depth")).toBe("1");
     expect(panel.hasAttribute("data-dn-size")).toBe(false);
     expect(panel.hasAttribute("data-dn-emphasis")).toBe(false);
-    expect(panel.hasAttribute("data-dn-border")).toBe(false);
+    expect(panel.getAttribute("data-dn-border")).toBe("none");
     expect(panel.style.width).toBe("100%");
   });
 

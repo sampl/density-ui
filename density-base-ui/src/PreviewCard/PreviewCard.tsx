@@ -47,6 +47,8 @@ export const PreviewCard = (props: PreviewCardProps) => {
           <BasePreviewCard.Popup
             data-dn-presentation={popupPresentation}
             data-dn-padding={padding}
+            data-dn-radius="sm"
+            data-dn-shadow="md"
             style={{ padding: "var(--dn-size-padding)" }}
           >
             <BasePreviewCard.Arrow />

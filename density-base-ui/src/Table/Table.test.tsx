@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { Table } from "../index";
 
-const tableStyles = readFileSync("./src/Table/Table.css", "utf8");
 const tablePresentationStyles = readFileSync(
   "../density-css/src/presentation-table.css",
   "utf8",
@@ -61,10 +60,11 @@ describe("Table", () => {
     expect(table.hasAttribute("data-dn-dividers")).toBe(false);
     expect(table.hasAttribute("data-dn-zebra")).toBe(false);
     expect(table.hasAttribute("data-dn-row-hover")).toBe(false);
-    expect(wrapper.hasAttribute("data-dn-border")).toBe(false);
+    expect(wrapper.getAttribute("data-dn-border")).toBe("none");
+    expect(wrapper.getAttribute("data-dn-radius")).toBe("sm");
 
     rerender(
-      <Table columns={columns} rows={rows} dividers zebra hover border />,
+      <Table columns={columns} rows={rows} dividers zebra hover border="border" />,
     );
     const toggledTable = screen.getByRole("table");
     const toggledWrapper = toggledTable.closest(
@@ -74,7 +74,7 @@ describe("Table", () => {
     expect(toggledTable.getAttribute("data-dn-dividers")).toBe("");
     expect(toggledTable.getAttribute("data-dn-zebra")).toBe("");
     expect(toggledTable.getAttribute("data-dn-row-hover")).toBe("");
-    expect(toggledWrapper.getAttribute("data-dn-border")).toBe("");
+    expect(toggledWrapper.getAttribute("data-dn-border")).toBe("border");
   });
 
   it("always wraps the table in a horizontal ScrollArea", () => {
@@ -109,18 +109,6 @@ describe("Table", () => {
         .closest(".dn-base-ui-table-wrapper")
         ?.classList.contains("custom-table-class"),
     ).toBe(true);
-  });
-
-  it("draws the wrapper border rule from Table.css", () => {
-    expect(tableStyles).toMatch(
-      /\.dn-base-ui-table-wrapper\[data-dn-border\]\s*\{[^}]*outline:\s*1px solid var\(--dn-color-border\);/s,
-    );
-  });
-
-  it("rounds and clips the wrapper regardless of the border prop", () => {
-    expect(tableStyles).toMatch(
-      /\.dn-base-ui-table-wrapper\s*\{[^}]*width:\s*100%;[^}]*overflow:\s*hidden;[^}]*border-radius:\s*var\(--dn-radius-control\);/s,
-    );
   });
 
   it("draws a header-row bottom border regardless of the border or dividers props", () => {

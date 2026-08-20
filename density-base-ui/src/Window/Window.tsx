@@ -29,8 +29,11 @@ export const Window = React.forwardRef<HTMLDivElement, WindowProps>(
       <div
         ref={ref}
         className={rootClassName}
+        data-dn-border="border"
         data-dn-presentation={presentation}
         data-dn-padding={padding}
+        data-dn-radius="sm"
+        data-dn-shadow="md"
         {...rootProps}
       >
         {children}

@@ -15,7 +15,6 @@
   padding: max(0.125rem, calc(var(--dn-size-current-height) * 0.08));
   background: var(--dn-color-surface-hover);
   border: 1px solid transparent;
-  border-radius: 999px;
   transition:
     background 120ms ease,
     border-color 120ms ease;
@@ -27,8 +26,6 @@
   width: calc(var(--dn-size-current-height) * 0.52);
   height: calc(var(--dn-size-current-height) * 0.52);
   background: var(--dn-color-text-secondary);
-  border-radius: 999px;
-  box-shadow: 0 1px 1px var(--dn-color-card-shadow-subtle);
   transform: translateX(0);
   transition:
     background 120ms ease,

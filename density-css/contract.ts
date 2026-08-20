@@ -23,7 +23,6 @@ export const densityPresentations = [
   "label",
   "number",
   "overlay",
-  "panel",
   "pill",
   "separator",
   "table",
@@ -68,6 +67,16 @@ export type DensityPadding = (typeof densityPaddings)[number];
 
 export const densityGaps = ["none", ...densitySizes] as const;
 export type DensityGap = (typeof densityGaps)[number];
+
+/** The outline treatment applied without changing the element's layout dimensions. */
+export const densityBorders = ["none", "border"] as const;
+export type DensityBorder = (typeof densityBorders)[number];
+
+export const densityRadii = ["none", ...densitySizes, "full"] as const;
+export type DensityRadius = (typeof densityRadii)[number];
+
+export const densityShadows = ["none", ...densitySizes] as const;
+export type DensityShadow = (typeof densityShadows)[number];
 
 export const densityLayouts = ["flex", "grid"] as const;
 export type DensityLayout = (typeof densityLayouts)[number];

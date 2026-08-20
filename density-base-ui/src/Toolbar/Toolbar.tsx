@@ -1,6 +1,7 @@
 import * as React from "react";
 import type {
   DensityDepth,
+  DensityBorder,
   DensityPadding,
   DensitySize,
 } from "density-css/contract";
@@ -19,7 +20,7 @@ export type ToolbarProps = Omit<
   padding?: DensityPadding;
 };
 
-export type ToolbarBorder = boolean;
+export type ToolbarBorder = DensityBorder;
 export type ToolbarOrientation = "horizontal" | "vertical";
 
 const horizontalRootStyle = {
@@ -47,7 +48,7 @@ const slotStyle = {
 export const Toolbar = React.forwardRef<HTMLDivElement, ToolbarProps>(
   (props, ref) => {
     const {
-      border = false,
+      border = "none",
       childrenStart,
       childrenMiddle,
       childrenEnd,
@@ -62,10 +63,9 @@ export const Toolbar = React.forwardRef<HTMLDivElement, ToolbarProps>(
     return (
       <div
         ref={ref}
-        data-dn-border={border ? "" : undefined}
+        data-dn-border={border}
         data-dn-depth={depth}
         data-dn-padding={padding}
-        data-dn-presentation="toolbar"
         data-dn-size={size}
         style={{
           ...style,

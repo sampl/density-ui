@@ -53,6 +53,8 @@ export const Popover = (props: PopoverProps) => {
             className="dn-base-ui-popover-popup"
             data-dn-presentation={popupPresentation}
             data-dn-padding={padding}
+            data-dn-radius="sm"
+            data-dn-shadow="md"
           >
             <BasePopover.Arrow className="dn-base-ui-popover-arrow" />
             <Heading

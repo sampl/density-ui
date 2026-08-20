@@ -42,6 +42,7 @@ export const Input = React.forwardRef<
       ref={ref}
       data-dn-emphasis={emphasis}
       data-dn-presentation={presentation}
+      data-dn-radius="sm"
       data-dn-size={size}
       {...inputProps}
     />

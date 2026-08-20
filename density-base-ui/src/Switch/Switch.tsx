@@ -45,8 +45,16 @@ export const Switch = React.forwardRef<
       data-dn-size={size}
       {...rootProps}
     >
-      <span aria-hidden className="dn-base-ui-switch-track">
-        <BaseSwitch.Thumb className="dn-base-ui-switch-thumb" />
+      <span
+        aria-hidden
+        className="dn-base-ui-switch-track"
+        data-dn-radius="full"
+      >
+        <BaseSwitch.Thumb
+          className="dn-base-ui-switch-thumb"
+          data-dn-radius="full"
+          data-dn-shadow="2xs"
+        />
       </span>
       {children == null ? null : (
         <span className="dn-base-ui-switch-label">{children}</span>

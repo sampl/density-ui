@@ -1,10 +1,6 @@
 .dn-base-ui-toast {
   align-items: center;
   animation: dn-base-ui-toast-enter 200ms ease-out;
-  border-radius: var(--dn-radius-control);
-  box-shadow:
-    0 1px 1px var(--dn-color-card-shadow-subtle),
-    0 2px 6px var(--dn-color-card-shadow);
   color: var(--dn-color-text);
   display: grid;
   gap: var(--dn-size-current-gap);

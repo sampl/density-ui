@@ -48,7 +48,7 @@ export function Progress({
           )}
         </div>
       )}
-      <BaseProgress.Track className="dn-base-ui-progress-track">
+      <BaseProgress.Track className="dn-base-ui-progress-track" data-dn-radius="sm">
         <BaseProgress.Indicator className="dn-base-ui-progress-indicator" />
       </BaseProgress.Track>
     </BaseProgress.Root>

@@ -35,6 +35,7 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
         ref={ref}
         data-dn-emphasis={emphasis}
         data-dn-presentation={presentation}
+        data-dn-radius="full"
         data-dn-size={size}
         data-dn-reveal-target={
           hoverVisibility === "always" ? undefined : hoverVisibility

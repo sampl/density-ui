@@ -23,6 +23,7 @@ describe("Textarea", () => {
 
     expect((textarea as HTMLTextAreaElement).value).toBe("First line");
     expect(textarea.getAttribute("data-dn-presentation")).toBe("input");
+    expect(textarea.getAttribute("data-dn-radius")).toBe("sm");
 
     await user.type(textarea, " updated");
 

@@ -5,11 +5,13 @@ import type {
   DensityEmphasis,
   DensityHoverVisibility,
   DensityPresentation,
+  DensityRadius,
   DensitySize,
 } from "density-css/contract";
 
 export type ButtonEmphasis = DensityEmphasis;
 export type ButtonPresentation = Extract<DensityPresentation, "button">;
+export type ButtonRadius = DensityRadius;
 export type ButtonSize = DensitySize;
 export type ButtonHoverVisibility = DensityHoverVisibility;
 
@@ -19,7 +21,7 @@ export type ButtonProps = BaseButtonProps & {
   size?: ButtonSize;
   selected?: boolean;
   destructive?: boolean;
-  rounded?: boolean;
+  radius?: ButtonRadius;
   square?: boolean;
   hoverVisibility?: ButtonHoverVisibility;
 };
@@ -34,7 +36,7 @@ export const Button = React.forwardRef<
     size,
     selected = false,
     destructive = false,
-    rounded = false,
+    radius = "sm",
     square = false,
     hoverVisibility = "always",
     style,
@@ -42,11 +44,10 @@ export const Button = React.forwardRef<
   } = props;
 
   const shapeStyle: React.CSSProperties = {
-    ...(rounded ? { borderRadius: 9999 } : null),
     ...(square ? { aspectRatio: "1 / 1", padding: 0 } : null),
   };
   const buttonStyle: ButtonProps["style"] =
-    rounded || square
+    square
       ? typeof style === "function"
         ? (state) => ({ ...style(state), ...shapeStyle })
         : { ...style, ...shapeStyle }
@@ -57,6 +58,7 @@ export const Button = React.forwardRef<
       ref={ref}
       data-dn-emphasis={emphasis}
       data-dn-presentation={presentation}
+      data-dn-radius={radius}
       data-dn-size={size}
       data-dn-destructive={destructive ? "" : undefined}
       data-selected={selected ? "" : undefined}

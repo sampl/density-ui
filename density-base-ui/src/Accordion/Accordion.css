@@ -28,7 +28,7 @@
 .dn-base-ui-accordion--fill
   .dn-base-ui-accordion-item--scroll[data-open]
   .dn-base-ui-accordion-panel
-  > [data-dn-presentation="panel"] {
+  > * {
   display: flex;
   flex: 1 1 auto;
   min-height: 0;
@@ -58,11 +58,8 @@
   }
 }
 
-.dn-base-ui-accordion-header[data-dn-border] {
+.dn-base-ui-accordion-header[data-dn-border="border"] {
   --dn-button-border: transparent;
-
-  border-radius: 0;
-  outline: 1px solid var(--dn-color-border);
 }
 
 .dn-base-ui-accordion-header[data-dn-depth="1"] {

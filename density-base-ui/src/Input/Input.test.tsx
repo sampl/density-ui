@@ -24,6 +24,7 @@ describe("Input", () => {
 
     expect((input as HTMLInputElement).value).toBe("Ada");
     expect(input.getAttribute("data-dn-presentation")).toBe("input");
+    expect(input.getAttribute("data-dn-radius")).toBe("sm");
     expect(input.getAttribute("data-dn-size")).toBe("lg");
 
     await user.type(input, " Lovelace");

@@ -37,6 +37,7 @@ export const Avatar = React.forwardRef<
     <BaseAvatar.Root
       ref={ref}
       className={rootClassName}
+      data-dn-radius="full"
       data-dn-size={size}
       {...rootProps}
     >

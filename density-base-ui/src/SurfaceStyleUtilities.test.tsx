@@ -3,10 +3,9 @@ import { beforeAll, describe, expect, it } from "vitest";
 
 beforeAll(() => {
   const style = document.createElement("style");
-  style.textContent = readFileSync(
-    "../density-css/src/presentation-panel.css",
-    "utf8",
-  );
+  style.textContent = [
+    readFileSync("../density-css/src/internal.css", "utf8"),
+  ].join("\n");
   document.head.append(style);
 });
 
@@ -38,13 +37,12 @@ const borderDeclarationMatches = (element: HTMLElement) =>
     }),
   );
 
-describe("panel presentation styles", () => {
-  it("uses an outline for bordered panels without adding a layout border", () => {
-    const panel = document.createElement("div");
-    panel.setAttribute("data-dn-presentation", "panel");
-    panel.setAttribute("data-dn-border", "");
+describe("surface style utilities", () => {
+  it("uses an outline for bordered surfaces without adding a layout border", () => {
+    const surface = document.createElement("div");
+    surface.setAttribute("data-dn-border", "border");
 
-    expect(outlineDeclarationMatches(panel)).toBe(true);
-    expect(borderDeclarationMatches(panel)).toBe(false);
+    expect(outlineDeclarationMatches(surface)).toBe(true);
+    expect(borderDeclarationMatches(surface)).toBe(false);
   });
 });

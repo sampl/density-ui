@@ -163,10 +163,30 @@ const themeFoundationVariables = [
     owner: "src/theme.css",
     visibility: "public",
   }),
+  ...["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "full"].map(
+    (size) =>
+      createVariable({
+        name: `--dn-radius-${size}`,
+        category: "Shape",
+        description: `Configures the ${size} corner radius.`,
+        owner: "src/theme.css",
+        visibility: "public",
+      }),
+  ),
+  ...["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"].map(
+    (size) =>
+      createVariable({
+        name: `--dn-shadow-${size}`,
+        category: "Effects",
+        description: `Configures the ${size} surface shadow.`,
+        owner: "src/theme.css",
+        visibility: "public",
+      }),
+  ),
   createVariable({
     name: "--dn-radius-control",
     category: "Shape",
-    description: "Configures the control corner radius.",
+    description: "Legacy control corner-radius alias.",
     owner: "src/theme.css",
     visibility: "public",
   }),

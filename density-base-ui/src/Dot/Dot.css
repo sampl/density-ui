@@ -3,6 +3,5 @@
   flex: 0 0 auto;
   width: calc(var(--dn-size-current-gap) * 0.8);
   height: calc(var(--dn-size-current-gap) * 0.8);
-  border-radius: 999px;
   background: currentColor;
 }

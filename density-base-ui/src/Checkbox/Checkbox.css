@@ -15,8 +15,6 @@
   width: calc(var(--dn-size-current-font) * 1.08);
   min-width: calc(var(--dn-size-current-font) * 1.08);
   height: calc(var(--dn-size-current-font) * 1.08);
-  border: 0;
-  border-radius: calc(var(--dn-radius-control) / 2);
   background: var(--dn-color-surface-hover);
   color: transparent;
   line-height: 1;

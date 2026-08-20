@@ -1,10 +1,5 @@
 :where([data-dn-presentation="card"]) {
   background: var(--dn-color-surface);
-  border: 1px solid var(--dn-color-card-border);
-  border-radius: var(--dn-radius-control);
-  box-shadow:
-    0 1px 1px var(--dn-color-card-shadow-subtle),
-    0 2px 6px var(--dn-color-card-shadow);
   box-sizing: border-box;
   color: var(--dn-color-text);
   font-family: var(--dn-font-family);

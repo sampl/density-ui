@@ -61,8 +61,16 @@ export const RadioGroup = React.forwardRef<
           data-dn-emphasis={emphasis}
           data-dn-size={size}
         >
-          <span aria-hidden className="dn-base-ui-radio-control">
-            <BaseRadio.Indicator className="dn-base-ui-radio-indicator" />
+          <span
+            aria-hidden
+            className="dn-base-ui-radio-control"
+            data-dn-border="none"
+            data-dn-radius="full"
+          >
+            <BaseRadio.Indicator
+              className="dn-base-ui-radio-indicator"
+              data-dn-radius="full"
+            />
           </span>
           <span data-dn-presentation="label">{item.label}</span>
         </BaseRadio.Root>

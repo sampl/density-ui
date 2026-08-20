@@ -119,7 +119,7 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
             aria-label="Send message"
             emphasis={submitEmphasis}
             size={size}
-            rounded
+            radius="full"
             square
             type="submit"
           >

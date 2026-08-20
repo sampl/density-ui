@@ -34,6 +34,7 @@ export const Tooltip = (props: TooltipProps) => {
               className="dn-base-ui-tooltip-popup"
               data-dn-presentation={presentation}
               data-dn-padding={padding}
+              data-dn-radius="full"
             >
               <BaseTooltip.Arrow className="dn-base-ui-tooltip-arrow" />
               {content}

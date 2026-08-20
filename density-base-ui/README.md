@@ -57,6 +57,8 @@ Scopes do not cross React portals or Shadow DOM. Give overlay content explicit `
 
 Component-owned styles live beside the owning component, use `density-css` custom properties for visual values, and use stable `dn-base-ui-*` classes for internal component parts. They must not add new public `data-dn-*` attributes. Move a local rule into `density-css` only after it has a second real consumer and its API can be expressed as a durable, generic Density attribute contract.
 
+Set reusable surface borders, radii, and shadows with `data-dn-border`, `data-dn-radius`, and `data-dn-shadow`, not component-local CSS. `border` is either `"none"` or `"border"`; radius accepts `none`, `2xs` through `3xl`, or `full`; shadow accepts `none` or `2xs` through `3xl`. Local CSS may only retain documented anatomy, state, focus, or proportional-shape exceptions, enforced by the surface-style check.
+
 Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and `toggleDensityDebugMode`. These helpers are browser-safe and return inactive state when `document.body` is unavailable.
 
 ## Components
@@ -137,6 +139,7 @@ Future components should keep the public API high-level:
 - Internal contributors run:
   - `pnpm ts` — checks the public React APIs.
   - `pnpm lint` — ESLint enforces Base UI's controlled-component contract as an error; Stylelint and the Density CSS ESLint plugin report hard-coded colors and font sizes as warnings while the token contract settles; the package check rejects legacy Density-prefixed attributes.
+  - `pnpm lint` also rejects direct reusable `border`, `border-radius`, and `box-shadow` CSS declarations; its small allowlist covers documented anatomy and state exceptions.
   - `pnpm test` — runs Vitest, jsdom, and Testing Library tests that exercise public contracts through user-facing DOM behavior. Runtime tests are split into focused component files, with shared field-label integration coverage kept together. Drawer has coverage for its popup presentation, padding, and content structure.
   - `pnpm spellcheck`
 
@@ -167,6 +170,8 @@ module.exports = {
 - `density-base-ui/eslint-plugin` is an optional authoring plugin for projects that deliberately adopt Base UI's controlled-component API rules; it is not part of the default consumer setup.
 
 > **TODO:** Publish consumer-ready presets, and promote Density token findings in this package from warnings to errors after the remaining styles have been migrated.
+
+> **TODO:** Add a `Frame` option for a fancier shared border.
 
 ---
 

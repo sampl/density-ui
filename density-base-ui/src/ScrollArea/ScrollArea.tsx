@@ -49,7 +49,7 @@ export function ScrollArea({
           className="dn-base-ui-scroll-area-scrollbar"
           orientation="vertical"
         >
-          <BaseScrollArea.Thumb className="dn-base-ui-scroll-area-thumb" />
+          <BaseScrollArea.Thumb className="dn-base-ui-scroll-area-thumb" data-dn-radius="sm" />
         </BaseScrollArea.Scrollbar>
       )}
       {showHorizontalScrollbar && (
@@ -57,7 +57,7 @@ export function ScrollArea({
           className="dn-base-ui-scroll-area-scrollbar"
           orientation="horizontal"
         >
-          <BaseScrollArea.Thumb className="dn-base-ui-scroll-area-thumb" />
+          <BaseScrollArea.Thumb className="dn-base-ui-scroll-area-thumb" data-dn-radius="sm" />
         </BaseScrollArea.Scrollbar>
       )}
       {orientation === "both" && (

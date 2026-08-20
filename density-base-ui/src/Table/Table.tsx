@@ -1,5 +1,5 @@
 import * as React from "react";
-import type { DensitySize } from "density-css/contract";
+import type { DensityBorder, DensitySize } from "density-css/contract";
 import { ScrollArea, type ScrollAreaScrollbarVisibility } from "../ScrollArea/ScrollArea";
 import "./Table.css";
 
@@ -20,7 +20,7 @@ export type TableProps = {
   dividers?: boolean;
   zebra?: boolean;
   hover?: boolean;
-  border?: boolean;
+  border?: DensityBorder;
   scrollbarVisibility?: TableScrollbarVisibility;
   className?: string;
   style?: React.CSSProperties;
@@ -33,7 +33,7 @@ export function Table({
   dividers = false,
   zebra = false,
   hover = false,
-  border = false,
+  border = "none",
   scrollbarVisibility = "hover",
   className,
   style,
@@ -46,7 +46,8 @@ export function Table({
   return (
     <div
       className={wrapperClassNames.join(" ")}
-      data-dn-border={border ? "" : undefined}
+      data-dn-border={border}
+      data-dn-radius="sm"
       style={style}
     >
       <ScrollArea

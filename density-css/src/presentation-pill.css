@@ -6,7 +6,6 @@
   align-items: center;
   background: var(--dn-emphasis-pill-background, var(--dn-color-surface-hover));
   border: 1px solid var(--dn-emphasis-pill-border, transparent);
-  border-radius: var(--dn-radius-control);
   box-sizing: border-box;
   color: var(--dn-emphasis-pill-color, var(--dn-color-text-secondary));
   display: inline-flex;

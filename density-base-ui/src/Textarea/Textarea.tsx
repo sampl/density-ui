@@ -39,6 +39,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         ref={ref}
         data-dn-emphasis={emphasis}
         data-dn-presentation={presentation}
+        data-dn-radius="sm"
         data-dn-size={size}
         {...textareaProps}
       />

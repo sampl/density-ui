@@ -69,6 +69,8 @@ export const ContextMenu = (props: ContextMenuProps) => {
             data-dn-depth={depth}
             data-dn-presentation={popupPresentation}
             data-dn-padding={padding}
+            data-dn-radius="sm"
+            data-dn-shadow="md"
           >
             {items.map((item) => {
               if (item.type === "separator") {

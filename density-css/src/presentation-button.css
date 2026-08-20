@@ -11,7 +11,6 @@
   );
   border: 1px solid
     var(--dn-button-border, var(--dn-color-button-secondary-normal-border));
-  border-radius: var(--dn-radius-control);
   box-sizing: border-box;
   color: var(--dn-button-text, var(--dn-color-button-secondary-normal-text));
   cursor: default;
@@ -32,6 +31,12 @@
     color 120ms ease;
   user-select: none;
   white-space: nowrap;
+}
+
+/* Presentation-only buttons retain the standard control shape; an explicit
+   surface utility remains the authoritative radius when callers provide one. */
+:where([data-dn-presentation="button"]:not([data-dn-radius])) {
+  border-radius: var(--dn-radius-sm);
 }
 
 :where([data-dn-presentation="button"] :is(svg, [data-dn-icon])) {

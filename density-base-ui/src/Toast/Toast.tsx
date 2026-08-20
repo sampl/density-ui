@@ -35,6 +35,8 @@ export function Toast({
     <div
       className="dn-base-ui-toast"
       data-dn-depth={depth}
+      data-dn-radius="sm"
+      data-dn-shadow="md"
       data-dn-size={size}
       role="status"
     >

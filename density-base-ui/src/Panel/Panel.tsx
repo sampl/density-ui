@@ -1,6 +1,7 @@
 import * as React from "react";
 import type {
   DensityDepth,
+  DensityBorder,
   DensityEmphasis,
   DensityGap,
   DensityPadding,
@@ -13,7 +14,7 @@ import "./Panel.css";
 export type PanelOrientation = "horizontal" | "vertical";
 export type PanelDepth = DensityDepth;
 export type PanelGap = DensityGap;
-export type PanelBorder = boolean;
+export type PanelBorder = DensityBorder;
 export type PanelSize = DensitySize;
 export type PanelScroll = boolean;
 export type PanelScrollbarVisibility = ScrollAreaScrollbarVisibility;
@@ -34,7 +35,7 @@ export type PanelProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> & {
 export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
   function Panel(
     {
-      border = false,
+      border = "none",
       depth = "1",
       emphasis,
       gap,
@@ -51,13 +52,10 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
     ref,
   ) {
     const resolvedPadding = padding ?? "md";
-    const borderAttribute = border ? "" : undefined;
-
     return (
       <View
         ref={ref}
-        data-dn-border={borderAttribute}
-        data-dn-presentation="panel"
+        data-dn-border={border}
         depth={depth}
         emphasis={emphasis}
         gap={gap}

@@ -41,6 +41,24 @@ describe("Popover", () => {
           ?.getAttribute("data-dn-presentation"),
       ).toBe("overlay");
       expect(
+        screen
+          .getByText("Popover content")
+          .closest(".dn-base-ui-popover-popup")
+          ?.getAttribute("data-dn-border"),
+      ).toBeNull();
+      expect(
+        screen
+          .getByText("Popover content")
+          .closest(".dn-base-ui-popover-popup")
+          ?.getAttribute("data-dn-radius"),
+      ).toBe("sm");
+      expect(
+        screen
+          .getByText("Popover content")
+          .closest(".dn-base-ui-popover-popup")
+          ?.getAttribute("data-dn-shadow"),
+      ).toBe("md");
+      expect(
         screen.getByText("Project details").closest(".dn-base-ui-heading"),
       ).toBeTruthy();
       expect(

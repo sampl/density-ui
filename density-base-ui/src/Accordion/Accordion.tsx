@@ -92,7 +92,8 @@ export const Accordion = React.forwardRef<
                 as={BaseAccordion.Trigger}
                 className="dn-base-ui-accordion-header"
                 data-dn-depth={item.depth ?? headerDepth}
-                data-dn-border=""
+                data-dn-border="border"
+                data-dn-radius="none"
                 title={item.label}
                 childrenStart={
                   <>
@@ -114,7 +115,7 @@ export const Accordion = React.forwardRef<
                 depth={panelDepth}
                 padding={item.panelPadding ?? "sm"}
                 scroll={item.scroll}
-                border
+                border="border"
               >
                 {item.content}
               </Panel>

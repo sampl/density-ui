@@ -69,7 +69,6 @@
     width: 2.5rem;
     height: 0.25rem;
     margin: 0.5rem auto 0;
-    border-radius: var(--dn-radius-control);
     background: var(--dn-color-border-strong);
     touch-action: pan-x;
   }
