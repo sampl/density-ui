@@ -5,11 +5,11 @@ import type {
   DensityTabStyle,
 } from "density-css/contract";
 import * as React from "react";
-import "./PageNavigation.css";
+import "./Navigation.css";
 
-export type PageNavigationOrientation = "horizontal" | "vertical";
+export type NavigationOrientation = "horizontal" | "vertical";
 
-export type PageNavigationItem = {
+export type NavigationItem = {
   id: string;
   label: React.ReactNode;
   href?: string;
@@ -18,14 +18,14 @@ export type PageNavigationItem = {
   childrenEnd?: React.ReactNode;
 };
 
-export type PageNavigationProps = Omit<
+export type NavigationProps = Omit<
   React.HTMLAttributes<HTMLElement>,
   "children" | "onChange"
 > & {
-  items: PageNavigationItem[];
+  items: NavigationItem[];
   activeId: string;
   onActiveIdChange?: (id: string) => void;
-  orientation?: PageNavigationOrientation;
+  orientation?: NavigationOrientation;
   depth?: DensityDepth;
   size?: DensitySize;
   tabStyle?: DensityTabStyle;
@@ -34,45 +34,45 @@ export type PageNavigationProps = Omit<
 
 const getClassName = (className: string | undefined) =>
   className
-    ? `dn-base-ui-page-navigation ${className}`
-    : "dn-base-ui-page-navigation";
+    ? `dn-base-ui-navigation ${className}`
+    : "dn-base-ui-navigation";
 
-const getItemControlClassName = (item: PageNavigationItem) => {
-  const classNames = ["dn-base-ui-page-navigation-control"];
+const getItemControlClassName = (item: NavigationItem) => {
+  const classNames = ["dn-base-ui-navigation-control"];
 
   if (item.childrenStart != null) {
-    classNames.push("dn-base-ui-page-navigation-control-has-start");
+    classNames.push("dn-base-ui-navigation-control-has-start");
   }
   if (item.childrenEnd != null) {
-    classNames.push("dn-base-ui-page-navigation-control-has-end");
+    classNames.push("dn-base-ui-navigation-control-has-end");
   }
 
   return classNames.join(" ");
 };
 
-const renderItemContent = (item: PageNavigationItem) => (
+const renderItemContent = (item: NavigationItem) => (
   <>
     {item.childrenStart != null ? (
-      <span className="dn-base-ui-page-navigation-start">
+      <span className="dn-base-ui-navigation-start">
         {item.childrenStart}
       </span>
     ) : null}
     <span
-      className="dn-base-ui-page-navigation-label"
+      className="dn-base-ui-navigation-label"
       data-dn-presentation="label"
     >
       {item.label}
     </span>
     {item.childrenEnd != null ? (
-      <span className="dn-base-ui-page-navigation-end">{item.childrenEnd}</span>
+      <span className="dn-base-ui-navigation-end">{item.childrenEnd}</span>
     ) : null}
   </>
 );
 
-export const PageNavigation = React.forwardRef<
+export const Navigation = React.forwardRef<
   HTMLElement,
-  PageNavigationProps
->(function PageNavigation(
+  NavigationProps
+>(function Navigation(
   {
     items,
     activeId,
@@ -89,7 +89,7 @@ export const PageNavigation = React.forwardRef<
 ) {
   const navigationList = (
     <ul
-      className="dn-base-ui-page-navigation-list"
+      className="dn-base-ui-navigation-list"
       data-dn-gap={gap}
       data-dn-orientation={orientation}
       data-dn-presentation={
@@ -112,7 +112,7 @@ export const PageNavigation = React.forwardRef<
         };
 
         return (
-          <li key={item.id} className="dn-base-ui-page-navigation-item">
+          <li key={item.id} className="dn-base-ui-navigation-item">
             {item.href != null ? (
               <a
                 {...sharedProps}

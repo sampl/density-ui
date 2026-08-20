@@ -53,7 +53,7 @@ describe("Dialog", () => {
 
     const title = screen.getByText("Edit project");
     const description = screen.getByText("Change project settings");
-    const heading = title.closest(".dn-base-ui-section-title");
+    const heading = title.closest(".dn-base-ui-heading");
     expect(heading?.getAttribute("data-dn-padding")).toBe("md");
     expect(heading?.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(heading?.getAttribute("data-dn-size")).toBe("lg");
@@ -61,7 +61,7 @@ describe("Dialog", () => {
     expect(title.tagName).toBe("H2");
     expect(description.tagName).toBe("P");
     expect(
-      description.closest(".dn-base-ui-section-title-subtitle"),
+      description.closest(".dn-base-ui-heading-subtitle"),
     ).toBeTruthy();
 
     await user.click(screen.getByRole("button", { name: "Save changes" }));

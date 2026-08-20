@@ -4,7 +4,7 @@
   position: relative;
   width: 100%;
 }
-.dn-base-ui-chart > .dn-base-ui-section-title {
+.dn-base-ui-chart > .dn-base-ui-heading {
   font-family: var(--dn-font-family);
   margin-block-end: var(--dn-size-current-gap);
   padding: 0;

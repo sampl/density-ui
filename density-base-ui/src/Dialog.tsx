@@ -7,7 +7,7 @@ import type {
   DensitySize,
 } from "density-css/contract";
 import "./Dialog.css";
-import { SectionTitle } from "./SectionTitle";
+import { Heading } from "./Heading";
 
 export type DialogButtonEmphasis = DensityEmphasis;
 export type DialogButtonPresentation = Extract<DensityPresentation, "button">;
@@ -72,7 +72,7 @@ export const Dialog = (props: DialogProps) => {
           data-dn-padding={padding}
           data-dn-size={size}
         >
-          <SectionTitle
+          <Heading
             title={
               title != null ? (
                 <BaseDialog.Title>{title}</BaseDialog.Title>

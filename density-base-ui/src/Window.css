@@ -1,9 +1,9 @@
 /*
- * WindowMockup owns its app-window shell layout locally; shared surface styling
+ * Window owns its app-window shell layout locally; shared surface styling
  * stays in density-css and is consumed through presentation attributes.
  */
 
-.dn-base-ui-window-mockup {
+.dn-base-ui-window {
   display: flex;
   min-height: 14rem;
   overflow: hidden;

@@ -7,7 +7,7 @@ import type {
   DensitySize,
 } from "density-css/contract";
 import "./Drawer.css";
-import { SectionTitle } from "./SectionTitle";
+import { Heading } from "./Heading";
 
 export type DrawerButtonEmphasis = DensityEmphasis;
 export type DrawerButtonPresentation = Extract<DensityPresentation, "button">;
@@ -78,7 +78,7 @@ export const Drawer = (props: DrawerProps) => {
               className="dn-base-ui-drawer-content"
               data-base-ui-swipe-ignore=""
             >
-              <SectionTitle
+              <Heading
                 title={
                   title != null ? (
                     <BaseDrawer.Title>{title}</BaseDrawer.Title>

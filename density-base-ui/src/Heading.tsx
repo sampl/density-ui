@@ -1,8 +1,8 @@
 import * as React from "react";
 import type { DensityEmphasis, DensitySize } from "density-css/contract";
-import "./SectionTitle.css";
+import "./Heading.css";
 
-export type SectionTitleProps = {
+export type HeadingProps = {
   title?: React.ReactNode;
   subtitle?: React.ReactNode;
   childrenStart?: React.ReactNode;
@@ -11,14 +11,14 @@ export type SectionTitleProps = {
   size?: DensitySize;
 };
 
-export function SectionTitle({
+export function Heading({
   title,
   subtitle,
   childrenStart,
   childrenEnd,
   emphasis,
   size,
-}: SectionTitleProps) {
+}: HeadingProps) {
   if (
     title == null &&
     subtitle == null &&
@@ -30,18 +30,18 @@ export function SectionTitle({
 
   return (
     <div
-      className="dn-base-ui-section-title"
+      className="dn-base-ui-heading"
       data-dn-emphasis={emphasis}
       data-dn-padding="md"
       data-dn-size={size}
     >
       {childrenStart != null ? (
-        <div className="dn-base-ui-section-title-start">{childrenStart}</div>
+        <div className="dn-base-ui-heading-start">{childrenStart}</div>
       ) : null}
-      <div className="dn-base-ui-section-title-content">
+      <div className="dn-base-ui-heading-content">
         {title != null ? (
           <div
-            className="dn-base-ui-section-title-title"
+            className="dn-base-ui-heading-title"
             data-dn-presentation="label"
           >
             {title}
@@ -49,7 +49,7 @@ export function SectionTitle({
         ) : null}
         {subtitle != null ? (
           <div
-            className="dn-base-ui-section-title-subtitle"
+            className="dn-base-ui-heading-subtitle"
             data-dn-presentation="label"
           >
             {subtitle}
@@ -57,7 +57,7 @@ export function SectionTitle({
         ) : null}
       </div>
       {childrenEnd != null ? (
-        <div className="dn-base-ui-section-title-end">{childrenEnd}</div>
+        <div className="dn-base-ui-heading-end">{childrenEnd}</div>
       ) : null}
     </div>
   );

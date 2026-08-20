@@ -1,18 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { LoadingSpinner } from "./index";
+import { Spinner } from "./index";
 
-describe("LoadingSpinner", () => {
+describe("Spinner", () => {
   it("is hidden from assistive technology when unlabeled", () => {
-    const { container } = render(<LoadingSpinner />);
+    const { container } = render(<Spinner />);
 
-    const spinner = container.querySelector(".dn-base-ui-loading-spinner");
+    const spinner = container.querySelector(".dn-base-ui-spinner");
     expect(spinner?.getAttribute("aria-hidden")).toBe("true");
     expect(spinner?.hasAttribute("role")).toBe(false);
   });
 
   it("uses status semantics and Density attrs when labeled", () => {
-    render(<LoadingSpinner label="Syncing" size="sm" orientation="vertical" />);
+    render(<Spinner label="Syncing" size="sm" orientation="vertical" />);
 
     const spinner = screen.getByRole("status");
     expect(spinner.hasAttribute("data-dn-emphasis")).toBe(false);
@@ -22,10 +22,10 @@ describe("LoadingSpinner", () => {
   });
 
   it("renders supplied labels visibly", () => {
-    render(<LoadingSpinner label="Loading" />);
+    render(<Spinner label="Loading" />);
 
     expect(screen.getByText("Loading").className).toBe(
-      "dn-base-ui-loading-spinner-label",
+      "dn-base-ui-spinner-label",
     );
   });
 });

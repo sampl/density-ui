@@ -1,7 +1,7 @@
 import * as React from "react";
 import type { ChartProps } from "./chartTypes";
-import { LoadingSpinner } from "./LoadingSpinner";
-import { SectionTitle } from "./SectionTitle";
+import { Spinner } from "./Spinner";
+import { Heading } from "./Heading";
 import "./Chart.css";
 
 export const CHART_WIDTH = 480;
@@ -91,7 +91,7 @@ export function ChartFrame({
       }
     >
       {!spark ? (
-        <SectionTitle
+        <Heading
           title={title}
           subtitle={subtitle}
           childrenStart={childrenStart}
@@ -124,7 +124,7 @@ export function ChartFrame({
             data-dn-size={size}
             role="status"
           >
-            <LoadingSpinner size={size} />
+            <Spinner size={size} />
           </div>
         )}
       </div>

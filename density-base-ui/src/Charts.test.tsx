@@ -217,13 +217,13 @@ describe("charts", () => {
         '.dn-base-ui-chart-axes [data-dn-presentation="label"]',
       );
 
-      const heading = title.closest(".dn-base-ui-section-title");
+      const heading = title.closest(".dn-base-ui-heading");
       expect(heading?.getAttribute("data-dn-emphasis")).toBe("primary");
       expect(heading?.getAttribute("data-dn-size")).toBe(size);
-      expect(subtitle.closest(".dn-base-ui-section-title")).toBe(heading);
+      expect(subtitle.closest(".dn-base-ui-heading")).toBe(heading);
       expect(screen.getByText("Start")).toBeTruthy();
       expect(screen.getByText("End").className).toBe(
-        "dn-base-ui-section-title-end",
+        "dn-base-ui-heading-end",
       );
       expect(axisLabels.length).toBeGreaterThan(0);
       axisLabels.forEach((label) => {
@@ -291,10 +291,10 @@ describe("charts", () => {
   });
 
   it("aligns chart heading end content to the trailing edge", () => {
-    const sectionTitleCss = readFileSync("./src/SectionTitle.css", "utf8");
+    const headingCss = readFileSync("./src/Heading.css", "utf8");
 
-    expect(sectionTitleCss).toMatch(
-      /\.dn-base-ui-section-title-end\s*\{[^}]*justify-self: end;/s,
+    expect(headingCss).toMatch(
+      /\.dn-base-ui-heading-end\s*\{[^}]*justify-self: end;/s,
     );
   });
 

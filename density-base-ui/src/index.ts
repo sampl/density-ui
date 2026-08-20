@@ -142,32 +142,32 @@ export { Label } from "./Label";
 export type { LabelEmphasis, LabelHoverVisibility, LabelProps } from "./Label";
 export { ListItem } from "./ListItem";
 export type { ListItemProps, ListItemSize } from "./ListItem";
-export { LoadingSpinner } from "./LoadingSpinner";
+export { Spinner } from "./Spinner";
 export type {
-  LoadingSpinnerOrientation,
-  LoadingSpinnerProps,
-  LoadingSpinnerSize,
-} from "./LoadingSpinner";
+  SpinnerOrientation,
+  SpinnerProps,
+  SpinnerSize,
+} from "./Spinner";
 export { MacTrafficLights } from "./MacTrafficLights";
 export type {
   MacTrafficLightAction,
   MacTrafficLightsProps,
   MacTrafficLightsVariant,
 } from "./MacTrafficLights";
-export { WindowMockup } from "./WindowMockup";
+export { Window } from "./Window";
 export type {
-  WindowMockupPadding,
-  WindowMockupPresentation,
-  WindowMockupProps,
-} from "./WindowMockup";
+  WindowPadding,
+  WindowPresentation,
+  WindowProps,
+} from "./Window";
 export { Tabs } from "./Tabs";
 export type { TabsItem, TabsProps } from "./Tabs";
-export { PageNavigation } from "./PageNavigation";
+export { Navigation } from "./Navigation";
 export type {
-  PageNavigationItem,
-  PageNavigationOrientation,
-  PageNavigationProps,
-} from "./PageNavigation";
+  NavigationItem,
+  NavigationOrientation,
+  NavigationProps,
+} from "./Navigation";
 export { Panel } from "./Panel";
 export type {
   PanelBorder,
@@ -245,8 +245,8 @@ export { Slider } from "./Slider";
 export type { SliderProps, SliderSize } from "./Slider";
 export { Switch } from "./Switch";
 export type { SwitchEmphasis, SwitchProps, SwitchSize } from "./Switch";
-export { SectionTitle } from "./SectionTitle";
-export type { SectionTitleProps } from "./SectionTitle";
+export { Heading } from "./Heading";
+export type { HeadingProps } from "./Heading";
 export { Textarea } from "./Textarea";
 export type {
   TextareaPresentation,

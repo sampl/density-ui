@@ -2,17 +2,17 @@ import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { PageNavigation } from "./index";
+import { Navigation } from "./index";
 
-const pageNavigationStyles = readFileSync("./src/PageNavigation.css", "utf8");
+const navigationStyles = readFileSync("./src/Navigation.css", "utf8");
 
-describe("PageNavigation", () => {
+describe("Navigation", () => {
   it("renders horizontal navigation with controlled button items", async () => {
     const onActiveIdChange = vi.fn();
     const user = userEvent.setup();
 
     render(
-      <PageNavigation
+      <Navigation
         activeId="overview"
         aria-label="Project navigation"
         items={[
@@ -33,7 +33,7 @@ describe("PageNavigation", () => {
 
     expect(navigation.getAttribute("data-dn-orientation")).toBe("horizontal");
     expect(navigation.hasAttribute("data-dn-depth")).toBe(false);
-    expect(navigation.className).toBe("dn-base-ui-page-navigation");
+    expect(navigation.className).toBe("dn-base-ui-navigation");
     expect(navigation.style.width).toBe("");
     expect(overview.getAttribute("aria-current")).toBe("page");
     expect(overview.getAttribute("data-selected")).toBe("");
@@ -58,7 +58,7 @@ describe("PageNavigation", () => {
     const user = userEvent.setup();
 
     render(
-      <PageNavigation
+      <Navigation
         activeId="traffic"
         aria-label="Dashboard sections"
         orientation="vertical"
@@ -103,7 +103,7 @@ describe("PageNavigation", () => {
 
   it("passes its explicit size to every item control", () => {
     render(
-      <PageNavigation
+      <Navigation
         activeId="overview"
         aria-label="Project navigation"
         items={[{ id: "overview", label: "Overview" }]}
@@ -123,7 +123,7 @@ describe("PageNavigation", () => {
 
   it("uses the requested shared tab presentation", () => {
     render(
-      <PageNavigation
+      <Navigation
         activeId="overview"
         aria-label="Project navigation"
         tabStyle="physical-tab"
@@ -144,7 +144,7 @@ describe("PageNavigation", () => {
 
   it("only adds grid columns and gaps for supplied item slots", () => {
     render(
-      <PageNavigation
+      <Navigation
         activeId="label"
         aria-label="Slot-aware navigation"
         items={[
@@ -162,37 +162,37 @@ describe("PageNavigation", () => {
     );
 
     expect(screen.getByRole("button", { name: "Label" }).className).toBe(
-      "dn-base-ui-page-navigation-control",
+      "dn-base-ui-navigation-control",
     );
     expect(screen.getByRole("button", { name: "S Start" }).className).toBe(
-      "dn-base-ui-page-navigation-control dn-base-ui-page-navigation-control-has-start",
+      "dn-base-ui-navigation-control dn-base-ui-navigation-control-has-start",
     );
     expect(screen.getByRole("button", { name: "End E" }).className).toBe(
-      "dn-base-ui-page-navigation-control dn-base-ui-page-navigation-control-has-end",
+      "dn-base-ui-navigation-control dn-base-ui-navigation-control-has-end",
     );
     expect(screen.getByRole("button", { name: "S Both E" }).className).toBe(
-      "dn-base-ui-page-navigation-control dn-base-ui-page-navigation-control-has-start dn-base-ui-page-navigation-control-has-end",
+      "dn-base-ui-navigation-control dn-base-ui-navigation-control-has-start dn-base-ui-navigation-control-has-end",
     );
-    expect(pageNavigationStyles).toMatch(
-      /\.dn-base-ui-page-navigation-control\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\);[^}]*\}/s,
+    expect(navigationStyles).toMatch(
+      /\.dn-base-ui-navigation-control\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\);[^}]*\}/s,
     );
-    expect(pageNavigationStyles).toMatch(
-      /\.dn-base-ui-page-navigation\[data-dn-orientation="vertical"\]\s*\.dn-base-ui-page-navigation-list\s*\{[^}]*width:\s*100%;[^}]*flex-direction:\s*column;[^}]*align-items:\s*stretch;[^}]*\}/s,
+    expect(navigationStyles).toMatch(
+      /\.dn-base-ui-navigation\[data-dn-orientation="vertical"\]\s*\.dn-base-ui-navigation-list\s*\{[^}]*width:\s*100%;[^}]*flex-direction:\s*column;[^}]*align-items:\s*stretch;[^}]*\}/s,
     );
-    expect(pageNavigationStyles).toMatch(
-      /\.dn-base-ui-page-navigation\[data-dn-orientation="vertical"\]\s*\.dn-base-ui-page-navigation-list:not\(\[data-dn-gap\]\):not\(\s*\[data-dn-presentation="physical-tabs"\]\s*\)\s*\{[^}]*gap:\s*0\.375rem;[^}]*\}/s,
+    expect(navigationStyles).toMatch(
+      /\.dn-base-ui-navigation\[data-dn-orientation="vertical"\]\s*\.dn-base-ui-navigation-list:not\(\[data-dn-gap\]\):not\(\s*\[data-dn-presentation="physical-tabs"\]\s*\)\s*\{[^}]*gap:\s*0\.375rem;[^}]*\}/s,
     );
-    expect(pageNavigationStyles).toMatch(
-      /\.dn-base-ui-page-navigation\[data-dn-orientation="vertical"\]\s*\{[^}]*width:\s*100%;[^}]*\}/s,
+    expect(navigationStyles).toMatch(
+      /\.dn-base-ui-navigation\[data-dn-orientation="vertical"\]\s*\{[^}]*width:\s*100%;[^}]*\}/s,
     );
-    expect(pageNavigationStyles).toMatch(
-      /\.dn-base-ui-page-navigation\[data-dn-orientation="vertical"\]\s*\.dn-base-ui-page-navigation-control\s*\{[^}]*width:\s*100%;[^}]*\}/s,
+    expect(navigationStyles).toMatch(
+      /\.dn-base-ui-navigation\[data-dn-orientation="vertical"\]\s*\.dn-base-ui-navigation-control\s*\{[^}]*width:\s*100%;[^}]*\}/s,
     );
-    expect(pageNavigationStyles).not.toMatch(
-      /\.dn-base-ui-page-navigation-control\[aria-current="page"\]\s*\{[^}]*font-weight:/s,
+    expect(navigationStyles).not.toMatch(
+      /\.dn-base-ui-navigation-control\[aria-current="page"\]\s*\{[^}]*font-weight:/s,
     );
-    expect(pageNavigationStyles).not.toMatch(
-      /\.dn-base-ui-page-navigation-control\s*\{[^}]*color:/s,
+    expect(navigationStyles).not.toMatch(
+      /\.dn-base-ui-navigation-control\s*\{[^}]*color:/s,
     );
   });
 });

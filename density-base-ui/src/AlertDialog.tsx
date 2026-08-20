@@ -7,7 +7,7 @@ import type {
   DensitySize,
 } from "density-css/contract";
 import "./AlertDialog.css";
-import { SectionTitle } from "./SectionTitle";
+import { Heading } from "./Heading";
 
 export type AlertDialogButtonEmphasis = DensityEmphasis;
 export type AlertDialogButtonPresentation = Extract<
@@ -83,7 +83,7 @@ export const AlertDialog = (props: AlertDialogProps) => {
           data-dn-padding={padding}
           data-dn-size={size}
         >
-          <SectionTitle
+          <Heading
             title={
               title != null ? (
                 <BaseAlertDialog.Title>{title}</BaseAlertDialog.Title>

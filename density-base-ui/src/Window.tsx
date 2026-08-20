@@ -1,16 +1,16 @@
 import * as React from "react";
 import type { DensityPadding, DensityPresentation } from "density-css/contract";
-import "./WindowMockup.css";
+import "./Window.css";
 
-export type WindowMockupPresentation = Extract<DensityPresentation, "overlay">;
-export type WindowMockupPadding = DensityPadding;
+export type WindowPresentation = Extract<DensityPresentation, "overlay">;
+export type WindowPadding = DensityPadding;
 
-export type WindowMockupProps = React.ComponentPropsWithoutRef<"div"> & {
-  presentation?: WindowMockupPresentation;
-  padding?: WindowMockupPadding;
+export type WindowProps = React.ComponentPropsWithoutRef<"div"> & {
+  presentation?: WindowPresentation;
+  padding?: WindowPadding;
 };
 
-export const WindowMockup = React.forwardRef<HTMLDivElement, WindowMockupProps>(
+export const Window = React.forwardRef<HTMLDivElement, WindowProps>(
   (props, ref) => {
     const {
       className,
@@ -22,8 +22,8 @@ export const WindowMockup = React.forwardRef<HTMLDivElement, WindowMockupProps>(
 
     const rootClassName =
       className == null
-        ? "dn-base-ui-window-mockup"
-        : `dn-base-ui-window-mockup ${className}`;
+        ? "dn-base-ui-window"
+        : `dn-base-ui-window ${className}`;
 
     return (
       <div
@@ -39,4 +39,4 @@ export const WindowMockup = React.forwardRef<HTMLDivElement, WindowMockupProps>(
   },
 );
 
-WindowMockup.displayName = "WindowMockup";
+Window.displayName = "Window";

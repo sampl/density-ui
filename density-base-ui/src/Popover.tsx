@@ -7,7 +7,7 @@ import type {
   DensitySize,
 } from "density-css/contract";
 import "./Popover.css";
-import { SectionTitle } from "./SectionTitle";
+import { Heading } from "./Heading";
 
 export type PopoverButtonEmphasis = DensityEmphasis;
 export type PopoverButtonPresentation = Extract<DensityPresentation, "button">;
@@ -55,7 +55,7 @@ export const Popover = (props: PopoverProps) => {
             data-dn-padding={padding}
           >
             <BasePopover.Arrow className="dn-base-ui-popover-arrow" />
-            <SectionTitle
+            <Heading
               title={
                 title != null ? (
                   <BasePopover.Title>{title}</BasePopover.Title>

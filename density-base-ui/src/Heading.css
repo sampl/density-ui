@@ -1,4 +1,4 @@
-.dn-base-ui-section-title {
+.dn-base-ui-heading {
   align-items: start;
   display: grid;
   column-gap: var(--dn-size-current-gap);
@@ -7,36 +7,36 @@
   width: 100%;
 }
 
-.dn-base-ui-section-title-content {
+.dn-base-ui-heading-content {
   min-width: 0;
 }
 
-.dn-base-ui-section-title-title {
+.dn-base-ui-heading-title {
   color: var(--dn-color-text);
   font-weight: 500;
   margin: 0 0 0.125rem;
 }
 
-.dn-base-ui-section-title-title > :where(h1, h2, h3, h4, h5, h6),
-.dn-base-ui-section-title-subtitle > p {
+.dn-base-ui-heading-title > :where(h1, h2, h3, h4, h5, h6),
+.dn-base-ui-heading-subtitle > p {
   font-size: inherit;
   font-weight: inherit;
   line-height: inherit;
   margin: 0;
 }
 
-.dn-base-ui-section-title-subtitle {
+.dn-base-ui-heading-subtitle {
   color: var(--dn-color-text-secondary);
   font-size: var(--dn-size-step-down-font);
   line-height: var(--dn-size-step-down-line);
   margin: 0 0 0.125rem;
 }
 
-.dn-base-ui-section-title-start,
-.dn-base-ui-section-title-end {
+.dn-base-ui-heading-start,
+.dn-base-ui-heading-end {
   align-self: center;
 }
 
-.dn-base-ui-section-title-end {
+.dn-base-ui-heading-end {
   justify-self: end;
 }

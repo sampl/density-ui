@@ -2,12 +2,12 @@ import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { densitySizes } from "density-css/contract";
-import { SectionTitle } from "./index";
+import { Heading } from "./index";
 
-describe("SectionTitle", () => {
+describe("Heading", () => {
   it("renders title, subtitle, and start and end slots", () => {
     const { container } = render(
-      <SectionTitle
+      <Heading
         title="Weekly visitors"
         subtitle="Compared with last week"
         childrenStart="Start"
@@ -27,47 +27,47 @@ describe("SectionTitle", () => {
     expect(screen.getByText("End")).toBeTruthy();
     expect(
       container
-        .querySelector(".dn-base-ui-section-title")
+        .querySelector(".dn-base-ui-heading")
         ?.getAttribute("data-dn-padding"),
     ).toBe("md");
   });
 
   it("fills its available width and keeps its main and end content separated", () => {
-    const sectionTitleStyles = readFileSync("./src/SectionTitle.css", "utf8");
+    const headingStyles = readFileSync("./src/Heading.css", "utf8");
 
-    expect(sectionTitleStyles).toContain("width: 100%");
-    expect(sectionTitleStyles).toContain(
+    expect(headingStyles).toContain("width: 100%");
+    expect(headingStyles).toContain(
       "column-gap: var(--dn-size-current-gap)",
     );
   });
 
   it.each(densitySizes)("renders explicit %s size", (size) => {
     const { container } = render(
-      <SectionTitle size={size} subtitle={`${size} subtitle`} title={size} />,
+      <Heading size={size} subtitle={`${size} subtitle`} title={size} />,
     );
 
-    const sectionTitle = container.querySelector(".dn-base-ui-section-title");
+    const heading = container.querySelector(".dn-base-ui-heading");
     const title = screen.getByText(size);
     const subtitle = screen.getByText(`${size} subtitle`);
 
-    expect(sectionTitle?.getAttribute("data-dn-size")).toBe(size);
+    expect(heading?.getAttribute("data-dn-size")).toBe(size);
     expect(title.getAttribute("data-dn-presentation")).toBe("label");
     expect(subtitle.getAttribute("data-dn-presentation")).toBe("label");
   });
 
   it("uses current label typography for titles and step-down typography for subtitles", () => {
-    const sectionTitleStyles = readFileSync("./src/SectionTitle.css", "utf8");
+    const headingStyles = readFileSync("./src/Heading.css", "utf8");
 
-    expect(sectionTitleStyles).not.toContain("font: inherit");
-    expect(sectionTitleStyles).toMatch(
-      /\.dn-base-ui-section-title-subtitle\s*\{[^}]*font-size: var\(--dn-size-step-down-font\);[^}]*line-height: var\(--dn-size-step-down-line\);/s,
+    expect(headingStyles).not.toContain("font: inherit");
+    expect(headingStyles).toMatch(
+      /\.dn-base-ui-heading-subtitle\s*\{[^}]*font-size: var\(--dn-size-step-down-font\);[^}]*line-height: var\(--dn-size-step-down-line\);/s,
     );
-    expect(sectionTitleStyles).toContain("font-weight: 500");
-    expect(sectionTitleStyles).toContain(
-      ".dn-base-ui-section-title-title > :where(h1, h2, h3, h4, h5, h6)",
+    expect(headingStyles).toContain("font-weight: 500");
+    expect(headingStyles).toContain(
+      ".dn-base-ui-heading-title > :where(h1, h2, h3, h4, h5, h6)",
     );
-    expect(sectionTitleStyles).toContain(
-      ".dn-base-ui-section-title-subtitle > p",
+    expect(headingStyles).toContain(
+      ".dn-base-ui-heading-subtitle > p",
     );
   });
 });

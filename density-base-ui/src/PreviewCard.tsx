@@ -6,7 +6,7 @@ import type {
   DensityPresentation,
   DensitySize,
 } from "density-css/contract";
-import { SectionTitle } from "./SectionTitle";
+import { Heading } from "./Heading";
 
 export type PreviewCardTriggerEmphasis = DensityEmphasis;
 export type PreviewCardTriggerPresentation = Extract<
@@ -50,7 +50,7 @@ export const PreviewCard = (props: PreviewCardProps) => {
             style={{ padding: "var(--dn-size-padding)" }}
           >
             <BasePreviewCard.Arrow />
-            <SectionTitle title={title} subtitle={subtitle} />
+            <Heading title={title} subtitle={subtitle} />
             {children}
           </BasePreviewCard.Popup>
         </BasePreviewCard.Positioner>

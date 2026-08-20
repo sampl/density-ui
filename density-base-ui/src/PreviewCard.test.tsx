@@ -43,12 +43,12 @@ describe("PreviewCard", () => {
       expect(
         screen
           .getByText("Project details")
-          .closest(".dn-base-ui-section-title"),
+          .closest(".dn-base-ui-heading"),
       ).toBeTruthy();
       expect(
         screen
           .getByText("Last updated today")
-          .closest(".dn-base-ui-section-title-subtitle"),
+          .closest(".dn-base-ui-heading-subtitle"),
       ).toBeTruthy();
     },
   );
