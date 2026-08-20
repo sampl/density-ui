@@ -21,6 +21,14 @@ it("uses a visible neutral track", () => {
   );
 });
 
+it("uses a narrow track at smaller sizes", () => {
+  const progressStyles = readFileSync("./src/Progress/Progress.css", "utf8");
+
+  expect(progressStyles).toMatch(
+    /\.dn-base-ui-progress-track\s*\{[^}]*height:\s*max\(0\.125rem,\s*calc\(var\(--dn-size-current-height\)\s*\*\s*0\.12\)\)/s,
+  );
+});
+
 it("keeps secondary's neutral track while outline draws a transparent rail", () => {
   const progressStyles = readFileSync("./src/Progress/Progress.css", "utf8");
 

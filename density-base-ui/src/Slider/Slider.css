@@ -22,7 +22,7 @@
   overflow: visible;
   position: relative;
   width: 100%;
-  height: max(0.25rem, calc(var(--dn-size-current-height) * 0.12));
+  height: max(0.125rem, calc(var(--dn-size-current-height) * 0.12));
   background: var(--dn-color-surface-active);
 }
 
@@ -72,6 +72,6 @@
 }
 
 .dn-base-ui-slider[data-orientation="vertical"] .dn-base-ui-slider-track {
-  width: max(0.25rem, calc(var(--dn-size-current-height) * 0.12));
+  width: max(0.125rem, calc(var(--dn-size-current-height) * 0.12));
   height: 100%;
 }
