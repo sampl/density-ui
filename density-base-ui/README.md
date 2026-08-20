@@ -75,7 +75,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `ChatMessage` distinguishes user and agent turns, renders its body at the surrounding size scope, can animate string content by comma-separated parts with `animate`, can replay an enabled animation when `animationKey` changes, and can render optional time and action content beneath it in lower typography.
 - `Combobox` uses its text input as the only open and filter control; it has no separate dropdown button. Its emphasis applies only to the input, while its popup always uses overlay presentation.
 - `Content` renders prose-like children with `data-dn-presentation="content"`, defaults to an `article` element, and centers a responsive 70-character reading measure.
-- `ContextMenu`
+- `ContextMenu` composes Base UI's right-click and long-press menu behavior with Density item styling. Its consumer-owned trigger must forward its ref and every received prop to the interactive DOM root so Base UI can attach its interaction handlers.
 - `Dialog` uses `SectionTitle` for its accessible title, subtitle, and optional header slots, and uses `presentation="overlay"` and `padding="xl"` for popup surfaces by default.
 - `Dot` renders a size-aware decorative status dot.
 - `Drawer` uses `SectionTitle` for its accessible title, subtitle, and optional header slots, and uses `presentation="overlay"` and `padding="xl"` for popup surfaces by default. It is right-sided on desktop and becomes a bottom drawer below `768px`; a visible mobile handle is its only swipe-dismiss surface.

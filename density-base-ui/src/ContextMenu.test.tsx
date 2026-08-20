@@ -1,9 +1,36 @@
+import * as React from "react";
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ContextMenu } from "./index";
 
 describe("ContextMenu", () => {
+  it("opens from a composed trigger that forwards Base UI props and ref", async () => {
+    const ContextMenuTrigger = React.forwardRef<
+      HTMLButtonElement,
+      React.ComponentPropsWithoutRef<"button">
+    >(function ContextMenuTrigger(props, ref) {
+      return (
+        <button {...props} ref={ref} type="button">
+          Open context menu
+        </button>
+      );
+    });
+
+    render(
+      <ContextMenu
+        trigger={<ContextMenuTrigger />}
+        items={[{ id: "rename", label: "Rename" }]}
+      />,
+    );
+
+    fireEvent.contextMenu(
+      screen.getByRole("button", { name: "Open context menu" }),
+    );
+
+    expect(await screen.findByRole("menu")).toBeTruthy();
+  });
+
   it("uses ListItem rows inside an overlay popup by default", async () => {
     render(
       <ContextMenu
