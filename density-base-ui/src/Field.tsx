@@ -28,7 +28,7 @@ export const Field = (props: FieldProps) => {
   const labelId = label != null ? `${controlId}-label` : undefined;
   const hintId = hint != null ? `${controlId}-hint` : undefined;
 
-  const control = React.cloneElement<FieldChildProps>(children, {
+  const control = React.cloneElement(children as React.ReactElement<FieldChildProps>, {
     id: controlId,
     "aria-describedby": mergeIdRefs(childProps["aria-describedby"], hintId),
     "aria-labelledby": mergeIdRefs(childProps["aria-labelledby"], labelId),

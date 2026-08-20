@@ -249,7 +249,9 @@ New components
 - Add component: Pin field / OTP
 - Add component: Properties definition list
 - Add component: Resize - to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
+- Add component: Timeline track list, for lane-and-clip layouts like an editor timeline
 - Add component: Toast
+- Add component: Video/media preview, a sized media surface with a real aspect ratio
 
 Visualization
 

@@ -143,6 +143,9 @@ Update this readme to be broken out by config variables, available variables, ge
 
 CSS variables
 
+- Aspect-ratio token, for real media preview boxes (video, images) that need a fixed ratio
+- A way to give elements proportional widths (like timeline/track segments) through attributes instead of a raw style
+- A way to use the chart series colors as general per-element swatches outside chart components, not just inside charts
 - We may need to make borders responsive to the background, ie very light with high transparency?
 - Real semantic color vars
 - Create theme variables for a base border radius, various shadow sizes (sm, md, etc)
