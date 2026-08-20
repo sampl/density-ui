@@ -18,7 +18,7 @@ Prefer to use custom data attributes for setting styles. Use a `dn` prefix (for 
 Density currently supports:
 
 - `data-dn-color-mode` for color mode: `light` or `dark`
-- `data-dn-presentation` for the element shape: `button`, `button-group`, `card`, `content`, `input`, `label`, `number`, `overlay`, `panel`, `physical-tab`, `pill`, `separator`, `table`, or `underline-tabs`
+- `data-dn-presentation` for the element shape: `button`, `button-group`, `card`, `content`, `input`, `label`, `number`, `overlay`, `panel`, `physical-tab`, `physical-tabs`, `pill`, `separator`, `table`, or `underline-tabs`
 - `data-dn-emphasis` for presentation emphasis: `primary`, `secondary`, `outline`, `ghost-primary`, `ghost-secondary`, or `ghost-tertiary`; the named ghost variants preserve ghost geometry with primary, secondary, or tertiary semantic foreground colors
 - `data-dn-destructive` to mark a button-like action as destructive; it is independent of `data-dn-emphasis` and only changes the button presentation
 - `data-dn-font-family` for the number presentation's typeface: `default` or `mono`
@@ -27,7 +27,7 @@ Density currently supports:
 - `data-dn-padding` for layout inset: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
 - `data-dn-gap` for layout spacing: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
 - `data-dn-layout` for View layout mode: `flex` or `grid`
-- `data-dn-orientation` for View's primary flow: `horizontal` or `vertical`
+- `data-dn-orientation` for View's primary flow or a physical tab strip's direction: `horizontal` or `vertical`
 - `data-dn-justify` and `data-dn-align` for View content alignment
 - `data-dn-wrap` to enable flex wrapping on View
 - `data-dn-reveal` to mark a hover/focus reveal host, and `data-dn-reveal-target="hover"` or `data-dn-reveal-target="not-hover"` on any descendant whose visibility follows that host
@@ -73,7 +73,8 @@ Reveal hosts show `hover` targets and hide `not-hover` targets while hovered or 
   - `[data-dn-presentation="number"]` for tabular numbers, with `data-dn-font-family="mono"` for monospaced digits
   - `[data-dn-presentation="overlay"]` for floating overlay surfaces without visible borders
   - `[data-dn-presentation="panel"]` for layout panels with optional outline borders
-  - `[data-dn-presentation="physical-tab"]` for document-style tabs with raised, depth-aware surfaces
+  - `[data-dn-presentation="physical-tabs"]` for a horizontal or vertical document-tab strip with a shared edge and no padding or gap by default; give it `data-dn-padding` or `data-dn-gap` to opt in to either
+  - `[data-dn-presentation="physical-tab"]` for the raised, depth-aware controls inside a physical tab strip
   - `[data-dn-presentation="pill"]` for compact inline status labels and tooltips
   - `[data-dn-presentation="separator"]` for horizontal or vertical dividers
   - `[data-dn-presentation="table"]` for dense basic tables with opt-in `[data-dn-dividers]` row borders, `[data-dn-zebra]` striping, and `[data-dn-row-hover]` highlighting

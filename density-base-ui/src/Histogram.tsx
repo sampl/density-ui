@@ -4,12 +4,18 @@ import { ChartAxes } from "./ChartAxes";
 import { ChartFrame } from "./ChartFrame";
 import { ChartTooltip, useChartTooltip } from "./ChartTooltip";
 import { getYScale } from "./chartScales";
-import type { ChartProps } from "./chartTypes";
+import type { ChartAnimationProps, ChartProps } from "./chartTypes";
 
-export type HistogramProps = ChartProps & { data: number[] };
+export type HistogramProps = ChartProps & ChartAnimationProps & {
+  data: number[];
+};
 const MARGIN = { bottom: 28, left: 38, right: 8, top: 8 };
 
-export function Histogram({ data, ...props }: HistogramProps) {
+export function Histogram({
+  data,
+  animate: shouldAnimate = false,
+  ...props
+}: HistogramProps) {
   const spark = props.spark ?? false;
   const densitySize = props["size"];
   const emphasis = props.emphasis;
@@ -77,7 +83,11 @@ export function Histogram({ data, ...props }: HistogramProps) {
                 return (
                   <rect
                     aria-label={`${label}: ${value}`}
-                    className="dn-base-ui-chart-mark"
+                    className={
+                      shouldAnimate
+                        ? "dn-base-ui-chart-mark dn-base-ui-chart-reveal-from-bottom"
+                        : "dn-base-ui-chart-mark"
+                    }
                     data-dn-chart-mark="histogram"
                     height={yScale(0) - yScale(count)}
                     key={index}

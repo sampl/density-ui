@@ -38,6 +38,11 @@ export type ValueChartDatum = {
   value: number;
 };
 
+export type ChartAnimationProps = {
+  /** Whether the chart marks animate into view. */
+  animate?: boolean;
+};
+
 export type ChartProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "color" | "title"

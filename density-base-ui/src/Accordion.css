@@ -40,6 +40,24 @@
   padding: 0;
 }
 
+.dn-base-ui-accordion-panel {
+  box-sizing: border-box;
+  height: var(--accordion-panel-height);
+  overflow: hidden;
+  transition: height 200ms ease-out;
+}
+
+.dn-base-ui-accordion-panel[data-starting-style],
+.dn-base-ui-accordion-panel[data-ending-style] {
+  height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dn-base-ui-accordion-panel {
+    transition: none;
+  }
+}
+
 .dn-base-ui-accordion-header[data-dn-border] {
   --dn-button-border: transparent;
 

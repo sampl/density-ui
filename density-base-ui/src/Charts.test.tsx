@@ -91,6 +91,42 @@ describe("charts", () => {
     },
   );
 
+  it.each([
+    ["area", <AreaChart aria-label="Area" animate data={cartesianData} />],
+    ["line", <LineChart aria-label="Line" animate data={cartesianData} />],
+  ])("draws %s chart lines from start to end when enabled", (_kind, chart) => {
+    const { container } = render(chart);
+
+    const line = container.querySelector(".dn-base-ui-chart-line-drawing");
+    expect(line).toBeTruthy();
+    expect(line?.getAttribute("pathLength")).toBe("1");
+  });
+
+  it.each([
+    ["bar", <BarChart aria-label="Bar" animate data={valueData} />],
+    ["histogram", <Histogram aria-label="Histogram" animate data={[1, 2]} />],
+  ])("animates %s marks from the bottom when enabled", (kind, chart) => {
+    const { container } = render(chart);
+    const marks = container.querySelectorAll(
+      `[data-dn-chart-mark="${kind}"].dn-base-ui-chart-reveal-from-bottom`,
+    );
+
+    expect(marks.length).toBeGreaterThan(0);
+  });
+
+  it.each([
+    ["area", <AreaChart aria-label="Area" data={cartesianData} />],
+    ["line", <LineChart aria-label="Line" data={cartesianData} />],
+    ["bar", <BarChart aria-label="Bar" data={valueData} />],
+    ["histogram", <Histogram aria-label="Histogram" data={[1, 2]} />],
+  ])("keeps %s chart animation opt-in", (_kind, chart) => {
+    const { container } = render(chart);
+
+    expect(
+      container.querySelector(".dn-base-ui-chart-line-drawing, .dn-base-ui-chart-reveal-from-bottom"),
+    ).toBeNull();
+  });
+
   it("zooms the data y-domain with symmetric five-percent padding", () => {
     expect(getYScale([100, 200], 100, "data")?.domain()).toEqual([95, 205]);
     expect(getYScale([100, 200], 100)?.domain()[0]).toBe(0);
@@ -241,6 +277,17 @@ describe("charts", () => {
     expect(chartCss).toMatch(
       /\.dn-base-ui-chart-line\s*\{[^}]*stroke-width: 1\.5;/s,
     );
+  });
+
+  it("uses reduced-motion-safe chart animation timings", () => {
+    const chartCss = readFileSync("./src/Chart.css", "utf8");
+
+    expect(chartCss).toContain("prefers-reduced-motion: no-preference");
+    expect(chartCss).toContain("draw-line 300ms ease-out");
+    expect(chartCss).toContain("reveal-from-bottom 200ms ease-out");
+    expect(chartCss).toContain("stroke-dasharray: 1");
+    expect(chartCss).toContain("stroke-dashoffset: 1");
+    expect(chartCss).toContain("transform-origin: center bottom");
   });
 
   it("aligns chart heading end content to the trailing edge", () => {

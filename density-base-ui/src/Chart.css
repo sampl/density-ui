@@ -57,6 +57,33 @@
 .dn-base-ui-chart-area {
   stroke: none;
 }
+@keyframes dn-base-ui-chart-draw-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes dn-base-ui-chart-reveal-from-bottom {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dn-base-ui-chart-line-drawing {
+    animation: dn-base-ui-chart-draw-line 300ms ease-out;
+    stroke-dasharray: 1;
+  }
+  .dn-base-ui-chart-reveal-from-bottom {
+    animation: dn-base-ui-chart-reveal-from-bottom 200ms ease-out;
+    transform-box: fill-box;
+    transform-origin: center bottom;
+  }
+}
 .dn-base-ui-chart-empty,
 .dn-base-ui-chart-loading {
   align-items: center;

@@ -4,16 +4,17 @@ import { ChartAxes } from "./ChartAxes";
 import { ChartFrame, SPARK_HEIGHT } from "./ChartFrame";
 import { ChartTooltip, useChartTooltip } from "./ChartTooltip";
 import { getYScale } from "./chartScales";
-import type { ValueChartProps } from "./chartTypes";
+import type { ChartAnimationProps, ValueChartProps } from "./chartTypes";
 
 const MARGIN = { bottom: 28, left: 38, right: 8, top: 8 };
-export type BarChartProps = ValueChartProps & {
+export type BarChartProps = ValueChartProps & ChartAnimationProps & {
   /** Whether to render text labels beneath the x-axis. */
   showXAxisLabels?: boolean;
 };
 
 export function BarChart({
   data,
+  animate: shouldAnimate = false,
   showXAxisLabels = true,
   ...props
 }: BarChartProps) {
@@ -79,7 +80,11 @@ export function BarChart({
                 return (
                   <rect
                     aria-label={`${datum.label}: ${value}`}
-                    className="dn-base-ui-chart-mark"
+                    className={
+                      shouldAnimate
+                        ? "dn-base-ui-chart-mark dn-base-ui-chart-reveal-from-bottom"
+                        : "dn-base-ui-chart-mark"
+                    }
                     data-dn-chart-mark="bar"
                     height={Math.max(0, yScale(0) - yScale(datum.value))}
                     key={datum.label}

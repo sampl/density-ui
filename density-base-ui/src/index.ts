@@ -160,8 +160,8 @@ export type {
   WindowMockupPresentation,
   WindowMockupProps,
 } from "./WindowMockup";
-export { PageTabs } from "./PageTabs";
-export type { PageTabsItem, PageTabsProps } from "./PageTabs";
+export { Tabs } from "./Tabs";
+export type { TabsItem, TabsProps } from "./Tabs";
 export { PageNavigation } from "./PageNavigation";
 export type {
   PageNavigationItem,
@@ -245,13 +245,6 @@ export { Slider } from "./Slider";
 export type { SliderProps, SliderSize } from "./Slider";
 export { Switch } from "./Switch";
 export type { SwitchEmphasis, SwitchProps, SwitchSize } from "./Switch";
-export { SectionTabs } from "./SectionTabs";
-export type {
-  SectionTabsItem,
-  SectionTabsProps,
-  SectionTabsTabEmphasis,
-  SectionTabsTabSize,
-} from "./SectionTabs";
 export { SectionTitle } from "./SectionTitle";
 export type { SectionTitleProps } from "./SectionTitle";
 export { Textarea } from "./Textarea";

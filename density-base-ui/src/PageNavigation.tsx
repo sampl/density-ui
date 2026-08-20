@@ -1,5 +1,6 @@
 import type {
   DensityDepth,
+  DensityGap,
   DensitySize,
   DensityTabStyle,
 } from "density-css/contract";
@@ -28,6 +29,7 @@ export type PageNavigationProps = Omit<
   depth?: DensityDepth;
   size?: DensitySize;
   tabStyle?: DensityTabStyle;
+  gap?: DensityGap;
 };
 
 const getClassName = (className: string | undefined) =>
@@ -79,11 +81,74 @@ export const PageNavigation = React.forwardRef<
     depth: densityDepth = "1",
     size: densitySize = "md",
     tabStyle = "button",
+    gap,
     className,
     ...props
   },
   ref,
 ) {
+  const navigationList = (
+    <ul
+      className="dn-base-ui-page-navigation-list"
+      data-dn-gap={gap}
+      data-dn-orientation={orientation}
+      data-dn-presentation={
+        tabStyle === "physical-tab" ? "physical-tabs" : undefined
+      }
+    >
+      {items.map((item) => {
+        const active = item.id === activeId;
+        const disabled = Boolean(item.disabled);
+        const sharedProps = {
+          "aria-current": active ? ("page" as const) : undefined,
+          "aria-disabled": disabled ? true : undefined,
+          "data-disabled": disabled ? "" : undefined,
+          "data-selected": active ? "" : undefined,
+          "data-dn-depth": densityDepth,
+          "data-dn-emphasis": active ? "secondary" : "ghost-primary",
+          "data-dn-presentation": tabStyle,
+          "data-dn-size": densitySize,
+          className: getItemControlClassName(item),
+        };
+
+        return (
+          <li key={item.id} className="dn-base-ui-page-navigation-item">
+            {item.href != null ? (
+              <a
+                {...sharedProps}
+                href={item.href}
+                tabIndex={disabled ? -1 : undefined}
+                onClick={(event) => {
+                  if (disabled) {
+                    event.preventDefault();
+                    return;
+                  }
+
+                  onActiveIdChange?.(item.id);
+                }}
+              >
+                {renderItemContent(item)}
+              </a>
+            ) : (
+              <button
+                {...sharedProps}
+                type="button"
+                disabled={disabled}
+                onClick={() => {
+                  if (!disabled) {
+                    onActiveIdChange?.(item.id);
+                  }
+                }}
+              >
+                {renderItemContent(item)}
+              </button>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+
   return (
     <nav
       ref={ref}
@@ -92,58 +157,7 @@ export const PageNavigation = React.forwardRef<
       data-dn-size={densitySize}
       {...props}
     >
-      <ul className="dn-base-ui-page-navigation-list">
-        {items.map((item) => {
-          const active = item.id === activeId;
-          const disabled = Boolean(item.disabled);
-          const sharedProps = {
-            "aria-current": active ? ("page" as const) : undefined,
-            "aria-disabled": disabled ? true : undefined,
-            "data-disabled": disabled ? "" : undefined,
-            "data-selected": active ? "" : undefined,
-            "data-dn-depth": densityDepth,
-            "data-dn-emphasis": active ? "secondary" : "ghost-primary",
-            "data-dn-presentation": tabStyle,
-            "data-dn-size": densitySize,
-            className: getItemControlClassName(item),
-          };
-
-          return (
-            <li key={item.id} className="dn-base-ui-page-navigation-item">
-              {item.href != null ? (
-                <a
-                  {...sharedProps}
-                  href={item.href}
-                  tabIndex={disabled ? -1 : undefined}
-                  onClick={(event) => {
-                    if (disabled) {
-                      event.preventDefault();
-                      return;
-                    }
-
-                    onActiveIdChange?.(item.id);
-                  }}
-                >
-                  {renderItemContent(item)}
-                </a>
-              ) : (
-                <button
-                  {...sharedProps}
-                  type="button"
-                  disabled={disabled}
-                  onClick={() => {
-                    if (!disabled) {
-                      onActiveIdChange?.(item.id);
-                    }
-                  }}
-                >
-                  {renderItemContent(item)}
-                </button>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+      {navigationList}
     </nav>
   );
 });

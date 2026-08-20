@@ -4,17 +4,18 @@ import { ChartAxes } from "./ChartAxes";
 import { CHART_WIDTH, ChartFrame, SPARK_HEIGHT } from "./ChartFrame";
 import { ChartTooltip, useChartTooltip } from "./ChartTooltip";
 import { getCartesianXScale, getYScale } from "./chartScales";
-import type { CartesianChartProps } from "./chartTypes";
+import type { CartesianChartProps, ChartAnimationProps } from "./chartTypes";
 
 const MARGIN = { bottom: 28, left: 38, right: 8, top: 8 };
 type CartesianKind = "area" | "line" | "scatter";
 
 export function CartesianChart({
   data,
+  animate: shouldAnimate = false,
   kind,
   yDomain: yDomainProp,
   ...props
-}: CartesianChartProps & { kind: CartesianKind }) {
+}: CartesianChartProps & ChartAnimationProps & { kind: CartesianKind }) {
   const areaGradientId = React.useId().replace(/:/g, "");
   const spark = props.spark ?? false;
   const densitySize = props["size"];
@@ -122,18 +123,25 @@ export function CartesianChart({
                   yScale={yScale}
                 />
               ) : null}
-              {kind === "area" ? (
-                <path
-                  className="dn-base-ui-chart-area"
-                  d={pathArea ?? undefined}
-                  fill={`url(#${areaGradientId})`}
-                />
-              ) : null}
               {kind !== "scatter" ? (
-                <path
-                  className="dn-base-ui-chart-line"
-                  d={pathLine ?? undefined}
-                />
+                <g>
+                  {kind === "area" ? (
+                    <path
+                      className="dn-base-ui-chart-area"
+                      d={pathArea ?? undefined}
+                      fill={`url(#${areaGradientId})`}
+                    />
+                  ) : null}
+                  <path
+                    className={
+                      shouldAnimate
+                        ? "dn-base-ui-chart-line dn-base-ui-chart-line-drawing"
+                        : "dn-base-ui-chart-line"
+                    }
+                    d={pathLine ?? undefined}
+                    pathLength={shouldAnimate ? 1 : undefined}
+                  />
+                </g>
               ) : null}
               {data.map((datum, index) => (
                 <circle

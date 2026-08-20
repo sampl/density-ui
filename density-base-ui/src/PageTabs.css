@@ -1,8 +1,0 @@
-.dn-base-ui-page-tabs {
-  display: inline-flex;
-  align-items: end;
-  width: fit-content;
-  max-width: 100%;
-  min-width: 0;
-  border-bottom: 1px solid var(--dn-color-border);
-}

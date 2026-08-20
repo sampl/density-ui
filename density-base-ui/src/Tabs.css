@@ -1,0 +1,68 @@
+.dn-base-ui-tabs-list {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--dn-size-padding);
+}
+
+.dn-base-ui-tabs-list:not([data-dn-gap]) {
+  gap: 1px;
+}
+
+.dn-base-ui-tabs-list[data-dn-orientation="vertical"] {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.dn-base-ui-tabs-with-content {
+  display: grid;
+}
+
+.dn-base-ui-tabs-with-content:not([data-dn-gap]) {
+  gap: var(--dn-size-current-gap);
+}
+
+.dn-base-ui-tabs-with-content .dn-base-ui-tabs-list {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+}
+
+.dn-base-ui-tabs-with-content .dn-base-ui-tabs-panel {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+}
+
+.dn-base-ui-tabs.dn-base-ui-tabs-vertical.dn-base-ui-tabs-with-content {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  min-width: 0;
+  width: 100%;
+}
+
+.dn-base-ui-tabs.dn-base-ui-tabs-vertical.dn-base-ui-tabs-with-content
+  .dn-base-ui-tabs-list {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.dn-base-ui-tabs.dn-base-ui-tabs-vertical.dn-base-ui-tabs-with-content
+  .dn-base-ui-tabs-panel {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.dn-base-ui-tabs-tab {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  width: fit-content;
+  max-width: 24rem;
+}
+
+.dn-base-ui-tabs-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

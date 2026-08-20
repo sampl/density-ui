@@ -28,6 +28,7 @@ export const densityPresentations = [
   "separator",
   "table",
   "physical-tab",
+  "physical-tabs",
   "underline-tabs",
   "view",
 ] as const;

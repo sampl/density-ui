@@ -9,7 +9,7 @@
   max-width: 24rem;
   min-height: var(--dn-size-current-height);
   margin: 0 0 -1px;
-  padding: var(--dn-size-padding) calc(var(--dn-size-padding) * 1.5);
+  padding: 0 calc(var(--dn-size-current-height) * 0.3125);
   appearance: none;
   background: transparent;
   border: 0;

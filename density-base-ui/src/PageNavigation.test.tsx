@@ -136,6 +136,10 @@ describe("PageNavigation", () => {
         .getByRole("button", { name: "Overview" })
         .getAttribute("data-dn-presentation"),
     ).toBe("physical-tab");
+    expect(screen.getByRole("list").getAttribute("data-dn-presentation")).toBe(
+      "physical-tabs",
+    );
+    expect(screen.getByRole("list").hasAttribute("data-dn-gap")).toBe(false);
   });
 
   it("only adds grid columns and gaps for supplied item slots", () => {
@@ -173,7 +177,10 @@ describe("PageNavigation", () => {
       /\.dn-base-ui-page-navigation-control\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\);[^}]*\}/s,
     );
     expect(pageNavigationStyles).toMatch(
-      /\.dn-base-ui-page-navigation\[data-dn-orientation="vertical"\]\s*\.dn-base-ui-page-navigation-list\s*\{[^}]*width:\s*100%;[^}]*align-items:\s*stretch;[^}]*\}/s,
+      /\.dn-base-ui-page-navigation\[data-dn-orientation="vertical"\]\s*\.dn-base-ui-page-navigation-list\s*\{[^}]*width:\s*100%;[^}]*flex-direction:\s*column;[^}]*align-items:\s*stretch;[^}]*\}/s,
+    );
+    expect(pageNavigationStyles).toMatch(
+      /\.dn-base-ui-page-navigation\[data-dn-orientation="vertical"\]\s*\.dn-base-ui-page-navigation-list:not\(\[data-dn-gap\]\):not\(\s*\[data-dn-presentation="physical-tabs"\]\s*\)\s*\{[^}]*gap:\s*0\.375rem;[^}]*\}/s,
     );
     expect(pageNavigationStyles).toMatch(
       /\.dn-base-ui-page-navigation\[data-dn-orientation="vertical"\]\s*\{[^}]*width:\s*100%;[^}]*\}/s,

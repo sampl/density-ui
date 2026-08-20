@@ -46,6 +46,27 @@ describe("Accordion", () => {
     expect(trigger.hasAttribute("data-panel-open")).toBe(true);
   });
 
+  it("keeps search-discoverable closed panels mounted", () => {
+    render(
+      <Accordion
+        hiddenUntilFound
+        items={[
+          {
+            id: "usage",
+            label: "Usage",
+            content: "Usage panel",
+          },
+        ]}
+      />,
+    );
+
+    const panel = screen
+      .getByText("Usage panel")
+      .closest(".dn-base-ui-accordion-panel");
+    expect(panel).toBeTruthy();
+    expect(panel?.getAttribute("hidden")).toBe("until-found");
+  });
+
   it("uses shared depths, lets items override header depth, and preserves slots", async () => {
     const user = userEvent.setup();
 
