@@ -278,7 +278,7 @@ test("typables keep standard colors distinct from explicit primary emphasis", as
     typable,
     /\[data-dn-emphasis="primary"\].*--dn-color-typable-primary-normal-background/s,
   );
-  assert.match(theme, /--dn-color-surface: #1c1f23;/);
+  assert.match(theme, /--dn-color-surface: #24282d;/);
   assert.match(theme, /--dn-color-border: #3a4047;/);
   assert.match(
     typable,
