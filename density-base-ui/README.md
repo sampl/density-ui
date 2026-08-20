@@ -202,6 +202,7 @@ General component fixes
 - Indent prop for tree padding
 - Support Tree gaps and child hairlines simultaneously.
 - Tabs should support childrenEnd for each tab item. in the tab examples, show a Close component with x in the right of some tabs.
+- `Table` still needs sorting, bulk/multiselect row selection, and row-highlighting parity with `ListItem`'s emphasis-driven hover for selection states (see the matching `density-css` TODO for table row highlighting)
 
 More mobile support
 
@@ -216,7 +217,6 @@ Command component
 - Use command palette to build a quick-search. Use componentIndex.json to search. Do not include components not built in Density. Add a search icon to the website nav with a CMD+K keyboard shortcut on it.
 - Build a command component based on https://ui.shadcn.com/docs/components/base/command
 - Add "alias" field to list of components and put common aliases for each component, ie "Alert" should also pop up for searching "Banner", Input should be a result for "Text input", "Text field" etc.
-- `Table` still needs sorting, bulk/multiselect row selection, and row-highlighting parity with `ListItem`'s emphasis-driven hover for selection states (see the matching `density-css` TODO for table row highlighting)
 
 New components
 

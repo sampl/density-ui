@@ -1,7 +1,6 @@
 import * as React from "react";
 import { ContextMenu as BaseContextMenu } from "@base-ui/react/context-menu";
 import type {
-  DensityEmphasis,
   DensityDepth,
   DensityPadding,
   DensityPresentation,
@@ -10,7 +9,6 @@ import type {
 import { ListItem } from "../ListItem/ListItem";
 import "./ContextMenu.css";
 
-export type ContextMenuItemEmphasis = DensityEmphasis;
 export type ContextMenuItemPresentation = Extract<
   DensityPresentation,
   "button"
@@ -42,7 +40,6 @@ export type ContextMenuProps = React.ComponentPropsWithoutRef<
 > & {
   trigger: React.ReactElement;
   items: ContextMenuItem[];
-  emphasis?: ContextMenuItemEmphasis;
   presentation?: ContextMenuItemPresentation;
   size?: ContextMenuItemSize;
   depth?: ContextMenuPopupDepth;
@@ -54,7 +51,6 @@ export const ContextMenu = (props: ContextMenuProps) => {
   const {
     trigger,
     items,
-    emphasis,
     presentation: presentation = "button",
     size,
     depth = "1",
@@ -92,7 +88,6 @@ export const ContextMenu = (props: ContextMenuProps) => {
                   title={item.label}
                   disabled={item.disabled}
                   onClick={item.onClick}
-                  data-dn-emphasis={emphasis}
                   data-dn-presentation={presentation}
                   size={size}
                   data-dn-destructive={item.destructive ? "" : undefined}

@@ -95,7 +95,6 @@ export type {
 export { ContextMenu } from "./ContextMenu/ContextMenu";
 export type {
   ContextMenuItem,
-  ContextMenuItemEmphasis,
   ContextMenuItemPresentation,
   ContextMenuItemSize,
   ContextMenuPopupDepth,
