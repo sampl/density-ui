@@ -2,6 +2,10 @@
 
 The CSS core for Density, a design system for data-dense user interfaces
 
+## Local preview
+
+This package has no dev site of its own. Run `pnpm start` from `density-www` and check its components pages to preview changes, or use `density-examples`.
+
 ## API
 
 Prefer to use custom data attributes for setting styles. Use a `dn` prefix (for "Density"). The public attribute vocabulary is owned by this package and exported from `density-css/contract` for component packages to reuse.

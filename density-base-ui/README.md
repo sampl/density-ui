@@ -2,6 +2,10 @@
 
 React components built with Base UI for Density, a design system for data-dense user interfaces.
 
+## Local preview
+
+This package has no dev site of its own. Run `pnpm start` from `density-www` and check its components pages to preview changes.
+
 ## Architecture
 
 - Wraps Base UI components with single React component APIs and Density presentation attributes
