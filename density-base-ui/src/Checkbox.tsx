@@ -13,6 +13,7 @@ export type CheckboxProps = React.ComponentPropsWithoutRef<
 > & {
   label?: React.ReactNode;
   hint?: React.ReactNode;
+  errorMessage?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
   emphasis?: CheckboxEmphasis;
   size?: CheckboxSize;
@@ -26,6 +27,7 @@ export const Checkbox = React.forwardRef<
     children,
     label,
     hint,
+    errorMessage,
     fieldOrientation,
     emphasis,
     size,
@@ -53,12 +55,12 @@ export const Checkbox = React.forwardRef<
     </BaseCheckbox.Root>
   );
 
-  if (label == null && hint == null) {
+  if (label == null && hint == null && errorMessage == null) {
     return checkbox;
   }
 
   return (
-    <Field label={label} hint={hint} orientation={fieldOrientation}>
+    <Field label={label} hint={hint} errorMessage={errorMessage} orientation={fieldOrientation}>
       {checkbox}
     </Field>
   );

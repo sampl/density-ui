@@ -1,4 +1,8 @@
-import type { DensityDepth, DensitySize } from "density-css/contract";
+import type {
+  DensityDepth,
+  DensitySize,
+  DensityTabStyle,
+} from "density-css/contract";
 import * as React from "react";
 import "./PageNavigation.css";
 
@@ -23,6 +27,7 @@ export type PageNavigationProps = Omit<
   orientation?: PageNavigationOrientation;
   depth?: DensityDepth;
   size?: DensitySize;
+  tabStyle?: DensityTabStyle;
 };
 
 const getClassName = (className: string | undefined) =>
@@ -73,6 +78,7 @@ export const PageNavigation = React.forwardRef<
     orientation = "horizontal",
     depth: densityDepth = "1",
     size: densitySize = "md",
+    tabStyle = "button",
     className,
     ...props
   },
@@ -97,7 +103,7 @@ export const PageNavigation = React.forwardRef<
             "data-selected": active ? "" : undefined,
             "data-dn-depth": densityDepth,
             "data-dn-emphasis": active ? "secondary" : "ghost-primary",
-            "data-dn-presentation": "button",
+            "data-dn-presentation": tabStyle,
             "data-dn-size": densitySize,
             className: getItemControlClassName(item),
           };

@@ -35,3 +35,35 @@
   font-size: var(--dn-size-step-down-font);
   line-height: var(--dn-size-step-down-line);
 }
+
+.dn-base-ui-field [aria-invalid="true"] {
+  --dn-button-active-border: var(--dn-color-destructive);
+  --dn-button-border: var(--dn-color-destructive);
+  --dn-button-focus-border: var(--dn-color-destructive);
+  --dn-button-hover-border: var(--dn-color-destructive);
+  --dn-emphasis-input-border: var(--dn-color-destructive);
+}
+
+.dn-base-ui-field [data-dn-presentation="input"][aria-invalid="true"],
+.dn-base-ui-field [data-dn-presentation="input"][aria-invalid="true"]:focus {
+  border-color: var(--dn-color-destructive);
+}
+
+.dn-base-ui-field [aria-invalid="true"] .dn-base-ui-checkbox-control,
+.dn-base-ui-field [aria-invalid="true"] .dn-base-ui-radio-control,
+.dn-base-ui-field [aria-invalid="true"] .dn-base-ui-slider-track {
+  box-shadow: 0 0 0 1px var(--dn-color-destructive);
+}
+
+.dn-base-ui-field [aria-invalid="true"] .dn-base-ui-switch-track {
+  border-color: var(--dn-color-destructive);
+}
+
+.dn-base-ui-field [aria-invalid="true"] .dn-base-ui-slider-indicator,
+.dn-base-ui-field [aria-invalid="true"] .dn-base-ui-slider-thumb {
+  background: var(--dn-color-destructive);
+}
+
+.dn-base-ui-field-hint[role="alert"] {
+  color: var(--dn-color-destructive);
+}

@@ -5,6 +5,7 @@ import type {
   DensityEmphasis,
   DensityPadding,
   DensitySize,
+  DensityTabStyle,
 } from "density-css/contract";
 import "./SectionTabs.css";
 
@@ -23,6 +24,7 @@ export type SectionTabsProps = Omit<BaseTabsRootProps, "children"> & {
   emphasis?: SectionTabsTabEmphasis;
   padding?: DensityPadding;
   size?: SectionTabsTabSize;
+  tabStyle?: DensityTabStyle;
 };
 
 const tabListStyle: React.CSSProperties = {
@@ -34,8 +36,16 @@ export const SectionTabs = React.forwardRef<
   React.ComponentRef<typeof BaseTabs.Root>,
   SectionTabsProps
 >((props, ref) => {
-  const { items, emphasis, padding, size, value, onValueChange, ...rootProps } =
-    props;
+  const {
+    items,
+    emphasis,
+    padding,
+    size,
+    tabStyle = "button",
+    value,
+    onValueChange,
+    ...rootProps
+  } = props;
 
   const handleValueChange = React.useCallback(
     (
@@ -69,8 +79,9 @@ export const SectionTabs = React.forwardRef<
                 ? (emphasis ?? "ghost-primary")
                 : "ghost-secondary"
             }
-            data-dn-presentation="button"
+            data-dn-presentation={tabStyle}
             data-dn-size={size}
+            data-selected={item.id === value ? "" : undefined}
           >
             <span
               className="dn-base-ui-section-tabs-label"

@@ -11,6 +11,7 @@ export type SliderProps = React.ComponentPropsWithoutRef<
 > & {
   label?: React.ReactNode;
   hint?: React.ReactNode;
+  errorMessage?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
   showValue?: boolean;
   valueLabel?: React.ReactNode;
@@ -25,6 +26,7 @@ export const Slider = React.forwardRef<
     children,
     label,
     hint,
+    errorMessage,
     fieldOrientation,
     showValue = false,
     valueLabel,
@@ -61,12 +63,12 @@ export const Slider = React.forwardRef<
     </BaseSlider.Root>
   );
 
-  if (label == null && hint == null) {
+  if (label == null && hint == null && errorMessage == null) {
     return slider;
   }
 
   return (
-    <Field label={label} hint={hint} orientation={fieldOrientation}>
+    <Field label={label} hint={hint} errorMessage={errorMessage} orientation={fieldOrientation}>
       {slider}
     </Field>
   );

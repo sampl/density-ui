@@ -39,6 +39,7 @@ describe("SectionTabs", () => {
     expect(overview.getAttribute("aria-selected")).toBe("true");
     expect(overview.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(overview.getAttribute("data-dn-presentation")).toBe("button");
+    expect(overview.getAttribute("data-selected")).toBe("");
     expect(screen.getByRole("tablist").getAttribute("data-dn-padding")).toBe(
       "md",
     );
@@ -56,6 +57,25 @@ describe("SectionTabs", () => {
     expect(screen.getByText("Activity panel")).toBeTruthy();
     expect(activity.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(overview.getAttribute("data-dn-emphasis")).toBe("ghost-secondary");
+  });
+
+  it("uses the requested shared tab presentation", () => {
+    render(
+      <SectionTabs
+        value="overview"
+        tabStyle="physical-tab"
+        items={[
+          { id: "overview", label: "Overview", content: "Overview panel" },
+          { id: "activity", label: "Activity", content: "Activity panel" },
+        ]}
+      />,
+    );
+
+    expect(
+      screen
+        .getByRole("tab", { name: "Overview" })
+        .getAttribute("data-dn-presentation"),
+    ).toBe("physical-tab");
   });
 
   it("uses a label-only tab layout that hugs its content", () => {

@@ -22,6 +22,7 @@ export type ComboboxItem = {
 type ComboboxInputGroupProps = {
   id?: string;
   "aria-describedby"?: string;
+  "aria-invalid"?: React.AriaAttributes["aria-invalid"];
   "aria-labelledby"?: string;
   placeholder?: string;
   emphasis?: ComboboxInputEmphasis;
@@ -32,6 +33,7 @@ const ComboboxInputGroup = (props: ComboboxInputGroupProps) => {
   const {
     id,
     "aria-describedby": ariaDescribedBy,
+    "aria-invalid": ariaInvalid,
     "aria-labelledby": ariaLabelledBy,
     placeholder,
     emphasis: emphasis,
@@ -44,6 +46,7 @@ const ComboboxInputGroup = (props: ComboboxInputGroupProps) => {
         className="dn-base-ui-combobox-input"
         id={id}
         aria-describedby={ariaDescribedBy}
+        aria-invalid={ariaInvalid}
         aria-labelledby={ariaLabelledBy}
         placeholder={placeholder}
         data-dn-emphasis={emphasis}
@@ -63,6 +66,7 @@ export type ComboboxProps = React.ComponentPropsWithoutRef<
   "aria-labelledby"?: string;
   label?: React.ReactNode;
   hint?: React.ReactNode;
+  errorMessage?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
   placeholder?: string;
   emptyLabel?: React.ReactNode;
@@ -76,6 +80,7 @@ export const Combobox = (props: ComboboxProps) => {
     items,
     label,
     hint,
+    errorMessage,
     fieldOrientation,
     placeholder,
     emptyLabel = "No results",
@@ -101,8 +106,8 @@ export const Combobox = (props: ComboboxProps) => {
 
   return (
     <BaseCombobox.Root items={items} {...rootProps}>
-      {label != null || hint != null ? (
-        <Field label={label} hint={hint} orientation={fieldOrientation}>
+      {label != null || hint != null || errorMessage != null ? (
+        <Field label={label} hint={hint} errorMessage={errorMessage} orientation={fieldOrientation}>
           {inputGroup}
         </Field>
       ) : (

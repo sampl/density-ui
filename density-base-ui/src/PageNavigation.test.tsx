@@ -121,6 +121,23 @@ describe("PageNavigation", () => {
     ).toBe("2xl");
   });
 
+  it("uses the requested shared tab presentation", () => {
+    render(
+      <PageNavigation
+        activeId="overview"
+        aria-label="Project navigation"
+        tabStyle="physical-tab"
+        items={[{ id: "overview", label: "Overview" }]}
+      />,
+    );
+
+    expect(
+      screen
+        .getByRole("button", { name: "Overview" })
+        .getAttribute("data-dn-presentation"),
+    ).toBe("physical-tab");
+  });
+
   it("only adds grid columns and gaps for supplied item slots", () => {
     render(
       <PageNavigation

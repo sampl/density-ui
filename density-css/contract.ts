@@ -27,9 +27,19 @@ export const densityPresentations = [
   "pill",
   "separator",
   "table",
+  "physical-tab",
+  "underline-tabs",
   "view",
 ] as const;
 export type DensityPresentation = (typeof densityPresentations)[number];
+
+/** The interchangeable presentations for navigation and tab controls. */
+export const densityTabStyles = [
+  "button",
+  "physical-tab",
+  "underline-tabs",
+] as const;
+export type DensityTabStyle = (typeof densityTabStyles)[number];
 
 export const densityDepths = ["1", "2", "3", "4", "5", "6", "7"] as const;
 export type DensityDepth = (typeof densityDepths)[number];

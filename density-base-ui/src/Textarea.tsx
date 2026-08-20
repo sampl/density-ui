@@ -14,6 +14,7 @@ export type TextareaProps =
   React.TextareaHTMLAttributes<HTMLTextAreaElement> & {
     label?: React.ReactNode;
     hint?: React.ReactNode;
+    errorMessage?: React.ReactNode;
     fieldOrientation?: FieldOrientation;
     emphasis?: TextareaEmphasis;
     presentation?: TextareaPresentation;
@@ -25,6 +26,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     const {
       label,
       hint,
+      errorMessage,
       fieldOrientation,
       emphasis,
       presentation: presentation = "input",
@@ -42,12 +44,12 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       />
     );
 
-    if (label == null && hint == null) {
+    if (label == null && hint == null && errorMessage == null) {
       return textarea;
     }
 
     return (
-      <Field label={label} hint={hint} orientation={fieldOrientation}>
+      <Field label={label} hint={hint} errorMessage={errorMessage} orientation={fieldOrientation}>
         {textarea}
       </Field>
     );

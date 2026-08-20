@@ -12,6 +12,7 @@ export type SwitchProps = React.ComponentPropsWithoutRef<
 > & {
   label?: React.ReactNode;
   hint?: React.ReactNode;
+  errorMessage?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
   emphasis?: SwitchEmphasis;
   size?: SwitchSize;
@@ -25,6 +26,7 @@ export const Switch = React.forwardRef<
     children,
     label,
     hint,
+    errorMessage,
     fieldOrientation,
     emphasis,
     size,
@@ -52,12 +54,12 @@ export const Switch = React.forwardRef<
     </BaseSwitch.Root>
   );
 
-  if (label == null && hint == null) {
+  if (label == null && hint == null && errorMessage == null) {
     return switchControl;
   }
 
   return (
-    <Field label={label} hint={hint} orientation={fieldOrientation}>
+    <Field label={label} hint={hint} errorMessage={errorMessage} orientation={fieldOrientation}>
       {switchControl}
     </Field>
   );

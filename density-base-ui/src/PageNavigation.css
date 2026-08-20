@@ -67,15 +67,12 @@
 .dn-base-ui-page-navigation[data-dn-orientation="horizontal"]
   .dn-base-ui-page-navigation-control {
   justify-content: center;
-  min-height: var(--dn-size-current-height);
-  padding-inline: 0.75rem;
 }
 
 .dn-base-ui-page-navigation[data-dn-orientation="vertical"]
   .dn-base-ui-page-navigation-control {
   width: 100%;
   max-width: 100%;
-  min-height: var(--dn-size-current-height);
   justify-content: stretch;
 }
 

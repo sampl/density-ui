@@ -26,9 +26,11 @@
 @import "./presentation-overlay.css";
 @import "./presentation-panel.css";
 @import "./presentation-pill.css";
+@import "./presentation-physical-tab.css";
 @import "./presentation-separator.css";
 @import "./presentation-table.css";
 @import "./presentation-toolbar.css";
+@import "./presentation-underline-tabs.css";
 @import "./presentation-mac-traffic-lights.css";
 
 /* Debug */

@@ -15,6 +15,7 @@ export type InputSize = DensitySize;
 export type InputProps = Omit<BaseInputProps, "size"> & {
   label?: React.ReactNode;
   hint?: React.ReactNode;
+  errorMessage?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
   emphasis?: InputEmphasis;
   presentation?: InputPresentation;
@@ -28,6 +29,7 @@ export const Input = React.forwardRef<
   const {
     label,
     hint,
+    errorMessage,
     fieldOrientation,
     emphasis,
     presentation: presentation = "input",
@@ -45,12 +47,12 @@ export const Input = React.forwardRef<
     />
   );
 
-  if (label == null && hint == null) {
+  if (label == null && hint == null && errorMessage == null) {
     return input;
   }
 
   return (
-    <Field label={label} hint={hint} orientation={fieldOrientation}>
+    <Field label={label} hint={hint} errorMessage={errorMessage} orientation={fieldOrientation}>
       {input}
     </Field>
   );

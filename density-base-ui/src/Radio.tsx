@@ -20,6 +20,7 @@ export type RadioGroupProps = React.ComponentPropsWithoutRef<
   items: RadioItem[];
   label?: React.ReactNode;
   hint?: React.ReactNode;
+  errorMessage?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
   emphasis?: RadioEmphasis;
   size?: RadioSize;
@@ -35,6 +36,7 @@ export const RadioGroup = React.forwardRef<
     items,
     label,
     hint,
+    errorMessage,
     fieldOrientation,
     emphasis,
     size,
@@ -70,12 +72,12 @@ export const RadioGroup = React.forwardRef<
     </BaseRadioGroup>
   );
 
-  if (label == null && hint == null) {
+  if (label == null && hint == null && errorMessage == null) {
     return radioGroup;
   }
 
   return (
-    <Field label={label} hint={hint} orientation={fieldOrientation}>
+    <Field label={label} hint={hint} errorMessage={errorMessage} orientation={fieldOrientation}>
       {radioGroup}
     </Field>
   );

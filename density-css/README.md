@@ -18,7 +18,7 @@ Prefer to use custom data attributes for setting styles. Use a `dn` prefix (for 
 Density currently supports:
 
 - `data-dn-color-mode` for color mode: `light` or `dark`
-- `data-dn-presentation` for the element shape: `button`, `button-group`, `card`, `content`, `input`, `label`, `number`, `overlay`, `panel`, `pill`, `separator`, or `table`
+- `data-dn-presentation` for the element shape: `button`, `button-group`, `card`, `content`, `input`, `label`, `number`, `overlay`, `panel`, `physical-tab`, `pill`, `separator`, `table`, or `underline-tabs`
 - `data-dn-emphasis` for presentation emphasis: `primary`, `secondary`, `outline`, `ghost-primary`, `ghost-secondary`, or `ghost-tertiary`; the named ghost variants preserve ghost geometry with primary, secondary, or tertiary semantic foreground colors
 - `data-dn-destructive` to mark a button-like action as destructive; it is independent of `data-dn-emphasis` and only changes the button presentation
 - `data-dn-font-family` for the number presentation's typeface: `default` or `mono`
@@ -73,9 +73,11 @@ Reveal hosts show `hover` targets and hide `not-hover` targets while hovered or 
   - `[data-dn-presentation="number"]` for tabular numbers, with `data-dn-font-family="mono"` for monospaced digits
   - `[data-dn-presentation="overlay"]` for floating overlay surfaces without visible borders
   - `[data-dn-presentation="panel"]` for layout panels with optional outline borders
+  - `[data-dn-presentation="physical-tab"]` for document-style tabs with raised, depth-aware surfaces
   - `[data-dn-presentation="pill"]` for compact inline status labels and tooltips
   - `[data-dn-presentation="separator"]` for horizontal or vertical dividers
   - `[data-dn-presentation="table"]` for dense basic tables with opt-in `[data-dn-dividers]` row borders, `[data-dn-zebra]` striping, and `[data-dn-row-hover]` highlighting
+  - `[data-dn-presentation="underline-tabs"]` for text tabs with a selected underline
 - Light and dark color mode variables through `[data-dn-color-mode]`
 - Theme-aware chart series, signed-value, axis, grid, and label color variables
 - Background depth styles from `[data-dn-depth="1"]` through `[data-dn-depth="7"]`

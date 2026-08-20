@@ -6,12 +6,14 @@ export type FieldOrientation = "vertical" | "horizontal";
 export type FieldProps = {
   label?: React.ReactNode;
   hint?: React.ReactNode;
+  errorMessage?: React.ReactNode;
   orientation?: FieldOrientation;
   children: React.ReactElement;
 };
 
 type FieldChildProps = {
   id?: string;
+  "aria-invalid"?: React.AriaAttributes["aria-invalid"];
   "aria-describedby"?: string;
   "aria-labelledby"?: string;
 };
@@ -21,16 +23,23 @@ function mergeIdRefs(...ids: Array<string | undefined>) {
 }
 
 export const Field = (props: FieldProps) => {
-  const { children, hint, label, orientation = "vertical" } = props;
+  const { children, errorMessage, hint, label, orientation = "vertical" } = props;
   const generatedId = React.useId();
   const childProps = children.props as FieldChildProps;
   const controlId = childProps.id ?? `dn-field-${generatedId}`;
   const labelId = label != null ? `${controlId}-label` : undefined;
-  const hintId = hint != null ? `${controlId}-hint` : undefined;
+  const supportingMessage = errorMessage ?? hint;
+  const supportingMessageId =
+    supportingMessage != null ? `${controlId}-supporting-message` : undefined;
+  const hasError = errorMessage != null;
 
   const control = React.cloneElement(children as React.ReactElement<FieldChildProps>, {
     id: controlId,
-    "aria-describedby": mergeIdRefs(childProps["aria-describedby"], hintId),
+    "aria-invalid": hasError ? true : childProps["aria-invalid"],
+    "aria-describedby": mergeIdRefs(
+      childProps["aria-describedby"],
+      supportingMessageId,
+    ),
     "aria-labelledby": mergeIdRefs(childProps["aria-labelledby"], labelId),
   });
 
@@ -49,14 +58,15 @@ export const Field = (props: FieldProps) => {
       ) : null}
       <div className="dn-base-ui-field-control">
         {control}
-        {hint != null ? (
+        {supportingMessage != null ? (
           <span
             className="dn-base-ui-field-hint"
-            data-dn-emphasis="secondary"
+            data-dn-emphasis={hasError ? undefined : "secondary"}
             data-dn-presentation="label"
-            id={hintId}
+            id={supportingMessageId}
+            role={hasError ? "alert" : undefined}
           >
-            {hint}
+            {supportingMessage}
           </span>
         ) : null}
       </div>

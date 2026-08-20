@@ -1,4 +1,8 @@
-import type { DensityDepth, DensitySize } from "density-css/contract";
+import type {
+  DensityDepth,
+  DensitySize,
+  DensityTabStyle,
+} from "density-css/contract";
 import * as React from "react";
 import "./PageTabs.css";
 
@@ -17,6 +21,7 @@ export type PageTabsProps = Omit<
   onActiveIdChange?: (id: string) => void;
   depth?: DensityDepth;
   size?: DensitySize;
+  tabStyle?: DensityTabStyle;
 };
 
 const getClassName = (className: string | undefined) =>
@@ -30,6 +35,7 @@ export const PageTabs = React.forwardRef<HTMLDivElement, PageTabsProps>(
       onActiveIdChange,
       depth: densityDepth = "1",
       size: densitySize = "md",
+      tabStyle = "physical-tab",
       role = "tablist",
       className,
       style,
@@ -59,6 +65,8 @@ export const PageTabs = React.forwardRef<HTMLDivElement, PageTabsProps>(
               aria-disabled={disabled}
               data-dn-active={active ? "" : undefined}
               data-dn-depth={densityDepth}
+              data-dn-presentation={tabStyle}
+              data-selected={active ? "" : undefined}
               disabled={disabled}
               className="dn-base-ui-page-tabs-tab"
               onClick={() => {

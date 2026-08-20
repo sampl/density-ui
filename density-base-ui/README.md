@@ -80,7 +80,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Dot` renders a size-aware decorative status dot.
 - `Drawer` uses `SectionTitle` for its accessible title, subtitle, and optional header slots, and uses `presentation="overlay"` and `padding="xl"` for popup surfaces by default. It is right-sided on desktop and becomes a bottom drawer below `768px`; a visible mobile handle is its only swipe-dismiss surface.
 - `Fade` fills its positioned parent and constrains its gradient to the requested edge size.
-- `Field` uses native elements for labels, hints, and vertical or horizontal field layout. Labels and hints inherit Field size stepped down once, clamped at `2xs`, and generated ids plus `aria-describedby` are added to the child. Built-in form controls accept `label`, `hint`, and `fieldOrientation`; they only render a Field wrapper when a label or hint is provided.
+- `Field` uses native elements for labels, hints, error messages, and vertical or horizontal field layout. Labels and supporting text inherit Field size stepped down once, clamped at `2xs`, and generated ids plus `aria-describedby` are added to the child. Set `errorMessage` to replace the hint, mark the control invalid, and give its outline and supporting text destructive color. Built-in form controls accept `label`, `hint`, `errorMessage`, and `fieldOrientation`; they render a Field wrapper when any supporting prop is provided.
 - `Histogram` accepts numeric values, requires `aria-label`, and uses responsive SVG/D3 internals that measure before paint to avoid resize flashes, accept `padding`, and default to a dotted grid on both axes with a shared pixel-spacing tick budget.
 - `Input` defaults to `presentation="input"`.
 - `Label` renders Density label typography as a span by default, supports semantic elements through `as`, inherits or sets `size` and `emphasis` presentation scopes, and applies size-aware title typography with `title`. Use Label for app UI text, Stat for numeric presentation, and Content for long-form copy.
@@ -89,8 +89,8 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `LoadingSpinner` renders a size-aware progress indicator with an optional visible status label.
 - `MacTrafficLights` uses native button elements for macOS-style window controls and inherits its surrounding size scope.
 - `NumberAnimation` counts a numeric value from zero when `animate` is set; change `animationKey` to replay an enabled animation.
-- `PageNavigation` uses a native `nav` landmark and a list of native anchors or buttons for app and page menus. It owns horizontal and vertical layout, controlled active state, disabled items, and leading or trailing item content. Horizontal items hug their contents, while vertical items fill the navigation width. Active items use Button's secondary emphasis; inactive items use `ghost-primary`. Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons.
-- `PageTabs` uses native button elements for document-style tab strips such as editor buffers or terminal pages. Tabs hug their labels and use their size prop for their control geometry.
+- `PageNavigation` uses a native `nav` landmark and a list of native anchors or buttons for app and page menus. It owns horizontal and vertical layout, controlled active state, disabled items, and leading or trailing item content. Horizontal items hug their contents, while vertical items fill the navigation width. Active items use Button's secondary emphasis; inactive items use `ghost-primary`. Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons. Its `tabStyle` defaults to `button` and accepts the shared `physical-tab` and `underline-tabs` presentations.
+- `PageTabs` uses native button elements for document-style tab strips such as editor buffers or terminal pages. Tabs hug their labels and use their size prop for their control geometry. Its `tabStyle` defaults to `physical-tab` and accepts the shared `button` and `underline-tabs` presentations.
 - `Panel` composes `View` for its flex layout and defaults to `depth="1"`, `orientation="vertical"`, and `padding="md"`; omit `size` and `emphasis` to inherit presentation scopes. `padding` and `gap` accept `none` or any Density size, `nativeTitle` maps to the DOM title attribute, `scroll` wraps its body in `ScrollArea`, `scrollbarVisibility` defaults to `hover` and accepts `always` for persistent scrubbers, and `border` adds a full outline border.
 - `PieChart` accepts data objects rather than SVG children, requires `aria-label`, measures its frame before paint to preserve circular geometry and avoid resize flashes, separates slices with a 1px background-revealing gap, accepts `padding`, and uses responsive SVG/D3 internals.
 - `Popover` uses `SectionTitle` for its accessible title and subtitle inside an overlay popup.
@@ -100,7 +100,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `RadioGroup` accepts `size` for the option size and uses private control anatomy styles; its low-contrast filled control keeps a stable size while its selected dot can overflow it, and keyboard focus adds a focus ring.
 - `ScrollArea` uses transparent tracks and compact, low-contrast thumbs around overflowing content. `scrollbarVisibility` defaults to `hover`, which reveals scrubbers during hover, scrolling, or keyboard focus; set it to `always` for persistent scrubbers.
 - `ScatterPlot` accepts data objects rather than SVG children, requires `aria-label`, supports a zero-baseline or padded data-range y-axis (`spark` always uses the data range), and uses responsive SVG/D3 internals that measure before paint to avoid resize flashes, accept `padding`, and default to a dotted grid on both axes with a shared pixel-spacing tick budget.
-- `SectionTabs` tabs size to their labels, give non-selected tabs lower secondary ghost emphasis, and truncate labels only beyond `24rem`. Set `padding` to add size-aware space around the tab bar.
+- `SectionTabs` tabs size to their labels, give non-selected tabs lower secondary ghost emphasis, and truncate labels only beyond `24rem`. Set `padding` to add size-aware space around the tab bar. Its `tabStyle` defaults to `button` and accepts the shared `physical-tab` and `underline-tabs` presentations.
 - `SectionTitle` renders a title, optional subtitle, and optional start and end slots for section and chart headings; its size and emphasis inherit from the nearest presentation scope unless explicitly set.
 - `Separator` wraps Base UI's semantic separator, defaults to horizontal, and accepts `orientation="horizontal"` or `orientation="vertical"`. Its shared `data-dn-presentation="separator"` styling renders identically on a generic element and a native `hr`, so consumers can choose either semantic element without changing the divider color.
 - `Select` keeps the shared low-emphasis disclosure chevron at the trigger's trailing edge.
@@ -185,14 +185,12 @@ General component fixes
 - Icons on Toolbars for ex should inherit the text color of the parent, is this a density thing or lucide thing?
 - Replace the disparate dialog, drawer, and alert action APIs with one consistent form-actions component or prop model.
 - Accordions should transition smoothly.
-- More style options for page tabs
 - Avatar sizes should work
 - Do we need all the dialog props? Separate the triggers from the dialog, no trigger prop. the only way to trigger a dialog is a controlled state.
 - Dialog should use Close to close it, drawer and popover too
 - Inputs need prefixes and suffixes, icons (like search)
 - Support secondary text prop for checkboxes, checkbox groups, and radios
 - Drawer - all example drawers should have the same Lorem ipsum text and then a full width button that’s says “ok”. Allow drawer dragging from anywhere in the drawer? Add configurable Drawer sides after the responsive right-side desktop and bottom-sheet mobile behavior has been validated in product use?
-- Field needs error states
 - Define a controlled, trigger-free `Popover` and `PreviewCard` anchoring contract, then remove their trigger props without losing accessible positioning.
 - Investigate a trigger-slot API for overlays, including trigger-free anchoring for `Popover` and `PreviewCard`.
 - Add keyboard navigation and responsive behavior to Toolbar when a real caller establishes the required interaction contract.

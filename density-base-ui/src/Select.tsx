@@ -24,6 +24,7 @@ export type SelectProps = React.ComponentPropsWithoutRef<
   "aria-labelledby"?: string;
   label?: React.ReactNode;
   hint?: React.ReactNode;
+  errorMessage?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
   placeholder?: React.ReactNode;
   triggerLabel?: React.ReactNode;
@@ -39,6 +40,7 @@ export const Select = (props: SelectProps) => {
     items,
     label,
     hint,
+    errorMessage,
     fieldOrientation,
     placeholder,
     triggerLabel,
@@ -75,8 +77,8 @@ export const Select = (props: SelectProps) => {
 
   return (
     <BaseSelect.Root {...rootProps}>
-      {label != null || hint != null ? (
-        <Field label={label} hint={hint} orientation={fieldOrientation}>
+      {label != null || hint != null || errorMessage != null ? (
+        <Field label={label} hint={hint} errorMessage={errorMessage} orientation={fieldOrientation}>
           {trigger}
         </Field>
       ) : (

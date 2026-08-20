@@ -4,11 +4,14 @@ import { render, screen } from "@testing-library/react";
 import {
   Checkbox,
   CheckboxGroup,
+  Combobox,
   Field,
   Input,
   Radio,
   Select,
+  Slider,
   Switch,
+  Textarea,
 } from "./index";
 import { densityItems } from "./test/componentFixtures";
 
@@ -91,6 +94,61 @@ describe("field labels and hints", () => {
     expect(input.getAttribute("aria-describedby")).toBe(
       `external-description ${hint.id}`,
     );
+  });
+
+  it("replaces a hint with an accessible error message and invalidates its control", () => {
+    render(
+      <Field hint="Use the customer-facing name." errorMessage="Name is required.">
+        <Input value="" onChange={() => {}} />
+      </Field>,
+    );
+
+    const input = screen.getByRole("textbox");
+    const errorMessage = screen.getByRole("alert");
+
+    expect(screen.queryByText("Use the customer-facing name.")).toBeNull();
+    expect(errorMessage.textContent).toBe("Name is required.");
+    expect(input.getAttribute("aria-invalid")).toBe("true");
+    expect(input.getAttribute("aria-describedby")).toBe(errorMessage.id);
+  });
+
+  it("supports error messages on every built-in field control", () => {
+    render(
+      <>
+        <Input errorMessage="Invalid input" value="" onChange={() => {}} />
+        <Textarea errorMessage="Invalid textarea" value="" onChange={() => {}} />
+        <Select
+          errorMessage="Invalid select"
+          items={densityItems}
+          value="compact"
+          onValueChange={() => {}}
+        />
+        <Combobox
+          errorMessage="Invalid combobox"
+          items={densityItems}
+          value={null}
+          onValueChange={() => {}}
+        />
+        <Checkbox errorMessage="Invalid checkbox" checked={false} />
+        <Switch errorMessage="Invalid switch" checked={false} />
+        <Slider errorMessage="Invalid slider" value={0} onValueChange={() => {}} />
+        <CheckboxGroup
+          errorMessage="Invalid checkbox group"
+          items={densityItems}
+          value={[]}
+        />
+        <Radio
+          errorMessage="Invalid radio group"
+          items={densityItems}
+          value="compact"
+          onValueChange={() => {}}
+        />
+      </>,
+    );
+
+    expect(screen.getAllByRole("alert")).toHaveLength(9);
+    expect(screen.getAllByText(/^Invalid /)).toHaveLength(9);
+    expect(screen.getAllByText(/^Invalid /)[0]?.closest(".dn-base-ui-field")).toBeTruthy();
   });
 
   it("adds label and hint props to built-in text, composite, boolean, and group controls", () => {

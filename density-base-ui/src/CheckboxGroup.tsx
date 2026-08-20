@@ -17,12 +17,13 @@ export type CheckboxGroupProps = React.ComponentPropsWithoutRef<
 > & {
   label?: React.ReactNode;
   hint?: React.ReactNode;
+  errorMessage?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
   items?: CheckboxGroupItem[];
   size?: DensitySize;
   checkboxProps?: Omit<
     CheckboxProps,
-    "value" | "children" | "label" | "hint" | "fieldOrientation"
+    "value" | "children" | "label" | "hint" | "errorMessage" | "fieldOrientation"
   >;
 };
 
@@ -34,6 +35,7 @@ export const CheckboxGroup = React.forwardRef<
     children,
     label,
     hint,
+    errorMessage,
     fieldOrientation,
     items,
     checkboxProps,
@@ -67,12 +69,12 @@ export const CheckboxGroup = React.forwardRef<
     </BaseCheckboxGroup>
   );
 
-  if (label == null && hint == null) {
+  if (label == null && hint == null && errorMessage == null) {
     return checkboxGroup;
   }
 
   return (
-    <Field label={label} hint={hint} orientation={fieldOrientation}>
+    <Field label={label} hint={hint} errorMessage={errorMessage} orientation={fieldOrientation}>
       {checkboxGroup}
     </Field>
   );
