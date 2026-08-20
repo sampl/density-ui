@@ -35,8 +35,12 @@ function buildScale(
     orientation === "left" ? [length, 0] : [0, length];
   if (scale.kind === "linear")
     return scaleLinear().domain(scale.domain).range(range);
-  if (scale.kind === "time") return scaleTime().domain(scale.domain).range(range);
-  return scaleBand<string>().domain(scale.domain).range([0, length]).padding(0.2);
+  if (scale.kind === "time")
+    return scaleTime().domain(scale.domain).range(range);
+  return scaleBand<string>()
+    .domain(scale.domain)
+    .range([0, length])
+    .padding(0.2);
 }
 
 function defaultFormat(value: Date | number | string) {
@@ -83,8 +87,9 @@ export function ChartAxis({
           typeof scaled === "number"
             ? scaled +
               (isBand
-                ? (builtScale as ReturnType<typeof scaleBand<string>>)
-                    .bandwidth() / 2
+                ? (
+                    builtScale as ReturnType<typeof scaleBand<string>>
+                  ).bandwidth() / 2
                 : 0)
             : 0;
         return (

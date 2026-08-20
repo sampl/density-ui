@@ -16,7 +16,10 @@ test("reveal targets leave layout on hover-capable devices and return when revea
     revealStyles,
     /\[data-dn-reveal\]:(?:hover|focus-within) \[data-dn-reveal-target="hover"\]/,
   );
-  assert.doesNotMatch(revealStyles, /display:\s*(?:revert|initial|unset|block|inline|flex|grid)/);
+  assert.doesNotMatch(
+    revealStyles,
+    /display:\s*(?:revert|initial|unset|block|inline|flex|grid)/,
+  );
 });
 
 test("not-hover targets leave layout while their host is hovered or focus-within", () => {
@@ -31,9 +34,14 @@ test("not-hover targets leave layout while their host is hovered or focus-within
 });
 
 test("reveal leaves targets visible on touch-first devices", () => {
-  const hoverCapableStyles = revealStyles.match(/@media \(hover: hover\) \{([\s\S]*)\}/)?.[1];
+  const hoverCapableStyles = revealStyles.match(
+    /@media \(hover: hover\) \{([\s\S]*)\}/,
+  )?.[1];
 
   assert.ok(hoverCapableStyles);
   assert.match(hoverCapableStyles, /display:\s*none !important;/);
-  assert.doesNotMatch(revealStyles.replace(hoverCapableStyles, ""), /display:\s*none/);
+  assert.doesNotMatch(
+    revealStyles.replace(hoverCapableStyles, ""),
+    /display:\s*none/,
+  );
 });

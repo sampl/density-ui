@@ -6,9 +6,10 @@ import { ChartTooltip, useChartTooltip } from "./ChartTooltip";
 import { getYScale } from "./chartScales";
 import type { ChartAnimationProps, ChartProps } from "./chartTypes";
 
-export type HistogramProps = ChartProps & ChartAnimationProps & {
-  data: number[];
-};
+export type HistogramProps = ChartProps &
+  ChartAnimationProps & {
+    data: number[];
+  };
 const MARGIN = { bottom: 28, left: 38, right: 8, top: 8 };
 
 export function Histogram({

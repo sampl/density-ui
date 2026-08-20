@@ -23,7 +23,12 @@ export type CheckboxGroupProps = React.ComponentPropsWithoutRef<
   size?: DensitySize;
   checkboxProps?: Omit<
     CheckboxProps,
-    "value" | "children" | "label" | "hint" | "errorMessage" | "fieldOrientation"
+    | "value"
+    | "children"
+    | "label"
+    | "hint"
+    | "errorMessage"
+    | "fieldOrientation"
   >;
 };
 
@@ -74,7 +79,12 @@ export const CheckboxGroup = React.forwardRef<
   }
 
   return (
-    <Field label={label} hint={hint} errorMessage={errorMessage} orientation={fieldOrientation}>
+    <Field
+      label={label}
+      hint={hint}
+      errorMessage={errorMessage}
+      orientation={fieldOrientation}
+    >
       {checkboxGroup}
     </Field>
   );

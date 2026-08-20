@@ -20,15 +20,15 @@ describe("Density primitives", () => {
   it("marks a badge as a hover reveal target only when configured", () => {
     const { rerender } = render(<Badge>Review</Badge>);
 
-    expect(screen.getByText("Review").hasAttribute("data-dn-reveal-target")).toBe(
-      false,
-    );
+    expect(
+      screen.getByText("Review").hasAttribute("data-dn-reveal-target"),
+    ).toBe(false);
 
     rerender(<Badge hoverVisibility="not-hover">Review</Badge>);
 
-    expect(screen.getByText("Review").getAttribute("data-dn-reveal-target")).toBe(
-      "not-hover",
-    );
+    expect(
+      screen.getByText("Review").getAttribute("data-dn-reveal-target"),
+    ).toBe("not-hover");
   });
 
   it("renders Content as an article by default", () => {

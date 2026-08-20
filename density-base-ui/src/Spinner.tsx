@@ -25,17 +25,13 @@ export function Spinner({
     <span
       {...props}
       aria-hidden={hasLabel ? undefined : true}
-      className={["dn-base-ui-spinner", className]
-        .filter(Boolean)
-        .join(" ")}
+      className={["dn-base-ui-spinner", className].filter(Boolean).join(" ")}
       data-dn-orientation={orientation}
       data-dn-size={densitySize}
       role={hasLabel ? "status" : undefined}
     >
       <span className="dn-base-ui-spinner-indicator" />
-      {hasLabel && (
-        <span className="dn-base-ui-spinner-label">{label}</span>
-      )}
+      {hasLabel && <span className="dn-base-ui-spinner-label">{label}</span>}
     </span>
   );
 }

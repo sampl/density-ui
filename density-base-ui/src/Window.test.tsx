@@ -12,9 +12,7 @@ describe("Window", () => {
   });
 
   it("applies explicit padding", () => {
-    render(
-      <Window aria-label="Flush app preview" role="img" padding="none" />,
-    );
+    render(<Window aria-label="Flush app preview" role="img" padding="none" />);
 
     expect(
       screen

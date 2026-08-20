@@ -33,9 +33,7 @@ export type NavigationProps = Omit<
 };
 
 const getClassName = (className: string | undefined) =>
-  className
-    ? `dn-base-ui-navigation ${className}`
-    : "dn-base-ui-navigation";
+  className ? `dn-base-ui-navigation ${className}` : "dn-base-ui-navigation";
 
 const getItemControlClassName = (item: NavigationItem) => {
   const classNames = ["dn-base-ui-navigation-control"];
@@ -53,14 +51,9 @@ const getItemControlClassName = (item: NavigationItem) => {
 const renderItemContent = (item: NavigationItem) => (
   <>
     {item.childrenStart != null ? (
-      <span className="dn-base-ui-navigation-start">
-        {item.childrenStart}
-      </span>
+      <span className="dn-base-ui-navigation-start">{item.childrenStart}</span>
     ) : null}
-    <span
-      className="dn-base-ui-navigation-label"
-      data-dn-presentation="label"
-    >
+    <span className="dn-base-ui-navigation-label" data-dn-presentation="label">
       {item.label}
     </span>
     {item.childrenEnd != null ? (
@@ -69,95 +62,94 @@ const renderItemContent = (item: NavigationItem) => (
   </>
 );
 
-export const Navigation = React.forwardRef<
-  HTMLElement,
-  NavigationProps
->(function Navigation(
-  {
-    items,
-    activeId,
-    onActiveIdChange,
-    orientation = "horizontal",
-    depth: densityDepth = "1",
-    size: densitySize = "md",
-    tabStyle = "button",
-    gap,
-    className,
-    ...props
-  },
-  ref,
-) {
-  const navigationList = (
-    <ul
-      className="dn-base-ui-navigation-list"
-      data-dn-gap={gap}
-      data-dn-orientation={orientation}
-      data-dn-presentation={
-        tabStyle === "physical-tab" ? "physical-tabs" : undefined
-      }
-    >
-      {items.map((item) => {
-        const active = item.id === activeId;
-        const disabled = Boolean(item.disabled);
-        const sharedProps = {
-          "aria-current": active ? ("page" as const) : undefined,
-          "aria-disabled": disabled ? true : undefined,
-          "data-disabled": disabled ? "" : undefined,
-          "data-selected": active ? "" : undefined,
-          "data-dn-depth": densityDepth,
-          "data-dn-emphasis": active ? "secondary" : "ghost-primary",
-          "data-dn-presentation": tabStyle,
-          "data-dn-size": densitySize,
-          className: getItemControlClassName(item),
-        };
+export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
+  function Navigation(
+    {
+      items,
+      activeId,
+      onActiveIdChange,
+      orientation = "horizontal",
+      depth: densityDepth = "1",
+      size: densitySize = "md",
+      tabStyle = "button",
+      gap,
+      className,
+      ...props
+    },
+    ref,
+  ) {
+    const navigationList = (
+      <ul
+        className="dn-base-ui-navigation-list"
+        data-dn-gap={gap}
+        data-dn-orientation={orientation}
+        data-dn-presentation={
+          tabStyle === "physical-tab" ? "physical-tabs" : undefined
+        }
+      >
+        {items.map((item) => {
+          const active = item.id === activeId;
+          const disabled = Boolean(item.disabled);
+          const sharedProps = {
+            "aria-current": active ? ("page" as const) : undefined,
+            "aria-disabled": disabled ? true : undefined,
+            "data-disabled": disabled ? "" : undefined,
+            "data-selected": active ? "" : undefined,
+            "data-dn-depth": densityDepth,
+            "data-dn-emphasis": active ? "secondary" : "ghost-primary",
+            "data-dn-presentation": tabStyle,
+            "data-dn-size": densitySize,
+            className: getItemControlClassName(item),
+          };
 
-        return (
-          <li key={item.id} className="dn-base-ui-navigation-item">
-            {item.href != null ? (
-              <a
-                {...sharedProps}
-                href={item.href}
-                tabIndex={disabled ? -1 : undefined}
-                onClick={(event) => {
-                  if (disabled) {
-                    event.preventDefault();
-                    return;
-                  }
+          return (
+            <li key={item.id} className="dn-base-ui-navigation-item">
+              {item.href != null ? (
+                <a
+                  {...sharedProps}
+                  href={item.href}
+                  tabIndex={disabled ? -1 : undefined}
+                  onClick={(event) => {
+                    if (disabled) {
+                      event.preventDefault();
+                      return;
+                    }
 
-                  onActiveIdChange?.(item.id);
-                }}
-              >
-                {renderItemContent(item)}
-              </a>
-            ) : (
-              <button
-                {...sharedProps}
-                type="button"
-                disabled={disabled}
-                onClick={() => {
-                  if (!disabled) {
                     onActiveIdChange?.(item.id);
-                  }
-                }}
-              >
-                {renderItemContent(item)}
-              </button>
-            )}
-          </li>
-        );
-      })}
-    </ul>
-  );
+                  }}
+                >
+                  {renderItemContent(item)}
+                </a>
+              ) : (
+                <button
+                  {...sharedProps}
+                  type="button"
+                  disabled={disabled}
+                  onClick={() => {
+                    if (!disabled) {
+                      onActiveIdChange?.(item.id);
+                    }
+                  }}
+                >
+                  {renderItemContent(item)}
+                </button>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    );
 
-  return (
-    <nav
-      ref={ref}
-      className={getClassName(className)}
-      data-dn-orientation={orientation}
-      data-dn-size={densitySize}
-      {...props}
-    >
-      {navigationList}
-    </nav>
-  );
-});
+    return (
+      <nav
+        ref={ref}
+        className={getClassName(className)}
+        data-dn-orientation={orientation}
+        data-dn-size={densitySize}
+        {...props}
+      >
+        {navigationList}
+      </nav>
+    );
+  },
+);

@@ -143,11 +143,7 @@ export type { LabelEmphasis, LabelHoverVisibility, LabelProps } from "./Label";
 export { ListItem } from "./ListItem";
 export type { ListItemProps, ListItemSize } from "./ListItem";
 export { Spinner } from "./Spinner";
-export type {
-  SpinnerOrientation,
-  SpinnerProps,
-  SpinnerSize,
-} from "./Spinner";
+export type { SpinnerOrientation, SpinnerProps, SpinnerSize } from "./Spinner";
 export { MacTrafficLights } from "./MacTrafficLights";
 export type {
   MacTrafficLightAction,
@@ -155,11 +151,7 @@ export type {
   MacTrafficLightsVariant,
 } from "./MacTrafficLights";
 export { Window } from "./Window";
-export type {
-  WindowPadding,
-  WindowPresentation,
-  WindowProps,
-} from "./Window";
+export type { WindowPadding, WindowPresentation, WindowProps } from "./Window";
 export { Tabs } from "./Tabs";
 export type { TabsItem, TabsProps } from "./Tabs";
 export { Navigation } from "./Navigation";

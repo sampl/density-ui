@@ -36,9 +36,7 @@ describe("Heading", () => {
     const headingStyles = readFileSync("./src/Heading.css", "utf8");
 
     expect(headingStyles).toContain("width: 100%");
-    expect(headingStyles).toContain(
-      "column-gap: var(--dn-size-current-gap)",
-    );
+    expect(headingStyles).toContain("column-gap: var(--dn-size-current-gap)");
   });
 
   it.each(densitySizes)("renders explicit %s size", (size) => {
@@ -66,8 +64,6 @@ describe("Heading", () => {
     expect(headingStyles).toContain(
       ".dn-base-ui-heading-title > :where(h1, h2, h3, h4, h5, h6)",
     );
-    expect(headingStyles).toContain(
-      ".dn-base-ui-heading-subtitle > p",
-    );
+    expect(headingStyles).toContain(".dn-base-ui-heading-subtitle > p");
   });
 });

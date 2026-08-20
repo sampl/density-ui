@@ -107,7 +107,12 @@ export const Combobox = (props: ComboboxProps) => {
   return (
     <BaseCombobox.Root items={items} {...rootProps}>
       {label != null || hint != null || errorMessage != null ? (
-        <Field label={label} hint={hint} errorMessage={errorMessage} orientation={fieldOrientation}>
+        <Field
+          label={label}
+          hint={hint}
+          errorMessage={errorMessage}
+          orientation={fieldOrientation}
+        >
           {inputGroup}
         </Field>
       ) : (

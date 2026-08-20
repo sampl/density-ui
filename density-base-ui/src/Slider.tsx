@@ -68,7 +68,12 @@ export const Slider = React.forwardRef<
   }
 
   return (
-    <Field label={label} hint={hint} errorMessage={errorMessage} orientation={fieldOrientation}>
+    <Field
+      label={label}
+      hint={hint}
+      errorMessage={errorMessage}
+      orientation={fieldOrientation}
+    >
       {slider}
     </Field>
   );

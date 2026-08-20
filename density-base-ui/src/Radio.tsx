@@ -77,7 +77,12 @@ export const RadioGroup = React.forwardRef<
   }
 
   return (
-    <Field label={label} hint={hint} errorMessage={errorMessage} orientation={fieldOrientation}>
+    <Field
+      label={label}
+      hint={hint}
+      errorMessage={errorMessage}
+      orientation={fieldOrientation}
+    >
       {radioGroup}
     </Field>
   );

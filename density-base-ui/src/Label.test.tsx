@@ -70,14 +70,14 @@ describe("Label", () => {
   it("marks a label as a hover reveal target only when configured", () => {
     const { rerender } = render(<Label>Queued</Label>);
 
-    expect(screen.getByText("Queued").hasAttribute("data-dn-reveal-target")).toBe(
-      false,
-    );
+    expect(
+      screen.getByText("Queued").hasAttribute("data-dn-reveal-target"),
+    ).toBe(false);
 
     rerender(<Label hoverVisibility="hover">Queued</Label>);
 
-    expect(screen.getByText("Queued").getAttribute("data-dn-reveal-target")).toBe(
-      "hover",
-    );
+    expect(
+      screen.getByText("Queued").getAttribute("data-dn-reveal-target"),
+    ).toBe("hover");
   });
 });

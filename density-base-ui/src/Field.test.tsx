@@ -98,7 +98,10 @@ describe("field labels and hints", () => {
 
   it("replaces a hint with an accessible error message and invalidates its control", () => {
     render(
-      <Field hint="Use the customer-facing name." errorMessage="Name is required.">
+      <Field
+        hint="Use the customer-facing name."
+        errorMessage="Name is required."
+      >
         <Input value="" onChange={() => {}} />
       </Field>,
     );
@@ -116,7 +119,11 @@ describe("field labels and hints", () => {
     render(
       <>
         <Input errorMessage="Invalid input" value="" onChange={() => {}} />
-        <Textarea errorMessage="Invalid textarea" value="" onChange={() => {}} />
+        <Textarea
+          errorMessage="Invalid textarea"
+          value=""
+          onChange={() => {}}
+        />
         <Select
           errorMessage="Invalid select"
           items={densityItems}
@@ -131,7 +138,11 @@ describe("field labels and hints", () => {
         />
         <Checkbox errorMessage="Invalid checkbox" checked={false} />
         <Switch errorMessage="Invalid switch" checked={false} />
-        <Slider errorMessage="Invalid slider" value={0} onValueChange={() => {}} />
+        <Slider
+          errorMessage="Invalid slider"
+          value={0}
+          onValueChange={() => {}}
+        />
         <CheckboxGroup
           errorMessage="Invalid checkbox group"
           items={densityItems}
@@ -148,7 +159,9 @@ describe("field labels and hints", () => {
 
     expect(screen.getAllByRole("alert")).toHaveLength(9);
     expect(screen.getAllByText(/^Invalid /)).toHaveLength(9);
-    expect(screen.getAllByText(/^Invalid /)[0]?.closest(".dn-base-ui-field")).toBeTruthy();
+    expect(
+      screen.getAllByText(/^Invalid /)[0]?.closest(".dn-base-ui-field"),
+    ).toBeTruthy();
   });
 
   it("adds label and hint props to built-in text, composite, boolean, and group controls", () => {

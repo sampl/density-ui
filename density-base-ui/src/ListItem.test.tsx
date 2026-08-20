@@ -119,9 +119,9 @@ describe("ListItem", () => {
     render(<ListItem title="Draft" />);
 
     expect(
-      screen.getByRole("button", { name: "Draft" }).getAttribute(
-        "data-dn-reveal",
-      ),
+      screen
+        .getByRole("button", { name: "Draft" })
+        .getAttribute("data-dn-reveal"),
     ).toBe("");
   });
 });

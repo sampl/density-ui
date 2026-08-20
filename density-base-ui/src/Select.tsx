@@ -78,7 +78,12 @@ export const Select = (props: SelectProps) => {
   return (
     <BaseSelect.Root {...rootProps}>
       {label != null || hint != null || errorMessage != null ? (
-        <Field label={label} hint={hint} errorMessage={errorMessage} orientation={fieldOrientation}>
+        <Field
+          label={label}
+          hint={hint}
+          errorMessage={errorMessage}
+          orientation={fieldOrientation}
+        >
           {trigger}
         </Field>
       ) : (

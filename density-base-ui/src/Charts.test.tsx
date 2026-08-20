@@ -123,7 +123,9 @@ describe("charts", () => {
     const { container } = render(chart);
 
     expect(
-      container.querySelector(".dn-base-ui-chart-line-drawing, .dn-base-ui-chart-reveal-from-bottom"),
+      container.querySelector(
+        ".dn-base-ui-chart-line-drawing, .dn-base-ui-chart-reveal-from-bottom",
+      ),
     ).toBeNull();
   });
 
@@ -222,9 +224,7 @@ describe("charts", () => {
       expect(heading?.getAttribute("data-dn-size")).toBe(size);
       expect(subtitle.closest(".dn-base-ui-heading")).toBe(heading);
       expect(screen.getByText("Start")).toBeTruthy();
-      expect(screen.getByText("End").className).toBe(
-        "dn-base-ui-heading-end",
-      );
+      expect(screen.getByText("End").className).toBe("dn-base-ui-heading-end");
       expect(axisLabels.length).toBeGreaterThan(0);
       axisLabels.forEach((label) => {
         expect(label.getAttribute("data-dn-emphasis")).toBe("primary");
@@ -421,9 +421,7 @@ describe("charts", () => {
 
     expect(axisLabels.length).toBeLessThan(manyCategories.length);
     expect(axisLabels[0]?.textContent).toBe("Category 0");
-    expect(axisLabels[axisLabels.length - 1]?.textContent).toBe(
-      "Category 19",
-    );
+    expect(axisLabels[axisLabels.length - 1]?.textContent).toBe("Category 19");
   });
 
   it("renders vertical gridlines for histograms even without x-axis labels", () => {
@@ -541,9 +539,7 @@ describe("charts", () => {
         />
       </svg>,
     );
-    const labels = container.querySelectorAll(
-      '[data-dn-presentation="label"]',
-    );
+    const labels = container.querySelectorAll('[data-dn-presentation="label"]');
 
     expect(labels.length).toBeLessThan(domain.length);
     expect(labels[0]?.textContent).toBe("Item 0");

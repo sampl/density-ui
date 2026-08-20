@@ -67,9 +67,9 @@ describe("Button", () => {
     const { rerender } = render(<Button>More actions</Button>);
 
     expect(
-      screen.getByRole("button", { name: "More actions" }).hasAttribute(
-        "data-dn-reveal-target",
-      ),
+      screen
+        .getByRole("button", { name: "More actions" })
+        .hasAttribute("data-dn-reveal-target"),
     ).toBe(false);
 
     rerender(<Button hoverVisibility="hover">More actions</Button>);

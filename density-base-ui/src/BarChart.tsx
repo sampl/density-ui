@@ -7,10 +7,11 @@ import { getYScale } from "./chartScales";
 import type { ChartAnimationProps, ValueChartProps } from "./chartTypes";
 
 const MARGIN = { bottom: 28, left: 38, right: 8, top: 8 };
-export type BarChartProps = ValueChartProps & ChartAnimationProps & {
-  /** Whether to render text labels beneath the x-axis. */
-  showXAxisLabels?: boolean;
-};
+export type BarChartProps = ValueChartProps &
+  ChartAnimationProps & {
+    /** Whether to render text labels beneath the x-axis. */
+    showXAxisLabels?: boolean;
+  };
 
 export function BarChart({
   data,

@@ -49,7 +49,12 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     }
 
     return (
-      <Field label={label} hint={hint} errorMessage={errorMessage} orientation={fieldOrientation}>
+      <Field
+        label={label}
+        hint={hint}
+        errorMessage={errorMessage}
+        orientation={fieldOrientation}
+      >
         {textarea}
       </Field>
     );

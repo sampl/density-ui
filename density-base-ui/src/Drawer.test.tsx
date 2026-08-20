@@ -58,9 +58,7 @@ describe("Drawer", () => {
     expect(heading?.contains(description)).toBe(true);
     expect(title.tagName).toBe("H2");
     expect(description.tagName).toBe("P");
-    expect(
-      description.closest(".dn-base-ui-heading-subtitle"),
-    ).toBeTruthy();
+    expect(description.closest(".dn-base-ui-heading-subtitle")).toBeTruthy();
   });
 
   it.each([

@@ -41,9 +41,7 @@ describe("Popover", () => {
           ?.getAttribute("data-dn-presentation"),
       ).toBe("overlay");
       expect(
-        screen
-          .getByText("Project details")
-          .closest(".dn-base-ui-heading"),
+        screen.getByText("Project details").closest(".dn-base-ui-heading"),
       ).toBeTruthy();
       expect(
         screen

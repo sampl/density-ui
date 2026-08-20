@@ -23,7 +23,13 @@ function mergeIdRefs(...ids: Array<string | undefined>) {
 }
 
 export const Field = (props: FieldProps) => {
-  const { children, errorMessage, hint, label, orientation = "vertical" } = props;
+  const {
+    children,
+    errorMessage,
+    hint,
+    label,
+    orientation = "vertical",
+  } = props;
   const generatedId = React.useId();
   const childProps = children.props as FieldChildProps;
   const controlId = childProps.id ?? `dn-field-${generatedId}`;
@@ -33,15 +39,18 @@ export const Field = (props: FieldProps) => {
     supportingMessage != null ? `${controlId}-supporting-message` : undefined;
   const hasError = errorMessage != null;
 
-  const control = React.cloneElement(children as React.ReactElement<FieldChildProps>, {
-    id: controlId,
-    "aria-invalid": hasError ? true : childProps["aria-invalid"],
-    "aria-describedby": mergeIdRefs(
-      childProps["aria-describedby"],
-      supportingMessageId,
-    ),
-    "aria-labelledby": mergeIdRefs(childProps["aria-labelledby"], labelId),
-  });
+  const control = React.cloneElement(
+    children as React.ReactElement<FieldChildProps>,
+    {
+      id: controlId,
+      "aria-invalid": hasError ? true : childProps["aria-invalid"],
+      "aria-describedby": mergeIdRefs(
+        childProps["aria-describedby"],
+        supportingMessageId,
+      ),
+      "aria-labelledby": mergeIdRefs(childProps["aria-labelledby"], labelId),
+    },
+  );
 
   return (
     <div className="dn-base-ui-field" data-dn-field-orientation={orientation}>

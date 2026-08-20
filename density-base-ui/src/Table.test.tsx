@@ -39,9 +39,7 @@ describe("Table", () => {
 
   it("omits data-dn-size when unset and forwards it when set", () => {
     const { rerender } = render(<Table columns={columns} rows={rows} />);
-    expect(screen.getByRole("table").hasAttribute("data-dn-size")).toBe(
-      false,
-    );
+    expect(screen.getByRole("table").hasAttribute("data-dn-size")).toBe(false);
 
     rerender(<Table columns={columns} rows={rows} size="lg" />);
     expect(screen.getByRole("table").getAttribute("data-dn-size")).toBe("lg");
@@ -58,9 +56,7 @@ describe("Table", () => {
   it("defaults dividers, zebra, hover, and border off, and toggles them on", () => {
     const { rerender } = render(<Table columns={columns} rows={rows} />);
     const table = screen.getByRole("table");
-    const wrapper = table.closest(
-      ".dn-base-ui-table-wrapper",
-    ) as HTMLElement;
+    const wrapper = table.closest(".dn-base-ui-table-wrapper") as HTMLElement;
 
     expect(table.hasAttribute("data-dn-dividers")).toBe(false);
     expect(table.hasAttribute("data-dn-zebra")).toBe(false);
@@ -90,7 +86,9 @@ describe("Table", () => {
   });
 
   it("passes scrollbarVisibility through to ScrollArea", () => {
-    render(<Table columns={columns} rows={rows} scrollbarVisibility="always" />);
+    render(
+      <Table columns={columns} rows={rows} scrollbarVisibility="always" />,
+    );
 
     expect(
       screen

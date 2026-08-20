@@ -96,9 +96,7 @@ describe("Tabs", () => {
     );
 
     expect(root?.getAttribute("data-dn-gap")).toBe("md");
-    expect(screen.getByRole("tablist").getAttribute("data-dn-gap")).toBe(
-      "md",
-    );
+    expect(screen.getByRole("tablist").getAttribute("data-dn-gap")).toBe("md");
 
     rerender(
       <Tabs
@@ -110,7 +108,9 @@ describe("Tabs", () => {
     );
 
     expect(root?.classList.contains("dn-base-ui-tabs-vertical")).toBe(true);
-    expect(root?.classList.contains("dn-base-ui-tabs-with-content")).toBe(false);
+    expect(root?.classList.contains("dn-base-ui-tabs-with-content")).toBe(
+      false,
+    );
 
     rerender(
       <Tabs

@@ -52,7 +52,12 @@ export const Input = React.forwardRef<
   }
 
   return (
-    <Field label={label} hint={hint} errorMessage={errorMessage} orientation={fieldOrientation}>
+    <Field
+      label={label}
+      hint={hint}
+      errorMessage={errorMessage}
+      orientation={fieldOrientation}
+    >
       {input}
     </Field>
   );
