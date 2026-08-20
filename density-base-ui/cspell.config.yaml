@@ -1,6 +1,7 @@
 words:
   - borderless
   - Combobox
+  - dismissable
   - gridline
   - gridlines
   - navigations

@@ -1,0 +1,41 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { Toast } from "../index";
+
+describe("Toast", () => {
+  it("renders content and reports controlled dismissal", () => {
+    const onOpenChange = vi.fn();
+    render(
+      <Toast
+        childrenEnd="End"
+        childrenStart="Start"
+        dismissable
+        onOpenChange={onOpenChange}
+        subtitle="Subtitle"
+        title="Title"
+      />,
+    );
+
+    expect(screen.getByRole("status").textContent).toContain(
+      "StartTitleSubtitleEnd",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it("uses the requested size and depth", () => {
+    render(<Toast depth="4" size="lg" title="Title" />);
+    expect(screen.getByRole("status").getAttribute("data-dn-depth")).toBe("4");
+    expect(screen.getByRole("status").getAttribute("data-dn-size")).toBe("lg");
+  });
+
+  it("disables toast motion for reduced-motion users", () => {
+    const stylesheet = readFileSync(
+      resolve(process.cwd(), "src/Toast/Toast.css"),
+      "utf8",
+    );
+    expect(stylesheet).toContain("prefers-reduced-motion: reduce");
+  });
+});

@@ -1,15 +1,13 @@
-type ChevronRightProps = {
-  className?: string;
-};
+import type { SVGProps } from "react";
 
-export function ChevronRight({ className }: ChevronRightProps) {
+export function ChevronRight(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       aria-hidden="true"
-      className={className}
       fill="none"
       focusable="false"
       viewBox="0 0 16 16"
+      {...props}
     >
       <path
         d="m6 4 4 4-4 4"

@@ -1,0 +1,18 @@
+.dn-base-ui-alert {
+  align-items: center;
+  background: var(--dn-color-surface-active);
+  color: var(--dn-color-text);
+  display: grid;
+  gap: var(--dn-size-current-gap);
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  padding: var(--dn-size-padding);
+  width: 100%;
+}
+
+.dn-base-ui-alert__content {
+  min-width: 0;
+}
+
+.dn-base-ui-alert__end {
+  justify-self: end;
+}

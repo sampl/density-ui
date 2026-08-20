@@ -1,0 +1,74 @@
+import { type ReactNode } from "react";
+import type { DensityDepth, DensitySize } from "density-css";
+import { Close } from "../Close/Close";
+import "./Toast.css";
+
+export type ToastSize = DensitySize;
+export type ToastDepth = DensityDepth;
+
+export type ToastProps = {
+  title: ReactNode;
+  subtitle?: ReactNode;
+  childrenStart?: ReactNode;
+  childrenEnd?: ReactNode;
+  dismissable?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  size?: ToastSize;
+  depth?: ToastDepth;
+};
+
+export function Toast({
+  title,
+  subtitle,
+  childrenStart,
+  childrenEnd,
+  dismissable = false,
+  open = true,
+  onOpenChange,
+  size,
+  depth = "1",
+}: ToastProps) {
+  if (!open) return null;
+
+  return (
+    <div
+      className="dn-base-ui-toast"
+      data-dn-depth={depth}
+      data-dn-size={size}
+      role="status"
+    >
+      {childrenStart && (
+        <div className="dn-base-ui-toast__start">{childrenStart}</div>
+      )}
+      <div className="dn-base-ui-toast__content">
+        <div
+          className="dn-base-ui-toast__title"
+          data-dn-label-title
+          data-dn-presentation="label"
+        >
+          {title}
+        </div>
+        {subtitle && (
+          <div
+            className="dn-base-ui-toast__subtitle"
+            data-dn-emphasis="secondary"
+            data-dn-presentation="label"
+          >
+            {subtitle}
+          </div>
+        )}
+      </div>
+      {childrenEnd && (
+        <div className="dn-base-ui-toast__end">{childrenEnd}</div>
+      )}
+      {dismissable && (
+        <Close
+          emphasis="ghost-primary"
+          onClick={() => onOpenChange?.(false)}
+          size={size}
+        />
+      )}
+    </div>
+  );
+}

@@ -62,11 +62,13 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 ## Components
 
 - `Accordion` — Expandable, controlled sections for dense layouts.
+- `Alert` — Neutral, one-row status feedback with optional slots and controlled dismissal.
 - `AlertDialog` — Modal confirmation dialogs for consequential actions.
 - `AreaChart` — Trend charts with filled areas.
 - `Avatar` — User or entity identity images.
 - `Badge` — Short status, category, or count labels.
 - `BarChart` — Categorical value comparisons.
+- `Breadcrumb` — Navigation trails rendered from ordered label and link items.
 - `Button` — Actions, commands, and selectable controls.
 - `ButtonGroup` — Visually grouped related buttons.
 - `ChatInput` — Message composers with inline controls.
@@ -92,6 +94,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Navigation` — App and page navigation menus.
 - `NumberAnimation` — Animated numeric values.
 - `Panel` — Contained, optionally scrollable layout regions.
+- `Pagination` — Controlled compact and numbered navigation for known page counts.
 - `PieChart` — Part-to-whole data charts.
 - `Popover` — Anchored overlay content.
 - `PreviewCard` — Hover or focus previews of related content.
@@ -112,6 +115,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `TextAnimation` — Animated, staged text reveals.
 - `Textarea` — Multi-line text entry.
 - `Timeline` — Ordered events and activity history.
+- `Toast` — Controlled status feedback.
 - `Toggle` — A pressable control for an on/off or selected state.
 - `ToggleGroup` — Groups of related toggle controls.
 - `Toolbar` — Compact horizontal or vertical action bars.
@@ -220,9 +224,7 @@ Command component
 
 New components
 
-- Add component: Alert
 - Add component: Autocomplete
-- Add component: Breadcrumbs
 - Add component: Button row / form actions component for forms, popovers, drawers etc
 - Add component: Calendar
 - Add component: ChartAxis with a Density-owned API that does not expose internal D3 scale types.
@@ -243,12 +245,10 @@ New components
 - Add component: Navigation menu
 - Add component: Number input field
 - Add component: Otp field
-- Add component: Pagination
 - Add component: Pin field / OTP
 - Add component: Properties definition list
 - Add component: Resize - to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
 - Add component: Timeline track list, for lane-and-clip layouts like an editor timeline
-- Add component: Toast
 - Add component: Video/media preview, a sized media surface with a real aspect ratio
 
 Visualization

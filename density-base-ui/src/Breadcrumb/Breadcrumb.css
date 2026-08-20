@@ -1,0 +1,24 @@
+.dn-base-ui-breadcrumb {
+  align-items: center;
+  display: flex;
+  gap: var(--dn-size-current-gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dn-base-ui-breadcrumb__item {
+  align-items: center;
+  display: contents;
+}
+.dn-base-ui-breadcrumb a[data-dn-presentation="label"] {
+  color: var(--dn-color-text);
+}
+
+.dn-base-ui-breadcrumb__separator {
+  color: var(--dn-color-text-secondary);
+  display: block;
+  flex: 0 0 auto;
+  height: 0.75rem;
+  width: 0.75rem;
+}

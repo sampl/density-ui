@@ -1,0 +1,15 @@
+.dn-base-ui-pagination {
+  align-items: center;
+  display: flex;
+  gap: var(--dn-size-current-gap);
+  width: 100%;
+}
+
+.dn-base-ui-pagination__page {
+  align-items: center;
+  display: inline-flex;
+}
+
+.dn-base-ui-pagination__status {
+  white-space: nowrap;
+}
