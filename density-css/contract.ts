@@ -8,38 +8,17 @@ export const densityEmphases = [
 ] as const;
 export type DensityEmphasis = (typeof densityEmphases)[number];
 
-/** The boolean DOM attribute that marks a destructive presentation action. */
+/** The boolean DOM attribute that marks a destructive clickable action. */
 export const densityDestructiveAttribute = "data-dn-destructive";
+
+/** The boolean DOM attribute that marks a focusable clickable control. */
+export const densityClickableAttribute = "data-dn-clickable";
+
+/** The boolean DOM attribute that marks a typable native or accessible field. */
+export const densityTypableAttribute = "data-dn-typable";
 
 export const densityFontFamilies = ["default", "mono"] as const;
 export type DensityFontFamily = (typeof densityFontFamilies)[number];
-
-export const densityPresentations = [
-  "button",
-  "button-group",
-  "card",
-  "content",
-  "input",
-  "label",
-  "number",
-  "overlay",
-  "pill",
-  "separator",
-  "table",
-  "physical-tab",
-  "physical-tabs",
-  "underline-tabs",
-  "view",
-] as const;
-export type DensityPresentation = (typeof densityPresentations)[number];
-
-/** The interchangeable presentations for navigation and tab controls. */
-export const densityTabStyles = [
-  "button",
-  "physical-tab",
-  "underline-tabs",
-] as const;
-export type DensityTabStyle = (typeof densityTabStyles)[number];
 
 export const densityDepths = ["1", "2", "3", "4", "5", "6", "7"] as const;
 export type DensityDepth = (typeof densityDepths)[number];

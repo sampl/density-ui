@@ -20,9 +20,22 @@
 }
 
 .dn-base-ui-drawer-popup {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   height: 100%;
+  padding: var(--dn-size-padding);
+  background: var(--dn-color-surface);
+  color: var(--dn-color-text);
+  font-family: var(--dn-font-family);
+}
+
+.dn-base-ui-drawer-popup > :first-child {
+  margin-top: 0;
+}
+
+.dn-base-ui-drawer-popup > :last-child {
+  margin-bottom: 0;
 }
 
 .dn-base-ui-drawer-handle {

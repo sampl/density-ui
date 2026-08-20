@@ -1,0 +1,168 @@
+/* Typables own field state; components own geometry. */
+
+:where([data-dn-typable]:not([data-dn-clickable])) {
+  --dn-typable-background: var(
+    --dn-typable-normal-background,
+    var(--dn-color-surface)
+  );
+  --dn-typable-border: var(--dn-typable-normal-border, var(--dn-color-border));
+  --dn-typable-foreground: var(
+    --dn-typable-normal-foreground,
+    var(--dn-color-text)
+  );
+  appearance: none;
+  background: var(--dn-typable-background);
+  border: 1px solid var(--dn-typable-border);
+  box-sizing: border-box;
+  color: var(--dn-typable-foreground);
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease,
+    outline-color 120ms ease;
+}
+
+:where([data-dn-typable]:not([data-dn-clickable])):focus-visible {
+  outline: 1px solid var(--dn-color-focus);
+  /* outline-offset: 1px; */
+}
+:where(
+  [data-dn-typable]:not([data-dn-clickable]):disabled,
+  [data-dn-typable]:not([data-dn-clickable])[data-disabled]
+) {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+:where([data-dn-emphasis="primary"]) {
+  --dn-typable-normal-background: var(
+    --dn-color-typable-primary-normal-background
+  );
+  --dn-typable-normal-border: var(--dn-color-typable-primary-normal-border);
+  --dn-typable-normal-foreground: var(
+    --dn-color-typable-primary-normal-foreground
+  );
+  --dn-typable-focus-background: var(
+    --dn-color-typable-primary-focus-background
+  );
+  --dn-typable-focus-border: var(--dn-color-typable-primary-focus-border);
+  --dn-typable-focus-foreground: var(
+    --dn-color-typable-primary-focus-foreground
+  );
+  --dn-typable-disabled-background: var(
+    --dn-color-typable-primary-disabled-background
+  );
+  --dn-typable-disabled-border: var(--dn-color-typable-primary-disabled-border);
+  --dn-typable-disabled-foreground: var(
+    --dn-color-typable-primary-disabled-foreground
+  );
+}
+:where([data-dn-emphasis="secondary"]) {
+  --dn-typable-normal-background: var(
+    --dn-color-typable-secondary-normal-background
+  );
+  --dn-typable-normal-border: var(--dn-color-typable-secondary-normal-border);
+  --dn-typable-normal-foreground: var(
+    --dn-color-typable-secondary-normal-foreground
+  );
+  --dn-typable-focus-background: var(
+    --dn-color-typable-secondary-focus-background
+  );
+  --dn-typable-focus-border: var(--dn-color-typable-secondary-focus-border);
+  --dn-typable-focus-foreground: var(
+    --dn-color-typable-secondary-focus-foreground
+  );
+  --dn-typable-disabled-background: var(
+    --dn-color-typable-secondary-disabled-background
+  );
+  --dn-typable-disabled-border: var(
+    --dn-color-typable-secondary-disabled-border
+  );
+  --dn-typable-disabled-foreground: var(
+    --dn-color-typable-secondary-disabled-foreground
+  );
+}
+:where([data-dn-emphasis="outline"]) {
+  --dn-typable-normal-background: var(
+    --dn-color-typable-outline-normal-background
+  );
+  --dn-typable-normal-border: var(--dn-color-typable-outline-normal-border);
+  --dn-typable-normal-foreground: var(
+    --dn-color-typable-outline-normal-foreground
+  );
+  --dn-typable-focus-background: var(
+    --dn-color-typable-outline-focus-background
+  );
+  --dn-typable-focus-border: var(--dn-color-typable-outline-focus-border);
+  --dn-typable-focus-foreground: var(
+    --dn-color-typable-outline-focus-foreground
+  );
+  --dn-typable-disabled-background: var(
+    --dn-color-typable-outline-disabled-background
+  );
+  --dn-typable-disabled-border: var(--dn-color-typable-outline-disabled-border);
+  --dn-typable-disabled-foreground: var(
+    --dn-color-typable-outline-disabled-foreground
+  );
+}
+:where([data-dn-emphasis^="ghost"]) {
+  --dn-typable-normal-background: var(
+    --dn-color-typable-ghost-normal-background
+  );
+  --dn-typable-normal-border: var(--dn-color-typable-ghost-normal-border);
+  --dn-typable-normal-foreground: var(
+    --dn-color-typable-ghost-normal-foreground
+  );
+  --dn-typable-focus-background: var(--dn-color-typable-ghost-focus-background);
+  --dn-typable-focus-border: var(--dn-color-typable-ghost-focus-border);
+  --dn-typable-focus-foreground: var(--dn-color-typable-ghost-focus-foreground);
+  --dn-typable-disabled-background: var(
+    --dn-color-typable-ghost-disabled-background
+  );
+  --dn-typable-disabled-border: var(--dn-color-typable-ghost-disabled-border);
+  --dn-typable-disabled-foreground: var(
+    --dn-color-typable-ghost-disabled-foreground
+  );
+}
+:where([data-dn-emphasis="ghost-secondary"]) {
+  --dn-typable-normal-foreground: var(--dn-color-text-secondary);
+  --dn-typable-focus-foreground: var(--dn-color-text-secondary);
+  --dn-typable-disabled-foreground: var(--dn-color-text-secondary);
+}
+:where([data-dn-emphasis="ghost-tertiary"]) {
+  --dn-typable-normal-foreground: var(--dn-color-text-tertiary);
+  --dn-typable-focus-foreground: var(--dn-color-text-tertiary);
+  --dn-typable-disabled-foreground: var(--dn-color-text-tertiary);
+}
+
+:where([data-dn-typable]:not([data-dn-clickable])):focus-visible {
+  --dn-typable-background: var(
+    --dn-typable-focus-background,
+    var(--dn-typable-normal-background, var(--dn-color-surface))
+  );
+  --dn-typable-border: var(
+    --dn-typable-focus-border,
+    var(--dn-typable-normal-border, var(--dn-color-focus))
+  );
+  --dn-typable-foreground: var(
+    --dn-typable-focus-foreground,
+    var(--dn-typable-normal-foreground, var(--dn-color-text))
+  );
+}
+:where(
+  [data-dn-typable]:not([data-dn-clickable]):disabled,
+  [data-dn-typable]:not([data-dn-clickable])[data-disabled]
+) {
+  --dn-typable-background: var(
+    --dn-typable-disabled-background,
+    var(--dn-typable-normal-background, var(--dn-color-surface-hover))
+  );
+  --dn-typable-border: var(
+    --dn-typable-disabled-border,
+    var(--dn-typable-normal-border, var(--dn-color-border))
+  );
+  --dn-typable-foreground: var(
+    --dn-typable-disabled-foreground,
+    var(--dn-typable-normal-foreground, var(--dn-color-text))
+  );
+}

@@ -24,7 +24,7 @@ describe("Accordion", () => {
     expect(container.firstElementChild?.className).toBe(
       "dn-base-ui-accordion custom-accordion",
     );
-    expect(trigger.getAttribute("data-dn-presentation")).toBe("button");
+    expect(trigger.hasAttribute("data-dn-clickable")).toBe(true);
     expect(trigger.getAttribute("data-dn-border")).toBe("border");
     expect(trigger.getAttribute("data-dn-depth")).toBe("1");
     expect(trigger.getAttribute("aria-expanded")).toBe("false");

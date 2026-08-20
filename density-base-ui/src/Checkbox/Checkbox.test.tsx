@@ -19,15 +19,11 @@ describe("Checkbox", () => {
     const checkbox = screen.getByRole("checkbox", { name: "Enable review" });
 
     expect(checkbox.getAttribute("aria-checked")).toBe("true");
-    expect(checkbox.hasAttribute("data-dn-presentation")).toBe(false);
+    expect(checkbox.hasAttribute("data-dn-clickable")).toBe(false);
     expect(checkbox.querySelector(".dn-base-ui-checkbox-control")).toBeTruthy();
     expect(
       checkbox.querySelector(".dn-base-ui-checkbox-indicator svg"),
     ).toBeTruthy();
-    expect(
-      screen.getByText("Enable review").getAttribute("data-dn-presentation"),
-    ).toBe("label");
-
     await user.tab();
 
     expect(document.activeElement).toBe(checkbox);

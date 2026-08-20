@@ -115,8 +115,8 @@ export function ChartAxis({
             ) : null}
             {showLabels ? (
               <text
+                className="dn-base-ui-chart-axis-label"
                 data-dn-emphasis={emphasis}
-                data-dn-presentation="label"
                 data-dn-size={densitySize}
                 dominantBaseline={isLeft ? "middle" : undefined}
                 textAnchor={isLeft ? "end" : "middle"}

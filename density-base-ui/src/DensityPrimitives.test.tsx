@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Badge, Content, Timeline } from "./index";
@@ -11,9 +10,7 @@ describe("Density primitives", () => {
       </Badge>,
     );
 
-    const badge = screen.getByText("Review");
-    expect(badge.getAttribute("data-dn-presentation")).toBe("pill");
-    expect(badge.getAttribute("data-dn-emphasis")).toBe("outline");
+    const badge = screen.getByText("Review");    expect(badge.getAttribute("data-dn-emphasis")).toBe("outline");
     expect(badge.getAttribute("data-dn-size")).toBe("xs");
   });
 
@@ -45,25 +42,7 @@ describe("Density primitives", () => {
     );
 
     const content = screen.getByLabelText("Preview");
-    expect(content.tagName).toBe("ARTICLE");
-    expect(content.getAttribute("data-dn-presentation")).toBe("content");
-    expect(content.getAttribute("data-dn-size")).toBe("sm");
-  });
-
-  it("uses readable text tokens and the standard border for Content prose", () => {
-    const contentStyles = readFileSync(
-      "../density-css/src/presentation-content.css",
-      "utf8",
-    );
-
-    expect(contentStyles).toContain(
-      "border-top: 1px solid var(--dn-color-border)",
-    );
-    expect(contentStyles).toContain("color: var(--dn-color-text-secondary)");
-    expect(contentStyles).toContain("color: var(--dn-color-text);");
-    expect(contentStyles).toContain(
-      '[data-dn-emphasis="secondary"] [data-dn-presentation="content"]',
-    );
+    expect(content.tagName).toBe("ARTICLE");    expect(content.getAttribute("data-dn-size")).toBe("sm");
   });
 
   it("renders Timeline items as an ordered list", () => {

@@ -1,0 +1,32 @@
+.dn-base-ui-toggle-group {
+  align-items: stretch;
+  display: inline-flex;
+}
+
+.dn-base-ui-toggle-group > .dn-base-ui-toggle {
+  border-radius: 0;
+  position: relative;
+}
+
+.dn-base-ui-toggle-group > .dn-base-ui-toggle + .dn-base-ui-toggle {
+  margin-inline-start: -1px;
+}
+
+.dn-base-ui-toggle-group > .dn-base-ui-toggle:first-child {
+  border-end-start-radius: var(--dn-radius-sm);
+  border-start-start-radius: var(--dn-radius-sm);
+}
+
+.dn-base-ui-toggle-group > .dn-base-ui-toggle:last-child {
+  border-end-end-radius: var(--dn-radius-sm);
+  border-start-end-radius: var(--dn-radius-sm);
+}
+
+.dn-base-ui-toggle-group > .dn-base-ui-toggle:is(
+  :focus-visible,
+  :active,
+  [data-pressed],
+  [data-selected]
+) {
+  z-index: 1;
+}

@@ -11,20 +11,26 @@ const items = [
 const tabsStyles = readFileSync("./src/Tabs/Tabs.css", "utf8");
 
 describe("Tabs", () => {
-  it("keeps physical tab wrappers flush by default and forwards explicit padding", () => {
+  it("gives button tabs component-owned clickable geometry", () => {
+    render(<Tabs aria-label="Example tabs" items={items} value="overview" />);
+
+    const overview = screen.getByRole("tab", { name: "Overview" });
+    expect(overview.hasAttribute("data-dn-clickable")).toBe(true);
+    expect(overview.getAttribute("data-dn-radius")).toBe("sm");
+  });
+
+  it("keeps paper tab wrappers flush by default and forwards explicit padding", () => {
     const { rerender } = render(
       <Tabs
         aria-label="Project sections"
         items={items}
-        tabStyle="physical-tab"
+        tabStyle="paper"
         value="overview"
       />,
     );
 
-    const tabList = screen.getByRole("tablist");
-
-    expect(tabList.getAttribute("data-dn-presentation")).toBe("physical-tabs");
-    expect(tabList.hasAttribute("data-dn-padding")).toBe(false);
+    const tabList = screen.getByRole("tablist");    expect(tabList.hasAttribute("data-dn-padding")).toBe(false);
+    expect(tabList.classList.contains("dn-base-ui-tabs-list")).toBe(true);
     expect((tabList as HTMLElement).style.padding).toBe("");
     expect(tabsStyles).toMatch(
       /\.dn-base-ui-tabs-list\s*\{[^}]*width:\s*100%;/s,
@@ -35,7 +41,7 @@ describe("Tabs", () => {
         aria-label="Project sections"
         items={items}
         padding="md"
-        tabStyle="physical-tab"
+        tabStyle="paper"
         value="overview"
       />,
     );
@@ -45,12 +51,12 @@ describe("Tabs", () => {
     );
   });
 
-  it("gives only the selected physical tab its parent depth", () => {
+  it("gives only the selected paper tab its parent depth", () => {
     const { rerender } = render(
       <Tabs
         aria-label="Project sections"
         items={items}
-        tabStyle="physical-tab"
+        tabStyle="paper"
         value="overview"
       />,
     );
@@ -67,7 +73,7 @@ describe("Tabs", () => {
         aria-label="Project sections"
         depth="4"
         items={items}
-        tabStyle="physical-tab"
+        tabStyle="paper"
         value="overview"
       />,
     );
@@ -78,6 +84,33 @@ describe("Tabs", () => {
     expect(
       screen.getByRole("tab", { name: "Activity" }).getAttribute("data-dn-depth"),
     ).toBeNull();
+  });
+
+  it("maps every public tab style to its private marker and radius", () => {
+    const { rerender } = render(
+      <Tabs aria-label="Project sections" items={items} value="overview" />,
+    );
+
+    expect(screen.getByRole("tablist").getAttribute("data-dn-tabs-style")).toBe(
+      "button",
+    );
+    expect(screen.getByRole("tab", { name: "Overview" }).getAttribute("data-dn-radius")).toBe("sm");
+
+    rerender(
+      <Tabs aria-label="Project sections" items={items} tabStyle="paper" value="overview" />,
+    );
+    expect(screen.getByRole("tablist").getAttribute("data-dn-tabs-style")).toBe(
+      "paper",
+    );
+    expect(screen.getByRole("tab", { name: "Overview" }).getAttribute("data-dn-radius")).toBe("none");
+
+    rerender(
+      <Tabs aria-label="Project sections" items={items} tabStyle="underline" value="overview" />,
+    );
+    expect(screen.getByRole("tablist").getAttribute("data-dn-tabs-style")).toBe(
+      "underline",
+    );
+    expect(screen.getByRole("tab", { name: "Overview" }).getAttribute("data-dn-radius")).toBe("none");
   });
 
   it("places vertical tab panels beside the list without changing document tabs", () => {

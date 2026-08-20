@@ -3,13 +3,12 @@ import { Input as BaseInput } from "@base-ui/react/input";
 import type { InputProps as BaseInputProps } from "@base-ui/react/input";
 import type {
   DensityEmphasis,
-  DensityPresentation,
   DensitySize,
 } from "density-css/contract";
 import { Field, type FieldOrientation } from "../Field/Field";
+import "./Input.css";
 
 export type InputEmphasis = DensityEmphasis;
-export type InputPresentation = Extract<DensityPresentation, "input">;
 export type InputSize = DensitySize;
 
 export type InputProps = Omit<BaseInputProps, "size"> & {
@@ -18,7 +17,6 @@ export type InputProps = Omit<BaseInputProps, "size"> & {
   errorMessage?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
   emphasis?: InputEmphasis;
-  presentation?: InputPresentation;
   size?: InputSize;
 };
 
@@ -32,16 +30,17 @@ export const Input = React.forwardRef<
     errorMessage,
     fieldOrientation,
     emphasis,
-    presentation: presentation = "input",
     size,
+    className,
     ...inputProps
   } = props;
 
   const input = (
     <BaseInput
       ref={ref}
+      className={["dn-base-ui-input", className].filter(Boolean).join(" ")}
       data-dn-emphasis={emphasis}
-      data-dn-presentation={presentation}
+      data-dn-typable=""
       data-dn-radius="sm"
       data-dn-size={size}
       {...inputProps}

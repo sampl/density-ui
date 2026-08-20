@@ -4,6 +4,7 @@ import type {
   DensitySize,
 } from "density-css/contract";
 import * as React from "react";
+import "./Label.css";
 
 export type LabelEmphasis = Extract<
   DensityEmphasis,
@@ -29,7 +30,11 @@ export const Label = React.forwardRef<HTMLElement, LabelProps>(function Label(
     <Component
       {...props}
       ref={ref}
-      data-dn-presentation="label"
+      className={
+        props.className
+          ? `dn-base-ui-label ${props.className}`
+          : "dn-base-ui-label"
+      }
       data-dn-emphasis={emphasis}
       data-dn-size={size}
       data-dn-label-title={title ? "" : undefined}

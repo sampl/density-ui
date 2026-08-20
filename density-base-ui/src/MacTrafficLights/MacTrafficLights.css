@@ -1,14 +1,12 @@
-/* macOS traffic-light controls provide platform-specific window controls. */
-/* They inherit Density's size context while retaining their distinct circular anatomy. */
-/* The group uses a scaled current gap to keep controls visually separated. */
+/* macOS traffic-light controls retain their distinct circular anatomy. */
 
-:where([data-dn-mac-traffic-lights]) {
+.dn-base-ui-mac-traffic-lights {
   align-items: center;
   display: inline-flex;
   gap: calc(var(--dn-size-current-gap) * 1.5);
 }
 
-:where([data-dn-mac-traffic-light]) {
+.dn-base-ui-mac-traffic-light {
   appearance: none;
   border: 1px solid;
   border-radius: 999px;
@@ -23,22 +21,22 @@
   width: calc(var(--dn-size-current-height) * 0.42);
 }
 
-:where([data-dn-mac-traffic-light="close"]) {
+.dn-base-ui-mac-traffic-light[data-dn-mac-traffic-light="close"] {
   background: var(--dn-color-mac-traffic-close);
   border-color: var(--dn-color-mac-traffic-close-border);
 }
 
-:where([data-dn-mac-traffic-light="minimize"]) {
+.dn-base-ui-mac-traffic-light[data-dn-mac-traffic-light="minimize"] {
   background: var(--dn-color-mac-traffic-minimize);
   border-color: var(--dn-color-mac-traffic-minimize-border);
 }
 
-:where([data-dn-mac-traffic-light="zoom"]) {
+.dn-base-ui-mac-traffic-light[data-dn-mac-traffic-light="zoom"] {
   background: var(--dn-color-mac-traffic-zoom);
   border-color: var(--dn-color-mac-traffic-zoom-border);
 }
 
-:where([data-dn-mac-traffic-light-variant="gray"]) {
+.dn-base-ui-mac-traffic-light[data-dn-mac-traffic-light-variant="gray"] {
   background: var(--dn-color-depth-3);
   border-color: var(--dn-color-border);
 }

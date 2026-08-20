@@ -63,7 +63,7 @@ describe("Tree", () => {
     const branch = screen.getByRole("row", { name: /src/i });
     expect(tree).toBeTruthy();
     expect(branch.getAttribute("aria-expanded")).toBe("false");
-    expect(branch.hasAttribute("data-dn-presentation")).toBe(false);
+    expect(branch.hasAttribute("data-dn-clickable")).toBe(false);
 
     await user.click(screen.getByText("src"));
 
@@ -174,7 +174,7 @@ describe("Tree", () => {
     expect(
       row
         .querySelector(".dn-base-ui-tree-row")
-        ?.getAttribute("data-dn-presentation"),
+        ?.getAttribute("data-dn-clickable"),
     ).toBe(null);
     expect(
       row.querySelector(".dn-base-ui-tree-row")?.getAttribute("style"),

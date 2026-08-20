@@ -1,0 +1,29 @@
+.dn-base-ui-content {
+  box-sizing: border-box;
+  color: var(--dn-color-text);
+  font-family: var(--dn-font-family);
+  font-size: var(--dn-size-current-font);
+  line-height: var(--dn-size-current-line);
+  max-width: 70ch;
+  margin-inline: auto;
+  padding-inline: var(--dn-size-current-gap);
+}
+
+.dn-base-ui-content[data-dn-emphasis="secondary"] { color: var(--dn-color-text-secondary); }
+.dn-base-ui-content > :first-child { margin-top: 0; }
+.dn-base-ui-content > :last-child { margin-bottom: 0; }
+.dn-base-ui-content :is(h1, h2, h3, h4, h5, h6) { color: var(--dn-color-text); font-weight: 650; line-height: 1.15; margin: 0 0 var(--dn-size-current-gap); }
+.dn-base-ui-content h2 { padding-top: var(--dn-size-current-gap); border-top: 1px solid var(--dn-color-border); }
+.dn-base-ui-content :is(p, ul, ol, blockquote, pre, figure, table, hr) { margin: 0 0 var(--dn-size-current-gap); }
+.dn-base-ui-content :is(ul, ol) { padding-left: calc(var(--dn-size-current-height) * 0.5); }
+.dn-base-ui-content li + li { margin-top: calc(var(--dn-size-current-gap) * 0.5); }
+.dn-base-ui-content :is(p, li, td) { color: var(--dn-color-text-secondary); }
+.dn-base-ui-content a { color: var(--dn-color-accent); }
+.dn-base-ui-content :is(code, kbd, samp) { font-family: var(--dn-font-family-mono); font-size: var(--dn-size-step-down-font); }
+.dn-base-ui-content pre { overflow-x: auto; padding: var(--dn-size-current-gap); background: var(--dn-color-surface-hover); border-radius: var(--dn-radius-control); }
+.dn-base-ui-content pre code { font-size: inherit; }
+.dn-base-ui-content blockquote { padding-left: var(--dn-size-current-gap); color: var(--dn-color-text-secondary); border-left: 2px solid var(--dn-color-border); }
+.dn-base-ui-content table { width: 100%; border-collapse: collapse; }
+.dn-base-ui-content :is(th, td) { padding: calc(var(--dn-size-current-gap) * 0.5); text-align: left; border-bottom: 1px solid var(--dn-color-border); }
+.dn-base-ui-content th { color: var(--dn-color-text); }
+.dn-base-ui-content :is(img, video, iframe) { display: block; max-width: 100%; height: auto; }

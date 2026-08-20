@@ -25,14 +25,12 @@ describe("AlertDialog", () => {
     const trigger = screen.getByRole("button", { name: "Delete" });
     expect(trigger.tagName).toBe("A");
     expect(trigger.querySelector("button")).toBeNull();
-    expect(trigger.getAttribute("data-dn-presentation")).toBeNull();
+    expect(trigger.getAttribute("data-dn-clickable")).toBeNull();
     await user.click(trigger);
 
     const dialog = await screen.findByRole("alertdialog", {
       name: "Delete project",
-    });
-    expect(dialog.getAttribute("data-dn-presentation")).toBe("overlay");
-    expect(dialog.getAttribute("data-dn-padding")).toBe("xl");
+    });    expect(dialog.getAttribute("data-dn-padding")).toBe("xl");
     expect(dialog.getAttribute("data-dn-depth")).toBeNull();
     expect(dialog.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(dialog.getAttribute("data-dn-size")).toBe("lg");
@@ -54,6 +52,11 @@ describe("AlertDialog", () => {
         .getByRole("button", { name: "Cancel deletion" })
         .hasAttribute("data-dn-destructive"),
     ).toBe(false);
+    expect(
+      screen
+        .getByRole("button", { name: "Cancel deletion" })
+        .classList.contains("dn-base-ui-button"),
+    ).toBe(true);
     expect(
       screen
         .getByRole("button", { name: "Delete forever" })
@@ -119,5 +122,10 @@ describe("AlertDialog", () => {
       await screen.findByRole("alertdialog", { name: "Controlled alert" }),
     ).toBeTruthy();
     expect(screen.getAllByRole("button", { name: "Cancel" })).toHaveLength(1);
+    expect(
+      screen
+        .getByRole("button", { name: "Cancel" })
+        .classList.contains("dn-base-ui-button"),
+    ).toBe(true);
   });
 });

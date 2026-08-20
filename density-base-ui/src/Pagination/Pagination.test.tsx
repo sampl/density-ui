@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
 import { Pagination } from "../index";
 
 describe("Pagination", () => {
@@ -61,6 +62,36 @@ describe("Pagination", () => {
     ).toBe("ghost-secondary");
     expect(
       screen.getByRole("button", { name: "2" }).getAttribute("data-dn-size"),
+    ).toBe("lg");
+  });
+
+  it("consumes an inherited size scope for pagination status typography", () => {
+    const paginationStyles = readFileSync("./src/Pagination/Pagination.css", "utf8");
+    render(
+      <div data-dn-size="lg">
+        <Pagination onPageChange={vi.fn()} page={2} totalPages={3} />
+      </div>,
+    );
+
+    const pagination = screen.getByRole("navigation", { name: "Pagination" });
+
+    expect(pagination.hasAttribute("data-dn-size")).toBe(false);
+    expect(paginationStyles).toMatch(
+      /\.dn-base-ui-pagination\s*\{[^}]*font-family: var\(--dn-font-family\);[^}]*font-size: var\(--dn-size-current-font\);[^}]*line-height: var\(--dn-size-current-line\);/s,
+    );
+  });
+
+  it("allows an explicit pagination size to override its parent size scope", () => {
+    render(
+      <div data-dn-size="xs">
+        <Pagination onPageChange={vi.fn()} page={2} size="lg" totalPages={3} />
+      </div>,
+    );
+
+    expect(
+      screen
+        .getByRole("navigation", { name: "Pagination" })
+        .getAttribute("data-dn-size"),
     ).toBe("lg");
   });
 });

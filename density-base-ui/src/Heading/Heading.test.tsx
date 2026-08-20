@@ -13,17 +13,7 @@ describe("Heading", () => {
         childrenStart="Start"
         childrenEnd="End"
       />,
-    );
-
-    expect(
-      screen.getByText("Weekly visitors").getAttribute("data-dn-presentation"),
-    ).toBe("label");
-    expect(
-      screen
-        .getByText("Compared with last week")
-        .getAttribute("data-dn-presentation"),
-    ).toBe("label");
-    expect(screen.getByText("Start")).toBeTruthy();
+    );    expect(screen.getByText("Start")).toBeTruthy();
     expect(screen.getByText("End")).toBeTruthy();
     expect(
       container
@@ -45,12 +35,7 @@ describe("Heading", () => {
     );
 
     const heading = container.querySelector(".dn-base-ui-heading");
-    const title = screen.getByText(size);
-    const subtitle = screen.getByText(`${size} subtitle`);
-
     expect(heading?.getAttribute("data-dn-size")).toBe(size);
-    expect(title.getAttribute("data-dn-presentation")).toBe("label");
-    expect(subtitle.getAttribute("data-dn-presentation")).toBe("label");
   });
 
   it("uses current label typography for titles and step-down typography for subtitles", () => {

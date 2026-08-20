@@ -20,11 +20,7 @@ describe("CheckboxGroup", () => {
 
     expect(group.getAttribute("data-dn-size")).toBe("lg");
     expect(compact.getAttribute("data-dn-size")).toBe("lg");
-    expect(compact.hasAttribute("data-dn-presentation")).toBe(false);
-    expect(
-      screen.getByText("Compact").getAttribute("data-dn-presentation"),
-    ).toBe("label");
-    expect(compact.getAttribute("aria-checked")).toBe("true");
+    expect(compact.hasAttribute("data-dn-clickable")).toBe(false);    expect(compact.getAttribute("aria-checked")).toBe("true");
     expect(disabled.getAttribute("aria-disabled")).toBe("true");
   });
 });

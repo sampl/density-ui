@@ -20,7 +20,7 @@ describe("Switch", () => {
 
     expect(switchControl.getAttribute("aria-checked")).toBe("false");
     expect(switchControl.hasAttribute("data-dn-emphasis")).toBe(false);
-    expect(switchControl.hasAttribute("data-dn-presentation")).toBe(false);
+    expect(switchControl.hasAttribute("data-dn-clickable")).toBe(false);
     expect(
       switchControl.querySelector(".dn-base-ui-switch-track"),
     ).toBeTruthy();

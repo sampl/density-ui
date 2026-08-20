@@ -5,6 +5,11 @@ words:
   - gridline
   - gridlines
   - navigations
+  - nums
   - pressable
   - roundedness
   - scrollbars
+  - clickable
+  - clickables
+  - typable
+  - typables

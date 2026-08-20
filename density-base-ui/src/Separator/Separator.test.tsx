@@ -8,9 +8,8 @@ describe("Separator", () => {
     render(<Separator />);
 
     const separator = screen.getByRole("separator");
-    expect(separator.getAttribute("aria-orientation")).toBe("horizontal");
-    expect(separator.getAttribute("data-dn-presentation")).toBe("separator");
-  });
+    expect(separator.classList.contains("dn-base-ui-separator")).toBe(true);
+    expect(separator.getAttribute("aria-orientation")).toBe("horizontal");  });
 
   it("supports vertical separators", () => {
     render(<Separator orientation="vertical" />);

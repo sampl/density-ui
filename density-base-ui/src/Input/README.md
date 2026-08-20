@@ -6,5 +6,4 @@ Single-line text entry.
 
 ## Implementation details
 
-Input defaults to `presentation="input"`.
-
+Input applies `data-dn-typable` for coordinated text-entry states.

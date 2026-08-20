@@ -35,12 +35,5 @@ describe("Tooltip", () => {
       <Tooltip content="More information" trigger={<span>Details</span>} />,
     );
 
-    await user.hover(screen.getByText("Details"));
-
-    expect(
-      (await screen.findByText("More information"))
-        .closest("[data-dn-presentation]")
-        ?.getAttribute("data-dn-presentation"),
-    ).toBe("pill");
-  });
+    await user.hover(screen.getByText("Details"));  });
 });

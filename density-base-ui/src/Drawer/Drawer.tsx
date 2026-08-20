@@ -3,16 +3,14 @@ import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import type {
   DensityEmphasis,
   DensityPadding,
-  DensityPresentation,
   DensitySize,
 } from "density-css/contract";
 import "./Drawer.css";
+import { Button } from "../Button/Button";
 import { Heading } from "../Heading/Heading";
 
 export type DrawerButtonEmphasis = DensityEmphasis;
-export type DrawerButtonPresentation = Extract<DensityPresentation, "button">;
 export type DrawerButtonSize = DensitySize;
-export type DrawerPopupPresentation = Extract<DensityPresentation, "overlay">;
 export type DrawerPadding = DensityPadding;
 
 export type DrawerAction = {
@@ -34,7 +32,6 @@ export type DrawerProps = React.ComponentPropsWithoutRef<
   closeLabel?: React.ReactNode;
   emphasis?: DrawerButtonEmphasis;
   size?: DrawerButtonSize;
-  popupPresentation?: DrawerPopupPresentation;
   padding?: DrawerPadding;
 };
 
@@ -50,7 +47,6 @@ export const Drawer = (props: DrawerProps) => {
     closeLabel = "Close",
     emphasis,
     size,
-    popupPresentation: popupPresentation = "overlay",
     padding = "xl",
     ...rootProps
   } = props;
@@ -69,7 +65,6 @@ export const Drawer = (props: DrawerProps) => {
           <BaseDrawer.Popup
             className="dn-base-ui-drawer-popup"
             data-dn-emphasis={emphasis}
-            data-dn-presentation={popupPresentation}
             data-dn-padding={padding}
             data-dn-radius="sm"
             data-dn-shadow="md"
@@ -106,10 +101,13 @@ export const Drawer = (props: DrawerProps) => {
                   {actions.map((action, index) => (
                     <BaseDrawer.Close
                       key={index}
-                      data-dn-emphasis={action["emphasis"] ?? "ghost-primary"}
-                      data-dn-presentation="button"
-                      data-dn-size={size}
-                      data-dn-destructive={action.destructive ? "" : undefined}
+                      render={
+                        <Button
+                          destructive={action.destructive}
+                          emphasis={action["emphasis"] ?? "ghost-primary"}
+                          size={size}
+                        />
+                      }
                     >
                       {action.label}
                     </BaseDrawer.Close>
@@ -117,10 +115,13 @@ export const Drawer = (props: DrawerProps) => {
                 </div>
               ) : (
                 <BaseDrawer.Close
-                  className="dn-base-ui-drawer-close"
-                  data-dn-emphasis="ghost-primary"
-                  data-dn-presentation="button"
-                  data-dn-size={size}
+                  render={
+                    <Button
+                      className="dn-base-ui-drawer-close"
+                      emphasis="ghost-primary"
+                      size={size}
+                    />
+                  }
                 >
                   {closeLabel}
                 </BaseDrawer.Close>

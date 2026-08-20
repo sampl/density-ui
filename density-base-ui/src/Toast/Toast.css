@@ -14,6 +14,19 @@
 .dn-base-ui-toast__content {
   min-width: 0;
 }
+
+.dn-base-ui-toast__title,
+.dn-base-ui-toast__subtitle {
+  font-family: var(--dn-font-family);
+}
+
+.dn-base-ui-toast__title[data-dn-label-title] {
+  font-size: var(--dn-size-current-font);
+  font-weight: var(--dn-size-current-title-font-weight);
+  line-height: var(--dn-size-current-title-line);
+  margin: 0;
+}
+
 .dn-base-ui-toast__subtitle {
   font-size: var(--dn-size-step-down-font);
   line-height: var(--dn-size-step-down-line);

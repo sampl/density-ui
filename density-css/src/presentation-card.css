@@ -1,7 +1,0 @@
-:where([data-dn-presentation="card"]) {
-  background: var(--dn-color-surface);
-  box-sizing: border-box;
-  color: var(--dn-color-text);
-  font-family: var(--dn-font-family);
-  padding: 0.75rem;
-}

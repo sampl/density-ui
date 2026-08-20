@@ -1,6 +1,7 @@
 import * as React from "react";
 import { NumberAnimation } from "../NumberAnimation/NumberAnimation";
 import type { DensityEmphasis, DensitySize } from "density-css/contract";
+import "./Stat.css";
 
 export type StatSize = DensitySize;
 export type StatEmphasis = Extract<DensityEmphasis, "primary" | "secondary">;
@@ -53,8 +54,8 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
       >
         {label != null ? (
           <span
+            className="dn-base-ui-stat-label"
             data-dn-emphasis="secondary"
-            data-dn-presentation="label"
             data-dn-size={orientation === "vertical" ? "sm" : undefined}
           >
             {label}
@@ -70,9 +71,9 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
           }}
         >
           <span
+            className="dn-base-ui-stat-value"
             data-dn-emphasis={emphasis}
             data-dn-font-family={monospace ? "mono" : undefined}
-            data-dn-presentation="number"
           >
             {typeof value === "number" ? (
               <NumberAnimation
@@ -85,7 +86,7 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
             )}
           </span>
           {unit != null ? (
-            <span data-dn-emphasis={emphasis} data-dn-presentation="label">
+            <span className="dn-base-ui-stat-unit" data-dn-emphasis={emphasis}>
               {unit}
             </span>
           ) : null}

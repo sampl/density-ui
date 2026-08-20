@@ -8,8 +8,9 @@ describe("ChatInput", () => {
     const { container } = render(<ChatInput aria-label="Message" />);
 
     const composer = container.firstElementChild as HTMLElement;
-    expect(composer.getAttribute("data-dn-presentation")).toBe("input");
+    expect(composer.hasAttribute("data-dn-typable")).toBe(true);
     expect(composer.getAttribute("data-dn-padding")).toBe("md");
+    expect(composer.getAttribute("data-dn-radius")).toBe("sm");
     expect(composer.style.padding).toBe("var(--dn-size-padding)");
   });
 
@@ -20,7 +21,7 @@ describe("ChatInput", () => {
 
     const composer = container.firstElementChild as HTMLElement;
     expect(composer.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
-    expect(composer.getAttribute("data-dn-presentation")).toBe("input");
+    expect(composer.hasAttribute("data-dn-typable")).toBe(true);
     expect(composer.getAttribute("data-dn-padding")).toBe("md");
   });
 
@@ -31,7 +32,7 @@ describe("ChatInput", () => {
 
     const composer = container.firstElementChild as HTMLElement;
     expect(composer.getAttribute("data-dn-emphasis")).toBe("secondary");
-    expect(composer.getAttribute("data-dn-presentation")).toBe("input");
+    expect(composer.hasAttribute("data-dn-typable")).toBe(true);
     expect(composer.getAttribute("data-dn-padding")).toBe("md");
   });
 
@@ -41,8 +42,9 @@ describe("ChatInput", () => {
     );
 
     const composer = container.firstElementChild as HTMLElement;
-    expect(composer.getAttribute("data-dn-presentation")).toBeNull();
+    expect(composer.getAttribute("data-dn-typable")).toBeNull();
     expect(composer.getAttribute("data-dn-padding")).toBeNull();
+    expect(composer.getAttribute("data-dn-radius")).toBeNull();
     expect(composer.style.padding).toBe("");
   });
 

@@ -3,22 +3,14 @@ import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
 import type {
   DensityEmphasis,
   DensityPadding,
-  DensityPresentation,
   DensitySize,
 } from "density-css/contract";
 import "./AlertDialog.css";
+import { Button } from "../Button/Button";
 import { Heading } from "../Heading/Heading";
 
 export type AlertDialogButtonEmphasis = DensityEmphasis;
-export type AlertDialogButtonPresentation = Extract<
-  DensityPresentation,
-  "button"
->;
 export type AlertDialogButtonSize = DensitySize;
-export type AlertDialogPopupPresentation = Extract<
-  DensityPresentation,
-  "overlay"
->;
 export type AlertDialogPadding = DensityPadding;
 
 export type AlertDialogAction = {
@@ -44,7 +36,6 @@ export type AlertDialogProps = React.ComponentPropsWithoutRef<
   cancelLabel?: React.ReactNode;
   emphasis?: AlertDialogButtonEmphasis;
   size?: AlertDialogButtonSize;
-  popupPresentation?: AlertDialogPopupPresentation;
   padding?: AlertDialogPadding;
 };
 
@@ -61,7 +52,6 @@ export const AlertDialog = (props: AlertDialogProps) => {
     cancelLabel = "Cancel",
     emphasis,
     size,
-    popupPresentation: popupPresentation = "overlay",
     padding = "xl",
     ...rootProps
   } = props;
@@ -79,7 +69,6 @@ export const AlertDialog = (props: AlertDialogProps) => {
         <BaseAlertDialog.Popup
           className="dn-base-ui-alert-dialog-popup"
           data-dn-emphasis={emphasis}
-          data-dn-presentation={popupPresentation}
           data-dn-padding={padding}
           data-dn-radius="sm"
           data-dn-shadow="md"
@@ -109,20 +98,24 @@ export const AlertDialog = (props: AlertDialogProps) => {
               {actions?.map((action, index) => (
                 <BaseAlertDialog.Close
                   key={index}
-                  data-dn-emphasis={action["emphasis"] ?? "ghost-primary"}
-                  data-dn-presentation="button"
-                  data-dn-size={size}
+                  render={
+                    <Button
+                      emphasis={action["emphasis"] ?? "ghost-primary"}
+                      size={size}
+                    />
+                  }
                 >
                   {action.label}
                 </BaseAlertDialog.Close>
               ))}
               {confirmAction != null ? (
                 <BaseAlertDialog.Close
-                  data-dn-emphasis={confirmAction.emphasis ?? "ghost-primary"}
-                  data-dn-presentation="button"
-                  data-dn-size={size}
-                  data-dn-destructive={
-                    confirmAction.destructive === false ? undefined : ""
+                  render={
+                    <Button
+                      destructive={confirmAction.destructive !== false}
+                      emphasis={confirmAction.emphasis ?? "ghost-primary"}
+                      size={size}
+                    />
                   }
                 >
                   {confirmAction.label}
@@ -131,10 +124,13 @@ export const AlertDialog = (props: AlertDialogProps) => {
             </div>
           ) : (
             <BaseAlertDialog.Close
-              className="dn-base-ui-alert-dialog-close"
-              data-dn-emphasis="ghost-primary"
-              data-dn-presentation="button"
-              data-dn-size={size}
+              render={
+                <Button
+                  className="dn-base-ui-alert-dialog-close"
+                  emphasis="ghost-primary"
+                  size={size}
+                />
+              }
             >
               {cancelLabel}
             </BaseAlertDialog.Close>

@@ -1,13 +1,12 @@
 import * as React from "react";
 import type {
   DensityEmphasis,
-  DensityPresentation,
   DensitySize,
 } from "density-css/contract";
 import { Field, type FieldOrientation } from "../Field/Field";
+import "./Textarea.css";
 
 export type TextareaEmphasis = DensityEmphasis;
-export type TextareaPresentation = Extract<DensityPresentation, "input">;
 export type TextareaSize = DensitySize;
 
 export type TextareaProps =
@@ -17,7 +16,6 @@ export type TextareaProps =
     errorMessage?: React.ReactNode;
     fieldOrientation?: FieldOrientation;
     emphasis?: TextareaEmphasis;
-    presentation?: TextareaPresentation;
     size?: TextareaSize;
   };
 
@@ -29,16 +27,19 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       errorMessage,
       fieldOrientation,
       emphasis,
-      presentation: presentation = "input",
       size,
+      className,
       ...textareaProps
     } = props;
 
     const textarea = (
       <textarea
         ref={ref}
+        className={["dn-base-ui-textarea", className]
+          .filter(Boolean)
+          .join(" ")}
         data-dn-emphasis={emphasis}
-        data-dn-presentation={presentation}
+        data-dn-typable=""
         data-dn-radius="sm"
         data-dn-size={size}
         {...textareaProps}

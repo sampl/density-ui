@@ -4,10 +4,6 @@ import { render, screen } from "@testing-library/react";
 import { ListItem } from "../index";
 
 const listItemStyles = readFileSync("./src/ListItem/ListItem.css", "utf8");
-const labelPresentationStyles = readFileSync(
-  "../density-css/src/presentation-label.css",
-  "utf8",
-);
 
 describe("ListItem", () => {
   it("renders ListItem with title, subtitle, slots, and Density attributes", () => {
@@ -25,7 +21,8 @@ describe("ListItem", () => {
     const item = screen.getByRole("button", {
       name: "Start slot Database cluster Primary region End slot",
     });
-    expect(item.getAttribute("data-dn-presentation")).toBe("button");
+    expect(item.hasAttribute("data-dn-clickable")).toBe(true);
+    expect(item.getAttribute("data-dn-radius")).toBe("sm");
     expect(item.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
     expect(item.getAttribute("data-dn-active")).toBe("");
     expect(item.getAttribute("data-dn-size")).toBe("lg");
@@ -34,17 +31,12 @@ describe("ListItem", () => {
     );
     const title = screen.getByText("Database cluster");
     const subtitle = screen.getByText("Primary region");
-    expect(title.getAttribute("data-dn-presentation")).toBe("label");
     expect(title.hasAttribute("data-dn-size")).toBe(false);
     expect(subtitle.classList.contains("dn-base-ui-list-item-subtitle")).toBe(
       true,
     );
     expect(subtitle.getAttribute("data-dn-emphasis")).toBe("secondary");
-    expect(subtitle.getAttribute("data-dn-presentation")).toBe("label");
     expect(subtitle.hasAttribute("data-dn-size")).toBe(false);
-    expect(labelPresentationStyles).toMatch(
-      /\[data-dn-presentation="label"\]\[data-dn-emphasis="secondary"\][\s\S]*--dn-emphasis-label-color: var\(--dn-color-text-secondary\)/,
-    );
   });
 
   it("uses relative subtitle typography without creating a nested size scope", () => {
@@ -72,6 +64,14 @@ describe("ListItem", () => {
     }
     expect(listItemStyles).toMatch(
       /\.dn-base-ui-list-item-subtitle\s*\{[^}]*font-size:\s*var\(--dn-size-step-down-font\);[^}]*line-height:\s*var\(--dn-size-step-down-line\);/s,
+    );
+  });
+
+  it("keeps button-like padding in ListItem-owned geometry", () => {
+    const listItemStyles = readFileSync("./src/ListItem/ListItem.css", "utf8");
+
+    expect(listItemStyles).toMatch(
+      /\.dn-base-ui-list-item\s*\{[^}]*padding:\s*0 calc\(var\(--dn-size-current-height\) \* 0\.3125\);/s,
     );
   });
 

@@ -38,10 +38,11 @@ describe("Navigation", () => {
     expect(overview.getAttribute("aria-current")).toBe("page");
     expect(overview.getAttribute("data-selected")).toBe("");
     expect(overview.getAttribute("data-dn-depth")).toBe("1");
-    expect(overview.getAttribute("data-dn-presentation")).toBe("button");
+    expect(overview.hasAttribute("data-dn-clickable")).toBe(true);
+    expect(overview.getAttribute("data-dn-radius")).toBe("sm");
     expect(overview.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(activity.hasAttribute("data-selected")).toBe(false);
-    expect(activity.getAttribute("data-dn-presentation")).toBe("button");
+    expect(activity.hasAttribute("data-dn-clickable")).toBe(true);
     expect(activity.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
     expect(locked.hasAttribute("disabled")).toBe(true);
     expect(locked.getAttribute("aria-disabled")).toBe("true");
@@ -127,7 +128,7 @@ describe("Navigation", () => {
         activeId="overview"
         aria-label="Project navigation"
         depth="4"
-        tabStyle="physical-tab"
+        variant="physical-tab"
         items={[
           { id: "overview", label: "Overview" },
           { id: "activity", label: "Activity" },
@@ -136,13 +137,10 @@ describe("Navigation", () => {
     );
 
     const overview = screen.getByRole("button", { name: "Overview" });
-    const activity = screen.getByRole("button", { name: "Activity" });
-
-    expect(overview.getAttribute("data-dn-presentation")).toBe("physical-tab");
-    expect(overview.getAttribute("data-dn-depth")).toBe("4");
+    const activity = screen.getByRole("button", { name: "Activity" });    expect(overview.getAttribute("data-dn-depth")).toBe("4");
     expect(activity.hasAttribute("data-dn-depth")).toBe(false);
-    expect(screen.getByRole("list").getAttribute("data-dn-presentation")).toBe(
-      "physical-tabs",
+    expect(screen.getByRole("list").getAttribute("data-dn-navigation-variant")).toBe(
+      "physical-tab",
     );
     expect(screen.getByRole("list").hasAttribute("data-dn-gap")).toBe(false);
   });
@@ -185,7 +183,7 @@ describe("Navigation", () => {
       /\.dn-base-ui-navigation\[data-dn-orientation="vertical"\]\s*\.dn-base-ui-navigation-list\s*\{[^}]*width:\s*100%;[^}]*flex-direction:\s*column;[^}]*align-items:\s*stretch;[^}]*\}/s,
     );
     expect(navigationStyles).toMatch(
-      /\.dn-base-ui-navigation\[data-dn-orientation="vertical"\]\s*\.dn-base-ui-navigation-list:not\(\[data-dn-gap\]\):not\(\s*\[data-dn-presentation="physical-tabs"\]\s*\)\s*\{[^}]*gap:\s*0\.375rem;[^}]*\}/s,
+      /\.dn-base-ui-navigation\[data-dn-orientation="vertical"\]\s*\.dn-base-ui-navigation-list:not\(\[data-dn-gap\]\):not\(\s*\[data-dn-navigation-variant="physical-tab"\]\s*\)\s*\{[^}]*gap:\s*0\.375rem;[^}]*\}/s,
     );
     expect(navigationStyles).toMatch(
       /\.dn-base-ui-navigation\[data-dn-orientation="vertical"\]\s*\{[^}]*width:\s*100%;[^}]*\}/s,

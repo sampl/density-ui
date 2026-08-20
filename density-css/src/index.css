@@ -1,4 +1,4 @@
-/* Density's global style sheet assembles reset, theme, mechanics, and presentations. */
+/* Density's global style sheet assembles reset, theme, mechanics, and primitives. */
 /* Import order ensures user-configurable values exist before internal aliases consume them. */
 /* Consumers should import this entrypoint rather than individual implementation files. */
 
@@ -14,22 +14,11 @@
 
 /* Behavior */
 @import "./reveal.css";
+@import "./emphasis.css";
 
-/* Presentation */
-@import "./presentation-button.css";
-@import "./presentation-button-group.css";
-@import "./presentation-card.css";
-@import "./presentation-content.css";
-@import "./presentation-input.css";
-@import "./presentation-label.css";
-@import "./presentation-number.css";
-@import "./presentation-overlay.css";
-@import "./presentation-pill.css";
-@import "./presentation-physical-tab.css";
-@import "./presentation-separator.css";
-@import "./presentation-table.css";
-@import "./presentation-underline-tabs.css";
-@import "./presentation-mac-traffic-lights.css";
+/* Interaction primitives */
+@import "./clickable.css";
+@import "./typable.css";
 
 /* Debug */
 @import "./debug.css";

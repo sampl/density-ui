@@ -28,7 +28,6 @@ export function ChartTooltip({
     <div
       className="dn-base-ui-chart-tooltip"
       data-dn-emphasis={emphasis}
-      data-dn-presentation="label"
       data-dn-size={densitySize}
       role="status"
       style={{ left: tooltip.x, top: tooltip.y }}

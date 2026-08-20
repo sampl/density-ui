@@ -50,7 +50,6 @@ export const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
                 <span className="dn-base-ui-timeline-title-row">
                   <span
                     className="dn-base-ui-timeline-title"
-                    data-dn-presentation="label"
                     data-dn-size={size}
                   >
                     {item.title}
@@ -59,7 +58,6 @@ export const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
                     <span
                       className="dn-base-ui-timeline-meta"
                       data-dn-emphasis="secondary"
-                      data-dn-presentation="label"
                       data-dn-size="xs"
                     >
                       {item.meta}
@@ -70,7 +68,6 @@ export const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
                   <span
                     className="dn-base-ui-timeline-detail"
                     data-dn-emphasis="secondary"
-                    data-dn-presentation="label"
                     data-dn-size="xs"
                   >
                     {item.detail}

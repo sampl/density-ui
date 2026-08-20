@@ -55,7 +55,7 @@ export function Table({
         scrollbarVisibility={scrollbarVisibility}
       >
         <table
-          data-dn-presentation="table"
+          className="dn-base-ui-table"
           data-dn-size={size}
           data-dn-dividers={dividers ? "" : undefined}
           data-dn-zebra={zebra ? "" : undefined}

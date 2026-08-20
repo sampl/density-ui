@@ -1,7 +1,10 @@
 .dn-base-ui-pagination {
   align-items: center;
   display: flex;
+  font-family: var(--dn-font-family);
+  font-size: var(--dn-size-current-font);
   gap: var(--dn-size-current-gap);
+  line-height: var(--dn-size-current-line);
   width: 100%;
 }
 

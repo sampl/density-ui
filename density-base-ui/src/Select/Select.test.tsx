@@ -22,16 +22,14 @@ describe("Select", () => {
     const trigger = screen.getByRole("combobox");
     expect(trigger.textContent).toContain("Density");
     expect(trigger.textContent).toContain("compact");
-    expect(trigger.getAttribute("data-dn-presentation")).toBe("button");
+    expect(trigger.hasAttribute("data-dn-clickable")).toBe(true);
     expect(trigger.querySelector("svg")).toBeTruthy();
 
     await user.click(trigger);
     const comfortableOption = await screen.findByRole("option", {
       name: "Comfortable",
     });
-    expect(comfortableOption.getAttribute("data-dn-presentation")).toBe(
-      "button",
-    );
+    expect(comfortableOption.hasAttribute("data-dn-clickable")).toBe(true);
     expect(
       (
         await screen.findByRole("option", {
@@ -59,7 +57,7 @@ describe("Select", () => {
     expect(onValueChange).toHaveBeenCalledTimes(1);
   });
 
-  it("keeps primary trigger text inheriting the button color", () => {
+  it("keeps primary trigger title inside the control", () => {
     render(
       <Select
         emphasis="primary"
@@ -74,9 +72,6 @@ describe("Select", () => {
       .querySelector(".dn-base-ui-list-item-title");
 
     expect(title?.className).toContain("dn-base-ui-list-item-title");
-    expect(
-      readFileSync("../density-css/src/presentation-label.css", "utf8"),
-    ).toContain("--dn-emphasis-label-color: var(--dn-button-text)");
   });
 
   it("allows the default Select caret icon to be overridden", () => {

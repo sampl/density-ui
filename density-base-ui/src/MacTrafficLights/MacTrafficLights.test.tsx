@@ -15,6 +15,8 @@ describe("MacTrafficLights", () => {
     const minimize = screen.getByRole("button", { name: "Minimize" });
     const zoom = screen.getByRole("button", { name: "Zoom" });
 
+    expect(group.className).toContain("dn-base-ui-mac-traffic-lights");
+    expect(close.className).toContain("dn-base-ui-mac-traffic-light");
     expect(group.getAttribute("data-dn-mac-traffic-lights-variant")).toBe(
       "gray",
     );

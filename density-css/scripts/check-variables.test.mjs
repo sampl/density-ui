@@ -1,6 +1,6 @@
 /* These tests protect the Density CSS variable registry and stylesheet contract. */
 /* They ensure public theme values remain isolated from internal implementation aliases. */
-/* Source assertions cover the inheritable size context consumed by presentations. */
+/* Source assertions cover the inheritable size context consumed by components. */
 
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -58,54 +58,47 @@ test("theme registry exactly matches theme.css declarations", async () => {
   assert.deepEqual(report.imaginaryVariables, []);
 });
 
-test("themes expose a destructive color and buttons scope its use", async () => {
-  const [theme, button] = await Promise.all([
+test("themes expose a destructive color and clickables scope its use", async () => {
+  const [theme, clickable] = await Promise.all([
     readFile(new URL("../src/theme.css", import.meta.url), "utf8"),
-    readFile(
-      new URL("../src/presentation-button.css", import.meta.url),
-      "utf8",
-    ),
+    readFile(new URL("../src/clickable.css", import.meta.url), "utf8"),
   ]);
 
   assert.equal((theme.match(/--dn-color-destructive:/g) ?? []).length, 2);
   assert.match(theme, /--dn-color-destructive: #dc2626;/);
   assert.match(theme, /--dn-color-destructive: #f87171;/);
-  const destructiveStart = button.indexOf(
-    ':where([data-dn-presentation="button"][data-dn-destructive])',
+  const destructiveStart = clickable.indexOf(
+    ":where([data-dn-clickable]:not([data-dn-typable])[data-dn-destructive])",
   );
-  const destructiveEnd = button.indexOf("\n}", destructiveStart);
-  const destructive = button.slice(destructiveStart, destructiveEnd);
+  const destructiveEnd = clickable.indexOf("\n}", destructiveStart);
+  const destructive = clickable.slice(destructiveStart, destructiveEnd);
 
-  assert.ok(destructiveStart >= 0, "defines a destructive button scope");
-  for (const state of [
-    "",
-    "active-",
-    "disabled-",
-    "focus-",
-    "hover-",
-    "selected-",
-    "selected-active-",
-  ]) {
-    assert.match(
-      destructive,
-      new RegExp(
-        `--dn-button-${state}background: var\\(--dn-color-destructive\\)`,
-      ),
-    );
-  }
+  assert.ok(destructiveStart >= 0, "defines a destructive clickable scope");
   assert.match(
-    button,
-    /\[data-dn-destructive\]\[data-dn-emphasis="outline"\][\s\S]*--dn-button-background: transparent;[\s\S]*--dn-button-border: var\(--dn-color-destructive\)/,
+    destructive,
+    /--dn-clickable-normal-background: var\(--dn-color-destructive\)/,
   );
   assert.match(
-    button,
-    /\[data-dn-destructive\]\[data-dn-emphasis\^="ghost"\][\s\S]*--dn-button-background: transparent;[\s\S]*--dn-button-border: transparent;/,
+    destructive,
+    /--dn-clickable-normal-border: var\(--dn-color-destructive\)/,
   );
   assert.match(
-    button,
-    /\[data-dn-presentation="button"\]\[data-dn-destructive\][\s\S]*--dn-button-disabled-background: var\(--dn-color-destructive\)/,
+    destructive,
+    /--dn-clickable-normal-foreground: var\(--dn-color-text-inverted\)/,
   );
-  assert.doesNotMatch(button, /:where\(\[data-dn-destructive\]\) \{/);
+  assert.match(
+    destructive,
+    /--dn-clickable-hover-background: var\(--dn-color-destructive\)/,
+  );
+  assert.match(
+    destructive,
+    /--dn-clickable-hover-border: var\(--dn-color-destructive\)/,
+  );
+  assert.match(
+    destructive,
+    /--dn-clickable-hover-foreground: var\(--dn-color-text-inverted\)/,
+  );
+  assert.doesNotMatch(clickable, /data-dn-presentation/);
 });
 
 test("rejects rogue, undocumented, imaginary, and unresolved variables", async () => {
@@ -174,6 +167,41 @@ test("size scopes provide inherited current and step-down context", async () => 
   }
 });
 
+test("size-aware components consume inherited typography, height, and padding", async () => {
+  const [button, input, textarea, label] = await Promise.all([
+    readFile(
+      new URL("../../density-base-ui/src/Button/Button.css", import.meta.url),
+      "utf8",
+    ),
+    readFile(
+      new URL("../../density-base-ui/src/Input/Input.css", import.meta.url),
+      "utf8",
+    ),
+    readFile(
+      new URL(
+        "../../density-base-ui/src/Textarea/Textarea.css",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+    readFile(
+      new URL("../../density-base-ui/src/Label/Label.css", import.meta.url),
+      "utf8",
+    ),
+  ]);
+
+  for (const source of [button, input, textarea, label]) {
+    assert.match(source, /var\(--dn-size-current-font\)/);
+    assert.match(source, /var\(--dn-size-current-line\)/);
+  }
+
+  assert.match(button, /height: var\(--dn-size-current-height\)/);
+  assert.match(button, /padding: 0 calc\(var\(--dn-size-current-height\)/);
+  assert.match(input, /min-height: var\(--dn-size-current-height\)/);
+  assert.match(input, /padding: calc\(var\(--dn-size-current-height\)/);
+  assert.match(textarea, /padding: calc\(var\(--dn-size-current-height\)/);
+});
+
 test("surface utilities expose every public border, radius, and shadow value", async () => {
   const [contract, internal, theme] = await Promise.all([
     readFile(new URL("../contract.ts", import.meta.url), "utf8"),
@@ -227,45 +255,47 @@ test("surface utilities expose every public border, radius, and shadow value", a
   assert.match(internal, /--dn-radius-sm\);/);
 });
 
-test("presentation styles consume inherited size and emphasis context", async () => {
+test("typables keep standard colors distinct from explicit primary emphasis", async () => {
   const sourceDirectory = new URL("../src/", import.meta.url);
-  const [button, content, input, label, number, pill] = await Promise.all(
-    [
-      "presentation-button.css",
-      "presentation-content.css",
-      "presentation-input.css",
-      "presentation-label.css",
-      "presentation-number.css",
-      "presentation-pill.css",
-    ].map((file) => readFile(new URL(file, sourceDirectory), "utf8")),
+  const [clickable, typable, theme] = await Promise.all(
+    ["clickable.css", "typable.css", "theme.css"].map((file) =>
+      readFile(new URL(file, sourceDirectory), "utf8"),
+    ),
   );
 
-  assert.match(button, /:where\(\[data-dn-emphasis="primary"\]\)/);
-  assert.doesNotMatch(button, /\[data-dn-emphasis="ghost"\]/);
-  assert.doesNotMatch(input, /\[data-dn-emphasis="ghost"\]/);
-  assert.doesNotMatch(pill, /\[data-dn-emphasis="ghost"\]/);
-  assert.match(button, /\[data-dn-emphasis="ghost-secondary"\]/);
-  assert.match(button, /--dn-color-text-secondary/);
-  assert.match(button, /\[data-dn-emphasis="ghost-tertiary"\]/);
-  assert.match(button, /--dn-color-text-tertiary/);
-  assert.doesNotMatch(button, /:root \{/);
+  assert.match(clickable, /data-dn-clickable/);
+  assert.match(clickable, /--dn-color-clickable-secondary-hover-background/);
+  assert.match(clickable, /color: currentColor/);
+  assert.match(clickable, /outline: 2px solid var\(--dn-color-focus\)/);
+  assert.doesNotMatch(clickable, /box-shadow/);
+  assert.match(typable, /data-dn-typable/);
+  assert.match(typable, /--dn-color-typable-secondary-normal-background/);
   assert.match(
-    button,
-    /--dn-button-background,\s*var\(--dn-color-button-secondary-normal-background\)/,
+    typable,
+    /--dn-typable-background: var\(\s*--dn-typable-normal-background,\s*var\(--dn-color-surface\)\s*\);/,
   );
-  assert.match(button, /--dn-color-button-secondary-hover-background/);
-  assert.match(content, /--dn-size-current-font/);
-  assert.match(label, /--dn-size-current-font/);
-  assert.match(number, /--dn-size-current-font/);
   assert.match(
-    number,
-    /color: var\(--dn-emphasis-label-color, var\(--dn-color-text\)\)/,
+    typable,
+    /\[data-dn-emphasis="primary"\].*--dn-color-typable-primary-normal-background/s,
   );
-  assert.match(pill, /--dn-size-current-font/);
-  assert.match(button, /--dn-size-current-height/);
-  assert.match(button, /--dn-size-current-font/);
-  assert.match(input, /--dn-size-current-height/);
-  assert.match(input, /--dn-emphasis-input-background/);
-  assert.match(input, /--dn-emphasis-input-color/);
-  assert.match(pill, /--dn-emphasis-pill-background/);
+  assert.match(theme, /--dn-color-surface: #1c1f23;/);
+  assert.match(theme, /--dn-color-border: #3a4047;/);
+  assert.match(
+    typable,
+    /:focus-visible \{\n  outline: 1px solid var\(--dn-color-focus\);/,
+  );
+  assert.doesNotMatch(typable, /\[data-dn-typable[^\n]*\):focus \{/);
+  assert.doesNotMatch(typable, /box-shadow/);
+});
+
+test("interaction primitives reject contradictory behavior attributes", async () => {
+  const sourceDirectory = new URL("../src/", import.meta.url);
+  const [clickable, typable] = await Promise.all(
+    ["clickable.css", "typable.css"].map((file) =>
+      readFile(new URL(file, sourceDirectory), "utf8"),
+    ),
+  );
+
+  assert.match(clickable, /\[data-dn-clickable\]:not\(\[data-dn-typable\]\)/);
+  assert.match(typable, /\[data-dn-typable\]:not\(\[data-dn-clickable\]\)/);
 });

@@ -18,10 +18,11 @@ Prefer to use custom data attributes for setting styles. Use a `dn` prefix (for 
 Density currently supports:
 
 - `data-dn-color-mode` for color mode: `light` or `dark`
-- `data-dn-presentation` for the element shape: `button`, `button-group`, `card`, `content`, `input`, `label`, `number`, `overlay`, `physical-tab`, `physical-tabs`, `pill`, `separator`, `table`, or `underline-tabs`
-- `data-dn-emphasis` for presentation emphasis: `primary`, `secondary`, `outline`, `ghost-primary`, `ghost-secondary`, or `ghost-tertiary`; the named ghost variants preserve ghost geometry with primary, secondary, or tertiary semantic foreground colors
-- `data-dn-destructive` to mark a button-like action as destructive; it is independent of `data-dn-emphasis` and only changes the button presentation
-- `data-dn-font-family` for the number presentation's typeface: `default` or `mono`
+- `data-dn-clickable` for an interactive control's themed background, border, foreground, focus, hover, active, selected, disabled, and destructive states
+- `data-dn-typable` for a text-entry control's themed background, border, foreground, focus, and disabled states
+- `data-dn-emphasis` for clickable or typable emphasis: `primary`, `secondary`, `outline`, `ghost-primary`, `ghost-secondary`, or `ghost-tertiary`; the named ghost variants preserve ghost geometry with primary, secondary, or tertiary semantic foreground colors
+- `data-dn-destructive` to mark a clickable action as destructive; it is independent of `data-dn-emphasis`
+- `data-dn-font-family` for local numeric typography: `default` or `mono`
 - `data-dn-depth` for background depth: `1`, `2`, `3`, `4`, `5`, `6`, or `7`
 - `data-dn-size` for control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
 - `data-dn-padding` for layout inset: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
@@ -37,17 +38,17 @@ Density currently supports:
 - `data-dn-mac-traffic-lights` and `data-dn-mac-traffic-light` for macOS-style window controls
 - `data-dn-debug-mode` on `body` for visual diagnostics of Density attributes
 
-The root presentation size is `md`. Set `data-dn-size` on an ancestor to scope its light-DOM presentation descendants; nested scopes replace the inherited current and step-down context, and an explicit child `data-dn-size` overrides its nearest ancestor. Each scope exposes current and one-step-down typography and control variables, with `2xs` clamped to itself. Presentation styles read the direct current variables rather than root aliases, so scopes do not freeze at the root value. Field labels and hints use the step-down typography context. Buttons and single-line inputs at the same size use the same minimum height; multiline text fields share the typography while keeping multiline sizing.
+The root size is `md`. Set `data-dn-size` on an ancestor to scope its light-DOM descendants; nested scopes replace the inherited current and step-down context, and an explicit child `data-dn-size` overrides its nearest ancestor. A size scope inherits custom-property values only, so an element changes visibly only when its styles consume the size variables. Base UI's size-aware controls consume them for typography, control height, and built-in padding; raw and custom elements can opt in by consuming the same variables. Each scope exposes current and one-step-down typography and control variables, with `2xs` clamped to itself. Size-aware rules read the direct current variables rather than root aliases, so scopes do not freeze at the root value. Field labels and hints use the step-down typography context. Clickables and single-line typables at the same size use the same minimum height; multiline text fields share the typography while keeping multiline sizing. `data-dn-padding` remains an independent explicit padding primitive and does not follow a size scope automatically.
 
-Presentation emphasis works the same way: `data-dn-emphasis` on an ancestor scopes emphasis-aware light-DOM descendants, nested scopes replace the inherited aliases, and an explicit child attribute overrides its nearest ancestor. Emphasis aliases resolve against the descendant's color-mode context instead of retaining a light-mode value from an outer scope. Size and emphasis scopes do not cross React portals or Shadow DOM boundaries, so overlay content must receive explicit context when it renders outside its trigger subtree.
+Emphasis works the same way: `data-dn-emphasis` on an ancestor scopes clickable and typable light-DOM descendants, nested scopes replace the inherited aliases, and an explicit child attribute overrides its nearest ancestor. Emphasis aliases resolve against the descendant's color-mode context instead of retaining a light-mode value from an outer scope. Size and emphasis scopes do not cross React portals or Shadow DOM boundaries, so overlay content must receive explicit context when it renders outside its trigger subtree.
 
 Light mode is the default, and `data-dn-color-mode="light"` or `data-dn-color-mode="dark"` can be set on any ancestor to theme that subtree.
 
 Button color variables are button-specific by emphasis, state, and channel so each `data-dn-emphasis` value can control its own background, text, border, and icon colors. `ghost-secondary` and `ghost-tertiary` reuse the ghost interaction treatment and derive their foreground colors from `--dn-color-text-secondary` and `--dn-color-text-tertiary`.
 
-`data-dn-destructive` is the CSS-owned boolean DOM attribute for destructive actions. It applies only when the same element has `data-dn-presentation="button"`, and combines with every button emphasis. Set `--dn-color-destructive` in each theme to customize its red default.
+`data-dn-destructive` is the CSS-owned boolean DOM attribute for destructive actions. It applies only to a clickable element and combines with every clickable emphasis. Set `--dn-color-destructive` in each theme to customize its red default.
 
-Chart colors are custom properties, not presentation attributes. Use `--dn-color-chart-series-1` through `--dn-color-chart-series-6` for ordered categorical data, `--dn-color-chart-positive` and `--dn-color-chart-negative` for signed or status data, and `--dn-color-chart-axis`, `--dn-color-chart-grid`, and `--dn-color-chart-label` for chart anatomy. These tokens resolve for both Density color modes; chart components should not introduce literal colors or derive their own theme palette.
+Chart colors are custom properties, not element attributes. Use `--dn-color-chart-series-1` through `--dn-color-chart-series-6` for ordered categorical data, `--dn-color-chart-positive` and `--dn-color-chart-negative` for signed or status data, and `--dn-color-chart-axis`, `--dn-color-chart-grid`, and `--dn-color-chart-label` for chart anatomy. These tokens resolve for both Density color modes; chart components should not introduce literal colors or derive their own theme palette.
 
 Primary and secondary button-like styles should not add a separate border color. If these styles render a border, the border must be transparent or match the current button background so the control reads as a fill, not an outlined color treatment.
 
@@ -55,7 +56,7 @@ Input-like secondary styles keep their 1px border transparent so controls keep s
 
 Set all generic surface borders, corner radii, and shadows with `data-dn-border`, `data-dn-radius`, and `data-dn-shadow`. The `border` value draws a full 1px outline without affecting layout dimensions, so adjoining surfaces can share the same edge area without doubling layout borders. Components may use local styles only for semantic states or structural anatomy that these generic surface attributes cannot represent.
 
-The button and input presentations use the standard `sm` radius when no explicit `data-dn-radius` is present; an explicit radius attribute always takes precedence.
+Clickable and typable elements use the standard `sm` radius when no explicit `data-dn-radius` is present; an explicit radius attribute always takes precedence.
 
 A panel is deliberately layout-neutral: it does not set `display`, padding, gap, or a size of its own. It is intended to become a resizable sub-window in complex UIs. Give it the layout mode and any spacing it needs. `data-dn-gap` writes the CSS `gap` property on that element; `data-dn-padding` selects the `--dn-size-padding` inset token for a component that consumes it. Neither attribute currently follows the nearest `data-dn-size` scope automatically.
 
@@ -68,26 +69,14 @@ Reveal hosts show `hover` targets and hide `not-hover` targets while hovered or 
 - Focused CSS modules assembled by the global CSS entrypoint
 - A typed contract module for Density attribute values
 - Typed registries for all Density custom properties and the documented theme subset
-- Attribute-driven presentation styles:
-  - `[data-dn-presentation="button"]` for button-like controls
-  - `[data-dn-presentation="button-group"]` for grouped button-like controls
-  - `[data-dn-presentation="card"]` for card-like surfaces
-  - `[data-dn-presentation="content"]` for compact rich text blocks
-  - `[data-dn-presentation="input"]` for input-like controls
-  - `[data-dn-presentation="label"]` for text-only elements
-  - `[data-dn-presentation="number"]` for tabular numbers, with `data-dn-font-family="mono"` for monospaced digits
-  - `[data-dn-presentation="overlay"]` for floating overlay surfaces without visible borders
-  - `[data-dn-presentation="physical-tabs"]` for a horizontal or vertical document-tab strip with an inset shared edge and no padding or gap by default; give it `data-dn-padding` or `data-dn-gap` to opt in to either
-  - `[data-dn-presentation="physical-tab"]` for full-border, depth-aware controls that overlap their shared borders inside a physical tab strip
-  - `[data-dn-presentation="pill"]` for compact inline status labels and tooltips
-  - `[data-dn-presentation="separator"]` for horizontal or vertical dividers
-  - `[data-dn-presentation="table"]` for dense basic tables with opt-in `[data-dn-dividers]` row borders, `[data-dn-zebra]` striping, and `[data-dn-row-hover]` highlighting
-  - `[data-dn-presentation="underline-tabs"]` for text tabs with a selected underline and the shared button hover surface
+- Attribute-driven interaction primitives: `[data-dn-clickable]` and `[data-dn-typable]`
+- Composable surface attributes for depth, border, radius, shadow, padding, gap, size, and layout
+- Component-local CSS for semantic anatomy such as tabs, tables, content, badges, separators, and overlays
 - Light and dark color mode variables through `[data-dn-color-mode]`
 - Theme-aware chart series, signed-value, axis, grid, and label color variables
 - Background depth styles from `[data-dn-depth="1"]` through `[data-dn-depth="7"]`
-- Button-like and input-like controls support `[data-dn-emphasis]`; labels and numbers support primary, secondary, ghost-secondary, and ghost-tertiary emphasis
-- Button-like controls, content, input-like controls, labels, numbers, and pills support `[data-dn-size]`; buttons, inputs, labels, numbers, and pills support the ghost text variants
+- Clickable and typable controls support `[data-dn-emphasis]`
+- Clickable and typable controls support `[data-dn-size]`; component-local text follows the surrounding size context
 - View layouts consume the inset token selected by `[data-dn-padding]`; `[data-dn-gap]` writes an explicit CSS `gap` value on a layout container. A View without an explicit gap uses the current size scope's gap. Grid View orientation selects `grid-auto-flow`, while wrapping only applies to flex layouts.
 - Any element can use `[data-dn-border]`, `[data-dn-radius]`, and `[data-dn-shadow]` for generic surface border, corner-radius, and elevation styles
 - Any element can use `[data-dn-reveal]` with descendant `[data-dn-reveal-target]` values for hover/focus visibility that removes hidden targets from layout
@@ -95,7 +84,7 @@ Reveal hosts show `hover` targets and hide `not-hover` targets while hovered or 
 - Mac traffic lights support `[data-dn-size]` and per-action button styling
 - Debug mode gives Density-marked descendants red text and a 1px red outline when `[data-dn-debug-mode]` is present on `body`
 
-Density CSS uses attribute selector blocks as mixin-like style entrypoints for now. Native CSS mixins are still emerging, so reusable presentation styles live behind stable `data-dn-*` attributes that components can keep using if the internals later move to native mixins. Presentation selectors use `:where()` to keep their specificity at zero, which makes these defaults easier for product code to override. The separator presentation explicitly normalizes native `hr` color and border defaults, so any element with `data-dn-presentation="separator"` resolves to the same themed divider color; product rules can still override that result without a specificity escalation.
+Density CSS uses attribute selector blocks as mixin-like style entrypoints for now. Native CSS mixins are still emerging, so reusable interaction primitives live behind stable `data-dn-*` attributes that components can keep using if the internals later move to native mixins. Primitive selectors use `:where()` to keep their specificity at zero, which makes these defaults easier for product code to override. Component-local separator CSS normalizes native `hr` color and border defaults without requiring a public attribute.
 
 Component packages may consume these custom properties from private stylesheets for component-specific anatomy. Keep those rules local until they have more than one real consumer and can be represented by a durable, generic `data-dn-*` API. Do not add public attributes here solely to match one component library's internal DOM structure.
 
@@ -146,7 +135,7 @@ export default {
 
 ## Public beta
 
-Update this readme to be broken out by config variables, available variables, general properties like size etc, and presentations
+Update this readme to be broken out by config variables, available variables, and general properties like size.
 
 CSS variables
 
@@ -160,17 +149,17 @@ CSS variables
 - Improve how we do inheriting size and emphasis props, keeping support for going one or more levels lower or higher than current for things like chat bubbles, borders, etc.
 - Review internal configuration aliases and decide which to stabilize as public tokens, keep implementation-private, hide from configuration docs, or remove.
 
-Presentations and attributes
+Attributes
 
 - shrink line height and/or gap on vertical title/subtitle pairs like in list item. use a utility component for this? use a css attribute for these?
-- Add Scrubber presentation
+- Add Scrubber styling
 - Table rows with highlighting, the same as list items highlighted
 - Need to create a consistent set of outline/focus styles and align with CSS variables
 
 Layout
 
 - Overflow logic - Page nav and tabs should live in something that can overflow. Panel? Accordion too? Toolbar?
-- Resizable - Make panels resizable sub-windows without giving the panel presentation style a mandatory layout mode.
+- Resizable - Make panels resizable sub-windows without giving the panel a mandatory layout mode.
 
 Alternate themes:
 
@@ -188,7 +177,6 @@ Code checks
 
 Clean/refactor
 
-- Eventually do we not need presentations if we just have good enough visual primitives? Help me by examining the work that presentation does and identify places that could simply be other dn attributes
 - Prompt - review styles in density-base-ui and suggest ways of abstracting styles out into density-css classes (like we have for size etc)
 - Rename “density-css” to “density-core”
 - CSS mixins with post css?

@@ -7,8 +7,12 @@ const sourceDirectory = join(packageDirectory, "src");
 
 // These are anatomy or state treatments, not reusable surface styles.
 const allowedDeclarations = new Set([
+  "Badge/Badge.css:border",
+  "ButtonGroup/ButtonGroup.css:border-radius",
   "Checkbox/Checkbox.css:box-shadow",
   "Field/Field.css:box-shadow",
+  "MacTrafficLights/MacTrafficLights.css:border",
+  "MacTrafficLights/MacTrafficLights.css:border-radius",
   "Progress/Progress.css:border-radius",
   "RadioGroup/RadioGroup.css:box-shadow",
   "Skeleton/Skeleton.css:border-radius",
@@ -19,6 +23,7 @@ const allowedDeclarations = new Set([
   "Switch/Switch.css:border",
   "Tree/Tree.css:border",
   "Tree/Tree.css:border-radius",
+  "ToggleGroup/ToggleGroup.css:border-radius",
   "charts/shared/Chart.css:border",
   "charts/shared/Chart.css:border-radius",
 ]);

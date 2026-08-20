@@ -72,7 +72,7 @@ export const RadioGroup = React.forwardRef<
               data-dn-radius="full"
             />
           </span>
-          <span data-dn-presentation="label">{item.label}</span>
+          <span className="dn-base-ui-radio-label">{item.label}</span>
         </BaseRadio.Root>
       ))}
     </BaseRadioGroup>

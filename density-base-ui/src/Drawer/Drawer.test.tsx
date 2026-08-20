@@ -16,7 +16,7 @@ describe("Drawer", () => {
     const trigger = screen.getByRole("button", { name: "Open drawer" });
     expect(trigger.tagName).toBe("A");
     expect(trigger.querySelector("button")).toBeNull();
-    expect(trigger.getAttribute("data-dn-presentation")).toBeNull();
+    expect(trigger.getAttribute("data-dn-clickable")).toBeNull();
     await user.click(trigger);
 
     const popup = (await screen.findByText("Drawer content")).closest(
@@ -85,14 +85,7 @@ describe("Drawer", () => {
         (await screen.findByText("Drawer content"))
           .closest(".dn-base-ui-drawer-popup")
           ?.getAttribute("data-dn-padding"),
-      ).toBe(expectedPadding);
-      expect(
-        screen
-          .getByText("Drawer content")
-          .closest(".dn-base-ui-drawer-popup")
-          ?.getAttribute("data-dn-presentation"),
-      ).toBe("overlay");
-      expect(
+      ).toBe(expectedPadding);      expect(
         screen
           .getByText("Drawer content")
           .closest(".dn-base-ui-drawer-content")
@@ -110,6 +103,11 @@ describe("Drawer", () => {
 
     expect(await screen.findByText("Controlled content")).toBeTruthy();
     expect(screen.getAllByRole("button", { name: "Close" })).toHaveLength(1);
+    expect(
+      screen
+        .getByRole("button", { name: "Close" })
+        .classList.contains("dn-base-ui-button"),
+    ).toBe(true);
   });
 
   it("marks only destructive actions", async () => {
@@ -134,5 +132,10 @@ describe("Drawer", () => {
         .getByRole("button", { name: "Cancel" })
         .hasAttribute("data-dn-destructive"),
     ).toBe(false);
+    expect(
+      screen
+        .getByRole("button", { name: "Cancel" })
+        .classList.contains("dn-base-ui-button"),
+    ).toBe(true);
   });
 });

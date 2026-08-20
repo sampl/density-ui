@@ -2,18 +2,16 @@ import * as React from "react";
 import type {
   DensityEmphasis,
   DensityHoverVisibility,
-  DensityPresentation,
   DensitySize,
 } from "density-css/contract";
+import "./Badge.css";
 
 export type BadgeEmphasis = DensityEmphasis;
-export type BadgePresentation = Extract<DensityPresentation, "pill">;
 export type BadgeSize = DensitySize;
 export type BadgeHoverVisibility = DensityHoverVisibility;
 
 export type BadgeProps = React.HTMLAttributes<HTMLSpanElement> & {
   emphasis?: BadgeEmphasis;
-  presentation?: BadgePresentation;
   size?: BadgeSize;
   hoverVisibility?: BadgeHoverVisibility;
 };
@@ -23,9 +21,9 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
     {
       children,
       emphasis,
-      presentation = "pill",
       size,
       hoverVisibility = "always",
+      className,
       ...badgeProps
     },
     ref,
@@ -33,8 +31,8 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
     return (
       <span
         ref={ref}
+        className={["dn-base-ui-badge", className].filter(Boolean).join(" ")}
         data-dn-emphasis={emphasis}
-        data-dn-presentation={presentation}
         data-dn-radius="full"
         data-dn-size={size}
         data-dn-reveal-target={

@@ -157,7 +157,6 @@ function TreeRows(props: {
             ) : null}
             <span
               className="dn-base-ui-tree-label"
-              data-dn-presentation="label"
             >
               {item.label}
             </span>

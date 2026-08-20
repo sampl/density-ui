@@ -53,7 +53,11 @@ export function Pagination({
   );
 
   return (
-    <nav aria-label="Pagination" className="dn-base-ui-pagination">
+    <nav
+      aria-label="Pagination"
+      className="dn-base-ui-pagination"
+      data-dn-size={size}
+    >
       {showFirstLast && (
         <Button
           aria-label="First page"

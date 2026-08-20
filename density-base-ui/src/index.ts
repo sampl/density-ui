@@ -37,9 +37,7 @@ export type {
   AlertDialogAction,
   AlertDialogConfirmAction,
   AlertDialogButtonEmphasis,
-  AlertDialogButtonPresentation,
   AlertDialogButtonSize,
-  AlertDialogPopupPresentation,
   AlertDialogPadding,
   AlertDialogProps,
 } from "./AlertDialog/AlertDialog";
@@ -51,7 +49,6 @@ export { Badge } from "./Badge/Badge";
 export type {
   BadgeEmphasis,
   BadgeHoverVisibility,
-  BadgePresentation,
   BadgeProps,
   BadgeSize,
 } from "./Badge/Badge";
@@ -59,13 +56,11 @@ export { Button } from "./Button/Button";
 export type {
   ButtonEmphasis,
   ButtonHoverVisibility,
-  ButtonPresentation,
   ButtonProps,
   ButtonSize,
 } from "./Button/Button";
 export { ButtonGroup } from "./ButtonGroup/ButtonGroup";
 export type {
-  ButtonGroupPresentation,
   ButtonGroupProps,
   ButtonGroupSize,
 } from "./ButtonGroup/ButtonGroup";
@@ -106,10 +101,8 @@ export type {
 export { ContextMenu } from "./ContextMenu/ContextMenu";
 export type {
   ContextMenuItem,
-  ContextMenuItemPresentation,
   ContextMenuItemSize,
   ContextMenuPopupDepth,
-  ContextMenuPopupPresentation,
   ContextMenuPadding,
   ContextMenuProps,
 } from "./ContextMenu/ContextMenu";
@@ -128,9 +121,7 @@ export { Dialog } from "./Dialog/Dialog";
 export type {
   DialogAction,
   DialogButtonEmphasis,
-  DialogButtonPresentation,
   DialogButtonSize,
-  DialogPopupPresentation,
   DialogPadding,
   DialogProps,
 } from "./Dialog/Dialog";
@@ -140,9 +131,7 @@ export { Drawer } from "./Drawer/Drawer";
 export type {
   DrawerAction,
   DrawerButtonEmphasis,
-  DrawerButtonPresentation,
   DrawerButtonSize,
-  DrawerPopupPresentation,
   DrawerPadding,
   DrawerProps,
 } from "./Drawer/Drawer";
@@ -151,7 +140,7 @@ export type { FadeDirection, FadeProps } from "./Fade/Fade";
 export { Field } from "./Field/Field";
 export type { FieldOrientation, FieldProps } from "./Field/Field";
 export { Input } from "./Input/Input";
-export type { InputPresentation, InputProps, InputSize } from "./Input/Input";
+export type { InputProps, InputSize } from "./Input/Input";
 export { Label } from "./Label/Label";
 export type {
   LabelEmphasis,
@@ -175,11 +164,10 @@ export type {
 export { Window } from "./Window/Window";
 export type {
   WindowPadding,
-  WindowPresentation,
   WindowProps,
 } from "./Window/Window";
 export { Tabs } from "./Tabs/Tabs";
-export type { TabsItem, TabsProps } from "./Tabs/Tabs";
+export type { TabsItem, TabsProps, TabsTabStyle } from "./Tabs/Tabs";
 export { Navigation } from "./Navigation/Navigation";
 export type {
   NavigationItem,
@@ -215,19 +203,15 @@ export type {
 export { Popover } from "./Popover/Popover";
 export type {
   PopoverButtonEmphasis,
-  PopoverButtonPresentation,
   PopoverButtonSize,
-  PopoverPopupPresentation,
   PopoverPadding,
   PopoverProps,
 } from "./Popover/Popover";
 export { PreviewCard } from "./PreviewCard/PreviewCard";
 export type {
-  PreviewCardPopupPresentation,
   PreviewCardPadding,
   PreviewCardProps,
   PreviewCardTriggerEmphasis,
-  PreviewCardTriggerPresentation,
   PreviewCardTriggerSize,
 } from "./PreviewCard/PreviewCard";
 export { Progress } from "./Progress/Progress";
@@ -256,7 +240,6 @@ export type { SkeletonProps, SkeletonSize } from "./Skeleton/Skeleton";
 export { Separator } from "./Separator/Separator";
 export type {
   SeparatorOrientation,
-  SeparatorPresentation,
   SeparatorProps,
 } from "./Separator/Separator";
 export { Select } from "./Select/Select";
@@ -274,7 +257,6 @@ export { Heading } from "./Heading/Heading";
 export type { HeadingProps } from "./Heading/Heading";
 export { Textarea } from "./Textarea/Textarea";
 export type {
-  TextareaPresentation,
   TextareaProps,
   TextareaSize,
 } from "./Textarea/Textarea";
@@ -289,13 +271,11 @@ export type {
 export { Toggle } from "./Toggle/Toggle";
 export type {
   ToggleEmphasis,
-  TogglePresentation,
   ToggleProps,
   ToggleSize,
 } from "./Toggle/Toggle";
 export { ToggleGroup } from "./ToggleGroup/ToggleGroup";
 export type {
-  ToggleGroupPresentation,
   ToggleGroupProps,
   ToggleGroupSize,
 } from "./ToggleGroup/ToggleGroup";
@@ -304,7 +284,6 @@ export type { ToolbarOrientation, ToolbarProps } from "./Toolbar/Toolbar";
 export { Tooltip } from "./Tooltip/Tooltip";
 export type {
   TooltipPadding,
-  TooltipPopupPresentation,
   TooltipProps,
 } from "./Tooltip/Tooltip";
 export { Tree } from "./Tree/Tree";

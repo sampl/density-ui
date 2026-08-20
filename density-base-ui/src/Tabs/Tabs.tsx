@@ -8,7 +8,6 @@ import type {
   DensityOrientation,
   DensityPadding,
   DensitySize,
-  DensityTabStyle,
 } from "density-css/contract";
 import "./Tabs.css";
 
@@ -18,6 +17,8 @@ export type TabsItem = {
   content?: React.ReactNode;
   disabled?: boolean;
 };
+
+export type TabsTabStyle = "button" | "paper" | "underline";
 
 export type TabsProps = Omit<
   BaseTabsRootProps,
@@ -37,7 +38,7 @@ export type TabsProps = Omit<
   orientation?: DensityOrientation;
   padding?: DensityPadding;
   size?: DensitySize;
-  tabStyle?: DensityTabStyle;
+  tabStyle?: TabsTabStyle;
   listProps?: Omit<React.HTMLAttributes<HTMLDivElement>, "children">;
   listRef?: React.Ref<HTMLDivElement>;
 };
@@ -93,9 +94,7 @@ export const Tabs = React.forwardRef<
       data-dn-gap={gap}
       data-dn-orientation={orientation}
       data-dn-padding={padding}
-      data-dn-presentation={
-        tabStyle === "physical-tab" ? "physical-tabs" : undefined
-      }
+      data-dn-tabs-style={tabStyle}
       data-dn-size={size}
     >
       {items.map((item) => {
@@ -111,17 +110,16 @@ export const Tabs = React.forwardRef<
               selected ? (emphasis ?? "ghost-primary") : "ghost-secondary"
             }
             data-dn-depth={
-              tabStyle === "physical-tab" && selected ? depth : undefined
+              tabStyle === "paper" && selected ? depth : undefined
             }
-            data-dn-presentation={tabStyle}
+            data-dn-clickable=""
+            data-dn-radius={tabStyle === "button" ? "sm" : "none"}
+            data-dn-tabs-style={tabStyle}
             data-dn-active={selected ? "" : undefined}
             data-dn-size={size}
             data-selected={selected ? "" : undefined}
           >
-            <span
-              className="dn-base-ui-tabs-label"
-              data-dn-presentation="label"
-            >
+            <span className="dn-base-ui-tabs-label">
               {item.label}
             </span>
           </BaseTabs.Tab>

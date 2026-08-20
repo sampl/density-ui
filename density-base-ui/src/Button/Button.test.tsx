@@ -15,7 +15,8 @@ describe("Button", () => {
     );
 
     const button = screen.getByRole("button", { name: "Save" });
-    expect(button.getAttribute("data-dn-presentation")).toBe("button");
+    expect(button.className).toContain("dn-base-ui-button");
+    expect(button.hasAttribute("data-dn-clickable")).toBe(true);
     expect(button.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(button.getAttribute("data-dn-radius")).toBe("sm");
     expect(button.getAttribute("data-dn-size")).toBe("sm");

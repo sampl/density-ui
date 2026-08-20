@@ -89,7 +89,8 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
       ? {
           "data-dn-emphasis": emphasis,
           "data-dn-padding": padding,
-          "data-dn-presentation": "input",
+          "data-dn-radius": "sm",
+          "data-dn-typable": "",
           "data-dn-size": size,
         }
       : {

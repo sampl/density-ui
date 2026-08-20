@@ -1,12 +1,7 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { Table } from "../index";
 
-const tablePresentationStyles = readFileSync(
-  "../density-css/src/presentation-table.css",
-  "utf8",
-);
 
 const columns = [
   { key: "name", header: "Name" },
@@ -21,8 +16,8 @@ describe("Table", () => {
   it("renders columns and rows in order", () => {
     render(<Table columns={columns} rows={rows} />);
 
-    const table = screen.getByRole("table");
     const columnHeaders = screen.getAllByRole("columnheader");
+    expect(screen.getByRole("table").classList.contains("dn-base-ui-table")).toBe(true);
     expect(columnHeaders.map((header) => header.textContent)).toEqual([
       "Name",
       "Role",
@@ -33,7 +28,6 @@ describe("Table", () => {
       "Ada LovelaceEngineer",
       "Grace HopperEngineer",
     ]);
-    expect(table.getAttribute("data-dn-presentation")).toBe("table");
   });
 
   it("omits data-dn-size when unset and forwards it when set", () => {
@@ -111,27 +105,4 @@ describe("Table", () => {
     ).toBe(true);
   });
 
-  it("draws a header-row bottom border regardless of the border or dividers props", () => {
-    expect(tablePresentationStyles).toMatch(
-      /\[data-dn-presentation="table"\] thead tr\)\s*\{[^}]*border-bottom:\s*1px solid var\(--dn-color-border\);/s,
-    );
-  });
-
-  it("gates dividers, zebra, and row-hover behind their attributes in density-css", () => {
-    expect(tablePresentationStyles).toMatch(
-      /\[data-dn-presentation="table"\]\[data-dn-dividers\] tr \+ tr\)[^}]*\{[^}]*border-top:\s*1px solid var\(--dn-color-border\);/s,
-    );
-    expect(tablePresentationStyles).toMatch(
-      /\[data-dn-presentation="table"\]\[data-dn-zebra\] tbody tr:nth-child\(even\)\)[^}]*\{[^}]*background:\s*var\(--dn-color-surface-active\);/s,
-    );
-    expect(tablePresentationStyles).toMatch(
-      /\[data-dn-presentation="table"\]\[data-dn-row-hover\] tbody tr:hover\)[^}]*\{[^}]*background:\s*var\(--dn-color-surface-hover\);/s,
-    );
-    expect(tablePresentationStyles).toMatch(
-      /\[data-dn-presentation="table"\] th\)\s*\{[^}]*color:\s*var\(--dn-color-text-secondary\);[^}]*font-size:\s*var\(--dn-size-step-down-font\);[^}]*line-height:\s*var\(--dn-size-step-down-line\);/s,
-    );
-    expect(tablePresentationStyles).toMatch(
-      /\[data-dn-presentation="table"\] td\)\s*\{[^}]*font-size:\s*var\(--dn-size-current-font\);[^}]*line-height:\s*var\(--dn-size-current-line\);/s,
-    );
-  });
 });

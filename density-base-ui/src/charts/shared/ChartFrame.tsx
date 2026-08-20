@@ -105,7 +105,6 @@ export function ChartFrame({
           <div
             className="dn-base-ui-chart-empty"
             data-dn-emphasis={emphasis}
-            data-dn-presentation="label"
             data-dn-size={size}
             role="status"
           >

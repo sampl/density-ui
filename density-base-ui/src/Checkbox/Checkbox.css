@@ -3,10 +3,15 @@
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: calc(var(--dn-size-current-gap) * 0.875);
-  color: var(--dn-color-text);
   font-size: var(--dn-size-current-font);
   line-height: var(--dn-size-current-line);
   text-align: left;
+}
+
+.dn-base-ui-checkbox-label {
+  font-family: var(--dn-font-family);
+  font-size: var(--dn-size-current-font);
+  line-height: var(--dn-size-current-line);
 }
 
 .dn-base-ui-checkbox-control {
@@ -41,7 +46,7 @@
   color: var(--dn-color-accent);
 }
 
-.dn-base-ui-checkbox:not([data-disabled]) > [data-dn-presentation="label"] {
+.dn-base-ui-checkbox:not([data-disabled]) > span {
   cursor: pointer;
   user-select: none;
 }

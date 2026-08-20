@@ -3,8 +3,11 @@
   background: var(--dn-color-surface-active);
   color: var(--dn-color-text);
   display: grid;
+  font-family: var(--dn-font-family);
+  font-size: var(--dn-size-current-font);
   gap: var(--dn-size-current-gap);
   grid-template-columns: auto minmax(0, 1fr) auto auto;
+  line-height: var(--dn-size-current-line);
   padding: var(--dn-size-padding);
   width: 100%;
 }

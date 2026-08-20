@@ -2,12 +2,12 @@ import type {
   DensityDepth,
   DensityGap,
   DensitySize,
-  DensityTabStyle,
 } from "density-css/contract";
 import * as React from "react";
 import "./Navigation.css";
 
 export type NavigationOrientation = "horizontal" | "vertical";
+export type NavigationVariant = "button" | "physical-tab" | "underline-tabs";
 
 export type NavigationItem = {
   id: string;
@@ -28,7 +28,7 @@ export type NavigationProps = Omit<
   orientation?: NavigationOrientation;
   depth?: DensityDepth;
   size?: DensitySize;
-  tabStyle?: DensityTabStyle;
+  variant?: NavigationVariant;
   gap?: DensityGap;
 };
 
@@ -53,7 +53,7 @@ const renderItemContent = (item: NavigationItem) => (
     {item.childrenStart != null ? (
       <span className="dn-base-ui-navigation-start">{item.childrenStart}</span>
     ) : null}
-    <span className="dn-base-ui-navigation-label" data-dn-presentation="label">
+  <span className="dn-base-ui-navigation-label">
       {item.label}
     </span>
     {item.childrenEnd != null ? (
@@ -71,7 +71,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
       orientation = "horizontal",
       depth: densityDepth = "1",
       size: densitySize = "md",
-      tabStyle = "button",
+      variant = "button",
       gap,
       className,
       ...props
@@ -83,9 +83,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
         className="dn-base-ui-navigation-list"
         data-dn-gap={gap}
         data-dn-orientation={orientation}
-        data-dn-presentation={
-          tabStyle === "physical-tab" ? "physical-tabs" : undefined
-        }
+        data-dn-navigation-variant={variant}
       >
         {items.map((item) => {
           const active = item.id === activeId;
@@ -96,9 +94,11 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
             "data-disabled": disabled ? "" : undefined,
             "data-selected": active ? "" : undefined,
             "data-dn-depth":
-              tabStyle === "physical-tab" && !active ? undefined : densityDepth,
+              variant === "physical-tab" && !active ? undefined : densityDepth,
             "data-dn-emphasis": active ? "secondary" : "ghost-primary",
-            "data-dn-presentation": tabStyle,
+            "data-dn-clickable": "",
+            "data-dn-navigation-variant": variant,
+            "data-dn-radius": "sm",
             "data-dn-size": densitySize,
             className: getItemControlClassName(item),
           };

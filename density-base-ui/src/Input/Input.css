@@ -1,0 +1,9 @@
+.dn-base-ui-input {
+  font-family: var(--dn-font-family);
+  font-size: var(--dn-size-current-font);
+  line-height: var(--dn-size-current-line);
+  min-height: var(--dn-size-current-height);
+  padding: calc(var(--dn-size-current-height) * 0.1875)
+    calc(var(--dn-size-current-height) * 0.25);
+  width: 100%;
+}

@@ -25,7 +25,7 @@ describe("RadioGroup", () => {
 
     expect(group.getAttribute("data-dn-size")).toBe("sm");
     expect(compact.getAttribute("data-dn-size")).toBe("sm");
-    expect(compact.hasAttribute("data-dn-presentation")).toBe(false);
+    expect(compact.hasAttribute("data-dn-clickable")).toBe(false);
     expect(compact.querySelector(".dn-base-ui-radio-control")).toBeTruthy();
     const compactIndicator = compact.querySelector(
       ".dn-base-ui-radio-indicator",

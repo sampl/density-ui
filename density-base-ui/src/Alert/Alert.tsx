@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+import type { DensitySize } from "density-css";
 import { Close } from "../Close/Close";
 import "./Alert.css";
 
@@ -7,6 +8,7 @@ export type AlertProps = {
   childrenStart?: ReactNode;
   childrenEnd?: ReactNode;
   dismissable?: boolean;
+  size?: DensitySize;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 };
@@ -16,13 +18,14 @@ export function Alert({
   childrenStart,
   childrenEnd,
   dismissable = false,
+  size,
   open = true,
   onOpenChange,
 }: AlertProps) {
   if (!open) return null;
 
   return (
-    <div className="dn-base-ui-alert" role="status">
+    <div className="dn-base-ui-alert" data-dn-size={size} role="status">
       {childrenStart && (
         <div className="dn-base-ui-alert__start">{childrenStart}</div>
       )}

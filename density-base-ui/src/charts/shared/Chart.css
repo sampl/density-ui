@@ -23,6 +23,9 @@
   font-family: var(--dn-font-family);
   font-size: var(--dn-size-current-font);
 }
+.dn-base-ui-chart-axis-label {
+  fill: currentColor;
+}
 .dn-base-ui-chart-grid {
   stroke: var(--dn-color-chart-grid);
   stroke-dasharray: 2 2;

@@ -3,22 +3,13 @@ import { ContextMenu as BaseContextMenu } from "@base-ui/react/context-menu";
 import type {
   DensityDepth,
   DensityPadding,
-  DensityPresentation,
   DensitySize,
 } from "density-css/contract";
 import { ListItem } from "../ListItem/ListItem";
 import "./ContextMenu.css";
 
-export type ContextMenuItemPresentation = Extract<
-  DensityPresentation,
-  "button"
->;
 export type ContextMenuItemSize = DensitySize;
 export type ContextMenuPopupDepth = DensityDepth;
-export type ContextMenuPopupPresentation = Extract<
-  DensityPresentation,
-  "overlay"
->;
 export type ContextMenuPadding = DensityPadding;
 
 export type ContextMenuItem =
@@ -40,10 +31,8 @@ export type ContextMenuProps = React.ComponentPropsWithoutRef<
 > & {
   trigger: React.ReactElement;
   items: ContextMenuItem[];
-  presentation?: ContextMenuItemPresentation;
   size?: ContextMenuItemSize;
   depth?: ContextMenuPopupDepth;
-  popupPresentation?: ContextMenuPopupPresentation;
   padding?: ContextMenuPadding;
 };
 
@@ -51,10 +40,8 @@ export const ContextMenu = (props: ContextMenuProps) => {
   const {
     trigger,
     items,
-    presentation: presentation = "button",
     size,
     depth = "1",
-    popupPresentation: popupPresentation = "overlay",
     padding = "sm",
     ...rootProps
   } = props;
@@ -67,7 +54,6 @@ export const ContextMenu = (props: ContextMenuProps) => {
           <BaseContextMenu.Popup
             className="dn-base-ui-context-menu-popup"
             data-dn-depth={depth}
-            data-dn-presentation={popupPresentation}
             data-dn-padding={padding}
             data-dn-radius="sm"
             data-dn-shadow="md"
@@ -90,7 +76,6 @@ export const ContextMenu = (props: ContextMenuProps) => {
                   title={item.label}
                   disabled={item.disabled}
                   onClick={item.onClick}
-                  data-dn-presentation={presentation}
                   size={size}
                   data-dn-destructive={item.destructive ? "" : undefined}
                 />

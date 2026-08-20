@@ -48,13 +48,9 @@ describe("field labels and hints", () => {
     const label = screen.getByText("Project name");
     const hint = screen.getByText("Use the customer-facing name.");
 
-    expect(input.id).toBeTruthy();
-    expect(label.getAttribute("data-dn-presentation")).toBe("label");
-    expect(label.hasAttribute("data-dn-size")).toBe(false);
+    expect(input.id).toBeTruthy();    expect(label.hasAttribute("data-dn-size")).toBe(false);
     expect(label.getAttribute("data-dn-emphasis")).toBe("primary");
-    expect(label.getAttribute("for")).toBe(input.id);
-    expect(hint.getAttribute("data-dn-presentation")).toBe("label");
-    expect(hint.hasAttribute("data-dn-size")).toBe(false);
+    expect(label.getAttribute("for")).toBe(input.id);    expect(hint.hasAttribute("data-dn-size")).toBe(false);
     expect(hint.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(input.getAttribute("aria-describedby")).toBe(hint.id);
   });
@@ -216,22 +212,15 @@ describe("field labels and hints", () => {
           value={[]}
         />
       </>,
-    );
-
-    expect(
-      screen
-        .getByRole("textbox", { name: "Standalone input" })
-        .getAttribute("data-dn-presentation"),
-    ).toBe("input");
-    expect(
+    );    expect(
       screen
         .getByRole("checkbox", { name: "Standalone checkbox" })
-        .hasAttribute("data-dn-presentation"),
+        .hasAttribute("data-dn-clickable"),
     ).toBe(false);
     expect(
       screen
         .getByRole("switch", { name: "Standalone switch" })
-        .hasAttribute("data-dn-presentation"),
+        .hasAttribute("data-dn-clickable"),
     ).toBe(false);
     expect(
       screen.getByRole("group", { name: "Standalone group" }),

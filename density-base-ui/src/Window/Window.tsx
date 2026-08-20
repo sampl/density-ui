@@ -1,24 +1,16 @@
 import * as React from "react";
-import type { DensityPadding, DensityPresentation } from "density-css/contract";
+import type { DensityPadding } from "density-css/contract";
 import "./Window.css";
 
-export type WindowPresentation = Extract<DensityPresentation, "overlay">;
 export type WindowPadding = DensityPadding;
 
 export type WindowProps = React.ComponentPropsWithoutRef<"div"> & {
-  presentation?: WindowPresentation;
   padding?: WindowPadding;
 };
 
 export const Window = React.forwardRef<HTMLDivElement, WindowProps>(
   (props, ref) => {
-    const {
-      className,
-      children,
-      presentation: presentation = "overlay",
-      padding = "md",
-      ...rootProps
-    } = props;
+    const { className, children, padding = "md", ...rootProps } = props;
 
     const rootClassName =
       className == null
@@ -30,7 +22,7 @@ export const Window = React.forwardRef<HTMLDivElement, WindowProps>(
         ref={ref}
         className={rootClassName}
         data-dn-border="border"
-        data-dn-presentation={presentation}
+        data-dn-depth="1"
         data-dn-padding={padding}
         data-dn-radius="sm"
         data-dn-shadow="md"

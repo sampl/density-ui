@@ -32,20 +32,22 @@
 
 .dn-base-ui-field-label,
 .dn-base-ui-field-hint {
+  font-family: var(--dn-font-family);
   font-size: var(--dn-size-step-down-font);
   line-height: var(--dn-size-step-down-line);
 }
 
-.dn-base-ui-field [aria-invalid="true"] {
-  --dn-button-active-border: var(--dn-color-destructive);
-  --dn-button-border: var(--dn-color-destructive);
-  --dn-button-focus-border: var(--dn-color-destructive);
-  --dn-button-hover-border: var(--dn-color-destructive);
-  --dn-emphasis-input-border: var(--dn-color-destructive);
+.dn-base-ui-field [data-dn-clickable][aria-invalid="true"] {
+  --dn-clickable-active-border: var(--dn-color-destructive);
+  --dn-clickable-focus-border: var(--dn-color-destructive);
+  --dn-clickable-hover-border: var(--dn-color-destructive);
+  --dn-clickable-normal-border: var(--dn-color-destructive);
+  --dn-clickable-selected-active-border: var(--dn-color-destructive);
+  --dn-clickable-selected-border: var(--dn-color-destructive);
 }
 
-.dn-base-ui-field [data-dn-presentation="input"][aria-invalid="true"],
-.dn-base-ui-field [data-dn-presentation="input"][aria-invalid="true"]:focus {
+.dn-base-ui-field [data-dn-typable][aria-invalid="true"],
+.dn-base-ui-field [data-dn-typable][aria-invalid="true"]:focus {
   border-color: var(--dn-color-destructive);
 }
 

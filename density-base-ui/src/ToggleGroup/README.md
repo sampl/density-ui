@@ -6,5 +6,4 @@ Groups of related toggle controls.
 
 ## Implementation details
 
-ToggleGroup groups related toggles with the default button-group presentation and size scope.
-
+ToggleGroup groups related toggles with shared edges, compact adjacency, and a size scope.

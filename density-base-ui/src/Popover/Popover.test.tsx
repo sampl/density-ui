@@ -26,21 +26,14 @@ describe("Popover", () => {
       const trigger = screen.getByRole("button", { name: "Open popover" });
       expect(trigger.tagName).toBe("A");
       expect(trigger.querySelector("button")).toBeNull();
-      expect(trigger.getAttribute("data-dn-presentation")).toBeNull();
+      expect(trigger.getAttribute("data-dn-clickable")).toBeNull();
       await user.click(trigger);
 
       expect(
         (await screen.findByText("Popover content"))
           .closest(".dn-base-ui-popover-popup")
           ?.getAttribute("data-dn-padding"),
-      ).toBe(expectedPadding);
-      expect(
-        screen
-          .getByText("Popover content")
-          .closest(".dn-base-ui-popover-popup")
-          ?.getAttribute("data-dn-presentation"),
-      ).toBe("overlay");
-      expect(
+      ).toBe(expectedPadding);      expect(
         screen
           .getByText("Popover content")
           .closest(".dn-base-ui-popover-popup")
@@ -68,4 +61,34 @@ describe("Popover", () => {
       ).toBeTruthy();
     },
   );
+
+  it("renders its close action as a rounded Button", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Popover
+        trigger={<button type="button">Open popover</button>}
+        closeLabel="Close popover"
+      >
+        Popover content
+      </Popover>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Open popover" }));
+
+    const closeButton = await screen.findByRole("button", {
+      name: "Close popover",
+    });
+    expect(closeButton.classList.contains("dn-base-ui-popover-close")).toBe(
+      true,
+    );
+    expect(closeButton.classList.contains("dn-base-ui-button")).toBe(true);
+    expect(closeButton.getAttribute("data-dn-clickable")).toBe("");
+    expect(closeButton.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
+    expect(closeButton.getAttribute("data-dn-radius")).toBe("sm");
+
+    await user.click(closeButton);
+
+    expect(screen.queryByText("Popover content")).toBeNull();
+  });
 });

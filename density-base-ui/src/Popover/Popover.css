@@ -5,13 +5,26 @@
  */
 
 .dn-base-ui-popover-arrow {
-  fill: var(--dn-color-depth-3);
+  fill: var(--dn-color-surface);
 }
 
 .dn-base-ui-popover-popup {
+  box-sizing: border-box;
   display: grid;
   gap: var(--dn-size-current-gap);
   max-width: min(28rem, calc(100vw - 2rem));
+  padding: var(--dn-size-padding);
+  background: var(--dn-color-surface);
+  color: var(--dn-color-text);
+  font-family: var(--dn-font-family);
+}
+
+.dn-base-ui-popover-popup > :first-child {
+  margin-top: 0;
+}
+
+.dn-base-ui-popover-popup > :last-child {
+  margin-bottom: 0;
 }
 
 .dn-base-ui-popover-close {

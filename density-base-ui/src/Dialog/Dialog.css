@@ -11,6 +11,11 @@
 }
 
 .dn-base-ui-dialog-popup {
+  box-sizing: border-box;
+  padding: var(--dn-size-padding);
+  background: var(--dn-color-surface);
+  color: var(--dn-color-text);
+  font-family: var(--dn-font-family);
   position: fixed;
   top: 50%;
   left: 50%;
@@ -20,6 +25,14 @@
   max-height: calc(100vh - 2rem);
   overflow: auto;
   transform: translate(-50%, -50%);
+}
+
+.dn-base-ui-dialog-popup > :first-child {
+  margin-top: 0;
+}
+
+.dn-base-ui-dialog-popup > :last-child {
+  margin-bottom: 0;
 }
 
 .dn-base-ui-dialog-actions {

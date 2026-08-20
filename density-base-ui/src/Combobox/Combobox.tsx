@@ -50,7 +50,7 @@ const ComboboxInputGroup = (props: ComboboxInputGroupProps) => {
         aria-labelledby={ariaLabelledBy}
         placeholder={placeholder}
         data-dn-emphasis={emphasis}
-        data-dn-presentation="input"
+        data-dn-typable=""
         data-dn-radius="sm"
         data-dn-size={size}
       />
@@ -123,7 +123,6 @@ export const Combobox = (props: ComboboxProps) => {
         <BaseCombobox.Positioner>
           <BaseCombobox.Popup
             className="dn-base-ui-combobox-popup"
-            data-dn-presentation="overlay"
             data-dn-radius="sm"
             data-dn-shadow="md"
             data-dn-padding={padding}

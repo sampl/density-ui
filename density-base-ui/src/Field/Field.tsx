@@ -58,7 +58,6 @@ export const Field = (props: FieldProps) => {
         <label
           className="dn-base-ui-field-label"
           data-dn-emphasis="primary"
-          data-dn-presentation="label"
           htmlFor={controlId}
           id={labelId}
         >
@@ -71,7 +70,6 @@ export const Field = (props: FieldProps) => {
           <span
             className="dn-base-ui-field-hint"
             data-dn-emphasis={hasError ? undefined : "secondary"}
-            data-dn-presentation="label"
             id={supportingMessageId}
             role={hasError ? "alert" : undefined}
           >

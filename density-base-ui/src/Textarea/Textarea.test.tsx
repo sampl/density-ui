@@ -22,7 +22,8 @@ describe("Textarea", () => {
     const textarea = screen.getByRole("textbox", { name: "Notes" });
 
     expect((textarea as HTMLTextAreaElement).value).toBe("First line");
-    expect(textarea.getAttribute("data-dn-presentation")).toBe("input");
+    expect(textarea.className).toContain("dn-base-ui-textarea");
+    expect(textarea.hasAttribute("data-dn-typable")).toBe(true);
     expect(textarea.getAttribute("data-dn-radius")).toBe("sm");
 
     await user.type(textarea, " updated");

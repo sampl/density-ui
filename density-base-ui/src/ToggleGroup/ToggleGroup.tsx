@@ -1,32 +1,31 @@
 import * as React from "react";
 import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
 import type { ToggleGroupProps as BaseToggleGroupProps } from "@base-ui/react/toggle-group";
-import type { DensityPresentation, DensitySize } from "density-css/contract";
+import type { DensitySize } from "density-css/contract";
+import "./ToggleGroup.css";
 
-export type ToggleGroupPresentation = Extract<
-  DensityPresentation,
-  "button-group"
->;
 export type ToggleGroupSize = DensitySize;
 
 export type ToggleGroupProps<Value extends string = string> =
   BaseToggleGroupProps<Value> & {
-    presentation?: ToggleGroupPresentation;
     size?: ToggleGroupSize;
   };
 
 export const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
   (props, ref) => {
     const {
-      presentation: presentation = "button-group",
       size,
+      className,
       ...groupProps
     } = props;
 
     return (
       <BaseToggleGroup
         ref={ref}
-        data-dn-presentation={presentation}
+        className={[
+          "dn-base-ui-toggle-group",
+          className,
+        ].filter(Boolean).join(" ")}
         data-dn-size={size}
         {...groupProps}
       />

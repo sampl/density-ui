@@ -27,7 +27,7 @@ export function Toast({
   open = true,
   onOpenChange,
   size,
-  depth = "1",
+  depth = "4",
 }: ToastProps) {
   if (!open) return null;
 
@@ -47,7 +47,6 @@ export function Toast({
         <div
           className="dn-base-ui-toast__title"
           data-dn-label-title
-          data-dn-presentation="label"
         >
           {title}
         </div>
@@ -55,7 +54,6 @@ export function Toast({
           <div
             className="dn-base-ui-toast__subtitle"
             data-dn-emphasis="secondary"
-            data-dn-presentation="label"
           >
             {subtitle}
           </div>

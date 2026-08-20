@@ -8,8 +8,8 @@ This package has no dev site of its own. Run `pnpm start` from `density-www` and
 
 ## Architecture
 
-- Wraps Base UI components with single React component APIs and Density presentation attributes
-- Uses `presentation`, `emphasis`, and `size` component props that render to `data-dn-*` CSS attributes
+- Wraps Base UI components with single React component APIs and composable Density attributes
+- Uses `emphasis` and `size` component props that render to `data-dn-*` CSS attributes; interactive controls apply boolean `data-dn-clickable` or `data-dn-typable` internally
 - Imports the allowed Density attribute values from `density-css`, so the component props stay aligned with the CSS contract
 - Imports `density-css` so wrapped components receive the shared styles
 - Owns private component stylesheets for anatomy and interaction details that do not yet belong in the shared CSS API
@@ -30,20 +30,19 @@ Use data props for the common path:
 
 Density props map directly to Density CSS attributes:
 
-- `presentation` renders `data-dn-presentation`
 - `emphasis` renders `data-dn-emphasis`
 - `depth` renders `data-dn-depth`
 - `size` renders `data-dn-size`
 - `hoverVisibility` renders `data-dn-reveal-target` for `hover` or `not-hover`; `always` is the default and omits the attribute
 
 `ghost-primary`, `ghost-secondary`, and `ghost-tertiary` are ghost
-emphases for controls and compact text presentations. They inherit through
-presentation scopes like other emphasis values. Charts and `Content` keep
-their existing semantic emphasis options.
+emphases for controls and compact text. They inherit through emphasis scopes
+like other emphasis values. Charts and `Content` keep their existing semantic
+emphasis options.
 
-## Presentation scopes
+## Attribute scopes
 
-`size` and `emphasis` are inherited presentation scopes in the light DOM. When a size-aware or emphasis-aware component omits either prop, it uses the nearest ancestor `data-dn-size` or `data-dn-emphasis` value; without a scope, Density's root presentation defaults apply. Supplying a prop renders an explicit child attribute and overrides the ancestor scope.
+`size` and `emphasis` are inherited scopes in the light DOM. A size scope inherits custom-property values, rather than automatically changing every descendant's rendered CSS. `Alert`, `Button`, `Input`, `Pagination`, `Textarea`, and `Label` consume the inherited size values for their typography; controls also consume the matching height and built-in padding. Raw or custom elements can opt in by consuming the same size variables; `data-dn-padding` remains an independent explicit padding primitive. When a size-aware or emphasis-aware component omits either prop, it uses the nearest ancestor `data-dn-size` or `data-dn-emphasis` value; without a scope, Density's root defaults apply. Supplying a prop renders an explicit child attribute and overrides the ancestor scope.
 
 Scopes do not cross React portals or Shadow DOM. Give overlay content explicit `size` and `emphasis` props when it must match a surrounding scope.
 
@@ -53,7 +52,7 @@ Scopes do not cross React portals or Shadow DOM. Give overlay content explicit `
 
 ## Styles
 
-`density-css` owns the public, attribute-driven visual language: shared tokens and presentation styles that are useful beyond one Base UI component. This package owns Base UI-specific anatomy, positioning, and interaction details in component-local stylesheets such as `src/Tooltip/Tooltip.css`, `src/Popover/Popover.css`, and `src/Select/Select.css`. Component-local CSS is optional: keep it only for anatomy and interactions that `density-css` cannot yet express, and reduce it as `density-css` matures.
+`density-css` owns the public, attribute-driven visual language: shared tokens and composable primitives that are useful beyond one Base UI component. This package owns Base UI-specific anatomy, positioning, and interaction details in component-local stylesheets such as `src/Tooltip/Tooltip.css`, `src/Popover/Popover.css`, and `src/Select/Select.css`. Component-local CSS is optional: keep it only for anatomy and interactions that `density-css` cannot yet express, and reduce it as `density-css` matures.
 
 Component-owned styles live beside the owning component, use `density-css` custom properties for visual values, and use stable `dn-base-ui-*` classes for internal component parts. They must not add new public `data-dn-*` attributes. Move a local rule into `density-css` only after it has a second real consumer and its API can be expressed as a durable, generic Density attribute contract.
 

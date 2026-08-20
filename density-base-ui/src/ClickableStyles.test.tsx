@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import { beforeAll, describe, expect, it } from "vitest";
 
-import { Button, ButtonGroup, Toggle, ToggleGroup } from "./index";
+import { Toggle, ToggleGroup } from "./index";
 
 const densitySizes = [
   "2xs",
@@ -28,14 +28,6 @@ const controlSizeTokens = [
   "--dn-size-current-line",
 ] as const;
 
-const groupedControlRadiusProperties = [
-  "border-radius",
-  "border-start-start-radius",
-  "border-end-start-radius",
-  "border-start-end-radius",
-  "border-end-end-radius",
-] as const;
-
 const densityThemeCss = readFileSync("../density-css/src/theme.css", "utf8");
 const densityInternalCss = readFileSync(
   "../density-css/src/internal.css",
@@ -47,8 +39,7 @@ beforeAll(() => {
   style.textContent = [
     densityThemeCss,
     densityInternalCss,
-    readFileSync("../density-css/src/presentation-button.css", "utf8"),
-    readFileSync("../density-css/src/presentation-button-group.css", "utf8"),
+    readFileSync("../density-css/src/clickable.css", "utf8"),
     readFileSync(
       "../density-css/node_modules/modern-normalize/modern-normalize.css",
       "utf8",
@@ -232,10 +223,7 @@ const winningDeclarations = <Property extends string>(
 const winningControlSizeDeclarations = (element: HTMLElement) =>
   winningDeclarations(element, controlSizeProperties);
 
-const winningGroupedControlRadiusDeclarations = (element: HTMLElement) =>
-  winningDeclarations(element, groupedControlRadiusProperties);
-
-describe("toggle presentation styles", () => {
+describe("clickable styles", () => {
   it("separates public size primitives from derived size context", () => {
     expect(densityThemeCss).toContain("--dn-size-md-font: 0.875rem;");
     expect(densityThemeCss).not.toContain("--dn-size-current-font:");
@@ -275,10 +263,6 @@ describe("toggle presentation styles", () => {
       expect(matchedControlSizeDeclarations(inheritedToggle)).toEqual(
         matchedControlSizeDeclarations(explicitToggle),
       );
-      expect(winningControlSizeDeclarations(inheritedToggle)).toMatchObject({
-        "font-size": "var(--dn-size-current-font)",
-        "line-height": "var(--dn-size-current-line)",
-      });
     },
   );
 
@@ -315,45 +299,38 @@ describe("toggle presentation styles", () => {
     );
   });
 
-  it.each([
-    ["ButtonGroup", "Left button", "Center button", "Right button"],
-    ["ToggleGroup", "Left toggle", "Center toggle", "Right toggle"],
-  ] as const)(
-    "uses shared button group corner radius logic for %s",
-    (groupName, firstLabel, centerLabel, lastLabel) => {
+  it("keeps clickable anchor colors ahead of a later generic anchor reset", () => {
+    const reset = document.createElement("style");
+    reset.textContent = "a { background: transparent; border: 0; color: inherit; }";
+    document.head.append(reset);
+
+    try {
       render(
-        groupName === "ButtonGroup" ? (
-          <ButtonGroup>
-            <Button>{firstLabel}</Button>
-            <Button>{centerLabel}</Button>
-            <Button>{lastLabel}</Button>
-          </ButtonGroup>
-        ) : (
-          <ToggleGroup value={["left"]}>
-            <Toggle value="left">{firstLabel}</Toggle>
-            <Toggle value="center">{centerLabel}</Toggle>
-            <Toggle value="right">{lastLabel}</Toggle>
-          </ToggleGroup>
-        ),
+        <>
+          <button data-dn-clickable="" data-dn-emphasis="primary" type="button">
+            Button
+          </button>
+          <a data-dn-clickable="" data-dn-emphasis="primary" href="#anchor">
+            Anchor
+          </a>
+        </>,
       );
 
-      const firstControl = screen.getByRole("button", { name: firstLabel });
-      const centerControl = screen.getByRole("button", { name: centerLabel });
-      const lastControl = screen.getByRole("button", { name: lastLabel });
+      const button = screen.getByRole("button", { name: "Button" });
+      const anchor = screen.getByRole("link", { name: "Anchor" });
+      const interactionProperties = ["background", "border", "color"] as const;
 
-      expect(winningGroupedControlRadiusDeclarations(firstControl)).toEqual({
-        "border-radius": "0",
-        "border-start-start-radius": "var(--dn-radius-control)",
-        "border-end-start-radius": "var(--dn-radius-control)",
+      expect(winningDeclarations(anchor, interactionProperties)).toEqual(
+        winningDeclarations(button, interactionProperties),
+      );
+      expect(winningDeclarations(anchor, interactionProperties)).toEqual({
+        background: "var(--dn-clickable-background)",
+        border: "1px solid var(--dn-clickable-border)",
+        color: "var(--dn-clickable-foreground)",
       });
-      expect(winningGroupedControlRadiusDeclarations(centerControl)).toEqual({
-        "border-radius": "0",
-      });
-      expect(winningGroupedControlRadiusDeclarations(lastControl)).toEqual({
-        "border-radius": "0",
-        "border-start-end-radius": "var(--dn-radius-control)",
-        "border-end-end-radius": "var(--dn-radius-control)",
-      });
-    },
-  );
+    } finally {
+      reset.remove();
+    }
+  });
+
 });

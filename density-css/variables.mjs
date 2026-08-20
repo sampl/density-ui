@@ -4,8 +4,8 @@
  * CSS remains the source of each token's value. This registry owns the names
  * and documentation metadata shared by validation tooling and documentation.
  */
-const buttonEmphases = ["primary", "secondary", "outline", "ghost"];
-const buttonStates = [
+const clickableEmphases = ["primary", "secondary", "outline", "ghost"];
+const clickableStates = [
   "normal",
   "hover",
   "active",
@@ -14,7 +14,10 @@ const buttonStates = [
   "selected",
   "selected-active",
 ];
-const buttonChannels = ["background", "border", "icon", "text"];
+const clickableChannels = ["background", "border", "foreground"];
+const typableEmphases = ["primary", "secondary", "outline", "ghost"];
+const typableStates = ["normal", "focus", "disabled"];
+const typableChannels = ["background", "border", "foreground"];
 
 const colorTokenNames = [
   "accent",
@@ -124,13 +127,26 @@ const colorVariables = [
       visibility: "public",
     }),
   ),
-  ...buttonEmphases.flatMap((emphasis) =>
-    buttonStates.flatMap((state) =>
-      buttonChannels.map((channel) =>
+  ...clickableEmphases.flatMap((emphasis) =>
+    clickableStates.flatMap((state) =>
+      clickableChannels.map((channel) =>
         createVariable({
-          name: `--dn-color-button-${emphasis}-${state}-${channel}`,
-          category: "Button colors",
-          description: `Configures the ${channel} color for ${emphasis} buttons in their ${state} state.`,
+          name: `--dn-color-clickable-${emphasis}-${state}-${channel}`,
+          category: "Clickable colors",
+          description: `Configures the ${channel} color for ${emphasis} clickables in their ${state} state.`,
+          owner: "src/theme.css",
+          visibility: "public",
+        }),
+      ),
+    ),
+  ),
+  ...typableEmphases.flatMap((emphasis) =>
+    typableStates.flatMap((state) =>
+      typableChannels.map((channel) =>
+        createVariable({
+          name: `--dn-color-typable-${emphasis}-${state}-${channel}`,
+          category: "Typable colors",
+          description: `Configures the ${channel} color for ${emphasis} typables in their ${state} state.`,
           owner: "src/theme.css",
           visibility: "public",
         }),
@@ -220,8 +236,9 @@ const internalTokenVariables = [
   }),
 ];
 
-const buttonAliasStates = [
+const clickableAliasStates = [
   "",
+  "normal-",
   "hover-",
   "active-",
   "focus-",
@@ -229,35 +246,29 @@ const buttonAliasStates = [
   "selected-",
   "selected-active-",
 ];
-const buttonAliases = buttonAliasStates.flatMap((state) =>
-  ["background", "border", "icon", "text"].map((channel) =>
+const clickableAliases = clickableAliasStates.flatMap((state) =>
+  ["background", "border", "foreground"].map((channel) =>
     createVariable({
-      name: `--dn-button-${state}${channel}`,
+      name: `--dn-clickable-${state}${channel}`,
       category: "Button aliases",
-      description: `Internal ${channel} alias for the button ${state ? state.slice(0, -1) : "default"} state.`,
-      owner: "src/presentation-button.css",
+      description: `Internal ${channel} alias for the clickable ${state ? state.slice(0, -1) : "default"} state.`,
+      owner: "src/clickable.css",
       visibility: "internal",
     }),
   ),
 );
 
-const emphasisAliases = [
-  "--dn-emphasis-content-color",
-  "--dn-emphasis-input-background",
-  "--dn-emphasis-input-border",
-  "--dn-emphasis-input-color",
-  "--dn-emphasis-label-color",
-  "--dn-emphasis-pill-background",
-  "--dn-emphasis-pill-border",
-  "--dn-emphasis-pill-color",
-].map((name) =>
-  createVariable({
-    name,
-    category: "Emphasis aliases",
-    description: `Internal inherited emphasis alias for ${name.slice("--dn-emphasis-".length).replaceAll("-", " ")}.`,
-    owner: "src/presentation-*.css",
-    visibility: "internal",
-  }),
+const typableAliases = ["", "normal-", "focus-", "disabled-"].flatMap(
+  (state) =>
+    ["background", "border", "foreground"].map((channel) =>
+      createVariable({
+        name: `--dn-typable-${state}${channel}`,
+        category: "Typable aliases",
+        description: `Internal ${channel} alias for the typable ${state ? state.slice(0, -1) : "default"} state.`,
+        owner: "src/typable.css",
+        visibility: "internal",
+      }),
+    ),
 );
 
 export const densityThemeVariables = Object.freeze([
@@ -269,8 +280,8 @@ export const densityVariables = Object.freeze([
   ...densityThemeVariables,
   ...internalSizeVariables,
   ...internalTokenVariables,
-  ...buttonAliases,
-  ...emphasisAliases,
+  ...clickableAliases,
+  ...typableAliases,
 ]);
 
 export const densityVariableNames = Object.freeze(

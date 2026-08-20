@@ -3,11 +3,11 @@ import { render, screen } from "@testing-library/react";
 import { Window } from "../index";
 
 describe("Window", () => {
-  it("uses overlay presentation and medium padding by default", () => {
+  it("uses a depth surface and medium padding by default", () => {
     render(<Window aria-label="App preview" role="img" />);
 
     const window = screen.getByRole("img", { name: "App preview" });
-    expect(window.getAttribute("data-dn-presentation")).toBe("overlay");
+    expect(window.getAttribute("data-dn-depth")).toBe("1");
     expect(window.getAttribute("data-dn-padding")).toBe("md");
   });
 

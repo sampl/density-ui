@@ -1,4 +1,5 @@
 import * as React from "react";
+import "./MacTrafficLights.css";
 
 export type MacTrafficLightAction = "close" | "minimize" | "zoom";
 export type MacTrafficLightsVariant = "color" | "gray";
@@ -37,6 +38,7 @@ export const MacTrafficLights = React.forwardRef<
     onZoom,
     role = "group",
     style,
+    className,
     ...rootProps
   } = props;
   const lights: TrafficLightConfig[] = [
@@ -48,6 +50,9 @@ export const MacTrafficLights = React.forwardRef<
   return (
     <div
       ref={ref}
+      className={["dn-base-ui-mac-traffic-lights", className]
+        .filter(Boolean)
+        .join(" ")}
       aria-label={ariaLabel}
       data-dn-mac-traffic-lights
       data-dn-mac-traffic-lights-variant={variant}
@@ -59,6 +64,7 @@ export const MacTrafficLights = React.forwardRef<
         <button
           key={light.action}
           aria-label={light.label}
+          className="dn-base-ui-mac-traffic-light"
           data-dn-mac-traffic-light={light.action}
           data-dn-mac-traffic-light-variant={variant}
           onClick={light.onClick}

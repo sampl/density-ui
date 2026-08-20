@@ -9,6 +9,9 @@ describe("Stat", () => {
     expect(screen.getByText("Revenue").hasAttribute("data-dn-size")).toBe(
       false,
     );
+    expect(screen.getByText("Revenue").classList.contains("dn-base-ui-stat-label")).toBe(true);
+    expect(screen.getByText("$42k").classList.contains("dn-base-ui-stat-value")).toBe(true);
+    expect(screen.getByText("USD").classList.contains("dn-base-ui-stat-unit")).toBe(true);
     expect(screen.getByText("$42k").hasAttribute("data-dn-size")).toBe(false);
     expect(screen.getByText("USD").hasAttribute("data-dn-size")).toBe(false);
   });

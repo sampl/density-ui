@@ -23,7 +23,8 @@ describe("Input", () => {
     const input = screen.getByRole("textbox", { name: "Name" });
 
     expect((input as HTMLInputElement).value).toBe("Ada");
-    expect(input.getAttribute("data-dn-presentation")).toBe("input");
+    expect(input.className).toContain("dn-base-ui-input");
+    expect(input.hasAttribute("data-dn-typable")).toBe(true);
     expect(input.getAttribute("data-dn-radius")).toBe("sm");
     expect(input.getAttribute("data-dn-size")).toBe("lg");
 
@@ -31,5 +32,32 @@ describe("Input", () => {
 
     expect(onInputChange).toHaveBeenCalled();
     expect((input as HTMLInputElement).value).toBe("Ada");
+  });
+
+  it("leaves its standard typable treatment unscoped unless emphasis is explicit", () => {
+    const { rerender } = render(
+      <Input aria-label="Standard input" value="" onChange={() => {}} />,
+    );
+
+    expect(
+      screen.getByRole("textbox", { name: "Standard input" }).getAttribute(
+        "data-dn-emphasis",
+      ),
+    ).toBeNull();
+
+    rerender(
+      <Input
+        aria-label="Primary input"
+        emphasis="primary"
+        value=""
+        onChange={() => {}}
+      />,
+    );
+
+    expect(
+      screen.getByRole("textbox", { name: "Primary input" }).getAttribute(
+        "data-dn-emphasis",
+      ),
+    ).toBe("primary");
   });
 });

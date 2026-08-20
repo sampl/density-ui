@@ -176,7 +176,7 @@ describe("charts", () => {
     );
 
     const axisLabels = container.querySelectorAll(
-      '.dn-base-ui-chart-axes [data-dn-presentation="label"]',
+      ".dn-base-ui-chart-axes text",
     );
     expect(
       Array.from(axisLabels).some((label) => label.textContent === "One"),
@@ -216,7 +216,7 @@ describe("charts", () => {
       const title = screen.getByText("Revenue");
       const subtitle = screen.getByText("Last seven days");
       const axisLabels = container.querySelectorAll(
-        '.dn-base-ui-chart-axes [data-dn-presentation="label"]',
+        ".dn-base-ui-chart-axes text",
       );
 
       const heading = title.closest(".dn-base-ui-heading");
@@ -255,7 +255,7 @@ describe("charts", () => {
         <Histogram aria-label="Histogram" data={[1, 2, 3, 4]} size={size} />,
       );
       const axisLabels = container.querySelectorAll(
-        'svg [data-dn-presentation="label"]',
+        "svg text",
       );
 
       expect(axisLabels.length).toBeGreaterThan(0);
@@ -303,7 +303,7 @@ describe("charts", () => {
     fireEvent.focus(screen.getByLabelText("1: 2"));
     const tooltip = screen.getByRole("status");
     const stat = tooltip.querySelector("[data-dn-orientation]");
-    const value = tooltip.querySelector('[data-dn-presentation="number"]');
+    const value = tooltip.querySelector("[data-dn-stat-value-group]");
 
     expect(tooltip.textContent).toContain("1");
     expect(tooltip.textContent).toContain("2");
@@ -415,7 +415,7 @@ describe("charts", () => {
     );
     const axisLabels = Array.from(
       container.querySelectorAll(
-        '.dn-base-ui-chart-axes [data-dn-presentation="label"]',
+        ".dn-base-ui-chart-axes text",
       ),
     ).filter((label) => label.textContent?.startsWith("Category"));
 
@@ -523,7 +523,7 @@ describe("charts", () => {
 
     expect(container.querySelector(".dn-base-ui-chart-grid")).toBeNull();
     expect(
-      container.querySelector('[data-dn-presentation="label"]'),
+      container.querySelector(".dn-base-ui-chart-axes text"),
     ).toBeNull();
   });
 
@@ -539,7 +539,7 @@ describe("charts", () => {
         />
       </svg>,
     );
-    const labels = container.querySelectorAll('[data-dn-presentation="label"]');
+    const labels = container.querySelectorAll("svg text");
 
     expect(labels.length).toBeLessThan(domain.length);
     expect(labels[0]?.textContent).toBe("Item 0");

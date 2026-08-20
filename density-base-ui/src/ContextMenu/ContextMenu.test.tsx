@@ -45,19 +45,17 @@ describe("ContextMenu", () => {
 
     const trigger = screen.getByRole("button", { name: "Open context menu" });
     expect(trigger.querySelector("div")).toBeNull();
-    expect(trigger.getAttribute("data-dn-presentation")).toBeNull();
+    expect(trigger.getAttribute("data-dn-clickable")).toBeNull();
     fireEvent.contextMenu(trigger);
 
-    const menu = await screen.findByRole("menu");
-    expect(menu.getAttribute("data-dn-presentation")).toBe("overlay");
-    expect(menu.getAttribute("data-dn-padding")).toBe("sm");
+    const menu = await screen.findByRole("menu");    expect(menu.getAttribute("data-dn-padding")).toBe("sm");
 
     const rename = screen.getByRole("menuitem", { name: "Rename" });
     expect(rename.classList.contains("dn-base-ui-list-item")).toBe(true);
     expect(rename.classList.contains("dn-base-ui-context-menu-item")).toBe(
       true,
     );
-    expect(rename.getAttribute("data-dn-presentation")).toBe("button");
+    expect(rename.hasAttribute("data-dn-clickable")).toBe(true);
     expect(rename.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
     expect(rename.hasAttribute("data-dn-destructive")).toBe(false);
     expect(

@@ -31,6 +31,14 @@ describe("Toast", () => {
     expect(screen.getByRole("status").getAttribute("data-dn-size")).toBe("lg");
   });
 
+  it("uses depth 4 by default", () => {
+    render(<Toast title="Title" />);
+
+    expect(screen.getByRole("status").getAttribute("data-dn-depth")).toBe(
+      "4",
+    );
+  });
+
   it("disables toast motion for reduced-motion users", () => {
     const stylesheet = readFileSync(
       resolve(process.cwd(), "src/Toast/Toast.css"),

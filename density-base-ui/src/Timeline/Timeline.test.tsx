@@ -1,8 +1,18 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { Timeline } from "../index";
 
 describe("Timeline", () => {
+  it("keeps title typography and foreground in Timeline-owned CSS", () => {
+    const timelineStyles = readFileSync("./src/Timeline/Timeline.css", "utf8");
+
+    expect(timelineStyles).toMatch(
+      /\.dn-base-ui-timeline-title\s*\{[^}]*color:\s*var\(--dn-color-text\);/s,
+    );
+    expect(timelineStyles).toContain("font-size: var(--dn-size-current-font)");
+  });
+
   it("replaces the marker dot when childrenStart is text", () => {
     const { container } = render(
       <Timeline

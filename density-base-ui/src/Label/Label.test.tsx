@@ -9,9 +9,8 @@ describe("Label", () => {
     render(<Label>Queued</Label>);
 
     const label = screen.getByText("Queued");
-    expect(label.tagName).toBe("SPAN");
-    expect(label.getAttribute("data-dn-presentation")).toBe("label");
-    expect(label.hasAttribute("data-dn-size")).toBe(false);
+    expect(label.classList.contains("dn-base-ui-label")).toBe(true);
+    expect(label.tagName).toBe("SPAN");    expect(label.hasAttribute("data-dn-size")).toBe(false);
     expect(label.hasAttribute("data-dn-label-title")).toBe(false);
   });
 
@@ -38,9 +37,7 @@ describe("Label", () => {
     });
     expect(labelRef.current).toBe(label);
     expect(label.getAttribute("id")).toBe("queue-heading");
-    expect(label.getAttribute("aria-describedby")).toBe("queue-description");
-    expect(label.getAttribute("data-dn-presentation")).toBe("label");
-    expect(label.getAttribute("data-dn-emphasis")).toBe("secondary");
+    expect(label.getAttribute("aria-describedby")).toBe("queue-description");    expect(label.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(label.getAttribute("data-dn-size")).toBe("lg");
     expect(label.getAttribute("data-dn-label-title")).toBe("");
   });

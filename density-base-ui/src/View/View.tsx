@@ -62,7 +62,6 @@ export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
       data-dn-layout={layout}
       data-dn-orientation={orientation}
       data-dn-padding={padding}
-      data-dn-presentation="view"
       data-dn-wrap={layout === "flex" && wrap ? "" : undefined}
       data-dn-reveal-target={
         hoverVisibility === "always" ? undefined : hoverVisibility

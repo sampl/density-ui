@@ -42,7 +42,6 @@ export function Heading({
         {title != null ? (
           <div
             className="dn-base-ui-heading-title"
-            data-dn-presentation="label"
           >
             {title}
           </div>
@@ -50,7 +49,6 @@ export function Heading({
         {subtitle != null ? (
           <div
             className="dn-base-ui-heading-subtitle"
-            data-dn-presentation="label"
           >
             {subtitle}
           </div>

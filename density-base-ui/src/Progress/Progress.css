@@ -40,12 +40,12 @@
 
 .dn-base-ui-progress[data-dn-emphasis="primary"]
   .dn-base-ui-progress-indicator {
-  background: var(--dn-color-button-primary-normal-background);
+  background: var(--dn-color-clickable-primary-normal-background);
 }
 
 .dn-base-ui-progress[data-dn-emphasis="secondary"]
   .dn-base-ui-progress-indicator {
-  background: var(--dn-color-button-secondary-normal-background);
+  background: var(--dn-color-clickable-secondary-normal-background);
 }
 
 .dn-base-ui-progress[data-dn-emphasis="outline"] .dn-base-ui-progress-track {

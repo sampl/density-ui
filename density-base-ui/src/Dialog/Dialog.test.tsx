@@ -26,20 +26,22 @@ describe("Dialog", () => {
     const trigger = screen.getByRole("button", { name: "Open dialog" });
     expect(trigger.tagName).toBe("A");
     expect(trigger.querySelector("button")).toBeNull();
-    expect(trigger.getAttribute("data-dn-presentation")).toBeNull();
+    expect(trigger.getAttribute("data-dn-clickable")).toBeNull();
     await user.click(trigger);
 
     const dialog = await screen.findByRole("dialog", {
       name: "Edit project",
-    });
-    expect(dialog.getAttribute("data-dn-presentation")).toBe("overlay");
-    expect(dialog.getAttribute("data-dn-padding")).toBe("xl");
+    });    expect(dialog.getAttribute("data-dn-padding")).toBe("xl");
     expect(dialog.getAttribute("data-dn-depth")).toBeNull();
     expect(dialog.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(dialog.getAttribute("data-dn-size")).toBe("lg");
     expect(dialog.textContent).toContain("Change project settings");
     expect(dialog.textContent).toContain("Project settings form");
-    expect(screen.getByRole("button", { name: "Save changes" })).toBeTruthy();
+    expect(
+      screen
+        .getByRole("button", { name: "Save changes" })
+        .classList.contains("dn-base-ui-button"),
+    ).toBe(true);
     expect(
       screen
         .getByRole("button", { name: "Delete project" })
@@ -102,5 +104,10 @@ describe("Dialog", () => {
       await screen.findByRole("dialog", { name: "Controlled dialog" }),
     ).toBeTruthy();
     expect(screen.getAllByRole("button", { name: "Close" })).toHaveLength(1);
+    expect(
+      screen
+        .getByRole("button", { name: "Close" })
+        .classList.contains("dn-base-ui-button"),
+    ).toBe(true);
   });
 });

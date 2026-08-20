@@ -26,17 +26,16 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
                   aria-hidden="true"
                   className="dn-base-ui-breadcrumb__separator"
                   data-dn-emphasis="secondary"
-                  data-dn-presentation="label"
                 />
               )}
               {item.href && !isCurrent ? (
-                <a data-dn-presentation="label" href={item.href}>
+                <a className="dn-base-ui-breadcrumb-label" href={item.href}>
                   {item.label}
                 </a>
               ) : (
                 <span
                   aria-current={isCurrent ? "page" : undefined}
-                  data-dn-presentation="label"
+                  className="dn-base-ui-breadcrumb-label"
                 >
                   {item.label}
                 </span>

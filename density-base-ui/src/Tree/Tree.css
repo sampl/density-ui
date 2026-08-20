@@ -88,8 +88,8 @@
 
 .dn-base-ui-tree-item[data-selected] .dn-base-ui-tree-row {
   background: var(
-    --dn-button-selected-background,
-    var(--dn-color-button-secondary-selected-background)
+    --dn-clickable-selected-background,
+    var(--dn-color-clickable-secondary-selected-background)
   );
 }
 
@@ -140,6 +140,9 @@
 }
 
 .dn-base-ui-tree-label {
+  font-family: var(--dn-font-family);
+  font-size: var(--dn-size-current-font);
+  line-height: var(--dn-size-current-line);
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
