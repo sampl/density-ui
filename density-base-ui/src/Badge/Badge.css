@@ -6,10 +6,10 @@
   color: var(--dn-color-text-secondary);
   display: inline-flex;
   font-family: var(--dn-font-family);
-  font-size: var(--dn-size-current-font);
+  font-size: var(--dn-size-step-down-font);
   font-weight: 500;
   gap: calc(var(--dn-size-current-gap) * 0.5);
-  line-height: var(--dn-size-current-line);
+  line-height: var(--dn-size-step-down-line);
   max-width: 100%;
   min-height: calc(var(--dn-size-current-height) * 0.75);
   padding: 0 calc(var(--dn-size-current-height) * 0.1875);

@@ -64,6 +64,10 @@ A panel is deliberately layout-neutral: it does not set `display`, padding, gap,
 
 Reveal hosts show `hover` targets and hide `not-hover` targets while hovered or focus-within. Hidden targets use `display: none`, so they leave page layout and are unavailable to keyboard and assistive-technology users until revealed. On touch-first devices both target types remain visible.
 
+## Relative component typography
+
+Use `--dn-size-step-down-font` and `--dn-size-step-down-line` together for supporting component text, so it is one size step below the inherited scope. This keeps components such as ListItem subtitles and Badge text relative to an ancestor's size, while `2xs` stays at `2xs`. Components with explicit Base UI size props use the same inherited variables rather than creating nested size scopes.
+
 ## Exports
 
 - A CSS file for the Density global styles, including a standard CSS reset

@@ -70,4 +70,12 @@ describe("Badge", () => {
       /\.dn-base-ui-badge\[data-dn-color\]\s*\{[^}]*background: var\(--dn-color-current-surface-background\);[^}]*border-color: var\(--dn-color-current-surface-border\);[^}]*color: var\(--dn-color-current-surface-foreground\);/s,
     );
   });
+
+  it("uses the inherited step-down typography pair", () => {
+    const badgeStyles = readFileSync("./src/Badge/Badge.css", "utf8");
+
+    expect(badgeStyles).toMatch(
+      /\.dn-base-ui-badge\s*\{[^}]*font-size: var\(--dn-size-step-down-font\);[^}]*line-height: var\(--dn-size-step-down-line\);/s,
+    );
+  });
 });

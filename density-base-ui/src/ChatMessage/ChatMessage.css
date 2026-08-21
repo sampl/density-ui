@@ -10,8 +10,8 @@
   align-items: center;
   margin-top: calc(var(--dn-size-current-gap) * 0.75);
   color: var(--dn-color-text-secondary);
-  font-size: var(--dn-size-xs-font);
-  line-height: var(--dn-size-xs-line);
+  font-size: var(--dn-size-step-down-font);
+  line-height: var(--dn-size-step-down-line);
 }
 
 .dn-base-ui-chat-message-actions {

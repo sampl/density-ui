@@ -49,6 +49,20 @@ describe("ChatMessage", () => {
     );
   });
 
+  it("uses inherited step-down typography for footer metadata", () => {
+    const chatMessageStyles = readFileSync(
+      "./src/ChatMessage/ChatMessage.css",
+      "utf8",
+    );
+
+    expect(chatMessageStyles).toMatch(
+      /\.dn-base-ui-chat-message-footer\s*\{[^}]*font-size: var\(--dn-size-step-down-font\);[^}]*line-height: var\(--dn-size-step-down-line\);/s,
+    );
+    expect(chatMessageStyles).not.toMatch(
+      /\.dn-base-ui-chat-message-footer\s*\{[^}]*--dn-size-xs-(?:font|line)/s,
+    );
+  });
+
   it("animates only opted-in string content from agent messages", () => {
     const { container } = render(
       <>

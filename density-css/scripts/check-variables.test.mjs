@@ -240,6 +240,12 @@ test("size scopes provide inherited current and step-down context", async () => 
         `--dn-size-step-down-font: var\\(--dn-size-${stepDown}-font\\)`,
       ),
     );
+    assert.match(
+      scope,
+      new RegExp(
+        `--dn-size-step-down-line: var\\(--dn-size-${stepDown}-line\\)`,
+      ),
+    );
     assert.match(scope, /--dn-size-current-height:/);
     assert.match(scope, /--dn-size-current-gap:/);
   }

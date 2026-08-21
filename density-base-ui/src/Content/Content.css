@@ -50,6 +50,7 @@
 .dn-base-ui-content :is(code, kbd, samp) {
   font-family: var(--dn-font-family-mono);
   font-size: var(--dn-size-step-down-font);
+  line-height: var(--dn-size-step-down-line);
 }
 .dn-base-ui-content pre {
   overflow-x: auto;
