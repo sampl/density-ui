@@ -38,20 +38,17 @@ describe("ResizeRail", () => {
     expect(ref.current?.getAttribute("id")).toBe("panel-rail");
   });
 
-  it("uses a zero-width wrapper with an overflowing hover target", () => {
+  it("uses a border-colored 1px wrapper with an overflowing hover target", () => {
     const resizeRailStyles = readFileSync(
       "./src/ResizeRail/ResizeRail.css",
       "utf8",
     );
 
     expect(resizeRailStyles).toMatch(
-      /\.dn-base-ui-resize-rail\s*\{[^}]*width:\s*0px;[^}]*min-width:\s*0px/s,
+      /\.dn-base-ui-resize-rail\s*\{[^}]*width:\s*1px;[^}]*min-width:\s*1px;[^}]*background:\s*var\(--dn-color-border\)/s,
     );
     expect(resizeRailStyles).toMatch(
       /\.dn-base-ui-resize-rail__target\s*\{[^}]*inset-inline-start:\s*50%;[^}]*width:\s*3px;[^}]*transform:\s*translateX\(-50%\)/s,
-    );
-    expect(resizeRailStyles).toMatch(
-      /\.dn-base-ui-resize-rail:hover\s+\.dn-base-ui-resize-rail__target\s*\{[^}]*background:\s*var\(--dn-color-border\)/s,
     );
     expect(resizeRailStyles).toMatch(
       /data-dn-resize-rail-orientation="horizontal"\]\s+\.dn-base-ui-resize-rail__target\s*\{[^}]*height:\s*3px/s,

@@ -3,8 +3,9 @@
   display: grid;
   flex: 0 0 auto;
   align-self: stretch;
-  width: 0px;
-  min-width: 0px;
+  width: 1px;
+  min-width: 1px;
+  background: var(--dn-color-border);
   cursor: col-resize;
 }
 
