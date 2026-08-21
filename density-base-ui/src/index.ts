@@ -227,6 +227,11 @@ export type {
   RadioSize,
 } from "./RadioGroup/RadioGroup";
 export type { RadioProps } from "./Radio/Radio";
+export { ResizeRail } from "./ResizeRail/ResizeRail";
+export type {
+  ResizeRailOrientation,
+  ResizeRailProps,
+} from "./ResizeRail/ResizeRail";
 export { ScrollArea } from "./ScrollArea/ScrollArea";
 export type {
   ScrollAreaOrientation,

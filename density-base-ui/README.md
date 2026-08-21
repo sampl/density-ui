@@ -102,6 +102,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Progress` — Progress toward a known completion value.
 - `Radio` — Compatibility alias for radio-group selection.
 - `RadioGroup` — Single-select choices from a related set.
+- `ResizeRail` — Static resize affordance between adjacent panels.
 - `ScrollArea` — Scrollable content with compact scrollbars.
 - `ScatterPlot` — Relationships between paired numeric values.
 - `Select` — Single selection from a fixed list.
@@ -251,7 +252,7 @@ New components
 - Add component: Otp field
 - Add component: Pin field / OTP
 - Add component: Properties definition list
-- Add component: Resize - to integrate with Panel using [https://github.com/bvaughn/react-resizable-panels]
+- Integrate `ResizeRail` with `Panel` using [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels) for pointer and keyboard resizing.
 - Add component: Timeline track list, for lane-and-clip layouts like an editor timeline
 - Add component: Video/media preview, a sized media surface with a real aspect ratio
 
