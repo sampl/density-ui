@@ -20,7 +20,8 @@
   },
   "scripts": {
     "ts": "tsc --noEmit",
-    "lint": "eslint . && stylelint \"src/**/*.css\" && node scripts/check-legacy-density-attributes.mjs && node scripts/check-density-custom-properties.mjs && node scripts/check-surface-style-utilities.mjs && node scripts/check-tab-slot-prop-names.mjs",
+    "check:icons": "node scripts/check-third-party-icons.mjs",
+    "lint": "eslint . && stylelint \"src/**/*.css\" && node scripts/check-legacy-density-attributes.mjs && node scripts/check-density-custom-properties.mjs && node scripts/check-surface-style-utilities.mjs && node scripts/check-tab-slot-prop-names.mjs && node scripts/check-third-party-icons.mjs",
     "spellcheck": "cspell . --no-progress",
     "test": "vitest run && node --test scripts/*.test.mjs"
   },
@@ -28,7 +29,6 @@
     "@base-ui/react": "^1.6.0",
     "d3": "^7.9.0",
     "density-css": "workspace:*",
-    "lucide-react": "^1.29.0",
     "motion": "^12.43.0",
     "react-aria-components": "^1.20.0"
   },

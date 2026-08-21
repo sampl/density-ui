@@ -10,6 +10,8 @@ This package has no dev site of its own. Run `pnpm start` from `density-www` and
 
 Prefer to use custom data attributes for setting styles. Use a `dn` prefix (for "Density"). The public attribute vocabulary is owned by this package and exported from `density-css/contract` for component packages to reuse.
 
+Density CSS is icon-free by design. Put reusable icon primitives in `density-base-ui` (for example under `src/shared/icons`) and keep icon components out of this package.
+
 ```css
 [data-dn-emphasis="primary"] { ... } /* Good */
 .dn-emphasis-primary { ... } /* Bad */
