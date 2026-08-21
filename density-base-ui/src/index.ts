@@ -1,4 +1,5 @@
 import "density-css";
+import "./Command/Command.css";
 
 export { AreaChart } from "./AreaChart/AreaChart";
 export type { AreaChartProps } from "./AreaChart/AreaChart";
@@ -34,8 +35,6 @@ export type {
 } from "./Accordion/Accordion";
 export { AlertDialog } from "./AlertDialog/AlertDialog";
 export type {
-  AlertDialogAction,
-  AlertDialogConfirmAction,
   AlertDialogButtonEmphasis,
   AlertDialogButtonSize,
   AlertDialogPadding,
@@ -98,6 +97,16 @@ export type {
   ComboboxItem,
   ComboboxProps,
 } from "./Combobox/Combobox";
+export { Command } from "./Command/Command";
+export type {
+  CommandDepth,
+  CommandGroup,
+  CommandItem,
+  CommandItemColor,
+  CommandItemSize,
+  CommandPadding,
+  CommandProps,
+} from "./Command/Command";
 export { ContextMenu } from "./ContextMenu/ContextMenu";
 export type {
   ContextMenuItem,
@@ -119,7 +128,6 @@ export {
 } from "./debugMode";
 export { Dialog } from "./Dialog/Dialog";
 export type {
-  DialogAction,
   DialogButtonEmphasis,
   DialogButtonSize,
   DialogPadding,
@@ -129,7 +137,6 @@ export { Dot } from "./Dot/Dot";
 export type { DotProps, DotSize } from "./Dot/Dot";
 export { Drawer } from "./Drawer/Drawer";
 export type {
-  DrawerAction,
   DrawerButtonEmphasis,
   DrawerButtonSize,
   DrawerPadding,
@@ -139,6 +146,8 @@ export { Fade } from "./Fade/Fade";
 export type { FadeDirection, FadeProps } from "./Fade/Fade";
 export { Field } from "./Field/Field";
 export type { FieldOrientation, FieldProps } from "./Field/Field";
+export { FormActions } from "./FormActions/FormActions";
+export type { FormAction, FormActionsProps } from "./FormActions/FormActions";
 export { Input } from "./Input/Input";
 export type { InputProps, InputSize } from "./Input/Input";
 export { Label } from "./Label/Label";

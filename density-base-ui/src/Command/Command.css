@@ -1,0 +1,83 @@
+.dn-base-ui-command-backdrop {
+  background: color-mix(in srgb, var(--dn-color-text) 22%, transparent);
+}
+
+.dn-base-ui-command-popup {
+  display: grid;
+  gap: calc(var(--dn-size-current-gap) * 0.5);
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: min(32rem, calc(100vh - 2rem));
+  overflow: hidden;
+  color: var(--dn-color-text);
+  background: var(--dn-color-surface);
+  font-family: var(--dn-font-family);
+}
+
+.dn-base-ui-command-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.dn-base-ui-command-input {
+  width: 100%;
+  min-height: var(--dn-size-current-height);
+  padding: calc(var(--dn-size-current-height) * 0.1875)
+    calc(var(--dn-size-current-height) * 0.25);
+  color: var(--dn-color-text);
+  background: var(--dn-color-surface);
+  font-family: var(--dn-font-family);
+  font-size: var(--dn-size-current-font);
+  line-height: var(--dn-size-current-line);
+}
+
+.dn-base-ui-command-list {
+  display: grid;
+  gap: calc(var(--dn-size-current-gap) * 0.75);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dn-base-ui-command-group {
+  display: grid;
+  gap: calc(var(--dn-size-current-gap) * 0.35);
+}
+
+.dn-base-ui-command-group + .dn-base-ui-command-group {
+  position: relative;
+  padding-top: calc(var(--dn-size-current-gap) * 0.75);
+}
+
+.dn-base-ui-command-group + .dn-base-ui-command-group::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  content: "";
+  background: var(--dn-color-border);
+}
+
+.dn-base-ui-command-group-label {
+  padding-inline: calc(var(--dn-size-current-height) * 0.3125);
+  color: var(--dn-color-text-secondary);
+  font-size: var(--dn-size-step-down-font);
+  line-height: var(--dn-size-step-down-line);
+}
+
+.dn-base-ui-command-item {
+  width: 100%;
+}
+
+.dn-base-ui-command-empty {
+  padding: calc(var(--dn-size-current-gap) * 0.75)
+    calc(var(--dn-size-current-gap) * 1.25);
+  color: var(--dn-color-text-secondary);
+  font-size: var(--dn-size-current-font);
+  line-height: var(--dn-size-current-line);
+}

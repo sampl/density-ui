@@ -81,6 +81,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `CheckboxGroup` — Groups of related multi-select choices.
 - `Close` — Standard close or dismiss actions.
 - `Combobox` — Filterable selection from a list.
+- `Command` — Searchable palettes for quick actions.
 - `Content` — Long-form prose and reading content.
 - `ContextMenu` — Right-click and long-press action menus.
 - `Dialog` — General-purpose modal dialogs.
@@ -196,7 +197,6 @@ General component fixes
 - Tabs - support an IDE-style close button through a `dismissable` prop, with valid sibling tab and close controls rather than nested buttons.
 - MacTrafficLights - make part of `Window`
 - Icons on Toolbars for ex should inherit the text color of the parent, is this a density thing or lucide thing?
-- Replace the disparate dialog, drawer, and alert action APIs with one consistent form-actions component or prop model.
 - Standardize dismissal and visibility APIs across overlays and persistent components after product use establishes the right controlled-state contract.
 - Dialog should use Close to close it, drawer and popover too
 - Inputs need prefixes and suffixes, icons (like search)
@@ -225,7 +225,6 @@ Charts
 New components
 
 - Add component: Autocomplete
-- Add component: Button row / form actions component for forms, popovers, drawers etc
 - Add component: Calendar
 - Add component: ChartAxis with a Density-owned API that does not expose internal D3 scale types.
 - Add component: Chat reasoning
