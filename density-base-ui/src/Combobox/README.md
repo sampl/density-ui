@@ -6,4 +6,5 @@ Filterable selection from a list.
 
 ## Implementation details
 
-Combobox uses its text input as the only open and filter control; it has no separate dropdown button. Its emphasis applies only to the input, while its popup always uses overlay presentation.
+- Combobox uses its text input as the only open and filter control; it has no separate dropdown button.
+- Its emphasis applies only to the input, while its popup always uses overlay presentation.

@@ -6,4 +6,12 @@ Controlled nested hierarchical navigation and selection.
 
 ## Implementation details
 
-Tree is a controlled accessible nested tree built with React Aria Components. `selectedId` and `expandedIds` are independent controlled state. Clicking a branch row selects it and toggles its expansion, while its default start-positioned chevron toggles only expansion. Branch items may set `chevronPosition` to `start`, `end`, or `none`; `none` hides the icon while retaining the accessible expansion control and aligned rows. Visible chevrons use size-aware alignment at their selected control edge. Rows are transparent unless an item supplies `depth`; selected rows use the selected button treatment. Nested groups indent their children, and `showChildHairline` adds a hairline beside each group. Optional `childrenStart` and `childrenEnd` content keeps embedded controls from activating the row. Consumers such as the IDE own file and folder icon choices.
+- Tree is a controlled accessible nested tree built with React Aria Components.
+- `selectedId` and `expandedIds` are independent controlled state.
+- Clicking a branch row selects it and toggles its expansion, while its default start-positioned chevron toggles only expansion.
+- Branch items may set `chevronPosition` to `start`, `end`, or `none`; `none` hides the icon while retaining the accessible expansion control and aligned rows.
+- Visible chevrons use size-aware alignment at their selected control edge.
+- Rows are transparent unless an item supplies `depth`; selected rows use the selected button treatment.
+- Nested groups indent their children, and `showChildHairline` adds a hairline beside each group.
+- Optional `childrenStart` and `childrenEnd` content keeps embedded controls from activating the row.
+- Consumers such as the IDE own file and folder icon choices.

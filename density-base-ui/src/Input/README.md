@@ -6,4 +6,4 @@ Single-line text entry.
 
 ## Implementation details
 
-Input applies `data-dn-typable` for coordinated text-entry states.
+- Input applies `data-dn-typable` for coordinated text-entry states.

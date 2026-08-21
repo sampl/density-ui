@@ -6,4 +6,5 @@ Hover or focus previews of related content.
 
 ## Implementation details
 
-PreviewCard uses `Heading` for its optional title and subtitle inside a hover or focus card surface. Set `dismissable` to add a Close x and handle dismissal with `onDismiss`.
+- PreviewCard uses `Heading` for its optional title and subtitle inside a hover or focus card surface.
+- Set `dismissable` to add a Close x and handle dismissal with `onDismiss`.

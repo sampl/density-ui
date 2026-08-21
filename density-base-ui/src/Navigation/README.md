@@ -6,4 +6,9 @@ App and page navigation menus.
 
 ## Implementation details
 
-Navigation uses a native `nav` landmark and a list of native anchors or buttons for app and page menus. It owns horizontal and vertical layout, controlled active state, disabled items, and leading or trailing item content. Horizontal items hug their contents, while vertical items fill the navigation width. Active items use Button's secondary emphasis; inactive items use `ghost-primary`. Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons. Its `tabStyle` defaults to `button` and accepts the shared `physical-tab` and `underline-tabs` presentations.
+- Navigation uses a native `nav` landmark and a list of native anchors or buttons for app and page menus.
+- It owns horizontal and vertical layout, controlled active state, disabled items, and leading or trailing item content.
+- Horizontal items hug their contents, while vertical items fill the navigation width.
+- Active items use Button's secondary emphasis; inactive items use `ghost-primary`.
+- Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons.
+- Its `tabStyle` defaults to `button` and accepts the shared `physical-tab` and `underline-tabs` presentations.

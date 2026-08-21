@@ -6,4 +6,5 @@ On/off settings and preferences.
 
 ## Implementation details
 
-Switch uses private control anatomy styles; `label` is the outer field label, and `children` is inline clickable control text. Its track and thumb respond to `emphasis` and `size`; omitted emphasis uses a neutral filled track, while `outline` uses a bordered track.
+- Switch uses private control anatomy styles; `label` is the outer field label, and `children` is inline clickable control text.
+- Its track and thumb respond to `emphasis` and `size`; omitted emphasis uses a neutral filled track, while `outline` uses a bordered track.
