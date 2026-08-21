@@ -17,6 +17,16 @@
   --dn-size-current-height: 1.75rem;
 }
 
+/* Descendants can use the adjacent surface without knowing their ancestor's depth. */
+:root,
+:where([data-dn-color-mode="light"]) {
+  --dn-color-depth-adjacent: var(--dn-color-depth-2);
+}
+
+:where([data-dn-color-mode="dark"]) {
+  --dn-color-depth-adjacent: var(--dn-color-depth-3);
+}
+
 /* Tell native controls which color scheme applies to their nearest Density scope. */
 :root,
 :where([data-dn-color-mode="light"]) {
@@ -346,30 +356,37 @@
 
 :where([data-dn-depth="1"]) {
   background: var(--dn-color-depth-1);
+  --dn-color-depth-adjacent: var(--dn-color-depth-2);
 }
 
 :where([data-dn-depth="2"]) {
   background: var(--dn-color-depth-2);
+  --dn-color-depth-adjacent: var(--dn-color-depth-3);
 }
 
 :where([data-dn-depth="3"]) {
   background: var(--dn-color-depth-3);
+  --dn-color-depth-adjacent: var(--dn-color-depth-4);
 }
 
 :where([data-dn-depth="4"]) {
   background: var(--dn-color-depth-4);
+  --dn-color-depth-adjacent: var(--dn-color-depth-5);
 }
 
 :where([data-dn-depth="5"]) {
   background: var(--dn-color-depth-5);
+  --dn-color-depth-adjacent: var(--dn-color-depth-6);
 }
 
 :where([data-dn-depth="6"]) {
   background: var(--dn-color-depth-6);
+  --dn-color-depth-adjacent: var(--dn-color-depth-7);
 }
 
 :where([data-dn-depth="7"]) {
   background: var(--dn-color-depth-7);
+  --dn-color-depth-adjacent: var(--dn-color-depth-6);
 }
 
 /* Surface utilities stay layout-safe and apply with zero selector specificity. */

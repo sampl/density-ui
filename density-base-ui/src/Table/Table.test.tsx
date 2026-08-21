@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { readFileSync } from "node:fs";
 import { Table } from "../index";
 
 const columns = [
@@ -55,6 +56,7 @@ describe("Table", () => {
     expect(table.hasAttribute("data-dn-dividers")).toBe(false);
     expect(table.hasAttribute("data-dn-zebra")).toBe(false);
     expect(table.hasAttribute("data-dn-row-hover")).toBe(false);
+    expect(table.hasAttribute("data-dn-depth")).toBe(false);
     expect(wrapper.getAttribute("data-dn-border")).toBe("none");
     expect(wrapper.getAttribute("data-dn-radius")).toBe("sm");
 
@@ -77,6 +79,14 @@ describe("Table", () => {
     expect(toggledTable.getAttribute("data-dn-zebra")).toBe("");
     expect(toggledTable.getAttribute("data-dn-row-hover")).toBe("");
     expect(toggledWrapper.getAttribute("data-dn-border")).toBe("border");
+  });
+
+  it("uses the containing surface's adjacent depth for zebra rows", () => {
+    const tableStyles = readFileSync("./src/Table/Table.css", "utf8");
+
+    expect(tableStyles).toMatch(
+      /\.dn-base-ui-table\[data-dn-zebra\] tbody tr:nth-child\(even\)\s*\{\s*background: var\(--dn-color-depth-adjacent\);\s*\}/s,
+    );
   });
 
   it("always wraps the table in a horizontal ScrollArea", () => {

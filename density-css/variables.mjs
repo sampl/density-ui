@@ -263,6 +263,14 @@ const internalTokenVariables = [
     owner: "src/internal.css",
     visibility: "internal",
   }),
+  createVariable({
+    name: "--dn-color-depth-adjacent",
+    category: "Color aliases",
+    description:
+      "Internal inherited alias for the depth adjacent to the current surface.",
+    owner: "src/internal.css",
+    visibility: "internal",
+  }),
   ...semanticColorChannels.map((channel) =>
     createVariable({
       name: `--dn-color-current-${channel}`,

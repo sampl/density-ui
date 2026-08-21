@@ -30,7 +30,7 @@
   border-top: 1px solid var(--dn-color-border);
 }
 .dn-base-ui-table[data-dn-zebra] tbody tr:nth-child(even) {
-  background: var(--dn-color-surface-active);
+  background: var(--dn-color-depth-adjacent);
 }
 .dn-base-ui-table[data-dn-row-hover] tbody tr:hover {
   background: var(--dn-color-surface-hover);

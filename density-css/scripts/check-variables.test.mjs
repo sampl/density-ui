@@ -251,6 +251,45 @@ test("size scopes provide inherited current and step-down context", async () => 
   }
 });
 
+test("depth surfaces provide an adjacent inherited color with a max-depth fallback", async () => {
+  const source = await readFile(
+    new URL("../src/internal.css", import.meta.url),
+    "utf8",
+  );
+
+  assert.match(
+    source,
+    /:root,\n:where\(\[data-dn-color-mode="light"\]\) \{\n  --dn-color-depth-adjacent: var\(--dn-color-depth-2\);/,
+  );
+  assert.match(
+    source,
+    /:where\(\[data-dn-color-mode="dark"\]\) \{\n  --dn-color-depth-adjacent: var\(--dn-color-depth-3\);/,
+  );
+
+  for (const [depth, adjacentDepth] of [
+    ["1", "2"],
+    ["2", "3"],
+    ["3", "4"],
+    ["4", "5"],
+    ["5", "6"],
+    ["6", "7"],
+    ["7", "6"],
+  ]) {
+    const selector = `:where([data-dn-depth="${depth}"])`;
+    const start = source.indexOf(selector);
+    const end = source.indexOf("\n}", start);
+    const scope = source.slice(start, end);
+
+    assert.ok(start >= 0, `defines a depth ${depth} scope`);
+    assert.match(
+      scope,
+      new RegExp(
+        `--dn-color-depth-adjacent: var\\(--dn-color-depth-${adjacentDepth}\\)`,
+      ),
+    );
+  }
+});
+
 test("size-aware components consume inherited typography, height, and padding", async () => {
   const [button, input, textarea, label] = await Promise.all([
     readFile(

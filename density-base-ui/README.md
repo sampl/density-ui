@@ -222,9 +222,7 @@ Charts
 
 Command component
 
-- Use command palette to build a quick-search. Use componentIndex.json to search. Do not include components not built in Density. Add a search icon to the website nav with a CMD+K keyboard shortcut on it.
 - Build a command component based on https://ui.shadcn.com/docs/components/base/command
-- Add "alias" field to list of components and put common aliases for each component, ie "Alert" should also pop up for searching "Banner", Input should be a result for "Text input", "Text field" etc.
 
 New components
 
@@ -240,7 +238,6 @@ New components
 - Add component: Fieldset
 - Add component: File upload
 - Add component: Form
-- Add component: Input - Text field
 - Add component: Legend for charts etc
 - Add component: Menu
 - Add component: Menubar
@@ -257,7 +254,6 @@ New components
 
 Visualization
 
-- Category colors
 - Legends
 - Chart CSS vars (in and out)
 
