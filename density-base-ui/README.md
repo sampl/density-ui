@@ -88,6 +88,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Drawer` — Responsive side or bottom-sheet panels.
 - `Fade` — Edge fades for overflowing or layered content.
 - `Field` — Labels, hints, errors, and layout for form controls.
+- `FormActions` — Reusable layouts for form and overlay actions.
 - `Heading` — Section, panel, and chart headings.
 - `Histogram` — Distribution charts for numeric values.
 - `Input` — Single-line text entry.
@@ -220,10 +221,6 @@ More mobile support
 Charts
 
 - Charts render nothing but a loading spinner until client JS measures their real width; pages that never hydrate (e.g. static SSR-only previews) show that spinner indefinitely instead of a chart.
-
-Command component
-
-- Build a command component based on https://ui.shadcn.com/docs/components/base/command
 
 New components
 

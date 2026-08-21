@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { AlertDialog } from "../index";
 
 describe("AlertDialog", () => {
-  it("opens and closes AlertDialog through cancel action", async () => {
+  it("opens and closes AlertDialog through supplied form actions", async () => {
     const user = userEvent.setup();
 
     render(
@@ -12,9 +12,14 @@ describe("AlertDialog", () => {
         trigger={<a href="#delete">Delete</a>}
         title="Delete project"
         subtitle="This cannot be undone"
-        actions={[{ label: "Cancel deletion", emphasis: "primary" }]}
-        confirmAction={{ label: "Delete forever", emphasis: "primary" }}
-        cancelLabel="Keep project"
+        actions={[
+          { label: "Cancel deletion", emphasis: "primary" },
+          {
+            label: "Delete forever",
+            color: "destructive",
+            emphasis: "primary",
+          },
+        ]}
         emphasis="secondary"
         size="lg"
       >
@@ -63,6 +68,9 @@ describe("AlertDialog", () => {
         .getByRole("button", { name: "Delete forever" })
         .getAttribute("data-dn-color"),
     ).toBe("destructive");
+    expect(
+      screen.getAllByRole("button").map((button) => button.textContent),
+    ).toEqual(["Cancel deletion", "Delete forever"]);
 
     await user.click(screen.getByRole("button", { name: "Delete forever" }));
 
@@ -73,13 +81,13 @@ describe("AlertDialog", () => {
     });
   });
 
-  it("allows confirmAction to choose another status color", async () => {
+  it("allows form actions to choose another status color", async () => {
     render(
       <AlertDialog
         open
         onOpenChange={() => {}}
         title="Archive project"
-        confirmAction={{ label: "Archive", color: "success" }}
+        actions={[{ label: "Archive", color: "success" }]}
       />,
     );
 
@@ -128,6 +136,21 @@ describe("AlertDialog", () => {
         .getByRole("button", { name: "Cancel" })
         .classList.contains("dn-base-ui-button"),
     ).toBe(true);
+  });
+
+  it("uses closeLabel for its default Cancel action", async () => {
+    render(
+      <AlertDialog
+        closeLabel="Keep project"
+        open
+        onOpenChange={() => {}}
+        title="Controlled alert"
+      />,
+    );
+
+    expect(
+      await screen.findByRole("button", { name: "Keep project" }),
+    ).toBeTruthy();
   });
 
   it("adds a Close x when dismissable", async () => {

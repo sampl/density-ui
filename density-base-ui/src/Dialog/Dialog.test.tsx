@@ -53,6 +53,9 @@ describe("Dialog", () => {
         .getByRole("button", { name: "Save changes" })
         .hasAttribute("data-dn-color"),
     ).toBe(false);
+    expect(
+      screen.getAllByRole("button").map((button) => button.textContent),
+    ).toEqual(["Save changes", "Delete project"]);
 
     const title = screen.getByText("Edit project");
     const description = screen.getByText("Change project settings");
@@ -110,6 +113,21 @@ describe("Dialog", () => {
         .getByRole("button", { name: "Close" })
         .classList.contains("dn-base-ui-button"),
     ).toBe(true);
+  });
+
+  it("uses closeLabel for its default dismiss action", async () => {
+    render(
+      <Dialog
+        closeLabel="Dismiss dialog"
+        open
+        onOpenChange={() => {}}
+        title="Controlled dialog"
+      />,
+    );
+
+    expect(
+      await screen.findByRole("button", { name: "Dismiss dialog" }),
+    ).toBeTruthy();
   });
 
   it("adds a Close x when dismissable without replacing its default close action", async () => {

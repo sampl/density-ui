@@ -35,17 +35,6 @@
   margin-bottom: 0;
 }
 
-.dn-base-ui-alert-dialog-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--dn-size-current-gap);
-  justify-content: flex-end;
-}
-
-.dn-base-ui-alert-dialog-close {
-  justify-self: end;
-}
-
 .dn-base-ui-alert-dialog-dismiss {
   position: absolute;
   top: var(--dn-size-current-gap);

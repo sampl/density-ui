@@ -1,28 +1,15 @@
 import * as React from "react";
 import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
-import type {
-  DensityColor,
-  DensityEmphasis,
-  DensityPadding,
-  DensitySize,
-} from "density-css/contract";
+import type { DensityEmphasis, DensityPadding, DensitySize } from "density-css/contract";
 import "./AlertDialog.css";
 import { Button } from "../Button/Button";
 import { Close } from "../Close/Close";
+import { FormActions, type FormAction } from "../FormActions/FormActions";
 import { Heading } from "../Heading/Heading";
 
 export type AlertDialogButtonEmphasis = DensityEmphasis;
-export type AlertDialogButtonColor = DensityColor;
 export type AlertDialogButtonSize = DensitySize;
 export type AlertDialogPadding = DensityPadding;
-
-export type AlertDialogAction = {
-  label: React.ReactNode;
-  color?: AlertDialogButtonColor;
-  emphasis?: AlertDialogButtonEmphasis;
-};
-
-export type AlertDialogConfirmAction = AlertDialogAction;
 
 export type AlertDialogProps = React.ComponentPropsWithoutRef<
   typeof BaseAlertDialog.Root
@@ -32,10 +19,9 @@ export type AlertDialogProps = React.ComponentPropsWithoutRef<
   subtitle?: React.ReactNode;
   childrenStart?: React.ReactNode;
   childrenEnd?: React.ReactNode;
-  actions?: AlertDialogAction[];
-  confirmAction?: AlertDialogConfirmAction;
+  actions?: FormAction[];
   children?: React.ReactNode;
-  cancelLabel?: React.ReactNode;
+  closeLabel?: React.ReactNode;
   dismissable?: boolean;
   emphasis?: AlertDialogButtonEmphasis;
   size?: AlertDialogButtonSize;
@@ -50,9 +36,8 @@ export const AlertDialog = (props: AlertDialogProps) => {
     childrenStart,
     childrenEnd,
     actions,
-    confirmAction,
     children,
-    cancelLabel = "Cancel",
+    closeLabel = "Cancel",
     dismissable = false,
     emphasis,
     size,
@@ -108,9 +93,9 @@ export const AlertDialog = (props: AlertDialogProps) => {
             size={size}
           />
           {children}
-          {actions != null || confirmAction != null ? (
-            <div className="dn-base-ui-alert-dialog-actions">
-              {actions?.map((action, index) => (
+          <FormActions>
+            {actions != null ? (
+              actions.map((action, index) => (
                 <BaseAlertDialog.Close
                   key={index}
                   render={
@@ -123,34 +108,15 @@ export const AlertDialog = (props: AlertDialogProps) => {
                 >
                   {action.label}
                 </BaseAlertDialog.Close>
-              ))}
-              {confirmAction != null ? (
-                <BaseAlertDialog.Close
-                  render={
-                    <Button
-                      color={confirmAction.color ?? "destructive"}
-                      emphasis={confirmAction.emphasis ?? "ghost-primary"}
-                      size={size}
-                    />
-                  }
-                >
-                  {confirmAction.label}
-                </BaseAlertDialog.Close>
-              ) : null}
-            </div>
-          ) : (
-            <BaseAlertDialog.Close
-              render={
-                <Button
-                  className="dn-base-ui-alert-dialog-close"
-                  emphasis="ghost-primary"
-                  size={size}
-                />
-              }
-            >
-              {cancelLabel}
-            </BaseAlertDialog.Close>
-          )}
+              ))
+            ) : (
+              <BaseAlertDialog.Close
+                render={<Button emphasis="ghost-primary" size={size} />}
+              >
+                {closeLabel}
+              </BaseAlertDialog.Close>
+            )}
+          </FormActions>
         </BaseAlertDialog.Popup>
       </BaseAlertDialog.Portal>
     </BaseAlertDialog.Root>

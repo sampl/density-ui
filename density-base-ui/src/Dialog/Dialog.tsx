@@ -1,26 +1,15 @@
 import * as React from "react";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import type {
-  DensityColor,
-  DensityEmphasis,
-  DensityPadding,
-  DensitySize,
-} from "density-css/contract";
+import type { DensityEmphasis, DensityPadding, DensitySize } from "density-css/contract";
 import "./Dialog.css";
 import { Button } from "../Button/Button";
 import { Close } from "../Close/Close";
+import { FormActions, type FormAction } from "../FormActions/FormActions";
 import { Heading } from "../Heading/Heading";
 
 export type DialogButtonEmphasis = DensityEmphasis;
-export type DialogButtonColor = DensityColor;
 export type DialogButtonSize = DensitySize;
 export type DialogPadding = DensityPadding;
-
-export type DialogAction = {
-  label: React.ReactNode;
-  color?: DialogButtonColor;
-  emphasis?: DialogButtonEmphasis;
-};
 
 export type DialogProps = React.ComponentPropsWithoutRef<
   typeof BaseDialog.Root
@@ -30,7 +19,7 @@ export type DialogProps = React.ComponentPropsWithoutRef<
   subtitle?: React.ReactNode;
   childrenStart?: React.ReactNode;
   childrenEnd?: React.ReactNode;
-  actions?: DialogAction[];
+  actions?: FormAction[];
   children?: React.ReactNode;
   closeLabel?: React.ReactNode;
   dismissable?: boolean;
@@ -102,9 +91,9 @@ export const Dialog = (props: DialogProps) => {
             size={size}
           />
           {children}
-          {actions ? (
-            <div className="dn-base-ui-dialog-actions">
-              {actions.map((action, index) => (
+          <FormActions>
+            {actions != null ? (
+              actions.map((action, index) => (
                 <BaseDialog.Close
                   key={index}
                   render={
@@ -117,21 +106,15 @@ export const Dialog = (props: DialogProps) => {
                 >
                   {action.label}
                 </BaseDialog.Close>
-              ))}
-            </div>
-          ) : (
-            <BaseDialog.Close
-              render={
-                <Button
-                  className="dn-base-ui-dialog-close"
-                  emphasis="ghost-primary"
-                  size={size}
-                />
-              }
-            >
-              {closeLabel}
-            </BaseDialog.Close>
-          )}
+              ))
+            ) : (
+              <BaseDialog.Close
+                render={<Button emphasis="ghost-primary" size={size} />}
+              >
+                {closeLabel}
+              </BaseDialog.Close>
+            )}
+          </FormActions>
         </BaseDialog.Popup>
       </BaseDialog.Portal>
     </BaseDialog.Root>

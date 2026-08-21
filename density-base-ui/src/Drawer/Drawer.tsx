@@ -1,26 +1,15 @@
 import * as React from "react";
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
-import type {
-  DensityColor,
-  DensityEmphasis,
-  DensityPadding,
-  DensitySize,
-} from "density-css/contract";
+import type { DensityEmphasis, DensityPadding, DensitySize } from "density-css/contract";
 import "./Drawer.css";
 import { Button } from "../Button/Button";
 import { Close } from "../Close/Close";
+import { FormActions, type FormAction } from "../FormActions/FormActions";
 import { Heading } from "../Heading/Heading";
 
 export type DrawerButtonEmphasis = DensityEmphasis;
-export type DrawerButtonColor = DensityColor;
 export type DrawerButtonSize = DensitySize;
 export type DrawerPadding = DensityPadding;
-
-export type DrawerAction = {
-  label: React.ReactNode;
-  color?: DrawerButtonColor;
-  emphasis?: DrawerButtonEmphasis;
-};
 
 export type DrawerProps = React.ComponentPropsWithoutRef<
   typeof BaseDrawer.Root
@@ -30,7 +19,7 @@ export type DrawerProps = React.ComponentPropsWithoutRef<
   subtitle?: React.ReactNode;
   childrenStart?: React.ReactNode;
   childrenEnd?: React.ReactNode;
-  actions?: DrawerAction[];
+  actions?: FormAction[];
   children?: React.ReactNode;
   closeLabel?: React.ReactNode;
   dismissable?: boolean;
@@ -112,9 +101,9 @@ export const Drawer = (props: DrawerProps) => {
                 size={size}
               />
               {children}
-              {actions ? (
-                <div className="dn-base-ui-drawer-actions">
-                  {actions.map((action, index) => (
+              <FormActions className="dn-base-ui-drawer-form-actions">
+                {actions != null ? (
+                  actions.map((action, index) => (
                     <BaseDrawer.Close
                       key={index}
                       render={
@@ -127,21 +116,15 @@ export const Drawer = (props: DrawerProps) => {
                     >
                       {action.label}
                     </BaseDrawer.Close>
-                  ))}
-                </div>
-              ) : (
-                <BaseDrawer.Close
-                  render={
-                    <Button
-                      className="dn-base-ui-drawer-close"
-                      emphasis="ghost-primary"
-                      size={size}
-                    />
-                  }
-                >
-                  {closeLabel}
-                </BaseDrawer.Close>
-              )}
+                  ))
+                ) : (
+                  <BaseDrawer.Close
+                    render={<Button emphasis="ghost-primary" size={size} />}
+                  >
+                    {closeLabel}
+                  </BaseDrawer.Close>
+                )}
+              </FormActions>
             </BaseDrawer.Content>
           </BaseDrawer.Popup>
         </BaseDrawer.Viewport>

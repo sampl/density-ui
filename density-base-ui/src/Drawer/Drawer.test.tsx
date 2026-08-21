@@ -112,16 +112,21 @@ describe("Drawer", () => {
   });
 
   it("marks only colored actions", async () => {
+    const user = userEvent.setup();
+
     render(
       <Drawer
-        open
-        onOpenChange={() => {}}
+        trigger={<button type="button">Open drawer</button>}
         actions={[
           { label: "Cancel" },
           { label: "Delete project", color: "destructive" },
         ]}
-      />,
+      >
+        Drawer content
+      </Drawer>,
     );
+
+    await user.click(screen.getByRole("button", { name: "Open drawer" }));
 
     expect(
       (
@@ -138,6 +143,27 @@ describe("Drawer", () => {
         .getByRole("button", { name: "Cancel" })
         .classList.contains("dn-base-ui-button"),
     ).toBe(true);
+    expect(
+      screen.getAllByRole("button").map((button) => button.textContent),
+    ).toEqual(["Cancel", "Delete project"]);
+
+    await user.click(screen.getByRole("button", { name: "Delete project" }));
+    await waitFor(() => expect(screen.queryByText("Drawer content")).toBeNull());
+  });
+
+  it("uses closeLabel for its default dismiss action", async () => {
+    render(
+      <Drawer
+        closeLabel="Dismiss drawer"
+        open
+        onOpenChange={() => {}}
+        title="Controlled drawer"
+      />,
+    );
+
+    expect(
+      await screen.findByRole("button", { name: "Dismiss drawer" }),
+    ).toBeTruthy();
   });
 
   it("adds a Close x when dismissable", async () => {
