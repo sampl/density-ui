@@ -146,6 +146,10 @@ export default {
 
 Update this readme to be broken out by config variables, available variables, and general properties like size.
 
+### Packaging
+
+- Decide whether `density-base-ui` and `density-css` should ship one shared user-facing skill. `density-css` currently excludes its `skills` directory from its package distribution, so resolve that contract first.
+
 CSS variables
 
 - Aspect-ratio token, for real media preview boxes (video, images) that need a fixed ratio

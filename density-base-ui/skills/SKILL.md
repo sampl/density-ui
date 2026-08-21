@@ -1,16 +1,19 @@
 ---
 name: density-base-ui
-description: Build and update React interfaces with Density Base UI. Use when a React 18.2+ or React 19 project needs Density components, when installing or updating density-base-ui, or when finding canonical Density component examples.
+description: Build and update React interfaces with Density Base UI. Use when installing Density, converting or adding Density UI, creating a Density-compatible component, adjusting a Density theme, updating Density, or finding canonical examples.
 ---
 
 # Density Base UI
 
-Use Density Base UI for React components. It depends on the Density CSS foundation; use the separate `density-css` skill for CSS contract, tokens, and styling questions.
+Use the relevant playbook below. Density Base UI owns React component anatomy and interactions. Route CSS API, token, and styling questions to the `density-css` skill.
 
-## Decision tree
+## Playbooks
 
-1. Inspect the project manifest for `density-base-ui`, `density-css`, `react`, and `react-dom`.
-2. If Base UI or its CSS foundation is unavailable, read [installing Density Base UI](resources/installing-density-base-ui.md). Support React 18.2+ and React 19 only.
-3. If the request is to refresh the source checkout, read [updating Density Base UI](resources/updating-density-base-ui.md).
-4. If the request is to add or change a UI primitive, read [adding a Density component](resources/adding-a-density-component.md).
-5. If the request needs a pattern or reference implementation, read [accessing Density examples](resources/accessing-density-examples.md).
+- [Install Density](resources/installing-density-base-ui.md) — check requirements, install Density from source, add its CSS and JavaScript foundations, and check global styles.
+- [Tracer bullet](resources/creating-a-tracer-bullet.md) — convert one small component end to end and verify the production path.
+- [Find and use components](resources/finding-and-using-components.md) — select, import, render, and verify Density primitives while adding UI.
+- [Convert old UI](resources/converting-old-ui.md) — replace existing UI with Density while preserving its intent.
+- [Make new component](resources/making-a-new-component.md) — create a new React component with the `density-css` API.
+- [Adjust the theme](resources/adjusting-the-theme.md) — create or change a Density CSS-variable configuration.
+- [Update/refresh Density](resources/updating-density-base-ui.md) — safely update a source-checkout integration.
+- [Access Density examples](resources/accessing-density-examples.md) — find the smallest canonical example for a component.

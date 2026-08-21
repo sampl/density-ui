@@ -261,6 +261,7 @@ Code checks
 Publishing
 
 - Set up npm package
+- Decide whether `density-base-ui` and `density-css` should ship one shared user-facing skill. `density-css` currently excludes its `skills` directory from package distribution, so resolve that contract first.
 
 Clean/refactor
 
