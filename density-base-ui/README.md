@@ -182,24 +182,20 @@ module.exports = {
 
 ### Public beta
 
-by default, select lists should be standard weight font, not heavier
 remove the gap between the textarea and buttons on chat input component
 
 Big questions
 
 - Evaluate `mix-blend-mode` for translucent borders and skeletons after their depth-responsive tokens have seen product use.
-- Resizing panels - document a panel-composition pattern for shared separators so adjacent panels use directional borders instead of overlapping full outlines.
 
 General component fixes
 
-- Tabs should support an IDE-style close button through a `dismissable` prop, with valid sibling tab and close controls rather than nested buttons.
-- Combine `AreaChart`, `BarChart`, `Histogram`, `LineChart`, `PieChart`, and `ScatterPlot` into one `Chart` component.
-- Combine `Label`, `NumberAnimation`, and `TextAnimation` into one `Text` component.
-- Make `MacTrafficLights` part of `Window`.
+- Chart - Combine `AreaChart`, `BarChart`, `Histogram`, `LineChart`, `PieChart`, and `ScatterPlot` into one `Chart` component.
+- Resize - show example with real library for resizing
+- Tabs - support an IDE-style close button through a `dismissable` prop, with valid sibling tab and close controls rather than nested buttons.
+- MacTrafficLights - make part of `Window`
 - Icons on Toolbars for ex should inherit the text color of the parent, is this a density thing or lucide thing?
 - Replace the disparate dialog, drawer, and alert action APIs with one consistent form-actions component or prop model.
-- Avatar sizes should work
-- Do we need all the dialog props? Separate the triggers from the dialog, no trigger prop. the only way to trigger a dialog is a controlled state.
 - Dialog should use Close to close it, drawer and popover too
 - Inputs need prefixes and suffixes, icons (like search)
 - Support secondary text prop for checkboxes, checkbox groups, and radios

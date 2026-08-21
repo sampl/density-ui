@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import { Badge } from "../index";
 
@@ -16,6 +17,57 @@ describe("Badge", () => {
 
     expect(screen.getByText("Needs review").getAttribute("data-dn-color")).toBe(
       "warning",
+    );
+  });
+
+  it.each([
+    "primary",
+    "secondary",
+    "outline",
+    "ghost-primary",
+    "ghost-secondary",
+    "ghost-tertiary",
+  ] as const)("keeps %s emphasis with a semantic color", (emphasis) => {
+    render(
+      <Badge color="warning" emphasis={emphasis}>
+        Needs review
+      </Badge>,
+    );
+
+    const badge = screen.getByText("Needs review");
+    expect(badge.getAttribute("data-dn-color")).toBe("warning");
+    expect(badge.getAttribute("data-dn-emphasis")).toBe(emphasis);
+  });
+
+  it("inherits emphasis unless a badge sets it explicitly", () => {
+    const { rerender } = render(
+      <div data-dn-emphasis="ghost-primary">
+        <Badge color="warning">Needs review</Badge>
+      </div>,
+    );
+
+    expect(
+      screen.getByText("Needs review").hasAttribute("data-dn-emphasis"),
+    ).toBe(false);
+
+    rerender(
+      <div data-dn-emphasis="ghost-primary">
+        <Badge color="warning" emphasis="outline">
+          Needs review
+        </Badge>
+      </div>,
+    );
+
+    expect(
+      screen.getByText("Needs review").getAttribute("data-dn-emphasis"),
+    ).toBe("outline");
+  });
+
+  it("uses shared semantic surface aliases for colored badges", () => {
+    const badgeStyles = readFileSync("./src/Badge/Badge.css", "utf8");
+
+    expect(badgeStyles).toMatch(
+      /\.dn-base-ui-badge\[data-dn-color\]\s*\{[^}]*background: var\(--dn-color-current-surface-background\);[^}]*border-color: var\(--dn-color-current-surface-border\);[^}]*color: var\(--dn-color-current-surface-foreground\);/s,
     );
   });
 });

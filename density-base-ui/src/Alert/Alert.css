@@ -13,9 +13,9 @@
 }
 
 .dn-base-ui-alert[data-dn-color] {
-  background: var(--dn-color-current-background);
-  color: var(--dn-color-current-foreground);
-  outline: 1px solid var(--dn-color-current-border);
+  background: var(--dn-color-current-surface-background);
+  color: var(--dn-color-current-surface-foreground);
+  outline: 1px solid var(--dn-color-current-surface-border);
 }
 
 .dn-base-ui-alert__content {

@@ -54,10 +54,47 @@ describe("Alert", () => {
   });
 
   it("renders a semantic status color", () => {
-    render(<Alert color="success">Saved</Alert>);
+    render(
+      <Alert color="success" emphasis="outline">
+        Saved
+      </Alert>,
+    );
 
     expect(screen.getByRole("status").getAttribute("data-dn-color")).toBe(
       "success",
+    );
+    expect(screen.getByRole("status").getAttribute("data-dn-emphasis")).toBe(
+      "outline",
+    );
+  });
+
+  it("uses shared semantic surface aliases for colored emphasis treatments", () => {
+    const alertStyles = readFileSync("./src/Alert/Alert.css", "utf8");
+
+    expect(alertStyles).toMatch(
+      /\.dn-base-ui-alert\[data-dn-color\]\s*\{[^}]*background: var\(--dn-color-current-surface-background\);[^}]*color: var\(--dn-color-current-surface-foreground\);[^}]*outline: 1px solid var\(--dn-color-current-surface-border\);/s,
+    );
+  });
+
+  it("inherits emphasis unless an alert sets it explicitly", () => {
+    const { rerender } = render(
+      <div data-dn-emphasis="ghost-primary">
+        <Alert>Message</Alert>
+      </div>,
+    );
+
+    expect(screen.getByRole("status").hasAttribute("data-dn-emphasis")).toBe(
+      false,
+    );
+
+    rerender(
+      <div data-dn-emphasis="ghost-primary">
+        <Alert emphasis="secondary">Message</Alert>
+      </div>,
+    );
+
+    expect(screen.getByRole("status").getAttribute("data-dn-emphasis")).toBe(
+      "secondary",
     );
   });
 });

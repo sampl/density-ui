@@ -13,6 +13,20 @@ describe("Timeline", () => {
     expect(timelineStyles).toContain("font-size: var(--dn-size-current-font)");
   });
 
+  it("keeps colored events foreground-only without a border", () => {
+    const timelineStyles = readFileSync("./src/Timeline/Timeline.css", "utf8");
+
+    expect(timelineStyles).toMatch(
+      /\.dn-base-ui-timeline-item\[data-dn-color\]\s*\{[^}]*padding:/s,
+    );
+    expect(timelineStyles).not.toMatch(
+      /\.dn-base-ui-timeline-item\[data-dn-color\]\s*\{[^}]*outline:/s,
+    );
+    expect(timelineStyles).not.toMatch(
+      /\.dn-base-ui-timeline-item\[data-dn-color\]\s*\{[^}]*background:/s,
+    );
+  });
+
   it("replaces the marker dot when childrenStart is text", () => {
     const { container } = render(
       <Timeline

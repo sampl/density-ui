@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import type { DensityColor, DensitySize } from "density-css";
+import type { DensityColor, DensityEmphasis, DensitySize } from "density-css";
 import { Close } from "../Close/Close";
 import "./Alert.css";
 
@@ -8,6 +8,7 @@ export type AlertProps = {
   childrenStart?: ReactNode;
   childrenEnd?: ReactNode;
   color?: DensityColor;
+  emphasis?: DensityEmphasis;
   dismissable?: boolean;
   size?: DensitySize;
   open?: boolean;
@@ -19,6 +20,7 @@ export function Alert({
   childrenStart,
   childrenEnd,
   color,
+  emphasis,
   dismissable = false,
   size,
   open = true,
@@ -30,6 +32,7 @@ export function Alert({
     <div
       className="dn-base-ui-alert"
       data-dn-color={color}
+      data-dn-emphasis={emphasis}
       data-dn-size={size}
       role="status"
     >

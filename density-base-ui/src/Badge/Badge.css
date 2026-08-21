@@ -47,9 +47,10 @@
   color: var(--dn-color-text-tertiary);
 }
 
+/* Semantic badges retain their emphasis through shared semantic surface aliases. */
 :where([data-dn-color]) .dn-base-ui-badge,
 .dn-base-ui-badge[data-dn-color] {
-  background: var(--dn-color-current-background);
-  border-color: var(--dn-color-current-border);
-  color: var(--dn-color-current-foreground);
+  background: var(--dn-color-current-surface-background);
+  border-color: var(--dn-color-current-surface-border);
+  color: var(--dn-color-current-surface-foreground);
 }

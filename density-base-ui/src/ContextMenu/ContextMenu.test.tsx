@@ -38,7 +38,12 @@ describe("ContextMenu", () => {
         items={[
           { id: "rename", label: "Rename" },
           { id: "separator", type: "separator" },
-          { id: "delete", label: "Delete", color: "destructive", disabled: true },
+          {
+            id: "delete",
+            label: "Delete",
+            color: "destructive",
+            disabled: true,
+          },
         ]}
       />,
     );
@@ -72,6 +77,11 @@ describe("ContextMenu", () => {
         .getByRole("menuitem", { name: "Delete" })
         .getAttribute("data-dn-color"),
     ).toBe("destructive");
+    expect(
+      screen
+        .getByRole("menuitem", { name: "Delete" })
+        .getAttribute("data-dn-emphasis"),
+    ).toBe("ghost-primary");
   });
 
   it("calls item click handlers", async () => {

@@ -14,9 +14,7 @@
 }
 
 .dn-base-ui-timeline-item[data-dn-color] {
-  background: var(--dn-color-current-background);
   color: var(--dn-color-current-foreground);
-  outline: 1px solid var(--dn-color-current-border);
   padding: calc(var(--dn-size-current-gap) * 0.5);
 }
 

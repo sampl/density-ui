@@ -15,6 +15,8 @@ const clickableStates = [
   "selected-active",
 ];
 const clickableChannels = ["background", "border", "foreground"];
+const semanticColors = ["destructive", "warning", "success"];
+const semanticClickableEmphases = ["primary", "secondary", "outline", "ghost"];
 const typableEmphases = ["primary", "secondary", "outline", "ghost"];
 const typableStates = ["normal", "focus", "disabled"];
 const typableChannels = ["background", "border", "foreground"];
@@ -68,6 +70,7 @@ const colorTokenNames = [
   "surface-active",
   "surface-hover",
   "success-background",
+  "success",
   "success-border",
   "success-foreground",
   "skeleton-translucent",
@@ -76,6 +79,7 @@ const colorTokenNames = [
   "text-secondary",
   "text-tertiary",
   "warning-background",
+  "warning",
   "warning-border",
   "warning-foreground",
 ];
@@ -149,6 +153,21 @@ const colorVariables = [
           owner: "src/theme.css",
           visibility: "public",
         }),
+      ),
+    ),
+  ),
+  ...semanticColors.flatMap((color) =>
+    semanticClickableEmphases.flatMap((emphasis) =>
+      clickableStates.flatMap((state) =>
+        clickableChannels.map((channel) =>
+          createVariable({
+            name: `--dn-color-clickable-${color}-${emphasis}-${state}-${channel}`,
+            category: "Semantic clickable colors",
+            description: `Configures the ${channel} color for ${color} ${emphasis} clickables in their ${state} state.`,
+            owner: "src/theme.css",
+            visibility: "public",
+          }),
+        ),
       ),
     ),
   ),
@@ -252,6 +271,28 @@ const internalTokenVariables = [
       owner: "src/internal.css",
       visibility: "internal",
     }),
+  ),
+  ...semanticColorChannels.map((channel) =>
+    createVariable({
+      name: `--dn-color-current-surface-${channel}`,
+      category: "Color aliases",
+      description: `Internal ${channel} alias for the current semantic color and emphasis surface.`,
+      owner: "src/internal.css",
+      visibility: "internal",
+    }),
+  ),
+  ...semanticClickableEmphases.flatMap((emphasis) =>
+    clickableStates.flatMap((state) =>
+      clickableChannels.map((channel) =>
+        createVariable({
+          name: `--dn-color-current-clickable-${emphasis}-${state}-${channel}`,
+          category: "Color aliases",
+          description: `Internal ${channel} alias for the current semantic color's ${emphasis} clickable in its ${state} state.`,
+          owner: "src/internal.css",
+          visibility: "internal",
+        }),
+      ),
+    ),
   ),
 ];
 

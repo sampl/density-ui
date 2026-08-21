@@ -82,26 +82,98 @@ test("themes expose semantic status colors and clickables scope their use", asyn
         ),
       );
     }
+
+    for (const [emphasis, tokenEmphasis] of [
+      ["primary", "primary"],
+      ["secondary", "secondary"],
+      ["outline", "outline"],
+      ["ghost-primary", "ghost"],
+      ["ghost-secondary", "ghost"],
+      ["ghost-tertiary", "ghost"],
+    ]) {
+      const surfaceSelector = emphasis.startsWith("ghost")
+        ? 'data-dn-emphasis\\^="ghost"'
+        : `data-dn-emphasis="${emphasis}"`;
+      for (const channel of ["background", "border", "foreground"]) {
+        const token = `--dn-color-clickable-${color}-${tokenEmphasis}-normal-${channel}`;
+        assert.match(
+          theme,
+          new RegExp(`${token}:`),
+          `${token} is available to semantic surfaces`,
+        );
+        assert.match(
+          internal,
+          new RegExp(
+            `${surfaceSelector}[^]*?--dn-color-current-surface-${channel}: var\\(--dn-color-current-clickable-${tokenEmphasis}-normal-${channel}\\)`,
+          ),
+        );
+      }
+    }
   }
 
-  const colorStart = clickable.indexOf(
-    ":where([data-dn-clickable]:not([data-dn-typable])[data-dn-color])",
-  );
-  const colorEnd = clickable.indexOf("\n}", colorStart);
-  const colorScope = clickable.slice(colorStart, colorEnd);
+  for (const color of ["destructive", "warning", "success"]) {
+    for (const emphasis of ["primary", "secondary", "outline", "ghost"]) {
+      for (const state of [
+        "normal",
+        "hover",
+        "active",
+        "focus",
+        "disabled",
+        "selected",
+        "selected-active",
+      ]) {
+        for (const channel of ["background", "border", "foreground"]) {
+          const token = `--dn-color-clickable-${color}-${emphasis}-${state}-${channel}`;
+          assert.equal(
+            (theme.match(new RegExp(`${token}:`, "g")) ?? []).length,
+            2,
+            `${token} is defined for both color modes`,
+          );
+          assert.match(
+            internal,
+            new RegExp(
+              `--dn-color-current-clickable-${emphasis}-${state}-${channel}: var\\(${token}\\)`,
+            ),
+          );
+          assert.match(
+            clickable,
+            new RegExp(
+              `--dn-clickable-${state}-${channel}: var\\(--dn-color-current-clickable-${emphasis}-${state}-${channel}\\)`,
+            ),
+          );
+        }
+      }
+    }
+  }
 
-  assert.ok(colorStart >= 0, "defines a semantic-color clickable scope");
-  assert.match(
-    colorScope,
+  for (const color of ["destructive", "warning", "success"]) {
+    for (const state of [
+      "normal",
+      "hover",
+      "active",
+      "focus",
+      "disabled",
+      "selected",
+      "selected-active",
+    ]) {
+      const outlineBackground = `--dn-color-clickable-${color}-outline-${state}-background`;
+      const secondaryBackground = `--dn-color-clickable-${color}-secondary-${state}-background`;
+      assert.equal(
+        (theme.match(
+          new RegExp(
+            `${outlineBackground}: var\\(${secondaryBackground}\\);`,
+            "g",
+          ),
+        ) ?? []).length,
+        2,
+        `${outlineBackground} reuses the secondary background in both color modes`,
+      );
+    }
+  }
+
+  assert.doesNotMatch(
+    clickable,
     /--dn-clickable-normal-background: var\(--dn-color-current-foreground\)/,
-  );
-  assert.match(
-    colorScope,
-    /--dn-clickable-normal-border: var\(--dn-color-current-foreground\)/,
-  );
-  assert.match(
-    colorScope,
-    /--dn-clickable-normal-foreground: var\(--dn-color-text-inverted\)/,
   );
   assert.doesNotMatch(clickable, /data-dn-destructive/);
   assert.doesNotMatch(clickable, /data-dn-presentation/);
