@@ -44,6 +44,8 @@ The root size is `md`. Set `data-dn-size` on an ancestor to scope its light-DOM 
 
 Emphasis works the same way: `data-dn-emphasis` on an ancestor scopes clickable and typable light-DOM descendants, nested scopes replace the inherited aliases, and an explicit child attribute overrides its nearest ancestor. Emphasis aliases resolve against the descendant's color-mode context instead of retaining a light-mode value from an outer scope. Size and emphasis scopes do not cross React portals or Shadow DOM boundaries, so overlay content must receive explicit context when it renders outside its trigger subtree.
 
+A clickable without a local or inherited emphasis uses secondary colors for every interaction state.
+
 Light mode is the default, and `data-dn-color-mode="light"` or `data-dn-color-mode="dark"` can be set on any ancestor to theme that subtree.
 
 Button color variables are button-specific by emphasis, state, and channel so each `data-dn-emphasis` value can control its own background, text, border, and icon colors. Semantic colors combine with every emphasis: primary uses a bright status fill and inverted text, secondary uses the low-contrast status fill and status text, outline uses that same low-contrast fill with status text and outline, and ghost uses status text without a fill or outline. `ghost-secondary` and `ghost-tertiary` reuse the ghost interaction treatment and derive their foreground colors from `--dn-color-text-secondary` and `--dn-color-text-tertiary`.
