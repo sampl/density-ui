@@ -20,7 +20,7 @@ export type TabsItem = {
   disabled?: boolean;
 };
 
-export type TabsTabStyle = "button" | "paper" | "underline";
+export type TabsTabStyle = "button" | "block" | "underline";
 
 export type TabsProps = Omit<
   BaseTabsRootProps,
@@ -120,7 +120,7 @@ export const Tabs = React.forwardRef<
             data-dn-emphasis={
               selected ? (emphasis ?? "ghost-primary") : "ghost-secondary"
             }
-            data-dn-depth={tabStyle === "paper" && selected ? depth : undefined}
+            data-dn-depth={tabStyle === "block" && selected ? depth : undefined}
             data-dn-clickable=""
             data-dn-radius={tabStyle === "button" ? "sm" : "none"}
             data-dn-tabs-style={tabStyle}

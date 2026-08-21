@@ -56,12 +56,12 @@ describe("Tabs", () => {
     );
   });
 
-  it("keeps paper tab wrappers flush by default and forwards explicit padding", () => {
+  it("keeps block tab wrappers flush by default and forwards explicit padding", () => {
     const { rerender } = render(
       <Tabs
         aria-label="Project sections"
         items={items}
-        tabStyle="paper"
+        tabStyle="block"
         value="overview"
       />,
     );
@@ -79,7 +79,7 @@ describe("Tabs", () => {
         aria-label="Project sections"
         items={items}
         padding="md"
-        tabStyle="paper"
+        tabStyle="block"
         value="overview"
       />,
     );
@@ -89,12 +89,12 @@ describe("Tabs", () => {
     );
   });
 
-  it("gives only the selected paper tab its parent depth", () => {
+  it("gives only the selected block tab its parent depth", () => {
     const { rerender } = render(
       <Tabs
         aria-label="Project sections"
         items={items}
-        tabStyle="paper"
+        tabStyle="block"
         value="overview"
       />,
     );
@@ -115,7 +115,7 @@ describe("Tabs", () => {
         aria-label="Project sections"
         depth="4"
         items={items}
-        tabStyle="paper"
+        tabStyle="block"
         value="overview"
       />,
     );
@@ -150,12 +150,12 @@ describe("Tabs", () => {
       <Tabs
         aria-label="Project sections"
         items={items}
-        tabStyle="paper"
+        tabStyle="block"
         value="overview"
       />,
     );
     expect(screen.getByRole("tablist").getAttribute("data-dn-tabs-style")).toBe(
-      "paper",
+      "block",
     );
     expect(
       screen

@@ -99,128 +99,57 @@
   min-width: 0;
 }
 
-.dn-base-ui-tabs-list[data-dn-tabs-style="paper"] {
+.dn-base-ui-tabs-list[data-dn-tabs-style="block"] {
   align-items: end;
-  background-image: linear-gradient(
-    to bottom,
-    transparent calc(100% - 1px),
-    var(--dn-color-border) calc(100% - 1px)
-  );
-  margin-block-end: -1px;
 }
-.dn-base-ui-tabs-list[data-dn-tabs-style="paper"]:not([data-dn-padding]) {
+.dn-base-ui-tabs-list[data-dn-tabs-style="block"]:not([data-dn-padding]) {
   padding: 0;
 }
-.dn-base-ui-tabs-list[data-dn-tabs-style="paper"]:not([data-dn-gap]) {
+.dn-base-ui-tabs-list[data-dn-tabs-style="block"]:not([data-dn-gap]) {
   gap: 0;
 }
-.dn-base-ui-tabs-list[data-dn-tabs-style="paper"][data-dn-orientation="vertical"] {
-  align-items: stretch;
-  background-image: linear-gradient(
-    to right,
-    transparent calc(100% - 1px),
-    var(--dn-color-border) calc(100% - 1px)
-  );
-  margin-block-end: 0;
-  margin-inline-end: -1px;
-}
 
-.dn-base-ui-tabs-tab[data-dn-tabs-style="paper"] {
-  position: relative;
+.dn-base-ui-tabs-tab[data-dn-tabs-style="block"] {
   justify-content: flex-start;
-  max-width: 14rem;
-  min-height: var(--dn-size-current-height);
   margin: 0;
-  --dn-clickable-normal-background: var(--dn-color-depth-1);
-  --dn-clickable-normal-border: var(--dn-color-border);
-  --dn-clickable-normal-foreground: color-mix(
-    in srgb,
-    var(--dn-color-text) 64%,
-    transparent
-  );
-  font-weight: 400;
-  overflow: hidden;
-  text-align: start;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.dn-base-ui-tabs-list[data-dn-tabs-style="paper"]:not(
-    [data-dn-orientation="vertical"]
-  ):not([data-dn-gap])
-  .dn-base-ui-tabs-tab {
-  margin-inline-end: -1px;
-}
-.dn-base-ui-tabs-list[data-dn-tabs-style="paper"][data-dn-orientation="vertical"]
-  .dn-base-ui-tabs-tab {
-  width: 100%;
-  max-width: none;
-}
-.dn-base-ui-tabs-list[data-dn-tabs-style="paper"][data-dn-orientation="vertical"]:not(
-    [data-dn-gap]
-  )
-  .dn-base-ui-tabs-tab {
-  margin-block-end: -1px;
 }
 
-.dn-base-ui-tabs-tab[data-dn-tabs-style="paper"][data-selected] {
+.dn-base-ui-tabs-list[data-dn-tabs-style="block"]
+  .dn-base-ui-tabs-tab:not(:last-child) {
+  border-inline-end: 1px solid var(--dn-color-border);
+}
+
+.dn-base-ui-tabs-tab[data-dn-tabs-style="block"][data-selected] {
   z-index: 1;
+  margin-block-end: -1px;
   --dn-clickable-selected-background: var(--dn-color-depth-1);
   --dn-clickable-selected-foreground: var(--dn-color-text);
-  border-block-end-color: var(--dn-color-depth-1);
+  border-block-end: 1px solid var(--dn-color-depth-1);
   font-weight: 500;
 }
-.dn-base-ui-tabs-tab[data-dn-tabs-style="paper"][data-selected][data-dn-depth="2"] {
+.dn-base-ui-tabs-tab[data-dn-tabs-style="block"][data-selected][data-dn-depth="2"] {
   --dn-clickable-selected-background: var(--dn-color-depth-2);
-  border-block-end-color: var(--dn-color-depth-2);
+  border-block-end: 1px solid var(--dn-color-depth-2);
 }
-.dn-base-ui-tabs-tab[data-dn-tabs-style="paper"][data-selected][data-dn-depth="3"] {
+.dn-base-ui-tabs-tab[data-dn-tabs-style="block"][data-selected][data-dn-depth="3"] {
   --dn-clickable-selected-background: var(--dn-color-depth-3);
-  border-block-end-color: var(--dn-color-depth-3);
+  border-block-end: 1px solid var(--dn-color-depth-3);
 }
-.dn-base-ui-tabs-tab[data-dn-tabs-style="paper"][data-selected][data-dn-depth="4"] {
+.dn-base-ui-tabs-tab[data-dn-tabs-style="block"][data-selected][data-dn-depth="4"] {
   --dn-clickable-selected-background: var(--dn-color-depth-4);
-  border-block-end-color: var(--dn-color-depth-4);
+  border-block-end: 1px solid var(--dn-color-depth-4);
 }
-.dn-base-ui-tabs-tab[data-dn-tabs-style="paper"][data-selected][data-dn-depth="5"] {
+.dn-base-ui-tabs-tab[data-dn-tabs-style="block"][data-selected][data-dn-depth="5"] {
   --dn-clickable-selected-background: var(--dn-color-depth-5);
-  border-block-end-color: var(--dn-color-depth-5);
+  border-block-end: 1px solid var(--dn-color-depth-5);
 }
-.dn-base-ui-tabs-tab[data-dn-tabs-style="paper"][data-selected][data-dn-depth="6"] {
+.dn-base-ui-tabs-tab[data-dn-tabs-style="block"][data-selected][data-dn-depth="6"] {
   --dn-clickable-selected-background: var(--dn-color-depth-6);
-  border-block-end-color: var(--dn-color-depth-6);
+  border-block-end: 1px solid var(--dn-color-depth-6);
 }
-.dn-base-ui-tabs-tab[data-dn-tabs-style="paper"][data-selected][data-dn-depth="7"] {
+.dn-base-ui-tabs-tab[data-dn-tabs-style="block"][data-selected][data-dn-depth="7"] {
   --dn-clickable-selected-background: var(--dn-color-depth-7);
-  border-block-end-color: var(--dn-color-depth-7);
-}
-.dn-base-ui-tabs-list[data-dn-tabs-style="paper"][data-dn-orientation="vertical"]
-  .dn-base-ui-tabs-tab[data-selected] {
-  border-block-end-color: var(--dn-clickable-border);
-  border-inline-end-color: var(--dn-color-depth-1);
-}
-.dn-base-ui-tabs-list[data-dn-tabs-style="paper"][data-dn-orientation="vertical"]
-  .dn-base-ui-tabs-tab[data-selected][data-dn-depth="2"] {
-  border-inline-end-color: var(--dn-color-depth-2);
-}
-.dn-base-ui-tabs-list[data-dn-tabs-style="paper"][data-dn-orientation="vertical"]
-  .dn-base-ui-tabs-tab[data-selected][data-dn-depth="3"] {
-  border-inline-end-color: var(--dn-color-depth-3);
-}
-.dn-base-ui-tabs-list[data-dn-tabs-style="paper"][data-dn-orientation="vertical"]
-  .dn-base-ui-tabs-tab[data-selected][data-dn-depth="4"] {
-  border-inline-end-color: var(--dn-color-depth-4);
-}
-.dn-base-ui-tabs-list[data-dn-tabs-style="paper"][data-dn-orientation="vertical"]
-  .dn-base-ui-tabs-tab[data-selected][data-dn-depth="5"] {
-  border-inline-end-color: var(--dn-color-depth-5);
-}
-.dn-base-ui-tabs-list[data-dn-tabs-style="paper"][data-dn-orientation="vertical"]
-  .dn-base-ui-tabs-tab[data-selected][data-dn-depth="6"] {
-  border-inline-end-color: var(--dn-color-depth-6);
-}
-.dn-base-ui-tabs-list[data-dn-tabs-style="paper"][data-dn-orientation="vertical"]
-  .dn-base-ui-tabs-tab[data-selected][data-dn-depth="7"] {
-  border-inline-end-color: var(--dn-color-depth-7);
+  border-block-end: 1px solid var(--dn-color-depth-7);
 }
 
 .dn-base-ui-tabs-tab[data-dn-tabs-style="underline"] {
