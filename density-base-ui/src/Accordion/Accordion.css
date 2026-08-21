@@ -91,10 +91,10 @@
 }
 
 .dn-base-ui-accordion-chevron-icon {
+  color: currentColor;
   display: block;
   flex: 0 0 auto;
   height: 0.75rem;
-  opacity: 0.5;
   transform: rotate(0deg);
   transition: transform 150ms ease;
   width: 0.75rem;

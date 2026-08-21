@@ -3,7 +3,7 @@
   height: 1px;
   margin: 0;
   border: 0;
-  background: var(--dn-color-border);
+  background: var(--dn-color-border-translucent);
 }
 .dn-base-ui-separator[aria-orientation="vertical"] {
   align-self: stretch;

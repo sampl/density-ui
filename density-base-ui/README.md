@@ -183,7 +183,7 @@ remove the gap between the textarea and buttons on chat input component
 
 Big questions
 
-- Opacity strategy - Lots of subtle things overlay, like hairlines and checkboxes on backgrounds. Need a strategy for transparent items that ensures they appear correctly.
+- Evaluate `mix-blend-mode` for translucent borders and skeletons after their depth-responsive tokens have seen product use.
 - Resizing panels - document a panel-composition pattern for shared separators so adjacent panels use directional borders instead of overlapping full outlines.
 
 General component fixes

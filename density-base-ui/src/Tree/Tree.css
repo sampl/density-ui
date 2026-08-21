@@ -49,7 +49,7 @@
   inset-block: 0;
   inset-inline-start: calc((var(--dn-tree-rail-level) - 1) * 0.5rem + 0.25rem);
   width: 1px;
-  background: var(--dn-color-border);
+  background: var(--dn-color-border-translucent);
 }
 
 .dn-base-ui-tree-row > :not(.dn-base-ui-tree-rails) {
@@ -57,7 +57,7 @@
 }
 
 .dn-base-ui-tree-row[data-dn-depth] {
-  outline: 1px solid var(--dn-color-border);
+  outline: 1px solid var(--dn-color-border-translucent);
 }
 
 .dn-base-ui-tree-row[data-dn-depth="1"] {
@@ -119,9 +119,9 @@
 }
 
 .dn-base-ui-tree-chevron-icon {
+  color: currentColor;
   display: block;
   height: 0.75rem;
-  opacity: 0.5;
   transform: rotate(0deg);
   transition: transform 150ms ease;
   width: 0.75rem;

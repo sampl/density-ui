@@ -142,7 +142,7 @@ CSS variables
 - Aspect-ratio token, for real media preview boxes (video, images) that need a fixed ratio
 - A way to give elements proportional widths (like timeline/track segments) through attributes instead of a raw style
 - A way to use the chart series colors as general per-element swatches outside chart components, not just inside charts
-- We may need to make borders responsive to the background, ie very light with high transparency?
+- Evaluate `mix-blend-mode` for translucent borders and skeletons after their depth-responsive tokens have seen product use.
 - Real semantic color vars
 - Add a `Frame` `data-dn-border` option for a fancier two-border treatment.
 

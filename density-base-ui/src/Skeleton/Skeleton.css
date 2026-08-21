@@ -4,7 +4,7 @@
   width: 100%;
   height: var(--dn-size-current-height);
   border-radius: calc(var(--dn-size-current-height) * 0.25);
-  background: var(--dn-color-surface-hover);
+  background: var(--dn-color-skeleton-translucent);
 }
 
 .dn-base-ui-skeleton[data-dn-pulse="true"] {

@@ -89,14 +89,14 @@ describe("Select", () => {
     expect(screen.getByText("Custom").textContent).toBe("Custom");
   });
 
-  it("uses the shared low-emphasis chevron styling by default", () => {
+  it("uses the select foreground color for a contrasting chevron", () => {
     render(<Select items={densityItems} value="compact" />);
 
     expect(
       screen.getByRole("combobox").querySelector(".dn-base-ui-select-caret"),
     ).toBeTruthy();
     expect(readFileSync("./src/Select/Select.css", "utf8")).toMatch(
-      /\.dn-base-ui-select-caret\s*\{[^}]*transform:\s*rotate\(90deg\)/s,
+      /\.dn-base-ui-select-icon\s*\{[^}]*color:\s*currentColor;[^}]*\}/s,
     );
   });
 

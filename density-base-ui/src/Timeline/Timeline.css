@@ -25,7 +25,7 @@
   inset-block-start: calc(var(--dn-size-current-gap) * 1.6);
   inset-block-end: calc(var(--dn-size-current-gap) * -1.6);
   width: 1px;
-  background: var(--dn-color-border);
+  background: var(--dn-color-border-translucent);
   content: "";
 }
 

@@ -10,6 +10,8 @@
   --dn-color-accent-active: #111827;
   --dn-color-border: #e5e7eb;
   --dn-color-border-strong: #d1d5db;
+  --dn-color-border-translucent: rgb(17 24 39 / 10%);
+  --dn-color-skeleton-translucent: rgb(17 24 39 / 6%);
 
   /* Ghost clickable */
   --dn-color-clickable-ghost-active-background: #f3f4f6;
@@ -191,13 +193,15 @@
 :where([data-dn-color-mode="light"]) {
   /* Typable interaction tokens resolve against the nearest color-mode palette. */
   --dn-color-typable-primary-normal-background: var(--dn-color-surface);
-  --dn-color-typable-primary-normal-border: var(--dn-color-border);
+  --dn-color-typable-primary-normal-border: var(--dn-color-border-translucent);
   --dn-color-typable-primary-normal-foreground: var(--dn-color-text);
   --dn-color-typable-primary-focus-background: var(--dn-color-surface);
   --dn-color-typable-primary-focus-border: var(--dn-color-focus);
   --dn-color-typable-primary-focus-foreground: var(--dn-color-text);
   --dn-color-typable-primary-disabled-background: var(--dn-color-surface-hover);
-  --dn-color-typable-primary-disabled-border: var(--dn-color-border);
+  --dn-color-typable-primary-disabled-border: var(
+    --dn-color-border-translucent
+  );
   --dn-color-typable-primary-disabled-foreground: var(--dn-color-text);
   --dn-color-typable-secondary-normal-background: var(--dn-color-surface-hover);
   --dn-color-typable-secondary-normal-border: transparent;
@@ -211,13 +215,15 @@
   --dn-color-typable-secondary-disabled-border: transparent;
   --dn-color-typable-secondary-disabled-foreground: var(--dn-color-text);
   --dn-color-typable-outline-normal-background: transparent;
-  --dn-color-typable-outline-normal-border: var(--dn-color-border);
+  --dn-color-typable-outline-normal-border: var(--dn-color-border-translucent);
   --dn-color-typable-outline-normal-foreground: var(--dn-color-text);
   --dn-color-typable-outline-focus-background: transparent;
   --dn-color-typable-outline-focus-border: var(--dn-color-focus);
   --dn-color-typable-outline-focus-foreground: var(--dn-color-text);
   --dn-color-typable-outline-disabled-background: var(--dn-color-surface-hover);
-  --dn-color-typable-outline-disabled-border: var(--dn-color-border);
+  --dn-color-typable-outline-disabled-border: var(
+    --dn-color-border-translucent
+  );
   --dn-color-typable-outline-disabled-foreground: var(--dn-color-text);
   --dn-color-typable-ghost-normal-background: transparent;
   --dn-color-typable-ghost-normal-border: transparent;
@@ -285,6 +291,8 @@
   --dn-color-accent-active: #f3f4f6;
   --dn-color-border: #3a4047;
   --dn-color-border-strong: #737b86;
+  --dn-color-border-translucent: rgb(255 255 255 / 14%);
+  --dn-color-skeleton-translucent: rgb(255 255 255 / 8%);
 
   /* Ghost clickable */
   --dn-color-clickable-ghost-active-background: #484f58;
@@ -464,13 +472,15 @@
   /* Typable tokens must resolve inside this scope instead of inheriting the
      light-mode values that :root has already computed. */
   --dn-color-typable-primary-normal-background: var(--dn-color-surface-hover);
-  --dn-color-typable-primary-normal-border: transparent;
+  --dn-color-typable-primary-normal-border: var(--dn-color-border-translucent);
   --dn-color-typable-primary-normal-foreground: var(--dn-color-text);
   --dn-color-typable-primary-focus-background: var(--dn-color-surface-hover);
   --dn-color-typable-primary-focus-border: var(--dn-color-focus);
   --dn-color-typable-primary-focus-foreground: var(--dn-color-text);
   --dn-color-typable-primary-disabled-background: var(--dn-color-surface-hover);
-  --dn-color-typable-primary-disabled-border: transparent;
+  --dn-color-typable-primary-disabled-border: var(
+    --dn-color-border-translucent
+  );
   --dn-color-typable-primary-disabled-foreground: var(--dn-color-text);
   --dn-color-typable-secondary-normal-background: var(--dn-color-surface-hover);
   --dn-color-typable-secondary-normal-border: transparent;
@@ -484,13 +494,15 @@
   --dn-color-typable-secondary-disabled-border: transparent;
   --dn-color-typable-secondary-disabled-foreground: var(--dn-color-text);
   --dn-color-typable-outline-normal-background: transparent;
-  --dn-color-typable-outline-normal-border: var(--dn-color-border);
+  --dn-color-typable-outline-normal-border: var(--dn-color-border-translucent);
   --dn-color-typable-outline-normal-foreground: var(--dn-color-text);
   --dn-color-typable-outline-focus-background: transparent;
   --dn-color-typable-outline-focus-border: var(--dn-color-focus);
   --dn-color-typable-outline-focus-foreground: var(--dn-color-text);
   --dn-color-typable-outline-disabled-background: var(--dn-color-surface-hover);
-  --dn-color-typable-outline-disabled-border: var(--dn-color-border);
+  --dn-color-typable-outline-disabled-border: var(
+    --dn-color-border-translucent
+  );
   --dn-color-typable-outline-disabled-foreground: var(--dn-color-text);
   --dn-color-typable-ghost-normal-background: transparent;
   --dn-color-typable-ghost-normal-border: transparent;

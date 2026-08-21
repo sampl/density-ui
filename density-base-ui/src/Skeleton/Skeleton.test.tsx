@@ -1,4 +1,5 @@
 import { render } from "@testing-library/react";
+import { readFileSync } from "node:fs";
 import * as React from "react";
 import { describe, expect, it } from "vitest";
 import { Skeleton } from "../index";
@@ -19,6 +20,12 @@ describe("Skeleton", () => {
 
     expect(skeleton?.getAttribute("data-dn-pulse")).toBe("false");
     expect(skeleton?.getAttribute("data-dn-size")).toBe("lg");
+  });
+
+  it("uses the depth-responsive translucent skeleton token", () => {
+    expect(readFileSync("./src/Skeleton/Skeleton.css", "utf8")).toContain(
+      "background: var(--dn-color-skeleton-translucent);",
+    );
   });
 
   it("forwards its ref and native span attributes", () => {

@@ -68,7 +68,7 @@ describe("typable styles", () => {
     expect(input.hasAttribute("data-dn-typable")).toBe(true);
   });
 
-  it("uses the dark filled primary fallback without an explicit emphasis", () => {
+  it("uses the translucent border fallback for dark primary inputs", () => {
     const themeCss = readFileSync("../density-css/src/theme.css", "utf8");
     const darkTheme = themeCss.split(':where([data-dn-color-mode="dark"])')[1];
 
@@ -76,7 +76,7 @@ describe("typable styles", () => {
       "--dn-color-typable-primary-normal-background: var(--dn-color-surface-hover)",
     );
     expect(darkTheme).toContain(
-      "--dn-color-typable-primary-normal-border: transparent",
+      "--dn-color-typable-primary-normal-border: var(--dn-color-border-translucent);",
     );
   });
 

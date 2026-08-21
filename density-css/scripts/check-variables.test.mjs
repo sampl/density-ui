@@ -280,6 +280,12 @@ test("typables keep standard colors distinct from explicit primary emphasis", as
   );
   assert.match(theme, /--dn-color-surface: #24282d;/);
   assert.match(theme, /--dn-color-border: #3a4047;/);
+  for (const token of [
+    "border-translucent",
+    "skeleton-translucent",
+  ]) {
+    assert.match(theme, new RegExp(`--dn-color-${token}:`));
+  }
   assert.match(
     typable,
     /:focus-visible \{\n  outline: 1px solid var\(--dn-color-focus\);/,
