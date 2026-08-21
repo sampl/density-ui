@@ -23,7 +23,9 @@
     "check:icons": "node scripts/check-third-party-icons.mjs",
     "lint": "eslint . && stylelint \"src/**/*.css\" && node scripts/check-legacy-density-attributes.mjs && node scripts/check-density-custom-properties.mjs && node scripts/check-surface-style-utilities.mjs && node scripts/check-tab-slot-prop-names.mjs && node scripts/check-third-party-icons.mjs",
     "spellcheck": "cspell . --no-progress",
-    "test": "vitest run && node --test scripts/*.test.mjs"
+    "test": "vitest run && node --test scripts/*.test.mjs",
+    "format": "prettier --ignore-path ../../../.prettierignore --ignore-unknown --write .",
+    "format:check": "prettier --ignore-path ../../../.prettierignore --ignore-unknown --check ."
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

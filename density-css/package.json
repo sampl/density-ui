@@ -40,7 +40,9 @@
     "lint": "stylelint \"**/*.css\"",
     "spellcheck": "cspell . --no-progress",
     "test": "node --test scripts/*.test.mjs",
-    "ts": "tsc --noEmit"
+    "ts": "tsc --noEmit",
+    "format": "prettier --ignore-path ../../../.prettierignore --ignore-unknown --write .",
+    "format:check": "prettier --ignore-path ../../../.prettierignore --ignore-unknown --check ."
   },
   "dependencies": {
     "modern-normalize": "^3.0.1"
