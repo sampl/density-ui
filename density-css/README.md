@@ -20,10 +20,10 @@ Density CSS is icon-free by design. Put reusable icon primitives in `density-bas
 Density currently supports:
 
 - `data-dn-color-mode` for color mode: `light` or `dark`
-- `data-dn-clickable` for an interactive control's themed background, border, foreground, focus, hover, active, selected, disabled, and destructive states
+- `data-dn-clickable` for an interactive control's themed background, border, foreground, focus, hover, active, selected, disabled, and semantic color states
 - `data-dn-typable` for a text-entry control's themed background, border, foreground, focus, and disabled states
 - `data-dn-emphasis` for clickable or typable emphasis: `primary`, `secondary`, `outline`, `ghost-primary`, `ghost-secondary`, or `ghost-tertiary`; the named ghost variants preserve ghost geometry with primary, secondary, or tertiary semantic foreground colors
-- `data-dn-destructive` to mark a clickable action as destructive; it is independent of `data-dn-emphasis`
+- `data-dn-color` for semantic status color: `destructive`, `warning`, or `success`
 - `data-dn-font-family` for local numeric typography: `default` or `mono`
 - `data-dn-depth` for background depth: `1`, `2`, `3`, `4`, `5`, `6`, or `7`
 - `data-dn-size` for control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
@@ -48,9 +48,9 @@ Light mode is the default, and `data-dn-color-mode="light"` or `data-dn-color-mo
 
 Button color variables are button-specific by emphasis, state, and channel so each `data-dn-emphasis` value can control its own background, text, border, and icon colors. `ghost-secondary` and `ghost-tertiary` reuse the ghost interaction treatment and derive their foreground colors from `--dn-color-text-secondary` and `--dn-color-text-tertiary`.
 
-`data-dn-destructive` is the CSS-owned boolean DOM attribute for destructive actions. It applies only to a clickable element and combines with every clickable emphasis. Set `--dn-color-destructive` in each theme to customize its red default.
+`data-dn-color` is the CSS-owned semantic status color attribute. Set it to `destructive`, `warning`, or `success` to expose the matching background, border, and foreground aliases. Clickables use the semantic foreground as their filled action color while component surfaces can consume the full status color set.
 
-Chart colors are custom properties, not element attributes. Use `--dn-color-chart-series-1` through `--dn-color-chart-series-6` for ordered categorical data, `--dn-color-chart-positive` and `--dn-color-chart-negative` for signed or status data, and `--dn-color-chart-axis`, `--dn-color-chart-grid`, and `--dn-color-chart-label` for chart anatomy. These tokens resolve for both Density color modes; chart components should not introduce literal colors or derive their own theme palette.
+Chart colors remain a separate visualization palette, not general component status colors. Use `--dn-color-chart-series-1` through `--dn-color-chart-series-6` for ordered categorical data, `--dn-color-chart-positive` and `--dn-color-chart-negative` for signed or status data, and `--dn-color-chart-axis`, `--dn-color-chart-grid`, and `--dn-color-chart-label` for chart anatomy. These tokens resolve for both Density color modes; chart components should not introduce literal colors or derive their own theme palette.
 
 Primary and secondary button-like styles should not add a separate border color. If these styles render a border, the border must be transparent or match the current button background so the control reads as a fill, not an outlined color treatment.
 
@@ -75,6 +75,7 @@ Reveal hosts show `hover` targets and hide `not-hover` targets while hovered or 
 - Composable surface attributes for depth, border, radius, shadow, padding, gap, size, and layout
 - Component-local CSS for semantic anatomy such as tabs, tables, content, badges, separators, and overlays
 - Light and dark color mode variables through `[data-dn-color-mode]`
+- Semantic status color variables and aliases through `[data-dn-color]`
 - Theme-aware chart series, signed-value, axis, grid, and label color variables
 - Background depth styles from `[data-dn-depth="1"]` through `[data-dn-depth="7"]`
 - Clickable and typable controls support `[data-dn-emphasis]`
@@ -143,9 +144,7 @@ CSS variables
 
 - Aspect-ratio token, for real media preview boxes (video, images) that need a fixed ratio
 - A way to give elements proportional widths (like timeline/track segments) through attributes instead of a raw style
-- A way to use the chart series colors as general per-element swatches outside chart components, not just inside charts
 - Evaluate `mix-blend-mode` for translucent borders and skeletons after their depth-responsive tokens have seen product use.
-- Real semantic color vars
 - Add a `Frame` `data-dn-border` option for a fancier two-border treatment.
 
 - Improve how we do inheriting size and emphasis props, keeping support for going one or more levels lower or higher than current for things like chat bubbles, borders, etc.

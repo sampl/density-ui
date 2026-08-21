@@ -31,6 +31,7 @@ Use data props for the common path:
 Density props map directly to Density CSS attributes:
 
 - `emphasis` renders `data-dn-emphasis`
+- `color` renders `data-dn-color` for component status colors: `destructive`, `warning`, or `success`
 - `depth` renders `data-dn-depth`
 - `size` renders `data-dn-size`
 - `hoverVisibility` renders `data-dn-reveal-target` for `hover` or `not-hover`; `always` is the default and omits the attribute
@@ -40,9 +41,11 @@ emphases for controls and compact text. They inherit through emphasis scopes
 like other emphasis values. Charts and `Content` keep their existing semantic
 emphasis options.
 
+Component `color` props use Density's status palette and are separate from chart `color` props. Charts keep their visualization palette of `chart-1` through `chart-6`, `positive`, `negative`, and `neutral`.
+
 ## Attribute scopes
 
-`size` and `emphasis` are inherited scopes in the light DOM. A size scope inherits custom-property values, rather than automatically changing every descendant's rendered CSS. `Alert`, `Button`, `Input`, `Pagination`, `Textarea`, and `Label` consume the inherited size values for their typography; controls also consume the matching height and built-in padding. Raw or custom elements can opt in by consuming the same size variables; `data-dn-padding` remains an independent explicit padding primitive. When a size-aware or emphasis-aware component omits either prop, it uses the nearest ancestor `data-dn-size` or `data-dn-emphasis` value; without a scope, Density's root defaults apply. Supplying a prop renders an explicit child attribute and overrides the ancestor scope.
+`size`, `emphasis`, and `color` are inherited scopes in the light DOM. A size scope inherits custom-property values, rather than automatically changing every descendant's rendered CSS. `Alert`, `Button`, `Input`, `Pagination`, `Textarea`, and `Label` consume the inherited size values for their typography; controls also consume the matching height and built-in padding. Raw or custom elements can opt in by consuming the same size variables; `data-dn-padding` remains an independent explicit padding primitive. When a size-aware, emphasis-aware, or color-aware component omits the prop, it uses the nearest ancestor Density custom-property scope; without a scope, Density's root defaults apply. Supplying a prop renders an explicit child attribute and overrides the ancestor scope.
 
 Scopes do not cross React portals or Shadow DOM. Give overlay content explicit `size` and `emphasis` props when it must match a surrounding scope.
 

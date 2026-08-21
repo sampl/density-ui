@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import type {
+  DensityColor,
   DensityEmphasis,
   DensityPadding,
   DensitySize,
@@ -10,13 +11,14 @@ import { Button } from "../Button/Button";
 import { Heading } from "../Heading/Heading";
 
 export type DrawerButtonEmphasis = DensityEmphasis;
+export type DrawerButtonColor = DensityColor;
 export type DrawerButtonSize = DensitySize;
 export type DrawerPadding = DensityPadding;
 
 export type DrawerAction = {
   label: React.ReactNode;
+  color?: DrawerButtonColor;
   emphasis?: DrawerButtonEmphasis;
-  destructive?: boolean;
 };
 
 export type DrawerProps = React.ComponentPropsWithoutRef<
@@ -103,7 +105,7 @@ export const Drawer = (props: DrawerProps) => {
                       key={index}
                       render={
                         <Button
-                          destructive={action.destructive}
+                          color={action.color}
                           emphasis={action["emphasis"] ?? "ghost-primary"}
                           size={size}
                         />

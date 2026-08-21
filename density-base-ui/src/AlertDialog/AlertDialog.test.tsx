@@ -51,7 +51,7 @@ describe("AlertDialog", () => {
     expect(
       screen
         .getByRole("button", { name: "Cancel deletion" })
-        .hasAttribute("data-dn-destructive"),
+        .hasAttribute("data-dn-color"),
     ).toBe(false);
     expect(
       screen
@@ -61,8 +61,8 @@ describe("AlertDialog", () => {
     expect(
       screen
         .getByRole("button", { name: "Delete forever" })
-        .getAttribute("data-dn-destructive"),
-    ).toBe("");
+        .getAttribute("data-dn-color"),
+    ).toBe("destructive");
 
     await user.click(screen.getByRole("button", { name: "Delete forever" }));
 
@@ -73,21 +73,21 @@ describe("AlertDialog", () => {
     });
   });
 
-  it("allows confirmAction to opt out of destructive presentation", async () => {
+  it("allows confirmAction to choose another status color", async () => {
     render(
       <AlertDialog
         open
         onOpenChange={() => {}}
         title="Archive project"
-        confirmAction={{ label: "Archive", destructive: false }}
+        confirmAction={{ label: "Archive", color: "success" }}
       />,
     );
 
     expect(
-      (await screen.findByRole("button", { name: "Archive" })).hasAttribute(
-        "data-dn-destructive",
+      (await screen.findByRole("button", { name: "Archive" })).getAttribute(
+        "data-dn-color",
       ),
-    ).toBe(false);
+    ).toBe("success");
   });
 
   it("applies explicit padding to the visible popup", async () => {

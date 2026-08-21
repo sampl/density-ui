@@ -42,6 +42,23 @@ describe("Timeline", () => {
     ).toBe("2xl");
   });
 
+  it("renders semantic status color on timeline items and default markers", () => {
+    const { container } = render(
+      <Timeline
+        aria-label="Activity"
+        items={[{ id: "deploy", title: "Deploy", color: "success" }]}
+      />,
+    );
+
+    const item = container.querySelector(".dn-base-ui-timeline-item");
+    const dot = container.querySelector(
+      ".dn-base-ui-timeline-marker .dn-base-ui-dot",
+    );
+
+    expect(item?.getAttribute("data-dn-color")).toBe("success");
+    expect(dot?.getAttribute("data-dn-color")).toBe("success");
+  });
+
   it("adds connector hairlines only when requested", () => {
     const { container, rerender } = render(
       <Timeline

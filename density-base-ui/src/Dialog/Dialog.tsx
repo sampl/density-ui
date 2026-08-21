@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import type {
+  DensityColor,
   DensityEmphasis,
   DensityPadding,
   DensitySize,
@@ -10,13 +11,14 @@ import { Button } from "../Button/Button";
 import { Heading } from "../Heading/Heading";
 
 export type DialogButtonEmphasis = DensityEmphasis;
+export type DialogButtonColor = DensityColor;
 export type DialogButtonSize = DensitySize;
 export type DialogPadding = DensityPadding;
 
 export type DialogAction = {
   label: React.ReactNode;
+  color?: DialogButtonColor;
   emphasis?: DialogButtonEmphasis;
-  destructive?: boolean;
 };
 
 export type DialogProps = React.ComponentPropsWithoutRef<
@@ -93,7 +95,7 @@ export const Dialog = (props: DialogProps) => {
                   key={index}
                   render={
                     <Button
-                      destructive={action.destructive}
+                      color={action.color}
                       emphasis={action["emphasis"] ?? "ghost-primary"}
                       size={size}
                     />

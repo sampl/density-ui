@@ -11,6 +11,12 @@
   padding-inline: calc(var(--dn-size-padding) * 2);
 }
 
+.dn-base-ui-toast[data-dn-color] {
+  background: var(--dn-color-current-background);
+  color: var(--dn-color-current-foreground);
+  outline: 1px solid var(--dn-color-current-border);
+}
+
 .dn-base-ui-toast__content {
   min-width: 0;
 }

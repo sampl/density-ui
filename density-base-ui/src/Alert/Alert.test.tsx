@@ -52,4 +52,12 @@ describe("Alert", () => {
 
     expect(screen.getByRole("status").getAttribute("data-dn-size")).toBe("lg");
   });
+
+  it("renders a semantic status color", () => {
+    render(<Alert color="success">Saved</Alert>);
+
+    expect(screen.getByRole("status").getAttribute("data-dn-color")).toBe(
+      "success",
+    );
+  });
 });

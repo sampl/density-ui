@@ -111,14 +111,14 @@ describe("Drawer", () => {
     ).toBe(true);
   });
 
-  it("marks only destructive actions", async () => {
+  it("marks only colored actions", async () => {
     render(
       <Drawer
         open
         onOpenChange={() => {}}
         actions={[
           { label: "Cancel" },
-          { label: "Delete project", destructive: true },
+          { label: "Delete project", color: "destructive" },
         ]}
       />,
     );
@@ -126,12 +126,12 @@ describe("Drawer", () => {
     expect(
       (
         await screen.findByRole("button", { name: "Delete project" })
-      ).getAttribute("data-dn-destructive"),
-    ).toBe("");
+      ).getAttribute("data-dn-color"),
+    ).toBe("destructive");
     expect(
       screen
         .getByRole("button", { name: "Cancel" })
-        .hasAttribute("data-dn-destructive"),
+        .hasAttribute("data-dn-color"),
     ).toBe(false);
     expect(
       screen

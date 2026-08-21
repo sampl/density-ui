@@ -1,9 +1,10 @@
 import { type ReactNode } from "react";
-import type { DensityDepth, DensitySize } from "density-css";
+import type { DensityColor, DensityDepth, DensitySize } from "density-css";
 import { Close } from "../Close/Close";
 import "./Toast.css";
 
 export type ToastSize = DensitySize;
+export type ToastColor = DensityColor;
 export type ToastDepth = DensityDepth;
 
 export type ToastProps = {
@@ -11,6 +12,7 @@ export type ToastProps = {
   subtitle?: ReactNode;
   childrenStart?: ReactNode;
   childrenEnd?: ReactNode;
+  color?: ToastColor;
   dismissable?: boolean;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -23,6 +25,7 @@ export function Toast({
   subtitle,
   childrenStart,
   childrenEnd,
+  color,
   dismissable = false,
   open = true,
   onOpenChange,
@@ -34,6 +37,7 @@ export function Toast({
   return (
     <div
       className="dn-base-ui-toast"
+      data-dn-color={color}
       data-dn-depth={depth}
       data-dn-radius="sm"
       data-dn-shadow="md"

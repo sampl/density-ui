@@ -8,6 +8,29 @@
   position: relative;
 }
 
+.dn-base-ui-button-group[data-dn-color] > [data-dn-clickable] {
+  --dn-clickable-normal-background: var(--dn-color-current-foreground);
+  --dn-clickable-normal-border: var(--dn-color-current-foreground);
+  --dn-clickable-normal-foreground: var(--dn-color-text-inverted);
+  --dn-clickable-hover-background: var(--dn-color-current-foreground);
+  --dn-clickable-hover-border: var(--dn-color-current-foreground);
+  --dn-clickable-hover-foreground: var(--dn-color-text-inverted);
+  --dn-clickable-focus-background: var(--dn-color-current-foreground);
+  --dn-clickable-focus-border: var(--dn-color-current-foreground);
+  --dn-clickable-focus-foreground: var(--dn-color-text-inverted);
+  --dn-clickable-active-background: var(--dn-color-current-foreground);
+  --dn-clickable-active-border: var(--dn-color-current-foreground);
+  --dn-clickable-active-foreground: var(--dn-color-text-inverted);
+  --dn-clickable-selected-background: var(--dn-color-current-foreground);
+  --dn-clickable-selected-border: var(--dn-color-current-foreground);
+  --dn-clickable-selected-foreground: var(--dn-color-text-inverted);
+  --dn-clickable-selected-active-background: var(
+    --dn-color-current-foreground
+  );
+  --dn-clickable-selected-active-border: var(--dn-color-current-foreground);
+  --dn-clickable-selected-active-foreground: var(--dn-color-text-inverted);
+}
+
 .dn-base-ui-button-group > [data-dn-clickable] + [data-dn-clickable] {
   margin-inline-start: -1px;
 }

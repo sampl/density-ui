@@ -12,3 +12,8 @@
   font-feature-settings: "tnum";
   font-variant-numeric: tabular-nums;
 }
+
+[data-dn-color] .dn-base-ui-stat-unit,
+[data-dn-color] .dn-base-ui-stat-value {
+  color: var(--dn-color-current-foreground);
+}

@@ -27,6 +27,24 @@
   color-scheme: dark;
 }
 
+:where([data-dn-color="destructive"]) {
+  --dn-color-current-background: var(--dn-color-destructive-background);
+  --dn-color-current-border: var(--dn-color-destructive-border);
+  --dn-color-current-foreground: var(--dn-color-destructive-foreground);
+}
+
+:where([data-dn-color="success"]) {
+  --dn-color-current-background: var(--dn-color-success-background);
+  --dn-color-current-border: var(--dn-color-success-border);
+  --dn-color-current-foreground: var(--dn-color-success-foreground);
+}
+
+:where([data-dn-color="warning"]) {
+  --dn-color-current-background: var(--dn-color-warning-background);
+  --dn-color-current-border: var(--dn-color-warning-border);
+  --dn-color-current-foreground: var(--dn-color-warning-foreground);
+}
+
 /* Depth attributes select semantic surfaces while inheriting the mode's text color. */
 :where([data-dn-depth]) {
   color: var(--dn-color-text);

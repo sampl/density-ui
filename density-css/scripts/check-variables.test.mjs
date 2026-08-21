@@ -58,46 +58,52 @@ test("theme registry exactly matches theme.css declarations", async () => {
   assert.deepEqual(report.imaginaryVariables, []);
 });
 
-test("themes expose a destructive color and clickables scope its use", async () => {
-  const [theme, clickable] = await Promise.all([
+test("themes expose semantic status colors and clickables scope their use", async () => {
+  const [theme, internal, clickable] = await Promise.all([
     readFile(new URL("../src/theme.css", import.meta.url), "utf8"),
+    readFile(new URL("../src/internal.css", import.meta.url), "utf8"),
     readFile(new URL("../src/clickable.css", import.meta.url), "utf8"),
   ]);
 
   assert.equal((theme.match(/--dn-color-destructive:/g) ?? []).length, 2);
   assert.match(theme, /--dn-color-destructive: #dc2626;/);
   assert.match(theme, /--dn-color-destructive: #f87171;/);
-  const destructiveStart = clickable.indexOf(
-    ":where([data-dn-clickable]:not([data-dn-typable])[data-dn-destructive])",
-  );
-  const destructiveEnd = clickable.indexOf("\n}", destructiveStart);
-  const destructive = clickable.slice(destructiveStart, destructiveEnd);
+  for (const color of ["destructive", "warning", "success"]) {
+    for (const channel of ["background", "border", "foreground"]) {
+      assert.equal(
+        (theme.match(new RegExp(`--dn-color-${color}-${channel}:`, "g")) ?? [])
+          .length,
+        2,
+      );
+      assert.match(
+        internal,
+        new RegExp(
+          `--dn-color-current-${channel}: var\\(--dn-color-${color}-${channel}\\)`,
+        ),
+      );
+    }
+  }
 
-  assert.ok(destructiveStart >= 0, "defines a destructive clickable scope");
+  const colorStart = clickable.indexOf(
+    ":where([data-dn-clickable]:not([data-dn-typable])[data-dn-color])",
+  );
+  const colorEnd = clickable.indexOf("\n}", colorStart);
+  const colorScope = clickable.slice(colorStart, colorEnd);
+
+  assert.ok(colorStart >= 0, "defines a semantic-color clickable scope");
   assert.match(
-    destructive,
-    /--dn-clickable-normal-background: var\(--dn-color-destructive\)/,
+    colorScope,
+    /--dn-clickable-normal-background: var\(--dn-color-current-foreground\)/,
   );
   assert.match(
-    destructive,
-    /--dn-clickable-normal-border: var\(--dn-color-destructive\)/,
+    colorScope,
+    /--dn-clickable-normal-border: var\(--dn-color-current-foreground\)/,
   );
   assert.match(
-    destructive,
+    colorScope,
     /--dn-clickable-normal-foreground: var\(--dn-color-text-inverted\)/,
   );
-  assert.match(
-    destructive,
-    /--dn-clickable-hover-background: var\(--dn-color-destructive\)/,
-  );
-  assert.match(
-    destructive,
-    /--dn-clickable-hover-border: var\(--dn-color-destructive\)/,
-  );
-  assert.match(
-    destructive,
-    /--dn-clickable-hover-foreground: var\(--dn-color-text-inverted\)/,
-  );
+  assert.doesNotMatch(clickable, /data-dn-destructive/);
   assert.doesNotMatch(clickable, /data-dn-presentation/);
 });
 

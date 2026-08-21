@@ -1,6 +1,7 @@
 import * as React from "react";
 import { ContextMenu as BaseContextMenu } from "@base-ui/react/context-menu";
 import type {
+  DensityColor,
   DensityDepth,
   DensityPadding,
   DensitySize,
@@ -9,6 +10,7 @@ import { ListItem } from "../ListItem/ListItem";
 import "./ContextMenu.css";
 
 export type ContextMenuItemSize = DensitySize;
+export type ContextMenuItemColor = DensityColor;
 export type ContextMenuPopupDepth = DensityDepth;
 export type ContextMenuPadding = DensityPadding;
 
@@ -17,8 +19,8 @@ export type ContextMenuItem =
       type?: "item";
       id: string;
       label: React.ReactNode;
+      color?: ContextMenuItemColor;
       disabled?: boolean;
-      destructive?: boolean;
       onClick?: () => void;
     }
   | {
@@ -77,7 +79,7 @@ export const ContextMenu = (props: ContextMenuProps) => {
                   disabled={item.disabled}
                   onClick={item.onClick}
                   size={size}
-                  data-dn-destructive={item.destructive ? "" : undefined}
+                  data-dn-color={item.color}
                 />
               );
             })}

@@ -1,13 +1,15 @@
 import * as React from "react";
-import type { DensitySize } from "density-css/contract";
+import type { DensityColor, DensitySize } from "density-css/contract";
 import "./Timeline.css";
 import { Dot } from "../Dot/Dot";
 
 export type TimelineSize = DensitySize;
+export type TimelineItemColor = DensityColor;
 
 export type TimelineItem = {
   id: string;
   title: React.ReactNode;
+  color?: TimelineItemColor;
   detail?: React.ReactNode;
   meta?: React.ReactNode;
   childrenStart?: React.ReactNode;
@@ -41,10 +43,15 @@ export const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
         {...timelineProps}
       >
         {items.map((item) => (
-          <li key={item.id} className="dn-base-ui-timeline-item">
+          <li
+            key={item.id}
+            className="dn-base-ui-timeline-item"
+            data-dn-color={item.color}
+            data-dn-radius={item.color == null ? undefined : "sm"}
+          >
             <>
               <span className="dn-base-ui-timeline-marker" aria-hidden="true">
-                {item.childrenStart ?? <Dot size={size} />}
+                {item.childrenStart ?? <Dot color={item.color} size={size} />}
               </span>
               <span className="dn-base-ui-timeline-content">
                 <span className="dn-base-ui-timeline-title-row">

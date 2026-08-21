@@ -26,7 +26,10 @@ describe("Toast", () => {
   });
 
   it("uses the requested size and depth", () => {
-    render(<Toast depth="4" size="lg" title="Title" />);
+    render(<Toast color="destructive" depth="4" size="lg" title="Title" />);
+    expect(screen.getByRole("status").getAttribute("data-dn-color")).toBe(
+      "destructive",
+    );
     expect(screen.getByRole("status").getAttribute("data-dn-depth")).toBe("4");
     expect(screen.getByRole("status").getAttribute("data-dn-size")).toBe("lg");
   });

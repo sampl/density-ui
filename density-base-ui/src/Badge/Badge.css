@@ -46,3 +46,10 @@
 .dn-base-ui-badge[data-dn-emphasis="ghost-tertiary"] {
   color: var(--dn-color-text-tertiary);
 }
+
+:where([data-dn-color]) .dn-base-ui-badge,
+.dn-base-ui-badge[data-dn-color] {
+  background: var(--dn-color-current-background);
+  border-color: var(--dn-color-current-border);
+  color: var(--dn-color-current-foreground);
+}

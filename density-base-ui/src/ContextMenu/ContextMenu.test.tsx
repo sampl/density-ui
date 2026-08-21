@@ -38,7 +38,7 @@ describe("ContextMenu", () => {
         items={[
           { id: "rename", label: "Rename" },
           { id: "separator", type: "separator" },
-          { id: "delete", label: "Delete", destructive: true, disabled: true },
+          { id: "delete", label: "Delete", color: "destructive", disabled: true },
         ]}
       />,
     );
@@ -58,7 +58,7 @@ describe("ContextMenu", () => {
     );
     expect(rename.hasAttribute("data-dn-clickable")).toBe(true);
     expect(rename.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
-    expect(rename.hasAttribute("data-dn-destructive")).toBe(false);
+    expect(rename.hasAttribute("data-dn-color")).toBe(false);
     expect(
       menu.querySelector(".dn-base-ui-context-menu-separator"),
     ).toBeTruthy();
@@ -70,8 +70,8 @@ describe("ContextMenu", () => {
     expect(
       screen
         .getByRole("menuitem", { name: "Delete" })
-        .getAttribute("data-dn-destructive"),
-    ).toBe("");
+        .getAttribute("data-dn-color"),
+    ).toBe("destructive");
   });
 
   it("calls item click handlers", async () => {

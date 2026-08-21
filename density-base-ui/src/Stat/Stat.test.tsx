@@ -64,6 +64,17 @@ describe("Stat", () => {
     expect(value.style.color).toBe("");
   });
 
+  it("renders semantic status color on the stat root", () => {
+    render(<Stat color="warning" label="Latency" value="High" />);
+
+    expect(
+      screen
+        .getByText("Latency")
+        .closest<HTMLElement>("[data-dn-color]")
+        ?.getAttribute("data-dn-color"),
+    ).toBe("warning");
+  });
+
   it("only renders the value in the monospace typeface when requested", () => {
     const { rerender } = render(<Stat label="Revenue" value="$42k" />);
     expect(screen.getByText("$42k").hasAttribute("data-dn-font-family")).toBe(

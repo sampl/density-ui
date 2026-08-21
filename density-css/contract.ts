@@ -8,8 +8,11 @@ export const densityEmphases = [
 ] as const;
 export type DensityEmphasis = (typeof densityEmphases)[number];
 
-/** The boolean DOM attribute that marks a destructive clickable action. */
-export const densityDestructiveAttribute = "data-dn-destructive";
+export const densityColors = ["destructive", "warning", "success"] as const;
+export type DensityColor = (typeof densityColors)[number];
+
+/** The DOM attribute that selects a semantic status color. */
+export const densityColorAttribute = "data-dn-color";
 
 /** The boolean DOM attribute that marks a focusable clickable control. */
 export const densityClickableAttribute = "data-dn-clickable";

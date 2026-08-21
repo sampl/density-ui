@@ -38,34 +38,34 @@
 }
 
 .dn-base-ui-field [data-dn-clickable][aria-invalid="true"] {
-  --dn-clickable-active-border: var(--dn-color-destructive);
-  --dn-clickable-focus-border: var(--dn-color-destructive);
-  --dn-clickable-hover-border: var(--dn-color-destructive);
-  --dn-clickable-normal-border: var(--dn-color-destructive);
-  --dn-clickable-selected-active-border: var(--dn-color-destructive);
-  --dn-clickable-selected-border: var(--dn-color-destructive);
+  --dn-clickable-active-border: var(--dn-color-destructive-foreground);
+  --dn-clickable-focus-border: var(--dn-color-destructive-foreground);
+  --dn-clickable-hover-border: var(--dn-color-destructive-foreground);
+  --dn-clickable-normal-border: var(--dn-color-destructive-foreground);
+  --dn-clickable-selected-active-border: var(--dn-color-destructive-foreground);
+  --dn-clickable-selected-border: var(--dn-color-destructive-foreground);
 }
 
 .dn-base-ui-field [data-dn-typable][aria-invalid="true"],
 .dn-base-ui-field [data-dn-typable][aria-invalid="true"]:focus {
-  border-color: var(--dn-color-destructive);
+  border-color: var(--dn-color-destructive-foreground);
 }
 
 .dn-base-ui-field [aria-invalid="true"] .dn-base-ui-checkbox-control,
 .dn-base-ui-field [aria-invalid="true"] .dn-base-ui-radio-control,
 .dn-base-ui-field [aria-invalid="true"] .dn-base-ui-slider-track {
-  box-shadow: 0 0 0 1px var(--dn-color-destructive);
+  box-shadow: 0 0 0 1px var(--dn-color-destructive-foreground);
 }
 
 .dn-base-ui-field [aria-invalid="true"] .dn-base-ui-switch-track {
-  border-color: var(--dn-color-destructive);
+  border-color: var(--dn-color-destructive-foreground);
 }
 
 .dn-base-ui-field [aria-invalid="true"] .dn-base-ui-slider-indicator,
 .dn-base-ui-field [aria-invalid="true"] .dn-base-ui-slider-thumb {
-  background: var(--dn-color-destructive);
+  background: var(--dn-color-destructive-foreground);
 }
 
 .dn-base-ui-field-hint[role="alert"] {
-  color: var(--dn-color-destructive);
+  color: var(--dn-color-destructive-foreground);
 }

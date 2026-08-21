@@ -18,6 +18,7 @@ const clickableChannels = ["background", "border", "foreground"];
 const typableEmphases = ["primary", "secondary", "outline", "ghost"];
 const typableStates = ["normal", "focus", "disabled"];
 const typableChannels = ["background", "border", "foreground"];
+const semanticColorChannels = ["background", "border", "foreground"];
 
 const colorTokenNames = [
   "accent",
@@ -45,6 +46,9 @@ const colorTokenNames = [
   "primary-hover",
   "debug",
   "destructive",
+  "destructive-background",
+  "destructive-border",
+  "destructive-foreground",
   "depth-1",
   "depth-2",
   "depth-3",
@@ -63,11 +67,17 @@ const colorTokenNames = [
   "surface",
   "surface-active",
   "surface-hover",
+  "success-background",
+  "success-border",
+  "success-foreground",
   "skeleton-translucent",
   "text",
   "text-inverted",
   "text-secondary",
   "text-tertiary",
+  "warning-background",
+  "warning-border",
+  "warning-foreground",
 ];
 
 const sizeTokenNames = [
@@ -234,6 +244,15 @@ const internalTokenVariables = [
     owner: "src/internal.css",
     visibility: "internal",
   }),
+  ...semanticColorChannels.map((channel) =>
+    createVariable({
+      name: `--dn-color-current-${channel}`,
+      category: "Color aliases",
+      description: `Internal ${channel} alias for the current semantic status color.`,
+      owner: "src/internal.css",
+      visibility: "internal",
+    }),
+  ),
 ];
 
 const clickableAliasStates = [

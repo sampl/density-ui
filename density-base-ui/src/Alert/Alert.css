@@ -12,6 +12,12 @@
   width: 100%;
 }
 
+.dn-base-ui-alert[data-dn-color] {
+  background: var(--dn-color-current-background);
+  color: var(--dn-color-current-foreground);
+  outline: 1px solid var(--dn-color-current-border);
+}
+
 .dn-base-ui-alert__content {
   min-width: 0;
 }

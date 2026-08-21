@@ -156,6 +156,15 @@
   --dn-color-primary-hover: #1f2937;
   --dn-color-primary-active: #374151;
   --dn-color-destructive: #dc2626;
+  --dn-color-destructive-background: #fef2f2;
+  --dn-color-destructive-border: #fecaca;
+  --dn-color-destructive-foreground: #b91c1c;
+  --dn-color-success-background: #f0fdf4;
+  --dn-color-success-border: #bbf7d0;
+  --dn-color-success-foreground: #166534;
+  --dn-color-warning-background: #fefce8;
+  --dn-color-warning-border: #fde68a;
+  --dn-color-warning-foreground: #854d0e;
 
   /* Diagnostic and focus tokens */
   --dn-color-debug: #dc2626;
@@ -437,6 +446,15 @@
   --dn-color-primary-hover: #e5e7eb;
   --dn-color-primary-active: #d1d5db;
   --dn-color-destructive: #f87171;
+  --dn-color-destructive-background: #3f1d1d;
+  --dn-color-destructive-border: #7f1d1d;
+  --dn-color-destructive-foreground: #fca5a5;
+  --dn-color-success-background: #16291d;
+  --dn-color-success-border: #166534;
+  --dn-color-success-foreground: #86efac;
+  --dn-color-warning-background: #35270f;
+  --dn-color-warning-border: #854d0e;
+  --dn-color-warning-foreground: #facc15;
 
   /* Diagnostic and focus tokens */
   --dn-color-debug: #d18484;

@@ -14,7 +14,7 @@ describe("Dialog", () => {
         subtitle="Change project settings"
         actions={[
           { label: "Save changes", emphasis: "primary" },
-          { label: "Delete project", destructive: true },
+          { label: "Delete project", color: "destructive" },
         ]}
         emphasis="secondary"
         size="lg"
@@ -46,12 +46,12 @@ describe("Dialog", () => {
     expect(
       screen
         .getByRole("button", { name: "Delete project" })
-        .getAttribute("data-dn-destructive"),
-    ).toBe("");
+        .getAttribute("data-dn-color"),
+    ).toBe("destructive");
     expect(
       screen
         .getByRole("button", { name: "Save changes" })
-        .hasAttribute("data-dn-destructive"),
+        .hasAttribute("data-dn-color"),
     ).toBe(false);
 
     const title = screen.getByText("Edit project");

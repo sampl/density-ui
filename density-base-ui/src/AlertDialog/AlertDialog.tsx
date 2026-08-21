@@ -1,6 +1,7 @@
 import * as React from "react";
 import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
 import type {
+  DensityColor,
   DensityEmphasis,
   DensityPadding,
   DensitySize,
@@ -10,17 +11,17 @@ import { Button } from "../Button/Button";
 import { Heading } from "../Heading/Heading";
 
 export type AlertDialogButtonEmphasis = DensityEmphasis;
+export type AlertDialogButtonColor = DensityColor;
 export type AlertDialogButtonSize = DensitySize;
 export type AlertDialogPadding = DensityPadding;
 
 export type AlertDialogAction = {
   label: React.ReactNode;
+  color?: AlertDialogButtonColor;
   emphasis?: AlertDialogButtonEmphasis;
 };
 
-export type AlertDialogConfirmAction = AlertDialogAction & {
-  destructive?: boolean;
-};
+export type AlertDialogConfirmAction = AlertDialogAction;
 
 export type AlertDialogProps = React.ComponentPropsWithoutRef<
   typeof BaseAlertDialog.Root
@@ -100,6 +101,7 @@ export const AlertDialog = (props: AlertDialogProps) => {
                   key={index}
                   render={
                     <Button
+                      color={action.color}
                       emphasis={action["emphasis"] ?? "ghost-primary"}
                       size={size}
                     />
@@ -112,7 +114,7 @@ export const AlertDialog = (props: AlertDialogProps) => {
                 <BaseAlertDialog.Close
                   render={
                     <Button
-                      destructive={confirmAction.destructive !== false}
+                      color={confirmAction.color ?? "destructive"}
                       emphasis={confirmAction.emphasis ?? "ghost-primary"}
                       size={size}
                     />

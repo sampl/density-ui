@@ -51,19 +51,35 @@ describe("Button", () => {
   );
 
   it.each(["primary", "secondary", "outline", "ghost-primary"] as const)(
-    "renders destructive independently from %s emphasis",
+    "renders semantic color independently from %s emphasis",
     (emphasis) => {
       render(
-        <Button destructive emphasis={emphasis}>
+        <Button color="destructive" emphasis={emphasis}>
           Delete
         </Button>,
       );
 
       const button = screen.getByRole("button", { name: "Delete" });
       expect(button.getAttribute("data-dn-emphasis")).toBe(emphasis);
-      expect(button.getAttribute("data-dn-destructive")).toBe("");
+      expect(button.getAttribute("data-dn-color")).toBe("destructive");
     },
   );
+
+  it("renders warning and success status colors", () => {
+    render(
+      <>
+        <Button color="warning">Warn</Button>
+        <Button color="success">Success</Button>
+      </>,
+    );
+
+    expect(screen.getByRole("button", { name: "Warn" }).dataset.dnColor).toBe(
+      "warning",
+    );
+    expect(
+      screen.getByRole("button", { name: "Success" }).dataset.dnColor,
+    ).toBe("success");
+  });
 
   it("rejects the removed ghost emphasis", () => {
     type GhostIsSupported =
