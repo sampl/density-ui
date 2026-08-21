@@ -12,5 +12,8 @@ test("component sources use the plural tab slot prop names", () => {
   });
 
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /component sources use childrenStart and childrenEnd/);
+  assert.match(
+    result.stdout,
+    /component sources use childrenStart and childrenEnd/,
+  );
 });

@@ -1,6 +1,10 @@
 import * as React from "react";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import type { DensityEmphasis, DensityPadding, DensitySize } from "density-css/contract";
+import type {
+  DensityEmphasis,
+  DensityPadding,
+  DensitySize,
+} from "density-css/contract";
 import "./Dialog.css";
 import { Button } from "../Button/Button";
 import { Close } from "../Close/Close";

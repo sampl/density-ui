@@ -28,7 +28,7 @@ test("fails on forbidden icon import in source", () => {
     writeFixtureProject({
       packagePath,
       sourceRoot,
-      fileContent: "import { Home } from \"react-icons/hi\";\n",
+      fileContent: 'import { Home } from "react-icons/hi";\n',
       dependency: {},
     });
 
@@ -64,12 +64,21 @@ test("fails on forbidden icon dependency in package manifest", () => {
 });
 
 function runCheck(root) {
-  return spawnSync(process.execPath, root ? [scriptPath, "--root", root] : [scriptPath], {
-    encoding: "utf8",
-  });
+  return spawnSync(
+    process.execPath,
+    root ? [scriptPath, "--root", root] : [scriptPath],
+    {
+      encoding: "utf8",
+    },
+  );
 }
 
-function writeFixtureProject({ packagePath, sourceRoot, fileContent, dependency }) {
+function writeFixtureProject({
+  packagePath,
+  sourceRoot,
+  fileContent,
+  dependency,
+}) {
   const packageJson = JSON.stringify(
     {
       name: "density-base-ui-icon-fixture",

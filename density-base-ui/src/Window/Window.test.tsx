@@ -29,7 +29,11 @@ describe("Window", () => {
 
   it("reports dismissal only when dismissable", () => {
     const onDismiss = vi.fn();
-    render(<Window dismissable onDismiss={onDismiss}>Preview</Window>);
+    render(
+      <Window dismissable onDismiss={onDismiss}>
+        Preview
+      </Window>,
+    );
 
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(onDismiss).toHaveBeenCalledTimes(1);

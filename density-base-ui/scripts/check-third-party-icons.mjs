@@ -36,7 +36,9 @@ const importPatterns = [
   /\brequire\s*\(\s*["'`]([^"'`]+)["'`]\s*\)/g,
 ];
 
-let packageRoot = defaultPackageRoot(fileURLToPath(new URL("..", import.meta.url)));
+let packageRoot = defaultPackageRoot(
+  fileURLToPath(new URL("..", import.meta.url)),
+);
 const rootArgIndex = process.argv.indexOf("--root");
 if (rootArgIndex !== -1 && process.argv[rootArgIndex + 1]) {
   packageRoot = resolve(process.cwd(), process.argv[rootArgIndex + 1]);
@@ -121,8 +123,7 @@ function findSourceFiles(directory) {
 
     const extension = entry.name.slice(entry.name.lastIndexOf("."));
     const isSourceFile =
-      allowedSourceExtensions.has(extension) &&
-      !entry.name.includes(".test.");
+      allowedSourceExtensions.has(extension) && !entry.name.includes(".test.");
     if (isSourceFile) sourceFiles.push(entryPath);
   }
   return sourceFiles;

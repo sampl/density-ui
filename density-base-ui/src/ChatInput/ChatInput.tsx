@@ -39,9 +39,9 @@ const textareaStyle: React.CSSProperties = {
   padding: 0,
   background: "transparent",
   color: "inherit",
-    fontFamily: "var(--dn-font-family)",
-    fontSize: "var(--dn-size-current-font)",
-    lineHeight: "var(--dn-size-current-line)",
+  fontFamily: "var(--dn-font-family)",
+  fontSize: "var(--dn-size-current-font)",
+  lineHeight: "var(--dn-size-current-line)",
 };
 
 const controlsRowStyle: React.CSSProperties = {

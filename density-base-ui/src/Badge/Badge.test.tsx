@@ -8,7 +8,11 @@ describe("Badge", () => {
 
   it("reports dismissal only when dismissable", () => {
     const onDismiss = vi.fn();
-    render(<Badge dismissable onDismiss={onDismiss}>Preview</Badge>);
+    render(
+      <Badge dismissable onDismiss={onDismiss}>
+        Preview
+      </Badge>,
+    );
 
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(onDismiss).toHaveBeenCalledTimes(1);

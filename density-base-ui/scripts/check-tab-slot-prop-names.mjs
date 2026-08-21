@@ -7,19 +7,21 @@ const sourceRoot = join(packageRoot, "src");
 const forbiddenPropNames = [/\bchildStart\b/, /\bchildEnd\b/];
 
 function getComponentSourceFiles(directoryPath) {
-  return readdirSync(directoryPath, { withFileTypes: true }).flatMap((entry) => {
-    const entryPath = join(directoryPath, entry.name);
+  return readdirSync(directoryPath, { withFileTypes: true }).flatMap(
+    (entry) => {
+      const entryPath = join(directoryPath, entry.name);
 
-    if (entry.isDirectory()) {
-      return getComponentSourceFiles(entryPath);
-    }
+      if (entry.isDirectory()) {
+        return getComponentSourceFiles(entryPath);
+      }
 
-    return entry.isFile() &&
-      /\.(?:ts|tsx)$/.test(entry.name) &&
-      !/\.test\.(?:ts|tsx)$/.test(entry.name)
-      ? [entryPath]
-      : [];
-  });
+      return entry.isFile() &&
+        /\.(?:ts|tsx)$/.test(entry.name) &&
+        !/\.test\.(?:ts|tsx)$/.test(entry.name)
+        ? [entryPath]
+        : [];
+    },
+  );
 }
 
 const violations = getComponentSourceFiles(sourceRoot).flatMap((sourcePath) => {

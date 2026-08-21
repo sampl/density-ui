@@ -159,12 +159,14 @@ test("themes expose semantic status colors and clickables scope their use", asyn
       const outlineBackground = `--dn-color-clickable-${color}-outline-${state}-background`;
       const secondaryBackground = `--dn-color-clickable-${color}-secondary-${state}-background`;
       assert.equal(
-        (theme.match(
-          new RegExp(
-            `${outlineBackground}: var\\(${secondaryBackground}\\);`,
-            "g",
-          ),
-        ) ?? []).length,
+        (
+          theme.match(
+            new RegExp(
+              `${outlineBackground}: var\\(${secondaryBackground}\\);`,
+              "g",
+            ),
+          ) ?? []
+        ).length,
         2,
         `${outlineBackground} reuses the secondary background in both color modes`,
       );
@@ -403,10 +405,7 @@ test("typables keep standard colors distinct from explicit primary emphasis", as
   );
   assert.match(theme, /--dn-color-surface: #24282d;/);
   assert.match(theme, /--dn-color-border: #3a4047;/);
-  for (const token of [
-    "border-translucent",
-    "skeleton-translucent",
-  ]) {
+  for (const token of ["border-translucent", "skeleton-translucent"]) {
     assert.match(theme, new RegExp(`--dn-color-${token}:`));
   }
   assert.match(

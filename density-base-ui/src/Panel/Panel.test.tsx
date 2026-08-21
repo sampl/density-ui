@@ -7,7 +7,11 @@ import { vi } from "vitest";
 describe("Panel", () => {
   it("reports dismissal only when dismissable", () => {
     const onDismiss = vi.fn();
-    render(<Panel dismissable onDismiss={onDismiss}>Panel content</Panel>);
+    render(
+      <Panel dismissable onDismiss={onDismiss}>
+        Panel content
+      </Panel>,
+    );
 
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(onDismiss).toHaveBeenCalledTimes(1);

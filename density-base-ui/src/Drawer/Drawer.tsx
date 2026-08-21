@@ -1,6 +1,10 @@
 import * as React from "react";
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
-import type { DensityEmphasis, DensityPadding, DensitySize } from "density-css/contract";
+import type {
+  DensityEmphasis,
+  DensityPadding,
+  DensitySize,
+} from "density-css/contract";
 import "./Drawer.css";
 import { Button } from "../Button/Button";
 import { Close } from "../Close/Close";

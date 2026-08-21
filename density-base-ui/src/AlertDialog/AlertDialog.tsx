@@ -1,6 +1,10 @@
 import * as React from "react";
 import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
-import type { DensityEmphasis, DensityPadding, DensitySize } from "density-css/contract";
+import type {
+  DensityEmphasis,
+  DensityPadding,
+  DensitySize,
+} from "density-css/contract";
 import "./AlertDialog.css";
 import { Button } from "../Button/Button";
 import { Close } from "../Close/Close";

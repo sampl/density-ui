@@ -24,9 +24,7 @@
   --dn-clickable-selected-background: var(--dn-color-current-foreground);
   --dn-clickable-selected-border: var(--dn-color-current-foreground);
   --dn-clickable-selected-foreground: var(--dn-color-text-inverted);
-  --dn-clickable-selected-active-background: var(
-    --dn-color-current-foreground
-  );
+  --dn-clickable-selected-active-background: var(--dn-color-current-foreground);
   --dn-clickable-selected-active-border: var(--dn-color-current-foreground);
   --dn-clickable-selected-active-foreground: var(--dn-color-text-inverted);
 }

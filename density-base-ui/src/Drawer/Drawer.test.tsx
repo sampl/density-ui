@@ -148,7 +148,9 @@ describe("Drawer", () => {
     ).toEqual(["Cancel", "Delete project"]);
 
     await user.click(screen.getByRole("button", { name: "Delete project" }));
-    await waitFor(() => expect(screen.queryByText("Drawer content")).toBeNull());
+    await waitFor(() =>
+      expect(screen.queryByText("Drawer content")).toBeNull(),
+    );
   });
 
   it("uses closeLabel for its default dismiss action", async () => {

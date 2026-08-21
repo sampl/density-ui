@@ -1,52 +1,55 @@
-import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-import { test } from 'node:test';
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { test } from "node:test";
 
 const interactionStates = [
   {
-    name: 'hover',
-    selector: ':where([data-dn-clickable]:not([data-dn-typable])):hover',
+    name: "hover",
+    selector: ":where([data-dn-clickable]:not([data-dn-typable])):hover",
   },
   {
-    name: 'focus',
-    selector: ':where([data-dn-clickable]:not([data-dn-typable])):focus-visible',
-  },
-  {
-    name: 'active',
+    name: "focus",
     selector:
-      ':where([data-dn-clickable]:not([data-dn-typable])):active, :where([data-dn-clickable]:not([data-dn-typable])[data-pressed])',
+      ":where([data-dn-clickable]:not([data-dn-typable])):focus-visible",
   },
   {
-    name: 'selected',
-    selector: ':where([data-dn-clickable]:not([data-dn-typable])[data-selected])',
-  },
-  {
-    name: 'selected-active',
+    name: "active",
     selector:
-      ':where([data-dn-clickable]:not([data-dn-typable])[data-selected]):active, :where( [data-dn-clickable]:not([data-dn-typable])[data-selected][data-pressed] )',
+      ":where([data-dn-clickable]:not([data-dn-typable])):active, :where([data-dn-clickable]:not([data-dn-typable])[data-pressed])",
   },
   {
-    name: 'disabled',
+    name: "selected",
     selector:
-      ':where( [data-dn-clickable]:not([data-dn-typable]):disabled, [data-dn-clickable]:not([data-dn-typable])[data-disabled] )',
+      ":where([data-dn-clickable]:not([data-dn-typable])[data-selected])",
+  },
+  {
+    name: "selected-active",
+    selector:
+      ":where([data-dn-clickable]:not([data-dn-typable])[data-selected]):active, :where( [data-dn-clickable]:not([data-dn-typable])[data-selected][data-pressed] )",
+  },
+  {
+    name: "disabled",
+    selector:
+      ":where( [data-dn-clickable]:not([data-dn-typable]):disabled, [data-dn-clickable]:not([data-dn-typable])[data-disabled] )",
   },
 ];
-const colorChannels = ['background', 'border', 'foreground'];
+const colorChannels = ["background", "border", "foreground"];
 
 function findRuleDeclarations(styles, selector) {
   let selectorStart = styles.indexOf(selector);
 
   while (selectorStart !== -1) {
-    const declarationsStart = styles.indexOf('{', selectorStart);
+    const declarationsStart = styles.indexOf("{", selectorStart);
     let braceDepth = 0;
 
     for (let index = declarationsStart; index < styles.length; index += 1) {
-      if (styles[index] === '{') braceDepth += 1;
-      if (styles[index] === '}') braceDepth -= 1;
+      if (styles[index] === "{") braceDepth += 1;
+      if (styles[index] === "}") braceDepth -= 1;
       if (braceDepth === 0) {
         const declarations = styles.slice(declarationsStart + 1, index);
 
-        if (declarations.includes('--dn-clickable-background:')) return declarations;
+        if (declarations.includes("--dn-clickable-background:"))
+          return declarations;
 
         selectorStart = styles.indexOf(selector, index + 1);
         break;
@@ -57,11 +60,10 @@ function findRuleDeclarations(styles, selector) {
   assert.fail(`expected ${selector} rule with clickable color declarations`);
 }
 
-test('clickable interaction states fall back to secondary colors', async () => {
-  const clickableStyles = (await readFile(new URL('../src/clickable.css', import.meta.url), 'utf8')).replace(
-    /\s+/g,
-    ' ',
-  );
+test("clickable interaction states fall back to secondary colors", async () => {
+  const clickableStyles = (
+    await readFile(new URL("../src/clickable.css", import.meta.url), "utf8")
+  ).replace(/\s+/g, " ");
 
   for (const { name, selector } of interactionStates) {
     const ruleDeclarations = findRuleDeclarations(clickableStyles, selector);
