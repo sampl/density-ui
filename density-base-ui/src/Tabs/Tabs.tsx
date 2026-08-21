@@ -10,6 +10,7 @@ import type {
   DensitySize,
 } from "density-css/contract";
 import "./Tabs.css";
+import { Close } from "../Close/Close";
 
 export type TabsItem = {
   id: string;
@@ -18,6 +19,7 @@ export type TabsItem = {
   childrenEnd?: React.ReactNode;
   content?: React.ReactNode;
   disabled?: boolean;
+  dismissable?: boolean;
 };
 
 export type TabsTabStyle = "button" | "block" | "underline";
@@ -43,6 +45,7 @@ export type TabsProps = Omit<
   tabStyle?: TabsTabStyle;
   listProps?: Omit<React.HTMLAttributes<HTMLDivElement>, "children">;
   listRef?: React.Ref<HTMLDivElement>;
+  onItemDismiss?: (id: string) => void;
 };
 
 const getListClassName = (className: string | undefined) =>
@@ -88,6 +91,7 @@ export const Tabs = React.forwardRef<
     tabStyle = "button",
     listProps,
     listRef,
+    onItemDismiss,
     "aria-label": ariaLabel,
     className,
     ...rootProps
@@ -112,32 +116,84 @@ export const Tabs = React.forwardRef<
         const selected = item.id === value;
 
         return (
-          <BaseTabs.Tab
-            key={item.id}
-            value={item.id}
-            disabled={item.disabled}
-            className={getTabClassName(item)}
-            data-dn-emphasis={
-              selected ? (emphasis ?? "ghost-primary") : "ghost-secondary"
+          <div
+            className="dn-base-ui-tabs-item"
+            data-dn-clickable={item.dismissable ? "" : undefined}
+            data-dn-depth={
+              item.dismissable && tabStyle === "block" && selected
+                ? depth
+                : undefined
             }
-            data-dn-depth={tabStyle === "block" && selected ? depth : undefined}
-            data-dn-clickable=""
-            data-dn-radius={tabStyle === "button" ? "sm" : "none"}
-            data-dn-tabs-style={tabStyle}
-            data-dn-active={selected ? "" : undefined}
-            data-dn-size={size}
-            data-selected={selected ? "" : undefined}
+            data-dn-emphasis={
+              item.dismissable
+                ? selected
+                  ? (emphasis ?? "ghost-primary")
+                  : "ghost-secondary"
+                : undefined
+            }
+            data-dn-radius={
+              item.dismissable && tabStyle === "button" ? "sm" : undefined
+            }
+            data-dn-tabs-style={item.dismissable ? tabStyle : undefined}
+            data-selected={item.dismissable && selected ? "" : undefined}
+            key={item.id}
           >
-            {item.childrenStart != null ? (
-              <span className="dn-base-ui-tabs-start">
-                {item.childrenStart}
-              </span>
+            <BaseTabs.Tab
+              value={item.id}
+              disabled={item.disabled}
+              className={getTabClassName(item)}
+              data-dn-emphasis={
+                item.dismissable
+                  ? undefined
+                  : selected
+                    ? (emphasis ?? "ghost-primary")
+                    : "ghost-secondary"
+              }
+              data-dn-depth={
+                item.dismissable
+                  ? undefined
+                  : tabStyle === "block" && selected
+                    ? depth
+                    : undefined
+              }
+              data-dn-clickable={item.dismissable ? undefined : ""}
+              data-dn-radius={
+                item.dismissable
+                  ? "none"
+                  : tabStyle === "button"
+                    ? "sm"
+                    : "none"
+              }
+              data-dn-tabs-style={tabStyle}
+              data-dn-active={selected ? "" : undefined}
+              data-dn-size={size}
+              data-selected={
+                item.dismissable ? undefined : selected ? "" : undefined
+              }
+            >
+              {item.childrenStart != null ? (
+                <span className="dn-base-ui-tabs-start">
+                  {item.childrenStart}
+                </span>
+              ) : null}
+              <span className="dn-base-ui-tabs-label">{item.label}</span>
+              {item.childrenEnd != null ? (
+                <span className="dn-base-ui-tabs-end">{item.childrenEnd}</span>
+              ) : null}
+            </BaseTabs.Tab>
+            {item.dismissable ? (
+              <Close
+                className="dn-base-ui-tabs-dismiss"
+                emphasis="ghost-primary"
+                size={size}
+                onClick={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  onItemDismiss?.(item.id);
+                }}
+              />
             ) : null}
-            <span className="dn-base-ui-tabs-label">{item.label}</span>
-            {item.childrenEnd != null ? (
-              <span className="dn-base-ui-tabs-end">{item.childrenEnd}</span>
-            ) : null}
-          </BaseTabs.Tab>
+          </div>
         );
       })}
       <BaseTabs.Indicator />

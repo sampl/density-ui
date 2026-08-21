@@ -6,6 +6,7 @@ import type {
   DensitySize,
 } from "density-css/contract";
 import "./Badge.css";
+import { Close } from "../Close/Close";
 
 export type BadgeEmphasis = DensityEmphasis;
 export type BadgeColor = DensityColor;
@@ -17,6 +18,8 @@ export type BadgeProps = React.HTMLAttributes<HTMLSpanElement> & {
   emphasis?: BadgeEmphasis;
   size?: BadgeSize;
   hoverVisibility?: BadgeHoverVisibility;
+  dismissable?: boolean;
+  onDismiss?: () => void;
 };
 
 export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
@@ -27,6 +30,8 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
       emphasis,
       size,
       hoverVisibility = "always",
+      dismissable = false,
+      onDismiss,
       className,
       ...badgeProps
     },
@@ -46,6 +51,14 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
         {...badgeProps}
       >
         {children}
+        {dismissable ? (
+          <Close
+            className="dn-base-ui-badge-dismiss"
+            emphasis="ghost-primary"
+            onClick={onDismiss}
+            size="xs"
+          />
+        ) : null}
       </span>
     );
   },

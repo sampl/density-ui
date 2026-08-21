@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Drawer } from "../index";
 
@@ -138,5 +138,23 @@ describe("Drawer", () => {
         .getByRole("button", { name: "Cancel" })
         .classList.contains("dn-base-ui-button"),
     ).toBe(true);
+  });
+
+  it("adds a Close x when dismissable", async () => {
+    const user = userEvent.setup();
+    render(
+      <Drawer dismissable trigger={<button type="button">Open drawer</button>}>
+        Drawer content
+      </Drawer>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Open drawer" }));
+    const dismiss = screen.getAllByRole("button", { name: "Close" })[0];
+    expect(dismiss.closest(".dn-base-ui-drawer-popup")).toBeTruthy();
+    expect(dismiss.closest(".dn-base-ui-heading")).toBeNull();
+    await user.click(dismiss);
+    await waitFor(() =>
+      expect(screen.queryByText("Drawer content")).toBeNull(),
+    );
   });
 });

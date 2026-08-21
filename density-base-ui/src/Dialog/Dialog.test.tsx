@@ -111,4 +111,23 @@ describe("Dialog", () => {
         .classList.contains("dn-base-ui-button"),
     ).toBe(true);
   });
+
+  it("adds a Close x when dismissable without replacing its default close action", async () => {
+    const user = userEvent.setup();
+    render(
+      <Dialog dismissable trigger={<button type="button">Open dialog</button>}>
+        Dialog content
+      </Dialog>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Open dialog" }));
+    expect(screen.getAllByRole("button", { name: "Close" })).toHaveLength(2);
+    const dismiss = screen.getAllByRole("button", { name: "Close" })[0];
+    expect(dismiss.closest(".dn-base-ui-dialog-popup")).toBeTruthy();
+    expect(dismiss.closest(".dn-base-ui-heading")).toBeNull();
+    await user.click(dismiss);
+    await waitFor(() =>
+      expect(screen.queryByText("Dialog content")).toBeNull(),
+    );
+  });
 });

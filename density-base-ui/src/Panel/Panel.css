@@ -5,3 +5,8 @@
   min-width: 0;
   width: 100%;
 }
+
+.dn-base-ui-panel-dismiss {
+  align-self: flex-end;
+  flex: 0 0 auto;
+}

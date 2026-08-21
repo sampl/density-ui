@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { Tabs } from "../index";
 
 const items = [
@@ -11,6 +11,35 @@ const items = [
 const tabsStyles = readFileSync("./src/Tabs/Tabs.css", "utf8");
 
 describe("Tabs", () => {
+  it("reports item dismissal without selecting the tab", () => {
+    const onItemDismiss = vi.fn();
+    const onValueChange = vi.fn();
+    render(
+      <Tabs
+        aria-label="Project sections"
+        items={[{ id: "overview", label: "Overview", dismissable: true }]}
+        onItemDismiss={onItemDismiss}
+        onValueChange={onValueChange}
+        value="overview"
+      />,
+    );
+
+    const close = screen.getByRole("button", { name: "Close" });
+    expect(close.closest("[role=tab]")).toBeNull();
+    expect(
+      close.parentElement?.classList.contains("dn-base-ui-tabs-item"),
+    ).toBe(true);
+    expect(close.parentElement?.hasAttribute("data-dn-clickable")).toBe(true);
+    expect(
+      screen
+        .getByRole("tab", { name: "Overview" })
+        .hasAttribute("data-dn-clickable"),
+    ).toBe(false);
+    fireEvent.click(close);
+    expect(onItemDismiss).toHaveBeenCalledWith("overview");
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
   it("gives button tabs component-owned clickable geometry", () => {
     render(<Tabs aria-label="Example tabs" items={items} value="overview" />);
 
@@ -45,15 +74,15 @@ describe("Tabs", () => {
       />,
     );
 
-    expect(screen.getByRole("tab", { name: "Start Overview End" }).textContent).toBe(
-      "StartOverviewEnd",
-    );
-    expect(screen.getByRole("tab", { name: "Status Activity" }).textContent).toBe(
-      "StatusActivity",
-    );
-    expect(screen.getByRole("tab", { name: "Settings Close" }).textContent).toBe(
-      "SettingsClose",
-    );
+    expect(
+      screen.getByRole("tab", { name: "Start Overview End" }).textContent,
+    ).toBe("StartOverviewEnd");
+    expect(
+      screen.getByRole("tab", { name: "Status Activity" }).textContent,
+    ).toBe("StatusActivity");
+    expect(
+      screen.getByRole("tab", { name: "Settings Close" }).textContent,
+    ).toBe("SettingsClose");
   });
 
   it("keeps block tab wrappers flush by default and forwards explicit padding", () => {

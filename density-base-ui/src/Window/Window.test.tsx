@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { Window } from "../index";
 
 describe("Window", () => {
@@ -25,5 +25,13 @@ describe("Window", () => {
     render(<Window>Loading preview</Window>);
 
     expect(screen.getByText("Loading preview")).toBeInstanceOf(HTMLElement);
+  });
+
+  it("reports dismissal only when dismissable", () => {
+    const onDismiss = vi.fn();
+    render(<Window dismissable onDismiss={onDismiss}>Preview</Window>);
+
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(onDismiss).toHaveBeenCalledTimes(1);
   });
 });

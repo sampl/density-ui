@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { PreviewCard } from "../index";
@@ -43,4 +43,25 @@ describe("PreviewCard", () => {
       ).toBeTruthy();
     },
   );
+
+  it("reports dismissal from its opt-in Close x", async () => {
+    const user = userEvent.setup();
+    const onDismiss = vi.fn();
+    render(
+      <PreviewCard
+        dismissable
+        onDismiss={onDismiss}
+        trigger={<a href="/projects/example">Project preview</a>}
+      >
+        Preview content
+      </PreviewCard>,
+    );
+
+    await user.hover(screen.getByRole("link", { name: "Project preview" }));
+    const dismiss = await screen.findByRole("button", { name: "Close" });
+    expect(dismiss.closest(".dn-base-ui-preview-card-popup")).toBeTruthy();
+    expect(dismiss.closest(".dn-base-ui-heading")).toBeNull();
+    await user.click(dismiss);
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+  });
 });

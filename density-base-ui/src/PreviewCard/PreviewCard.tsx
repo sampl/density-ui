@@ -6,6 +6,7 @@ import type {
   DensitySize,
 } from "density-css/contract";
 import "./PreviewCard.css";
+import { Close } from "../Close/Close";
 import { Heading } from "../Heading/Heading";
 
 export type PreviewCardTriggerEmphasis = DensityEmphasis;
@@ -19,6 +20,8 @@ export type PreviewCardProps = React.ComponentPropsWithoutRef<
   title?: React.ReactNode;
   subtitle?: React.ReactNode;
   children?: React.ReactNode;
+  dismissable?: boolean;
+  onDismiss?: () => void;
   padding?: PreviewCardPadding;
 };
 
@@ -28,6 +31,8 @@ export const PreviewCard = (props: PreviewCardProps) => {
     title,
     subtitle,
     children,
+    dismissable = false,
+    onDismiss,
     padding = "md",
     ...rootProps
   } = props;
@@ -44,6 +49,13 @@ export const PreviewCard = (props: PreviewCardProps) => {
             data-dn-shadow="md"
           >
             <BasePreviewCard.Arrow className="dn-base-ui-preview-card-arrow" />
+            {dismissable ? (
+              <Close
+                className="dn-base-ui-preview-card-dismiss"
+                emphasis="ghost-primary"
+                onClick={onDismiss}
+              />
+            ) : null}
             <Heading title={title} subtitle={subtitle} />
             {children}
           </BasePreviewCard.Popup>

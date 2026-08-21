@@ -129,4 +129,23 @@ describe("AlertDialog", () => {
         .classList.contains("dn-base-ui-button"),
     ).toBe(true);
   });
+
+  it("adds a Close x when dismissable", async () => {
+    const user = userEvent.setup();
+    render(
+      <AlertDialog
+        dismissable
+        trigger={<button type="button">Open alert</button>}
+      >
+        Alert content
+      </AlertDialog>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Open alert" }));
+    const dismiss = screen.getByRole("button", { name: "Close" });
+    expect(dismiss.closest(".dn-base-ui-alert-dialog-popup")).toBeTruthy();
+    expect(dismiss.closest(".dn-base-ui-heading")).toBeNull();
+    await user.click(dismiss);
+    await waitFor(() => expect(screen.queryByText("Alert content")).toBeNull());
+  });
 });

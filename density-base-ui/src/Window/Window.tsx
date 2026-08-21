@@ -1,16 +1,26 @@
 import * as React from "react";
 import type { DensityPadding } from "density-css/contract";
+import { Close } from "../Close/Close";
 import "./Window.css";
 
 export type WindowPadding = DensityPadding;
 
 export type WindowProps = React.ComponentPropsWithoutRef<"div"> & {
   padding?: WindowPadding;
+  dismissable?: boolean;
+  onDismiss?: () => void;
 };
 
 export const Window = React.forwardRef<HTMLDivElement, WindowProps>(
   (props, ref) => {
-    const { className, children, padding = "md", ...rootProps } = props;
+    const {
+      className,
+      children,
+      dismissable = false,
+      onDismiss,
+      padding = "md",
+      ...rootProps
+    } = props;
 
     const rootClassName =
       className == null
@@ -28,6 +38,13 @@ export const Window = React.forwardRef<HTMLDivElement, WindowProps>(
         data-dn-shadow="md"
         {...rootProps}
       >
+        {dismissable ? (
+          <Close
+            className="dn-base-ui-window-dismiss"
+            emphasis="ghost-primary"
+            onClick={onDismiss}
+          />
+        ) : null}
         {children}
       </div>
     );

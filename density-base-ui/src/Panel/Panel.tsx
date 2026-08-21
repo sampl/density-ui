@@ -13,6 +13,7 @@ import {
   type ScrollAreaScrollbarVisibility,
 } from "../ScrollArea/ScrollArea";
 import { View } from "../View/View";
+import { Close } from "../Close/Close";
 import "./Panel.css";
 
 export type PanelOrientation = "horizontal" | "vertical";
@@ -37,6 +38,8 @@ export type PanelProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> & {
   scrollbarVisibility?: PanelScrollbarVisibility;
   showReturnToBottom?: boolean;
   size?: PanelSize;
+  dismissable?: boolean;
+  onDismiss?: () => void;
 };
 
 export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
@@ -54,6 +57,8 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
       scrollbarVisibility = "hover",
       showReturnToBottom,
       size,
+      dismissable = false,
+      onDismiss,
       style,
       children,
       ...panelProps
@@ -75,6 +80,13 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
         data-dn-size={size}
         {...panelProps}
       >
+        {dismissable ? (
+          <Close
+            className="dn-base-ui-panel-dismiss"
+            emphasis="ghost-primary"
+            onClick={onDismiss}
+          />
+        ) : null}
         {scroll ? (
           <ScrollArea
             className="dn-base-ui-panel-scroll-area"

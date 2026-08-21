@@ -7,6 +7,7 @@ import type {
 } from "density-css/contract";
 import "./Popover.css";
 import { Button } from "../Button/Button";
+import { Close } from "../Close/Close";
 import { Heading } from "../Heading/Heading";
 
 export type PopoverButtonEmphasis = DensityEmphasis;
@@ -21,6 +22,7 @@ export type PopoverProps = React.ComponentPropsWithoutRef<
   subtitle?: React.ReactNode;
   children?: React.ReactNode;
   closeLabel?: React.ReactNode;
+  dismissable?: boolean;
   size?: PopoverButtonSize;
   padding?: PopoverPadding;
 };
@@ -32,6 +34,7 @@ export const Popover = (props: PopoverProps) => {
     subtitle,
     children,
     closeLabel,
+    dismissable = false,
     size,
     padding = "md",
     ...rootProps
@@ -52,6 +55,17 @@ export const Popover = (props: PopoverProps) => {
             data-dn-shadow="md"
           >
             <BasePopover.Arrow className="dn-base-ui-popover-arrow" />
+            {dismissable ? (
+              <BasePopover.Close
+                render={
+                  <Close
+                    className="dn-base-ui-popover-dismiss"
+                    emphasis="ghost-primary"
+                    size={size}
+                  />
+                }
+              />
+            ) : null}
             <Heading
               title={
                 title != null ? (

@@ -17,6 +17,10 @@
   white-space: nowrap;
 }
 
+.dn-base-ui-badge-dismiss {
+  flex: 0 0 auto;
+}
+
 :where([data-dn-emphasis="primary"]) .dn-base-ui-badge,
 .dn-base-ui-badge[data-dn-emphasis="primary"] {
   background: var(--dn-color-primary);

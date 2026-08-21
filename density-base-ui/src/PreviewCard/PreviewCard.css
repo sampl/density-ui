@@ -4,6 +4,14 @@
   background: var(--dn-color-surface);
   color: var(--dn-color-text);
   font-family: var(--dn-font-family);
+  position: relative;
+}
+
+.dn-base-ui-preview-card-dismiss {
+  position: absolute;
+  top: var(--dn-size-current-gap);
+  right: var(--dn-size-current-gap);
+  z-index: 1;
 }
 
 .dn-base-ui-preview-card-popup > :first-child {

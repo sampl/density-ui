@@ -11,3 +11,9 @@
   padding: var(--dn-size-padding);
   width: 100%;
 }
+
+.dn-base-ui-window-dismiss {
+  align-self: flex-start;
+  flex: 0 0 auto;
+  margin-left: auto;
+}

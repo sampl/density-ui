@@ -196,6 +196,7 @@ General component fixes
 - MacTrafficLights - make part of `Window`
 - Icons on Toolbars for ex should inherit the text color of the parent, is this a density thing or lucide thing?
 - Replace the disparate dialog, drawer, and alert action APIs with one consistent form-actions component or prop model.
+- Standardize dismissal and visibility APIs across overlays and persistent components after product use establishes the right controlled-state contract.
 - Dialog should use Close to close it, drawer and popover too
 - Inputs need prefixes and suffixes, icons (like search)
 - Support secondary text prop for checkboxes, checkbox groups, and radios

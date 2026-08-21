@@ -1,10 +1,18 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { Badge } from "../index";
 
 describe("Badge", () => {
   it("exports the public component", () => expect(Badge).toBeDefined());
+
+  it("reports dismissal only when dismissable", () => {
+    const onDismiss = vi.fn();
+    render(<Badge dismissable onDismiss={onDismiss}>Preview</Badge>);
+
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+  });
 
   it("applies its component-local anatomy class", () => {
     render(<Badge>Preview</Badge>);

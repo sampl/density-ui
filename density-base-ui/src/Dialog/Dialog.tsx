@@ -8,6 +8,7 @@ import type {
 } from "density-css/contract";
 import "./Dialog.css";
 import { Button } from "../Button/Button";
+import { Close } from "../Close/Close";
 import { Heading } from "../Heading/Heading";
 
 export type DialogButtonEmphasis = DensityEmphasis;
@@ -32,6 +33,7 @@ export type DialogProps = React.ComponentPropsWithoutRef<
   actions?: DialogAction[];
   children?: React.ReactNode;
   closeLabel?: React.ReactNode;
+  dismissable?: boolean;
   emphasis?: DialogButtonEmphasis;
   size?: DialogButtonSize;
   padding?: DialogPadding;
@@ -47,6 +49,7 @@ export const Dialog = (props: DialogProps) => {
     actions,
     children,
     closeLabel = "Close",
+    dismissable = false,
     emphasis,
     size,
     padding = "xl",
@@ -71,6 +74,17 @@ export const Dialog = (props: DialogProps) => {
           data-dn-shadow="md"
           data-dn-size={size}
         >
+          {dismissable ? (
+            <BaseDialog.Close
+              render={
+                <Close
+                  className="dn-base-ui-dialog-dismiss"
+                  emphasis="ghost-primary"
+                  size={size}
+                />
+              }
+            />
+          ) : null}
           <Heading
             title={
               title != null ? (

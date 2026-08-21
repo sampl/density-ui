@@ -8,6 +8,7 @@ import type {
 } from "density-css/contract";
 import "./Drawer.css";
 import { Button } from "../Button/Button";
+import { Close } from "../Close/Close";
 import { Heading } from "../Heading/Heading";
 
 export type DrawerButtonEmphasis = DensityEmphasis;
@@ -32,6 +33,7 @@ export type DrawerProps = React.ComponentPropsWithoutRef<
   actions?: DrawerAction[];
   children?: React.ReactNode;
   closeLabel?: React.ReactNode;
+  dismissable?: boolean;
   emphasis?: DrawerButtonEmphasis;
   size?: DrawerButtonSize;
   padding?: DrawerPadding;
@@ -47,6 +49,7 @@ export const Drawer = (props: DrawerProps) => {
     actions,
     children,
     closeLabel = "Close",
+    dismissable = false,
     emphasis,
     size,
     padding = "xl",
@@ -77,6 +80,17 @@ export const Drawer = (props: DrawerProps) => {
               className="dn-base-ui-drawer-handle"
               data-dn-radius="sm"
             />
+            {dismissable ? (
+              <BaseDrawer.Close
+                render={
+                  <Close
+                    className="dn-base-ui-drawer-dismiss"
+                    emphasis="ghost-primary"
+                    size={size}
+                  />
+                }
+              />
+            ) : null}
             <BaseDrawer.Content
               className="dn-base-ui-drawer-content"
               data-base-ui-swipe-ignore=""

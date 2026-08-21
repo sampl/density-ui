@@ -6,4 +6,4 @@ Anchored overlay content.
 
 ## Implementation details
 
-Popover uses `Heading` for its accessible title and subtitle inside a component-owned overlay surface.
+Popover uses `Heading` for its accessible title and subtitle inside a component-owned overlay surface. Set `dismissable` to add a Close x without changing its existing close action.

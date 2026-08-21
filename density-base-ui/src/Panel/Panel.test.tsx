@@ -1,9 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { fireEvent, render, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { densityGaps, densityPaddings } from "density-css/contract";
 import { Panel } from "../index";
+import { vi } from "vitest";
 
 describe("Panel", () => {
+  it("reports dismissal only when dismissable", () => {
+    const onDismiss = vi.fn();
+    render(<Panel dismissable onDismiss={onDismiss}>Panel content</Panel>);
+
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+  });
+
   it("renders Panel Density layout contracts", () => {
     const { container } = render(
       <Panel border="border" depth="2" orientation="horizontal" size="xl">

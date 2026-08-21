@@ -92,4 +92,23 @@ describe("Popover", () => {
 
     expect(screen.queryByText("Popover content")).toBeNull();
   });
+
+  it("adds a Close x only when dismissable", async () => {
+    const user = userEvent.setup();
+    render(
+      <Popover
+        dismissable
+        trigger={<button type="button">Open popover</button>}
+      >
+        Popover content
+      </Popover>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Open popover" }));
+    const dismiss = screen.getByRole("button", { name: "Close" });
+    expect(dismiss.closest(".dn-base-ui-popover-popup")).toBeTruthy();
+    expect(dismiss.closest(".dn-base-ui-heading")).toBeNull();
+    await user.click(dismiss);
+    expect(screen.queryByText("Popover content")).toBeNull();
+  });
 });

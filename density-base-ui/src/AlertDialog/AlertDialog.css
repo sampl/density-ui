@@ -45,3 +45,10 @@
 .dn-base-ui-alert-dialog-close {
   justify-self: end;
 }
+
+.dn-base-ui-alert-dialog-dismiss {
+  position: absolute;
+  top: var(--dn-size-current-gap);
+  right: var(--dn-size-current-gap);
+  z-index: 1;
+}

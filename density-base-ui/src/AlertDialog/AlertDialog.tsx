@@ -8,6 +8,7 @@ import type {
 } from "density-css/contract";
 import "./AlertDialog.css";
 import { Button } from "../Button/Button";
+import { Close } from "../Close/Close";
 import { Heading } from "../Heading/Heading";
 
 export type AlertDialogButtonEmphasis = DensityEmphasis;
@@ -35,6 +36,7 @@ export type AlertDialogProps = React.ComponentPropsWithoutRef<
   confirmAction?: AlertDialogConfirmAction;
   children?: React.ReactNode;
   cancelLabel?: React.ReactNode;
+  dismissable?: boolean;
   emphasis?: AlertDialogButtonEmphasis;
   size?: AlertDialogButtonSize;
   padding?: AlertDialogPadding;
@@ -51,6 +53,7 @@ export const AlertDialog = (props: AlertDialogProps) => {
     confirmAction,
     children,
     cancelLabel = "Cancel",
+    dismissable = false,
     emphasis,
     size,
     padding = "xl",
@@ -75,6 +78,17 @@ export const AlertDialog = (props: AlertDialogProps) => {
           data-dn-shadow="md"
           data-dn-size={size}
         >
+          {dismissable ? (
+            <BaseAlertDialog.Close
+              render={
+                <Close
+                  className="dn-base-ui-alert-dialog-dismiss"
+                  emphasis="ghost-primary"
+                  size={size}
+                />
+              }
+            />
+          ) : null}
           <Heading
             title={
               title != null ? (
