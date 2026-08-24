@@ -4,35 +4,45 @@ import { ChartFrame } from "../charts/shared/ChartFrame";
 import { ChartTooltip, useChartTooltip } from "../charts/shared/ChartTooltip";
 import type { ValueChartProps } from "../charts/shared/chartTypes";
 
-export type PieChartProps = Omit<ValueChartProps, "color"> & {
-  variant?: "doughnut" | "pie";
-};
+export type PieChartProps = Omit<ValueChartProps, "color">;
 
-export function PieChart({
-  data,
-  variant = "doughnut",
-  ...props
-}: PieChartProps) {
+export function PieChart({ data, spark = false, ...props }: PieChartProps) {
   const densitySize = props["size"];
   const emphasis = props.emphasis;
+  const padding = spark ? undefined : props.padding;
   const { tooltip, hideTooltip, showTooltip } = useChartTooltip();
   if (data.length === 0)
-    return <ChartFrame {...props} emptyMessage="No data available." />;
+    return (
+      <ChartFrame
+        {...props}
+        emptyMessage="No data available."
+        padding={padding}
+        spark={spark}
+      />
+    );
   if (
     !data.every((datum) => Number.isFinite(datum.value) && datum.value >= 0) ||
     data.every((datum) => datum.value === 0)
   )
-    return <ChartFrame {...props} emptyMessage="Chart data is invalid." />;
+    return (
+      <ChartFrame
+        {...props}
+        emptyMessage="Chart data is invalid."
+        padding={padding}
+        spark={spark}
+      />
+    );
   return (
     <ChartFrame
       {...props}
+      padding={padding}
       renderChart={({ height, width }) => {
-        const radius = Math.max(0, Math.min(width, height) / 2 - 8);
+        const radius = Math.max(0, Math.min(width, height) / 2);
         const slices = pie<(typeof data)[number]>()
           .value((datum) => datum.value)
           .padAngle(radius > 0 ? 1 / radius : 0)(data);
         const path = arc<(typeof slices)[number]>()
-          .innerRadius(variant === "doughnut" ? radius * 0.6 : 0)
+          .innerRadius(radius * 0.6)
           .outerRadius(radius);
         return (
           <svg
@@ -76,6 +86,7 @@ export function PieChart({
           </svg>
         );
       }}
+      spark={spark}
     >
       <ChartTooltip
         densitySize={densitySize}

@@ -221,6 +221,7 @@ More mobile support
 Charts
 
 - Charts render nothing but a loading spinner until client JS measures their real width; pages that never hydrate (e.g. static SSR-only previews) show that spinner indefinitely instead of a chart.
+- PieChart - Add a solid pie variant.
 
 New components
 

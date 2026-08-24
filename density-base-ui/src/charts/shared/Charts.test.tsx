@@ -563,15 +563,30 @@ describe("charts", () => {
     );
   });
 
-  it("defaults pie charts to doughnuts and supports pie mode", () => {
-    const { container, rerender } = render(
+  it("renders pie chart slices", () => {
+    const { container } = render(
       <PieChart aria-label="Pie" data={valueData} />,
     );
     expect(container.querySelector("path")?.getAttribute("d")).toContain("A");
-    rerender(<PieChart aria-label="Pie" data={valueData} variant="pie" />);
     expect(
       container.querySelectorAll('[data-dn-chart-mark="pie"]'),
     ).toHaveLength(2);
+  });
+
+  it("fills the spark frame without outer padding", () => {
+    const { container } = render(
+      <PieChart aria-label="Pie" data={valueData} padding="lg" spark />,
+    );
+
+    expect(
+      container
+        .querySelector(".dn-base-ui-chart")
+        ?.getAttribute("data-dn-padding"),
+    ).toBeNull();
+    expect(container.querySelector("svg")?.getAttribute("height")).toBe("16");
+    expect(
+      container.querySelector('[data-dn-chart-mark="pie"]')?.getAttribute("d"),
+    ).toContain("A");
   });
 
   it("renders each distinct histogram observation as a thin counted bar", () => {
