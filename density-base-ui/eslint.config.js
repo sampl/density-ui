@@ -23,4 +23,17 @@ export default tseslint.config(
       "density-base-ui/no-uncontrolled-component-props": "error",
     },
   },
+  {
+    files: ["preview/**/*.{ts,tsx}"],
+    rules: {
+      "density/no-rogue-inline-style-tokens": "error",
+      "density/no-ui-text-style-overrides": [
+        "error",
+        {
+          allowedStyleNames: ["code", "editor", "terminal", "table"],
+        },
+      ],
+      "density-base-ui/no-uncontrolled-component-props": "warn",
+    },
+  },
 );

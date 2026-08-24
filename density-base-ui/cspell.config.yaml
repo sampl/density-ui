@@ -1,15 +1,23 @@
 words:
+  - Lagerfeld
   - borderless
+  - collab
   - Combobox
   - dismissable
   - gridline
   - gridlines
+  - intraday
+  - lucide
   - navigations
   - nums
   - pressable
   - roundedness
   - scrollbars
+  - sparkline
+  - sparklines
   - clickable
   - clickables
   - typable
   - typables
+ignorePaths:
+  - preview/dist

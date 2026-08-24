@@ -16,6 +16,8 @@
   line-height: var(--dn-size-current-line);
   padding: 0 calc(var(--dn-size-current-height) * 0.3125);
   text-align: left;
+  color: var(--dn-color-text);
+  text-decoration: none;
 }
 
 .dn-base-ui-list-item[data-dn-clickable][data-dn-size] {

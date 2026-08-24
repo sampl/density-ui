@@ -4,7 +4,9 @@ React components built with Base UI for Density, a design system for data-dense 
 
 ## Local preview
 
-This package has no dev site of its own. Run `pnpm start` from `density-www` and check its components pages to preview changes.
+Use the internal component gallery first when changing this package: run `pnpm preview` from this package. Its Vite source lives in `preview/`. It renders every built component and its finite visual and meaningful interaction states from the authoritative component index, gives every component its own page, and is the preferred preview surface for agents and contributors. Its alphabetical sidebar and Cmd/Ctrl-K command palette make it quick to jump to a component.
+
+The gallery is an internal development dashboard, like `density-examples`; it is not user-facing. `density-www` is Density's user-facing website and documentation. Keep its focused documentation examples when public documentation needs them, but do not use it as the primary component-change preview workflow.
 
 ## Architecture
 
@@ -134,6 +136,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 Future components should keep the public API high-level:
 
 - Any new components need corresponding docs in the documentation package
+- Any new built component needs a gallery manifest entry and representative gallery demo before it is added to the component index
 - Start with the smallest prop shape that covers the docs example
 - Prefer item objects over JSX children for repeated rows, options, tabs, and menu items
 - Keep Base UI primitive props internal unless exposing them is necessary for controlled state or accessibility

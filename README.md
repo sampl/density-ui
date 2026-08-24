@@ -6,6 +6,9 @@ The main package for Density, a design system for data-dense user interfaces. Th
 
 - `/density-css` - shared token and attribute-driven presentation API for Density
 - `/density-base-ui` - accessible React components that consume Density CSS and own their Base UI-specific anatomy styles
+- `/density-base-ui/preview` - Vite source for the internal `density-base-ui` component preview; run `pnpm preview` in `density-base-ui` to inspect every built component and its representative variants
+
+The `density-base-ui` preview and the root-level `density-examples` package are internal development dashboards. `density-www` is the user-facing Density website and documentation.
 
 ## File conventions
 
