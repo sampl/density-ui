@@ -189,6 +189,16 @@ module.exports = {
 
 remove the gap between the textarea and buttons on chat input component
 
+### Generated component API docs
+
+- Define a versioned, package-owned component API metadata contract with one row per public Density prop: name, TypeScript type, requiredness, literal values, default, rendered attribute or style behavior, inherited/passthrough status, and a concise human-authored description where code cannot explain the API. Keep public docs prose and focused examples hand-authored.
+- Prototype a read-only TypeScript Compiler API extractor over the public `density-base-ui` component index and representative components. Establish explicit rules for aliases, intersections, inherited Base UI/native props, controlled-state exclusions, function/object props, derived defaults, and values whose runtime behavior cannot be safely inferred; emit diagnostics rather than guessed metadata. TypeScript is already a package dependency, but the extractor may need an explicit program because the library and preview use different TypeScript configs.
+- Add extractor fixtures and tests, then compare its generated metadata with the current MDX API tables for a small representative set: a simple control, overlay, collection, and chart. Resolve intentional differences before any bulk migration.
+- Make `density-base-ui` the source of generated metadata and expose a stable machine-readable artifact or API for workspace consumers. Drive the `density-www` API tab through a shared props-table renderer while preserving its existing `DocsTabs` structure and component-index membership checks.
+- Replace `preview/documentedProps.ts` raw-MDX regex parsing with the same metadata so preview variations and published API rows cannot drift. Retain bespoke preview demos for behavior, children, callbacks, and meaningful interaction states.
+- Migrate component pages incrementally, including a clear passthrough/inherited section rather than expanding every Base UI/native prop. Review generated rows and maintain per-prop editorial descriptions and default caveats.
+- Add CI checks that fail on stale metadata, undocumented built components, unexpected public-prop changes, invalid or missing docs annotations, and preview/docs membership or finite-variant drift. Run package type, lint, spellcheck, format, and unit checks after each migration batch.
+
 Big questions
 
 - Evaluate `mix-blend-mode` for translucent borders and skeletons after their depth-responsive tokens have seen product use.
