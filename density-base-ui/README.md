@@ -227,6 +227,45 @@ General component fixes
 - Support Tree gaps and child hairlines simultaneously.
 - `Table` still needs sorting, bulk/multiselect row selection, and row-highlighting parity with `ListItem`'s emphasis-driven hover for selection states (see the matching `density-css` TODO for table row highlighting)
 
+More component fixes
+
+- Accordion should take a header padding and panel padding props, just like we do header depth and panel depth. Accordion size should affect the accordion content too. Right now the accordion content doesn't seem to be affected by the size prop.
+- Dismissible alerts should put the X on the far right side, not in line with the content.
+- Chart axes should use the step-down size from the current size for the size of their axes labels. That is, if the chart is medium, the axes labels should be size small.
+- Avatar sizes aren't appearing correctly in the Density-Base-UI preview package, but they do seem to work on Density-WWW
+- Badges should have font weight 400
+- button colors don't seem to be coming through on density-base-ui preview colors page. they work on density-www though
+- the chat message examples in the density-base-ui preview don't include timestamps, please add. see density-examples AI chat for examples
+- density-base-ui preview checkbox examples seem to have both Sizes and "size" prop demos, why both? are there two props?
+- close buttons should never stretch to fill space, always keep their aspect ratio
+- clicking an "Open" button on the Command example in density-base-ui preview doesn't open the command window
+- please add more content to the children of "Content" in density-base-ui preview, see density-www for a good example. please ensure the children use the secondary text color for their main text while we're at it
+- where we use "Scrollable content" in density-base-ui preview, use multiple lines of text so we can see it better
+- don't accept a children prop for Skeleton component and remove skeleton children from density-base-ui preview
+- close buttons should never stretch to fill space, always keep their aspect ratio
+- The shared square-button behavior now fixes width to match the current Density height. Browser-verified in the Close gallery; focused tests, typecheck, formatting, spellcheck, and diff checks pass.
+- clicking an "Open" button on the Command example in density-base-ui preview doesn't open the command window
+- please add more content to the children of "Content" in density-base-ui preview, see density-www for a good example. please ensure the children use the secondary text color for their main text while we're at it
+- where we use "Scrollable content" in density-base-ui preview, use multiple lines of text so we can see it better
+- don't accept a children prop for Skeleton component and remove skeleton children from density-base-ui preview
+- indensity-base-ui preview, spinner should have a label prop with various options too, esp in the orientation exampel
+- stat exampels do not appear at all in density-base-ui preview
+- add a padding prop to the table class and each row cell item. the overall padding should affect the table wrapper, and the cell item padding should affect each cell
+- the toast component seems to have lost its padding in density-base-ui preview but not density-www, please fix
+- use Skeletons in toolbar examples in density-base-ui preview a la density-www
+- please edit the Command component in density-base-ui to position roughly 20% from the top of the screen, and not shift down as suggestions are added and removed. it should also have the most aggressive shadow we currently have.
+- clicking "Open" on the density-base-ui preview command examples doesn't open any window, please verify in browser and fix
+- replace "Dialog content" with a Skeleton component.
+- For badges, replace "Representative content" with "Badge"
+- for ChatMessage, move the timestamp row outside of the container with the background for user messages.
+- remove "representative content" from the Dot component examples in density-base-ui preview. if they are being passed as children to Dot, remove the children prop from Dot if possible
+- use Skeleton in the examples for Panel in density-base-ui preview instead of "Representative content"
+- all examples for Timeline in density-base-ui preview should have 3+ entries
+- toasts in density-base-ui preview don't have padding, please verify in browser density-base-ui preview
+- use skeletons instead of "Representative content" for the View examples in density-base-ui preview
+- also use skeletons in density-base-ui preview for the Window examples. window close "x" buttons that appear when dismissable is passed should appear in the upper right like on Popover. The Popover examples show no "x" except for the dismissable examples, but then both true and false show the "X"
+- show more props for pagination examples in density-base-ui preview
+
 More mobile support
 
 - Tests? What?
