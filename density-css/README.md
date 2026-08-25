@@ -149,6 +149,12 @@ export default {
 
 - Update this readme to be broken out by config variables, available variables, and general properties like size.
 
+Colors
+
+- Change red button color to be darker
+- Support a color prop for table items and color table contents with that color accordingly. Ensure that alerts and toasts with a color prop have colored title and subtitles too
+- Need a subtler hover state color var for accordion headers, list items, trees on hover
+
 ### Packaging
 
 - Decide whether `density-base-ui` and `density-css` should ship one shared user-facing skill. `density-css` currently excludes its `skills` directory from its package distribution, so resolve that contract first.

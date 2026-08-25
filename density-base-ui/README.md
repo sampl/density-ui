@@ -213,8 +213,19 @@ Big questions
 
 - Evaluate `mix-blend-mode` for translucent borders and skeletons after their depth-responsive tokens have seen product use.
 
+Padding
+
+- Reduce the amount of padding on the close button
+- i want to reduce the amount of padding that appears on tabs by default
+- more horizontal padding on tooltip
+- list items need smaller line-height and gap between items
+- buttons smaller padding?
+
 General component fixes
 
+- Use ScrollArea to support overflow scrolling on tabs and navigation
+- Select should not cover click target when open
+- ListItem - move to List? should be able to use the keyboard to navigate a List
 - Chart - Combine `AreaChart`, `BarChart`, `Histogram`, `LineChart`, `PieChart`, and `ScatterPlot` into one `Chart` component.
 - Resize - show example with real library for resizing
 - Tabs - support an IDE-style close button through a `dismissable` prop, with valid sibling tab and close controls rather than nested buttons.
