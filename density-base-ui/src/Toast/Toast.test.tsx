@@ -25,6 +25,23 @@ describe("Toast", () => {
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 
+  it("anchors its dismiss control at the toast's upper right", () => {
+    const stylesheet = readFileSync(
+      resolve(process.cwd(), "src/Toast/Toast.css"),
+      "utf8",
+    );
+    render(<Toast dismissable title="Title" />);
+
+    expect(
+      screen
+        .getByRole("button", { name: "Close" })
+        .classList.contains("dn-base-ui-toast__dismiss"),
+    ).toBe(true);
+    expect(stylesheet).toMatch(
+      /\.dn-base-ui-toast__dismiss\s*\{[^}]*position: absolute;[^}]*top: var\(--dn-size-current-gap\);[^}]*right: var\(--dn-size-current-gap\);[^}]*z-index: 1;/s,
+    );
+  });
+
   it("uses the requested size and depth", () => {
     render(<Toast color="destructive" depth="4" size="lg" title="Title" />);
     expect(screen.getByRole("status").getAttribute("data-dn-color")).toBe(

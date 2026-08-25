@@ -66,6 +66,7 @@ export function Toast({
       )}
       {dismissable && (
         <Close
+          className="dn-base-ui-toast__dismiss"
           emphasis="ghost-primary"
           onClick={() => onOpenChange?.(false)}
           size={size}

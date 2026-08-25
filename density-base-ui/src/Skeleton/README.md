@@ -8,4 +8,4 @@ Loading placeholders for pending content.
 
 - Skeleton renders a decorative, size-aware loading placeholder.
 - It has no children; use it as a self-closing placeholder.
-- It fills its available width at control height by default; use `pulse={false}` for a static placeholder.
+- It fills its available width at control height by default and is static unless callers set `pulse`.

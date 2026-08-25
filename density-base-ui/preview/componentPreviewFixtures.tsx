@@ -8,22 +8,6 @@ import {
   View,
 } from "density-base-ui";
 
-const items = [
-  { value: "first", label: "First" },
-  { value: "second", label: "Second" },
-  { value: "disabled", label: "Disabled", disabled: true },
-];
-const chartData = [
-  { x: "Mon", y: 12 },
-  { x: "Tue", y: 18 },
-  { x: "Wed", y: 15 },
-];
-const valueData = [
-  { label: "Alpha", value: 24 },
-  { label: "Beta", value: 16 },
-  { label: "Gamma", value: 9 },
-];
-
 /** Representative content and controlled callbacks required to render a component. */
 export function getComponentPreviewProps(id: string): Record<string, unknown> {
   const button = <button type="button">Open</button>;
@@ -63,35 +47,55 @@ export function getComponentPreviewProps(id: string): Record<string, unknown> {
     case "scatter-plot":
       return {
         "aria-label": "Weekly activity",
-        data: chartData,
+        data: [
+          { x: "Mon", y: 12 },
+          { x: "Tue", y: 18 },
+          { x: "Wed", y: 15 },
+        ],
         height: 160,
         title: "Activity",
       };
     case "bar-chart":
       return {
         "aria-label": "Weekly activity",
-        data: valueData,
+        data: [
+          { label: "Alpha", value: 24 },
+          { label: "Beta", value: 16 },
+          { label: "Gamma", value: 9 },
+        ],
         height: 160,
         title: "Activity",
       };
     case "histogram":
       return {
         "aria-label": "Distribution",
-        data: chartData.map((point) => point.y),
+        data: [
+          { x: "Mon", y: 12 },
+          { x: "Tue", y: 18 },
+          { x: "Wed", y: 15 },
+        ].map((point) => point.y),
         height: 160,
         title: "Distribution",
       };
     case "pie-chart":
       return {
         "aria-label": "Share",
-        data: valueData,
+        data: [
+          { label: "Alpha", value: 24 },
+          { label: "Beta", value: 16 },
+          { label: "Gamma", value: 9 },
+        ],
         height: 160,
         title: "Share",
       };
     case "radio-group":
       return {
         "aria-label": "Options",
-        items,
+        items: [
+          { value: "first", label: "First" },
+          { value: "second", label: "Second" },
+          { value: "disabled", label: "Disabled", disabled: true },
+        ],
         value: "first",
         onValueChange: onChange,
       };
@@ -123,13 +127,21 @@ export function getComponentPreviewProps(id: string): Record<string, unknown> {
     case "checkbox-group":
       return {
         "aria-label": "Options",
-        items,
+        items: [
+          { value: "first", label: "First" },
+          { value: "second", label: "Second" },
+          { value: "disabled", label: "Disabled", disabled: true },
+        ],
         value: ["first"],
         onValueChange: onChange,
       };
     case "combobox":
       return {
-        items,
+        items: [
+          { value: "first", label: "First" },
+          { value: "second", label: "Second" },
+          { value: "disabled", label: "Disabled", disabled: true },
+        ],
         value: "first",
         onValueChange: onChange,
         label: "Choice",
@@ -213,7 +225,11 @@ export function getComponentPreviewProps(id: string): Record<string, unknown> {
       return { label: "Loading results" };
     case "select":
       return {
-        items,
+        items: [
+          { value: "first", label: "First" },
+          { value: "second", label: "Second" },
+          { value: "disabled", label: "Disabled", disabled: true },
+        ],
         value: "first",
         onValueChange: onChange,
         triggerLabel: "Choose",
@@ -277,9 +293,23 @@ export function getComponentPreviewProps(id: string): Record<string, unknown> {
       };
     case "toolbar":
       return {
-        childrenStart: <ToolbarSkeletonGroup />,
-        childrenMiddle: <ToolbarMiddleSkeleton />,
-        childrenEnd: <ToolbarSkeletonGroup />,
+        childrenStart: (
+          <>
+            <Skeleton style={{ width: "var(--dn-size-current-height)" }} />
+            <Skeleton style={{ width: "var(--dn-size-current-height)" }} />
+          </>
+        ),
+        childrenMiddle: (
+          <Skeleton
+            style={{ width: "calc(var(--dn-size-current-height) * 5)" }}
+          />
+        ),
+        childrenEnd: (
+          <>
+            <Skeleton style={{ width: "var(--dn-size-current-height)" }} />
+            <Skeleton style={{ width: "var(--dn-size-current-height)" }} />
+          </>
+        ),
       };
     case "tooltip":
       return { trigger: button, content: "Helpful tooltip" };
@@ -308,20 +338,6 @@ export function getComponentPreviewProps(id: string): Record<string, unknown> {
           id === "heading" ? "Component heading" : "Representative content",
       };
   }
-}
-
-function ToolbarSkeletonGroup() {
-  return (
-    <>
-      <Skeleton style={{ width: "var(--dn-size-current-height)" }} />
-      <Skeleton style={{ width: "var(--dn-size-current-height)" }} />
-    </>
-  );
-}
-function ToolbarMiddleSkeleton() {
-  return (
-    <Skeleton style={{ width: "calc(var(--dn-size-current-height) * 5)" }} />
-  );
 }
 
 export function CommandPreviewFixture() {

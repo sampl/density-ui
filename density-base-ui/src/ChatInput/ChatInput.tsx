@@ -22,7 +22,7 @@ const wrapperStyle: React.CSSProperties = {
   display: "flex",
   flexDirection: "column",
   alignItems: "stretch",
-  gap: "0.5rem",
+  gap: 0,
   boxSizing: "border-box",
   width: "100%",
 };

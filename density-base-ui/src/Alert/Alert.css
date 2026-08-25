@@ -6,9 +6,10 @@
   font-family: var(--dn-font-family);
   font-size: var(--dn-size-current-font);
   gap: var(--dn-size-current-gap);
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   line-height: var(--dn-size-current-line);
   padding: var(--dn-size-padding);
+  position: relative;
   width: 100%;
 }
 
@@ -27,5 +28,8 @@
 }
 
 .dn-base-ui-alert__dismiss {
-  justify-self: end;
+  position: absolute;
+  top: var(--dn-size-current-gap);
+  right: var(--dn-size-current-gap);
+  z-index: 1;
 }

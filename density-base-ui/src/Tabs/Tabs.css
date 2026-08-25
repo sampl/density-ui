@@ -81,6 +81,7 @@
 .dn-base-ui-tabs-item[data-dn-clickable] .dn-base-ui-tabs-tab {
   border-color: transparent;
   background: transparent;
+  color: inherit;
 }
 
 .dn-base-ui-tabs-dismiss {

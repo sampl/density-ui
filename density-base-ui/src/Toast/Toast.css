@@ -4,11 +4,12 @@
   color: var(--dn-color-text);
   display: grid;
   gap: var(--dn-size-current-gap);
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   max-width: 100%;
   min-width: 24rem;
   padding-block: var(--dn-size-padding);
   padding-inline: calc(var(--dn-size-padding) * 2);
+  position: relative;
 }
 
 .dn-base-ui-toast[data-dn-color] {
@@ -39,6 +40,13 @@
 }
 .dn-base-ui-toast__end {
   justify-self: end;
+}
+
+.dn-base-ui-toast__dismiss {
+  position: absolute;
+  top: var(--dn-size-current-gap);
+  right: var(--dn-size-current-gap);
+  z-index: 1;
 }
 
 @keyframes dn-base-ui-toast-enter {

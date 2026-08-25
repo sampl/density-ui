@@ -13,7 +13,7 @@ export type SkeletonProps = Omit<
 };
 
 export const Skeleton = React.forwardRef<HTMLSpanElement, SkeletonProps>(
-  function Skeleton({ className, pulse = true, size, ...props }, ref) {
+  function Skeleton({ className, pulse = false, size, ...props }, ref) {
     const spanProps: React.HTMLAttributes<HTMLSpanElement> = { ...props };
     delete spanProps.children;
     const skeletonClassName = className

@@ -5,13 +5,13 @@ import { describe, expect, it } from "vitest";
 import { Skeleton, type SkeletonProps } from "../index";
 
 describe("Skeleton", () => {
-  it("renders as a decorative, pulsing placeholder by default", () => {
+  it("renders as a decorative, static placeholder by default", () => {
     const { container } = render(<Skeleton />);
     const skeleton = container.querySelector(".dn-base-ui-skeleton");
 
     expect(skeleton?.tagName).toBe("SPAN");
     expect(skeleton?.getAttribute("aria-hidden")).toBe("true");
-    expect(skeleton?.getAttribute("data-dn-pulse")).toBe("true");
+    expect(skeleton?.getAttribute("data-dn-pulse")).toBe("false");
   });
 
   it("does not accept or render children", () => {
@@ -25,11 +25,11 @@ describe("Skeleton", () => {
     expect(container.textContent).toBe("");
   });
 
-  it("supports static placeholders and explicit sizes", () => {
-    const { container } = render(<Skeleton pulse={false} size="lg" />);
+  it("supports pulsing placeholders and explicit sizes", () => {
+    const { container } = render(<Skeleton pulse size="lg" />);
     const skeleton = container.querySelector(".dn-base-ui-skeleton");
 
-    expect(skeleton?.getAttribute("data-dn-pulse")).toBe("false");
+    expect(skeleton?.getAttribute("data-dn-pulse")).toBe("true");
     expect(skeleton?.getAttribute("data-dn-size")).toBe("lg");
   });
 

@@ -40,6 +40,12 @@ describe("Tabs", () => {
     expect(onValueChange).not.toHaveBeenCalled();
   });
 
+  it("keeps dismissable tab labels in the wrapper clickable color", () => {
+    expect(tabsStyles).toMatch(
+      /\.dn-base-ui-tabs-item\[data-dn-clickable\]\s+\.dn-base-ui-tabs-tab\s*\{[^}]*color:\s*inherit;/s,
+    );
+  });
+
   it("gives button tabs component-owned clickable geometry", () => {
     render(<Tabs aria-label="Example tabs" items={items} value="overview" />);
 

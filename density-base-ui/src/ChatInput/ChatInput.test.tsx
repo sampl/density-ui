@@ -12,6 +12,11 @@ describe("ChatInput", () => {
     expect(composer.getAttribute("data-dn-padding")).toBe("md");
     expect(composer.getAttribute("data-dn-radius")).toBe("sm");
     expect(composer.style.padding).toBe("var(--dn-size-padding)");
+    expect(composer.style.gap).toBe("0");
+    expect(
+      screen.getByRole("button", { name: "Send message" }).parentElement?.style
+        .gap,
+    ).toBe("0.5rem");
   });
 
   it("passes emphasis to the composer wrapper", () => {

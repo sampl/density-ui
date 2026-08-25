@@ -25,6 +25,7 @@
   },
   "scripts": {
     "ts": "tsc --noEmit",
+    "start": "pnpm preview",
     "preview": "vite --config vite.preview.config.ts --host",
     "preview:build": "tsc --project tsconfig.preview.json --noEmit && vite build --config vite.preview.config.ts",
     "preview:test": "vitest run --config vitest.preview.config.ts",

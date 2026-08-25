@@ -45,12 +45,11 @@ export function Alert({
         <div className="dn-base-ui-alert__end">{childrenEnd}</div>
       )}
       {dismissable && (
-        <div className="dn-base-ui-alert__dismiss">
-          <Close
-            emphasis="ghost-primary"
-            onClick={() => onOpenChange?.(false)}
-          />
-        </div>
+        <Close
+          className="dn-base-ui-alert__dismiss"
+          emphasis="ghost-primary"
+          onClick={() => onOpenChange?.(false)}
+        />
       )}
     </div>
   );

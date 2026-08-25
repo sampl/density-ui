@@ -14,6 +14,7 @@ const wideComponentIds = new Set([
   "line-chart",
   "pie-chart",
   "scatter-plot",
+  "view",
 ]);
 
 /** Renders one gallery route using its registered component, fixtures, and variants. */

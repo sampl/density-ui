@@ -127,6 +127,18 @@ describe("Gallery", () => {
     expect((dialogProps.children as { type: unknown }).type).toBe(Skeleton);
   });
 
+  it("renders View preview instances as full-width rows", () => {
+    window.location.hash = "#view";
+    const { container } = render(<Gallery />);
+
+    const instanceWrapper = container.querySelector(
+      "[data-gallery-variant] > [data-dn-layout] > [data-dn-layout]",
+    ) as HTMLElement;
+
+    expect(instanceWrapper.style.flex).toBe("1 1 100%");
+    expect(instanceWrapper.style.minWidth).toBe("0");
+  });
+
   it("uses concise decorative and timeline fixtures", () => {
     window.location.hash = "#dot";
     const { unmount } = render(<Gallery />);

@@ -199,15 +199,7 @@ module.exports = {
 
 ### Public beta
 
-remove the gap between the textarea and buttons on chat input component
-
 Check progress toward my goal of eliminating custom css from components and using density core only
-
-Skeleton should not be pulsing by default
-
-Toast and Alert should have their dismissable Close components in the upper right right like other components
-
-Tabs have blue text on ios only
 
 Generated component API docs
 
@@ -250,6 +242,7 @@ More component fixes
 - Combobox example won't load at all in the density-base-ui preview
 - Fade example is broken, prob needs a position: relative somewhere
 - add tests to the density-base-ui demos for various conditions besides literal props. for ex, button should be tested as a type=button, type=submit, anchor, span, div, etc.
+- Add more sizes to avatar
 
 More mobile support
 

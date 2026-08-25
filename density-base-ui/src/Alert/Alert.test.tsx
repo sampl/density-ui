@@ -22,17 +22,17 @@ describe("Alert", () => {
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 
-  it("anchors its dismiss control at the end of the alert row", () => {
+  it("anchors its dismiss control at the alert's upper right", () => {
     const alertStyles = readFileSync("./src/Alert/Alert.css", "utf8");
     render(<Alert dismissable>Message</Alert>);
 
     expect(
       screen
         .getByRole("button", { name: "Close" })
-        .parentElement?.classList.contains("dn-base-ui-alert__dismiss"),
+        .classList.contains("dn-base-ui-alert__dismiss"),
     ).toBe(true);
     expect(alertStyles).toMatch(
-      /\.dn-base-ui-alert__dismiss\s*\{\s*justify-self: end;\s*\}/,
+      /\.dn-base-ui-alert__dismiss\s*\{[^}]*position: absolute;[^}]*top: var\(--dn-size-current-gap\);[^}]*right: var\(--dn-size-current-gap\);[^}]*z-index: 1;/s,
     );
   });
 
