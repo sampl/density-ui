@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import { beforeAll, describe, expect, it } from "vitest";
 
-import { Toggle, ToggleGroup } from "./index";
+import { Label, Toggle, ToggleGroup } from "./index";
 
 const densitySizes = [
   "2xs",
@@ -31,6 +31,10 @@ const controlSizeTokens = [
 const densityThemeCss = readFileSync("../density-css/src/theme.css", "utf8");
 const densityInternalCss = readFileSync(
   "../density-css/src/internal.css",
+  "utf8",
+);
+const densityEmphasisCss = readFileSync(
+  "../density-css/src/emphasis.css",
   "utf8",
 );
 
@@ -98,28 +102,6 @@ const currentControlSizeTokenValues = (element: HTMLElement) => {
   return Object.fromEntries(values);
 };
 
-const matchedControlSizeDeclarations = (element: HTMLElement) => {
-  const declarations = new Map<string, string[]>(
-    controlSizeProperties.map((property) => [property, []]),
-  );
-
-  for (const rule of cssRules()) {
-    if (!elementMatches(element, rule.selectorText)) {
-      continue;
-    }
-
-    for (const property of controlSizeProperties) {
-      const value = rule.style.getPropertyValue(property);
-
-      if (value !== "") {
-        declarations.get(property)?.push(value);
-      }
-    }
-  }
-
-  return Object.fromEntries(declarations);
-};
-
 type Specificity = readonly [number, number, number];
 
 const selectorSpecificity = (selectorText: string): Specificity => {
@@ -138,6 +120,28 @@ const selectorSpecificity = (selectorText: string): Specificity => {
       .match(/\b[a-z][\w-]*\b/gi)?.length ?? 0;
 
   return [idCount, classLikeCount, typeCount];
+};
+
+const splitSelectorList = (selectorText: string) => {
+  const selectors: string[] = [];
+  let parenthesisDepth = 0;
+  let selectorStart = 0;
+
+  for (let index = 0; index < selectorText.length; index += 1) {
+    const character = selectorText[index];
+
+    if (character === "(") {
+      parenthesisDepth += 1;
+    } else if (character === ")") {
+      parenthesisDepth -= 1;
+    } else if (character === "," && parenthesisDepth === 0) {
+      selectors.push(selectorText.slice(selectorStart, index).trim());
+      selectorStart = index + 1;
+    }
+  }
+
+  selectors.push(selectorText.slice(selectorStart).trim());
+  return selectors;
 };
 
 const compareSpecificity = (
@@ -159,8 +163,7 @@ const matchingSelectorSpecificity = (
   element: HTMLElement,
   selectorText: string,
 ) => {
-  const matchingSelectors = selectorText
-    .split(",")
+  const matchingSelectors = splitSelectorList(selectorText)
     .map((selector) => selector.trim())
     .filter((selector) => elementMatches(element, selector));
 
@@ -223,6 +226,30 @@ const winningDeclarations = <Property extends string>(
 const winningControlSizeDeclarations = (element: HTMLElement) =>
   winningDeclarations(element, controlSizeProperties);
 
+const inheritedNativeDeclarations = <Property extends string>(
+  element: HTMLElement,
+  properties: readonly Property[],
+) => {
+  const declarations = new Map<Property, string>();
+
+  for (const inheritedElement of inheritedElements(element)) {
+    const inheritedDeclarations = winningDeclarations(
+      inheritedElement as HTMLElement,
+      properties,
+    );
+
+    for (const property of properties) {
+      const value = inheritedDeclarations[property];
+
+      if (value !== undefined) {
+        declarations.set(property, value);
+      }
+    }
+  }
+
+  return Object.fromEntries(declarations);
+};
+
 describe("clickable styles", () => {
   it("separates public size primitives from derived size context", () => {
     expect(densityThemeCss).toContain("--dn-size-md-font: 0.875rem;");
@@ -260,9 +287,6 @@ describe("clickable styles", () => {
       expect(currentControlSizeTokenValues(inheritedToggle)).toEqual(
         currentControlSizeTokenValues(explicitToggle),
       );
-      expect(matchedControlSizeDeclarations(inheritedToggle)).toEqual(
-        matchedControlSizeDeclarations(explicitToggle),
-      );
     },
   );
 
@@ -291,12 +315,119 @@ describe("clickable styles", () => {
     expect(currentControlSizeTokenValues(overrideToggle)).toEqual(
       currentControlSizeTokenValues(explicitToggle),
     );
-    expect(matchedControlSizeDeclarations(overrideToggle)).toEqual(
-      matchedControlSizeDeclarations(explicitToggle),
-    );
     expect(winningControlSizeDeclarations(overrideToggle)).toEqual(
       winningControlSizeDeclarations(explicitToggle),
     );
+  });
+
+  it("inherits native typography from size and font-family scopes", () => {
+    render(
+      <div data-dn-font-family="mono" data-dn-size="lg">
+        <span>Raw inherited text</span>
+      </div>,
+    );
+
+    const rawText = screen.getByText("Raw inherited text");
+    const typographyProperties = [
+      "font-family",
+      "font-size",
+      "line-height",
+    ] as const;
+
+    expect(winningDeclarations(rawText, typographyProperties)).toEqual({});
+    expect(inheritedNativeDeclarations(rawText, typographyProperties)).toEqual({
+      "font-family": "var(--dn-font-family-mono)",
+      "font-size": "var(--dn-size-current-font)",
+      "line-height": "var(--dn-size-current-line)",
+    });
+    expect(currentControlSizeTokenValues(rawText)).toMatchObject({
+      "--dn-size-current-font": "var(--dn-size-lg-font)",
+      "--dn-size-current-line": "var(--dn-size-lg-line)",
+    });
+  });
+
+  it("uses a nested typography scope in preference to its ancestor", () => {
+    render(
+      <div data-dn-size="lg">
+        <div data-dn-font-family="default" data-dn-size="sm">
+          <span>Nested raw text</span>
+        </div>
+      </div>,
+    );
+
+    const rawText = screen.getByText("Nested raw text");
+
+    expect(currentControlSizeTokenValues(rawText)).toMatchObject({
+      "--dn-size-current-font": "var(--dn-size-sm-font)",
+      "--dn-size-current-line": "var(--dn-size-sm-line)",
+    });
+    expect(inheritedNativeDeclarations(rawText, ["font-family"])).toEqual({
+      "font-family": "var(--dn-font-family)",
+    });
+  });
+
+  it("inherits normal depth color for status labels and currentColor icons", () => {
+    const emphasisStyle = document.createElement("style");
+    emphasisStyle.textContent = densityEmphasisCss;
+    document.head.append(emphasisStyle);
+
+    try {
+      render(
+        <div data-dn-depth="1">
+          <Label>Footer status</Label>
+          <svg aria-label="Footer status icon">
+            <path stroke="currentColor" />
+          </svg>
+        </div>,
+      );
+
+      const label = screen.getByText("Footer status");
+      const icon = screen.getByLabelText("Footer status icon");
+      const colorProperties = ["color"] as const;
+
+      expect(label.hasAttribute("data-dn-emphasis")).toBe(false);
+      expect(winningDeclarations(label, colorProperties)).toEqual({});
+      expect(winningDeclarations(icon, colorProperties)).toEqual({});
+      expect(inheritedNativeDeclarations(label, colorProperties)).toEqual({
+        color: "var(--dn-color-text)",
+      });
+      expect(inheritedNativeDeclarations(icon, colorProperties)).toEqual({
+        color: "var(--dn-color-text)",
+      });
+      expect(icon.querySelector("path")?.getAttribute("stroke")).toBe(
+        "currentColor",
+      );
+    } finally {
+      emphasisStyle.remove();
+    }
+  });
+
+  it("keeps explicit secondary and tertiary emphasis as local color overrides", () => {
+    const emphasisStyle = document.createElement("style");
+    emphasisStyle.textContent = densityEmphasisCss;
+    document.head.append(emphasisStyle);
+
+    try {
+      render(
+        <div data-dn-depth="1">
+          <Label emphasis="secondary">Secondary status</Label>
+          <Label emphasis="ghost-tertiary">Tertiary status</Label>
+        </div>,
+      );
+
+      const secondaryStatus = screen.getByText("Secondary status");
+      const tertiaryStatus = screen.getByText("Tertiary status");
+      const colorProperties = ["color"] as const;
+
+      expect(winningDeclarations(secondaryStatus, colorProperties)).toEqual({
+        color: "var(--dn-color-text-secondary)",
+      });
+      expect(winningDeclarations(tertiaryStatus, colorProperties)).toEqual({
+        color: "var(--dn-color-text-tertiary)",
+      });
+    } finally {
+      emphasisStyle.remove();
+    }
   });
 
   it("keeps clickable anchor colors ahead of a later generic anchor reset", () => {

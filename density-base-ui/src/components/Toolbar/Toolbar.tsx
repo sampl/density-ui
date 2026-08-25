@@ -52,7 +52,7 @@ export const Toolbar = React.forwardRef<HTMLDivElement, ToolbarProps>(
       childrenStart,
       childrenMiddle,
       childrenEnd,
-      depth = "1",
+      depth,
       orientation = "horizontal",
       size,
       padding = "md",

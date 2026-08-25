@@ -14,19 +14,15 @@ describe("Toolbar", () => {
       />,
     );
 
-    const toolbar = screen.getByText("Middle tools").closest("[data-dn-depth]");
-    expect(toolbar?.getAttribute("data-dn-depth")).toBe("1");
-    expect(toolbar?.getAttribute("data-dn-border")).toBe("none");
-    expect(toolbar?.hasAttribute("data-dn-size")).toBe(false);
-    expect(toolbar?.getAttribute("aria-label")).toBe("Document actions");
+    const toolbar = screen.getByLabelText("Document actions");
+    expect(toolbar.hasAttribute("data-dn-depth")).toBe(false);
+    expect(toolbar.getAttribute("data-dn-border")).toBe("none");
+    expect(toolbar.hasAttribute("data-dn-size")).toBe(false);
+    expect(toolbar.getAttribute("aria-label")).toBe("Document actions");
     expect(toolbar?.getAttribute("data-dn-padding")).toBe("md");
-    expect((toolbar as HTMLElement | null)?.style.padding).toBe(
-      "var(--dn-size-padding)",
-    );
-    expect((toolbar as HTMLElement | null)?.style.gridTemplateColumns).toBe(
-      "1fr auto 1fr",
-    );
-    expect((toolbar as HTMLElement | null)?.style.gridTemplateRows).toBe("");
+    expect(toolbar.style.padding).toBe("var(--dn-size-padding)");
+    expect(toolbar.style.gridTemplateColumns).toBe("1fr auto 1fr");
+    expect(toolbar.style.gridTemplateRows).toBe("");
 
     const slots = Array.from(toolbar?.children ?? []);
     expect(slots.map((slot) => slot.textContent)).toEqual([
@@ -49,7 +45,10 @@ describe("Toolbar", () => {
       />,
     );
 
-    const toolbar = screen.getByText("Middle tools").closest("[data-dn-depth]");
+    const toolbar = screen
+      .getByText("Middle tools")
+      .closest("[data-dn-border]");
+    expect(toolbar?.hasAttribute("data-dn-depth")).toBe(false);
     expect((toolbar as HTMLElement | null)?.style.gridTemplateColumns).toBe("");
     expect((toolbar as HTMLElement | null)?.style.gridTemplateRows).toBe(
       "1fr auto 1fr",
@@ -85,5 +84,21 @@ describe("Toolbar", () => {
     expect(toolbar.getAttribute("data-dn-padding")).toBe("none");
     expect(toolbar.getAttribute("data-dn-size")).toBe("lg");
     expect(toolbar.style.padding).toBe("var(--dn-size-padding)");
+  });
+
+  it("does not introduce a depth scope inside an emphasis scope", () => {
+    render(
+      <div data-dn-emphasis="ghost-tertiary">
+        <Toolbar aria-label="Status bar" childrenMiddle="Status content" />
+      </div>,
+    );
+
+    const toolbar = screen.getByLabelText("Status bar");
+    const emphasisScope = toolbar.closest("[data-dn-emphasis]");
+
+    expect(emphasisScope?.getAttribute("data-dn-emphasis")).toBe(
+      "ghost-tertiary",
+    );
+    expect(toolbar.hasAttribute("data-dn-depth")).toBe(false);
   });
 });

@@ -24,6 +24,9 @@ describe("Accordion", () => {
     expect(container.firstElementChild?.className).toBe(
       "dn-base-ui-accordion custom-accordion",
     );
+    expect(container.firstElementChild?.hasAttribute("data-dn-size")).toBe(
+      false,
+    );
     expect(trigger.hasAttribute("data-dn-clickable")).toBe(true);
     expect(trigger.getAttribute("data-dn-border")).toBe("border");
     expect(trigger.getAttribute("data-dn-depth")).toBe("1");
@@ -172,12 +175,17 @@ describe("Accordion", () => {
       />,
     );
 
+    const accordion = screen
+      .getByText("Settings panel")
+      .closest(".dn-base-ui-accordion");
+    expect(accordion?.getAttribute("data-dn-size")).toBe("lg");
+
     const settingsTrigger = screen.getByRole("button", {
       name: "Start icon Settings End action",
     });
     expect(settingsTrigger.getAttribute("data-dn-depth")).toBe("5");
     expect(settingsTrigger.getAttribute("data-dn-padding")).toBe("xs");
-    expect(settingsTrigger.getAttribute("data-dn-size")).toBe("lg");
+    expect(settingsTrigger.hasAttribute("data-dn-size")).toBe(false);
     expect(screen.getByText("Start icon")).toBeTruthy();
     expect(screen.getByText("End action")).toBeTruthy();
 
@@ -186,7 +194,7 @@ describe("Accordion", () => {
       .closest(".dn-base-ui-accordion-panel > *");
     expect(settingsPanel?.getAttribute("data-dn-depth")).toBe("4");
     expect(settingsPanel?.getAttribute("data-dn-padding")).toBe("none");
-    expect(settingsPanel?.getAttribute("data-dn-size")).toBe("lg");
+    expect(settingsPanel?.hasAttribute("data-dn-size")).toBe(false);
 
     const advancedTrigger = screen.getByRole("button", {
       name: "Advanced start Advanced Advanced end",
@@ -201,7 +209,7 @@ describe("Accordion", () => {
       .closest(".dn-base-ui-accordion-panel > *");
     expect(advancedPanel?.getAttribute("data-dn-depth")).toBe("4");
     expect(advancedPanel?.getAttribute("data-dn-padding")).toBe("xl");
-    expect(advancedPanel?.getAttribute("data-dn-size")).toBe("lg");
+    expect(advancedPanel?.hasAttribute("data-dn-size")).toBe(false);
 
     await user.click(settingsTrigger);
     expect(settingsTrigger.getAttribute("data-dn-depth")).toBe("5");

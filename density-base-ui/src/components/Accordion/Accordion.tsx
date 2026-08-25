@@ -62,6 +62,7 @@ export const Accordion = React.forwardRef<
   return (
     <BaseAccordion.Root
       ref={ref}
+      data-dn-size={size}
       className={(state) =>
         [
           "dn-base-ui-accordion",
@@ -115,7 +116,6 @@ export const Accordion = React.forwardRef<
                     {chevronPosition === "end" ? chevron : null}
                   </span>
                 }
-                size={size}
               />
             </BaseAccordion.Header>
             <BaseAccordion.Panel
@@ -127,7 +127,6 @@ export const Accordion = React.forwardRef<
                 padding={item.panelPadding ?? panelPadding}
                 scroll={item.scroll}
                 border="none"
-                size={size}
               >
                 {item.content}
               </Panel>

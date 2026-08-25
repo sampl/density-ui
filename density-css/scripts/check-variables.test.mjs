@@ -209,7 +209,7 @@ test("Stylelint rejects unknown and non-Density custom properties", async () => 
   assert.match(result.report, /--dn-missing/);
 });
 
-test("size scopes provide inherited current and step-down context", async () => {
+test("size scopes provide inherited native typography and step-down context", async () => {
   const source = await readFile(
     new URL("../src/internal.css", import.meta.url),
     "utf8",
@@ -238,6 +238,16 @@ test("size scopes provide inherited current and step-down context", async () => 
     );
     assert.match(
       scope,
+      /font-size: var\(--dn-size-current-font\);/,
+      `${size} scopes materialize their inherited font size`,
+    );
+    assert.match(
+      scope,
+      /line-height: var\(--dn-size-current-line\);/,
+      `${size} scopes materialize their inherited line height`,
+    );
+    assert.match(
+      scope,
       new RegExp(
         `--dn-size-step-down-font: var\\(--dn-size-${stepDown}-font\\)`,
       ),
@@ -250,6 +260,30 @@ test("size scopes provide inherited current and step-down context", async () => 
     );
     assert.match(scope, /--dn-size-current-height:/);
     assert.match(scope, /--dn-size-current-gap:/);
+  }
+});
+
+test("font-family scopes materialize native inherited font families", async () => {
+  const source = await readFile(
+    new URL("../src/internal.css", import.meta.url),
+    "utf8",
+  );
+
+  for (const [family, token] of [
+    ["default", "--dn-font-family"],
+    ["mono", "--dn-font-family-mono"],
+  ]) {
+    const selector = `:where([data-dn-font-family="${family}"])`;
+    const start = source.indexOf(selector);
+    const end = source.indexOf("\n}", start);
+    const scope = source.slice(start, end);
+
+    assert.ok(start >= 0, `defines a ${family} font-family scope`);
+    assert.match(
+      scope,
+      new RegExp(`font-family: var\\(${token}\\);`),
+      `${family} scopes materialize their inherited font family`,
+    );
   }
 });
 
