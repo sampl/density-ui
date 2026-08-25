@@ -48,5 +48,649 @@
       },
       "passthrough": ["description"]
     }
+  },
+  "Accordion": {
+    "props": {
+      "headerDepth": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+      },
+      "panelDepth": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": {
+        "headerDepth": ["renderedAs"],
+        "panelDepth": ["renderedAs"],
+        "size": ["renderedAs"]
+      }
+    }
+  },
+  "AlertDialog": {
+    "props": {
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
+      "padding": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+      }
+    },
+    "requirements": {
+      "props": { "size": ["renderedAs"], "padding": ["renderedAs"] }
+    }
+  },
+  "Avatar": {
+    "props": {
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": { "props": { "size": ["renderedAs"] } }
+  },
+  "Badge": {
+    "props": {
+      "color": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
+      },
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
+      "hoverVisibility": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-reveal-target" }
+      }
+    },
+    "requirements": {
+      "props": {
+        "color": ["renderedAs"],
+        "emphasis": ["renderedAs"],
+        "size": ["renderedAs"],
+        "hoverVisibility": ["renderedAs"]
+      }
+    }
+  },
+  "ButtonGroup": {
+    "props": {
+      "color": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": { "color": ["renderedAs"], "size": ["renderedAs"] }
+    }
+  },
+  "ChatInput": {
+    "props": {
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "padding": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": {
+        "emphasis": ["renderedAs"],
+        "padding": ["renderedAs"],
+        "size": ["renderedAs"]
+      }
+    }
+  },
+  "ChatMessage": {
+    "props": {
+      "author": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-author" }
+      },
+      "padding": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": {
+        "author": ["renderedAs"],
+        "padding": ["renderedAs"],
+        "size": ["renderedAs"]
+      }
+    }
+  },
+  "CheckboxGroup": {
+    "props": {
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": { "props": { "size": ["renderedAs"] } }
+  },
+  "Checkbox": {
+    "props": {
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": { "emphasis": ["renderedAs"], "size": ["renderedAs"] }
+    }
+  },
+  "Close": {
+    "props": {
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
+      "radius": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
+      }
+    },
+    "requirements": {
+      "props": {
+        "emphasis": ["renderedAs"],
+        "size": ["renderedAs"],
+        "radius": ["renderedAs"]
+      }
+    }
+  },
+  "Combobox": {
+    "props": {
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "padding": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": {
+        "emphasis": ["renderedAs"],
+        "padding": ["renderedAs"],
+        "size": ["renderedAs"]
+      }
+    }
+  },
+  "Command": {
+    "props": {
+      "depth": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+      },
+      "padding": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": {
+        "depth": ["renderedAs"],
+        "padding": ["renderedAs"],
+        "size": ["renderedAs"]
+      }
+    }
+  },
+  "Content": {
+    "props": {
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": { "emphasis": ["renderedAs"], "size": ["renderedAs"] }
+    }
+  },
+  "ContextMenu": {
+    "props": {
+      "depth": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+      },
+      "padding": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": {
+        "depth": ["renderedAs"],
+        "padding": ["renderedAs"],
+        "size": ["renderedAs"]
+      }
+    }
+  },
+  "Dot": {
+    "props": {
+      "color": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": { "color": ["renderedAs"], "size": ["renderedAs"] }
+    }
+  },
+  "Drawer": {
+    "props": {
+      "padding": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": { "padding": ["renderedAs"], "size": ["renderedAs"] }
+    }
+  },
+  "Fade": {
+    "props": {
+      "depth": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+      }
+    },
+    "requirements": { "props": { "depth": ["renderedAs"] } }
+  },
+  "Input": {
+    "props": {
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": { "emphasis": ["renderedAs"], "size": ["renderedAs"] }
+    }
+  },
+  "Label": {
+    "props": {
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "hoverVisibility": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-reveal-target" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
+      "title": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-label-title" }
+      }
+    },
+    "requirements": {
+      "props": {
+        "emphasis": ["renderedAs"],
+        "hoverVisibility": ["renderedAs"],
+        "size": ["renderedAs"],
+        "title": ["renderedAs"]
+      }
+    }
+  },
+  "ListItem": {
+    "props": {
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": { "props": { "size": ["renderedAs"] } }
+  },
+  "MacTrafficLights": {
+    "props": {
+      "variant": {
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-mac-traffic-lights-variant"
+        }
+      }
+    },
+    "requirements": { "props": { "variant": ["renderedAs"] } }
+  },
+  "Navigation": {
+    "props": {
+      "depth": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+      },
+      "gap": { "renderedAs": { "kind": "attribute", "name": "data-dn-gap" } },
+      "orientation": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": {
+        "depth": ["renderedAs"],
+        "gap": ["renderedAs"],
+        "orientation": ["renderedAs"],
+        "size": ["renderedAs"]
+      }
+    }
+  },
+  "Panel": {
+    "props": {
+      "border": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
+      },
+      "depth": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+      },
+      "nativeTitle": { "renderedAs": { "kind": "attribute", "name": "title" } },
+      "orientation": {
+        "renderedAs": { "kind": "style", "name": "flex-direction" }
+      },
+      "padding": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": {
+        "border": ["renderedAs"],
+        "depth": ["renderedAs"],
+        "nativeTitle": ["renderedAs"],
+        "orientation": ["renderedAs"],
+        "padding": ["renderedAs"],
+        "size": ["renderedAs"]
+      }
+    }
+  },
+  "PieChart": {
+    "props": { "spark": { "defaultValue": "false" } },
+    "requirements": { "props": { "spark": ["defaultValue"] } }
+  },
+  "Popover": {
+    "props": {
+      "padding": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": { "padding": ["renderedAs"], "size": ["renderedAs"] }
+    }
+  },
+  "PreviewCard": {
+    "props": {
+      "padding": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+      }
+    },
+    "requirements": { "props": { "padding": ["renderedAs"] } }
+  },
+  "Progress": {
+    "props": {
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": { "emphasis": ["renderedAs"], "size": ["renderedAs"] }
+    }
+  },
+  "ResizeRail": {
+    "props": {
+      "orientation": {
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-resize-rail-orientation"
+        }
+      }
+    },
+    "requirements": { "props": { "orientation": ["renderedAs"] } }
+  },
+  "Select": {
+    "props": {
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": { "emphasis": ["renderedAs"], "size": ["renderedAs"] }
+    }
+  },
+  "Separator": {
+    "props": {
+      "orientation": {
+        "renderedAs": { "kind": "attribute", "name": "aria-orientation" }
+      }
+    },
+    "requirements": { "props": { "orientation": ["renderedAs"] } }
+  },
+  "Skeleton": {
+    "props": {
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": { "props": { "size": ["renderedAs"] } }
+  },
+  "Slider": {
+    "props": {
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": { "props": { "size": ["renderedAs"] } }
+  },
+  "Spinner": {
+    "props": {
+      "orientation": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": { "orientation": ["renderedAs"], "size": ["renderedAs"] }
+    }
+  },
+  "Stat": {
+    "props": {
+      "color": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
+      },
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "monospace": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-font-family" }
+      },
+      "orientation": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": {
+        "color": ["renderedAs"],
+        "emphasis": ["renderedAs"],
+        "monospace": ["renderedAs"],
+        "orientation": ["renderedAs"],
+        "size": ["renderedAs"]
+      }
+    }
+  },
+  "Switch": {
+    "props": {
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": { "emphasis": ["renderedAs"], "size": ["renderedAs"] }
+    }
+  },
+  "Table": {
+    "props": {
+      "border": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
+      },
+      "dividers": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-dividers" }
+      },
+      "hover": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-row-hover" }
+      },
+      "padding": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
+      "zebra": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-zebra" }
+      }
+    },
+    "requirements": {
+      "props": {
+        "border": ["renderedAs"],
+        "dividers": ["renderedAs"],
+        "hover": ["renderedAs"],
+        "padding": ["renderedAs"],
+        "size": ["renderedAs"],
+        "zebra": ["renderedAs"]
+      }
+    }
+  },
+  "Tabs": {
+    "props": {
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "gap": { "renderedAs": { "kind": "attribute", "name": "data-dn-gap" } },
+      "orientation": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+      },
+      "padding": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": {
+        "emphasis": ["renderedAs"],
+        "gap": ["renderedAs"],
+        "orientation": ["renderedAs"],
+        "padding": ["renderedAs"],
+        "size": ["renderedAs"]
+      }
+    }
+  },
+  "Textarea": {
+    "props": {
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": { "emphasis": ["renderedAs"], "size": ["renderedAs"] }
+    }
+  },
+  "Timeline": {
+    "props": {
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": { "props": { "size": ["renderedAs"] } }
+  },
+  "ToggleGroup": {
+    "props": {
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": { "props": { "size": ["renderedAs"] } }
+  },
+  "Toggle": {
+    "props": {
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": { "emphasis": ["renderedAs"], "size": ["renderedAs"] }
+    }
+  },
+  "Toolbar": {
+    "props": {
+      "border": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
+      },
+      "depth": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+      },
+      "padding": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": {
+        "border": ["renderedAs"],
+        "depth": ["renderedAs"],
+        "padding": ["renderedAs"],
+        "size": ["renderedAs"]
+      }
+    }
+  },
+  "Tooltip": {
+    "props": {
+      "padding": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+      }
+    },
+    "requirements": { "props": { "padding": ["renderedAs"] } }
+  },
+  "Tree": {
+    "props": {
+      "expandedIds": {
+        "renderedAs": { "kind": "attribute", "name": "data-expanded" }
+      },
+      "selectedId": {
+        "renderedAs": { "kind": "attribute", "name": "data-selected" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": {
+        "expandedIds": ["renderedAs"],
+        "selectedId": ["renderedAs"],
+        "size": ["renderedAs"]
+      }
+    }
+  },
+  "View": {
+    "props": {
+      "align": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-align" }
+      },
+      "depth": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+      },
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "gap": { "renderedAs": { "kind": "attribute", "name": "data-dn-gap" } },
+      "hoverVisibility": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-reveal-target" }
+      },
+      "justify": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-justify" }
+      },
+      "layout": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-layout" }
+      },
+      "orientation": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+      },
+      "padding": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+      },
+      "wrap": { "renderedAs": { "kind": "attribute", "name": "data-dn-wrap" } }
+    },
+    "requirements": {
+      "props": {
+        "align": ["renderedAs"],
+        "depth": ["renderedAs"],
+        "emphasis": ["renderedAs"],
+        "gap": ["renderedAs"],
+        "hoverVisibility": ["renderedAs"],
+        "justify": ["renderedAs"],
+        "layout": ["renderedAs"],
+        "orientation": ["renderedAs"],
+        "padding": ["renderedAs"],
+        "wrap": ["renderedAs"]
+      }
+    }
+  },
+  "Window": {
+    "props": {
+      "padding": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+      }
+    },
+    "requirements": { "props": { "padding": ["renderedAs"] } }
   }
 }

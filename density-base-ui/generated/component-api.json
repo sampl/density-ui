@@ -26,7 +26,8 @@
           "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
           "source": "declared",
           "values": ["1", "2", "3", "4", "5", "6", "7"],
-          "defaultValue": "\"1\""
+          "defaultValue": "\"1\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         {
           "name": "headerPadding",
@@ -48,7 +49,8 @@
           "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
           "source": "declared",
           "values": ["1", "2", "3", "4", "5", "6", "7"],
-          "defaultValue": "\"2\""
+          "defaultValue": "\"2\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         {
           "name": "panelPadding",
@@ -63,7 +65,8 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
       "passthrough": { "sources": ["base-ui"] }
@@ -204,14 +207,16 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
           "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
-          "defaultValue": "\"xl\""
+          "defaultValue": "\"xl\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
         {
           "name": "subtitle",
@@ -367,7 +372,8 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
         {
           "name": "src",
@@ -386,7 +392,8 @@
           "required": false,
           "type": "\"destructive\" | \"warning\" | \"success\"",
           "source": "declared",
-          "values": ["destructive", "warning", "success"]
+          "values": ["destructive", "warning", "success"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
         },
         {
           "name": "dismissable",
@@ -408,7 +415,8 @@
             "ghost-primary",
             "ghost-secondary",
             "ghost-tertiary"
-          ]
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
           "name": "hoverVisibility",
@@ -416,7 +424,8 @@
           "type": "\"always\" | \"hover\" | \"not-hover\"",
           "source": "declared",
           "values": ["always", "hover", "not-hover"],
-          "defaultValue": "\"always\""
+          "defaultValue": "\"always\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-reveal-target" }
         },
         {
           "name": "onDismiss",
@@ -429,7 +438,8 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -657,14 +667,16 @@
           "required": false,
           "type": "\"destructive\" | \"warning\" | \"success\"",
           "source": "declared",
-          "values": ["destructive", "warning", "success"]
+          "values": ["destructive", "warning", "success"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
         },
         {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -704,7 +716,8 @@
             "ghost-primary",
             "ghost-secondary",
             "ghost-tertiary"
-          ]
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
           "name": "optionsContent",
@@ -718,14 +731,16 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
           "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
-          "defaultValue": "\"md\""
+          "defaultValue": "\"md\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
         {
           "name": "submitEmphasis",
@@ -772,7 +787,8 @@
           "required": true,
           "type": "ChatMessageAuthor",
           "source": "declared",
-          "values": ["user", "agent"]
+          "values": ["user", "agent"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-author" }
         },
         {
           "name": "padding",
@@ -780,14 +796,16 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
           "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
-          "defaultValue": "\"md\""
+          "defaultValue": "\"md\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
           "name": "size",
           "required": false,
           "type": "ChatMessageSize",
           "source": "declared",
-          "values": ["sm", "md"]
+          "values": ["sm", "md"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
         {
           "name": "time",
@@ -813,7 +831,8 @@
             "ghost-primary",
             "ghost-secondary",
             "ghost-tertiary"
-          ]
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
           "name": "errorMessage",
@@ -845,7 +864,8 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -895,7 +915,8 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -922,7 +943,8 @@
             "ghost-primary",
             "ghost-secondary",
             "ghost-tertiary"
-          ]
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
           "name": "hoverVisibility",
@@ -948,7 +970,8 @@
             "none",
             "full"
           ],
-          "defaultValue": "\"full\""
+          "defaultValue": "\"full\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
         },
         {
           "name": "selected",
@@ -962,7 +985,8 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "inherited",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
       "passthrough": { "sources": ["base-ui"] }
@@ -982,7 +1006,8 @@
             "ghost-primary",
             "ghost-secondary",
             "ghost-tertiary"
-          ]
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
           "name": "emptyLabel",
@@ -1036,7 +1061,8 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
           "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
-          "defaultValue": "\"sm\""
+          "defaultValue": "\"sm\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
           "name": "placeholder",
@@ -1049,7 +1075,8 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -1063,7 +1090,8 @@
           "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
           "source": "declared",
           "values": ["1", "2", "3", "4", "5", "6", "7"],
-          "defaultValue": "\"1\""
+          "defaultValue": "\"1\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         {
           "name": "emptyLabel",
@@ -1109,7 +1137,8 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
           "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
-          "defaultValue": "\"sm\""
+          "defaultValue": "\"sm\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
           "name": "placeholder",
@@ -1124,7 +1153,8 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
-          "defaultValue": "\"md\""
+          "defaultValue": "\"md\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
         {
           "name": "title",
@@ -1155,14 +1185,16 @@
           "required": false,
           "type": "ContentEmphasis",
           "source": "declared",
-          "values": ["primary", "secondary"]
+          "values": ["primary", "secondary"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -1176,7 +1208,8 @@
           "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
           "source": "declared",
           "values": ["1", "2", "3", "4", "5", "6", "7"],
-          "defaultValue": "\"1\""
+          "defaultValue": "\"1\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         {
           "name": "items",
@@ -1190,14 +1223,16 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
           "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
-          "defaultValue": "\"sm\""
+          "defaultValue": "\"sm\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
         {
           "name": "trigger",
@@ -1309,14 +1344,16 @@
           "required": false,
           "type": "\"destructive\" | \"warning\" | \"success\"",
           "source": "declared",
-          "values": ["destructive", "warning", "success"]
+          "values": ["destructive", "warning", "success"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
         },
         {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -1384,14 +1421,16 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
           "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
-          "defaultValue": "\"xl\""
+          "defaultValue": "\"xl\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
         {
           "name": "subtitle",
@@ -1422,7 +1461,8 @@
           "required": false,
           "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
           "source": "declared",
-          "values": ["1", "2", "3", "4", "5", "6", "7"]
+          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         {
           "name": "direction",
@@ -1659,7 +1699,8 @@
             "ghost-primary",
             "ghost-secondary",
             "ghost-tertiary"
-          ]
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
           "name": "errorMessage",
@@ -1691,7 +1732,8 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
       "passthrough": { "sources": ["base-ui"] }
@@ -1715,7 +1757,8 @@
             "secondary",
             "ghost-secondary",
             "ghost-tertiary"
-          ]
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
           "name": "hoverVisibility",
@@ -1723,14 +1766,16 @@
           "type": "\"always\" | \"hover\" | \"not-hover\"",
           "source": "declared",
           "values": ["always", "hover", "not-hover"],
-          "defaultValue": "\"always\""
+          "defaultValue": "\"always\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-reveal-target" }
         },
         {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
         {
           "name": "title",
@@ -1738,7 +1783,8 @@
           "type": "boolean",
           "source": "declared",
           "values": ["false", "true"],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-label-title" }
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -1890,7 +1936,8 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "inherited",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
         {
           "name": "subtitle",
@@ -1954,7 +2001,11 @@
           "type": "MacTrafficLightsVariant",
           "source": "declared",
           "values": ["color", "gray"],
-          "defaultValue": "\"color\""
+          "defaultValue": "\"color\"",
+          "renderedAs": {
+            "kind": "attribute",
+            "name": "data-dn-mac-traffic-lights-variant"
+          }
         },
         {
           "name": "zoomLabel",
@@ -1980,14 +2031,16 @@
           "required": false,
           "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
           "source": "declared",
-          "values": ["1", "2", "3", "4", "5", "6", "7"]
+          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         {
           "name": "gap",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-gap" }
         },
         {
           "name": "items",
@@ -2007,14 +2060,16 @@
           "type": "NavigationOrientation",
           "source": "declared",
           "values": ["vertical", "horizontal"],
-          "defaultValue": "\"horizontal\""
+          "defaultValue": "\"horizontal\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         },
         {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
         {
           "name": "variant",
@@ -2120,7 +2175,8 @@
           "type": "\"none\" | \"border\"",
           "source": "declared",
           "values": ["none", "border"],
-          "defaultValue": "\"none\""
+          "defaultValue": "\"none\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
         },
         {
           "name": "depth",
@@ -2128,7 +2184,8 @@
           "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
           "source": "declared",
           "values": ["1", "2", "3", "4", "5", "6", "7"],
-          "defaultValue": "\"1\""
+          "defaultValue": "\"1\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         {
           "name": "dismissable",
@@ -2163,7 +2220,8 @@
           "name": "nativeTitle",
           "required": false,
           "type": "string",
-          "source": "declared"
+          "source": "declared",
+          "renderedAs": { "kind": "attribute", "name": "title" }
         },
         {
           "name": "onDismiss",
@@ -2177,14 +2235,16 @@
           "type": "PanelOrientation",
           "source": "declared",
           "values": ["vertical", "horizontal"],
-          "defaultValue": "\"vertical\""
+          "defaultValue": "\"vertical\"",
+          "renderedAs": { "kind": "style", "name": "flex-direction" }
         },
         {
           "name": "padding",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
           "name": "scroll",
@@ -2221,7 +2281,8 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -2330,14 +2391,16 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
           "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
-          "defaultValue": "\"md\""
+          "defaultValue": "\"md\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
         {
           "name": "subtitle",
@@ -2390,7 +2453,8 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
           "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
-          "defaultValue": "\"md\""
+          "defaultValue": "\"md\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
           "name": "subtitle",
@@ -2428,7 +2492,8 @@
             "ghost-primary",
             "ghost-secondary",
             "ghost-tertiary"
-          ]
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
           "name": "label",
@@ -2449,7 +2514,8 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -2580,7 +2646,11 @@
           "source": "declared",
           "values": ["vertical", "horizontal"],
           "description": "The visible rail direction. Vertical rails separate side-by-side panels.",
-          "defaultValue": "\"vertical\""
+          "defaultValue": "\"vertical\"",
+          "renderedAs": {
+            "kind": "attribute",
+            "name": "data-dn-resize-rail-orientation"
+          }
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -2742,7 +2812,8 @@
             "ghost-primary",
             "ghost-secondary",
             "ghost-tertiary"
-          ]
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
           "name": "errorMessage",
@@ -2801,7 +2872,8 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
         {
           "name": "triggerLabel",
@@ -2821,7 +2893,8 @@
           "type": "SeparatorOrientation",
           "source": "declared",
           "values": ["vertical", "horizontal"],
-          "defaultValue": "\"horizontal\""
+          "defaultValue": "\"horizontal\"",
+          "renderedAs": { "kind": "attribute", "name": "aria-orientation" }
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -2842,7 +2915,8 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -2888,7 +2962,8 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
         {
           "name": "valueLabel",
@@ -2914,14 +2989,16 @@
           "type": "SpinnerOrientation",
           "source": "declared",
           "values": ["vertical", "horizontal"],
-          "defaultValue": "\"horizontal\""
+          "defaultValue": "\"horizontal\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         },
         {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -2947,14 +3024,16 @@
           "required": false,
           "type": "\"destructive\" | \"warning\" | \"success\"",
           "source": "declared",
-          "values": ["destructive", "warning", "success"]
+          "values": ["destructive", "warning", "success"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
         },
         {
           "name": "emphasis",
           "required": false,
           "type": "StatEmphasis",
           "source": "declared",
-          "values": ["primary", "secondary"]
+          "values": ["primary", "secondary"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
           "name": "label",
@@ -2968,7 +3047,8 @@
           "type": "boolean",
           "source": "declared",
           "values": ["false", "true"],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-font-family" }
         },
         {
           "name": "orientation",
@@ -2976,14 +3056,16 @@
           "type": "StatOrientation",
           "source": "declared",
           "values": ["vertical", "horizontal"],
-          "defaultValue": "\"horizontal\""
+          "defaultValue": "\"horizontal\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         },
         {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
         {
           "name": "unit",
@@ -3015,7 +3097,8 @@
             "ghost-primary",
             "ghost-secondary",
             "ghost-tertiary"
-          ]
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
           "name": "errorMessage",
@@ -3047,7 +3130,8 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -3061,7 +3145,8 @@
           "type": "\"none\" | \"border\"",
           "source": "declared",
           "values": ["none", "border"],
-          "defaultValue": "\"none\""
+          "defaultValue": "\"none\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
         },
         {
           "name": "className",
@@ -3081,7 +3166,8 @@
           "type": "boolean",
           "source": "declared",
           "values": ["false", "true"],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-dividers" }
         },
         {
           "name": "hover",
@@ -3089,7 +3175,8 @@
           "type": "boolean",
           "source": "declared",
           "values": ["false", "true"],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-row-hover" }
         },
         {
           "name": "padding",
@@ -3097,7 +3184,8 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
           "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
-          "defaultValue": "\"none\""
+          "defaultValue": "\"none\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
           "name": "rows",
@@ -3118,7 +3206,8 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
         {
           "name": "style",
@@ -3132,7 +3221,8 @@
           "type": "boolean",
           "source": "declared",
           "values": ["false", "true"],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-zebra" }
         }
       ]
     },
@@ -3159,14 +3249,16 @@
             "ghost-primary",
             "ghost-secondary",
             "ghost-tertiary"
-          ]
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
           "name": "gap",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-gap" }
         },
         {
           "name": "items",
@@ -3204,21 +3296,24 @@
           "type": "\"vertical\" | \"horizontal\"",
           "source": "declared",
           "values": ["vertical", "horizontal"],
-          "defaultValue": "\"horizontal\""
+          "defaultValue": "\"horizontal\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         },
         {
           "name": "padding",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
         {
           "name": "tabStyle",
@@ -3276,7 +3371,8 @@
             "ghost-primary",
             "ghost-secondary",
             "ghost-tertiary"
-          ]
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
           "name": "errorMessage",
@@ -3308,7 +3404,8 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -3335,7 +3432,8 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -3428,14 +3526,16 @@
             "ghost-primary",
             "ghost-secondary",
             "ghost-tertiary"
-          ]
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
       "passthrough": { "sources": ["base-ui"] }
@@ -3448,7 +3548,8 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
       "passthrough": { "sources": ["base-ui"] }
@@ -3462,7 +3563,8 @@
           "type": "\"none\" | \"border\"",
           "source": "declared",
           "values": ["none", "border"],
-          "defaultValue": "\"none\""
+          "defaultValue": "\"none\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
         },
         {
           "name": "childrenEnd",
@@ -3488,7 +3590,8 @@
           "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
           "source": "declared",
           "values": ["1", "2", "3", "4", "5", "6", "7"],
-          "defaultValue": "\"1\""
+          "defaultValue": "\"1\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         {
           "name": "orientation",
@@ -3504,14 +3607,16 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
           "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
-          "defaultValue": "\"md\""
+          "defaultValue": "\"md\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -3531,7 +3636,8 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
           "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
-          "defaultValue": "\"sm\""
+          "defaultValue": "\"sm\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
           "name": "trigger",
@@ -3556,7 +3662,8 @@
           "required": false,
           "type": "string[]",
           "source": "declared",
-          "defaultValue": "[]"
+          "defaultValue": "[]",
+          "renderedAs": { "kind": "attribute", "name": "data-expanded" }
         },
         {
           "name": "items",
@@ -3586,7 +3693,8 @@
           "name": "selectedId",
           "required": false,
           "type": "string",
-          "source": "declared"
+          "source": "declared",
+          "renderedAs": { "kind": "attribute", "name": "data-selected" }
         },
         {
           "name": "showChildHairline",
@@ -3600,7 +3708,8 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
         {
           "name": "style",
@@ -3618,14 +3727,16 @@
           "required": false,
           "type": "\"center\" | \"start\" | \"end\" | \"stretch\" | \"baseline\"",
           "source": "declared",
-          "values": ["center", "start", "end", "stretch", "baseline"]
+          "values": ["center", "start", "end", "stretch", "baseline"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-align" }
         },
         {
           "name": "depth",
           "required": false,
           "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
           "source": "declared",
-          "values": ["1", "2", "3", "4", "5", "6", "7"]
+          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         {
           "name": "emphasis",
@@ -3639,14 +3750,16 @@
             "ghost-primary",
             "ghost-secondary",
             "ghost-tertiary"
-          ]
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
           "name": "gap",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
           "source": "declared",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"]
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-gap" }
         },
         {
           "name": "hoverVisibility",
@@ -3654,14 +3767,16 @@
           "type": "\"always\" | \"hover\" | \"not-hover\"",
           "source": "declared",
           "values": ["always", "hover", "not-hover"],
-          "defaultValue": "\"always\""
+          "defaultValue": "\"always\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-reveal-target" }
         },
         {
           "name": "justify",
           "required": false,
           "type": "\"center\" | \"start\" | \"end\" | \"between\" | \"around\" | \"evenly\"",
           "source": "declared",
-          "values": ["center", "start", "end", "between", "around", "evenly"]
+          "values": ["center", "start", "end", "between", "around", "evenly"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-justify" }
         },
         {
           "name": "layout",
@@ -3669,7 +3784,8 @@
           "type": "\"grid\" | \"flex\"",
           "source": "declared",
           "values": ["grid", "flex"],
-          "defaultValue": "\"flex\""
+          "defaultValue": "\"flex\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-layout" }
         },
         {
           "name": "orientation",
@@ -3677,7 +3793,8 @@
           "type": "\"vertical\" | \"horizontal\"",
           "source": "declared",
           "values": ["vertical", "horizontal"],
-          "defaultValue": "\"vertical\""
+          "defaultValue": "\"vertical\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         },
         {
           "name": "padding",
@@ -3685,7 +3802,8 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
           "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
-          "defaultValue": "\"md\""
+          "defaultValue": "\"md\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
           "name": "wrap",
@@ -3693,7 +3811,8 @@
           "type": "boolean",
           "source": "declared",
           "values": ["false", "true"],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-wrap" }
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -3721,7 +3840,8 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
           "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
-          "defaultValue": "\"md\""
+          "defaultValue": "\"md\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         }
       ],
       "passthrough": { "sources": ["native"] }
