@@ -24,6 +24,22 @@ export default tseslint.config(
     },
   },
   {
+    files: [
+      "src/componentApi/componentApiTypes.ts",
+    ],
+    rules: {
+      // This metadata and its schema record Base UI passthrough prop names verbatim.
+      "density-base-ui/no-uncontrolled-component-props": "off",
+    },
+  },
+  {
+    files: ["scripts/fixtures/component-api/ExternalControl.ts"],
+    rules: {
+      // This extractor fixture verifies that external uncontrolled props are reported as passthrough metadata.
+      "density-base-ui/no-uncontrolled-component-props": "off",
+    },
+  },
+  {
     files: ["preview/**/*.{ts,tsx}"],
     rules: {
       "density/no-rogue-inline-style-tokens": "error",

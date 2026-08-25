@@ -55,11 +55,11 @@ describe("Breadcrumb", () => {
 
     const competingStyle = document.createElement("style");
     competingStyle.textContent =
-      ".prose[data-astro-cid-2kntlop6] a { color: var(--text); }";
+      ".prose[data-astro-cid-breadcrumb] a { color: var(--text); }";
     document.head.append(competingStyle);
 
     const { container } = render(
-      <div className="prose" data-astro-cid-2kntlop6="">
+      <div className="prose" data-astro-cid-breadcrumb="">
         <Breadcrumb items={[{ href: "/", label: "Home" }]} />
       </div>,
     );

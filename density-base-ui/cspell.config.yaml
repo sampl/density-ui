@@ -17,7 +17,13 @@ words:
   - sparklines
   - clickable
   - clickables
+  - iconoir
+  - requiredness
+  - tabler
+  - testid
+  - typecheck
   - typable
   - typables
 ignorePaths:
   - preview/dist
+  - generated/component-api.json

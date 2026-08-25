@@ -55,6 +55,16 @@ Scopes do not cross React portals or Shadow DOM. Give overlay content explicit `
 
 `ListItem` always acts as a behaviorally inert reveal host. Give a descendant component `hoverVisibility="hover"` or `"not-hover"` to change its visibility while the row is hovered or contains keyboard focus. Hidden targets use `display: none`, so they leave layout and are unavailable to keyboard and assistive-technology users until revealed. `hoverVisibility="always"` is the default and leaves the child unchanged.
 
+## Generated component API docs
+
+This package owns a versioned, generated description of its public component props. The extractor reads the public component index with an explicit TypeScript program and records compiler-proven types, requiredness, literal values, and declared or inherited status. It reports uncertainty instead of guessing about derived defaults, runtime behavior, Base UI/native passthrough props, or controlled-state exclusions.
+
+Editorial annotations supply the concise descriptions and runtime facts TypeScript cannot prove. Their checked requirements make missing, malformed, or stale facts fail the metadata check. Consumers use the generated metadata for API tables and finite preview variants; public docs prose and behavior examples remain hand-authored. The single generated artifact, `generated/component-api.json`, has a stale-artifact check, a checkout-independent type representation, and focused fixtures covering a control, overlay, collection, and chart. Inherited Density props remain individual rows; external Base UI and native surfaces are deliberately summarized as passthrough sections.
+
+`density-base-ui/component-api` is the small, authored, stable metadata entrypoint for workspace consumers. Its adapter imports `generated/component-api.json`, exposes typed `componentApiMetadata` and `getComponentApi`, and remains the only supported consumer import. The JSON artifact is generated data, not an authored prop source of truth. Density-www's shared API table consumes the stable entrypoint for Button, Dialog, RadioGroup (with Radio as a compatibility alias), AreaChart, and FormActions. CI validates the artifact's freshness, preview variants, and docs membership.
+
+The preview derives finite declared-prop variants from generated metadata. It keeps a small explicit fixture and behavior-scenario registry for required content, callbacks, valid multi-prop chart examples, and interaction states that types cannot safely synthesize.
+
 ## Styles
 
 `density-css` owns the public, attribute-driven visual language: shared tokens and composable primitives that are useful beyond one Base UI component. This package owns Base UI-specific anatomy, positioning, and interaction details in component-local stylesheets such as `src/Tooltip/Tooltip.css`, `src/Popover/Popover.css`, and `src/Select/Select.css`. Component-local CSS is optional: keep it only for anatomy and interactions that `density-css` cannot yet express, and reduce it as `density-css` matures.
@@ -189,15 +199,12 @@ module.exports = {
 
 remove the gap between the textarea and buttons on chat input component
 
-### Generated component API docs
+Generated component API docs
 
-- Define a versioned, package-owned component API metadata contract with one row per public Density prop: name, TypeScript type, requiredness, literal values, default, rendered attribute or style behavior, inherited/passthrough status, and a concise human-authored description where code cannot explain the API. Keep public docs prose and focused examples hand-authored.
-- Prototype a read-only TypeScript Compiler API extractor over the public `density-base-ui` component index and representative components. Establish explicit rules for aliases, intersections, inherited Base UI/native props, controlled-state exclusions, function/object props, derived defaults, and values whose runtime behavior cannot be safely inferred; emit diagnostics rather than guessed metadata. TypeScript is already a package dependency, but the extractor may need an explicit program because the library and preview use different TypeScript configs.
-- Add extractor fixtures and tests, then compare its generated metadata with the current MDX API tables for a small representative set: a simple control, overlay, collection, and chart. Resolve intentional differences before any bulk migration.
-- Make `density-base-ui` the source of generated metadata and expose a stable machine-readable artifact or API for workspace consumers. Drive the `density-www` API tab through a shared props-table renderer while preserving its existing `DocsTabs` structure and component-index membership checks.
-- Replace `preview/documentedProps.ts` raw-MDX regex parsing with the same metadata so preview variations and published API rows cannot drift. Retain bespoke preview demos for behavior, children, callbacks, and meaningful interaction states.
-- Migrate component pages incrementally, including a clear passthrough/inherited section rather than expanding every Base UI/native prop. Review generated rows and maintain per-prop editorial descriptions and default caveats.
-- Add CI checks that fail on stale metadata, undocumented built components, unexpected public-prop changes, invalid or missing docs annotations, and preview/docs membership or finite-variant drift. Run package type, lint, spellcheck, format, and unit checks after each migration batch.
+- Migrate the remaining component docs from hand-authored API tables to the shared API table. Review each generated row, editorial description/default caveat, and inherited/passthrough presentation.
+- Broaden the generated-API CI gate to run the standard type, lint, spellcheck, formatting, and unit-test checks, and add an explicit cross-system finite-preview-variant drift check.
+- Move public component source directories under `src/components/`, keeping charts, component API metadata, shared helpers, and tests as supporting subsystems. Update internal imports and the public index in one mechanical refactor.
+- Simplify preview variant generation to consume shared executable finite values from component metadata. Remove legacy type-string and fallback arrays while retaining curated fixtures and behavior scenarios.
 
 Big questions
 
@@ -248,8 +255,8 @@ More component fixes
 - please add more content to the children of "Content" in density-base-ui preview, see density-www for a good example. please ensure the children use the secondary text color for their main text while we're at it
 - where we use "Scrollable content" in density-base-ui preview, use multiple lines of text so we can see it better
 - don't accept a children prop for Skeleton component and remove skeleton children from density-base-ui preview
-- indensity-base-ui preview, spinner should have a label prop with various options too, esp in the orientation exampel
-- stat exampels do not appear at all in density-base-ui preview
+- in density-base-ui preview, spinner should have a label prop with various options too, esp in the orientation example
+- stat examples do not appear at all in density-base-ui preview
 - add a padding prop to the table class and each row cell item. the overall padding should affect the table wrapper, and the cell item padding should affect each cell
 - the toast component seems to have lost its padding in density-base-ui preview but not density-www, please fix
 - use Skeletons in toolbar examples in density-base-ui preview a la density-www

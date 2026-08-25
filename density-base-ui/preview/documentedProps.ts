@@ -1,55 +1,49 @@
+import { componentApiMetadata } from "../src/componentApi";
+import { builtComponents } from "./componentIndex";
+
 type DocumentedProp = {
   name: string;
   values: Array<boolean | string>;
 };
 
-const componentDocuments = import.meta.glob<string>(
-  "../../../density-www/src/content/docs/components/*.mdx",
-  { eager: true, query: "?raw", import: "default" },
-);
-
-function parseValues(valueCell: string): Array<boolean | string> {
-  const codeValues = [...valueCell.matchAll(/`([^`]+)`/g)]
-    .map(([, value]) => value)
-    .filter(
-      (value) =>
-        !/[{[?(]/.test(value) &&
-        !["string", "number", "React.ReactNode"].includes(value),
-    );
-  if (codeValues.length > 0) return codeValues;
-  if (/Boolean/.test(valueCell)) return [true, false];
-
-  const numericRange = valueCell.match(/(\d+)\s+through\s+(\d+)/);
-  if (numericRange) {
-    const firstValue = Number(numericRange[1]);
-    const lastValue = Number(numericRange[2]);
-    return Array.from({ length: lastValue - firstValue + 1 }, (_, index) =>
-      String(firstValue + index),
-    );
-  }
-
-  return [];
-}
-
-function parseDocumentedProps(document: string): DocumentedProp[] {
-  const apiTable = document.split('<Fragment slot="api">')[1] ?? "";
-  return apiTable
-    .split("\n")
-    .filter((line) => line.startsWith("|") && !line.includes("---"))
-    .slice(1)
-    .flatMap((line) => {
-      const cells = line.split("|").map((cell) => cell.trim());
-      const name = cells[1]?.match(/`([^`]+)`/)?.[1];
-      if (!name) return [];
-      return [{ name, values: parseValues(cells[3] ?? "") }];
-    });
+function componentId(componentName: string): string {
+  return componentName
+    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+    .replace(/([A-Z])([A-Z][a-z])/g, "$1-$2")
+    .toLowerCase();
 }
 
 export const documentedPropsByComponent = Object.fromEntries(
-  (Object.entries(componentDocuments) as Array<[string, string]>)
-    .filter(([path]) => !path.endsWith("/index.mdx"))
-    .map(([path, document]) => [
-      path.match(/\/([^/]+)\.mdx$/)?.[1] ?? path,
-      parseDocumentedProps(document),
+  componentApiMetadata.components
+    .filter((component) =>
+      builtComponents.some(
+        (builtComponent) => builtComponent.id === componentId(component.name),
+      ),
+    )
+    .map((component) => [
+      componentId(component.name),
+      component.props
+        .filter((prop) => prop.source === "declared")
+        .map((prop): DocumentedProp => ({
+          name: prop.name,
+          values: getFinitePropValues(prop.values, prop.type),
+        })),
     ]),
 );
+
+function getFinitePropValues(
+  values: string[] | undefined,
+  type: string,
+): Array<boolean | string> {
+  if (type === "boolean") return [true, false];
+  if (values?.length) return [...new Set(values)];
+
+  const literalValues = [...type.matchAll(/(?:"([^"]+)"|'([^']+)')/g)]
+    .map(
+      ([, doubleQuotedValue, singleQuotedValue]) =>
+        doubleQuotedValue ?? singleQuotedValue,
+    )
+    .filter((value): value is string => value !== undefined);
+
+  return literalValues.length > 0 ? literalValues : [];
+}

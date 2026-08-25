@@ -1,0 +1,52 @@
+{
+  "Button": {
+    "props": {
+      "color": {
+        "description": "Applies a Density status color.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
+      },
+      "emphasis": {
+        "description": "Applies the Density emphasis scope.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "hoverVisibility": {
+        "description": "Controls whether the button is visible inside a ListItem reveal host.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-reveal-target" }
+      },
+      "radius": {
+        "description": "Applies the Density corner radius.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
+      },
+      "selected": {
+        "description": "Marks the button selected for its visual state.",
+        "renderedAs": { "kind": "attribute", "name": "data-selected" }
+      },
+      "size": {
+        "description": "Applies the Density control size.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+      },
+      "square": {
+        "description": "Makes the button square using the current Density control height.",
+        "renderedAs": {
+          "kind": "style",
+          "name": "aspect-ratio, padding, width"
+        }
+      }
+    },
+    "passthrough": {
+      "description": "Base UI button and native button props are forwarded to the underlying button."
+    },
+    "requirements": {
+      "props": {
+        "color": ["description", "renderedAs"],
+        "emphasis": ["description", "renderedAs"],
+        "hoverVisibility": ["description", "renderedAs"],
+        "radius": ["description", "renderedAs"],
+        "selected": ["description", "renderedAs"],
+        "size": ["description", "renderedAs"],
+        "square": ["description", "renderedAs"]
+      },
+      "passthrough": ["description"]
+    }
+  }
+}

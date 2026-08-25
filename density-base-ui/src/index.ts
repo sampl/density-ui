@@ -1,6 +1,8 @@
 import "density-css";
 import "./Command/Command.css";
 
+export * from "./componentApi";
+
 export { AreaChart } from "./AreaChart/AreaChart";
 export type { AreaChartProps } from "./AreaChart/AreaChart";
 export { BarChart } from "./BarChart/BarChart";

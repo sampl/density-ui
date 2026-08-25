@@ -6,6 +6,7 @@
   "type": "module",
   "files": [
     "src",
+    "generated/component-api.json",
     "eslint-density-base-ui.mjs",
     "README.md"
   ],
@@ -13,6 +14,10 @@
     ".": {
       "types": "./src/index.ts",
       "import": "./src/index.ts"
+    },
+    "./component-api": {
+      "types": "./src/componentApi/index.ts",
+      "import": "./src/componentApi/index.ts"
     },
     "./eslint-plugin": {
       "import": "./eslint-density-base-ui.mjs"
@@ -27,9 +32,11 @@
     "preview:spellcheck": "cspell --config cspell.config.yaml preview --no-progress",
     "preview:format:check": "prettier --ignore-path ../../../.prettierignore --ignore-unknown --check preview",
     "check:icons": "node scripts/check-third-party-icons.mjs",
+    "check:component-api": "node scripts/check-component-api.mjs",
+    "generate:component-api": "node scripts/generate-component-api.mjs",
     "lint": "eslint . && stylelint \"src/**/*.css\" && node scripts/check-legacy-density-attributes.mjs && node scripts/check-density-custom-properties.mjs && node scripts/check-surface-style-utilities.mjs && node scripts/check-tab-slot-prop-names.mjs && node scripts/check-third-party-icons.mjs",
     "spellcheck": "cspell . --no-progress",
-    "test": "vitest run && node --test scripts/*.test.mjs",
+    "test": "pnpm check:component-api && vitest run && node --test scripts/*.test.mjs",
     "format": "prettier --ignore-path ../../../.prettierignore --ignore-unknown --write .",
     "format:check": "prettier --ignore-path ../../../.prettierignore --ignore-unknown --check ."
   },

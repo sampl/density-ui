@@ -24,6 +24,7 @@ import {
   Drawer,
   Fade,
   Field,
+  FormActions,
   Heading,
   Histogram,
   Input,
@@ -39,7 +40,7 @@ import {
   Popover,
   PreviewCard,
   Progress,
-  Radio,
+  RadioGroup,
   ResizeRail,
   ScatterPlot,
   ScrollArea,
@@ -107,6 +108,7 @@ const implementations: Record<string, React.ElementType> = {
   drawer: Drawer,
   fade: Fade,
   field: Field,
+  "form-actions": FormActions,
   heading: Heading,
   histogram: Histogram,
   input: Input,
@@ -122,7 +124,7 @@ const implementations: Record<string, React.ElementType> = {
   popover: Popover,
   "preview-card": PreviewCard,
   progress: Progress,
-  radio: Radio,
+  "radio-group": RadioGroup,
   "resize-rail": ResizeRail,
   "scatter-plot": ScatterPlot,
   "scroll-area": ScrollArea,
@@ -203,6 +205,13 @@ function commonProps(id: string): Record<string, unknown> {
         data: valueData,
         height: 160,
         title: "Share",
+      };
+    case "radio-group":
+      return {
+        "aria-label": "Options",
+        items,
+        value: "first",
+        onValueChange: onChange,
       };
     case "breadcrumb":
       return {
@@ -526,9 +535,14 @@ const sizeValues = ["xs", "sm", "md", "lg", "xl"].map((size) => ({
   label: size,
   props: { size },
 }));
-const emphasisValues = ["primary", "secondary", "outline", "ghost-primary"].map(
-  (emphasis) => ({ label: emphasis, props: { emphasis } }),
-);
+const emphasisValues = [
+  "primary",
+  "secondary",
+  "outline",
+  "ghost-primary",
+  "ghost-secondary",
+  "ghost-tertiary",
+].map((emphasis) => ({ label: emphasis, props: { emphasis } }));
 const colorValues = ["default", "success", "warning", "destructive"].map(
   (color) => ({ label: color, props: color === "default" ? {} : { color } }),
 );
@@ -536,6 +550,22 @@ const orientationValues = ["horizontal", "vertical"].map((orientation) => ({
   label: orientation,
   props: { orientation },
 }));
+
+function finiteVariants(
+  id: string,
+  propName: string,
+  fallback: Variant[],
+): Variant[] {
+  const values = documentedPropsByComponent[id]?.find(
+    (prop) => prop.name === propName,
+  )?.values;
+  return values?.length
+    ? values.map((value) => ({
+        label: String(value),
+        props: { [propName]: value },
+      }))
+    : fallback;
+}
 
 export function getVariantRows(id: string): VariantRow[] {
   const rows: VariantRow[] = [
@@ -560,7 +590,10 @@ export function getVariantRows(id: string): VariantRow[] {
       "toggle",
     ].includes(id)
   )
-    rows.push({ label: "Sizes", values: sizeValues });
+    rows.push({
+      label: "Sizes",
+      values: finiteVariants(id, "size", sizeValues),
+    });
   if (
     [
       "button",
@@ -569,7 +602,7 @@ export function getVariantRows(id: string): VariantRow[] {
       "input",
       "label",
       "progress",
-      "radio",
+      "radio-group",
       "select",
       "switch",
       "textarea",
@@ -577,7 +610,10 @@ export function getVariantRows(id: string): VariantRow[] {
       "alert",
     ].includes(id)
   )
-    rows.push({ label: "Emphasis", values: emphasisValues });
+    rows.push({
+      label: "Emphasis",
+      values: finiteVariants(id, "emphasis", emphasisValues),
+    });
   if (
     [
       "alert",
@@ -589,13 +625,19 @@ export function getVariantRows(id: string): VariantRow[] {
       "toast",
     ].includes(id)
   )
-    rows.push({ label: "Colors", values: colorValues });
+    rows.push({
+      label: "Colors",
+      values: finiteVariants(id, "color", colorValues),
+    });
   if (
     ["navigation", "separator", "spinner", "tabs", "toolbar", "view"].includes(
       id,
     )
   )
-    rows.push({ label: "Orientation", values: orientationValues });
+    rows.push({
+      label: "Orientation",
+      values: finiteVariants(id, "orientation", orientationValues),
+    });
   if (["button", "checkbox", "switch", "toggle"].includes(id))
     rows.push({
       label: "States",

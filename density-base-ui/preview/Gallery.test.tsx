@@ -25,14 +25,21 @@ describe("Gallery", () => {
       builtComponents.map((component) => component.id).sort(),
     );
     builtComponents.forEach((component) => {
-      const renderedPropNames = getVariantRows(component.id).map((row) =>
-        row.label.toLocaleLowerCase(),
+      const rowsByPropName = new Map(
+        getVariantRows(component.id).map((row) => [
+          row.label.toLocaleLowerCase(),
+          row,
+        ]),
       );
       documentedPropsByComponent[component.id]
         .filter((prop) => prop.values.length > 0)
-        .forEach((prop) =>
-          expect(renderedPropNames).toContain(prop.name.toLocaleLowerCase()),
-        );
+        .forEach((prop) => {
+          const row = rowsByPropName.get(prop.name.toLocaleLowerCase());
+          expect(row).toBeTruthy();
+          expect(
+            row?.values.map((variant) => variant.props[prop.name]).sort(),
+          ).toEqual([...prop.values].sort());
+        });
     });
     render(<Gallery />);
     expect(
