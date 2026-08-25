@@ -199,6 +199,14 @@ module.exports = {
 
 remove the gap between the textarea and buttons on chat input component
 
+Check progress toward my goal of eliminating custom css from components and using density core only
+
+Skeleton should not be pulsing by default
+
+Tabs have blue text on ios only
+
+Examine all the package.json files of all packages in density. Find package scripts that are concatenated lists of other script files. Come up with a strategy for cleaning this up. We may need to install test runners or something else.
+
 Generated component API docs
 
 - Move generated component API metadata closer to public source types, using type-adjacent JSDoc or equivalent declarations, so the central annotation JSON no longer becomes a brittle second source of truth.
@@ -281,6 +289,7 @@ More mobile support
 
 Charts
 
+- Maybe use recharts for now?
 - Charts render nothing but a loading spinner until client JS measures their real width; pages that never hydrate (e.g. static SSR-only previews) show that spinner indefinitely instead of a chart.
 - PieChart - Add a solid pie variant.
 
