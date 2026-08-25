@@ -1059,7 +1059,10 @@
   gap: 0;
 }
 
-:where([data-dn-gap="2xs"]),
+:where([data-dn-gap="2xs"]) {
+  gap: 1px;
+}
+
 :where([data-dn-gap="xs"]) {
   gap: 0.25rem;
 }

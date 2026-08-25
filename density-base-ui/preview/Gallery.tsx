@@ -101,6 +101,7 @@ export function Gallery() {
           orientation="horizontal"
           padding="none"
           style={{ justifyContent: "space-between" }}
+          hoverVisibility="hover"
         >
           <Tooltip
             content="Jump to a component (⌘K / Ctrl+K)"
@@ -134,6 +135,8 @@ export function Gallery() {
                 href={`#${component.id}`}
                 key={component.id}
                 title={component.name}
+                size="sm"
+                padding="sm"
               />
             ))}
           </View>
