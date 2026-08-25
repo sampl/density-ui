@@ -143,9 +143,9 @@ export default {
 
 - Improve reveal accessibility so hover-only targets remain available to keyboard and assistive-technology users without reserving layout space.
 
-## Public beta
+### Public beta
 
-Update this readme to be broken out by config variables, available variables, and general properties like size.
+- Update this readme to be broken out by config variables, available variables, and general properties like size.
 
 ### Packaging
 
@@ -193,11 +193,11 @@ Clean/refactor
 - Rename “density-css” to “density-core”
 - CSS mixins with post css?
 
-## Launch
+### Launch
 
 - Final QA
 
-## Later
+### Later
 
 - Separate the CSS reset into an optional export?
 - Alternate class-based API?

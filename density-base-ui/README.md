@@ -192,10 +192,6 @@ module.exports = {
 
 - `density-base-ui/eslint-plugin` is an optional authoring plugin for projects that deliberately adopt Base UI's controlled-component API rules; it is not part of the default consumer setup.
 
-> **TODO:** Publish consumer-ready presets, and promote Density token findings in this package from warnings to errors after the remaining styles have been migrated.
-
-> **TODO:** Add a `Frame` option for a fancier shared border.
-
 ---
 
 ## TODO
@@ -204,7 +200,8 @@ Dropdowns and menu items
 
 ### Public beta
 
-Check progress toward my goal of eliminating custom css from components and using density core only
+- Check progress toward my goal of eliminating custom css from components and using density core only
+- Add a `Frame` option for a fancier shared border.
 
 Generated component API docs
 
@@ -281,6 +278,7 @@ Visualization
 Code checks
 
 - More/better tests
+- Publish consumer-ready presets, and promote Density token findings in this package from warnings to errors after the remaining styles have been migrated.
 
 Publishing
 
@@ -294,11 +292,11 @@ Clean/refactor
 - Move to all deps to peer deps
 - Add a note to the density-base-ui README to add individual readme files for each component (under "later")
 
-## Launch
+### Launch
 
 - Final package QA
 
-## Later
+### Later
 
 Layout
 

@@ -20,17 +20,17 @@ Every Density package uses Vitest through `pnpm test`; package `pnpm check` comm
 
 ## TODO
 
-## Private alpha
+### Private alpha
 
 - Add shared AGENTS.md prompts for each package
 
-## Public beta
+### Public beta
 
 - NPM org
 
-## Launch
+### Launch
 
-## Later
+### Later
 
 - Review the small runtime `.mjs` utilities in `density-examples` and `density-www` for TypeScript migration where stronger typing would be valuable.
 - More headless library support, like React Aria or Radix etc?
