@@ -17,6 +17,15 @@ const wideComponentIds = new Set([
   "view",
 ]);
 
+const fadePreviewStyle: React.CSSProperties = {
+  background: "var(--dn-color-depth-3)",
+  minHeight: "8rem",
+  minWidth: "16rem",
+  overflow: "hidden",
+  position: "relative",
+  width: "16rem",
+};
+
 /** Renders one gallery route using its registered component, fixtures, and variants. */
 export function ComponentPreview({ id }: { id: string }) {
   if (id === "command") return <CommandPreviewFixture />;
@@ -24,6 +33,7 @@ export function ComponentPreview({ id }: { id: string }) {
   const Component = componentPreviewRegistry[id];
   if (!Component) return <p>Demo registration is missing.</p>;
   const hasWideInstances = wideComponentIds.has(id);
+  const hasFadeInstances = id === "fade";
 
   return (
     <View gap="lg" padding="none">
@@ -62,11 +72,13 @@ export function ComponentPreview({ id }: { id: string }) {
                   key={value.label}
                   padding="none"
                   style={
-                    hasWideInstances
-                      ? { flex: "1 1 100%", minWidth: 0 }
-                      : isButtonColorMatrix
-                        ? { minWidth: 0, width: "auto" }
-                        : { minWidth: "max-content", width: "auto" }
+                    hasFadeInstances
+                      ? fadePreviewStyle
+                      : hasWideInstances
+                        ? { flex: "1 1 100%", minWidth: 0 }
+                        : isButtonColorMatrix
+                          ? { minWidth: 0, width: "auto" }
+                          : { minWidth: "max-content", width: "auto" }
                   }
                 >
                   <Label size="xs" emphasis="ghost-tertiary">

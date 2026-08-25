@@ -8,6 +8,8 @@ Use the internal component gallery first when changing this package: run `pnpm p
 
 The gallery is an internal development dashboard, like `density-examples`; it is not user-facing. `density-www` is Density's user-facing website and documentation. Keep its focused documentation examples when public documentation needs them, but do not use it as the primary component-change preview workflow.
 
+Preview fixtures use complete controlled values for Pagination, Combobox, Fade, and Avatar. Fade demos include a positioned surface, Avatar renders every shared size, and Button demos cover native button and submit elements alongside anchor, span, and div render elements.
+
 ## Architecture
 
 - Wraps Base UI components with single React component APIs and composable Density attributes
@@ -237,12 +239,6 @@ General component fixes
 - `Table` still needs sorting, bulk/multiselect row selection, and row-highlighting parity with `ListItem`'s emphasis-driven hover for selection states (see the matching `density-css` TODO for table row highlighting)
 
 More component fixes
-
-- Pagination is often missing the second number, it says "Page 2 of"
-- Combobox example won't load at all in the density-base-ui preview
-- Fade example is broken, prob needs a position: relative somewhere
-- add tests to the density-base-ui demos for various conditions besides literal props. for ex, button should be tested as a type=button, type=submit, anchor, span, div, etc.
-- Add more sizes to avatar
 
 More mobile support
 

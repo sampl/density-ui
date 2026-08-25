@@ -8,6 +8,12 @@ import {
   View,
 } from "density-base-ui";
 
+const selectionItems = [
+  { value: "first", label: "First" },
+  { value: "second", label: "Second" },
+  { value: "disabled", label: "Disabled", disabled: true },
+];
+
 /** Representative content and controlled callbacks required to render a component. */
 export function getComponentPreviewProps(id: string): Record<string, unknown> {
   const button = <button type="button">Open</button>;
@@ -91,11 +97,7 @@ export function getComponentPreviewProps(id: string): Record<string, unknown> {
     case "radio-group":
       return {
         "aria-label": "Options",
-        items: [
-          { value: "first", label: "First" },
-          { value: "second", label: "Second" },
-          { value: "disabled", label: "Disabled", disabled: true },
-        ],
+        items: selectionItems,
         value: "first",
         onValueChange: onChange,
       };
@@ -127,22 +129,14 @@ export function getComponentPreviewProps(id: string): Record<string, unknown> {
     case "checkbox-group":
       return {
         "aria-label": "Options",
-        items: [
-          { value: "first", label: "First" },
-          { value: "second", label: "Second" },
-          { value: "disabled", label: "Disabled", disabled: true },
-        ],
+        items: selectionItems,
         value: ["first"],
         onValueChange: onChange,
       };
     case "combobox":
       return {
-        items: [
-          { value: "first", label: "First" },
-          { value: "second", label: "Second" },
-          { value: "disabled", label: "Disabled", disabled: true },
-        ],
-        value: "first",
+        items: selectionItems,
+        value: selectionItems[0],
         onValueChange: onChange,
         label: "Choice",
         placeholder: "Search",
@@ -191,7 +185,7 @@ export function getComponentPreviewProps(id: string): Record<string, unknown> {
         onActiveIdChange: onChange,
       };
     case "pagination":
-      return { page: 2, pageCount: 5, onPageChange: onChange };
+      return { page: 2, totalPages: 5, onPageChange: onChange };
     case "popover":
     case "preview-card":
       return {
@@ -225,11 +219,7 @@ export function getComponentPreviewProps(id: string): Record<string, unknown> {
       return { label: "Loading results" };
     case "select":
       return {
-        items: [
-          { value: "first", label: "First" },
-          { value: "second", label: "Second" },
-          { value: "disabled", label: "Disabled", disabled: true },
-        ],
+        items: selectionItems,
         value: "first",
         onValueChange: onChange,
         triggerLabel: "Choose",
@@ -328,6 +318,8 @@ export function getComponentPreviewProps(id: string): Record<string, unknown> {
       };
     case "dot":
       return {};
+    case "avatar":
+      return { alt: "Sam", fallback: "S" };
     case "panel":
     case "view":
     case "window":

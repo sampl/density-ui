@@ -132,6 +132,38 @@ export function getComponentPreviewVariantRows(
         })),
       ),
     });
+  if (id === "button")
+    rows.push({
+      label: "element",
+      values: [
+        { label: "button", props: { children: "Button", type: "button" } },
+        { label: "submit", props: { children: "Submit", type: "submit" } },
+        {
+          label: "anchor",
+          props: {
+            children: "Anchor",
+            nativeButton: false,
+            render: <a href="#button">Anchor</a>,
+          },
+        },
+        {
+          label: "span",
+          props: {
+            children: "Span",
+            nativeButton: false,
+            render: <span>Span</span>,
+          },
+        },
+        {
+          label: "div",
+          props: {
+            children: "Div",
+            nativeButton: false,
+            render: <div>Div</div>,
+          },
+        },
+      ],
+    });
   rows.push(
     ...(finitePreviewPropsByComponent[id] ?? [])
       .filter((prop) => prop.values.length > 0)

@@ -173,6 +173,70 @@ describe("Gallery", () => {
     );
   });
 
+  it("shows Button as native and non-native elements", () => {
+    window.location.hash = "#button";
+    render(<Gallery />);
+
+    const elements = within(screen.getByLabelText("element"));
+    const buttons = elements.getAllByRole("button", { name: "Button" });
+    const nativeButton = buttons.find(
+      (button) =>
+        button.tagName === "BUTTON" && button.getAttribute("type") === "button",
+    );
+    const submitButton = buttons.find(
+      (button) =>
+        button.tagName === "BUTTON" && button.getAttribute("type") === "submit",
+    );
+    const anchorButton = buttons.find((button) => button.tagName === "A");
+    const spanButton = buttons.find((button) => button.tagName === "SPAN");
+    const divButton = buttons.find((button) => button.tagName === "DIV");
+
+    expect(nativeButton).toBeDefined();
+    expect(submitButton).toBeDefined();
+    expect(anchorButton).toBeDefined();
+    expect(spanButton).toBeDefined();
+    expect(divButton).toBeDefined();
+  });
+
+  it("uses complete fixtures for Pagination, Combobox, Fade, and Avatar", () => {
+    expect(getComponentPreviewProps("pagination")).toMatchObject({
+      page: 2,
+      totalPages: 5,
+    });
+    expect(getComponentPreviewProps("combobox")).toMatchObject({
+      value: { label: "First", value: "first" },
+    });
+    expect(getComponentPreviewProps("avatar")).toMatchObject({
+      alt: "Sam",
+      fallback: "S",
+    });
+
+    window.location.hash = "#pagination";
+    const paginationGallery = render(<Gallery />);
+    expect(screen.getAllByText("Page 2 of 5").length).toBeGreaterThan(0);
+    paginationGallery.unmount();
+
+    window.location.hash = "#combobox";
+    const comboboxGallery = render(<Gallery />);
+    expect(
+      screen.getAllByRole("combobox", { name: "Choice" }).length,
+    ).toBeGreaterThan(0);
+    comboboxGallery.unmount();
+
+    window.location.hash = "#avatar";
+    const avatarGallery = render(<Gallery />);
+    expect(document.querySelectorAll(".dn-base-ui-avatar")).toHaveLength(9);
+    avatarGallery.unmount();
+
+    window.location.hash = "#fade";
+    const { container } = render(<Gallery />);
+    const fadeHost = container.querySelector(".dn-base-ui-fade")
+      ?.parentElement as HTMLElement;
+
+    expect(fadeHost.style.position).toBe("relative");
+    expect(fadeHost.style.minHeight).toBe("8rem");
+  });
+
   it("uses labeled Spinner status examples in every orientation", () => {
     window.location.hash = "#spinner";
     render(<Gallery />);
