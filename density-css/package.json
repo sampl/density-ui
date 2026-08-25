@@ -36,10 +36,11 @@
   },
   "scripts": {
     "check:variables": "node scripts/check-variables.mjs",
+    "check": "pnpm check:variables && pnpm lint && pnpm ts",
     "report:variables": "node scripts/check-variables.mjs --report",
     "lint": "stylelint \"**/*.css\"",
     "spellcheck": "cspell . --no-progress",
-    "test": "node --test scripts/*.test.mjs",
+    "test": "vitest run",
     "ts": "tsc --noEmit",
     "format": "prettier --ignore-path ../../../.prettierignore --ignore-unknown --write .",
     "format:check": "prettier --ignore-path ../../../.prettierignore --ignore-unknown --check ."
@@ -50,7 +51,8 @@
   "devDependencies": {
     "eslint": "^9.39.2",
     "stylelint": "latest",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "2.1.9"
   },
   "peerDependencies": {
     "eslint": ">=9.0.0",

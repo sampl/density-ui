@@ -104,7 +104,8 @@ Run all of these checks before changing the package:
 - `pnpm lint` enforces Density CSS conventions as errors for core maintainers. Every user-configurable custom property is declared in `src/theme.css`; `src/internal.css` contains only derived implementation variables and semantic attribute mappings. Other CSS files must use Density variables.
 - `pnpm check:variables` verifies that CSS declarations, `var()` references, both variable registries, and `theme.css` agree. `pnpm report:variables` lists declared variables that Density CSS does not currently reference; review it before removing or reclassifying definition-only configuration hooks.
 - `pnpm ts` type-checks the typed attribute contract and lint-plugin modules without emitting files.
-- `pnpm test` verifies the variable contract, Stylelint rule behavior, ESLint inline-style token behavior, app UI text-style guardrails, and the public lint-plugin exports.
+- `pnpm test` runs the variable-contract, Stylelint-rule, ESLint inline-style token, app UI text-style guardrail, and public lint-plugin tests with Vitest.
+- `pnpm check` runs the variable contract, linting, and type checks separately from the test suite. Use `pnpm check:variables` for the focused variable-contract command.
 - `pnpm spellcheck` checks package documentation and configuration spelling.
 
 Every custom property used by Density CSS must use the `--dn-*` namespace and appear in the `density-css/variables` registry. `densityThemeVariables` is the user-configurable subset and exactly matches the declarations in `src/theme.css`; `densityVariables` also includes internal derived variables for linting. `pnpm check:variables` verifies that CSS declarations, `var()` references, both registries, and `theme.css` agree. `pnpm report:variables` lists declared variables that Density CSS does not currently reference; review these before exposing or removing them.

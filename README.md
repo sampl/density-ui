@@ -12,9 +12,9 @@ The `density-base-ui` preview and the root-level `density-examples` package are 
 
 ## File conventions
 
-Use `.mjs` at Node/ESM boundaries: configuration, CLI and build/check scripts, public ESM exports, and static-data generation. Use TypeScript for UI and application code. Node built-in test runner tests may remain `*.test.mjs`.
+Use `.mjs` at Node/ESM boundaries: configuration, CLI and build/check scripts, public ESM exports, static-data generation, and Vitest test files that need Node facilities. Use TypeScript for UI and application code.
 
-Keep the package-level Code checks sections current as each linting rule evolves.
+Every Density package uses Vitest through `pnpm test`; package `pnpm check` commands keep executable validation separate. Keep the package-level Code checks sections current as each linting rule evolves.
 
 ---
 

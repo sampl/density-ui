@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
+import { test } from "vitest";
 import { spawnSync } from "node:child_process";
-import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 test("component sources use the plural tab slot prop names", () => {

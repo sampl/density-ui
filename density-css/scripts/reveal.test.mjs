@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
+import { test } from "vitest";
 import { readFileSync } from "node:fs";
-import test from "node:test";
 
 const revealStyles = readFileSync(
   new URL("../src/reveal.css", import.meta.url),

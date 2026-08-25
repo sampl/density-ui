@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
+import { test } from "vitest";
 import { spawnSync } from "node:child_process";
-import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 test("surface-style utility check passes for package styles", () => {

@@ -1,86 +1,88 @@
 import { afterEach, vi } from "vitest";
 import { cleanup } from "@testing-library/react";
 
-afterEach(() => {
-  cleanup();
-});
+if (typeof window !== "undefined") {
+  afterEach(() => {
+    cleanup();
+  });
 
-class TestResizeObserver {
-  private readonly callback: ResizeObserverCallback;
+  class TestResizeObserver {
+    private readonly callback: ResizeObserverCallback;
 
-  constructor(callback: ResizeObserverCallback) {
-    this.callback = callback;
+    constructor(callback: ResizeObserverCallback) {
+      this.callback = callback;
+    }
+
+    observe() {
+      // jsdom never lays out elements, so chart frames that wait for a real
+      // measurement would otherwise be stuck on their loading state forever.
+      // Fire once with a stand-in width (matches ChartFrame's CHART_WIDTH
+      // fallback) so tests see rendered chart content by default.
+      this.callback(
+        [{ contentRect: { width: 480 } } as ResizeObserverEntry],
+        this as unknown as ResizeObserver,
+      );
+    }
+
+    unobserve() {}
+    disconnect() {}
   }
 
-  observe() {
-    // jsdom never lays out elements, so chart frames that wait for a real
-    // measurement would otherwise be stuck on their loading state forever.
-    // Fire once with a stand-in width (matches ChartFrame's CHART_WIDTH
-    // fallback) so tests see rendered chart content by default.
-    this.callback(
-      [{ contentRect: { width: 480 } } as ResizeObserverEntry],
-      this as unknown as ResizeObserver,
-    );
+  Object.defineProperty(window, "ResizeObserver", {
+    configurable: true,
+    value: TestResizeObserver,
+  });
+
+  Object.defineProperty(globalThis, "ResizeObserver", {
+    configurable: true,
+    value: TestResizeObserver,
+  });
+
+  Object.defineProperty(window, "PointerEvent", {
+    configurable: true,
+    value: MouseEvent,
+  });
+
+  Object.defineProperty(globalThis, "PointerEvent", {
+    configurable: true,
+    value: MouseEvent,
+  });
+
+  if (!globalThis.CSS) {
+    Object.defineProperty(globalThis, "CSS", {
+      configurable: true,
+      value: {},
+    });
   }
 
-  unobserve() {}
-  disconnect() {}
-}
+  if (!globalThis.CSS.escape) {
+    // React Aria uses CSS.escape to locate focused collection items. jsdom does
+    // not provide it, while supported browsers do.
+    Object.defineProperty(globalThis.CSS, "escape", {
+      configurable: true,
+      value: (value: string) => value.replace(/[^a-zA-Z0-9_-]/g, "\\\\$&"),
+    });
+  }
 
-Object.defineProperty(window, "ResizeObserver", {
-  configurable: true,
-  value: TestResizeObserver,
-});
-
-Object.defineProperty(globalThis, "ResizeObserver", {
-  configurable: true,
-  value: TestResizeObserver,
-});
-
-Object.defineProperty(window, "PointerEvent", {
-  configurable: true,
-  value: MouseEvent,
-});
-
-Object.defineProperty(globalThis, "PointerEvent", {
-  configurable: true,
-  value: MouseEvent,
-});
-
-if (!globalThis.CSS) {
-  Object.defineProperty(globalThis, "CSS", {
+  Object.defineProperty(window, "requestAnimationFrame", {
     configurable: true,
-    value: {},
+    value: (callback: FrameRequestCallback) => window.setTimeout(callback, 0),
   });
-}
 
-if (!globalThis.CSS.escape) {
-  // React Aria uses CSS.escape to locate focused collection items. jsdom does
-  // not provide it, while supported browsers do.
-  Object.defineProperty(globalThis.CSS, "escape", {
+  Object.defineProperty(window, "cancelAnimationFrame", {
     configurable: true,
-    value: (value: string) => value.replace(/[^a-zA-Z0-9_-]/g, "\\\\$&"),
+    value: (handle: number) => window.clearTimeout(handle),
   });
-}
 
-Object.defineProperty(window, "requestAnimationFrame", {
-  configurable: true,
-  value: (callback: FrameRequestCallback) => window.setTimeout(callback, 0),
-});
+  if (!HTMLElement.prototype.hasPointerCapture) {
+    HTMLElement.prototype.hasPointerCapture = vi.fn(() => false);
+  }
 
-Object.defineProperty(window, "cancelAnimationFrame", {
-  configurable: true,
-  value: (handle: number) => window.clearTimeout(handle),
-});
+  if (!HTMLElement.prototype.setPointerCapture) {
+    HTMLElement.prototype.setPointerCapture = vi.fn();
+  }
 
-if (!HTMLElement.prototype.hasPointerCapture) {
-  HTMLElement.prototype.hasPointerCapture = vi.fn(() => false);
-}
-
-if (!HTMLElement.prototype.setPointerCapture) {
-  HTMLElement.prototype.setPointerCapture = vi.fn();
-}
-
-if (!HTMLElement.prototype.releasePointerCapture) {
-  HTMLElement.prototype.releasePointerCapture = vi.fn();
+  if (!HTMLElement.prototype.releasePointerCapture) {
+    HTMLElement.prototype.releasePointerCapture = vi.fn();
+  }
 }

@@ -158,9 +158,9 @@ Future components should keep the public API high-level:
 
 - Internal contributors run:
   - `pnpm ts` — checks the public React APIs.
-  - `pnpm lint` — ESLint enforces Base UI's controlled-component contract as an error; Stylelint and the Density CSS ESLint plugin report hard-coded colors and font sizes as warnings while the token contract settles; the package check rejects legacy Density-prefixed attributes.
-  - `pnpm lint` also rejects direct reusable `border`, `border-radius`, and `box-shadow` CSS declarations; its small allowlist covers documented anatomy and state exceptions.
-  - `pnpm test` — runs Vitest, jsdom, and Testing Library tests that exercise public contracts through user-facing DOM behavior. Runtime tests are split into focused component files, with shared field-label integration coverage kept together. Drawer has coverage for its popup presentation, padding, and content structure.
+  - `pnpm lint` — ESLint enforces Base UI's controlled-component contract as an error; Stylelint and the Density CSS ESLint plugin report hard-coded colors and font sizes as warnings while the token contract settles. It also rejects direct reusable `border`, `border-radius`, and `box-shadow` CSS declarations; its small allowlist covers documented anatomy and state exceptions.
+  - `pnpm test` — runs all tests with Vitest: component tests use jsdom and Testing Library, while script tests use Vitest's Node environment. Runtime tests are split into focused component files, with shared field-label integration coverage kept together. Drawer has coverage for its popup presentation, padding, and content structure.
+  - `pnpm check` — separately verifies the generated component API, legacy attributes, custom-property usage, surface utilities, tab slots, and third-party icons.
   - `pnpm spellcheck`
 
 - Consumers that want Density token guidance:
@@ -208,8 +208,6 @@ Skeleton should not be pulsing by default
 Toast and Alert should have their dismissable Close components in the upper right right like other components
 
 Tabs have blue text on ios only
-
-Examine all the package.json files of all packages in density. Find package scripts that are concatenated lists of other script files. Come up with a strategy for cleaning this up. We may need to install test runners or something else.
 
 Generated component API docs
 
