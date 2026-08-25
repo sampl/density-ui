@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   Button,
   Command,
+  Label,
   ListItem,
   Panel,
   Switch,
@@ -10,7 +11,7 @@ import {
 } from "density-base-ui";
 import { Search } from "../src/shared/icons/Search";
 import { alphabetizedBuiltComponents, builtComponents } from "./componentIndex";
-import { ComponentDemo } from "./demos";
+import { ComponentPreview } from "./ComponentPreview";
 
 const LinkListItem = ListItem as React.ElementType;
 
@@ -151,9 +152,13 @@ export function Gallery() {
       >
         {activeComponent ? (
           <article key={activeComponent.id}>
-            <h1>{activeComponent.name}</h1>
-            <p>{activeComponent.category}</p>
-            <ComponentDemo id={activeComponent.id} />
+            <Label size="md">{activeComponent.category}</Label>
+            <br />
+            <Label title size="3xl">
+              {activeComponent.name}
+            </Label>
+            <hr />
+            <ComponentPreview id={activeComponent.id} />
           </article>
         ) : null}
       </Panel>

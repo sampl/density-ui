@@ -1,3 +1,3 @@
 export { Gallery } from "./Gallery";
 export { alphabetizedBuiltComponents, builtComponents } from "./componentIndex";
-export { registeredComponentIds } from "./demos";
+export { registeredComponentIds } from "./componentPreviewRegistry";

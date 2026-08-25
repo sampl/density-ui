@@ -8,8 +8,11 @@ import {
 import { beforeEach, describe, expect, it } from "vitest";
 import { Gallery } from "./Gallery";
 import { alphabetizedBuiltComponents, builtComponents } from "./componentIndex";
-import { getVariantRows, registeredComponentIds } from "./demos";
-import { documentedPropsByComponent } from "./documentedProps";
+import { registeredComponentIds } from "./componentPreviewRegistry";
+import {
+  finitePreviewPropsByComponent,
+  getComponentPreviewVariantRows,
+} from "./componentPreviewVariants";
 
 describe("Gallery", () => {
   beforeEach(() => {
@@ -21,17 +24,17 @@ describe("Gallery", () => {
     expect(registeredComponentIds.sort()).toEqual(
       builtComponents.map((component) => component.id).sort(),
     );
-    expect(Object.keys(documentedPropsByComponent).sort()).toEqual(
+    expect(Object.keys(finitePreviewPropsByComponent).sort()).toEqual(
       builtComponents.map((component) => component.id).sort(),
     );
     builtComponents.forEach((component) => {
       const rowsByPropName = new Map(
-        getVariantRows(component.id).map((row) => [
+        getComponentPreviewVariantRows(component.id).map((row) => [
           row.label.toLocaleLowerCase(),
           row,
         ]),
       );
-      documentedPropsByComponent[component.id]
+      finitePreviewPropsByComponent[component.id]
         .filter((prop) => prop.values.length > 0)
         .forEach((prop) => {
           const row = rowsByPropName.get(prop.name.toLocaleLowerCase());
@@ -56,12 +59,19 @@ describe("Gallery", () => {
     ).toEqual(alphabetizedBuiltComponents.map((component) => component.name));
   });
 
+  it("renders Alert color values only from generated component metadata", () => {
+    const alertRows = getComponentPreviewVariantRows("alert");
+
+    expect(alertRows.filter((row) => row.label === "color")).toHaveLength(1);
+    expect(alertRows.some((row) => row.label === "Colors")).toBe(false);
+  });
+
   it("separates each subsequent prop group", () => {
     window.location.hash = "#button";
     const { container } = render(<Gallery />);
     const rows = [...container.querySelectorAll("[data-gallery-variant]")];
 
-    expect(rows).toHaveLength(getVariantRows("button").length);
+    expect(rows).toHaveLength(getComponentPreviewVariantRows("button").length);
     expect(rows[0]?.querySelector(":scope > [role=separator]")).toBeNull();
     rows.slice(1).forEach((row) => {
       expect(row.querySelector(":scope > [role=separator]")).toBeTruthy();
@@ -105,7 +115,7 @@ describe("Gallery", () => {
         .every((spinner) => spinner.textContent?.includes("Loading results")),
     ).toBe(true);
     expect(
-      within(screen.getByLabelText("Orientation")).getAllByRole("status"),
+      within(screen.getByLabelText("orientation")).getAllByRole("status"),
     ).toHaveLength(2);
   });
 

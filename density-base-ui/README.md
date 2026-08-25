@@ -63,7 +63,7 @@ Editorial annotations supply the concise descriptions and runtime facts TypeScri
 
 `density-base-ui/component-api` is the small, authored, stable metadata entrypoint for workspace consumers. Its adapter imports `generated/component-api.json`, exposes typed `componentApiMetadata` and `getComponentApi`, and remains the only supported consumer import. The JSON artifact is generated data, not an authored prop source of truth. Density-www's shared API table consumes the stable entrypoint for Button, Dialog, RadioGroup (with Radio as a compatibility alias), AreaChart, and FormActions. CI validates the artifact's freshness, preview variants, and docs membership.
 
-The preview derives finite declared-prop variants from generated metadata. It keeps a small explicit fixture and behavior-scenario registry for required content, callbacks, valid multi-prop chart examples, and interaction states that types cannot safely synthesize.
+The preview renders finite declared-prop variants directly from generated metadata. `ComponentPreview` renders each route, `componentPreviewRegistry` maps routes to public components, `componentPreviewFixtures` provides required content and controlled interaction state, and `componentPreviewVariants` adds only behavior the metadata cannot describe and intentional multi-prop compositions. These modules keep gallery-only presentation policy out of the public component API.
 
 ## Styles
 
