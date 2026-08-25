@@ -1,0 +1,299 @@
+import { describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { Tabs } from "../../index";
+
+const items = [
+  { id: "overview", label: "Overview" },
+  { id: "activity", label: "Activity" },
+];
+
+const tabsStyles = readFileSync("./src/components/Tabs/Tabs.css", "utf8");
+
+describe("Tabs", () => {
+  it("reports item dismissal without selecting the tab", () => {
+    const onItemDismiss = vi.fn();
+    const onValueChange = vi.fn();
+    render(
+      <Tabs
+        aria-label="Project sections"
+        items={[{ id: "overview", label: "Overview", dismissable: true }]}
+        onItemDismiss={onItemDismiss}
+        onValueChange={onValueChange}
+        value="overview"
+      />,
+    );
+
+    const close = screen.getByRole("button", { name: "Close" });
+    expect(close.closest("[role=tab]")).toBeNull();
+    expect(
+      close.parentElement?.classList.contains("dn-base-ui-tabs-item"),
+    ).toBe(true);
+    expect(close.parentElement?.hasAttribute("data-dn-clickable")).toBe(true);
+    expect(
+      screen
+        .getByRole("tab", { name: "Overview" })
+        .hasAttribute("data-dn-clickable"),
+    ).toBe(false);
+    fireEvent.click(close);
+    expect(onItemDismiss).toHaveBeenCalledWith("overview");
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("keeps dismissable tab labels in the wrapper clickable color", () => {
+    expect(tabsStyles).toMatch(
+      /\.dn-base-ui-tabs-item\[data-dn-clickable\]\s+\.dn-base-ui-tabs-tab\s*\{[^}]*color:\s*inherit;/s,
+    );
+  });
+
+  it("gives button tabs component-owned clickable geometry", () => {
+    render(<Tabs aria-label="Example tabs" items={items} value="overview" />);
+
+    const overview = screen.getByRole("tab", { name: "Overview" });
+    expect(overview.hasAttribute("data-dn-clickable")).toBe(true);
+    expect(overview.getAttribute("data-dn-radius")).toBe("sm");
+  });
+
+  it("renders tab start content, labels, and end content in order", () => {
+    render(
+      <Tabs
+        aria-label="Project sections"
+        items={[
+          {
+            id: "overview",
+            label: "Overview",
+            childrenStart: <span data-testid="overview-start">Start</span>,
+            childrenEnd: <span data-testid="overview-end">End</span>,
+          },
+          {
+            id: "activity",
+            label: "Activity",
+            childrenStart: <span data-testid="activity-start">Status</span>,
+          },
+          {
+            id: "settings",
+            label: "Settings",
+            childrenEnd: <span data-testid="settings-end">Close</span>,
+          },
+        ]}
+        value="overview"
+      />,
+    );
+
+    expect(
+      screen.getByRole("tab", { name: "Start Overview End" }).textContent,
+    ).toBe("StartOverviewEnd");
+    expect(
+      screen.getByRole("tab", { name: "Status Activity" }).textContent,
+    ).toBe("StatusActivity");
+    expect(
+      screen.getByRole("tab", { name: "Settings Close" }).textContent,
+    ).toBe("SettingsClose");
+  });
+
+  it("keeps block tab wrappers flush by default and forwards explicit padding", () => {
+    const { rerender } = render(
+      <Tabs
+        aria-label="Project sections"
+        items={items}
+        tabStyle="block"
+        value="overview"
+      />,
+    );
+
+    const tabList = screen.getByRole("tablist");
+    expect(tabList.hasAttribute("data-dn-padding")).toBe(false);
+    expect(tabList.classList.contains("dn-base-ui-tabs-list")).toBe(true);
+    expect((tabList as HTMLElement).style.padding).toBe("");
+    expect(tabsStyles).toMatch(
+      /\.dn-base-ui-tabs-list\s*\{[^}]*width:\s*100%;/s,
+    );
+
+    rerender(
+      <Tabs
+        aria-label="Project sections"
+        items={items}
+        padding="md"
+        tabStyle="block"
+        value="overview"
+      />,
+    );
+
+    expect(screen.getByRole("tablist").getAttribute("data-dn-padding")).toBe(
+      "md",
+    );
+  });
+
+  it("gives only the selected block tab its parent depth", () => {
+    const { rerender } = render(
+      <Tabs
+        aria-label="Project sections"
+        items={items}
+        tabStyle="block"
+        value="overview"
+      />,
+    );
+
+    expect(
+      screen
+        .getByRole("tab", { name: "Overview" })
+        .getAttribute("data-dn-depth"),
+    ).toBe("1");
+    expect(
+      screen
+        .getByRole("tab", { name: "Activity" })
+        .getAttribute("data-dn-depth"),
+    ).toBeNull();
+
+    rerender(
+      <Tabs
+        aria-label="Project sections"
+        depth="4"
+        items={items}
+        tabStyle="block"
+        value="overview"
+      />,
+    );
+
+    expect(
+      screen
+        .getByRole("tab", { name: "Overview" })
+        .getAttribute("data-dn-depth"),
+    ).toBe("4");
+    expect(
+      screen
+        .getByRole("tab", { name: "Activity" })
+        .getAttribute("data-dn-depth"),
+    ).toBeNull();
+  });
+
+  it("maps every public tab style to its private marker and radius", () => {
+    const { rerender } = render(
+      <Tabs aria-label="Project sections" items={items} value="overview" />,
+    );
+
+    expect(screen.getByRole("tablist").getAttribute("data-dn-tabs-style")).toBe(
+      "button",
+    );
+    expect(
+      screen
+        .getByRole("tab", { name: "Overview" })
+        .getAttribute("data-dn-radius"),
+    ).toBe("sm");
+
+    rerender(
+      <Tabs
+        aria-label="Project sections"
+        items={items}
+        tabStyle="block"
+        value="overview"
+      />,
+    );
+    expect(screen.getByRole("tablist").getAttribute("data-dn-tabs-style")).toBe(
+      "block",
+    );
+    expect(
+      screen
+        .getByRole("tab", { name: "Overview" })
+        .getAttribute("data-dn-radius"),
+    ).toBe("none");
+
+    rerender(
+      <Tabs
+        aria-label="Project sections"
+        items={items}
+        tabStyle="underline"
+        value="overview"
+      />,
+    );
+    expect(screen.getByRole("tablist").getAttribute("data-dn-tabs-style")).toBe(
+      "underline",
+    );
+    expect(
+      screen
+        .getByRole("tab", { name: "Overview" })
+        .getAttribute("data-dn-radius"),
+    ).toBe("none");
+  });
+
+  it("places vertical tab panels beside the list without changing document tabs", () => {
+    const itemsWithContent = [
+      { id: "overview", label: "Overview", content: "Overview content" },
+      { id: "activity", label: "Activity", content: "Activity content" },
+    ];
+    const { rerender } = render(
+      <Tabs
+        aria-label="Project sections"
+        items={itemsWithContent}
+        orientation="vertical"
+        value="overview"
+      />,
+    );
+
+    const root = screen.getByRole("tablist").parentElement;
+    const panel = screen.getByRole("tabpanel");
+
+    expect(root?.classList.contains("dn-base-ui-tabs-vertical")).toBe(true);
+    expect(root?.classList.contains("dn-base-ui-tabs-with-content")).toBe(true);
+    expect(root?.hasAttribute("data-dn-gap")).toBe(false);
+    expect(panel.classList.contains("dn-base-ui-tabs-panel")).toBe(true);
+    expect(tabsStyles).toMatch(
+      /\.dn-base-ui-tabs-with-content:not\(\[data-dn-gap\]\)\s*\{[^}]*gap:\s*var\(--dn-size-current-gap\);/s,
+    );
+    expect(tabsStyles).toMatch(
+      /\.dn-base-ui-tabs-with-content\s*\{[^}]*display:\s*grid;/s,
+    );
+    expect(tabsStyles).toMatch(
+      /\.dn-base-ui-tabs-with-content\s+\.dn-base-ui-tabs-list\s*\{[^}]*grid-column:\s*1;[^}]*grid-row:\s*1;/s,
+    );
+    expect(tabsStyles).toMatch(
+      /\.dn-base-ui-tabs-with-content\s+\.dn-base-ui-tabs-panel\s*\{[^}]*grid-column:\s*1;[^}]*grid-row:\s*2;/s,
+    );
+    expect(tabsStyles).toMatch(
+      /\.dn-base-ui-tabs\.dn-base-ui-tabs-vertical\.dn-base-ui-tabs-with-content\s*\{[^}]*grid-template-columns:\s*auto minmax\(0, 1fr\);[^}]*min-width:\s*0;[^}]*width:\s*100%;/s,
+    );
+    expect(tabsStyles).toMatch(
+      /\.dn-base-ui-tabs\.dn-base-ui-tabs-vertical\.dn-base-ui-tabs-with-content\s*\.dn-base-ui-tabs-list\s*\{[^}]*grid-column:\s*1;[^}]*grid-row:\s*1;/s,
+    );
+    expect(tabsStyles).toMatch(
+      /\.dn-base-ui-tabs\.dn-base-ui-tabs-vertical\.dn-base-ui-tabs-with-content\s*\.dn-base-ui-tabs-panel\s*\{[^}]*grid-column:\s*2;[^}]*grid-row:\s*1;/s,
+    );
+
+    rerender(
+      <Tabs
+        aria-label="Project sections"
+        gap="md"
+        items={itemsWithContent}
+        orientation="vertical"
+        value="overview"
+      />,
+    );
+
+    expect(root?.getAttribute("data-dn-gap")).toBe("md");
+    expect(screen.getByRole("tablist").getAttribute("data-dn-gap")).toBe("md");
+
+    rerender(
+      <Tabs
+        aria-label="Project sections"
+        items={items}
+        orientation="vertical"
+        value="overview"
+      />,
+    );
+
+    expect(root?.classList.contains("dn-base-ui-tabs-vertical")).toBe(true);
+    expect(root?.classList.contains("dn-base-ui-tabs-with-content")).toBe(
+      false,
+    );
+
+    rerender(
+      <Tabs
+        aria-label="Project sections"
+        items={itemsWithContent}
+        value="overview"
+      />,
+    );
+
+    expect(root?.classList.contains("dn-base-ui-tabs-vertical")).toBe(false);
+  });
+});

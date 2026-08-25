@@ -1,0 +1,105 @@
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { Stat } from "../../index";
+
+describe("Stat", () => {
+  it("applies density size to label, value, and unit", () => {
+    render(<Stat label="Revenue" unit="USD" value="$42k" size="xl" />);
+
+    expect(screen.getByText("Revenue").hasAttribute("data-dn-size")).toBe(
+      false,
+    );
+    expect(
+      screen.getByText("Revenue").classList.contains("dn-base-ui-stat-label"),
+    ).toBe(true);
+    expect(
+      screen.getByText("$42k").classList.contains("dn-base-ui-stat-value"),
+    ).toBe(true);
+    expect(
+      screen.getByText("USD").classList.contains("dn-base-ui-stat-unit"),
+    ).toBe(true);
+    expect(screen.getByText("$42k").hasAttribute("data-dn-size")).toBe(false);
+    expect(screen.getByText("USD").hasAttribute("data-dn-size")).toBe(false);
+  });
+
+  it("stacks vertical labels while keeping value and unit grouped", () => {
+    render(
+      <Stat label="Latency" orientation="vertical" unit="ms" value="15" />,
+    );
+
+    const stat = screen
+      .getByText("Latency")
+      .closest<HTMLElement>("[data-dn-orientation]");
+    const value = screen.getByText("15");
+    const unit = screen.getByText("ms");
+    const valueGroup = value.closest<HTMLElement>("[data-dn-stat-value-group]");
+
+    expect(stat?.getAttribute("data-dn-orientation")).toBe("vertical");
+    expect(stat?.style.flexDirection).toBe("column");
+    expect(valueGroup).toBeTruthy();
+    expect(valueGroup).toBe(unit.closest("[data-dn-stat-value-group]"));
+    expect(valueGroup?.style.alignItems).toBe("baseline");
+    expect(valueGroup?.style.whiteSpace).toBe("nowrap");
+  });
+
+  it("keeps vertical labels small when the stat value is large", () => {
+    render(
+      <Stat label="Revenue" orientation="vertical" size="3xl" value="$42k" />,
+    );
+
+    expect(screen.getByText("Revenue").getAttribute("data-dn-size")).toBe("sm");
+    expect(screen.getByText("$42k").hasAttribute("data-dn-size")).toBe(false);
+  });
+
+  it("uses secondary emphasis for labels while values keep the Stat emphasis", () => {
+    render(<Stat emphasis="primary" label="Revenue" unit="USD" value="$42k" />);
+
+    const label = screen.getByText("Revenue");
+    const value = screen.getByText("$42k");
+    const unit = screen.getByText("USD");
+
+    expect(label.getAttribute("data-dn-emphasis")).toBe("secondary");
+    expect(value.getAttribute("data-dn-emphasis")).toBe("primary");
+    expect(unit.getAttribute("data-dn-emphasis")).toBe("primary");
+    expect(value.style.color).toBe("");
+  });
+
+  it("renders semantic status color on the stat root", () => {
+    render(<Stat color="warning" label="Latency" value="High" />);
+
+    expect(
+      screen
+        .getByText("Latency")
+        .closest<HTMLElement>("[data-dn-color]")
+        ?.getAttribute("data-dn-color"),
+    ).toBe("warning");
+  });
+
+  it("only renders the value in the monospace typeface when requested", () => {
+    const { rerender } = render(<Stat label="Revenue" value="$42k" />);
+    expect(screen.getByText("$42k").hasAttribute("data-dn-font-family")).toBe(
+      false,
+    );
+
+    rerender(<Stat label="Revenue" monospace value="$42k" />);
+    expect(screen.getByText("$42k").getAttribute("data-dn-font-family")).toBe(
+      "mono",
+    );
+  });
+
+  it("forwards animationKey only to numeric values", () => {
+    const { container, rerender } = render(
+      <Stat animate animationKey={0} value={42} />,
+    );
+
+    expect(container.textContent).toBe("0");
+
+    rerender(<Stat animate animationKey={1} value={42} />);
+
+    expect(container.textContent).toBe("0");
+
+    rerender(<Stat animate animationKey={2} value="$42" />);
+
+    expect(container.textContent).toBe("$42");
+  });
+});

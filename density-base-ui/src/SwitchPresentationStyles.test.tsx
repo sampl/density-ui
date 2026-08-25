@@ -8,7 +8,7 @@ const switchStyle = document.createElement("style");
 
 beforeAll(() => {
   switchStyle.textContent = readFileSync(
-    resolve("src/Switch/Switch.css"),
+    resolve("src/components/Switch/Switch.css"),
     "utf8",
   );
   document.head.append(switchStyle);

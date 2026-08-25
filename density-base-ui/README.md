@@ -15,6 +15,7 @@ The gallery is an internal development dashboard, like `density-examples`; it is
 - Imports the allowed Density attribute values from `density-css`, so the component props stay aligned with the CSS contract
 - Imports `density-css` so wrapped components receive the shared styles
 - Owns private component stylesheets for anatomy and interaction details that do not yet belong in the shared CSS API
+- Keeps public component source directories in `src/components/`; charts, component API metadata, shared helpers, and tests remain supporting `src/` subsystems
 - Exports one React component per Density component, even when the implementation composes multiple Base UI primitives
 - Debug mode helpers set or remove `data-dn-debug-mode` on `document.body` for Density CSS diagnostics
 
@@ -69,7 +70,7 @@ Each component owns the Density props it exposes. `data-dn-size`, `data-dn-empha
 
 ## Styles
 
-`density-css` owns the public, attribute-driven visual language: shared tokens and composable primitives that are useful beyond one Base UI component. This package owns Base UI-specific anatomy, positioning, and interaction details in component-local stylesheets such as `src/Tooltip/Tooltip.css`, `src/Popover/Popover.css`, and `src/Select/Select.css`. Component-local CSS is optional: keep it only for anatomy and interactions that `density-css` cannot yet express, and reduce it as `density-css` matures.
+`density-css` owns the public, attribute-driven visual language: shared tokens and composable primitives that are useful beyond one Base UI component. This package owns Base UI-specific anatomy, positioning, and interaction details in component-local stylesheets such as `src/components/Tooltip/Tooltip.css`, `src/components/Popover/Popover.css`, and `src/components/Select/Select.css`. Component-local CSS is optional: keep it only for anatomy and interactions that `density-css` cannot yet express, and reduce it as `density-css` matures.
 
 Component-owned styles live beside the owning component, use `density-css` custom properties for visual values, and use stable `dn-base-ui-*` classes for internal component parts. They must not add new public `data-dn-*` attributes. Move a local rule into `density-css` only after it has a second real consumer and its API can be expressed as a durable, generic Density attribute contract.
 
@@ -205,7 +206,6 @@ Generated component API docs
 
 - Move generated component API metadata closer to public source types, using type-adjacent JSDoc or equivalent declarations, so the central annotation JSON no longer becomes a brittle second source of truth.
 - Broaden the generated-API CI gate to run the standard type, lint, spellcheck, formatting, and unit-test checks, and add an explicit cross-system finite-preview-variant drift check.
-- Move public component source directories under `src/components/`, keeping charts, component API metadata, shared helpers, and tests as supporting subsystems. Update internal imports and the public index in one mechanical refactor.
 - Simplify preview variant generation to consume shared executable finite values from component metadata. Remove legacy fallback arrays while retaining curated fixtures and behavior scenarios.
 
 Big questions
@@ -245,8 +245,6 @@ More component fixes
 - Add more sizes to avatar
 
 More mobile support
-
-- Tests? What?
 
 Charts
 

@@ -295,22 +295,22 @@ test("depth surfaces provide an adjacent inherited color with a max-depth fallba
 test("size-aware components consume inherited typography, height, and padding", async () => {
   const [button, input, textarea, label] = await Promise.all([
     readFile(
-      new URL("../../density-base-ui/src/Button/Button.css", import.meta.url),
+      new URL("../../density-base-ui/src/components/Button/Button.css", import.meta.url),
       "utf8",
     ),
     readFile(
-      new URL("../../density-base-ui/src/Input/Input.css", import.meta.url),
+      new URL("../../density-base-ui/src/components/Input/Input.css", import.meta.url),
       "utf8",
     ),
     readFile(
       new URL(
-        "../../density-base-ui/src/Textarea/Textarea.css",
+        "../../density-base-ui/src/components/Textarea/Textarea.css",
         import.meta.url,
       ),
       "utf8",
     ),
     readFile(
-      new URL("../../density-base-ui/src/Label/Label.css", import.meta.url),
+      new URL("../../density-base-ui/src/components/Label/Label.css", import.meta.url),
       "utf8",
     ),
   ]);

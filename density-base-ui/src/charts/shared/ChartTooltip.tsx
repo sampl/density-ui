@@ -1,6 +1,6 @@
 import * as React from "react";
 import type { DensitySize } from "density-css/contract";
-import { Stat } from "../../Stat/Stat";
+import { Stat } from "../../components/Stat/Stat";
 import type { ChartEmphasis } from "./chartTypes";
 
 export type ChartTooltipValue = {

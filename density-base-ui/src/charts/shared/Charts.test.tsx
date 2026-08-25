@@ -289,7 +289,10 @@ describe("charts", () => {
   });
 
   it("aligns chart heading end content to the trailing edge", () => {
-    const headingCss = readFileSync("./src/Heading/Heading.css", "utf8");
+    const headingCss = readFileSync(
+      "./src/components/Heading/Heading.css",
+      "utf8",
+    );
 
     expect(headingCss).toMatch(
       /\.dn-base-ui-heading-end\s*\{[^}]*justify-self: end;/s,

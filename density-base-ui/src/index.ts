@@ -1,12 +1,12 @@
 import "density-css";
-import "./Command/Command.css";
+import "./components/Command/Command.css";
 
 export * from "./componentApi";
 
-export { AreaChart } from "./AreaChart/AreaChart";
-export type { AreaChartProps } from "./AreaChart/AreaChart";
-export { BarChart } from "./BarChart/BarChart";
-export type { BarChartProps } from "./BarChart/BarChart";
+export { AreaChart } from "./components/AreaChart/AreaChart";
+export type { AreaChartProps } from "./components/AreaChart/AreaChart";
+export { BarChart } from "./components/BarChart/BarChart";
+export type { BarChartProps } from "./components/BarChart/BarChart";
 export type {
   CartesianChartDatum,
   CartesianChartYDomain,
@@ -16,16 +16,16 @@ export type {
   ChartSize,
   ValueChartDatum,
 } from "./charts/shared/chartTypes";
-export { Histogram } from "./Histogram/Histogram";
-export type { HistogramProps } from "./Histogram/Histogram";
-export { LineChart } from "./LineChart/LineChart";
-export type { LineChartProps } from "./LineChart/LineChart";
-export { PieChart } from "./PieChart/PieChart";
-export type { PieChartProps } from "./PieChart/PieChart";
-export { ScatterPlot } from "./ScatterPlot/ScatterPlot";
-export type { ScatterPlotProps } from "./ScatterPlot/ScatterPlot";
+export { Histogram } from "./components/Histogram/Histogram";
+export type { HistogramProps } from "./components/Histogram/Histogram";
+export { LineChart } from "./components/LineChart/LineChart";
+export type { LineChartProps } from "./components/LineChart/LineChart";
+export { PieChart } from "./components/PieChart/PieChart";
+export type { PieChartProps } from "./components/PieChart/PieChart";
+export { ScatterPlot } from "./components/ScatterPlot/ScatterPlot";
+export type { ScatterPlotProps } from "./components/ScatterPlot/ScatterPlot";
 
-export { Accordion } from "./Accordion/Accordion";
+export { Accordion } from "./components/Accordion/Accordion";
 export type {
   AccordionItem,
   AccordionChevronPosition,
@@ -34,51 +34,54 @@ export type {
   AccordionPanelPadding,
   AccordionProps,
   AccordionTriggerSize,
-} from "./Accordion/Accordion";
-export { AlertDialog } from "./AlertDialog/AlertDialog";
+} from "./components/Accordion/Accordion";
+export { AlertDialog } from "./components/AlertDialog/AlertDialog";
 export type {
   AlertDialogButtonEmphasis,
   AlertDialogButtonSize,
   AlertDialogPadding,
   AlertDialogProps,
-} from "./AlertDialog/AlertDialog";
-export { Alert } from "./Alert/Alert";
-export type { AlertProps } from "./Alert/Alert";
-export { Avatar } from "./Avatar/Avatar";
-export type { AvatarProps, AvatarSize } from "./Avatar/Avatar";
-export { Badge } from "./Badge/Badge";
+} from "./components/AlertDialog/AlertDialog";
+export { Alert } from "./components/Alert/Alert";
+export type { AlertProps } from "./components/Alert/Alert";
+export { Avatar } from "./components/Avatar/Avatar";
+export type { AvatarProps, AvatarSize } from "./components/Avatar/Avatar";
+export { Badge } from "./components/Badge/Badge";
 export type {
   BadgeEmphasis,
   BadgeHoverVisibility,
   BadgeProps,
   BadgeSize,
-} from "./Badge/Badge";
-export { Button } from "./Button/Button";
+} from "./components/Badge/Badge";
+export { Button } from "./components/Button/Button";
 export type {
   ButtonEmphasis,
   ButtonHoverVisibility,
   ButtonProps,
   ButtonSize,
-} from "./Button/Button";
-export { ButtonGroup } from "./ButtonGroup/ButtonGroup";
+} from "./components/Button/Button";
+export { ButtonGroup } from "./components/ButtonGroup/ButtonGroup";
 export type {
   ButtonGroupProps,
   ButtonGroupSize,
-} from "./ButtonGroup/ButtonGroup";
-export { Breadcrumb } from "./Breadcrumb/Breadcrumb";
-export type { BreadcrumbItem, BreadcrumbProps } from "./Breadcrumb/Breadcrumb";
-export { Checkbox } from "./Checkbox/Checkbox";
+} from "./components/ButtonGroup/ButtonGroup";
+export { Breadcrumb } from "./components/Breadcrumb/Breadcrumb";
+export type {
+  BreadcrumbItem,
+  BreadcrumbProps,
+} from "./components/Breadcrumb/Breadcrumb";
+export { Checkbox } from "./components/Checkbox/Checkbox";
 export type {
   CheckboxEmphasis,
   CheckboxProps,
   CheckboxSize,
-} from "./Checkbox/Checkbox";
-export { CheckboxGroup } from "./CheckboxGroup/CheckboxGroup";
+} from "./components/Checkbox/Checkbox";
+export { CheckboxGroup } from "./components/CheckboxGroup/CheckboxGroup";
 export type {
   CheckboxGroupItem,
   CheckboxGroupProps,
-} from "./CheckboxGroup/CheckboxGroup";
-export { Close } from "./Close/Close";
+} from "./components/CheckboxGroup/CheckboxGroup";
+export { Close } from "./components/Close/Close";
 export type {
   CloseColor,
   CloseEmphasis,
@@ -86,27 +89,27 @@ export type {
   CloseProps,
   CloseRadius,
   CloseSize,
-} from "./Close/Close";
-export { ChatMessage } from "./ChatMessage/ChatMessage";
+} from "./components/Close/Close";
+export { ChatMessage } from "./components/ChatMessage/ChatMessage";
 export type {
   ChatMessageAuthor,
   ChatMessageProps,
   ChatMessageSize,
-} from "./ChatMessage/ChatMessage";
-export { NumberAnimation } from "./NumberAnimation/NumberAnimation";
-export type { NumberAnimationProps } from "./NumberAnimation/NumberAnimation";
-export { TextAnimation } from "./TextAnimation/TextAnimation";
-export type { TextAnimationProps } from "./TextAnimation/TextAnimation";
-export { ChatInput } from "./ChatInput/ChatInput";
-export type { ChatInputProps } from "./ChatInput/ChatInput";
-export { Combobox } from "./Combobox/Combobox";
+} from "./components/ChatMessage/ChatMessage";
+export { NumberAnimation } from "./components/NumberAnimation/NumberAnimation";
+export type { NumberAnimationProps } from "./components/NumberAnimation/NumberAnimation";
+export { TextAnimation } from "./components/TextAnimation/TextAnimation";
+export type { TextAnimationProps } from "./components/TextAnimation/TextAnimation";
+export { ChatInput } from "./components/ChatInput/ChatInput";
+export type { ChatInputProps } from "./components/ChatInput/ChatInput";
+export { Combobox } from "./components/Combobox/Combobox";
 export type {
   ComboboxInputEmphasis,
   ComboboxInputSize,
   ComboboxItem,
   ComboboxProps,
-} from "./Combobox/Combobox";
-export { Command } from "./Command/Command";
+} from "./components/Combobox/Combobox";
+export { Command } from "./components/Command/Command";
 export type {
   CommandDepth,
   CommandGroup,
@@ -115,81 +118,87 @@ export type {
   CommandItemSize,
   CommandPadding,
   CommandProps,
-} from "./Command/Command";
-export { ContextMenu } from "./ContextMenu/ContextMenu";
+} from "./components/Command/Command";
+export { ContextMenu } from "./components/ContextMenu/ContextMenu";
 export type {
   ContextMenuItem,
   ContextMenuItemSize,
   ContextMenuPopupDepth,
   ContextMenuPadding,
   ContextMenuProps,
-} from "./ContextMenu/ContextMenu";
-export { Content } from "./Content/Content";
+} from "./components/ContextMenu/ContextMenu";
+export { Content } from "./components/Content/Content";
 export type {
   ContentEmphasis,
   ContentProps,
   ContentSize,
-} from "./Content/Content";
+} from "./components/Content/Content";
 export {
   getDensityDebugMode,
   setDensityDebugMode,
   toggleDensityDebugMode,
 } from "./debugMode";
-export { Dialog } from "./Dialog/Dialog";
+export { Dialog } from "./components/Dialog/Dialog";
 export type {
   DialogButtonEmphasis,
   DialogButtonSize,
   DialogPadding,
   DialogProps,
-} from "./Dialog/Dialog";
-export { Dot } from "./Dot/Dot";
-export type { DotProps, DotSize } from "./Dot/Dot";
-export { Drawer } from "./Drawer/Drawer";
+} from "./components/Dialog/Dialog";
+export { Dot } from "./components/Dot/Dot";
+export type { DotProps, DotSize } from "./components/Dot/Dot";
+export { Drawer } from "./components/Drawer/Drawer";
 export type {
   DrawerButtonEmphasis,
   DrawerButtonSize,
   DrawerPadding,
   DrawerProps,
-} from "./Drawer/Drawer";
-export { Fade } from "./Fade/Fade";
-export type { FadeDirection, FadeProps } from "./Fade/Fade";
-export { Field } from "./Field/Field";
-export type { FieldOrientation, FieldProps } from "./Field/Field";
-export { FormActions } from "./FormActions/FormActions";
-export type { FormAction, FormActionsProps } from "./FormActions/FormActions";
-export { Input } from "./Input/Input";
-export type { InputProps, InputSize } from "./Input/Input";
-export { Label } from "./Label/Label";
+} from "./components/Drawer/Drawer";
+export { Fade } from "./components/Fade/Fade";
+export type { FadeDirection, FadeProps } from "./components/Fade/Fade";
+export { Field } from "./components/Field/Field";
+export type { FieldOrientation, FieldProps } from "./components/Field/Field";
+export { FormActions } from "./components/FormActions/FormActions";
+export type {
+  FormAction,
+  FormActionsProps,
+} from "./components/FormActions/FormActions";
+export { Input } from "./components/Input/Input";
+export type { InputProps, InputSize } from "./components/Input/Input";
+export { Label } from "./components/Label/Label";
 export type {
   LabelEmphasis,
   LabelHoverVisibility,
   LabelProps,
-} from "./Label/Label";
-export { ListItem } from "./ListItem/ListItem";
-export type { ListItemProps, ListItemSize } from "./ListItem/ListItem";
-export { Spinner } from "./Spinner/Spinner";
+} from "./components/Label/Label";
+export { ListItem } from "./components/ListItem/ListItem";
+export type {
+  ListItemProps,
+  ListItemSize,
+} from "./components/ListItem/ListItem";
+export { Spinner } from "./components/Spinner/Spinner";
 export type {
   SpinnerOrientation,
   SpinnerProps,
   SpinnerSize,
-} from "./Spinner/Spinner";
-export { MacTrafficLights } from "./MacTrafficLights/MacTrafficLights";
+} from "./components/Spinner/Spinner";
+export { MacTrafficLights } from "./components/MacTrafficLights/MacTrafficLights";
 export type {
   MacTrafficLightAction,
   MacTrafficLightsProps,
   MacTrafficLightsVariant,
-} from "./MacTrafficLights/MacTrafficLights";
-export { Window } from "./Window/Window";
-export type { WindowPadding, WindowProps } from "./Window/Window";
-export { Tabs } from "./Tabs/Tabs";
-export type { TabsItem, TabsProps, TabsTabStyle } from "./Tabs/Tabs";
-export { Navigation } from "./Navigation/Navigation";
+} from "./components/MacTrafficLights/MacTrafficLights";
+export { Window } from "./components/Window/Window";
+export type { WindowPadding, WindowProps } from "./components/Window/Window";
+export { Tabs } from "./components/Tabs/Tabs";
+export type { TabsItem, TabsProps, TabsTabStyle } from "./components/Tabs/Tabs";
+export { Navigation } from "./components/Navigation/Navigation";
 export type {
   NavigationItem,
   NavigationOrientation,
   NavigationProps,
-} from "./Navigation/Navigation";
-export { Panel } from "./Panel/Panel";
+} from "./components/Navigation/Navigation";
+export { Panel } from "./components/Panel/Panel";
 export type {
   PanelBorder,
   PanelDepth,
@@ -200,10 +209,10 @@ export type {
   PanelScrollAnchor,
   PanelScrollbarVisibility,
   PanelSize,
-} from "./Panel/Panel";
-export { Pagination } from "./Pagination/Pagination";
-export type { PaginationProps } from "./Pagination/Pagination";
-export { View } from "./View/View";
+} from "./components/Panel/Panel";
+export { Pagination } from "./components/Pagination/Pagination";
+export type { PaginationProps } from "./components/Pagination/Pagination";
+export { View } from "./components/View/View";
 export type {
   ViewAlign,
   ViewDepth,
@@ -215,108 +224,132 @@ export type {
   ViewOrientation,
   ViewPadding,
   ViewProps,
-} from "./View/View";
-export { Popover } from "./Popover/Popover";
+} from "./components/View/View";
+export { Popover } from "./components/Popover/Popover";
 export type {
   PopoverButtonEmphasis,
   PopoverButtonSize,
   PopoverPadding,
   PopoverProps,
-} from "./Popover/Popover";
-export { PreviewCard } from "./PreviewCard/PreviewCard";
+} from "./components/Popover/Popover";
+export { PreviewCard } from "./components/PreviewCard/PreviewCard";
 export type {
   PreviewCardPadding,
   PreviewCardProps,
   PreviewCardTriggerEmphasis,
   PreviewCardTriggerSize,
-} from "./PreviewCard/PreviewCard";
-export { Progress } from "./Progress/Progress";
+} from "./components/PreviewCard/PreviewCard";
+export { Progress } from "./components/Progress/Progress";
 export type {
   ProgressEmphasis,
   ProgressProps,
   ProgressSize,
-} from "./Progress/Progress";
-export { Radio } from "./Radio/Radio";
-export { RadioGroup } from "./RadioGroup/RadioGroup";
-export type { RadioGroupProps } from "./RadioGroup/RadioGroup";
+} from "./components/Progress/Progress";
+export { Radio } from "./components/Radio/Radio";
+export { RadioGroup } from "./components/RadioGroup/RadioGroup";
+export type { RadioGroupProps } from "./components/RadioGroup/RadioGroup";
 export type {
   RadioEmphasis,
   RadioItem,
   RadioProps,
   RadioSize,
-} from "./Radio/Radio";
-export { ResizeRail } from "./ResizeRail/ResizeRail";
+} from "./components/Radio/Radio";
+export { ResizeRail } from "./components/ResizeRail/ResizeRail";
 export type {
   ResizeRailOrientation,
   ResizeRailProps,
-} from "./ResizeRail/ResizeRail";
-export { ScrollArea } from "./ScrollArea/ScrollArea";
+} from "./components/ResizeRail/ResizeRail";
+export { ScrollArea } from "./components/ScrollArea/ScrollArea";
 export type {
   ScrollAreaOrientation,
   ScrollAreaProps,
   ScrollAreaScrollAnchor,
   ScrollAreaScrollbarVisibility,
-} from "./ScrollArea/ScrollArea";
-export { Skeleton } from "./Skeleton/Skeleton";
-export type { SkeletonProps, SkeletonSize } from "./Skeleton/Skeleton";
-export { Separator } from "./Separator/Separator";
+} from "./components/ScrollArea/ScrollArea";
+export { Skeleton } from "./components/Skeleton/Skeleton";
+export type {
+  SkeletonProps,
+  SkeletonSize,
+} from "./components/Skeleton/Skeleton";
+export { Separator } from "./components/Separator/Separator";
 export type {
   SeparatorOrientation,
   SeparatorProps,
-} from "./Separator/Separator";
-export { Select } from "./Select/Select";
+} from "./components/Separator/Separator";
+export { Select } from "./components/Select/Select";
 export type {
   SelectButtonEmphasis,
   SelectButtonSize,
   SelectItem,
   SelectProps,
-} from "./Select/Select";
-export { Slider } from "./Slider/Slider";
-export type { SliderProps, SliderSize } from "./Slider/Slider";
-export { Switch } from "./Switch/Switch";
-export type { SwitchEmphasis, SwitchProps, SwitchSize } from "./Switch/Switch";
-export { Heading } from "./Heading/Heading";
-export type { HeadingProps } from "./Heading/Heading";
-export { Textarea } from "./Textarea/Textarea";
-export type { TextareaProps, TextareaSize } from "./Textarea/Textarea";
-export { Toast } from "./Toast/Toast";
-export type { ToastDepth, ToastProps, ToastSize } from "./Toast/Toast";
-export { Timeline } from "./Timeline/Timeline";
+} from "./components/Select/Select";
+export { Slider } from "./components/Slider/Slider";
+export type { SliderProps, SliderSize } from "./components/Slider/Slider";
+export { Switch } from "./components/Switch/Switch";
+export type {
+  SwitchEmphasis,
+  SwitchProps,
+  SwitchSize,
+} from "./components/Switch/Switch";
+export { Heading } from "./components/Heading/Heading";
+export type { HeadingProps } from "./components/Heading/Heading";
+export { Textarea } from "./components/Textarea/Textarea";
+export type {
+  TextareaProps,
+  TextareaSize,
+} from "./components/Textarea/Textarea";
+export { Toast } from "./components/Toast/Toast";
+export type {
+  ToastDepth,
+  ToastProps,
+  ToastSize,
+} from "./components/Toast/Toast";
+export { Timeline } from "./components/Timeline/Timeline";
 export type {
   TimelineItem,
   TimelineProps,
   TimelineSize,
-} from "./Timeline/Timeline";
-export { Toggle } from "./Toggle/Toggle";
-export type { ToggleEmphasis, ToggleProps, ToggleSize } from "./Toggle/Toggle";
-export { ToggleGroup } from "./ToggleGroup/ToggleGroup";
+} from "./components/Timeline/Timeline";
+export { Toggle } from "./components/Toggle/Toggle";
+export type {
+  ToggleEmphasis,
+  ToggleProps,
+  ToggleSize,
+} from "./components/Toggle/Toggle";
+export { ToggleGroup } from "./components/ToggleGroup/ToggleGroup";
 export type {
   ToggleGroupProps,
   ToggleGroupSize,
-} from "./ToggleGroup/ToggleGroup";
-export { Toolbar } from "./Toolbar/Toolbar";
-export type { ToolbarOrientation, ToolbarProps } from "./Toolbar/Toolbar";
-export { Tooltip } from "./Tooltip/Tooltip";
-export type { TooltipPadding, TooltipProps } from "./Tooltip/Tooltip";
-export { Tree } from "./Tree/Tree";
+} from "./components/ToggleGroup/ToggleGroup";
+export { Toolbar } from "./components/Toolbar/Toolbar";
+export type {
+  ToolbarOrientation,
+  ToolbarProps,
+} from "./components/Toolbar/Toolbar";
+export { Tooltip } from "./components/Tooltip/Tooltip";
+export type {
+  TooltipPadding,
+  TooltipProps,
+} from "./components/Tooltip/Tooltip";
+export { Tree } from "./components/Tree/Tree";
 export type {
   TreeItem,
   TreeProps,
   TreeRowDepth,
   TreeRowSize,
-} from "./Tree/Tree";
-export { Stat } from "./Stat/Stat";
+} from "./components/Tree/Tree";
+export { Stat } from "./components/Stat/Stat";
 export type {
   StatEmphasis,
   StatOrientation,
   StatProps,
   StatSize,
-} from "./Stat/Stat";
-export { Table } from "./Table/Table";
+} from "./components/Stat/Stat";
+export { Table } from "./components/Table/Table";
 export type {
   TableColumn,
   TableProps,
   TableRow,
   TableScrollbarVisibility,
   TableSize,
-} from "./Table/Table";
+} from "./components/Table/Table";

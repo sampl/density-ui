@@ -1,7 +1,7 @@
 import * as React from "react";
 import type { ChartProps } from "./chartTypes";
-import { Spinner } from "../../Spinner/Spinner";
-import { Heading } from "../../Heading/Heading";
+import { Spinner } from "../../components/Spinner/Spinner";
+import { Heading } from "../../components/Heading/Heading";
 import "./Chart.css";
 
 export const CHART_WIDTH = 480;

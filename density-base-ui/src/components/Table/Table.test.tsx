@@ -1,0 +1,216 @@
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { densityPaddings } from "density-css/contract";
+import { Table } from "../../index";
+
+const columns = [
+  { key: "name", header: "Name" },
+  { key: "role", header: "Role" },
+];
+const rows = [
+  { name: "Ada Lovelace", role: "Engineer" },
+  { name: "Grace Hopper", role: "Engineer" },
+];
+
+describe("Table", () => {
+  it("renders columns and rows in order", () => {
+    render(<Table columns={columns} rows={rows} />);
+
+    const columnHeaders = screen.getAllByRole("columnheader");
+    expect(
+      screen.getByRole("table").classList.contains("dn-base-ui-table"),
+    ).toBe(true);
+    expect(columnHeaders.map((header) => header.textContent)).toEqual([
+      "Name",
+      "Role",
+    ]);
+
+    const dataRows = screen.getAllByRole("row").slice(1);
+    expect(dataRows.map((row) => row.textContent)).toEqual([
+      "Ada LovelaceEngineer",
+      "Grace HopperEngineer",
+    ]);
+  });
+
+  it("omits data-dn-size when unset and forwards it when set", () => {
+    const { rerender } = render(<Table columns={columns} rows={rows} />);
+    expect(screen.getByRole("table").hasAttribute("data-dn-size")).toBe(false);
+
+    rerender(<Table columns={columns} rows={rows} size="lg" />);
+    expect(screen.getByRole("table").getAttribute("data-dn-size")).toBe("lg");
+  });
+
+  it("never renders data-dn-emphasis", () => {
+    render(<Table columns={columns} rows={rows} size="lg" />);
+
+    expect(screen.getByRole("table").hasAttribute("data-dn-emphasis")).toBe(
+      false,
+    );
+  });
+
+  it("defaults wrapper padding to none and cell padding to md", () => {
+    render(<Table columns={columns} rows={rows} />);
+
+    const table = screen.getByRole("table");
+    const wrapper = table.closest(".dn-base-ui-table-wrapper") as HTMLElement;
+
+    expect(wrapper.getAttribute("data-dn-padding")).toBe("none");
+    for (const header of screen.getAllByRole("columnheader")) {
+      expect(header.getAttribute("data-dn-padding")).toBe("md");
+    }
+    for (const cell of screen.getAllByRole("cell")) {
+      expect(cell.getAttribute("data-dn-padding")).toBe("md");
+    }
+  });
+
+  it("supports independently padded body cell descriptors alongside legacy cells", () => {
+    render(
+      <Table
+        columns={columns}
+        padding="xl"
+        rows={[
+          {
+            name: { content: "Ada Lovelace", padding: "none" },
+            role: "Engineer",
+          },
+        ]}
+      />,
+    );
+
+    const table = screen.getByRole("table");
+    const wrapper = table.closest(".dn-base-ui-table-wrapper") as HTMLElement;
+
+    expect(wrapper.getAttribute("data-dn-padding")).toBe("xl");
+    expect(
+      screen
+        .getByRole("cell", { name: "Ada Lovelace" })
+        .getAttribute("data-dn-padding"),
+    ).toBe("none");
+    expect(
+      screen
+        .getByRole("cell", { name: "Engineer" })
+        .getAttribute("data-dn-padding"),
+    ).toBe("md");
+  });
+
+  it.each(densityPaddings)("renders %s cell padding", (padding) => {
+    render(
+      <Table
+        columns={columns}
+        rows={[
+          { name: { content: "Ada Lovelace", padding }, role: "Engineer" },
+        ]}
+      />,
+    );
+
+    expect(
+      screen
+        .getByRole("cell", { name: "Ada Lovelace" })
+        .getAttribute("data-dn-padding"),
+    ).toBe(padding);
+  });
+
+  it("keeps React element cells distinct from cell descriptors", () => {
+    render(
+      <Table
+        columns={columns}
+        rows={[{ name: <strong>Ada Lovelace</strong>, role: "Engineer" }]}
+      />,
+    );
+
+    expect(screen.getByText("Ada Lovelace").tagName).toBe("STRONG");
+  });
+
+  it("defaults dividers, zebra, hover, and border off, and toggles them on", () => {
+    const { rerender } = render(<Table columns={columns} rows={rows} />);
+    const table = screen.getByRole("table");
+    const wrapper = table.closest(".dn-base-ui-table-wrapper") as HTMLElement;
+
+    expect(table.hasAttribute("data-dn-dividers")).toBe(false);
+    expect(table.hasAttribute("data-dn-zebra")).toBe(false);
+    expect(table.hasAttribute("data-dn-row-hover")).toBe(false);
+    expect(table.hasAttribute("data-dn-depth")).toBe(false);
+    expect(wrapper.getAttribute("data-dn-border")).toBe("none");
+    expect(wrapper.getAttribute("data-dn-radius")).toBe("sm");
+
+    rerender(
+      <Table
+        columns={columns}
+        rows={rows}
+        dividers
+        zebra
+        hover
+        border="border"
+      />,
+    );
+    const toggledTable = screen.getByRole("table");
+    const toggledWrapper = toggledTable.closest(
+      ".dn-base-ui-table-wrapper",
+    ) as HTMLElement;
+
+    expect(toggledTable.getAttribute("data-dn-dividers")).toBe("");
+    expect(toggledTable.getAttribute("data-dn-zebra")).toBe("");
+    expect(toggledTable.getAttribute("data-dn-row-hover")).toBe("");
+    expect(toggledWrapper.getAttribute("data-dn-border")).toBe("border");
+  });
+
+  it("uses the containing surface's adjacent depth for zebra rows", () => {
+    const tableStyles = readFileSync(
+      "./src/components/Table/Table.css",
+      "utf8",
+    );
+
+    expect(tableStyles).toMatch(
+      /\.dn-base-ui-table\[data-dn-zebra\] tbody tr:nth-child\(even\)\s*\{\s*background: var\(--dn-color-depth-adjacent\);\s*\}/s,
+    );
+  });
+
+  it("consumes Density padding tokens for wrapper and cells", () => {
+    const tableStyles = readFileSync(
+      "./src/components/Table/Table.css",
+      "utf8",
+    );
+
+    expect(tableStyles).toMatch(
+      /\.dn-base-ui-table-wrapper\s*\{[^}]*padding: var\(--dn-size-padding\);/s,
+    );
+    expect(tableStyles).toMatch(
+      /\.dn-base-ui-table :is\(th, td\)\s*\{[^}]*padding: var\(--dn-size-padding\);/s,
+    );
+  });
+
+  it("always wraps the table in a horizontal ScrollArea", () => {
+    render(<Table columns={columns} rows={rows} />);
+
+    expect(
+      screen.getByRole("table").closest(".dn-base-ui-scroll-area-horizontal"),
+    ).not.toBeNull();
+  });
+
+  it("passes scrollbarVisibility through to ScrollArea", () => {
+    render(
+      <Table columns={columns} rows={rows} scrollbarVisibility="always" />,
+    );
+
+    expect(
+      screen
+        .getByRole("table")
+        .closest(".dn-base-ui-scroll-area-scrollbar-always"),
+    ).not.toBeNull();
+  });
+
+  it("applies className to the wrapper, not the table", () => {
+    render(
+      <Table columns={columns} rows={rows} className="custom-table-class" />,
+    );
+
+    const table = screen.getByRole("table");
+    expect(table.classList.contains("custom-table-class")).toBe(false);
+    expect(
+      table
+        .closest(".dn-base-ui-table-wrapper")
+        ?.classList.contains("custom-table-class"),
+    ).toBe(true);
+  });
+});

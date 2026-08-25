@@ -1,0 +1,318 @@
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { Accordion } from "../../index";
+
+describe("Accordion", () => {
+  it("keeps default header and panel depth stable while expanding", async () => {
+    const user = userEvent.setup();
+
+    const { container } = render(
+      <Accordion
+        items={[
+          {
+            id: "usage",
+            label: "Usage",
+            content: "Usage panel",
+          },
+        ]}
+        className="custom-accordion"
+      />,
+    );
+
+    const trigger = screen.getByRole("button", { name: "Usage" });
+    expect(container.firstElementChild?.className).toBe(
+      "dn-base-ui-accordion custom-accordion",
+    );
+    expect(trigger.hasAttribute("data-dn-clickable")).toBe(true);
+    expect(trigger.getAttribute("data-dn-border")).toBe("border");
+    expect(trigger.getAttribute("data-dn-depth")).toBe("1");
+    expect(trigger.getAttribute("data-dn-padding")).toBe("3xl");
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    expect(
+      trigger.querySelector(".dn-base-ui-accordion-chevron-icon"),
+    ).toBeNull();
+
+    await user.click(trigger);
+
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    const panelWrapper = screen
+      .getByText("Usage panel")
+      .closest(".dn-base-ui-accordion-panel");
+    const panel = screen
+      .getByText("Usage panel")
+      .closest(".dn-base-ui-accordion-panel > *");
+    expect(panelWrapper?.getAttribute("data-dn-border")).toBe("border");
+    expect(panel).toBeTruthy();
+    expect(panel?.getAttribute("data-dn-depth")).toBe("2");
+    expect(panel?.getAttribute("data-dn-padding")).toBe("sm");
+    expect(panel?.getAttribute("data-dn-size")).toBeNull();
+    expect(panel?.getAttribute("data-dn-border")).toBe("none");
+    expect(trigger.getAttribute("data-dn-depth")).toBe("1");
+    expect(trigger.hasAttribute("data-panel-open")).toBe(true);
+  });
+
+  it("keeps search-discoverable closed panels mounted", () => {
+    render(
+      <Accordion
+        hiddenUntilFound
+        items={[
+          {
+            id: "usage",
+            label: "Usage",
+            content: "Usage panel",
+          },
+        ]}
+      />,
+    );
+
+    const panel = screen
+      .getByText("Usage panel")
+      .closest(".dn-base-ui-accordion-panel");
+    expect(panel).toBeTruthy();
+    expect(panel?.getAttribute("hidden")).toBe("until-found");
+  });
+
+  it("removes borders from both the header and expanded content when disabled", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Accordion
+        border={false}
+        items={[
+          {
+            id: "usage",
+            label: "Usage without borders",
+            content: "Usage panel without borders",
+          },
+        ]}
+      />,
+    );
+
+    const trigger = screen.getByRole("button", {
+      name: "Usage without borders",
+    });
+    expect(trigger.getAttribute("data-dn-border")).toBe("none");
+
+    await user.click(trigger);
+
+    const panelWrapper = screen
+      .getByText("Usage panel without borders")
+      .closest(".dn-base-ui-accordion-panel");
+    const panel = screen
+      .getByText("Usage panel without borders")
+      .closest(".dn-base-ui-accordion-panel > *");
+    expect(panelWrapper?.getAttribute("data-dn-border")).toBe("none");
+    expect(panel?.getAttribute("data-dn-border")).toBe("none");
+  });
+
+  it("adds borders to both the header and expanded content when enabled", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Accordion
+        border
+        items={[
+          {
+            id: "usage",
+            label: "Usage with borders",
+            content: "Usage panel with borders",
+          },
+        ]}
+      />,
+    );
+
+    const trigger = screen.getByRole("button", {
+      name: "Usage with borders",
+    });
+    expect(trigger.getAttribute("data-dn-border")).toBe("border");
+
+    await user.click(trigger);
+
+    const panelWrapper = screen
+      .getByText("Usage panel with borders")
+      .closest(".dn-base-ui-accordion-panel");
+    const panel = screen
+      .getByText("Usage panel with borders")
+      .closest(".dn-base-ui-accordion-panel > *");
+    expect(panelWrapper?.getAttribute("data-dn-border")).toBe("border");
+    expect(panel?.getAttribute("data-dn-border")).toBe("none");
+  });
+
+  it("uses shared presentation props, lets items override panel padding, and preserves slots", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Accordion
+        headerDepth="3"
+        headerPadding="xs"
+        panelDepth="4"
+        panelPadding="xl"
+        size="lg"
+        value={["settings", "advanced"]}
+        onValueChange={() => {}}
+        items={[
+          {
+            id: "settings",
+            label: "Settings",
+            childrenStart: <span>Start icon</span>,
+            childrenEnd: <span>End action</span>,
+            depth: "5",
+            content: "Settings panel",
+            panelPadding: "none",
+          },
+          {
+            id: "advanced",
+            label: "Advanced",
+            childrenStart: <span>Advanced start</span>,
+            childrenEnd: <span>Advanced end</span>,
+            content: "Advanced panel",
+          },
+        ]}
+      />,
+    );
+
+    const settingsTrigger = screen.getByRole("button", {
+      name: "Start icon Settings End action",
+    });
+    expect(settingsTrigger.getAttribute("data-dn-depth")).toBe("5");
+    expect(settingsTrigger.getAttribute("data-dn-padding")).toBe("xs");
+    expect(settingsTrigger.getAttribute("data-dn-size")).toBe("lg");
+    expect(screen.getByText("Start icon")).toBeTruthy();
+    expect(screen.getByText("End action")).toBeTruthy();
+
+    const settingsPanel = screen
+      .getByText("Settings panel")
+      .closest(".dn-base-ui-accordion-panel > *");
+    expect(settingsPanel?.getAttribute("data-dn-depth")).toBe("4");
+    expect(settingsPanel?.getAttribute("data-dn-padding")).toBe("none");
+    expect(settingsPanel?.getAttribute("data-dn-size")).toBe("lg");
+
+    const advancedTrigger = screen.getByRole("button", {
+      name: "Advanced start Advanced Advanced end",
+    });
+    expect(advancedTrigger.getAttribute("data-dn-depth")).toBe("3");
+    expect(advancedTrigger.getAttribute("data-dn-padding")).toBe("xs");
+    expect(screen.getByText("Advanced start")).toBeTruthy();
+    expect(screen.getByText("Advanced end")).toBeTruthy();
+
+    const advancedPanel = screen
+      .getByText("Advanced panel")
+      .closest(".dn-base-ui-accordion-panel > *");
+    expect(advancedPanel?.getAttribute("data-dn-depth")).toBe("4");
+    expect(advancedPanel?.getAttribute("data-dn-padding")).toBe("xl");
+    expect(advancedPanel?.getAttribute("data-dn-size")).toBe("lg");
+
+    await user.click(settingsTrigger);
+    expect(settingsTrigger.getAttribute("data-dn-depth")).toBe("5");
+    expect(settingsPanel?.getAttribute("data-dn-depth")).toBe("4");
+  });
+
+  it("defaults to no chevron and places explicit chevrons at either edge", () => {
+    render(
+      <Accordion
+        items={[
+          {
+            id: "details",
+            label: "Details",
+            content: "Details panel",
+            chevronPosition: "end",
+          },
+        ]}
+      />,
+    );
+
+    const details = screen.getByRole("button", { name: "Details" });
+    expect(
+      details.querySelector(".dn-base-ui-accordion-chevron-icon--end"),
+    ).toBeTruthy();
+
+    render(
+      <Accordion
+        items={[
+          {
+            id: "start",
+            label: "Start chevron",
+            content: "Start panel",
+            childrenStart: <span>Start content</span>,
+            chevronPosition: "start",
+          },
+        ]}
+      />,
+    );
+
+    const startChevron = screen
+      .getByRole("button", { name: "Start content Start chevron" })
+      .querySelector(".dn-base-ui-accordion-chevron-icon--start");
+    expect(startChevron?.previousElementSibling).toBeNull();
+  });
+
+  it("groups end content before an end chevron", () => {
+    render(
+      <Accordion
+        items={[
+          {
+            id: "details",
+            label: "Details",
+            content: "Details panel",
+            childrenEnd: <span>End action</span>,
+            chevronPosition: "end",
+          },
+        ]}
+      />,
+    );
+
+    const endControls = screen
+      .getByRole("button", { name: "Details End action" })
+      .querySelector(".dn-base-ui-accordion-header-end");
+    expect(endControls?.children).toHaveLength(2);
+    expect(endControls?.firstElementChild?.textContent).toBe("End action");
+    expect(
+      endControls?.lastElementChild?.classList.contains(
+        "dn-base-ui-accordion-chevron-icon--end",
+      ),
+    ).toBe(true);
+  });
+
+  it("fills a bounded accordion and scrolls only marked item content", () => {
+    render(
+      <Accordion
+        fill
+        value={["scrolling", "static"]}
+        onValueChange={() => {}}
+        items={[
+          {
+            id: "scrolling",
+            label: "Scrolling",
+            content: "Scrollable accordion content",
+            scroll: true,
+          },
+          {
+            id: "static",
+            label: "Static",
+            content: "Static accordion content",
+          },
+        ]}
+      />,
+    );
+
+    const scrollingPanel = screen
+      .getByText("Scrollable accordion content")
+      .closest(".dn-base-ui-accordion-panel > *");
+    const staticPanel = screen
+      .getByText("Static accordion content")
+      .closest(".dn-base-ui-accordion-panel > *");
+
+    expect(
+      scrollingPanel
+        ?.closest(".dn-base-ui-accordion-item")
+        ?.classList.contains("dn-base-ui-accordion-item--scroll"),
+    ).toBe(true);
+    expect(
+      scrollingPanel?.querySelector(".dn-base-ui-panel-scroll-area"),
+    ).not.toBeNull();
+    expect(
+      staticPanel?.querySelector(".dn-base-ui-panel-scroll-area"),
+    ).toBeNull();
+  });
+});
