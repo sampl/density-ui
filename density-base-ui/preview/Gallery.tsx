@@ -154,7 +154,7 @@ export function Gallery() {
           <article key={activeComponent.id}>
             <Label size="md">{activeComponent.category}</Label>
             <br />
-            <Label title size="3xl">
+            <Label as="h1" title size="3xl">
               {activeComponent.name}
             </Label>
             <hr />

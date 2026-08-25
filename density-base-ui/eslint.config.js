@@ -24,9 +24,7 @@ export default tseslint.config(
     },
   },
   {
-    files: [
-      "src/componentApi/componentApiTypes.ts",
-    ],
+    files: ["src/componentApi/componentApiTypes.ts"],
     rules: {
       // This metadata and its schema record Base UI passthrough prop names verbatim.
       "density-base-ui/no-uncontrolled-component-props": "off",

@@ -78,7 +78,7 @@ test("themes expose semantic status colors and clickables scope their use", asyn
       assert.match(
         internal,
         new RegExp(
-          `--dn-color-current-${channel}: var\\(--dn-color-${color}-${channel}\\)`,
+          `--dn-color-current-${channel}:\\s*var\\(\\s*--dn-color-${color}-${channel}\\s*\\)`,
         ),
       );
     }
@@ -104,7 +104,7 @@ test("themes expose semantic status colors and clickables scope their use", asyn
         assert.match(
           internal,
           new RegExp(
-            `${surfaceSelector}[^]*?--dn-color-current-surface-${channel}: var\\(--dn-color-current-clickable-${tokenEmphasis}-normal-${channel}\\)`,
+            `${surfaceSelector}[^]*?--dn-color-current-surface-${channel}:\\s*var\\(\\s*--dn-color-current-clickable-${tokenEmphasis}-normal-${channel}\\s*\\)`,
           ),
         );
       }
@@ -132,13 +132,13 @@ test("themes expose semantic status colors and clickables scope their use", asyn
           assert.match(
             internal,
             new RegExp(
-              `--dn-color-current-clickable-${emphasis}-${state}-${channel}: var\\(${token}\\)`,
+              `--dn-color-current-clickable-${emphasis}-${state}-${channel}:\\s*var\\(\\s*${token}\\s*\\)`,
             ),
           );
           assert.match(
             clickable,
             new RegExp(
-              `--dn-clickable-${state}-${channel}: var\\(--dn-color-current-clickable-${emphasis}-${state}-${channel}\\)`,
+              `--dn-clickable-${state}-${channel}:\\s*var\\(\\s*--dn-color-current-clickable-${emphasis}-${state}-${channel}\\s*\\)`,
             ),
           );
         }
@@ -162,7 +162,7 @@ test("themes expose semantic status colors and clickables scope their use", asyn
         (
           theme.match(
             new RegExp(
-              `${outlineBackground}: var\\(${secondaryBackground}\\);`,
+              `${outlineBackground}:\\s*var\\(\\s*${secondaryBackground}\\s*\\)\\s*;`,
               "g",
             ),
           ) ?? []
@@ -261,11 +261,11 @@ test("depth surfaces provide an adjacent inherited color with a max-depth fallba
 
   assert.match(
     source,
-    /:root,\n:where\(\[data-dn-color-mode="light"\]\) \{\n  --dn-color-depth-adjacent: var\(--dn-color-depth-2\);/,
+    /:root,\s*:where\(\[data-dn-color-mode="light"\]\)\s*\{\s*--dn-color-depth-adjacent:\s*var\(--dn-color-depth-2\);/,
   );
   assert.match(
     source,
-    /:where\(\[data-dn-color-mode="dark"\]\) \{\n  --dn-color-depth-adjacent: var\(--dn-color-depth-3\);/,
+    /:where\(\[data-dn-color-mode="dark"\]\)\s*\{\s*--dn-color-depth-adjacent:\s*var\(--dn-color-depth-3\);/,
   );
 
   for (const [depth, adjacentDepth] of [
@@ -295,11 +295,17 @@ test("depth surfaces provide an adjacent inherited color with a max-depth fallba
 test("size-aware components consume inherited typography, height, and padding", async () => {
   const [button, input, textarea, label] = await Promise.all([
     readFile(
-      new URL("../../density-base-ui/src/components/Button/Button.css", import.meta.url),
+      new URL(
+        "../../density-base-ui/src/components/Button/Button.css",
+        import.meta.url,
+      ),
       "utf8",
     ),
     readFile(
-      new URL("../../density-base-ui/src/components/Input/Input.css", import.meta.url),
+      new URL(
+        "../../density-base-ui/src/components/Input/Input.css",
+        import.meta.url,
+      ),
       "utf8",
     ),
     readFile(
@@ -310,7 +316,10 @@ test("size-aware components consume inherited typography, height, and padding", 
       "utf8",
     ),
     readFile(
-      new URL("../../density-base-ui/src/components/Label/Label.css", import.meta.url),
+      new URL(
+        "../../density-base-ui/src/components/Label/Label.css",
+        import.meta.url,
+      ),
       "utf8",
     ),
   ]);
@@ -375,7 +384,7 @@ test("surface utilities expose every public border, radius, and shadow value", a
   }
   assert.match(
     internal,
-    /:where\(\[data-dn-border="border"\]\) \{\n  outline: 1px solid var\(--dn-color-border\);/,
+    /:where\(\[data-dn-border="border"\]\)\s*\{\s*outline:\s*1px\s+solid\s+var\(--dn-color-border\);/,
   );
   assert.match(internal, /--dn-radius-sm\);/);
 });
@@ -410,7 +419,7 @@ test("typables keep standard colors distinct from explicit primary emphasis", as
   }
   assert.match(
     typable,
-    /:focus-visible \{\n  outline: 1px solid var\(--dn-color-focus\);/,
+    /:focus-visible\s*\{\s*outline:\s*1px\s+solid\s+var\(--dn-color-focus\);/,
   );
   assert.doesNotMatch(typable, /\[data-dn-typable[^\n]*\):focus \{/);
   assert.doesNotMatch(typable, /box-shadow/);

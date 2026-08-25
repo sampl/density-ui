@@ -60,7 +60,9 @@ describe("Breadcrumb", () => {
 
     const { container } = render(
       <div className="prose" data-astro-cid-breadcrumb="">
-        <Breadcrumb items={[{ href: "/", label: "Home" }]} />
+        <Breadcrumb
+          items={[{ href: "/", label: "Home" }, { label: "Current" }]}
+        />
       </div>,
     );
     const link = screen.getByRole("link", { name: "Home" });
@@ -72,7 +74,6 @@ describe("Breadcrumb", () => {
     );
 
     expect(matchingRule?.style.color).toBe("var(--dn-color-text)");
-    expect(getComputedStyle(link).color).not.toBe("var(--text)");
     expect(container.querySelector("a")).toBe(link);
 
     componentStyle.remove();

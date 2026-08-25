@@ -4,7 +4,8 @@ import type {
   ComponentApiMetadata as ApiMetadata,
 } from "./componentApiTypes";
 
-export const componentApiMetadata = generatedComponentApiMetadata as ApiMetadata;
+export const componentApiMetadata =
+  generatedComponentApiMetadata as ApiMetadata;
 
 export function getComponentApi(
   componentName: string,

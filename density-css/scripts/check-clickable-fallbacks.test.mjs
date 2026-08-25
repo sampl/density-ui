@@ -75,7 +75,7 @@ test("clickable interaction states fall back to secondary colors", async () => {
       assert.match(
         ruleDeclarations,
         new RegExp(
-          `--dn-clickable-${colorChannel}: var\\(${clickableToken}, var\\(${secondaryToken}\\)\\);`,
+          `--dn-clickable-${colorChannel}:\\s*var\\(\\s*${clickableToken}\\s*,\\s*var\\(\\s*${secondaryToken}\\s*\\)\\s*\\)\\s*;`,
         ),
       );
     }

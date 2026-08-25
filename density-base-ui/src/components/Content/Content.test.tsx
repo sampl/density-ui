@@ -24,4 +24,15 @@ describe("Content", () => {
       /\.dn-base-ui-content :is\(code, kbd, samp\)\s*\{[^}]*font-size: var\(--dn-size-step-down-font\);[^}]*line-height: var\(--dn-size-step-down-line\);/s,
     );
   });
+
+  it("keeps the component-owned code block radius", () => {
+    const contentStyles = readFileSync(
+      "./src/components/Content/Content.css",
+      "utf8",
+    );
+
+    expect(contentStyles).toMatch(
+      /\.dn-base-ui-content pre\s*\{[^}]*border-radius:\s*var\(--dn-radius-control\);/s,
+    );
+  });
 });

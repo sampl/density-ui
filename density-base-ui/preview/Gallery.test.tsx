@@ -178,24 +178,19 @@ describe("Gallery", () => {
     render(<Gallery />);
 
     const elements = within(screen.getByLabelText("element"));
-    const buttons = elements.getAllByRole("button", { name: "Button" });
-    const nativeButton = buttons.find(
-      (button) =>
-        button.tagName === "BUTTON" && button.getAttribute("type") === "button",
-    );
-    const submitButton = buttons.find(
-      (button) =>
-        button.tagName === "BUTTON" && button.getAttribute("type") === "submit",
-    );
-    const anchorButton = buttons.find((button) => button.tagName === "A");
-    const spanButton = buttons.find((button) => button.tagName === "SPAN");
-    const divButton = buttons.find((button) => button.tagName === "DIV");
+    const nativeButton = elements.getByRole("button", { name: "Button" });
+    const submitButton = elements.getByRole("button", { name: "Submit" });
+    const anchorButton = elements.getByRole("button", { name: "Anchor" });
+    const spanButton = elements.getByRole("button", { name: "Span" });
+    const divButton = elements.getByRole("button", { name: "Div" });
 
-    expect(nativeButton).toBeDefined();
-    expect(submitButton).toBeDefined();
-    expect(anchorButton).toBeDefined();
-    expect(spanButton).toBeDefined();
-    expect(divButton).toBeDefined();
+    expect(nativeButton.tagName).toBe("BUTTON");
+    expect(nativeButton.getAttribute("type")).toBe("button");
+    expect(submitButton.tagName).toBe("BUTTON");
+    expect(submitButton.getAttribute("type")).toBe("submit");
+    expect(anchorButton.tagName).toBe("A");
+    expect(spanButton.tagName).toBe("SPAN");
+    expect(divButton.tagName).toBe("DIV");
   });
 
   it("uses complete fixtures for Pagination, Combobox, Fade, and Avatar", () => {

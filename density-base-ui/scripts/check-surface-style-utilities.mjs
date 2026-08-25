@@ -10,12 +10,16 @@ const allowedDeclarations = new Set([
   "components/Badge/Badge.css:border",
   "components/ButtonGroup/ButtonGroup.css:border-radius",
   "components/Checkbox/Checkbox.css:box-shadow",
+  // Content owns rounded code-block anatomy for arbitrary nested prose markup.
+  "components/Content/Content.css:border-radius",
   "components/Field/Field.css:box-shadow",
   "components/MacTrafficLights/MacTrafficLights.css:border",
   "components/MacTrafficLights/MacTrafficLights.css:border-radius",
   "components/Progress/Progress.css:border-radius",
   "components/RadioGroup/RadioGroup.css:box-shadow",
   "components/Skeleton/Skeleton.css:border-radius",
+  // Separator resets native hr borders so its background hairline stays consistent.
+  "components/Separator/Separator.css:border",
   "components/Slider/Slider.css:border-radius",
   "components/Slider/Slider.css:box-shadow",
   "components/Spinner/Spinner.css:border",

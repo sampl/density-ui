@@ -32,6 +32,17 @@ describe("Separator", () => {
     );
   });
 
+  it("resets native borders so its background hairline stays consistent", () => {
+    const separatorStyles = readFileSync(
+      "./src/components/Separator/Separator.css",
+      "utf8",
+    );
+
+    expect(separatorStyles).toMatch(
+      /\.dn-base-ui-separator\s*\{[^}]*border:\s*0;[^}]*background:\s*var\(--dn-color-border-translucent\);/s,
+    );
+  });
+
   it("forwards its ref and native div attributes", () => {
     const ref = React.createRef<HTMLDivElement>();
     render(
