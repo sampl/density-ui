@@ -2,7 +2,7 @@
   background: color-mix(in srgb, var(--dn-color-text) 22%, transparent);
 }
 
-.dn-base-ui-command-popup {
+.dn-base-ui-dialog-popup.dn-base-ui-command-popup {
   display: grid;
   gap: calc(var(--dn-size-current-gap) * 0.5);
   width: min(36rem, calc(100vw - 2rem));
@@ -75,6 +75,12 @@
 
 .dn-base-ui-command-item {
   width: 100%;
+}
+
+.dn-base-ui-command-item[data-dn-clickable][data-highlighted] {
+  --dn-clickable-background: var(--dn-clickable-hover-background);
+  --dn-clickable-border: var(--dn-clickable-hover-border);
+  --dn-clickable-foreground: var(--dn-clickable-hover-foreground);
 }
 
 .dn-base-ui-command-empty {

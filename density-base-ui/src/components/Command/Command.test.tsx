@@ -107,10 +107,13 @@ describe("Command", () => {
     );
 
     expect(commandStyles).toMatch(
-      /\.dn-base-ui-command-popup\s*\{[^}]*max-height:\s*min\(32rem, calc\(80vh - 1rem\)\);[^}]*top:\s*20vh;[^}]*transform:\s*translateX\(-50%\);/s,
+      /\.dn-base-ui-dialog-popup\.dn-base-ui-command-popup\s*\{[^}]*max-height:\s*min\(32rem, calc\(80vh - 1rem\)\);[^}]*top:\s*20vh;[^}]*transform:\s*translateX\(-50%\);/s,
     );
     expect(commandStyles).toMatch(
       /\.dn-base-ui-command-list\s*\{[^}]*min-height:\s*0;[^}]*overflow-y:\s*auto;/s,
+    );
+    expect(commandStyles).toMatch(
+      /\.dn-base-ui-command-item\[data-dn-clickable\]\[data-highlighted\]\s*\{[^}]*--dn-clickable-background:\s*var\(--dn-clickable-hover-background\);[^}]*--dn-clickable-border:\s*var\(--dn-clickable-hover-border\);[^}]*--dn-clickable-foreground:\s*var\(--dn-clickable-hover-foreground\);/s,
     );
   });
 
@@ -177,7 +180,14 @@ describe("Command", () => {
     await user.type(screen.getByRole("combobox"), "create");
     expect(onInputValueChange).toHaveBeenLastCalledWith("create");
 
-    await user.keyboard("{ArrowDown}{Enter}");
+    await user.keyboard("{ArrowDown}");
+    expect(
+      screen
+        .getByRole("option", { name: "Create project" })
+        .hasAttribute("data-highlighted"),
+    ).toBe(true);
+
+    await user.keyboard("{Enter}");
 
     expect(onOpenChange).toHaveBeenCalledWith(false);
     expect(onSelect).toHaveBeenCalledTimes(1);

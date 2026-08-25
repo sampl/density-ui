@@ -200,6 +200,8 @@ module.exports = {
 
 ## TODO
 
+Dropdowns and menu items
+
 ### Public beta
 
 Check progress toward my goal of eliminating custom css from components and using density core only
@@ -237,10 +239,7 @@ General component fixes
 - Indent prop for tree padding
 - Support Tree gaps and child hairlines simultaneously.
 - `Table` still needs sorting, bulk/multiselect row selection, and row-highlighting parity with `ListItem`'s emphasis-driven hover for selection states (see the matching `density-css` TODO for table row highlighting)
-
-More component fixes
-
-More mobile support
+- More mobile support
 
 Charts
 
