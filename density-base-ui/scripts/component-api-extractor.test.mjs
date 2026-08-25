@@ -19,7 +19,14 @@ test("extracts public component props from representative component families", (
 
   assert.deepEqual(
     metadata.components.map((component) => component.name),
-    ["Chart", "Collection", "ExternalControl", "Overlay", "SimpleControl"],
+    [
+      "Chart",
+      "Collection",
+      "ExternalControl",
+      "Inherited",
+      "Overlay",
+      "SimpleControl",
+    ],
   );
   assert.deepEqual(
     metadata.components.find((component) => component.name === "SimpleControl")
@@ -48,6 +55,12 @@ test("extracts public component props from representative component families", (
       .find((component) => component.name === "Overlay")
       ?.props.map((prop) => prop.name),
     ["id", "onOpenChange", "open"],
+  );
+  assert.equal(
+    metadata.components
+      .find((component) => component.name === "Chart")
+      ?.props.every((prop) => prop.source === "declared"),
+    true,
   );
 });
 
@@ -83,6 +96,12 @@ test("resolves package aliases but summarizes external and excluded props", () =
     metadata.components
       .find((component) => component.name === "Overlay")
       ?.props.find((prop) => prop.name === "id")?.source,
+    "declared",
+  );
+  assert.equal(
+    metadata.components
+      .find((component) => component.name === "Inherited")
+      ?.props.find((prop) => prop.name === "size")?.source,
     "inherited",
   );
 });

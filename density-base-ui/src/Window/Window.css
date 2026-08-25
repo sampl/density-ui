@@ -9,11 +9,13 @@
   min-height: 14rem;
   overflow: hidden;
   padding: var(--dn-size-padding);
+  position: relative;
   width: 100%;
 }
 
 .dn-base-ui-window-dismiss {
-  align-self: flex-start;
-  flex: 0 0 auto;
-  margin-left: auto;
+  position: absolute;
+  top: var(--dn-size-current-gap);
+  right: var(--dn-size-current-gap);
+  z-index: 1;
 }

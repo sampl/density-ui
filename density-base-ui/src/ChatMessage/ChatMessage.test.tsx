@@ -20,12 +20,19 @@ describe("ChatMessage", () => {
 
     expect(agentMessage?.getAttribute("data-dn-author")).toBe("agent");
     expect(agentMessage?.hasAttribute("data-dn-size")).toBe(false);
-    expect(agentMessage?.getAttribute("data-dn-padding")).toBeNull();
-    expect(agentMessage?.style.padding).toBe("");
+    const agentBubble = agentMessage?.querySelector<HTMLElement>(
+      ".dn-base-ui-chat-message-bubble",
+    );
+    const userBubble = userMessage?.querySelector<HTMLElement>(
+      ".dn-base-ui-chat-message-bubble",
+    );
+
+    expect(agentBubble?.hasAttribute("data-dn-padding")).toBe(false);
+    expect(agentBubble?.style.padding).toBe("");
     expect(userMessage?.getAttribute("data-dn-author")).toBe("user");
     expect(userMessage?.getAttribute("data-dn-size")).toBe("sm");
-    expect(userMessage?.getAttribute("data-dn-padding")).toBe("md");
-    expect(userMessage?.style.padding).toBe("var(--dn-size-padding)");
+    expect(userBubble?.getAttribute("data-dn-padding")).toBe("md");
+    expect(userBubble?.style.padding).toBe("var(--dn-size-padding)");
     expect(userMessage?.style.marginLeft).toBe("auto");
   });
 
@@ -139,11 +146,11 @@ describe("ChatMessage", () => {
     );
 
     for (const padding of densityPaddings) {
-      const userMessage = screen
+      const userBubble = screen
         .getByText(`${padding} user reply`)
-        .closest("article");
-      expect(userMessage?.getAttribute("data-dn-padding")).toBe(padding);
-      expect(userMessage?.style.padding).toBe("var(--dn-size-padding)");
+        .closest<HTMLElement>(".dn-base-ui-chat-message-bubble");
+      expect(userBubble?.getAttribute("data-dn-padding")).toBe(padding);
+      expect(userBubble?.style.padding).toBe("var(--dn-size-padding)");
     }
   });
 
@@ -189,5 +196,10 @@ describe("ChatMessage", () => {
 
     expect(message?.getAttribute("data-dn-author")).toBe("user");
     expect(footer?.textContent).toContain("Edit");
+    expect(
+      message
+        ?.querySelector(".dn-base-ui-chat-message-bubble")
+        ?.contains(footer ?? null),
+    ).toBe(false);
   });
 });

@@ -31,9 +31,13 @@ const chatMessageAuthorStyles: Record<ChatMessageAuthor, React.CSSProperties> =
     user: {
       width: "fit-content",
       marginLeft: "auto",
-      background: "var(--dn-color-depth-3)",
     },
   };
+
+const userBubbleStyle: React.CSSProperties = {
+  background: "var(--dn-color-depth-3)",
+  padding: "var(--dn-size-padding)",
+};
 
 export const ChatMessage = React.forwardRef<HTMLElement, ChatMessageProps>(
   (props, ref) => {
@@ -55,25 +59,29 @@ export const ChatMessage = React.forwardRef<HTMLElement, ChatMessageProps>(
         ref={ref}
         {...messageProps}
         data-dn-author={author}
-        data-dn-padding={author === "user" ? padding : undefined}
         data-dn-size={size}
         style={{
           ...chatMessageBaseStyle,
           ...chatMessageAuthorStyles[author],
-          ...(author === "user" ? { padding: "var(--dn-size-padding)" } : null),
           ...style,
         }}
       >
-        <div className="dn-base-ui-chat-message-content">
-          {author === "agent" && typeof children === "string" ? (
-            <TextAnimation
-              animationKey={animationKey}
-              animate={shouldAnimate}
-              text={children}
-            />
-          ) : (
-            children
-          )}
+        <div
+          className="dn-base-ui-chat-message-bubble"
+          data-dn-padding={author === "user" ? padding : undefined}
+          style={author === "user" ? userBubbleStyle : undefined}
+        >
+          <div className="dn-base-ui-chat-message-content">
+            {author === "agent" && typeof children === "string" ? (
+              <TextAnimation
+                animationKey={animationKey}
+                animate={shouldAnimate}
+                text={children}
+              />
+            ) : (
+              children
+            )}
+          </div>
         </div>
         {time != null || actions != null ? (
           <footer className="dn-base-ui-chat-message-footer">

@@ -47,7 +47,7 @@ Component `color` props use Density's status palette and are separate from chart
 
 ## Attribute scopes
 
-`size`, `emphasis`, and `color` are inherited scopes in the light DOM. A size scope inherits custom-property values, rather than automatically changing every descendant's rendered CSS. `Alert`, `Button`, `Input`, `Pagination`, `Textarea`, and `Label` consume the inherited size values for their typography; controls also consume the matching height and built-in padding. Raw or custom elements can opt in by consuming the same size variables; `data-dn-padding` remains an independent explicit padding primitive. When a size-aware, emphasis-aware, or color-aware component omits the prop, it uses the nearest ancestor Density custom-property scope; without a scope, Density's root defaults apply. Supplying a prop renders an explicit child attribute and overrides the ancestor scope.
+`size`, `emphasis`, and `color` are inherited scopes in the light DOM. A size scope inherits custom-property values, rather than automatically changing every descendant's rendered CSS. `Alert`, `Button`, `Input`, `Pagination`, `Textarea`, and `Label` consume the inherited size values for their typography; controls also consume the matching height and built-in padding. Alert owns its medium padding so parent layout padding cannot collapse its feedback surface. Raw or custom elements can opt in by consuming the same size variables; `data-dn-padding` remains an independent explicit padding primitive. When a size-aware, emphasis-aware, or color-aware component omits the prop, it uses the nearest ancestor Density custom-property scope; without a scope, Density's root defaults apply. Supplying a prop renders an explicit child attribute and overrides the ancestor scope.
 
 Scopes do not cross React portals or Shadow DOM. Give overlay content explicit `size` and `emphasis` props when it must match a surrounding scope.
 
@@ -64,6 +64,8 @@ Editorial annotations supply the concise descriptions and runtime facts TypeScri
 `density-base-ui/component-api` is the small, authored, stable metadata entrypoint for workspace consumers. Its adapter imports `generated/component-api.json`, exposes typed `componentApiMetadata` and `getComponentApi`, and remains the only supported consumer import. The JSON artifact is generated data, not an authored prop source of truth. Density-www's shared API table consumes the stable entrypoint for Button, Dialog, RadioGroup (with Radio as a compatibility alias), AreaChart, and FormActions. CI validates the artifact's freshness, preview variants, and docs membership.
 
 The preview renders finite declared-prop variants directly from generated metadata. `ComponentPreview` renders each route, `componentPreviewRegistry` maps routes to public components, `componentPreviewFixtures` provides required content and controlled interaction state, and `componentPreviewVariants` adds only behavior the metadata cannot describe and intentional multi-prop compositions. These modules keep gallery-only presentation policy out of the public component API.
+
+Props resolved through another public Density component's exported `XProps` remain `inherited`; local aliases and package-internal shared helper types are declared by the component that exposes them. The current inherited Density component API inventory is deliberately small: `Close` inherits `color`, `emphasis`, `hoverVisibility`, `radius`, `selected`, and `size` from `Button`; `Radio` inherits `emphasis`, `errorMessage`, `fieldOrientation`, `hint`, `items`, `label`, and `size` from `RadioGroup`. These are candidates for a future API decision if either alias should own or curate any of those props. DOM and Base UI passthrough props are not included in this inventory.
 
 ## Styles
 
@@ -203,6 +205,8 @@ Check progress toward my goal of eliminating custom css from components and usin
 
 Skeleton should not be pulsing by default
 
+Toast and Alert should have their dismissable Close components in the upper right right like other components
+
 Tabs have blue text on ios only
 
 Examine all the package.json files of all packages in density. Find package scripts that are concatenated lists of other script files. Come up with a strategy for cleaning this up. We may need to install test runners or something else.
@@ -212,7 +216,7 @@ Generated component API docs
 - Move generated component API metadata closer to public source types, using type-adjacent JSDoc or equivalent declarations, so the central annotation JSON no longer becomes a brittle second source of truth.
 - Broaden the generated-API CI gate to run the standard type, lint, spellcheck, formatting, and unit-test checks, and add an explicit cross-system finite-preview-variant drift check.
 - Move public component source directories under `src/components/`, keeping charts, component API metadata, shared helpers, and tests as supporting subsystems. Update internal imports and the public index in one mechanical refactor.
-- Simplify preview variant generation to consume shared executable finite values from component metadata. Remove legacy type-string and fallback arrays while retaining curated fixtures and behavior scenarios.
+- Simplify preview variant generation to consume shared executable finite values from component metadata. Remove legacy fallback arrays while retaining curated fixtures and behavior scenarios.
 
 Big questions
 
@@ -244,43 +248,9 @@ General component fixes
 
 More component fixes
 
-- Accordion should take a header padding and panel padding props, just like we do header depth and panel depth. Accordion size should affect the accordion content too. Right now the accordion content doesn't seem to be affected by the size prop.
-- Dismissible alerts should put the X on the far right side, not in line with the content.
-- Chart axes should use the step-down size from the current size for the size of their axes labels. That is, if the chart is medium, the axes labels should be size small.
-- Avatar sizes aren't appearing correctly in the Density-Base-UI preview package, but they do seem to work on Density-WWW
-- Badges should have font weight 400
-- button colors don't seem to be coming through on density-base-ui preview colors page. they work on density-www though
-- the chat message examples in the density-base-ui preview don't include timestamps, please add. see density-examples AI chat for examples
-- density-base-ui preview checkbox examples seem to have both Sizes and "size" prop demos, why both? are there two props?
-- close buttons should never stretch to fill space, always keep their aspect ratio
-- clicking an "Open" button on the Command example in density-base-ui preview doesn't open the command window
-- please add more content to the children of "Content" in density-base-ui preview, see density-www for a good example. please ensure the children use the secondary text color for their main text while we're at it
-- where we use "Scrollable content" in density-base-ui preview, use multiple lines of text so we can see it better
-- don't accept a children prop for Skeleton component and remove skeleton children from density-base-ui preview
-- close buttons should never stretch to fill space, always keep their aspect ratio
-- The shared square-button behavior now fixes width to match the current Density height. Browser-verified in the Close gallery; focused tests, typecheck, formatting, spellcheck, and diff checks pass.
-- clicking an "Open" button on the Command example in density-base-ui preview doesn't open the command window
-- please add more content to the children of "Content" in density-base-ui preview, see density-www for a good example. please ensure the children use the secondary text color for their main text while we're at it
-- where we use "Scrollable content" in density-base-ui preview, use multiple lines of text so we can see it better
-- don't accept a children prop for Skeleton component and remove skeleton children from density-base-ui preview
-- in density-base-ui preview, spinner should have a label prop with various options too, esp in the orientation example
-- stat examples do not appear at all in density-base-ui preview
-- add a padding prop to the table class and each row cell item. the overall padding should affect the table wrapper, and the cell item padding should affect each cell
-- the toast component seems to have lost its padding in density-base-ui preview but not density-www, please fix
-- use Skeletons in toolbar examples in density-base-ui preview a la density-www
-- please edit the Command component in density-base-ui to position roughly 20% from the top of the screen, and not shift down as suggestions are added and removed. it should also have the most aggressive shadow we currently have.
-- clicking "Open" on the density-base-ui preview command examples doesn't open any window, please verify in browser and fix
-- replace "Dialog content" with a Skeleton component.
-- For badges, replace "Representative content" with "Badge"
-- for ChatMessage, move the timestamp row outside of the container with the background for user messages.
-- remove "representative content" from the Dot component examples in density-base-ui preview. if they are being passed as children to Dot, remove the children prop from Dot if possible
-- use Skeleton in the examples for Panel in density-base-ui preview instead of "Representative content"
-- all examples for Timeline in density-base-ui preview should have 3+ entries
-- toasts in density-base-ui preview don't have padding, please verify in browser density-base-ui preview
-- use skeletons instead of "Representative content" for the View examples in density-base-ui preview
-- also use skeletons in density-base-ui preview for the Window examples. window close "x" buttons that appear when dismissable is passed should appear in the upper right like on Popover. The Popover examples show no "x" except for the dismissable examples, but then both true and false show the "X"
-- show more props for pagination examples in density-base-ui preview
-- button should have type="button" by default, or just not in the examples
+- Pagination is often missing the second number, it says "Page 2 of"
+- Combobox example won't load at all in the density-base-ui preview
+- Fade example is broken, prob needs a position: relative somewhere
 - add tests to the density-base-ui demos for various conditions besides literal props. for ex, button should be tested as a type=button, type=submit, anchor, span, div, etc.
 
 More mobile support
@@ -336,6 +306,7 @@ Publishing
 
 Clean/refactor
 
+- Add a baseUiProps prop or similar for passing base ui props to components?
 - Move details of each component from readme to component level readme, keeping a summary of each at the top.
 - Move to all deps to peer deps
 - Add a note to the density-base-ui README to add individual readme files for each component (under "later")

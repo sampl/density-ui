@@ -7,6 +7,16 @@ type DocumentedProp = {
   values: Array<boolean | string>;
 };
 
+const buttonColors = ["destructive", "warning", "success"] as const;
+const buttonEmphases = [
+  "primary",
+  "secondary",
+  "outline",
+  "ghost-primary",
+  "ghost-secondary",
+  "ghost-tertiary",
+] as const;
+
 function componentId(componentName: string): string {
   return componentName
     .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
@@ -28,26 +38,16 @@ export const finitePreviewPropsByComponent = Object.fromEntries(
         .filter((prop) => prop.source === "declared")
         .map((prop): DocumentedProp => ({
           name: prop.name,
-          values: getFinitePropValues(prop.values, prop.type),
+          values: getFinitePropValues(prop.values),
         })),
     ]),
 );
 
 function getFinitePropValues(
   values: string[] | undefined,
-  type: string,
 ): Array<boolean | string> {
-  if (type === "boolean") return [true, false];
   if (values?.length) return [...new Set(values)];
-
-  const literalValues = [...type.matchAll(/(?:"([^"]+)"|'([^']+)')/g)]
-    .map(
-      ([, doubleQuotedValue, singleQuotedValue]) =>
-        doubleQuotedValue ?? singleQuotedValue,
-    )
-    .filter((value): value is string => value !== undefined);
-
-  return literalValues.length > 0 ? literalValues : [];
+  return [];
 }
 
 export type ComponentPreviewVariant = {
@@ -124,9 +124,20 @@ export function getComponentPreviewVariantRows(
         },
       ],
     });
+  if (id === "button")
+    rows.push({
+      label: "color",
+      values: buttonColors.flatMap((color) =>
+        buttonEmphases.map((emphasis) => ({
+          label: `${color} ${emphasis}`,
+          props: { color, emphasis },
+        })),
+      ),
+    });
   rows.push(
     ...(finitePreviewPropsByComponent[id] ?? [])
       .filter((prop) => prop.values.length > 0)
+      .filter((prop) => !(id === "button" && prop.name === "color"))
       .filter(
         (prop) =>
           !rows.some((row) => row.label.toLocaleLowerCase() === prop.name),

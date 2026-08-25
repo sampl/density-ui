@@ -26,48 +26,61 @@ export function ComponentPreview({ id }: { id: string }) {
 
   return (
     <View gap="lg" padding="none">
-      {getComponentPreviewVariantRows(id).map((variant, index) => (
-        <View
-          aria-label={variant.label}
-          data-gallery-variant=""
-          gap="sm"
-          key={variant.label}
-          padding="none"
-        >
-          {index > 0 ? <Separator /> : null}
-          <Label title size="xl">
-            {variant.label}
-          </Label>
+      {getComponentPreviewVariantRows(id).map((variant, index) => {
+        const isButtonColorMatrix =
+          id === "button" && variant.label === "color";
+
+        return (
           <View
-            align="start"
-            gap="lg"
-            orientation="horizontal"
+            aria-label={variant.label}
+            data-gallery-variant=""
+            gap="sm"
+            key={variant.label}
             padding="none"
-            wrap
           >
-            {variant.values.map((value) => (
-              <View
-                gap="xs"
-                key={value.label}
-                padding="none"
-                style={
-                  hasWideInstances
-                    ? { flex: "1 1 100%", minWidth: 0 }
-                    : { minWidth: "max-content", width: "auto" }
-                }
-              >
-                <Label size="xs" emphasis="ghost-tertiary">
-                  {value.label}
-                </Label>
-                {React.createElement(Component, {
-                  ...getComponentPreviewProps(id),
-                  ...value.props,
-                })}
-              </View>
-            ))}
+            {index > 0 ? <Separator /> : null}
+            <Label title size="xl">
+              {variant.label}
+            </Label>
+            <View
+              align="start"
+              gap="lg"
+              layout={isButtonColorMatrix ? "grid" : "flex"}
+              orientation={isButtonColorMatrix ? undefined : "horizontal"}
+              padding="none"
+              style={
+                isButtonColorMatrix
+                  ? { gridTemplateColumns: "repeat(6, minmax(0, 1fr))" }
+                  : undefined
+              }
+              wrap={!isButtonColorMatrix}
+            >
+              {variant.values.map((value) => (
+                <View
+                  gap="xs"
+                  key={value.label}
+                  padding="none"
+                  style={
+                    hasWideInstances
+                      ? { flex: "1 1 100%", minWidth: 0 }
+                      : isButtonColorMatrix
+                        ? { minWidth: 0, width: "auto" }
+                        : { minWidth: "max-content", width: "auto" }
+                  }
+                >
+                  <Label size="xs" emphasis="ghost-tertiary">
+                    {value.label}
+                  </Label>
+                  {React.createElement(Component, {
+                    ...getComponentPreviewProps(id),
+                    ...value.props,
+                  })}
+                </View>
+              ))}
+            </View>
           </View>
-        </View>
-      ))}
+        );
+      })}
     </View>
   );
 }

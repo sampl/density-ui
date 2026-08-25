@@ -5,7 +5,10 @@ import "./Dot.css";
 export type DotSize = DensitySize;
 export type DotColor = DensityColor;
 
-export type DotProps = React.HTMLAttributes<HTMLSpanElement> & {
+export type DotProps = Omit<
+  React.HTMLAttributes<HTMLSpanElement>,
+  "children"
+> & {
   color?: DotColor;
   size?: DotSize;
 };
@@ -14,6 +17,8 @@ export const Dot = React.forwardRef<HTMLSpanElement, DotProps>(function Dot(
   { className, color, size, ...props },
   ref,
 ) {
+  const spanProps: React.HTMLAttributes<HTMLSpanElement> = { ...props };
+  delete spanProps.children;
   const dotClassName = className
     ? `dn-base-ui-dot ${className}`
     : "dn-base-ui-dot";
@@ -26,7 +31,7 @@ export const Dot = React.forwardRef<HTMLSpanElement, DotProps>(function Dot(
       data-dn-color={color}
       data-dn-radius="full"
       data-dn-size={size}
-      {...props}
+      {...spanProps}
     />
   );
 });

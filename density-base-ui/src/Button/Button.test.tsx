@@ -108,4 +108,41 @@ describe("Button", () => {
         .getAttribute("data-dn-reveal-target"),
     ).toBe("hover");
   });
+
+  it("defaults native buttons to type=button and preserves explicit submit buttons", () => {
+    render(
+      <>
+        <Button>Save</Button>
+        <Button type="submit">Publish</Button>
+      </>,
+    );
+
+    expect(
+      screen.getByRole("button", { name: "Save" }).getAttribute("type"),
+    ).toBe("button");
+    expect(
+      screen.getByRole("button", { name: "Publish" }).getAttribute("type"),
+    ).toBe("submit");
+  });
+
+  it.each([
+    ["anchor", <a href="#docs">Documentation</a>],
+    ["span", <span>Inline action</span>],
+    ["div", <div>Block action</div>],
+  ] as const)(
+    "renders a non-native %s without a button type",
+    (_name, renderElement) => {
+      render(
+        <Button nativeButton={false} render={renderElement}>
+          {renderElement.props.children}
+        </Button>,
+      );
+
+      const control = screen.getByRole("button", {
+        name: renderElement.props.children,
+      });
+      expect(control.tagName.toLowerCase()).toBe(renderElement.type);
+      expect(control.hasAttribute("type")).toBe(false);
+    },
+  );
 });

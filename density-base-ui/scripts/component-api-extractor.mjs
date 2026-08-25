@@ -159,6 +159,10 @@ function getTypeReferenceSymbol(typeNode, checker) {
     : symbol;
 }
 
+function declarationKey(declaration) {
+  return `${declaration.getSourceFile().fileName}:${declaration.pos}`;
+}
+
 function propertyNames(typeNode) {
   if (!typeNode) return new Set();
   if (ts.isLiteralTypeNode(typeNode) && ts.isStringLiteral(typeNode.literal))
@@ -175,6 +179,7 @@ function collectPublicMembers({
   typeNode,
   checker,
   packageDirectory,
+  publicComponentProps,
   source = "declared",
   optional = false,
   excluded = new Set(),
@@ -187,6 +192,7 @@ function collectPublicMembers({
       typeNode: typeNode.type,
       checker,
       packageDirectory,
+      publicComponentProps,
       source,
       optional,
       excluded,
@@ -220,6 +226,7 @@ function collectPublicMembers({
         typeNode: member,
         checker,
         packageDirectory,
+        publicComponentProps,
         source,
         optional,
         excluded,
@@ -245,6 +252,7 @@ function collectPublicMembers({
       typeNode: typeArguments[0],
       checker,
       packageDirectory,
+      publicComponentProps,
       source,
       optional,
       excluded:
@@ -263,6 +271,7 @@ function collectPublicMembers({
       typeNode: typeArguments[0],
       checker,
       packageDirectory,
+      publicComponentProps,
       source,
       optional: true,
       excluded,
@@ -286,7 +295,7 @@ function collectPublicMembers({
     passthroughSources.add(passthroughSourceFor(declaration?.getSourceFile()));
     return;
   }
-  const key = `${declaration.getSourceFile().fileName}:${declaration.pos}`;
+  const key = declarationKey(declaration);
   if (seen.has(key)) return;
   seen.add(key);
   collectPublicMembers({
@@ -295,7 +304,11 @@ function collectPublicMembers({
       : declaration,
     checker,
     packageDirectory,
-    source: "inherited",
+    publicComponentProps,
+    source:
+      source === "inherited" || publicComponentProps.has(key)
+        ? "inherited"
+        : "declared",
     optional,
     excluded,
     seen,
@@ -547,6 +560,25 @@ export function extractComponentApi({
   const diagnostics = [];
   const components = [];
   const exportedSymbols = checker.getExportsOfModule(entrySymbol);
+  const publicComponentProps = new Set(
+    exportedSymbols.flatMap((exportedSymbol) => {
+      if (!exportedSymbol.name.endsWith("Props")) return [];
+      const componentName = exportedSymbol.name.slice(0, -"Props".length);
+      if (
+        !componentName ||
+        !exportedSymbols.some((symbol) => symbol.name === componentName)
+      )
+        return [];
+      const resolvedPropsSymbol =
+        exportedSymbol.flags & ts.SymbolFlags.Alias
+          ? checker.getAliasedSymbol(exportedSymbol)
+          : exportedSymbol;
+      const propsDeclaration = resolvedPropsSymbol.declarations?.find(
+        ts.isTypeAliasDeclaration,
+      );
+      return propsDeclaration ? [declarationKey(propsDeclaration)] : [];
+    }),
+  );
   for (const exportedSymbol of exportedSymbols) {
     if (!exportedSymbol.name.endsWith("Props")) continue;
     const componentName = exportedSymbol.name.slice(0, -"Props".length);
@@ -576,6 +608,7 @@ export function extractComponentApi({
       typeNode: propsDeclaration.type,
       checker,
       packageDirectory: normalizedPackageDirectory,
+      publicComponentProps,
       members,
       passthroughSources,
     });

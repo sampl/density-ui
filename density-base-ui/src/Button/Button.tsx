@@ -40,6 +40,8 @@ export const Button = React.forwardRef<
     hoverVisibility = "always",
     style,
     className,
+    type,
+    nativeButton = true,
     ...buttonProps
   } = props;
 
@@ -71,7 +73,9 @@ export const Button = React.forwardRef<
       data-dn-reveal-target={
         hoverVisibility === "always" ? undefined : hoverVisibility
       }
+      nativeButton={nativeButton}
       style={buttonStyle}
+      type={nativeButton ? (type ?? "button") : type}
       {...buttonProps}
     />
   );

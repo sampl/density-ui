@@ -52,8 +52,21 @@ describe("Alert", () => {
     const alert = screen.getByRole("status");
 
     expect(alert.hasAttribute("data-dn-size")).toBe(false);
+    expect(alert.getAttribute("data-dn-padding")).toBe("md");
     expect(alertStyles).toMatch(
       /\.dn-base-ui-alert\s*\{[^}]*font-family: var\(--dn-font-family\);[^}]*font-size: var\(--dn-size-current-font\);[^}]*line-height: var\(--dn-size-current-line\);/s,
+    );
+  });
+
+  it("keeps its built-in padding when an ancestor removes padding", () => {
+    render(
+      <div data-dn-padding="none">
+        <Alert>Message</Alert>
+      </div>,
+    );
+
+    expect(screen.getByRole("status").getAttribute("data-dn-padding")).toBe(
+      "md",
     );
   });
 

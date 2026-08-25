@@ -42,7 +42,6 @@ export function getComponentPreviewProps(id: string): Record<string, unknown> {
         defaultValue: ["one"],
       };
     case "alert-dialog":
-    case "dialog":
     case "drawer":
       return {
         trigger: button,
@@ -50,6 +49,14 @@ export function getComponentPreviewProps(id: string): Record<string, unknown> {
         subtitle: "Representative overlay",
         actions: [{ label: "Save" }],
         children: "Dialog content",
+      };
+    case "dialog":
+      return {
+        trigger: button,
+        title: "Dialog title",
+        subtitle: "Representative overlay",
+        actions: [{ label: "Save" }],
+        children: <Skeleton />,
       };
     case "area-chart":
     case "line-chart":
@@ -101,6 +108,8 @@ export function getComponentPreviewProps(id: string): Record<string, unknown> {
           </>
         ),
       };
+    case "badge":
+      return { children: "Badge" };
     case "chat-input":
       return { "aria-label": "Message", placeholder: "Write a message" };
     case "chat-message":
@@ -198,6 +207,8 @@ export function getComponentPreviewProps(id: string): Record<string, unknown> {
       };
     case "skeleton":
       return {};
+    case "stat":
+      return { label: "Requests", value: "128", unit: "requests" };
     case "spinner":
       return { label: "Loading results" };
     case "select":
@@ -241,7 +252,11 @@ export function getComponentPreviewProps(id: string): Record<string, unknown> {
     case "timeline":
       return {
         "aria-label": "Activity",
-        items: [{ id: "one", title: "Created", meta: "Just now" }],
+        items: [
+          { id: "created", title: "Created", meta: "9:41 AM" },
+          { id: "reviewed", title: "Reviewed", meta: "10:16 AM" },
+          { id: "published", title: "Published", meta: "10:42 AM" },
+        ],
       };
     case "toast":
       return { title: "Saved", subtitle: "Changes are live" };
@@ -281,6 +296,12 @@ export function getComponentPreviewProps(id: string): Record<string, unknown> {
         expandedIds: ["src"],
         onExpandedIdsChange: onChange,
       };
+    case "dot":
+      return {};
+    case "panel":
+    case "view":
+    case "window":
+      return { children: <Skeleton /> };
     default:
       return {
         children:

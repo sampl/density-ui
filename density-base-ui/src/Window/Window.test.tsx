@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { Window } from "../index";
+import { readFileSync } from "node:fs";
 
 describe("Window", () => {
   it("uses a depth surface and medium padding by default", () => {
@@ -37,5 +38,13 @@ describe("Window", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(onDismiss).toHaveBeenCalledTimes(1);
+  });
+
+  it("positions its dismiss control in the upper-right corner", () => {
+    const windowStyles = readFileSync("./src/Window/Window.css", "utf8");
+
+    expect(windowStyles).toMatch(
+      /\.dn-base-ui-window-dismiss\s*\{[^}]*position:\s*absolute;[^}]*top:\s*var\(--dn-size-current-gap\);[^}]*right:\s*var\(--dn-size-current-gap\);/s,
+    );
   });
 });

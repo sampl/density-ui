@@ -6,6 +6,7 @@ import {
   within,
 } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
+import { Skeleton } from "density-base-ui";
 import { Gallery } from "./Gallery";
 import { alphabetizedBuiltComponents, builtComponents } from "./componentIndex";
 import { registeredComponentIds } from "./componentPreviewRegistry";
@@ -13,6 +14,7 @@ import {
   finitePreviewPropsByComponent,
   getComponentPreviewVariantRows,
 } from "./componentPreviewVariants";
+import { getComponentPreviewProps } from "./componentPreviewFixtures";
 
 describe("Gallery", () => {
   beforeEach(() => {
@@ -40,7 +42,11 @@ describe("Gallery", () => {
           const row = rowsByPropName.get(prop.name.toLocaleLowerCase());
           expect(row).toBeTruthy();
           expect(
-            row?.values.map((variant) => variant.props[prop.name]).sort(),
+            [
+              ...new Set(
+                row?.values.map((variant) => variant.props[prop.name]),
+              ),
+            ].sort(),
           ).toEqual([...prop.values].sort());
         });
     });
@@ -105,6 +111,56 @@ describe("Gallery", () => {
     ).toBe(true);
   });
 
+  it("uses loading placeholders for gallery-only surface content", () => {
+    for (const componentId of ["panel", "view", "window"]) {
+      window.location.hash = `#${componentId}`;
+      const { unmount } = render(<Gallery />);
+
+      expect(
+        document.querySelectorAll(".dn-base-ui-skeleton").length,
+      ).toBeGreaterThan(0);
+      expect(screen.queryByText("Representative content")).toBeNull();
+      unmount();
+    }
+
+    const dialogProps = getComponentPreviewProps("dialog");
+    expect((dialogProps.children as { type: unknown }).type).toBe(Skeleton);
+  });
+
+  it("uses concise decorative and timeline fixtures", () => {
+    window.location.hash = "#dot";
+    const { unmount } = render(<Gallery />);
+    expect(screen.queryByText("Representative content")).toBeNull();
+    unmount();
+
+    window.location.hash = "#badge";
+    const badgeGallery = render(<Gallery />);
+    expect(screen.getAllByText("Badge").length).toBeGreaterThan(0);
+    badgeGallery.unmount();
+
+    window.location.hash = "#timeline";
+    const timelineGallery = render(<Gallery />);
+    expect(screen.getAllByRole("listitem").length).toBeGreaterThanOrEqual(3);
+    timelineGallery.unmount();
+  });
+
+  it("pairs every Button color with every emphasis in the gallery", () => {
+    const buttonRows = getComponentPreviewVariantRows("button");
+    const colorRow = buttonRows.find((row) => row.label === "color");
+
+    expect(colorRow?.values).toHaveLength(18);
+    expect(colorRow?.values).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          props: { color: "destructive", emphasis: "primary" },
+        }),
+        expect.objectContaining({
+          props: { color: "success", emphasis: "ghost-tertiary" },
+        }),
+      ]),
+    );
+  });
+
   it("uses labeled Spinner status examples in every orientation", () => {
     window.location.hash = "#spinner";
     render(<Gallery />);
@@ -119,6 +175,21 @@ describe("Gallery", () => {
     ).toHaveLength(2);
   });
 
+  it("renders Stat examples with their required metric fixture", () => {
+    window.location.hash = "#stat";
+    render(<Gallery />);
+
+    const orientations = within(screen.getByLabelText("orientation"))
+      .getAllByText("Requests")
+      .map((label) =>
+        label
+          .closest<HTMLElement>("[data-dn-orientation]")
+          ?.getAttribute("data-dn-orientation"),
+      );
+
+    expect(orientations.sort()).toEqual(["horizontal", "vertical"]);
+  });
+
   it("renders the BarChart gallery without an invalid-data state", () => {
     window.location.hash = "#bar-chart";
     render(<Gallery />);
@@ -127,6 +198,28 @@ describe("Gallery", () => {
       screen.getByRole("heading", { level: 1, name: "BarChart" }),
     ).toBeTruthy();
     expect(screen.queryByText("Chart data is invalid.")).toBeNull();
+  });
+
+  it("keeps chart data fixtures out of generated prop variants", () => {
+    for (const componentId of [
+      "area-chart",
+      "bar-chart",
+      "histogram",
+      "line-chart",
+      "pie-chart",
+      "scatter-plot",
+    ]) {
+      expect(
+        finitePreviewPropsByComponent[componentId]?.find(
+          (prop) => prop.name === "data",
+        )?.values,
+      ).toEqual([]);
+      expect(
+        getComponentPreviewVariantRows(componentId).some(
+          (row) => row.label === "data",
+        ),
+      ).toBe(false);
+    }
   });
 
   it("opens and filters the controlled Command gallery demo", async () => {

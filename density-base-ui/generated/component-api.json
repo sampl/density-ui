@@ -246,7 +246,7 @@
           "name": "animate",
           "required": false,
           "type": "boolean",
-          "source": "inherited",
+          "source": "declared",
           "values": ["false", "true"],
           "description": "Whether the chart marks animate into view."
         },
@@ -254,19 +254,19 @@
           "name": "childrenEnd",
           "required": false,
           "type": "import(\"@types/react/index\").ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "childrenStart",
           "required": false,
           "type": "import(\"@types/react/index\").ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "color",
           "required": false,
           "type": "import(\"density-base-ui/src/index\").ChartColor",
-          "source": "inherited",
+          "source": "declared",
           "values": [
             "chart-1",
             "chart-2",
@@ -283,13 +283,13 @@
           "name": "data",
           "required": true,
           "type": "import(\"density-base-ui/src/index\").CartesianChartDatum[]",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "emphasis",
           "required": false,
           "type": "import(\"density-base-ui/src/index\").ChartEmphasis",
-          "source": "inherited",
+          "source": "declared",
           "values": ["primary", "secondary", "outline", "ghost-primary"],
           "description": "Controls the Density label color used by visible chart annotations."
         },
@@ -297,13 +297,13 @@
           "name": "height",
           "required": false,
           "type": "number",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "padding",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
-          "source": "inherited",
+          "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
           "description": "Outer spacing around the frame; does not affect plotted mark geometry."
         },
@@ -311,7 +311,7 @@
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
-          "source": "inherited",
+          "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "description": "Controls the Density label size used by visible chart annotations."
         },
@@ -319,26 +319,26 @@
           "name": "spark",
           "required": false,
           "type": "boolean",
-          "source": "inherited",
+          "source": "declared",
           "values": ["false", "true"]
         },
         {
           "name": "subtitle",
           "required": false,
           "type": "import(\"@types/react/index\").ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "title",
           "required": false,
           "type": "import(\"@types/react/index\").ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "yDomain",
           "required": false,
           "type": "import(\"density-base-ui/src/index\").CartesianChartYDomain",
-          "source": "inherited",
+          "source": "declared",
           "values": ["zero", "data"],
           "description": "Whether the y-axis includes zero or zooms to the padded data range."
         }
@@ -451,7 +451,7 @@
           "name": "animate",
           "required": false,
           "type": "boolean",
-          "source": "inherited",
+          "source": "declared",
           "values": ["false", "true"],
           "description": "Whether the chart marks animate into view."
         },
@@ -459,19 +459,19 @@
           "name": "childrenEnd",
           "required": false,
           "type": "React.ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "childrenStart",
           "required": false,
           "type": "React.ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "color",
           "required": false,
           "type": "import(\"density-base-ui/src/index\").ChartColor",
-          "source": "inherited",
+          "source": "declared",
           "values": [
             "chart-1",
             "chart-2",
@@ -488,13 +488,13 @@
           "name": "data",
           "required": true,
           "type": "import(\"density-base-ui/src/index\").ValueChartDatum[]",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "emphasis",
           "required": false,
           "type": "import(\"density-base-ui/src/index\").ChartEmphasis",
-          "source": "inherited",
+          "source": "declared",
           "values": ["primary", "secondary", "outline", "ghost-primary"],
           "description": "Controls the Density label color used by visible chart annotations."
         },
@@ -502,13 +502,13 @@
           "name": "height",
           "required": false,
           "type": "number",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "padding",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
-          "source": "inherited",
+          "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
           "description": "Outer spacing around the frame; does not affect plotted mark geometry."
         },
@@ -525,7 +525,7 @@
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
-          "source": "inherited",
+          "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "description": "Controls the Density label size used by visible chart annotations."
         },
@@ -533,20 +533,20 @@
           "name": "spark",
           "required": false,
           "type": "boolean",
-          "source": "inherited",
+          "source": "declared",
           "values": ["false", "true"]
         },
         {
           "name": "subtitle",
           "required": false,
           "type": "React.ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "title",
           "required": false,
           "type": "React.ReactNode",
-          "source": "inherited"
+          "source": "declared"
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -1593,7 +1593,7 @@
           "name": "animate",
           "required": false,
           "type": "boolean",
-          "source": "inherited",
+          "source": "declared",
           "values": ["false", "true"],
           "description": "Whether the chart marks animate into view."
         },
@@ -1601,19 +1601,19 @@
           "name": "childrenEnd",
           "required": false,
           "type": "React.ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "childrenStart",
           "required": false,
           "type": "React.ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "color",
           "required": false,
           "type": "import(\"density-base-ui/src/index\").ChartColor",
-          "source": "inherited",
+          "source": "declared",
           "values": [
             "chart-1",
             "chart-2",
@@ -1636,7 +1636,7 @@
           "name": "emphasis",
           "required": false,
           "type": "import(\"density-base-ui/src/index\").ChartEmphasis",
-          "source": "inherited",
+          "source": "declared",
           "values": ["primary", "secondary", "outline", "ghost-primary"],
           "description": "Controls the Density label color used by visible chart annotations."
         },
@@ -1644,13 +1644,13 @@
           "name": "height",
           "required": false,
           "type": "number",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "padding",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
-          "source": "inherited",
+          "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
           "description": "Outer spacing around the frame; does not affect plotted mark geometry."
         },
@@ -1658,7 +1658,7 @@
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
-          "source": "inherited",
+          "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "description": "Controls the Density label size used by visible chart annotations."
         },
@@ -1666,20 +1666,20 @@
           "name": "spark",
           "required": false,
           "type": "boolean",
-          "source": "inherited",
+          "source": "declared",
           "values": ["false", "true"]
         },
         {
           "name": "subtitle",
           "required": false,
           "type": "React.ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "title",
           "required": false,
           "type": "React.ReactNode",
-          "source": "inherited"
+          "source": "declared"
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -1796,7 +1796,7 @@
           "name": "animate",
           "required": false,
           "type": "boolean",
-          "source": "inherited",
+          "source": "declared",
           "values": ["false", "true"],
           "description": "Whether the chart marks animate into view."
         },
@@ -1804,19 +1804,19 @@
           "name": "childrenEnd",
           "required": false,
           "type": "import(\"@types/react/index\").ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "childrenStart",
           "required": false,
           "type": "import(\"@types/react/index\").ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "color",
           "required": false,
           "type": "import(\"density-base-ui/src/index\").ChartColor",
-          "source": "inherited",
+          "source": "declared",
           "values": [
             "chart-1",
             "chart-2",
@@ -1833,13 +1833,13 @@
           "name": "data",
           "required": true,
           "type": "import(\"density-base-ui/src/index\").CartesianChartDatum[]",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "emphasis",
           "required": false,
           "type": "import(\"density-base-ui/src/index\").ChartEmphasis",
-          "source": "inherited",
+          "source": "declared",
           "values": ["primary", "secondary", "outline", "ghost-primary"],
           "description": "Controls the Density label color used by visible chart annotations."
         },
@@ -1847,13 +1847,13 @@
           "name": "height",
           "required": false,
           "type": "number",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "padding",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
-          "source": "inherited",
+          "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
           "description": "Outer spacing around the frame; does not affect plotted mark geometry."
         },
@@ -1861,7 +1861,7 @@
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
-          "source": "inherited",
+          "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "description": "Controls the Density label size used by visible chart annotations."
         },
@@ -1869,26 +1869,26 @@
           "name": "spark",
           "required": false,
           "type": "boolean",
-          "source": "inherited",
+          "source": "declared",
           "values": ["false", "true"]
         },
         {
           "name": "subtitle",
           "required": false,
           "type": "import(\"@types/react/index\").ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "title",
           "required": false,
           "type": "import(\"@types/react/index\").ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "yDomain",
           "required": false,
           "type": "import(\"density-base-ui/src/index\").CartesianChartYDomain",
-          "source": "inherited",
+          "source": "declared",
           "values": ["zero", "data"],
           "description": "Whether the y-axis includes zero or zooms to the padded data range."
         }
@@ -1902,7 +1902,7 @@
           "name": "active",
           "required": false,
           "type": "boolean",
-          "source": "inherited",
+          "source": "declared",
           "values": ["false", "true"],
           "defaultValue": "false"
         },
@@ -1916,26 +1916,26 @@
           "name": "childrenEnd",
           "required": false,
           "type": "React.ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "childrenStart",
           "required": false,
           "type": "React.ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "padding",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
-          "source": "inherited",
+          "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"]
         },
         {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
-          "source": "inherited",
+          "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
@@ -1943,13 +1943,13 @@
           "name": "subtitle",
           "required": false,
           "type": "React.ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "title",
           "required": true,
           "type": "React.ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "value",
@@ -2294,25 +2294,25 @@
           "name": "childrenEnd",
           "required": false,
           "type": "React.ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "childrenStart",
           "required": false,
           "type": "React.ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "data",
           "required": true,
           "type": "import(\"density-base-ui/src/index\").ValueChartDatum[]",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "emphasis",
           "required": false,
           "type": "import(\"density-base-ui/src/index\").ChartEmphasis",
-          "source": "inherited",
+          "source": "declared",
           "values": ["primary", "secondary", "outline", "ghost-primary"],
           "description": "Controls the Density label color used by visible chart annotations."
         },
@@ -2320,13 +2320,13 @@
           "name": "height",
           "required": false,
           "type": "number",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "padding",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
-          "source": "inherited",
+          "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
           "description": "Outer spacing around the frame; does not affect plotted mark geometry."
         },
@@ -2334,7 +2334,7 @@
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
-          "source": "inherited",
+          "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "description": "Controls the Density label size used by visible chart annotations."
         },
@@ -2342,7 +2342,7 @@
           "name": "spark",
           "required": false,
           "type": "boolean",
-          "source": "inherited",
+          "source": "declared",
           "values": ["false", "true"],
           "defaultValue": "false"
         },
@@ -2350,13 +2350,13 @@
           "name": "subtitle",
           "required": false,
           "type": "React.ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "title",
           "required": false,
           "type": "React.ReactNode",
-          "source": "inherited"
+          "source": "declared"
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -2662,19 +2662,19 @@
           "name": "childrenEnd",
           "required": false,
           "type": "import(\"@types/react/index\").ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "childrenStart",
           "required": false,
           "type": "import(\"@types/react/index\").ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "color",
           "required": false,
           "type": "import(\"density-base-ui/src/index\").ChartColor",
-          "source": "inherited",
+          "source": "declared",
           "values": [
             "chart-1",
             "chart-2",
@@ -2691,13 +2691,13 @@
           "name": "data",
           "required": true,
           "type": "import(\"density-base-ui/src/index\").CartesianChartDatum[]",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "emphasis",
           "required": false,
           "type": "import(\"density-base-ui/src/index\").ChartEmphasis",
-          "source": "inherited",
+          "source": "declared",
           "values": ["primary", "secondary", "outline", "ghost-primary"],
           "description": "Controls the Density label color used by visible chart annotations."
         },
@@ -2705,13 +2705,13 @@
           "name": "height",
           "required": false,
           "type": "number",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "padding",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
-          "source": "inherited",
+          "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
           "description": "Outer spacing around the frame; does not affect plotted mark geometry."
         },
@@ -2719,7 +2719,7 @@
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
-          "source": "inherited",
+          "source": "declared",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "description": "Controls the Density label size used by visible chart annotations."
         },
@@ -2727,26 +2727,26 @@
           "name": "spark",
           "required": false,
           "type": "boolean",
-          "source": "inherited",
+          "source": "declared",
           "values": ["false", "true"]
         },
         {
           "name": "subtitle",
           "required": false,
           "type": "import(\"@types/react/index\").ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "title",
           "required": false,
           "type": "import(\"@types/react/index\").ReactNode",
-          "source": "inherited"
+          "source": "declared"
         },
         {
           "name": "yDomain",
           "required": false,
           "type": "import(\"density-base-ui/src/index\").CartesianChartYDomain",
-          "source": "inherited",
+          "source": "declared",
           "values": ["zero", "data"],
           "description": "Whether the y-axis includes zero or zooms to the padded data range."
         }
