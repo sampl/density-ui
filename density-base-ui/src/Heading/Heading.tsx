@@ -1,5 +1,9 @@
 import * as React from "react";
-import type { DensityEmphasis, DensitySize } from "density-css/contract";
+import type {
+  DensityEmphasis,
+  DensityPadding,
+  DensitySize,
+} from "density-css/contract";
 import "./Heading.css";
 
 export type HeadingProps = {
@@ -8,6 +12,7 @@ export type HeadingProps = {
   childrenStart?: React.ReactNode;
   childrenEnd?: React.ReactNode;
   emphasis?: DensityEmphasis;
+  padding?: DensityPadding;
   size?: DensitySize;
 };
 
@@ -17,6 +22,7 @@ export function Heading({
   childrenStart,
   childrenEnd,
   emphasis,
+  padding = "md",
   size,
 }: HeadingProps) {
   if (
@@ -32,7 +38,7 @@ export function Heading({
     <div
       className="dn-base-ui-heading"
       data-dn-emphasis={emphasis}
-      data-dn-padding="md"
+      data-dn-padding={padding}
       data-dn-size={size}
     >
       {childrenStart != null ? (

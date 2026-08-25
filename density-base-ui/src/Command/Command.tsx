@@ -113,7 +113,7 @@ export const Command = (props: CommandProps) => {
           data-dn-depth={depth}
           data-dn-padding={padding}
           data-dn-radius="sm"
-          data-dn-shadow="md"
+          data-dn-shadow="3xl"
           data-dn-size={size}
         >
           <BaseDialog.Title className="dn-base-ui-command-title">

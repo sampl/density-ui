@@ -4,13 +4,18 @@ import "./Skeleton.css";
 
 export type SkeletonSize = DensitySize;
 
-export type SkeletonProps = React.HTMLAttributes<HTMLSpanElement> & {
+export type SkeletonProps = Omit<
+  React.HTMLAttributes<HTMLSpanElement>,
+  "children"
+> & {
   pulse?: boolean;
   size?: SkeletonSize;
 };
 
 export const Skeleton = React.forwardRef<HTMLSpanElement, SkeletonProps>(
   function Skeleton({ className, pulse = true, size, ...props }, ref) {
+    const spanProps: React.HTMLAttributes<HTMLSpanElement> = { ...props };
+    delete spanProps.children;
     const skeletonClassName = className
       ? `dn-base-ui-skeleton ${className}`
       : "dn-base-ui-skeleton";
@@ -22,7 +27,7 @@ export const Skeleton = React.forwardRef<HTMLSpanElement, SkeletonProps>(
         className={skeletonClassName}
         data-dn-pulse={pulse}
         data-dn-size={size}
-        {...props}
+        {...spanProps}
       />
     );
   },

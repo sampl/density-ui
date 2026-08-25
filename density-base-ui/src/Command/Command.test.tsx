@@ -79,6 +79,7 @@ describe("Command", () => {
     });
     expect(dialog.classList.contains("dn-base-ui-dialog-popup")).toBe(true);
     expect(dialog.classList.contains("dn-base-ui-command-popup")).toBe(true);
+    expect(dialog.getAttribute("data-dn-shadow")).toBe("3xl");
     expect(screen.getByRole("combobox").getAttribute("placeholder")).toBe(
       "Type a command or search…",
     );
@@ -92,6 +93,17 @@ describe("Command", () => {
         .getByRole("option", { name: "Create project ⌘N" })
         .getAttribute("data-dn-clickable"),
     ).toBe("");
+  });
+
+  it("uses a fixed upper viewport anchor with a bounded scrolling result list", () => {
+    const commandStyles = readFileSync("./src/Command/Command.css", "utf8");
+
+    expect(commandStyles).toMatch(
+      /\.dn-base-ui-command-popup\s*\{[^}]*max-height:\s*min\(32rem, calc\(80vh - 1rem\)\);[^}]*top:\s*20vh;[^}]*transform:\s*translateX\(-50%\);/s,
+    );
+    expect(commandStyles).toMatch(
+      /\.dn-base-ui-command-list\s*\{[^}]*min-height:\s*0;[^}]*overflow-y:\s*auto;/s,
+    );
   });
 
   it("filters labels and keywords, hides empty groups, and renders the empty label", () => {

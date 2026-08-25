@@ -91,11 +91,10 @@ export function Gallery() {
         scroll
         scrollbarVisibility="always"
         style={{
-          flex: "0 0 18rem",
           height: "100vh",
           position: "sticky",
           top: 0,
-          width: "18rem",
+          width: "fit-content",
         }}
       >
         <View

@@ -175,12 +175,18 @@ function commonProps(id: string): Record<string, unknown> {
         children: "Dialog content",
       };
     case "area-chart":
-    case "bar-chart":
     case "line-chart":
     case "scatter-plot":
       return {
         "aria-label": "Weekly activity",
         data: chartData,
+        height: 160,
+        title: "Activity",
+      };
+    case "bar-chart":
+      return {
+        "aria-label": "Weekly activity",
+        data: valueData,
         height: 160,
         title: "Activity",
       };
@@ -214,7 +220,11 @@ function commonProps(id: string): Record<string, unknown> {
     case "chat-input":
       return { "aria-label": "Message", placeholder: "Write a message" };
     case "chat-message":
-      return { author: "agent", children: "A representative message" };
+      return {
+        author: "agent",
+        children: "A representative message",
+        time: "10:42 AM",
+      };
     case "checkbox":
       return { checked: true, onCheckedChange: onChange, children: "Enabled" };
     case "checkbox-group":
@@ -232,20 +242,27 @@ function commonProps(id: string): Record<string, unknown> {
         label: "Choice",
         placeholder: "Search",
       };
-    case "command":
+    case "content":
       return {
-        items: [
-          {
-            id: "actions",
-            label: "Actions",
-            items: [{ id: "open", label: "Open", onSelect: onChange }],
-          },
-        ],
-        open: false,
-        onOpenChange: onChange,
-        inputValue: "",
-        onInputValueChange: onChange,
-        trigger: button,
+        children: (
+          <>
+            <h1>Release notes</h1>
+            <p data-dn-emphasis="secondary">
+              Density components keep compact product text readable inside dense
+              panels, previews, and editorial surfaces.{" "}
+              <a href="#content">Read more</a> about <code>Content</code>.
+            </p>
+            <h2>Typography</h2>
+            <ul>
+              <li>Shared spacing for paragraphs and lists</li>
+              <li>Theme-aware headings, links, and body copy</li>
+            </ul>
+            <blockquote>
+              Keep rich text readable without making the surrounding product
+              feel editorial.
+            </blockquote>
+          </>
+        ),
       };
     case "context-menu":
       return { trigger: button, items: [{ id: "rename", label: "Rename" }] };
@@ -287,7 +304,25 @@ function commonProps(id: string): Record<string, unknown> {
         onValueChange: onChange,
       };
     case "scroll-area":
-      return { children: "Scrollable content" };
+      return {
+        children: (
+          <View gap="sm" padding="sm">
+            <strong>Recent activity</strong>
+            <span>Project brief shared with the team</span>
+            <span>Design review scheduled for tomorrow</span>
+            <span>Preview build finished successfully</span>
+            <span>Release notes are ready for review</span>
+            <span>Customer feedback added to the backlog</span>
+            <span>Next milestone is ready to plan</span>
+          </View>
+        ),
+        scrollbarVisibility: "always",
+        style: { height: "12rem" },
+      };
+    case "skeleton":
+      return {};
+    case "spinner":
+      return { label: "Loading results" };
     case "select":
       return {
         items,
@@ -311,10 +346,9 @@ function commonProps(id: string): Record<string, unknown> {
           { key: "value", header: "Value" },
         ],
         rows: [
-          { name: "Alpha", value: "24" },
+          { name: { content: "Alpha", padding: "lg" }, value: "24" },
           { name: "Beta", value: "16" },
         ],
-        zebra: true,
       };
     case "tabs":
       return {
@@ -337,8 +371,7 @@ function commonProps(id: string): Record<string, unknown> {
           {
             id: "one",
             title: "Created",
-            subtitle: "Just now",
-            color: "success",
+            meta: "Just now",
           },
         ],
       };
@@ -361,9 +394,9 @@ function commonProps(id: string): Record<string, unknown> {
       };
     case "toolbar":
       return {
-        childrenStart: "Back",
-        childrenMiddle: "Title",
-        childrenEnd: "Save",
+        childrenStart: <ToolbarSkeletonGroup />,
+        childrenMiddle: <ToolbarMiddleSkeleton />,
+        childrenEnd: <ToolbarSkeletonGroup />,
       };
     case "tooltip":
       return { trigger: button, content: "Helpful tooltip" };
@@ -388,7 +421,24 @@ function commonProps(id: string): Record<string, unknown> {
   }
 }
 
+function ToolbarSkeletonGroup() {
+  return (
+    <>
+      <Skeleton style={{ width: "var(--dn-size-current-height)" }} />
+      <Skeleton style={{ width: "var(--dn-size-current-height)" }} />
+    </>
+  );
+}
+
+function ToolbarMiddleSkeleton() {
+  return (
+    <Skeleton style={{ width: "calc(var(--dn-size-current-height) * 5)" }} />
+  );
+}
+
 export function ComponentDemo({ id }: { id: string }) {
+  if (id === "command") return <CommandGalleryDemo />;
+
   const Component = implementations[id];
   if (!Component) return <p>Demo registration is missing.</p>;
   const hasWideInstances = [
@@ -440,6 +490,31 @@ export function ComponentDemo({ id }: { id: string }) {
         </View>
       ))}
     </View>
+  );
+}
+
+function CommandGalleryDemo() {
+  const [open, setOpen] = React.useState(false);
+  const [inputValue, setInputValue] = React.useState("");
+
+  return (
+    <Command
+      inputValue={inputValue}
+      items={[
+        {
+          id: "actions",
+          label: "Actions",
+          items: [
+            { id: "open", label: "Open project", onSelect: () => {} },
+            { id: "settings", label: "Settings", onSelect: () => {} },
+          ],
+        },
+      ]}
+      onInputValueChange={setInputValue}
+      onOpenChange={setOpen}
+      open={open}
+      trigger={<Button>Open</Button>}
+    />
   );
 }
 

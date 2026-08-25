@@ -102,6 +102,7 @@ export const Drawer = (props: DrawerProps) => {
                 childrenStart={childrenStart}
                 childrenEnd={childrenEnd}
                 emphasis={emphasis}
+                padding="none"
                 size={size}
               />
               {children}

@@ -27,6 +27,7 @@ describe("Accordion", () => {
     expect(trigger.hasAttribute("data-dn-clickable")).toBe(true);
     expect(trigger.getAttribute("data-dn-border")).toBe("border");
     expect(trigger.getAttribute("data-dn-depth")).toBe("1");
+    expect(trigger.getAttribute("data-dn-padding")).toBe("3xl");
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
     expect(
       trigger.querySelector(".dn-base-ui-accordion-chevron-icon"),
@@ -45,6 +46,7 @@ describe("Accordion", () => {
     expect(panel).toBeTruthy();
     expect(panel?.getAttribute("data-dn-depth")).toBe("2");
     expect(panel?.getAttribute("data-dn-padding")).toBe("sm");
+    expect(panel?.getAttribute("data-dn-size")).toBeNull();
     expect(panel?.getAttribute("data-dn-border")).toBe("none");
     expect(trigger.getAttribute("data-dn-depth")).toBe("1");
     expect(trigger.hasAttribute("data-panel-open")).toBe(true);
@@ -137,13 +139,16 @@ describe("Accordion", () => {
     expect(panel?.getAttribute("data-dn-border")).toBe("none");
   });
 
-  it("uses shared depths, lets items override header depth, and preserves slots", async () => {
+  it("uses shared presentation props, lets items override panel padding, and preserves slots", async () => {
     const user = userEvent.setup();
 
     render(
       <Accordion
         headerDepth="3"
+        headerPadding="xs"
         panelDepth="4"
+        panelPadding="xl"
+        size="lg"
         value={["settings", "advanced"]}
         onValueChange={() => {}}
         items={[
@@ -162,7 +167,6 @@ describe("Accordion", () => {
             childrenStart: <span>Advanced start</span>,
             childrenEnd: <span>Advanced end</span>,
             content: "Advanced panel",
-            panelPadding: "lg",
           },
         ]}
       />,
@@ -172,6 +176,8 @@ describe("Accordion", () => {
       name: "Start icon Settings End action",
     });
     expect(settingsTrigger.getAttribute("data-dn-depth")).toBe("5");
+    expect(settingsTrigger.getAttribute("data-dn-padding")).toBe("xs");
+    expect(settingsTrigger.getAttribute("data-dn-size")).toBe("lg");
     expect(screen.getByText("Start icon")).toBeTruthy();
     expect(screen.getByText("End action")).toBeTruthy();
 
@@ -180,11 +186,13 @@ describe("Accordion", () => {
       .closest(".dn-base-ui-accordion-panel > *");
     expect(settingsPanel?.getAttribute("data-dn-depth")).toBe("4");
     expect(settingsPanel?.getAttribute("data-dn-padding")).toBe("none");
+    expect(settingsPanel?.getAttribute("data-dn-size")).toBe("lg");
 
     const advancedTrigger = screen.getByRole("button", {
       name: "Advanced start Advanced Advanced end",
     });
     expect(advancedTrigger.getAttribute("data-dn-depth")).toBe("3");
+    expect(advancedTrigger.getAttribute("data-dn-padding")).toBe("xs");
     expect(screen.getByText("Advanced start")).toBeTruthy();
     expect(screen.getByText("Advanced end")).toBeTruthy();
 
@@ -192,7 +200,8 @@ describe("Accordion", () => {
       .getByText("Advanced panel")
       .closest(".dn-base-ui-accordion-panel > *");
     expect(advancedPanel?.getAttribute("data-dn-depth")).toBe("4");
-    expect(advancedPanel?.getAttribute("data-dn-padding")).toBe("lg");
+    expect(advancedPanel?.getAttribute("data-dn-padding")).toBe("xl");
+    expect(advancedPanel?.getAttribute("data-dn-size")).toBe("lg");
 
     await user.click(settingsTrigger);
     expect(settingsTrigger.getAttribute("data-dn-depth")).toBe("5");

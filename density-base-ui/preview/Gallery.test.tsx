@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { Gallery } from "./Gallery";
 import { alphabetizedBuiltComponents, builtComponents } from "./componentIndex";
@@ -71,6 +77,59 @@ describe("Gallery", () => {
     );
   });
 
+  it("uses representative timestamps in ChatMessage previews", () => {
+    window.location.hash = "#chat-message";
+    render(<Gallery />);
+
+    expect(
+      screen
+        .getAllByText("10:42 AM")
+        .every((timestamp) => timestamp.closest("time")),
+    ).toBe(true);
+  });
+
+  it("uses labeled Spinner status examples in every orientation", () => {
+    window.location.hash = "#spinner";
+    render(<Gallery />);
+
+    expect(
+      screen
+        .getAllByRole("status")
+        .every((spinner) => spinner.textContent?.includes("Loading results")),
+    ).toBe(true);
+    expect(
+      within(screen.getByLabelText("Orientation")).getAllByRole("status"),
+    ).toHaveLength(2);
+  });
+
+  it("renders the BarChart gallery without an invalid-data state", () => {
+    window.location.hash = "#bar-chart";
+    render(<Gallery />);
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "BarChart" }),
+    ).toBeTruthy();
+    expect(screen.queryByText("Chart data is invalid.")).toBeNull();
+  });
+
+  it("opens and filters the controlled Command gallery demo", async () => {
+    window.location.hash = "#command";
+    render(<Gallery />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Open" }));
+    expect(
+      await screen.findByRole("dialog", { name: "Command palette" }),
+    ).toBeTruthy();
+
+    fireEvent.change(screen.getByRole("combobox"), {
+      target: { value: "settings" },
+    });
+    await waitFor(() =>
+      expect(screen.getByRole("option", { name: "Settings" })).toBeTruthy(),
+    );
+    expect(screen.queryByRole("option", { name: "Open project" })).toBeNull();
+  });
+
   it("opens the component command from search or Cmd/Ctrl+K and navigates from it", async () => {
     render(<Gallery />);
     fireEvent.click(
@@ -96,6 +155,10 @@ describe("Gallery", () => {
     const sidebar = screen.getByLabelText("Components");
     const preview = screen.getByLabelText("Component preview");
     expect(sidebar.getAttribute("data-dn-depth")).toBe("2");
+    expect(sidebar.style.flex).toBe("");
+    expect(sidebar.style.width).toBe("fit-content");
+    expect(sidebar.style.height).toBe("100vh");
+    expect(sidebar.style.position).toBe("sticky");
     expect(preview.getAttribute("data-dn-depth")).toBe("1");
     expect(screen.getByRole("switch", { name: "Dark mode" })).toBeTruthy();
     expect(

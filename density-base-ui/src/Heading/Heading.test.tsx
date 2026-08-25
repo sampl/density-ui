@@ -30,6 +30,16 @@ describe("Heading", () => {
     expect(headingStyles).toContain("column-gap: var(--dn-size-current-gap)");
   });
 
+  it("uses explicit padding when provided", () => {
+    const { container } = render(<Heading padding="none" title="Flush" />);
+
+    expect(
+      container
+        .querySelector(".dn-base-ui-heading")
+        ?.getAttribute("data-dn-padding"),
+    ).toBe("none");
+  });
+
   it.each(densitySizes)("renders explicit %s size", (size) => {
     const { container } = render(
       <Heading size={size} subtitle={`${size} subtitle`} title={size} />,

@@ -12,6 +12,7 @@ import { ListItem } from "../ListItem/ListItem";
 import { Panel } from "../Panel/Panel";
 
 export type AccordionHeaderDepth = DensityDepth;
+export type AccordionHeaderPadding = DensityPadding;
 export type AccordionPanelDepth = DensityDepth;
 export type AccordionPanelPadding = DensityPadding;
 export type AccordionTriggerSize = DensitySize;
@@ -33,7 +34,9 @@ export type AccordionItem = {
 export type AccordionProps = Omit<BaseAccordionRootProps, "children"> & {
   items: AccordionItem[];
   headerDepth?: AccordionHeaderDepth;
+  headerPadding?: AccordionHeaderPadding;
   panelDepth?: AccordionPanelDepth;
+  panelPadding?: AccordionPanelPadding;
   border?: boolean;
   fill?: boolean;
   size?: AccordionTriggerSize;
@@ -46,7 +49,9 @@ export const Accordion = React.forwardRef<
   const {
     items,
     headerDepth = "1",
+    headerPadding = "3xl",
     panelDepth = "2",
+    panelPadding = "sm",
     border = true,
     fill = false,
     size,
@@ -94,6 +99,7 @@ export const Accordion = React.forwardRef<
                 as={BaseAccordion.Trigger}
                 className="dn-base-ui-accordion-header"
                 data-dn-depth={item.depth ?? headerDepth}
+                padding={headerPadding}
                 data-dn-border={border ? "border" : "none"}
                 data-dn-radius="none"
                 title={item.label}
@@ -118,9 +124,10 @@ export const Accordion = React.forwardRef<
             >
               <Panel
                 depth={panelDepth}
-                padding={item.panelPadding ?? "sm"}
+                padding={item.panelPadding ?? panelPadding}
                 scroll={item.scroll}
                 border="none"
+                size={size}
               >
                 {item.content}
               </Panel>

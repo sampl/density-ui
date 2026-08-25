@@ -2,7 +2,7 @@ import { render } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import * as React from "react";
 import { describe, expect, it } from "vitest";
-import { Skeleton } from "../index";
+import { Skeleton, type SkeletonProps } from "../index";
 
 describe("Skeleton", () => {
   it("renders as a decorative, pulsing placeholder by default", () => {
@@ -12,6 +12,17 @@ describe("Skeleton", () => {
     expect(skeleton?.tagName).toBe("SPAN");
     expect(skeleton?.getAttribute("aria-hidden")).toBe("true");
     expect(skeleton?.getAttribute("data-dn-pulse")).toBe("true");
+  });
+
+  it("does not accept or render children", () => {
+    // @ts-expect-error Skeleton is decorative and has no child-content API.
+    const invalidSkeleton = <Skeleton>Loading</Skeleton>;
+    const { container } = render(
+      <Skeleton {...({ children: "Loading" } as unknown as SkeletonProps)} />,
+    );
+
+    expect(invalidSkeleton).toBeTruthy();
+    expect(container.textContent).toBe("");
   });
 
   it("supports static placeholders and explicit sizes", () => {

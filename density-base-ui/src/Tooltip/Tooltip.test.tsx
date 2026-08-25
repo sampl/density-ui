@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Tooltip } from "../index";
@@ -36,5 +37,24 @@ describe("Tooltip", () => {
     );
 
     await user.hover(screen.getByText("Details"));
+  });
+
+  it("owns a fixed theme-aware popup surface without depth", () => {
+    const tooltipStyles = readFileSync("./src/Tooltip/Tooltip.css", "utf8");
+
+    expect(tooltipStyles).toMatch(
+      /\.dn-base-ui-tooltip-popup\s*\{[^}]*background:\s*var\(--dn-color-surface-hover\);[^}]*color:\s*var\(--dn-color-text\);/s,
+    );
+    expect(tooltipStyles).toMatch(
+      /\.dn-base-ui-tooltip-arrow\s*\{[^}]*fill:\s*var\(--dn-color-surface-hover\);/s,
+    );
+  });
+
+  it("uses typography one step below the surrounding size scope", () => {
+    const tooltipStyles = readFileSync("./src/Tooltip/Tooltip.css", "utf8");
+
+    expect(tooltipStyles).toMatch(
+      /\.dn-base-ui-tooltip-popup\s*\{[^}]*font-size:\s*var\(--dn-size-step-down-font\);[^}]*line-height:\s*var\(--dn-size-step-down-line\);/s,
+    );
   });
 });

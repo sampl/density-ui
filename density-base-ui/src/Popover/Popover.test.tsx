@@ -53,8 +53,11 @@ describe("Popover", () => {
           ?.getAttribute("data-dn-shadow"),
       ).toBe("md");
       expect(
-        screen.getByText("Project details").closest(".dn-base-ui-heading"),
-      ).toBeTruthy();
+        screen
+          .getByText("Project details")
+          .closest(".dn-base-ui-heading")
+          ?.getAttribute("data-dn-padding"),
+      ).toBe("none");
       expect(
         screen
           .getByText("Last updated today")

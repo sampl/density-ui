@@ -14,6 +14,7 @@ describe("Close", () => {
     expect(close.getAttribute("data-dn-emphasis")).toBe("outline");
     expect(close.getAttribute("data-dn-size")).toBe("sm");
     expect(close.style.aspectRatio).toBe("1 / 1");
+    expect(close.style.width).toBe("var(--dn-size-current-height)");
     expect(close.getAttribute("data-dn-radius")).toBe("full");
     expect(close.querySelector("svg")).toBeTruthy();
 
@@ -21,6 +22,34 @@ describe("Close", () => {
 
     expect(onClick).toHaveBeenCalledTimes(1);
   });
+
+  it.each([
+    ["flex", { display: "flex", flexDirection: "column" }],
+    ["grid", { display: "grid" }],
+  ] as const)(
+    "keeps a fixed square width inside stretch-default %s parents",
+    (_layout, parentStyle) => {
+      render(
+        <div style={parentStyle}>
+          <Close aria-label="Default close" />
+          <Close aria-label="Small close" size="sm" />
+          <Close aria-label="Large close" size="lg" />
+        </div>,
+      );
+
+      ["Default close", "Small close", "Large close"].forEach((name) => {
+        expect(screen.getByRole("button", { name }).style.width).toBe(
+          "var(--dn-size-current-height)",
+        );
+      });
+      expect(
+        screen.getByRole("button", { name: "Small close" }).dataset.dnSize,
+      ).toBe("sm");
+      expect(
+        screen.getByRole("button", { name: "Large close" }).dataset.dnSize,
+      ).toBe("lg");
+    },
+  );
 
   it("allows a custom radius", () => {
     render(<Close radius="none" />);

@@ -83,11 +83,11 @@ describe("Badge", () => {
     );
   });
 
-  it("uses the inherited step-down typography pair", () => {
+  it("uses inherited step-down typography with normal font weight", () => {
     const badgeStyles = readFileSync("./src/Badge/Badge.css", "utf8");
 
     expect(badgeStyles).toMatch(
-      /\.dn-base-ui-badge\s*\{[^}]*font-size: var\(--dn-size-step-down-font\);[^}]*line-height: var\(--dn-size-step-down-line\);/s,
+      /\.dn-base-ui-badge\s*\{[^}]*font-size: var\(--dn-size-step-down-font\);[^}]*font-weight: 400;[^}]*line-height: var\(--dn-size-step-down-line\);/s,
     );
   });
 });

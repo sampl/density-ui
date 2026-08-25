@@ -77,6 +77,7 @@ export const Popover = (props: PopoverProps) => {
                   <BasePopover.Description>{subtitle}</BasePopover.Description>
                 ) : null
               }
+              padding="none"
               size={size}
             />
             {children}

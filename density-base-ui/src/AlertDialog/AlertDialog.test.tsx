@@ -46,7 +46,7 @@ describe("AlertDialog", () => {
     const title = screen.getByText("Delete project");
     const description = screen.getByText("This cannot be undone");
     const heading = title.closest(".dn-base-ui-heading");
-    expect(heading?.getAttribute("data-dn-padding")).toBe("md");
+    expect(heading?.getAttribute("data-dn-padding")).toBe("none");
     expect(heading?.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(heading?.getAttribute("data-dn-size")).toBe("lg");
     expect(heading?.contains(description)).toBe(true);

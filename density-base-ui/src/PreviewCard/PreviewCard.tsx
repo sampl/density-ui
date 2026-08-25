@@ -56,7 +56,7 @@ export const PreviewCard = (props: PreviewCardProps) => {
                 onClick={onDismiss}
               />
             ) : null}
-            <Heading title={title} subtitle={subtitle} />
+            <Heading padding="none" title={title} subtitle={subtitle} />
             {children}
           </BasePreviewCard.Popup>
         </BasePreviewCard.Positioner>

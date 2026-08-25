@@ -1,15 +1,15 @@
 .dn-base-ui-table-wrapper {
+  padding: var(--dn-size-padding);
   width: 100%;
   overflow: hidden;
 }
-
 .dn-base-ui-table {
   width: 100%;
   border-collapse: collapse;
   border-spacing: 0;
 }
 .dn-base-ui-table :is(th, td) {
-  padding: 6px 8px;
+  padding: var(--dn-size-padding);
   text-align: left;
   vertical-align: middle;
 }

@@ -7,11 +7,11 @@ Expandable, controlled sections for dense layouts.
 ## Implementation details
 
 - Accordion is controlled through `value` and `onValueChange`, fills its available width, and keeps its square-edged triggers flush with each other and their panels.
-- Its compact toolbar-like headers use the clickable interaction primitive, support optional start and end content, and use depth `1` by default.
+- Its compact toolbar-like headers use the clickable interaction primitive, support optional start and end content, and use depth `1` and padding `3xl` by default.
 - `border` defaults to `true` and applies borders to both headers and expanded content; set it to `false` to render neither.
 - Items hide their rotating disclosure chevron by default; set `chevronPosition` to `start` or `end` to show one.
 - End content and an end chevron share an aligned trailing control group, in that order.
 - Visible chevrons use size-aware alignment at their selected control edge.
-- Items may also set their own header depth.
-- Expanded content renders in a `Panel` at depth `2` with `padding="sm"` by default and transitions smoothly when opening and closing; callers may set per-item panel padding to `none` for flush sidebar compositions.
+- `headerDepth`, `headerPadding`, `panelDepth`, and `panelPadding` set shared presentation defaults; items may override their own header depth and panel padding.
+- Expanded content renders in a size-matched `Panel` at depth `2` with `padding="sm"` by default and transitions smoothly when opening and closing; callers may set per-item panel padding to `none` for flush sidebar compositions.
 - Set `fill` when an Accordion fills a height-constrained parent, then set `scroll` on items whose expanded content should fill its available space and scroll independently.

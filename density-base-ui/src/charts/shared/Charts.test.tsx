@@ -263,10 +263,10 @@ describe("charts", () => {
     },
   );
 
-  it("uses each SVG label's local Density font token", () => {
+  it("uses each SVG label's step-down Density font token", () => {
     const chartCss = readFileSync("./src/charts/shared/Chart.css", "utf8");
 
-    expect(chartCss).toContain("font-size: var(--dn-size-current-font)");
+    expect(chartCss).toContain("font-size: var(--dn-size-step-down-font)");
   });
 
   it("uses a thinner shared line stroke for line and area charts", () => {

@@ -1,6 +1,7 @@
 import * as React from "react";
 import type {
   DensityEmphasis,
+  DensityPadding,
   DensityRadius,
   DensitySize,
 } from "density-css/contract";
@@ -20,6 +21,7 @@ type ListItemOwnProps = {
   childrenStart?: React.ReactNode;
   childrenEnd?: React.ReactNode;
   active?: boolean;
+  padding?: DensityPadding;
   size?: ListItemSize;
 };
 
@@ -40,6 +42,7 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
       childrenStart,
       childrenEnd,
       active = false,
+      padding,
       size,
       className,
       ...listItemProps
@@ -67,6 +70,7 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
         data-dn-emphasis={emphasis}
         data-dn-clickable=""
         data-dn-radius={listItemDataProps["data-dn-radius"] ?? "sm"}
+        data-dn-padding={padding}
         data-dn-size={size}
         data-dn-active={active ? "" : undefined}
         data-dn-reveal=""

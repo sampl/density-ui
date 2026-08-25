@@ -34,8 +34,11 @@ describe("PreviewCard", () => {
           ?.getAttribute("data-dn-padding"),
       ).toBe(expectedPadding);
       expect(
-        screen.getByText("Project details").closest(".dn-base-ui-heading"),
-      ).toBeTruthy();
+        screen
+          .getByText("Project details")
+          .closest(".dn-base-ui-heading")
+          ?.getAttribute("data-dn-padding"),
+      ).toBe("none");
       expect(
         screen
           .getByText("Last updated today")

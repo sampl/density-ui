@@ -1,5 +1,9 @@
 import * as React from "react";
-import type { DensityBorder, DensitySize } from "density-css/contract";
+import type {
+  DensityBorder,
+  DensityPadding,
+  DensitySize,
+} from "density-css/contract";
 import {
   ScrollArea,
   type ScrollAreaScrollbarVisibility,
@@ -7,6 +11,7 @@ import {
 import "./Table.css";
 
 export type TableSize = DensitySize;
+export type TablePadding = DensityPadding;
 export type TableScrollbarVisibility = ScrollAreaScrollbarVisibility;
 
 export type TableColumn = {
@@ -14,12 +19,20 @@ export type TableColumn = {
   header: React.ReactNode;
 };
 
-export type TableRow = Record<string, React.ReactNode>;
+export type TableCellItem = {
+  content: React.ReactNode;
+  padding?: TablePadding;
+};
+
+export type TableCell = React.ReactNode | TableCellItem;
+
+export type TableRow = Record<string, TableCell>;
 
 export type TableProps = {
   columns: TableColumn[];
   rows: TableRow[];
   size?: TableSize;
+  padding?: TablePadding;
   dividers?: boolean;
   zebra?: boolean;
   hover?: boolean;
@@ -33,6 +46,7 @@ export function Table({
   columns,
   rows,
   size,
+  padding = "none",
   dividers = false,
   zebra = false,
   hover = false,
@@ -50,6 +64,7 @@ export function Table({
     <div
       className={wrapperClassNames.join(" ")}
       data-dn-border={border}
+      data-dn-padding={padding}
       data-dn-radius="sm"
       style={style}
     >
@@ -67,7 +82,7 @@ export function Table({
           <thead>
             <tr>
               {columns.map((column) => (
-                <th key={column.key} scope="col">
+                <th key={column.key} scope="col" data-dn-padding="md">
                   {column.header}
                 </th>
               ))}
@@ -78,9 +93,19 @@ export function Table({
               // No row id in this pass (sorting and selection are deferred), so
               // array index is a stable-enough React key.
               <tr key={rowIndex}>
-                {columns.map((column) => (
-                  <td key={column.key}>{row[column.key]}</td>
-                ))}
+                {columns.map((column) => {
+                  const cell = row[column.key];
+                  const cellItem = asTableCellItem(cell);
+
+                  return (
+                    <td
+                      key={column.key}
+                      data-dn-padding={cellItem.padding ?? "md"}
+                    >
+                      {cellItem.content}
+                    </td>
+                  );
+                })}
               </tr>
             ))}
           </tbody>
@@ -91,3 +116,16 @@ export function Table({
 }
 
 Table.displayName = "Table";
+
+function isTableCellItem(cell: TableCell): cell is TableCellItem {
+  return (
+    typeof cell === "object" &&
+    cell !== null &&
+    !React.isValidElement(cell) &&
+    "content" in cell
+  );
+}
+
+function asTableCellItem(cell: TableCell): TableCellItem {
+  return isTableCellItem(cell) ? cell : { content: cell };
+}

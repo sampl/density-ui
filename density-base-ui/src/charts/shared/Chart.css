@@ -21,7 +21,7 @@
 .dn-base-ui-chart svg text {
   fill: currentColor;
   font-family: var(--dn-font-family);
-  font-size: var(--dn-size-current-font);
+  font-size: var(--dn-size-step-down-font);
 }
 .dn-base-ui-chart-axis-label {
   fill: currentColor;

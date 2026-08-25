@@ -73,6 +73,19 @@ describe("ListItem", () => {
     expect(listItemStyles).toMatch(
       /\.dn-base-ui-list-item\s*\{[^}]*padding:\s*0 calc\(var\(--dn-size-current-height\) \* 0\.3125\);/s,
     );
+    expect(listItemStyles).toMatch(
+      /\.dn-base-ui-list-item\[data-dn-padding\]\s*\{[^}]*padding-inline:\s*var\(--dn-size-padding\);/s,
+    );
+  });
+
+  it("uses an explicit padding token when provided", () => {
+    render(<ListItem title="Padded row" padding="xl" />);
+
+    expect(
+      screen
+        .getByRole("button", { name: "Padded row" })
+        .getAttribute("data-dn-padding"),
+    ).toBe("xl");
   });
 
   it("inherits a parent size scope while stepping subtitle typography down", () => {

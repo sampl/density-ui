@@ -25,3 +25,7 @@
 .dn-base-ui-alert__end {
   justify-self: end;
 }
+
+.dn-base-ui-alert__dismiss {
+  justify-self: end;
+}

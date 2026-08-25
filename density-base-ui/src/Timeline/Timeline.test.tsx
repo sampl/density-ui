@@ -56,6 +56,24 @@ describe("Timeline", () => {
     ).toBe("2xl");
   });
 
+  it("keeps uncolored items and their default markers neutral", () => {
+    const { container } = render(
+      <Timeline
+        aria-label="Activity"
+        items={[{ id: "build", title: "Build" }]}
+      />,
+    );
+
+    const item = container.querySelector(".dn-base-ui-timeline-item");
+    const dot = container.querySelector(
+      ".dn-base-ui-timeline-marker .dn-base-ui-dot",
+    );
+
+    expect(item?.hasAttribute("data-dn-color")).toBe(false);
+    expect(item?.hasAttribute("data-dn-radius")).toBe(false);
+    expect(dot?.hasAttribute("data-dn-color")).toBe(false);
+  });
+
   it("renders semantic status color on timeline items and default markers", () => {
     const { container } = render(
       <Timeline

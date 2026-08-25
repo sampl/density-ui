@@ -94,6 +94,7 @@ export const AlertDialog = (props: AlertDialogProps) => {
             childrenStart={childrenStart}
             childrenEnd={childrenEnd}
             emphasis={emphasis}
+            padding="none"
             size={size}
           />
           {children}

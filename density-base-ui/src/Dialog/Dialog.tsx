@@ -92,6 +92,7 @@ export const Dialog = (props: DialogProps) => {
             childrenStart={childrenStart}
             childrenEnd={childrenEnd}
             emphasis={emphasis}
+            padding="none"
             size={size}
           />
           {children}
