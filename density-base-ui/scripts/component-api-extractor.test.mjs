@@ -19,14 +19,7 @@ test("extracts public component props from representative component families", (
 
   assert.deepEqual(
     metadata.components.map((component) => component.name),
-    [
-      "Chart",
-      "Collection",
-      "ExternalControl",
-      "Inherited",
-      "Overlay",
-      "SimpleControl",
-    ],
+    ["Chart", "Collection", "ExternalControl", "Overlay", "SimpleControl"],
   );
   assert.deepEqual(
     metadata.components.find((component) => component.name === "SimpleControl")
@@ -36,7 +29,6 @@ test("extracts public component props from representative component families", (
         name: "disabled",
         required: false,
         type: "boolean",
-        source: "declared",
         values: ["false", "true"],
         defaultValue: "false",
       },
@@ -44,7 +36,6 @@ test("extracts public component props from representative component families", (
         name: "size",
         required: true,
         type: '\"small\" | \"large\"',
-        source: "declared",
         values: ["small", "large"],
         description: "Visible size.",
       },
@@ -59,7 +50,7 @@ test("extracts public component props from representative component families", (
   assert.equal(
     metadata.components
       .find((component) => component.name === "Chart")
-      ?.props.every((prop) => prop.source === "declared"),
+      ?.props.every((prop) => !("source" in prop)),
     true,
   );
 });
@@ -92,18 +83,6 @@ test("resolves package aliases but summarizes external and excluded props", () =
     ["value"],
   );
   assert.deepEqual(externalControl?.passthrough, { sources: ["native"] });
-  assert.equal(
-    metadata.components
-      .find((component) => component.name === "Overlay")
-      ?.props.find((prop) => prop.name === "id")?.source,
-    "declared",
-  );
-  assert.equal(
-    metadata.components
-      .find((component) => component.name === "Inherited")
-      ?.props.find((prop) => prop.name === "size")?.source,
-    "inherited",
-  );
 });
 
 test("applies and validates editorial annotations without masking missing props", () => {
@@ -182,4 +161,33 @@ test("normalizes generated type imports so metadata is checkout-independent", ()
   const serializedMetadata = JSON.stringify(metadata);
   assert.equal(serializedMetadata.includes(packageDirectory), false);
   assert.equal(serializedMetadata.includes("/node_modules/"), false);
+});
+
+test("records Close and Radio Density props as local public props", () => {
+  const packageDirectory = path.resolve(fixturesDirectory, "../../..");
+  const metadata = extractComponentApi({
+    entryFile: path.join(packageDirectory, "src/index.ts"),
+    packageDirectory,
+  });
+
+  assert.deepEqual(
+    metadata.components
+      .find((component) => component.name === "Close")
+      ?.props.map((prop) => prop.name),
+    ["color", "emphasis", "hoverVisibility", "radius", "selected", "size"],
+  );
+  assert.deepEqual(
+    metadata.components
+      .find((component) => component.name === "Radio")
+      ?.props.map((prop) => prop.name),
+    [
+      "emphasis",
+      "errorMessage",
+      "fieldOrientation",
+      "hint",
+      "items",
+      "label",
+      "size",
+    ],
+  );
 });

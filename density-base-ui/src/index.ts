@@ -79,7 +79,14 @@ export type {
   CheckboxGroupProps,
 } from "./CheckboxGroup/CheckboxGroup";
 export { Close } from "./Close/Close";
-export type { CloseProps } from "./Close/Close";
+export type {
+  CloseColor,
+  CloseEmphasis,
+  CloseHoverVisibility,
+  CloseProps,
+  CloseRadius,
+  CloseSize,
+} from "./Close/Close";
 export { ChatMessage } from "./ChatMessage/ChatMessage";
 export type {
   ChatMessageAuthor,
@@ -231,13 +238,13 @@ export type {
 } from "./Progress/Progress";
 export { Radio } from "./Radio/Radio";
 export { RadioGroup } from "./RadioGroup/RadioGroup";
+export type { RadioGroupProps } from "./RadioGroup/RadioGroup";
 export type {
   RadioEmphasis,
-  RadioGroupProps,
   RadioItem,
+  RadioProps,
   RadioSize,
-} from "./RadioGroup/RadioGroup";
-export type { RadioProps } from "./Radio/Radio";
+} from "./Radio/Radio";
 export { ResizeRail } from "./ResizeRail/ResizeRail";
 export type {
   ResizeRailOrientation,

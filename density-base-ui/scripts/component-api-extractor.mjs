@@ -1,7 +1,7 @@
 import path from "node:path";
 import ts from "typescript";
 
-const COMPONENT_API_METADATA_VERSION = 1;
+const COMPONENT_API_METADATA_VERSION = 2;
 
 function addDiagnostic(diagnostics, diagnostic) {
   if (
@@ -179,8 +179,6 @@ function collectPublicMembers({
   typeNode,
   checker,
   packageDirectory,
-  publicComponentProps,
-  source = "declared",
   optional = false,
   excluded = new Set(),
   seen = new Set(),
@@ -192,8 +190,6 @@ function collectPublicMembers({
       typeNode: typeNode.type,
       checker,
       packageDirectory,
-      publicComponentProps,
-      source,
       optional,
       excluded,
       seen,
@@ -212,9 +208,8 @@ function collectPublicMembers({
       )
         continue;
       const existing = members.get(member.name.text);
-      if (!existing || source === "declared")
+      if (!existing)
         members.set(member.name.text, {
-          source,
           optional: optional || Boolean(member.questionToken),
         });
     }
@@ -226,8 +221,6 @@ function collectPublicMembers({
         typeNode: member,
         checker,
         packageDirectory,
-        publicComponentProps,
-        source,
         optional,
         excluded,
         seen,
@@ -252,8 +245,6 @@ function collectPublicMembers({
       typeNode: typeArguments[0],
       checker,
       packageDirectory,
-      publicComponentProps,
-      source,
       optional,
       excluded:
         referenceName === "Omit" ? new Set([...excluded, ...names]) : excluded,
@@ -271,8 +262,6 @@ function collectPublicMembers({
       typeNode: typeArguments[0],
       checker,
       packageDirectory,
-      publicComponentProps,
-      source,
       optional: true,
       excluded,
       seen,
@@ -304,11 +293,6 @@ function collectPublicMembers({
       : declaration,
     checker,
     packageDirectory,
-    publicComponentProps,
-    source:
-      source === "inherited" || publicComponentProps.has(key)
-        ? "inherited"
-        : "declared",
     optional,
     excluded,
     seen,
@@ -560,25 +544,6 @@ export function extractComponentApi({
   const diagnostics = [];
   const components = [];
   const exportedSymbols = checker.getExportsOfModule(entrySymbol);
-  const publicComponentProps = new Set(
-    exportedSymbols.flatMap((exportedSymbol) => {
-      if (!exportedSymbol.name.endsWith("Props")) return [];
-      const componentName = exportedSymbol.name.slice(0, -"Props".length);
-      if (
-        !componentName ||
-        !exportedSymbols.some((symbol) => symbol.name === componentName)
-      )
-        return [];
-      const resolvedPropsSymbol =
-        exportedSymbol.flags & ts.SymbolFlags.Alias
-          ? checker.getAliasedSymbol(exportedSymbol)
-          : exportedSymbol;
-      const propsDeclaration = resolvedPropsSymbol.declarations?.find(
-        ts.isTypeAliasDeclaration,
-      );
-      return propsDeclaration ? [declarationKey(propsDeclaration)] : [];
-    }),
-  );
   for (const exportedSymbol of exportedSymbols) {
     if (!exportedSymbol.name.endsWith("Props")) continue;
     const componentName = exportedSymbol.name.slice(0, -"Props".length);
@@ -608,7 +573,6 @@ export function extractComponentApi({
       typeNode: propsDeclaration.type,
       checker,
       packageDirectory: normalizedPackageDirectory,
-      publicComponentProps,
       members,
       passthroughSources,
     });
@@ -669,7 +633,6 @@ export function extractComponentApi({
           ),
           normalizedPackageDirectory,
         ),
-        source: member.source,
         ...(getLiteralValues(type) ? { values: getLiteralValues(type) } : {}),
         ...(getDocumentation(propertySymbol, checker)
           ? { description: getDocumentation(propertySymbol, checker) }

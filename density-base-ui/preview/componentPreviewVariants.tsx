@@ -24,7 +24,7 @@ function componentId(componentName: string): string {
     .toLowerCase();
 }
 
-/** Declared props with finite values that the gallery can safely render. */
+/** Public props with finite values that the gallery can safely render. */
 export const finitePreviewPropsByComponent = Object.fromEntries(
   componentApiMetadata.components
     .filter((component) =>
@@ -34,12 +34,10 @@ export const finitePreviewPropsByComponent = Object.fromEntries(
     )
     .map((component) => [
       componentId(component.name),
-      component.props
-        .filter((prop) => prop.source === "declared")
-        .map((prop): DocumentedProp => ({
-          name: prop.name,
-          values: getFinitePropValues(prop.values),
-        })),
+      component.props.map((prop): DocumentedProp => ({
+        name: prop.name,
+        values: getFinitePropValues(prop.values),
+      })),
     ]),
 );
 

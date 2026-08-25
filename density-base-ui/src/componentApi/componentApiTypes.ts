@@ -1,4 +1,4 @@
-export const COMPONENT_API_METADATA_VERSION = 1 as const;
+export const COMPONENT_API_METADATA_VERSION = 2 as const;
 
 export type ComponentApiDiagnosticCode =
   | "unresolved-props-alias"
@@ -19,8 +19,6 @@ export interface ComponentApiProp {
   type: string;
   /** Literal values the compiler can prove from a union. */
   values?: string[];
-  /** Whether this member originates in the component's own props declaration. */
-  source: "declared" | "inherited";
   description?: string;
   defaultValue?: string;
   renderedAs?: { kind: "attribute" | "style"; name: string };
