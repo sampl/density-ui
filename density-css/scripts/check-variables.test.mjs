@@ -448,7 +448,12 @@ test("typables keep standard colors distinct from explicit primary emphasis", as
   );
   assert.match(theme, /--dn-color-surface: #24282d;/);
   assert.match(theme, /--dn-color-border: #3a4047;/);
-  for (const token of ["border-translucent", "skeleton-translucent"]) {
+  for (const token of [
+    "border-translucent",
+    "skeleton-translucent",
+    "surface-hover-translucent",
+    "surface-selected-translucent",
+  ]) {
     assert.match(theme, new RegExp(`--dn-color-${token}:`));
   }
   assert.match(
@@ -457,6 +462,59 @@ test("typables keep standard colors distinct from explicit primary emphasis", as
   );
   assert.doesNotMatch(typable, /\[data-dn-typable[^\n]*\):focus \{/);
   assert.doesNotMatch(typable, /box-shadow/);
+});
+
+test("base ghost clickables use transparent depth-independent interaction overlays", async () => {
+  const theme = await readFile(
+    new URL("../src/theme.css", import.meta.url),
+    "utf8",
+  );
+
+  for (const [mode, hoverOverlay, selectedOverlay] of [
+    ["light", "rgb(17 24 39 / 3%)", "rgb(17 24 39 / 6%)"],
+    ["dark", "rgb(255 255 255 / 4%)", "rgb(255 255 255 / 8%)"],
+  ]) {
+    const modeStart =
+      mode === "light"
+        ? theme.indexOf(":root,")
+        : theme.indexOf(':where([data-dn-color-mode="dark"])');
+    const nextModeStart = theme.indexOf(
+      ':where([data-dn-color-mode="dark"])',
+      modeStart + 1,
+    );
+    const modeTheme = theme.slice(
+      modeStart,
+      nextModeStart === -1 ? undefined : nextModeStart,
+    );
+
+    assert.ok(
+      modeTheme.includes(
+        `--dn-color-surface-hover-translucent: ${hoverOverlay};`,
+      ),
+    );
+    assert.ok(
+      modeTheme.includes(
+        `--dn-color-surface-selected-translucent: ${selectedOverlay};`,
+      ),
+    );
+    assert.match(
+      modeTheme,
+      /--dn-color-clickable-ghost-hover-background:\s*var\(\s*--dn-color-surface-hover-translucent\s*\);/,
+    );
+    assert.match(
+      modeTheme,
+      /--dn-color-clickable-ghost-focus-background: transparent;/,
+    );
+
+    for (const state of ["active", "selected", "selected-active"]) {
+      assert.match(
+        modeTheme,
+        new RegExp(
+          `--dn-color-clickable-ghost-${state}-background:\\s*var\\(\\s*--dn-color-surface-selected-translucent\\s*\\);`,
+        ),
+      );
+    }
+  }
 });
 
 test("interaction primitives reject contradictory behavior attributes", async () => {

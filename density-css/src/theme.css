@@ -12,27 +12,37 @@
   --dn-color-border-strong: #d1d5db;
   --dn-color-border-translucent: rgb(17 24 39 / 10%);
   --dn-color-skeleton-translucent: rgb(17 24 39 / 6%);
+  --dn-color-surface-hover-translucent: rgb(17 24 39 / 3%);
+  --dn-color-surface-selected-translucent: rgb(17 24 39 / 6%);
 
   /* Ghost clickable */
-  --dn-color-clickable-ghost-active-background: #f3f4f6;
+  --dn-color-clickable-ghost-active-background: var(
+    --dn-color-surface-selected-translucent
+  );
   --dn-color-clickable-ghost-active-border: transparent;
   --dn-color-clickable-ghost-active-foreground: #111827;
   --dn-color-clickable-ghost-disabled-background: transparent;
   --dn-color-clickable-ghost-disabled-border: transparent;
   --dn-color-clickable-ghost-disabled-foreground: #9ca3af;
-  --dn-color-clickable-ghost-focus-background: #f9fafb;
+  --dn-color-clickable-ghost-focus-background: transparent;
   --dn-color-clickable-ghost-focus-border: transparent;
   --dn-color-clickable-ghost-focus-foreground: #111827;
-  --dn-color-clickable-ghost-hover-background: #f9fafb;
+  --dn-color-clickable-ghost-hover-background: var(
+    --dn-color-surface-hover-translucent
+  );
   --dn-color-clickable-ghost-hover-border: transparent;
   --dn-color-clickable-ghost-hover-foreground: #111827;
   --dn-color-clickable-ghost-normal-background: transparent;
   --dn-color-clickable-ghost-normal-border: transparent;
   --dn-color-clickable-ghost-normal-foreground: #111827;
-  --dn-color-clickable-ghost-selected-active-background: #f3f4f6;
+  --dn-color-clickable-ghost-selected-active-background: var(
+    --dn-color-surface-selected-translucent
+  );
   --dn-color-clickable-ghost-selected-active-border: transparent;
   --dn-color-clickable-ghost-selected-active-foreground: #111827;
-  --dn-color-clickable-ghost-selected-background: #f9fafb;
+  --dn-color-clickable-ghost-selected-background: var(
+    --dn-color-surface-selected-translucent
+  );
   --dn-color-clickable-ghost-selected-border: transparent;
   --dn-color-clickable-ghost-selected-foreground: #111827;
 
@@ -957,27 +967,37 @@
   --dn-color-border-strong: #737b86;
   --dn-color-border-translucent: rgb(255 255 255 / 14%);
   --dn-color-skeleton-translucent: rgb(255 255 255 / 8%);
+  --dn-color-surface-hover-translucent: rgb(255 255 255 / 4%);
+  --dn-color-surface-selected-translucent: rgb(255 255 255 / 8%);
 
   /* Ghost clickable */
-  --dn-color-clickable-ghost-active-background: #484f58;
+  --dn-color-clickable-ghost-active-background: var(
+    --dn-color-surface-selected-translucent
+  );
   --dn-color-clickable-ghost-active-border: transparent;
   --dn-color-clickable-ghost-active-foreground: #f7f7f8;
   --dn-color-clickable-ghost-disabled-background: transparent;
   --dn-color-clickable-ghost-disabled-border: transparent;
   --dn-color-clickable-ghost-disabled-foreground: #737b86;
-  --dn-color-clickable-ghost-focus-background: #343a41;
+  --dn-color-clickable-ghost-focus-background: transparent;
   --dn-color-clickable-ghost-focus-border: transparent;
   --dn-color-clickable-ghost-focus-foreground: #f7f7f8;
-  --dn-color-clickable-ghost-hover-background: #343a41;
+  --dn-color-clickable-ghost-hover-background: var(
+    --dn-color-surface-hover-translucent
+  );
   --dn-color-clickable-ghost-hover-border: transparent;
   --dn-color-clickable-ghost-hover-foreground: #f7f7f8;
   --dn-color-clickable-ghost-normal-background: transparent;
   --dn-color-clickable-ghost-normal-border: transparent;
   --dn-color-clickable-ghost-normal-foreground: #f7f7f8;
-  --dn-color-clickable-ghost-selected-active-background: #484f58;
+  --dn-color-clickable-ghost-selected-active-background: var(
+    --dn-color-surface-selected-translucent
+  );
   --dn-color-clickable-ghost-selected-active-border: transparent;
   --dn-color-clickable-ghost-selected-active-foreground: #f7f7f8;
-  --dn-color-clickable-ghost-selected-background: #343a41;
+  --dn-color-clickable-ghost-selected-background: var(
+    --dn-color-surface-selected-translucent
+  );
   --dn-color-clickable-ghost-selected-border: transparent;
   --dn-color-clickable-ghost-selected-foreground: #f7f7f8;
 

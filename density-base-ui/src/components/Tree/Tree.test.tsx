@@ -54,12 +54,12 @@ describe("Tree", () => {
     );
   });
 
-  it("uses shared clickable hover state while retaining selected-row styling", () => {
+  it("uses shared clickable hover and selected overlay states", () => {
     const treeStyles = readFileSync("./src/components/Tree/Tree.css", "utf8");
 
     expect(treeStyles).not.toMatch(/\.dn-base-ui-tree-row:hover/);
     expect(treeStyles).toMatch(
-      /\.dn-base-ui-tree-item\[data-selected\] \.dn-base-ui-tree-row/,
+      /\.dn-base-ui-tree-item\[data-selected\] \.dn-base-ui-tree-row\s*\{\s*background:\s*var\(--dn-color-surface-selected-translucent\);\s*\}/s,
     );
   });
 

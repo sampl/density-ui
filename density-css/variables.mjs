@@ -69,6 +69,8 @@ const colorTokenNames = [
   "surface",
   "surface-active",
   "surface-hover",
+  "surface-hover-translucent",
+  "surface-selected-translucent",
   "success-background",
   "success",
   "success-border",

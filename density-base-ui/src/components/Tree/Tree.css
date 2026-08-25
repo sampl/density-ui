@@ -83,10 +83,7 @@
 }
 
 .dn-base-ui-tree-item[data-selected] .dn-base-ui-tree-row {
-  background: var(
-    --dn-clickable-selected-background,
-    var(--dn-color-clickable-secondary-selected-background)
-  );
+  background: var(--dn-color-surface-selected-translucent);
 }
 
 .dn-base-ui-tree-item[data-focus-visible] .dn-base-ui-tree-row {
