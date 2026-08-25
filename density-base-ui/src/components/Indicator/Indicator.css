@@ -1,8 +1,13 @@
-.dn-base-ui-dot {
+.dn-base-ui-indicator {
   color: var(--dn-color-current-foreground, currentColor);
   display: inline-block;
   flex: 0 0 auto;
   width: calc(var(--dn-size-current-gap) * 0.8);
   height: calc(var(--dn-size-current-gap) * 0.8);
   background: currentColor;
+}
+
+.dn-base-ui-indicator[data-dn-indicator-style="swatch"] {
+  width: calc(var(--dn-size-current-gap) * 1.2);
+  height: calc(var(--dn-size-current-gap) * 1.2);
 }

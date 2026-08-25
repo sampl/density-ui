@@ -7,7 +7,7 @@ import {
   Combobox,
   Field,
   Input,
-  Radio,
+  RadioGroup,
   Select,
   Slider,
   Switch,
@@ -146,7 +146,7 @@ describe("field labels and hints", () => {
           items={densityItems}
           value={[]}
         />
-        <Radio
+        <RadioGroup
           errorMessage="Invalid radio group"
           items={densityItems}
           value="compact"
@@ -181,7 +181,7 @@ describe("field labels and hints", () => {
         <Checkbox label="Archive setting" checked={false}>
           Include archived projects
         </Checkbox>
-        <Radio
+        <RadioGroup
           label="Default density"
           items={densityItems}
           value="compact"

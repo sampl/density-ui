@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Radio, RadioGroup } from "../../index";
+import { RadioGroup } from "../../index";
 import { densityItems } from "../../test/componentFixtures";
 
 describe("RadioGroup", () => {
@@ -45,21 +45,5 @@ describe("RadioGroup", () => {
       "comfortable",
       expect.any(Object),
     );
-  });
-
-  it("keeps Radio as a compatibility alias for RadioGroup", () => {
-    render(
-      <Radio
-        aria-label="Alias density"
-        items={densityItems}
-        value="comfortable"
-        onValueChange={() => {}}
-      />,
-    );
-
-    expect(
-      screen.getByRole("radiogroup", { name: "Alias density" }),
-    ).toBeTruthy();
-    expect(screen.getByRole("radio", { name: "Comfortable" })).toBeTruthy();
   });
 });

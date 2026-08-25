@@ -253,15 +253,39 @@
       }
     }
   },
-  "Dot": {
+  "Indicator": {
     "props": {
       "color": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
       },
+      "indicatorStyle": {
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-indicator-style"
+        }
+      },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
     },
     "requirements": {
-      "props": { "color": ["renderedAs"], "size": ["renderedAs"] }
+      "props": {
+        "color": ["renderedAs"],
+        "indicatorStyle": ["renderedAs"],
+        "size": ["renderedAs"]
+      }
+    }
+  },
+  "Legend": {
+    "props": {
+      "orientation": {
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-legend-orientation"
+        }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": { "orientation": ["renderedAs"], "size": ["renderedAs"] }
     }
   },
   "Drawer": {

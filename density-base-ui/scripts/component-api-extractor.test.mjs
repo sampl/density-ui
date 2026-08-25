@@ -163,7 +163,7 @@ test("normalizes generated type imports so metadata is checkout-independent", ()
   assert.equal(serializedMetadata.includes("/node_modules/"), false);
 });
 
-test("records Close and Radio Density props as local public props", () => {
+test("records Close and RadioGroup Density props as local public props", () => {
   const packageDirectory = path.resolve(fixturesDirectory, "../../..");
   const metadata = extractComponentApi({
     entryFile: path.join(packageDirectory, "src/index.ts"),
@@ -178,7 +178,7 @@ test("records Close and Radio Density props as local public props", () => {
   );
   assert.deepEqual(
     metadata.components
-      .find((component) => component.name === "Radio")
+      .find((component) => component.name === "RadioGroup")
       ?.props.map((prop) => prop.name),
     [
       "emphasis",

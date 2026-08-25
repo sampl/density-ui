@@ -1036,26 +1036,6 @@
       "passthrough": { "sources": ["native"] }
     },
     {
-      "name": "Dot",
-      "props": [
-        {
-          "name": "color",
-          "required": false,
-          "type": "\"destructive\" | \"warning\" | \"success\"",
-          "values": ["destructive", "warning", "success"],
-          "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
-        },
-        {
-          "name": "size",
-          "required": false,
-          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
-          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
-        }
-      ],
-      "passthrough": { "sources": ["native"] }
-    },
-    {
       "name": "Drawer",
       "props": [
         { "name": "actions", "required": false, "type": "FormAction[]" },
@@ -1283,6 +1263,37 @@
       "passthrough": { "sources": ["native"] }
     },
     {
+      "name": "Indicator",
+      "props": [
+        {
+          "name": "color",
+          "required": false,
+          "type": "\"destructive\" | \"warning\" | \"success\"",
+          "values": ["destructive", "warning", "success"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
+        },
+        {
+          "name": "indicatorStyle",
+          "required": false,
+          "type": "IndicatorStyle",
+          "values": ["dot", "swatch"],
+          "defaultValue": "\"dot\"",
+          "renderedAs": {
+            "kind": "attribute",
+            "name": "data-dn-indicator-style"
+          }
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
       "name": "Input",
       "props": [
         {
@@ -1364,6 +1375,38 @@
           "values": ["false", "true"],
           "defaultValue": "false",
           "renderedAs": { "kind": "attribute", "name": "data-dn-label-title" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Legend",
+      "props": [
+        { "name": "items", "required": true, "type": "LegendItem[]" },
+        {
+          "name": "legendStyle",
+          "required": false,
+          "type": "IndicatorStyle",
+          "values": ["dot", "swatch"],
+          "defaultValue": "\"swatch\""
+        },
+        {
+          "name": "orientation",
+          "required": false,
+          "type": "LegendOrientation",
+          "values": ["vertical", "horizontal"],
+          "defaultValue": "\"horizontal\"",
+          "renderedAs": {
+            "kind": "attribute",
+            "name": "data-dn-legend-orientation"
+          }
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
       "passthrough": { "sources": ["native"] }
@@ -1918,45 +1961,6 @@
       "passthrough": { "sources": ["native"] }
     },
     {
-      "name": "Radio",
-      "props": [
-        {
-          "name": "emphasis",
-          "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ]
-        },
-        {
-          "name": "errorMessage",
-          "required": false,
-          "type": "React.ReactNode"
-        },
-        {
-          "name": "fieldOrientation",
-          "required": false,
-          "type": "FieldOrientation",
-          "values": ["vertical", "horizontal"]
-        },
-        { "name": "hint", "required": false, "type": "React.ReactNode" },
-        { "name": "items", "required": true, "type": "RadioItem[]" },
-        { "name": "label", "required": false, "type": "React.ReactNode" },
-        {
-          "name": "size",
-          "required": false,
-          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
-        }
-      ],
-      "passthrough": { "sources": ["native"] }
-    },
-    {
       "name": "RadioGroup",
       "props": [
         {
@@ -2212,7 +2216,7 @@
           "required": false,
           "type": "boolean",
           "values": ["false", "true"],
-          "defaultValue": "true"
+          "defaultValue": "false"
         },
         {
           "name": "size",
@@ -3028,6 +3032,12 @@
     },
     {
       "code": "function-or-object-prop",
+      "component": "Legend",
+      "prop": "items",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
       "component": "Drawer",
       "prop": "actions",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
@@ -3107,12 +3117,6 @@
     {
       "code": "function-or-object-prop",
       "component": "RadioGroup",
-      "prop": "items",
-      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
-    },
-    {
-      "code": "function-or-object-prop",
-      "component": "Radio",
       "prop": "items",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     },

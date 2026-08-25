@@ -64,7 +64,7 @@ This package owns a versioned, generated description of its public component pro
 
 Editorial annotations supply the concise descriptions and runtime facts TypeScript cannot prove. They preserve DOM attributes or styles and unambiguous runtime defaults from hand-authored API tables; do not record derived or legacy documentation defaults there. Their checked requirements make missing, malformed, or stale facts fail the metadata check. Consumers use the generated metadata for API tables and finite preview variants; public docs prose and behavior examples remain hand-authored. The single generated artifact, `generated/component-api.json`, has a stale-artifact check, a checkout-independent type representation, and focused fixtures covering a control, overlay, collection, and chart. Every component's Density props are individual rows; external Base UI and native surfaces are deliberately summarized as passthrough sections.
 
-`density-base-ui/component-api` is the small, authored, stable metadata entrypoint for workspace consumers. Its adapter imports `generated/component-api.json`, exposes typed `componentApiMetadata` and `getComponentApi`, and remains the only supported consumer import. The JSON artifact is generated data, not an authored prop source of truth. Density-www's shared API table consumes the stable entrypoint for Button, Dialog, RadioGroup (with Radio as a compatibility alias), AreaChart, and FormActions. CI validates the artifact's freshness, preview variants, and docs membership.
+`density-base-ui/component-api` is the small, authored, stable metadata entrypoint for workspace consumers. Its adapter imports `generated/component-api.json`, exposes typed `componentApiMetadata` and `getComponentApi`, and remains the only supported consumer import. The JSON artifact is generated data, not an authored prop source of truth. Density-www's shared API table consumes the stable entrypoint for Button, Dialog, RadioGroup, AreaChart, and FormActions. CI validates the artifact's freshness, preview variants, and docs membership.
 
 The preview renders finite public-prop variants directly from generated metadata. `ComponentPreview` renders each route, `componentPreviewRegistry` maps routes to public components, `componentPreviewFixtures` provides required content and controlled interaction state, and `componentPreviewVariants` adds only behavior the metadata cannot describe and intentional multi-prop compositions. These modules keep gallery-only presentation policy out of the public component API.
 
@@ -102,7 +102,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Content` — Long-form prose and reading content.
 - `ContextMenu` — Right-click and long-press action menus.
 - `Dialog` — General-purpose modal dialogs.
-- `Dot` — Decorative status markers.
+- `Indicator` — Decorative dot or swatch color markers.
 - `Drawer` — Responsive side or bottom-sheet panels.
 - `Fade` — Edge fades for overflowing or layered content.
 - `Field` — Labels, hints, errors, and layout for form controls.
@@ -112,6 +112,7 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Input` — Single-line text entry.
 - `Label` — Short UI text, captions, and titles.
 - `LineChart` — Trends across continuous or ordered data.
+- `Legend` — Compact color keys for charts and other labeled data.
 - `ListItem` — Full-width rows in lists, menus, and navigations.
 - `MacTrafficLights` — macOS-style window controls.
 - `Navigation` — App and page navigation menus.
@@ -122,7 +123,6 @@ Debug mode is controlled with `setDensityDebugMode`, `getDensityDebugMode`, and 
 - `Popover` — Anchored overlay content.
 - `PreviewCard` — Hover or focus previews of related content.
 - `Progress` — Progress toward a known completion value.
-- `Radio` — Compatibility alias for radio-group selection.
 - `RadioGroup` — Single-select choices from a related set.
 - `ResizeRail` — Static resize affordance between adjacent panels.
 - `ScrollArea` — Scrollable content with compact scrollbars.
@@ -244,6 +244,7 @@ More mobile support
 
 Charts
 
+- Auto-add legends in charts?
 - Maybe use recharts for now?
 - Charts render nothing but a loading spinner until client JS measures their real width; pages that never hydrate (e.g. static SSR-only previews) show that spinner indefinitely instead of a chart.
 - PieChart - Add a solid pie variant.
@@ -261,7 +262,6 @@ New components
 - Add component: Fieldset
 - Add component: File upload
 - Add component: Form
-- Add component: Legend for charts etc
 - Add component: Menu
 - Add component: Menubar
 - Add component: Menu item
@@ -277,7 +277,6 @@ New components
 
 Visualization
 
-- Legends
 - Chart CSS vars (in and out)
 
 Code checks

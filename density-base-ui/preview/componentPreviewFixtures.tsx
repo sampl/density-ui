@@ -316,8 +316,15 @@ export function getComponentPreviewProps(id: string): Record<string, unknown> {
         expandedIds: ["src"],
         onExpandedIdsChange: onChange,
       };
-    case "dot":
+    case "indicator":
       return {};
+    case "legend":
+      return {
+        items: [
+          { color: "success", title: "Revenue", subtitle: "$120k" },
+          { color: "warning", title: "Cost" },
+        ],
+      };
     case "avatar":
       return { alt: "Sam", fallback: "S" };
     case "panel":

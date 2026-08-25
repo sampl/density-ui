@@ -46,7 +46,7 @@ describe("Timeline", () => {
     expect(screen.getByText("Build")).toBeTruthy();
   });
 
-  it("uses a size-aware Dot for the default marker", () => {
+  it("uses a size-aware Indicator for the default marker", () => {
     const { container } = render(
       <Timeline
         aria-label="Activity"
@@ -57,7 +57,7 @@ describe("Timeline", () => {
 
     expect(
       container
-        .querySelector(".dn-base-ui-timeline-marker .dn-base-ui-dot")
+        .querySelector(".dn-base-ui-timeline-marker .dn-base-ui-indicator")
         ?.getAttribute("data-dn-size"),
     ).toBe("2xl");
   });
@@ -71,13 +71,13 @@ describe("Timeline", () => {
     );
 
     const item = container.querySelector(".dn-base-ui-timeline-item");
-    const dot = container.querySelector(
-      ".dn-base-ui-timeline-marker .dn-base-ui-dot",
+    const indicator = container.querySelector(
+      ".dn-base-ui-timeline-marker .dn-base-ui-indicator",
     );
 
     expect(item?.hasAttribute("data-dn-color")).toBe(false);
     expect(item?.hasAttribute("data-dn-radius")).toBe(false);
-    expect(dot?.hasAttribute("data-dn-color")).toBe(false);
+    expect(indicator?.hasAttribute("data-dn-color")).toBe(false);
   });
 
   it("renders semantic status color on timeline items and default markers", () => {
@@ -89,12 +89,12 @@ describe("Timeline", () => {
     );
 
     const item = container.querySelector(".dn-base-ui-timeline-item");
-    const dot = container.querySelector(
-      ".dn-base-ui-timeline-marker .dn-base-ui-dot",
+    const indicator = container.querySelector(
+      ".dn-base-ui-timeline-marker .dn-base-ui-indicator",
     );
 
     expect(item?.getAttribute("data-dn-color")).toBe("success");
-    expect(dot?.getAttribute("data-dn-color")).toBe("success");
+    expect(indicator?.getAttribute("data-dn-color")).toBe("success");
   });
 
   it("adds connector hairlines only when requested", () => {

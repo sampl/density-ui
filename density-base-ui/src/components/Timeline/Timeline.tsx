@@ -1,7 +1,7 @@
 import * as React from "react";
 import type { DensityColor, DensitySize } from "density-css/contract";
 import "./Timeline.css";
-import { Dot } from "../Dot/Dot";
+import { Indicator } from "../Indicator/Indicator";
 
 export type TimelineSize = DensitySize;
 export type TimelineItemColor = DensityColor;
@@ -51,7 +51,9 @@ export const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
           >
             <>
               <span className="dn-base-ui-timeline-marker" aria-hidden="true">
-                {item.childrenStart ?? <Dot color={item.color} size={size} />}
+                {item.childrenStart ?? (
+                  <Indicator color={item.color} size={size} />
+                )}
               </span>
               <span className="dn-base-ui-timeline-content">
                 <span className="dn-base-ui-timeline-title-row">

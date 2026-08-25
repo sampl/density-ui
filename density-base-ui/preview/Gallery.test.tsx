@@ -140,7 +140,7 @@ describe("Gallery", () => {
   });
 
   it("uses concise decorative and timeline fixtures", () => {
-    window.location.hash = "#dot";
+    window.location.hash = "#indicator";
     const { unmount } = render(<Gallery />);
     expect(screen.queryByText("Representative content")).toBeNull();
     unmount();

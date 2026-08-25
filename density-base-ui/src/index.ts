@@ -145,8 +145,21 @@ export type {
   DialogPadding,
   DialogProps,
 } from "./components/Dialog/Dialog";
-export { Dot } from "./components/Dot/Dot";
-export type { DotProps, DotSize } from "./components/Dot/Dot";
+export { Indicator } from "./components/Indicator/Indicator";
+export type {
+  IndicatorColor,
+  IndicatorProps,
+  IndicatorSize,
+  IndicatorStyle,
+} from "./components/Indicator/Indicator";
+export { Legend } from "./components/Legend/Legend";
+export type {
+  LegendItem,
+  LegendOrientation,
+  LegendProps,
+  LegendSize,
+  LegendStyle,
+} from "./components/Legend/Legend";
 export { Drawer } from "./components/Drawer/Drawer";
 export type {
   DrawerButtonEmphasis,
@@ -245,15 +258,13 @@ export type {
   ProgressProps,
   ProgressSize,
 } from "./components/Progress/Progress";
-export { Radio } from "./components/Radio/Radio";
 export { RadioGroup } from "./components/RadioGroup/RadioGroup";
-export type { RadioGroupProps } from "./components/RadioGroup/RadioGroup";
 export type {
   RadioEmphasis,
   RadioItem,
-  RadioProps,
   RadioSize,
-} from "./components/Radio/Radio";
+  RadioGroupProps,
+} from "./components/RadioGroup/RadioGroup";
 export { ResizeRail } from "./components/ResizeRail/ResizeRail";
 export type {
   ResizeRailOrientation,
