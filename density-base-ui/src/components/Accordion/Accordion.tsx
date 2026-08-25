@@ -8,7 +8,6 @@ import type {
 } from "density-css/contract";
 import "./Accordion.css";
 import { ChevronRight } from "../../shared/icons/ChevronRight";
-import { ListItem } from "../ListItem/ListItem";
 import { Panel } from "../Panel/Panel";
 
 export type AccordionHeaderDepth = DensityDepth;
@@ -96,27 +95,33 @@ export const Accordion = React.forwardRef<
               .join(" ")}
           >
             <BaseAccordion.Header>
-              <ListItem
-                as={BaseAccordion.Trigger}
+              <BaseAccordion.Trigger
                 className="dn-base-ui-accordion-header"
                 data-dn-depth={item.depth ?? headerDepth}
-                padding={headerPadding}
                 data-dn-border={border ? "border" : "none"}
+                data-dn-clickable=""
+                data-dn-emphasis="ghost-primary"
+                data-dn-padding={headerPadding}
                 data-dn-radius="none"
-                title={item.label}
-                childrenStart={
-                  <>
+              >
+                {chevronPosition === "start" || item.childrenStart != null ? (
+                  <span className="dn-base-ui-accordion-header-start">
                     {chevronPosition === "start" ? chevron : null}
                     {item.childrenStart}
-                  </>
-                }
-                childrenEnd={
+                  </span>
+                ) : null}
+                <span className="dn-base-ui-accordion-header-content">
+                  <span className="dn-base-ui-accordion-header-title">
+                    {item.label}
+                  </span>
+                </span>
+                {chevronPosition === "end" || item.childrenEnd != null ? (
                   <span className="dn-base-ui-accordion-header-end">
                     {item.childrenEnd}
                     {chevronPosition === "end" ? chevron : null}
                   </span>
-                }
-              />
+                ) : null}
+              </BaseAccordion.Trigger>
             </BaseAccordion.Header>
             <BaseAccordion.Panel
               className="dn-base-ui-accordion-panel"

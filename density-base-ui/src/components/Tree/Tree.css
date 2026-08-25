@@ -82,10 +82,6 @@
   background: var(--dn-color-depth-7);
 }
 
-.dn-base-ui-tree-row:hover {
-  background: var(--dn-color-surface-hover);
-}
-
 .dn-base-ui-tree-item[data-selected] .dn-base-ui-tree-row {
   background: var(
     --dn-clickable-selected-background,

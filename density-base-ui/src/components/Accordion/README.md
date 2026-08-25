@@ -7,7 +7,7 @@ Expandable, controlled sections for dense layouts.
 ## Implementation details
 
 - Accordion is controlled through `value` and `onValueChange`, fills its available width, and keeps its square-edged triggers flush with each other and their panels.
-- Its compact toolbar-like headers use the clickable interaction primitive, support optional start and end content, and use depth `1` and padding `3xl` by default.
+- Its compact toolbar-like headers use Accordion-specific trigger anatomy with the clickable interaction primitive, support optional start and end content, and use depth `1` and padding `3xl` by default.
 - `border` defaults to `true` and applies borders to both headers and expanded content; set it to `false` to render neither.
 - Items hide their rotating disclosure chevron by default; set `chevronPosition` to `start` or `end` to show one.
 - End content and an end chevron share an aligned trailing control group, in that order.

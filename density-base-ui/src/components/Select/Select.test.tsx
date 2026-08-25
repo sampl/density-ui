@@ -21,7 +21,7 @@ describe("Select", () => {
 
     const trigger = screen.getByRole("combobox");
     expect(trigger.textContent).toContain("Density");
-    expect(trigger.textContent).toContain("compact");
+    expect(trigger.textContent).toContain("Compact");
     expect(trigger.hasAttribute("data-dn-clickable")).toBe(true);
     expect(trigger.querySelector("svg")).toBeTruthy();
 

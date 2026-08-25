@@ -104,6 +104,8 @@ function TreeRows(props: {
         <TreeItemContent>
           <div
             className="dn-base-ui-tree-row"
+            data-dn-clickable=""
+            data-dn-emphasis="ghost-primary"
             data-dn-size={size}
             data-dn-depth={item.depth}
             data-dn-tree-row=""

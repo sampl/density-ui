@@ -44,7 +44,14 @@ export const finitePreviewPropsByComponent = Object.fromEntries(
 function getFinitePropValues(
   values: string[] | undefined,
 ): Array<boolean | string> {
-  if (values?.length) return [...new Set(values)];
+  if (values?.length)
+    return [
+      ...new Set(
+        values.map((value) =>
+          value === "true" ? true : value === "false" ? false : value,
+        ),
+      ),
+    ];
   return [];
 }
 
@@ -161,6 +168,20 @@ export function getComponentPreviewVariantRows(
             nativeButton: false,
             render: <div>Div</div>,
           },
+        },
+      ],
+    });
+  if (id === "spinner")
+    rows.push({
+      label: "orientation",
+      values: [
+        {
+          label: "horizontal",
+          props: { label: "Loading results", orientation: "horizontal" },
+        },
+        {
+          label: "vertical",
+          props: { label: "Loading results", orientation: "vertical" },
         },
       ],
     });

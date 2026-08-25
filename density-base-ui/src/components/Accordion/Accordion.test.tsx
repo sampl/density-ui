@@ -28,6 +28,7 @@ describe("Accordion", () => {
       false,
     );
     expect(trigger.hasAttribute("data-dn-clickable")).toBe(true);
+    expect(trigger.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
     expect(trigger.getAttribute("data-dn-border")).toBe("border");
     expect(trigger.getAttribute("data-dn-depth")).toBe("1");
     expect(trigger.getAttribute("data-dn-padding")).toBe("3xl");
@@ -53,6 +54,60 @@ describe("Accordion", () => {
     expect(panel?.getAttribute("data-dn-border")).toBe("none");
     expect(trigger.getAttribute("data-dn-depth")).toBe("1");
     expect(trigger.hasAttribute("data-panel-open")).toBe(true);
+  });
+
+  it("uses an accordion heading and native trigger without ListItem anatomy", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Accordion
+        items={[
+          {
+            id: "usage",
+            label: "Usage",
+            content: "Usage panel",
+          },
+        ]}
+      />,
+    );
+
+    const heading = screen.getByRole("heading", { name: "Usage" });
+    const trigger = screen.getByRole("button", { name: "Usage" });
+
+    expect(heading.tagName).toBe("H3");
+    expect(heading.firstElementChild).toBe(trigger);
+    expect(trigger.classList.contains("dn-base-ui-list-item")).toBe(false);
+    expect(screen.queryByRole("listitem")).toBeNull();
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+
+    await user.keyboard("{Tab}{Enter}");
+
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it("keeps disabled accordion triggers non-interactive", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Accordion
+        items={[
+          {
+            id: "disabled",
+            label: "Disabled section",
+            content: "Disabled panel",
+            disabled: true,
+          },
+        ]}
+      />,
+    );
+
+    const trigger = screen.getByRole("button", { name: "Disabled section" });
+    expect(trigger.hasAttribute("data-disabled")).toBe(true);
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+
+    await user.click(trigger);
+
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
   });
 
   it("keeps search-discoverable closed panels mounted", () => {

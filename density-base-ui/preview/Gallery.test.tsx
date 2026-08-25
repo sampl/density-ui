@@ -173,6 +173,16 @@ describe("Gallery", () => {
     );
   });
 
+  it("uses Button copy in Button examples", () => {
+    window.location.hash = "#button";
+    render(<Gallery />);
+
+    expect(
+      screen.getAllByRole("button", { name: "Button" }).length,
+    ).toBeGreaterThan(0);
+    expect(screen.queryByText("Representative content")).toBeNull();
+  });
+
   it("shows Button as native and non-native elements", () => {
     window.location.hash = "#button";
     render(<Gallery />);
@@ -232,12 +242,15 @@ describe("Gallery", () => {
     expect(fadeHost.style.minHeight).toBe("8rem");
   });
 
-  it("uses labeled Spinner status examples in every orientation", () => {
+  it("labels Spinner only in its orientation examples", () => {
     window.location.hash = "#spinner";
     render(<Gallery />);
 
     expect(
-      screen
+      within(screen.getByLabelText("Default")).queryByRole("status"),
+    ).toBeNull();
+    expect(
+      within(screen.getByLabelText("orientation"))
         .getAllByRole("status")
         .every((spinner) => spinner.textContent?.includes("Loading results")),
     ).toBe(true);
@@ -246,12 +259,12 @@ describe("Gallery", () => {
     ).toHaveLength(2);
   });
 
-  it("renders Stat examples with their required metric fixture", () => {
+  it("renders Stat examples with the Speed metric fixture", () => {
     window.location.hash = "#stat";
     render(<Gallery />);
 
     const orientations = within(screen.getByLabelText("orientation"))
-      .getAllByText("Requests")
+      .getAllByText("Speed")
       .map((label) =>
         label
           .closest<HTMLElement>("[data-dn-orientation]")
@@ -259,6 +272,65 @@ describe("Gallery", () => {
       );
 
     expect(orientations.sort()).toEqual(["horizontal", "vertical"]);
+    expect(screen.getAllByText("100").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("mph").length).toBeGreaterThan(0);
+  });
+
+  it("uses a numeric NumberAnimation fixture", () => {
+    window.location.hash = "#number-animation";
+    render(<Gallery />);
+
+    expect(getComponentDefaultProps("number-animation")).toMatchObject({
+      value: 100,
+    });
+    expect(screen.getAllByText("100").length).toBeGreaterThan(0);
+    expect(screen.queryByText("NaN")).toBeNull();
+  });
+
+  it("uses a text fixture for TextAnimation", () => {
+    window.location.hash = "#text-animation";
+    render(<Gallery />);
+
+    expect(getComponentDefaultProps("text-animation")).toMatchObject({
+      text: "First, second, third",
+    });
+    expect(screen.getAllByText("First, second, third").length).toBeGreaterThan(
+      0,
+    );
+  });
+
+  it("renders a Toast Close control only for dismissable=true", () => {
+    window.location.hash = "#toast";
+    render(<Gallery />);
+
+    const dismissableVariants = within(
+      screen.getByLabelText("dismissable"),
+    ).getAllByRole("status");
+
+    expect(dismissableVariants).toHaveLength(2);
+    expect(
+      within(dismissableVariants[0]!).queryByRole("button", { name: "Close" }),
+    ).toBeNull();
+    expect(
+      within(dismissableVariants[1]!).getByRole("button", { name: "Close" }),
+    ).toBeTruthy();
+  });
+
+  it("renders Heading titles and Select selected values", () => {
+    window.location.hash = "#heading";
+    const headingGallery = render(<Gallery />);
+
+    expect(screen.getAllByText("Component heading").length).toBeGreaterThan(0);
+    headingGallery.unmount();
+
+    window.location.hash = "#select";
+    render(<Gallery />);
+    const select = within(screen.getByLabelText("Default")).getByRole(
+      "combobox",
+    );
+
+    expect(select.textContent).toContain("First");
+    expect(select.textContent).not.toContain("Choose");
   });
 
   it("renders the BarChart gallery without an invalid-data state", () => {

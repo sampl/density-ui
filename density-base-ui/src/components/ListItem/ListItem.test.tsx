@@ -9,6 +9,17 @@ const listItemStyles = readFileSync(
 );
 
 describe("ListItem", () => {
+  it("renders a button-like clickable row with the default ghost-primary presentation", () => {
+    render(<ListItem title="Default row" />);
+
+    const item = screen.getByRole("button", { name: "Default row" });
+
+    expect(item.tagName).toBe("BUTTON");
+    expect(item.getAttribute("data-dn-clickable")).toBe("");
+    expect(item.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
+    expect(item.getAttribute("data-dn-radius")).toBe("sm");
+  });
+
   it("renders ListItem with title, subtitle, slots, and Density attributes", () => {
     render(
       <ListItem

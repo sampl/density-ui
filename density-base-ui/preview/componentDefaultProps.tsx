@@ -23,7 +23,7 @@ export default function getComponentDefaultProps(
             chevronPosition: "start",
           },
         ],
-        defaultValue: ["one"],
+        value: ["one"],
       };
     case "alert-dialog":
     case "drawer":
@@ -110,6 +110,8 @@ export default function getComponentDefaultProps(
       };
     case "badge":
       return { children: "Badge" };
+    case "button":
+      return { children: "Button" };
     case "chat-input":
       return { "aria-label": "Message", placeholder: "Write a message" };
     case "chat-message":
@@ -163,10 +165,12 @@ export default function getComponentDefaultProps(
       return {
         label: "Field label",
         hint: "Helpful hint",
-        children: <Input defaultValue="Value" />,
+        children: <Input value="Value" />,
       };
+    case "heading":
+      return { title: "Component heading" };
     case "input":
-      return { defaultValue: "Value", "aria-label": "Input" };
+      return { value: "Value", "aria-label": "Input" };
     case "list-item":
       return { title: "List item", subtitle: "Supporting text" };
     case "navigation":
@@ -208,15 +212,14 @@ export default function getComponentDefaultProps(
     case "skeleton":
       return {};
     case "stat":
-      return { label: "Requests", value: "128", unit: "requests" };
+      return { label: "Speed", value: 100, unit: "mph" };
     case "spinner":
-      return { label: "Loading results" };
+      return {};
     case "select":
       return {
         items: selectionItems,
         value: "first",
         onValueChange: onChange,
-        triggerLabel: "Choose",
       };
     case "slider":
       return {
@@ -248,7 +251,7 @@ export default function getComponentDefaultProps(
         onValueChange: onChange,
       };
     case "textarea":
-      return { defaultValue: "Representative text", "aria-label": "Notes" };
+      return { value: "Representative text", "aria-label": "Notes" };
     case "timeline":
       return {
         "aria-label": "Activity",
@@ -260,6 +263,10 @@ export default function getComponentDefaultProps(
       };
     case "toast":
       return { title: "Saved", subtitle: "Changes are live" };
+    case "number-animation":
+      return { value: 100 };
+    case "text-animation":
+      return { text: "First, second, third" };
     case "toggle":
       return { pressed: true, onPressedChange: onChange, children: "Selected" };
     case "toggle-group":
@@ -327,8 +334,7 @@ export default function getComponentDefaultProps(
       return { children: <Skeleton /> };
     default:
       return {
-        children:
-          id === "heading" ? "Component heading" : "Representative content",
+        children: "Representative content",
       };
   }
 }

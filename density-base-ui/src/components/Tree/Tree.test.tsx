@@ -54,6 +54,15 @@ describe("Tree", () => {
     );
   });
 
+  it("uses shared clickable hover state while retaining selected-row styling", () => {
+    const treeStyles = readFileSync("./src/components/Tree/Tree.css", "utf8");
+
+    expect(treeStyles).not.toMatch(/\.dn-base-ui-tree-row:hover/);
+    expect(treeStyles).toMatch(
+      /\.dn-base-ui-tree-item\[data-selected\] \.dn-base-ui-tree-row/,
+    );
+  });
+
   it("controls selection and expansion independently through branch rows", async () => {
     const onSelect = vi.fn();
     const user = userEvent.setup();
@@ -63,7 +72,12 @@ describe("Tree", () => {
     const branch = screen.getByRole("row", { name: /src/i });
     expect(tree).toBeTruthy();
     expect(branch.getAttribute("aria-expanded")).toBe("false");
-    expect(branch.hasAttribute("data-dn-clickable")).toBe(false);
+    expect(
+      branch
+        .querySelector(".dn-base-ui-tree-row")
+        ?.getAttribute("data-dn-clickable"),
+    ).toBe("");
+    expect(screen.queryByRole("listitem")).toBeNull();
 
     await user.click(screen.getByText("src"));
 
@@ -175,7 +189,12 @@ describe("Tree", () => {
       row
         .querySelector(".dn-base-ui-tree-row")
         ?.getAttribute("data-dn-clickable"),
-    ).toBe(null);
+    ).toBe("");
+    expect(
+      row
+        .querySelector(".dn-base-ui-tree-row")
+        ?.getAttribute("data-dn-emphasis"),
+    ).toBe("ghost-primary");
     expect(
       row.querySelector(".dn-base-ui-tree-row")?.getAttribute("style"),
     ).toContain("padding-block: 0.25rem");

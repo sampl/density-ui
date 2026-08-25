@@ -77,7 +77,7 @@ export const Select = (props: SelectProps) => {
   );
 
   return (
-    <BaseSelect.Root {...rootProps}>
+    <BaseSelect.Root {...rootProps} items={items}>
       {label != null || hint != null || errorMessage != null ? (
         <Field
           label={label}
