@@ -1,9 +1,6 @@
 import * as React from "react";
-import { Label, Separator, View } from "density-base-ui";
-import {
-  CommandPreviewFixture,
-  getComponentPreviewProps,
-} from "./componentPreviewFixtures";
+import { Button, Command, Label, Separator, View } from "density-base-ui";
+import getComponentDefaultProps from "./componentDefaultProps";
 import { componentPreviewRegistry } from "./componentPreviewRegistry";
 import { getComponentPreviewVariantRows } from "./componentPreviewVariants";
 
@@ -85,7 +82,7 @@ export function ComponentPreview({ id }: { id: string }) {
                     {value.label}
                   </Label>
                   {React.createElement(Component, {
-                    ...getComponentPreviewProps(id),
+                    ...getComponentDefaultProps(id),
                     ...value.props,
                   })}
                 </View>
@@ -95,5 +92,30 @@ export function ComponentPreview({ id }: { id: string }) {
         );
       })}
     </View>
+  );
+}
+
+function CommandPreviewFixture() {
+  const [open, setOpen] = React.useState(false);
+  const [inputValue, setInputValue] = React.useState("");
+
+  return (
+    <Command
+      inputValue={inputValue}
+      items={[
+        {
+          id: "actions",
+          label: "Actions",
+          items: [
+            { id: "open", label: "Open project", onSelect: () => {} },
+            { id: "settings", label: "Settings", onSelect: () => {} },
+          ],
+        },
+      ]}
+      onInputValueChange={setInputValue}
+      onOpenChange={setOpen}
+      open={open}
+      trigger={<Button>Open</Button>}
+    />
   );
 }

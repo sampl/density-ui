@@ -1,12 +1,4 @@
-import * as React from "react";
-import {
-  Button,
-  Command,
-  Input,
-  Skeleton,
-  Toggle,
-  View,
-} from "density-base-ui";
+import { Button, Input, Skeleton, Toggle, View } from "density-base-ui";
 
 const selectionItems = [
   { value: "first", label: "First" },
@@ -14,8 +6,10 @@ const selectionItems = [
   { value: "disabled", label: "Disabled", disabled: true },
 ];
 
-/** Representative content and controlled callbacks required to render a component. */
-export function getComponentPreviewProps(id: string): Record<string, unknown> {
+/** Representative props required to render a component. */
+export default function getComponentDefaultProps(
+  id: string,
+): Record<string, unknown> {
   const button = <button type="button">Open</button>;
   const onChange = () => {};
   switch (id) {
@@ -337,49 +331,4 @@ export function getComponentPreviewProps(id: string): Record<string, unknown> {
           id === "heading" ? "Component heading" : "Representative content",
       };
   }
-}
-
-export function CommandPreviewFixture() {
-  const [open, setOpen] = React.useState(false);
-  const [inputValue, setInputValue] = React.useState("");
-  return (
-    <CommandFixture
-      open={open}
-      inputValue={inputValue}
-      onOpenChange={setOpen}
-      onInputValueChange={setInputValue}
-    />
-  );
-}
-
-function CommandFixture({
-  open,
-  inputValue,
-  onOpenChange,
-  onInputValueChange,
-}: {
-  open: boolean;
-  inputValue: string;
-  onOpenChange: (open: boolean) => void;
-  onInputValueChange: (value: string) => void;
-}) {
-  return (
-    <Command
-      inputValue={inputValue}
-      items={[
-        {
-          id: "actions",
-          label: "Actions",
-          items: [
-            { id: "open", label: "Open project", onSelect: () => {} },
-            { id: "settings", label: "Settings", onSelect: () => {} },
-          ],
-        },
-      ]}
-      onInputValueChange={onInputValueChange}
-      onOpenChange={onOpenChange}
-      open={open}
-      trigger={<Button>Open</Button>}
-    />
-  );
 }

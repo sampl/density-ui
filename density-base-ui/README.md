@@ -8,7 +8,7 @@ Use the internal component gallery first when changing this package: run `pnpm p
 
 The gallery is an internal development dashboard, like `density-examples`; it is not user-facing. `density-www` is Density's user-facing website and documentation. Keep its focused documentation examples when public documentation needs them, but do not use it as the primary component-change preview workflow.
 
-Preview fixtures use complete controlled values for Pagination, Combobox, Fade, and Avatar. Fade demos include a positioned surface, Avatar renders every shared size, and Button demos cover native button and submit elements alongside anchor, span, and div render elements.
+Preview default props use complete controlled values for Pagination, Combobox, Fade, and Avatar. Fade demos include a positioned surface, Avatar renders every shared size, and Button demos cover native button and submit elements alongside anchor, span, and div render elements. The Command demo keeps its controlled interaction state beside the preview route.
 
 ## Architecture
 
@@ -66,7 +66,7 @@ Editorial annotations supply the concise descriptions and runtime facts TypeScri
 
 `density-base-ui/component-api` is the small, authored, stable metadata entrypoint for workspace consumers. Its adapter imports `generated/component-api.json`, exposes typed `componentApiMetadata` and `getComponentApi`, and remains the only supported consumer import. The JSON artifact is generated data, not an authored prop source of truth. Density-www's shared API table consumes the stable entrypoint for Button, Dialog, RadioGroup, AreaChart, and FormActions. CI validates the artifact's freshness, preview variants, and docs membership.
 
-The preview renders finite public-prop variants directly from generated metadata. `ComponentPreview` renders each route, `componentPreviewRegistry` maps routes to public components, `componentPreviewFixtures` provides required content and controlled interaction state, and `componentPreviewVariants` adds only behavior the metadata cannot describe and intentional multi-prop compositions. These modules keep gallery-only presentation policy out of the public component API.
+The preview renders finite public-prop variants directly from generated metadata. `ComponentPreview` renders each route and its route-specific interaction state, `componentPreviewRegistry` maps routes to public components, `componentDefaultProps` provides representative required props, and `componentPreviewVariants` adds only behavior the metadata cannot describe and intentional multi-prop compositions. These modules keep gallery-only presentation policy out of the public component API.
 
 Each component owns the Density props it exposes. `data-dn-size`, `data-dn-emphasis`, and `data-dn-color` remain DOM/CSS scopes only: an omitted prop leaves no child attribute, so the nearest light-DOM scope supplies the value. DOM and Base UI passthrough props are deliberately summarized as passthrough sections.
 

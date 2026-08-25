@@ -14,7 +14,7 @@ import {
   finitePreviewPropsByComponent,
   getComponentPreviewVariantRows,
 } from "./componentPreviewVariants";
-import { getComponentPreviewProps } from "./componentPreviewFixtures";
+import getComponentDefaultProps from "./componentDefaultProps";
 
 describe("Gallery", () => {
   beforeEach(() => {
@@ -123,7 +123,7 @@ describe("Gallery", () => {
       unmount();
     }
 
-    const dialogProps = getComponentPreviewProps("dialog");
+    const dialogProps = getComponentDefaultProps("dialog");
     expect((dialogProps.children as { type: unknown }).type).toBe(Skeleton);
   });
 
@@ -199,14 +199,14 @@ describe("Gallery", () => {
   });
 
   it("uses complete fixtures for Pagination, Combobox, Fade, and Avatar", () => {
-    expect(getComponentPreviewProps("pagination")).toMatchObject({
+    expect(getComponentDefaultProps("pagination")).toMatchObject({
       page: 2,
       totalPages: 5,
     });
-    expect(getComponentPreviewProps("combobox")).toMatchObject({
+    expect(getComponentDefaultProps("combobox")).toMatchObject({
       value: { label: "First", value: "first" },
     });
-    expect(getComponentPreviewProps("avatar")).toMatchObject({
+    expect(getComponentDefaultProps("avatar")).toMatchObject({
       alt: "Sam",
       fallback: "S",
     });

@@ -24,7 +24,7 @@
 .dn-base-ui-legend-item-content {
   align-items: baseline;
   display: flex;
-  gap: var(--dn-size-current-half-gap);
+  gap: var(--dn-size-current-gap);
   min-width: 0;
 }
 
