@@ -272,6 +272,8 @@ More component fixes
 - use skeletons instead of "Representative content" for the View examples in density-base-ui preview
 - also use skeletons in density-base-ui preview for the Window examples. window close "x" buttons that appear when dismissable is passed should appear in the upper right like on Popover. The Popover examples show no "x" except for the dismissable examples, but then both true and false show the "X"
 - show more props for pagination examples in density-base-ui preview
+- button should have type="button" by default, or just not in the examples
+- add tests to the density-base-ui demos for various conditions besides literal props. for ex, button should be tested as a type=button, type=submit, anchor, span, div, etc.
 
 More mobile support
 
