@@ -223,6 +223,7 @@ Padding
 
 General component fixes
 
+- Button working state
 - Use ScrollArea to support overflow scrolling on tabs and navigation
 - Select should not cover click target when open
 - ListItem - move to List? should be able to use the keyboard to navigate a List
@@ -305,9 +306,18 @@ Clean/refactor
 
 ### Launch
 
+- Add license
 - Final package QA
 
 ### Later
+
+Map components
+
+- Current location
+- Compass
+- Zoom
+- Scale
+- Orbit
 
 Layout
 
