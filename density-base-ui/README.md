@@ -200,6 +200,10 @@ Dropdowns and menu items
 
 ### Public beta
 
+Ensure docs are legible by agents (eval or otherwise): How do I make my documentation legible by agents? I’m sure they could go read it online, but that doesn’t help if they have an old version of the package. Can I bundle all my documentation in with the package and make it readable by agents?
+
+Evaluate vs other systems: “I’m going to read you a list of specs for a FOO component. For each, check if the component already matches the spec, and if it does, add it to the readme in the component under implementation details. if it does not, add it under a TODO section of the components readme. if there’s not a to do section create an H2 at the bottom of the readme called TODO”
+
 - Check progress toward my goal of eliminating custom css from components and using density core only
 - Add a `Frame` option for a fancier shared border.
 
@@ -215,6 +219,8 @@ Big questions
 
 Padding
 
+- Denser tables etc
+- Simple pad boolean for now?
 - Reduce the amount of padding on the close button
 - i want to reduce the amount of padding that appears on tabs by default
 - more horizontal padding on tooltip

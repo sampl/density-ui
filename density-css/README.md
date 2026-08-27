@@ -192,13 +192,23 @@ Layout
 
 Alternate themes:
 
-- 98 - windows 98 theme
+- Windows 98 theme with custom font, no corner radius, custom focus overlay
 - Brutalist
-- Terminal
 - Warm sand vibe
+- Discovery (for 2001 ship)
+- Arakis (Dune)
+- Redmond
+- Winamp
+- Keanu
+
+Theme builder UI
+
+- Build test
+- Export theme
 
 Code checks
 
+- Move to stylelint to verify theme correctness
 - Ensure linting to ensure the theme file(s) are valid, and export plugins or whatever to give the ability for users to lint their themes. Write tests for these lints.
 - **Publish supported consumer presets for ESLint and Stylelint.** Until then, consumers should configure the exported plugins directly as shown above.
 - Add tests for style inheritance logic (does size on a parent affect size correctly)
