@@ -88,21 +88,21 @@ describe("ListItem", () => {
     );
 
     expect(listItemStyles).toMatch(
-      /\.dn-base-ui-list-item\s*\{[^}]*padding:\s*0 calc\(var\(--dn-size-current-height\) \* 0\.3125\);/s,
+      /\.dn-base-ui-list-item\s*\{[^}]*padding:\s*0\s+calc\(\s*var\(--dn-size-current-height\) \* 0\.3125 \* var\(--dn-padding-factor\)\s*\);/s,
     );
     expect(listItemStyles).toMatch(
-      /\.dn-base-ui-list-item\[data-dn-padding\]\s*\{[^}]*padding-inline:\s*var\(--dn-size-padding\);/s,
+      /\.dn-base-ui-list-item\[data-dn-padding="false"\]\s*\{[^}]*padding-inline:\s*0;/s,
     );
   });
 
   it("uses an explicit padding token when provided", () => {
-    render(<ListItem title="Padded row" padding="xl" />);
+    render(<ListItem title="Padded row" padding />);
 
     expect(
       screen
         .getByRole("button", { name: "Padded row" })
         .getAttribute("data-dn-padding"),
-    ).toBe("xl");
+    ).toBeNull();
   });
 
   it("inherits a parent size scope while stepping subtitle typography down", () => {

@@ -20,7 +20,7 @@ describe("Heading", () => {
       container
         .querySelector(".dn-base-ui-heading")
         ?.getAttribute("data-dn-padding"),
-    ).toBe("md");
+    ).toBeNull();
   });
 
   it("fills its available width and keeps its main and end content separated", () => {
@@ -34,13 +34,13 @@ describe("Heading", () => {
   });
 
   it("uses explicit padding when provided", () => {
-    const { container } = render(<Heading padding="none" title="Flush" />);
+    const { container } = render(<Heading padding={false} title="Flush" />);
 
     expect(
       container
         .querySelector(".dn-base-ui-heading")
         ?.getAttribute("data-dn-padding"),
-    ).toBe("none");
+    ).toBe("false");
   });
 
   it.each(densitySizes)("renders explicit %s size", (size) => {

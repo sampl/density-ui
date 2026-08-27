@@ -56,7 +56,7 @@ export function ChartFrame({
   emphasis,
   emptyMessage,
   height = 240,
-  padding,
+  padding = true,
   renderChart,
   spark = false,
   style,
@@ -81,7 +81,7 @@ export function ChartFrame({
       data-dn-chart-color={props.color ?? "chart-1"}
       data-dn-chart-spark={spark || undefined}
       data-dn-emphasis={emphasis}
-      data-dn-padding={padding}
+      data-dn-padding={padding ? undefined : "false"}
       data-dn-size={size}
       style={
         {

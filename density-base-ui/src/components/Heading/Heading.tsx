@@ -22,7 +22,7 @@ export function Heading({
   childrenStart,
   childrenEnd,
   emphasis,
-  padding = "md",
+  padding = true,
   size,
 }: HeadingProps) {
   if (
@@ -38,7 +38,7 @@ export function Heading({
     <div
       className="dn-base-ui-heading"
       data-dn-emphasis={emphasis}
-      data-dn-padding={padding}
+      data-dn-padding={padding ? undefined : "false"}
       data-dn-size={size}
     >
       {childrenStart != null ? (

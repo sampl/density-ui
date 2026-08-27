@@ -22,6 +22,7 @@ export type TableColumn = {
 export type TableCellItem = {
   content: React.ReactNode;
   padding?: TablePadding;
+  cellPadding?: TablePadding;
 };
 
 export type TableCell = React.ReactNode | TableCellItem;
@@ -33,6 +34,7 @@ export type TableProps = {
   rows: TableRow[];
   size?: TableSize;
   padding?: TablePadding;
+  cellPadding?: TablePadding;
   dividers?: boolean;
   zebra?: boolean;
   hover?: boolean;
@@ -46,7 +48,8 @@ export function Table({
   columns,
   rows,
   size,
-  padding = "none",
+  padding = false,
+  cellPadding = true,
   dividers = false,
   zebra = false,
   hover = false,
@@ -64,7 +67,7 @@ export function Table({
     <div
       className={wrapperClassNames.join(" ")}
       data-dn-border={border}
-      data-dn-padding={padding}
+      data-dn-padding={padding ? undefined : "false"}
       data-dn-radius="sm"
       style={style}
     >
@@ -82,7 +85,11 @@ export function Table({
           <thead>
             <tr>
               {columns.map((column) => (
-                <th key={column.key} scope="col" data-dn-padding="md">
+                <th
+                  key={column.key}
+                  scope="col"
+                  data-dn-padding={cellPadding ? undefined : "false"}
+                >
                   {column.header}
                 </th>
               ))}
@@ -100,7 +107,11 @@ export function Table({
                   return (
                     <td
                       key={column.key}
-                      data-dn-padding={cellItem.padding ?? "md"}
+                      data-dn-padding={
+                        cellItem.padding === false || !cellPadding
+                          ? "false"
+                          : undefined
+                      }
                     >
                       {cellItem.content}
                     </td>

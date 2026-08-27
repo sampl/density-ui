@@ -86,7 +86,7 @@ export const Tabs = React.forwardRef<
     depth = "1",
     gap,
     orientation = "horizontal",
-    padding,
+    padding = true,
     size,
     tabStyle = "button",
     listProps,
@@ -108,7 +108,7 @@ export const Tabs = React.forwardRef<
       className={getListClassName(listProps?.className)}
       data-dn-gap={gap}
       data-dn-orientation={orientation}
-      data-dn-padding={padding}
+      data-dn-padding={padding ? undefined : "false"}
       data-dn-tabs-style={tabStyle}
       data-dn-size={size}
     >

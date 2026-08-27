@@ -12,7 +12,9 @@
 
 .dn-base-ui-alert-dialog-popup {
   box-sizing: border-box;
-  padding: var(--dn-size-padding);
+  padding: calc(
+    var(--dn-size-current-height) * 0.375 * var(--dn-padding-factor)
+  );
   background: var(--dn-color-surface);
   color: var(--dn-color-text);
   font-family: var(--dn-font-family);
@@ -25,6 +27,10 @@
   max-height: calc(100vh - 2rem);
   overflow: auto;
   transform: translate(-50%, -50%);
+}
+
+.dn-base-ui-alert-dialog-popup[data-dn-padding="false"] {
+  padding: 0;
 }
 
 .dn-base-ui-alert-dialog-popup > :first-child {

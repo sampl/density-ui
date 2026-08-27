@@ -2,7 +2,9 @@
   display: inline-flex;
   align-items: center;
   width: 100%;
-  padding: var(--dn-size-padding);
+  padding: calc(
+    var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor)
+  );
 }
 
 .dn-base-ui-tabs-list:not([data-dn-gap]) {
@@ -62,7 +64,8 @@
   height: var(--dn-size-current-height);
   line-height: var(--dn-size-current-line);
   min-width: 0;
-  padding: 0 calc(var(--dn-size-current-height) * 0.3125);
+  padding: 0
+    calc(var(--dn-size-current-height) * 0.3125 * var(--dn-padding-factor));
   width: fit-content;
   max-width: 24rem;
 }
@@ -123,7 +126,7 @@
 .dn-base-ui-tabs-list[data-dn-tabs-style="block"] {
   align-items: end;
 }
-.dn-base-ui-tabs-list[data-dn-tabs-style="block"]:not([data-dn-padding]) {
+.dn-base-ui-tabs-list[data-dn-padding="false"] {
   padding: 0;
 }
 .dn-base-ui-tabs-list[data-dn-tabs-style="block"]:not([data-dn-gap]) {

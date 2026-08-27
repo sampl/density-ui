@@ -3,6 +3,7 @@
 /* It also maps Density attributes to concrete styles without expanding the theme API. */
 /* Consumers configure theme.css; components consume the context established here. */
 :root {
+  /* Transitional component default while individual components own ratios. */
   /* The focus ring is derived from the configurable focus-shadow color. */
   --dn-shadow-focus: 0 0 0 3px var(--dn-color-focus-shadow);
 
@@ -1020,41 +1021,7 @@
   box-shadow: var(--dn-shadow-3xl);
 }
 
-/* Padding attributes override the public inset token independently of size scopes. */
-:where([data-dn-padding="none"]) {
-  --dn-size-padding: 0;
-}
-
-:where([data-dn-padding="2xs"]),
-:where([data-dn-padding="xs"]) {
-  --dn-size-padding: 0.25rem;
-}
-
-:where([data-dn-padding="sm"]) {
-  --dn-size-padding: 0.3125rem;
-}
-
-:where([data-dn-padding="md"]) {
-  --dn-size-padding: 0.375rem;
-}
-
-:where([data-dn-padding="lg"]) {
-  --dn-size-padding: 0.4375rem;
-}
-
-:where([data-dn-padding="xl"]) {
-  --dn-size-padding: 0.5rem;
-}
-
-:where([data-dn-padding="2xl"]) {
-  --dn-size-padding: 0.5625rem;
-}
-
-:where([data-dn-padding="3xl"]) {
-  --dn-size-padding: 0.625rem;
-}
-
-/* Gap attributes write an explicit layout gap without changing the padding token. */
+/* Gap attributes write an explicit layout gap. Padding is component-local. */
 :where([data-dn-gap="none"]) {
   gap: 0;
 }

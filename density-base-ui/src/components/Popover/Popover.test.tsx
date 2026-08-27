@@ -5,8 +5,8 @@ import { Popover } from "../../index";
 
 describe("Popover", () => {
   it.each([
-    [undefined, "md"],
-    ["none", "none"],
+    [undefined, null],
+    [false, "false"],
   ] as const)(
     "applies %s padding to its popup",
     async (padding, expectedPadding) => {
@@ -57,7 +57,7 @@ describe("Popover", () => {
           .getByText("Project details")
           .closest(".dn-base-ui-heading")
           ?.getAttribute("data-dn-padding"),
-      ).toBe("none");
+      ).toBe("false");
       expect(
         screen
           .getByText("Last updated today")

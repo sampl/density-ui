@@ -18,7 +18,7 @@ export const Window = React.forwardRef<HTMLDivElement, WindowProps>(
       children,
       dismissable = false,
       onDismiss,
-      padding = "md",
+      padding = true,
       ...rootProps
     } = props;
 
@@ -33,7 +33,7 @@ export const Window = React.forwardRef<HTMLDivElement, WindowProps>(
         className={rootClassName}
         data-dn-border="border"
         data-dn-depth="1"
-        data-dn-padding={padding}
+        data-dn-padding={padding ? undefined : "false"}
         data-dn-radius="sm"
         data-dn-shadow="md"
         {...rootProps}

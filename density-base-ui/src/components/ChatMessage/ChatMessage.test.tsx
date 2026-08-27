@@ -1,11 +1,10 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { densityPaddings } from "density-css/contract";
 import { ChatMessage } from "../../index";
 
 describe("ChatMessage", () => {
-  it("applies default token padding only to user bubbles", () => {
+  it("applies default local padding only to user bubbles", () => {
     render(
       <>
         <ChatMessage author="agent">Agent reply</ChatMessage>
@@ -31,8 +30,10 @@ describe("ChatMessage", () => {
     expect(agentBubble?.style.padding).toBe("");
     expect(userMessage?.getAttribute("data-dn-author")).toBe("user");
     expect(userMessage?.getAttribute("data-dn-size")).toBe("sm");
-    expect(userBubble?.getAttribute("data-dn-padding")).toBe("md");
-    expect(userBubble?.style.padding).toBe("var(--dn-size-padding)");
+    expect(userBubble?.getAttribute("data-dn-padding")).toBeNull();
+    expect(userBubble?.style.padding).toBe(
+      "calc(var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor))",
+    );
     expect(userMessage?.style.marginLeft).toBe("auto");
   });
 
@@ -134,23 +135,29 @@ describe("ChatMessage", () => {
     expect(message?.style.lineHeight).toBe("");
   });
 
-  it("supports every explicit padding value on user bubbles", () => {
+  it("supports boolean padding on user bubbles", () => {
     render(
       <>
-        {densityPaddings.map((padding) => (
-          <ChatMessage key={padding} author="user" padding={padding}>
-            {padding} user reply
+        {[true, false].map((padding) => (
+          <ChatMessage key={String(padding)} author="user" padding={padding}>
+            {String(padding)} user reply
           </ChatMessage>
         ))}
       </>,
     );
 
-    for (const padding of densityPaddings) {
+    for (const padding of [true, false]) {
       const userBubble = screen
-        .getByText(`${padding} user reply`)
+        .getByText(`${String(padding)} user reply`)
         .closest<HTMLElement>(".dn-base-ui-chat-message-bubble");
-      expect(userBubble?.getAttribute("data-dn-padding")).toBe(padding);
-      expect(userBubble?.style.padding).toBe("var(--dn-size-padding)");
+      expect(userBubble?.getAttribute("data-dn-padding")).toBe(
+        padding ? null : "false",
+      );
+      expect(userBubble?.style.padding).toBe(
+        padding
+          ? "calc(var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor))"
+          : "0px",
+      );
     }
   });
 

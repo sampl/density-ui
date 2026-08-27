@@ -1,17 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { densityPaddings } from "density-css/contract";
 import { ChatInput } from "../../index";
 
 describe("ChatInput", () => {
-  it("uses md token padding by default", () => {
+  it("uses local padding by default", () => {
     const { container } = render(<ChatInput aria-label="Message" />);
 
     const composer = container.firstElementChild as HTMLElement;
     expect(composer.hasAttribute("data-dn-typable")).toBe(true);
-    expect(composer.getAttribute("data-dn-padding")).toBe("md");
+    expect(composer.getAttribute("data-dn-padding")).toBeNull();
     expect(composer.getAttribute("data-dn-radius")).toBe("sm");
-    expect(composer.style.padding).toBe("var(--dn-size-padding)");
+    expect(composer.style.padding).toBe(
+      "calc(var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor))",
+    );
     expect(composer.style.gap).toBe("0");
     expect(
       screen.getByRole("button", { name: "Send message" }).parentElement?.style
@@ -27,7 +28,7 @@ describe("ChatInput", () => {
     const composer = container.firstElementChild as HTMLElement;
     expect(composer.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
     expect(composer.hasAttribute("data-dn-typable")).toBe(true);
-    expect(composer.getAttribute("data-dn-padding")).toBe("md");
+    expect(composer.getAttribute("data-dn-padding")).toBeNull();
   });
 
   it("retains input presentation and padding with secondary emphasis", () => {
@@ -38,7 +39,7 @@ describe("ChatInput", () => {
     const composer = container.firstElementChild as HTMLElement;
     expect(composer.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(composer.hasAttribute("data-dn-typable")).toBe(true);
-    expect(composer.getAttribute("data-dn-padding")).toBe("md");
+    expect(composer.getAttribute("data-dn-padding")).toBeNull();
   });
 
   it("can render without a Density input wrapper", () => {
@@ -116,24 +117,26 @@ describe("ChatInput", () => {
     expect(screen.getByRole("button", { name: "Draft" })).not.toBeNull();
   });
 
-  it("supports every explicit padding value", () => {
+  it("supports boolean padding", () => {
     render(
       <>
-        {densityPaddings.map((padding) => (
+        {[true, false].map((padding) => (
           <ChatInput
-            key={padding}
-            aria-label={`Message ${padding}`}
+            key={String(padding)}
+            aria-label={`Message ${String(padding)}`}
             padding={padding}
           />
         ))}
       </>,
     );
 
-    for (const padding of densityPaddings) {
+    for (const padding of [true, false]) {
       const composer = screen.getByLabelText(
-        `Message ${padding}`,
+        `Message ${String(padding)}`,
       ).parentElement;
-      expect(composer?.getAttribute("data-dn-padding")).toBe(padding);
+      expect(composer?.getAttribute("data-dn-padding")).toBe(
+        padding ? null : "false",
+      );
     }
   });
 });

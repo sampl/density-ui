@@ -390,10 +390,13 @@ test("size-aware components consume inherited typography, height, and padding", 
   }
 
   assert.match(button, /height: var\(--dn-size-current-height\)/);
-  assert.match(button, /padding: 0 calc\(var\(--dn-size-current-height\)/);
-  assert.match(input, /min-height: var\(--dn-size-current-height\)/);
-  assert.match(input, /padding: calc\(var\(--dn-size-current-height\)/);
-  assert.match(textarea, /padding: calc\(var\(--dn-size-current-height\)/);
+  assert.match(
+    button,
+    /padding:\s*0\s+calc\(\s*var\(--dn-size-current-height\)/,
+  );
+  assert.match(input, /height: var\(--dn-size-current-height\)/);
+  assert.match(input, /padding:\s*calc\(\s*var\(--dn-size-current-height\)/);
+  assert.match(textarea, /padding:\s*calc\(\s*var\(--dn-size-current-height\)/);
 });
 
 test("surface utilities expose every public border, radius, and shadow value", async () => {

@@ -36,7 +36,7 @@ export const Popover = (props: PopoverProps) => {
     closeLabel,
     dismissable = false,
     size,
-    padding = "md",
+    padding = true,
     ...rootProps
   } = props;
 
@@ -50,7 +50,7 @@ export const Popover = (props: PopoverProps) => {
         <BasePopover.Positioner className="dn-base-ui-popover-positioner">
           <BasePopover.Popup
             className="dn-base-ui-popover-popup"
-            data-dn-padding={padding}
+            data-dn-padding={padding ? undefined : "false"}
             data-dn-radius="sm"
             data-dn-shadow="md"
           >
@@ -77,7 +77,7 @@ export const Popover = (props: PopoverProps) => {
                   <BasePopover.Description>{subtitle}</BasePopover.Description>
                 ) : null
               }
-              padding="none"
+              padding={false}
               size={size}
             />
             {children}

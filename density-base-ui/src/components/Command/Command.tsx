@@ -89,9 +89,9 @@ export const Command = (props: CommandProps) => {
     title = "Command palette",
     placeholder = "Type a command or search…",
     emptyLabel = "No results found.",
-    size = "md",
+    size,
     depth = "1",
-    padding = "sm",
+    padding = true,
   } = props;
   const filteredGroups = items
     .map((group) => ({
@@ -111,7 +111,7 @@ export const Command = (props: CommandProps) => {
         <BaseDialog.Popup
           className="dn-base-ui-dialog-popup dn-base-ui-command-popup"
           data-dn-depth={depth}
-          data-dn-padding={padding}
+          data-dn-padding={padding ? undefined : "false"}
           data-dn-radius="sm"
           data-dn-shadow="3xl"
           data-dn-size={size}

@@ -50,7 +50,7 @@ Component `color` props use Density's status palette and are separate from chart
 
 ## Attribute scopes
 
-`size`, `emphasis`, and `color` are inherited scopes in the light DOM. A size scope directly establishes native `font-size` and `line-height`, so raw text and custom elements inherit its typography without consuming Density variables. Font-family scopes likewise establish native `font-family`. Components retain the inherited Density size values for deliberate relative typography and control anatomy such as stepped-down labels, heights, and built-in padding. `data-dn-padding` remains an independent explicit layout primitive: padding, gap, height, depth, borders, backgrounds, and interaction state do not inherit as presentation typography does. Emphasis and color resolve native `color`, so plain text and `currentColor` icons normally inherit them; components set explicit emphasis only when their semantics intentionally differ. Alert owns its medium padding so parent layout padding cannot collapse its feedback surface. When a size-aware, emphasis-aware, or color-aware component omits the prop, it uses the nearest light-DOM scope; without a scope, Density's root defaults apply. Supplying a prop renders an explicit child attribute and overrides the ancestor scope.
+`size`, `emphasis`, and `color` are inherited scopes in the light DOM. A size scope directly establishes native `font-size` and `line-height`, so raw text and custom elements inherit its typography without consuming Density variables. Font-family scopes likewise establish native `font-family`. Components retain the inherited Density size values for deliberate relative typography and control anatomy such as stepped-down labels, heights, and built-in padding. Padding is local: `padding={false}` removes only that component's own inset, while normal component inset follows its inherited size and the theme padding factor. Emphasis and color resolve native `color`, so plain text and `currentColor` icons normally inherit them; components set explicit emphasis only when their semantics intentionally differ. Alert owns its medium padding so parent layout padding cannot collapse its feedback surface. When a size-aware, emphasis-aware, or color-aware component omits the prop, it uses the nearest light-DOM scope; without a scope, Density's root defaults apply. Supplying a prop renders an explicit child attribute and overrides the ancestor scope.
 
 Scopes do not cross React portals or Shadow DOM. Give overlay content explicit `size` and `emphasis` props when it must match a surrounding scope.
 
@@ -219,8 +219,6 @@ Big questions
 
 Padding
 
-- Denser tables etc
-- Simple pad boolean for now?
 - Reduce the amount of padding on the close button
 - i want to reduce the amount of padding that appears on tabs by default
 - more horizontal padding on tooltip

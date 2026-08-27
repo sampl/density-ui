@@ -42,7 +42,7 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
       childrenStart,
       childrenEnd,
       active = false,
-      padding,
+      padding = true,
       size,
       className,
       ...listItemProps
@@ -70,7 +70,7 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
         data-dn-emphasis={emphasis}
         data-dn-clickable=""
         data-dn-radius={listItemDataProps["data-dn-radius"] ?? "sm"}
-        data-dn-padding={padding}
+        data-dn-padding={padding ? undefined : "false"}
         data-dn-size={size}
         data-dn-active={active ? "" : undefined}
         data-dn-reveal=""

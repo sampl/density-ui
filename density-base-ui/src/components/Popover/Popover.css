@@ -13,11 +13,17 @@
   display: grid;
   gap: var(--dn-size-current-gap);
   max-width: min(28rem, calc(100vw - 2rem));
-  padding: var(--dn-size-padding);
+  padding: calc(
+    var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor)
+  );
   background: var(--dn-color-surface);
   color: var(--dn-color-text);
   font-family: var(--dn-font-family);
   position: relative;
+}
+
+.dn-base-ui-popover-popup[data-dn-padding="false"] {
+  padding: 0;
 }
 
 .dn-base-ui-popover-popup > :first-child {

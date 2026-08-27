@@ -49,9 +49,9 @@ describe("Toast", () => {
     );
     expect(screen.getByRole("status").getAttribute("data-dn-depth")).toBe("4");
     expect(screen.getByRole("status").getAttribute("data-dn-size")).toBe("lg");
-    expect(screen.getByRole("status").getAttribute("data-dn-padding")).toBe(
-      "md",
-    );
+    expect(
+      screen.getByRole("status").getAttribute("data-dn-padding"),
+    ).toBeNull();
   });
 
   it("uses depth 4 by default", () => {

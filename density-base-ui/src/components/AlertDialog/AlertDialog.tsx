@@ -45,7 +45,7 @@ export const AlertDialog = (props: AlertDialogProps) => {
     dismissable = false,
     emphasis,
     size,
-    padding = "xl",
+    padding = true,
     ...rootProps
   } = props;
 
@@ -62,7 +62,7 @@ export const AlertDialog = (props: AlertDialogProps) => {
         <BaseAlertDialog.Popup
           className="dn-base-ui-alert-dialog-popup"
           data-dn-emphasis={emphasis}
-          data-dn-padding={padding}
+          data-dn-padding={padding ? undefined : "false"}
           data-dn-radius="sm"
           data-dn-shadow="md"
           data-dn-size={size}
@@ -94,7 +94,7 @@ export const AlertDialog = (props: AlertDialogProps) => {
             childrenStart={childrenStart}
             childrenEnd={childrenEnd}
             emphasis={emphasis}
-            padding="none"
+            padding={false}
             size={size}
           />
           {children}

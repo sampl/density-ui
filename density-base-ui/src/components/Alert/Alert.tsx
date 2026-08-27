@@ -33,7 +33,6 @@ export function Alert({
       className="dn-base-ui-alert"
       data-dn-color={color}
       data-dn-emphasis={emphasis}
-      data-dn-padding="md"
       data-dn-size={size}
       role="status"
     >

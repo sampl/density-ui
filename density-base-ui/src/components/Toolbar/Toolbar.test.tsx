@@ -19,8 +19,10 @@ describe("Toolbar", () => {
     expect(toolbar.getAttribute("data-dn-border")).toBe("none");
     expect(toolbar.hasAttribute("data-dn-size")).toBe(false);
     expect(toolbar.getAttribute("aria-label")).toBe("Document actions");
-    expect(toolbar?.getAttribute("data-dn-padding")).toBe("md");
-    expect(toolbar.style.padding).toBe("var(--dn-size-padding)");
+    expect(toolbar?.getAttribute("data-dn-padding")).toBeNull();
+    expect(toolbar.style.padding).toBe(
+      "calc(var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor))",
+    );
     expect(toolbar.style.gridTemplateColumns).toBe("1fr auto 1fr");
     expect(toolbar.style.gridTemplateRows).toBe("");
 
@@ -71,7 +73,7 @@ describe("Toolbar", () => {
       <Toolbar
         border="border"
         depth="3"
-        padding="none"
+        padding={false}
         ref={toolbarRef}
         size="lg"
       />,
@@ -81,9 +83,9 @@ describe("Toolbar", () => {
     expect(toolbarRef.current).toBe(toolbar);
     expect(toolbar.getAttribute("data-dn-depth")).toBe("3");
     expect(toolbar.getAttribute("data-dn-border")).toBe("border");
-    expect(toolbar.getAttribute("data-dn-padding")).toBe("none");
+    expect(toolbar.getAttribute("data-dn-padding")).toBe("false");
     expect(toolbar.getAttribute("data-dn-size")).toBe("lg");
-    expect(toolbar.style.padding).toBe("var(--dn-size-padding)");
+    expect(toolbar.style.padding).toBe("0px");
   });
 
   it("does not introduce a depth scope inside an emphasis scope", () => {

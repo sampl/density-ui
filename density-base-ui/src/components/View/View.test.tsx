@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
-import { densityGaps, densityPaddings } from "density-css/contract";
+import { densityGaps } from "density-css/contract";
 import { View } from "../../index";
 
 describe("View", () => {
@@ -9,7 +9,7 @@ describe("View", () => {
     const view = container.firstElementChild as HTMLElement;
     expect(view.getAttribute("data-dn-layout")).toBe("flex");
     expect(view.getAttribute("data-dn-orientation")).toBe("vertical");
-    expect(view.getAttribute("data-dn-padding")).toBe("md");
+    expect(view.getAttribute("data-dn-padding")).toBeNull();
     expect(view.hasAttribute("data-dn-gap")).toBe(false);
     expect(view.style.width).toBe("100%");
   });
@@ -22,10 +22,10 @@ describe("View", () => {
     );
   });
 
-  it.each(densityPaddings)("renders %s padding", (padding) => {
+  it.each([true, false] as const)("renders %s padding", (padding) => {
     const { container } = render(<View padding={padding} />);
     expect(container.firstElementChild?.getAttribute("data-dn-padding")).toBe(
-      padding,
+      padding ? null : "false",
     );
   });
 

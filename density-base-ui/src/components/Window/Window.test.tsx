@@ -4,22 +4,24 @@ import { Window } from "../../index";
 import { readFileSync } from "node:fs";
 
 describe("Window", () => {
-  it("uses a depth surface and medium padding by default", () => {
+  it("uses a depth surface and local padding by default", () => {
     render(<Window aria-label="App preview" role="img" />);
 
     const window = screen.getByRole("img", { name: "App preview" });
     expect(window.getAttribute("data-dn-depth")).toBe("1");
-    expect(window.getAttribute("data-dn-padding")).toBe("md");
+    expect(window.getAttribute("data-dn-padding")).toBeNull();
   });
 
   it("applies explicit padding", () => {
-    render(<Window aria-label="Flush app preview" role="img" padding="none" />);
+    render(
+      <Window aria-label="Flush app preview" role="img" padding={false} />,
+    );
 
     expect(
       screen
         .getByRole("img", { name: "Flush app preview" })
         .getAttribute("data-dn-padding"),
-    ).toBe("none");
+    ).toBe("false");
   });
 
   it("renders children inside the window shell", () => {

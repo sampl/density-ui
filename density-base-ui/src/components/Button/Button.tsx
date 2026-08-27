@@ -6,6 +6,7 @@ import type {
   DensityEmphasis,
   DensityHoverVisibility,
   DensityRadius,
+  DensityPadding,
   DensitySize,
 } from "density-css/contract";
 import "./Button.css";
@@ -15,6 +16,7 @@ export type ButtonColor = DensityColor;
 export type ButtonRadius = DensityRadius;
 export type ButtonSize = DensitySize;
 export type ButtonHoverVisibility = DensityHoverVisibility;
+export type ButtonPadding = DensityPadding;
 
 export type ButtonProps = BaseButtonProps & {
   color?: ButtonColor;
@@ -23,6 +25,7 @@ export type ButtonProps = BaseButtonProps & {
   selected?: boolean;
   radius?: ButtonRadius;
   square?: boolean;
+  padding?: ButtonPadding;
   hoverVisibility?: ButtonHoverVisibility;
 };
 
@@ -37,6 +40,7 @@ export const Button = React.forwardRef<
     selected = false,
     radius = "sm",
     square = false,
+    padding = true,
     hoverVisibility = "always",
     style,
     className,
@@ -69,6 +73,7 @@ export const Button = React.forwardRef<
       data-dn-clickable=""
       data-dn-radius={radius}
       data-dn-size={size}
+      data-dn-padding={padding ? undefined : "false"}
       data-selected={selected ? "" : undefined}
       data-dn-reveal-target={
         hoverVisibility === "always" ? undefined : hoverVisibility

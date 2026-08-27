@@ -76,5 +76,11 @@
 }
 
 :where([data-dn-layout]) {
-  padding: var(--dn-size-padding);
+  padding: calc(
+    var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor)
+  );
+}
+
+:where([data-dn-layout][data-dn-padding="false"]) {
+  padding: 0;
 }

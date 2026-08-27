@@ -33,7 +33,7 @@ export const PreviewCard = (props: PreviewCardProps) => {
     children,
     dismissable = false,
     onDismiss,
-    padding = "md",
+    padding = true,
     ...rootProps
   } = props;
 
@@ -44,7 +44,7 @@ export const PreviewCard = (props: PreviewCardProps) => {
         <BasePreviewCard.Positioner>
           <BasePreviewCard.Popup
             className="dn-base-ui-preview-card-popup"
-            data-dn-padding={padding}
+            data-dn-padding={padding ? undefined : "false"}
             data-dn-radius="sm"
             data-dn-shadow="md"
           >
@@ -56,7 +56,7 @@ export const PreviewCard = (props: PreviewCardProps) => {
                 onClick={onDismiss}
               />
             ) : null}
-            <Heading padding="none" title={title} subtitle={subtitle} />
+            <Heading padding={false} title={title} subtitle={subtitle} />
             {children}
           </BasePreviewCard.Popup>
         </BasePreviewCard.Positioner>

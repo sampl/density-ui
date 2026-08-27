@@ -1,12 +1,17 @@
 import * as React from "react";
 import { Input as BaseInput } from "@base-ui/react/input";
 import type { InputProps as BaseInputProps } from "@base-ui/react/input";
-import type { DensityEmphasis, DensitySize } from "density-css/contract";
+import type {
+  DensityEmphasis,
+  DensityPadding,
+  DensitySize,
+} from "density-css/contract";
 import { Field, type FieldOrientation } from "../Field/Field";
 import "./Input.css";
 
 export type InputEmphasis = DensityEmphasis;
 export type InputSize = DensitySize;
+export type InputPadding = DensityPadding;
 
 export type InputProps = Omit<BaseInputProps, "size"> & {
   label?: React.ReactNode;
@@ -15,6 +20,7 @@ export type InputProps = Omit<BaseInputProps, "size"> & {
   fieldOrientation?: FieldOrientation;
   emphasis?: InputEmphasis;
   size?: InputSize;
+  padding?: InputPadding;
 };
 
 export const Input = React.forwardRef<
@@ -28,6 +34,7 @@ export const Input = React.forwardRef<
     fieldOrientation,
     emphasis,
     size,
+    padding = true,
     className,
     ...inputProps
   } = props;
@@ -40,6 +47,7 @@ export const Input = React.forwardRef<
       data-dn-typable=""
       data-dn-radius="sm"
       data-dn-size={size}
+      data-dn-padding={padding ? undefined : "false"}
       {...inputProps}
     />
   );

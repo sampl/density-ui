@@ -45,7 +45,7 @@ export const Drawer = (props: DrawerProps) => {
     dismissable = false,
     emphasis,
     size,
-    padding = "xl",
+    padding = true,
     ...rootProps
   } = props;
 
@@ -63,7 +63,7 @@ export const Drawer = (props: DrawerProps) => {
           <BaseDrawer.Popup
             className="dn-base-ui-drawer-popup"
             data-dn-emphasis={emphasis}
-            data-dn-padding={padding}
+            data-dn-padding={padding ? undefined : "false"}
             data-dn-radius="sm"
             data-dn-shadow="md"
             data-dn-size={size}
@@ -102,7 +102,7 @@ export const Drawer = (props: DrawerProps) => {
                 childrenStart={childrenStart}
                 childrenEnd={childrenEnd}
                 emphasis={emphasis}
-                padding="none"
+                padding={false}
                 size={size}
               />
               {children}
