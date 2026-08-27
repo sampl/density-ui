@@ -13,7 +13,7 @@ const darkFilledTreatmentCases = [
 beforeAll(() => {
   const style = document.createElement("style");
   style.textContent = [
-    readFileSync("../density-css/src/theme.css", "utf8"),
+    readFileSync("../density-css/src/themes/density-modern.css", "utf8"),
     readFileSync("../density-css/src/typable.css", "utf8"),
   ].join("\n");
   document.head.append(style);
@@ -69,7 +69,10 @@ describe("typable styles", () => {
   });
 
   it("uses the translucent border fallback for dark primary inputs", () => {
-    const themeCss = readFileSync("../density-css/src/theme.css", "utf8");
+    const themeCss = readFileSync(
+      "../density-css/src/themes/density-modern.css",
+      "utf8",
+    );
     const darkTheme = themeCss.split(':where([data-dn-color-mode="dark"])')[1];
 
     expect(darkTheme).toContain(

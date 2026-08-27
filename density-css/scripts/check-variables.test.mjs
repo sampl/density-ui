@@ -10,10 +10,13 @@ import path from "node:path";
 import stylelint from "stylelint";
 import {
   inspectThemeVariables,
+  inspectThemes,
   inspectVariables,
   validateVariables,
 } from "./check-variables.mjs";
 import densityStylelintRule from "../stylelint-density-colors.mjs";
+import { inspectDensityTheme, validateDensityTheme } from "../theme-check.mjs";
+import { densityThemeVariableNames } from "../variables.mjs";
 
 const variable = (name) => ({
   name,
@@ -51,16 +54,39 @@ test("reports definition-only variables without failing validation", async () =>
   );
 });
 
-test("theme registry exactly matches theme.css declarations", async () => {
-  const report = await inspectThemeVariables();
+test("every built-in theme exactly matches the theme registry", async () => {
+  const themes = await inspectThemes();
 
-  assert.deepEqual(report.undocumentedDeclarations, []);
-  assert.deepEqual(report.imaginaryVariables, []);
+  assert.equal(themes.length, 2);
+  for (const { report } of themes) {
+    assert.deepEqual(report.undocumentedDeclarations, []);
+    assert.deepEqual(report.imaginaryVariables, []);
+  }
+});
+
+test("public theme checker accepts complete themes and reports contract drift", () => {
+  const completeTheme = `:root { ${densityThemeVariableNames
+    .map((name) => `${name}: initial;`)
+    .join(" ")} }`;
+
+  assert.deepEqual(validateDensityTheme(completeTheme).errors, []);
+  assert.deepEqual(
+    inspectDensityTheme(":root { --dn-unregistered: initial; }")
+      .undocumentedDeclarations,
+    ["--dn-unregistered"],
+  );
+  assert.throws(
+    () => validateDensityTheme(":root { --dn-unregistered: initial; }"),
+    /--dn-unregistered/,
+  );
 });
 
 test("themes expose semantic status colors and clickables scope their use", async () => {
   const [theme, internal, clickable] = await Promise.all([
-    readFile(new URL("../src/theme.css", import.meta.url), "utf8"),
+    readFile(
+      new URL("../src/themes/density-modern.css", import.meta.url),
+      "utf8",
+    ),
     readFile(new URL("../src/internal.css", import.meta.url), "utf8"),
     readFile(new URL("../src/clickable.css", import.meta.url), "utf8"),
   ]);
@@ -374,7 +400,10 @@ test("surface utilities expose every public border, radius, and shadow value", a
   const [contract, internal, theme] = await Promise.all([
     readFile(new URL("../contract.ts", import.meta.url), "utf8"),
     readFile(new URL("../src/internal.css", import.meta.url), "utf8"),
-    readFile(new URL("../src/theme.css", import.meta.url), "utf8"),
+    readFile(
+      new URL("../src/themes/density-modern.css", import.meta.url),
+      "utf8",
+    ),
   ]);
   const radiusValues = [
     "none",
@@ -426,7 +455,7 @@ test("surface utilities expose every public border, radius, and shadow value", a
 test("typables keep standard colors distinct from explicit primary emphasis", async () => {
   const sourceDirectory = new URL("../src/", import.meta.url);
   const [clickable, typable, theme] = await Promise.all(
-    ["clickable.css", "typable.css", "theme.css"].map((file) =>
+    ["clickable.css", "typable.css", "themes/density-modern.css"].map((file) =>
       readFile(new URL(file, sourceDirectory), "utf8"),
     ),
   );
@@ -466,7 +495,7 @@ test("typables keep standard colors distinct from explicit primary emphasis", as
 
 test("base ghost clickables use transparent depth-independent interaction overlays", async () => {
   const theme = await readFile(
-    new URL("../src/theme.css", import.meta.url),
+    new URL("../src/themes/density-modern.css", import.meta.url),
     "utf8",
   );
 

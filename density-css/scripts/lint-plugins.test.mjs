@@ -16,6 +16,9 @@ import { RuleTester } from "eslint";
 
 import densityEslintPlugin from "density-css/eslint-plugin";
 import densityStylelintPlugin from "density-css/stylelint-plugin";
+import { densityThemes } from "density-css/themes";
+import { validateDensityTheme } from "density-css/theme-check";
+import { densityThemeVariableNames } from "density-css/variables";
 
 test("publishes lint plugins through supported package exports", () => {
   assert.deepEqual(Object.keys(densityEslintPlugin.rules), [
@@ -24,6 +27,18 @@ test("publishes lint plugins through supported package exports", () => {
   ]);
   assert.equal(typeof densityStylelintPlugin, "object");
   assert.ok(densityStylelintPlugin.ruleName);
+  assert.deepEqual(densityThemes, [
+    { id: "density-modern", name: "Density Modern" },
+    { id: "density-acid", name: "Density Acid" },
+  ]);
+  assert.deepEqual(
+    validateDensityTheme(
+      `:root { ${densityThemeVariableNames
+        .map((name) => `${name}: initial;`)
+        .join(" ")} }`,
+    ).errors,
+    [],
+  );
 });
 
 test("packed package resolves both lint-plugin exports for a consumer", async () => {
@@ -75,7 +90,11 @@ test("packed package resolves both lint-plugin exports for a consumer", async ()
       [
         'import eslintPlugin from "density-css/eslint-plugin";',
         'import stylelintPlugin from "density-css/stylelint-plugin";',
-        "if (!eslintPlugin.rules || !stylelintPlugin.ruleName) process.exit(1);",
+        'import { densityThemes } from "density-css/themes";',
+        'import { validateDensityTheme } from "density-css/theme-check";',
+        'import { densityThemeVariableNames } from "density-css/variables";',
+        "validateDensityTheme(':root { ' + densityThemeVariableNames.map((name) => name + ': initial;').join(' ') + ' }');",
+        "if (!eslintPlugin.rules || !stylelintPlugin.ruleName || densityThemes.length !== 2) process.exit(1);",
       ].join("\n"),
     );
 

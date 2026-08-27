@@ -28,7 +28,10 @@ const controlSizeTokens = [
   "--dn-size-current-line",
 ] as const;
 
-const densityThemeCss = readFileSync("../density-css/src/theme.css", "utf8");
+const densityThemeCss = readFileSync(
+  "../density-css/src/themes/density-modern.css",
+  "utf8",
+);
 const densityInternalCss = readFileSync(
   "../density-css/src/internal.css",
   "utf8",

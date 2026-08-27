@@ -2,6 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { densityThemeVariables, densityVariables } from "../variables.mjs";
+import { inspectDensityTheme } from "../theme-check.mjs";
 
 const packageDirectory = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -10,7 +11,7 @@ const packageDirectory = path.resolve(
 const customPropertyPattern = /--[A-Za-z0-9_-]+/g;
 const declarationPattern = /(^|[;{]\s*)(--[A-Za-z0-9_-]+)\s*:/gm;
 const variableReferencePattern = /var\(\s*(--[A-Za-z0-9_-]+)/g;
-const themeFile = path.join(packageDirectory, "src", "theme.css");
+const themesDirectory = path.join(packageDirectory, "src", "themes");
 
 const stripComments = (source) => source.replaceAll(/\/\*[\s\S]*?\*\//g, "");
 
@@ -88,10 +89,14 @@ export const inspectVariables = async ({
 };
 
 export const inspectThemeVariables = async ({
-  sourceFile = themeFile,
+  sourceFile = path.join(themesDirectory, "density-modern.css"),
   variables = densityThemeVariables,
 } = {}) => {
   const source = stripComments(await readFile(sourceFile, "utf8"));
+  if (variables === densityThemeVariables) {
+    const report = inspectDensityTheme(source);
+    return { ...report, imaginaryVariables: report.missingDeclarations };
+  }
   const declarations = collectMatches(source, declarationPattern, 2);
   const documented = new Set(variables.map((variable) => variable.name));
 
@@ -105,11 +110,27 @@ export const inspectThemeVariables = async ({
   };
 };
 
+export const inspectThemes = async () => {
+  const files = (await readdir(themesDirectory, { withFileTypes: true }))
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".css"))
+    .map((entry) => path.join(themesDirectory, entry.name));
+
+  return Promise.all(
+    files.map(async (sourceFile) => ({
+      sourceFile,
+      report: await inspectThemeVariables({ sourceFile }),
+    })),
+  );
+};
+
 export const validateVariables = async (options) => {
-  const [report, themeReport] = await Promise.all([
+  const [report, themes] = await Promise.all([
     inspectVariables(options),
-    inspectThemeVariables(),
+    inspectThemes(),
   ]);
+  const themeErrors = themes.flatMap(({ sourceFile, report: themeReport }) =>
+    themeReport.errors.map((error) => `${path.basename(sourceFile)}\n${error}`),
+  );
   const errors = [
     formatList(
       "Custom properties must use the --dn- namespace",
@@ -127,16 +148,9 @@ export const validateVariables = async (options) => {
       "var() references without a declaration",
       report.undefinedReferences,
     ),
-    formatList(
-      "Theme CSS declarations missing from the theme registry",
-      themeReport.undocumentedDeclarations,
-    ),
-    formatList(
-      "Theme registry variables missing from theme.css",
-      themeReport.imaginaryVariables,
-    ),
+    ...themeErrors,
   ].filter(Boolean);
-  return { ...report, themeReport, errors };
+  return { ...report, themes, errors };
 };
 
 const printDefinitionOnlyReport = (definitionOnly) => {

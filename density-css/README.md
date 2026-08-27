@@ -20,6 +20,7 @@ Density CSS is icon-free by design. Put reusable icon primitives in `density-bas
 Density currently supports:
 
 - `data-dn-color-mode` for color mode: `light` or `dark`
+- `data-dn-theme` for a built-in theme: `density-modern` or `density-acid`
 - `data-dn-clickable` for an interactive control's themed background, border, foreground, focus, hover, active, selected, disabled, and semantic color states
 - `data-dn-typable` for a text-entry control's themed background, border, foreground, focus, and disabled states
 - `data-dn-emphasis` for clickable or typable emphasis: `primary`, `secondary`, `outline`, `ghost-primary`, `ghost-secondary`, or `ghost-tertiary`; the named ghost variants preserve ghost geometry with primary, secondary, or tertiary semantic foreground colors
@@ -46,7 +47,7 @@ Emphasis works the same way: `data-dn-emphasis` on an ancestor scopes clickable 
 
 A clickable without a local or inherited emphasis uses secondary colors for every interaction state.
 
-Light mode is the default, and `data-dn-color-mode="light"` or `data-dn-color-mode="dark"` can be set on any ancestor to theme that subtree.
+Density Modern is the default at the document root. Set `data-dn-theme="density-modern"` or `data-dn-theme="density-acid"` on an ancestor to theme that subtree. Light mode is the default, and `data-dn-color-mode="light"` or `data-dn-color-mode="dark"` can be set on the same theme host or a descendant to select its color mode.
 
 Button color variables are button-specific by emphasis, state, and channel so each `data-dn-emphasis` value can control its own background, text, border, and icon colors. Semantic colors combine with every emphasis: primary uses a bright status fill and inverted text, secondary uses the low-contrast status fill and status text, outline uses that same low-contrast fill with status text and outline, and ghost uses status text without a fill or outline. `ghost-secondary` and `ghost-tertiary` reuse the ghost interaction treatment and derive their foreground colors from `--dn-color-text-secondary` and `--dn-color-text-tertiary`.
 
@@ -75,7 +76,7 @@ Use `--dn-size-step-down-font` and `--dn-size-step-down-line` together for suppo
 ## Exports
 
 - A CSS file for the Density global styles, including a standard CSS reset
-- A theme token file containing every user-configurable custom property
+- Built-in `Density Modern` and `Density Acid` theme token files, plus metadata from `density-css/themes`
 - Focused CSS modules assembled by the global CSS entrypoint
 - A typed contract module for Density attribute values
 - Typed registries for all Density custom properties and the documented theme subset
@@ -103,14 +104,22 @@ Component packages may consume these custom properties from private stylesheets 
 
 Run all of these checks before changing the package:
 
-- `pnpm lint` enforces Density CSS conventions as errors for core maintainers. Every user-configurable custom property is declared in `src/theme.css`; `src/internal.css` contains only derived implementation variables and semantic attribute mappings. Other CSS files must use Density variables.
-- `pnpm check:variables` verifies that CSS declarations, `var()` references, both variable registries, and `theme.css` agree. `pnpm report:variables` lists declared variables that Density CSS does not currently reference; review it before removing or reclassifying definition-only configuration hooks.
+- `pnpm lint` enforces Density CSS conventions as errors for core maintainers. Every user-configurable custom property is declared in each `src/themes/*.css` file; `src/internal.css` contains only derived implementation variables and semantic attribute mappings. Other CSS files must use Density variables.
+- `pnpm check:variables` verifies that CSS declarations, `var()` references, both variable registries, and every built-in theme agree. `pnpm report:variables` lists declared variables that Density CSS does not currently reference; review it before removing or reclassifying definition-only configuration hooks.
 - `pnpm ts` type-checks the typed attribute contract and lint-plugin modules without emitting files.
 - `pnpm test` runs the variable-contract, Stylelint-rule, ESLint inline-style token, app UI text-style guardrail, and public lint-plugin tests with Vitest.
 - `pnpm check` runs the variable contract, linting, and type checks separately from the test suite. Use `pnpm check:variables` for the focused variable-contract command.
 - `pnpm spellcheck` checks package documentation and configuration spelling.
 
-Every custom property used by Density CSS must use the `--dn-*` namespace and appear in the `density-css/variables` registry. `densityThemeVariables` is the user-configurable subset and exactly matches the declarations in `src/theme.css`; `densityVariables` also includes internal derived variables for linting. `pnpm check:variables` verifies that CSS declarations, `var()` references, both registries, and `theme.css` agree. `pnpm report:variables` lists declared variables that Density CSS does not currently reference; review these before exposing or removing them.
+Every custom property used by Density CSS must use the `--dn-*` namespace and appear in the `density-css/variables` registry. `densityThemeVariables` is the user-configurable subset and exactly matches the declarations in every `src/themes/*.css` file; `densityVariables` also includes internal derived variables for linting. `pnpm check:variables` verifies that CSS declarations, `var()` references, both registries, and every built-in theme agree. `pnpm report:variables` lists declared variables that Density CSS does not currently reference; review these before exposing or removing them.
+
+Consumers can verify a theme stylesheet before loading it:
+
+```js
+import { validateDensityTheme } from "density-css/theme-check";
+
+validateDensityTheme(themeCssSource);
+```
 
 Consumers can install compatible `eslint` and `stylelint` versions with `density-css`, then opt into its plugins at warning level while adopting the system:
 
@@ -209,3 +218,4 @@ Clean/refactor
 
 - Separate the CSS reset into an optional export?
 - Alternate class-based API?
+- Add a theme builder UI on the Density website.

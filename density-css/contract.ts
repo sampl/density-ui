@@ -32,6 +32,9 @@ export type DensityColorMode = (typeof densityColorModes)[number];
 /** The DOM attribute that scopes a light or dark Density color mode. */
 export const densityColorModeAttribute = "data-dn-color-mode";
 
+/** The DOM attribute that selects an installed Density theme. */
+export const densityThemeAttribute = "data-dn-theme";
+
 export const densitySizes = [
   "2xs",
   "xs",

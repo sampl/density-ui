@@ -8,11 +8,11 @@ import { densityVariableNames } from "./variables.mjs";
 const ruleName = "density/no-rogue-tokens";
 const messages = stylelint.utils.ruleMessages(ruleName, {
   rejectedColor: (value) =>
-    `Unexpected literal color "${value}". Define color values in theme.css and use Density variables elsewhere.`,
+    `Unexpected literal color "${value}". Define color values in a theme file and use Density variables elsewhere.`,
   rejectedFontSize: (value) =>
-    `Unexpected literal font size "${value}". Define theme values in theme.css and use Density variables elsewhere.`,
+    `Unexpected literal font size "${value}". Define theme values in a theme file and use Density variables elsewhere.`,
   rejectedToken: (property) =>
-    `Unexpected token definition "${property}". Define theme tokens in theme.css.`,
+    `Unexpected token definition "${property}". Define theme tokens in a theme file.`,
   rejectedVariableNamespace: (property) =>
     `Unexpected custom property "${property}". Density custom properties must use the --dn- namespace.`,
   rejectedVariable: (property) =>
@@ -37,7 +37,9 @@ const variableReferencePattern = /var\(\s*(--[A-Za-z0-9_-]+)/g;
 const registeredVariables = new Set(densityVariableNames);
 
 const getFileName = (root) => root.source?.input.file ?? "";
-const isThemeFile = (fileName) => fileName.endsWith("theme.css");
+const isThemeFile = (fileName) =>
+  fileName.endsWith("theme.css") ||
+  fileName.replaceAll("\\", "/").includes("/themes/");
 const isSizeTokenFile = (fileName) =>
   isThemeFile(fileName) || fileName.endsWith("internal.css");
 

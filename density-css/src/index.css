@@ -5,8 +5,9 @@
 /* Dependencies */
 @import "modern-normalize/modern-normalize.css";
 
-/* Default theme */
-@import "./theme.css";
+/* Built-in themes */
+@import "./themes/density-modern.css";
+@import "./themes/density-acid.css";
 
 /* Core */
 @import "./internal.css";

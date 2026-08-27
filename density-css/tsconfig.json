@@ -7,6 +7,8 @@
   "include": [
     "contract.ts",
     "eslint-density-tokens.mjs",
-    "stylelint-density-colors.mjs"
+    "stylelint-density-colors.mjs",
+    "theme-check.mjs",
+    "themes.mjs"
   ]
 }

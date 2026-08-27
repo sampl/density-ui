@@ -8,6 +8,10 @@
     "contract.ts",
     "eslint-density-tokens.mjs",
     "stylelint-density-colors.mjs",
+    "theme-check.d.ts",
+    "theme-check.mjs",
+    "themes.d.ts",
+    "themes.mjs",
     "variables.d.ts",
     "variables.mjs",
     "README.md",
@@ -26,6 +30,22 @@
     "./variables": {
       "types": "./variables.d.ts",
       "import": "./variables.mjs"
+    },
+    "./themes": {
+      "types": "./themes.d.ts",
+      "import": "./themes.mjs"
+    },
+    "./theme-check": {
+      "types": "./theme-check.d.ts",
+      "import": "./theme-check.mjs"
+    },
+    "./themes/density-modern.css": {
+      "style": "./src/themes/density-modern.css",
+      "default": "./src/themes/density-modern.css"
+    },
+    "./themes/density-acid.css": {
+      "style": "./src/themes/density-acid.css",
+      "default": "./src/themes/density-acid.css"
     },
     "./eslint-plugin": {
       "import": "./eslint-density-tokens.mjs"
