@@ -216,6 +216,7 @@ Clean/refactor
 
 ### Later
 
+- Richer padding controls: semantic density levels like "wide, narrow, normal, none", inherited group control density
 - Separate the CSS reset into an optional export?
 - Alternate class-based API?
 - Add a theme builder UI on the Density website.
