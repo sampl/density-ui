@@ -912,8 +912,7 @@
 
 :where([data-dn-theme="density-acid"]) {
   --dn-font-family:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
+    "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   --dn-font-family-mono:
     "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   --dn-radius-2xs: 2px;

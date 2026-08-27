@@ -52,7 +52,7 @@ describe("ChatMessage", () => {
     expect(message?.hasAttribute("data-dn-size")).toBe(false);
     expect(content?.textContent).toBe("Agent reply");
     expect(chatMessageStyles).toMatch(
-      /\.dn-base-ui-chat-message-content\s*\{[^}]*font-size: var\(--dn-size-current-font\);[^}]*line-height: var\(--dn-size-current-line\);/s,
+      /\.dn-base-ui-chat-message-content\s*\{[^}]*font-family: var\(--dn-font-family\);[^}]*font-size: var\(--dn-size-current-font\);[^}]*line-height: var\(--dn-size-current-line\);/s,
     );
   });
 

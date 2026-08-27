@@ -1,4 +1,5 @@
 .dn-base-ui-chat-message-content {
+  font-family: var(--dn-font-family);
   font-size: var(--dn-size-current-font);
   line-height: var(--dn-size-current-line);
 }
