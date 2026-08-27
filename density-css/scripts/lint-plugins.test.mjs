@@ -28,8 +28,8 @@ test("publishes lint plugins through supported package exports", () => {
   assert.equal(typeof densityStylelintPlugin, "object");
   assert.ok(densityStylelintPlugin.ruleName);
   assert.deepEqual(densityThemes, [
-    { id: "density-modern", name: "Density Modern" },
-    { id: "density-acid", name: "Density Acid" },
+    { id: "density-modern", name: "Modern" },
+    { id: "density-acid", name: "Acid" },
   ]);
   assert.deepEqual(
     validateDensityTheme(
