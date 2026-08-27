@@ -47,8 +47,11 @@ export const densitySizes = [
 ] as const;
 export type DensitySize = (typeof densitySizes)[number];
 
-export const densityPaddings = ["none", ...densitySizes] as const;
-export type DensityPadding = (typeof densityPaddings)[number];
+/**
+ * Padding is a local component switch. Size determines the normal inset; a
+ * false value removes only the receiving component's inset.
+ */
+export type DensityPadding = boolean;
 
 export const densityGaps = ["none", ...densitySizes] as const;
 export type DensityGap = (typeof densityGaps)[number];

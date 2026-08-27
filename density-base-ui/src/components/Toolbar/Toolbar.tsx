@@ -55,7 +55,7 @@ export const Toolbar = React.forwardRef<HTMLDivElement, ToolbarProps>(
       depth,
       orientation = "horizontal",
       size,
-      padding = "md",
+      padding = true,
       style,
       ...toolbarProps
     } = props;
@@ -65,14 +65,16 @@ export const Toolbar = React.forwardRef<HTMLDivElement, ToolbarProps>(
         ref={ref}
         data-dn-border={border}
         data-dn-depth={depth}
-        data-dn-padding={padding}
+        data-dn-padding={padding ? undefined : "false"}
         data-dn-size={size}
         style={{
           ...style,
           ...(orientation === "horizontal"
             ? horizontalRootStyle
             : verticalRootStyle),
-          padding: "var(--dn-size-padding)",
+          padding: padding
+            ? "calc(var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor))"
+            : 0,
         }}
         {...toolbarProps}
       >

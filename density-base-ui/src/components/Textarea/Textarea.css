@@ -5,8 +5,14 @@
   height: auto;
   line-height: var(--dn-size-current-line);
   min-height: 4.75rem;
-  padding: calc(var(--dn-size-current-height) * 0.1875)
-    calc(var(--dn-size-current-height) * 0.25);
+  padding: calc(
+      var(--dn-size-current-height) * 0.1875 * var(--dn-padding-factor)
+    )
+    calc(var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor));
   resize: vertical;
   width: 100%;
+}
+
+.dn-base-ui-textarea[data-dn-padding="false"] {
+  padding: 0;
 }

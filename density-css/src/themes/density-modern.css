@@ -940,7 +940,7 @@
   --dn-shadow-3xl: 0 24px 56px var(--dn-color-card-shadow);
   /* Legacy alias for controls not yet migrated to data-dn-radius. */
   --dn-radius-control: var(--dn-radius-sm);
-  --dn-size-padding: 0.375rem;
+  --dn-padding-factor: 1;
   --dn-size-2xs-font: 0.6875rem;
   --dn-size-2xs-line: 0.875rem;
   --dn-size-xs-font: 0.75rem;

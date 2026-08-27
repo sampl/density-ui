@@ -91,7 +91,7 @@ describe("Tabs", () => {
     ).toBe("SettingsClose");
   });
 
-  it("keeps block tab wrappers flush by default and forwards explicit padding", () => {
+  it("uses padding only for the tab-list wrapper", () => {
     const { rerender } = render(
       <Tabs
         aria-label="Project sections"
@@ -105,6 +105,11 @@ describe("Tabs", () => {
     expect(tabList.hasAttribute("data-dn-padding")).toBe(false);
     expect(tabList.classList.contains("dn-base-ui-tabs-list")).toBe(true);
     expect((tabList as HTMLElement).style.padding).toBe("");
+    expect(
+      screen
+        .getByRole("tab", { name: "Overview" })
+        .hasAttribute("data-dn-padding"),
+    ).toBe(false);
     expect(tabsStyles).toMatch(
       /\.dn-base-ui-tabs-list\s*\{[^}]*width:\s*100%;/s,
     );
@@ -113,15 +118,20 @@ describe("Tabs", () => {
       <Tabs
         aria-label="Project sections"
         items={items}
-        padding="md"
+        padding={false}
         tabStyle="block"
         value="overview"
       />,
     );
 
     expect(screen.getByRole("tablist").getAttribute("data-dn-padding")).toBe(
-      "md",
+      "false",
     );
+    expect(
+      screen
+        .getByRole("tab", { name: "Overview" })
+        .hasAttribute("data-dn-padding"),
+    ).toBe(false);
   });
 
   it("gives only the selected block tab its parent depth", () => {

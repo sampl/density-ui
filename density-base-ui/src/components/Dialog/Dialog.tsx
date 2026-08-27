@@ -45,7 +45,7 @@ export const Dialog = (props: DialogProps) => {
     dismissable = false,
     emphasis,
     size,
-    padding = "xl",
+    padding = true,
     ...rootProps
   } = props;
 
@@ -62,7 +62,7 @@ export const Dialog = (props: DialogProps) => {
         <BaseDialog.Popup
           className="dn-base-ui-dialog-popup"
           data-dn-emphasis={emphasis}
-          data-dn-padding={padding}
+          data-dn-padding={padding ? undefined : "false"}
           data-dn-radius="sm"
           data-dn-shadow="md"
           data-dn-size={size}
@@ -92,7 +92,7 @@ export const Dialog = (props: DialogProps) => {
             childrenStart={childrenStart}
             childrenEnd={childrenEnd}
             emphasis={emphasis}
-            padding="none"
+            padding={false}
             size={size}
           />
           {children}

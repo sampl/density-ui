@@ -81,7 +81,7 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
       childrenStart,
       childrenEnd,
       optionsContent,
-      padding = "md",
+      padding = true,
       submitEmphasis = emphasis ?? "primary",
       rows = 1,
       style,
@@ -90,7 +90,7 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
     const borderedDataProps = border
       ? {
           "data-dn-emphasis": emphasis,
-          "data-dn-padding": padding,
+          "data-dn-padding": padding ? undefined : "false",
           "data-dn-radius": "sm",
           "data-dn-typable": "",
           "data-dn-size": size,
@@ -98,7 +98,13 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
       : {
           "data-dn-size": size,
         };
-    const borderedStyle = border ? { padding: "var(--dn-size-padding)" } : null;
+    const borderedStyle = border
+      ? {
+          padding: padding
+            ? "calc(var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor))"
+            : 0,
+        }
+      : null;
 
     return (
       <div {...borderedDataProps} style={{ ...wrapperStyle, ...borderedStyle }}>

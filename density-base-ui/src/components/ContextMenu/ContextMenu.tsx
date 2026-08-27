@@ -44,7 +44,7 @@ export const ContextMenu = (props: ContextMenuProps) => {
     items,
     size,
     depth = "1",
-    padding = "sm",
+    padding = true,
     ...rootProps
   } = props;
 
@@ -56,7 +56,8 @@ export const ContextMenu = (props: ContextMenuProps) => {
           <BaseContextMenu.Popup
             className="dn-base-ui-context-menu-popup"
             data-dn-depth={depth}
-            data-dn-padding={padding}
+            data-dn-padding={padding ? undefined : "false"}
+            data-dn-size={size}
             data-dn-radius="sm"
             data-dn-shadow="md"
           >

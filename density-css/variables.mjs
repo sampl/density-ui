@@ -238,9 +238,10 @@ const themeFoundationVariables = [
     visibility: "public",
   }),
   createVariable({
-    name: "--dn-size-padding",
+    name: "--dn-padding-factor",
     category: "Sizing and typography",
-    description: "Configures the default layout padding.",
+    description:
+      "Scales normal component padding without changing control height.",
     owner: "src/themes/*.css",
     visibility: "public",
   }),

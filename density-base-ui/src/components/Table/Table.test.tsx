@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
-import { densityPaddings } from "density-css/contract";
 import { Table } from "../../index";
 
 const columns = [
@@ -49,18 +48,18 @@ describe("Table", () => {
     );
   });
 
-  it("defaults wrapper padding to none and cell padding to md", () => {
+  it("defaults outer padding off and dense cell padding on", () => {
     render(<Table columns={columns} rows={rows} />);
 
     const table = screen.getByRole("table");
     const wrapper = table.closest(".dn-base-ui-table-wrapper") as HTMLElement;
 
-    expect(wrapper.getAttribute("data-dn-padding")).toBe("none");
+    expect(wrapper.getAttribute("data-dn-padding")).toBe("false");
     for (const header of screen.getAllByRole("columnheader")) {
-      expect(header.getAttribute("data-dn-padding")).toBe("md");
+      expect(header.getAttribute("data-dn-padding")).toBeNull();
     }
     for (const cell of screen.getAllByRole("cell")) {
-      expect(cell.getAttribute("data-dn-padding")).toBe("md");
+      expect(cell.getAttribute("data-dn-padding")).toBeNull();
     }
   });
 
@@ -68,10 +67,10 @@ describe("Table", () => {
     render(
       <Table
         columns={columns}
-        padding="xl"
+        padding
         rows={[
           {
-            name: { content: "Ada Lovelace", padding: "none" },
+            name: { content: "Ada Lovelace", padding: false },
             role: "Engineer",
           },
         ]}
@@ -81,20 +80,20 @@ describe("Table", () => {
     const table = screen.getByRole("table");
     const wrapper = table.closest(".dn-base-ui-table-wrapper") as HTMLElement;
 
-    expect(wrapper.getAttribute("data-dn-padding")).toBe("xl");
+    expect(wrapper.getAttribute("data-dn-padding")).toBeNull();
     expect(
       screen
         .getByRole("cell", { name: "Ada Lovelace" })
         .getAttribute("data-dn-padding"),
-    ).toBe("none");
+    ).toBe("false");
     expect(
       screen
         .getByRole("cell", { name: "Engineer" })
         .getAttribute("data-dn-padding"),
-    ).toBe("md");
+    ).toBeNull();
   });
 
-  it.each(densityPaddings)("renders %s cell padding", (padding) => {
+  it.each([true, false] as const)("renders %s cell padding", (padding) => {
     render(
       <Table
         columns={columns}
@@ -108,7 +107,7 @@ describe("Table", () => {
       screen
         .getByRole("cell", { name: "Ada Lovelace" })
         .getAttribute("data-dn-padding"),
-    ).toBe(padding);
+    ).toBe(padding ? null : "false");
   });
 
   it("keeps React element cells distinct from cell descriptors", () => {
@@ -166,17 +165,17 @@ describe("Table", () => {
     );
   });
 
-  it("consumes Density padding tokens for wrapper and cells", () => {
+  it("uses private size-and-factor padding ratios for wrapper and cells", () => {
     const tableStyles = readFileSync(
       "./src/components/Table/Table.css",
       "utf8",
     );
 
     expect(tableStyles).toMatch(
-      /\.dn-base-ui-table-wrapper\s*\{[^}]*padding: var\(--dn-size-padding\);/s,
+      /\.dn-base-ui-table-wrapper\s*\{[^}]*padding:\s*calc\(\s*var\(--dn-size-current-height\) \* 0\.25 \* var\(--dn-padding-factor\)\s*\);/s,
     );
     expect(tableStyles).toMatch(
-      /\.dn-base-ui-table :is\(th, td\)\s*\{[^}]*padding: var\(--dn-size-padding\);/s,
+      /\.dn-base-ui-table :is\(th, td\)\s*\{[^}]*padding:\s*calc\(\s*var\(--dn-size-current-height\) \* 0\.125 \* var\(--dn-padding-factor\)/s,
     );
   });
 

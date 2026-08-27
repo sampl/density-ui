@@ -58,7 +58,7 @@ describe("Alert", () => {
     const alert = screen.getByRole("status");
 
     expect(alert.hasAttribute("data-dn-size")).toBe(false);
-    expect(alert.getAttribute("data-dn-padding")).toBe("md");
+    expect(alert.getAttribute("data-dn-padding")).toBeNull();
     expect(alertStyles).toMatch(
       /\.dn-base-ui-alert\s*\{[^}]*font-family: var\(--dn-font-family\);[^}]*font-size: var\(--dn-size-current-font\);[^}]*line-height: var\(--dn-size-current-line\);/s,
     );
@@ -66,14 +66,14 @@ describe("Alert", () => {
 
   it("keeps its built-in padding when an ancestor removes padding", () => {
     render(
-      <div data-dn-padding="none">
+      <div data-dn-padding="false">
         <Alert>Message</Alert>
       </div>,
     );
 
-    expect(screen.getByRole("status").getAttribute("data-dn-padding")).toBe(
-      "md",
-    );
+    expect(
+      screen.getByRole("status").getAttribute("data-dn-padding"),
+    ).toBeNull();
   });
 
   it("allows an explicit alert size to override its parent size scope", () => {

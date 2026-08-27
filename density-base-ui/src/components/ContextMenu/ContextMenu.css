@@ -3,10 +3,16 @@
   display: grid;
   gap: calc(var(--dn-size-current-gap) * 0.35);
   min-width: calc(var(--dn-size-current-height) * 6);
-  padding: var(--dn-size-padding);
+  padding: calc(
+    var(--dn-size-current-height) * 0.1875 * var(--dn-padding-factor)
+  );
   background: var(--dn-color-surface);
   color: var(--dn-color-text);
   font-family: var(--dn-font-family);
+}
+
+.dn-base-ui-context-menu-popup[data-dn-padding="false"] {
+  padding: 0;
 }
 
 .dn-base-ui-context-menu-item {

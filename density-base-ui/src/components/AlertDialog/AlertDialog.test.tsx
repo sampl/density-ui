@@ -36,7 +36,7 @@ describe("AlertDialog", () => {
     const dialog = await screen.findByRole("alertdialog", {
       name: "Delete project",
     });
-    expect(dialog.getAttribute("data-dn-padding")).toBe("xl");
+    expect(dialog.getAttribute("data-dn-padding")).toBeNull();
     expect(dialog.getAttribute("data-dn-depth")).toBeNull();
     expect(dialog.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(dialog.getAttribute("data-dn-size")).toBe("lg");
@@ -46,7 +46,7 @@ describe("AlertDialog", () => {
     const title = screen.getByText("Delete project");
     const description = screen.getByText("This cannot be undone");
     const heading = title.closest(".dn-base-ui-heading");
-    expect(heading?.getAttribute("data-dn-padding")).toBe("none");
+    expect(heading?.getAttribute("data-dn-padding")).toBe("false");
     expect(heading?.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(heading?.getAttribute("data-dn-size")).toBe("lg");
     expect(heading?.contains(description)).toBe(true);
@@ -105,7 +105,7 @@ describe("AlertDialog", () => {
       <AlertDialog
         trigger={<button type="button">Open flush alert</button>}
         title="Flush alert"
-        padding="none"
+        padding={false}
       >
         Flush content
       </AlertDialog>,
@@ -117,7 +117,7 @@ describe("AlertDialog", () => {
       (
         await screen.findByRole("alertdialog", { name: "Flush alert" })
       ).getAttribute("data-dn-padding"),
-    ).toBe("none");
+    ).toBe("false");
   });
 
   it("renders a controlled alert dialog without a trigger", async () => {

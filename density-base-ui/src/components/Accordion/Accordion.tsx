@@ -48,9 +48,9 @@ export const Accordion = React.forwardRef<
   const {
     items,
     headerDepth = "1",
-    headerPadding = "3xl",
+    headerPadding = true,
     panelDepth = "2",
-    panelPadding = "sm",
+    panelPadding = true,
     border = true,
     fill = false,
     size,
@@ -101,7 +101,7 @@ export const Accordion = React.forwardRef<
                 data-dn-border={border ? "border" : "none"}
                 data-dn-clickable=""
                 data-dn-emphasis="ghost-primary"
-                data-dn-padding={headerPadding}
+                data-dn-padding={headerPadding ? undefined : "false"}
                 data-dn-radius="none"
               >
                 {chevronPosition === "start" || item.childrenStart != null ? (

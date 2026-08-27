@@ -59,9 +59,14 @@
   font-size: var(--dn-size-current-font);
   height: var(--dn-size-current-height);
   line-height: var(--dn-size-current-line);
-  padding: 0 calc(var(--dn-size-current-height) * 0.3125);
+  padding: 0
+    calc(var(--dn-size-current-height) * 0.3125 * var(--dn-padding-factor));
   text-align: left;
   text-decoration: none;
+}
+
+.dn-base-ui-navigation-control[data-dn-padding="false"] {
+  padding: 0;
 }
 
 .dn-base-ui-navigation-control-has-start,

@@ -41,7 +41,7 @@ describe("Combobox", () => {
       /\.dn-base-ui-combobox-popup\s*\{[^}]*font-family:\s*var\(--dn-font-family\)/s,
     );
     expect(styles).toMatch(
-      /\.dn-base-ui-combobox-popup\s*\{[^}]*padding:\s*var\(--dn-size-padding\)/s,
+      /\.dn-base-ui-combobox-popup\s*\{[^}]*padding:\s*calc\(\s*var\(--dn-size-current-height\)/s,
     );
   });
 
@@ -63,6 +63,12 @@ describe("Combobox", () => {
     expect(input.getAttribute("placeholder")).toBe("Pick density");
 
     await user.type(input, "comfort");
+    const emptyStatus = screen.getByRole("status");
+    expect(emptyStatus.textContent).toBe("");
+    expect(
+      emptyStatus.querySelector(".dn-base-ui-combobox-empty-message"),
+    ).toBeNull();
+
     const comfortableOption = await screen.findByRole("option", {
       name: "Comfortable",
     });
@@ -70,7 +76,7 @@ describe("Combobox", () => {
       comfortableOption
         .closest(".dn-base-ui-combobox-popup")
         ?.getAttribute("data-dn-padding"),
-    ).toBe("sm");
+    ).toBeNull();
     expect(comfortableOption.hasAttribute("data-dn-clickable")).toBe(true);
     expect(
       comfortableOption.classList.contains("dn-base-ui-combobox-item"),
@@ -87,6 +93,12 @@ describe("Combobox", () => {
     await user.type(input, "missing");
 
     expect(await screen.findByText("No density found")).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toBe("No density found");
+    expect(
+      screen
+        .getByRole("status")
+        .querySelector(".dn-base-ui-combobox-empty-message"),
+    ).toBeTruthy();
   });
 
   it("does not call onValueChange for disabled options", async () => {
@@ -122,7 +134,7 @@ describe("Combobox", () => {
         items={densityItems}
         placeholder="Pick density"
         value=""
-        padding="none"
+        padding={false}
       />,
     );
 
@@ -132,7 +144,10 @@ describe("Combobox", () => {
       (await screen.findByRole("option", { name: "Compact" }))
         .closest(".dn-base-ui-combobox-popup")
         ?.getAttribute("data-dn-padding"),
-    ).toBe("none");
+    ).toBe("false");
+    expect(screen.getByRole("combobox").hasAttribute("data-dn-padding")).toBe(
+      false,
+    );
   });
 
   it("applies emphasis only to the input trigger", async () => {

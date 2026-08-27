@@ -73,6 +73,7 @@ export type ComboboxProps = React.ComponentPropsWithoutRef<
   emptyLabel?: React.ReactNode;
   emphasis?: ComboboxInputEmphasis;
   size?: ComboboxInputSize;
+  /** Controls the popup surface inset. */
   padding?: ComboboxPadding;
 };
 
@@ -87,7 +88,7 @@ export const Combobox = (props: ComboboxProps) => {
     emptyLabel = "No results",
     emphasis,
     size,
-    padding = "sm",
+    padding = true,
     id,
     "aria-describedby": ariaDescribedBy,
     "aria-labelledby": ariaLabelledBy,
@@ -125,10 +126,13 @@ export const Combobox = (props: ComboboxProps) => {
             className="dn-base-ui-combobox-popup"
             data-dn-radius="sm"
             data-dn-shadow="md"
-            data-dn-padding={padding}
+            data-dn-padding={padding ? undefined : "false"}
+            data-dn-size={size}
           >
             <BaseCombobox.Empty className="dn-base-ui-combobox-empty">
-              {emptyLabel}
+              <div className="dn-base-ui-combobox-empty-message">
+                {emptyLabel}
+              </div>
             </BaseCombobox.Empty>
             <BaseCombobox.List className="dn-base-ui-combobox-list">
               {(item: ComboboxItem) => (

@@ -65,7 +65,7 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
     },
     ref,
   ) {
-    const resolvedPadding = padding ?? "md";
+    const resolvedPadding = padding ?? true;
     return (
       <View
         ref={ref}
@@ -77,7 +77,7 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
         style={style}
         orientation={orientation}
         padding={resolvedPadding}
-        data-dn-size={size}
+        size={size}
         {...panelProps}
       >
         {dismissable ? (

@@ -19,9 +19,9 @@ describe("Tooltip", () => {
 
     expect(
       (await screen.findByText("More information"))
-        .closest("[data-dn-padding]")
+        .closest(".dn-base-ui-tooltip-popup")
         ?.getAttribute("data-dn-padding"),
-    ).toBe("sm");
+    ).toBeNull();
     expect(
       (await screen.findByText("More information"))
         .closest(".dn-base-ui-tooltip-popup")

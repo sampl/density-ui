@@ -1,6 +1,7 @@
 import type {
   DensityDepth,
   DensityGap,
+  DensityPadding,
   DensitySize,
 } from "density-css/contract";
 import * as React from "react";
@@ -30,6 +31,7 @@ export type NavigationProps = Omit<
   size?: DensitySize;
   variant?: NavigationVariant;
   gap?: DensityGap;
+  padding?: DensityPadding;
 };
 
 const getClassName = (className: string | undefined) =>
@@ -68,7 +70,8 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
       onActiveIdChange,
       orientation = "horizontal",
       depth: densityDepth = "1",
-      size: densitySize = "md",
+      size: densitySize,
+      padding = true,
       variant = "button",
       gap,
       className,
@@ -98,6 +101,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
             "data-dn-navigation-variant": variant,
             "data-dn-radius": "sm",
             "data-dn-size": densitySize,
+            "data-dn-padding": padding ? undefined : "false",
             className: getItemControlClassName(item),
           };
 

@@ -28,7 +28,7 @@ Density currently supports:
 - `data-dn-font-family` for local numeric typography: `default` or `mono`
 - `data-dn-depth` for background depth: `1`, `2`, `3`, `4`, `5`, `6`, or `7`
 - `data-dn-size` for control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
-- `data-dn-padding` for layout inset: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
+- `data-dn-padding="false"` removes a component's own inset. Normal inset follows inherited size and the theme `--dn-padding-factor`.
 - `data-dn-gap` for layout spacing: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`
 - `data-dn-border` for a layout-safe surface outline: `none` or `border`
 - `data-dn-radius` for corner radius: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, or `full`
@@ -41,7 +41,7 @@ Density currently supports:
 - `data-dn-mac-traffic-lights` and `data-dn-mac-traffic-light` for macOS-style window controls
 - `data-dn-debug-mode` on `body` for visual diagnostics of Density attributes
 
-The root size is `md`. Set `data-dn-size` on an ancestor to scope its light-DOM descendants; it directly sets inheritable `font-size` and `line-height`, so raw text and custom elements inherit the selected typography. Nested scopes replace the inherited current and step-down context, and an explicit child `data-dn-size` overrides its nearest ancestor. Each scope also exposes current and one-step-down typography and control variables, with `2xs` clamped to itself. Size-aware rules read the direct current variables rather than root aliases, so scopes do not freeze at the root value. Base UI's controls additionally consume these variables for control height and built-in padding, while field labels and hints use the step-down typography context. Clickables and single-line typables at the same size use the same minimum height; multiline text fields share the typography while keeping multiline sizing. `data-dn-padding` remains an independent explicit padding primitive and does not follow a size scope automatically. `data-dn-font-family` similarly sets inheritable `font-family` for its light-DOM descendants.
+The root size is `md`. Set `data-dn-size` on an ancestor to scope its light-DOM descendants; it directly sets inheritable `font-size` and `line-height`, so raw text and custom elements inherit the selected typography. Nested scopes replace the inherited current and step-down context, and an explicit child `data-dn-size` overrides its nearest ancestor. Each scope also exposes current and one-step-down typography and control variables, with `2xs` clamped to itself. Size-aware rules read the direct current variables rather than root aliases, so scopes do not freeze at the root value. Base UI controls consume these variables for control height and their component-owned inset, while field labels and hints use the step-down typography context. Clickables and single-line typables at the same size use the same minimum height; multiline text fields share the typography while keeping multiline sizing. Normal component padding follows the receiving component's inherited size and `--dn-padding-factor`; `data-dn-padding="false"` affects only that component's inset, never descendant padding. `data-dn-font-family` similarly sets inheritable `font-family` for its light-DOM descendants.
 
 Emphasis works the same way: `data-dn-emphasis` on an ancestor scopes clickable and typable light-DOM descendants, nested scopes replace the inherited aliases, and an explicit child attribute overrides its nearest ancestor. Emphasis aliases resolve against the descendant's color-mode context instead of retaining a light-mode value from an outer scope. Size and emphasis scopes do not cross React portals or Shadow DOM boundaries, so overlay content must receive explicit context when it renders outside its trigger subtree.
 
@@ -65,7 +65,7 @@ Set all generic surface borders, corner radii, and shadows with `data-dn-border`
 
 Clickable and typable elements use the standard `sm` radius when no explicit `data-dn-radius` is present; an explicit radius attribute always takes precedence.
 
-A panel is deliberately layout-neutral: it does not set `display`, padding, gap, or a size of its own. It is intended to become a resizable sub-window in complex UIs. Give it the layout mode and any spacing it needs. `data-dn-gap` writes the CSS `gap` property on that element; `data-dn-padding` selects the `--dn-size-padding` inset token for a component that consumes it. Neither attribute currently follows the nearest `data-dn-size` scope automatically.
+A panel is deliberately layout-neutral: it does not set `display`, padding, gap, or a size of its own. It is intended to become a resizable sub-window in complex UIs. Give it the layout mode and any spacing it needs. `data-dn-gap` writes the CSS `gap` property on that element. Padding is component-owned: components derive their normal inset from the nearest size scope and the theme factor, and may expose `data-dn-padding="false"` for a local flush override.
 
 Reveal hosts show `hover` targets and hide `not-hover` targets while hovered or focus-within. Hidden targets use `display: none`, so they leave page layout and are unavailable to keyboard and assistive-technology users until revealed. On touch-first devices both target types remain visible.
 
@@ -81,7 +81,7 @@ Use `--dn-size-step-down-font` and `--dn-size-step-down-line` together for suppo
 - A typed contract module for Density attribute values
 - Typed registries for all Density custom properties and the documented theme subset
 - Attribute-driven interaction primitives: `[data-dn-clickable]` and `[data-dn-typable]`
-- Composable surface attributes for depth, border, radius, shadow, padding, gap, size, and layout
+- Composable surface attributes for depth, border, radius, shadow, gap, size, and layout, plus a local boolean padding override
 - Component-local CSS for semantic anatomy such as tabs, tables, content, badges, separators, and overlays
 - Light and dark color mode variables through `[data-dn-color-mode]`
 - Semantic status color variables and aliases through `[data-dn-color]`
@@ -89,7 +89,7 @@ Use `--dn-size-step-down-font` and `--dn-size-step-down-line` together for suppo
 - Background depth styles from `[data-dn-depth="1"]` through `[data-dn-depth="7"]`
 - Clickable and typable controls support `[data-dn-emphasis]`
 - Clickable and typable controls support `[data-dn-size]`; component-local text follows the surrounding size context
-- View layouts consume the inset token selected by `[data-dn-padding]`; `[data-dn-gap]` writes an explicit CSS `gap` value on a layout container. A View without an explicit gap uses the current size scope's gap. Grid View orientation selects `grid-auto-flow`, while wrapping only applies to flex layouts.
+- View layouts derive normal inset from their current size scope and `--dn-padding-factor`; `[data-dn-padding="false"]` makes only that View flush. `[data-dn-gap]` writes an explicit CSS `gap` value on a layout container. A View without an explicit gap uses the current size scope's gap. Grid View orientation selects `grid-auto-flow`, while wrapping only applies to flex layouts.
 - Any element can use `[data-dn-border]`, `[data-dn-radius]`, and `[data-dn-shadow]` for generic surface border, corner-radius, and elevation styles
 - Any element can use `[data-dn-reveal]` with descendant `[data-dn-reveal-target]` values for hover/focus visibility that removes hidden targets from layout
 - Input-like controls share focus, disabled, size typography, and textarea sizing behavior
@@ -226,7 +226,7 @@ Clean/refactor
 
 ### Later
 
-- Richer padding controls: semantic density levels like "wide, narrow, normal, none", inherited group control density
+- Richer padding controls: semantic density levels like "wide, narrow, normal, none", per-axis public props, inherited group control density, and public component padding-ratio configuration
 - Separate the CSS reset into an optional export?
 - Alternate class-based API?
 - Add a theme builder UI on the Density website.

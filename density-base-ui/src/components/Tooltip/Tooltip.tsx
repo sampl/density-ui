@@ -14,7 +14,7 @@ export type TooltipProps = React.ComponentPropsWithoutRef<
 };
 
 export const Tooltip = (props: TooltipProps) => {
-  const { trigger, content, padding = "sm", ...rootProps } = props;
+  const { trigger, content, padding = true, ...rootProps } = props;
 
   return (
     <BaseTooltip.Provider>
@@ -24,7 +24,7 @@ export const Tooltip = (props: TooltipProps) => {
           <BaseTooltip.Positioner className="dn-base-ui-tooltip-positioner">
             <BaseTooltip.Popup
               className="dn-base-ui-tooltip-popup"
-              data-dn-padding={padding}
+              data-dn-padding={padding ? undefined : "false"}
               data-dn-radius="full"
             >
               <BaseTooltip.Arrow className="dn-base-ui-tooltip-arrow" />

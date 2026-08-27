@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { densityGaps, densityPaddings } from "density-css/contract";
+import { densityGaps } from "density-css/contract";
 import { Panel } from "../../index";
 import { vi } from "vitest";
 
@@ -27,20 +27,20 @@ describe("Panel", () => {
     const panel = container.firstElementChild as HTMLElement;
     expect(panel.getAttribute("data-dn-depth")).toBe("2");
     expect(panel.getAttribute("data-dn-size")).toBe("xl");
-    expect(panel.getAttribute("data-dn-padding")).toBe("md");
+    expect(panel.getAttribute("data-dn-padding")).toBeNull();
     expect(panel.getAttribute("data-dn-border")).toBe("border");
     expect(panel.style.boxShadow).toBe("");
   });
 
   it("renders an explicit flush layout without a border", () => {
     const { container } = render(
-      <Panel border="none" padding="none">
+      <Panel border="none" padding={false}>
         Status content
       </Panel>,
     );
 
     const panel = container.firstElementChild as HTMLElement;
-    expect(panel.getAttribute("data-dn-padding")).toBe("none");
+    expect(panel.getAttribute("data-dn-padding")).toBe("false");
     expect(panel.getAttribute("data-dn-border")).toBe("none");
   });
 
@@ -78,13 +78,15 @@ describe("Panel", () => {
     expect(panel.getAttribute("data-dn-orientation")).toBe("vertical");
   });
 
-  it.each(densityPaddings)(
+  it.each([true, false] as const)(
     "resolves %s padding independently from its size",
     (padding) => {
       const { container } = render(<Panel padding={padding} size="xs" />);
 
       const panel = container.firstElementChild as HTMLElement;
-      expect(panel.getAttribute("data-dn-padding")).toBe(padding);
+      expect(panel.getAttribute("data-dn-padding")).toBe(
+        padding ? null : "false",
+      );
     },
   );
 

@@ -10,7 +10,13 @@
   font-size: var(--dn-size-step-down-font);
   line-height: var(--dn-size-step-down-line);
   max-width: 20rem;
-  padding: var(--dn-size-padding);
+  padding: calc(
+    var(--dn-size-current-height) * 0.1875 * var(--dn-padding-factor)
+  );
+}
+
+.dn-base-ui-tooltip-popup[data-dn-padding="false"] {
+  padding: 0;
 }
 
 .dn-base-ui-tooltip-arrow {

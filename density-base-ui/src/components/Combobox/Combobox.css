@@ -4,8 +4,10 @@
   line-height: var(--dn-size-current-line);
   min-height: var(--dn-size-current-height);
   min-width: 0;
-  padding: calc(var(--dn-size-current-height) * 0.1875)
-    calc(var(--dn-size-current-height) * 0.25);
+  padding: calc(
+      var(--dn-size-current-height) * 0.1875 * var(--dn-padding-factor)
+    )
+    calc(var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor));
   width: 100%;
 }
 
@@ -15,12 +17,18 @@
   min-width: var(--anchor-width);
   max-width: min(24rem, calc(100vw - 2rem));
   max-height: min(20rem, calc(100vh - 2rem));
-  padding: var(--dn-size-padding);
+  padding: calc(
+    var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor)
+  );
   overflow-y: auto;
   overscroll-behavior: contain;
   color: var(--dn-color-text);
   background: var(--dn-color-surface);
   font-family: var(--dn-font-family);
+}
+
+.dn-base-ui-combobox-popup[data-dn-padding="false"] {
+  padding: 0;
 }
 
 .dn-base-ui-combobox-list {
@@ -39,7 +47,7 @@
   color: var(--dn-color-accent);
 }
 
-.dn-base-ui-combobox-empty {
+.dn-base-ui-combobox-empty-message {
   color: var(--dn-color-text-secondary);
   font-size: var(--dn-size-current-font);
   line-height: var(--dn-size-current-line);

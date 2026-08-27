@@ -39,7 +39,6 @@ export function Toast({
       className="dn-base-ui-toast"
       data-dn-color={color}
       data-dn-depth={depth}
-      data-dn-padding="md"
       data-dn-radius="sm"
       data-dn-shadow="md"
       data-dn-size={size}

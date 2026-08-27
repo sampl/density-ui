@@ -3,8 +3,14 @@
   display: grid;
   column-gap: var(--dn-size-current-gap);
   grid-template-columns: auto minmax(0, 1fr) auto;
-  padding: var(--dn-size-padding);
+  padding: calc(
+    var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor)
+  );
   width: 100%;
+}
+
+.dn-base-ui-heading[data-dn-padding="false"] {
+  padding: 0;
 }
 
 .dn-base-ui-heading-content {
