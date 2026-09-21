@@ -7,7 +7,6 @@ Use the current source workflow:
 ```bash
 git clone https://github.com/sampl/density-ui.git
 cd density-ui
-git submodule update --init --recursive
 pnpm install
 ```
 

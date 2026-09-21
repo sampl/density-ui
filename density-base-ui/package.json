@@ -31,7 +31,7 @@
     "preview:test": "vitest run --config vitest.preview.config.ts",
     "preview:lint": "eslint preview",
     "preview:spellcheck": "cspell --config cspell.config.yaml preview --no-progress",
-    "preview:format:check": "prettier --ignore-path ../../../.prettierignore --ignore-unknown --check preview",
+    "preview:format:check": "prettier --ignore-path ../.prettierignore --ignore-unknown --check preview",
     "check:icons": "node scripts/check-third-party-icons.mjs",
     "check:component-api": "node scripts/check-component-api.mjs",
     "check:legacy-density-attributes": "node scripts/check-legacy-density-attributes.mjs",
@@ -43,8 +43,8 @@
     "lint": "eslint . && stylelint \"src/**/*.css\"",
     "spellcheck": "cspell . --no-progress",
     "test": "vitest run",
-    "format": "prettier --ignore-path ../../../.prettierignore --ignore-unknown --write .",
-    "format:check": "prettier --ignore-path ../../../.prettierignore --ignore-unknown --check ."
+    "format": "prettier --ignore-path ../.prettierignore --ignore-unknown --write .",
+    "format:check": "prettier --ignore-path ../.prettierignore --ignore-unknown --check ."
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
@@ -69,6 +69,7 @@
     "@testing-library/user-event": "^14.6.3",
     "@vitejs/plugin-react": "^4.5.2",
     "@types/d3": "^7.4.3",
+    "@types/node": "^22.0.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "eslint": "^9.39.2",

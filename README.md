@@ -10,6 +10,31 @@ The main package for Density, a design system for data-dense user interfaces. Th
 
 The `density-base-ui` preview and the root-level `density-examples` package are internal development dashboards. `density-www` is the user-facing Density website and documentation.
 
+## Setup
+
+This repository uses Node.js 22 and pnpm 9.
+
+```bash
+git clone https://github.com/sampl/density-ui.git
+cd density-ui
+pnpm install
+```
+
+Density CSS and Density Base UI are the current workspace packages. Examples and the website remain in Directed until their later migration phases.
+
+## Validation
+
+Run the workspace checks from the repository root:
+
+```bash
+pnpm ts
+pnpm lint
+pnpm spellcheck
+pnpm format:check
+pnpm test
+pnpm check
+```
+
 ## File conventions
 
 Use `.mjs` at Node/ESM boundaries: configuration, CLI and build/check scripts, public ESM exports, static-data generation, and Vitest test files that need Node facilities. Use TypeScript for UI and application code.

@@ -1,0 +1,12 @@
+node_modules/
+pnpm-lock.yaml
+dist/
+build/
+coverage/
+preview/dist/
+*.min.js
+*.min.css
+*.bundle.js
+.env*
+*.log
+.DS_Store

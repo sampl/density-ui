@@ -164,6 +164,7 @@ Future components should keep the public API high-level:
   - `pnpm lint` — ESLint enforces Base UI's controlled-component contract as an error; Stylelint and the Density CSS ESLint plugin report hard-coded colors and font sizes as warnings while the token contract settles. It also rejects direct reusable `border`, `border-radius`, and `box-shadow` CSS declarations; its small allowlist covers documented anatomy and state exceptions.
   - `pnpm test` — runs all tests with Vitest: component tests use jsdom and Testing Library, while script tests use Vitest's Node environment. Runtime tests are split into focused component files, with shared field-label integration coverage kept together. Drawer has coverage for its popup presentation, padding, and content structure.
   - `pnpm check` — separately verifies the generated component API, legacy attributes, custom-property usage, surface utilities, tab slots, and third-party icons.
+  - `pnpm format:check` — verifies Prettier formatting without changing files.
   - `pnpm spellcheck`
 
 - Consumers that want Density token guidance:

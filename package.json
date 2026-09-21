@@ -1,0 +1,23 @@
+{
+  "name": "density-ui",
+  "version": "0.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "packageManager": "pnpm@9.15.5",
+  "scripts": {
+    "ts": "pnpm --filter density-css run ts && pnpm --filter density-base-ui run ts",
+    "lint": "pnpm --filter density-css run lint && pnpm --filter density-base-ui run lint",
+    "spellcheck": "pnpm --filter density-css run spellcheck && pnpm --filter density-base-ui run spellcheck",
+    "format": "pnpm --filter density-css run format && pnpm --filter density-base-ui run format",
+    "format:check": "pnpm --filter density-css run format:check && pnpm --filter density-base-ui run format:check",
+    "test": "pnpm --filter density-css run test && pnpm --filter density-base-ui run test",
+    "check": "pnpm --filter density-css run check && pnpm --filter density-base-ui run check",
+    "validate": "pnpm ts && pnpm lint && pnpm spellcheck && pnpm format:check && pnpm test && pnpm check"
+  },
+  "devDependencies": {
+    "cspell": "^7.3.7",
+    "prettier": "^3.9.6"
+  }
+}
