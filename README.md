@@ -7,8 +7,9 @@ The main package for Density, a design system for data-dense user interfaces. Th
 - `/density-css` - shared token and attribute-driven presentation API for Density
 - `/density-base-ui` - accessible React components that consume Density CSS and own their Base UI-specific anatomy styles
 - `/density-base-ui/preview` - Vite source for the internal `density-base-ui` component preview; run `pnpm preview` in `density-base-ui` to inspect every built component and its representative variants
+- `/density-examples` - internal Vite development dashboard with complete product-surface examples
 
-The `density-base-ui` preview and the root-level `density-examples` package are internal development dashboards. `density-www` is the user-facing Density website and documentation.
+The `density-base-ui` preview and `density-examples` are internal development dashboards.
 
 ## Setup
 
@@ -20,7 +21,7 @@ cd density-ui
 pnpm install
 ```
 
-Density CSS and Density Base UI are the current workspace packages. Examples and the website remain in Directed until their later migration phases.
+Density CSS, Density Base UI, and Density examples are workspace packages.
 
 ## Validation
 

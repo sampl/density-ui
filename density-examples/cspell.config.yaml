@@ -1,0 +1,20 @@
+version: "0.2"
+language: en
+words:
+  - Lagerfeld
+  - lucide
+  - gridlines
+  - collab
+  - intraday
+  - sparkline
+  - sparklines
+  - Amara
+  - Theo
+  - Priya
+  - Okafor
+  - Mateo
+  - northstar
+  - dismissable
+  - evals
+ignorePaths:
+  - dist

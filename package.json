@@ -7,13 +7,13 @@
   },
   "packageManager": "pnpm@9.15.5",
   "scripts": {
-    "ts": "pnpm --filter density-css run ts && pnpm --filter density-base-ui run ts",
-    "lint": "pnpm --filter density-css run lint && pnpm --filter density-base-ui run lint",
-    "spellcheck": "pnpm --filter density-css run spellcheck && pnpm --filter density-base-ui run spellcheck",
-    "format": "pnpm --filter density-css run format && pnpm --filter density-base-ui run format",
-    "format:check": "pnpm --filter density-css run format:check && pnpm --filter density-base-ui run format:check",
-    "test": "pnpm --filter density-css run test && pnpm --filter density-base-ui run test",
-    "check": "pnpm --filter density-css run check && pnpm --filter density-base-ui run check",
+    "ts": "pnpm --filter density-css run ts && pnpm --filter density-base-ui run ts && pnpm --filter density-examples run ts",
+    "lint": "pnpm --filter density-css run lint && pnpm --filter density-base-ui run lint && pnpm --filter density-examples run lint",
+    "spellcheck": "pnpm --filter density-css run spellcheck && pnpm --filter density-base-ui run spellcheck && pnpm --filter density-examples run spellcheck",
+    "format": "pnpm --filter density-css run format && pnpm --filter density-base-ui run format && pnpm --filter density-examples run format",
+    "format:check": "pnpm --filter density-css run format:check && pnpm --filter density-base-ui run format:check && pnpm --filter density-examples run format:check",
+    "test": "pnpm --filter density-css run test && pnpm --filter density-base-ui run test && pnpm --filter density-examples run test",
+    "check": "pnpm --filter density-css run check && pnpm --filter density-base-ui run check && pnpm --filter density-examples run check",
     "validate": "pnpm ts && pnpm lint && pnpm spellcheck && pnpm format:check && pnpm test && pnpm check"
   },
   "devDependencies": {

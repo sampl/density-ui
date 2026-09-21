@@ -1,0 +1,118 @@
+import type { ComponentType } from "react";
+
+import AiChatAppExample from "./AiChatAppExample";
+import ContentDashboardExample from "./ContentDashboardExample";
+import DawExample from "./DawExample";
+import DatabaseAdminExample from "./DatabaseAdminExample";
+import IdeExample from "./IdeExample";
+import MetricsDashboardExample from "./MetricsDashboardExample";
+import StockTradingExample from "./StockTradingExample";
+import VideoEditorExample from "./VideoEditorExample";
+
+export type ExampleId =
+  | "code-editor-ide"
+  | "digital-audio-workstation"
+  | "video-editor"
+  | "stock-trading-tool"
+  | "ai-chat-app"
+  | "metrics-dashboard"
+  | "content-dashboard-cms"
+  | "database-administration";
+
+export type Example = {
+  id: ExampleId;
+  title: string;
+  summary: string;
+  explanation: string;
+  secret?: true;
+  component: ComponentType;
+};
+
+export const allExamples: readonly Example[] = [
+  {
+    id: "code-editor-ide",
+    title: "Code editor (IDE)",
+    summary:
+      "A compact workspace for editing code, reviewing files, and scanning tool panels.",
+    explanation:
+      "This example shows how Density handles a technical workspace with persistent navigation, stacked panels, compact controls, and an editor surface that stays readable without wasting space.",
+    component: IdeExample,
+  },
+  {
+    id: "digital-audio-workstation",
+    secret: true,
+    title: "Audio workstation (DAW)",
+    summary:
+      "A music production interface with tracks, meters, controls, and timeline density.",
+    explanation:
+      "This example uses an audio workstation to stress-test horizontal timelines, repeated track controls, nested toolbars, and signal-heavy status surfaces.",
+    component: DawExample,
+  },
+  {
+    id: "video-editor",
+    secret: true,
+    title: "Video editor",
+    summary:
+      "A media editing layout with preview, timeline, inspector, and asset controls.",
+    explanation:
+      "This example focuses on creative tooling where the primary canvas, editing timeline, and side panels all need to remain available at once.",
+    component: VideoEditorExample,
+  },
+  {
+    id: "stock-trading-tool",
+    title: "Trading terminal",
+    summary:
+      "A financial workspace for market data, charts, orders, and portfolio context.",
+    explanation:
+      "This example explores dense financial UI with tabular data, chart context, rapid scanning, and high-contrast state changes.",
+    component: StockTradingExample,
+  },
+  {
+    id: "ai-chat-app",
+    title: "AI chat",
+    summary:
+      "A chat product surface with conversation history, model controls, and output panes.",
+    explanation:
+      "This example shows how conversational products can support focused reading while keeping project context, controls, and generated artifacts close at hand.",
+    component: AiChatAppExample,
+  },
+  {
+    id: "metrics-dashboard",
+    title: "Metrics dashboard",
+    summary:
+      "An operations dashboard for service health, incidents, alerts, and live metrics.",
+    explanation:
+      "This example shows a Grafana-style monitoring surface with dense charts, alert context, time controls, and scan-friendly status panels.",
+    component: MetricsDashboardExample,
+  },
+  {
+    id: "content-dashboard-cms",
+    secret: true,
+    title: "Content dashboard (CMS)",
+    summary:
+      "An editorial workspace for planning, reviewing, publishing, and tracking content.",
+    explanation:
+      "This example shows a content management dashboard with editorial queues, publishing controls, analytics, and review status all visible in one dense workspace.",
+    component: ContentDashboardExample,
+  },
+  {
+    id: "database-administration",
+    secret: true,
+    title: "Database administration",
+    summary:
+      "A database workspace for building queries, scanning records, and inspecting row details.",
+    explanation:
+      "This example shows how Density supports database administration with persistent navigation, schema hierarchy, stacked query and table panels, and a compact record inspector.",
+    component: DatabaseAdminExample,
+  },
+];
+
+export const publicExamples = allExamples.filter((example) => !example.secret);
+
+export function getExampleById(id: string): Example | undefined {
+  return allExamples.find((example) => example.id === id);
+}
+
+export function getPublicExampleById(id: string): Example | undefined {
+  return publicExamples.find((example) => example.id === id);
+}

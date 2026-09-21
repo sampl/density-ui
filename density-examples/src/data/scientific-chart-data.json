@@ -1,0 +1,204 @@
+{
+  "telemetryLatencySamples": [
+    78, 81, 83, 85, 87, 89, 91, 94, 101, 104, 106, 108, 110, 112, 114, 116, 118,
+    120, 123, 129, 132, 134, 136, 138, 140, 142, 144, 147, 185, 189, 192, 196,
+    200, 306, 323, 341, 466, 503
+  ],
+  "exoplanetTransitObservations": [
+    {
+      "x": -6.16,
+      "y": 100.12,
+      "label": "Infrared observation at -6 hours"
+    },
+    {
+      "x": -6,
+      "y": 99.96,
+      "label": "Visible observation at -6 hours"
+    },
+    {
+      "x": -5.84,
+      "y": 100.07,
+      "label": "Ultraviolet observation at -6 hours"
+    },
+    {
+      "x": -5.16,
+      "y": 100.02,
+      "label": "Infrared observation at -5 hours"
+    },
+    {
+      "x": -5,
+      "y": 100.19,
+      "label": "Visible observation at -5 hours"
+    },
+    {
+      "x": -4.84,
+      "y": 100.05,
+      "label": "Ultraviolet observation at -5 hours"
+    },
+    {
+      "x": -4.16,
+      "y": 99.96,
+      "label": "Infrared observation at -4 hours"
+    },
+    {
+      "x": -4,
+      "y": 99.79,
+      "label": "Visible observation at -4 hours"
+    },
+    {
+      "x": -3.84,
+      "y": 99.93,
+      "label": "Ultraviolet observation at -4 hours"
+    },
+    {
+      "x": -3.16,
+      "y": 99.92,
+      "label": "Infrared observation at -3 hours"
+    },
+    {
+      "x": -3,
+      "y": 99.76,
+      "label": "Visible observation at -3 hours"
+    },
+    {
+      "x": -2.84,
+      "y": 99.87,
+      "label": "Ultraviolet observation at -3 hours"
+    },
+    {
+      "x": -2.16,
+      "y": 98.62,
+      "label": "Infrared observation at -2 hours"
+    },
+    {
+      "x": -2,
+      "y": 98.79,
+      "label": "Visible observation at -2 hours"
+    },
+    {
+      "x": -1.84,
+      "y": 98.65,
+      "label": "Ultraviolet observation at -2 hours"
+    },
+    {
+      "x": -1.16,
+      "y": 97.36,
+      "label": "Infrared observation at -1 hours"
+    },
+    {
+      "x": -1,
+      "y": 97.19,
+      "label": "Visible observation at -1 hours"
+    },
+    {
+      "x": -0.84,
+      "y": 97.33,
+      "label": "Ultraviolet observation at -1 hours"
+    },
+    {
+      "x": -0.16,
+      "y": 96.92,
+      "label": "Infrared observation at 0 hours"
+    },
+    {
+      "x": 0,
+      "y": 96.76,
+      "label": "Visible observation at 0 hours"
+    },
+    {
+      "x": 0.16,
+      "y": 96.87,
+      "label": "Ultraviolet observation at 0 hours"
+    },
+    {
+      "x": 0.84,
+      "y": 97.32,
+      "label": "Infrared observation at 1 hours"
+    },
+    {
+      "x": 1,
+      "y": 97.49,
+      "label": "Visible observation at 1 hours"
+    },
+    {
+      "x": 1.16,
+      "y": 97.35,
+      "label": "Ultraviolet observation at 1 hours"
+    },
+    {
+      "x": 1.84,
+      "y": 98.86,
+      "label": "Infrared observation at 2 hours"
+    },
+    {
+      "x": 2,
+      "y": 98.69,
+      "label": "Visible observation at 2 hours"
+    },
+    {
+      "x": 2.16,
+      "y": 98.83,
+      "label": "Ultraviolet observation at 2 hours"
+    },
+    {
+      "x": 2.84,
+      "y": 99.82,
+      "label": "Infrared observation at 3 hours"
+    },
+    {
+      "x": 3,
+      "y": 99.66,
+      "label": "Visible observation at 3 hours"
+    },
+    {
+      "x": 3.16,
+      "y": 99.77,
+      "label": "Ultraviolet observation at 3 hours"
+    },
+    {
+      "x": 3.84,
+      "y": 99.92,
+      "label": "Infrared observation at 4 hours"
+    },
+    {
+      "x": 4,
+      "y": 100.09,
+      "label": "Visible observation at 4 hours"
+    },
+    {
+      "x": 4.16,
+      "y": 99.95,
+      "label": "Ultraviolet observation at 4 hours"
+    },
+    {
+      "x": 4.84,
+      "y": 100.16,
+      "label": "Infrared observation at 5 hours"
+    },
+    {
+      "x": 5,
+      "y": 99.99,
+      "label": "Visible observation at 5 hours"
+    },
+    {
+      "x": 5.16,
+      "y": 100.13,
+      "label": "Ultraviolet observation at 5 hours"
+    },
+    {
+      "x": 5.84,
+      "y": 100.02,
+      "label": "Infrared observation at 6 hours"
+    },
+    {
+      "x": 6,
+      "y": 99.86,
+      "label": "Visible observation at 6 hours"
+    },
+    {
+      "x": 6.16,
+      "y": 99.97,
+      "label": "Ultraviolet observation at 6 hours"
+    }
+  ]
+}

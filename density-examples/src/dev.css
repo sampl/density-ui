@@ -1,0 +1,87 @@
+:root {
+  color: #1a1a1a;
+  font-family: system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #ddd;
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+.example-browser {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.example-list {
+  padding: 1rem;
+}
+
+.example-list h1 {
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.example-list-section:first-of-type {
+  margin-top: 1rem;
+}
+
+.example-list-section + .example-list-section {
+  margin-top: 1rem;
+}
+
+.example-list-section h2 {
+  color: #606060;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin: 0 0 0.375rem;
+  text-transform: uppercase;
+}
+
+.example-list-items {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.example-list-item {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 400;
+  padding: 0;
+  text-align: left;
+}
+
+.example-list-item[aria-pressed="true"] {
+  font-weight: 700;
+}
+
+.example-list-item-title {
+  display: block;
+}
+
+.example-preview {
+  min-width: 0;
+  overflow: auto;
+  padding: 1rem;
+}
+
+@media (max-width: 48rem) {
+  .example-browser {
+    grid-template-columns: 1fr;
+  }
+
+  .example-list {
+    border: 0;
+  }
+}
