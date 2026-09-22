@@ -1,0 +1,51 @@
+---
+title: Field
+description: Use Density's shared form field wrapper.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import FieldErrorExample from "@/components/examples/components/field/FieldErrorExample";
+import FieldExample from "@/components/examples/components/field/FieldExample";
+import FieldOrientationExample from "@/components/examples/components/field/FieldOrientationExample";
+import fieldErrorExampleCode from "@/components/examples/components/field/FieldErrorExample.tsx?raw";
+import fieldExampleCode from "@/components/examples/components/field/FieldExample.tsx?raw";
+import fieldOrientationExampleCode from "@/components/examples/components/field/FieldOrientationExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Field
+
+Field wraps one control with a Density label, optional hint, and shared field layout.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <FieldExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={fieldExampleCode} />
+
+## Orientation
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <FieldOrientationExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={fieldOrientationExampleCode} />
+
+## Error
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <FieldErrorExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={fieldErrorExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Field" />
+</Fragment>
+</DocsTabs>

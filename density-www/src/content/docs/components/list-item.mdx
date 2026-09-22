@@ -1,0 +1,95 @@
+---
+title: ListItem
+description: Use Density's list item utility for button-like rows.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ListItemExample from "@/components/examples/components/list-item/ListItemExample";
+import ListItemSizeExample from "@/components/examples/components/list-item/ListItemSizeExample";
+import ListItemEndContentExample from "@/components/examples/components/list-item/ListItemEndContentExample";
+import ListItemSubtitleExample from "@/components/examples/components/list-item/ListItemSubtitleExample";
+import ListItemStartContentExample from "@/components/examples/components/list-item/ListItemStartContentExample";
+import ListItemKitchenSinkExample from "@/components/examples/components/list-item/ListItemKitchenSinkExample";
+import ListItemHoverVisibilityExample from "@/components/examples/components/list-item/ListItemHoverVisibilityExample";
+import listItemExampleCode from "@/components/examples/components/list-item/ListItemExample.tsx?raw";
+import listItemSizeExampleCode from "@/components/examples/components/list-item/ListItemSizeExample.tsx?raw";
+import listItemEndContentExampleCode from "@/components/examples/components/list-item/ListItemEndContentExample.tsx?raw";
+import listItemSubtitleExampleCode from "@/components/examples/components/list-item/ListItemSubtitleExample.tsx?raw";
+import listItemStartContentExampleCode from "@/components/examples/components/list-item/ListItemStartContentExample.tsx?raw";
+import listItemKitchenSinkExampleCode from "@/components/examples/components/list-item/ListItemKitchenSinkExample.tsx?raw";
+import listItemHoverVisibilityExampleCode from "@/components/examples/components/list-item/ListItemHoverVisibilityExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# ListItem
+
+ListItem renders a compact, full-width ghost row in normal flow with a title, optional subtitle, and optional start and end slots. It always uses Density's clickable interaction primitive. Subtitles render one size smaller than the ListItem size, clamped at `2xs`.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ListItemExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={listItemExampleCode} />
+
+## Content and element
+
+#### Icons on the right
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ListItemEndContentExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={listItemEndContentExampleCode} />
+
+#### Hover visibility
+
+ListItem is a reveal host. Give a descendant in either slot `hoverVisibility="hover"` to show it while the row is hovered or contains keyboard focus, or `hoverVisibility="not-hover"` to hide it then. On touch-first devices, both remain visible.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ListItemHoverVisibilityExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={listItemHoverVisibilityExampleCode} />
+
+#### Text below
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ListItemSubtitleExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={listItemSubtitleExampleCode} />
+
+#### Icons on the left
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ListItemStartContentExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={listItemStartContentExampleCode} />
+
+#### Kitchen sink
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ListItemKitchenSinkExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={listItemKitchenSinkExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ListItemSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={listItemSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="ListItem" />
+</Fragment>
+</DocsTabs>

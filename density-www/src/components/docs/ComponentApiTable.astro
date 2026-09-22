@@ -1,0 +1,143 @@
+---
+import { componentApiMetadata } from "density-base-ui/component-api";
+import { Check } from "lucide-react";
+
+type Props = {
+  component: string;
+};
+
+const { component } = Astro.props;
+const componentMetadata = componentApiMetadata.components.find(
+  (candidate) => candidate.name === component,
+);
+
+if (!componentMetadata) {
+  throw new Error(`Missing generated API metadata for ${component}.`);
+}
+
+const densityProps = componentMetadata.props;
+const passthrough = componentMetadata.passthrough;
+
+function passthroughSourcesLabel(sources: string[]): string {
+  return sources
+    .map((source) =>
+      source === "base-ui"
+        ? "Base UI"
+        : source === "native"
+          ? "native"
+          : "external",
+    )
+    .join(", ");
+}
+
+function uniqueValues(values: string[]): string[] {
+  return [...new Set(values)];
+}
+
+function renderedAsLabel(
+  renderedAs: { kind: "attribute" | "style"; name: string } | undefined,
+): string {
+  return renderedAs
+    ? renderedAs.kind === "attribute"
+      ? `Attribute: ${renderedAs.name}`
+      : `Style: ${renderedAs.name}`
+    : "—";
+}
+---
+
+<table class="component-api-table" aria-label={`${component} props`}>
+  <thead>
+    <tr>
+          <th>Prop</th>
+          <th>Values</th>
+          <th>Required</th>
+      <th>Default</th>
+      <th>Behavior</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      densityProps.map((prop) => (
+        <tr>
+          <td>
+            <code>{prop.name}</code>
+          </td>
+          <td class="api-values">
+            {prop.values ? (
+              uniqueValues(prop.values).map((value, index) => (
+                <Fragment>
+                  {index > 0 && ", "}
+                  <code>{value}</code>
+                </Fragment>
+              ))
+            ) : (
+              <code>{prop.type}</code>
+            )}
+          </td>
+          <td>
+            {prop.required ? (
+              <span class="component-api-required">
+                <Check aria-hidden="true" size={14} strokeWidth={1.75} />
+                <span class="component-api-visually-hidden">Required</span>
+              </span>
+            ) : (
+              <span class="component-api-visually-hidden">Not required</span>
+            )}
+          </td>
+          <td>{prop.defaultValue ?? "—"}</td>
+          <td>{renderedAsLabel(prop.renderedAs)}</td>
+          <td>{prop.description ?? "—"}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  .component-api-table :global(td) {
+    font-size: var(--text-size-sm);
+    line-height: 1.4;
+  }
+
+  .component-api-table :global(th),
+  .component-api-table :global(td) {
+    padding-block: 8px;
+  }
+
+  .api-values {
+    white-space: normal;
+  }
+
+  .api-values :global(code) {
+    white-space: nowrap;
+  }
+
+  .component-api-required {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .component-api-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+
+{
+  passthrough && (
+    <>
+      <p>
+        {passthrough.description ??
+          `This component also accepts props from ${passthroughSourcesLabel(passthrough.sources)} APIs. They are passed through and intentionally kept out of this focused Density API table.`}
+      </p>
+    </>
+  )
+}

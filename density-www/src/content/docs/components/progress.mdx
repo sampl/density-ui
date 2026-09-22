@@ -1,0 +1,55 @@
+---
+title: Progress
+description: Show progress for a determinate or indeterminate task.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ProgressExample from "@/components/examples/components/progress/ProgressExample";
+import ProgressEmphasisExample from "@/components/examples/components/progress/ProgressEmphasisExample";
+import ProgressSizeExample from "@/components/examples/components/progress/ProgressSizeExample";
+import ProgressValueExample from "@/components/examples/components/progress/ProgressValueExample";
+import progressExampleCode from "@/components/examples/components/progress/ProgressExample.tsx?raw";
+import progressEmphasisExampleCode from "@/components/examples/components/progress/ProgressEmphasisExample.tsx?raw";
+import progressSizeExampleCode from "@/components/examples/components/progress/ProgressSizeExample.tsx?raw";
+import progressValueExampleCode from "@/components/examples/components/progress/ProgressValueExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Progress
+
+Progress composes Base UI progress primitives with Density size and emphasis attributes.
+Secondary retains the neutral filled track, while outline leaves its track transparent and draws a border.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ProgressExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={progressExampleCode} />
+
+## Value
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ProgressValueExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={progressValueExampleCode} />
+## Emphasis
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ProgressEmphasisExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={progressEmphasisExampleCode} />
+## Size
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ProgressSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={progressSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Progress" />
+</Fragment>
+</DocsTabs>

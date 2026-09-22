@@ -1,0 +1,77 @@
+---
+title: Indicator
+description: Use Density Indicator as a decorative dot or swatch in compact status and chart UI.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import IndicatorColorExample from "@/components/examples/components/indicator/IndicatorColorExample";
+import IndicatorCompositionExample from "@/components/examples/components/indicator/IndicatorCompositionExample";
+import IndicatorExample from "@/components/examples/components/indicator/IndicatorExample";
+import IndicatorSizeExample from "@/components/examples/components/indicator/IndicatorSizeExample";
+import IndicatorStyleExample from "@/components/examples/components/indicator/IndicatorStyleExample";
+import indicatorColorExampleCode from "@/components/examples/components/indicator/IndicatorColorExample.tsx?raw";
+import indicatorCompositionExampleCode from "@/components/examples/components/indicator/IndicatorCompositionExample.tsx?raw";
+import indicatorExampleCode from "@/components/examples/components/indicator/IndicatorExample.tsx?raw";
+import indicatorSizeExampleCode from "@/components/examples/components/indicator/IndicatorSizeExample.tsx?raw";
+import indicatorStyleExampleCode from "@/components/examples/components/indicator/IndicatorStyleExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Indicator
+
+Indicator renders a decorative marker that inherits the current text color.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <IndicatorExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={indicatorExampleCode} />
+
+Indicator is decorative and always renders with `aria-hidden="true"`.
+
+## Color
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <IndicatorColorExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={indicatorColorExampleCode} />
+
+## Style
+
+Use the default `dot` style for status markers. Set `indicatorStyle="swatch"` for a slightly larger rounded square, such as a chart series marker.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <IndicatorStyleExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={indicatorStyleExampleCode} />
+
+## In controls
+
+Use Indicator with a text label inside controls and status labels.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <IndicatorCompositionExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={indicatorCompositionExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <IndicatorSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={indicatorSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Indicator" />
+</Fragment>
+</DocsTabs>

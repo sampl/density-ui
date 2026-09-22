@@ -1,0 +1,13 @@
+{
+  "extends": ["../tsconfig.json", "astro/tsconfigs/strict"],
+  "compilerOptions": {
+    // Override the repo root @/* alias, which points at another package.
+    // Density resolves @/* from this package's src directory.
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    }
+  },
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist"]
+}

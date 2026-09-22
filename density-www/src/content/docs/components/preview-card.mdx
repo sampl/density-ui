@@ -1,0 +1,51 @@
+---
+title: PreviewCard
+description: Use Density's Base UI preview card wrapper.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import PreviewCardExample from "@/components/examples/components/preview-card/PreviewCardExample";
+import PreviewCardDismissableExample from "@/components/examples/components/preview-card/PreviewCardDismissableExample";
+import PreviewCardPaddingExample from "@/components/examples/components/preview-card/PreviewCardPaddingExample";
+import previewCardExampleCode from "@/components/examples/components/preview-card/PreviewCardExample.tsx?raw";
+import previewCardDismissableExampleCode from "@/components/examples/components/preview-card/PreviewCardDismissableExample.tsx?raw";
+import previewCardPaddingExampleCode from "@/components/examples/components/preview-card/PreviewCardPaddingExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# PreviewCard
+
+PreviewCard composes Base UI's preview card primitives for rich link previews that appear on hover or focus from a consumer-owned trigger element.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <PreviewCardExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={previewCardExampleCode} />
+
+## Dismiss control
+
+Set `dismissable` to show a Close control. Handle `onDismiss` to remove the preview from its owner.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <PreviewCardDismissableExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={previewCardDismissableExampleCode} />
+
+## Padding
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <PreviewCardPaddingExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={previewCardPaddingExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="PreviewCard" />
+</Fragment>
+</DocsTabs>

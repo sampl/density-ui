@@ -1,0 +1,113 @@
+---
+title: Histogram
+description: Show the distribution of one numeric data set with individual observations.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import HistogramAnimateExample from "@/components/examples/components/histogram/HistogramAnimateExample";
+import HistogramExample from "@/components/examples/components/histogram/HistogramExample";
+import HistogramSparkExample from "@/components/examples/components/histogram/HistogramSparkExample";
+import HistogramColorExample from "@/components/examples/components/histogram/HistogramColorExample";
+import HistogramEmphasisExample from "@/components/examples/components/histogram/HistogramEmphasisExample";
+import HistogramHeightExample from "@/components/examples/components/histogram/HistogramHeightExample";
+import HistogramPaddingExample from "@/components/examples/components/histogram/HistogramPaddingExample";
+import HistogramSizeExample from "@/components/examples/components/histogram/HistogramSizeExample";
+import HistogramTitleExample from "@/components/examples/components/histogram/HistogramTitleExample";
+import histogramExampleCode from "@/components/examples/components/histogram/HistogramExample.tsx?raw";
+import histogramAnimateExampleCode from "@/components/examples/components/histogram/HistogramAnimateExample.tsx?raw";
+import histogramSparkExampleCode from "@/components/examples/components/histogram/HistogramSparkExample.tsx?raw";
+import histogramColorExampleCode from "@/components/examples/components/histogram/HistogramColorExample.tsx?raw";
+import histogramEmphasisExampleCode from "@/components/examples/components/histogram/HistogramEmphasisExample.tsx?raw";
+import histogramHeightExampleCode from "@/components/examples/components/histogram/HistogramHeightExample.tsx?raw";
+import histogramPaddingExampleCode from "@/components/examples/components/histogram/HistogramPaddingExample.tsx?raw";
+import histogramSizeExampleCode from "@/components/examples/components/histogram/HistogramSizeExample.tsx?raw";
+import histogramTitleExampleCode from "@/components/examples/components/histogram/HistogramTitleExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Histogram
+
+Histogram renders each distinct numeric observation as a thin bar, with its height showing repeated values. Use it to inspect a distribution rather than compare named categories.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <HistogramExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={histogramExampleCode} />
+
+`data` and `aria-label` are required. Each bar represents one numeric value and exposes its count through a tooltip. `size` controls the title size; axis labels render one Density size step smaller. `emphasis` controls their color.
+
+## Animate
+
+Set `animate` to reveal the bars upward from their baseline when the chart mounts. It defaults to `false` and respects reduced-motion preferences.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <HistogramAnimateExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={histogramAnimateExampleCode} />
+
+## Spark
+
+Set `spark` for a compact 32px chart without axes, gridlines, or visible labels. Spark charts still expose their data through keyboard-accessible tooltips.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <HistogramSparkExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={histogramSparkExampleCode} />
+
+## Color
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <HistogramColorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={histogramColorExampleCode} />
+
+## Emphasis
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <HistogramEmphasisExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={histogramEmphasisExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <HistogramSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={histogramSizeExampleCode} />
+
+## Title
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <HistogramTitleExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={histogramTitleExampleCode} />
+
+## Height
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <HistogramHeightExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={histogramHeightExampleCode} />
+
+## Padding
+
+Set `padding` to add outer spacing around the frame without changing the plotted bars' geometry.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <HistogramPaddingExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={histogramPaddingExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Histogram" />
+</Fragment>
+</DocsTabs>

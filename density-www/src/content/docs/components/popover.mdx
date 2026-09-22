@@ -1,0 +1,59 @@
+---
+title: Popover
+description: Use Density's Base UI popover wrapper.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import PopoverExample from "@/components/examples/components/popover/PopoverExample";
+import PopoverDismissableExample from "@/components/examples/components/popover/PopoverDismissableExample";
+import PopoverPaddingExample from "@/components/examples/components/popover/PopoverPaddingExample";
+import PopoverSizeExample from "@/components/examples/components/popover/PopoverSizeExample";
+import popoverExampleCode from "@/components/examples/components/popover/PopoverExample.tsx?raw";
+import popoverDismissableExampleCode from "@/components/examples/components/popover/PopoverDismissableExample.tsx?raw";
+import popoverPaddingExampleCode from "@/components/examples/components/popover/PopoverPaddingExample.tsx?raw";
+import popoverSizeExampleCode from "@/components/examples/components/popover/PopoverSizeExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Popover
+
+Popover composes Base UI's popover primitives for compact floating panels tied to a consumer-owned trigger element.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <PopoverExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={popoverExampleCode} />
+
+## Dismiss control
+
+Set `dismissable` to add a Close control alongside a text Close action when one is provided.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <PopoverDismissableExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={popoverDismissableExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <PopoverSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={popoverSizeExampleCode} />
+## Padding
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <PopoverPaddingExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={popoverPaddingExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Popover" />
+</Fragment>
+</DocsTabs>

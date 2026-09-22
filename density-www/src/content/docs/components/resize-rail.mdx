@@ -1,0 +1,43 @@
+---
+title: ResizeRail
+description: Show a static resize affordance between adjacent panels.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ResizeRailExample from "@/components/examples/components/resize-rail/ResizeRailExample";
+import ResizeRailOrientationExample from "@/components/examples/components/resize-rail/ResizeRailOrientationExample";
+import resizeRailExampleCode from "@/components/examples/components/resize-rail/ResizeRailExample.tsx?raw";
+import resizeRailOrientationExampleCode from "@/components/examples/components/resize-rail/ResizeRailOrientationExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# ResizeRail
+
+ResizeRail uses a persistent 1px-wide vertical wrapper with a border-colored background and a 3px target that straddles the panel boundary. It is a visual affordance only: it does not resize panels, receive focus, or provide pointer or keyboard resizing today.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ResizeRailExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={resizeRailExampleCode} />
+
+## Orientation
+
+The default vertical rail separates side-by-side panels. Use `orientation="horizontal"` between stacked panels.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ResizeRailOrientationExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={resizeRailOrientationExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="ResizeRail" />
+</Fragment>
+</DocsTabs>

@@ -1,0 +1,218 @@
+---
+title: Advanced
+description: Use Density CSS attributes directly on HTML elements.
+order: 5
+beta: true
+---
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import AdvancedEmphasisExample from "@/components/examples/styles/AdvancedEmphasisExample";
+import AdvancedSizeExample from "@/components/examples/styles/AdvancedSizeExample";
+import BorderExample from "@/components/examples/styles/BorderExample";
+import ChartColorExample from "@/components/examples/styles/ChartColorExample";
+import ClickableExample from "@/components/examples/styles/ClickableExample";
+import ColorModeExample from "@/components/examples/styles/ColorModeExample";
+import DepthsExample from "@/components/examples/styles/DepthsExample";
+import InheritedEmphasisExample from "@/components/examples/styles/InheritedEmphasisExample";
+import InheritedSizeExample from "@/components/examples/styles/InheritedSizeExample";
+import NumberTypographyExample from "@/components/examples/styles/NumberTypographyExample";
+import RadiusExample from "@/components/examples/styles/RadiusExample";
+import RevealExample from "@/components/examples/styles/RevealExample";
+import ShadowExample from "@/components/examples/styles/ShadowExample";
+import StatusColorExample from "@/components/examples/styles/StatusColorExample";
+import TypableExample from "@/components/examples/styles/TypableExample";
+import advancedEmphasisExampleCode from "@/components/examples/styles/AdvancedEmphasisExample.tsx?raw";
+import advancedSizeExampleCode from "@/components/examples/styles/AdvancedSizeExample.tsx?raw";
+import borderExampleCode from "@/components/examples/styles/BorderExample.tsx?raw";
+import chartColorExampleCode from "@/components/examples/styles/ChartColorExample.tsx?raw";
+import clickableExampleCode from "@/components/examples/styles/ClickableExample.tsx?raw";
+import colorModeExampleCode from "@/components/examples/styles/ColorModeExample.tsx?raw";
+import depthsExampleCode from "@/components/examples/styles/DepthsExample.tsx?raw";
+import inheritedEmphasisExampleCode from "@/components/examples/styles/InheritedEmphasisExample.tsx?raw";
+import inheritedSizeExampleCode from "@/components/examples/styles/InheritedSizeExample.tsx?raw";
+import numberTypographyExampleCode from "@/components/examples/styles/NumberTypographyExample.tsx?raw";
+import radiusExampleCode from "@/components/examples/styles/RadiusExample.tsx?raw";
+import revealExampleCode from "@/components/examples/styles/RevealExample.tsx?raw";
+import shadowExampleCode from "@/components/examples/styles/ShadowExample.tsx?raw";
+import statusColorExampleCode from "@/components/examples/styles/StatusColorExample.tsx?raw";
+import typableExampleCode from "@/components/examples/styles/TypableExample.tsx?raw";
+
+Density CSS attributes are shared CSS APIs for color, depth, border, radius, shadow, emphasis, size, typography, and interaction. Use them directly on HTML elements to make custom interface pieces feel consistent with Density components.
+
+## Color
+
+Density handles most color for you, including
+
+- UI colors for controls, status, and text
+- Data visualization colors for charts
+
+Use `data-dn-color` for semantic UI status colors. It accepts `destructive`, `warning`, and `success`, and exposes matching background, border, and foreground variables to HTML elements.
+
+Customize the underlying status color variables on the [configuration page](/docs/introduction/configuration/).
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <StatusColorExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={statusColorExampleCode} />
+
+Use the ordered `--dn-color-chart-series-1` through `--dn-color-chart-series-6` variables for categorical series. Assign them consistently so a category keeps its color across related charts.
+
+Use `--dn-color-chart-positive` and `--dn-color-chart-negative` for signed or semantic values, such as gains and losses. They describe the value’s meaning rather than its series position.
+
+`--dn-color-chart-axis`, `--dn-color-chart-grid`, and `--dn-color-chart-label` style chart structure and labels without competing with the data.
+
+<InteractiveExampleWrapper allowToggleColorMode>
+  <ChartColorExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={chartColorExampleCode} />
+
+## Dark mode
+
+Color mode is set with `data-dn-color-mode`. Put it on any ancestor to switch the Density color variables inherited by that subtree.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ColorModeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={colorModeExampleCode} />
+
+## Border
+
+Set `data-dn-border` on a surface to use Density's layout-safe inset border. It accepts `none` or `border`; omit it when the element has no border.
+
+Use `data-dn-border="border"` for standard surface outlines. Do not write custom surface borders when this attribute expresses the intended treatment.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <BorderExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={borderExampleCode} />
+
+## Depth
+
+Depth creates light surfaces. `data-dn-depth="1"` is pure white, and each higher depth is slightly grayer.
+
+Depth sets `background` and the default text color. Combine it with `data-dn-border`, `data-dn-radius`, and `data-dn-shadow` to build a complete surface treatment.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DepthsExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={depthsExampleCode} />
+
+## Clickable
+
+Use `data-dn-clickable` to apply a Density-native button-like style. Clickable elements set color, background, and cursor styles and respond to hover, keyboard focus, press, selected, and disabled states.
+
+The clickable attribute should be used on a semantic `button` or link element.
+
+Use native `disabled` on form controls, `data-disabled` on custom controls, and `data-selected` when the control represents a selected item.
+
+Use `data-dn-emphasis` and `data-dn-color` to choose the control’s visual priority and semantic status. Do not add `data-dn-typable`: elements with both attributes use the typable field treatment.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ClickableExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={clickableExampleCode} />
+
+## Emphasis
+
+Emphasis is set with `data-dn-emphasis`. Clickable controls support `primary`, `secondary`, `outline`, `ghost-primary`, `ghost-secondary`, and `ghost-tertiary`; typable controls use their input-specific emphasis tokens. Put it on an HTML ancestor to create a scope for clickable and typable descendants in its light DOM. An explicit descendant attribute overrides the scope.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AdvancedEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={advancedEmphasisExampleCode} />
+
+Emphasis is inherited by clickable and typable descendants in the light DOM. The example below shows an emphasis scope with an explicit descendant override.
+
+Emphasis scopes do not cross React portals or Shadow DOM. Give portal content its own explicit emphasis, or use an overlay component that forwards the context into its portal.
+
+<CodeBlock code={inheritedEmphasisExampleCode} />
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <InheritedEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+## Radius
+
+Set `data-dn-radius` to give a surface consistent corners. It accepts `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, or `full`. Use `full` for pill and circular controls.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RadiusExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={radiusExampleCode} />
+
+## Shadow
+
+Set `data-dn-shadow` to apply a Density elevation shadow. It accepts `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ShadowExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={shadowExampleCode} />
+
+## Size
+
+Size is set with `data-dn-size`: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`. Put it on an HTML element to set its Density size, or on an ancestor to create a size scope in its light DOM. An explicit descendant `data-dn-size` overrides the surrounding scope.
+
+Size scopes do not cross React portals or Shadow DOM. Give an overlay its own explicit size, or use an overlay component that forwards the context into its portal.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AdvancedSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={advancedSizeExampleCode} />
+
+Size is inherited by Density components in the light DOM. The example below shows a size scope with an explicit descendant override.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <InheritedSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={inheritedSizeExampleCode} />
+
+## Reveal
+
+Add `data-dn-reveal` to a container and `data-dn-reveal-target` to its children to switch content when the container is hovered or contains focus. Use `data-dn-reveal-target="hover"` for actions that appear while active and `data-dn-reveal-target="not-hover"` for the resting content.
+
+Reveal behavior applies on devices that support hover. Keyboard focus also reveals the active target, so controls remain available to keyboard users; keep essential actions available by another path on touch devices.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RevealExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={revealExampleCode} />
+
+## Typable
+
+Add `data-dn-typable` to a semantic text-entry control such as `input` or `textarea` to apply Density’s field background, foreground, focus, and disabled states. The element keeps its native editing and accessibility behavior.
+
+Typable elements respond to keyboard focus and disabled state. Use native `disabled` on form controls, or `data-disabled` when building an accessible custom field.
+
+Use `data-dn-emphasis` to select the field’s visual priority. Typable styling owns field state, while the surrounding component owns its geometry and layout.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TypableExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={typableExampleCode} />
+
+## Typography
+
+Density’s default font family is inherited by the page. Set `data-dn-font-family="default"` to apply it explicitly, or use `data-dn-font-family="mono"` for code, identifiers, and numeric values that benefit from fixed-width alignment.
+
+Use the default family for ordinary interface text. Reserve the monospace family for data where character alignment makes scanning easier.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <NumberTypographyExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={numberTypographyExampleCode} />

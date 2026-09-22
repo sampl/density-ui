@@ -1,0 +1,118 @@
+---
+title: Stat
+description: Use Density Stat for compact metric displays with aligned numeric styling.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import StatAnimateExample from "@/components/examples/components/stat/StatAnimateExample";
+import StatColorExample from "@/components/examples/components/stat/StatColorExample";
+import StatEmphasisExample from "@/components/examples/components/stat/StatEmphasisExample";
+import StatExample from "@/components/examples/components/stat/StatExample";
+import StatSizeExample from "@/components/examples/components/stat/StatSizeExample";
+import StatOrientationExample from "@/components/examples/components/stat/StatOrientationExample";
+import StatUnitExample from "@/components/examples/components/stat/StatUnitExample";
+import StatVerticalSizeExample from "@/components/examples/components/stat/StatVerticalSizeExample";
+import StatMonospaceExample from "@/components/examples/components/stat/StatMonospaceExample";
+import statAnimateExampleCode from "@/components/examples/components/stat/StatAnimateExample.tsx?raw";
+import statColorExampleCode from "@/components/examples/components/stat/StatColorExample.tsx?raw";
+import statEmphasisExampleCode from "@/components/examples/components/stat/StatEmphasisExample.tsx?raw";
+import statExampleCode from "@/components/examples/components/stat/StatExample.tsx?raw";
+import statSizeExampleCode from "@/components/examples/components/stat/StatSizeExample.tsx?raw";
+import statOrientationExampleCode from "@/components/examples/components/stat/StatOrientationExample.tsx?raw";
+import statUnitExampleCode from "@/components/examples/components/stat/StatUnitExample.tsx?raw";
+import statVerticalSizeExampleCode from "@/components/examples/components/stat/StatVerticalSizeExample.tsx?raw";
+import statMonospaceExampleCode from "@/components/examples/components/stat/StatMonospaceExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Stat
+
+Stat is a utility component for metrics-first text. It renders label/value pairs in a consistent density-compatible order with local numeric typography on the value and local label typography on the label and unit.
+
+<DocsTabs>
+<Fragment slot="documentation">
+Use `label` and `unit` to keep metric text in the correct DOM order:
+`label` first, value second, and unit last.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <StatExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={statExampleCode} />
+
+`value` is required and uses the component's local numeric typography. `label` and `unit` use the component's local label typography when rendered. Primary and secondary emphasis colors apply consistently to the value and unit. Use `color` for semantic metric status. Use `orientation="vertical"` to stack label above the value group while keeping value and unit on one line; vertical labels use the compact `sm` size while the value and unit retain the Stat's size scope. The value uses the base typeface by default; set `monospace` to opt into the monospace typeface.
+
+## Animate
+
+Set `animate` with a numeric `value` to count up from zero when the Stat mounts. Change `animationKey` to replay an enabled animation. Formatted string values remain static.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <StatAnimateExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={statAnimateExampleCode} />
+
+## Orientation
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <StatOrientationExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={statOrientationExampleCode} />
+
+## Vertical size
+
+Vertical Stats keep labels compact while their value and unit use each supported Density size.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <StatVerticalSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={statVerticalSizeExampleCode} />
+
+## Unit
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <StatUnitExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={statUnitExampleCode} />
+
+## Color
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <StatColorExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={statColorExampleCode} />
+
+## Monospace
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <StatMonospaceExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={statMonospaceExampleCode} />
+
+## Emphasis
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <StatEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={statEmphasisExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <StatSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={statSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Stat" />
+</Fragment>
+</DocsTabs>

@@ -1,0 +1,58 @@
+---
+title: Content
+description: Use Density Content for compact rich text blocks.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ContentAsExample from "@/components/examples/components/content/ContentAsExample";
+import ContentEmphasisExample from "@/components/examples/components/content/ContentEmphasisExample";
+import ContentExample from "@/components/examples/components/content/ContentExample";
+import ContentSizeExample from "@/components/examples/components/content/ContentSizeExample";
+import contentAsExampleCode from "@/components/examples/components/content/ContentAsExample.tsx?raw";
+import contentEmphasisExampleCode from "@/components/examples/components/content/ContentEmphasisExample.tsx?raw";
+import contentExampleCode from "@/components/examples/components/content/ContentExample.tsx?raw";
+import contentSizeExampleCode from "@/components/examples/components/content/ContentSizeExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Content
+
+Content renders prose-like children with Density spacing, typography, color variables, and a centered readable measure. Use it for previews, descriptions, and other rich text blocks inside product surfaces.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ContentExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={contentExampleCode} />
+
+## As
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ContentAsExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={contentAsExampleCode} />
+
+## Emphasis
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ContentEmphasisExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={contentEmphasisExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ContentSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={contentSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Content" />
+</Fragment>
+</DocsTabs>

@@ -1,0 +1,73 @@
+---
+title: Switch
+description: Use Density's Base UI switch wrapper.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import SwitchExample from "@/components/examples/components/switch/SwitchExample";
+import SwitchEmphasisExample from "@/components/examples/components/switch/SwitchEmphasisExample";
+import SwitchErrorExample from "@/components/examples/components/switch/SwitchErrorExample";
+import SwitchSizeExample from "@/components/examples/components/switch/SwitchSizeExample";
+import SwitchFieldExample from "@/components/examples/components/switch/SwitchFieldExample";
+import SwitchFieldOrientationExample from "@/components/examples/components/switch/SwitchFieldOrientationExample";
+import switchExampleCode from "@/components/examples/components/switch/SwitchExample.tsx?raw";
+import switchEmphasisExampleCode from "@/components/examples/components/switch/SwitchEmphasisExample.tsx?raw";
+import switchErrorExampleCode from "@/components/examples/components/switch/SwitchErrorExample.tsx?raw";
+import switchSizeExampleCode from "@/components/examples/components/switch/SwitchSizeExample.tsx?raw";
+import switchFieldExampleCode from "@/components/examples/components/switch/SwitchFieldExample.tsx?raw";
+import switchFieldOrientationExampleCode from "@/components/examples/components/switch/SwitchFieldOrientationExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Switch
+
+Switch composes Base UI's switch root and thumb with Density control attributes on the root.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SwitchExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={switchExampleCode} />
+
+## Label and hint
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SwitchFieldExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={switchFieldExampleCode} />
+## Error
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SwitchErrorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={switchErrorExampleCode} />
+## Field orientation
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SwitchFieldOrientationExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={switchFieldOrientationExampleCode} />
+## Emphasis
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SwitchEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={switchEmphasisExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SwitchSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={switchSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Switch" />
+</Fragment>
+</DocsTabs>

@@ -1,0 +1,77 @@
+---
+title: ButtonGroup
+description: Use Density's grouped button container.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ButtonGroupColorExample from "@/components/examples/components/button-group/ButtonGroupColorExample";
+import ButtonGroupExample from "@/components/examples/components/button-group/ButtonGroupExample";
+import ButtonGroupEmphasisExample from "@/components/examples/components/button-group/ButtonGroupEmphasisExample";
+import ButtonGroupIconExample from "@/components/examples/components/button-group/ButtonGroupIconExample";
+import ButtonGroupSizeExample from "@/components/examples/components/button-group/ButtonGroupSizeExample";
+import buttonGroupColorExampleCode from "@/components/examples/components/button-group/ButtonGroupColorExample.tsx?raw";
+import buttonGroupExampleCode from "@/components/examples/components/button-group/ButtonGroupExample.tsx?raw";
+import buttonGroupEmphasisExampleCode from "@/components/examples/components/button-group/ButtonGroupEmphasisExample.tsx?raw";
+import buttonGroupIconExampleCode from "@/components/examples/components/button-group/ButtonGroupIconExample.tsx?raw";
+import buttonGroupSizeExampleCode from "@/components/examples/components/button-group/ButtonGroupSizeExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# ButtonGroup
+
+ButtonGroup groups related button controls and applies Density size attributes to the group.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ButtonGroupExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={buttonGroupExampleCode} />
+
+## Color
+
+Set `color` on the group to scope every direct clickable item, or set it on an individual button.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ButtonGroupColorExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={buttonGroupColorExampleCode} />
+
+## Emphasis
+
+Set emphasis on each button in the group.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ButtonGroupEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={buttonGroupEmphasisExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ButtonGroupSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={buttonGroupSizeExampleCode} />
+
+## Icons only
+
+Use square buttons with accessible labels for icon-only button groups.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ButtonGroupIconExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={buttonGroupIconExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="ButtonGroup" />
+</Fragment>
+</DocsTabs>

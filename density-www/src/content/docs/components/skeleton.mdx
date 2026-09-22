@@ -1,0 +1,65 @@
+---
+title: Skeleton
+description: Show a placeholder while content loads.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import SkeletonExample from "@/components/examples/components/skeleton/SkeletonExample";
+import SkeletonDepthExample from "@/components/examples/components/skeleton/SkeletonDepthExample";
+import SkeletonPulseExample from "@/components/examples/components/skeleton/SkeletonPulseExample";
+import SkeletonSizeExample from "@/components/examples/components/skeleton/SkeletonSizeExample";
+import skeletonExampleCode from "@/components/examples/components/skeleton/SkeletonExample.tsx?raw";
+import skeletonDepthExampleCode from "@/components/examples/components/skeleton/SkeletonDepthExample.tsx?raw";
+import skeletonPulseExampleCode from "@/components/examples/components/skeleton/SkeletonPulseExample.tsx?raw";
+import skeletonSizeExampleCode from "@/components/examples/components/skeleton/SkeletonSizeExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Skeleton
+
+Skeleton provides a decorative, self-closing loading placeholder for content that has not loaded yet.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SkeletonExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={skeletonExampleCode} />
+
+## Pulse
+
+Skeletons pulse by default. Set `pulse={false}` when the loading state should remain static.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SkeletonPulseExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={skeletonPulseExampleCode} />
+
+## Depth
+
+Skeleton inherits the background of its containing Panel. This example shows the translucent skeleton treatment at every supported Panel depth.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SkeletonDepthExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={skeletonDepthExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SkeletonSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={skeletonSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Skeleton" />
+</Fragment>
+</DocsTabs>

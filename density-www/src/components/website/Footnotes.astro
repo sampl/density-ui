@@ -1,0 +1,43 @@
+---
+// Keeps supplementary notes visually consistent while callers supply their ordered items.
+---
+
+<div class="footnotes">
+  <hr />
+  <ol>
+    <slot />
+  </ol>
+</div>
+
+<style>
+  .footnotes {
+    margin-top: 24px;
+  }
+
+  .footnotes hr {
+    margin: 0 0 12px;
+  }
+
+  .footnotes ol {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  .footnotes :global(li),
+  .footnotes :global(a) {
+    color: var(--muted);
+    font-size: var(--text-size-sm);
+    line-height: 1.4;
+  }
+
+  .footnotes :global(a) {
+    align-items: center;
+    display: inline-flex;
+    text-decoration: none;
+    vertical-align: text-bottom;
+  }
+
+  .footnotes :global(a:is(:hover, :focus-visible)) {
+    text-decoration: none;
+  }
+</style>

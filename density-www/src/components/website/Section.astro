@@ -1,0 +1,54 @@
+---
+interface Props {
+  as?: "div" | "main" | "section";
+  width?: "default" | "narrow" | "wide";
+  padding?: "default" | "compact" | "footer" | "basement";
+  class?: string;
+}
+
+const Tag = Astro.props.as ?? "section";
+const width = Astro.props.width ?? "default";
+const padding = Astro.props.padding ?? "default";
+const className = Astro.props.class;
+---
+
+<Tag class:list={["section", `section-${width}`, `section-padding-${padding}`, className]}>
+  <slot />
+</Tag>
+
+<style>
+  .section {
+    --section-inline-padding: clamp(20px, 5vw, 64px);
+    width: 100%;
+    margin: 0 auto;
+    padding-inline: var(--section-inline-padding);
+  }
+
+  .section-padding-default {
+    padding-block: clamp(24px, 4vw, 44px) 56px;
+  }
+
+  .section-padding-compact {
+    padding-block: 14px;
+  }
+
+  .section-padding-footer {
+    padding-block: 40px 28px;
+  }
+
+  .section-padding-basement {
+    padding-block: 12px;
+  }
+
+  .section-default {
+    max-width: none;
+  }
+
+  .section-wide {
+    max-width: calc(1180px + var(--section-inline-padding) * 2);
+  }
+
+  .section-narrow {
+    max-width: calc(760px + var(--section-inline-padding) * 2);
+  }
+</style>

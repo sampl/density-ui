@@ -1,0 +1,80 @@
+---
+title: ContextMenu
+description: Use Density's Base UI ContextMenu wrapper.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ContextMenuColorExample from "@/components/examples/components/context-menu/ContextMenuColorExample";
+import ContextMenuDepthExample from "@/components/examples/components/context-menu/ContextMenuDepthExample";
+import ContextMenuExample from "@/components/examples/components/context-menu/ContextMenuExample";
+import ContextMenuItemsExample from "@/components/examples/components/context-menu/ContextMenuItemsExample";
+import ContextMenuPaddingExample from "@/components/examples/components/context-menu/ContextMenuPaddingExample";
+import ContextMenuSizeExample from "@/components/examples/components/context-menu/ContextMenuSizeExample";
+import contextMenuColorExampleCode from "@/components/examples/components/context-menu/ContextMenuColorExample.tsx?raw";
+import contextMenuDepthExampleCode from "@/components/examples/components/context-menu/ContextMenuDepthExample.tsx?raw";
+import contextMenuExampleCode from "@/components/examples/components/context-menu/ContextMenuExample.tsx?raw";
+import contextMenuItemsExampleCode from "@/components/examples/components/context-menu/ContextMenuItemsExample.tsx?raw";
+import contextMenuPaddingExampleCode from "@/components/examples/components/context-menu/ContextMenuPaddingExample.tsx?raw";
+import contextMenuSizeExampleCode from "@/components/examples/components/context-menu/ContextMenuSizeExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# ContextMenu
+
+ContextMenu composes Base UI's context menu primitives with Density item styling for right-click actions. Its trigger is a consumer-owned React element; the component owns its menu-item interaction and popup surface styling, never the trigger.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ContextMenuExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={contextMenuExampleCode} />
+
+## Items
+
+Use `items` for menu actions and separators. Item `color` affects only that item, not the menu's other items.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ContextMenuItemsExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={contextMenuItemsExampleCode} />
+
+## Color
+
+Set item `color` to `destructive`, `warning`, or `success` for semantic menu actions. Menu items currently use `ghost-primary` emphasis; a future API can expose other emphasis choices when a menu needs action hierarchy.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ContextMenuColorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={contextMenuColorExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ContextMenuSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={contextMenuSizeExampleCode} />
+
+## Padding
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ContextMenuPaddingExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={contextMenuPaddingExampleCode} />
+
+## Depth
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ContextMenuDepthExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={contextMenuDepthExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="ContextMenu" />
+</Fragment>
+</DocsTabs>

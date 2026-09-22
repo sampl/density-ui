@@ -1,0 +1,64 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const pageHeadings = Astro.props.headings.filter(
+  (heading) => heading.depth === 2,
+);
+---
+
+{
+  pageHeadings.length > 0 && (
+    <nav class="page-toc" aria-label="Contents">
+      <p class="page-toc-title">Contents</p>
+      <ol class="page-toc-list">
+        {pageHeadings.map((heading) => (
+          <li class:list={["page-toc-item", `page-toc-depth-${heading.depth}`]}>
+            <a href={`#${heading.slug}`}>{heading.text}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
+<style>
+  .page-toc {
+    display: grid;
+    gap: 8px;
+  }
+
+  .page-toc-title {
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-size-xs);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.2;
+  }
+
+  .page-toc-list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .page-toc-item a {
+    color: var(--muted);
+    font-size: var(--text-size-sm);
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .page-toc-item a:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+</style>

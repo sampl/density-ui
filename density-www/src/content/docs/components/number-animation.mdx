@@ -1,0 +1,31 @@
+---
+title: NumberAnimation
+description: Animate a numeric value from zero when it appears.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import NumberAnimationExample from "@/components/examples/components/number-animation/NumberAnimationExample";
+import numberAnimationExampleCode from "@/components/examples/components/number-animation/NumberAnimationExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# NumberAnimation
+
+NumberAnimation renders a number immediately by default. Set `animate` to count from zero to `value` in less than a second when the component mounts. Change `animationKey` to replay an enabled animation.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <NumberAnimationExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={numberAnimationExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="NumberAnimation" />
+</Fragment>
+</DocsTabs>

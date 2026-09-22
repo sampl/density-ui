@@ -1,0 +1,29 @@
+---
+title: FormActions
+description: Use Density's reusable form and overlay action layout.
+---
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import FormActionsExample from "@/components/examples/components/form-actions/FormActionsExample";
+import formActionsExampleCode from "@/components/examples/components/form-actions/FormActionsExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+# FormActions
+
+FormActions is a right-aligned, wrapping layout for form and overlay actions. Supply the action controls as children.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <FormActionsExample />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={formActionsExampleCode} />
+</Fragment>
+<Fragment slot="api">
+<ComponentApiTable component="FormActions" />
+</Fragment>
+</DocsTabs>

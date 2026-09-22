@@ -1,0 +1,19 @@
+import { Button, Dialog, Skeleton } from "density-base-ui";
+
+export default function DialogActionsExample() {
+  return (
+    <Dialog
+      trigger={
+        <Button type="button" emphasis="primary">
+          Open dialog
+        </Button>
+      }
+      actions={[
+        { label: "Later" },
+        { label: "Delete project", color: "destructive", emphasis: "primary" },
+      ]}
+    >
+      <Skeleton style={{ height: "5rem", width: "100%" }} />
+    </Dialog>
+  );
+}

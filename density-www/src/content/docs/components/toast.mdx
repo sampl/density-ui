@@ -1,0 +1,104 @@
+---
+title: Toast
+description: Controlled status feedback.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ToastColorExample from "@/components/examples/components/toast/ToastColorExample";
+import ToastDefaultExample from "@/components/examples/components/toast/ToastDefaultExample";
+import ToastContentExample from "@/components/examples/components/toast/ToastContentExample";
+import ToastDismissableExample from "@/components/examples/components/toast/ToastDismissableExample";
+import ToastSizeExample from "@/components/examples/components/toast/ToastSizeExample";
+import ToastDepthExample from "@/components/examples/components/toast/ToastDepthExample";
+import ToastSubtitleExample from "@/components/examples/components/toast/ToastSubtitleExample";
+import ToastChildrenStartExample from "@/components/examples/components/toast/ToastChildrenStartExample";
+import ToastChildrenEndExample from "@/components/examples/components/toast/ToastChildrenEndExample";
+import toastColorExampleCode from "@/components/examples/components/toast/ToastColorExample.tsx?raw";
+import toastDefaultExampleCode from "@/components/examples/components/toast/ToastDefaultExample.tsx?raw";
+import toastContentExampleCode from "@/components/examples/components/toast/ToastContentExample.tsx?raw";
+import toastDismissableExampleCode from "@/components/examples/components/toast/ToastDismissableExample.tsx?raw";
+import toastSizeExampleCode from "@/components/examples/components/toast/ToastSizeExample.tsx?raw";
+import toastDepthExampleCode from "@/components/examples/components/toast/ToastDepthExample.tsx?raw";
+import toastSubtitleExampleCode from "@/components/examples/components/toast/ToastSubtitleExample.tsx?raw";
+import toastChildrenStartExampleCode from "@/components/examples/components/toast/ToastChildrenStartExample.tsx?raw";
+import toastChildrenEndExampleCode from "@/components/examples/components/toast/ToastChildrenEndExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Toast
+
+Controlled status feedback. Applications own visibility and removal.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ToastDefaultExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={toastDefaultExampleCode} />
+
+## Color
+
+Set `color` to `destructive`, `warning`, or `success` for semantic toast feedback.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ToastColorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={toastColorExampleCode} />
+
+## Content slots
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ToastContentExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={toastContentExampleCode} />
+
+## Controlled dismissal
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ToastDismissableExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={toastDismissableExampleCode} />
+
+## Subtitle
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ToastSubtitleExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={toastSubtitleExampleCode} />
+
+## Leading content
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ToastChildrenStartExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={toastChildrenStartExampleCode} />
+
+## Trailing content
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ToastChildrenEndExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={toastChildrenEndExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ToastSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={toastSizeExampleCode} />
+
+## Depth
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ToastDepthExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={toastDepthExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Toast" />
+</Fragment>
+</DocsTabs>

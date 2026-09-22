@@ -1,0 +1,77 @@
+---
+title: Legend
+description: Use Density Legend to label chart series with color-coded values.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import LegendExample from "@/components/examples/components/legend/LegendExample";
+import LegendItemExample from "@/components/examples/components/legend/LegendItemExample";
+import LegendOrientationExample from "@/components/examples/components/legend/LegendOrientationExample";
+import LegendSizeExample from "@/components/examples/components/legend/LegendSizeExample";
+import LegendStyleExample from "@/components/examples/components/legend/LegendStyleExample";
+import legendExampleCode from "@/components/examples/components/legend/LegendExample.tsx?raw";
+import legendItemExampleCode from "@/components/examples/components/legend/LegendItemExample.tsx?raw";
+import legendOrientationExampleCode from "@/components/examples/components/legend/LegendOrientationExample.tsx?raw";
+import legendSizeExampleCode from "@/components/examples/components/legend/LegendSizeExample.tsx?raw";
+import legendStyleExampleCode from "@/components/examples/components/legend/LegendStyleExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Legend
+
+Legend renders color-coded labels for chart series. Each item needs a `color` and `title`, and can include a `subtitle`.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <LegendExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={legendExampleCode} />
+
+## Items
+
+Pass each series through `items`. Use `subtitle` for a secondary value or detail.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <LegendItemExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={legendItemExampleCode} />
+
+## Style
+
+Legends use rounded square swatches by default. Set `legendStyle="dot"` for circular markers.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <LegendStyleExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={legendStyleExampleCode} />
+
+## Orientation
+
+Legends are horizontal and wrap by default. Set `orientation="vertical"` for a stacked legend.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <LegendOrientationExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={legendOrientationExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <LegendSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={legendSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Legend" />
+</Fragment>
+</DocsTabs>

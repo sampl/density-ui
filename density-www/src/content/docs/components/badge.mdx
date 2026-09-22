@@ -1,0 +1,99 @@
+---
+title: Badge
+description: Use Density Badge for compact status labels.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import BadgeColorExample from "@/components/examples/components/badge/BadgeColorExample";
+import BadgeContentExample from "@/components/examples/components/badge/BadgeContentExample";
+import BadgeExample from "@/components/examples/components/badge/BadgeExample";
+import BadgeEmphasisExample from "@/components/examples/components/badge/BadgeEmphasisExample";
+import BadgeSizeExample from "@/components/examples/components/badge/BadgeSizeExample";
+import BadgeHoverVisibilityExample from "@/components/examples/components/badge/BadgeHoverVisibilityExample";
+import BadgeDismissableExample from "@/components/examples/components/badge/BadgeDismissableExample";
+import badgeColorExampleCode from "@/components/examples/components/badge/BadgeColorExample.tsx?raw";
+import badgeContentExampleCode from "@/components/examples/components/badge/BadgeContentExample.tsx?raw";
+import badgeExampleCode from "@/components/examples/components/badge/BadgeExample.tsx?raw";
+import badgeEmphasisExampleCode from "@/components/examples/components/badge/BadgeEmphasisExample.tsx?raw";
+import badgeSizeExampleCode from "@/components/examples/components/badge/BadgeSizeExample.tsx?raw";
+import badgeHoverVisibilityExampleCode from "@/components/examples/components/badge/BadgeHoverVisibilityExample.tsx?raw";
+import badgeDismissableExampleCode from "@/components/examples/components/badge/BadgeDismissableExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Badge
+
+Badge renders short status text with its component-local badge styling.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <BadgeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={badgeExampleCode} />
+
+## Color
+
+Set `color` to `destructive`, `warning`, or `success` for semantic status labels. Combine it with any `emphasis` value to choose the treatment; the grid shows every combination.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <BadgeColorExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={badgeColorExampleCode} />
+
+## Icons and dots
+
+Use icons and decorative dots alongside a badge's text label.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <BadgeContentExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={badgeContentExampleCode} />
+
+## Hover visibility
+
+Inside a reveal host such as ListItem, set `hoverVisibility="hover"` to show a badge while its host is hovered or contains keyboard focus. Use `not-hover` for the inverse; `always` is the default.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <BadgeHoverVisibilityExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={badgeHoverVisibilityExampleCode} />
+
+## Dismiss control
+
+Set `dismissable` to show a Close control. Handle `onDismiss` to remove the badge from its owner.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <BadgeDismissableExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={badgeDismissableExampleCode} />
+
+## Emphasis
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <BadgeEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={badgeEmphasisExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <BadgeSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={badgeSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Badge" />
+</Fragment>
+</DocsTabs>

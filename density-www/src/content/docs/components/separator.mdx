@@ -1,0 +1,43 @@
+---
+title: Separator
+description: Divide related content with a semantic horizontal or vertical line.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import SeparatorExample from "@/components/examples/components/separator/SeparatorExample";
+import SeparatorOrientationExample from "@/components/examples/components/separator/SeparatorOrientationExample";
+import separatorExampleCode from "@/components/examples/components/separator/SeparatorExample.tsx?raw";
+import separatorOrientationExampleCode from "@/components/examples/components/separator/SeparatorOrientationExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Separator
+
+Separator divides related content with the standard Density border color.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SeparatorExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={separatorExampleCode} />
+
+## Orientation
+
+Use `orientation="vertical"` to separate items arranged side by side.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SeparatorOrientationExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={separatorOrientationExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Separator" />
+</Fragment>
+</DocsTabs>

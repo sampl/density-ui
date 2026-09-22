@@ -1,0 +1,91 @@
+---
+title: AlertDialog
+description: Use Density's Base UI alert dialog wrapper.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import AlertDialogActionsExample from "@/components/examples/components/alert-dialog/AlertDialogActionsExample";
+import AlertDialogColorExample from "@/components/examples/components/alert-dialog/AlertDialogColorExample";
+import AlertDialogContentExample from "@/components/examples/components/alert-dialog/AlertDialogContentExample";
+import AlertDialogExample from "@/components/examples/components/alert-dialog/AlertDialogExample";
+import AlertDialogDismissableExample from "@/components/examples/components/alert-dialog/AlertDialogDismissableExample";
+import AlertDialogPaddingExample from "@/components/examples/components/alert-dialog/AlertDialogPaddingExample";
+import AlertDialogSizeExample from "@/components/examples/components/alert-dialog/AlertDialogSizeExample";
+import alertDialogActionsExampleCode from "@/components/examples/components/alert-dialog/AlertDialogActionsExample.tsx?raw";
+import alertDialogColorExampleCode from "@/components/examples/components/alert-dialog/AlertDialogColorExample.tsx?raw";
+import alertDialogContentExampleCode from "@/components/examples/components/alert-dialog/AlertDialogContentExample.tsx?raw";
+import alertDialogExampleCode from "@/components/examples/components/alert-dialog/AlertDialogExample.tsx?raw";
+import alertDialogDismissableExampleCode from "@/components/examples/components/alert-dialog/AlertDialogDismissableExample.tsx?raw";
+import alertDialogPaddingExampleCode from "@/components/examples/components/alert-dialog/AlertDialogPaddingExample.tsx?raw";
+import alertDialogSizeExampleCode from "@/components/examples/components/alert-dialog/AlertDialogSizeExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# AlertDialog
+
+AlertDialog renders Base UI's alert dialog primitives from one component for confirmations that need an explicit decision. Pass a consumer-owned React element to `trigger` to open it from the control that fits your flow.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AlertDialogExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={alertDialogExampleCode} />
+
+## Dismiss control
+
+Set `dismissable` to add a Close control alongside the alert dialog's footer actions.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AlertDialogDismissableExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={alertDialogDismissableExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AlertDialogSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={alertDialogSizeExampleCode} />
+
+## Content
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AlertDialogContentExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={alertDialogContentExampleCode} />
+
+## Actions
+
+Use `actions` for footer choices in their supplied order. Set the destructive confirmation's `color` explicitly.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AlertDialogActionsExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={alertDialogActionsExampleCode} />
+
+## Color
+
+Set action `color` to `destructive`, `warning`, or `success` for semantic action color.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AlertDialogColorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={alertDialogColorExampleCode} />
+
+## Padding
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AlertDialogPaddingExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={alertDialogPaddingExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="AlertDialog" />
+</Fragment>
+</DocsTabs>

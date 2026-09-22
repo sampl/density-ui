@@ -1,0 +1,53 @@
+---
+title: Fade
+description: Use Density's Fade component for edge gradients over layered surfaces.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import FadeExample from "@/components/examples/components/fade/FadeExample";
+import FadeDepthExample from "@/components/examples/components/fade/FadeDepthExample";
+import FadeDirectionExample from "@/components/examples/components/fade/FadeDirectionExample";
+import fadeExampleCode from "@/components/examples/components/fade/FadeExample.tsx?raw";
+import fadeDepthExampleCode from "@/components/examples/components/fade/FadeDepthExample.tsx?raw";
+import fadeDirectionExampleCode from "@/components/examples/components/fade/FadeDirectionExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Fade
+
+Fade is a native div overlay that draws an edge gradient from a Density background depth to transparent. Use it inside a positioned parent to soften the edge of charts, panes, and scrolled content.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <FadeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={fadeExampleCode} />
+
+Set `--dn-fade-size` in `style` to override the default fade depth.
+
+## Direction
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <FadeDirectionExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={fadeDirectionExampleCode} />
+
+## Depth
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <FadeDepthExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={fadeDepthExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Fade" />
+</Fragment>
+</DocsTabs>

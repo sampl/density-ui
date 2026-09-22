@@ -1,0 +1,61 @@
+---
+title: Alert
+description: Neutral, one-row status feedback with optional slots and controlled dismissal.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import AlertColorExample from "@/components/examples/components/alert/AlertColorExample";
+import AlertDefaultExample from "@/components/examples/components/alert/AlertDefaultExample";
+import AlertSlotsExample from "@/components/examples/components/alert/AlertSlotsExample";
+import AlertDismissableExample from "@/components/examples/components/alert/AlertDismissableExample";
+import alertColorExampleCode from "@/components/examples/components/alert/AlertColorExample.tsx?raw";
+import alertDefaultExampleCode from "@/components/examples/components/alert/AlertDefaultExample.tsx?raw";
+import alertSlotsExampleCode from "@/components/examples/components/alert/AlertSlotsExample.tsx?raw";
+import alertDismissableExampleCode from "@/components/examples/components/alert/AlertDismissableExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Alert
+
+Neutral, one-row feedback with optional slots and controlled dismissal.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AlertDefaultExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={alertDefaultExampleCode} />
+
+## Color
+
+Set `color` to `destructive`, `warning`, or `success` for semantic status feedback. Combine it with any `emphasis` value to choose the status treatment; the grid shows every combination.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AlertColorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={alertColorExampleCode} />
+
+## Leading and trailing content
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AlertSlotsExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={alertSlotsExampleCode} />
+
+## Dismiss control
+
+Set `dismissable` to place a Close control at the far end of the alert. Handle `onOpenChange` to remove the alert from its owner.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AlertDismissableExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={alertDismissableExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Alert" />
+</Fragment>
+</DocsTabs>

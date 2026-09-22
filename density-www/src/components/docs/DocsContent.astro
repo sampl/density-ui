@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Breadcrumb from "@/components/website/Breadcrumb.astro";
+import ComingSoonBadge from "@/components/docs/ComingSoonBadge.astro";
+import DocsPagination from "@/components/docs/DocsPagination.astro";
+import Prose from "@/components/docs/Prose.astro";
+import {
+  getDocsBreadcrumbItems,
+  getDocsPaginationLinks,
+} from "@/utils/docsNavigation";
+
+interface Props {
+  docs: CollectionEntry<"docs">[];
+  entry: CollectionEntry<"docs">;
+}
+
+const { docs, entry } = Astro.props;
+const breadcrumbItems = getDocsBreadcrumbItems(entry);
+const paginationLinks = getDocsPaginationLinks(docs, entry);
+const pageStatusLabel = entry.data.comingSoon
+  ? "Coming soon"
+  : entry.data.beta
+    ? "Beta"
+    : undefined;
+---
+
+{breadcrumbItems.length > 0 && <Breadcrumb items={breadcrumbItems} />}
+<Prose>
+  {
+    pageStatusLabel && (
+      <h1 class="docs-page-title">
+        {entry.data.title}
+        <ComingSoonBadge label={pageStatusLabel} />
+      </h1>
+    )
+  }
+  <slot />
+</Prose>
+<DocsPagination
+  previous={paginationLinks.previous}
+  next={paginationLinks.next}
+/>

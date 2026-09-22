@@ -1,0 +1,66 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { BookOpenText, LayoutGrid, Palette, Settings2, Wrench } from "lucide-react";
+import ComingSoonBadge from "./ComingSoonBadge.astro";
+import {
+  docsHref,
+  docsSlug,
+  type DocsNavigationGroup,
+} from "@/utils/docsNavigation";
+
+interface Props {
+  currentDoc: CollectionEntry<"docs">;
+  groups: DocsNavigationGroup[];
+}
+
+const { currentDoc, groups } = Astro.props;
+const currentSlug = docsSlug(currentDoc);
+const icons = {
+  introduction: BookOpenText,
+  foundations: Palette,
+  tools: Wrench,
+  components: LayoutGrid,
+  advanced: Settings2,
+};
+---
+
+{
+  groups.map((group) => {
+    const Icon = icons[group.id];
+
+    return (
+      <>
+        {group.topLevel && (
+          <a
+            class="side-nav-top-level"
+            href={docsHref(group.topLevel)}
+            aria-current={
+              docsSlug(group.topLevel) === currentSlug ? "page" : undefined
+            }
+          >
+            <span class="side-nav-top-level-icon" aria-hidden="true">
+              <Icon size={16} />
+            </span>
+            {group.topLevel.data.title}
+            {group.topLevel.data.beta && <ComingSoonBadge label="Beta" />}
+          </a>
+        )}
+        {group.children.map((doc) => {
+          const slug = docsSlug(doc);
+          const isCurrent = slug === currentSlug;
+
+          return (
+            <a
+              class="side-nav-child-link"
+              href={docsHref(doc)}
+              aria-current={isCurrent ? "page" : undefined}
+            >
+              <span class="side-nav-child-title">{doc.data.title}</span>
+              {doc.data.comingSoon && <ComingSoonBadge />}
+            </a>
+          );
+        })}
+      </>
+    );
+  })
+}

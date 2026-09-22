@@ -1,0 +1,46 @@
+{
+  "name": "density-www",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npm run dev",
+    "dev": "astro dev --mode dev --host",
+    "build": "astro build --mode live",
+    "preview": "astro preview",
+    "lint": "eslint src/components/examples && stylelint --allow-empty-input \"src/components/examples/**/*.css\"",
+    "test": "vitest run",
+    "check:component-docs": "node scripts/check-component-docs.mjs",
+    "check:interactive-example-wrapper": "node scripts/check-interactive-example-wrapper.mjs",
+    "check:legacy-density-attributes": "node scripts/check-legacy-density-attributes.mjs",
+    "check:website-interactions": "node scripts/check-website-interactions.mjs",
+    "check": "pnpm check:component-docs && pnpm check:interactive-example-wrapper && pnpm check:legacy-density-attributes && pnpm check:website-interactions",
+    "ts": "astro sync && tsc --noEmit",
+    "spellcheck": "cspell . --no-progress",
+    "format": "prettier --ignore-path ../.prettierignore --ignore-unknown --write .",
+    "format:check": "prettier --ignore-path ../.prettierignore --ignore-unknown --check ."
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^7.0.5",
+    "@astrojs/react": "^6.0.2",
+    "@astrojs/sitemap": "^3.7.3",
+    "@base-ui/react": "^1.6.0",
+    "@eslint/js": "^9.39.1",
+    "astro": "^7.2.0",
+    "density-base-ui": "workspace:*",
+    "density-css": "workspace:*",
+    "density-examples": "workspace:*",
+    "eslint": "^9.39.2",
+    "lucide-react": "^1.29.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "stylelint": "latest",
+    "typescript-eslint": "^8.54.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.9.3",
+    "vitest": "2.1.9"
+  }
+}

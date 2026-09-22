@@ -1,0 +1,227 @@
+---
+// This page supplies presentation metadata for the validated comparison index.
+// Keep labels and descriptions here while the JSON index remains the editorial data source.
+// The order below matches the decision sequence visitors use to compare systems.
+import Section from "@/components/website/Section.astro";
+import Footnotes from "@/components/website/Footnotes.astro";
+import Prose from "@/components/docs/Prose.astro";
+import { ExternalLink } from "lucide-react";
+import {
+  comparisonDesignSystemIndex,
+  type ComparisonFeature,
+} from "@/data/designSystemIndex";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+
+// Defines the public row order and explanatory labels independently from cell values.
+const comparisonFeatures: Array<{
+  id: ComparisonFeature;
+  label: string;
+  description?: string;
+}> = [
+  {
+    id: "cleanModernDesign",
+    label: "Clean design feel",
+    description: "Modern design style that feels professional.",
+  },
+  {
+    id: "dataHeavyApps",
+    label: "Data-heavy apps",
+    description: "Designed for dense, data-rich professional interfaces.",
+  },
+  {
+    id: "styleLibrary",
+    label: "Style library",
+    description: "CSS-only escape hatch to build your own components.",
+  },
+  {
+    id: "price",
+    label: "Cost",
+  },
+  {
+    id: "updates",
+    label: "Updates",
+  },
+];
+
+// Converts text-based comparison values into sentence-case table labels.
+function formatAnswer(answer: string) {
+  return answer.slice(0, 1).toUpperCase() + answer.slice(1);
+}
+
+// Returns the accessible SVG used for positive comparison values.
+const CheckmarkIcon = () =>
+  `<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#dcf5e5" /><path d="m7.5 12.25 2.9 2.9 6.1-6.3" fill="none" stroke="#21824a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" /></svg>`;
+
+// Returns the accessible SVG used for negative comparison values.
+const XIcon = () =>
+  `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 8 8 8m0-8-8 8" fill="none" stroke="#c63d3d" stroke-linecap="round" stroke-width="2" /></svg>`;
+---
+
+<SiteLayout
+  title="Compare design systems"
+  description="Compare Density with other modern design systems."
+>
+  <Section as="main" width="narrow">
+    <div class="page-heading">
+      <h1 class="density-www-heading-1">Compare design systems</h1>
+      <p class="density-www-intro">
+        See how Density compares across the qualities that matter for
+        professional, data-heavy apps.
+      </p>
+    </div>
+
+    <Prose>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">Comparison feature</span></th>
+            {
+              comparisonDesignSystemIndex.map((designSystem) => (
+                <th scope="col">
+                  <a
+                    href={designSystem.officialWebsiteUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {designSystem.name}
+                  </a>
+                </th>
+              ))
+            }
+          </tr>
+        </thead>
+        <tbody>
+          {
+            comparisonFeatures.map((feature) => (
+              <tr>
+                <th scope="row">
+                  <span class="comparison-feature-label">{feature.label}</span>
+                  {feature.description && (
+                    <span class="comparison-feature-description">
+                      {feature.description}
+                    </span>
+                  )}
+                </th>
+                {comparisonDesignSystemIndex.map((designSystem) => (
+                  <td
+                    class:list={{
+                      "comparison-status-cell": ["yes", "no"].includes(
+                        designSystem[feature.id],
+                      ),
+                    }}
+                  >
+                    {designSystem[feature.id] === "yes" ? (
+                      <span class="comparison-icon" aria-label="Yes">
+                        <Fragment set:html={CheckmarkIcon()} />
+                      </span>
+                ) : designSystem[feature.id] === "no" ? (
+                  <span class="comparison-no-answer">
+                    <span class="comparison-icon" aria-label="No">
+                      <Fragment set:html={XIcon()} />
+                    </span>
+                    {
+                      designSystem.id === "shadcn" && feature.id === "updates" && (
+                        <sup>
+                          <a href="#shadcn-updates-note" aria-label="Read the shadcn updates note">
+                            1
+                          </a>
+                        </sup>
+                      )
+                    }
+                  </span>
+                    ) : (
+                      <span class="comparison-text-answer">
+                        {formatAnswer(designSystem[feature.id])}
+                      </span>
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+        </table>
+        <Footnotes>
+          <li id="shadcn-updates-note">
+            shadcn lives as raw code in your codebase, not as a package <a
+              href="https://ui.shadcn.com/docs/new"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Learn more about shadcn's component installation"
+            ><ExternalLink size={14} aria-hidden="true" /></a>
+          </li>
+        </Footnotes>
+    </Prose>
+  </Section>
+</SiteLayout>
+
+<style>
+  .page-heading {
+    max-width: 680px;
+    margin-bottom: 48px;
+  }
+  .page-heading :global(.density-www-heading-1) {
+    margin: 0 0 16px;
+  }
+  .page-heading :global(.density-www-intro) {
+    margin: 0;
+  }
+  .comparison-table {
+    min-width: 920px;
+    width: 100%;
+  }
+  .comparison-table th,
+  .comparison-table td {
+    vertical-align: middle;
+  }
+  .comparison-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .comparison-icon :global(svg) {
+    height: 20px;
+    width: 20px;
+  }
+  .comparison-table td.comparison-status-cell {
+    vertical-align: middle;
+  }
+  .comparison-text-answer {
+    color: var(--text);
+    font-size: var(--text-size-sm);
+  }
+  .comparison-table tbody th[scope="row"] {
+    font-family: inherit;
+  }
+  .comparison-feature-label,
+  .comparison-feature-description {
+    display: block;
+  }
+  .comparison-table tbody th[scope="row"] .comparison-feature-label {
+    color: var(--text);
+    font-family: inherit;
+    font-size: var(--text-size-md);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .comparison-table tbody th[scope="row"] .comparison-feature-description {
+    color: var(--muted);
+    font-family: inherit;
+    font-size: var(--text-size-sm);
+    font-weight: 400;
+    letter-spacing: normal;
+    line-height: 1.4;
+    margin-top: 4px;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

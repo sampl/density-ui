@@ -1,0 +1,53 @@
+---
+import type { MarkdownHeading } from "astro";
+import type { CollectionEntry } from "astro:content";
+import DocsContent from "@/components/docs/DocsContent.astro";
+import DocsSidebar from "@/components/docs/DocsSidebar.astro";
+import PageToc from "@/components/docs/PageToc.astro";
+import DocsMobileNav from "@/components/website/DocsMobileNav";
+import SideNavLayout from "@/layouts/SideNavLayout.astro";
+import {
+  getDocsNavigationGroups,
+  getMobileDocsNavigation,
+} from "@/utils/docsNavigation";
+
+interface Props {
+  docs: CollectionEntry<"docs">[];
+  entry: CollectionEntry<"docs">;
+  headings: MarkdownHeading[];
+}
+
+const { docs, entry, headings } = Astro.props;
+const pageDescription = entry.data.description;
+const navigationGroups = getDocsNavigationGroups(docs);
+const mobileDocsNavigation = getMobileDocsNavigation(docs, entry);
+const showTableOfContents = entry.id !== "components" && entry.id !== "components/index";
+---
+
+<SideNavLayout
+  title={entry.data.title}
+  description={pageDescription}
+  sidebarLabel="Docs"
+  showTableOfContents={showTableOfContents}
+>
+  <Fragment slot="mobile-nav">
+    <DocsMobileNav
+      currentPageTitle={entry.data.title}
+      items={mobileDocsNavigation}
+      client:load
+    />
+  </Fragment>
+  <Fragment slot="sidebar">
+    <DocsSidebar currentDoc={entry} groups={navigationGroups} />
+  </Fragment>
+  {
+    showTableOfContents && (
+      <Fragment slot="toc">
+        <PageToc headings={headings} />
+      </Fragment>
+    )
+  }
+  <DocsContent docs={docs} entry={entry}>
+    <slot />
+  </DocsContent>
+</SideNavLayout>

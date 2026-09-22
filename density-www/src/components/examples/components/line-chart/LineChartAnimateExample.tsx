@@ -1,0 +1,24 @@
+import { Button, LineChart, View } from "density-base-ui";
+import { RefreshCw } from "lucide-react";
+import { useState } from "react";
+import { asterLabsPriceSeries } from "../charts/asterLabsPriceSeries";
+
+export default function LineChartAnimateExample() {
+  const [animationKey, setAnimationKey] = useState(0);
+
+  return (
+    <View>
+      <LineChart
+        key={animationKey}
+        animate
+        aria-label="Animated Aster Labs intraday price"
+        data={asterLabsPriceSeries}
+        yDomain="data"
+      />
+      <Button onClick={() => setAnimationKey((key) => key + 1)}>
+        <RefreshCw aria-hidden="true" size={14} />
+        Replay animation
+      </Button>
+    </View>
+  );
+}

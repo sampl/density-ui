@@ -1,0 +1,93 @@
+---
+title: Select
+description: Use Density's Base UI select wrapper.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import SelectExample from "@/components/examples/components/select/SelectExample";
+import SelectFieldExample from "@/components/examples/components/select/SelectFieldExample";
+import SelectFieldOrientationExample from "@/components/examples/components/select/SelectFieldOrientationExample";
+import SelectPlaceholderExample from "@/components/examples/components/select/SelectPlaceholderExample";
+import SelectIconExample from "@/components/examples/components/select/SelectIconExample";
+import SelectEmphasisExample from "@/components/examples/components/select/SelectEmphasisExample";
+import SelectErrorExample from "@/components/examples/components/select/SelectErrorExample";
+import SelectSizeExample from "@/components/examples/components/select/SelectSizeExample";
+import SelectPaddingExample from "@/components/examples/components/select/SelectPaddingExample";
+import selectExampleCode from "@/components/examples/components/select/SelectExample.tsx?raw";
+import selectFieldExampleCode from "@/components/examples/components/select/SelectFieldExample.tsx?raw";
+import selectFieldOrientationExampleCode from "@/components/examples/components/select/SelectFieldOrientationExample.tsx?raw";
+import selectPlaceholderExampleCode from "@/components/examples/components/select/SelectPlaceholderExample.tsx?raw";
+import selectIconExampleCode from "@/components/examples/components/select/SelectIconExample.tsx?raw";
+import selectEmphasisExampleCode from "@/components/examples/components/select/SelectEmphasisExample.tsx?raw";
+import selectErrorExampleCode from "@/components/examples/components/select/SelectErrorExample.tsx?raw";
+import selectSizeExampleCode from "@/components/examples/components/select/SelectSizeExample.tsx?raw";
+import selectPaddingExampleCode from "@/components/examples/components/select/SelectPaddingExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Select
+
+Select renders Base UI's select primitives from one `items` prop and uses the shared low-emphasis disclosure chevron by default.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SelectExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={selectExampleCode} />
+
+## Label and hint
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SelectFieldExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={selectFieldExampleCode} />
+## Error
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SelectErrorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={selectErrorExampleCode} />
+## Field orientation
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SelectFieldOrientationExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={selectFieldOrientationExampleCode} />
+## Placeholder
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SelectPlaceholderExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={selectPlaceholderExampleCode} />
+## Icon
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SelectIconExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={selectIconExampleCode} />
+## Emphasis
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SelectEmphasisExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={selectEmphasisExampleCode} />
+## Size
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SelectSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={selectSizeExampleCode} />
+
+## Padding
+
+Select adds padding around its popup list by default. Set `padding={false}` when the list should reach the popup edges. This does not affect the trigger.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SelectPaddingExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={selectPaddingExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Select" />
+</Fragment>
+</DocsTabs>

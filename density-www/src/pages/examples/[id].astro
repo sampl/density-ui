@@ -1,0 +1,90 @@
+---
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import Breadcrumb from "@/components/website/Breadcrumb.astro";
+import CardLink from "@/components/website/CardLink.astro";
+import CTA from "@/components/website/CTA.astro";
+import ExampleRenderer from "@/components/website/ExampleRenderer.astro";
+import Section from "@/components/website/Section.astro";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { examples, getExampleById } from "@/examples";
+
+export function getStaticPaths() {
+  return examples.map((example) => ({
+    params: { id: example.id },
+  }));
+}
+
+const { id } = Astro.params;
+const example = id ? getExampleById(id) : undefined;
+
+if (!example) {
+  return Astro.redirect("/examples/");
+}
+
+const otherExamples = examples.filter(
+  (otherExample) => otherExample.id !== example.id,
+);
+---
+
+<SiteLayout title={example.title} description={example.summary}>
+  <Section as="main" width="wide">
+    <div class="example-detail-page">
+      <Breadcrumb
+        items={[
+          { href: "/examples/", label: "Examples" },
+          { label: example.title },
+        ]}
+      />
+
+      <h1 class="density-www-heading-1">{example.title}</h1>
+
+      <InteractiveExampleWrapper
+        minimumContentWidth={1200}
+        showSurface={false}
+        allowToggleDebugMode
+        allowToggleColorMode
+        allowThemePicker
+      >
+        <ExampleRenderer id={example.id} hydrate />
+      </InteractiveExampleWrapper>
+
+      <section class="example-explanation">
+        <p class="density-www-eyebrow">{example.explanation}</p>
+      </section>
+
+      <CTA
+        heading="Need design help? Talk to a pro."
+        subtext="Get a free consultation with a professional product designer and see if Density is right for your team"
+      />
+
+      <section class="more-examples">
+        <h2 class="density-www-heading-2">More examples</h2>
+        <div class="examples-grid">
+          {
+            otherExamples.map((otherExample) => (
+              <CardLink example={otherExample} />
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </Section>
+</SiteLayout>
+
+<style>
+  .example-explanation {
+    max-width: 720px;
+    margin-top: 32px;
+  }
+
+  .more-examples {
+    margin-top: 56px;
+  }
+
+  .examples-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 40px;
+    margin-top: 36px;
+  }
+</style>

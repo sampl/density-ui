@@ -1,0 +1,78 @@
+---
+title: Textarea
+description: Use Density's Base UI textarea wrapper.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import TextareaExample from "@/components/examples/components/textarea/TextareaExample";
+import TextareaEmphasisExample from "@/components/examples/components/textarea/TextareaEmphasisExample";
+import TextareaErrorExample from "@/components/examples/components/textarea/TextareaErrorExample";
+import TextareaSizeExample from "@/components/examples/components/textarea/TextareaSizeExample";
+import TextareaFieldExample from "@/components/examples/components/textarea/TextareaFieldExample";
+import TextareaFieldOrientationExample from "@/components/examples/components/textarea/TextareaFieldOrientationExample";
+import textareaExampleCode from "@/components/examples/components/textarea/TextareaExample.tsx?raw";
+import textareaEmphasisExampleCode from "@/components/examples/components/textarea/TextareaEmphasisExample.tsx?raw";
+import textareaErrorExampleCode from "@/components/examples/components/textarea/TextareaErrorExample.tsx?raw";
+import textareaSizeExampleCode from "@/components/examples/components/textarea/TextareaSizeExample.tsx?raw";
+import textareaFieldExampleCode from "@/components/examples/components/textarea/TextareaFieldExample.tsx?raw";
+import textareaFieldOrientationExampleCode from "@/components/examples/components/textarea/TextareaFieldOrientationExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Textarea
+
+The textarea wraps a native textarea with Density's shared control attributes.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TextareaExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={textareaExampleCode} />
+
+## Label and hint
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TextareaFieldExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={textareaFieldExampleCode} />
+
+## Error
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TextareaErrorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={textareaErrorExampleCode} />
+
+## Field orientation
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TextareaFieldOrientationExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={textareaFieldOrientationExampleCode} />
+
+## Emphasis
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TextareaEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={textareaEmphasisExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TextareaSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={textareaSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Textarea" />
+</Fragment>
+</DocsTabs>

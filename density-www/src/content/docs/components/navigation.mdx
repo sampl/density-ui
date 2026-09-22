@@ -1,0 +1,76 @@
+---
+title: Navigation
+description: Use Density's native page navigation for app and page menus.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import NavigationBadgesExample from "@/components/examples/components/navigation/NavigationBadgesExample";
+import NavigationExample from "@/components/examples/components/navigation/NavigationExample";
+import NavigationIconsExample from "@/components/examples/components/navigation/NavigationIconsExample";
+import NavigationSizeExample from "@/components/examples/components/navigation/NavigationSizeExample";
+import NavigationVerticalExample from "@/components/examples/components/navigation/NavigationVerticalExample";
+import navigationBadgesExampleCode from "@/components/examples/components/navigation/NavigationBadgesExample.tsx?raw";
+import navigationExampleCode from "@/components/examples/components/navigation/NavigationExample.tsx?raw";
+import navigationIconsExampleCode from "@/components/examples/components/navigation/NavigationIconsExample.tsx?raw";
+import navigationSizeExampleCode from "@/components/examples/components/navigation/NavigationSizeExample.tsx?raw";
+import navigationVerticalExampleCode from "@/components/examples/components/navigation/NavigationVerticalExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Navigation
+
+Navigation renders semantic page or app navigation with native `nav`, anchor, and button elements. Use it for product sections, dashboards, and sidebar menus. Use Tabs instead for document-style tab strips.
+
+<DocsTabs>
+<Fragment slot="documentation">
+
+## Plain
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <NavigationExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={navigationExampleCode} />
+
+## Badges on the right
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <NavigationBadgesExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={navigationBadgesExampleCode} />
+
+## Icons on the left
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <NavigationIconsExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={navigationIconsExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <NavigationSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={navigationSizeExampleCode} />
+
+Items with `href` render anchors and preserve normal link navigation while notifying `onActiveIdChange`. Items without `href` render buttons for in-page navigation. The active item uses secondary emphasis while inactive items use ghost-primary emphasis; its selected state remains separate from hover, active, and keyboard focus.
+
+## Vertical navigation
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <NavigationVerticalExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={navigationVerticalExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Navigation" />
+</Fragment>
+</DocsTabs>

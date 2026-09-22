@@ -1,0 +1,85 @@
+---
+title: CheckboxGroup
+description: Use Density's Base UI checkbox group wrapper.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import CheckboxGroupCheckboxPropsExample from "@/components/examples/components/checkbox-group/CheckboxGroupCheckboxPropsExample";
+import CheckboxGroupErrorExample from "@/components/examples/components/checkbox-group/CheckboxGroupErrorExample";
+import CheckboxGroupExample from "@/components/examples/components/checkbox-group/CheckboxGroupExample";
+import CheckboxGroupFieldOrientationExample from "@/components/examples/components/checkbox-group/CheckboxGroupFieldOrientationExample";
+import CheckboxGroupHintExample from "@/components/examples/components/checkbox-group/CheckboxGroupHintExample";
+import CheckboxGroupLabelExample from "@/components/examples/components/checkbox-group/CheckboxGroupLabelExample";
+import CheckboxGroupSizeExample from "@/components/examples/components/checkbox-group/CheckboxGroupSizeExample";
+import checkboxGroupCheckboxPropsExampleCode from "@/components/examples/components/checkbox-group/CheckboxGroupCheckboxPropsExample.tsx?raw";
+import checkboxGroupErrorExampleCode from "@/components/examples/components/checkbox-group/CheckboxGroupErrorExample.tsx?raw";
+import checkboxGroupExampleCode from "@/components/examples/components/checkbox-group/CheckboxGroupExample.tsx?raw";
+import checkboxGroupFieldOrientationExampleCode from "@/components/examples/components/checkbox-group/CheckboxGroupFieldOrientationExample.tsx?raw";
+import checkboxGroupHintExampleCode from "@/components/examples/components/checkbox-group/CheckboxGroupHintExample.tsx?raw";
+import checkboxGroupLabelExampleCode from "@/components/examples/components/checkbox-group/CheckboxGroupLabelExample.tsx?raw";
+import checkboxGroupSizeExampleCode from "@/components/examples/components/checkbox-group/CheckboxGroupSizeExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# CheckboxGroup
+
+CheckboxGroup wraps Base UI's checkbox group and coordinates a set of Checkbox controls.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxGroupExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={checkboxGroupExampleCode} />
+
+## Label
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxGroupLabelExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxGroupLabelExampleCode} />
+
+## Hint
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxGroupHintExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxGroupHintExampleCode} />
+
+## Error
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxGroupErrorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxGroupErrorExampleCode} />
+
+## Field orientation
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxGroupFieldOrientationExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxGroupFieldOrientationExampleCode} />
+
+## Checkbox props
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxGroupCheckboxPropsExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxGroupCheckboxPropsExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxGroupSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxGroupSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="CheckboxGroup" />
+</Fragment>
+</DocsTabs>

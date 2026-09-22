@@ -1,0 +1,139 @@
+---
+title: Command
+description: Use Density's command menu for fast filtered actions and navigation.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import CommandDepthExample from "@/components/examples/components/command/CommandDepthExample";
+import CommandEmptyLabelExample from "@/components/examples/components/command/CommandEmptyLabelExample";
+import CommandExample from "@/components/examples/components/command/CommandExample";
+import CommandFilteringExample from "@/components/examples/components/command/CommandFilteringExample";
+import CommandGlobalShortcutExample from "@/components/examples/components/command/CommandGlobalShortcutExample";
+import CommandGroupsExample from "@/components/examples/components/command/CommandGroupsExample";
+import CommandPaddingExample from "@/components/examples/components/command/CommandPaddingExample";
+import CommandPlaceholderExample from "@/components/examples/components/command/CommandPlaceholderExample";
+import CommandSizeExample from "@/components/examples/components/command/CommandSizeExample";
+import CommandShortcutsExample from "@/components/examples/components/command/CommandShortcutsExample";
+import CommandTitleExample from "@/components/examples/components/command/CommandTitleExample";
+import commandDepthExampleCode from "@/components/examples/components/command/CommandDepthExample.tsx?raw";
+import commandEmptyLabelExampleCode from "@/components/examples/components/command/CommandEmptyLabelExample.tsx?raw";
+import commandExampleCode from "@/components/examples/components/command/CommandExample.tsx?raw";
+import commandFilteringExampleCode from "@/components/examples/components/command/CommandFilteringExample.tsx?raw";
+import commandGlobalShortcutExampleCode from "@/components/examples/components/command/CommandGlobalShortcutExample.tsx?raw";
+import commandGroupsExampleCode from "@/components/examples/components/command/CommandGroupsExample.tsx?raw";
+import commandPaddingExampleCode from "@/components/examples/components/command/CommandPaddingExample.tsx?raw";
+import commandPlaceholderExampleCode from "@/components/examples/components/command/CommandPlaceholderExample.tsx?raw";
+import commandSizeExampleCode from "@/components/examples/components/command/CommandSizeExample.tsx?raw";
+import commandShortcutsExampleCode from "@/components/examples/components/command/CommandShortcutsExample.tsx?raw";
+import commandTitleExampleCode from "@/components/examples/components/command/CommandTitleExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Command
+
+Command opens a searchable menu of actions or destinations. Group items to give related results context, and keep `open` and `inputValue` controlled by the consuming view.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CommandExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={commandExampleCode} />
+
+## Groups and icons
+
+Groups separate related items with labeled dividers. Use `icon` for a compact visual cue.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CommandGroupsExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={commandGroupsExampleCode} />
+
+## Shortcuts
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CommandShortcutsExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={commandShortcutsExampleCode} />
+
+## Filtering and empty state
+
+Filtering matches item labels and `keywords`. Try `people` or a query with no matches.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CommandFilteringExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={commandFilteringExampleCode} />
+
+## Global shortcut
+
+Omit `trigger` when the consuming view owns how the palette opens, such as a global Cmd/Ctrl-K shortcut.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CommandGlobalShortcutExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={commandGlobalShortcutExampleCode} />
+
+Each `CommandGroup` has an `id`, optional `label`, and `items`. An item has `id`, `label`, required `onSelect`, and optional `keywords`, `icon`, `shortcut`, `disabled`, and `color` props.
+
+## Title
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CommandTitleExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={commandTitleExampleCode} />
+
+## Placeholder
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CommandPlaceholderExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={commandPlaceholderExampleCode} />
+
+## Empty label
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CommandEmptyLabelExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={commandEmptyLabelExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CommandSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={commandSizeExampleCode} />
+
+## Depth
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CommandDepthExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={commandDepthExampleCode} />
+
+## Padding
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CommandPaddingExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={commandPaddingExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Command" />
+</Fragment>
+</DocsTabs>

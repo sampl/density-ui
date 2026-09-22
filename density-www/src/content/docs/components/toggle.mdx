@@ -1,0 +1,51 @@
+---
+title: Toggle
+description: Use Density's Base UI toggle wrapper.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ToggleExample from "@/components/examples/components/toggle/ToggleExample";
+import ToggleEmphasisExample from "@/components/examples/components/toggle/ToggleEmphasisExample";
+import ToggleSizeExample from "@/components/examples/components/toggle/ToggleSizeExample";
+import toggleExampleCode from "@/components/examples/components/toggle/ToggleExample.tsx?raw";
+import toggleEmphasisExampleCode from "@/components/examples/components/toggle/ToggleEmphasisExample.tsx?raw";
+import toggleSizeExampleCode from "@/components/examples/components/toggle/ToggleSizeExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Toggle
+
+Toggle wraps Base UI's toggle button with Density's shared control attributes.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ToggleExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={toggleExampleCode} />
+
+## Emphasis
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ToggleEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={toggleEmphasisExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ToggleSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={toggleSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Toggle" />
+</Fragment>
+</DocsTabs>

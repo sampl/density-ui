@@ -1,0 +1,33 @@
+---
+title: Design principles behind Density
+subtitle: The philosophy behind Density.
+publishedAt: 2026-08-28
+draft: true
+author:
+  name: Sam Pierce Lolla
+  image: /images/authors/sampl.webp
+---
+
+## Simplicity
+
+One of the most important things a complex tool must do is feel simple. Our users only have so much they can see or think about at once.
+
+Our users' [cognitive load](https://en.wikipedia.org/wiki/Cognitive_load) is the mental effort used in working memory. This is sort of like a human context window: there's only so much they can perceive or reason about at one time. It is the designer's job to create a high [signal-to-noise ratio](https://en.wikipedia.org/wiki/Signal-to-noise_ratio) to give our users as much useful information as possible without straining their cognitive load.
+
+> “It can scarcely be denied that the supreme goal of all theory is to make the irreducible basic elements as simple and as few as possible without having to surrender the adequate representation of a single datum of experience.” — [Albert Einstein, “On the Method of Theoretical Physics” (1933)](https://pure.mpg.de/rest/items/item_2281548_3/component/file_2281547/content)
+
+At the same time, there are limits to how simple we can make our products. Complex products are inherently complex, and oversimplifying them or dumbing them down will not help their use, it will hinder. It's important for designs to be a good match between the system that they aim to represent. If you dumb down or obfuscate that information, you risk harming your design, especially for professional users.
+
+This is why our principle is not just simplicity, but _perceived_ simplicity. This is not simplicity for simplicity's sake. The goal is not to make the product simple, but to make it _feel_ simple to people using it. We can create the appearance of simplicity through design strategies like [visual minimalism](https://www.nngroup.com/articles/zen-mode/), [progressive disclosure](https://lawsofux.com/articles/2024/teslers-law/), sensible defaults, etc.
+
+## Consistency
+
+Agents are getting quite good at building attractive UI design. What they are not great at is building two UI designs that look—and, more importantly, _feel_—like each other.
+
+This breaks the general design principle of consistency, which only comes more important as your data complexity grows. This is because [professional tools have such a high learning curve](/docs/introduction/). It requires attention and patience to learn how complex systems work, and the last thing you want to do is constantly force people to re-learn new things.
+
+The learning of the system should be the system underneath, not the user interface that allows you to control the system.
+
+To the degree that you do need to teach the UI, the lessons you learn should persist and be consistent over time. For example, if you teach your users to use [a keyboard shortcut context menu](/docs/components/context-menu/) for global search, that shortcut should not change between different parts of your product. Once you learn it, you've learned it.
+
+This means finding ways to enforce consistency is one of the best ways we have to preserve our precious cognitive overhead.

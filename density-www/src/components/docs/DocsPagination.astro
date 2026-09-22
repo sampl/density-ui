@@ -1,0 +1,48 @@
+---
+import DocsPaginationLink from "./DocsPaginationLink.astro";
+
+interface DocsPaginationLink {
+  description: string;
+  href: string;
+  title: string;
+}
+
+interface Props {
+  next?: DocsPaginationLink;
+  previous?: DocsPaginationLink;
+}
+
+const { next, previous } = Astro.props;
+---
+
+{
+  (previous || next) && (
+    <nav class="docs-pagination" aria-label="Docs pagination">
+      {previous ? (
+        <DocsPaginationLink
+          direction="previous"
+          href={previous.href}
+          title={previous.title}
+        />
+      ) : null}
+      {next ? (
+        <DocsPaginationLink
+          direction="next"
+          href={next.href}
+          title={next.title}
+        />
+      ) : null}
+    </nav>
+  )
+}
+
+<style>
+  .docs-pagination {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-top: 1px solid var(--border);
+    margin-top: 36px;
+    padding-top: 16px;
+  }
+</style>

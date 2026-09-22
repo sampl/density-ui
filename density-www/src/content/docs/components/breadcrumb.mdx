@@ -1,0 +1,30 @@
+---
+title: Breadcrumb
+description: Navigation trails rendered from ordered label and link items.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import BreadcrumbExample from "@/components/examples/components/breadcrumb/BreadcrumbExample";
+import breadcrumbExampleCode from "@/components/examples/components/breadcrumb/BreadcrumbExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Breadcrumb
+
+Simple navigation trail with the shared Density chevron separator.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <BreadcrumbExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={breadcrumbExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Breadcrumb" />
+</Fragment>
+</DocsTabs>

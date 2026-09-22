@@ -1,0 +1,77 @@
+---
+title: RadioGroup
+description: Use Density's Base UI radio group wrapper.
+---
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import RadioExample from "@/components/examples/components/radio-group/RadioExample";
+import RadioEmphasisExample from "@/components/examples/components/radio-group/RadioEmphasisExample";
+import RadioErrorExample from "@/components/examples/components/radio-group/RadioErrorExample";
+import RadioSizeExample from "@/components/examples/components/radio-group/RadioSizeExample";
+import RadioFieldExample from "@/components/examples/components/radio-group/RadioFieldExample";
+import RadioFieldOrientationExample from "@/components/examples/components/radio-group/RadioFieldOrientationExample";
+import radioExampleCode from "@/components/examples/components/radio-group/RadioExample.tsx?raw";
+import radioEmphasisExampleCode from "@/components/examples/components/radio-group/RadioEmphasisExample.tsx?raw";
+import radioErrorExampleCode from "@/components/examples/components/radio-group/RadioErrorExample.tsx?raw";
+import radioSizeExampleCode from "@/components/examples/components/radio-group/RadioSizeExample.tsx?raw";
+import radioFieldExampleCode from "@/components/examples/components/radio-group/RadioFieldExample.tsx?raw";
+import radioFieldOrientationExampleCode from "@/components/examples/components/radio-group/RadioFieldOrientationExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+# RadioGroup
+
+RadioGroup composes Base UI's radio group, root, and indicator with Density control attributes on each radio root.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RadioExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={radioExampleCode} />
+
+## Label and hint
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RadioFieldExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={radioFieldExampleCode} />
+
+## Error
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RadioErrorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={radioErrorExampleCode} />
+
+## Field orientation
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RadioFieldOrientationExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={radioFieldOrientationExampleCode} />
+
+## Emphasis
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RadioEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={radioEmphasisExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RadioSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={radioSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+<ComponentApiTable component="RadioGroup" />
+</Fragment>
+</DocsTabs>

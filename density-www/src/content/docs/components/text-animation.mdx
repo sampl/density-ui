@@ -1,0 +1,31 @@
+---
+title: TextAnimation
+description: Reveal comma-separated text parts in sequence.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import TextAnimationExample from "@/components/examples/components/text-animation/TextAnimationExample";
+import textAnimationExampleCode from "@/components/examples/components/text-animation/TextAnimationExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# TextAnimation
+
+TextAnimation renders text immediately by default. Set `animate` to reveal the text's comma-separated parts in sequence when the component mounts, preserving commas and whitespace. Change `animationKey` to replay an enabled animation.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TextAnimationExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={textAnimationExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="TextAnimation" />
+</Fragment>
+</DocsTabs>

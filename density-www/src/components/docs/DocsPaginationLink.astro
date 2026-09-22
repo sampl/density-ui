@@ -1,0 +1,72 @@
+---
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+interface Props {
+  direction: "next" | "previous";
+  href: string;
+  title: string;
+}
+
+const { direction, href, title } = Astro.props;
+const isPrevious = direction === "previous";
+---
+
+<a
+  class:list={[
+    "docs-pagination-link",
+    isPrevious ? "docs-pagination-link-previous" : "docs-pagination-link-next",
+  ]}
+  href={href}
+>
+  {isPrevious && <ChevronLeft size={16} aria-hidden="true" />}
+  <span>
+    <span class="docs-pagination-link-label density-www-eyebrow">
+      {isPrevious ? "Previous" : "Next"}
+    </span>
+    <span class="docs-pagination-link-title">{title}</span>
+  </span>
+  {!isPrevious && <ChevronRight size={16} aria-hidden="true" />}
+</a>
+
+<style>
+  .docs-pagination-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .docs-pagination-link-next {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .docs-pagination-link > span {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .docs-pagination-link-label {
+    color: var(--muted);
+  }
+
+  .docs-pagination-link-title {
+    overflow: hidden;
+    font-size: var(--text-size-md);
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .docs-pagination-link:hover .docs-pagination-link-title {
+    text-decoration: underline;
+  }
+
+  .docs-pagination-link:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 4px;
+  }
+</style>

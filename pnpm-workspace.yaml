@@ -2,3 +2,4 @@ packages:
   - density-css
   - density-base-ui
   - density-examples
+  - density-www

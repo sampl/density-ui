@@ -1,0 +1,76 @@
+---
+title: Timeline
+description: Use Density Timeline for compact ordered activity streams.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import TimelineColorExample from "@/components/examples/components/timeline/TimelineColorExample";
+import TimelineExample from "@/components/examples/components/timeline/TimelineExample";
+import TimelineHairlineExample from "@/components/examples/components/timeline/TimelineHairlineExample";
+import TimelineSizeExample from "@/components/examples/components/timeline/TimelineSizeExample";
+import TimelineItemExample from "@/components/examples/components/timeline/TimelineItemExample";
+import timelineColorExampleCode from "@/components/examples/components/timeline/TimelineColorExample.tsx?raw";
+import timelineExampleCode from "@/components/examples/components/timeline/TimelineExample.tsx?raw";
+import timelineHairlineExampleCode from "@/components/examples/components/timeline/TimelineHairlineExample.tsx?raw";
+import timelineSizeExampleCode from "@/components/examples/components/timeline/TimelineSizeExample.tsx?raw";
+import timelineItemExampleCode from "@/components/examples/components/timeline/TimelineItemExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Timeline
+
+Timeline renders an ordered list of activity items with a compact marker, title, optional detail, and optional metadata.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TimelineExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={timelineExampleCode} />
+
+`TimelineItem` accepts `id`, `title`, optional `detail`, optional `meta`, optional `color`, and optional start or end slots.
+
+## Color
+
+Set item `color` to `destructive`, `warning`, or `success` for semantic activity status.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TimelineColorExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={timelineColorExampleCode} />
+
+## Item content
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TimelineItemExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={timelineItemExampleCode} />
+
+## Hairline
+
+Use `showHairline` to connect each marker to the next item.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TimelineHairlineExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={timelineHairlineExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TimelineSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={timelineSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Timeline" />
+</Fragment>
+</DocsTabs>

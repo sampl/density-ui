@@ -1,0 +1,112 @@
+---
+title: Button
+description: Use Density's Base UI button wrapper.
+---
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ButtonColorExample from "@/components/examples/components/button/ButtonColorExample";
+import ButtonContentExample from "@/components/examples/components/button/ButtonContentExample";
+import ButtonExample from "@/components/examples/components/button/ButtonExample";
+import ButtonEmphasisExample from "@/components/examples/components/button/ButtonEmphasisExample";
+import ButtonShapeExample from "@/components/examples/components/button/ButtonShapeExample";
+import ButtonSizeExample from "@/components/examples/components/button/ButtonSizeExample";
+import ButtonSelectedExample from "@/components/examples/components/button/ButtonSelectedExample";
+import ButtonHoverVisibilityExample from "@/components/examples/components/button/ButtonHoverVisibilityExample";
+import buttonColorExampleCode from "@/components/examples/components/button/ButtonColorExample.tsx?raw";
+import buttonContentExampleCode from "@/components/examples/components/button/ButtonContentExample.tsx?raw";
+import buttonExampleCode from "@/components/examples/components/button/ButtonExample.tsx?raw";
+import buttonEmphasisExampleCode from "@/components/examples/components/button/ButtonEmphasisExample.tsx?raw";
+import buttonShapeExampleCode from "@/components/examples/components/button/ButtonShapeExample.tsx?raw";
+import buttonSizeExampleCode from "@/components/examples/components/button/ButtonSizeExample.tsx?raw";
+import buttonSelectedExampleCode from "@/components/examples/components/button/ButtonSelectedExample.tsx?raw";
+import buttonHoverVisibilityExampleCode from "@/components/examples/components/button/ButtonHoverVisibilityExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+# Button
+
+The button wraps Base UI's button component with Density's shared control attributes.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ButtonExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={buttonExampleCode} />
+
+## Icons and dots
+
+Use icons and decorative dots alongside a button's text label.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ButtonContentExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={buttonContentExampleCode} />
+
+## Emphasis
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ButtonEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={buttonEmphasisExampleCode} />
+
+## Color
+
+Set `color` to `destructive`, `warning`, or `success` for semantic action color. It is independent of `emphasis`, so choose the emphasis that fits the action's hierarchy while keeping its status meaning clear. This grid shows every color and emphasis combination.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ButtonColorExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={buttonColorExampleCode} />
+
+## Selected
+
+Use `selected` for persistent choices. It is separate from pointer active and keyboard focus states, and works with every emphasis.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ButtonSelectedExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={buttonSelectedExampleCode} />
+
+## Hover visibility
+
+Inside a reveal host such as ListItem, set `hoverVisibility="hover"` to show a button while its host is hovered or contains keyboard focus. Use `not-hover` for the inverse; `always` is the default.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ButtonHoverVisibilityExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={buttonHoverVisibilityExampleCode} />
+
+## Size
+
+Button sizes use the shared Density control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, and `3xl`. A button and input with the same size have the same height.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ButtonSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={buttonSizeExampleCode} />
+
+## Shape
+
+Use `radius="full"` for pill buttons and `square` for icon-only buttons. Combine them for circular icon buttons. Use the other shared radius values when a button must match a surrounding surface.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ButtonShapeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={buttonShapeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+<ComponentApiTable component="Button" />
+</Fragment>
+</DocsTabs>

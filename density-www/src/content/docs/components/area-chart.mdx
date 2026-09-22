@@ -1,0 +1,124 @@
+---
+title: AreaChart
+description: Show the magnitude of one continuous series across a shared baseline.
+---
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import AreaChartAnimateExample from "@/components/examples/components/area-chart/AreaChartAnimateExample";
+import AreaChartColorExample from "@/components/examples/components/area-chart/AreaChartColorExample";
+import AreaChartEmphasisExample from "@/components/examples/components/area-chart/AreaChartEmphasisExample";
+import AreaChartExample from "@/components/examples/components/area-chart/AreaChartExample";
+import AreaChartHeightExample from "@/components/examples/components/area-chart/AreaChartHeightExample";
+import AreaChartPaddingExample from "@/components/examples/components/area-chart/AreaChartPaddingExample";
+import AreaChartSizeExample from "@/components/examples/components/area-chart/AreaChartSizeExample";
+import AreaChartSparkExample from "@/components/examples/components/area-chart/AreaChartSparkExample";
+import AreaChartTitleExample from "@/components/examples/components/area-chart/AreaChartTitleExample";
+import AreaChartYDomainExample from "@/components/examples/components/area-chart/AreaChartYDomainExample";
+import areaChartColorExampleCode from "@/components/examples/components/area-chart/AreaChartColorExample.tsx?raw";
+import areaChartAnimateExampleCode from "@/components/examples/components/area-chart/AreaChartAnimateExample.tsx?raw";
+import areaChartEmphasisExampleCode from "@/components/examples/components/area-chart/AreaChartEmphasisExample.tsx?raw";
+import areaChartExampleCode from "@/components/examples/components/area-chart/AreaChartExample.tsx?raw";
+import areaChartHeightExampleCode from "@/components/examples/components/area-chart/AreaChartHeightExample.tsx?raw";
+import areaChartPaddingExampleCode from "@/components/examples/components/area-chart/AreaChartPaddingExample.tsx?raw";
+import areaChartSizeExampleCode from "@/components/examples/components/area-chart/AreaChartSizeExample.tsx?raw";
+import areaChartSparkExampleCode from "@/components/examples/components/area-chart/AreaChartSparkExample.tsx?raw";
+import areaChartTitleExampleCode from "@/components/examples/components/area-chart/AreaChartTitleExample.tsx?raw";
+import areaChartYDomainExampleCode from "@/components/examples/components/area-chart/AreaChartYDomainExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+# AreaChart
+
+AreaChart fills the area between an ordered series and its baseline, fading from the series color to transparent at the bottom. Use it when the total magnitude of one series matters as much as its direction.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AreaChartExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={areaChartExampleCode} />
+
+`data` and `aria-label` are required. AreaChart infers its x scale and uses locale-aware tooltip formatting. `size` controls the title size; axis labels render one Density size step smaller. `emphasis` controls their color.
+
+## Animate
+
+Set `animate` to progressively draw the area chart's trend line from start to end when it mounts. It defaults to `false` and respects reduced-motion preferences.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AreaChartAnimateExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={areaChartAnimateExampleCode} />
+
+## Y-axis domain
+
+Set `yDomain="data"` to zoom the y-axis to the observed range with 5% padding on both ends. The default `zero` keeps the zero baseline visible; data-domain area charts fill to the lower padded range bound.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AreaChartYDomainExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={areaChartYDomainExampleCode} />
+
+## Color
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AreaChartColorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={areaChartColorExampleCode} />
+
+## Emphasis
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AreaChartEmphasisExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={areaChartEmphasisExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AreaChartSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={areaChartSizeExampleCode} />
+
+## Title
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AreaChartTitleExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={areaChartTitleExampleCode} />
+
+## Height
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AreaChartHeightExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={areaChartHeightExampleCode} />
+
+## Padding
+
+Set `padding` to add outer spacing around the frame without changing the plotted area's geometry.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AreaChartPaddingExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={areaChartPaddingExampleCode} />
+
+## Spark
+
+Set `spark` for a compact 32px chart without axes, gridlines, or visible labels. Spark charts still expose their data through keyboard-accessible tooltips.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AreaChartSparkExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={areaChartSparkExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+<ComponentApiTable component="AreaChart" />
+</Fragment>
+</DocsTabs>

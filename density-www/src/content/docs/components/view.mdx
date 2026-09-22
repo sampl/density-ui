@@ -1,0 +1,159 @@
+---
+title: View
+description: Use Density's View component for token-driven flexbox and grid layouts.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ViewExample from "@/components/examples/components/view/ViewExample";
+import ViewLayoutExample from "@/components/examples/components/view/ViewLayoutExample";
+import ViewOrientationExample from "@/components/examples/components/view/ViewOrientationExample";
+import ViewPaddingExample from "@/components/examples/components/view/ViewPaddingExample";
+import ViewGapExample from "@/components/examples/components/view/ViewGapExample";
+import ViewJustifyExample from "@/components/examples/components/view/ViewJustifyExample";
+import ViewAlignExample from "@/components/examples/components/view/ViewAlignExample";
+import ViewWrapExample from "@/components/examples/components/view/ViewWrapExample";
+import ViewDepthExample from "@/components/examples/components/view/ViewDepthExample";
+import ViewEmphasisExample from "@/components/examples/components/view/ViewEmphasisExample";
+import ViewHoverVisibilityExample from "@/components/examples/components/view/ViewHoverVisibilityExample";
+import viewExampleCode from "@/components/examples/components/view/ViewExample.tsx?raw";
+import viewLayoutExampleCode from "@/components/examples/components/view/ViewLayoutExample.tsx?raw";
+import viewOrientationExampleCode from "@/components/examples/components/view/ViewOrientationExample.tsx?raw";
+import viewPaddingExampleCode from "@/components/examples/components/view/ViewPaddingExample.tsx?raw";
+import viewGapExampleCode from "@/components/examples/components/view/ViewGapExample.tsx?raw";
+import viewJustifyExampleCode from "@/components/examples/components/view/ViewJustifyExample.tsx?raw";
+import viewAlignExampleCode from "@/components/examples/components/view/ViewAlignExample.tsx?raw";
+import viewWrapExampleCode from "@/components/examples/components/view/ViewWrapExample.tsx?raw";
+import viewDepthExampleCode from "@/components/examples/components/view/ViewDepthExample.tsx?raw";
+import viewEmphasisExampleCode from "@/components/examples/components/view/ViewEmphasisExample.tsx?raw";
+import viewHoverVisibilityExampleCode from "@/components/examples/components/view/ViewHoverVisibilityExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# View
+
+A View is a React convenience wrapper for common layout options such as background, color, padding, gap, and alignment.
+
+<DocsTabs>
+<Fragment slot="documentation">
+You can still lay out components with Tailwind, raw CSS, or any other approach. View simply encourages you to use Density's size and emphasis system, especially its inheritable CSS properties.
+
+Views have a property called `depth`, which essentially sets their background color. Use depth to subtly distinguish Views from each other.
+
+View defaults to a padded vertical flexbox stack. Use it to choose flexbox or grid layout, control orientation, spacing, alignment, wrapping, depth, and emphasis without local layout styles.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ViewExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={viewExampleCode} />
+
+`orientation` selects the primary flex direction or grid auto-flow direction. `wrap` applies only when `layout` is `flex`; use local grid styles when a grid needs explicit tracks or placement.
+
+## Layout
+
+Use the default flex layout for one-dimensional composition. Set `layout="grid"` for grid auto-placement, then add local styles only when the grid needs explicit tracks or placement.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ViewLayoutExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={viewLayoutExampleCode} />
+
+## Orientation
+
+Set the primary flex direction or grid auto-flow direction.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ViewOrientationExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={viewOrientationExampleCode} />
+
+## Padding
+
+View uses size-derived padding by default. Set `padding={false}` to make that View flush without changing descendant padding.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ViewPaddingExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={viewPaddingExampleCode} />
+
+## Gap
+
+Use gap tokens to set space between a View's direct children.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ViewGapExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={viewGapExampleCode} />
+
+## Justify
+
+Use `justify` to distribute children along the primary layout axis.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ViewJustifyExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={viewJustifyExampleCode} />
+
+## Align
+
+Use `align` to position children along the cross axis.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ViewAlignExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={viewAlignExampleCode} />
+
+## Wrap
+
+Set `wrap` for horizontal flex layouts whose children may continue onto another line. It has no effect when `layout="grid"`.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ViewWrapExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={viewWrapExampleCode} />
+
+## Depth
+
+Set depth when a View needs a Density surface.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ViewDepthExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={viewDepthExampleCode} />
+
+## Emphasis
+
+Set emphasis to establish context for clickable and typable descendants in the View's light DOM.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ViewEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={viewEmphasisExampleCode} />
+
+## Hover visibility
+
+Inside a reveal host such as ListItem, set `hoverVisibility="hover"` to show a View while its host is hovered or contains keyboard focus. Use `not-hover` for the inverse; `always` is the default.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ViewHoverVisibilityExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={viewHoverVisibilityExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="View" />
+</Fragment>
+</DocsTabs>

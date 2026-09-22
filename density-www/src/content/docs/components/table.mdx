@@ -1,0 +1,117 @@
+---
+title: Table
+description: Use Density's Table to render columns and rows as a dense, horizontally scrollable native table.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import TableExample from "@/components/examples/components/table/TableExample";
+import TableSizeExample from "@/components/examples/components/table/TableSizeExample";
+import TableDividersExample from "@/components/examples/components/table/TableDividersExample";
+import TableZebraExample from "@/components/examples/components/table/TableZebraExample";
+import TableHoverExample from "@/components/examples/components/table/TableHoverExample";
+import TableBorderExample from "@/components/examples/components/table/TableBorderExample";
+import TableScrollExample from "@/components/examples/components/table/TableScrollExample";
+import TablePaddingExample from "@/components/examples/components/table/TablePaddingExample";
+import tableExampleCode from "@/components/examples/components/table/TableExample.tsx?raw";
+import tableSizeExampleCode from "@/components/examples/components/table/TableSizeExample.tsx?raw";
+import tableDividersExampleCode from "@/components/examples/components/table/TableDividersExample.tsx?raw";
+import tableZebraExampleCode from "@/components/examples/components/table/TableZebraExample.tsx?raw";
+import tableHoverExampleCode from "@/components/examples/components/table/TableHoverExample.tsx?raw";
+import tableBorderExampleCode from "@/components/examples/components/table/TableBorderExample.tsx?raw";
+import tableScrollExampleCode from "@/components/examples/components/table/TableScrollExample.tsx?raw";
+import tablePaddingExampleCode from "@/components/examples/components/table/TablePaddingExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Table
+
+Table renders `columns` and `rows` data as a native table. It always wraps its `<table>` in a horizontal `ScrollArea`, so wide tables scroll instead of overflowing their layout. `dividers`, `zebra`, `hover`, and `border` are all opt-in.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TableExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tableExampleCode} />
+
+Row order follows the `rows` array, and each cell reads `row[column.key]`. Sorting and bulk row selection are not implemented yet.
+
+## Padding
+
+`padding` adds a size-derived inset around the horizontal scroll area and defaults to `false`. `cellPadding` controls the dense, size-derived header and body cell inset and defaults to `true`. A row cell can instead be `{ content, padding }` to enable or remove that cell’s inset; plain React node cell values remain supported.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TablePaddingExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tablePaddingExampleCode} />
+
+## Size
+
+`size` scales header and body typography together.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TableSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tableSizeExampleCode} />
+
+## Dividers
+
+`dividers` adds a horizontal rule between rows.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TableDividersExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tableDividersExampleCode} />
+
+## Zebra
+
+`zebra` alternates rows using the depth adjacent to the containing surface to help the eye track across wide rows. At depth 7, it uses depth 6 instead.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TableZebraExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tableZebraExampleCode} />
+
+## Hover
+
+`hover` highlights a row's background as the pointer moves over it. Hover over the table below to see it.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TableHoverExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tableHoverExampleCode} />
+
+## Border
+
+Set `border="border"` to draw the standard layout-safe outline around the table. Set `border="none"` or omit it for no outline.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TableBorderExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tableBorderExampleCode} />
+
+## Horizontal scrolling
+
+Table always wraps its `<table>` in a horizontal `ScrollArea`. When columns outgrow the available width, the table scrolls instead of overflowing its layout. Set `scrollbarVisibility="always"` to keep the scrollbar visible instead of only showing it on hover, scrolling, or keyboard focus.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TableScrollExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tableScrollExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Table" />
+</Fragment>
+</DocsTabs>

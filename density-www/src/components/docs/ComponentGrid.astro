@@ -1,0 +1,216 @@
+---
+import { getCollection } from "astro:content";
+import type { ComponentType } from "react";
+import {
+  componentIndex,
+  type ComponentIndexEntry,
+} from "@/data/componentIndex";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import CardLink from "@/components/website/CardLink.astro";
+import AreaChartSparkExample from "@/components/examples/components/area-chart/AreaChartSparkExample";
+import BarChartSparkExample from "@/components/examples/components/bar-chart/BarChartSparkExample";
+import HistogramSparkExample from "@/components/examples/components/histogram/HistogramSparkExample";
+import LineChartSparkExample from "@/components/examples/components/line-chart/LineChartSparkExample";
+import PieChartSparkExample from "@/components/examples/components/pie-chart/PieChartSparkExample";
+import ScatterPlotSparkExample from "@/components/examples/components/scatter-plot/ScatterPlotSparkExample";
+
+type ExampleModule = {
+  default: ComponentType;
+};
+
+type BuiltComponentIndexEntry = ComponentIndexEntry & {
+  status: "built";
+  densityDocsUrl: string;
+};
+
+type CatalogCard = BuiltComponentIndexEntry & {
+  doc: (typeof componentDocs)[number];
+  Example: ComponentType;
+};
+
+const exampleModules = import.meta.glob<ExampleModule>(
+  "../examples/components/**/*Example.tsx",
+  { eager: true },
+);
+
+const componentDocs = (await getCollection("docs")).filter(
+  (doc) => doc.id.startsWith("components/") && doc.id !== "components/index",
+);
+
+const componentCatalogItems = {
+  "components/alert": { previewName: "AlertDefaultExample" },
+  "components/area-chart": { previewName: "AreaChartSparkExample" },
+  "components/bar-chart": { previewName: "BarChartSparkExample" },
+  "components/histogram": { previewName: "HistogramSparkExample" },
+  "components/line-chart": { previewName: "LineChartSparkExample" },
+  "components/pagination": { previewName: "PaginationPageExample" },
+  "components/pie-chart": { previewName: "PieChartSparkExample" },
+  "components/radio-group": { previewName: "RadioExample" },
+  "components/scatter-plot": { previewName: "ScatterPlotSparkExample" },
+  "components/toast": { previewName: "ToastDefaultExample" },
+} satisfies Record<string, { previewName?: string }>;
+
+function categoryValueFromLabel(label: string) {
+  return label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+const componentDocsByUrl = new Map(
+  componentDocs.map((doc) => [`/docs/${doc.id}/`, doc]),
+);
+
+const builtComponentIndexEntries = componentIndex.filter(
+  (entry): entry is BuiltComponentIndexEntry =>
+    entry.status === "built" && entry.densityDocsUrl !== null,
+);
+
+const cards: CatalogCard[] = builtComponentIndexEntries.map((component) => {
+  const doc = componentDocsByUrl.get(component.densityDocsUrl);
+
+  if (!doc) {
+    throw new Error(
+      `Built component index entry ${component.id} references missing docs: ${component.densityDocsUrl}`,
+    );
+  }
+
+  const catalogItem = componentCatalogItems[doc.id];
+  const exampleName =
+    catalogItem?.previewName ?? `${component.name}Example`;
+  const examplePath = `../examples/components/${component.id}/${exampleName}.tsx`;
+
+  if (!exampleModules[examplePath]) {
+    throw new Error(
+      `Built component index entry ${component.id} is missing catalog preview mapping: ${examplePath}`,
+    );
+  }
+
+  return {
+    ...component,
+    doc,
+    Example: exampleModules[examplePath].default,
+  };
+});
+
+const componentCategoryOptions = [
+  { label: "All", value: "all" },
+  ...[...new Set(cards.map((card) => card.category))].map((category) => ({
+    label: category,
+    value: categoryValueFromLabel(category),
+  })),
+];
+---
+
+<div class="component-filter-tabs" aria-label="Component filters">
+  {
+    componentCategoryOptions.map((category, index) => (
+      <button
+        type="button"
+        class="component-filter-tab"
+        data-component-filter-tab={category.value}
+        aria-pressed={index === 0 ? "true" : "false"}
+      >
+        {category.label}
+      </button>
+    ))
+  }
+</div>
+
+<div class="component-card-grid" data-component-card-grid>
+  {
+    cards.map(({ aliases, category, doc, Example, name, status, densityDocsUrl }) => (
+      <div
+        data-component-card
+        data-component-aliases={aliases?.join(" ")}
+        data-component-category={categoryValueFromLabel(category)}
+        data-component-status={status}
+      >
+        <CardLink
+          href={densityDocsUrl}
+          title={name}
+          text={doc.data.description}
+        >
+          <InteractiveExampleWrapper
+            disableInteractions
+            colorMode="dark"
+            presentation="catalog"
+          >
+            {/* Charts need client JS to measure their frame before they render
+                anything but a loading spinner, so unlike every other catalog
+                card, these six need an explicit hydration directive. Astro
+                needs a direct static component reference for client:visible,
+                so the glob-resolved Example cannot drive this branch. */}
+            {doc.id === "components/area-chart" ? (
+              <AreaChartSparkExample client:visible />
+            ) : doc.id === "components/bar-chart" ? (
+              <BarChartSparkExample client:visible />
+            ) : doc.id === "components/histogram" ? (
+              <HistogramSparkExample client:visible />
+            ) : doc.id === "components/line-chart" ? (
+              <LineChartSparkExample client:visible />
+            ) : doc.id === "components/pie-chart" ? (
+              <PieChartSparkExample client:visible />
+            ) : doc.id === "components/scatter-plot" ? (
+              <ScatterPlotSparkExample client:visible />
+            ) : (
+              <Example />
+            )}
+          </InteractiveExampleWrapper>
+        </CardLink>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .component-filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+
+  .component-filter-tab {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    font: inherit;
+    font-size: var(--text-size-sm);
+    line-height: 1;
+    padding: 7px 12px;
+  }
+
+  .component-filter-tab:hover,
+  .component-filter-tab[aria-pressed="true"] {
+    background: var(--surface-muted);
+  }
+
+  .component-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 28px;
+    margin-top: 24px;
+  }
+
+</style>
+
+<script>
+  const filterTabs = [...document.querySelectorAll<HTMLButtonElement>("[data-component-filter-tab]")];
+  const componentCards = [...document.querySelectorAll<HTMLElement>("[data-component-card]")];
+
+  for (const filterTab of filterTabs) {
+    filterTab.addEventListener("click", () => {
+      const selectedGroup = filterTab.dataset.componentFilterTab ?? "all";
+
+      for (const tab of filterTabs) {
+        tab.setAttribute("aria-pressed", tab === filterTab ? "true" : "false");
+      }
+
+      for (const componentCard of componentCards) {
+        componentCard.hidden =
+          selectedGroup !== "all" &&
+          componentCard.dataset.componentCategory !== selectedGroup;
+      }
+    });
+  }
+</script>

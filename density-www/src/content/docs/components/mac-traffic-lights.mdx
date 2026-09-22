@@ -1,0 +1,41 @@
+---
+title: MacTrafficLights
+description: Use Density's macOS-style traffic light buttons for native window controls.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import MacTrafficLightsExample from "@/components/examples/components/mac-traffic-lights/MacTrafficLightsExample";
+import MacTrafficLightsVariantExample from "@/components/examples/components/mac-traffic-lights/MacTrafficLightsVariantExample";
+import macTrafficLightsExampleCode from "@/components/examples/components/mac-traffic-lights/MacTrafficLightsExample.tsx?raw";
+import macTrafficLightsVariantExampleCode from "@/components/examples/components/mac-traffic-lights/MacTrafficLightsVariantExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# MacTrafficLights
+
+MacTrafficLights renders the close, minimize, and zoom buttons used in macOS-style application chrome. Each button exposes an accessible label and an optional action callback.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MacTrafficLightsExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={macTrafficLightsExampleCode} />
+
+## Variant
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MacTrafficLightsVariantExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={macTrafficLightsVariantExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="MacTrafficLights" />
+</Fragment>
+</DocsTabs>

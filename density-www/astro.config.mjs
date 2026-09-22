@@ -1,0 +1,51 @@
+import { fileURLToPath } from "node:url";
+import mdx from "@astrojs/mdx";
+import react from "@astrojs/react";
+import sitemap from "@astrojs/sitemap";
+import { defineConfig } from "astro/config";
+
+const PUBLIC_SITE_URL = "https://densityui.com";
+
+// Density's docs site renders linked React workspace packages during Astro SSR.
+// Keep every React entrypoint on the site's
+// React version, and let Vite transform linked ESM UI packages so that
+// dedupe is applied. Do not add CommonJS shims to noExternal; packages
+// like use-sync-external-store expect Node's module object when external.
+export default defineConfig({
+  site: PUBLIC_SITE_URL,
+  devToolbar: {
+    enabled: false,
+  },
+  server: {
+    port: 7210,
+    host: true,
+  },
+  integrations: [mdx(), react(), sitemap()],
+  vite: {
+    envDir: "..",
+    resolve: {
+      // Prevent linked workspace packages from resolving a second React copy.
+      dedupe: ["react", "react-dom"],
+      alias: {
+        // Keep Vite aligned with tsconfig so Astro, builds, and IDEs resolve the same files.
+        "@": fileURLToPath(new URL("./src", import.meta.url)),
+      },
+    },
+    ssr: {
+      // Transform linked ESM UI packages so React dedupe also applies in dev SSR.
+      // If invalid hook calls return, check React resolution before adding packages here.
+      noExternal: [
+        "@base-ui/react",
+        "@base-ui/utils",
+        "@floating-ui/react-dom",
+        "density-base-ui",
+        "density-examples",
+      ],
+    },
+    css: {
+      modules: {
+        generateScopedName: "[name]__[local]-[hash:base64:4]",
+      },
+    },
+  },
+});

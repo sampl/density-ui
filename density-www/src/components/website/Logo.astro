@@ -1,0 +1,83 @@
+---
+import { PixelLogo } from "./PixelLogo";
+import logoMarkup from "./logo.svg?raw";
+
+// Wordmark selector: pick which rendering ships. "text" (default) renders
+// a plain Impact text wordmark, "vector" renders the static SVG mark,
+// "animated" swaps in the pixel-tile wordmark. Not a full secret-debug-mode
+// system (see README TODO).
+type LogoVariant = "vector" | "animated" | "text";
+const LOGO_VARIANT: LogoVariant = "text";
+
+interface Props {
+  animateOnLoad?: boolean;
+  className?: string;
+  href?: string;
+  tone?: "inherit" | "text";
+}
+
+const {
+  animateOnLoad = false,
+  className,
+  href = "/",
+  tone = "inherit",
+} = Astro.props;
+---
+
+{
+  LOGO_VARIANT === "animated" ? (
+    <PixelLogo
+      animateOnLoad={animateOnLoad}
+      className={className}
+      href={href}
+      tone={tone}
+      client:load
+    />
+  ) : LOGO_VARIANT === "text" ? (
+    <a
+      aria-label="Density"
+      class:list={["logo-word", tone === "text" && "logo-text", className]}
+      href={href}
+    >
+      Density
+    </a>
+  ) : (
+    <a
+      aria-label="Density"
+      class:list={["logo-root", tone === "text" && "logo-text", className]}
+      href={href}
+      set:html={logoMarkup}
+    />
+  )
+}
+
+<style>
+  .logo-root {
+    color: currentColor;
+    display: inline-flex;
+    line-height: 0;
+    text-decoration: none;
+  }
+
+  .logo-text {
+    color: var(--text);
+  }
+
+  /* Pixel-grid artwork: keep the inlined svg at its native size (its own
+     width/height/viewBox attributes) so edges stay crisp; no CSS
+     rescaling here. */
+  .logo-root :global(svg) {
+    display: block;
+  }
+
+  .logo-word {
+    display: inline-flex;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+</style>

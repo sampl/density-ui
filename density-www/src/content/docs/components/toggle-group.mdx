@@ -1,0 +1,41 @@
+---
+title: ToggleGroup
+description: Use Density's Base UI toggle group wrapper.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ToggleGroupExample from "@/components/examples/components/toggle-group/ToggleGroupExample";
+import ToggleGroupSizeExample from "@/components/examples/components/toggle-group/ToggleGroupSizeExample";
+import toggleGroupExampleCode from "@/components/examples/components/toggle-group/ToggleGroupExample.tsx?raw";
+import toggleGroupSizeExampleCode from "@/components/examples/components/toggle-group/ToggleGroupSizeExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# ToggleGroup
+
+ToggleGroup wraps Base UI's toggle group and applies Density size attributes to the group.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ToggleGroupExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={toggleGroupExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ToggleGroupSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={toggleGroupSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="ToggleGroup" />
+</Fragment>
+</DocsTabs>

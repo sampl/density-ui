@@ -1,0 +1,29 @@
+import { useState } from "react";
+import { Button, Command } from "density-base-ui";
+
+const commandGroups = [
+  {
+    id: "workspace",
+    items: [
+      { id: "projects", label: "Projects", onSelect: () => {} },
+      { id: "team", label: "Team", keywords: ["people"], onSelect: () => {} },
+    ],
+  },
+];
+
+export default function CommandFilteringExample() {
+  const [open, setOpen] = useState(false);
+  const [inputValue, setInputValue] = useState("");
+
+  return (
+    <Command
+      items={commandGroups}
+      open={open}
+      onOpenChange={setOpen}
+      inputValue={inputValue}
+      onInputValueChange={setInputValue}
+      emptyLabel="No matching workspace action"
+      trigger={<Button type="button">Open workspace commands</Button>}
+    />
+  );
+}

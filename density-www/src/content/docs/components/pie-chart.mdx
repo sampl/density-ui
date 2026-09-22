@@ -1,0 +1,92 @@
+---
+title: PieChart
+description: Show how named category values contribute to a whole.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import PieChartExample from "@/components/examples/components/pie-chart/PieChartExample";
+import PieChartSparkExample from "@/components/examples/components/pie-chart/PieChartSparkExample";
+import PieChartEmphasisExample from "@/components/examples/components/pie-chart/PieChartEmphasisExample";
+import PieChartHeightExample from "@/components/examples/components/pie-chart/PieChartHeightExample";
+import PieChartPaddingExample from "@/components/examples/components/pie-chart/PieChartPaddingExample";
+import PieChartSizeExample from "@/components/examples/components/pie-chart/PieChartSizeExample";
+import PieChartTitleExample from "@/components/examples/components/pie-chart/PieChartTitleExample";
+import pieChartExampleCode from "@/components/examples/components/pie-chart/PieChartExample.tsx?raw";
+import pieChartSparkExampleCode from "@/components/examples/components/pie-chart/PieChartSparkExample.tsx?raw";
+import pieChartEmphasisExampleCode from "@/components/examples/components/pie-chart/PieChartEmphasisExample.tsx?raw";
+import pieChartHeightExampleCode from "@/components/examples/components/pie-chart/PieChartHeightExample.tsx?raw";
+import pieChartPaddingExampleCode from "@/components/examples/components/pie-chart/PieChartPaddingExample.tsx?raw";
+import pieChartSizeExampleCode from "@/components/examples/components/pie-chart/PieChartSizeExample.tsx?raw";
+import pieChartTitleExampleCode from "@/components/examples/components/pie-chart/PieChartTitleExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# PieChart
+
+PieChart shows how category values contribute to a whole. It renders a doughnut, assigns each category a chart-series color, separates slices with a 1px background-revealing gap, and identifies slices through its keyboard-accessible tooltip.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <PieChartExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={pieChartExampleCode} />
+
+`data` and `aria-label` are required. PieChart cycles through chart-series colors for every pie. `size` controls the title size, while `emphasis` controls its color.
+
+## Spark
+
+Set `spark` for a compact 16px chart without visible labels or outer padding. Spark charts still expose their data through keyboard-accessible tooltips.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <PieChartSparkExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={pieChartSparkExampleCode} />
+
+## Emphasis
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <PieChartEmphasisExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={pieChartEmphasisExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <PieChartSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={pieChartSizeExampleCode} />
+
+## Title
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <PieChartTitleExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={pieChartTitleExampleCode} />
+
+## Height
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <PieChartHeightExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={pieChartHeightExampleCode} />
+
+## Padding
+
+Set `padding` to add outer spacing around a standard chart frame without changing the plotted slices' geometry. Spark charts ignore `padding`.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <PieChartPaddingExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={pieChartPaddingExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="PieChart" />
+</Fragment>
+</DocsTabs>

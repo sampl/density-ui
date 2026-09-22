@@ -1,0 +1,202 @@
+---
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import type { ExampleId } from "@/examples";
+import type { LucideIcon } from "lucide-react";
+import ExampleRenderer from "./ExampleRenderer.astro";
+
+interface Props {
+  example?: {
+    id: ExampleId;
+    title: string;
+    summary: string;
+  };
+  href?: string;
+  title?: string;
+  subtitle?: string;
+  text?: string;
+  Icon?: LucideIcon;
+  icon?: string | false;
+  summary?: string;
+}
+
+const {
+  example,
+  href,
+  title,
+  subtitle,
+  text,
+  Icon,
+  icon,
+  summary,
+} = Astro.props;
+const cardHref = href ?? (example ? `/examples/${example.id}/` : undefined);
+const cardTitle = title ?? example?.title;
+const cardText = text ?? summary ?? example?.summary;
+const hasCustomMedia = Astro.slots.has("default");
+const hasMedia = hasCustomMedia || Boolean(example);
+
+if (!cardHref || !cardTitle) {
+  throw new Error("CardLink requires either an example or href and title.");
+}
+---
+
+<article class:list={["example-card", hasMedia && "example-card-with-media"]}>
+  {
+    hasMedia && (
+      <div class="example-card-media">
+        {hasCustomMedia ? (
+          <slot />
+        ) : (
+          example && (
+            <InteractiveExampleWrapper
+              minimumContentWidth={1200}
+              showSurface={false}
+              disableInteractions
+              previewHref={cardHref}
+              colorMode="dark"
+              presentation="thumbnail"
+            >
+              {/* These two full-app examples render density-base-ui charts,
+                  which need client JS to measure their frame before they
+                  show anything but a loading spinner; the other examples
+                  render fine unhydrated. */}
+              <ExampleRenderer
+                id={example.id}
+                hydrate={
+                  example.id === "metrics-dashboard" ||
+                  example.id === "stock-trading-tool"
+                }
+              />
+            </InteractiveExampleWrapper>
+          )
+        )}
+      </div>
+    )
+  }
+  <a class="example-card-link" href={cardHref}>
+    {subtitle && <span class="example-card-subtitle density-www-eyebrow">{subtitle}</span>}
+    {
+      Icon && (
+        <span class="example-card-leading-icon" aria-hidden="true">
+          <Icon size={16} />
+        </span>
+      )
+    }
+    <span class="example-card-title-row">
+      <span class="example-card-title">{cardTitle}</span>
+      {
+        icon !== false && (
+          <span class="example-card-icon" aria-hidden="true">
+            {icon ?? "↗"}
+          </span>
+        )
+      }
+    </span>
+    {cardText && <span class="example-card-text">{cardText}</span>}
+  </a>
+</article>
+
+<style>
+  .example-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    position: relative;
+    color: inherit;
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition:
+      border-color 120ms ease,
+      box-shadow 120ms ease,
+      transform 120ms ease;
+  }
+
+  .example-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 6%);
+    /* transform: translateY(-1px); */
+  }
+
+  .example-card:focus-within {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .example-card-media {
+    position: relative;
+    z-index: 1;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--surface-muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .example-card-media :global(.component-example-preview) {
+    margin: 0;
+  }
+
+  .example-card-media :global(.component-example-shell) {
+    height: 100%;
+    margin: 0;
+  }
+
+  .example-card-link {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    color: inherit;
+    padding: 16px;
+    text-decoration: none;
+  }
+
+  .example-card-link::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+
+  .example-card-link:focus-visible {
+    outline: none;
+  }
+
+  .example-card-with-media .example-card-link {
+    padding-top: 14px;
+  }
+
+  .example-card-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .example-card-leading-icon {
+    color: var(--text-muted);
+    line-height: 0;
+  }
+
+  .example-card-title {
+    min-width: 0;
+    font-size: var(--text-size-lg);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .example-card-icon {
+    flex: 0 0 auto;
+    color: var(--text-muted);
+    font-size: var(--text-size-lg);
+    line-height: 1;
+  }
+
+  .example-card-text {
+    color: var(--text-muted);
+    font-size: var(--text-size-sm);
+    line-height: 1.5;
+  }
+</style>

@@ -1,0 +1,72 @@
+---
+title: Input
+description: Use Density's Base UI input wrapper.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import InputExample from "@/components/examples/components/input/InputExample";
+import InputEmphasisExample from "@/components/examples/components/input/InputEmphasisExample";
+import InputErrorExample from "@/components/examples/components/input/InputErrorExample";
+import InputSizeExample from "@/components/examples/components/input/InputSizeExample";
+import InputFieldExample from "@/components/examples/components/input/InputFieldExample";
+import inputExampleCode from "@/components/examples/components/input/InputExample.tsx?raw";
+import inputEmphasisExampleCode from "@/components/examples/components/input/InputEmphasisExample.tsx?raw";
+import inputErrorExampleCode from "@/components/examples/components/input/InputErrorExample.tsx?raw";
+import inputSizeExampleCode from "@/components/examples/components/input/InputSizeExample.tsx?raw";
+import inputFieldExampleCode from "@/components/examples/components/input/InputFieldExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Input
+
+The input wraps Base UI's input component with Density's shared control attributes.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <InputExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={inputExampleCode} />
+
+## Field
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <InputFieldExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={inputFieldExampleCode} />
+
+## Error
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <InputErrorExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={inputErrorExampleCode} />
+
+## Emphasis
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <InputEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={inputEmphasisExampleCode} />
+
+## Size
+
+Input sizes use the shared Density control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, and `3xl`. An input and button with the same size have the same height.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <InputSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={inputSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Input" />
+</Fragment>
+</DocsTabs>

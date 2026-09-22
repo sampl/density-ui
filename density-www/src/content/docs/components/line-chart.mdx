@@ -1,0 +1,125 @@
+---
+title: LineChart
+description: Show one continuous series across numeric, date, or categorical values.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import LineChartAnimateExample from "@/components/examples/components/line-chart/LineChartAnimateExample";
+import LineChartExample from "@/components/examples/components/line-chart/LineChartExample";
+import LineChartSparkExample from "@/components/examples/components/line-chart/LineChartSparkExample";
+import LineChartColorExample from "@/components/examples/components/line-chart/LineChartColorExample";
+import LineChartEmphasisExample from "@/components/examples/components/line-chart/LineChartEmphasisExample";
+import LineChartHeightExample from "@/components/examples/components/line-chart/LineChartHeightExample";
+import LineChartPaddingExample from "@/components/examples/components/line-chart/LineChartPaddingExample";
+import LineChartSizeExample from "@/components/examples/components/line-chart/LineChartSizeExample";
+import LineChartTitleExample from "@/components/examples/components/line-chart/LineChartTitleExample";
+import LineChartYDomainExample from "@/components/examples/components/line-chart/LineChartYDomainExample";
+import lineChartExampleCode from "@/components/examples/components/line-chart/LineChartExample.tsx?raw";
+import lineChartAnimateExampleCode from "@/components/examples/components/line-chart/LineChartAnimateExample.tsx?raw";
+import lineChartSparkExampleCode from "@/components/examples/components/line-chart/LineChartSparkExample.tsx?raw";
+import lineChartColorExampleCode from "@/components/examples/components/line-chart/LineChartColorExample.tsx?raw";
+import lineChartEmphasisExampleCode from "@/components/examples/components/line-chart/LineChartEmphasisExample.tsx?raw";
+import lineChartHeightExampleCode from "@/components/examples/components/line-chart/LineChartHeightExample.tsx?raw";
+import lineChartPaddingExampleCode from "@/components/examples/components/line-chart/LineChartPaddingExample.tsx?raw";
+import lineChartSizeExampleCode from "@/components/examples/components/line-chart/LineChartSizeExample.tsx?raw";
+import lineChartTitleExampleCode from "@/components/examples/components/line-chart/LineChartTitleExample.tsx?raw";
+import lineChartYDomainExampleCode from "@/components/examples/components/line-chart/LineChartYDomainExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# LineChart
+
+LineChart renders one ordered series. Its x scale is inferred from numeric, date, or categorical x values.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <LineChartExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={lineChartExampleCode} />
+
+`data` and `aria-label` are required. Provide a `label` when the tooltip needs a more specific observation name. `size` controls the title size; axis labels render one Density size step smaller. `emphasis` controls their color.
+
+## Animate
+
+Set `animate` to progressively draw the line from start to end when it mounts. It defaults to `false` and respects reduced-motion preferences.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <LineChartAnimateExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={lineChartAnimateExampleCode} />
+
+## Spark
+
+Set `spark` for a compact 32px chart without axes, gridlines, or visible labels. Spark charts still expose their data through keyboard-accessible tooltips.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <LineChartSparkExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={lineChartSparkExampleCode} />
+
+## Y-axis domain
+
+Set `yDomain="data"` to zoom the y-axis to the observed range with 5% padding on both ends. The default `zero` keeps the zero baseline visible.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <LineChartYDomainExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={lineChartYDomainExampleCode} />
+
+## Color
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <LineChartColorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={lineChartColorExampleCode} />
+
+## Emphasis
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <LineChartEmphasisExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={lineChartEmphasisExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <LineChartSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={lineChartSizeExampleCode} />
+
+## Title
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <LineChartTitleExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={lineChartTitleExampleCode} />
+
+## Height
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <LineChartHeightExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={lineChartHeightExampleCode} />
+
+## Padding
+
+Set `padding` to add outer spacing around the frame without changing the plotted line's geometry.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <LineChartPaddingExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={lineChartPaddingExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="LineChart" />
+</Fragment>
+</DocsTabs>

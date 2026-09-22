@@ -1,0 +1,86 @@
+---
+title: Accordion
+description: Use Density's Base UI accordion wrapper for compact disclosure groups.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import AccordionExample from "@/components/examples/components/accordion/AccordionExample";
+import AccordionDepthExample from "@/components/examples/components/accordion/AccordionDepthExample";
+import AccordionPaddingExample from "@/components/examples/components/accordion/AccordionPaddingExample";
+import AccordionChevronPositionExample from "@/components/examples/components/accordion/AccordionChevronPositionExample";
+import AccordionSizeExample from "@/components/examples/components/accordion/AccordionSizeExample";
+import AccordionScrollExample from "@/components/examples/components/accordion/AccordionScrollExample";
+import accordionExampleCode from "@/components/examples/components/accordion/AccordionExample.tsx?raw";
+import accordionDepthExampleCode from "@/components/examples/components/accordion/AccordionDepthExample.tsx?raw";
+import accordionPaddingExampleCode from "@/components/examples/components/accordion/AccordionPaddingExample.tsx?raw";
+import accordionChevronPositionExampleCode from "@/components/examples/components/accordion/AccordionChevronPositionExample.tsx?raw";
+import accordionSizeExampleCode from "@/components/examples/components/accordion/AccordionSizeExample.tsx?raw";
+import accordionScrollExampleCode from "@/components/examples/components/accordion/AccordionScrollExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Accordion
+
+Accordion renders Base UI's accordion primitives from one `items` prop. It fills its available width, keeps triggers flush with their bordered panels, adds a panel-style border to each trigger, and smoothly transitions panels when they open or close.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AccordionExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={accordionExampleCode} />
+
+Set `headerPadding` and `panelPadding` to `false` to remove their named insets. Omit them or pass `true` to use the size-derived default; an item's `panelPadding` overrides the Accordion value.
+Each item may set `chevronPosition` to `start`, `end`, or `none`; it defaults to `none`.
+
+## Bounded scrolling
+
+Set `fill` when an Accordion fills a height-constrained parent. Set `scroll` on items whose expanded content should scroll independently; do not place the whole Accordion in a scrolling Panel.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AccordionScrollExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={accordionScrollExampleCode} />
+
+## Depth
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AccordionDepthExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={accordionDepthExampleCode} />
+
+## Padding
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AccordionPaddingExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={accordionPaddingExampleCode} />
+
+## Chevron position
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AccordionChevronPositionExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={accordionChevronPositionExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AccordionSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={accordionSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Accordion" />
+</Fragment>
+</DocsTabs>

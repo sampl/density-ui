@@ -1,0 +1,41 @@
+---
+title: ScrollArea
+description: Add Density-styled scrollbars around overflowing content.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ScrollAreaExample from "@/components/examples/components/scroll-area/ScrollAreaExample";
+import ScrollAreaOrientationExample from "@/components/examples/components/scroll-area/ScrollAreaOrientationExample";
+import scrollAreaExampleCode from "@/components/examples/components/scroll-area/ScrollAreaExample.tsx?raw";
+import scrollAreaOrientationExampleCode from "@/components/examples/components/scroll-area/ScrollAreaOrientationExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# ScrollArea
+
+ScrollArea composes Base UI scroll area primitives into one high-level Density component. Its scrubbers are hidden until the scroll area is hovered, scrolled, or keyboard-focused by default. Set `scrollbarVisibility="always"` when scrubbers must remain visible. Use `scrollAnchor="bottom"` for transcripts that should start at the latest content and follow new content while the user remains there; `showReturnToBottom` adds an action after the user scrolls away.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ScrollAreaExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={scrollAreaExampleCode} />
+
+## Orientation
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ScrollAreaOrientationExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={scrollAreaOrientationExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="ScrollArea" />
+</Fragment>
+</DocsTabs>

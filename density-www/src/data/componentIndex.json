@@ -1,0 +1,2404 @@
+[
+  {
+    "id": "accordion",
+    "aliases": ["collapsible"],
+    "name": "Accordion",
+    "category": "Disclosure",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/accordion/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/accordion",
+      "baseUi": "https://base-ui.com/react/components/accordion",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/accordion",
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-accordion/",
+      "antDesign": "https://ant.design/components/collapse/"
+    }
+  },
+  {
+    "id": "alert-dialog",
+    "aliases": ["modal"],
+    "name": "AlertDialog",
+    "category": "Overlays",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/alert-dialog/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/alert-dialog",
+      "baseUi": "https://base-ui.com/react/components/alert-dialog",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/alert-dialog",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/alert-dialog",
+      "mui": "https://mui.com/material-ui/react-dialog/",
+      "antDesign": "https://ant.design/components/modal/"
+    }
+  },
+  {
+    "id": "area-chart",
+    "name": "AreaChart",
+    "category": "Charts",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/area-chart/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/chart",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/x/react-charts/area/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "avatar",
+    "name": "Avatar",
+    "category": "Status",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/avatar/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/avatar",
+      "baseUi": "https://base-ui.com/react/components/avatar",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/avatar",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/avatar",
+      "mui": "https://mui.com/material-ui/react-avatar/",
+      "antDesign": "https://ant.design/components/avatar/"
+    }
+  },
+  {
+    "id": "badge",
+    "name": "Badge",
+    "category": "Status",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/badge/",
+    "aliases": ["KBD", "keyboard"],
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/badge",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/badge",
+      "mui": "https://mui.com/material-ui/react-badge/",
+      "antDesign": "https://ant.design/components/badge/"
+    }
+  },
+  {
+    "id": "bar-chart",
+    "name": "BarChart",
+    "category": "Charts",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/bar-chart/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/chart",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/x/react-charts/bars/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "button",
+    "name": "Button",
+    "category": "Buttons",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/button/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/button",
+      "baseUi": "https://base-ui.com/react/components/button",
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/button",
+      "mui": "https://mui.com/material-ui/react-button/",
+      "antDesign": "https://ant.design/components/button/"
+    }
+  },
+  {
+    "id": "button-group",
+    "name": "ButtonGroup",
+    "category": "Buttons",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/button-group/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/button-group",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-button-group/",
+      "antDesign": "https://ant.design/components/button/"
+    }
+  },
+  {
+    "id": "chat-input",
+    "name": "ChatInput",
+    "category": "Chat",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/chat-input/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/textarea",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/text-field",
+      "mui": "https://mui.com/material-ui/react-text-field/",
+      "antDesign": "https://ant.design/components/input/"
+    }
+  },
+  {
+    "id": "chat-message",
+    "name": "ChatMessage",
+    "category": "Chat",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/chat-message/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/message",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "checkbox",
+    "name": "Checkbox",
+    "category": "Forms",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/checkbox/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/checkbox",
+      "baseUi": "https://base-ui.com/react/components/checkbox",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/checkbox",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/checkbox",
+      "mui": "https://mui.com/material-ui/react-checkbox/",
+      "antDesign": "https://ant.design/components/checkbox/"
+    }
+  },
+  {
+    "id": "checkbox-group",
+    "name": "CheckboxGroup",
+    "category": "Forms",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/checkbox-group/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/checkbox-group",
+      "mui": null,
+      "antDesign": "https://ant.design/components/checkbox/"
+    }
+  },
+  {
+    "id": "close",
+    "name": "Close",
+    "category": "General",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/close/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "combobox",
+    "name": "Combobox",
+    "category": "Forms",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/combobox/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/combobox",
+      "baseUi": "https://base-ui.com/react/components/combobox",
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-autocomplete/",
+      "antDesign": "https://ant.design/components/auto-complete/"
+    }
+  },
+  {
+    "id": "content",
+    "name": "Content",
+    "category": "Native",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/content/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "context-menu",
+    "name": "ContextMenu",
+    "category": "Overlays",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/context-menu/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/context-menu",
+      "baseUi": "https://base-ui.com/react/components/context-menu",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/context-menu",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/context-menu",
+      "mui": "https://mui.com/material-ui/react-menu/",
+      "antDesign": "https://ant.design/components/dropdown/"
+    }
+  },
+  {
+    "id": "dialog",
+    "aliases": ["modal"],
+    "name": "Dialog",
+    "category": "Overlays",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/dialog/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/dialog",
+      "baseUi": "https://base-ui.com/react/components/dialog",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/dialog",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/dialog",
+      "mui": "https://mui.com/material-ui/react-dialog/",
+      "antDesign": "https://ant.design/components/modal/"
+    }
+  },
+  {
+    "id": "indicator",
+    "name": "Indicator",
+    "category": "Status",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/indicator/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "legend",
+    "name": "Legend",
+    "category": "Charts",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/legend/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "drawer",
+    "name": "Drawer",
+    "category": "Overlays",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/drawer/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/drawer",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-drawer/",
+      "antDesign": "https://ant.design/components/drawer/"
+    }
+  },
+  {
+    "id": "fade",
+    "name": "Fade",
+    "category": "Other",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/fade/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/transitions/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "field",
+    "name": "Field",
+    "category": "Forms",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/field/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/field",
+      "baseUi": "https://base-ui.com/react/components/field",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/form",
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-text-field/",
+      "antDesign": "https://ant.design/components/form/"
+    }
+  },
+  {
+    "id": "histogram",
+    "name": "Histogram",
+    "category": "Charts",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/histogram/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/chart",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/x/react-charts/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "input",
+    "aliases": ["text input", "text field", "textarea"],
+    "name": "Input",
+    "category": "Forms",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/input/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/input",
+      "baseUi": "https://base-ui.com/react/components/input",
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/text-field",
+      "mui": "https://mui.com/material-ui/react-text-field/",
+      "antDesign": "https://ant.design/components/input/"
+    }
+  },
+  {
+    "id": "line-chart",
+    "name": "LineChart",
+    "category": "Charts",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/line-chart/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/chart",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/x/react-charts/line/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "list-item",
+    "name": "ListItem",
+    "category": "Buttons",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/list-item/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/item",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-list/",
+      "antDesign": "https://ant.design/components/list/"
+    }
+  },
+  {
+    "id": "spinner",
+    "name": "Spinner",
+    "category": "Other",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/spinner/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/spinner",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/spinner",
+      "mui": "https://mui.com/material-ui/react-progress/",
+      "antDesign": "https://ant.design/components/spin/"
+    }
+  },
+  {
+    "id": "mac-traffic-lights",
+    "name": "MacTrafficLights",
+    "category": "Native",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/mac-traffic-lights/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "number-animation",
+    "name": "NumberAnimation",
+    "category": "Other",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/number-animation/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "navigation",
+    "name": "Navigation",
+    "category": "Native",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/navigation/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/navigation-menu",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/tab-nav",
+      "mui": "https://mui.com/material-ui/react-tabs/",
+      "antDesign": "https://ant.design/components/menu/"
+    }
+  },
+  {
+    "id": "panel",
+    "name": "Panel",
+    "category": "Native",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/panel/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/card",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/card",
+      "mui": "https://mui.com/material-ui/react-paper/",
+      "antDesign": "https://ant.design/components/card/"
+    }
+  },
+  {
+    "id": "pie-chart",
+    "name": "PieChart",
+    "category": "Charts",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/pie-chart/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/chart",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/x/react-charts/pie/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "popover",
+    "aliases": ["dropdown", "select"],
+    "name": "Popover",
+    "category": "Overlays",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/popover/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/popover",
+      "baseUi": "https://base-ui.com/react/components/popover",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/popover",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/popover",
+      "mui": "https://mui.com/material-ui/react-popover/",
+      "antDesign": "https://ant.design/components/popover/"
+    }
+  },
+  {
+    "id": "preview-card",
+    "name": "PreviewCard",
+    "category": "Overlays",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/preview-card/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/hover-card",
+      "baseUi": "https://base-ui.com/react/components/preview-card",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/hover-card",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/hover-card",
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "progress",
+    "aliases": ["meter"],
+    "name": "Progress",
+    "category": "Forms",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/progress/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/progress",
+      "baseUi": "https://base-ui.com/react/components/progress",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/progress",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/progress",
+      "mui": "https://mui.com/material-ui/react-progress/",
+      "antDesign": "https://ant.design/components/progress/"
+    }
+  },
+  {
+    "id": "meter",
+    "aliases": ["progress"],
+    "name": "Meter",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "radio-group",
+    "name": "RadioGroup",
+    "category": "Forms",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/radio-group/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/radio-group",
+      "baseUi": "https://base-ui.com/react/components/radio",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/radio-group",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/radio-group",
+      "mui": "https://mui.com/material-ui/react-radio-button/",
+      "antDesign": "https://ant.design/components/radio/"
+    }
+  },
+  {
+    "id": "resize-rail",
+    "aliases": ["resizable", "panel resize", "split pane"],
+    "name": "ResizeRail",
+    "category": "Other",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/resize-rail/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/base/resizable",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "scatter-plot",
+    "name": "ScatterPlot",
+    "category": "Charts",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/scatter-plot/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/chart",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/x/react-charts/scatter/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "scroll-area",
+    "name": "ScrollArea",
+    "category": "Native",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/scroll-area/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/scroll-area",
+      "baseUi": null,
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/scroll-area",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/scroll-area",
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "tabs",
+    "name": "Tabs",
+    "category": "Disclosure",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/tabs/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/tabs",
+      "baseUi": "https://base-ui.com/react/components/tabs",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/tabs",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/tabs",
+      "mui": "https://mui.com/material-ui/react-tabs/",
+      "antDesign": "https://ant.design/components/tabs/"
+    }
+  },
+  {
+    "id": "heading",
+    "name": "Heading",
+    "category": "Other",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/heading/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/typography",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/heading",
+      "mui": "https://mui.com/material-ui/react-typography/",
+      "antDesign": "https://ant.design/components/typography/"
+    }
+  },
+  {
+    "id": "select",
+    "aliases": ["dropdown", "popover"],
+    "name": "Select",
+    "category": "Forms",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/select/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/select",
+      "baseUi": "https://base-ui.com/react/components/select",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/select",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/select",
+      "mui": "https://mui.com/material-ui/react-select/",
+      "antDesign": "https://ant.design/components/select/"
+    }
+  },
+  {
+    "id": "separator",
+    "name": "Separator",
+    "category": "Other",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/separator/",
+    "aliases": ["divider", "hr"],
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/separator",
+      "baseUi": "https://base-ui.com/react/components/separator",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/separator",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/separator",
+      "mui": "https://mui.com/material-ui/react-divider/",
+      "antDesign": "https://ant.design/components/divider/"
+    }
+  },
+  {
+    "id": "skeleton",
+    "name": "Skeleton",
+    "category": "Native",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/skeleton/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/skeleton",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/skeleton",
+      "mui": "https://mui.com/material-ui/react-skeleton/",
+      "antDesign": "https://ant.design/components/skeleton/"
+    }
+  },
+  {
+    "id": "slider",
+    "name": "Slider",
+    "category": "Forms",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/slider/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/slider",
+      "baseUi": "https://base-ui.com/react/components/slider",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/slider",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/slider",
+      "mui": "https://mui.com/material-ui/react-slider/",
+      "antDesign": "https://ant.design/components/slider/"
+    }
+  },
+  {
+    "id": "stat",
+    "name": "Stat",
+    "category": "Other",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/stat/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": "https://ant.design/components/statistic/"
+    }
+  },
+  {
+    "id": "switch",
+    "aliases": ["toggle"],
+    "name": "Switch",
+    "category": "Forms",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/switch/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/switch",
+      "baseUi": "https://base-ui.com/react/components/switch",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/switch",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/switch",
+      "mui": "https://mui.com/material-ui/react-switch/",
+      "antDesign": "https://ant.design/components/switch/"
+    }
+  },
+  {
+    "id": "textarea",
+    "aliases": ["input"],
+    "name": "Textarea",
+    "category": "Forms",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/textarea/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/textarea",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/text-area",
+      "mui": "https://mui.com/material-ui/react-text-field/",
+      "antDesign": "https://ant.design/components/input/"
+    }
+  },
+  {
+    "id": "text-animation",
+    "name": "TextAnimation",
+    "category": "Other",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/text-animation/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "timeline",
+    "name": "Timeline",
+    "category": "Status",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/timeline/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-timeline/",
+      "antDesign": "https://ant.design/components/timeline/"
+    }
+  },
+  {
+    "id": "toggle",
+    "aliases": ["switch"],
+    "name": "Toggle",
+    "category": "Buttons",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/toggle/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/toggle",
+      "baseUi": "https://base-ui.com/react/components/toggle",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/toggle",
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-toggle-button/",
+      "antDesign": "https://ant.design/components/segmented/"
+    }
+  },
+  {
+    "id": "toggle-group",
+    "name": "ToggleGroup",
+    "category": "Buttons",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/toggle-group/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/toggle-group",
+      "baseUi": "https://base-ui.com/react/components/toggle-group",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/toggle-group",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/segmented-control",
+      "mui": "https://mui.com/material-ui/react-toggle-button/",
+      "antDesign": "https://ant.design/components/segmented/"
+    }
+  },
+  {
+    "id": "toolbar",
+    "name": "Toolbar",
+    "category": "Native",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/toolbar/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/toolbar",
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-app-bar/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "tooltip",
+    "name": "Tooltip",
+    "category": "Overlays",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/tooltip/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/tooltip",
+      "baseUi": "https://base-ui.com/react/components/tooltip",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/tooltip",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/tooltip",
+      "mui": "https://mui.com/material-ui/react-tooltip/",
+      "antDesign": "https://ant.design/components/tooltip/"
+    }
+  },
+  {
+    "id": "tree",
+    "name": "Tree",
+    "category": "Disclosure",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/tree/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/x/react-tree-view/",
+      "antDesign": "https://ant.design/components/tree/"
+    }
+  },
+  {
+    "id": "window",
+    "name": "Window",
+    "category": "Native",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/window/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "view",
+    "name": "View",
+    "category": "Layout",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/view/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+
+  {
+    "id": "accessible-icon",
+    "name": "AccessibleIcon",
+    "category": "General",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/accessible-icon",
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "affix",
+    "name": "Affix",
+    "category": "Layout",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": "https://ant.design/components/affix/"
+    }
+  },
+  {
+    "id": "alert",
+    "aliases": ["banner"],
+    "name": "Alert",
+    "category": "Feedback",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/alert/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/alert",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-alert/",
+      "antDesign": "https://ant.design/components/alert/"
+    }
+  },
+  {
+    "id": "anchor",
+    "name": "Anchor",
+    "category": "Navigation",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": "https://ant.design/components/anchor/"
+    }
+  },
+  {
+    "id": "aspect-ratio",
+    "name": "AspectRatio",
+    "category": "Layout",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/aspect-ratio",
+      "baseUi": null,
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/aspect-ratio",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/aspect-ratio",
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "autocomplete",
+    "name": "Autocomplete",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": "https://base-ui.com/react/components/autocomplete",
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-autocomplete/",
+      "antDesign": "https://ant.design/components/auto-complete/"
+    }
+  },
+  {
+    "id": "backdrop",
+    "name": "Backdrop",
+    "category": "Feedback",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-backdrop/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "bottom-navigation",
+    "name": "BottomNavigation",
+    "category": "Navigation",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-bottom-navigation/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "box",
+    "name": "Box",
+    "category": "Layout",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/box",
+      "mui": "https://mui.com/system/react-box/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "breadcrumb",
+    "name": "Breadcrumb",
+    "category": "Navigation",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/breadcrumb/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/breadcrumb",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-breadcrumbs/",
+      "antDesign": "https://ant.design/components/breadcrumb/"
+    }
+  },
+  {
+    "id": "calendar",
+    "name": "Calendar",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/calendar",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": "https://ant.design/components/calendar/"
+    }
+  },
+  {
+    "id": "card",
+    "name": "Card",
+    "category": "Data display",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/card",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/card",
+      "mui": "https://mui.com/material-ui/react-card/",
+      "antDesign": "https://ant.design/components/card/"
+    }
+  },
+  {
+    "id": "carousel",
+    "name": "Carousel",
+    "category": "Data display",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/carousel",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": "https://ant.design/components/carousel/"
+    }
+  },
+  {
+    "id": "cascader",
+    "name": "Cascader",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": "https://ant.design/components/cascader/"
+    }
+  },
+  {
+    "id": "collapsible",
+    "name": "Collapsible",
+    "category": "Disclosure",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/collapsible",
+      "baseUi": "https://base-ui.com/react/components/collapsible",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/collapsible",
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "color-picker",
+    "name": "ColorPicker",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": "https://ant.design/components/color-picker/"
+    }
+  },
+  {
+    "id": "container",
+    "name": "Container",
+    "category": "Layout",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/container",
+      "mui": "https://mui.com/material-ui/react-container/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "data-list",
+    "name": "DataList",
+    "category": "Data display",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/data-list",
+      "mui": null,
+      "antDesign": "https://ant.design/components/descriptions/"
+    }
+  },
+  {
+    "id": "date-picker",
+    "name": "DatePicker",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/date-picker",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/x/react-date-pickers/",
+      "antDesign": "https://ant.design/components/date-picker/"
+    }
+  },
+  {
+    "id": "dropdown-menu",
+    "aliases": ["dropdown", "select", "popover"],
+    "name": "DropdownMenu",
+    "category": "Navigation",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/dropdown-menu",
+      "baseUi": "https://base-ui.com/react/components/menu",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/dropdown-menu",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/dropdown-menu",
+      "mui": "https://mui.com/material-ui/react-menu/",
+      "antDesign": "https://ant.design/components/dropdown/"
+    }
+  },
+  {
+    "id": "empty",
+    "name": "Empty",
+    "category": "Data display",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/empty",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": "https://ant.design/components/empty/"
+    }
+  },
+  {
+    "id": "flex",
+    "name": "Flex",
+    "category": "Layout",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/flex",
+      "mui": "https://mui.com/system/react-stack/",
+      "antDesign": "https://ant.design/components/flex/"
+    }
+  },
+  {
+    "id": "form",
+    "name": "Form",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/form",
+      "baseUi": "https://base-ui.com/react/components/form",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/form",
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-text-field/",
+      "antDesign": "https://ant.design/components/form/"
+    }
+  },
+  {
+    "id": "form-actions",
+    "name": "FormActions",
+    "category": "Forms",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/form-actions/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "grid",
+    "name": "Grid",
+    "category": "Layout",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/grid",
+      "mui": "https://mui.com/material-ui/react-grid/",
+      "antDesign": "https://ant.design/components/grid/"
+    }
+  },
+  {
+    "id": "hover-card",
+    "name": "HoverCard",
+    "category": "Overlays",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/hover-card",
+      "baseUi": "https://base-ui.com/react/components/preview-card",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/hover-card",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/hover-card",
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "image",
+    "name": "Image",
+    "category": "Data display",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": "https://ant.design/components/image/"
+    }
+  },
+  {
+    "id": "image-list",
+    "name": "ImageList",
+    "category": "Data display",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-image-list/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "input-otp",
+    "name": "InputOTP",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/input-otp",
+      "baseUi": null,
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/one-time-password-field",
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "kbd",
+    "name": "Kbd",
+    "category": "General",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/kbd",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/kbd",
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "label",
+    "name": "Label",
+    "category": "Forms",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/label/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/label",
+      "baseUi": "https://base-ui.com/react/components/label",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/label",
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "link",
+    "name": "Link",
+    "category": "Navigation",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/link",
+      "mui": "https://mui.com/material-ui/react-link/",
+      "antDesign": "https://ant.design/components/typography/"
+    }
+  },
+  {
+    "id": "list",
+    "name": "List",
+    "category": "Data display",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-list/",
+      "antDesign": "https://ant.design/components/list/"
+    }
+  },
+  {
+    "id": "masonry",
+    "name": "Masonry",
+    "category": "Layout",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-masonry/",
+      "antDesign": "https://ant.design/components/masonry/"
+    }
+  },
+  {
+    "id": "menubar",
+    "name": "Menubar",
+    "category": "Navigation",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/menubar",
+      "baseUi": "https://base-ui.com/react/components/menubar",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/menubar",
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-menu/",
+      "antDesign": "https://ant.design/components/menu/"
+    }
+  },
+  {
+    "id": "modal",
+    "name": "Modal",
+    "category": "Feedback",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-modal/",
+      "antDesign": "https://ant.design/components/modal/"
+    }
+  },
+  {
+    "id": "navigation-menu",
+    "name": "NavigationMenu",
+    "category": "Navigation",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/navigation-menu",
+      "baseUi": "https://base-ui.com/react/components/navigation-menu",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/navigation-menu",
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": "https://ant.design/components/menu/"
+    }
+  },
+  {
+    "id": "notification",
+    "name": "Notification",
+    "category": "Feedback",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/sonner",
+      "baseUi": null,
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/toast",
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-snackbar/",
+      "antDesign": "https://ant.design/components/notification/"
+    }
+  },
+  {
+    "id": "pagination",
+    "name": "Pagination",
+    "category": "Navigation",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/pagination/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/pagination",
+      "baseUi": "https://base-ui.com/react/components/pagination",
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-pagination/",
+      "antDesign": "https://ant.design/components/pagination/"
+    }
+  },
+  {
+    "id": "password-toggle",
+    "name": "PasswordToggle",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/password-toggle-field",
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "portal",
+    "name": "Portal",
+    "category": "Utilities",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/portal",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/portal",
+      "mui": "https://mui.com/material-ui/react-portal/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "qr-code",
+    "name": "QRCode",
+    "category": "Data display",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": "https://ant.design/components/qr-code/"
+    }
+  },
+  {
+    "id": "rating",
+    "name": "Rating",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-rating/",
+      "antDesign": "https://ant.design/components/rate/"
+    }
+  },
+  {
+    "id": "resizable",
+    "name": "Resizable",
+    "category": "Layout",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/resizable",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": "https://ant.design/components/splitter/"
+    }
+  },
+  {
+    "id": "result",
+    "name": "Result",
+    "category": "Feedback",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": "https://ant.design/components/result/"
+    }
+  },
+  {
+    "id": "segmented-control",
+    "name": "SegmentedControl",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/segmented-control",
+      "mui": "https://mui.com/material-ui/react-toggle-button/",
+      "antDesign": "https://ant.design/components/segmented/"
+    }
+  },
+  {
+    "id": "slot",
+    "name": "Slot",
+    "category": "Utilities",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/utilities/slot",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/slot",
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "speed-dial",
+    "name": "SpeedDial",
+    "category": "Navigation",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-speed-dial/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "stack",
+    "name": "Stack",
+    "category": "Layout",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/system/react-stack/",
+      "antDesign": "https://ant.design/components/space/"
+    }
+  },
+  {
+    "id": "stepper",
+    "name": "Stepper",
+    "category": "Navigation",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-stepper/",
+      "antDesign": "https://ant.design/components/steps/"
+    }
+  },
+  {
+    "id": "table",
+    "name": "Table",
+    "category": "Data display",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/table/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/table",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/table",
+      "mui": "https://mui.com/material-ui/react-table/",
+      "antDesign": "https://ant.design/components/table/"
+    }
+  },
+  {
+    "id": "tag",
+    "name": "Tag",
+    "category": "Data display",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-chip/",
+      "antDesign": "https://ant.design/components/tag/"
+    }
+  },
+  {
+    "id": "time-picker",
+    "name": "TimePicker",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/x/react-date-pickers/time-picker/",
+      "antDesign": "https://ant.design/components/time-picker/"
+    }
+  },
+  {
+    "id": "toast",
+    "name": "Toast",
+    "category": "Feedback",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/toast/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/toast",
+      "baseUi": "https://base-ui.com/react/components/toast",
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/toast",
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-snackbar/",
+      "antDesign": "https://ant.design/components/message/"
+    }
+  },
+  {
+    "id": "tour",
+    "name": "Tour",
+    "category": "Data display",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": "https://ant.design/components/tour/"
+    }
+  },
+  {
+    "id": "transfer",
+    "name": "Transfer",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-transfer-list/",
+      "antDesign": "https://ant.design/components/transfer/"
+    }
+  },
+  {
+    "id": "tree-select",
+    "name": "TreeSelect",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": "https://ant.design/components/tree-select/"
+    }
+  },
+  {
+    "id": "typography",
+    "name": "Typography",
+    "category": "General",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/typography",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/text",
+      "mui": "https://mui.com/material-ui/react-typography/",
+      "antDesign": "https://ant.design/components/typography/"
+    }
+  },
+  {
+    "id": "upload",
+    "name": "Upload",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": "https://ant.design/components/upload/"
+    }
+  },
+  {
+    "id": "visually-hidden",
+    "name": "VisuallyHidden",
+    "category": "Utilities",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/utilities/visually-hidden",
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/visually-hidden",
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "watermark",
+    "name": "Watermark",
+    "category": "Feedback",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": "https://ant.design/components/watermark/"
+    }
+  },
+  {
+    "id": "app-bar",
+    "name": "AppBar",
+    "category": "Navigation",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-app-bar/",
+      "antDesign": "https://ant.design/components/layout/"
+    }
+  },
+  {
+    "id": "attachment",
+    "name": "Attachment",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/attachment",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": "https://ant.design/components/upload/"
+    }
+  },
+  {
+    "id": "block-quote",
+    "name": "Blockquote",
+    "category": "General",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/blockquote",
+      "mui": "https://mui.com/material-ui/react-typography/",
+      "antDesign": "https://ant.design/components/typography/"
+    }
+  },
+  {
+    "id": "bubble",
+    "name": "Bubble",
+    "category": "Chat",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/bubble",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "callout",
+    "name": "Callout",
+    "category": "Feedback",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/callout",
+      "mui": "https://mui.com/material-ui/react-alert/",
+      "antDesign": "https://ant.design/components/alert/"
+    }
+  },
+  {
+    "id": "chart",
+    "name": "Chart",
+    "category": "Charts",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/chart",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/x/react-charts/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "click-away-listener",
+    "name": "ClickAwayListener",
+    "category": "Utilities",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-click-away-listener/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "code",
+    "name": "Code",
+    "category": "General",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/code",
+      "mui": "https://mui.com/material-ui/react-typography/",
+      "antDesign": "https://ant.design/components/typography/"
+    }
+  },
+  {
+    "id": "command",
+    "name": "Command",
+    "category": "Navigation",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/command/",
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/command",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "config-provider",
+    "name": "ConfigProvider",
+    "category": "Utilities",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/theme",
+      "mui": "https://mui.com/material-ui/customization/theming/",
+      "antDesign": "https://ant.design/components/config-provider/"
+    }
+  },
+  {
+    "id": "css-baseline",
+    "name": "CssBaseline",
+    "category": "Utilities",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/reset",
+      "mui": "https://mui.com/material-ui/react-css-baseline/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "data-grid",
+    "name": "DataGrid",
+    "category": "Data display",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/data-table",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/x/react-data-grid/",
+      "antDesign": "https://ant.design/components/table/"
+    }
+  },
+  {
+    "id": "descriptions",
+    "name": "Descriptions",
+    "category": "Data display",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/data-list",
+      "mui": null,
+      "antDesign": "https://ant.design/components/descriptions/"
+    }
+  },
+  {
+    "id": "direction",
+    "name": "Direction",
+    "category": "Utilities",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/direction",
+      "baseUi": null,
+      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/utilities/direction",
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "emphasis",
+    "name": "Em",
+    "category": "General",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/em",
+      "mui": "https://mui.com/material-ui/react-typography/",
+      "antDesign": "https://ant.design/components/typography/"
+    }
+  },
+  {
+    "id": "floating-action-button",
+    "name": "FloatingActionButton",
+    "category": "Buttons",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-floating-action-button/",
+      "antDesign": "https://ant.design/components/float-button/"
+    }
+  },
+  {
+    "id": "icon",
+    "name": "Icon",
+    "category": "General",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/material-icons/",
+      "antDesign": "https://ant.design/components/icon/"
+    }
+  },
+  {
+    "id": "icon-button",
+    "name": "IconButton",
+    "category": "Buttons",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/button",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/icon-button",
+      "mui": "https://mui.com/material-ui/react-button/",
+      "antDesign": "https://ant.design/components/button/"
+    }
+  },
+  {
+    "id": "input-group",
+    "name": "InputGroup",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/input-group",
+      "baseUi": "https://base-ui.com/react/components/input",
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/text-field",
+      "mui": "https://mui.com/material-ui/react-text-field/",
+      "antDesign": "https://ant.design/components/input/"
+    }
+  },
+  {
+    "id": "inset",
+    "name": "Inset",
+    "category": "Layout",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/inset",
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "layout",
+    "name": "Layout",
+    "category": "Layout",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/overview/layout",
+      "mui": null,
+      "antDesign": "https://ant.design/components/layout/"
+    }
+  },
+  {
+    "id": "marker",
+    "name": "Marker",
+    "category": "Chat",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/marker",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "message",
+    "name": "Message",
+    "category": "Chat",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/message",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": "https://ant.design/components/message/"
+    }
+  },
+  {
+    "id": "message-scroller",
+    "name": "MessageScroller",
+    "category": "Chat",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/message-scroller",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "native-select",
+    "name": "NativeSelect",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/native-select",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-select/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "no-ssr",
+    "name": "NoSsr",
+    "category": "Utilities",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-no-ssr/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "number-field",
+    "name": "NumberField",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": "https://base-ui.com/react/components/number-field",
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-number-field/",
+      "antDesign": "https://ant.design/components/input-number/"
+    }
+  },
+  {
+    "id": "popper",
+    "name": "Popper",
+    "category": "Utilities",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-popper/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "quote",
+    "name": "Quote",
+    "category": "General",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/quote",
+      "mui": "https://mui.com/material-ui/react-typography/",
+      "antDesign": "https://ant.design/components/typography/"
+    }
+  },
+  {
+    "id": "radio-cards",
+    "name": "RadioCards",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/radio-cards",
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "reset",
+    "name": "Reset",
+    "category": "Utilities",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/reset",
+      "mui": "https://mui.com/material-ui/react-css-baseline/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "section",
+    "name": "Section",
+    "category": "Layout",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/section",
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "sidebar",
+    "name": "Sidebar",
+    "category": "Navigation",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": "https://ui.shadcn.com/docs/components/sidebar",
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-drawer/",
+      "antDesign": "https://ant.design/components/layout/"
+    }
+  },
+  {
+    "id": "strong",
+    "name": "Strong",
+    "category": "General",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/strong",
+      "mui": "https://mui.com/material-ui/react-typography/",
+      "antDesign": "https://ant.design/components/typography/"
+    }
+  },
+  {
+    "id": "text-field",
+    "name": "TextField",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/text-field",
+      "mui": "https://mui.com/material-ui/react-text-field/",
+      "antDesign": "https://ant.design/components/input/"
+    }
+  },
+  {
+    "id": "textarea-autosize",
+    "name": "TextareaAutosize",
+    "category": "Forms",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-textarea-autosize/",
+      "antDesign": "https://ant.design/components/input/"
+    }
+  },
+  {
+    "id": "theme",
+    "name": "Theme",
+    "category": "Utilities",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": "https://www.radix-ui.com/themes/docs/components/theme",
+      "mui": "https://mui.com/material-ui/customization/theming/",
+      "antDesign": "https://ant.design/components/config-provider/"
+    }
+  },
+  {
+    "id": "transitions",
+    "name": "Transitions",
+    "category": "Utilities",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/transitions/",
+      "antDesign": null
+    }
+  },
+  {
+    "id": "tree-view",
+    "name": "TreeView",
+    "category": "Data display",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/x/react-tree-view/",
+      "antDesign": "https://ant.design/components/tree/"
+    }
+  },
+  {
+    "id": "use-media-query",
+    "name": "UseMediaQuery",
+    "category": "Utilities",
+    "status": "planned",
+    "densityDocsUrl": null,
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": "https://mui.com/material-ui/react-use-media-query/",
+      "antDesign": null
+    }
+  }
+]

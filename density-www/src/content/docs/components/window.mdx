@@ -1,0 +1,53 @@
+---
+title: Window
+description: Use Density's window mockup for desktop app window previews.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import WindowExample from "@/components/examples/components/window/WindowExample";
+import WindowPaddingExample from "@/components/examples/components/window/WindowPaddingExample";
+import WindowDismissableExample from "@/components/examples/components/window/WindowDismissableExample";
+import windowExampleCode from "@/components/examples/components/window/WindowExample.tsx?raw";
+import windowPaddingExampleCode from "@/components/examples/components/window/WindowPaddingExample.tsx?raw";
+import windowDismissableExampleCode from "@/components/examples/components/window/WindowDismissableExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Window
+
+Window shows a desktop app window shell with rounded corners and a strong drop shadow.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper>
+  <WindowExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={windowExampleCode} lang="tsx" />
+
+## Dismiss control
+
+Set `dismissable` to show a Close control. Handle `onDismiss` to remove the window from its owner.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <WindowDismissableExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={windowDismissableExampleCode} lang="tsx" />
+
+## Padding
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <WindowPaddingExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={windowPaddingExampleCode} lang="tsx" />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Window" />
+</Fragment>
+</DocsTabs>

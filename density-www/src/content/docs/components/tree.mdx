@@ -1,0 +1,61 @@
+---
+title: Tree
+description: Use Density's controlled accessible tree for nested navigation and file lists.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import TreeExample from "@/components/examples/components/tree/TreeExample";
+import TreeHairlineExample from "@/components/examples/components/tree/TreeHairlineExample";
+import TreeSizeExample from "@/components/examples/components/tree/TreeSizeExample";
+import TreeRowStyleExample from "@/components/examples/components/tree/TreeRowStyleExample";
+import treeExampleCode from "@/components/examples/components/tree/TreeExample.tsx?raw";
+import treeHairlineExampleCode from "@/components/examples/components/tree/TreeHairlineExample.tsx?raw";
+import treeSizeExampleCode from "@/components/examples/components/tree/TreeSizeExample.tsx?raw";
+import treeRowStyleExampleCode from "@/components/examples/components/tree/TreeRowStyleExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Tree
+
+Tree renders an accessible nested tree from one `items` prop. It keeps selection and expansion controlled independently. Clicking a branch row selects it and toggles its expansion; the chevron only toggles expansion. Start and end content can contain normal interactive controls without activating the row.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TreeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={treeExampleCode} />
+
+## Child hairline
+
+Use `showChildHairline` to display a subtle guide beside each nested row.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TreeHairlineExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={treeHairlineExampleCode} />
+
+## Row style
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TreeRowStyleExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={treeRowStyleExampleCode} />
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TreeSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={treeSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Tree" />
+</Fragment>
+</DocsTabs>

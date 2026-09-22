@@ -1,0 +1,84 @@
+---
+title: Pagination
+description: Controlled compact and numbered navigation for known page counts.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import PaginationPageExample from "@/components/examples/components/pagination/PaginationPageExample";
+import PaginationOnPageChangeExample from "@/components/examples/components/pagination/PaginationOnPageChangeExample";
+import PaginationTotalPagesExample from "@/components/examples/components/pagination/PaginationTotalPagesExample";
+import PaginationShowNumbersExample from "@/components/examples/components/pagination/PaginationShowNumbersExample";
+import PaginationShowFirstLastExample from "@/components/examples/components/pagination/PaginationShowFirstLastExample";
+import PaginationSizeExample from "@/components/examples/components/pagination/PaginationSizeExample";
+import PaginationEmphasisExample from "@/components/examples/components/pagination/PaginationEmphasisExample";
+import paginationPageExampleCode from "@/components/examples/components/pagination/PaginationPageExample.tsx?raw";
+import paginationOnPageChangeExampleCode from "@/components/examples/components/pagination/PaginationOnPageChangeExample.tsx?raw";
+import paginationTotalPagesExampleCode from "@/components/examples/components/pagination/PaginationTotalPagesExample.tsx?raw";
+import paginationShowNumbersExampleCode from "@/components/examples/components/pagination/PaginationShowNumbersExample.tsx?raw";
+import paginationShowFirstLastExampleCode from "@/components/examples/components/pagination/PaginationShowFirstLastExample.tsx?raw";
+import paginationSizeExampleCode from "@/components/examples/components/pagination/PaginationSizeExample.tsx?raw";
+import paginationEmphasisExampleCode from "@/components/examples/components/pagination/PaginationEmphasisExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Pagination
+
+Full-width, controlled navigation. Previous and next use chevrons; first and last are optional double-chevron controls.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <PaginationPageExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={paginationPageExampleCode} />
+
+## Page changes
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <PaginationOnPageChangeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={paginationOnPageChangeExampleCode} />
+
+## Total pages
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <PaginationTotalPagesExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={paginationTotalPagesExampleCode} />
+
+## Show page numbers
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <PaginationShowNumbersExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={paginationShowNumbersExampleCode} />
+
+## Show first and last controls
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <PaginationShowFirstLastExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={paginationShowFirstLastExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <PaginationSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={paginationSizeExampleCode} />
+
+## Emphasis
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <PaginationEmphasisExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={paginationEmphasisExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Pagination" />
+</Fragment>
+</DocsTabs>

@@ -1,0 +1,91 @@
+---
+title: Slider
+description: Use Density's Base UI slider wrapper.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import SliderExample from "@/components/examples/components/slider/SliderExample";
+import SliderErrorExample from "@/components/examples/components/slider/SliderErrorExample";
+import SliderFieldExample from "@/components/examples/components/slider/SliderFieldExample";
+import SliderFieldOrientationExample from "@/components/examples/components/slider/SliderFieldOrientationExample";
+import SliderOrientationExample from "@/components/examples/components/slider/SliderOrientationExample";
+import SliderShowValueExample from "@/components/examples/components/slider/SliderShowValueExample";
+import SliderValueLabelExample from "@/components/examples/components/slider/SliderValueLabelExample";
+import SliderSizeExample from "@/components/examples/components/slider/SliderSizeExample";
+import sliderExampleCode from "@/components/examples/components/slider/SliderExample.tsx?raw";
+import sliderErrorExampleCode from "@/components/examples/components/slider/SliderErrorExample.tsx?raw";
+import sliderFieldExampleCode from "@/components/examples/components/slider/SliderFieldExample.tsx?raw";
+import sliderFieldOrientationExampleCode from "@/components/examples/components/slider/SliderFieldOrientationExample.tsx?raw";
+import sliderOrientationExampleCode from "@/components/examples/components/slider/SliderOrientationExample.tsx?raw";
+import sliderShowValueExampleCode from "@/components/examples/components/slider/SliderShowValueExample.tsx?raw";
+import sliderValueLabelExampleCode from "@/components/examples/components/slider/SliderValueLabelExample.tsx?raw";
+import sliderSizeExampleCode from "@/components/examples/components/slider/SliderSizeExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Slider
+
+Slider composes Base UI's slider primitives with Density size attributes on the root and component-local styling for the track, active range, thumb, and value.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SliderExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={sliderExampleCode} />
+
+## Label and hint
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SliderFieldExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={sliderFieldExampleCode} />
+## Error
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SliderErrorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={sliderErrorExampleCode} />
+
+## Orientation
+
+Use `orientation="vertical"` to change the slider axis. Give a vertical slider a height so its rail has room to render.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SliderOrientationExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={sliderOrientationExampleCode} />
+
+## Field orientation
+
+`fieldOrientation` changes the label and control layout without changing the slider axis.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SliderFieldOrientationExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={sliderFieldOrientationExampleCode} />
+## Show value
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SliderShowValueExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={sliderShowValueExampleCode} />
+## Value label
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SliderValueLabelExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={sliderValueLabelExampleCode} />
+## Size
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SliderSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={sliderSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Slider" />
+</Fragment>
+</DocsTabs>

@@ -1,0 +1,63 @@
+---
+interface Props {
+  actionLabel?: string;
+  heading: string;
+  subtext?: string;
+}
+
+const { actionLabel = "Book a free call", heading, subtext } = Astro.props;
+---
+
+<section class="cta">
+  <div class="cta-copy">
+    <h2 class="density-www-heading-2">{heading}</h2>
+    {subtext && <p class="density-www-body">{subtext}</p>}
+  </div>
+  <a class="density-www-button" href="/contact/">{actionLabel}</a>
+</section>
+
+<style>
+  .cta {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 48px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    background: var(--surface);
+    text-align: left;
+  }
+
+  .cta-copy h2 {
+    margin-bottom: 0;
+  }
+
+  .cta-copy p {
+    margin: 6px 0 0;
+  }
+
+  .cta .density-www-button {
+    width: 100%;
+  }
+
+  @media (min-width: 760px) {
+    .cta {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .cta-copy {
+      flex: 1 1 auto;
+    }
+
+    .cta .density-www-button {
+      flex: 0 0 auto;
+      width: auto;
+    }
+  }
+</style>

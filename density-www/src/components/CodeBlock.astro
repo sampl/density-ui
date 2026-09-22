@@ -1,0 +1,229 @@
+---
+import { Code } from "astro:components";
+import { Check, Copy } from "lucide-react";
+
+interface Props {
+  code: string;
+  lang?: string;
+  maxHeight?: number;
+}
+
+const { code, lang = "tsx", maxHeight = 280 } = Astro.props;
+const trimmedCode = code.trim();
+---
+
+<div
+  class="code-block"
+  data-code-block
+  data-code-block-max-height={maxHeight}
+  style={`--code-block-max-height: ${maxHeight}px`}
+>
+  <button
+    class="code-block-copy-button"
+    type="button"
+    aria-label="Copy code"
+    title="Copy code"
+  >
+    <Copy className="copy-icon" size={14} aria-hidden="true" />
+    <Check className="check-icon" size={14} aria-hidden="true" />
+  </button>
+  <Code code={trimmedCode} lang={lang} theme="github-light" />
+  <div class="code-block-fade" aria-hidden="true"></div>
+  <button class="code-block-show-all-button" type="button">
+    Show all
+  </button>
+</div>
+
+<script>
+  document.querySelectorAll("[data-code-block]").forEach((codeBlock) => {
+    const copyButton = codeBlock.querySelector<HTMLButtonElement>(
+      ".code-block-copy-button",
+    );
+    const codeElement = codeBlock.querySelector("pre");
+    const showAllButton = codeBlock.querySelector<HTMLButtonElement>(
+      ".code-block-show-all-button",
+    );
+    const maxHeight = Number(codeBlock.getAttribute("data-code-block-max-height"));
+
+    if (
+      codeElement instanceof HTMLElement &&
+      Number.isFinite(maxHeight) &&
+      codeElement.scrollHeight > maxHeight
+    ) {
+      codeBlock.classList.add("is-condensed");
+    }
+
+    showAllButton?.addEventListener("click", () => {
+      codeBlock.classList.remove("is-condensed");
+      codeBlock.removeAttribute("data-code-block-max-height");
+    });
+
+    copyButton?.addEventListener("click", async () => {
+      const codeText = codeElement?.innerText ?? "";
+
+      try {
+        await navigator.clipboard.writeText(codeText);
+        copyButton.classList.add("copied");
+        copyButton.setAttribute("aria-label", "Copied code");
+        copyButton.setAttribute("title", "Copied code");
+
+        window.setTimeout(() => {
+          copyButton.classList.remove("copied");
+          copyButton.setAttribute("aria-label", "Copy code");
+          copyButton.setAttribute("title", "Copy code");
+        }, 1200);
+      } catch {
+        copyButton.setAttribute("aria-label", "Copy failed");
+        copyButton.setAttribute("title", "Copy failed");
+      }
+    });
+  });
+</script>
+
+<style>
+  .code-block {
+    --code-block-background: #ffffff;
+
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin: 0 0 32px;
+    background: var(--code-block-background);
+  }
+
+  .code-block-copy-button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--code-block-background);
+    color: var(--muted);
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .code-block-copy-button:hover,
+  .code-block-copy-button:focus-visible,
+  .code-block-copy-button.copied {
+    border-color: var(--border-color);
+    color: var(--text);
+  }
+
+  .code-block-copy-button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+  }
+
+  .code-block-copy-button :global(svg) {
+    position: absolute;
+    transition:
+      filter 160ms ease,
+      opacity 160ms ease,
+      transform 160ms ease;
+  }
+
+  .code-block-copy-button .check-icon {
+    filter: blur(4px);
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  .code-block-copy-button.copied .copy-icon {
+    filter: blur(4px);
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  .code-block-copy-button.copied .check-icon {
+    filter: blur(0);
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .code-block :global(pre) {
+    overflow-x: auto;
+    border-radius: 4px;
+    margin: 0;
+    padding: 16px;
+    background: transparent !important;
+    font-family: var(--font-mono);
+    font-size: var(--text-size-md);
+    line-height: 1.6;
+  }
+
+  .code-block :global(code) {
+    border: 0;
+    background: transparent;
+    font: inherit;
+    padding: 0;
+    white-space: pre;
+  }
+
+  .code-block.is-condensed :global(pre) {
+    max-height: var(--code-block-max-height);
+    overflow-y: hidden;
+  }
+
+  .code-block-fade {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: none;
+    height: 88px;
+    border-radius: 0 0 4px 4px;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      var(--code-block-background)
+    );
+  }
+
+  .code-block-show-all-button {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    display: none;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 5px 8px;
+    background: var(--code-block-background);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--text-size-sm);
+    cursor: pointer;
+    transform: translateX(-50%);
+  }
+
+  .code-block-show-all-button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+  }
+
+  .code-block.is-condensed .code-block-fade,
+  .code-block.is-condensed .code-block-show-all-button {
+    display: block;
+  }
+
+  @media (max-width: 760px) {
+    .code-block-show-all-button {
+      right: 16px;
+      left: 16px;
+      width: calc(100% - 32px);
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .code-block-copy-button :global(svg) {
+      transition: none;
+    }
+  }
+</style>

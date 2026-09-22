@@ -1,0 +1,24 @@
+:root {
+  color-scheme: light;
+  --background: #fafafa;
+  --surface: #ffffff;
+  --surface-muted: #eeeeee;
+  --border-color: #eeeeee;
+  --border: var(--border-color);
+  --border-hover: #dddddd;
+  --text: #171717;
+  --muted: #555555;
+  --accent: #444444;
+  --accent-strong: #171717;
+  --text-size-xs: 12px;
+  --text-size-sm: 13px;
+  --text-size-md: 14px;
+  --text-size-lg: 15px;
+  --text-size-body: 16px;
+  --text-size-intro: clamp(16px, 2vw, 18px);
+  --text-size-heading-sm: 15px;
+  --text-size-heading-md: 18px;
+  --text-size-heading-lg: clamp(24px, 3vw, 32px);
+  --text-size-hero-heading: clamp(40px, 7vw, 72px);
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}

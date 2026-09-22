@@ -1,0 +1,102 @@
+---
+title: Drawer
+description: Use Density's Base UI drawer wrapper.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import DrawerActionsExample from "@/components/examples/components/drawer/DrawerActionsExample";
+import DrawerColorExample from "@/components/examples/components/drawer/DrawerColorExample";
+import DrawerContentExample from "@/components/examples/components/drawer/DrawerContentExample";
+import DrawerExample from "@/components/examples/components/drawer/DrawerExample";
+import DrawerDismissableExample from "@/components/examples/components/drawer/DrawerDismissableExample";
+import DrawerTriggerExample from "@/components/examples/components/drawer/DrawerTriggerExample";
+import DrawerPaddingExample from "@/components/examples/components/drawer/DrawerPaddingExample";
+import DrawerSizeExample from "@/components/examples/components/drawer/DrawerSizeExample";
+import drawerActionsExampleCode from "@/components/examples/components/drawer/DrawerActionsExample.tsx?raw";
+import drawerColorExampleCode from "@/components/examples/components/drawer/DrawerColorExample.tsx?raw";
+import drawerContentExampleCode from "@/components/examples/components/drawer/DrawerContentExample.tsx?raw";
+import drawerExampleCode from "@/components/examples/components/drawer/DrawerExample.tsx?raw";
+import drawerDismissableExampleCode from "@/components/examples/components/drawer/DrawerDismissableExample.tsx?raw";
+import drawerTriggerExampleCode from "@/components/examples/components/drawer/DrawerTriggerExample.tsx?raw";
+import drawerPaddingExampleCode from "@/components/examples/components/drawer/DrawerPaddingExample.tsx?raw";
+import drawerSizeExampleCode from "@/components/examples/components/drawer/DrawerSizeExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Drawer
+
+Drawer composes Base UI's drawer primitives for panels that slide over the current screen. Pass a consumer-owned React element to `trigger` to open it from the control that fits your flow.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DrawerExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={drawerExampleCode} />
+
+Drawers are right-sided on desktop. Below `768px`, every drawer becomes a bottom drawer and can be dismissed by dragging its handle; content remains available for normal scrolling and interaction.
+
+## Dismiss control
+
+Set `dismissable` to add a Close control alongside the drawer's existing actions.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DrawerDismissableExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={drawerDismissableExampleCode} />
+
+## Custom trigger
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DrawerTriggerExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={drawerTriggerExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DrawerSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={drawerSizeExampleCode} />
+
+## Content
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DrawerContentExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={drawerContentExampleCode} />
+
+## Actions
+
+Use `actions` for footer choices in their supplied order. Action `color` remains independent of `emphasis`, so the action can keep the hierarchy appropriate to its drawer.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DrawerActionsExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={drawerActionsExampleCode} />
+
+## Color
+
+Set action `color` to `destructive`, `warning`, or `success` for semantic action color.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DrawerColorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={drawerColorExampleCode} />
+
+## Padding
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DrawerPaddingExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={drawerPaddingExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Drawer" />
+</Fragment>
+</DocsTabs>

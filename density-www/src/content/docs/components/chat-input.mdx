@@ -1,0 +1,67 @@
+---
+title: ChatInput
+description: Use ChatInput for compact AI chat composers.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ChatInputExample from "@/components/examples/components/chat-input/ChatInputExample";
+import ChatInputEmphasisExample from "@/components/examples/components/chat-input/ChatInputEmphasisExample";
+import ChatInputPaddingExample from "@/components/examples/components/chat-input/ChatInputPaddingExample";
+import ChatInputSizeExample from "@/components/examples/components/chat-input/ChatInputSizeExample";
+import chatInputExampleCode from "@/components/examples/components/chat-input/ChatInputExample.tsx?raw";
+import chatInputEmphasisExampleCode from "@/components/examples/components/chat-input/ChatInputEmphasisExample.tsx?raw";
+import chatInputPaddingExampleCode from "@/components/examples/components/chat-input/ChatInputPaddingExample.tsx?raw";
+import chatInputSizeExampleCode from "@/components/examples/components/chat-input/ChatInputSizeExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# ChatInput
+
+ChatInput wraps a textarea in Density input styling and includes a same-size send button that inherits the composer emphasis unless `submitEmphasis` overrides it.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ChatInputExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={chatInputExampleCode} />
+
+## Options content
+
+Use `optionsContent` for model selectors, attachment controls, or mode buttons that sit to the left of the send button.
+
+## Emphasis
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ChatInputEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={chatInputEmphasisExampleCode} />
+
+## Padding
+
+ChatInput applies size-derived padding to its input surface. Use `padding={false}` for a flush composer; its normal inset follows the inherited size and theme padding factor.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ChatInputPaddingExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={chatInputPaddingExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ChatInputSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={chatInputSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="ChatInput" />
+</Fragment>
+</DocsTabs>

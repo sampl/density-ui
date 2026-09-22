@@ -1,0 +1,36 @@
+---
+title: Installation
+description: Get Density from GitHub and use its CSS or React components.
+order: 3
+---
+
+import CodeBlock from "@/components/CodeBlock.astro";
+
+# Installation
+
+Density is currently available directly from GitHub as a pnpm workspace. Clone the repository and install the workspace dependencies.
+
+<CodeBlock
+  code={`git clone https://github.com/sampl/density-ui.git
+cd density-ui
+pnpm install`}
+  lang="bash"
+/>
+
+## Use the CSS
+
+For CSS-only usage, import the `density-css` package from a stylesheet or application entry point.
+
+<CodeBlock code={`import "density-css";`} lang="css" />
+
+## Use a component
+
+React components are available from `density-base-ui`.
+
+<CodeBlock code={`import { Button } from "density-base-ui";
+
+export function Example() {
+  return <Button>Continue</Button>;
+}`} lang="tsx" />
+
+`density-base-ui` includes the shared `density-css` dependency. Import `density-css` directly when you only need the CSS.

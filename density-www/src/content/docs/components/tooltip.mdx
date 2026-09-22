@@ -1,0 +1,41 @@
+---
+title: Tooltip
+description: Use Density's Base UI tooltip wrapper.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import TooltipExample from "@/components/examples/components/tooltip/TooltipExample";
+import TooltipPaddingExample from "@/components/examples/components/tooltip/TooltipPaddingExample";
+import tooltipExampleCode from "@/components/examples/components/tooltip/TooltipExample.tsx?raw";
+import tooltipPaddingExampleCode from "@/components/examples/components/tooltip/TooltipPaddingExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Tooltip
+
+Tooltip composes Base UI's tooltip primitives for short, contextual explanations tied to a consumer-owned trigger element.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TooltipExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tooltipExampleCode} />
+
+## Padding
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TooltipPaddingExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tooltipPaddingExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Tooltip" />
+</Fragment>
+</DocsTabs>

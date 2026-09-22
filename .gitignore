@@ -4,6 +4,7 @@ pnpm-debug.log*
 .env
 .env.*
 .DS_Store
+.astro/
 dist/
 build/
 coverage/

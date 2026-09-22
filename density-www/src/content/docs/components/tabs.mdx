@@ -1,0 +1,133 @@
+---
+title: Tabs
+description: Use Density's controlled tabs for selectable sections and optional panels.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import TabsExample from "@/components/examples/components/tabs/TabsExample";
+import TabsContentExample from "@/components/examples/components/tabs/TabsContentExample";
+import TabsEmphasisExample from "@/components/examples/components/tabs/TabsEmphasisExample";
+import TabsSizeExample from "@/components/examples/components/tabs/TabsSizeExample";
+import TabsOrientationExample from "@/components/examples/components/tabs/TabsOrientationExample";
+import TabsGapExample from "@/components/examples/components/tabs/TabsGapExample";
+import TabsPaddingExample from "@/components/examples/components/tabs/TabsPaddingExample";
+import TabsTabStyleExample from "@/components/examples/components/tabs/TabsTabStyleExample";
+import TabsChildrenStartExample from "@/components/examples/components/tabs/TabsChildrenStartExample";
+import TabsDismissableExample from "@/components/examples/components/tabs/TabsDismissableExample";
+import tabsExampleCode from "@/components/examples/components/tabs/TabsExample.tsx?raw";
+import tabsContentExampleCode from "@/components/examples/components/tabs/TabsContentExample.tsx?raw";
+import tabsEmphasisExampleCode from "@/components/examples/components/tabs/TabsEmphasisExample.tsx?raw";
+import tabsSizeExampleCode from "@/components/examples/components/tabs/TabsSizeExample.tsx?raw";
+import tabsOrientationExampleCode from "@/components/examples/components/tabs/TabsOrientationExample.tsx?raw";
+import tabsGapExampleCode from "@/components/examples/components/tabs/TabsGapExample.tsx?raw";
+import tabsPaddingExampleCode from "@/components/examples/components/tabs/TabsPaddingExample.tsx?raw";
+import tabsTabStyleExampleCode from "@/components/examples/components/tabs/TabsTabStyleExample.tsx?raw";
+import tabsChildrenStartExampleCode from "@/components/examples/components/tabs/TabsChildrenStartExample.tsx?raw";
+import tabsDismissableExampleCode from "@/components/examples/components/tabs/TabsDismissableExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Tabs
+
+Tabs is Density's controlled tab component. Give an item `content` to render its panel, or omit it for document-style navigation without panels.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TabsExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tabsExampleCode} />
+
+## Content
+
+Give an item `content` to render its panel. Omit it for document navigation.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TabsContentExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tabsContentExampleCode} />
+
+## Dismiss control
+
+Set an item's `dismissable` flag to show its Close control. Use `onItemDismiss` to remove that item from the consumer-owned list.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TabsDismissableExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tabsDismissableExampleCode} />
+
+## Start content
+
+Use `childrenStart` for content before a tab label, such as a status `Indicator` or icon.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TabsChildrenStartExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tabsChildrenStartExampleCode} />
+
+## Orientation
+
+Vertical tabs place the tab list beside the selected panel.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TabsOrientationExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tabsOrientationExampleCode} />
+
+## Tab style
+
+Use `button` for independent controls, `block` for tabs that include block-like seams, and `underline` for document-like navigation. Block and underline tabs keep their structural seams in Tabs' local styles.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TabsTabStyleExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tabsTabStyleExampleCode} />
+
+## Gap
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TabsGapExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tabsGapExampleCode} />
+
+## Padding
+
+`padding` controls the outer tab-list wrapper. It defaults to `true`; set it to `false` for a flush tab list. Individual tabs keep their own built-in hit-area padding.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TabsPaddingExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tabsPaddingExampleCode} />
+
+## Emphasis
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TabsEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tabsEmphasisExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TabsSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tabsSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Tabs" />
+</Fragment>
+</DocsTabs>

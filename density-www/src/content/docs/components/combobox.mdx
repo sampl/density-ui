@@ -1,0 +1,114 @@
+---
+title: Combobox
+description: Use Density's Base UI combobox wrapper.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ComboboxEmphasisExample from "@/components/examples/components/combobox/ComboboxEmphasisExample";
+import ComboboxErrorExample from "@/components/examples/components/combobox/ComboboxErrorExample";
+import ComboboxEmptyLabelExample from "@/components/examples/components/combobox/ComboboxEmptyLabelExample";
+import ComboboxExample from "@/components/examples/components/combobox/ComboboxExample";
+import ComboboxFieldOrientationExample from "@/components/examples/components/combobox/ComboboxFieldOrientationExample";
+import ComboboxHintExample from "@/components/examples/components/combobox/ComboboxHintExample";
+import ComboboxLabelExample from "@/components/examples/components/combobox/ComboboxLabelExample";
+import ComboboxPaddingExample from "@/components/examples/components/combobox/ComboboxPaddingExample";
+import ComboboxPlaceholderExample from "@/components/examples/components/combobox/ComboboxPlaceholderExample";
+import ComboboxSizeExample from "@/components/examples/components/combobox/ComboboxSizeExample";
+import comboboxEmphasisExampleCode from "@/components/examples/components/combobox/ComboboxEmphasisExample.tsx?raw";
+import comboboxErrorExampleCode from "@/components/examples/components/combobox/ComboboxErrorExample.tsx?raw";
+import comboboxEmptyLabelExampleCode from "@/components/examples/components/combobox/ComboboxEmptyLabelExample.tsx?raw";
+import comboboxExampleCode from "@/components/examples/components/combobox/ComboboxExample.tsx?raw";
+import comboboxFieldOrientationExampleCode from "@/components/examples/components/combobox/ComboboxFieldOrientationExample.tsx?raw";
+import comboboxHintExampleCode from "@/components/examples/components/combobox/ComboboxHintExample.tsx?raw";
+import comboboxLabelExampleCode from "@/components/examples/components/combobox/ComboboxLabelExample.tsx?raw";
+import comboboxPaddingExampleCode from "@/components/examples/components/combobox/ComboboxPaddingExample.tsx?raw";
+import comboboxPlaceholderExampleCode from "@/components/examples/components/combobox/ComboboxPlaceholderExample.tsx?raw";
+import comboboxSizeExampleCode from "@/components/examples/components/combobox/ComboboxSizeExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Combobox
+
+Combobox composes Base UI's combobox primitives with Density attributes on inputs and items. Its text input opens and filters the option list, while selected options render through ListItem active state instead of visible selected text.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ComboboxExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={comboboxExampleCode} />
+
+## Label
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ComboboxLabelExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={comboboxLabelExampleCode} />
+
+## Hint
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ComboboxHintExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={comboboxHintExampleCode} />
+
+## Error
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ComboboxErrorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={comboboxErrorExampleCode} />
+
+## Field orientation
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ComboboxFieldOrientationExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={comboboxFieldOrientationExampleCode} />
+
+## Placeholder
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ComboboxPlaceholderExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={comboboxPlaceholderExampleCode} />
+
+## Empty label
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ComboboxEmptyLabelExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={comboboxEmptyLabelExampleCode} />
+
+## Input emphasis
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ComboboxEmphasisExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={comboboxEmphasisExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ComboboxSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={comboboxSizeExampleCode} />
+
+## Padding
+
+Combobox adds padding around its popup list by default. Set `padding={false}` when the list should reach the popup edges. This does not affect the input.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ComboboxPaddingExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={comboboxPaddingExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Combobox" />
+</Fragment>
+</DocsTabs>

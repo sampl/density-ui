@@ -1,0 +1,16 @@
+import { Skeleton, View } from "density-base-ui";
+
+export default function SkeletonSizeExample() {
+  return (
+    <View>
+      <Skeleton size="2xs" style={{ width: "6rem" }} />
+      <Skeleton size="xs" style={{ width: "6rem" }} />
+      <Skeleton size="sm" style={{ width: "6rem" }} />
+      <Skeleton size="md" style={{ width: "6rem" }} />
+      <Skeleton size="lg" style={{ width: "6rem" }} />
+      <Skeleton size="xl" style={{ width: "6rem" }} />
+      <Skeleton size="2xl" style={{ width: "6rem" }} />
+      <Skeleton size="3xl" style={{ width: "6rem" }} />
+    </View>
+  );
+}

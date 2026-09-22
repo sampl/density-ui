@@ -1,0 +1,51 @@
+---
+title: Spinner
+description: Show a compact loading indicator for pending work.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import SpinnerExample from "@/components/examples/components/spinner/SpinnerExample";
+import SpinnerOrientationExample from "@/components/examples/components/spinner/SpinnerOrientationExample";
+import SpinnerSizeExample from "@/components/examples/components/spinner/SpinnerSizeExample";
+import spinnerExampleCode from "@/components/examples/components/spinner/SpinnerExample.tsx?raw";
+import spinnerOrientationExampleCode from "@/components/examples/components/spinner/SpinnerOrientationExample.tsx?raw";
+import spinnerSizeExampleCode from "@/components/examples/components/spinner/SpinnerSizeExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Spinner
+
+Spinner provides a native Density loading indicator for places where Base UI does not provide a primitive.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SpinnerExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={spinnerExampleCode} />
+
+## Orientation
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SpinnerOrientationExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={spinnerOrientationExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SpinnerSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={spinnerSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Spinner" />
+</Fragment>
+</DocsTabs>

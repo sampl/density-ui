@@ -1,0 +1,397 @@
+---
+import Section from "@/components/website/Section.astro";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  sidebarLabel: string;
+  showTableOfContents?: boolean;
+}
+
+const {
+  title,
+  description,
+  sidebarLabel,
+  showTableOfContents = true,
+} = Astro.props;
+---
+
+<SiteLayout title={title} description={description}>
+  <Section as="main" width="wide">
+    <div
+      class:list={[
+        "side-nav-layout",
+        { "side-nav-layout--without-toc": !showTableOfContents },
+      ]}
+    >
+      <div class="side-nav-mobile">
+        <slot name="mobile-nav" />
+      </div>
+      <aside class="side-nav-sidebar">
+        <nav aria-label={sidebarLabel}>
+          <slot name="sidebar" />
+        </nav>
+      </aside>
+      {
+        showTableOfContents && (
+          <aside class="side-nav-toc">
+            <slot name="toc" />
+          </aside>
+        )
+      }
+      <article class="side-nav-content">
+        <slot />
+      </article>
+    </div>
+  </Section>
+</SiteLayout>
+
+<style>
+  .side-nav-layout {
+    display: grid;
+    grid-template-columns: minmax(188px, 240px) minmax(0, 920px) minmax(
+        160px,
+        220px
+      );
+    gap: 48px;
+    justify-content: center;
+  }
+
+  .side-nav-layout--without-toc {
+    grid-template-columns: minmax(188px, 240px) minmax(0, 1fr);
+  }
+
+  .side-nav-sidebar,
+  .side-nav-toc {
+    grid-row: 1;
+    position: sticky;
+    top: 24px;
+    align-self: start;
+  }
+
+  /* TODO: Restore independent sidebar and table-of-contents scrolling when needed. */
+
+  .side-nav-toc {
+    grid-column: 3;
+  }
+
+  .side-nav-mobile {
+    display: none;
+  }
+
+  .side-nav-sidebar nav {
+    display: grid;
+    gap: 1px;
+    padding-block: 12px;
+  }
+
+  .side-nav-sidebar :global(a) {
+    border-radius: 6px;
+    color: var(--text);
+    font-size: var(--text-size-md);
+    padding: 5px 8px;
+    text-decoration: none;
+  }
+
+  .side-nav-sidebar :global(.side-nav-top-level) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--text-size-md);
+    font-weight: 650;
+    margin-top: 8px;
+    padding: 7px 8px;
+  }
+
+  .side-nav-sidebar :global(.side-nav-top-level:first-child) {
+    margin-top: 0;
+  }
+
+  .side-nav-sidebar :global(.side-nav-top-level-icon) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    color: var(--muted);
+    flex: 0 0 auto;
+  }
+
+  .side-nav-sidebar :global(.side-nav-top-level-icon svg) {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.4;
+  }
+
+  .side-nav-sidebar :global(.side-nav-section-label) {
+    margin: 14px 0 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .side-nav-sidebar :global(.side-nav-child-link),
+  .side-nav-sidebar :global(.side-nav-child-label) {
+    margin-left: 24px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .side-nav-sidebar :global(.side-nav-group-children) {
+    margin: 0;
+  }
+
+  .side-nav-sidebar :global(.side-nav-group-children summary) {
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: var(--text-size-xs);
+    margin-left: 24px;
+    padding: 2px 8px 4px;
+  }
+
+  .side-nav-sidebar :global(.side-nav-child-link) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .side-nav-sidebar :global(.side-nav-child-title) {
+    min-width: 0;
+  }
+
+  .side-nav-sidebar :global(.side-nav-child-link .docs-coming-soon-pill),
+  .side-nav-mobile
+    :global(.docs-mobile-nav__title .docs-coming-soon-pill) {
+    flex: 0 0 auto;
+  }
+
+
+  .side-nav-sidebar :global(hr) {
+    width: 100%;
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 8px 0;
+  }
+
+  .side-nav-sidebar :global(a[aria-current="page"]),
+  .side-nav-sidebar :global(a:hover) {
+    background: var(--surface-muted);
+    color: var(--text);
+  }
+
+  .side-nav-mobile :global(.docs-mobile-nav__trigger) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    background: var(--surface);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--text-size-md);
+    cursor: pointer;
+  }
+
+  .side-nav-mobile :global(.docs-mobile-nav__trigger:hover) {
+    border-color: var(--text);
+  }
+
+  .side-nav-mobile :global(.docs-mobile-nav__trigger span) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .side-nav-mobile :global(.docs-mobile-nav__title) {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .side-nav-mobile :global(.docs-mobile-nav__overlay) {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+  }
+
+  .side-nav-mobile :global(.docs-mobile-nav__scrim) {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    padding: 0;
+    background: rgb(0 0 0 / 28%);
+    cursor: pointer;
+  }
+
+  .side-nav-mobile :global(.docs-mobile-nav__drawer) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    max-height: min(82vh, 680px);
+    border: 1px solid var(--border);
+    border-width: 1px 0 0;
+    border-radius: 10px 10px 0 0;
+    background: var(--surface);
+    box-shadow: 0 -18px 60px rgb(0 0 0 / 18%);
+  }
+
+  .side-nav-mobile :global(.docs-mobile-nav__header) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+  }
+
+  .side-nav-mobile :global(.docs-mobile-nav__close) {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 5px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .side-nav-mobile :global(.docs-mobile-nav__filter) {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    color: var(--muted);
+  }
+
+  .side-nav-mobile :global(.docs-mobile-nav__filter input) {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: var(--text-size-md);
+  }
+
+  .side-nav-mobile :global(.docs-mobile-nav__links) {
+    display: grid;
+    gap: 2px;
+    overflow-y: auto;
+    padding: 0 8px 14px;
+  }
+
+  .side-nav-mobile :global(.docs-mobile-nav__link) {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    border-radius: 5px;
+    padding: 9px 10px;
+    color: var(--text);
+    font-size: var(--text-size-md);
+    text-decoration: none;
+  }
+
+  .side-nav-mobile :global(.docs-mobile-nav__link:hover) {
+    background: var(--surface-muted);
+    color: var(--text);
+  }
+
+  .side-nav-mobile :global(.docs-mobile-nav__link[aria-current="page"]) {
+    background: var(--surface-muted);
+    color: var(--accent);
+  }
+
+  .side-nav-mobile :global(.docs-mobile-nav__link small) {
+    color: var(--muted);
+    font-size: var(--text-size-sm);
+  }
+
+  .side-nav-mobile :global(.docs-mobile-nav__empty) {
+    margin: 12px 10px;
+    color: var(--muted);
+    font-size: var(--text-size-md);
+  }
+
+  .side-nav-content {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  @media (max-width: 1200px) {
+    .side-nav-layout {
+      grid-template-columns: minmax(188px, 220px) minmax(0, 860px);
+      gap: 36px;
+      justify-content: stretch;
+    }
+
+    .side-nav-layout--without-toc {
+      grid-template-columns: minmax(188px, 220px) minmax(0, 1fr);
+    }
+
+    .side-nav-toc {
+      display: none;
+    }
+  }
+
+  @media (max-width: 980px) {
+    .side-nav-layout {
+      grid-template-columns: minmax(172px, 200px) minmax(0, 1fr);
+      gap: 28px;
+    }
+
+  }
+
+  @media (max-width: 760px) {
+    .side-nav-layout {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      justify-content: stretch;
+    }
+
+    .side-nav-sidebar {
+      display: none;
+    }
+
+    .side-nav-toc {
+      position: static;
+      grid-column: auto;
+      grid-row: auto;
+      order: 2;
+    }
+
+    .side-nav-mobile {
+      display: block;
+      order: 1;
+    }
+
+    .side-nav-content {
+      grid-column: auto;
+      grid-row: auto;
+      order: 3;
+    }
+
+  }
+</style>

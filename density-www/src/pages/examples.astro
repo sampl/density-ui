@@ -1,0 +1,41 @@
+---
+import CardLink from "@/components/website/CardLink.astro";
+import CTA from "@/components/website/CTA.astro";
+import Section from "@/components/website/Section.astro";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { examples } from "@/examples";
+---
+
+<SiteLayout title="Examples" description="Example Density apps">
+  <Section as="main" width="wide">
+    <p class="examples-eyebrow density-www-eyebrow">Examples</p>
+    <h1 class="density-www-heading-1">
+      Professional-class tools, designed with Density
+    </h1>
+    <p class="density-www-intro">
+      Density works for a range of professional tools across industries
+    </p>
+
+    <div class="examples-grid">
+      {examples.map((example) => <CardLink example={example} />)}
+    </div>
+
+    <CTA
+      heading="Need design help? Talk to a pro."
+      subtext="Get a free consultation with a professional product designer and see if Density is right for your team"
+    />
+  </Section>
+</SiteLayout>
+
+<style>
+  .examples-eyebrow {
+    margin: 0 0 1rem;
+  }
+
+  .examples-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 40px;
+    margin-top: 36px;
+  }
+</style>

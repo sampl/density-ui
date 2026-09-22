@@ -1,0 +1,57 @@
+---
+title: Close
+description: Use Density Close for compact dismiss actions.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import CloseExample from "@/components/examples/components/close/CloseExample";
+import CloseShapeExample from "@/components/examples/components/close/CloseShapeExample";
+import CloseSizeExample from "@/components/examples/components/close/CloseSizeExample";
+import closeExampleCode from "@/components/examples/components/close/CloseExample.tsx?raw";
+import closeShapeExampleCode from "@/components/examples/components/close/CloseShapeExample.tsx?raw";
+import closeSizeExampleCode from "@/components/examples/components/close/CloseSizeExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Close
+
+Close renders Density's custom X SVG in a square Button with a default accessible name of "Close". It has a full radius by default.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CloseExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={closeExampleCode} />
+
+Close always uses a square shape. It does not accept `children` or `square`.
+
+## Size
+
+Close sizes use the shared Density control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, and `3xl`.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CloseSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={closeSizeExampleCode} />
+
+## Shape
+
+Close is round by default. Set `radius="none"` for square corners.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CloseShapeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={closeShapeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Close" />
+</Fragment>
+</DocsTabs>

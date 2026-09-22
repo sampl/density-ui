@@ -1,0 +1,85 @@
+---
+title: Checkbox
+description: Use Density's Base UI checkbox wrapper.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import CheckboxExample from "@/components/examples/components/checkbox/CheckboxExample";
+import CheckboxEmphasisExample from "@/components/examples/components/checkbox/CheckboxEmphasisExample";
+import CheckboxErrorExample from "@/components/examples/components/checkbox/CheckboxErrorExample";
+import CheckboxFieldOrientationExample from "@/components/examples/components/checkbox/CheckboxFieldOrientationExample";
+import CheckboxHintExample from "@/components/examples/components/checkbox/CheckboxHintExample";
+import CheckboxLabelExample from "@/components/examples/components/checkbox/CheckboxLabelExample";
+import CheckboxSizeExample from "@/components/examples/components/checkbox/CheckboxSizeExample";
+import checkboxExampleCode from "@/components/examples/components/checkbox/CheckboxExample.tsx?raw";
+import checkboxEmphasisExampleCode from "@/components/examples/components/checkbox/CheckboxEmphasisExample.tsx?raw";
+import checkboxErrorExampleCode from "@/components/examples/components/checkbox/CheckboxErrorExample.tsx?raw";
+import checkboxFieldOrientationExampleCode from "@/components/examples/components/checkbox/CheckboxFieldOrientationExample.tsx?raw";
+import checkboxHintExampleCode from "@/components/examples/components/checkbox/CheckboxHintExample.tsx?raw";
+import checkboxLabelExampleCode from "@/components/examples/components/checkbox/CheckboxLabelExample.tsx?raw";
+import checkboxSizeExampleCode from "@/components/examples/components/checkbox/CheckboxSizeExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Checkbox
+
+Checkbox renders Base UI's checkbox root and indicator from one component.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={checkboxExampleCode} />
+
+## Label
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxLabelExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxLabelExampleCode} />
+
+## Hint
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxHintExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxHintExampleCode} />
+
+## Error
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxErrorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxErrorExampleCode} />
+
+## Field orientation
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxFieldOrientationExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxFieldOrientationExampleCode} />
+
+## Emphasis
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxEmphasisExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxEmphasisExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Checkbox" />
+</Fragment>
+</DocsTabs>

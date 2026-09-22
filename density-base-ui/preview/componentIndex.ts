@@ -1,4 +1,4 @@
-import componentIndexJson from "../../../density-www/src/data/componentIndex.json";
+import componentIndexJson from "../../density-www/src/data/componentIndex.json";
 
 export type GalleryComponent = {
   id: string;

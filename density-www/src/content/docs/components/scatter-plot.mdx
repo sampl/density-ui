@@ -1,0 +1,89 @@
+---
+title: ScatterPlot
+description: Compare two numeric, date, or categorical values with labeled points.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ScatterPlotExample from "@/components/examples/components/scatter-plot/ScatterPlotExample";
+import ScatterPlotSparkExample from "@/components/examples/components/scatter-plot/ScatterPlotSparkExample";
+import ScatterPlotColorExample from "@/components/examples/components/scatter-plot/ScatterPlotColorExample";
+import ScatterPlotEmphasisExample from "@/components/examples/components/scatter-plot/ScatterPlotEmphasisExample";
+import ScatterPlotSizeExample from "@/components/examples/components/scatter-plot/ScatterPlotSizeExample";
+import ScatterPlotTitleExample from "@/components/examples/components/scatter-plot/ScatterPlotTitleExample";
+import ScatterPlotHeightExample from "@/components/examples/components/scatter-plot/ScatterPlotHeightExample";
+import ScatterPlotPaddingExample from "@/components/examples/components/scatter-plot/ScatterPlotPaddingExample";
+import scatterPlotExampleCode from "@/components/examples/components/scatter-plot/ScatterPlotExample.tsx?raw";
+import scatterPlotSparkExampleCode from "@/components/examples/components/scatter-plot/ScatterPlotSparkExample.tsx?raw";
+import scatterPlotColorExampleCode from "@/components/examples/components/scatter-plot/ScatterPlotColorExample.tsx?raw";
+import scatterPlotEmphasisExampleCode from "@/components/examples/components/scatter-plot/ScatterPlotEmphasisExample.tsx?raw";
+import scatterPlotSizeExampleCode from "@/components/examples/components/scatter-plot/ScatterPlotSizeExample.tsx?raw";
+import scatterPlotTitleExampleCode from "@/components/examples/components/scatter-plot/ScatterPlotTitleExample.tsx?raw";
+import scatterPlotHeightExampleCode from "@/components/examples/components/scatter-plot/ScatterPlotHeightExample.tsx?raw";
+import scatterPlotPaddingExampleCode from "@/components/examples/components/scatter-plot/ScatterPlotPaddingExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# ScatterPlot
+
+ScatterPlot shows the relationship between one x value and one y value for each observation. Use an optional `label` to identify points in the tooltip.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ScatterPlotExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={scatterPlotExampleCode} />
+
+`data` and `aria-label` are required. ScatterPlot infers its x scale from the supplied values and formats tooltips with the active locale. `size` controls the title size; axis labels render one Density size step smaller. `emphasis` controls their color.
+
+## Color
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ScatterPlotColorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={scatterPlotColorExampleCode} />
+## Emphasis
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ScatterPlotEmphasisExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={scatterPlotEmphasisExampleCode} />
+## Size
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ScatterPlotSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={scatterPlotSizeExampleCode} />
+## Title
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ScatterPlotTitleExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={scatterPlotTitleExampleCode} />
+## Height
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ScatterPlotHeightExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={scatterPlotHeightExampleCode} />
+## Padding
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ScatterPlotPaddingExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={scatterPlotPaddingExampleCode} />
+
+## Spark
+
+Set `spark` for a compact 32px chart without axes, gridlines, or visible labels. Spark charts still expose their data through keyboard-accessible tooltips.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ScatterPlotSparkExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={scatterPlotSparkExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="ScatterPlot" />
+</Fragment>
+</DocsTabs>

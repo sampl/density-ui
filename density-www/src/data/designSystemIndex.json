@@ -1,0 +1,68 @@
+[
+  {
+    "id": "density",
+    "name": "Density",
+    "officialWebsiteUrl": "/",
+    "showInComparisonTable": true,
+    "cleanModernDesign": "yes",
+    "dataHeavyApps": "yes",
+    "styleLibrary": "yes",
+    "price": "paid",
+    "updates": "yes"
+  },
+  {
+    "id": "muiX",
+    "name": "MUI X",
+    "officialWebsiteUrl": "https://mui.com/x/",
+    "showInComparisonTable": true,
+    "cleanModernDesign": "no",
+    "dataHeavyApps": "yes",
+    "styleLibrary": "yes",
+    "price": "paid",
+    "updates": "yes"
+  },
+  {
+    "id": "mui",
+    "name": "MUI",
+    "officialWebsiteUrl": "https://mui.com/",
+    "showInComparisonTable": true,
+    "cleanModernDesign": "no",
+    "dataHeavyApps": "no",
+    "styleLibrary": "no",
+    "price": "free",
+    "updates": "yes"
+  },
+  {
+    "id": "antDesign",
+    "name": "Ant Design",
+    "officialWebsiteUrl": "https://ant.design/",
+    "showInComparisonTable": true,
+    "cleanModernDesign": "no",
+    "dataHeavyApps": "no",
+    "styleLibrary": "no",
+    "price": "free",
+    "updates": "yes"
+  },
+  {
+    "id": "shadcn",
+    "name": "shadcn/ui",
+    "officialWebsiteUrl": "https://ui.shadcn.com/",
+    "showInComparisonTable": true,
+    "cleanModernDesign": "yes",
+    "dataHeavyApps": "no",
+    "styleLibrary": "no",
+    "price": "free",
+    "updates": "no"
+  },
+  {
+    "id": "vanilla",
+    "name": "Vanilla",
+    "officialWebsiteUrl": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+    "showInComparisonTable": true,
+    "cleanModernDesign": "no",
+    "dataHeavyApps": "no",
+    "styleLibrary": "no",
+    "price": "free",
+    "updates": "yes"
+  }
+]

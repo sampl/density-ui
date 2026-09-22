@@ -1,0 +1,57 @@
+---
+title: Heading
+description: Add a compact heading with optional supporting text and actions.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import HeadingExample from "@/components/examples/components/heading/HeadingExample";
+import HeadingSlotsExample from "@/components/examples/components/heading/HeadingSlotsExample";
+import HeadingSizeExample from "@/components/examples/components/heading/HeadingSizeExample";
+import headingExampleCode from "@/components/examples/components/heading/HeadingExample.tsx?raw";
+import headingSlotsExampleCode from "@/components/examples/components/heading/HeadingSlotsExample.tsx?raw";
+import headingSizeExampleCode from "@/components/examples/components/heading/HeadingSizeExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Heading
+
+Heading groups a title, optional subtitle, and optional start and end content for sections and chart headers.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <HeadingExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={headingExampleCode} />
+
+## Slots
+
+Use the start and end slots for compact context or actions without changing the heading layout.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <HeadingSlotsExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={headingSlotsExampleCode} />
+
+## Size
+
+Heading fills its available width. Use `size` to set the heading and supporting-text scale.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <HeadingSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={headingSizeExampleCode} />
+
+## Padding
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Heading" />
+</Fragment>
+</DocsTabs>

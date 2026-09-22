@@ -1,0 +1,52 @@
+---
+title: Avatar
+description: Use Density's Base UI avatar wrapper for compact profile images and initials.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import AvatarExample from "@/components/examples/components/avatar/AvatarExample";
+import AvatarSizeExample from "@/components/examples/components/avatar/AvatarSizeExample";
+import AvatarFallbackExample from "@/components/examples/components/avatar/AvatarFallbackExample";
+import avatarExampleCode from "@/components/examples/components/avatar/AvatarExample.tsx?raw";
+import avatarSizeExampleCode from "@/components/examples/components/avatar/AvatarSizeExample.tsx?raw";
+import avatarFallbackExampleCode from "@/components/examples/components/avatar/AvatarFallbackExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Avatar
+
+The avatar wraps Base UI's avatar root, image, and fallback parts in one Density component for profile images and initials.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AvatarExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={avatarExampleCode} />
+
+`fallback` is shown while the image is unavailable or has not loaded.
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AvatarSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={avatarSizeExampleCode} />
+
+## Image and fallback
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AvatarFallbackExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={avatarFallbackExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Avatar" />
+</Fragment>
+</DocsTabs>

@@ -1,0 +1,90 @@
+---
+title: Dialog
+description: Use Density's Base UI dialog wrapper.
+---
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import DialogActionsExample from "@/components/examples/components/dialog/DialogActionsExample";
+import DialogColorExample from "@/components/examples/components/dialog/DialogColorExample";
+import DialogExample from "@/components/examples/components/dialog/DialogExample";
+import DialogDismissableExample from "@/components/examples/components/dialog/DialogDismissableExample";
+import DialogTriggerExample from "@/components/examples/components/dialog/DialogTriggerExample";
+import DialogPaddingExample from "@/components/examples/components/dialog/DialogPaddingExample";
+import DialogSizeExample from "@/components/examples/components/dialog/DialogSizeExample";
+import dialogActionsExampleCode from "@/components/examples/components/dialog/DialogActionsExample.tsx?raw";
+import dialogColorExampleCode from "@/components/examples/components/dialog/DialogColorExample.tsx?raw";
+import dialogExampleCode from "@/components/examples/components/dialog/DialogExample.tsx?raw";
+import dialogDismissableExampleCode from "@/components/examples/components/dialog/DialogDismissableExample.tsx?raw";
+import dialogTriggerExampleCode from "@/components/examples/components/dialog/DialogTriggerExample.tsx?raw";
+import dialogPaddingExampleCode from "@/components/examples/components/dialog/DialogPaddingExample.tsx?raw";
+import dialogSizeExampleCode from "@/components/examples/components/dialog/DialogSizeExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+# Dialog
+
+Dialog renders Base UI's dialog primitives from one component. Pass a consumer-owned React element to `trigger` to open the dialog from the control that fits your flow.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DialogExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={dialogExampleCode} />
+
+## Dismiss control
+
+Set `dismissable` to add a Close control alongside the dialog's existing footer actions.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DialogDismissableExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={dialogDismissableExampleCode} />
+
+## Custom trigger
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DialogTriggerExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={dialogTriggerExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DialogSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={dialogSizeExampleCode} />
+
+## Actions
+
+Use `actions` for footer choices in their supplied order. Action `color` remains independent of `emphasis`, so the action can keep the hierarchy appropriate to its dialog.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DialogActionsExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={dialogActionsExampleCode} />
+
+## Color
+
+Set action `color` to `destructive`, `warning`, or `success` for semantic action color.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DialogColorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={dialogColorExampleCode} />
+
+## Padding
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DialogPaddingExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={dialogPaddingExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+<ComponentApiTable component="Dialog" />
+</Fragment>
+</DocsTabs>
