@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "context": "full-public-consumer-tools",
+  "humanVerdicts": [
+    "pass",
+    "pass",
+    "needs_work",
+    "pass",
+    "needs_work",
+    "pass",
+    "pass",
+    "needs_work"
+  ],
+  "note": "Initial eight human calibration verdicts; no global pass threshold is defined."
+}

@@ -1,0 +1,18 @@
+version: "0.2"
+language: en
+words:
+  - IHDR
+  - Northstar
+  - chargebacks
+  - evals
+  - macOS
+  - networkidle
+  - northstar
+  - playwright
+  - previewable
+  - rubrics
+  - sha256
+  - Vite
+  - viewport
+ignorePaths:
+  - artifacts

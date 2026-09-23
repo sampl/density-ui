@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["version", "viewport", "hardGates", "review", "attribution"],
+  "properties": {
+    "version": { "const": "v1" },
+    "viewport": { "const": "1440x900" },
+    "hardGates": { "type": "array", "minItems": 5 },
+    "review": { "type": "object", "required": ["verdicts", "categories"] },
+    "attribution": {
+      "type": "object",
+      "required": ["densityOrDocsIssueFields"]
+    }
+  }
+}

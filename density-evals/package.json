@@ -1,0 +1,28 @@
+{
+  "name": "density-evals",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "ts": "tsc --project scaffold/v1/tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "spellcheck": "cspell . --no-progress",
+    "format": "prettier --ignore-path ../.prettierignore --ignore-unknown --write .",
+    "format:check": "prettier --ignore-path ../.prettierignore --ignore-unknown --check .",
+    "test": "vitest run",
+    "check": "node ./src/checkContracts.mjs",
+    "run": "node ./src/cli.mjs",
+    "evaluate": "node ./src/cli.mjs run",
+    "gallery": "node ./src/cli.mjs gallery",
+    "preview": "node ./src/cli.mjs preview",
+    "demo": "node ./src/cli.mjs demo"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "cspell": "^7.3.7",
+    "eslint": "^9.39.2",
+    "globals": "^15.15.0",
+    "typescript": "^5.9.3",
+    "vitest": "2.1.9"
+  }
+}
