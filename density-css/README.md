@@ -105,14 +105,14 @@ Component packages may consume these custom properties from private stylesheets 
 Run all of these checks before changing the package:
 
 - `pnpm lint` enforces Density CSS conventions as errors for core maintainers. Every user-configurable custom property is declared in each `src/themes/*.css` file; `src/internal.css` contains only derived implementation variables and semantic attribute mappings. Other CSS files must use Density variables.
-- `pnpm check:variables` verifies that CSS declarations, `var()` references, both variable registries, and every built-in theme agree. `pnpm report:variables` lists declared variables that Density CSS does not currently reference; review it before removing or reclassifying definition-only configuration hooks.
+- `pnpm check:variables` verifies the package-wide contract: registered variables are present in the complete `src/**/*.css` tree, `var()` references resolve to declarations, and every built-in theme matches the public theme registry. `pnpm report:variables` lists declared variables that Density CSS does not currently reference; review it before removing or reclassifying definition-only configuration hooks.
 - `pnpm ts` type-checks the typed attribute contract and lint-plugin modules without emitting files.
 - `pnpm test` runs the variable-contract, Stylelint-rule, ESLint inline-style token, app UI text-style guardrail, and public lint-plugin tests with Vitest.
 - `pnpm check` runs the variable contract, linting, and type checks separately from the test suite. Use `pnpm check:variables` for the focused variable-contract command.
 - `pnpm format:check` verifies Prettier formatting without changing files.
 - `pnpm spellcheck` checks package documentation and configuration spelling.
 
-Every custom property used by Density CSS must use the `--dn-*` namespace and appear in the `density-css/variables` registry. `densityThemeVariables` is the user-configurable subset and exactly matches the declarations in every `src/themes/*.css` file; `densityVariables` also includes internal derived variables for linting. `pnpm check:variables` verifies that CSS declarations, `var()` references, both registries, and every built-in theme agree. `pnpm report:variables` lists declared variables that Density CSS does not currently reference; review these before exposing or removing them.
+Every custom property used by Density CSS must use the `--dn-*` namespace and appear in the `density-css/variables` registry. `densityThemeVariables` is the user-configurable subset and exactly matches the declarations in every `src/themes/*.css` file; `densityVariables` also includes internal derived variables. Stylelint owns CSS-local policy: custom-property namespace and registry membership, `var(--dn-*)` references, and literal color and typography conventions. The variable-contract command owns cross-tree registry-to-core-CSS checks, built-in theme completeness, and the definition-only inventory.
 
 Consumers can verify a theme stylesheet before loading it:
 
@@ -153,6 +153,10 @@ export default {
 
 ## TODO
 
+### Personal prototype
+
+### Friendly alpha
+
 - Improve reveal accessibility so hover-only targets remain available to keyboard and assistive-technology users without reserving layout space.
 
 ### Public beta
@@ -165,7 +169,7 @@ Colors
 - Support a color prop for table items and color table contents with that color accordingly. Ensure that alerts and toasts with a color prop have colored title and subtitles too
 - Need a subtler hover state color var for accordion headers, list items, trees on hover
 
-### Packaging
+Packaging
 
 - Decide whether `density-base-ui` and `density-css` should ship one shared user-facing skill. `density-css` currently excludes its `skills` directory from its package distribution, so resolve that contract first.
 
@@ -209,9 +213,10 @@ Theme builder UI
 
 Code checks
 
-- Move to stylelint to verify theme correctness
-- Ensure linting to ensure the theme file(s) are valid, and export plugins or whatever to give the ability for users to lint their themes. Write tests for these lints.
-- **Publish supported consumer presets for ESLint and Stylelint.** Until then, consumers should configure the exported plugins directly as shown above.
+- Extract the variable-contract inspection into a pure module, leaving `check-variables.mjs` as its CLI wrapper. Cover each contract outcome with fixtures and retain an integration test against core CSS.
+- Extend Stylelint to enforce static theme completeness, then remove CSS-local duplicate failures from the variable-contract CLI. Keep the CLI's cross-tree registry check and definition-only report.
+- Add an internal ESLint flat config and package script for the inline-style rules, with configuration tests.
+- **Publish supported consumer presets for ESLint and Stylelint.** Document their rules, options, peer-dependency compatibility, and examples; keep direct plugin configuration available as an escape hatch.
 - Add tests for style inheritance logic (does size on a parent affect size correctly)
 - Set up CSS build step (minification, some kind of mixins?)
 
@@ -221,7 +226,7 @@ Clean/refactor
 - Rename “density-css” to “density-core”
 - CSS mixins with post css?
 
-### Launch
+### Prime time
 
 - Final QA
 

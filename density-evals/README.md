@@ -1,72 +1,82 @@
 # Density evals
 
-- Private, repeatable visual evaluations for AI-generated React interfaces using Density.
+Private, repeatable visual evaluations for AI-generated, UI-only React product surfaces built with Density. It is for Density maintainers measuring whether the public packages, documentation, and consumer tools enable an agent to create a credible desktop interface—and for identifying whether a discovered issue belongs to the generated implementation, the available guidance, or Density itself.
 
-- This private workspace package lives in the Density UI repository. It snapshots the public `density-base-ui/README.md` and `density-css/README.md` files from the repository root for every evaluation.
+## Architecture
 
-- Each evaluation is defined by an immutable prompt, a rubric, a scaffold version, and a reviewer reference set.
-- The runner records those inputs, hard-gate results, review output, artifacts, and errors in one result record.
-- It deliberately does not contain credentials or call a model provider itself: callers provide explicit generator, browser, and reviewer commands.
+Each evaluation combines an immutable v1 prompt, a deliberately bare React/Vite scaffold, a public-context manifest, the v1 rubric, and a curated reviewer reference set. The runner creates an isolated app directory, snapshots the current public `density-base-ui` and `density-css` READMEs, invokes caller-provided generator, browser, and reviewer commands, then writes one result record per prompt.
 
-- Run `pnpm --filter density-evals check` to validate the committed evaluation contracts and `pnpm --filter density-evals test` for unit tests.
-- The scaffold is an independently buildable local-workspace Vite/React package.
+The suite runs at a fixed 1440 × 900 desktop viewport. A generator can make its initial implementation and at most two render-and-revise cycles. It must use the installed Density packages with local fixture data; networking, persistence, authentication, schemas, data layers, non-Density UI libraries, and ad-hoc visual CSS are outside the contract.
 
-## Running an evaluation
+Hard gates report independently from visual quality. They require a production build, Density usage, compliance with the source policy, and a captured fixed-viewport screenshot. A reviewer receives the prompt, screenshot, rubric, and references—but not the generator context—and returns a visual verdict (`pass`, `needs_work`, or `fail`), score, issue categories, attributions, and recommendations. Attribution distinguishes `agent_prompt`, `consumer_tools_docs`, `density_component_token`, and `unclear`; Density or documentation findings include the affected region, relevant item, impact, and smallest plausible improvement.
 
-- Run the harness from the repository root.
-- The generator command receives one JSON object on stdin with the prompt, isolated app directory, public-tool context, fixed viewport, and `maxRevisions: 2`; it must edit that directory and write a JSON object such as `{"config":{"id":"codex-pinned"}}` to stdout.
-- A reviewer command receives its own JSON object on stdin and must return a rubric-shaped review JSON.
-- Commands must not write non-JSON output to stdout.
+Two public contexts are available:
 
-`pnpm --filter density-evals evaluate -- --generator-command "your-generator-command" --reviewer-command "your-reviewer-command" --prompt crm-customer-wizard`
+- `bare_density` supplies the public `density-base-ui` and `density-css` skills.
+- `full_public_consumer_tools` adds the public Density website tools documentation.
 
-- For a deterministic local first pass, use the built-in fixture generator, Chrome capture adapter, and PNG-dimension reviewer.
-- These adapters make all eight prompt artifacts and deliberately return `needs_work`: they prove the local capture path, but do not pretend an image-dimension check is a visual-quality verdict.
+`prompts/v1` contains six development prompts and two held-out prompts. `references/v1` contains the four curated Density examples that calibrate review range. Routine generated apps, source snapshots, screenshots, and full result records are ignored under `artifacts/`; compact calibrated baseline records belong in `results/baseline`.
 
-`pnpm --filter density-evals evaluate -- --generator-command "node adapters/local-generator.mjs" --browser-command "node adapters/local-browser.mjs" --reviewer-command "node adapters/local-reviewer.mjs"`
+## Development
 
-- The browser adapter uses the explicit macOS Google Chrome path `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`.
-- It reserves an available loopback port for a short-lived Vite server, captures that server's reported URL, then terminates it after capture.
-- No browser is downloaded and no credentials or environment variables are used.
+Install workspace dependencies from the repository root before running an evaluation. The scaffold depends on the local workspace packages.
 
-- Pass `--browser-command "your-browser-command"` when a local capture command is available.
-- It receives `output` in its stdin JSON and must create a 1440 × 900 PNG there, then return `{"screenshot":"/absolute/path/to/screenshot.png"}`.
-- Without that option the runner uses locally installed Playwright only; it never downloads a browser or contacts a provider.
-- Omit `--reviewer-command` to capture and gate a run without a visual review.
+Run one prompt with explicit generator and reviewer commands:
 
-- Every invocation creates an ignored timestamped run group such as `artifacts/20260827T221916Z/`.
-- Its stable prompt directories contain a source snapshot, the public Density documentation snapshot and SHA-256 record provided to the generator, screenshot, hard-gate output, and `result.json`.
-- Render all non-retry groups with `pnpm --filter density-evals gallery`; it writes `artifacts/gallery.html`.
+```bash
+pnpm --filter density-evals evaluate -- \
+  --generator-command "your-generator-command" \
+  --reviewer-command "your-reviewer-command" \
+  --prompt crm-customer-wizard
+```
 
-- Use `--run-name 20260827T221916Z-first-round` to choose a timestamped group explicitly.
-- This name is the final group directory (rather than another artifacts root), so it can be reused to add different prompts without creating nested timestamp folders.
-- Existing prompt directories are intentionally left untouched; choose a new timestamped name to rerun a prompt.
-- `--artifacts <directory>` is always the parent artifacts directory; it can be combined with `--run-name` when groups live elsewhere.
+Commands receive exactly one JSON object on standard input and must write exactly one JSON object to standard output. The generator receives the prompt, isolated app directory, public-tool context, documentation snapshot, viewport, and revision budget. The browser command receives the generated app directory, viewport, and output PNG path; it must write a 1440 × 900 PNG and return its absolute path. The reviewer receives the screenshot and review materials. Omit `--reviewer-command` to run only generation and hard gates.
 
-- Preview one generated app with `pnpm --filter density-evals preview -- --run 20260827T221916Z --prompt crm-customer-wizard`.
-- The command starts a local Vite server for that immutable prompt directory; use the URL it prints and stop it with Ctrl-C.
-- The deterministic local generator visibly includes a short fingerprint of the supplied public documentation, so modifying either public package README changes both the recorded hash and generated result on the next run.
+For a deterministic local smoke test, use the included fixture adapters:
 
-- Preview every generated app in one browser window with `pnpm --filter density-evals demo -- --run 20260827T221916Z`.
-- It starts a loopback-only viewer with a sidebar for every built app in that run.
-- Open the printed URL and stop it with Ctrl-C.
-- The viewer serves each immutable built app under its own path, so its JavaScript and styles remain isolated from the viewer and the other evaluations.
+```bash
+pnpm --filter density-evals evaluate -- \
+  --generator-command "node adapters/local-generator.mjs" \
+  --browser-command "node adapters/local-browser.mjs" \
+  --reviewer-command "node adapters/local-reviewer.mjs"
+```
 
-- Add `--retry` when rerunning an evaluation to keep temporary timestamped groups in `artifacts/retries/`; the default gallery leaves that nested directory out.
-- Use `--artifacts <directory>` to explicitly choose a location, which takes precedence over `--retry`, and `--output <file>` to choose a gallery location.
+The local browser adapter uses the installed macOS Google Chrome and a temporary loopback Vite server. The local reviewer verifies PNG dimensions only and intentionally returns `needs_work`; use a calibrated human or vision reviewer for visual-quality conclusions.
 
-## Layout
+Each run creates a timestamped group in `artifacts/`. Use `--run-name <timestamped-name>` to select the group name, `--retry` to place a rerun under `artifacts/retries/`, or `--artifacts <directory>` to choose another artifact parent. Existing prompt directories are immutable; use a new run name to rerun a prompt.
 
-- `prompts/v1` contains six development and two held-out prompts.
-- `rubrics/v1.*` defines the versioned reviewer contract.
-- `references/v1` contains the four curated reviewer references and their metadata.
-- `scaffold/v1` is the deliberately bare React/Density starting point.
-- `results/baseline` contains compact, committed calibration summaries; generated screenshots and run records belong under ignored `artifacts/`.
+Inspect captured work locally:
 
-## Boundaries
+```bash
+pnpm --filter density-evals gallery
+pnpm --filter density-evals preview -- --run <timestamped-run> --prompt crm-customer-wizard
+pnpm --filter density-evals demo -- --run <timestamped-run>
+```
 
-- The initial suite targets a fixed desktop viewport (1440×900), fixture data, and static visual output.
-- It excludes authentication, networking, persistence, schema/data-layer work, mobile layouts, interactions, initial installation, and multiple generated samples.
-- Full-tools calibration has eight human verdicts; it is evidence, not a global release threshold.
+`gallery` writes `artifacts/gallery.html`. `preview` serves one generated app. `demo` serves every built app in a run in one loopback-only viewer, keeping their assets isolated.
 
-- The deterministic local generator follows the current public Density component API so its fixtures continue to validate the documentation snapshot it receives.
+## Testing
+
+Run the package checks from the repository root:
+
+```bash
+pnpm --filter density-evals ts
+pnpm --filter density-evals lint
+pnpm --filter density-evals spellcheck
+pnpm --filter density-evals format:check
+pnpm --filter density-evals test
+pnpm --filter density-evals check
+```
+
+`check` validates the committed evaluation contracts, including prompt metadata and the six-development/two-held-out v1 split. `test` covers the runner, contracts, policy checks, gallery, demo, documentation snapshots, and local adapters.
+
+## Notes
+
+The first calibrated baseline is report-only, not a merge-blocking quality gate. It freezes the Density commit and package versions, pinned generator/reviewer configurations, prompt/rubric/scaffold versions, and eight human verdicts. Subsequent report-only runs make regressions visible while the rubric and reviewer calibration mature.
+
+## Intentionally skipped
+
+- Responsive/mobile, interaction-state, and detailed behavioral evaluation, because v1 evaluates one static desktop rendering.
+- Installation into fresh or existing consumer projects, because v1 starts with Density already available in a local workspace scaffold.
+- Networking, authentication, persistence, schemas, and data-layer work, because v1 measures UI composition rather than product integration.
+- Multiple samples per prompt and a global pass threshold, because v1 establishes a single-run calibration baseline first.
