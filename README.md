@@ -26,6 +26,20 @@ pnpm install
 
 Density CSS, Density Base UI, Density examples, the Density website, and Density evals are workspace packages.
 
+## Agent skills
+
+Consumer-facing skills live with the packages they support and are included in
+their published package contents:
+
+- `/density-css/skills` — use the Density CSS API, including its tokens,
+  attributes, styles, linting, installation, and source-checkout updates.
+- `/density-base-ui/skills` — install or update Density in React, use an
+  existing component, or build a new component.
+
+Repository-maintainer skills are distinct from these consumer skills. When they
+are needed, keep them outside package `files` (for example, under
+`/.agents/skills`) so they are not distributed to package consumers.
+
 ## Validation
 
 Run the workspace checks from the repository root:
@@ -75,6 +89,7 @@ Every Density package uses Vitest through `pnpm test`; package `pnpm check` comm
 
 ### Later
 
+- Break the consumer-facing Density skills into independently installable skill directories when the package installation contract is finalized.
 - Add a post-merge CI verification run for `main`.
 - Revisit restricting pull requests to squash merges only.
 - Enable a GitHub plan that supports private-repository protection, then enforce the `main` policy with a ruleset: require PRs and current `CI`, resolve conversations, and prohibit bypasses, force-pushes, and deletion.

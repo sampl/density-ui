@@ -15,6 +15,7 @@
     "variables.d.ts",
     "variables.mjs",
     "README.md",
+    "skills",
     "src"
   ],
   "exports": {

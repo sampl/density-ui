@@ -7,6 +7,32 @@ comingSoon: true
 
 import CodeBlock from "@/components/CodeBlock.astro";
 
-Density comes with an agent skill to help your coding agents build UI with Density.
+Density comes with agent skills to help your coding agents build UI with Density.
 
-The skill is in the [agent skill format](https://agentskills.io/), compatible with Claude Code, ChatGPT/Codex, and many other harnesses.
+The skills use the [agent skill format](https://agentskills.io/), compatible
+with Claude Code, ChatGPT/Codex, and many other harnesses.
+
+## Available skills
+
+- [Density Base UI](https://github.com/sampl/density-ui/tree/main/density-base-ui/skills)
+  installs or updates Density in React, finds an existing component, or guides
+  you through building a new component.
+- [Density CSS](https://github.com/sampl/density-ui/tree/main/density-css/skills)
+  installs or updates the CSS foundation and explains the public token,
+  attribute, style, and linting API.
+
+## Install
+
+Density packages are not published yet. Once they are, install the package and
+add its bundled skill with the `skills` CLI:
+
+<CodeBlock
+  lang="bash"
+  code={`pnpm add density-base-ui density-css
+npx skills add ./node_modules/density-base-ui/skills
+npx skills add ./node_modules/density-css/skills`}
+/>
+
+Until then, use the linked source skills with a checkout of the Density
+repository. The final publish workflow will verify the exact `skills` CLI
+command before this badge is removed.

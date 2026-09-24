@@ -5,15 +5,39 @@ description: Build and update React interfaces with Density Base UI. Use when in
 
 # Density Base UI
 
-Use the relevant playbook below. Density Base UI owns React component anatomy and interactions. Route CSS API, token, and styling questions to the `density-css` skill.
+Use the relevant playbook below. Density Base UI owns React component anatomy
+and interactions. Route CSS API, token, and styling questions to the
+`density-css` skill.
 
-## Playbooks
+## Install Density
 
-- [Install Density](resources/installing-density-base-ui.md) — check requirements, install Density from source, add its CSS and JavaScript foundations, and check global styles.
-- [Tracer bullet](resources/creating-a-tracer-bullet.md) — convert one small component end to end and verify the production path.
-- [Find and use components](resources/finding-and-using-components.md) — select, import, render, and verify Density primitives while adding UI.
-- [Convert old UI](resources/converting-old-ui.md) — replace existing UI with Density while preserving its intent.
-- [Make new component](resources/making-a-new-component.md) — create a new React component with the `density-css` API.
-- [Adjust the theme](resources/adjusting-the-theme.md) — create or change a Density CSS-variable configuration.
-- [Update/refresh Density](resources/updating-density-base-ui.md) — safely update a source-checkout integration.
-- [Access Density examples](resources/accessing-density-examples.md) — find the smallest canonical example for a component.
+Read [Install Density](resources/installing-density-base-ui.md) to check
+requirements, integrate Density from source, add its CSS and JavaScript
+foundations, and check global styles.
+
+## Update Density
+
+Read [Update/refresh Density](resources/updating-density-base-ui.md) to safely
+refresh a source-checkout integration.
+
+## Build a new component
+
+Read [Find and use components](resources/finding-and-using-components.md) to
+select, import, render, and verify an existing primitive. If no primitive is a
+fit, read [Make new component](resources/making-a-new-component.md) to create
+one with the `density-css` API.
+
+For an end-to-end first integration, read
+[Tracer bullet](resources/creating-a-tracer-bullet.md). For a migration, read
+[Convert old UI](resources/converting-old-ui.md). For theme changes, read
+[Adjust the theme](resources/adjusting-the-theme.md).
+
+## Work with the Density CSS API
+
+Use the `density-css` skill. It is the source of truth for Density CSS tokens,
+attributes, styles, and linting. Do not recreate its guidance here.
+
+## Find examples
+
+Read [Access Density examples](resources/accessing-density-examples.md) to find
+the smallest canonical component example.
