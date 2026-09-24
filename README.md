@@ -38,6 +38,19 @@ pnpm test
 pnpm check
 ```
 
+GitHub Actions is configured to run this complete validation suite for every
+pull request to `main`. The intended `main` branch policy requires the `CI`
+check to pass before a pull request can merge.
+
+## Publishing
+
+The documentation website currently publishes through Cloudflare when changes
+are merged to `main`; that deployment is not managed by this GitHub Actions
+workflow.
+
+Density packages are not published yet. Publishing the package is a required
+step before the project can leave its personal-prototype phase.
+
 ## File conventions
 
 Use `.mjs` at Node/ESM boundaries: configuration, CLI and build/check scripts, public ESM exports, static-data generation, and Vitest test files that need Node facilities. Use TypeScript for UI and application code.
@@ -55,11 +68,15 @@ Every Density package uses Vitest through `pnpm test`; package `pnpm check` comm
 ### Public beta
 
 - NPM org
+- Publish packages to NPM
 
 ### Launch
 
 ### Later
 
+- Add a post-merge CI verification run for `main`.
+- Revisit restricting pull requests to squash merges only.
+- Enable a GitHub plan that supports private-repository protection, then enforce the `main` policy with a ruleset: require PRs and current `CI`, resolve conversations, and prohibit bypasses, force-pushes, and deletion.
 - Review the small runtime `.mjs` utilities in `density-examples` and `density-www` for TypeScript migration where stronger typing would be valuable.
 - More headless library support, like React Aria or Radix etc?
   - Add support to the website docs with tabs for each on examples
