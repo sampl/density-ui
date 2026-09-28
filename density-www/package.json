@@ -16,7 +16,7 @@
     "check:website-interactions": "node scripts/check-website-interactions.mjs",
     "check": "pnpm check:component-docs && pnpm check:interactive-example-wrapper && pnpm check:legacy-density-attributes && pnpm check:website-interactions",
     "ts": "astro sync && tsc --noEmit",
-    "spellcheck": "cspell . --no-progress",
+    "spellcheck": "cspell --config ../cspell.config.yaml . --no-progress",
     "format": "prettier --ignore-path ../.prettierignore --ignore-unknown --write .",
     "format:check": "prettier --ignore-path ../.prettierignore --ignore-unknown --check ."
   },

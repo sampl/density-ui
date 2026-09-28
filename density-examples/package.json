@@ -25,7 +25,7 @@
     "check": "pnpm ts && pnpm lint",
     "ts": "tsc --noEmit",
     "lint": "eslint .",
-    "spellcheck": "cspell . --no-progress",
+    "spellcheck": "cspell --config ../cspell.config.yaml . --no-progress",
     "format": "prettier --ignore-path ../.prettierignore --ignore-unknown --write .",
     "format:check": "prettier --ignore-path ../.prettierignore --ignore-unknown --check ."
   },

@@ -6,7 +6,7 @@
   "scripts": {
     "ts": "tsc --project scaffold/v1/tsconfig.json --noEmit",
     "lint": "eslint .",
-    "spellcheck": "cspell . --no-progress",
+    "spellcheck": "cspell --config ../cspell.config.yaml . --no-progress",
     "format": "prettier --ignore-path ../.prettierignore --ignore-unknown --write .",
     "format:check": "prettier --ignore-path ../.prettierignore --ignore-unknown --check .",
     "test": "vitest run",

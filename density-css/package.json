@@ -60,7 +60,7 @@
     "check": "pnpm check:variables && pnpm lint && pnpm ts",
     "report:variables": "node scripts/check-variables.mjs --report",
     "lint": "stylelint \"**/*.css\"",
-    "spellcheck": "cspell . --no-progress",
+    "spellcheck": "cspell --config ../cspell.config.yaml . --no-progress",
     "test": "vitest run",
     "ts": "tsc --noEmit",
     "format": "prettier --ignore-path ../.prettierignore --ignore-unknown --write .",
