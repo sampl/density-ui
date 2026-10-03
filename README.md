@@ -15,12 +15,13 @@ The `density-base-ui` preview and `density-examples` are internal development da
 
 ## Setup
 
-`mise.toml` is the source of truth for the local Node.js and pnpm versions. Enable mise in your shell once, then run `mise install` after cloning or whenever its tool versions change. Run `pnpm` commands only after mise has activated the project toolchain.
+Use Node.js 24.x and pnpm 9.15.9 for development.
 
 ```bash
 git clone https://github.com/sampl/density-ui.git
 cd density-ui
-mise install
+node --version
+pnpm --version
 pnpm install
 ```
 
