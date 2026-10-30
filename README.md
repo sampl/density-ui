@@ -64,8 +64,13 @@ The documentation website currently publishes through Cloudflare when changes
 are merged to `main`; that deployment is not managed by this GitHub Actions
 workflow.
 
-Density packages are not published yet. Publishing the package is a required
-step before the project can leave its personal-prototype phase.
+Density packages are not published yet. The next distribution milestone is a
+repeatable installation in a separate personal project using a local tarball;
+publishing to npm or GitHub Packages can wait.
+
+## TODO
+
+- Implement [the single-package distribution plan](./SINGLE_PACKAGE_PLAN.md). Track packaging tasks and acceptance checks in the plan.
 
 ## File conventions
 
