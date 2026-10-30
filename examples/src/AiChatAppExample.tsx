@@ -128,6 +128,7 @@ export default function AiChatAppExample() {
       border="border"
       gap="none"
       padding={false}
+      data-dn-layout="grid"
       style={styles.shell}
       aria-label="AI chat example"
     >
@@ -216,7 +217,12 @@ export default function AiChatAppExample() {
           </View>
         </Panel>
       </aside>
-      <main style={styles.chatPanel}>
+      <main
+        data-dn-layout="grid"
+        data-dn-padding="false"
+        data-dn-gap="none"
+        style={styles.chatPanel}
+      >
         <Panel border="border" padding={false} style={styles.chatHeader}>
           <Toolbar
             aria-label="Chat header"
@@ -286,7 +292,11 @@ export default function AiChatAppExample() {
             showReturnToBottom
             style={styles.messages}
           >
-            <div style={styles.messagesContent}>
+            <div
+              data-dn-layout="grid"
+              data-dn-padding="false"
+              style={styles.messagesContent}
+            >
               {messages.map((message) => (
                 <ChatMessage
                   key={`${message.author}-${message.text}`}
@@ -366,7 +376,13 @@ export default function AiChatAppExample() {
                         {
                           value: "main",
                           label: (
-                            <span style={styles.branchLabel}>
+                            <span
+                              data-dn-layout="flex"
+                              data-dn-align="center"
+                              data-dn-padding="false"
+                              data-dn-gap="xs"
+                              style={styles.branchLabel}
+                            >
                               <GitBranch
                                 aria-hidden="true"
                                 size={14}
@@ -379,7 +395,13 @@ export default function AiChatAppExample() {
                         {
                           value: "alpha",
                           label: (
-                            <span style={styles.branchLabel}>
+                            <span
+                              data-dn-layout="flex"
+                              data-dn-align="center"
+                              data-dn-padding="false"
+                              data-dn-gap="xs"
+                              style={styles.branchLabel}
+                            >
                               <GitBranch
                                 aria-hidden="true"
                                 size={14}
@@ -392,7 +414,13 @@ export default function AiChatAppExample() {
                         {
                           value: "docs",
                           label: (
-                            <span style={styles.branchLabel}>
+                            <span
+                              data-dn-layout="flex"
+                              data-dn-align="center"
+                              data-dn-padding="false"
+                              data-dn-gap="xs"
+                              style={styles.branchLabel}
+                            >
                               <GitBranch
                                 aria-hidden="true"
                                 size={14}
@@ -475,7 +503,13 @@ export default function AiChatAppExample() {
             }
           />
           <Panel scroll padding={false} style={styles.notebookPreview}>
-            <Content as="article" size="sm" style={styles.notebookContent}>
+            <Content
+              as="article"
+              size="sm"
+              data-dn-layout="grid"
+              data-dn-padding="false"
+              style={styles.notebookContent}
+            >
               <Label emphasis="secondary" size="xs">
                 Launch checklist
               </Label>
@@ -552,7 +586,6 @@ export default function AiChatAppExample() {
 
 const styles = {
   shell: {
-    display: "grid",
     gridTemplateColumns: "15rem minmax(20rem, 1fr) 20rem",
     aspectRatio: "16 / 9",
     boxSizing: "border-box",
@@ -571,10 +604,7 @@ const styles = {
     minHeight: 0,
   },
   sidebarNavigation: {
-    display: "flex",
     flex: "1 1 auto",
-    flexDirection: "column",
-    gap: "var(--dn-size-current-gap)",
     minHeight: 0,
   },
   sidebarDivider: {
@@ -587,7 +617,6 @@ const styles = {
     width: "14px",
   },
   chatPanel: {
-    display: "grid",
     gridTemplateRows: "auto minmax(0, 1fr)",
     minWidth: "20rem",
     minHeight: 0,
@@ -606,7 +635,6 @@ const styles = {
     minHeight: 0,
   },
   notebookContent: {
-    display: "grid",
     alignContent: "start",
     gap: "0.75rem",
     padding: "1rem",
@@ -632,7 +660,6 @@ const styles = {
     minHeight: 0,
   },
   messagesContent: {
-    display: "grid",
     alignContent: "start",
     gap: "0.75rem",
     boxSizing: "border-box",
@@ -664,7 +691,5 @@ const styles = {
   },
   branchLabel: {
     display: "inline-flex",
-    alignItems: "center",
-    gap: "0.25rem",
   },
 } as const;

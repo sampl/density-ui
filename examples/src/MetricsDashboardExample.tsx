@@ -197,7 +197,13 @@ const errorSourceData = [
 export default function MetricsDashboardExample() {
   return (
     <Panel border="border" gap="none" padding={false}>
-      <section style={styles.shell} aria-label="Metrics dashboard example">
+      <section
+        data-dn-layout="grid"
+        data-dn-padding="false"
+        data-dn-gap="none"
+        style={styles.shell}
+        aria-label="Metrics dashboard example"
+      >
         <header style={styles.topBar}>
           <Toolbar
             aria-label="Dashboard toolbar"
@@ -211,7 +217,13 @@ export default function MetricsDashboardExample() {
               />
             }
             childrenEnd={
-              <div style={styles.controls}>
+              <div
+                data-dn-layout="grid"
+                data-dn-align="center"
+                data-dn-gap="md"
+                data-dn-padding="false"
+                style={styles.controls}
+              >
                 <Input aria-label="Query" placeholder="Search" size="sm" />
                 <Button type="button" size="sm" emphasis="ghost-primary">
                   <RefreshCw aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -254,14 +266,25 @@ export default function MetricsDashboardExample() {
           />
         </header>
         <div style={styles.workspace}>
-          <main style={styles.main}>
+          <main
+            data-dn-layout="grid"
+            data-dn-padding="false"
+            data-dn-gap="none"
+            style={styles.main}
+          >
             <Panel border="border" padding={true}>
-              <div style={styles.metricGrid}>
+              <div
+                data-dn-layout="grid"
+                data-dn-padding="false"
+                data-dn-gap="none"
+                style={styles.metricGrid}
+              >
                 {metricCards.map((metric) => (
                   <Panel
                     key={metric.label}
                     padding={true}
-                    style={styles.metricCard}
+                    data-dn-layout="grid"
+                    data-dn-gap="xs"
                   >
                     <Stat
                       label={metric.label}
@@ -275,17 +298,27 @@ export default function MetricsDashboardExample() {
                 ))}
               </div>
             </Panel>
-            <div style={styles.chartGrid}>
+            <div
+              data-dn-layout="grid"
+              data-dn-padding="false"
+              data-dn-gap="none"
+              style={styles.chartGrid}
+            >
               <Panel
                 border="border"
                 depth="2"
                 scroll
                 orientation="vertical"
                 padding={true}
+                data-dn-layout="grid"
                 style={styles.leftColumnPanel}
                 aria-label="Metrics charts and service health"
               >
-                <div style={styles.leftColumnContent}>
+                <div
+                  data-dn-layout="grid"
+                  data-dn-padding="false"
+                  style={styles.leftColumnContent}
+                >
                   <AreaChart
                     aria-label="Requests over the last four hours"
                     title="Requests"
@@ -346,6 +379,7 @@ export default function MetricsDashboardExample() {
               <Panel
                 border="border"
                 depth="2"
+                data-dn-layout="grid"
                 style={styles.errorSourcesChartCard}
                 aria-label="Error sources chart"
               >
@@ -377,6 +411,7 @@ export default function MetricsDashboardExample() {
                 depth="2"
                 scroll
                 orientation="vertical"
+                data-dn-layout="grid"
                 style={styles.alertTimelineCard}
                 aria-label="Alerts"
               >
@@ -453,7 +488,6 @@ export default function MetricsDashboardExample() {
 
 const styles = {
   shell: {
-    display: "grid",
     gridTemplateRows: "auto minmax(0, 1fr) auto",
     aspectRatio: "16 / 9",
     boxSizing: "border-box",
@@ -466,10 +500,7 @@ const styles = {
     borderBottom: "1px solid var(--dn-color-border)",
   },
   controls: {
-    display: "grid",
     gridTemplateColumns: "13rem auto auto auto auto auto",
-    alignItems: "center",
-    gap: "0.375rem",
     paddingRight: "0.5rem",
   },
   workspace: {
@@ -477,21 +508,14 @@ const styles = {
     overflowX: "auto",
   },
   main: {
-    display: "grid",
     gridTemplateRows: "auto minmax(0, 1fr) auto",
     minWidth: "48rem",
     minHeight: 0,
   },
   metricGrid: {
-    display: "grid",
     gridTemplateColumns: "repeat(6, minmax(8rem, 1fr))",
   },
-  metricCard: {
-    display: "grid",
-    gap: "0.25rem",
-  },
   chartGrid: {
-    display: "grid",
     gridTemplateColumns: "minmax(0, 2fr) minmax(14rem, 0.72fr)",
     gridTemplateRows: "auto minmax(0, 1fr)",
     width: "100%",
@@ -503,27 +527,22 @@ const styles = {
     minHeight: 0,
   },
   leftColumnPanel: {
-    display: "grid",
     gridColumn: "1",
     gridRow: "1 / 3",
     minWidth: 0,
     minHeight: 0,
   },
   leftColumnContent: {
-    display: "grid",
     alignContent: "start",
-    gap: "var(--dn-size-current-gap)",
     minWidth: 0,
   },
   errorSourcesChartCard: {
-    display: "grid",
     gridColumn: "2",
     gridRow: "1",
     minWidth: 0,
     minHeight: 0,
   },
   alertTimelineCard: {
-    display: "grid",
     gridColumn: "2",
     gridRow: "2",
     minWidth: 0,

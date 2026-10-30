@@ -191,8 +191,19 @@ export default function DatabaseAdminExample() {
   const [selectedId, setSelectedId] = useState<string | undefined>("customers");
 
   return (
-    <Panel border="border" gap="none" padding={false} style={styles.shell}>
-      <div style={styles.workspace}>
+    <Panel
+      border="border"
+      gap="none"
+      padding={false}
+      data-dn-layout="grid"
+      style={styles.shell}
+    >
+      <div
+        data-dn-layout="grid"
+        data-dn-padding="false"
+        data-dn-gap="none"
+        style={styles.workspace}
+      >
         <Toolbar
           aria-label="Database views"
           orientation="vertical"
@@ -233,7 +244,12 @@ export default function DatabaseAdminExample() {
             </>
           }
           childrenEnd={
-            <div style={styles.globalNavFooter}>
+            <div
+              data-dn-layout="grid"
+              data-dn-gap="md"
+              data-dn-padding="false"
+              style={styles.globalNavFooter}
+            >
               <Button
                 aria-label="Settings"
                 emphasis="ghost-primary"
@@ -251,6 +267,7 @@ export default function DatabaseAdminExample() {
           depth="3"
           padding={false}
           role="complementary"
+          data-dn-layout="grid"
           style={styles.sidebar}
         >
           <div style={styles.sidebarHeader}>
@@ -284,9 +301,19 @@ export default function DatabaseAdminExample() {
         </Panel>
         <ResizeRail orientation="vertical" />
 
-        <main style={styles.mainArea}>
+        <main
+          data-dn-layout="grid"
+          data-dn-padding="false"
+          data-dn-gap="none"
+          style={styles.mainArea}
+        >
           <Panel border="border" padding={false} style={styles.queryPanel}>
-            <div style={styles.queryBuilder}>
+            <div
+              data-dn-layout="grid"
+              data-dn-padding="false"
+              data-dn-gap="none"
+              style={styles.queryBuilder}
+            >
               <View
                 align="center"
                 justify="between"
@@ -303,8 +330,18 @@ export default function DatabaseAdminExample() {
                       id: "build-query",
                       label: "Build Query",
                       content: (
-                        <div style={styles.queryBody}>
-                          <div style={styles.queryLine}>
+                        <div
+                          data-dn-layout="grid"
+                          data-dn-gap="xl"
+                          data-dn-padding="false"
+                          style={styles.queryBody}
+                        >
+                          <div
+                            data-dn-layout="grid"
+                            data-dn-align="center"
+                            data-dn-padding="false"
+                            style={styles.queryLine}
+                          >
                             <Label title>Select</Label>
                             <Button
                               emphasis="secondary"
@@ -314,7 +351,12 @@ export default function DatabaseAdminExample() {
                               id, name, email, plan, status
                             </Button>
                           </div>
-                          <div style={styles.queryLine}>
+                          <div
+                            data-dn-layout="grid"
+                            data-dn-align="center"
+                            data-dn-padding="false"
+                            style={styles.queryLine}
+                          >
                             <Label title>From</Label>
                             <Select
                               aria-label="Source table"
@@ -330,7 +372,12 @@ export default function DatabaseAdminExample() {
                               size="sm"
                             />
                           </div>
-                          <div style={styles.queryLine}>
+                          <div
+                            data-dn-layout="grid"
+                            data-dn-align="center"
+                            data-dn-padding="false"
+                            style={styles.queryLine}
+                          >
                             <Label title>Where</Label>
                             <View
                               align="center"
@@ -388,7 +435,12 @@ export default function DatabaseAdminExample() {
 
           <ResizeRail orientation="horizontal" />
 
-          <Panel border="border" padding={true} style={styles.tablePanel}>
+          <Panel
+            border="border"
+            padding={true}
+            data-dn-layout="grid"
+            style={styles.tablePanel}
+          >
             <View
               align="center"
               justify="between"
@@ -454,8 +506,20 @@ export default function DatabaseAdminExample() {
 
         <ResizeRail orientation="vertical" />
 
-        <aside style={styles.recordInspector}>
-          <div style={styles.inspectorHeader}>
+        <aside
+          data-dn-layout="grid"
+          data-dn-padding="false"
+          data-dn-gap="none"
+          style={styles.recordInspector}
+        >
+          <div
+            data-dn-layout="flex"
+            data-dn-align="center"
+            data-dn-justify="between"
+            data-dn-padding="false"
+            data-dn-gap="none"
+            style={styles.inspectorHeader}
+          >
             <strong>Maya Chen</strong>
             <Button
               aria-label="Close record inspector"
@@ -502,20 +566,17 @@ const styles = {
   shell: {
     aspectRatio: "16 / 9",
     boxSizing: "border-box",
-    display: "grid",
     gridTemplateRows: "minmax(0, 1fr)",
     overflow: "hidden",
     width: "100%",
   },
   workspace: {
-    display: "grid",
     gridTemplateColumns: "3rem 15rem auto minmax(26rem, 1fr) auto 17rem",
     minHeight: 0,
     overflowX: "auto",
   },
   globalNavigation: { borderRight: "1px solid var(--dn-color-border)" },
   sidebar: {
-    display: "grid",
     gridTemplateRows: "auto minmax(0, 1fr) auto",
     minHeight: 0,
     minWidth: "15rem",
@@ -538,7 +599,6 @@ const styles = {
   },
   mainArea: {
     background: "var(--dn-color-surface-raised)",
-    display: "grid",
     gridTemplateRows: "minmax(13rem, 0.8fr) auto minmax(0, 1.2fr)",
     minHeight: 0,
   },
@@ -548,27 +608,23 @@ const styles = {
     overflow: "hidden",
   },
   queryBuilder: {
-    display: "grid",
     gridTemplateRows: "auto minmax(0, 1fr)",
     height: "100%",
   },
   queryTabBar: {
     padding: "0 0.5rem 0 1rem",
   },
-  queryBody: { display: "grid", gap: "0.5rem", padding: "1rem" },
+  queryBody: { padding: "1rem" },
   queryLine: {
-    alignItems: "center",
     background: "var(--dn-color-surface)",
     border: "1px solid var(--dn-color-border)",
     borderRadius: "0.375rem",
-    display: "grid",
     gap: "0.75rem",
     gridTemplateColumns: "5rem 1fr",
     padding: "0.625rem 0.75rem",
   },
   tablePanel: {
     borderTop: "none",
-    display: "grid",
     gridTemplateRows: "auto minmax(0, 1fr)",
     minHeight: 0,
     overflow: "hidden",
@@ -585,24 +641,18 @@ const styles = {
   tableScrollPanel: { minHeight: 0 },
   table: { fontSize: "var(--dn-size-sm-font)", width: "100%" },
   recordInspector: {
-    display: "grid",
     gridTemplateRows: "auto minmax(0, 1fr)",
     minHeight: 0,
     minWidth: "17rem",
     overflow: "hidden",
   },
   inspectorHeader: {
-    alignItems: "center",
     borderBottom: "1px solid var(--dn-color-border)",
-    display: "flex",
-    justifyContent: "space-between",
     padding: "0.75rem 1rem",
   },
   closeButton: { marginRight: "-0.25rem" },
   properties: { minHeight: 0, overflow: "auto", padding: "0.75rem 1rem" },
   globalNavFooter: {
-    display: "grid",
-    gap: "0.375rem",
     justifyItems: "center",
     padding: "0.5rem 0",
   },

@@ -76,6 +76,7 @@ export default function DawExample() {
       border="border"
       gap="none"
       padding={false}
+      data-dn-layout="grid"
       style={styles.shell}
       aria-label="Audio workstation DAW example"
     >
@@ -115,11 +116,28 @@ export default function DawExample() {
           }
         />
       </Panel>
-      <div style={styles.grid}>
-        <div style={styles.trackList}>
+      <div data-dn-layout="grid" data-dn-padding="false" style={styles.grid}>
+        <div
+          data-dn-layout="grid"
+          data-dn-gap="xl"
+          data-dn-padding="false"
+          style={styles.trackList}
+        >
           {tracks.map((track) => (
-            <div key={track.name} style={styles.trackRow} data-dn-depth="2">
-              <div style={styles.trackIdentity}>
+            <div
+              key={track.name}
+              data-dn-layout="grid"
+              data-dn-align="center"
+              data-dn-gap="xl"
+              data-dn-padding="false"
+              style={styles.trackRow}
+              data-dn-depth="2"
+            >
+              <div
+                data-dn-layout="grid"
+                data-dn-padding="false"
+                style={styles.trackIdentity}
+              >
                 <strong>{track.name}</strong>
                 <span>{track.armed ? "Armed" : "Ready"}</span>
               </div>
@@ -146,7 +164,12 @@ export default function DawExample() {
             </div>
           ))}
         </div>
-        <div style={styles.timeline}>
+        <div
+          data-dn-layout="grid"
+          data-dn-gap="xl"
+          data-dn-padding="false"
+          style={styles.timeline}
+        >
           {tracks.map((track, index) => (
             <div key={track.name} style={styles.clipLane} data-dn-depth="2">
               <Label
@@ -158,11 +181,30 @@ export default function DawExample() {
             </div>
           ))}
         </div>
-        <div style={styles.mixer}>
+        <div
+          data-dn-layout="grid"
+          data-dn-gap="xl"
+          data-dn-padding="false"
+          style={styles.mixer}
+        >
           {tracks.map((track) => (
-            <div key={track.name} style={styles.channel} data-dn-depth="2">
+            <div
+              key={track.name}
+              data-dn-layout="grid"
+              data-dn-gap="md"
+              data-dn-padding="false"
+              style={styles.channel}
+              data-dn-depth="2"
+            >
               <Label size="xs">{track.name}</Label>
-              <div style={styles.meter} data-dn-depth="4">
+              <div
+                data-dn-layout="flex"
+                data-dn-align="end"
+                data-dn-padding="false"
+                data-dn-gap="none"
+                style={styles.meter}
+                data-dn-depth="4"
+              >
                 <span
                   style={{ ...styles.meterFill, height: `${track.level}%` }}
                 />
@@ -178,10 +220,17 @@ export default function DawExample() {
         border="border"
         depth="2"
         padding={true}
+        data-dn-layout="grid"
+        data-dn-gap="xl"
         style={styles.effectsPanel}
         aria-label="Effects chain"
       >
-        <div style={styles.effectsHeader}>
+        <div
+          data-dn-layout="grid"
+          data-dn-gap="xs"
+          data-dn-padding="false"
+          style={styles.effectsHeader}
+        >
           <Label as="strong" size="xs">
             Vocal bus effects
           </Label>
@@ -189,7 +238,12 @@ export default function DawExample() {
             Chain active
           </Label>
         </div>
-        <div style={styles.effectsStack}>
+        <div
+          data-dn-layout="grid"
+          data-dn-gap="xs"
+          data-dn-padding="false"
+          style={styles.effectsStack}
+        >
           {effects.map((effect) => (
             <Panel
               key={effect.name}
@@ -215,7 +269,14 @@ export default function DawExample() {
           size="sm"
           padding={true}
           childrenStart={
-            <Label size="xs" style={styles.statusBarCluster}>
+            <Label
+              size="xs"
+              data-dn-layout="flex"
+              data-dn-align="center"
+              data-dn-padding="false"
+              data-dn-gap="none"
+              style={styles.statusBarCluster}
+            >
               <Stat size="sm" label="Rate" value="44.1" unit="kHz" />
               <Label size="xs" aria-hidden="true">
                 ·
@@ -233,7 +294,6 @@ export default function DawExample() {
 
 const styles = {
   shell: {
-    display: "grid",
     gridTemplateRows: "auto minmax(0, 1fr) auto auto",
     gap: "0.75rem",
     aspectRatio: "16 / 9",
@@ -243,36 +303,27 @@ const styles = {
     color: "var(--dn-color-text)",
   },
   grid: {
-    display: "grid",
     gridTemplateColumns: "12rem minmax(16rem, 1fr) 11rem",
     gap: "0.75rem",
     minHeight: 0,
     overflow: "auto",
   },
   trackList: {
-    display: "grid",
     alignContent: "stretch",
-    gap: "0.5rem",
     minHeight: 0,
   },
   trackRow: {
-    display: "grid",
     gridTemplateColumns: "minmax(0, 1fr) auto",
-    alignItems: "center",
-    gap: "0.5rem",
     minHeight: "2.25rem",
     padding: "0.5rem",
     border: "1px solid var(--dn-color-border)",
   },
   trackIdentity: {
-    display: "grid",
     gap: "0.125rem",
     minWidth: 0,
   },
   timeline: {
-    display: "grid",
     minWidth: "16rem",
-    gap: "0.5rem",
     minHeight: 0,
   },
   clipLane: {
@@ -287,22 +338,16 @@ const styles = {
     color: "var(--dn-color-text)",
   },
   mixer: {
-    display: "grid",
     gridTemplateColumns: "repeat(4, minmax(2.25rem, 1fr))",
     minWidth: "10rem",
-    gap: "0.5rem",
     minHeight: 0,
   },
   channel: {
-    display: "grid",
     justifyItems: "center",
-    gap: "0.375rem",
     padding: "0.5rem 0.25rem",
     border: "1px solid var(--dn-color-border)",
   },
   meter: {
-    display: "flex",
-    alignItems: "end",
     width: "0.75rem",
     height: "4.5rem",
   },
@@ -312,29 +357,21 @@ const styles = {
     background: "color-mix(in srgb, var(--dn-color-accent) 28%, #2f7d32)",
   },
   effectsPanel: {
-    display: "grid",
     gridTemplateColumns: "9rem minmax(0, 1fr)",
-    gap: "0.5rem",
     minHeight: 0,
   },
   effectsHeader: {
-    display: "grid",
     alignContent: "start",
-    gap: "0.25rem",
   },
   effectsStack: {
-    display: "grid",
     gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-    gap: "0.25rem",
     minWidth: 0,
   },
   effectCard: {
     minWidth: 0,
   },
   statusBarCluster: {
-    alignItems: "center",
     columnGap: "0.5rem",
-    display: "flex",
     minWidth: 0,
   },
 } as const;

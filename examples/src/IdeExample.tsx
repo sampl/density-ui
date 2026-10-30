@@ -448,6 +448,7 @@ export default function IdeExample() {
       border="border"
       gap="none"
       padding={false}
+      data-dn-layout="grid"
       style={styles.shell}
       aria-label="IDE command example"
     >
@@ -470,7 +471,14 @@ export default function IdeExample() {
           </>
         }
         childrenMiddle={
-          <div style={styles.toolbarSearch}>
+          <div
+            data-dn-layout="flex"
+            data-dn-orientation="horizontal"
+            data-dn-align="center"
+            data-dn-gap="xs"
+            data-dn-padding="false"
+            style={styles.toolbarSearch}
+          >
             <ButtonGroup aria-label="Search result navigation" size="sm">
               <Button
                 type="button"
@@ -536,7 +544,12 @@ export default function IdeExample() {
           </>
         }
       />
-      <div style={styles.workspace}>
+      <div
+        data-dn-layout="grid"
+        data-dn-padding="false"
+        data-dn-gap="none"
+        style={styles.workspace}
+      >
         <Toolbar
           role="navigation"
           aria-label="Workspace views"
@@ -568,7 +581,12 @@ export default function IdeExample() {
             </>
           }
           childrenEnd={
-            <div style={styles.globalNavFooter}>
+            <div
+              data-dn-layout="grid"
+              data-dn-gap="md"
+              data-dn-padding="false"
+              style={styles.globalNavFooter}
+            >
               <Button
                 type="button"
                 aria-label="Settings"
@@ -592,6 +610,7 @@ export default function IdeExample() {
         />
         <Panel
           gap="none"
+          data-dn-layout="grid"
           style={styles.sidebar}
           aria-label="Project files"
           role="complementary"
@@ -657,7 +676,11 @@ export default function IdeExample() {
                 scroll: true,
                 content: (
                   <div style={styles.accordionPanel}>
-                    <div style={styles.changeList}>
+                    <div
+                      data-dn-layout="grid"
+                      data-dn-gap="xs"
+                      data-dn-padding="false"
+                    >
                       <Label
                         emphasis="secondary"
                         size="xs"
@@ -729,8 +752,19 @@ export default function IdeExample() {
           />
         </Panel>
         <ResizeRail orientation="vertical" />
-        <div style={styles.editorPanel}>
-          <div style={styles.editorTabsBar}>
+        <div
+          data-dn-layout="grid"
+          data-dn-padding="false"
+          data-dn-gap="none"
+          style={styles.editorPanel}
+        >
+          <div
+            data-dn-layout="grid"
+            data-dn-align="center"
+            data-dn-padding="false"
+            data-dn-gap="none"
+            style={styles.editorTabsBar}
+          >
             <div style={styles.tabStrip}>
               <Tabs
                 tabStyle="block"
@@ -834,7 +868,13 @@ export default function IdeExample() {
                     "  );",
                     "}",
                   ].map((line, index) => (
-                    <span key={`${index}-${line}`} style={styles.codeLine}>
+                    <span
+                      key={`${index}-${line}`}
+                      data-dn-layout="grid"
+                      data-dn-padding="false"
+                      data-dn-gap="none"
+                      style={styles.codeLine}
+                    >
                       <span style={styles.lineNumber}>{index + 1}</span>
                       <span>{line ? renderEditorLine(line) : " "}</span>
                     </span>
@@ -845,11 +885,20 @@ export default function IdeExample() {
           </Panel>
           <ResizeRail orientation="horizontal" />
           <section
+            data-dn-layout="grid"
+            data-dn-padding="false"
+            data-dn-gap="none"
             style={styles.terminalPanel}
             aria-label="Terminal"
             data-dn-depth="2"
           >
-            <div style={styles.terminalToolbar}>
+            <div
+              data-dn-layout="grid"
+              data-dn-align="center"
+              data-dn-gap="xl"
+              data-dn-padding="false"
+              style={styles.terminalToolbar}
+            >
               <Tabs
                 aria-label="Terminal tabs"
                 items={[
@@ -966,6 +1015,7 @@ export default function IdeExample() {
         <ResizeRail orientation="vertical" />
         <Panel
           gap="none"
+          data-dn-layout="grid"
           style={styles.agentSidebar}
           aria-label="Agent chat"
           role="complementary"
@@ -1020,6 +1070,8 @@ export default function IdeExample() {
             padding={false}
             scrollAnchor="bottom"
             showReturnToBottom
+            data-dn-layout="grid"
+            data-dn-gap="3xl"
             style={styles.agentTranscript}
           >
             {agentMessages.map((message) => (
@@ -1100,12 +1152,30 @@ export default function IdeExample() {
           size="sm"
           padding={true}
           childrenStart={
-            <div style={styles.statusCluster}>
-              <div style={styles.branchStatus}>
+            <div
+              data-dn-layout="flex"
+              data-dn-orientation="horizontal"
+              data-dn-align="center"
+              data-dn-gap="xs"
+              data-dn-padding="false"
+            >
+              <div
+                data-dn-layout="flex"
+                data-dn-orientation="horizontal"
+                data-dn-align="center"
+                data-dn-gap="xs"
+                data-dn-padding="false"
+              >
                 <GitBranch aria-hidden="true" size={14} strokeWidth={1.75} />
                 <Label size="xs">main</Label>
               </div>
-              <div style={styles.statusCluster}>
+              <div
+                data-dn-layout="flex"
+                data-dn-orientation="horizontal"
+                data-dn-align="center"
+                data-dn-gap="xs"
+                data-dn-padding="false"
+              >
                 <Check aria-hidden="true" size={14} strokeWidth={1.75} />
                 <Label size="xs">Formatting</Label>
               </div>
@@ -1116,7 +1186,13 @@ export default function IdeExample() {
           }
           childrenMiddle={
             <>
-              <div style={styles.statusCluster}>
+              <div
+                data-dn-layout="flex"
+                data-dn-orientation="horizontal"
+                data-dn-align="center"
+                data-dn-gap="xs"
+                data-dn-padding="false"
+              >
                 <CircleX aria-hidden="true" size={14} strokeWidth={1.75} />
                 <Label size="xs">0</Label>
                 <TriangleAlert
@@ -1126,11 +1202,23 @@ export default function IdeExample() {
                 />
                 <Label size="xs">5</Label>
               </div>
-              <div style={styles.statusCluster}>
+              <div
+                data-dn-layout="flex"
+                data-dn-orientation="horizontal"
+                data-dn-align="center"
+                data-dn-gap="xs"
+                data-dn-padding="false"
+              >
                 <UserRound aria-hidden="true" size={14} strokeWidth={1.75} />
                 <Label size="xs">Live collab</Label>
               </div>
-              <div style={styles.statusCluster}>
+              <div
+                data-dn-layout="flex"
+                data-dn-orientation="horizontal"
+                data-dn-align="center"
+                data-dn-gap="xs"
+                data-dn-padding="false"
+              >
                 <Database aria-hidden="true" size={14} strokeWidth={1.75} />
                 <Label size="xs">Connect</Label>
               </div>
@@ -1144,7 +1232,6 @@ export default function IdeExample() {
 
 const styles = {
   shell: {
-    display: "grid",
     gridTemplateRows: "auto minmax(0, 1fr) auto",
     aspectRatio: "16 / 9",
     boxSizing: "border-box",
@@ -1160,22 +1247,17 @@ const styles = {
     marginLeft: "0.375rem",
   },
   toolbarSearch: {
-    display: "flex",
-    alignItems: "center",
-    gap: "0.25rem",
     width: "min(26rem, 100%)",
   },
   searchInput: {
     width: "100%",
   },
   workspace: {
-    display: "grid",
     gridTemplateColumns: "3rem 15rem auto minmax(26rem, 1fr) auto 17rem",
     minHeight: 0,
     overflowX: "auto",
   },
   sidebar: {
-    display: "grid",
     gridTemplateRows: "minmax(0, 1fr)",
     minWidth: "15rem",
     minHeight: 0,
@@ -1193,20 +1275,13 @@ const styles = {
     borderRadius: 0,
     textAlign: "left",
   },
-  changeList: {
-    display: "grid",
-    gap: "0.25rem",
-  },
   editorPanel: {
-    display: "grid",
     gridTemplateRows: "auto minmax(0, 1fr) auto 9rem",
     minWidth: "26rem",
     minHeight: 0,
   },
   editorTabsBar: {
-    display: "grid",
     gridTemplateColumns: "minmax(0, 1fr) auto",
-    alignItems: "center",
     borderBottom: "1px solid var(--dn-color-border)",
   },
   tabStrip: {
@@ -1240,7 +1315,6 @@ const styles = {
     width: "100%",
   },
   codeLine: {
-    display: "grid",
     gridTemplateColumns: "3rem minmax(0, 1fr)",
     minWidth: "max-content",
   },
@@ -1251,15 +1325,11 @@ const styles = {
     userSelect: "none",
   },
   terminalPanel: {
-    display: "grid",
     gridTemplateRows: "auto minmax(0, 1fr)",
     minHeight: 0,
     overflow: "hidden",
   },
   terminalToolbar: {
-    alignItems: "center",
-    display: "grid",
-    gap: "0.5rem",
     gridTemplateColumns: "minmax(0, 1fr) auto",
     minWidth: 0,
     padding: "0.25rem 0.5rem",
@@ -1310,7 +1380,6 @@ const styles = {
     color: "color-mix(in srgb, var(--dn-color-text) 64%, transparent)",
   },
   agentSidebar: {
-    display: "grid",
     gridTemplateRows: "auto minmax(0, 1fr) auto",
     minWidth: "17rem",
     minHeight: 0,
@@ -1319,9 +1388,7 @@ const styles = {
     borderBottom: "1px solid var(--dn-color-border)",
   },
   agentTranscript: {
-    display: "grid",
     alignContent: "start",
-    gap: "0.625rem",
     minHeight: 0,
     overflow: "auto",
     padding: "0.75rem",
@@ -1329,19 +1396,7 @@ const styles = {
   agentComposer: {
     borderTop: "1px solid var(--dn-color-border)",
   },
-  branchStatus: {
-    display: "flex",
-    alignItems: "center",
-    gap: "0.25rem",
-  },
-  statusCluster: {
-    display: "flex",
-    alignItems: "center",
-    gap: "0.25rem",
-  },
   globalNavFooter: {
-    display: "grid",
     justifyItems: "center",
-    gap: "0.375rem",
   },
 } as const;

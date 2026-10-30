@@ -107,7 +107,13 @@ const terminalTabs = [
 export default function StockTradingExample() {
   return (
     <Panel border="border" gap="none" padding={false}>
-      <section style={styles.shell} aria-label="Trading terminal example">
+      <section
+        data-dn-layout="grid"
+        data-dn-padding="false"
+        data-dn-gap="none"
+        style={styles.shell}
+        aria-label="Trading terminal example"
+      >
         <header>
           <Toolbar
             aria-label="Trading toolbar"
@@ -142,15 +148,31 @@ export default function StockTradingExample() {
             }
           />
         </header>
-        <div style={styles.workspace}>
-          <aside style={styles.stockListSidebar} aria-label="Stock list">
+        <div
+          data-dn-layout="grid"
+          data-dn-padding="false"
+          data-dn-gap="none"
+          style={styles.workspace}
+        >
+          <aside
+            data-dn-layout="flex"
+            data-dn-orientation="vertical"
+            data-dn-padding="false"
+            data-dn-gap="none"
+            style={styles.stockListSidebar}
+            aria-label="Stock list"
+          >
             <Panel
               scroll
               depth="2"
               padding={true}
               style={styles.stockListPanel}
             >
-              <div style={styles.stockList}>
+              <div
+                data-dn-layout="grid"
+                data-dn-padding="false"
+                style={styles.stockList}
+              >
                 {watchList.map((item) => (
                   <ListItem
                     key={item.symbol}
@@ -196,14 +218,27 @@ export default function StockTradingExample() {
               </div>
             </Panel>
           </aside>
-          <main style={styles.main}>
+          <main
+            data-dn-layout="grid"
+            data-dn-padding="false"
+            data-dn-gap="none"
+            style={styles.main}
+          >
             <Panel
+              data-dn-layout="grid"
               style={styles.chartCard}
               aria-label="Aster Labs price chart"
               border="border"
               depth="2"
             >
-              <header style={styles.chartHeader}>
+              <header
+                data-dn-layout="flex"
+                data-dn-orientation="horizontal"
+                data-dn-align="start"
+                data-dn-justify="between"
+                data-dn-padding="false"
+                style={styles.chartHeader}
+              >
                 <Stat
                   monospace
                   label="Aster Labs"
@@ -211,7 +246,11 @@ export default function StockTradingExample() {
                   size="3xl"
                   value="$184.20"
                 />
-                <div style={styles.chartMeta}>
+                <div
+                  data-dn-layout="grid"
+                  data-dn-padding="false"
+                  style={styles.chartMeta}
+                >
                   <Stat
                     color="success"
                     monospace
@@ -222,7 +261,12 @@ export default function StockTradingExample() {
                   />
                 </div>
               </header>
-              <div style={styles.chartStack}>
+              <div
+                data-dn-layout="grid"
+                data-dn-gap="xl"
+                data-dn-padding="false"
+                style={styles.chartStack}
+              >
                 <AreaChart
                   aria-label="Aster Labs intraday price"
                   color="positive"
@@ -272,6 +316,8 @@ export default function StockTradingExample() {
           <Panel
             depth="2"
             padding={false}
+            data-dn-layout="grid"
+            data-dn-gap="none"
             style={styles.sidebar}
             aria-label="Market sidebar"
             role="complementary"
@@ -319,7 +365,12 @@ export default function StockTradingExample() {
                   fieldOrientation="horizontal"
                   label="Quantity"
                 />
-                <div style={styles.actions}>
+                <div
+                  data-dn-layout="grid"
+                  data-dn-gap="xl"
+                  data-dn-padding="false"
+                  style={styles.actions}
+                >
                   <Button type="button" emphasis="secondary">
                     Buy
                   </Button>
@@ -332,7 +383,13 @@ export default function StockTradingExample() {
             <section aria-label="Related" style={styles.relatedSection}>
               <Panel scroll border="border" depth="2" style={styles.watchPanel}>
                 {watchList.map((item) => (
-                  <div key={item.symbol} style={styles.watchRow}>
+                  <div
+                    key={item.symbol}
+                    data-dn-layout="grid"
+                    data-dn-gap="3xl"
+                    data-dn-padding="false"
+                    style={styles.watchRow}
+                  >
                     <Label size="sm" title>
                       {item.symbol}
                     </Label>
@@ -392,7 +449,6 @@ export default function StockTradingExample() {
 
 const styles = {
   shell: {
-    display: "grid",
     gridTemplateRows: "auto minmax(0, 1fr) auto",
     aspectRatio: "16 / 9",
     boxSizing: "border-box",
@@ -401,14 +457,11 @@ const styles = {
     color: "var(--dn-color-text)",
   },
   workspace: {
-    display: "grid",
     gridTemplateColumns: "14rem minmax(32rem, 1fr) 17rem",
     minHeight: 0,
     overflowX: "auto",
   },
   stockListSidebar: {
-    display: "flex",
-    flexDirection: "column",
     minWidth: "14rem",
     minHeight: 0,
     borderRight: "1px solid var(--dn-color-border)",
@@ -419,17 +472,13 @@ const styles = {
     minHeight: 0,
   },
   stockList: {
-    display: "grid",
     alignContent: "start",
-    gap: "var(--dn-size-current-gap)",
   },
   tickerSparkline: {
     width: "3rem",
   },
   sidebar: {
-    display: "grid",
     gridTemplateRows: "auto auto auto minmax(0, 1fr)",
-    gap: 0,
     minWidth: "17rem",
     minHeight: 0,
     borderLeft: "1px solid var(--dn-color-border)",
@@ -463,33 +512,25 @@ const styles = {
     height: "100%",
   },
   main: {
-    display: "grid",
     gridTemplateRows: "minmax(0, 1fr) auto",
     minWidth: "32rem",
     minHeight: 0,
   },
   chartCard: {
-    display: "grid",
     gridTemplateRows: "auto minmax(0, 1fr)",
     minHeight: 0,
     position: "relative",
   },
   chartHeader: {
-    display: "flex",
-    alignItems: "start",
-    justifyContent: "space-between",
     gap: "1rem",
     paddingBottom: "0.625rem",
   },
   chartMeta: {
-    display: "grid",
     justifyItems: "end",
     gap: "0.125rem",
   },
   chartStack: {
-    display: "grid",
     gridTemplateRows: "minmax(0, 1fr) auto",
-    gap: "0.5rem",
     minHeight: 0,
     width: "100%",
   },
@@ -503,9 +544,7 @@ const styles = {
     minHeight: 0,
   },
   watchRow: {
-    display: "grid",
     gridTemplateColumns: "3rem 1fr auto",
-    gap: "0.625rem",
     padding: "0.375rem 0",
     borderBottom: "1px solid var(--dn-color-border)",
   },
@@ -517,8 +556,6 @@ const styles = {
     minWidth: "11rem",
   },
   actions: {
-    display: "grid",
     gridTemplateColumns: "1fr 1fr",
-    gap: "0.5rem",
   },
 } as const;
