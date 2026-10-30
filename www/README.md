@@ -6,7 +6,7 @@ It is not the internal component-preview dashboard.
 
 ## Local preview
 
-Run `pnpm start` from this package to preview the site locally.
+Run `pnpm start` from this package to preview the site locally. Its dev/build commands prepare the compiled root Density package first; the website consumes public package exports rather than a library source alias.
 
 ## Site structure
 
@@ -62,10 +62,10 @@ Run `pnpm start` from this package to preview the site locally.
 - Shared example previews can optionally set a minimum content width.
 - Demos use the available width at or above that minimum and uniformly scale down below it, with pointer interactions controlled per preview.
 - Non-interactive previews that link to an example detail page dim on hover and show a centered eye-icon Preview link.
-- Component docs automatically use a full-width, generously padded neutral `data-dn-depth="2"` surface; examples no longer add an extra `Panel` around their component.
+- Component docs use a full-width, generously padded neutral `data-dn-depth="2"` surface without an extra `Panel` around each component.
 - The component catalog uses the same surface in a compact centered layout.
 - Non-doc previews opt out with `showSurface={false}`.
-- The wrapper also owns thumbnail clipping; example index cards now show the full scaled demo rather than a cropped thumbnail.
+- The wrapper owns thumbnail clipping; example index cards show the full scaled demo.
 - Docs examples and individual example pages include debug and light/dark toggles; the debug control turns Density CSS diagnostics on for the page, while the color control affects only its preview.
 - Docs examples keep their natural size.
 
@@ -73,7 +73,7 @@ Run `pnpm start` from this package to preview the site locally.
 
 - Individual component pages put the page title and summary above a Docs/API tab strip.
 - Docs is the default panel and contains all examples and h2 sections; API contains only the props table without a heading.
-- All 65 component API tabs render generated `density-ui/react/component-api` metadata through `ComponentApiTable`, rather than hand-authored tables.
+- All 65 component API tabs render generated `density-ui/react/component-api` metadata through `ComponentApiTable`, rather than hand-authored tables. Metadata stays behind this separate public entrypoint so ordinary component imports do not load documentation assets.
 - The page table of contents lists Docs h2s only.
 
 - Component docs begin with the idiomatic simplest controlled example for the component.
@@ -134,7 +134,7 @@ Indicators provide decorative dot or swatch markers for compact status UI. Legen
 ## React and deployment guardrails
 
 - `www`, `@astrojs/react`, and linked React packages such as `density-ui/react` must stay on the same React and React DOM major version.
-- A React 18 site rendering a linked Base UI package resolved against React 19 caused invalid hook call errors such as `Cannot read properties of null (reading 'useRef')`.
+- Rendering a linked Base UI package resolved against a different React major can cause invalid hook call errors such as `Cannot read properties of null (reading 'useRef')`.
 
 Keep the React SSR guardrails in `astro.config.mjs`:
 

@@ -19,7 +19,7 @@ Two public contexts are available:
 
 ## Development
 
-Install workspace dependencies from the repository root before running an evaluation. The scaffold depends on the local workspace package.
+Install workspace dependencies and build the root Density package before running an evaluation. The scaffold depends on its compiled public workspace exports, and the public context uses the single bundled consumer skill. Keep source policy, usage detection, documentation snapshots, and generated manifests aligned with those public entrypoints.
 
 Run one prompt with explicit generator and reviewer commands:
 
@@ -68,15 +68,15 @@ pnpm --filter evals test
 pnpm --filter evals check
 ```
 
-`check` validates the committed evaluation contracts, including prompt metadata and the six-development/two-held-out v1 split. `test` covers the runner, contracts, policy checks, gallery, demo, documentation snapshots, and local adapters.
+`check` validates the committed evaluation contracts, including prompt metadata and the six-development/two-held-out v1 split. `test` covers the runner, contracts, policy checks, gallery, demo, documentation snapshots, and local adapters. The workspace scaffold and local adapters are diagnostic evaluation tools; they do not replace the root package acceptance test that installs the actual archive into clean consumers outside the checkout.
 
 ## Notes
 
-The first calibrated baseline is report-only, not a merge-blocking quality gate. It freezes the Density commit and package versions, pinned generator/reviewer configurations, prompt/rubric/scaffold versions, and eight human verdicts. Subsequent report-only runs make regressions visible while the rubric and reviewer calibration mature.
+The calibrated baseline is report-only, not a merge-blocking quality gate. It records the Density commit and package versions, pinned generator/reviewer configurations, prompt/rubric/scaffold versions, and eight human verdicts. Report-only runs make regressions visible while the rubric and reviewer calibration mature.
 
 ## Intentionally skipped
 
 - Responsive/mobile, interaction-state, and detailed behavioral evaluation, because v1 evaluates one static desktop rendering.
 - Installation into fresh or existing consumer projects, because v1 starts with Density already available in a local workspace scaffold.
 - Networking, authentication, persistence, schemas, and data-layer work, because v1 measures UI composition rather than product integration.
-- Multiple samples per prompt and a global pass threshold, because v1 establishes a single-run calibration baseline first.
+- Multiple samples per prompt and a global pass threshold, because v1 uses a single-run calibration baseline.

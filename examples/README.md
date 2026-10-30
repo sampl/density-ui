@@ -5,7 +5,7 @@
 
 ## Local preview
 
-- Run `pnpm start` from this package to browse every example on its own dev site.
+- Run `pnpm start` from this package to browse every example on its own dev site. The dev and build commands prepare the compiled root Density package first; rebuild it after library changes rather than adding source aliases.
 - This internal development dashboard is for checking complete product examples only, not individual component changes or styles.
 - It shows public and secret examples in separate Live and Secret lists.
 

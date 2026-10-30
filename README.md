@@ -32,7 +32,7 @@ export function Search() {
 }
 ```
 
-Core-only applications import `density-ui/core.css` and optionally `density-ui/core`. Core imports do not load React. The global stylesheet includes the normalize reset, Modern and Acid themes, shared mechanics, and primitives. React CSS contains component anatomy styles. Check integration with existing global styles, nested theme scopes, and portals; size and emphasis do not inherit across portals.
+Core-only applications import `density-ui/core.css` and optionally `density-ui/core`. Core imports do not load React, component code, browser globals, or lint tools. JavaScript imports never apply the global reset implicitly. The global stylesheet includes the normalize reset, Modern and Acid themes, shared mechanics, and primitives. React CSS contains component anatomy styles. Check integration with existing global styles, nested theme scopes, and portals; size and emphasis do not inherit across portals.
 
 ## Public modules
 
@@ -47,7 +47,11 @@ Use explicit entrypoints; there is no root component barrel.
 - `density-ui/eslint/core` and `density-ui/eslint/react`: optional ESLint plugins.
 - `density-ui/stylelint`: optional Stylelint plugin.
 
-Tool consumers install the compatible ESLint/Stylelint peer shown in `package.json`; applications do not need them. Metadata and tooling load only through their own entrypoints.
+Tool consumers install the compatible ESLint/Stylelint peer shown in `package.json`; applications do not need them. Metadata and tooling load only through their own entrypoints and can run in Node without a DOM or CSS loader.
+
+- The package ships compiled ESM and declarations; consumers do not compile Density's TypeScript source. Only the explicit public exports are supported, not arbitrary source or distribution paths.
+- React and ReactDOM are compatible optional peers and use the consuming application's instance. Base UI, Motion, React Aria Components, and D3 remain external runtime dependencies. Core-only installation can therefore download React-related dependencies even though importing or bundling core does not use them.
+- Build tools stay development-only. D3 declarations belong in consumer dependencies only if the public declaration graph requires them; isolated consumer checks currently pass without separately installing them.
 
 ## Agent guidance and updates
 
@@ -55,12 +59,22 @@ The single bundled skill is `node_modules/density-ui/skills/SKILL.md`; its topic
 
 Each delivery uses a new package version and filename. Copy the new archive into `vendor/`, update the dependency and lockfile, and verify the production build. Remove an unused old archive from the current tree. Roll back the archive, manifest, and lockfile together through Git, then run `pnpm install --frozen-lockfile`. CI needs only the committed files and ordinary third-party registry access.
 
-The initial target is TypeScript React with Vite, framework-neutral core use, and this repository's Astro documentation. Next.js App Router, RSC, CommonJS, and universal SSR are not verified. See the generated release report for the compatibility checks actually run.
+The package is ESM only. Verified integrations include framework-neutral core, TypeScript React 18.2 and 19.3 with Vite 7, and this repository's Astro documentation. Vite 2.9 cannot resolve private imports in the tested current Base UI dependency graph. Next.js App Router, RSC, CommonJS, and universal SSR are not verified. Consult the installed peer ranges and versioned release report before claiming support for another environment.
+
+## Migrating older checkouts
+
+- Replace the side-effect `density-css` import with `density-ui/core.css`; React applications also import `density-ui/react.css` explicitly after it.
+- Components and helpers previously imported from `density-base-ui` use `density-ui/react`. Metadata previously exported there or through its component API subpath uses `density-ui/react/component-api` separately.
+- Replace `density-css/contract` with `density-ui/core`. Variables, themes, theme validation, and standalone theme CSS keep their documented subpaths under `density-ui` instead of `density-css`.
+- The former core ESLint, React ESLint, and CSS Stylelint plugin imports become `density-ui/eslint/core`, `density-ui/eslint/react`, and `density-ui/stylelint` respectively.
+- Use one archive dependency and the bundled consumer skill; legacy workspace aliases and shim packages are not retained.
 
 ## Repository development
 
 - Use Node.js 24.x and pnpm 9.15.9 for development; the package requires Node.js 22 or newer.
-- Library implementation lives under `src/core/` and `src/react/`.
+- The repository root owns the one distributable manifest and version. Library implementation lives under `src/core/` and `src/react/`; those modules do not have separate package manifests.
+- Core owns styles, themes, token registries, validation, and its lint tooling. React owns components, charts, private helpers, component API metadata, and React lint tooling. Keep helpers and tooling beside their owning module; source ownership does not make every file public.
+- Public entrypoints select supported exports, and library modules use relative internal imports so a clean build never depends on a preexisting distribution.
 - Private projects are the [website](www/README.md), [examples](examples/README.md), component gallery at `preview/`, and [evaluations](evals/README.md). The gallery and examples are internal development dashboards.
 - Core owns the shared token and attribute contract and stays framework-independent and icon-free. Component anatomy CSS stays local until multiple consumers justify a durable shared attribute.
 - React exposes single-component APIs with controlled interactive state, data-driven collection items, and explicit overlay triggers. Keep compound Base UI parts private.
@@ -70,6 +84,7 @@ The initial target is TypeScript React with Vite, framework-neutral core use, an
 ```sh
 pnpm install
 pnpm build:package
+pnpm build:apps
 pnpm --dir examples dev
 pnpm --dir preview dev
 pnpm --dir www dev
@@ -83,6 +98,38 @@ pnpm test:package
 - GitHub Actions validates pull requests to `main`, including package installation checks. The intended branch policy requires the `CI` check to pass before merging.
 - Cloudflare publishes the documentation website on merges to `main`; GitHub Actions does not manage that deployment.
 
-Apps consume compiled exports; rebuild the package after source changes. `pack:local` performs one canonical build, verifies exports, and inspects the actual archive. Versioned archives and release records are ignored under `artifacts/packages/`. No install-time build or registry publication runs.
+Apps consume compiled exports; rebuild the package after source changes. Dev/build wrappers build the library first, and `build:apps` builds the supporting projects in order. Avoid concurrent library builds that clean the shared distribution while another app is checking it. Source aliases must not be the reason an application passes verification.
 
-The migration and real-project acceptance checklist is tracked in [SINGLE_PACKAGE_PLAN.md](https://github.com/sampl/density-ui/blob/main/SINGLE_PACKAGE_PLAN.md) in the repository. Release records identify the exact verified archive and its consumer checks; the plan tracks real-project acceptance. The local tarball milestone is verified in Chord Composer on Vite 7.
+## Package builds and release verification
+
+- `build:package` cleans the generated distribution, checks metadata freshness, builds ESM with Vite 7, emits declarations with TypeScript, prepares separate stylesheets and tooling assets, and checks exports and preview types. Component-local source CSS is extracted into the React stylesheet; compiled JavaScript must not load private CSS files. Preserve core CSS order and zero-specificity selectors, custom properties, and overlay styles when changing extraction.
+- Keep framework boundaries intact: core stays React-free at runtime, browser entrypoints avoid Node-only imports, and ordinary component imports exclude metadata and lint initialization. CSS is side-effectful; preserve JavaScript tree shaking when adding initialization.
+- Allowlist compiled output, the consumer README and skill, and required third-party notices. Exclude supporting projects, source, tests, fixtures, internal docs, maintainer scripts, caches, machine paths, and source maps. Keep Density's current unlicensed position and notices for included normalize CSS.
+- `pack:local` performs one canonical build and inspects the actual versioned archive. It refuses to overwrite an existing filename. Keep the root package private; local packing requires no registry publication or install-time build.
+- Archives and adjacent release/verification records live under ignored `artifacts/packages/`. Each delivery records its version, source commit and working-tree state, checksum, validation results, dependency graph, and representative JS/CSS sizes. The archive bytes, rather than the build folder alone, are the delivered contract.
+- Before delivering a new version, run `pnpm validate`, `pnpm build:apps`, and `pnpm pack:local`, then install Chromium with `pnpm exec playwright install chromium` and run `pnpm test:package`. An existing immutable archive can be retested without repacking; bump the version before creating a replacement snapshot.
+- Consumer tests install the exact archive outside the workspace with normal dependency downloads, no borrowed dependencies or source aliases. They cover core without a direct React dependency, advertised React versions, strict Bundler/NodeNext declarations, Node helpers/tooling, production builds, and frozen installs with update/rollback.
+- Browser checks cover button/input state, dialog focus and dismissal, measured charts, both themes and color modes, nested scopes, portals, and existing global styles. Rendered-module checks keep React out of core and chart, animation, and metadata code out of a small component import. Do not add consumer D3 types or relax size expectations to conceal a broken declaration or build boundary.
+- Recheck the real consumer's global CSS, overlays, controlled interactions, and production build when integrating a release. PR CI runs the validation and artifact gates without publishing or committing archives; local checks do not replace the required green CI check.
+
+## Verification and size baselines
+
+- The verification suite includes 554 repository tests, supporting production builds, and isolated core/React 18.2/19.3 consumers. Detailed results and the exact checksum belong in the adjacent release records.
+- Size comparison points for `0.1.2`: 108,417-byte archive; 207,341-byte core CSS; 75,228-byte React CSS; 137-byte representative core JS; and Button bundles including React/Base UI of 91,945 bytes on React 18.2 and 70,100 bytes on React 19.3. These are comparison points, not budgets; investigate unexplained growth before setting one.
+
+## TODO
+
+### Later
+
+Packaging and delivery:
+
+- Decide registry name availability, accounts, publication, and any separate license change before offering a registry release.
+- Consider reproducible archives, CDN bundles, strict offline installation, and avoiding unused React dependency downloads without weakening the single-package contract.
+- Consider per-component installs or selective component CSS, split theme delivery, and an optional reset only as explicit API changes.
+- Consider a distribution watch mode for development while keeping clean production and consumer verification independent of source aliases.
+
+Frameworks and tooling:
+
+- Add Next.js App Router/RSC or other framework adapters only when a consumer needs them, with deliberate client boundaries, directive preservation, CSS rules, and framework-specific tests. CommonJS and broader SSR support also need their own verification.
+- Consider new lint presets and automatic initialization or extraction CLIs only as separately implemented and documented features; no such commands are available today.
+- Keep unrelated source refactors and broad lint/test tooling redesigns separate from package delivery; pursue them when there is a concrete maintainability need.
