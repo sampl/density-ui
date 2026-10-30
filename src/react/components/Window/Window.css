@@ -1,0 +1,27 @@
+/*
+ * Window owns its app-window shell layout locally; shared surface styling
+ * stays in Density core and is consumed through presentation attributes.
+ */
+
+.dn-base-ui-window {
+  display: flex;
+  font-family: var(--dn-font-family);
+  min-height: 14rem;
+  overflow: hidden;
+  padding: calc(
+    var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor)
+  );
+  position: relative;
+  width: 100%;
+}
+
+.dn-base-ui-window[data-dn-padding="false"] {
+  padding: 0;
+}
+
+.dn-base-ui-window-dismiss {
+  position: absolute;
+  top: var(--dn-size-current-gap);
+  right: var(--dn-size-current-gap);
+  z-index: 1;
+}

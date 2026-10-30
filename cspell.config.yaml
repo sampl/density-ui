@@ -1,6 +1,13 @@
 version: "0.2"
 language: en
 words:
+  - sampiercelolla
+  - prehydration
+  - pageerror
+  - Sindre
+  - Sorhus
+  - effectful
+  - subpaths
   - Amara
   - Arakis
   - Barle
@@ -76,9 +83,11 @@ words:
   - wordmark
 ignorePaths:
   - pnpm-lock.yaml
-  - density-base-ui/generated/component-api.json
-  - density-base-ui/preview/dist/**
-  - density-examples/dist/**
-  - density-www/.astro/**
-  - density-www/dist/**
-  - density-evals/artifacts/**
+  - src/react/component-api/generated/component-api.json
+  - preview/dist/**
+  - examples/dist/**
+  - www/.astro/**
+  - www/dist/**
+  - evals/artifacts/**
+  - dist/**
+  - artifacts/packages/**

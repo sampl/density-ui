@@ -1,6 +1,6 @@
 # Single-package distribution plan
 
-Status: updated for implementation handoff on October 30, 2026. This document records the agreed architecture and the remaining implementation work; it does not mean that the migration has already happened.
+Status: All five phases implemented and verified on October 30, 2026. The immutable `0.1.2` archive passed isolated core/React consumers and the real Chord Composer integration, including its production build and browser checks. Registry publication remains outside this milestone.
 
 ### Agreed direction
 
@@ -35,9 +35,9 @@ Third-party dependencies can still be downloaded from npm. The tarball contains 
 - The website, examples, preview, eval tooling, and repository checks work after migration to the new public paths.
 - Installation and update guidance ships with the package and matches reality.
 
-## 2. Current state and concrete gaps
+## 2. Starting state and concrete gaps
 
-The repository currently contains two consumer-oriented workspace packages: `density-css` and `density-base-ui`. Examples, website, and evals consume their source through workspace dependencies.
+Before migration, the repository contained two consumer-oriented workspace packages: `density-css` and `density-base-ui`. Examples, website, and evals consume their source through workspace dependencies.
 
 - **Package identity:** Currently, two independent `0.0.0` packages. Required change: one consumer-facing package and release version.
 - **React exports:** Currently, `src/index.ts` exports source and imports global CSS. Required change: compiled ESM and declarations; explicit stylesheet contract.
@@ -308,52 +308,68 @@ Run the existing validation suite after functional changes. Include preview type
 
 ### Phase 1: establish the baseline
 
-- [ ] Read the agreed direction above and preserve it. Verify recommended CSS/build defaults, ESM-only scope, and installation-size tradeoff against the implementation requirements; do not reopen the settled source layout or single-skill decisions.
-- [ ] Fix preview padding usage against the boolean API.
-- [ ] Inspect and regenerate stale component metadata, reviewing the actual diff.
-- [ ] Run the baseline validation and preview checks; record remaining failures.
+- [x] Read the agreed direction above and preserve it. Verify recommended CSS/build defaults, ESM-only scope, and installation-size tradeoff against the implementation requirements; do not reopen the settled source layout or single-skill decisions.
+- [x] Fix preview padding usage against the boolean API.
+- [x] Inspect and regenerate stale component metadata, reviewing the actual diff.
+- [x] Run the baseline validation and preview checks; record remaining failures.
 
 Exit: a trustworthy baseline and a recorded implementation approach consistent with the agreed public contract. No packaging work is hidden inside unrelated component redesigns.
 
 ### Phase 2: migrate source and prove the root package build
 
-- [ ] Move core and React library source under `src/`, including owned tooling and `src/react/component-api/`. Update tests, metadata generation, and imports.
-- [ ] Make the existing root `density-ui` manifest the distributable manifest; merge library dependencies and scripts without introducing another package layer.
-- [ ] Prove compiled core and React output, separate CSS, declaration assembly, and a small external Vite consumer before completing ancillary exports.
-- [ ] Audit D3 type resolution, React identity, CSS side effects, and unused JS.
-- [ ] Complete metadata, themes, registries, validators, and tooling exports.
-- [ ] Add export/asset/dependency checks and remove the superseded core/React package manifests once source migration is complete.
+- [x] Move core and React library source under `src/`, including owned tooling and `src/react/component-api/`. Update tests, metadata generation, and imports.
+- [x] Make the existing root `density-ui` manifest the distributable manifest; merge library dependencies and scripts without introducing another package layer.
+- [x] Prove compiled core and React output, separate CSS, declaration assembly, and a small external Vite consumer before completing ancillary exports.
+- [x] Audit D3 type resolution, React identity, CSS side effects, and unused JS.
+- [x] Complete metadata, themes, registries, validators, and tooling exports.
+- [x] Add export/asset/dependency checks and remove the superseded core/React package manifests once source migration is complete.
 
 Exit: one self-contained installed package with no dependency on old package names, and all advertised entrypoints resolve.
 
 ### Phase 3: migrate repository consumers and guidance
 
-- [ ] Rename supporting projects to `www/`, `examples/`, and `evals/`; extract the private gallery into `preview/`. Update workspace/configuration paths and migrate their imports to the root library.
-- [ ] Establish build/watch ordering without relying on consumer source aliases.
-- [ ] Merge both old skills into one `skills/SKILL.md` and its resources; rewrite installation/update instructions and verify resource links.
-- [ ] Update the root consumer/repository README and public website installation docs. Remove old package paths from guidance and lint configurations.
-- [ ] Run package checks and all application production builds.
+- [x] Rename supporting projects to `www/`, `examples/`, and `evals/`; extract the private gallery into `preview/`. Update workspace/configuration paths and migrate their imports to the root library.
+- [x] Establish build/watch ordering without relying on consumer source aliases.
+- [x] Merge both old skills into one `skills/SKILL.md` and its resources; rewrite installation/update instructions and verify resource links.
+- [x] Update the root consumer/repository README and public website installation docs. Remove old package paths from guidance and lint configurations.
+- [x] Run package checks and all application production builds.
 
 Exit: repository examples demonstrate the same import and stylesheet contract external users will use.
 
 ### Phase 4: pack, install, and exercise the artifact
 
-- [ ] Add canonical local packing and isolated consumer-test commands.
-- [ ] Inspect archive contents and execute the acceptance matrix.
-- [ ] Verify update/rollback and frozen-lockfile installation.
-- [ ] Add the artifact verification gate to CI and record size baselines.
+- [x] Add canonical local packing and isolated consumer-test commands.
+- [x] Inspect archive contents and execute the acceptance matrix.
+- [x] Verify update/rollback and frozen-lockfile installation.
+- [x] Add the artifact verification gate to CI and record size baselines.
 
 Exit: clean installation of the real tarball succeeds without checkout access.
 
 ### Phase 5: deliver the first personal-project release
 
-- [ ] Produce the first versioned archive and its release record.
-- [ ] Install it in the selected personal project and implement one small screen.
-- [ ] Check actual project styles, interaction behavior, and production build.
-- [ ] Resolve integration blockers and document known limitations.
-- [ ] Mark the README packaging milestone complete only after this real use.
+- [x] Produce the first versioned archive and its release record.
+- [x] Install it in the selected personal project and implement one small screen.
+- [x] Check actual project styles, interaction behavior, and production build.
+- [x] Resolve integration blockers and document known limitations.
+- [x] Mark the README packaging milestone complete only after this real use.
 
 Exit: a separate project can install, use, update, deploy, and roll back Density from its own committed files. Registry publication remains separate work.
+
+## Implementation record — October 30, 2026
+
+- Source and supporting projects now follow the agreed root layout. There is one distributable manifest and one consumer skill; no legacy library package, source alias, or install-time build is required.
+- The baseline had 531 passing tests. Preview padding now uses the boolean API, stale metadata was regenerated and reviewed, and the root verification run includes the gallery's 23 tests: 554 tests pass in total. Type checks, linting, spelling, formatting, generated-data checks, and repository checks pass. Existing warning-only component/example lint findings remain warning-only.
+- Preview and examples production builds pass; the Astro production build generated 95 pages. Supporting apps use the compiled public exports with explicit build ordering.
+- The build uses Vite 7.3.6 and TypeScript 5.9.3 without a declaration assembly plugin. Vite preserves ESM module boundaries and extracts separate core/React stylesheets; TypeScript emits declarations with explicit relative `.js` references. The artifact check verifies every relative JS/declaration reference, public target, declared dependency, stylesheet boundary, and consumer-skill link. Source maps and implementation source are excluded.
+- The final archive is `artifacts/packages/density-ui-0.1.2.tgz`: 108,417 bytes, 203 files, SHA-256 `790b7c87ce7f6b8746a99b8bdb44a7ec49c30b866178fe62e0af1a25764070f0`. Earlier immutable `0.1.0` and `0.1.1` candidates were used to diagnose metadata/declaration and verification-harness issues; they are not the delivered snapshot.
+- `pnpm test:package` passed normal registry installs outside this checkout for core without a direct React dependency, React 18.2.0, and React 19.3.0. Strict Bundler and NodeNext checks passed without separately installing D3 declarations. Optional tooling passed with ESLint 9 and Stylelint 16; workspace CSS checks also run against Stylelint 17. React and ReactDOM remain optional compatible peers.
+- Both React versions passed button action, controlled input, dialog opening/dismissal/focus restoration, and measured-chart checks in Chromium. Browser checks cover Modern/Acid, light/dark modes, nested size scopes, actual portal theme inheritance, and application styles loaded after Density. Existing portal size/emphasis boundaries are unchanged.
+- JavaScript initialization was reviewed for the side-effect declaration: ordinary library modules define constants, helpers, and component factories; metadata and lint initialization stay behind separate exports. Rendered-module inventories confirm core excludes React and a Button import excludes chart, animation, and metadata implementations. The core-only representative bundle is 137 bytes; Button bundles including React/Base UI are 91,945 bytes with React 18.2 and 70,100 bytes with React 19.3. The delivered core and React stylesheets are 207,341 and 75,228 bytes respectively. These are measured baselines, not size budgets.
+- Frozen-lockfile installation, update to a distinct verification archive, and rollback to the original archive/manifest/lockfile passed. Checksum, dependency graphs, rendered-module inventories, browser measurements, and results are saved in `artifacts/packages/density-ui-0.1.2.verification.json`; the adjacent release record identifies the source commit and any uncommitted changes. PR CI builds apps, installs Chromium, packs, inspects, and exercises the actual archive without publishing it.
+- The user-selected real project is `/Users/sampiercelolla/Repos/directed/chord-composer/chord-composer-app`. It installs the exact `0.1.2` archive from its own `vendor/` directory with a relative file dependency, matching SHA-256, and updated lockfile. Its existing Settings surface now uses controlled Density Dialog/Button components, explicit stylesheet ordering, and the app's body color-mode preference. The user approved upgrading its old Vite 2.9 toolchain to Vite 7.3.6 after current Base UI 1.9 `#prehydration` imports exposed an older resolver incompatibility. App-owned scoped styles keep settings controls readable in both modes and preserve the wide dialog layout with a fully visible close control.
+- Chord Composer's type check, Vite 7.3.6 production build, spelling (76 files, zero issues), changed-file formatting, frozen filtered installation, and whitespace checks pass. Six production-browser checks pass with zero page errors: Settings tabs/account actions, stable light/dark contrast of at least 4.5:1, an 800×500 dialog without clipped controls or overflow, close/Escape focus restoration, tempo/playback controls, and the piano controls. Only the expected large-chunk build warning remains. No deployment or registry publication was performed.
+- The Directed dependency change adds 593 lockfile lines and removes five. Only Chord Composer's existing importer changed; all preexisting package and snapshot data remains unchanged, with additional required dependency records added. Concurrent staged and unstaged work, including files staged by another actor, was preserved. The agents did not stage, commit, or stash anything.
+- Support remains ESM, framework-neutral core, the tested React/Vite 7 consumers, and this repository's Astro site. Vite 2.9 is not supported by the tested current Base UI dependency graph. Next.js App Router/RSC, CommonJS, and universal SSR remain unverified.
 
 ## 12. Decision summary and deferred work
 
@@ -376,7 +392,7 @@ Defer registry accounts/publication, unrelated source refactors beyond the agree
 - Preserve existing component behavior and the current CSS API while moving files. Recheck metadata/fixture paths, package-relative test assumptions, and root script recursion after each migration step.
 - Treat a passing workspace build as necessary but insufficient: the release gate is installation and use of the actual root-package tarball outside the repository.
 - Report unresolved decisions with a concrete recommendation and supporting evidence. Remaining implementation choices include the exact declaration assembly tool, final optional peer ranges, and compatible build configuration; they do not include restoring separate skills or an assembly workspace.
-- The target personal project has not been selected in this plan. Complete artifact verification independently, then identify that destination with the user before changing another project. Leave Phase 5 incomplete until a real project has been verified.
+- The user-selected Chord Composer app completed actual installation, production build, and browser verification. Any future delivery requires a new immutable archive version and the same acceptance checks; do not overwrite `0.1.2`.
 
 ## References
 

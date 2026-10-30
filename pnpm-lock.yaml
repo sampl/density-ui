@@ -7,15 +7,6 @@ settings:
 importers:
 
   .:
-    devDependencies:
-      cspell:
-        specifier: ^7.3.7
-        version: 7.3.9
-      prettier:
-        specifier: ^3.9.6
-        version: 3.9.8
-
-  density-base-ui:
     dependencies:
       '@base-ui/react':
         specifier: ^1.6.0
@@ -23,21 +14,15 @@ importers:
       d3:
         specifier: ^7.9.0
         version: 7.9.0
-      density-css:
-        specifier: workspace:*
-        version: link:../density-css
+      modern-normalize:
+        specifier: ^3.0.1
+        version: 3.0.1
       motion:
         specifier: ^12.43.0
         version: 12.43.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      react:
-        specifier: ^18.2.0 || ^19.0.0
-        version: 19.3.0
       react-aria-components:
         specifier: ^1.20.0
         version: 1.21.1(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      react-dom:
-        specifier: ^18.2.0 || ^19.0.0
-        version: 19.3.0(react@19.3.0)
     devDependencies:
       '@eslint/js':
         specifier: ^9.39.1
@@ -72,9 +57,21 @@ importers:
       jsdom:
         specifier: 26.1.0
         version: 26.1.0
+      playwright:
+        specifier: 1.62.1
+        version: 1.62.1
+      prettier:
+        specifier: ^3.9.6
+        version: 3.9.8
+      react:
+        specifier: ^19.2.4
+        version: 19.3.0
+      react-dom:
+        specifier: ^19.2.4
+        version: 19.3.0(react@19.3.0)
       stylelint:
         specifier: latest
-        version: 17.15.0(typescript@5.9.3)
+        version: 17.16.0(typescript@5.9.3)
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
@@ -88,26 +85,7 @@ importers:
         specifier: 2.1.9
         version: 2.1.9(@types/node@22.20.4)(jsdom@26.1.0)(lightningcss@1.33.0)
 
-  density-css:
-    dependencies:
-      modern-normalize:
-        specifier: ^3.0.1
-        version: 3.0.1
-    devDependencies:
-      eslint:
-        specifier: ^9.39.2
-        version: 9.39.5
-      stylelint:
-        specifier: latest
-        version: 17.15.0(typescript@5.9.3)
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
-      vitest:
-        specifier: 2.1.9
-        version: 2.1.9(@types/node@24.13.6)(jsdom@26.1.0)(lightningcss@1.33.0)
-
-  density-evals:
+  evals:
     devDependencies:
       '@eslint/js':
         specifier: ^9.39.1
@@ -128,14 +106,11 @@ importers:
         specifier: 2.1.9
         version: 2.1.9(@types/node@24.13.6)(jsdom@26.1.0)(lightningcss@1.33.0)
 
-  density-evals/scaffold/v1:
+  evals/scaffold/v1:
     dependencies:
-      density-base-ui:
+      density-ui:
         specifier: workspace:*
-        version: link:../../../density-base-ui
-      density-css:
-        specifier: workspace:*
-        version: link:../../../density-css
+        version: link:../../..
       react:
         specifier: ^19.0.0
         version: 19.3.0
@@ -159,14 +134,11 @@ importers:
         specifier: ^7.0.0
         version: 7.3.6(@types/node@24.13.6)(lightningcss@1.33.0)
 
-  density-examples:
+  examples:
     dependencies:
-      density-base-ui:
+      density-ui:
         specifier: workspace:*
-        version: link:../density-base-ui
-      density-css:
-        specifier: workspace:*
-        version: link:../density-css
+        version: link:..
       lucide-react:
         specifier: ^1.29.0
         version: 1.47.0(react@19.3.0)
@@ -208,7 +180,19 @@ importers:
         specifier: 2.1.9
         version: 2.1.9(@types/node@24.13.6)(jsdom@26.1.0)(lightningcss@1.33.0)
 
-  density-www:
+  preview:
+    dependencies:
+      density-ui:
+        specifier: workspace:*
+        version: link:..
+      react:
+        specifier: ^19.2.4
+        version: 19.3.0
+      react-dom:
+        specifier: ^19.2.4
+        version: 19.3.0(react@19.3.0)
+
+  www:
     dependencies:
       '@astrojs/mdx':
         specifier: ^7.0.5
@@ -228,18 +212,15 @@ importers:
       astro:
         specifier: ^7.2.0
         version: 7.3.3(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)(@types/node@24.13.6)
-      density-base-ui:
+      density-ui:
         specifier: workspace:*
-        version: link:../density-base-ui
-      density-css:
-        specifier: workspace:*
-        version: link:../density-css
-      density-examples:
-        specifier: workspace:*
-        version: link:../density-examples
+        version: link:..
       eslint:
         specifier: ^9.39.2
         version: 9.39.5
+      examples:
+        specifier: workspace:*
+        version: link:../examples
       lucide-react:
         specifier: ^1.29.0
         version: 1.47.0(react@19.3.0)
@@ -251,7 +232,7 @@ importers:
         version: 19.3.0(react@19.3.0)
       stylelint:
         specifier: latest
-        version: 17.15.0(typescript@5.9.3)
+        version: 17.16.0(typescript@5.9.3)
       typescript-eslint:
         specifier: ^8.54.0
         version: 8.70.0(eslint@9.39.5)(typescript@5.9.3)
@@ -2763,6 +2744,11 @@ packages:
   fs.realpath@1.0.0:
     resolution: {integrity: sha512-OO0pH2lK6a0hZnAdau5ItzHPI6pUlvI7jMVnxUQRtw4owF2wk8lOSabtGDCTP4Ggrg2MbGnWO9X8K1t4+fGMDw==}
 
+  fsevents@2.3.2:
+    resolution: {integrity: sha512-xiqMQR4xAeHTuB9uWm+fFRcIOgKBMiOBP+eXiyT7jsgVCq1bkVygt00oASowB7EdtpOHaaPgKt812P9ab+DDKA==}
+    engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
+    os: [darwin]
+
   fsevents@2.3.3:
     resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
@@ -3583,6 +3569,16 @@ packages:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
 
+  playwright-core@1.62.1:
+    resolution: {integrity: sha512-wPYSwEBJY9GHraISXqyqtx0na0LpO3XEX7jNDhntbex7tzUS7kLnZsOlFruFJB4Hi/rhDMjXGqHewDZ68nYZVw==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  playwright@1.62.1:
+    resolution: {integrity: sha512-0M+L3LAD8/nm554LOla9Ayx0j0tmFZ0FBcoQ7F1VuVHpM/XpiC8RcDzBQB8W5+hA8L22THxELzeF+2WcUzvcLg==}
+    engines: {node: '>=20'}
+    hasBin: true
+
   postcss-safe-parser@7.1.0:
     resolution: {integrity: sha512-1WzZxRLaAFwEh6Do+zyGpjWV3nGJNxxhuh7Ubu/q1ICImMgZJnLwhoaEpRbG4pJppp2Y1ncL9ffA2f+LhrefQg==}
     engines: {node: '>=18.0'}
@@ -3914,8 +3910,8 @@ packages:
   style-to-object@1.0.14:
     resolution: {integrity: sha512-LIN7rULI0jBscWQYaSswptyderlarFkjQ+t79nzty8tcIAceVomEVlLzH5VP4Cmsv6MtKhs7qaAiwlcp+Mgaxw==}
 
-  stylelint@17.15.0:
-    resolution: {integrity: sha512-mWIkesYQvQjf4Kvdeu9ns0IL8/K/wtjaGxPqsPd6DlLZvaQxGysJsocxUDrBcyHQ5VleAk4uSMat4yMrVED7PA==}
+  stylelint@17.16.0:
+    resolution: {integrity: sha512-ejlWnbJ13x1GU32+zZXa6sYQJsKKkwSdv2B4rAdO3OWdEmvhSJKcXi5pOphQYSzyaj1kXpuGJr7pcMBNfDIuPw==}
     engines: {node: '>=20.19.0'}
     hasBin: true
 
@@ -7048,6 +7044,9 @@ snapshots:
 
   fs.realpath@1.0.0: {}
 
+  fsevents@2.3.2:
+    optional: true
+
   fsevents@2.3.3:
     optional: true
 
@@ -8152,6 +8151,14 @@ snapshots:
 
   picomatch@4.0.7: {}
 
+  playwright-core@1.62.1: {}
+
+  playwright@1.62.1:
+    dependencies:
+      playwright-core: 1.62.1
+    optionalDependencies:
+      fsevents: 2.3.2
+
   postcss-safe-parser@7.1.0(postcss@8.5.28):
     dependencies:
       postcss: 8.5.28
@@ -8608,7 +8615,7 @@ snapshots:
     dependencies:
       inline-style-parser: 0.2.7
 
-  stylelint@17.15.0(typescript@5.9.3):
+  stylelint@17.16.0(typescript@5.9.3):
     dependencies:
       '@csstools/css-calc': 3.4.0(@csstools/css-parser-algorithms@4.0.0(@csstools/css-tokenizer@4.0.1))(@csstools/css-tokenizer@4.0.1)
       '@csstools/css-parser-algorithms': 4.0.0(@csstools/css-tokenizer@4.0.1)

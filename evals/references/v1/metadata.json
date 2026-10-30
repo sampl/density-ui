@@ -1,0 +1,26 @@
+{
+  "version": "v1",
+  "reviewerOnly": true,
+  "references": [
+    {
+      "id": "content-dashboard",
+      "source": "examples/src/ContentDashboardExample.tsx",
+      "purpose": "editorial dashboard hierarchy"
+    },
+    {
+      "id": "metrics-dashboard",
+      "source": "examples/src/MetricsDashboardExample.tsx",
+      "purpose": "metric summary and trend composition"
+    },
+    {
+      "id": "database-admin",
+      "source": "examples/src/DatabaseAdminExample.tsx",
+      "purpose": "dense data workspace composition"
+    },
+    {
+      "id": "ide",
+      "source": "examples/src/IdeExample.tsx",
+      "purpose": "multi-pane workspace composition"
+    }
+  ]
+}

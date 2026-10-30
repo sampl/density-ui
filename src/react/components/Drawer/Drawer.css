@@ -1,0 +1,93 @@
+/*
+ * Drawer uses multiple Base UI primitives. These classes are its private
+ * anatomy styling boundary; shared visual language stays in Density core and
+ * is consumed through its tokens.
+ */
+
+.dn-base-ui-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--dn-color-text) 22%, transparent);
+}
+
+.dn-base-ui-drawer-viewport {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(24rem, calc(100vw - 2rem));
+  max-width: 100vw;
+}
+
+.dn-base-ui-drawer-popup {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: calc(
+    var(--dn-size-current-height) * 0.375 * var(--dn-padding-factor)
+  );
+  background: var(--dn-color-surface);
+  color: var(--dn-color-text);
+  font-family: var(--dn-font-family);
+  position: relative;
+}
+
+.dn-base-ui-drawer-popup[data-dn-padding="false"] {
+  padding: 0;
+}
+
+.dn-base-ui-drawer-dismiss {
+  position: absolute;
+  top: var(--dn-size-current-gap);
+  right: var(--dn-size-current-gap);
+  z-index: 1;
+}
+
+.dn-base-ui-drawer-popup > :first-child {
+  margin-top: 0;
+}
+
+.dn-base-ui-drawer-popup > :last-child {
+  margin-bottom: 0;
+}
+
+.dn-base-ui-drawer-handle {
+  display: none;
+}
+
+.dn-base-ui-drawer-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--dn-size-current-gap);
+  min-height: 0;
+  overflow: auto;
+  padding: 0;
+}
+
+.dn-base-ui-drawer-form-actions {
+  margin-top: auto;
+}
+
+@media (max-width: 767px) {
+  .dn-base-ui-drawer-viewport {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    height: min(75dvh, 36rem);
+  }
+
+  .dn-base-ui-drawer-handle {
+    display: block;
+    flex: 0 0 auto;
+    width: 2.5rem;
+    height: 0.25rem;
+    margin: 0.5rem auto 0;
+    background: var(--dn-color-border-strong);
+    touch-action: pan-x;
+  }
+}

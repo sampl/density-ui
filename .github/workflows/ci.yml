@@ -37,3 +37,12 @@ jobs:
 
       - name: Validate workspace
         run: pnpm validate
+
+      - name: Build private applications
+        run: pnpm build:apps
+
+      - name: Install browser for artifact checks
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Pack and install isolated consumers
+        run: pnpm pack:local && pnpm test:package

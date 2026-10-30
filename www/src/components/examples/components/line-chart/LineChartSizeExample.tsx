@@ -1,0 +1,80 @@
+import { LineChart, View } from "density-ui/react";
+import { asterLabsPriceSeries as data } from "../charts/asterLabsPriceSeries";
+export default function LineChartSizeExample() {
+  return (
+    <View
+      gap="xl"
+      layout="grid"
+      padding={false}
+      style={{
+        gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+        width: "100%",
+      }}
+    >
+      <LineChart
+        aria-label="2xs"
+        data={data}
+        height={100}
+        size="2xs"
+        title="2xs"
+        yDomain="data"
+      />
+      <LineChart
+        aria-label="xs"
+        data={data}
+        height={100}
+        size="xs"
+        title="xs"
+        yDomain="data"
+      />
+      <LineChart
+        aria-label="sm"
+        data={data}
+        height={100}
+        size="sm"
+        title="sm"
+        yDomain="data"
+      />
+      <LineChart
+        aria-label="md"
+        data={data}
+        height={100}
+        size="md"
+        title="md"
+        yDomain="data"
+      />
+      <LineChart
+        aria-label="lg"
+        data={data}
+        height={100}
+        size="lg"
+        title="lg"
+        yDomain="data"
+      />
+      <LineChart
+        aria-label="xl"
+        data={data}
+        height={100}
+        size="xl"
+        title="xl"
+        yDomain="data"
+      />
+      <LineChart
+        aria-label="2xl"
+        data={data}
+        height={100}
+        size="2xl"
+        title="2xl"
+        yDomain="data"
+      />
+      <LineChart
+        aria-label="3xl"
+        data={data}
+        height={100}
+        size="3xl"
+        title="3xl"
+        yDomain="data"
+      />
+    </View>
+  );
+}

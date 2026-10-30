@@ -1,0 +1,18 @@
+{
+  "name": "density-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --dir .. build:package && vite --host",
+    "build": "pnpm --dir .. build:package && pnpm build:app",
+    "ts": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint src",
+    "build:app": "pnpm ts && vite build"
+  },
+  "dependencies": {
+    "density-ui": "workspace:*",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  }
+}

@@ -1,7 +1,6 @@
 packages:
-  - density-css
-  - density-base-ui
-  - density-examples
-  - density-www
-  - density-evals
-  - density-evals/scaffold/v1
+  - www
+  - examples
+  - evals
+  - evals/scaffold/v1
+  - preview

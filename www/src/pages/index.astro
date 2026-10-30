@@ -1,0 +1,231 @@
+---
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ExampleRenderer from "@/components/website/ExampleRenderer.astro";
+import Section from "@/components/website/Section.astro";
+import CardLink from "@/components/website/CardLink.astro";
+import { examples } from "@/examples";
+import chatGptLogoUrl from "@/components/website/logos/ChatGpt.svg?url";
+import claudeLogoUrl from "@/components/website/logos/Claude.svg?url";
+import claudeCodeLogoUrl from "@/components/website/logos/ClaudeCode.svg?url";
+import cursorLogoUrl from "@/components/website/logos/Cursor.svg?url";
+import geminiLogoUrl from "@/components/website/logos/Gemini.svg?url";
+---
+
+<SiteLayout
+  title="Density"
+  description="The design system for data-dense user interfaces."
+>
+  <Section as="main" width="wide">
+    <div class="hero-header">
+      <div class="hero-text">
+        <h1 class="www-heading-1 hero-title">
+          The design system for data-heavy UI
+        </h1>
+        <!-- <h1 class="www-heading-1 hero-title">The only modern design system built for data-dense UI</h1> -->
+        <p class="www-intro">
+          The <strong>agent-first, all-in-one design toolkit</strong> that turns your
+          product into a futuristic power tool
+        </p>
+      </div>
+      <div class="hero-actions-column">
+        <div class="www-actions hero-actions">
+          {
+            <a
+                class="www-button www-button-large www-button-secondary hero-see-examples"
+                href="/examples/"
+              >
+                <span>See examples</span>
+              </a>
+          }
+          <a
+            class="www-button www-button-large hero-join-waitlist"
+            href="/contact/"
+          >
+            Join the waitlist &nbsp;
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="works-with">
+          <span class="www-eyebrow">Works with</span>
+          <div class="works-with-logos">
+            <img src={chatGptLogoUrl} alt="ChatGPT" />
+            <img src={claudeLogoUrl} alt="Claude" />
+            <img src={claudeCodeLogoUrl} alt="Claude Code" />
+            <img src={cursorLogoUrl} alt="Cursor" />
+            <img src={geminiLogoUrl} alt="Gemini" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="homepage-example">
+      <InteractiveExampleWrapper
+        minimumContentWidth={1200}
+        showSurface={false}
+        disableInteractions
+        previewHref="/examples/stock-trading-tool/"
+        colorMode="dark"
+      >
+        <ExampleRenderer id="stock-trading-tool" hydrate />
+      </InteractiveExampleWrapper>
+    </div>
+    {
+      <div class="homepage-examples">
+          <div class="examples-grid">
+            {examples.slice(0, 3).map((example) => (
+              <CardLink example={example} />
+            ))}
+          </div>
+          <a
+            class="www-button www-button-secondary"
+            href="/examples/"
+          >
+            <span>See all examples</span>
+          </a>
+      </div>
+    }
+  </Section>
+</SiteLayout>
+
+<style>
+  .hero-header {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .hero-text {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .hero-title {
+    max-width: 820px;
+    font-size: clamp(32px, 5vw, 56px);
+    margin: clamp(20px, 4vw, 48px) 0 0;
+    text-wrap: balance;
+  }
+
+  .www-intro {
+    font-size: clamp(18px, 2vw, 22px);
+    text-wrap: balance;
+  }
+
+  .www-intro strong {
+    font-weight: 500;
+    color: var(--text);
+    background: var(--surface);
+    /* box-shadow: 0 1px var(--muted); */
+    /* font-style: italic; */
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 0;
+    width: 100%;
+  }
+
+  @media (max-width: 759px) {
+    .hero-actions .hero-see-examples {
+      order: 2;
+    }
+
+    .hero-actions .hero-join-waitlist {
+      order: 1;
+    }
+  }
+
+  .hero-actions .www-button {
+    gap: 8px;
+    width: 100%;
+  }
+
+  .hero-actions-column {
+    display: grid;
+    gap: 14px;
+  }
+
+  .works-with {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .works-with-logos {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .works-with-logos img {
+    width: 22px;
+    height: 22px;
+    filter: invert(40%);
+  }
+
+  .homepage-example {
+    margin-top: clamp(32px, 5vw, 56px);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-muted);
+  }
+
+  .homepage-example :global(.component-example-shell) {
+    height: 100%;
+    margin: 0;
+  }
+
+  .homepage-example :global(.component-example-preview) {
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .homepage-examples {
+    display: grid;
+    gap: 36px;
+    justify-items: center;
+    margin-top: clamp(32px, 5vw, 56px);
+  }
+
+  .homepage-examples .examples-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 40px;
+    width: 100%;
+  }
+
+  @media (min-width: 760px) {
+    .hero-header {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+    }
+
+    .hero-text {
+      flex: 1 1 auto;
+    }
+
+    .hero-actions-column {
+      flex: 0 0 auto;
+    }
+
+    .hero-actions,
+    .works-with {
+      align-items: flex-end;
+    }
+
+    .hero-actions {
+      flex-direction: row;
+      width: auto;
+    }
+
+    .hero-actions .www-button {
+      width: auto;
+    }
+  }
+</style>

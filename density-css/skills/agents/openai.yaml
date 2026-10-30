@@ -1,4 +1,0 @@
-interface:
-  display_name: "Density CSS"
-  short_description: "Build interfaces with Density CSS."
-  default_prompt: "Use $density-css to build or update a Density CSS interface."

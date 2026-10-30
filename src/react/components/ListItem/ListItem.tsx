@@ -1,0 +1,100 @@
+import * as React from "react";
+import type {
+  DensityEmphasis,
+  DensityPadding,
+  DensityRadius,
+  DensitySize,
+} from "../../../core/index";
+import "./ListItem.css";
+
+// ListItem is the shared row anatomy for button-like controls that need more than
+// one text node. The outer element is clickable for
+// interaction states, while nested label spans own title/subtitle typography.
+// Consumers can swap the root with `as` so Base UI primitives keep their
+// accessibility behavior and state wiring.
+export type ListItemSize = DensitySize;
+export type ListItemEmphasis = DensityEmphasis;
+
+type ListItemOwnProps = {
+  title: React.ReactNode;
+  subtitle?: React.ReactNode;
+  childrenStart?: React.ReactNode;
+  childrenEnd?: React.ReactNode;
+  active?: boolean;
+  padding?: DensityPadding;
+  size?: ListItemSize;
+};
+
+export type ListItemProps = ListItemOwnProps & {
+  as?: React.ElementType;
+  value?: unknown;
+} & Omit<
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
+    keyof ListItemOwnProps | "children" | "title" | "value"
+  >;
+
+export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
+  (props, ref) => {
+    const {
+      as,
+      title,
+      subtitle,
+      childrenStart,
+      childrenEnd,
+      active = false,
+      padding = true,
+      size,
+      className,
+      ...listItemProps
+    } = props;
+    const Component = (as ?? "button") as React.ElementType;
+    const listItemDataProps = listItemProps as {
+      "data-dn-emphasis"?: ListItemEmphasis;
+      "data-dn-radius"?: DensityRadius;
+    };
+    const emphasis = listItemDataProps["data-dn-emphasis"] ?? "ghost-primary";
+    const listItemClassNames = ["dn-base-ui-list-item"];
+    if (subtitle != null) {
+      listItemClassNames.push("dn-base-ui-list-item-has-subtitle");
+    }
+    if (className) {
+      listItemClassNames.push(className);
+    }
+    const listItemClassName = listItemClassNames.join(" ");
+
+    return (
+      <Component
+        ref={ref}
+        className={listItemClassName}
+        {...listItemProps}
+        data-dn-emphasis={emphasis}
+        data-dn-clickable=""
+        data-dn-radius={listItemDataProps["data-dn-radius"] ?? "sm"}
+        data-dn-padding={padding ? undefined : "false"}
+        data-dn-size={size}
+        data-dn-active={active ? "" : undefined}
+        data-dn-reveal=""
+      >
+        {childrenStart != null ? (
+          <span className="dn-base-ui-list-item-start">{childrenStart}</span>
+        ) : null}
+        <span className="dn-base-ui-list-item-content">
+          <span className="dn-base-ui-list-item-title">{title}</span>
+          {subtitle != null ? (
+            <span
+              className="dn-base-ui-list-item-subtitle"
+              data-dn-emphasis="secondary"
+            >
+              {subtitle}
+            </span>
+          ) : null}
+        </span>
+        {childrenEnd != null ? (
+          <span className="dn-base-ui-list-item-end">{childrenEnd}</span>
+        ) : null}
+      </Component>
+    );
+  },
+);
+
+ListItem.displayName = "ListItem";

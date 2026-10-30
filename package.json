@@ -1,23 +1,136 @@
 {
   "name": "density-ui",
-  "version": "0.0.0",
+  "version": "0.1.2",
   "private": true,
   "engines": {
     "node": ">=22"
   },
   "packageManager": "pnpm@9.15.9",
   "scripts": {
-    "ts": "pnpm --filter density-css run ts && pnpm --filter density-base-ui run ts && pnpm --filter density-examples run ts && pnpm --filter density-www run ts && pnpm --filter density-evals run ts",
-    "lint": "pnpm --filter density-css run lint && pnpm --filter density-base-ui run lint && pnpm --filter density-examples run lint && pnpm --filter density-www run lint && pnpm --filter density-evals run lint",
+    "check:icons": "node scripts/react/check-third-party-icons.mjs",
+    "check:component-api": "node scripts/react/check-component-api.mjs",
+    "check:legacy-density-attributes": "node scripts/react/check-legacy-density-attributes.mjs",
+    "check:density-custom-properties": "node scripts/react/check-density-custom-properties.mjs",
+    "check:surface-style-utilities": "node scripts/react/check-surface-style-utilities.mjs",
+    "check:tab-slot-prop-names": "node scripts/react/check-tab-slot-prop-names.mjs",
+    "generate:component-api": "node scripts/react/generate-component-api.mjs",
+    "check:variables": "node scripts/core/check-variables.mjs",
+    "ts:library": "tsc --noEmit",
+    "ts": "pnpm build:package && pnpm ts:library && pnpm -r --filter ./www --filter ./examples --filter ./evals --filter ./preview run ts",
+    "test:library": "vitest run",
+    "test": "pnpm test:library && pnpm -r --filter ./www --filter ./examples --filter ./evals --filter ./preview run test",
+    "lint": "eslint src scripts && stylelint \"src/**/*.css\" && pnpm -r --filter ./www --filter ./examples --filter ./evals --filter ./preview run lint",
     "spellcheck": "cspell . --no-progress",
-    "format": "pnpm --filter density-css run format && pnpm --filter density-base-ui run format && pnpm --filter density-examples run format && pnpm --filter density-www run format && pnpm --filter density-evals run format",
-    "format:check": "pnpm --filter density-css run format:check && pnpm --filter density-base-ui run format:check && pnpm --filter density-examples run format:check && pnpm --filter density-www run format:check && pnpm --filter density-evals run format:check",
-    "test": "pnpm --filter density-css run test && pnpm --filter density-base-ui run test && pnpm --filter density-examples run test && pnpm --filter density-www run test && pnpm --filter density-evals run test",
-    "check": "pnpm --filter density-css run check && pnpm --filter density-base-ui run check && pnpm --filter density-examples run check && pnpm --filter density-www run check && pnpm --filter density-evals run check",
-    "validate": "pnpm ts && pnpm lint && pnpm spellcheck && pnpm format:check && pnpm test && pnpm check"
+    "format": "prettier --ignore-unknown --write .",
+    "format:check": "prettier --ignore-unknown --check .",
+    "check": "pnpm check:variables && pnpm check:icons && pnpm check:component-api && pnpm check:legacy-density-attributes && pnpm check:density-custom-properties && pnpm check:surface-style-utilities && pnpm check:tab-slot-prop-names && pnpm -r --filter ./www --filter ./examples --filter ./evals run check",
+    "build:package": "node scripts/build-package.mjs",
+    "pack:local": "node scripts/pack-local.mjs",
+    "test:package": "node scripts/test-package.mjs",
+    "validate": "pnpm ts && pnpm lint && pnpm spellcheck && pnpm format:check && pnpm test && pnpm check",
+    "build:apps": "pnpm build:package && pnpm --dir preview build:app && pnpm --dir examples build:app && pnpm --dir www build:app"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.3",
+    "@types/d3": "^7.4.3",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4.5.2",
     "cspell": "^7.3.7",
-    "prettier": "^3.9.6"
+    "eslint": "^9.39.2",
+    "jsdom": "26.1.0",
+    "playwright": "1.62.1",
+    "prettier": "^3.9.6",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "stylelint": "latest",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.54.0",
+    "vite": "^7.0.0",
+    "vitest": "2.1.9"
+  },
+  "type": "module",
+  "description": "Density CSS foundations and React components for data-dense interfaces.",
+  "license": "UNLICENSED",
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "dependencies": {
+    "@base-ui/react": "^1.6.0",
+    "d3": "^7.9.0",
+    "modern-normalize": "^3.0.1",
+    "motion": "^12.43.0",
+    "react-aria-components": "^1.20.0"
+  },
+  "peerDependencies": {
+    "eslint": "^9.0.0",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0",
+    "stylelint": "^16.0.0 || ^17.0.0"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    },
+    "stylelint": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "exports": {
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./themes": {
+      "types": "./dist/core/themes.d.ts",
+      "import": "./dist/core/themes.js"
+    },
+    "./variables": {
+      "types": "./dist/core/variables.d.ts",
+      "import": "./dist/core/variables.js"
+    },
+    "./theme-check": {
+      "types": "./dist/core/theme-check.d.ts",
+      "import": "./dist/core/theme-check.js"
+    },
+    "./react/component-api": {
+      "types": "./dist/react/component-api/index.d.ts",
+      "import": "./dist/react/component-api/index.js"
+    },
+    "./eslint/core": {
+      "types": "./dist/core/tooling/eslint-density-tokens.d.ts",
+      "import": "./dist/core/tooling/eslint-density-tokens.js"
+    },
+    "./eslint/react": {
+      "types": "./dist/react/tooling/eslint-density-react.d.ts",
+      "import": "./dist/react/tooling/eslint-density-react.js"
+    },
+    "./stylelint": {
+      "types": "./dist/core/tooling/stylelint-density-colors.d.ts",
+      "import": "./dist/core/tooling/stylelint-density-colors.js"
+    },
+    "./core.css": "./dist/core.css",
+    "./react.css": "./dist/react.css",
+    "./themes/density-modern.css": "./dist/themes/density-modern.css",
+    "./themes/density-acid.css": "./dist/themes/density-acid.css"
   }
 }

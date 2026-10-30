@@ -8,4 +8,5 @@ pnpm-debug.log*
 dist/
 build/
 coverage/
-density-base-ui/preview/dist/
+
+artifacts/packages/

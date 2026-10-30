@@ -1,0 +1,170 @@
+import assert from "node:assert/strict";
+import { test } from "vitest";
+import { execFileSync } from "node:child_process";
+import {
+  mkdir,
+  mkdtemp,
+  rename,
+  rm,
+  symlink,
+  writeFile,
+} from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { RuleTester } from "eslint";
+
+import densityEslintPlugin from "density-ui/eslint/core";
+import densityStylelintPlugin from "density-ui/stylelint";
+import { densityThemes } from "density-ui/themes";
+import { validateDensityTheme } from "density-ui/theme-check";
+import { densityThemeVariableNames } from "density-ui/variables";
+
+test("publishes lint plugins through supported package exports", () => {
+  assert.deepEqual(Object.keys(densityEslintPlugin.rules), [
+    "no-rogue-inline-style-tokens",
+    "no-ui-text-style-overrides",
+  ]);
+  assert.equal(typeof densityStylelintPlugin, "object");
+  assert.ok(densityStylelintPlugin.ruleName);
+  assert.deepEqual(densityThemes, [
+    { id: "density-modern", name: "Modern" },
+    { id: "density-acid", name: "Acid" },
+  ]);
+  assert.deepEqual(
+    validateDensityTheme(
+      `:root { ${densityThemeVariableNames
+        .map((name) => `${name}: initial;`)
+        .join(" ")} }`,
+    ).errors,
+    [],
+  );
+});
+
+test("packed package resolves both lint-plugin exports for a consumer", async () => {
+  const packageDirectory = path.resolve(
+    path.dirname(fileURLToPath(import.meta.url)),
+    "../..",
+  );
+  const temporaryDirectory = await mkdtemp(
+    path.join(os.tmpdir(), "density-core-pack-"),
+  );
+
+  try {
+    const packResult = JSON.parse(
+      execFileSync(
+        "npm",
+        [
+          "pack",
+          "--cache",
+          path.join(temporaryDirectory, "npm-cache"),
+          "--json",
+          "--pack-destination",
+          temporaryDirectory,
+        ],
+        {
+          cwd: packageDirectory,
+          encoding: "utf8",
+        },
+      ),
+    );
+    const archivePath = path.join(temporaryDirectory, packResult[0].filename);
+    const consumerNodeModulesDirectory = path.join(
+      temporaryDirectory,
+      "node_modules",
+    );
+
+    execFileSync("tar", ["-xzf", archivePath], { cwd: temporaryDirectory });
+    await mkdir(consumerNodeModulesDirectory, { recursive: true });
+    await symlink(
+      path.join(packageDirectory, "node_modules", "stylelint"),
+      path.join(consumerNodeModulesDirectory, "stylelint"),
+      "dir",
+    );
+    await rename(
+      path.join(temporaryDirectory, "package"),
+      path.join(consumerNodeModulesDirectory, "density-ui"),
+    );
+    await writeFile(
+      path.join(temporaryDirectory, "consumer.mjs"),
+      [
+        'import eslintPlugin from "density-ui/eslint/core";',
+        'import stylelintPlugin from "density-ui/stylelint";',
+        'import { densityThemes } from "density-ui/themes";',
+        'import { validateDensityTheme } from "density-ui/theme-check";',
+        'import { densityThemeVariableNames } from "density-ui/variables";',
+        "validateDensityTheme(':root { ' + densityThemeVariableNames.map((name) => name + ': initial;').join(' ') + ' }');",
+        "if (!eslintPlugin.rules || !stylelintPlugin.ruleName || densityThemes.length !== 2) process.exit(1);",
+      ].join("\n"),
+    );
+
+    execFileSync(process.execPath, ["consumer.mjs"], {
+      cwd: temporaryDirectory,
+      stdio: "pipe",
+    });
+  } finally {
+    await rm(temporaryDirectory, { force: true, recursive: true });
+  }
+});
+
+const ruleTester = new RuleTester({
+  languageOptions: {
+    ecmaVersion: 2022,
+    parserOptions: {
+      ecmaFeatures: { jsx: true },
+    },
+    sourceType: "module",
+  },
+});
+
+ruleTester.run(
+  "density/no-rogue-inline-style-tokens",
+  densityEslintPlugin.rules["no-rogue-inline-style-tokens"],
+  {
+    valid: [
+      {
+        code: 'const element = <div style={{ color: "var(--dn-color-text-primary)", fontSize: "var(--dn-size-font-md)" }} />;',
+      },
+      {
+        code: "const element = <div style={{ color: colorValue, fontSize: fontSizeValue }} />;",
+      },
+    ],
+    invalid: [
+      {
+        code: 'const element = <div style={{ color: "#ff0000" }} />;',
+        errors: [{ message: /Unexpected literal color "#ff0000"/ }],
+      },
+      {
+        code: 'const element = <div style={{ fontSize: "14px" }} />;',
+        errors: [{ message: /Unexpected literal font size "14px"/ }],
+      },
+    ],
+  },
+);
+
+ruleTester.run(
+  "density/no-ui-text-style-overrides",
+  densityEslintPlugin.rules["no-ui-text-style-overrides"],
+  {
+    valid: [
+      {
+        code: 'const styles = { table: { fontSize: "var(--dn-size-sm-font)" } };',
+        options: [{ allowedStyleNames: ["table"] }],
+      },
+      {
+        code: 'const styles = { editor: { fontSize: "var(--dn-size-sm-font)" } };',
+        options: [{ allowedStyleNames: ["editor"] }],
+      },
+    ],
+    invalid: [
+      {
+        code: 'const styles = { title: { fontSize: "var(--dn-size-lg-font)" } };',
+        errors: [{ message: /Unexpected fontSize override in app UI text/ }],
+      },
+      {
+        code: "const styles = { label: { fontWeight: 600 } };",
+        errors: [{ message: /Unexpected fontWeight override in app UI text/ }],
+      },
+    ],
+  },
+);

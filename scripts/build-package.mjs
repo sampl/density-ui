@@ -1,0 +1,113 @@
+import { build } from "vite";
+import { spawnSync } from "node:child_process";
+import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+process.chdir(root);
+export function run(command, args, options = {}) {
+  const result = spawnSync(command, args, { stdio: "inherit", ...options });
+  if (result.status !== 0)
+    throw new Error(`${command} failed (${result.status})`);
+}
+await rm("dist", { recursive: true, force: true });
+run("node", ["scripts/react/check-component-api.mjs"]);
+const manifest = JSON.parse(await readFile("package.json", "utf8"));
+const external = (id) =>
+  [
+    ...Object.keys(manifest.dependencies),
+    ...Object.keys(manifest.peerDependencies),
+  ].some((name) => id === name || id.startsWith(`${name}/`));
+await build({
+  configFile: false,
+  build: {
+    emptyOutDir: false,
+    sourcemap: false,
+    minify: false,
+    lib: {
+      entry: {
+        "core/index": "src/core/index.ts",
+        "react/index": "src/react/index.ts",
+        "react/component-api/index": "src/react/component-api/index.ts",
+      },
+      formats: ["es"],
+      cssFileName: "react",
+    },
+    rollupOptions: {
+      external,
+      output: {
+        preserveModules: true,
+        preserveModulesRoot: "src",
+        entryFileNames: "[name].js",
+        assetFileNames: "[name][extname]",
+      },
+    },
+  },
+});
+// Build the global CSS independently to keep reset/theme styles out of React CSS.
+await build({
+  configFile: false,
+  build: {
+    emptyOutDir: false,
+    outDir: "dist/.core-css",
+    lib: {
+      entry: "scripts/core-css-entry.mjs",
+      formats: ["es"],
+      cssFileName: "core",
+    },
+  },
+});
+await cp("dist/.core-css/core.css", "dist/core.css");
+await rm("dist/.core-css", { recursive: true });
+await mkdir("dist/themes", { recursive: true });
+for (const name of ["density-modern", "density-acid"])
+  await cp(`src/core/themes/${name}.css`, `dist/themes/${name}.css`);
+run("pnpm", ["exec", "tsc", "--project", "tsconfig.build.json"]);
+// The framework-neutral helpers and lint plugins are authored ESM with hand-written declarations.
+for (const [source, target] of [
+  ["core/themes", "core/themes"],
+  ["core/variables", "core/variables"],
+  ["core/theme-check", "core/theme-check"],
+  ["core/tooling/eslint-density-tokens", "core/tooling/eslint-density-tokens"],
+  [
+    "core/tooling/stylelint-density-colors",
+    "core/tooling/stylelint-density-colors",
+  ],
+  ["react/tooling/eslint-density-react", "react/tooling/eslint-density-react"],
+]) {
+  await mkdir(path.dirname(`dist/${target}`), { recursive: true });
+  await writeFile(
+    `dist/${target}.js`,
+    (await readFile(`src/${source}.mjs`, "utf8")).replaceAll('.mjs"', '.js"'),
+  );
+  await cp(`src/${source}.d.ts`, `dist/${target}.d.ts`);
+}
+// NodeNext requires explicit relative JS extensions in declarations too.
+async function declarations(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory()) await declarations(file);
+    else if (file.endsWith(".d.ts")) {
+      const source = (await readFile(file, "utf8")).replace(
+        /import ["'][^"']+\.css["'];?\n/g,
+        "",
+      );
+      await writeFile(
+        file,
+        source.replace(
+          /(from\s+|import\s*\()(["'])(\.[^"']+)\2/g,
+          (match, prefix, quote, specifier) => {
+            if (specifier.endsWith(".mjs"))
+              specifier = specifier.slice(0, -4) + ".js";
+            else if (!/\.(js|json|css)$/.test(specifier)) specifier += ".js";
+            return `${prefix}${quote}${specifier}${quote}`;
+          },
+        ),
+      );
+    }
+  }
+}
+await declarations("dist");
+run("node", ["scripts/check-package.mjs"]);
+run("pnpm", ["--dir", "preview", "ts"]);

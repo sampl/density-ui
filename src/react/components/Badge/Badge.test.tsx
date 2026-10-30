@@ -1,0 +1,99 @@
+import { describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { Badge } from "../../index";
+
+describe("Badge", () => {
+  it("exports the public component", () => expect(Badge).toBeDefined());
+
+  it("reports dismissal only when dismissable", () => {
+    const onDismiss = vi.fn();
+    render(
+      <Badge dismissable onDismiss={onDismiss}>
+        Preview
+      </Badge>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+  });
+
+  it("applies its component-local anatomy class", () => {
+    render(<Badge>Preview</Badge>);
+
+    expect(screen.getByText("Preview").className).toContain("dn-base-ui-badge");
+  });
+
+  it("renders a semantic status color", () => {
+    render(<Badge color="warning">Needs review</Badge>);
+
+    expect(screen.getByText("Needs review").getAttribute("data-dn-color")).toBe(
+      "warning",
+    );
+  });
+
+  it.each([
+    "primary",
+    "secondary",
+    "outline",
+    "ghost-primary",
+    "ghost-secondary",
+    "ghost-tertiary",
+  ] as const)("keeps %s emphasis with a semantic color", (emphasis) => {
+    render(
+      <Badge color="warning" emphasis={emphasis}>
+        Needs review
+      </Badge>,
+    );
+
+    const badge = screen.getByText("Needs review");
+    expect(badge.getAttribute("data-dn-color")).toBe("warning");
+    expect(badge.getAttribute("data-dn-emphasis")).toBe(emphasis);
+  });
+
+  it("inherits emphasis unless a badge sets it explicitly", () => {
+    const { rerender } = render(
+      <div data-dn-emphasis="ghost-primary">
+        <Badge color="warning">Needs review</Badge>
+      </div>,
+    );
+
+    expect(
+      screen.getByText("Needs review").hasAttribute("data-dn-emphasis"),
+    ).toBe(false);
+
+    rerender(
+      <div data-dn-emphasis="ghost-primary">
+        <Badge color="warning" emphasis="outline">
+          Needs review
+        </Badge>
+      </div>,
+    );
+
+    expect(
+      screen.getByText("Needs review").getAttribute("data-dn-emphasis"),
+    ).toBe("outline");
+  });
+
+  it("uses shared semantic surface aliases for colored badges", () => {
+    const badgeStyles = readFileSync(
+      "./src/react/components/Badge/Badge.css",
+      "utf8",
+    );
+
+    expect(badgeStyles).toMatch(
+      /\.dn-base-ui-badge\[data-dn-color\]\s*\{[^}]*background: var\(--dn-color-current-surface-background\);[^}]*border-color: var\(--dn-color-current-surface-border\);[^}]*color: var\(--dn-color-current-surface-foreground\);/s,
+    );
+  });
+
+  it("uses inherited step-down typography with normal font weight", () => {
+    const badgeStyles = readFileSync(
+      "./src/react/components/Badge/Badge.css",
+      "utf8",
+    );
+
+    expect(badgeStyles).toMatch(
+      /\.dn-base-ui-badge\s*\{[^}]*font-size: var\(--dn-size-step-down-font\);[^}]*font-weight: 400;[^}]*line-height: var\(--dn-size-step-down-line\);/s,
+    );
+  });
+});

@@ -1,0 +1,71 @@
+/*
+ * Select uses multiple Base UI primitives. These classes are its private
+ * anatomy styling boundary; shared visual language stays in Density core and
+ * is consumed through its tokens.
+ */
+
+.dn-base-ui-select-popup {
+  min-width: var(--anchor-width);
+  max-width: min(24rem, calc(100vw - 2rem));
+  padding: calc(
+    var(--dn-size-current-height) * 0.1875 * var(--dn-padding-factor)
+  );
+  color: var(--dn-color-text);
+  background: var(--dn-color-surface);
+  font-family: var(--dn-font-family);
+  max-height: min(20rem, calc(100vh - 2rem));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dn-base-ui-select-popup[data-dn-padding="false"] {
+  padding: 0;
+}
+
+.dn-base-ui-select-list {
+  display: grid;
+  gap: calc(var(--dn-size-current-gap) / 2);
+}
+
+.dn-base-ui-select-icon {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 0.75rem;
+  height: 0.75rem;
+  color: currentColor;
+}
+
+.dn-base-ui-select-trigger {
+  gap: calc(var(--dn-size-current-gap) / 2);
+  width: fit-content;
+  max-width: min(24rem, 100%);
+}
+
+.dn-base-ui-select-caret {
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+  transform: rotate(90deg);
+}
+
+.dn-base-ui-select-item {
+  color: inherit;
+}
+
+.dn-base-ui-select-item[data-highlighted] {
+  background: var(--dn-color-surface-hover);
+}
+
+.dn-base-ui-select-item[data-selected] {
+  background: var(--dn-color-surface-active);
+}
+
+.dn-base-ui-select-item[data-disabled] {
+  color: var(--dn-color-border-strong);
+}
+
+.dn-base-ui-select-text {
+  min-width: 0;
+  color: inherit;
+}

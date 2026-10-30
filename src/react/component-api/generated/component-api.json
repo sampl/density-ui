@@ -1,0 +1,3235 @@
+{
+  "version": 2,
+  "components": [
+    {
+      "name": "Accordion",
+      "props": [
+        {
+          "name": "border",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true"
+        },
+        {
+          "name": "fill",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        {
+          "name": "headerDepth",
+          "required": false,
+          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
+          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "defaultValue": "\"1\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+        },
+        {
+          "name": "headerPadding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true"
+        },
+        { "name": "items", "required": true, "type": "AccordionItem[]" },
+        {
+          "name": "panelDepth",
+          "required": false,
+          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
+          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "defaultValue": "\"2\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+        },
+        {
+          "name": "panelPadding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["base-ui"] }
+    },
+    {
+      "name": "Alert",
+      "props": [
+        { "name": "children", "required": true, "type": "ReactNode" },
+        { "name": "childrenEnd", "required": false, "type": "ReactNode" },
+        { "name": "childrenStart", "required": false, "type": "ReactNode" },
+        {
+          "name": "color",
+          "required": false,
+          "type": "\"destructive\" | \"warning\" | \"success\"",
+          "values": ["destructive", "warning", "success"]
+        },
+        {
+          "name": "dismissable",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ]
+        },
+        {
+          "name": "onOpenChange",
+          "required": false,
+          "type": "(open: boolean) => void"
+        },
+        {
+          "name": "open",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+        }
+      ]
+    },
+    {
+      "name": "AlertDialog",
+      "props": [
+        { "name": "actions", "required": false, "type": "FormAction[]" },
+        {
+          "name": "children",
+          "required": false,
+          "type": "(React.ReactNode | import(\"@base-ui/react/utils/popups/popupStoreUtils\").PayloadChildRenderFunction<unknown>) & React.ReactNode",
+          "description": "The content of the dialog.\nThis can be a regular React node or a render function that receives the `payload` of the active trigger."
+        },
+        { "name": "childrenEnd", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "closeLabel",
+          "required": false,
+          "type": "React.ReactNode",
+          "defaultValue": "\"Cancel\""
+        },
+        {
+          "name": "dismissable",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ]
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        { "name": "subtitle", "required": false, "type": "React.ReactNode" },
+        { "name": "title", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "trigger",
+          "required": false,
+          "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>"
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "AreaChart",
+      "props": [
+        {
+          "name": "animate",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Whether the chart marks animate into view."
+        },
+        {
+          "name": "childrenEnd",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode"
+        },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode"
+        },
+        {
+          "name": "color",
+          "required": false,
+          "type": "import(\"density-ui/react\").ChartColor",
+          "values": [
+            "chart-1",
+            "chart-2",
+            "chart-3",
+            "chart-4",
+            "chart-5",
+            "chart-6",
+            "positive",
+            "negative",
+            "neutral"
+          ]
+        },
+        {
+          "name": "data",
+          "required": true,
+          "type": "import(\"density-ui/react\").CartesianChartDatum[]"
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "import(\"density-ui/react\").ChartEmphasis",
+          "values": ["primary", "secondary", "outline", "ghost-primary"],
+          "description": "Controls the Density label color used by visible chart annotations."
+        },
+        { "name": "height", "required": false, "type": "number" },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Outer spacing around the frame; does not affect plotted mark geometry."
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "description": "Controls the Density label size used by visible chart annotations."
+        },
+        {
+          "name": "spark",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"]
+        },
+        {
+          "name": "subtitle",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode"
+        },
+        {
+          "name": "yDomain",
+          "required": false,
+          "type": "import(\"density-ui/react\").CartesianChartYDomain",
+          "values": ["zero", "data"],
+          "description": "Whether the y-axis includes zero or zooms to the padded data range."
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Avatar",
+      "props": [
+        { "name": "alt", "required": true, "type": "string" },
+        {
+          "name": "delay",
+          "required": false,
+          "type": "number",
+          "defaultValue": "0"
+        },
+        { "name": "fallback", "required": true, "type": "string" },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        { "name": "src", "required": false, "type": "string" }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Badge",
+      "props": [
+        {
+          "name": "color",
+          "required": false,
+          "type": "\"destructive\" | \"warning\" | \"success\"",
+          "values": ["destructive", "warning", "success"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
+        },
+        {
+          "name": "dismissable",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "hoverVisibility",
+          "required": false,
+          "type": "\"always\" | \"hover\" | \"not-hover\"",
+          "values": ["always", "hover", "not-hover"],
+          "defaultValue": "\"always\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-reveal-target" }
+        },
+        { "name": "onDismiss", "required": false, "type": "() => void" },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "BarChart",
+      "props": [
+        {
+          "name": "animate",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Whether the chart marks animate into view."
+        },
+        { "name": "childrenEnd", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "color",
+          "required": false,
+          "type": "import(\"density-ui/react\").ChartColor",
+          "values": [
+            "chart-1",
+            "chart-2",
+            "chart-3",
+            "chart-4",
+            "chart-5",
+            "chart-6",
+            "positive",
+            "negative",
+            "neutral"
+          ]
+        },
+        {
+          "name": "data",
+          "required": true,
+          "type": "import(\"density-ui/react\").ValueChartDatum[]"
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "import(\"density-ui/react\").ChartEmphasis",
+          "values": ["primary", "secondary", "outline", "ghost-primary"],
+          "description": "Controls the Density label color used by visible chart annotations."
+        },
+        { "name": "height", "required": false, "type": "number" },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Outer spacing around the frame; does not affect plotted mark geometry."
+        },
+        {
+          "name": "showXAxisLabels",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Whether to render text labels beneath the x-axis.",
+          "defaultValue": "true"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "description": "Controls the Density label size used by visible chart annotations."
+        },
+        {
+          "name": "spark",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"]
+        },
+        { "name": "subtitle", "required": false, "type": "React.ReactNode" },
+        { "name": "title", "required": false, "type": "React.ReactNode" }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Breadcrumb",
+      "props": [
+        { "name": "items", "required": true, "type": "BreadcrumbItem[]" }
+      ]
+    },
+    {
+      "name": "Button",
+      "props": [
+        {
+          "name": "color",
+          "required": false,
+          "type": "\"destructive\" | \"warning\" | \"success\"",
+          "values": ["destructive", "warning", "success"],
+          "description": "Applies a Density status color.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "description": "Applies the Density emphasis scope.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "hoverVisibility",
+          "required": false,
+          "type": "\"always\" | \"hover\" | \"not-hover\"",
+          "values": ["always", "hover", "not-hover"],
+          "defaultValue": "\"always\"",
+          "description": "Controls whether the button is visible inside a ListItem reveal host.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-reveal-target" }
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true"
+        },
+        {
+          "name": "radius",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\" | \"full\"",
+          "values": [
+            "2xs",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xl",
+            "3xl",
+            "none",
+            "full"
+          ],
+          "defaultValue": "\"sm\"",
+          "description": "Applies the Density corner radius.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
+        },
+        {
+          "name": "selected",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "description": "Marks the button selected for its visual state.",
+          "renderedAs": { "kind": "attribute", "name": "data-selected" }
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "description": "Applies the Density control size.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "square",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "description": "Makes the button square using the current Density control height.",
+          "renderedAs": {
+            "kind": "style",
+            "name": "aspect-ratio, padding, width"
+          }
+        }
+      ],
+      "passthrough": {
+        "sources": ["base-ui"],
+        "description": "Base UI button and native button props are forwarded to the underlying button."
+      }
+    },
+    {
+      "name": "ButtonGroup",
+      "props": [
+        {
+          "name": "color",
+          "required": false,
+          "type": "\"destructive\" | \"warning\" | \"success\"",
+          "values": ["destructive", "warning", "success"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "ChatInput",
+      "props": [
+        {
+          "name": "border",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true"
+        },
+        { "name": "childrenEnd", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "optionsContent",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "submitEmphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "defaultValue": "emphasis ?? \"primary\""
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "ChatMessage",
+      "props": [
+        { "name": "actions", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "animate",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"]
+        },
+        { "name": "animationKey", "required": false, "type": "React.Key" },
+        {
+          "name": "author",
+          "required": true,
+          "type": "ChatMessageAuthor",
+          "values": ["user", "agent"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-author" }
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "ChatMessageSize",
+          "values": ["sm", "md"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        { "name": "time", "required": false, "type": "React.ReactNode" }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Checkbox",
+      "props": [
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "errorMessage",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "fieldOrientation",
+          "required": false,
+          "type": "FieldOrientation",
+          "values": ["vertical", "horizontal"]
+        },
+        { "name": "hint", "required": false, "type": "React.ReactNode" },
+        { "name": "label", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "CheckboxGroup",
+      "props": [
+        {
+          "name": "checkboxProps",
+          "required": false,
+          "type": "Omit<CheckboxProps, \"children\" | \"label\" | \"value\" | \"hint\" | \"errorMessage\" | \"fieldOrientation\">"
+        },
+        {
+          "name": "errorMessage",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "fieldOrientation",
+          "required": false,
+          "type": "FieldOrientation",
+          "values": ["vertical", "horizontal"]
+        },
+        { "name": "hint", "required": false, "type": "React.ReactNode" },
+        { "name": "items", "required": false, "type": "CheckboxGroupItem[]" },
+        { "name": "label", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Close",
+      "props": [
+        {
+          "name": "color",
+          "required": false,
+          "type": "\"destructive\" | \"warning\" | \"success\"",
+          "values": ["destructive", "warning", "success"]
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "hoverVisibility",
+          "required": false,
+          "type": "\"always\" | \"hover\" | \"not-hover\"",
+          "values": ["always", "hover", "not-hover"]
+        },
+        {
+          "name": "radius",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\" | \"full\"",
+          "values": [
+            "2xs",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xl",
+            "3xl",
+            "none",
+            "full"
+          ],
+          "defaultValue": "\"full\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
+        },
+        {
+          "name": "selected",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"]
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["base-ui"] }
+    },
+    {
+      "name": "Combobox",
+      "props": [
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "emptyLabel",
+          "required": false,
+          "type": "React.ReactNode",
+          "defaultValue": "\"No results\""
+        },
+        {
+          "name": "errorMessage",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "fieldOrientation",
+          "required": false,
+          "type": "FieldOrientation",
+          "values": ["vertical", "horizontal"]
+        },
+        { "name": "hint", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "The id of the component."
+        },
+        {
+          "name": "items",
+          "required": true,
+          "type": "(readonly any[] | readonly import(\"@base-ui/react/internals/resolveValueLabel\").Group<any>[] | import(\"@base-ui/react/index\").ComboboxItemCollection<unknown, unknown>) & ComboboxItem[]",
+          "description": "The items to be displayed in the list.\nCan be a flat array of items, an array of groups with items, or a collection created by\nthe `createItems()` function, which derives each item's selection value and label.\nNullish entries are not supported: remove them from the data before passing it."
+        },
+        { "name": "label", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Controls the popup surface inset.",
+          "defaultValue": "true",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        { "name": "placeholder", "required": false, "type": "string" },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Command",
+      "props": [
+        {
+          "name": "depth",
+          "required": false,
+          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
+          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "defaultValue": "\"1\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+        },
+        {
+          "name": "emptyLabel",
+          "required": false,
+          "type": "React.ReactNode",
+          "defaultValue": "\"No results found.\""
+        },
+        { "name": "inputValue", "required": true, "type": "string" },
+        { "name": "items", "required": true, "type": "CommandGroup[]" },
+        {
+          "name": "onInputValueChange",
+          "required": true,
+          "type": "(value: string) => void"
+        },
+        {
+          "name": "onOpenChange",
+          "required": true,
+          "type": "(open: boolean) => void"
+        },
+        {
+          "name": "open",
+          "required": true,
+          "type": "boolean",
+          "values": ["false", "true"]
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        {
+          "name": "placeholder",
+          "required": false,
+          "type": "string",
+          "defaultValue": "\"Type a command or search…\""
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "React.ReactNode",
+          "defaultValue": "\"Command palette\""
+        },
+        {
+          "name": "trigger",
+          "required": false,
+          "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>"
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "props": [
+        {
+          "name": "as",
+          "required": false,
+          "type": "React.ElementType<any, keyof React.JSX.IntrinsicElements>"
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "ContentEmphasis",
+          "values": ["primary", "secondary"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "ContextMenu",
+      "props": [
+        {
+          "name": "depth",
+          "required": false,
+          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
+          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "defaultValue": "\"1\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+        },
+        { "name": "items", "required": true, "type": "ContextMenuItem[]" },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "trigger",
+          "required": true,
+          "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>"
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Dialog",
+      "props": [
+        { "name": "actions", "required": false, "type": "FormAction[]" },
+        {
+          "name": "children",
+          "required": false,
+          "type": "(React.ReactNode | import(\"@base-ui/react/utils/popups/popupStoreUtils\").PayloadChildRenderFunction<unknown>) & React.ReactNode",
+          "description": "The content of the dialog.\nThis can be a regular React node or a render function that receives the `payload` of the active trigger."
+        },
+        { "name": "childrenEnd", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "closeLabel",
+          "required": false,
+          "type": "React.ReactNode",
+          "defaultValue": "\"Close\""
+        },
+        {
+          "name": "dismissable",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ]
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+        },
+        { "name": "subtitle", "required": false, "type": "React.ReactNode" },
+        { "name": "title", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "trigger",
+          "required": false,
+          "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>"
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Drawer",
+      "props": [
+        { "name": "actions", "required": false, "type": "FormAction[]" },
+        {
+          "name": "children",
+          "required": false,
+          "type": "(React.ReactNode | import(\"@base-ui/react/utils/popups/popupStoreUtils\").PayloadChildRenderFunction<unknown>) & React.ReactNode",
+          "description": "The content of the drawer."
+        },
+        { "name": "childrenEnd", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "closeLabel",
+          "required": false,
+          "type": "React.ReactNode",
+          "defaultValue": "\"Close\""
+        },
+        {
+          "name": "dismissable",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ]
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        { "name": "subtitle", "required": false, "type": "React.ReactNode" },
+        { "name": "title", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "trigger",
+          "required": false,
+          "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>"
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Fade",
+      "props": [
+        {
+          "name": "depth",
+          "required": false,
+          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
+          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+        },
+        {
+          "name": "direction",
+          "required": false,
+          "type": "FadeDirection",
+          "values": [
+            "fade-out-top",
+            "fade-out-right",
+            "fade-out-bottom",
+            "fade-out-left"
+          ],
+          "defaultValue": "\"fade-out-bottom\""
+        },
+        { "name": "style", "required": false, "type": "FadeStyle" }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Field",
+      "props": [
+        {
+          "name": "children",
+          "required": true,
+          "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>"
+        },
+        {
+          "name": "errorMessage",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        { "name": "hint", "required": false, "type": "React.ReactNode" },
+        { "name": "label", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "orientation",
+          "required": false,
+          "type": "FieldOrientation",
+          "values": ["vertical", "horizontal"],
+          "defaultValue": "\"vertical\""
+        }
+      ]
+    },
+    {
+      "name": "FormActions",
+      "props": [],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Heading",
+      "props": [
+        { "name": "childrenEnd", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ]
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+        },
+        { "name": "subtitle", "required": false, "type": "React.ReactNode" },
+        { "name": "title", "required": false, "type": "React.ReactNode" }
+      ]
+    },
+    {
+      "name": "Histogram",
+      "props": [
+        {
+          "name": "animate",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Whether the chart marks animate into view."
+        },
+        { "name": "childrenEnd", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "color",
+          "required": false,
+          "type": "import(\"density-ui/react\").ChartColor",
+          "values": [
+            "chart-1",
+            "chart-2",
+            "chart-3",
+            "chart-4",
+            "chart-5",
+            "chart-6",
+            "positive",
+            "negative",
+            "neutral"
+          ]
+        },
+        { "name": "data", "required": true, "type": "number[]" },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "import(\"density-ui/react\").ChartEmphasis",
+          "values": ["primary", "secondary", "outline", "ghost-primary"],
+          "description": "Controls the Density label color used by visible chart annotations."
+        },
+        { "name": "height", "required": false, "type": "number" },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Outer spacing around the frame; does not affect plotted mark geometry."
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "description": "Controls the Density label size used by visible chart annotations."
+        },
+        {
+          "name": "spark",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"]
+        },
+        { "name": "subtitle", "required": false, "type": "React.ReactNode" },
+        { "name": "title", "required": false, "type": "React.ReactNode" }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Indicator",
+      "props": [
+        {
+          "name": "color",
+          "required": false,
+          "type": "\"destructive\" | \"warning\" | \"success\"",
+          "values": ["destructive", "warning", "success"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
+        },
+        {
+          "name": "indicatorStyle",
+          "required": false,
+          "type": "IndicatorStyle",
+          "values": ["dot", "swatch"],
+          "defaultValue": "\"dot\"",
+          "renderedAs": {
+            "kind": "attribute",
+            "name": "data-dn-indicator-style"
+          }
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Input",
+      "props": [
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "errorMessage",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "fieldOrientation",
+          "required": false,
+          "type": "FieldOrientation",
+          "values": ["vertical", "horizontal"]
+        },
+        { "name": "hint", "required": false, "type": "React.ReactNode" },
+        { "name": "label", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["base-ui"] }
+    },
+    {
+      "name": "Label",
+      "props": [
+        {
+          "name": "as",
+          "required": false,
+          "type": "React.ElementType<any, keyof React.JSX.IntrinsicElements>"
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "LabelEmphasis",
+          "values": [
+            "primary",
+            "secondary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "hoverVisibility",
+          "required": false,
+          "type": "\"always\" | \"hover\" | \"not-hover\"",
+          "values": ["always", "hover", "not-hover"],
+          "defaultValue": "\"always\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-reveal-target" }
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-label-title" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Legend",
+      "props": [
+        { "name": "items", "required": true, "type": "LegendItem[]" },
+        {
+          "name": "legendStyle",
+          "required": false,
+          "type": "IndicatorStyle",
+          "values": ["dot", "swatch"],
+          "defaultValue": "\"swatch\""
+        },
+        {
+          "name": "orientation",
+          "required": false,
+          "type": "LegendOrientation",
+          "values": ["vertical", "horizontal"],
+          "defaultValue": "\"horizontal\"",
+          "renderedAs": {
+            "kind": "attribute",
+            "name": "data-dn-legend-orientation"
+          }
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "LineChart",
+      "props": [
+        {
+          "name": "animate",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Whether the chart marks animate into view."
+        },
+        {
+          "name": "childrenEnd",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode"
+        },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode"
+        },
+        {
+          "name": "color",
+          "required": false,
+          "type": "import(\"density-ui/react\").ChartColor",
+          "values": [
+            "chart-1",
+            "chart-2",
+            "chart-3",
+            "chart-4",
+            "chart-5",
+            "chart-6",
+            "positive",
+            "negative",
+            "neutral"
+          ]
+        },
+        {
+          "name": "data",
+          "required": true,
+          "type": "import(\"density-ui/react\").CartesianChartDatum[]"
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "import(\"density-ui/react\").ChartEmphasis",
+          "values": ["primary", "secondary", "outline", "ghost-primary"],
+          "description": "Controls the Density label color used by visible chart annotations."
+        },
+        { "name": "height", "required": false, "type": "number" },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Outer spacing around the frame; does not affect plotted mark geometry."
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "description": "Controls the Density label size used by visible chart annotations."
+        },
+        {
+          "name": "spark",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"]
+        },
+        {
+          "name": "subtitle",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode"
+        },
+        {
+          "name": "yDomain",
+          "required": false,
+          "type": "import(\"density-ui/react\").CartesianChartYDomain",
+          "values": ["zero", "data"],
+          "description": "Whether the y-axis includes zero or zooms to the padded data range."
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "ListItem",
+      "props": [
+        {
+          "name": "active",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        {
+          "name": "as",
+          "required": false,
+          "type": "React.ElementType<any, keyof React.JSX.IntrinsicElements>"
+        },
+        { "name": "childrenEnd", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        { "name": "subtitle", "required": false, "type": "React.ReactNode" },
+        { "name": "title", "required": true, "type": "React.ReactNode" },
+        { "name": "value", "required": false, "type": "unknown" }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "MacTrafficLights",
+      "props": [
+        {
+          "name": "closeLabel",
+          "required": false,
+          "type": "string",
+          "defaultValue": "\"Close\""
+        },
+        {
+          "name": "minimizeLabel",
+          "required": false,
+          "type": "string",
+          "defaultValue": "\"Minimize\""
+        },
+        {
+          "name": "onClose",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement>"
+        },
+        {
+          "name": "onMinimize",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement>"
+        },
+        {
+          "name": "onZoom",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement>"
+        },
+        {
+          "name": "variant",
+          "required": false,
+          "type": "MacTrafficLightsVariant",
+          "values": ["color", "gray"],
+          "defaultValue": "\"color\"",
+          "renderedAs": {
+            "kind": "attribute",
+            "name": "data-dn-mac-traffic-lights-variant"
+          }
+        },
+        {
+          "name": "zoomLabel",
+          "required": false,
+          "type": "string",
+          "defaultValue": "\"Zoom\""
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Navigation",
+      "props": [
+        { "name": "activeId", "required": true, "type": "string" },
+        {
+          "name": "depth",
+          "required": false,
+          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
+          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+        },
+        {
+          "name": "gap",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-gap" }
+        },
+        { "name": "items", "required": true, "type": "NavigationItem[]" },
+        {
+          "name": "onActiveIdChange",
+          "required": false,
+          "type": "(id: string) => void"
+        },
+        {
+          "name": "orientation",
+          "required": false,
+          "type": "NavigationOrientation",
+          "values": ["vertical", "horizontal"],
+          "defaultValue": "\"horizontal\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "variant",
+          "required": false,
+          "type": "NavigationVariant",
+          "values": ["button", "physical-tab", "underline-tabs"],
+          "defaultValue": "\"button\""
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "NumberAnimation",
+      "props": [
+        {
+          "name": "animate",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"]
+        },
+        { "name": "animationKey", "required": false, "type": "React.Key" },
+        { "name": "value", "required": true, "type": "number" }
+      ]
+    },
+    {
+      "name": "Pagination",
+      "props": [
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ]
+        },
+        {
+          "name": "onPageChange",
+          "required": true,
+          "type": "(page: number) => void"
+        },
+        { "name": "page", "required": true, "type": "number" },
+        {
+          "name": "showFirstLast",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        {
+          "name": "showNumbers",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+        },
+        { "name": "totalPages", "required": true, "type": "number" }
+      ]
+    },
+    {
+      "name": "Panel",
+      "props": [
+        {
+          "name": "border",
+          "required": false,
+          "type": "\"none\" | \"border\"",
+          "values": ["none", "border"],
+          "defaultValue": "\"none\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
+        },
+        {
+          "name": "depth",
+          "required": false,
+          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
+          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "defaultValue": "\"1\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+        },
+        {
+          "name": "dismissable",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ]
+        },
+        {
+          "name": "gap",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"]
+        },
+        {
+          "name": "nativeTitle",
+          "required": false,
+          "type": "string",
+          "renderedAs": { "kind": "attribute", "name": "title" }
+        },
+        { "name": "onDismiss", "required": false, "type": "() => void" },
+        {
+          "name": "orientation",
+          "required": false,
+          "type": "PanelOrientation",
+          "values": ["vertical", "horizontal"],
+          "defaultValue": "\"vertical\"",
+          "renderedAs": { "kind": "style", "name": "flex-direction" }
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        {
+          "name": "scroll",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        {
+          "name": "scrollAnchor",
+          "required": false,
+          "type": "ScrollAreaScrollAnchor",
+          "values": ["top", "bottom"]
+        },
+        {
+          "name": "scrollbarVisibility",
+          "required": false,
+          "type": "ScrollAreaScrollbarVisibility",
+          "values": ["always", "hover"],
+          "defaultValue": "\"hover\""
+        },
+        {
+          "name": "showReturnToBottom",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"]
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "PieChart",
+      "props": [
+        { "name": "childrenEnd", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "data",
+          "required": true,
+          "type": "import(\"density-ui/react\").ValueChartDatum[]"
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "import(\"density-ui/react\").ChartEmphasis",
+          "values": ["primary", "secondary", "outline", "ghost-primary"],
+          "description": "Controls the Density label color used by visible chart annotations."
+        },
+        { "name": "height", "required": false, "type": "number" },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Outer spacing around the frame; does not affect plotted mark geometry."
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "description": "Controls the Density label size used by visible chart annotations."
+        },
+        {
+          "name": "spark",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        { "name": "subtitle", "required": false, "type": "React.ReactNode" },
+        { "name": "title", "required": false, "type": "React.ReactNode" }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Popover",
+      "props": [
+        {
+          "name": "children",
+          "required": false,
+          "type": "(React.ReactNode | import(\"@base-ui/react/utils/popups/popupStoreUtils\").PayloadChildRenderFunction<unknown>) & React.ReactNode",
+          "description": "The content of the popover.\nThis can be a regular React node or a render function that receives the `payload` of the active trigger."
+        },
+        { "name": "closeLabel", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "dismissable",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        { "name": "subtitle", "required": false, "type": "React.ReactNode" },
+        { "name": "title", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "trigger",
+          "required": true,
+          "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>"
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "PreviewCard",
+      "props": [
+        {
+          "name": "children",
+          "required": false,
+          "type": "(React.ReactNode | import(\"@base-ui/react/utils/popups/popupStoreUtils\").PayloadChildRenderFunction<unknown>) & React.ReactNode",
+          "description": "The content of the preview card.\nThis can be a regular React node or a render function that receives the `payload` of the active trigger."
+        },
+        {
+          "name": "dismissable",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        { "name": "onDismiss", "required": false, "type": "() => void" },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        { "name": "subtitle", "required": false, "type": "React.ReactNode" },
+        { "name": "title", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "trigger",
+          "required": true,
+          "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>"
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Progress",
+      "props": [
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        { "name": "label", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "showValue",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "RadioGroup",
+      "props": [
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ]
+        },
+        {
+          "name": "errorMessage",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "fieldOrientation",
+          "required": false,
+          "type": "FieldOrientation",
+          "values": ["vertical", "horizontal"]
+        },
+        { "name": "hint", "required": false, "type": "React.ReactNode" },
+        { "name": "items", "required": true, "type": "RadioItem[]" },
+        { "name": "label", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "ResizeRail",
+      "props": [
+        {
+          "name": "orientation",
+          "required": false,
+          "type": "ResizeRailOrientation",
+          "values": ["vertical", "horizontal"],
+          "description": "The visible rail direction. Vertical rails separate side-by-side panels.",
+          "defaultValue": "\"vertical\"",
+          "renderedAs": {
+            "kind": "attribute",
+            "name": "data-dn-resize-rail-orientation"
+          }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "ScatterPlot",
+      "props": [
+        {
+          "name": "childrenEnd",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode"
+        },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode"
+        },
+        {
+          "name": "color",
+          "required": false,
+          "type": "import(\"density-ui/react\").ChartColor",
+          "values": [
+            "chart-1",
+            "chart-2",
+            "chart-3",
+            "chart-4",
+            "chart-5",
+            "chart-6",
+            "positive",
+            "negative",
+            "neutral"
+          ]
+        },
+        {
+          "name": "data",
+          "required": true,
+          "type": "import(\"density-ui/react\").CartesianChartDatum[]"
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "import(\"density-ui/react\").ChartEmphasis",
+          "values": ["primary", "secondary", "outline", "ghost-primary"],
+          "description": "Controls the Density label color used by visible chart annotations."
+        },
+        { "name": "height", "required": false, "type": "number" },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Outer spacing around the frame; does not affect plotted mark geometry."
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "description": "Controls the Density label size used by visible chart annotations."
+        },
+        {
+          "name": "spark",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"]
+        },
+        {
+          "name": "subtitle",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode"
+        },
+        {
+          "name": "yDomain",
+          "required": false,
+          "type": "import(\"density-ui/react\").CartesianChartYDomain",
+          "values": ["zero", "data"],
+          "description": "Whether the y-axis includes zero or zooms to the padded data range."
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "ScrollArea",
+      "props": [
+        { "name": "children", "required": true, "type": "React.ReactNode" },
+        {
+          "name": "orientation",
+          "required": false,
+          "type": "ScrollAreaOrientation",
+          "values": ["vertical", "horizontal", "both"],
+          "defaultValue": "\"vertical\""
+        },
+        {
+          "name": "scrollAnchor",
+          "required": false,
+          "type": "ScrollAreaScrollAnchor",
+          "values": ["top", "bottom"],
+          "defaultValue": "\"top\""
+        },
+        {
+          "name": "scrollbarVisibility",
+          "required": false,
+          "type": "ScrollAreaScrollbarVisibility",
+          "values": ["always", "hover"],
+          "defaultValue": "\"hover\""
+        },
+        {
+          "name": "showReturnToBottom",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Select",
+      "props": [
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "errorMessage",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "fieldOrientation",
+          "required": false,
+          "type": "FieldOrientation",
+          "values": ["vertical", "horizontal"]
+        },
+        { "name": "hint", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "icon",
+          "required": false,
+          "type": "React.ReactNode",
+          "defaultValue": "defaultSelectIcon"
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "The id of the Select."
+        },
+        {
+          "name": "items",
+          "required": true,
+          "type": "(readonly import(\"@base-ui/react/internals/resolveValueLabel\").Group<any>[] | Record<string, React.ReactNode> | readonly { label: React.ReactNode; value: any; }[]) & SelectItem[]",
+          "description": "Data structure of the items rendered in the select popup.\nWhen specified, `<Select.Value>` renders the label of the selected item instead of the raw value."
+        },
+        { "name": "label", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Controls the popup surface inset.",
+          "defaultValue": "true",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        { "name": "placeholder", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Separator",
+      "props": [
+        {
+          "name": "orientation",
+          "required": false,
+          "type": "SeparatorOrientation",
+          "values": ["vertical", "horizontal"],
+          "defaultValue": "\"horizontal\"",
+          "renderedAs": { "kind": "attribute", "name": "aria-orientation" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Skeleton",
+      "props": [
+        {
+          "name": "pulse",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Slider",
+      "props": [
+        {
+          "name": "errorMessage",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "fieldOrientation",
+          "required": false,
+          "type": "FieldOrientation",
+          "values": ["vertical", "horizontal"]
+        },
+        { "name": "hint", "required": false, "type": "React.ReactNode" },
+        { "name": "label", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "showValue",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        { "name": "valueLabel", "required": false, "type": "React.ReactNode" }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Spinner",
+      "props": [
+        { "name": "label", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "orientation",
+          "required": false,
+          "type": "SpinnerOrientation",
+          "values": ["vertical", "horizontal"],
+          "defaultValue": "\"horizontal\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Stat",
+      "props": [
+        {
+          "name": "animate",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"]
+        },
+        { "name": "animationKey", "required": false, "type": "React.Key" },
+        {
+          "name": "color",
+          "required": false,
+          "type": "\"destructive\" | \"warning\" | \"success\"",
+          "values": ["destructive", "warning", "success"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "StatEmphasis",
+          "values": ["primary", "secondary"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        { "name": "label", "required": false, "type": "string" },
+        {
+          "name": "monospace",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-font-family" }
+        },
+        {
+          "name": "orientation",
+          "required": false,
+          "type": "StatOrientation",
+          "values": ["vertical", "horizontal"],
+          "defaultValue": "\"horizontal\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        { "name": "unit", "required": false, "type": "string" },
+        { "name": "value", "required": true, "type": "string | number" }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Switch",
+      "props": [
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "errorMessage",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "fieldOrientation",
+          "required": false,
+          "type": "FieldOrientation",
+          "values": ["vertical", "horizontal"]
+        },
+        { "name": "hint", "required": false, "type": "React.ReactNode" },
+        { "name": "label", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Table",
+      "props": [
+        {
+          "name": "border",
+          "required": false,
+          "type": "\"none\" | \"border\"",
+          "values": ["none", "border"],
+          "defaultValue": "\"none\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
+        },
+        {
+          "name": "cellPadding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true"
+        },
+        { "name": "className", "required": false, "type": "string" },
+        { "name": "columns", "required": true, "type": "TableColumn[]" },
+        {
+          "name": "dividers",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-dividers" }
+        },
+        {
+          "name": "hover",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-row-hover" }
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        { "name": "rows", "required": true, "type": "TableRow[]" },
+        {
+          "name": "scrollbarVisibility",
+          "required": false,
+          "type": "ScrollAreaScrollbarVisibility",
+          "values": ["always", "hover"],
+          "defaultValue": "\"hover\""
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        { "name": "style", "required": false, "type": "React.CSSProperties" },
+        {
+          "name": "zebra",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-zebra" }
+        }
+      ]
+    },
+    {
+      "name": "Tabs",
+      "props": [
+        {
+          "name": "depth",
+          "required": false,
+          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
+          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "defaultValue": "\"1\""
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "gap",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-gap" }
+        },
+        { "name": "items", "required": true, "type": "TabsItem[]" },
+        {
+          "name": "listProps",
+          "required": false,
+          "type": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">"
+        },
+        {
+          "name": "listRef",
+          "required": false,
+          "type": "React.Ref<HTMLDivElement>"
+        },
+        {
+          "name": "onItemDismiss",
+          "required": false,
+          "type": "(id: string) => void"
+        },
+        {
+          "name": "onValueChange",
+          "required": false,
+          "type": "(value: string, eventDetails: Parameters<NonNullable<BaseTabsRootProps[\"onValueChange\"]>>[1]) => void"
+        },
+        {
+          "name": "orientation",
+          "required": false,
+          "type": "\"vertical\" | \"horizontal\"",
+          "values": ["vertical", "horizontal"],
+          "defaultValue": "\"horizontal\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "tabStyle",
+          "required": false,
+          "type": "TabsTabStyle",
+          "values": ["button", "block", "underline"],
+          "defaultValue": "\"button\""
+        },
+        { "name": "value", "required": true, "type": "string" }
+      ],
+      "passthrough": { "sources": ["base-ui"] }
+    },
+    {
+      "name": "TextAnimation",
+      "props": [
+        {
+          "name": "animate",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"]
+        },
+        { "name": "animationKey", "required": false, "type": "React.Key" },
+        { "name": "text", "required": true, "type": "string" }
+      ]
+    },
+    {
+      "name": "Textarea",
+      "props": [
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "errorMessage",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "fieldOrientation",
+          "required": false,
+          "type": "FieldOrientation",
+          "values": ["vertical", "horizontal"]
+        },
+        { "name": "hint", "required": false, "type": "React.ReactNode" },
+        { "name": "label", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Timeline",
+      "props": [
+        { "name": "items", "required": true, "type": "TimelineItem[]" },
+        {
+          "name": "showHairline",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Toast",
+      "props": [
+        { "name": "childrenEnd", "required": false, "type": "ReactNode" },
+        { "name": "childrenStart", "required": false, "type": "ReactNode" },
+        {
+          "name": "color",
+          "required": false,
+          "type": "\"destructive\" | \"warning\" | \"success\"",
+          "values": ["destructive", "warning", "success"]
+        },
+        {
+          "name": "depth",
+          "required": false,
+          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
+          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "defaultValue": "\"4\""
+        },
+        {
+          "name": "dismissable",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        {
+          "name": "onOpenChange",
+          "required": false,
+          "type": "(open: boolean) => void"
+        },
+        {
+          "name": "open",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+        },
+        { "name": "subtitle", "required": false, "type": "ReactNode" },
+        { "name": "title", "required": true, "type": "ReactNode" }
+      ]
+    },
+    {
+      "name": "Toggle",
+      "props": [
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["base-ui"] }
+    },
+    {
+      "name": "ToggleGroup",
+      "props": [
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["base-ui"] }
+    },
+    {
+      "name": "Toolbar",
+      "props": [
+        {
+          "name": "border",
+          "required": false,
+          "type": "\"none\" | \"border\"",
+          "values": ["none", "border"],
+          "defaultValue": "\"none\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
+        },
+        { "name": "childrenEnd", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "childrenMiddle",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "depth",
+          "required": false,
+          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
+          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+        },
+        {
+          "name": "orientation",
+          "required": false,
+          "type": "ToolbarOrientation",
+          "values": ["vertical", "horizontal"],
+          "defaultValue": "\"horizontal\""
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Tooltip",
+      "props": [
+        { "name": "content", "required": true, "type": "React.ReactNode" },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        {
+          "name": "trigger",
+          "required": true,
+          "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>"
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Tree",
+      "props": [
+        { "name": "className", "required": false, "type": "string" },
+        {
+          "name": "expandedIds",
+          "required": false,
+          "type": "string[]",
+          "defaultValue": "[]",
+          "renderedAs": { "kind": "attribute", "name": "data-expanded" }
+        },
+        { "name": "items", "required": true, "type": "TreeItem[]" },
+        {
+          "name": "onExpandedIdsChange",
+          "required": false,
+          "type": "(expandedIds: string[]) => void"
+        },
+        {
+          "name": "onSelectedIdChange",
+          "required": false,
+          "type": "(selectedId: string | undefined) => void"
+        },
+        {
+          "name": "rowStyle",
+          "required": false,
+          "type": "React.CSSProperties"
+        },
+        {
+          "name": "selectedId",
+          "required": false,
+          "type": "string",
+          "renderedAs": { "kind": "attribute", "name": "data-selected" }
+        },
+        {
+          "name": "showChildHairline",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"]
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        { "name": "style", "required": false, "type": "React.CSSProperties" }
+      ]
+    },
+    {
+      "name": "View",
+      "props": [
+        {
+          "name": "align",
+          "required": false,
+          "type": "\"center\" | \"start\" | \"end\" | \"stretch\" | \"baseline\"",
+          "values": ["center", "start", "end", "stretch", "baseline"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-align" }
+        },
+        {
+          "name": "depth",
+          "required": false,
+          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
+          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "gap",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-gap" }
+        },
+        {
+          "name": "hoverVisibility",
+          "required": false,
+          "type": "\"always\" | \"hover\" | \"not-hover\"",
+          "values": ["always", "hover", "not-hover"],
+          "defaultValue": "\"always\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-reveal-target" }
+        },
+        {
+          "name": "justify",
+          "required": false,
+          "type": "\"center\" | \"start\" | \"end\" | \"between\" | \"around\" | \"evenly\"",
+          "values": ["center", "start", "end", "between", "around", "evenly"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-justify" }
+        },
+        {
+          "name": "layout",
+          "required": false,
+          "type": "\"grid\" | \"flex\"",
+          "values": ["grid", "flex"],
+          "defaultValue": "\"flex\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-layout" }
+        },
+        {
+          "name": "orientation",
+          "required": false,
+          "type": "\"vertical\" | \"horizontal\"",
+          "values": ["vertical", "horizontal"],
+          "defaultValue": "\"vertical\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+        },
+        {
+          "name": "wrap",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-wrap" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "Window",
+      "props": [
+        {
+          "name": "dismissable",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        { "name": "onDismiss", "required": false, "type": "() => void" },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "function-or-object-prop",
+      "component": "AreaChart",
+      "prop": "data",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "BarChart",
+      "prop": "data",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Histogram",
+      "prop": "data",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "LineChart",
+      "prop": "data",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "PieChart",
+      "prop": "data",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "ScatterPlot",
+      "prop": "data",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Accordion",
+      "prop": "items",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "AlertDialog",
+      "prop": "actions",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Alert",
+      "prop": "onOpenChange",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Badge",
+      "prop": "onDismiss",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Breadcrumb",
+      "prop": "items",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "CheckboxGroup",
+      "prop": "items",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Combobox",
+      "prop": "items",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Command",
+      "prop": "items",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Command",
+      "prop": "onOpenChange",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Command",
+      "prop": "onInputValueChange",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "ContextMenu",
+      "prop": "items",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Dialog",
+      "prop": "actions",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Legend",
+      "prop": "items",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Drawer",
+      "prop": "actions",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "MacTrafficLights",
+      "prop": "onClose",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "MacTrafficLights",
+      "prop": "onMinimize",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "MacTrafficLights",
+      "prop": "onZoom",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Window",
+      "prop": "onDismiss",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Tabs",
+      "prop": "items",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Tabs",
+      "prop": "onValueChange",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Tabs",
+      "prop": "onItemDismiss",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Navigation",
+      "prop": "items",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Navigation",
+      "prop": "onActiveIdChange",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Panel",
+      "prop": "onDismiss",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Pagination",
+      "prop": "onPageChange",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "PreviewCard",
+      "prop": "onDismiss",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "RadioGroup",
+      "prop": "items",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Select",
+      "prop": "items",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Toast",
+      "prop": "onOpenChange",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Timeline",
+      "prop": "items",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Tree",
+      "prop": "items",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Tree",
+      "prop": "expandedIds",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Tree",
+      "prop": "onSelectedIdChange",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Tree",
+      "prop": "onExpandedIdsChange",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Table",
+      "prop": "columns",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Table",
+      "prop": "rows",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    }
+  ]
+}

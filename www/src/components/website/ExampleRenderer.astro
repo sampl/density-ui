@@ -1,0 +1,46 @@
+---
+import {
+  AiChatAppExample,
+  ContentDashboardExample,
+  DawExample,
+  DatabaseAdminExample,
+  IdeExample,
+  MetricsDashboardExample,
+  StockTradingExample,
+  VideoEditorExample,
+} from "examples";
+import type { ExampleId } from "@/examples";
+
+interface Props {
+  id: ExampleId;
+  hydrate?: boolean;
+}
+
+const { id, hydrate = false } = Astro.props;
+---
+
+<div class="full-app-example-depth" data-dn-depth="1">
+  <!-- Astro needs direct static component references for client:load, so registry lookup cannot drive hydrated rendering. -->
+  {id === "code-editor-ide" &&
+    (hydrate ? <IdeExample client:load /> : <IdeExample />)}
+  {id === "digital-audio-workstation" &&
+    (hydrate ? <DawExample client:load /> : <DawExample />)}
+  {id === "video-editor" &&
+    (hydrate ? <VideoEditorExample client:load /> : <VideoEditorExample />)}
+  {id === "stock-trading-tool" &&
+    (hydrate ? <StockTradingExample client:load /> : <StockTradingExample />)}
+  {id === "ai-chat-app" &&
+    (hydrate ? <AiChatAppExample client:load /> : <AiChatAppExample />)}
+  {id === "metrics-dashboard" &&
+    (hydrate ? <MetricsDashboardExample client:load /> : <MetricsDashboardExample />)}
+  {id === "content-dashboard-cms" &&
+    (hydrate ? <ContentDashboardExample client:load /> : <ContentDashboardExample />)}
+  {id === "database-administration" &&
+    (hydrate ? <DatabaseAdminExample client:load /> : <DatabaseAdminExample />)}
+</div>
+
+<style>
+  .full-app-example-depth {
+    width: 100%;
+  }
+</style>

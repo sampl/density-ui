@@ -1,0 +1,121 @@
+import * as React from "react";
+import { Button, Command, Label, Separator, View } from "density-ui/react";
+import getComponentDefaultProps from "./componentDefaultProps";
+import { componentPreviewRegistry } from "./componentPreviewRegistry";
+import { getComponentPreviewVariantRows } from "./componentPreviewVariants";
+
+const wideComponentIds = new Set([
+  "area-chart",
+  "bar-chart",
+  "histogram",
+  "line-chart",
+  "pie-chart",
+  "scatter-plot",
+  "view",
+]);
+
+const fadePreviewStyle: React.CSSProperties = {
+  background: "var(--dn-color-depth-3)",
+  minHeight: "8rem",
+  minWidth: "16rem",
+  overflow: "hidden",
+  position: "relative",
+  width: "16rem",
+};
+
+/** Renders one gallery route using its registered component, fixtures, and variants. */
+export function ComponentPreview({ id }: { id: string }) {
+  if (id === "command") return <CommandPreviewFixture />;
+
+  const Component = componentPreviewRegistry[id];
+  if (!Component) return <p>Demo registration is missing.</p>;
+  const hasWideInstances = wideComponentIds.has(id);
+  const hasFadeInstances = id === "fade";
+
+  return (
+    <View gap="lg" padding={false}>
+      {getComponentPreviewVariantRows(id).map((variant, index) => {
+        const isButtonColorMatrix =
+          id === "button" && variant.label === "color";
+
+        return (
+          <View
+            aria-label={variant.label}
+            data-gallery-variant=""
+            gap="sm"
+            key={variant.label}
+            padding={false}
+          >
+            {index > 0 ? <Separator /> : null}
+            <Label title size="xl">
+              {variant.label}
+            </Label>
+            <View
+              align="start"
+              gap="lg"
+              layout={isButtonColorMatrix ? "grid" : "flex"}
+              orientation={isButtonColorMatrix ? undefined : "horizontal"}
+              padding={false}
+              style={
+                isButtonColorMatrix
+                  ? { gridTemplateColumns: "repeat(6, minmax(0, 1fr))" }
+                  : undefined
+              }
+              wrap={!isButtonColorMatrix}
+            >
+              {variant.values.map((value) => (
+                <View
+                  gap="xs"
+                  key={value.label}
+                  padding={false}
+                  style={
+                    hasFadeInstances
+                      ? fadePreviewStyle
+                      : hasWideInstances
+                        ? { flex: "1 1 100%", minWidth: 0 }
+                        : isButtonColorMatrix
+                          ? { minWidth: 0, width: "auto" }
+                          : { minWidth: "max-content", width: "auto" }
+                  }
+                >
+                  <Label size="xs" emphasis="ghost-tertiary">
+                    {value.label}
+                  </Label>
+                  {React.createElement(Component, {
+                    ...getComponentDefaultProps(id),
+                    ...value.props,
+                  })}
+                </View>
+              ))}
+            </View>
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+function CommandPreviewFixture() {
+  const [open, setOpen] = React.useState(false);
+  const [inputValue, setInputValue] = React.useState("");
+
+  return (
+    <Command
+      inputValue={inputValue}
+      items={[
+        {
+          id: "actions",
+          label: "Actions",
+          items: [
+            { id: "open", label: "Open project", onSelect: () => {} },
+            { id: "settings", label: "Settings", onSelect: () => {} },
+          ],
+        },
+      ]}
+      onInputValueChange={setInputValue}
+      onOpenChange={setOpen}
+      open={open}
+      trigger={<Button>Open</Button>}
+    />
+  );
+}

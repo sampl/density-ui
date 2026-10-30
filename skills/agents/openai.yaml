@@ -1,0 +1,4 @@
+interface:
+  display_name: "Density UI"
+  short_description: "Build interfaces with Density core and React"
+  default_prompt: "Use $density-ui to help with Density UI."

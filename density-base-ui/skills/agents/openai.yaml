@@ -1,4 +1,0 @@
-interface:
-  display_name: Density Base UI
-  short_description: Install, convert, and build React UI with Density.
-  default_prompt: Use $density-base-ui to help with Density UI.
