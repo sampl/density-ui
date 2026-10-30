@@ -50,6 +50,55 @@ test("catalog includes all eight examples with the intended secret classificatio
   );
 });
 
+test("preview browser exposes example selection and dark mode together above the selected example", async () => {
+  const { default: ExampleBrowser } = await viteServer.ssrLoadModule(
+    "/src/ExampleBrowser.tsx",
+  );
+  const markup = renderToStaticMarkup(createElement(ExampleBrowser));
+  const controlsStart = markup.indexOf('aria-label="Example controls"');
+  const previewStart = markup.indexOf('class="example-preview"');
+  const controls = markup.slice(controlsStart, previewStart);
+
+  assert.ok(controlsStart >= 0, "preview has a named top control bar");
+  assert.ok(previewStart > controlsStart, "example follows its controls");
+  assert.match(controls, /role="combobox"/);
+  // cspell:ignore labelledby
+  assert.match(controls, /aria-labelledby="example-picker-label"/);
+  assert.match(
+    controls,
+    /<span id="example-picker-label" hidden="">Example<\/span>/,
+  );
+  assert.doesNotMatch(controls, /dn-base-ui-field-label/);
+  assert.match(controls, /Code editor \(IDE\)/);
+  assert.match(controls, /Dark mode/);
+  assert.match(controls, /aria-checked="true"/);
+  assert.match(markup.slice(previewStart), /data-dn-color-mode="dark"/);
+  assert.match(markup.slice(previewStart), /aria-label="IDE command example"/);
+  assert.doesNotMatch(markup, /example-list/);
+});
+
+test("preview sidebar includes every example and marks the selected example", async () => {
+  const { default: ExampleBrowser } = await viteServer.ssrLoadModule(
+    "/src/ExampleBrowser.tsx",
+  );
+  const markup = renderToStaticMarkup(createElement(ExampleBrowser));
+  const sidebarLabel = markup.indexOf('aria-label="Examples"');
+  const sidebarStart = markup.lastIndexOf("<nav", sidebarLabel);
+  const sidebar = markup.slice(
+    sidebarStart,
+    markup.indexOf("</nav>", sidebarStart),
+  );
+
+  assert.ok(sidebarStart >= 0, "preview has named example navigation");
+  assert.equal(sidebar.match(/<button /g)?.length, 8);
+  assert.equal(sidebar.match(/aria-current="page"/g)?.length, 1);
+  assert.match(sidebar, /aria-current="page"[^>]*>.*?Code editor \(IDE\)/);
+  for (const example of examplesModule.allExamples) {
+    const title = example.secret ? `${example.title} (Secret)` : example.title;
+    assert.ok(sidebar.includes(title), `sidebar includes ${title}`);
+  }
+});
+
 test("all status content inherits ghost-tertiary emphasis", async () => {
   for (const { examplePath, statusAriaLabel } of [
     {

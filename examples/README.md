@@ -7,7 +7,8 @@
 
 - Run `pnpm start` from this package to browse every example on its own dev site. The dev and build commands prepare the compiled root Density package first; rebuild it after library changes rather than adding source aliases.
 - This internal development dashboard is for checking complete product examples only, not individual component changes or styles.
-- It shows public and secret examples in separate Live and Secret lists.
+- At widths of 1100px and above, choose an example from the sidebar. Below 1100px, use the top-bar select beside the dark mode toggle. Both controls share the selected example and mark secret examples.
+- The preview wraps the selected example's natural dimensions with 2rem of padding on every side. Examples retain their own aspect ratios and fill the available width; the page scrolls when needed.
 
 ## Architecture
 
