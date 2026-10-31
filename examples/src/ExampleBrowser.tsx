@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   Checkbox,
+  Label,
   Navigation,
   Select,
   View,
@@ -28,11 +29,6 @@ const exampleGroups: SelectGroup[] = [
       })),
   },
 ];
-
-const navigationItems = allExamples.map((example) => ({
-  id: example.id,
-  label: example.secret ? `${example.title} (Secret)` : example.title,
-}));
 
 export default function ExampleBrowser() {
   const [selectedExampleId, setSelectedExampleId] = useState<
@@ -90,14 +86,27 @@ export default function ExampleBrowser() {
         </Checkbox>
       </View>
       <div className="example-workspace">
-        <Navigation
-          aria-label="Examples"
-          className="example-sidebar"
-          orientation="vertical"
-          activeId={selectedExample.id}
-          onActiveIdChange={setSelectedExampleId}
-          items={navigationItems}
-        />
+        <aside aria-label="Examples" className="example-sidebar">
+          <View padding={false} gap="xl">
+            {exampleGroups.map((group, index) => (
+              <View key={index} padding={false}>
+                <Label as="h2" id={`example-group-${index}`} title>
+                  {group.label}
+                </Label>
+                <Navigation
+                  aria-labelledby={`example-group-${index}`}
+                  orientation="vertical"
+                  activeId={selectedExample.id}
+                  onActiveIdChange={setSelectedExampleId}
+                  items={group.items.map((item) => ({
+                    id: item.value,
+                    label: item.label,
+                  }))}
+                />
+              </View>
+            ))}
+          </View>
+        </aside>
         <section
           aria-label={selectedExample.title}
           className="example-preview"

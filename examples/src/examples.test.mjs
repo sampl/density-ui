@@ -52,12 +52,16 @@ test("catalog includes all eight examples with the intended secret classificatio
   );
 });
 
-test("public examples author Density presentation through React props", () => {
+test("all examples author Density presentation through React props", () => {
   for (const fileName of [
     "AiChatAppExample.tsx",
     "IdeExample.tsx",
     "MetricsDashboardExample.tsx",
     "StockTradingExample.tsx",
+    "DawExample.tsx",
+    "VideoEditorExample.tsx",
+    "ContentDashboardExample.tsx",
+    "DatabaseAdminExample.tsx",
   ]) {
     const source = ts.createSourceFile(
       fileName,
@@ -97,6 +101,48 @@ test("public examples retain their named surfaces and application content", () =
       `${id} retains its application content`,
     );
   }
+});
+
+test("private examples retain named controls and semantic content", () => {
+  const markupFor = (id) => {
+    const Example = examplesModule.allExamples.find(
+      (example) => example.id === id,
+    ).component;
+    return renderToStaticMarkup(createElement(Example));
+  };
+  const daw = markupFor("digital-audio-workstation");
+  assert.match(daw, /aria-label="Audio workstation DAW example"/);
+  assert.match(daw, /aria-label="Transport controls"/);
+  assert.equal(daw.match(/aria-pressed="true"/g)?.length, 2);
+  assert.match(daw, /aria-label="Effects chain"/);
+  assert.match(daw, /Drums region/);
+
+  const video = markupFor("video-editor");
+  assert.match(video, /aria-label="Media folders"/);
+  assert.match(
+    video,
+    /<video[^>]*muted=""[^>]*playsInline=""[^>]*aria-label="Video preview"/,
+  );
+  assert.match(video, /aria-label="Preview transport controls"/);
+  assert.match(video, /Voiceover/);
+
+  const content = markupFor("content-dashboard-cms");
+  assert.match(
+    content,
+    /<section[^>]*aria-label="Content dashboard CMS example"/,
+  );
+  assert.match(content, /aria-label="Search articles"/);
+  assert.match(content, /<main[ >]/);
+  assert.match(content, /<label[^>]*>[\s\S]*?<input[^>]*type="file"/);
+  assert.match(content, /aria-label="Article preview"/);
+
+  const database = markupFor("database-administration");
+  assert.match(database, /aria-label="Database views"/);
+  assert.match(database, /aria-label="Database schema"/);
+  assert.match(database, /<main[ >]/);
+  assert.match(database, /<aside[ >]/);
+  assert.match(database, /<th scope="row">/);
+  assert.match(database, /aria-label="Results pagination"/);
 });
 
 test("trading preserves ticker selection and signed semantic changes", () => {
@@ -157,19 +203,24 @@ test("preview sidebar includes every example and marks the selected example", as
   );
   const markup = renderToStaticMarkup(createElement(ExampleBrowser));
   const sidebarLabel = markup.indexOf('aria-label="Examples"');
-  const sidebarStart = markup.lastIndexOf("<nav", sidebarLabel);
+  const sidebarStart = markup.lastIndexOf("<aside", sidebarLabel);
   const sidebar = markup.slice(
     sidebarStart,
-    markup.indexOf("</nav>", sidebarStart),
+    markup.indexOf("</aside>", sidebarStart),
   );
 
-  assert.ok(sidebarStart >= 0, "preview has named example navigation");
+  assert.ok(sidebarStart >= 0, "preview has named example sidebar");
+  assert.equal(sidebar.match(/<nav /g)?.length, 2);
+  assert.match(sidebar, /<h2[^>]*>Public<\/h2>/);
+  assert.match(sidebar, /<h2[^>]*>Secret<\/h2>/);
   assert.equal(sidebar.match(/<button /g)?.length, 8);
   assert.equal(sidebar.match(/aria-current="page"/g)?.length, 1);
   assert.match(sidebar, /aria-current="page"[^>]*>.*?Code editor \(IDE\)/);
   for (const example of examplesModule.allExamples) {
-    const title = example.secret ? `${example.title} (Secret)` : example.title;
-    assert.ok(sidebar.includes(title), `sidebar includes ${title}`);
+    assert.ok(
+      sidebar.includes(example.title),
+      `sidebar includes ${example.title}`,
+    );
   }
 });
 

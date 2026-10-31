@@ -191,19 +191,8 @@ export default function DatabaseAdminExample() {
   const [selectedId, setSelectedId] = useState<string | undefined>("customers");
 
   return (
-    <Panel
-      border="border"
-      gap="none"
-      padding={false}
-      data-dn-layout="grid"
-      style={styles.shell}
-    >
-      <div
-        data-dn-layout="grid"
-        data-dn-padding="false"
-        data-dn-gap="none"
-        style={styles.workspace}
-      >
+    <Panel border="border" gap="none" padding={false} style={styles.shell}>
+      <View layout="grid" padding={false} gap="none" style={styles.workspace}>
         <Toolbar
           aria-label="Database views"
           orientation="vertical"
@@ -244,10 +233,10 @@ export default function DatabaseAdminExample() {
             </>
           }
           childrenEnd={
-            <div
-              data-dn-layout="grid"
-              data-dn-gap="md"
-              data-dn-padding="false"
+            <View
+              layout="grid"
+              gap="md"
+              padding={false}
               style={styles.globalNavFooter}
             >
               <Button
@@ -259,7 +248,7 @@ export default function DatabaseAdminExample() {
               >
                 <Settings aria-hidden="true" size={16} strokeWidth={1.75} />
               </Button>
-            </div>
+            </View>
           }
         />
 
@@ -267,7 +256,6 @@ export default function DatabaseAdminExample() {
           depth="3"
           padding={false}
           role="complementary"
-          data-dn-layout="grid"
           style={styles.sidebar}
         >
           <div style={styles.sidebarHeader}>
@@ -301,17 +289,12 @@ export default function DatabaseAdminExample() {
         </Panel>
         <ResizeRail orientation="vertical" />
 
-        <main
-          data-dn-layout="grid"
-          data-dn-padding="false"
-          data-dn-gap="none"
-          style={styles.mainArea}
-        >
+        <main style={styles.mainArea}>
           <Panel border="border" padding={false} style={styles.queryPanel}>
-            <div
-              data-dn-layout="grid"
-              data-dn-padding="false"
-              data-dn-gap="none"
+            <View
+              layout="grid"
+              padding={false}
+              gap="none"
               style={styles.queryBuilder}
             >
               <View
@@ -330,16 +313,16 @@ export default function DatabaseAdminExample() {
                       id: "build-query",
                       label: "Build Query",
                       content: (
-                        <div
-                          data-dn-layout="grid"
-                          data-dn-gap="xl"
-                          data-dn-padding="false"
+                        <View
+                          layout="grid"
+                          gap="xl"
+                          padding={false}
                           style={styles.queryBody}
                         >
-                          <div
-                            data-dn-layout="grid"
-                            data-dn-align="center"
-                            data-dn-padding="false"
+                          <View
+                            layout="grid"
+                            align="center"
+                            padding={false}
                             style={styles.queryLine}
                           >
                             <Label title>Select</Label>
@@ -350,11 +333,11 @@ export default function DatabaseAdminExample() {
                             >
                               id, name, email, plan, status
                             </Button>
-                          </div>
-                          <div
-                            data-dn-layout="grid"
-                            data-dn-align="center"
-                            data-dn-padding="false"
+                          </View>
+                          <View
+                            layout="grid"
+                            align="center"
+                            padding={false}
                             style={styles.queryLine}
                           >
                             <Label title>From</Label>
@@ -371,11 +354,11 @@ export default function DatabaseAdminExample() {
                               ]}
                               size="sm"
                             />
-                          </div>
-                          <div
-                            data-dn-layout="grid"
-                            data-dn-align="center"
-                            data-dn-padding="false"
+                          </View>
+                          <View
+                            layout="grid"
+                            align="center"
+                            padding={false}
                             style={styles.queryLine}
                           >
                             <Label title>Where</Label>
@@ -413,8 +396,8 @@ export default function DatabaseAdminExample() {
                                 size="sm"
                               />
                             </View>
-                          </div>
-                        </div>
+                          </View>
+                        </View>
                       ),
                     },
                     { id: "sql", label: "SQL", content: null, disabled: true },
@@ -430,17 +413,12 @@ export default function DatabaseAdminExample() {
                   <Columns3 aria-hidden="true" size={16} strokeWidth={1.75} />
                 </Button>
               </View>
-            </div>
+            </View>
           </Panel>
 
           <ResizeRail orientation="horizontal" />
 
-          <Panel
-            border="border"
-            padding={true}
-            data-dn-layout="grid"
-            style={styles.tablePanel}
-          >
+          <Panel border="border" padding={true} style={styles.tablePanel}>
             <View
               align="center"
               justify="between"
@@ -506,18 +484,13 @@ export default function DatabaseAdminExample() {
 
         <ResizeRail orientation="vertical" />
 
-        <aside
-          data-dn-layout="grid"
-          data-dn-padding="false"
-          data-dn-gap="none"
-          style={styles.recordInspector}
-        >
-          <div
-            data-dn-layout="flex"
-            data-dn-align="center"
-            data-dn-justify="between"
-            data-dn-padding="false"
-            data-dn-gap="none"
+        <aside style={styles.recordInspector}>
+          <View
+            orientation="horizontal"
+            align="center"
+            justify="between"
+            padding={false}
+            gap="none"
             style={styles.inspectorHeader}
           >
             <strong>Maya Chen</strong>
@@ -531,14 +504,15 @@ export default function DatabaseAdminExample() {
             >
               <X aria-hidden="true" size={16} strokeWidth={1.75} />
             </Button>
-          </div>
-          <div style={styles.properties}>
-            <table
-              data-dn-emphasis="secondary"
-
-              data-dn-size="sm"
-              style={styles.table}
-            >
+          </View>
+          <View
+            emphasis="secondary"
+            size="sm"
+            gap="none"
+            padding={false}
+            style={styles.properties}
+          >
+            <table style={styles.table}>
               <tbody>
                 {[
                   ["Customer ID", "CUS-1042"],
@@ -555,15 +529,17 @@ export default function DatabaseAdminExample() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </View>
         </aside>
-      </div>
+      </View>
     </Panel>
   );
 }
 
+// Keep native main/aside landmarks and row-heading table semantics alongside layout components.
 const styles = {
   shell: {
+    display: "grid",
     aspectRatio: "16 / 9",
     boxSizing: "border-box",
     gridTemplateRows: "minmax(0, 1fr)",
@@ -577,6 +553,7 @@ const styles = {
   },
   globalNavigation: { borderRight: "1px solid var(--dn-color-border)" },
   sidebar: {
+    display: "grid",
     gridTemplateRows: "auto minmax(0, 1fr) auto",
     minHeight: 0,
     minWidth: "15rem",
@@ -598,6 +575,8 @@ const styles = {
     padding: "0.125rem 0.375rem 0.375rem",
   },
   mainArea: {
+    display: "grid",
+    gap: 0,
     background: "var(--dn-color-surface-raised)",
     gridTemplateRows: "minmax(13rem, 0.8fr) auto minmax(0, 1.2fr)",
     minHeight: 0,
@@ -624,6 +603,7 @@ const styles = {
     padding: "0.625rem 0.75rem",
   },
   tablePanel: {
+    display: "grid",
     borderTop: "none",
     gridTemplateRows: "auto minmax(0, 1fr)",
     minHeight: 0,
@@ -639,8 +619,16 @@ const styles = {
   // MetricsDashboardExample.tsx and messages in AiChatAppExample.tsx) — without
   // it this grid row would grow to fit all table rows instead of scrolling.
   tableScrollPanel: { minHeight: 0 },
-  table: { fontSize: "var(--dn-size-sm-font)", width: "100%" },
+  table: {
+    // Tables reset text styles, so inherit the surrounding presentation scope explicitly.
+    color: "inherit",
+    fontSize: "var(--dn-size-sm-font)",
+    lineHeight: "inherit",
+    width: "100%",
+  },
   recordInspector: {
+    display: "grid",
+    gap: 0,
     gridTemplateRows: "auto minmax(0, 1fr)",
     minHeight: 0,
     minWidth: "17rem",
@@ -651,8 +639,14 @@ const styles = {
     padding: "0.75rem 1rem",
   },
   closeButton: { marginRight: "-0.25rem" },
-  properties: { minHeight: 0, overflow: "auto", padding: "0.75rem 1rem" },
+  properties: {
+    display: "block",
+    minHeight: 0,
+    overflow: "auto",
+    padding: "0.75rem 1rem",
+  },
   globalNavFooter: {
+    width: "auto",
     justifyItems: "center",
     padding: "0.5rem 0",
   },

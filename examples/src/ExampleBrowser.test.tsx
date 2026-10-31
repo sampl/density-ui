@@ -55,13 +55,40 @@ test("picker groups public and secret examples and shares selection with navigat
     screen.getByRole("region", { name: "Video editor" }).textContent,
   ).toContain("Video editor preview");
 
-  const navigation = screen.getByRole("navigation", { name: "Examples" });
+  const sidebar = screen.getByRole("complementary", { name: "Examples" });
+  const publicNavigation = within(sidebar).getByRole("navigation", {
+    name: "Public",
+  });
+  const secretNavigation = within(sidebar).getByRole("navigation", {
+    name: "Secret",
+  });
+  for (const [navigation, group] of [
+    [publicNavigation, publicGroup],
+    [secretNavigation, secretGroup],
+  ]) {
+    expect(
+      within(navigation)
+        .getAllByRole("button")
+        .map((button) => button.textContent),
+    ).toEqual(
+      within(group)
+        .getAllByRole("option", { hidden: true })
+        .map((option) => option.textContent),
+    );
+  }
   expect(
-    within(navigation)
-      .getByRole("button", { name: "Video editor (Secret)" })
+    within(secretNavigation)
+      .getByRole("button", { name: "Video editor" })
       .getAttribute("aria-current"),
   ).toBe("page");
-  await user.click(within(navigation).getByRole("button", { name: "AI chat" }));
+  await user.click(
+    within(publicNavigation).getByRole("button", { name: "AI chat" }),
+  );
+  expect(
+    within(secretNavigation)
+      .getByRole("button", { name: "Video editor" })
+      .hasAttribute("aria-current"),
+  ).toBe(false);
   expect(picker.textContent).toContain("AI chat");
   expect(
     screen

@@ -13,7 +13,7 @@ import {
   View,
   Label,
 } from "density-ui/react";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import {
   AudioLines,
   FastForward,
@@ -247,7 +247,17 @@ export default function VideoEditorExample() {
             </Panel>
             <View orientation="horizontal" gap="sm" padding={false} wrap>
               {mediaItems.map((item, index) => (
-                <Button key={item.name} type="button" data-dn-depth="3">
+                <Button
+                  key={item.name}
+                  type="button"
+                  // Button has no depth prop; retain the nested depth context while its clickable styles own the surface.
+                  // eslint-disable-next-line examples/no-raw-styles -- Button has no depth prop
+                  style={
+                    {
+                      "--dn-color-depth-adjacent": "var(--dn-color-depth-4)",
+                    } as CSSProperties
+                  }
+                >
                   <View
                     depth={swatchDepth(index)}
                     padding={true}

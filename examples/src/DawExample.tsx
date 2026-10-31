@@ -76,7 +76,6 @@ export default function DawExample() {
       border="border"
       gap="none"
       padding={false}
-      data-dn-layout="grid"
       style={styles.shell}
       aria-label="Audio workstation DAW example"
     >
@@ -116,37 +115,28 @@ export default function DawExample() {
           }
         />
       </Panel>
-      <div data-dn-layout="grid" data-dn-padding="false" style={styles.grid}>
-        <div
-          data-dn-layout="grid"
-          data-dn-gap="xl"
-          data-dn-padding="false"
-          style={styles.trackList}
-        >
+      <View layout="grid" padding={false} style={styles.grid}>
+        <View layout="grid" gap="xl" padding={false} style={styles.trackList}>
           {tracks.map((track) => (
-            <div
+            <View
               key={track.name}
-              data-dn-layout="grid"
-              data-dn-align="center"
-              data-dn-gap="xl"
-              data-dn-padding="false"
+              layout="grid"
+              align="center"
+              gap="xl"
+              padding={false}
               style={styles.trackRow}
-              data-dn-depth="2"
+              depth="2"
             >
-              <div
-                data-dn-layout="grid"
-                data-dn-padding="false"
-                style={styles.trackIdentity}
-              >
+              <View layout="grid" padding={false} style={styles.trackIdentity}>
                 <strong>{track.name}</strong>
                 <span>{track.armed ? "Armed" : "Ready"}</span>
-              </div>
+              </View>
               <View gap="2xs" padding={false} orientation="horizontal">
                 <Button
                   type="button"
                   size="2xs"
                   square
-                  data-selected={track.solo ? "" : undefined}
+                  selected={track.solo}
                   aria-pressed={track.solo}
                 >
                   S
@@ -155,80 +145,75 @@ export default function DawExample() {
                   type="button"
                   size="2xs"
                   square
-                  data-selected={track.muted ? "" : undefined}
+                  selected={track.muted}
                   aria-pressed={track.muted}
                 >
                   M
                 </Button>
               </View>
-            </div>
+            </View>
           ))}
-        </div>
-        <div
-          data-dn-layout="grid"
-          data-dn-gap="xl"
-          data-dn-padding="false"
-          style={styles.timeline}
-        >
+        </View>
+        <View layout="grid" gap="xl" padding={false} style={styles.timeline}>
           {tracks.map((track, index) => (
-            <div key={track.name} style={styles.clipLane} data-dn-depth="2">
+            <View
+              key={track.name}
+              padding={false}
+              gap="none"
+              style={styles.clipLane}
+              depth="2"
+            >
               <Label
                 size="xs"
                 style={{ ...styles.clip, width: `${58 + index * 8}%` }}
               >
                 {track.name} region
               </Label>
-            </div>
+            </View>
           ))}
-        </div>
-        <div
-          data-dn-layout="grid"
-          data-dn-gap="xl"
-          data-dn-padding="false"
-          style={styles.mixer}
-        >
+        </View>
+        <View layout="grid" gap="xl" padding={false} style={styles.mixer}>
           {tracks.map((track) => (
-            <div
+            <View
               key={track.name}
-              data-dn-layout="grid"
-              data-dn-gap="md"
-              data-dn-padding="false"
+              layout="grid"
+              gap="md"
+              padding={false}
               style={styles.channel}
-              data-dn-depth="2"
+              depth="2"
             >
               <Label size="xs">{track.name}</Label>
-              <div
-                data-dn-layout="flex"
-                data-dn-align="end"
-                data-dn-padding="false"
-                data-dn-gap="none"
+              <View
+                orientation="horizontal"
+                align="end"
+                padding={false}
+                gap="none"
                 style={styles.meter}
-                data-dn-depth="4"
+                depth="4"
               >
                 <span
                   style={{ ...styles.meterFill, height: `${track.level}%` }}
                 />
-              </div>
+              </View>
               <Label as="small" size="xs">
                 {track.pan}
               </Label>
-            </div>
+            </View>
           ))}
-        </div>
-      </div>
+        </View>
+      </View>
       <Panel
         border="border"
         depth="2"
         padding={true}
-        data-dn-layout="grid"
-        data-dn-gap="xl"
+        gap="xl"
         style={styles.effectsPanel}
         aria-label="Effects chain"
       >
-        <div
-          data-dn-layout="grid"
-          data-dn-gap="xs"
-          data-dn-padding="false"
+        <View
+          layout="grid"
+          gap="xs"
+          padding={false}
           style={styles.effectsHeader}
         >
           <Label as="strong" size="xs">
@@ -237,11 +222,11 @@ export default function DawExample() {
           <Label emphasis="secondary" size="xs">
             Chain active
           </Label>
-        </div>
-        <div
-          data-dn-layout="grid"
-          data-dn-gap="xs"
-          data-dn-padding="false"
+        </View>
+        <View
+          layout="grid"
+          gap="xs"
+          padding={false}
           style={styles.effectsStack}
         >
           {effects.map((effect) => (
@@ -261,7 +246,7 @@ export default function DawExample() {
               </Label>
             </Panel>
           ))}
-        </div>
+        </View>
       </Panel>
       <Panel padding={false} border="border" emphasis="ghost-tertiary">
         <Toolbar
@@ -269,14 +254,7 @@ export default function DawExample() {
           size="sm"
           padding={true}
           childrenStart={
-            <Label
-              size="xs"
-              data-dn-layout="flex"
-              data-dn-align="center"
-              data-dn-padding="false"
-              data-dn-gap="none"
-              style={styles.statusBarCluster}
-            >
+            <Label size="xs" style={styles.statusBarCluster}>
               <Stat size="sm" label="Rate" value="44.1" unit="kHz" />
               <Label size="xs" aria-hidden="true">
                 ·
@@ -294,6 +272,7 @@ export default function DawExample() {
 
 const styles = {
   shell: {
+    display: "grid",
     gridTemplateRows: "auto minmax(0, 1fr) auto auto",
     gap: "0.75rem",
     aspectRatio: "16 / 9",
@@ -327,6 +306,7 @@ const styles = {
     minHeight: 0,
   },
   clipLane: {
+    display: "block",
     minHeight: "2.25rem",
     padding: "0.3125rem",
     border: "1px solid var(--dn-color-border)",
@@ -357,6 +337,7 @@ const styles = {
     background: "color-mix(in srgb, var(--dn-color-accent) 28%, #2f7d32)",
   },
   effectsPanel: {
+    display: "grid",
     gridTemplateColumns: "9rem minmax(0, 1fr)",
     minHeight: 0,
   },
@@ -371,6 +352,10 @@ const styles = {
     minWidth: 0,
   },
   statusBarCluster: {
+    display: "flex",
+    alignItems: "center",
+    padding: 0,
+    gap: 0,
     columnGap: "0.5rem",
     minWidth: 0,
   },

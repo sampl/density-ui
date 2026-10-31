@@ -80,13 +80,7 @@ const contentTabs = [
 export default function ContentDashboardExample() {
   return (
     <Panel border="border" gap="none" padding={false}>
-      <section
-        data-dn-layout="grid"
-        data-dn-padding="false"
-        data-dn-gap="none"
-        style={styles.shell}
-        aria-label="Content dashboard CMS example"
-      >
+      <section style={styles.shell} aria-label="Content dashboard CMS example">
         <header style={styles.topBar}>
           <Toolbar
             aria-label="Content toolbar"
@@ -118,26 +112,15 @@ export default function ContentDashboardExample() {
             }
           />
         </header>
-        <div
-          data-dn-layout="grid"
-          data-dn-padding="false"
-          data-dn-gap="none"
-          style={styles.workspace}
-        >
+        <View layout="grid" padding={false} gap="none" style={styles.workspace}>
           <Panel
-            data-dn-layout="grid"
             style={styles.articleSidebar}
             aria-label="Articles"
             role="complementary"
             depth="2"
             padding={false}
           >
-            <header
-              data-dn-layout="grid"
-              data-dn-gap="xl"
-              data-dn-padding="false"
-              style={styles.articleSidebarHeader}
-            >
+            <header style={styles.articleSidebarHeader}>
               <View
                 align="center"
                 gap="sm"
@@ -166,8 +149,7 @@ export default function ContentDashboardExample() {
             <Panel
               scroll
               orientation="vertical"
-              data-dn-layout="grid"
-              data-dn-gap="xl"
+              gap="xl"
               style={styles.articleList}
             >
               {articles.map((article, index) => (
@@ -177,25 +159,13 @@ export default function ContentDashboardExample() {
                   type="button"
                   title={article.title}
                   subtitle={`${article.status} · ${article.owner} · Updated ${article.time}`}
-                  data-dn-depth={index === 0 ? "3" : undefined}
+                  depth={index === 0 ? "3" : undefined}
                 />
               ))}
             </Panel>
           </Panel>
-          <main
-            data-dn-layout="flex"
-            data-dn-orientation="vertical"
-            data-dn-padding="false"
-            data-dn-gap="none"
-            style={styles.main}
-          >
-            <header
-              data-dn-layout="flex"
-              data-dn-align="center"
-              data-dn-justify="between"
-              data-dn-padding="false"
-              style={styles.editorHeader}
-            >
+          <main style={styles.main}>
+            <header style={styles.editorHeader}>
               <View
                 align="center"
                 gap="xs"
@@ -205,37 +175,28 @@ export default function ContentDashboardExample() {
                 <Label as="strong" size="xs">
                   Edit article
                 </Label>
-                <Label
-                  emphasis="secondary"
-                  size="xs"
-                  data-dn-layout="flex"
-                  data-dn-align="center"
-                  data-dn-padding="false"
-                  data-dn-gap="xs"
-                  style={styles.mutedText}
-                >
+                <Label emphasis="secondary" size="xs" style={styles.mutedText}>
                   <Check aria-hidden="true" size={12} strokeWidth={1.75} />
                   saved
                 </Label>
               </View>
-              <div
-                data-dn-layout="grid"
-                data-dn-gap="xl"
-                data-dn-padding="false"
+              <View
+                layout="grid"
+                gap="xl"
+                padding={false}
                 style={styles.headerActions}
               >
                 <Button type="button">Cancel</Button>
                 <Button type="button" emphasis="primary">
                   Save
                 </Button>
-              </div>
+              </View>
             </header>
             <form style={styles.form}>
               <Panel
+                orientation="vertical"
                 size="sm"
                 padding={false}
-                data-dn-layout="flex"
-                data-dn-orientation="vertical"
                 style={styles.formFields}
               >
                 {fields.map((field) => (
@@ -255,11 +216,7 @@ export default function ContentDashboardExample() {
                   defaultValue={`The homepage refresh tightens the story around dense, professional tools for product teams.\n\nThis draft updates the lead section, reorganizes proof points, and adds a clearer path from examples into documentation.`}
                   style={styles.bodyTextArea}
                 />
-                <label
-                  data-dn-layout="grid"
-                  data-dn-gap="md"
-                  data-dn-padding="false"
-                >
+                <label style={styles.thumbnailField}>
                   <Label emphasis="secondary" size="xs">
                     Thumbnail
                   </Label>
@@ -273,21 +230,13 @@ export default function ContentDashboardExample() {
             </form>
           </main>
           <Panel
-            data-dn-layout="grid"
             style={styles.previewPanel}
             aria-label="Article preview"
             role="complementary"
             depth="3"
             padding={false}
           >
-            <header
-              data-dn-layout="flex"
-              data-dn-align="center"
-              data-dn-justify="between"
-              data-dn-padding="false"
-              data-dn-gap="none"
-              style={styles.previewHeader}
-            >
+            <header style={styles.previewHeader}>
               <Label as="strong" size="xs">
                 Preview
               </Label>
@@ -302,14 +251,7 @@ export default function ContentDashboardExample() {
                 </Badge>
               </View>
             </header>
-            <Content
-              as="article"
-              size="sm"
-              data-dn-layout="grid"
-              data-dn-gap="3xl"
-              data-dn-padding="false"
-              style={styles.previewArticle}
-            >
+            <Content as="article" size="sm" style={styles.previewArticle}>
               <Label emphasis="secondary" size="xs">
                 Product updates
               </Label>
@@ -333,7 +275,7 @@ export default function ContentDashboardExample() {
                 <span>
                   <strong>Mira Chen</strong>
                   <br />
-                  <span data-dn-emphasis="secondary">Content strategist</span>
+                  <Label emphasis="secondary">Content strategist</Label>
                 </span>
               </View>
               <img
@@ -363,7 +305,7 @@ export default function ContentDashboardExample() {
               </p>
             </Content>
           </Panel>
-        </div>
+        </View>
         <Panel padding={false} border="border" emphasis="ghost-tertiary">
           <Toolbar
             aria-label="Content dashboard status"
@@ -387,8 +329,11 @@ export default function ContentDashboardExample() {
   );
 }
 
+// Native landmarks and the file label keep their semantic tags; layout components render div elements.
 const styles = {
   shell: {
+    display: "grid",
+    gap: 0,
     gridTemplateRows: "auto 1fr auto",
     aspectRatio: "16 / 9",
     boxSizing: "border-box",
@@ -404,12 +349,15 @@ const styles = {
     minHeight: 0,
   },
   articleSidebar: {
+    display: "grid",
     gridTemplateRows: "auto 1fr",
     minWidth: "16rem",
     minHeight: 0,
     borderRight: "1px solid var(--dn-color-border)",
   },
   articleSidebarHeader: {
+    display: "grid",
+    gap: "0.5rem",
     padding: "0.75rem",
     borderBottom: "1px solid var(--dn-color-border)",
   },
@@ -422,23 +370,33 @@ const styles = {
     minWidth: 0,
   },
   articleList: {
+    display: "grid",
     alignContent: "start",
     minHeight: 0,
   },
   main: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 0,
     minWidth: "20rem",
     minHeight: 0,
   },
   editorHeader: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
     gap: "1rem",
     padding: "0.375rem 0.5rem",
     borderBottom: "1px solid var(--dn-color-border)",
   },
   headerActions: {
+    width: "auto",
     gridTemplateColumns: "auto auto auto",
     marginLeft: "auto",
   },
   mutedText: {
+    alignItems: "center",
+    gap: "0.25rem",
     color: "color-mix(in srgb, var(--dn-color-text) 64%, transparent)",
     display: "inline-flex",
     margin: 0,
@@ -461,21 +419,32 @@ const styles = {
     minHeight: "10rem",
     resize: "none",
   },
+  thumbnailField: {
+    display: "grid",
+    gap: "0.375rem",
+  },
   fileInput: {
     font: "inherit",
     color: "var(--dn-color-text)",
   },
   previewPanel: {
+    display: "grid",
     gridTemplateRows: "auto 1fr",
     minWidth: "28rem",
     minHeight: 0,
     borderLeft: "1px solid var(--dn-color-border)",
   },
   previewHeader: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 0,
     padding: "0.75rem",
     borderBottom: "1px solid var(--dn-color-border)",
   },
   previewArticle: {
+    display: "grid",
+    gap: "0.625rem",
     alignContent: "start",
     minHeight: 0,
     padding: "1rem",
