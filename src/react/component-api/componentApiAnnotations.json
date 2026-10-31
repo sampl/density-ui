@@ -342,9 +342,22 @@
   },
   "ListItem": {
     "props": {
+      "emphasis": {
+        "defaultValue": "ghost-primary",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "depth": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+      },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
     },
-    "requirements": { "props": { "size": ["renderedAs"] } }
+    "requirements": {
+      "props": {
+        "emphasis": ["renderedAs"],
+        "depth": ["renderedAs"],
+        "size": ["renderedAs"]
+      }
+    }
   },
   "MacTrafficLights": {
     "props": {
@@ -538,6 +551,9 @@
   },
   "Table": {
     "props": {
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
       "border": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
       },
@@ -557,6 +573,7 @@
     },
     "requirements": {
       "props": {
+        "emphasis": ["renderedAs"],
         "border": ["renderedAs"],
         "dividers": ["renderedAs"],
         "hover": ["renderedAs"],

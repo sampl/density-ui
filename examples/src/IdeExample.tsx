@@ -448,479 +448,347 @@ export default function IdeExample() {
       border="border"
       gap="none"
       padding={false}
-      data-dn-layout="grid"
       style={styles.shell}
       aria-label="IDE command example"
     >
-      <Toolbar
-        aria-label="IDE toolbar"
-        depth="3"
-        size="sm"
-        style={styles.windowToolbar}
-        childrenStart={
-          <>
-            <MacTrafficLights />
-            <Button
-              type="button"
-              emphasis="ghost-primary"
-              size="sm"
-              style={styles.projectButton}
-            >
-              my-project
-            </Button>
-          </>
-        }
-        childrenMiddle={
-          <div
-            data-dn-layout="flex"
-            data-dn-orientation="horizontal"
-            data-dn-align="center"
-            data-dn-gap="xs"
-            data-dn-padding="false"
-            style={styles.toolbarSearch}
-          >
-            <ButtonGroup aria-label="Search result navigation" size="sm">
-              <Button
-                type="button"
-                aria-label="Previous search result"
-                emphasis="ghost-primary"
-                square
-              >
-                ←
-              </Button>
-              <Button
-                type="button"
-                aria-label="Next search result"
-                emphasis="ghost-primary"
-                square
-              >
-                →
-              </Button>
-            </ButtonGroup>
-            <Input
-              aria-label="Search files"
-              placeholder="Search workspace..."
-              value={searchValue}
-              onChange={(event) => setSearchValue(event.target.value)}
-              size="sm"
-              style={styles.searchInput}
-            />
-          </div>
-        }
-        childrenEnd={
-          <>
-            <Button
-              type="button"
-              aria-label="Run preview"
-              size="sm"
-              emphasis="ghost-primary"
-              square
-            >
-              <Play
-                aria-hidden="true"
-                size={14}
-                strokeWidth={1.75}
-                fill="currentColor"
-              />
-            </Button>
-            <Button
-              type="button"
-              aria-label="Toggle sidebar"
-              size="sm"
-              emphasis="ghost-primary"
-              square
-            >
-              <PanelLeft aria-hidden="true" size={14} strokeWidth={1.75} />
-            </Button>
-            <Button
-              type="button"
-              aria-label="Open chat"
-              size="sm"
-              emphasis="ghost-primary"
-              square
-            >
-              <MessageSquare aria-hidden="true" size={14} strokeWidth={1.75} />
-            </Button>
-          </>
-        }
-      />
-      <div
-        data-dn-layout="grid"
-        data-dn-padding="false"
-        data-dn-gap="none"
-        style={styles.workspace}
-      >
+      <View layout="grid" padding={false} gap="none" style={styles.shellLayout}>
         <Toolbar
-          role="navigation"
-          aria-label="Workspace views"
-          orientation="vertical"
-          padding={true}
+          aria-label="IDE toolbar"
+          depth="3"
           size="sm"
-          style={styles.globalNavigation}
+          style={styles.windowToolbar}
           childrenStart={
             <>
-              {activityItems.map((item) => {
-                const isActive = item.id === "files";
-
-                return (
-                  <Button
-                    key={item.id}
-                    type="button"
-                    aria-current={isActive ? "page" : undefined}
-                    aria-label={item.label}
-                    title={item.label}
-                    emphasis="ghost-primary"
-                    size="xl"
-                    square
-                    selected={isActive}
-                  >
-                    {item.icon}
-                  </Button>
-                );
-              })}
+              <MacTrafficLights />
+              <Button
+                type="button"
+                emphasis="ghost-primary"
+                size="sm"
+                style={styles.projectButton}
+              >
+                my-project
+              </Button>
             </>
           }
-          childrenEnd={
-            <div
-              data-dn-layout="grid"
-              data-dn-gap="md"
-              data-dn-padding="false"
-              style={styles.globalNavFooter}
-            >
-              <Button
-                type="button"
-                aria-label="Settings"
-                size="xl"
-                emphasis="ghost-primary"
-                square
-              >
-                <Settings aria-hidden="true" size={16} strokeWidth={1.75} />
-              </Button>
-              <Button
-                type="button"
-                aria-label="Open account"
-                size="xl"
-                emphasis="ghost-primary"
-                square
-              >
-                <UserRound aria-hidden="true" size={16} strokeWidth={1.75} />
-              </Button>
-            </div>
-          }
-        />
-        <Panel
-          gap="none"
-          data-dn-layout="grid"
-          style={styles.sidebar}
-          aria-label="Project files"
-          role="complementary"
-          depth="3"
-          padding={false}
-        >
-          <Accordion
-            defaultValue={["files", "staged", "history"]}
-            fill
-            size="sm"
-            items={[
-              {
-                id: "files",
-                label: "Files",
-                childrenEnd: (
-                  <Button
-                    type="button"
-                    aria-label="New file"
-                    emphasis="ghost-primary"
-                    size="xs"
-                    square
-                  >
-                    <Plus aria-hidden="true" size={12} strokeWidth={1.75} />
-                  </Button>
-                ),
-                chevronPosition: "end",
-                scroll: true,
-                content: (
-                  <div style={styles.accordionPanel}>
-                    <Tree
-                      size="sm"
-                      aria-label="Files"
-                      expandedIds={expandedFileIds}
-                      onExpandedIdsChange={setExpandedFileIds}
-                      selectedId={selectedFileId}
-                      onSelectedIdChange={setSelectedFileId}
-                      showChildHairline
-                      rowStyle={styles.fileRow}
-                      items={fileTreeItemsWithIcons}
-                    />
-                  </div>
-                ),
-              },
-              {
-                id: "staged",
-                label: "Changes",
-                childrenEnd: (
-                  <Button
-                    type="button"
-                    aria-label="Refresh changes"
-                    emphasis="ghost-primary"
-                    size="xs"
-                    square
-                  >
-                    <RefreshCw
-                      aria-hidden="true"
-                      size={12}
-                      strokeWidth={1.75}
-                    />
-                  </Button>
-                ),
-                chevronPosition: "end",
-                scroll: true,
-                content: (
-                  <div style={styles.accordionPanel}>
-                    <div
-                      data-dn-layout="grid"
-                      data-dn-gap="xs"
-                      data-dn-padding="false"
-                    >
-                      <Label
-                        emphasis="secondary"
-                        size="xs"
-                        style={{ paddingTop: "0.25rem" }}
-                        title
-                      >
-                        Staged
-                      </Label>
-                      {stagedChanges.map((change) => (
-                        <ListItem
-                          key={change.file}
-                          as="div"
-                          size="sm"
-                          title={change.file}
-                          childrenEnd={
-                            <Checkbox
-                              aria-label={`Stage ${change.file}`}
-                              size="sm"
-                            />
-                          }
-                        />
-                      ))}
-                      <Label
-                        emphasis="secondary"
-                        size="xs"
-                        style={{ paddingTop: "0.25rem" }}
-                        title
-                      >
-                        Unstaged
-                      </Label>
-                      {unstagedChanges.map((change) => (
-                        <ListItem
-                          key={change.file}
-                          as="div"
-                          size="sm"
-                          title={change.file}
-                          childrenEnd={
-                            <Checkbox
-                              aria-label={`Stage ${change.file}`}
-                              size="sm"
-                            />
-                          }
-                        />
-                      ))}
-                    </div>
-                  </div>
-                ),
-              },
-              {
-                id: "history",
-                label: "Commit history",
-                chevronPosition: "end",
-                scroll: true,
-                content: (
-                  <div style={styles.accordionPanel}>
-                    <Timeline
-                      aria-label="Commit history"
-                      size="xs"
-                      items={commitHistory.map((commit) => ({
-                        id: commit.hash,
-                        title: commit.title,
-                        detail: `${commit.hash} · ${commit.date}`,
-                      }))}
-                    />
-                  </div>
-                ),
-              },
-            ]}
-          />
-        </Panel>
-        <ResizeRail orientation="vertical" />
-        <div
-          data-dn-layout="grid"
-          data-dn-padding="false"
-          data-dn-gap="none"
-          style={styles.editorPanel}
-        >
-          <div
-            data-dn-layout="grid"
-            data-dn-align="center"
-            data-dn-padding="false"
-            data-dn-gap="none"
-            style={styles.editorTabsBar}
-          >
-            <div style={styles.tabStrip}>
-              <Tabs
-                tabStyle="block"
-                aria-label="Open buffers"
-                padding={false}
-                value={selectedEditorTab}
-                onValueChange={setSelectedEditorTab}
-                onItemDismiss={dismissEditorTab}
-                listProps={{ style: styles.pageTabs }}
-                items={editorTabs}
-              />
-            </div>
+          childrenMiddle={
             <View
-              align="center"
-              gap="2xs"
+              layout="flex"
               orientation="horizontal"
+              align="center"
+              gap="xs"
               padding={false}
-              style={styles.tabActions}
-              aria-label="Editor actions"
+              style={styles.toolbarSearch}
             >
+              <ButtonGroup aria-label="Search result navigation" size="sm">
+                <Button
+                  type="button"
+                  aria-label="Previous search result"
+                  emphasis="ghost-primary"
+                  square
+                >
+                  ←
+                </Button>
+                <Button
+                  type="button"
+                  aria-label="Next search result"
+                  emphasis="ghost-primary"
+                  square
+                >
+                  →
+                </Button>
+              </ButtonGroup>
+              <Input
+                aria-label="Search files"
+                placeholder="Search workspace..."
+                value={searchValue}
+                onChange={(event) => setSearchValue(event.target.value)}
+                size="sm"
+                style={styles.searchInput}
+              />
+            </View>
+          }
+          childrenEnd={
+            <>
               <Button
                 type="button"
-                aria-label="New editor tab"
+                aria-label="Run preview"
                 size="sm"
                 emphasis="ghost-primary"
                 square
               >
-                <Plus aria-hidden="true" size={14} strokeWidth={1.75} />
+                <Play
+                  aria-hidden="true"
+                  size={14}
+                  strokeWidth={1.75}
+                  fill="currentColor"
+                />
               </Button>
               <Button
                 type="button"
-                aria-label="More editor actions"
+                aria-label="Toggle sidebar"
                 size="sm"
                 emphasis="ghost-primary"
                 square
               >
-                <Ellipsis aria-hidden="true" size={14} strokeWidth={1.75} />
+                <PanelLeft aria-hidden="true" size={14} strokeWidth={1.75} />
               </Button>
               <Button
                 type="button"
-                aria-label="Split editor"
+                aria-label="Open chat"
                 size="sm"
                 emphasis="ghost-primary"
                 square
               >
-                <SplitSquareHorizontal
+                <MessageSquare
                   aria-hidden="true"
                   size={14}
                   strokeWidth={1.75}
                 />
               </Button>
-              <Button
-                type="button"
-                aria-label="Maximize editor"
-                size="sm"
-                emphasis="ghost-primary"
-                square
-              >
-                <Maximize2 aria-hidden="true" size={14} strokeWidth={1.75} />
-              </Button>
-            </View>
-          </div>
-          <Panel gap="none" padding={false} style={styles.editorScrollPanel}>
-            <ScrollArea
-              orientation="both"
-              scrollAnchor="bottom"
-              style={styles.scrollArea}
-            >
-              <pre style={styles.editor} aria-label="Editor" data-dn-depth="1">
-                <code>
-                  {[
-                    'import { AccordionSidebar, AgentSidebar, EditorPanel } from "./panels";',
-                    'import { WorkspaceShell } from "./WorkspaceShell";',
-                    "",
-                    'const activeFile = "IdeExample.tsx";',
-                    "",
-                    "export default function IdeExample() {",
-                    "  const checks = usePackageChecks();",
-                    '  const agentMode = "review";',
-                    "",
-                    "  return (",
-                    "    <WorkspaceShell",
-                    '      title="Density examples"',
-                    "      activeFile={activeFile}",
-                    "      status={checks.status}",
-                    "    >",
-                    "      <AccordionSidebar",
-                    "        activeFile={activeFile}",
-                    "        showChanges",
-                    "      />",
-                    "      <EditorPanel",
-                    "        file={activeFile}",
-                    "        checks={checks}",
-                    "        minimap={false}",
-                    "      />",
-                    "      <AgentSidebar",
-                    "        mode={agentMode}",
-                    '        context="examples"',
-                    "      />",
-                    "    </WorkspaceShell>",
-                    "  );",
-                    "}",
-                  ].map((line, index) => (
-                    <span
-                      key={`${index}-${line}`}
-                      data-dn-layout="grid"
-                      data-dn-padding="false"
-                      data-dn-gap="none"
-                      style={styles.codeLine}
+            </>
+          }
+        />
+        <View layout="grid" padding={false} gap="none" style={styles.workspace}>
+          <Toolbar
+            role="navigation"
+            aria-label="Workspace views"
+            orientation="vertical"
+            padding={true}
+            size="sm"
+            style={styles.globalNavigation}
+            childrenStart={
+              <>
+                {activityItems.map((item) => {
+                  const isActive = item.id === "files";
+
+                  return (
+                    <Button
+                      key={item.id}
+                      type="button"
+                      aria-current={isActive ? "page" : undefined}
+                      aria-label={item.label}
+                      title={item.label}
+                      emphasis="ghost-primary"
+                      size="xl"
+                      square
+                      selected={isActive}
                     >
-                      <span style={styles.lineNumber}>{index + 1}</span>
-                      <span>{line ? renderEditorLine(line) : " "}</span>
-                    </span>
-                  ))}
-                </code>
-              </pre>
-            </ScrollArea>
-          </Panel>
-          <ResizeRail orientation="horizontal" />
-          <section
-            data-dn-layout="grid"
-            data-dn-padding="false"
-            data-dn-gap="none"
-            style={styles.terminalPanel}
-            aria-label="Terminal"
-            data-dn-depth="2"
+                      {item.icon}
+                    </Button>
+                  );
+                })}
+              </>
+            }
+            childrenEnd={
+              <View
+                layout="grid"
+                gap="md"
+                padding={false}
+                style={styles.globalNavFooter}
+              >
+                <Button
+                  type="button"
+                  aria-label="Settings"
+                  size="xl"
+                  emphasis="ghost-primary"
+                  square
+                >
+                  <Settings aria-hidden="true" size={16} strokeWidth={1.75} />
+                </Button>
+                <Button
+                  type="button"
+                  aria-label="Open account"
+                  size="xl"
+                  emphasis="ghost-primary"
+                  square
+                >
+                  <UserRound aria-hidden="true" size={16} strokeWidth={1.75} />
+                </Button>
+              </View>
+            }
+          />
+          <Panel
+            gap="none"
+            style={styles.sidebar}
+            aria-label="Project files"
+            role="complementary"
+            depth="3"
+            padding={false}
           >
-            <div
-              data-dn-layout="grid"
-              data-dn-align="center"
-              data-dn-gap="xl"
-              data-dn-padding="false"
-              style={styles.terminalToolbar}
+            <View
+              layout="grid"
+              padding={false}
+              gap="none"
+              style={styles.sidebarLayout}
             >
-              <Tabs
-                aria-label="Terminal tabs"
+              <Accordion
+                defaultValue={["files", "staged", "history"]}
+                fill
+                size="sm"
                 items={[
-                  { id: "terminal", label: "Terminal" },
-                  { id: "problems", label: "Problems" },
-                  { id: "output", label: "Output" },
+                  {
+                    id: "files",
+                    label: "Files",
+                    childrenEnd: (
+                      <Button
+                        type="button"
+                        aria-label="New file"
+                        emphasis="ghost-primary"
+                        size="xs"
+                        square
+                      >
+                        <Plus aria-hidden="true" size={12} strokeWidth={1.75} />
+                      </Button>
+                    ),
+                    chevronPosition: "end",
+                    scroll: true,
+                    content: (
+                      <div style={styles.accordionPanel}>
+                        <Tree
+                          size="sm"
+                          aria-label="Files"
+                          expandedIds={expandedFileIds}
+                          onExpandedIdsChange={setExpandedFileIds}
+                          selectedId={selectedFileId}
+                          onSelectedIdChange={setSelectedFileId}
+                          showChildHairline
+                          rowStyle={styles.fileRow}
+                          items={fileTreeItemsWithIcons}
+                        />
+                      </div>
+                    ),
+                  },
+                  {
+                    id: "staged",
+                    label: "Changes",
+                    childrenEnd: (
+                      <Button
+                        type="button"
+                        aria-label="Refresh changes"
+                        emphasis="ghost-primary"
+                        size="xs"
+                        square
+                      >
+                        <RefreshCw
+                          aria-hidden="true"
+                          size={12}
+                          strokeWidth={1.75}
+                        />
+                      </Button>
+                    ),
+                    chevronPosition: "end",
+                    scroll: true,
+                    content: (
+                      <div style={styles.accordionPanel}>
+                        <View layout="grid" gap="xs" padding={false}>
+                          <Label
+                            emphasis="secondary"
+                            size="xs"
+                            style={{ paddingTop: "0.25rem" }}
+                            title
+                          >
+                            Staged
+                          </Label>
+                          {stagedChanges.map((change) => (
+                            <ListItem
+                              key={change.file}
+                              as="div"
+                              size="sm"
+                              title={change.file}
+                              childrenEnd={
+                                <Checkbox
+                                  aria-label={`Stage ${change.file}`}
+                                  size="sm"
+                                />
+                              }
+                            />
+                          ))}
+                          <Label
+                            emphasis="secondary"
+                            size="xs"
+                            style={{ paddingTop: "0.25rem" }}
+                            title
+                          >
+                            Unstaged
+                          </Label>
+                          {unstagedChanges.map((change) => (
+                            <ListItem
+                              key={change.file}
+                              as="div"
+                              size="sm"
+                              title={change.file}
+                              childrenEnd={
+                                <Checkbox
+                                  aria-label={`Stage ${change.file}`}
+                                  size="sm"
+                                />
+                              }
+                            />
+                          ))}
+                        </View>
+                      </div>
+                    ),
+                  },
+                  {
+                    id: "history",
+                    label: "Commit history",
+                    chevronPosition: "end",
+                    scroll: true,
+                    content: (
+                      <div style={styles.accordionPanel}>
+                        <Timeline
+                          aria-label="Commit history"
+                          size="xs"
+                          items={commitHistory.map((commit) => ({
+                            id: commit.hash,
+                            title: commit.title,
+                            detail: `${commit.hash} · ${commit.date}`,
+                          }))}
+                        />
+                      </div>
+                    ),
+                  },
                 ]}
-                onValueChange={setSelectedTerminalTab}
-                size="xs"
-                tabStyle="button"
-                value={selectedTerminalTab}
               />
+            </View>
+          </Panel>
+          <ResizeRail orientation="vertical" />
+          <View
+            layout="grid"
+            padding={false}
+            gap="none"
+            style={styles.editorPanel}
+          >
+            <View
+              layout="grid"
+              align="center"
+              padding={false}
+              gap="none"
+              style={styles.editorTabsBar}
+            >
+              <div style={styles.tabStrip}>
+                <Tabs
+                  tabStyle="block"
+                  aria-label="Open buffers"
+                  padding={false}
+                  value={selectedEditorTab}
+                  onValueChange={setSelectedEditorTab}
+                  onItemDismiss={dismissEditorTab}
+                  listProps={{ style: styles.pageTabs }}
+                  items={editorTabs}
+                />
+              </div>
               <View
                 align="center"
                 gap="2xs"
                 orientation="horizontal"
                 padding={false}
-                style={styles.terminalTabActions}
+                style={styles.tabActions}
+                aria-label="Editor actions"
               >
                 <Button
                   type="button"
-                  aria-label="New terminal"
+                  aria-label="New editor tab"
                   size="sm"
                   emphasis="ghost-primary"
                   square
@@ -929,7 +797,16 @@ export default function IdeExample() {
                 </Button>
                 <Button
                   type="button"
-                  aria-label="Split terminal"
+                  aria-label="More editor actions"
+                  size="sm"
+                  emphasis="ghost-primary"
+                  square
+                >
+                  <Ellipsis aria-hidden="true" size={14} strokeWidth={1.75} />
+                </Button>
+                <Button
+                  type="button"
+                  aria-label="Split editor"
                   size="sm"
                   emphasis="ghost-primary"
                   square
@@ -942,297 +819,441 @@ export default function IdeExample() {
                 </Button>
                 <Button
                   type="button"
-                  aria-label="Kill terminal"
+                  aria-label="Maximize editor"
                   size="sm"
                   emphasis="ghost-primary"
                   square
                 >
-                  <Trash2 aria-hidden="true" size={14} strokeWidth={1.75} />
-                </Button>
-                <Button
-                  type="button"
-                  aria-label="Terminal layout"
-                  size="sm"
-                  emphasis="ghost-primary"
-                  square
-                >
-                  <Columns2 aria-hidden="true" size={14} strokeWidth={1.75} />
-                </Button>
-                <Button
-                  type="button"
-                  aria-label="More terminal actions"
-                  size="sm"
-                  emphasis="ghost-primary"
-                  square
-                >
-                  <Ellipsis aria-hidden="true" size={14} strokeWidth={1.75} />
+                  <Maximize2 aria-hidden="true" size={14} strokeWidth={1.75} />
                 </Button>
               </View>
-            </div>
-            <Panel
-              gap="none"
-              padding={false}
-              style={styles.terminalScrollPanel}
-            >
-              <ScrollArea orientation="both" style={styles.scrollArea}>
-                <pre style={styles.terminal}>
+            </View>
+            <Panel gap="none" padding={false} style={styles.editorScrollPanel}>
+              <ScrollArea
+                orientation="both"
+                scrollAnchor="bottom"
+                style={styles.scrollArea}
+              >
+                <pre style={styles.editor} aria-label="Editor">
                   <code>
-                    <span style={styles.codePrompt}>$ </span>pnpm --filter www
-                    ts{"\n"}
-                    <span style={styles.codeKeyword}>astro</span> sync complete
-                    {"\n"}
-                    <span style={styles.codeKeyword}>tsc</span>{" "}
-                    <span style={styles.codeFlag}>--noEmit</span>
-                    {"\n"}
-                    <span style={styles.codeSuccess}>Found 0 errors.</span>
-                    {"\n\n"}
-                    <span style={styles.codePrompt}>$ </span>pnpm --filter
-                    examples lint{"\n"}
-                    <span style={styles.codeSuccess}>
-                      Checked 42 files. No warnings found.
-                    </span>
-                    {"\n\n"}
-                    <span style={styles.codePrompt}>$ </span>pnpm --filter
-                    examples test:examples{"\n"}
-                    <span>✓ IDE command example renders (184 ms){"\n"}</span>
-                    <span>
-                      ✓ examples index lists public routes (103 ms){"\n"}
-                    </span>
-                    <span style={styles.codeSuccess}>
-                      Tests: 18 passed, 18 total
-                    </span>
-                    {"\n\n"}
-                    <span style={styles.codePrompt}>$ </span>git status --short
-                    {"\n"}
-                    <span> M src/IdeExample.tsx{"\n"}</span>
-                    <span style={styles.codePrompt}>$ </span>
+                    {[
+                      'import { AccordionSidebar, AgentSidebar, EditorPanel } from "./panels";',
+                      'import { WorkspaceShell } from "./WorkspaceShell";',
+                      "",
+                      'const activeFile = "IdeExample.tsx";',
+                      "",
+                      "export default function IdeExample() {",
+                      "  const checks = usePackageChecks();",
+                      '  const agentMode = "review";',
+                      "",
+                      "  return (",
+                      "    <WorkspaceShell",
+                      '      title="Density examples"',
+                      "      activeFile={activeFile}",
+                      "      status={checks.status}",
+                      "    >",
+                      "      <AccordionSidebar",
+                      "        activeFile={activeFile}",
+                      "        showChanges",
+                      "      />",
+                      "      <EditorPanel",
+                      "        file={activeFile}",
+                      "        checks={checks}",
+                      "        minimap={false}",
+                      "      />",
+                      "      <AgentSidebar",
+                      "        mode={agentMode}",
+                      '        context="examples"',
+                      "      />",
+                      "    </WorkspaceShell>",
+                      "  );",
+                      "}",
+                    ].map((line, index) => (
+                      <span key={`${index}-${line}`} style={styles.codeLine}>
+                        <span style={styles.lineNumber}>{index + 1}</span>
+                        <span>{line ? renderEditorLine(line) : " "}</span>
+                      </span>
+                    ))}
                   </code>
                 </pre>
               </ScrollArea>
             </Panel>
-          </section>
-        </div>
-        <ResizeRail orientation="vertical" />
-        <Panel
-          gap="none"
-          data-dn-layout="grid"
-          style={styles.agentSidebar}
-          aria-label="Agent chat"
-          role="complementary"
-          depth="3"
-          padding={false}
-        >
-          <View
-            orientation="horizontal"
-            align="center"
-            justify="between"
-            gap="sm"
-            padding={true}
-            style={styles.agentHeader}
-          >
-            <Label emphasis="secondary" size="xs">
-              Agent
-            </Label>
+            <ResizeRail orientation="horizontal" />
             <View
-              align="center"
-              gap="2xs"
-              orientation="horizontal"
+              role="region"
+              layout="grid"
               padding={false}
-              aria-label="Agent actions"
+              gap="none"
+              style={styles.terminalPanel}
+              aria-label="Terminal"
+              depth="2"
             >
-              <Button
-                type="button"
-                aria-label="Open pull request"
-                size="sm"
-                emphasis="ghost-primary"
-                square
+              <View
+                layout="grid"
+                align="center"
+                gap="xl"
+                padding={false}
+                style={styles.terminalToolbar}
               >
-                <GitPullRequest
-                  aria-hidden="true"
-                  size={14}
-                  strokeWidth={1.75}
+                <Tabs
+                  aria-label="Terminal tabs"
+                  items={[
+                    { id: "terminal", label: "Terminal" },
+                    { id: "problems", label: "Problems" },
+                    { id: "output", label: "Output" },
+                  ]}
+                  onValueChange={setSelectedTerminalTab}
+                  size="xs"
+                  tabStyle="button"
+                  value={selectedTerminalTab}
                 />
-              </Button>
-              <Button
-                type="button"
-                aria-label="More agent actions"
-                size="sm"
-                emphasis="ghost-primary"
-                square
-              >
-                <Ellipsis aria-hidden="true" size={14} strokeWidth={1.75} />
-              </Button>
-            </View>
-          </View>
-          <Panel
-            scroll
-            depth="3"
-            padding={false}
-            scrollAnchor="bottom"
-            showReturnToBottom
-            data-dn-layout="grid"
-            data-dn-gap="3xl"
-            style={styles.agentTranscript}
-          >
-            {agentMessages.map((message) => (
-              <ChatMessage
-                key={`${message.author}-${message.text}`}
-                author={message.author}
-                size="sm"
-                time={message.time}
-                actions={
-                  message.author === "agent" ? (
-                    <>
-                      <Button
-                        aria-label="Copy response"
-                        emphasis="ghost-primary"
-                        size="xs"
-                        square
-                      >
-                        <Copy aria-hidden="true" size={12} strokeWidth={1.75} />
-                      </Button>
-                      <Button
-                        aria-label="Refresh response"
-                        emphasis="ghost-primary"
-                        size="xs"
-                        square
-                      >
-                        <RefreshCw
-                          aria-hidden="true"
-                          size={12}
-                          strokeWidth={1.75}
-                        />
-                      </Button>
-                    </>
-                  ) : undefined
-                }
-              >
-                {message.text}
-              </ChatMessage>
-            ))}
-          </Panel>
-          <form
-            style={styles.agentComposer}
-            onSubmit={(event) => {
-              event.preventDefault();
-            }}
-          >
-            <ChatInput
-              aria-label="Ask agent"
-              defaultValue="Turn this into a launch checklist"
-              emphasis="ghost-primary"
-              size="sm"
-              optionsContent={
                 <View
                   align="center"
-                  gap="xs"
+                  gap="2xs"
                   orientation="horizontal"
                   padding={false}
-                  wrap
+                  style={styles.terminalTabActions}
                 >
-                  <Select
-                    aria-label="Model"
-                    defaultValue="sonnet"
+                  <Button
+                    type="button"
+                    aria-label="New terminal"
                     size="sm"
-                    items={[
-                      { value: "sonnet", label: "Sonnet" },
-                      { value: "opus", label: "Opus" },
-                      { value: "haiku", label: "Haiku" },
-                    ]}
-                  />
+                    emphasis="ghost-primary"
+                    square
+                  >
+                    <Plus aria-hidden="true" size={14} strokeWidth={1.75} />
+                  </Button>
+                  <Button
+                    type="button"
+                    aria-label="Split terminal"
+                    size="sm"
+                    emphasis="ghost-primary"
+                    square
+                  >
+                    <SplitSquareHorizontal
+                      aria-hidden="true"
+                      size={14}
+                      strokeWidth={1.75}
+                    />
+                  </Button>
+                  <Button
+                    type="button"
+                    aria-label="Kill terminal"
+                    size="sm"
+                    emphasis="ghost-primary"
+                    square
+                  >
+                    <Trash2 aria-hidden="true" size={14} strokeWidth={1.75} />
+                  </Button>
+                  <Button
+                    type="button"
+                    aria-label="Terminal layout"
+                    size="sm"
+                    emphasis="ghost-primary"
+                    square
+                  >
+                    <Columns2 aria-hidden="true" size={14} strokeWidth={1.75} />
+                  </Button>
+                  <Button
+                    type="button"
+                    aria-label="More terminal actions"
+                    size="sm"
+                    emphasis="ghost-primary"
+                    square
+                  >
+                    <Ellipsis aria-hidden="true" size={14} strokeWidth={1.75} />
+                  </Button>
                 </View>
-              }
-            />
-          </form>
-        </Panel>
-      </div>
-      <Panel padding={false} border="border" emphasis="ghost-tertiary">
-        <Toolbar
-          aria-label="IDE status"
-          size="sm"
-          padding={true}
-          childrenStart={
-            <div
-              data-dn-layout="flex"
-              data-dn-orientation="horizontal"
-              data-dn-align="center"
-              data-dn-gap="xs"
-              data-dn-padding="false"
+              </View>
+              <Panel
+                gap="none"
+                padding={false}
+                style={styles.terminalScrollPanel}
+              >
+                <ScrollArea orientation="both" style={styles.scrollArea}>
+                  <pre style={styles.terminal}>
+                    <code>
+                      <span style={styles.codePrompt}>$ </span>pnpm --filter www
+                      ts{"\n"}
+                      <span style={styles.codeKeyword}>astro</span> sync
+                      complete
+                      {"\n"}
+                      <span style={styles.codeKeyword}>tsc</span>{" "}
+                      <span style={styles.codeFlag}>--noEmit</span>
+                      {"\n"}
+                      <span style={styles.codeSuccess}>Found 0 errors.</span>
+                      {"\n\n"}
+                      <span style={styles.codePrompt}>$ </span>pnpm --filter
+                      examples lint{"\n"}
+                      <span style={styles.codeSuccess}>
+                        Checked 42 files. No warnings found.
+                      </span>
+                      {"\n\n"}
+                      <span style={styles.codePrompt}>$ </span>pnpm --filter
+                      examples test:examples{"\n"}
+                      <span>✓ IDE command example renders (184 ms){"\n"}</span>
+                      <span>
+                        ✓ examples index lists public routes (103 ms){"\n"}
+                      </span>
+                      <span style={styles.codeSuccess}>
+                        Tests: 18 passed, 18 total
+                      </span>
+                      {"\n\n"}
+                      <span style={styles.codePrompt}>$ </span>git status
+                      --short
+                      {"\n"}
+                      <span> M src/IdeExample.tsx{"\n"}</span>
+                      <span style={styles.codePrompt}>$ </span>
+                    </code>
+                  </pre>
+                </ScrollArea>
+              </Panel>
+            </View>
+          </View>
+          <ResizeRail orientation="vertical" />
+          <Panel
+            gap="none"
+            style={styles.agentSidebar}
+            aria-label="Agent chat"
+            role="complementary"
+            depth="3"
+            padding={false}
+          >
+            <View
+              layout="grid"
+              padding={false}
+              gap="none"
+              style={styles.agentSidebarLayout}
             >
-              <div
-                data-dn-layout="flex"
-                data-dn-orientation="horizontal"
-                data-dn-align="center"
-                data-dn-gap="xs"
-                data-dn-padding="false"
+              <View
+                orientation="horizontal"
+                align="center"
+                justify="between"
+                gap="sm"
+                padding={true}
+                style={styles.agentHeader}
               >
-                <GitBranch aria-hidden="true" size={14} strokeWidth={1.75} />
-                <Label size="xs">main</Label>
-              </div>
-              <div
-                data-dn-layout="flex"
-                data-dn-orientation="horizontal"
-                data-dn-align="center"
-                data-dn-gap="xs"
-                data-dn-padding="false"
+                <Label emphasis="secondary" size="xs">
+                  Agent
+                </Label>
+                <View
+                  align="center"
+                  gap="2xs"
+                  orientation="horizontal"
+                  padding={false}
+                  aria-label="Agent actions"
+                >
+                  <Button
+                    type="button"
+                    aria-label="Open pull request"
+                    size="sm"
+                    emphasis="ghost-primary"
+                    square
+                  >
+                    <GitPullRequest
+                      aria-hidden="true"
+                      size={14}
+                      strokeWidth={1.75}
+                    />
+                  </Button>
+                  <Button
+                    type="button"
+                    aria-label="More agent actions"
+                    size="sm"
+                    emphasis="ghost-primary"
+                    square
+                  >
+                    <Ellipsis aria-hidden="true" size={14} strokeWidth={1.75} />
+                  </Button>
+                </View>
+              </View>
+              <Panel
+                scroll
+                depth="3"
+                padding={false}
+                scrollAnchor="bottom"
+                showReturnToBottom
+                gap="3xl"
+                style={styles.agentTranscript}
               >
-                <Check aria-hidden="true" size={14} strokeWidth={1.75} />
-                <Label size="xs">Formatting</Label>
-              </div>
-            </div>
-          }
-          childrenEnd={
-            <Bell aria-label="Notifications" size={14} strokeWidth={1.75} />
-          }
-          childrenMiddle={
-            <>
-              <div
-                data-dn-layout="flex"
-                data-dn-orientation="horizontal"
-                data-dn-align="center"
-                data-dn-gap="xs"
-                data-dn-padding="false"
+                {agentMessages.map((message) => (
+                  <ChatMessage
+                    key={`${message.author}-${message.text}`}
+                    author={message.author}
+                    size="sm"
+                    time={message.time}
+                    actions={
+                      message.author === "agent" ? (
+                        <>
+                          <Button
+                            aria-label="Copy response"
+                            emphasis="ghost-primary"
+                            size="xs"
+                            square
+                          >
+                            <Copy
+                              aria-hidden="true"
+                              size={12}
+                              strokeWidth={1.75}
+                            />
+                          </Button>
+                          <Button
+                            aria-label="Refresh response"
+                            emphasis="ghost-primary"
+                            size="xs"
+                            square
+                          >
+                            <RefreshCw
+                              aria-hidden="true"
+                              size={12}
+                              strokeWidth={1.75}
+                            />
+                          </Button>
+                        </>
+                      ) : undefined
+                    }
+                  >
+                    {message.text}
+                  </ChatMessage>
+                ))}
+              </Panel>
+              <form
+                style={styles.agentComposer}
+                onSubmit={(event) => {
+                  event.preventDefault();
+                }}
               >
-                <CircleX aria-hidden="true" size={14} strokeWidth={1.75} />
-                <Label size="xs">0</Label>
-                <TriangleAlert
-                  aria-hidden="true"
-                  size={14}
-                  strokeWidth={1.75}
+                <ChatInput
+                  aria-label="Ask agent"
+                  defaultValue="Turn this into a launch checklist"
+                  emphasis="ghost-primary"
+                  size="sm"
+                  optionsContent={
+                    <View
+                      align="center"
+                      gap="xs"
+                      orientation="horizontal"
+                      padding={false}
+                      wrap
+                    >
+                      <Select
+                        aria-label="Model"
+                        defaultValue="sonnet"
+                        size="sm"
+                        items={[
+                          { value: "sonnet", label: "Sonnet" },
+                          { value: "opus", label: "Opus" },
+                          { value: "haiku", label: "Haiku" },
+                        ]}
+                      />
+                    </View>
+                  }
                 />
-                <Label size="xs">5</Label>
-              </div>
-              <div
-                data-dn-layout="flex"
-                data-dn-orientation="horizontal"
-                data-dn-align="center"
-                data-dn-gap="xs"
-                data-dn-padding="false"
+              </form>
+            </View>
+          </Panel>
+        </View>
+        <Panel padding={false} border="border" emphasis="ghost-tertiary">
+          <Toolbar
+            aria-label="IDE status"
+            size="sm"
+            padding={true}
+            childrenStart={
+              <View
+                layout="flex"
+                style={styles.inlineLayout}
+                orientation="horizontal"
+                align="center"
+                gap="xs"
+                padding={false}
               >
-                <UserRound aria-hidden="true" size={14} strokeWidth={1.75} />
-                <Label size="xs">Live collab</Label>
-              </div>
-              <div
-                data-dn-layout="flex"
-                data-dn-orientation="horizontal"
-                data-dn-align="center"
-                data-dn-gap="xs"
-                data-dn-padding="false"
-              >
-                <Database aria-hidden="true" size={14} strokeWidth={1.75} />
-                <Label size="xs">Connect</Label>
-              </div>
-            </>
-          }
-        />
-      </Panel>
+                <View
+                  layout="flex"
+                  style={styles.inlineLayout}
+                  orientation="horizontal"
+                  align="center"
+                  gap="xs"
+                  padding={false}
+                >
+                  <GitBranch aria-hidden="true" size={14} strokeWidth={1.75} />
+                  <Label size="xs">main</Label>
+                </View>
+                <View
+                  layout="flex"
+                  style={styles.inlineLayout}
+                  orientation="horizontal"
+                  align="center"
+                  gap="xs"
+                  padding={false}
+                >
+                  <Check aria-hidden="true" size={14} strokeWidth={1.75} />
+                  <Label size="xs">Formatting</Label>
+                </View>
+              </View>
+            }
+            childrenEnd={
+              <Bell aria-label="Notifications" size={14} strokeWidth={1.75} />
+            }
+            childrenMiddle={
+              <>
+                <View
+                  layout="flex"
+                  style={styles.inlineLayout}
+                  orientation="horizontal"
+                  align="center"
+                  gap="xs"
+                  padding={false}
+                >
+                  <CircleX aria-hidden="true" size={14} strokeWidth={1.75} />
+                  <Label size="xs">0</Label>
+                  <TriangleAlert
+                    aria-hidden="true"
+                    size={14}
+                    strokeWidth={1.75}
+                  />
+                  <Label size="xs">5</Label>
+                </View>
+                <View
+                  layout="flex"
+                  style={styles.inlineLayout}
+                  orientation="horizontal"
+                  align="center"
+                  gap="xs"
+                  padding={false}
+                >
+                  <UserRound aria-hidden="true" size={14} strokeWidth={1.75} />
+                  <Label size="xs">Live collab</Label>
+                </View>
+                <View
+                  layout="flex"
+                  style={styles.inlineLayout}
+                  orientation="horizontal"
+                  align="center"
+                  gap="xs"
+                  padding={false}
+                >
+                  <Database aria-hidden="true" size={14} strokeWidth={1.75} />
+                  <Label size="xs">Connect</Label>
+                </View>
+              </>
+            }
+          />
+        </Panel>
+      </View>
     </Panel>
   );
 }
 
 const styles = {
-  shell: {
+  inlineLayout: {
+    width: "auto",
+  },
+  shellLayout: {
     gridTemplateRows: "auto minmax(0, 1fr) auto",
+    flex: "1 1 auto",
+    minHeight: 0,
+  },
+  shell: {
     aspectRatio: "16 / 9",
     boxSizing: "border-box",
     width: "100%",
@@ -1257,8 +1278,12 @@ const styles = {
     minHeight: 0,
     overflowX: "auto",
   },
-  sidebar: {
+  sidebarLayout: {
     gridTemplateRows: "minmax(0, 1fr)",
+    flex: "1 1 auto",
+    minHeight: 0,
+  },
+  sidebar: {
     minWidth: "15rem",
     minHeight: 0,
     overflow: "hidden",
@@ -1314,7 +1339,10 @@ const styles = {
     height: "100%",
     width: "100%",
   },
+  // Keep code lines as phrasing content so the editor remains valid pre/code markup.
   codeLine: {
+    display: "grid",
+    gap: 0,
     gridTemplateColumns: "3rem minmax(0, 1fr)",
     minWidth: "max-content",
   },
@@ -1379,8 +1407,12 @@ const styles = {
     padding: "0.75rem",
     color: "color-mix(in srgb, var(--dn-color-text) 64%, transparent)",
   },
-  agentSidebar: {
+  agentSidebarLayout: {
     gridTemplateRows: "auto minmax(0, 1fr) auto",
+    flex: "1 1 auto",
+    minHeight: 0,
+  },
+  agentSidebar: {
     minWidth: "17rem",
     minHeight: 0,
   },
@@ -1388,7 +1420,6 @@ const styles = {
     borderBottom: "1px solid var(--dn-color-border)",
   },
   agentTranscript: {
-    alignContent: "start",
     minHeight: 0,
     overflow: "auto",
     padding: "0.75rem",

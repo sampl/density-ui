@@ -7,14 +7,15 @@
 
 - Run `pnpm start` from this package to browse every example on its own dev site. The dev and build commands prepare the compiled root Density package first; rebuild it after library changes rather than adding source aliases.
 - This internal development dashboard is for checking complete product examples only, not individual component changes or styles.
-- At widths of 1100px and above, choose an example from the sidebar. Below 1100px, use the top-bar select beside the dark mode toggle. Both controls share the selected example and mark secret examples.
+- At widths of 1100px and above, choose an example from the sidebar. Below 1100px, use the top-bar select beside the dark mode toggle. Both controls share the selected example. The picker groups examples under Public and Secret headings; the sidebar marks secret examples beside their titles.
 - The preview wraps the selected example's natural dimensions with 2rem of padding on every side. Examples retain their own aspect ratios and fill the available width; the page scrolls when needed.
 
 ## Architecture
 
 - Examples use public `density-ui/react` components and Density tokens so their data displays, activity streams, rich text previews, and status labels share the same responsive, accessible, theme-aware behavior as the component documentation.
 - Use `Label` for app UI text, `Stat` for numeric presentation, and `Content` for long-form copy.
-- Use Density components and presentation attributes for supported layout, alignment, and spacing. Keep custom styles only where an equivalent is unavailable; the TODO inventory below tracks those remaining instances.
+- The four public examples (AI chat, IDE, metrics dashboard, and stock trading) use React presentation props instead of authored Density CSS attributes. The internal examples still include attribute-based presentation pending migration.
+- Use Density components and React props for supported layout, alignment, and spacing. Keep custom styles only where an equivalent is unavailable; the TODO inventory below tracks those remaining instances. The development browser retains its CSS attribute for the preview's color-mode scope.
 - Every example uses a bordered, padding-free parent panel, with nested panels defining its application surfaces and bounded scrolling for navigation areas, lists, and transcripts.
 - Status bar icons and labels inherit their parent panel's `ghost-tertiary` color.
 
@@ -51,7 +52,7 @@
 `pnpm test` runs every Examples test with Vitest. `pnpm check` runs the package type check and linting separately from the test suite.
 
 - `pnpm lint` imports the public Density CSS and Base UI lint plugins.
-- Density CSS rejects literal color and text-size tokens, while Base UI warns about uncontrolled interactive props.
+- Density CSS rejects literal color and text-size tokens, while Base UI warns about uncontrolled interactive props. Regression tests prevent authored Density CSS attributes in the four public examples while allowing components to emit them internally.
 
 - Examples also add warning-only checks that keep these full product surfaces from recreating the design system:
   - Do not define custom style objects or pass raw `style` props.

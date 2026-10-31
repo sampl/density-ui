@@ -1,4 +1,5 @@
 import * as React from "react";
+import type { SelectGroup } from "density-ui/react";
 import { componentApiMetadata } from "density-ui/react/component-api";
 import { builtComponents } from "./componentIndex";
 
@@ -167,6 +168,34 @@ export function getComponentPreviewVariantRows(
             children: "Div",
             nativeButton: false,
             render: <div>Div</div>,
+          },
+        },
+      ],
+    });
+  if (id === "select")
+    rows.push({
+      label: "Grouped items",
+      values: [
+        {
+          label: "Grouped",
+          props: {
+            items: [
+              {
+                label: "Fruits",
+                items: [
+                  { value: "apple", label: "Apple" },
+                  { value: "pear", label: "Pear" },
+                ],
+              },
+              {
+                label: "Vegetables",
+                items: [
+                  { value: "carrot", label: "Carrot" },
+                  { value: "broccoli", label: "Broccoli" },
+                ],
+              },
+            ] satisfies SelectGroup[],
+            value: "apple",
           },
         },
       ],

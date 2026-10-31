@@ -128,118 +128,155 @@ export default function AiChatAppExample() {
       border="border"
       gap="none"
       padding={false}
-      data-dn-layout="grid"
       style={styles.shell}
       aria-label="AI chat example"
     >
-      <aside style={styles.sidebar}>
-        <Panel
-          aria-label="Chat navigation"
-          depth="2"
-          orientation="vertical"
-          border="border"
-          style={styles.sidebarContent}
-        >
+      <View layout="grid" padding={false} gap="none" style={styles.shellLayout}>
+        <aside style={styles.sidebar}>
           <Panel
-            scroll
+            aria-label="Chat navigation"
             depth="2"
-            padding={true}
-            style={styles.sidebarNavigation}
+            orientation="vertical"
+            border="border"
+            style={styles.sidebarContent}
           >
-            {actionRows.map((action) => {
-              const ActionIcon = action.icon;
+            <Panel
+              scroll
+              depth="2"
+              padding={true}
+              style={styles.sidebarNavigation}
+            >
+              {actionRows.map((action) => {
+                const ActionIcon = action.icon;
 
-              return (
+                return (
+                  <ListItem
+                    key={action.label}
+                    as="button"
+                    type="button"
+                    title={action.label}
+                    childrenStart={
+                      <ActionIcon
+                        aria-hidden="true"
+                        size={16}
+                        strokeWidth={1.75}
+                      />
+                    }
+                  />
+                );
+              })}
+              <hr style={styles.sidebarDivider} />
+              <Input
+                aria-label="Search chats"
+                emphasis="secondary"
+                placeholder="Search"
+                size="sm"
+              />
+
+              {chatFolders.flatMap((folder) => [
                 <ListItem
-                  key={action.label}
+                  key={folder.title}
                   as="button"
                   type="button"
-                  title={action.label}
+                  title={folder.title}
+                  emphasis="ghost-tertiary"
+                  size="xs"
                   childrenStart={
-                    <ActionIcon
+                    <Folder aria-hidden="true" size={14} strokeWidth={1.75} />
+                  }
+                />,
+                ...folder.chats.map((chat) => (
+                  <ListItem
+                    key={chat}
+                    as="button"
+                    type="button"
+                    title={chat}
+                    childrenStart={<div style={styles.chatItemIndent} />}
+                  />
+                )),
+              ])}
+            </Panel>
+            <View gap="md" padding={false}>
+              <ListItem
+                as="button"
+                type="button"
+                title="Settings"
+                childrenStart={
+                  <Settings aria-hidden="true" size={16} strokeWidth={1.75} />
+                }
+              />
+              <Separator />
+              <ListItem
+                as="div"
+                title="Karl Lagerfeld"
+                subtitle="Pro workspace"
+                childrenStart={
+                  <Avatar alt="Karl Lagerfeld" fallback="KL" size="lg" />
+                }
+              />
+            </View>
+          </Panel>
+        </aside>
+        <View
+          role="main"
+          layout="grid"
+          padding={false}
+          gap="none"
+          style={styles.chatPanel}
+        >
+          <Panel border="border" padding={false} style={styles.chatHeader}>
+            <Toolbar
+              aria-label="Chat header"
+              size="sm"
+              style={styles.windowToolbar}
+              childrenStart={
+                <>
+                  <Folder aria-hidden="true" size={16} strokeWidth={1.75} />
+                  <Panel orientation="horizontal">
+                    <Button type="button" emphasis="ghost-primary" size="sm">
+                      Launch plan
+                    </Button>
+                    <Button
+                      type="button"
+                      aria-label="Launch plan options"
+                      emphasis="ghost-primary"
+                      size="sm"
+                      square
+                    >
+                      <MoreHorizontal
+                        aria-hidden="true"
+                        size={16}
+                        strokeWidth={1.75}
+                      />
+                    </Button>
+                  </Panel>
+                </>
+              }
+              childrenEnd={
+                <Panel aria-label="Chat tools" orientation="horizontal">
+                  <Button
+                    type="button"
+                    aria-label="Search"
+                    emphasis="ghost-primary"
+                  >
+                    <Search aria-hidden="true" size={16} strokeWidth={1.75} />
+                  </Button>
+                  <Button
+                    type="button"
+                    aria-label="Toggle notebook"
+                    emphasis="ghost-primary"
+                    square
+                  >
+                    <PanelRight
                       aria-hidden="true"
                       size={16}
                       strokeWidth={1.75}
                     />
-                  }
-                />
-              );
-            })}
-            <hr style={styles.sidebarDivider} />
-            <Input
-              aria-label="Search chats"
-              emphasis="secondary"
-              placeholder="Search"
-              size="sm"
-            />
-
-            {chatFolders.flatMap((folder) => [
-              <ListItem
-                key={folder.title}
-                as="button"
-                type="button"
-                title={folder.title}
-                data-dn-emphasis="ghost-tertiary"
-                size="xs"
-                childrenStart={
-                  <Folder aria-hidden="true" size={14} strokeWidth={1.75} />
-                }
-              />,
-              ...folder.chats.map((chat) => (
-                <ListItem
-                  key={chat}
-                  as="button"
-                  type="button"
-                  title={chat}
-                  childrenStart={<div style={styles.chatItemIndent} />}
-                />
-              )),
-            ])}
-          </Panel>
-          <View gap="md" padding={false}>
-            <ListItem
-              as="button"
-              type="button"
-              title="Settings"
-              childrenStart={
-                <Settings aria-hidden="true" size={16} strokeWidth={1.75} />
-              }
-            />
-            <Separator />
-            <ListItem
-              as="div"
-              title="Karl Lagerfeld"
-              subtitle="Pro workspace"
-              childrenStart={
-                <Avatar alt="Karl Lagerfeld" fallback="KL" size="lg" />
-              }
-            />
-          </View>
-        </Panel>
-      </aside>
-      <main
-        data-dn-layout="grid"
-        data-dn-padding="false"
-        data-dn-gap="none"
-        style={styles.chatPanel}
-      >
-        <Panel border="border" padding={false} style={styles.chatHeader}>
-          <Toolbar
-            aria-label="Chat header"
-            size="sm"
-            style={styles.windowToolbar}
-            childrenStart={
-              <>
-                <Folder aria-hidden="true" size={16} strokeWidth={1.75} />
-                <Panel orientation="horizontal">
-                  <Button type="button" emphasis="ghost-primary" size="sm">
-                    Launch plan
                   </Button>
                   <Button
                     type="button"
-                    aria-label="Launch plan options"
+                    aria-label="Chat options"
                     emphasis="ghost-primary"
-                    size="sm"
                     square
                   >
                     <MoreHorizontal
@@ -249,344 +286,305 @@ export default function AiChatAppExample() {
                     />
                   </Button>
                 </Panel>
-              </>
-            }
-            childrenEnd={
-              <Panel aria-label="Chat tools" orientation="horizontal">
-                <Button
-                  type="button"
-                  aria-label="Search"
-                  emphasis="ghost-primary"
-                >
-                  <Search aria-hidden="true" size={16} strokeWidth={1.75} />
-                </Button>
-                <Button
-                  type="button"
-                  aria-label="Toggle notebook"
-                  emphasis="ghost-primary"
-                  square
-                >
-                  <PanelRight aria-hidden="true" size={16} strokeWidth={1.75} />
-                </Button>
-                <Button
-                  type="button"
-                  aria-label="Chat options"
-                  emphasis="ghost-primary"
-                  square
-                >
-                  <MoreHorizontal
-                    aria-hidden="true"
-                    size={16}
-                    strokeWidth={1.75}
-                  />
-                </Button>
-              </Panel>
-            }
-          />
-        </Panel>
-        <div style={styles.chatBody}>
-          <Panel
-            scroll
-            padding={false}
-            scrollAnchor="bottom"
-            showReturnToBottom
-            style={styles.messages}
-          >
-            <div
-              data-dn-layout="grid"
-              data-dn-padding="false"
-              style={styles.messagesContent}
-            >
-              {messages.map((message) => (
-                <ChatMessage
-                  key={`${message.author}-${message.text}`}
-                  author={message.author}
-                  size="sm"
-                  time={message.time}
-                  actions={
-                    message.author === "agent" ? (
-                      <>
-                        <Button
-                          aria-label="Copy response"
-                          emphasis="ghost-primary"
-                          size="xs"
-                        >
-                          <Copy
-                            aria-hidden="true"
-                            size={14}
-                            strokeWidth={1.75}
-                          />
-                        </Button>
-                        <Button
-                          aria-label="Refresh response"
-                          emphasis="ghost-primary"
-                          size="xs"
-                        >
-                          <RefreshCw
-                            aria-hidden="true"
-                            size={14}
-                            strokeWidth={1.75}
-                          />
-                        </Button>
-                      </>
-                    ) : undefined
-                  }
-                  padding={message.author === "user" ? true : undefined}
-                  style={
-                    message.author === "user"
-                      ? styles.userChatMessage
-                      : undefined
-                  }
-                >
-                  {message.text}
-                </ChatMessage>
-              ))}
-            </div>
+              }
+            />
           </Panel>
-          <Fade
-            depth="1"
-            direction="fade-out-bottom"
-            style={styles.composerFade}
-          >
-            <form
-              style={styles.composer}
-              onSubmit={(event) => {
-                event.preventDefault();
-              }}
+          <div style={styles.chatBody}>
+            <Panel
+              scroll
+              padding={false}
+              scrollAnchor="bottom"
+              showReturnToBottom
+              style={styles.messages}
             >
-              <ChatInput
-                aria-label="Message"
-                defaultValue="Turn this into a launch checklist"
-                emphasis="secondary"
-                padding={true}
-                size="sm"
-                childrenStart={
-                  <View
-                    align="center"
-                    gap="xs"
-                    orientation="horizontal"
-                    padding={false}
+              <View
+                layout="grid"
+                padding={false}
+                style={styles.messagesContent}
+              >
+                {messages.map((message) => (
+                  <ChatMessage
+                    key={`${message.author}-${message.text}`}
+                    author={message.author}
+                    size="sm"
+                    time={message.time}
+                    actions={
+                      message.author === "agent" ? (
+                        <>
+                          <Button
+                            aria-label="Copy response"
+                            emphasis="ghost-primary"
+                            size="xs"
+                          >
+                            <Copy
+                              aria-hidden="true"
+                              size={14}
+                              strokeWidth={1.75}
+                            />
+                          </Button>
+                          <Button
+                            aria-label="Refresh response"
+                            emphasis="ghost-primary"
+                            size="xs"
+                          >
+                            <RefreshCw
+                              aria-hidden="true"
+                              size={14}
+                              strokeWidth={1.75}
+                            />
+                          </Button>
+                        </>
+                      ) : undefined
+                    }
+                    padding={message.author === "user" ? true : undefined}
+                    style={
+                      message.author === "user"
+                        ? styles.userChatMessage
+                        : undefined
+                    }
                   >
-                    <Select
-                      aria-label="Branch"
-                      defaultValue="main"
-                      emphasis="secondary"
-                      size="sm"
-                      items={[
-                        {
-                          value: "main",
-                          label: (
-                            <span
-                              data-dn-layout="flex"
-                              data-dn-align="center"
-                              data-dn-padding="false"
-                              data-dn-gap="xs"
-                              style={styles.branchLabel}
-                            >
-                              <GitBranch
-                                aria-hidden="true"
-                                size={14}
-                                strokeWidth={1.75}
-                              />
-                              main
-                            </span>
-                          ),
-                        },
-                        {
-                          value: "alpha",
-                          label: (
-                            <span
-                              data-dn-layout="flex"
-                              data-dn-align="center"
-                              data-dn-padding="false"
-                              data-dn-gap="xs"
-                              style={styles.branchLabel}
-                            >
-                              <GitBranch
-                                aria-hidden="true"
-                                size={14}
-                                strokeWidth={1.75}
-                              />
-                              alpha-launch
-                            </span>
-                          ),
-                        },
-                        {
-                          value: "docs",
-                          label: (
-                            <span
-                              data-dn-layout="flex"
-                              data-dn-align="center"
-                              data-dn-padding="false"
-                              data-dn-gap="xs"
-                              style={styles.branchLabel}
-                            >
-                              <GitBranch
-                                aria-hidden="true"
-                                size={14}
-                                strokeWidth={1.75}
-                              />
-                              docs-refresh
-                            </span>
-                          ),
-                        },
-                      ]}
-                    />
-                    <Select
-                      aria-label="Model"
-                      defaultValue="sonnet"
-                      size="sm"
-                      items={[
-                        { value: "sonnet", label: "Sonnet" },
-                        { value: "opus", label: "Opus" },
-                        { value: "haiku", label: "Haiku" },
-                      ]}
-                    />
+                    {message.text}
+                  </ChatMessage>
+                ))}
+              </View>
+            </Panel>
+            <Fade
+              depth="1"
+              direction="fade-out-bottom"
+              style={styles.composerFade}
+            >
+              <form
+                style={styles.composer}
+                onSubmit={(event) => {
+                  event.preventDefault();
+                }}
+              >
+                <ChatInput
+                  aria-label="Message"
+                  defaultValue="Turn this into a launch checklist"
+                  emphasis="secondary"
+                  padding={true}
+                  size="sm"
+                  childrenStart={
+                    <View
+                      align="center"
+                      gap="xs"
+                      orientation="horizontal"
+                      padding={false}
+                    >
+                      <Select
+                        aria-label="Branch"
+                        defaultValue="main"
+                        emphasis="secondary"
+                        size="sm"
+                        items={[
+                          {
+                            value: "main",
+                            label: (
+                              <Label style={styles.branchLabel}>
+                                <GitBranch
+                                  aria-hidden="true"
+                                  size={14}
+                                  strokeWidth={1.75}
+                                />
+                                main
+                              </Label>
+                            ),
+                          },
+                          {
+                            value: "alpha",
+                            label: (
+                              <Label style={styles.branchLabel}>
+                                <GitBranch
+                                  aria-hidden="true"
+                                  size={14}
+                                  strokeWidth={1.75}
+                                />
+                                alpha-launch
+                              </Label>
+                            ),
+                          },
+                          {
+                            value: "docs",
+                            label: (
+                              <Label style={styles.branchLabel}>
+                                <GitBranch
+                                  aria-hidden="true"
+                                  size={14}
+                                  strokeWidth={1.75}
+                                />
+                                docs-refresh
+                              </Label>
+                            ),
+                          },
+                        ]}
+                      />
+                      <Select
+                        aria-label="Model"
+                        defaultValue="sonnet"
+                        size="sm"
+                        items={[
+                          { value: "sonnet", label: "Sonnet" },
+                          { value: "opus", label: "Opus" },
+                          { value: "haiku", label: "Haiku" },
+                        ]}
+                      />
+                      <Button
+                        type="button"
+                        aria-label="Add attachment"
+                        emphasis="ghost-primary"
+                        size="sm"
+                        square
+                      >
+                        <Plus aria-hidden="true" size={16} strokeWidth={1.75} />
+                      </Button>
+                    </View>
+                  }
+                  childrenEnd={
                     <Button
                       type="button"
-                      aria-label="Add attachment"
+                      aria-label="Start voice input"
                       emphasis="ghost-primary"
                       size="sm"
                       square
                     >
-                      <Plus aria-hidden="true" size={16} strokeWidth={1.75} />
+                      <Mic aria-hidden="true" size={16} strokeWidth={1.75} />
                     </Button>
-                  </View>
-                }
-                childrenEnd={
-                  <Button
-                    type="button"
-                    aria-label="Start voice input"
-                    emphasis="ghost-primary"
-                    size="sm"
-                    square
-                  >
-                    <Mic aria-hidden="true" size={16} strokeWidth={1.75} />
-                  </Button>
-                }
-              />
-            </form>
-          </Fade>
-        </div>
-      </main>
-      <aside
-        aria-label="Notebook preview"
-        role="complementary"
-        style={styles.notebookSidebar}
-      >
-        <Panel
-          depth="2"
-          orientation="vertical"
-          padding={false}
-          style={styles.notebookPanel}
+                  }
+                />
+              </form>
+            </Fade>
+          </div>
+        </View>
+        <aside
+          aria-label="Notebook preview"
+          role="complementary"
+          style={styles.notebookSidebar}
         >
-          <Toolbar
-            aria-label="Notebook toolbar"
-            size="sm"
-            style={styles.windowToolbar}
-            childrenStart={
-              <Button type="button" emphasis="ghost-primary" size="sm">
-                Notebook
-              </Button>
-            }
-            childrenEnd={
-              <Panel aria-label="Notebook tools" orientation="horizontal">
-                <Button type="button" emphasis="primary" size="sm">
-                  <Share2 aria-hidden="true" size={14} strokeWidth={1.75} />
-                  Share
-                </Button>
-                <Button type="button" emphasis="secondary" size="sm">
-                  <Pencil aria-hidden="true" size={14} strokeWidth={1.75} />
-                  Edit
-                </Button>
-              </Panel>
-            }
-          />
-          <Panel scroll padding={false} style={styles.notebookPreview}>
-            <Content
-              as="article"
+          <Panel
+            depth="2"
+            orientation="vertical"
+            padding={false}
+            style={styles.notebookPanel}
+          >
+            <Toolbar
+              aria-label="Notebook toolbar"
               size="sm"
-              data-dn-layout="grid"
-              data-dn-padding="false"
-              style={styles.notebookContent}
-            >
-              <Label emphasis="secondary" size="xs">
-                Launch checklist
-              </Label>
-              <h2>Private alpha handoff</h2>
-              <p>
-                The team can finish the website and documentation work this
-                afternoon, then share the preview with the remaining reviewers.
-              </p>
-              <h3>Completion</h3>
-              <p>
-                The docs pass and homepage proofread are ready for review. The
-                production build is queued, and the examples need one final
-                visual pass.
-              </p>
-              <ul>
-                <li>Verify every docs route and example link.</li>
-                <li>Run the production build and check the preview.</li>
-                <li>Proofread the announcement and customer email draft.</li>
-              </ul>
-              <h3>Open items by owner</h3>
-              <p>
-                Sam owns the site preview, Mira is reviewing the examples, and
-                Jules is collecting final docs feedback. Each owner should add a
-                status update before the team handoff.
-              </p>
-              <p>
-                Next: verify routes, run the production build, and post the
-                checklist with the preview link in the team channel.
-              </p>
-              <h3>Risk review</h3>
-              <p>
-                Primary risks are scoped to rendering jitter during extremely
-                long notebook messages, and a potential stale-search edge case
-                in chat folders when filters are active.
-              </p>
-              <ul>
-                <li>
-                  Risk owner: fix stale-search with a debounce in the next
-                  patch.
-                </li>
-                <li>
-                  Mitigation: disable long-scroll anchors for the notebook panel
-                  on resize.
-                </li>
-                <li>
-                  Rollback path: revert the notebook pane feature flag if
-                  regressions rise above threshold.
-                </li>
-              </ul>
-              <h3>Timeline</h3>
-              <p>
-                Today: finish docs proofing, examples smoke checks, and handoff
-                drafting. Tomorrow: final review window, optional polish pass,
-                and deployment to staging.
-              </p>
-              <ol>
-                <li>Complete final docs route audit.</li>
-                <li>Validate message thread consistency at 1200 px width.</li>
-                <li>Post final status in team channel by 4:00 PM.</li>
-              </ol>
-              <h3>Notes</h3>
-              <p>
-                Keep this notebook in sync with the source control summary. If
-                the agent proposes a UI behavior change, add a one-line
-                rationale and a rollback note before continuing.
-              </p>
-            </Content>
+              style={styles.windowToolbar}
+              childrenStart={
+                <Button type="button" emphasis="ghost-primary" size="sm">
+                  Notebook
+                </Button>
+              }
+              childrenEnd={
+                <Panel aria-label="Notebook tools" orientation="horizontal">
+                  <Button type="button" emphasis="primary" size="sm">
+                    <Share2 aria-hidden="true" size={14} strokeWidth={1.75} />
+                    Share
+                  </Button>
+                  <Button type="button" emphasis="secondary" size="sm">
+                    <Pencil aria-hidden="true" size={14} strokeWidth={1.75} />
+                    Edit
+                  </Button>
+                </Panel>
+              }
+            />
+            <Panel scroll padding={false} style={styles.notebookPreview}>
+              <Content as="article" size="sm" style={styles.notebookArticle}>
+                <View
+                  layout="grid"
+                  padding={false}
+                  style={styles.notebookContent}
+                >
+                  <Label emphasis="secondary" size="xs">
+                    Launch checklist
+                  </Label>
+                  <h2>Private alpha handoff</h2>
+                  <p>
+                    The team can finish the website and documentation work this
+                    afternoon, then share the preview with the remaining
+                    reviewers.
+                  </p>
+                  <h3>Completion</h3>
+                  <p>
+                    The docs pass and homepage proofread are ready for review.
+                    The production build is queued, and the examples need one
+                    final visual pass.
+                  </p>
+                  <ul>
+                    <li>Verify every docs route and example link.</li>
+                    <li>Run the production build and check the preview.</li>
+                    <li>
+                      Proofread the announcement and customer email draft.
+                    </li>
+                  </ul>
+                  <h3>Open items by owner</h3>
+                  <p>
+                    Sam owns the site preview, Mira is reviewing the examples,
+                    and Jules is collecting final docs feedback. Each owner
+                    should add a status update before the team handoff.
+                  </p>
+                  <p>
+                    Next: verify routes, run the production build, and post the
+                    checklist with the preview link in the team channel.
+                  </p>
+                  <h3>Risk review</h3>
+                  <p>
+                    Primary risks are scoped to rendering jitter during
+                    extremely long notebook messages, and a potential
+                    stale-search edge case in chat folders when filters are
+                    active.
+                  </p>
+                  <ul>
+                    <li>
+                      Risk owner: fix stale-search with a debounce in the next
+                      patch.
+                    </li>
+                    <li>
+                      Mitigation: disable long-scroll anchors for the notebook
+                      panel on resize.
+                    </li>
+                    <li>
+                      Rollback path: revert the notebook pane feature flag if
+                      regressions rise above threshold.
+                    </li>
+                  </ul>
+                  <h3>Timeline</h3>
+                  <p>
+                    Today: finish docs proofing, examples smoke checks, and
+                    handoff drafting. Tomorrow: final review window, optional
+                    polish pass, and deployment to staging.
+                  </p>
+                  <ol>
+                    <li>Complete final docs route audit.</li>
+                    <li>
+                      Validate message thread consistency at 1200 px width.
+                    </li>
+                    <li>Post final status in team channel by 4:00 PM.</li>
+                  </ol>
+                  <h3>Notes</h3>
+                  <p style={styles.notebookLastParagraph}>
+                    Keep this notebook in sync with the source control summary.
+                    If the agent proposes a UI behavior change, add a one-line
+                    rationale and a rollback note before continuing.
+                  </p>
+                </View>
+              </Content>
+            </Panel>
           </Panel>
-        </Panel>
-      </aside>
+        </aside>
+      </View>
     </Panel>
   );
 }
 
 const styles = {
-  shell: {
+  shellLayout: {
     gridTemplateColumns: "15rem minmax(20rem, 1fr) 20rem",
+    flex: "1 1 auto",
+    minHeight: 0,
+  },
+  shell: {
     aspectRatio: "16 / 9",
     boxSizing: "border-box",
     width: "100%",
@@ -595,7 +593,6 @@ const styles = {
   },
   sidebar: {
     position: "relative",
-    zIndex: 1,
     minWidth: "15rem",
     minHeight: 0,
   },
@@ -634,14 +631,20 @@ const styles = {
     flex: "1 1 auto",
     minHeight: 0,
   },
+  notebookArticle: {
+    padding: 0,
+  },
   notebookContent: {
+    boxSizing: "border-box",
     alignContent: "start",
     gap: "0.75rem",
     padding: "1rem",
   },
+  notebookLastParagraph: {
+    marginBottom: 0,
+  },
   chatHeader: {
     position: "relative",
-    zIndex: 1,
   },
   windowToolbar: {
     padding: "0.375rem 0.625rem",
@@ -676,7 +679,6 @@ const styles = {
     position: "absolute",
     insetInline: "1px",
     bottom: 0,
-    zIndex: 1,
     width: "100%",
     height: "9rem",
     "--dn-fade-size": "9rem",
@@ -689,7 +691,10 @@ const styles = {
     margin: "0 auto",
     padding: "0.75rem 1rem 1rem",
   },
+  // Select labels remain phrasing content inside the trigger and option text.
   branchLabel: {
     display: "inline-flex",
+    alignItems: "center",
+    gap: "0.25rem",
   },
 } as const;

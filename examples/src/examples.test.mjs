@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, beforeAll, test } from "vitest";
 
 import { createServer } from "vite";
+import ts from "typescript";
 
 let examplesModule;
 let viteServer;
@@ -47,6 +49,78 @@ test("catalog includes all eight examples with the intended secret classificatio
       "ai-chat-app",
       "metrics-dashboard",
     ],
+  );
+});
+
+test("public examples author Density presentation through React props", () => {
+  for (const fileName of [
+    "AiChatAppExample.tsx",
+    "IdeExample.tsx",
+    "MetricsDashboardExample.tsx",
+    "StockTradingExample.tsx",
+  ]) {
+    const source = ts.createSourceFile(
+      fileName,
+      readFileSync(new URL(fileName, import.meta.url), "utf8"),
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TSX,
+    );
+    const visit = (node) => {
+      if (ts.isJsxAttribute(node)) {
+        assert.ok(
+          !node.name.getText(source).startsWith("data-dn-"),
+          `${fileName} must use React presentation props for ${node.name.getText(source)}`,
+        );
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(source);
+  }
+});
+
+test("public examples retain their named surfaces and application content", () => {
+  for (const [id, label, content] of [
+    ["ai-chat-app", "AI chat example", "Notebook preview"],
+    ["code-editor-ide", "IDE command example", "Project files"],
+    ["metrics-dashboard", "Metrics dashboard example", "Error sources chart"],
+    ["stock-trading-tool", "Trading terminal example", "Positions"],
+  ]) {
+    const Example = examplesModule.getPublicExampleById(id).component;
+    const markup = renderToStaticMarkup(createElement(Example));
+    assert.ok(
+      markup.includes(`aria-label="${label}"`),
+      `${id} has its named surface`,
+    );
+    assert.ok(
+      markup.includes(content),
+      `${id} retains its application content`,
+    );
+  }
+});
+
+test("trading preserves ticker selection and signed semantic changes", () => {
+  const Example =
+    examplesModule.getPublicExampleById("stock-trading-tool").component;
+  const markup = renderToStaticMarkup(createElement(Example));
+  const buttons = markup.match(/<button\b[^>]*>[\s\S]*?<\/button>/g) ?? [];
+  const selected = buttons.find((button) => button.includes(">ASTER</span>"));
+  const unselected = buttons.find((button) => button.includes(">NORTH</span>"));
+
+  assert.ok(selected && unselected, "both ticker rows render");
+  assert.match(selected.slice(0, selected.indexOf(">")), /data-dn-depth="4"/);
+  assert.match(selected.slice(0, selected.indexOf(">")), /data-selected=""/);
+  assert.doesNotMatch(
+    unselected.slice(0, unselected.indexOf(">")),
+    /data-dn-depth|data-selected/,
+  );
+  assert.match(
+    selected,
+    /<span data-dn-color="success"[^>]*data-dn-size="xs"[^>]*>[\s\S]*?dn-base-ui-stat-value[^>]*>\+1\.4%/,
+  );
+  assert.match(
+    unselected,
+    /<span data-dn-color="destructive"[^>]*data-dn-size="xs"[^>]*>[\s\S]*?dn-base-ui-stat-value[^>]*>-0\.6%/,
   );
 });
 

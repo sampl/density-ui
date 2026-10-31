@@ -183,6 +183,8 @@ export type {
 } from "./components/Label/Label";
 export { ListItem } from "./components/ListItem/ListItem";
 export type {
+  ListItemDepth,
+  ListItemEmphasis,
   ListItemProps,
   ListItemSize,
 } from "./components/ListItem/ListItem";
@@ -289,6 +291,7 @@ export type {
   SelectButtonEmphasis,
   SelectButtonSize,
   SelectItem,
+  SelectGroup,
   SelectProps,
 } from "./components/Select/Select";
 export { Slider } from "./components/Slider/Slider";
@@ -356,6 +359,7 @@ export type {
 export { Table } from "./components/Table/Table";
 export type {
   TableColumn,
+  TableEmphasis,
   TableProps,
   TableRow,
   TableScrollbarVisibility,

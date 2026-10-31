@@ -75,7 +75,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - The repository root owns the one distributable manifest and version. Library implementation lives under `src/core/` and `src/react/`; those modules do not have separate package manifests.
 - Core owns styles, themes, token registries, validation, and its lint tooling. React owns components, charts, private helpers, component API metadata, and React lint tooling. Keep helpers and tooling beside their owning module; source ownership does not make every file public.
 - Public entrypoints select supported exports, and library modules use relative internal imports so a clean build never depends on a preexisting distribution.
-- Private projects are the [website](www/README.md), [examples](examples/README.md), component gallery at `preview/`, and [evaluations](evals/README.md). The gallery and examples are internal development dashboards.
+- Private projects are the [website](www/README.md), [examples](examples/README.md), component gallery at `preview/`, and [evaluations](evals/README.md). The gallery and examples are internal development dashboards. The gallery includes flat and grouped Select options.
 - Core owns the shared token and attribute contract and stays framework-independent and icon-free. Component anatomy CSS stays local until multiple consumers justify a durable shared attribute.
 - React exposes single-component APIs with controlled interactive state, data-driven collection items, and explicit overlay triggers. Keep compound Base UI parts private.
 - Component API metadata combines compiler-proven props with editorial runtime annotations. Regenerate it explicitly with `pnpm generate:component-api`; builds check freshness without rewriting it.

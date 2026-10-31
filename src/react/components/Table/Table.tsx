@@ -1,6 +1,7 @@
 import * as React from "react";
 import type {
   DensityBorder,
+  DensityEmphasis,
   DensityPadding,
   DensitySize,
 } from "../../../core/index";
@@ -11,6 +12,10 @@ import {
 import "./Table.css";
 
 export type TableSize = DensitySize;
+export type TableEmphasis = Extract<
+  DensityEmphasis,
+  "ghost-primary" | "ghost-secondary" | "ghost-tertiary"
+>;
 export type TablePadding = DensityPadding;
 export type TableScrollbarVisibility = ScrollAreaScrollbarVisibility;
 
@@ -33,6 +38,7 @@ export type TableProps = {
   columns: TableColumn[];
   rows: TableRow[];
   size?: TableSize;
+  emphasis?: TableEmphasis;
   padding?: TablePadding;
   cellPadding?: TablePadding;
   dividers?: boolean;
@@ -48,6 +54,7 @@ export function Table({
   columns,
   rows,
   size,
+  emphasis,
   padding = false,
   cellPadding = true,
   dividers = false,
@@ -78,6 +85,7 @@ export function Table({
         <table
           className="dn-base-ui-table"
           data-dn-size={size}
+          data-dn-emphasis={emphasis}
           data-dn-dividers={dividers ? "" : undefined}
           data-dn-zebra={zebra ? "" : undefined}
           data-dn-row-hover={hover ? "" : undefined}

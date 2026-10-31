@@ -1536,6 +1536,21 @@
           "type": "React.ReactNode"
         },
         {
+          "name": "depth",
+          "required": false,
+          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
+          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "ListItemEmphasis",
+          "values": ["ghost-primary", "ghost-secondary", "ghost-tertiary"],
+          "defaultValue": "ghost-primary",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
           "name": "padding",
           "required": false,
           "type": "boolean",
@@ -2200,8 +2215,7 @@
         {
           "name": "items",
           "required": true,
-          "type": "(readonly import(\"@base-ui/react/internals/resolveValueLabel\").Group<any>[] | Record<string, React.ReactNode> | readonly { label: React.ReactNode; value: any; }[]) & SelectItem[]",
-          "description": "Data structure of the items rendered in the select popup.\nWhen specified, `<Select.Value>` renders the label of the selected item instead of the raw value."
+          "type": "SelectItem[] | SelectGroup[]"
         },
         { "name": "label", "required": false, "type": "React.ReactNode" },
         {
@@ -2434,6 +2448,13 @@
           "values": ["false", "true"],
           "defaultValue": "false",
           "renderedAs": { "kind": "attribute", "name": "data-dn-dividers" }
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "TableEmphasis",
+          "values": ["ghost-primary", "ghost-secondary", "ghost-tertiary"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
           "name": "hover",

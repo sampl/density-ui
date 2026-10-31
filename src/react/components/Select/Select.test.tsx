@@ -1,11 +1,92 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
+import { useState } from "react";
 import userEvent from "@testing-library/user-event";
 import { Select } from "../../index";
 import { densityItems } from "../../test/componentFixtures";
 
 describe("Select", () => {
+  const groupedItems = [
+    {
+      label: <strong>Public</strong>,
+      items: [{ value: "compact", label: "Compact" }],
+    },
+    {
+      label: "Secret",
+      items: [
+        { value: "disabled", label: "Disabled", disabled: true },
+        { value: "comfortable", label: "Comfortable" },
+      ],
+    },
+  ];
+
+  it("renders accessible option groups while preserving the selected label", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <Select
+        items={groupedItems}
+        value="compact"
+        onValueChange={onValueChange}
+      />,
+    );
+
+    expect(screen.getByRole("combobox").textContent).toContain("Compact");
+    await user.click(screen.getByRole("combobox"));
+
+    const publicGroup = await screen.findByRole("group", { name: "Public" });
+    const secretGroup = screen.getByRole("group", { name: "Secret" });
+    expect(
+      within(publicGroup).getByRole("option", { name: "Compact" }),
+    ).toBeTruthy();
+    expect(within(secretGroup).getAllByRole("option")).toHaveLength(2);
+    const disabled = within(secretGroup).getByRole("option", {
+      name: "Disabled",
+    });
+    expect(disabled.getAttribute("aria-disabled")).toBe("true");
+    await user.click(disabled);
+    expect(onValueChange).not.toHaveBeenCalled();
+    await user.click(
+      within(secretGroup).getByRole("option", { name: "Comfortable" }),
+    );
+    expect(onValueChange).toHaveBeenCalledWith(
+      "comfortable",
+      expect.objectContaining({ reason: "item-press" }),
+    );
+  });
+
+  it("supports keyboard selection across groups and submits the selected value", async () => {
+    const user = userEvent.setup();
+    function GroupedForm() {
+      const [value, setValue] = useState<string | null>("compact");
+      return (
+        <form aria-label="Preferences">
+          <Select
+            items={groupedItems}
+            name="density"
+            value={value}
+            onValueChange={(nextValue) => {
+              if (typeof nextValue === "string" || nextValue === null) {
+                setValue(nextValue);
+              }
+            }}
+          />
+        </form>
+      );
+    }
+    render(<GroupedForm />);
+    await user.click(screen.getByRole("combobox"));
+    await user.keyboard("{End}{Enter}");
+
+    expect(screen.getByRole("combobox").textContent).toContain("Comfortable");
+    expect(
+      new FormData(
+        screen.getByRole("form", { name: "Preferences" }) as HTMLFormElement,
+      ).get("density"),
+    ).toBe("comfortable");
+  });
+
   it("renders Select value and calls onValueChange for enabled options", async () => {
     const onValueChange = vi.fn();
     const user = userEvent.setup();

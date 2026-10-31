@@ -1,15 +1,37 @@
 import { useEffect, useState } from "react";
-import { Checkbox, Navigation, Select, View } from "density-ui/react";
+import {
+  Checkbox,
+  Navigation,
+  Select,
+  View,
+  type SelectGroup,
+} from "density-ui/react";
 import { allExamples } from "./examples";
 
-const exampleItems = allExamples.map((example) => ({
-  value: example.id,
-  label: example.secret ? `${example.title} (Secret)` : example.title,
-}));
+const exampleGroups: SelectGroup[] = [
+  {
+    label: "Public",
+    items: allExamples
+      .filter((example) => !example.secret)
+      .map((example) => ({
+        value: example.id,
+        label: example.title,
+      })),
+  },
+  {
+    label: "Secret",
+    items: allExamples
+      .filter((example) => example.secret)
+      .map((example) => ({
+        value: example.id,
+        label: example.title,
+      })),
+  },
+];
 
-const navigationItems = exampleItems.map(({ value, label }) => ({
-  id: value,
-  label,
+const navigationItems = allExamples.map((example) => ({
+  id: example.id,
+  label: example.secret ? `${example.title} (Secret)` : example.title,
 }));
 
 export default function ExampleBrowser() {
@@ -52,7 +74,7 @@ export default function ExampleBrowser() {
           </span>
           <Select
             aria-labelledby="example-picker-label"
-            items={exampleItems}
+            items={exampleGroups}
             value={selectedExampleId}
             open={isPickerOpen}
             onOpenChange={setIsPickerOpen}

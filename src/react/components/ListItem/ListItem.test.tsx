@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, expectTypeOf, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { ListItem } from "../../index";
+import { ListItem, type ListItemProps } from "../../index";
 
 const listItemStyles = readFileSync(
   "./src/react/components/ListItem/ListItem.css",
@@ -9,6 +9,54 @@ const listItemStyles = readFileSync(
 );
 
 describe("ListItem", () => {
+  it("limits typed emphasis props to ghost treatments", () => {
+    expectTypeOf<ListItemProps["emphasis"]>().toEqualTypeOf<
+      "ghost-primary" | "ghost-secondary" | "ghost-tertiary" | undefined
+    >();
+  });
+
+  it("sets explicit presentation props without leaking them to the DOM", () => {
+    render(
+      <ListItem title="Scoped row" emphasis="ghost-secondary" depth="4" />,
+    );
+
+    const item = screen.getByRole("button", { name: "Scoped row" });
+    expect(item.getAttribute("data-dn-emphasis")).toBe("ghost-secondary");
+    expect(item.getAttribute("data-dn-depth")).toBe("4");
+    expect(item.hasAttribute("emphasis")).toBe(false);
+    expect(item.hasAttribute("depth")).toBe(false);
+  });
+
+  it("preserves legacy presentation attributes when their props are omitted", () => {
+    render(
+      <ListItem
+        title="Legacy row"
+        data-dn-emphasis="secondary"
+        data-dn-depth="3"
+      />,
+    );
+
+    const item = screen.getByRole("button", { name: "Legacy row" });
+    expect(item.getAttribute("data-dn-emphasis")).toBe("secondary");
+    expect(item.getAttribute("data-dn-depth")).toBe("3");
+  });
+
+  it("prefers explicit presentation props over legacy attributes", () => {
+    render(
+      <ListItem
+        title="Explicit row"
+        emphasis="ghost-tertiary"
+        depth="4"
+        data-dn-emphasis="secondary"
+        data-dn-depth="3"
+      />,
+    );
+
+    const item = screen.getByRole("button", { name: "Explicit row" });
+    expect(item.getAttribute("data-dn-emphasis")).toBe("ghost-tertiary");
+    expect(item.getAttribute("data-dn-depth")).toBe("4");
+  });
+
   it("renders a button-like clickable row with the default ghost-primary presentation", () => {
     render(<ListItem title="Default row" />);
 
@@ -18,6 +66,7 @@ describe("ListItem", () => {
     expect(item.getAttribute("data-dn-clickable")).toBe("");
     expect(item.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
     expect(item.getAttribute("data-dn-radius")).toBe("sm");
+    expect(item.hasAttribute("data-dn-depth")).toBe(false);
   });
 
   it("renders ListItem with title, subtitle, slots, and Density attributes", () => {

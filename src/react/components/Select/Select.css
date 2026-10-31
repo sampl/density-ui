@@ -27,6 +27,16 @@
   gap: calc(var(--dn-size-current-gap) / 2);
 }
 
+.dn-base-ui-select-group {
+  display: grid;
+  gap: calc(var(--dn-size-current-gap) / 2);
+}
+
+.dn-base-ui-select-group-label {
+  padding: calc(var(--dn-size-current-height) * 0.1875)
+    calc(var(--dn-size-current-height) * 0.3125);
+}
+
 .dn-base-ui-select-icon {
   display: inline-grid;
   flex: 0 0 auto;

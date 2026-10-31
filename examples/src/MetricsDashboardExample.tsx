@@ -197,10 +197,11 @@ const errorSourceData = [
 export default function MetricsDashboardExample() {
   return (
     <Panel border="border" gap="none" padding={false}>
-      <section
-        data-dn-layout="grid"
-        data-dn-padding="false"
-        data-dn-gap="none"
+      <View
+        role="region"
+        layout="grid"
+        padding={false}
+        gap="none"
         style={styles.shell}
         aria-label="Metrics dashboard example"
       >
@@ -217,11 +218,11 @@ export default function MetricsDashboardExample() {
               />
             }
             childrenEnd={
-              <div
-                data-dn-layout="grid"
-                data-dn-align="center"
-                data-dn-gap="md"
-                data-dn-padding="false"
+              <View
+                layout="grid"
+                align="center"
+                gap="md"
+                padding={false}
                 style={styles.controls}
               >
                 <Input aria-label="Query" placeholder="Search" size="sm" />
@@ -261,31 +262,27 @@ export default function MetricsDashboardExample() {
                   />
                 </Button>
                 <Avatar alt="Maya Chen" fallback="MC" size="sm" />
-              </div>
+              </View>
             }
           />
         </header>
         <div style={styles.workspace}>
-          <main
-            data-dn-layout="grid"
-            data-dn-padding="false"
-            data-dn-gap="none"
+          <View
+            role="main"
+            layout="grid"
+            padding={false}
+            gap="none"
             style={styles.main}
           >
             <Panel border="border" padding={true}>
-              <div
-                data-dn-layout="grid"
-                data-dn-padding="false"
-                data-dn-gap="none"
+              <View
+                layout="grid"
+                padding={false}
+                gap="none"
                 style={styles.metricGrid}
               >
                 {metricCards.map((metric) => (
-                  <Panel
-                    key={metric.label}
-                    padding={true}
-                    data-dn-layout="grid"
-                    data-dn-gap="xs"
-                  >
+                  <Panel key={metric.label} padding={true} gap="xs">
                     <Stat
                       label={metric.label}
                       orientation="vertical"
@@ -296,12 +293,12 @@ export default function MetricsDashboardExample() {
                     <Stat color={metric.color} size="sm" value={metric.delta} />
                   </Panel>
                 ))}
-              </div>
+              </View>
             </Panel>
-            <div
-              data-dn-layout="grid"
-              data-dn-padding="false"
-              data-dn-gap="none"
+            <View
+              layout="grid"
+              padding={false}
+              gap="none"
               style={styles.chartGrid}
             >
               <Panel
@@ -310,13 +307,12 @@ export default function MetricsDashboardExample() {
                 scroll
                 orientation="vertical"
                 padding={true}
-                data-dn-layout="grid"
                 style={styles.leftColumnPanel}
                 aria-label="Metrics charts and service health"
               >
-                <div
-                  data-dn-layout="grid"
-                  data-dn-padding="false"
+                <View
+                  layout="grid"
+                  padding={false}
                   style={styles.leftColumnContent}
                 >
                   <AreaChart
@@ -374,12 +370,11 @@ export default function MetricsDashboardExample() {
                     columns={serviceColumns}
                     rows={serviceRows}
                   />
-                </div>
+                </View>
               </Panel>
               <Panel
                 border="border"
                 depth="2"
-                data-dn-layout="grid"
                 style={styles.errorSourcesChartCard}
                 aria-label="Error sources chart"
               >
@@ -411,7 +406,6 @@ export default function MetricsDashboardExample() {
                 depth="2"
                 scroll
                 orientation="vertical"
-                data-dn-layout="grid"
                 style={styles.alertTimelineCard}
                 aria-label="Alerts"
               >
@@ -432,8 +426,8 @@ export default function MetricsDashboardExample() {
                   }))}
                 />
               </Panel>
-            </div>
-          </main>
+            </View>
+          </View>
         </div>
         <Panel padding={false} border="border" emphasis="ghost-tertiary">
           <Toolbar
@@ -481,7 +475,7 @@ export default function MetricsDashboardExample() {
             }
           />
         </Panel>
-      </section>
+      </View>
     </Panel>
   );
 }
@@ -500,6 +494,7 @@ const styles = {
     borderBottom: "1px solid var(--dn-color-border)",
   },
   controls: {
+    width: "auto",
     gridTemplateColumns: "13rem auto auto auto auto auto",
     paddingRight: "0.5rem",
   },

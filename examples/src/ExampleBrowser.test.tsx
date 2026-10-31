@@ -1,0 +1,71 @@
+// @vitest-environment jsdom
+import "../../src/react/test/setup";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { expect, test, vi } from "vitest";
+import ExampleBrowser from "./ExampleBrowser";
+
+vi.mock("./examples", async (importOriginal) => {
+  const examples = await importOriginal<typeof import("./examples")>();
+  return {
+    ...examples,
+    allExamples: examples.allExamples.map((example) => ({
+      ...example,
+      component: () => <p>{example.title} preview</p>,
+    })),
+  };
+});
+
+test("picker groups public and secret examples and shares selection with navigation", async () => {
+  const user = userEvent.setup();
+  render(<ExampleBrowser />);
+
+  const picker = screen.getByRole("combobox", { name: "Example" });
+  await user.click(picker);
+
+  const publicGroup = await screen.findByRole("group", { name: "Public" });
+  const secretGroup = screen.getByRole("group", { name: "Secret" });
+  expect(
+    within(publicGroup)
+      .getAllByRole("option")
+      .map((option) => option.textContent),
+  ).toEqual([
+    "Code editor (IDE)",
+    "Trading terminal",
+    "AI chat",
+    "Metrics dashboard",
+  ]);
+  expect(
+    within(secretGroup)
+      .getAllByRole("option")
+      .map((option) => option.textContent),
+  ).toEqual([
+    "Audio workstation (DAW)",
+    "Video editor",
+    "Content dashboard (CMS)",
+    "Database administration",
+  ]);
+
+  await user.click(
+    within(secretGroup).getByRole("option", { name: "Video editor" }),
+  );
+  expect(picker.textContent).toContain("Video editor");
+  expect(picker.textContent).not.toContain("Secret");
+  expect(
+    screen.getByRole("region", { name: "Video editor" }).textContent,
+  ).toContain("Video editor preview");
+
+  const navigation = screen.getByRole("navigation", { name: "Examples" });
+  expect(
+    within(navigation)
+      .getByRole("button", { name: "Video editor (Secret)" })
+      .getAttribute("aria-current"),
+  ).toBe("page");
+  await user.click(within(navigation).getByRole("button", { name: "AI chat" }));
+  expect(picker.textContent).toContain("AI chat");
+  expect(
+    screen
+      .getByRole("region", { name: "AI chat" })
+      .getAttribute("data-dn-color-mode"),
+  ).toBe("dark");
+});

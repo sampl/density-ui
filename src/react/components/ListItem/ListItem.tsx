@@ -1,5 +1,6 @@
 import * as React from "react";
 import type {
+  DensityDepth,
   DensityEmphasis,
   DensityPadding,
   DensityRadius,
@@ -13,7 +14,11 @@ import "./ListItem.css";
 // Consumers can swap the root with `as` so Base UI primitives keep their
 // accessibility behavior and state wiring.
 export type ListItemSize = DensitySize;
-export type ListItemEmphasis = DensityEmphasis;
+export type ListItemEmphasis = Extract<
+  DensityEmphasis,
+  "ghost-primary" | "ghost-secondary" | "ghost-tertiary"
+>;
+export type ListItemDepth = DensityDepth;
 
 type ListItemOwnProps = {
   title: React.ReactNode;
@@ -23,6 +28,8 @@ type ListItemOwnProps = {
   active?: boolean;
   padding?: DensityPadding;
   size?: ListItemSize;
+  emphasis?: ListItemEmphasis;
+  depth?: ListItemDepth;
 };
 
 export type ListItemProps = ListItemOwnProps & {
@@ -44,15 +51,21 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
       active = false,
       padding = true,
       size,
+      emphasis,
+      depth,
       className,
       ...listItemProps
     } = props;
     const Component = (as ?? "button") as React.ElementType;
     const listItemDataProps = listItemProps as {
-      "data-dn-emphasis"?: ListItemEmphasis;
+      "data-dn-emphasis"?: DensityEmphasis;
       "data-dn-radius"?: DensityRadius;
+      "data-dn-depth"?: ListItemDepth;
     };
-    const emphasis = listItemDataProps["data-dn-emphasis"] ?? "ghost-primary";
+    // Keep legacy attributes working while giving explicit React props priority.
+    const resolvedEmphasis =
+      emphasis ?? listItemDataProps["data-dn-emphasis"] ?? "ghost-primary";
+    const resolvedDepth = depth ?? listItemDataProps["data-dn-depth"];
     const listItemClassNames = ["dn-base-ui-list-item"];
     if (subtitle != null) {
       listItemClassNames.push("dn-base-ui-list-item-has-subtitle");
@@ -67,7 +80,8 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
         ref={ref}
         className={listItemClassName}
         {...listItemProps}
-        data-dn-emphasis={emphasis}
+        data-dn-emphasis={resolvedEmphasis}
+        data-dn-depth={resolvedDepth}
         data-dn-clickable=""
         data-dn-radius={listItemDataProps["data-dn-radius"] ?? "sm"}
         data-dn-padding={padding ? undefined : "false"}

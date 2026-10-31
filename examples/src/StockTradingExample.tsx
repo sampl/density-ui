@@ -107,10 +107,11 @@ const terminalTabs = [
 export default function StockTradingExample() {
   return (
     <Panel border="border" gap="none" padding={false}>
-      <section
-        data-dn-layout="grid"
-        data-dn-padding="false"
-        data-dn-gap="none"
+      <View
+        role="region"
+        layout="grid"
+        padding={false}
+        gap="none"
         style={styles.shell}
         aria-label="Trading terminal example"
       >
@@ -148,17 +149,13 @@ export default function StockTradingExample() {
             }
           />
         </header>
-        <div
-          data-dn-layout="grid"
-          data-dn-padding="false"
-          data-dn-gap="none"
-          style={styles.workspace}
-        >
-          <aside
-            data-dn-layout="flex"
-            data-dn-orientation="vertical"
-            data-dn-padding="false"
-            data-dn-gap="none"
+        <View layout="grid" padding={false} gap="none" style={styles.workspace}>
+          <View
+            role="complementary"
+            layout="flex"
+            orientation="vertical"
+            padding={false}
+            gap="none"
             style={styles.stockListSidebar}
             aria-label="Stock list"
           >
@@ -168,11 +165,7 @@ export default function StockTradingExample() {
               padding={true}
               style={styles.stockListPanel}
             >
-              <div
-                data-dn-layout="grid"
-                data-dn-padding="false"
-                style={styles.stockList}
-              >
+              <View layout="grid" padding={false} style={styles.stockList}>
                 {watchList.map((item) => (
                   <ListItem
                     key={item.symbol}
@@ -181,7 +174,7 @@ export default function StockTradingExample() {
                     title={item.symbol}
                     subtitle={item.name}
                     size="sm"
-                    data-dn-depth={item.symbol === "ASTER" ? "4" : undefined}
+                    depth={item.symbol === "ASTER" ? "4" : undefined}
                     data-selected={item.symbol === "ASTER" ? "" : undefined}
                     childrenEnd={
                       <View
@@ -202,212 +195,234 @@ export default function StockTradingExample() {
                           style={styles.tickerSparkline}
                           yDomain="data"
                         />
-                        <span
-                          data-dn-emphasis={
-                            item.change.startsWith("+") ? "success" : "danger"
+                        <Stat
+                          color={
+                            item.change.startsWith("+")
+                              ? "success"
+                              : "destructive"
                           }
-
-                          data-dn-size="xs"
-                        >
-                          {item.change}
-                        </span>
+                          size="xs"
+                          value={item.change}
+                        />
                       </View>
                     }
                   />
                 ))}
-              </div>
+              </View>
             </Panel>
-          </aside>
-          <main
-            data-dn-layout="grid"
-            data-dn-padding="false"
-            data-dn-gap="none"
+          </View>
+          <View
+            role="main"
+            layout="grid"
+            padding={false}
+            gap="none"
             style={styles.main}
           >
             <Panel
-              data-dn-layout="grid"
+              gap="none"
               style={styles.chartCard}
               aria-label="Aster Labs price chart"
               border="border"
               depth="2"
             >
-              <header
-                data-dn-layout="flex"
-                data-dn-orientation="horizontal"
-                data-dn-align="start"
-                data-dn-justify="between"
-                data-dn-padding="false"
-                style={styles.chartHeader}
+              <View
+                layout="grid"
+                padding={false}
+                style={styles.chartCardContent}
               >
-                <Stat
-                  monospace
-                  label="Aster Labs"
-                  orientation="vertical"
-                  size="3xl"
-                  value="$184.20"
-                />
-                <div
-                  data-dn-layout="grid"
-                  data-dn-padding="false"
-                  style={styles.chartMeta}
+                <View
+                  layout="flex"
+                  orientation="horizontal"
+                  align="start"
+                  justify="between"
+                  padding={false}
+                  style={styles.chartHeader}
                 >
                   <Stat
-                    color="success"
                     monospace
-                    size="sm"
-                    label="Today"
-                    value="+2.56"
-                    unit="%"
+                    label="Aster Labs"
+                    orientation="vertical"
+                    size="3xl"
+                    value="$184.20"
                   />
-                </div>
-              </header>
-              <div
-                data-dn-layout="grid"
-                data-dn-gap="xl"
-                data-dn-padding="false"
-                style={styles.chartStack}
-              >
-                <AreaChart
-                  aria-label="Aster Labs intraday price"
-                  color="positive"
-                  data={asterLabsPriceSeries}
-                  animate
-                  size="xs"
-                  emphasis="secondary"
-                  height={280}
-                  style={styles.primaryChart}
-                  yDomain="data"
-                />
-                <BarChart
-                  aria-label="Aster Labs intraday volume"
-                  color="chart-2"
-                  data={asterLabsVolumeSeries}
-                  animate
-                  height={80}
-                  showXAxisLabels={false}
-                  size="xs"
-                  emphasis="secondary"
-                />
-              </div>
+                  <View layout="grid" padding={false} style={styles.chartMeta}>
+                    <Stat
+                      color="success"
+                      monospace
+                      size="sm"
+                      label="Today"
+                      value="+2.56"
+                      unit="%"
+                    />
+                  </View>
+                </View>
+                <View
+                  layout="grid"
+                  gap="xl"
+                  padding={false}
+                  style={styles.chartStack}
+                >
+                  <AreaChart
+                    aria-label="Aster Labs intraday price"
+                    color="positive"
+                    data={asterLabsPriceSeries}
+                    animate
+                    size="xs"
+                    emphasis="secondary"
+                    height={280}
+                    style={styles.primaryChart}
+                    yDomain="data"
+                  />
+                  <BarChart
+                    aria-label="Aster Labs intraday volume"
+                    color="chart-2"
+                    data={asterLabsVolumeSeries}
+                    animate
+                    height={80}
+                    showXAxisLabels={false}
+                    size="xs"
+                    emphasis="secondary"
+                  />
+                </View>
+              </View>
               <Fade depth="2" direction="fade-out-bottom" />
             </Panel>
             <section aria-label="Positions">
               <Panel border="border" depth="2" style={styles.panel}>
-                <table data-dn-size="sm" data-dn-emphasis="secondary">
-                  <tbody>
-                    {positions.map((position) => (
-                      <tr key={position.symbol}>
-                        <td>
-                          <Label size="sm">{position.symbol}</Label>
-                        </td>
-                        <td>
-                          <Stat monospace size="sm" value={position.quantity} />
-                        </td>
-                        <td>
-                          <Stat monospace size="sm" value={position.value} />
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                <View size="sm" emphasis="secondary" padding={false} gap="none">
+                  <table>
+                    <tbody>
+                      {positions.map((position) => (
+                        <tr key={position.symbol}>
+                          <td>
+                            <Label size="sm">{position.symbol}</Label>
+                          </td>
+                          <td>
+                            <Stat
+                              monospace
+                              size="sm"
+                              value={position.quantity}
+                            />
+                          </td>
+                          <td>
+                            <Stat monospace size="sm" value={position.value} />
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </View>
               </Panel>
             </section>
-          </main>
+          </View>
           <Panel
             depth="2"
             padding={false}
-            data-dn-layout="grid"
-            data-dn-gap="none"
+            gap="none"
             style={styles.sidebar}
             aria-label="Market sidebar"
             role="complementary"
           >
-            <section aria-label="Breaking">
-              <Panel border="border" depth="2" style={styles.newsCard}>
-                <Label as="strong" size="sm">
-                  Aster expands data center routing deal
-                </Label>
-                <Label
-                  as="p"
-                  emphasis="secondary"
-                  size="sm"
-                  style={styles.newsCopy}
-                >
-                  Aster Labs shares moved higher in early trading after
-                  announcing a three-year routing contract with a major cloud
-                  infrastructure buyer. Analysts cited improving margins and
-                  stronger recurring revenue visibility.
-                </Label>
-                <Fade
-                  depth="2"
-                  direction="fade-out-bottom"
-                  style={styles.newsFade}
-                >
-                  <div style={styles.newsFadeContent}>
-                    <Button type="button" emphasis="secondary" size="sm">
-                      Read more
-                    </Button>
-                  </div>
-                </Fade>
-              </Panel>
-            </section>
-            <form style={styles.ticketForm} aria-label="Order ticket">
-              <Panel border="border" depth="2" style={styles.ticket}>
-                <Input
-                  aria-label="Date"
-                  fieldOrientation="horizontal"
-                  label="Date"
-                  type="date"
-                />
-                <Input
-                  aria-label="Quantity"
-                  defaultValue="25"
-                  fieldOrientation="horizontal"
-                  label="Quantity"
-                />
-                <div
-                  data-dn-layout="grid"
-                  data-dn-gap="xl"
-                  data-dn-padding="false"
-                  style={styles.actions}
-                >
-                  <Button type="button" emphasis="secondary">
-                    Buy
-                  </Button>
-                  <Button type="button" emphasis="secondary">
-                    Sell
-                  </Button>
-                </div>
-              </Panel>
-            </form>
-            <section aria-label="Related" style={styles.relatedSection}>
-              <Panel scroll border="border" depth="2" style={styles.watchPanel}>
-                {watchList.map((item) => (
-                  <div
-                    key={item.symbol}
-                    data-dn-layout="grid"
-                    data-dn-gap="3xl"
-                    data-dn-padding="false"
-                    style={styles.watchRow}
+            <View
+              layout="grid"
+              gap="none"
+              padding={false}
+              style={styles.sidebarContent}
+            >
+              <section aria-label="Breaking">
+                <Panel border="border" depth="2" style={styles.newsCard}>
+                  <Label as="strong" size="sm">
+                    Aster expands data center routing deal
+                  </Label>
+                  <Label
+                    as="p"
+                    emphasis="secondary"
+                    size="sm"
+                    style={styles.newsCopy}
                   >
-                    <Label size="sm" title>
-                      {item.symbol}
-                    </Label>
-                    <Stat monospace size="sm" value={item.price} />
-                    <Stat
-                      color={
-                        item.change.startsWith("+") ? "success" : "destructive"
-                      }
-                      monospace
-                      size="sm"
-                      value={item.change}
-                    />
-                  </div>
-                ))}
-              </Panel>
-            </section>
+                    Aster Labs shares moved higher in early trading after
+                    announcing a three-year routing contract with a major cloud
+                    infrastructure buyer. Analysts cited improving margins and
+                    stronger recurring revenue visibility.
+                  </Label>
+                  <Fade
+                    depth="2"
+                    direction="fade-out-bottom"
+                    style={styles.newsFade}
+                  >
+                    <div style={styles.newsFadeContent}>
+                      <Button type="button" emphasis="secondary" size="sm">
+                        Read more
+                      </Button>
+                    </div>
+                  </Fade>
+                </Panel>
+              </section>
+              <form style={styles.ticketForm} aria-label="Order ticket">
+                <Panel border="border" depth="2" style={styles.ticket}>
+                  <Input
+                    aria-label="Date"
+                    fieldOrientation="horizontal"
+                    label="Date"
+                    type="date"
+                  />
+                  <Input
+                    aria-label="Quantity"
+                    defaultValue="25"
+                    fieldOrientation="horizontal"
+                    label="Quantity"
+                  />
+                  <View
+                    layout="grid"
+                    gap="xl"
+                    padding={false}
+                    style={styles.actions}
+                  >
+                    <Button type="button" emphasis="secondary">
+                      Buy
+                    </Button>
+                    <Button type="button" emphasis="secondary">
+                      Sell
+                    </Button>
+                  </View>
+                </Panel>
+              </form>
+              <section aria-label="Related" style={styles.relatedSection}>
+                <Panel
+                  scroll
+                  border="border"
+                  depth="2"
+                  style={styles.watchPanel}
+                >
+                  {watchList.map((item) => (
+                    <View
+                      key={item.symbol}
+                      layout="grid"
+                      gap="3xl"
+                      padding={false}
+                      style={styles.watchRow}
+                    >
+                      <Label size="sm" title>
+                        {item.symbol}
+                      </Label>
+                      <Stat monospace size="sm" value={item.price} />
+                      <Stat
+                        color={
+                          item.change.startsWith("+")
+                            ? "success"
+                            : "destructive"
+                        }
+                        monospace
+                        size="sm"
+                        value={item.change}
+                      />
+                    </View>
+                  ))}
+                </Panel>
+              </section>
+            </View>
           </Panel>
-        </div>
+        </View>
         <Panel padding={false} border="border" emphasis="ghost-tertiary">
           <Toolbar
             aria-label="Trading status"
@@ -442,7 +457,7 @@ export default function StockTradingExample() {
             }
           />
         </Panel>
-      </section>
+      </View>
     </Panel>
   );
 }
@@ -478,11 +493,15 @@ const styles = {
     width: "3rem",
   },
   sidebar: {
-    gridTemplateRows: "auto auto auto minmax(0, 1fr)",
     minWidth: "17rem",
     minHeight: 0,
     borderLeft: "1px solid var(--dn-color-border)",
     overflow: "hidden",
+  },
+  sidebarContent: {
+    gridTemplateRows: "auto auto auto minmax(0, 1fr)",
+    flex: "1 1 auto",
+    minHeight: 0,
   },
   relatedSection: {
     minHeight: 0,
@@ -517,15 +536,20 @@ const styles = {
     minHeight: 0,
   },
   chartCard: {
-    gridTemplateRows: "auto minmax(0, 1fr)",
     minHeight: 0,
     position: "relative",
+  },
+  chartCardContent: {
+    gridTemplateRows: "auto minmax(0, 1fr)",
+    flex: "1 1 auto",
+    minHeight: 0,
   },
   chartHeader: {
     gap: "1rem",
     paddingBottom: "0.625rem",
   },
   chartMeta: {
+    width: "auto",
     justifyItems: "end",
     gap: "0.125rem",
   },

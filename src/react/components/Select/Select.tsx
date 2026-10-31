@@ -8,6 +8,7 @@ import type {
 import { Field, type FieldOrientation } from "../Field/Field";
 import { ChevronRight } from "../../shared/icons/ChevronRight";
 import { ListItem } from "../ListItem/ListItem";
+import { Label } from "../Label/Label";
 import "./Select.css";
 
 export type SelectButtonEmphasis = DensityEmphasis;
@@ -20,10 +21,16 @@ export type SelectItem = {
   disabled?: boolean;
 };
 
-export type SelectProps = React.ComponentPropsWithoutRef<
-  typeof BaseSelect.Root
-> & {
+export type SelectGroup = {
+  label: React.ReactNode;
   items: SelectItem[];
+};
+
+export type SelectProps = Omit<
+  React.ComponentPropsWithoutRef<typeof BaseSelect.Root>,
+  "items"
+> & {
+  items: SelectItem[] | SelectGroup[];
   id?: string;
   "aria-describedby"?: string;
   "aria-labelledby"?: string;
@@ -58,6 +65,32 @@ export const Select = (props: SelectProps) => {
     "aria-labelledby": ariaLabelledBy,
     ...rootProps
   } = props;
+  // Base UI resolves selected labels from leaves, independently of popup groups.
+  const leafItems = items.flatMap((item) =>
+    "items" in item ? item.items : [item],
+  );
+  const renderItem = (item: SelectItem) => (
+    <BaseSelect.Item
+      key={item.value}
+      value={item.value}
+      disabled={item.disabled}
+      render={(itemProps, state) => (
+        <ListItem
+          {...itemProps}
+          as="div"
+          active={state.selected}
+          className="dn-base-ui-select-item"
+          data-dn-radius="xs"
+          title={
+            <BaseSelect.ItemText className="dn-base-ui-select-text">
+              {item.label}
+            </BaseSelect.ItemText>
+          }
+          size={size}
+        />
+      )}
+    />
+  );
   const trigger = (
     <ListItem
       as={BaseSelect.Trigger}
@@ -78,7 +111,7 @@ export const Select = (props: SelectProps) => {
   );
 
   return (
-    <BaseSelect.Root {...rootProps} items={items}>
+    <BaseSelect.Root {...rootProps} items={leafItems}>
       {label != null || hint != null || errorMessage != null ? (
         <Field
           label={label}
@@ -101,28 +134,23 @@ export const Select = (props: SelectProps) => {
             data-dn-size={size}
           >
             <BaseSelect.List className="dn-base-ui-select-list">
-              {items.map((item) => (
-                <BaseSelect.Item
-                  key={item.value}
-                  value={item.value}
-                  disabled={item.disabled}
-                  render={(itemProps, state) => (
-                    <ListItem
-                      {...itemProps}
-                      as="div"
-                      active={state.selected}
-                      className="dn-base-ui-select-item"
-                      data-dn-radius="xs"
-                      title={
-                        <BaseSelect.ItemText className="dn-base-ui-select-text">
-                          {item.label}
-                        </BaseSelect.ItemText>
-                      }
-                      size={size}
-                    />
-                  )}
-                />
-              ))}
+              {items.map((item, groupIndex) =>
+                "items" in item ? (
+                  <BaseSelect.Group
+                    key={groupIndex}
+                    className="dn-base-ui-select-group"
+                  >
+                    <BaseSelect.GroupLabel className="dn-base-ui-select-group-label">
+                      <Label size="xs" emphasis="secondary">
+                        {item.label}
+                      </Label>
+                    </BaseSelect.GroupLabel>
+                    {item.items.map(renderItem)}
+                  </BaseSelect.Group>
+                ) : (
+                  renderItem(item)
+                ),
+              )}
             </BaseSelect.List>
           </BaseSelect.Popup>
         </BaseSelect.Positioner>

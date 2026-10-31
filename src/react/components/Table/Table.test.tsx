@@ -1,7 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, expectTypeOf, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
-import { Table } from "../../index";
+import { Table, type TableProps } from "../../index";
 
 const columns = [
   { key: "name", header: "Name" },
@@ -40,13 +40,35 @@ describe("Table", () => {
     expect(screen.getByRole("table").getAttribute("data-dn-size")).toBe("lg");
   });
 
-  it("never renders data-dn-emphasis", () => {
+  it("omits emphasis when unset", () => {
     render(<Table columns={columns} rows={rows} size="lg" />);
 
     expect(screen.getByRole("table").hasAttribute("data-dn-emphasis")).toBe(
       false,
     );
   });
+
+  it("limits typed emphasis props to ghost treatments", () => {
+    expectTypeOf<TableProps["emphasis"]>().toEqualTypeOf<
+      "ghost-primary" | "ghost-secondary" | "ghost-tertiary" | undefined
+    >();
+  });
+
+  it.each(["ghost-primary", "ghost-secondary", "ghost-tertiary"] as const)(
+    "sets %s emphasis on the native table",
+    (emphasis) => {
+      render(<Table columns={columns} rows={rows} emphasis={emphasis} />);
+
+      const table = screen.getByRole("table");
+      expect(table.getAttribute("data-dn-emphasis")).toBe(emphasis);
+      expect(table.hasAttribute("emphasis")).toBe(false);
+      expect(
+        table
+          .closest(".dn-base-ui-table-wrapper")
+          ?.hasAttribute("data-dn-emphasis"),
+      ).toBe(false);
+    },
+  );
 
   it("defaults outer padding off and dense cell padding on", () => {
     render(<Table columns={columns} rows={rows} />);

@@ -333,6 +333,35 @@ describe("Gallery", () => {
     expect(select.textContent).not.toContain("Choose");
   });
 
+  it("shows grouped Select options alongside the flat default", async () => {
+    window.location.hash = "#select";
+    render(<Gallery />);
+
+    const flatSelect = within(screen.getByLabelText("Default")).getByRole(
+      "combobox",
+    );
+    expect(flatSelect.textContent).toContain("First");
+    const groupedSelect = within(
+      screen.getByLabelText("Grouped items"),
+    ).getByRole("combobox");
+    expect(groupedSelect.textContent).toContain("Apple");
+
+    fireEvent.click(groupedSelect);
+
+    const fruits = await screen.findByRole("group", { name: "Fruits" });
+    const vegetables = screen.getByRole("group", { name: "Vegetables" });
+    expect(
+      within(fruits)
+        .getAllByRole("option")
+        .map((option) => option.textContent),
+    ).toEqual(["Apple", "Pear"]);
+    expect(
+      within(vegetables)
+        .getAllByRole("option")
+        .map((option) => option.textContent),
+    ).toEqual(["Carrot", "Broccoli"]);
+  });
+
   it("renders the BarChart gallery without an invalid-data state", () => {
     window.location.hash = "#bar-chart";
     render(<Gallery />);
