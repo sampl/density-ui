@@ -7,6 +7,11 @@ export default function HeadingSlotsExample() {
       <Heading
         title="Weekly visitors"
         subtitle="Compared with the previous seven days"
+        childrenEnd={<Button>View report</Button>}
+      />
+      <Heading
+        title="Weekly visitors"
+        subtitle="Compared with the previous seven days"
         childrenStart={<ChartLine aria-hidden="true" size={16} />}
         childrenEnd={<Button>View report</Button>}
       />

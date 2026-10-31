@@ -1,5 +1,5 @@
 import * as React from "react";
-import type { SelectGroup } from "density-ui/react";
+import { Label, type SelectGroup } from "density-ui/react";
 import { componentApiMetadata } from "density-ui/react/component-api";
 import { builtComponents } from "./componentIndex";
 
@@ -17,6 +17,49 @@ const buttonEmphases = [
   "ghost-secondary",
   "ghost-tertiary",
 ] as const;
+
+const leadingIcon = (
+  <svg
+    aria-hidden="true"
+    width="16"
+    height="16"
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+  >
+    <circle cx="8" cy="8" r="5" />
+    <path d="M8 5v6M5 8h6" />
+  </svg>
+);
+
+function leadingIconProps(
+  id: string,
+  withIcon: boolean,
+): Record<string, unknown> {
+  const childrenEnd = <Label size="xs">Details</Label>;
+  const childrenStart = withIcon ? leadingIcon : undefined;
+  if (id === "accordion")
+    return {
+      items: [
+        {
+          id: "one",
+          label: "Section details",
+          content: "Accordion content",
+          chevronPosition: "end",
+          childrenStart,
+          childrenEnd,
+        },
+      ],
+    };
+  return {
+    ...(id === "alert"
+      ? { children: "Section details" }
+      : { title: "Section details" }),
+    subtitle: undefined,
+    childrenStart,
+    childrenEnd,
+  };
+}
 
 function componentId(componentName: string): string {
   return componentName
@@ -75,6 +118,14 @@ export function getComponentPreviewVariantRows(
   const rows: ComponentPreviewVariantRow[] = [
     { label: "Default", values: [{ label: "Default", props: {} }] },
   ];
+  if (["accordion", "heading", "alert", "toast", "list-item"].includes(id))
+    rows.push({
+      label: "Leading icon",
+      values: [
+        { label: "Without leading icon", props: leadingIconProps(id, false) },
+        { label: "With leading icon", props: leadingIconProps(id, true) },
+      ],
+    });
   if (["button", "checkbox", "switch", "toggle"].includes(id))
     rows.push({
       label: "States",

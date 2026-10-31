@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { densitySizes } from "../../../core/index";
 import * as densityBaseUi from "../../index";
 import {
@@ -297,16 +297,28 @@ describe("charts", () => {
     expect(chartCss).toContain("transform-origin: center bottom");
   });
 
-  it("aligns chart heading end content to the trailing edge", () => {
-    const headingCss = readFileSync(
-      "./src/react/components/Heading/Heading.css",
-      "utf8",
-    );
+  it.each([false, true])(
+    "keeps chart heading actions usable with a leading icon: %s",
+    (leading) => {
+      const onReport = vi.fn();
+      render(
+        <AreaChart
+          aria-label="Revenue"
+          data={cartesianData}
+          title="Revenue"
+          subtitle="Last seven days"
+          childrenStart={
+            leading ? <span aria-hidden="true">$</span> : undefined
+          }
+          childrenEnd={<button onClick={onReport}>View report</button>}
+        />,
+      );
 
-    expect(headingCss).toMatch(
-      /\.dn-base-ui-heading-end\s*\{[^}]*justify-self: end;/s,
-    );
-  });
+      expect(screen.getByText("Last seven days")).toBeTruthy();
+      fireEvent.click(screen.getByRole("button", { name: "View report" }));
+      expect(onReport).toHaveBeenCalledOnce();
+    },
+  );
 
   it("renders vertical Stat values in tooltips for keyboard-focused marks", () => {
     render(<ScatterPlot aria-label="Scatter" data={cartesianData} />);

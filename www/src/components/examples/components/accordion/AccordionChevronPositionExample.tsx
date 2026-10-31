@@ -1,10 +1,14 @@
 import { useState } from "react";
 import { Accordion, View } from "density-ui/react";
+import { FileText } from "lucide-react";
 
 export default function AccordionChevronPositionExample() {
   const [noChevronItems, setNoChevronItems] = useState(["none"]);
   const [startChevronItems, setStartChevronItems] = useState(["start"]);
-  const [endChevronItems, setEndChevronItems] = useState(["end"]);
+  const [endChevronItems, setEndChevronItems] = useState([
+    "end",
+    "end-with-icon",
+  ]);
 
   return (
     <View align="start" gap="md" style={{ width: "min(100%, 32rem)" }}>
@@ -38,10 +42,18 @@ export default function AccordionChevronPositionExample() {
         items={[
           {
             id: "end",
-            label: "End chevron",
+            label: "End chevron without leading icon",
             chevronPosition: "end",
             content:
               "This item renders its disclosure chevron after the label.",
+          },
+          {
+            id: "end-with-icon",
+            label: "End chevron with leading icon",
+            childrenStart: <FileText aria-hidden="true" size={16} />,
+            chevronPosition: "end",
+            content:
+              "The leading icon is optional; the chevron stays at the end.",
           },
         ]}
       />

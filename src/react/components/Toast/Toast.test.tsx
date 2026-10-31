@@ -5,6 +5,29 @@ import { describe, expect, it, vi } from "vitest";
 import { Toast } from "../../index";
 
 describe("Toast", () => {
+  it.each([false, true])(
+    "keeps message content and trailing actions usable with a leading icon: %s",
+    (leading) => {
+      const onUndo = vi.fn();
+      render(
+        <Toast
+          childrenStart={
+            leading ? <span aria-hidden="true">✓</span> : undefined
+          }
+          childrenEnd={<button onClick={onUndo}>Undo</button>}
+          title="File saved"
+          subtitle="Your changes are available"
+        />,
+      );
+
+      expect(screen.getByRole("status").textContent).toContain(
+        "File savedYour changes are available",
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Undo" }));
+      expect(onUndo).toHaveBeenCalledOnce();
+    },
+  );
+
   it("renders content and reports controlled dismissal", () => {
     const onOpenChange = vi.fn();
     render(

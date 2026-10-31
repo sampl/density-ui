@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, expectTypeOf, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { describe, expect, expectTypeOf, it, vi } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { ListItem, type ListItemProps } from "../../index";
 
 const listItemStyles = readFileSync(
@@ -9,6 +9,32 @@ const listItemStyles = readFileSync(
 );
 
 describe("ListItem", () => {
+  it.each([false, true])(
+    "keeps its title, subtitle, and native click behavior with a leading icon: %s",
+    (leading) => {
+      const onClick = vi.fn();
+      render(
+        <ListItem
+          childrenStart={
+            leading ? <span aria-hidden="true">!</span> : undefined
+          }
+          childrenEnd={<span aria-hidden="true">→</span>}
+          title="A long saved query for the customer records in this workspace"
+          subtitle="Updated today"
+          onClick={onClick}
+        />,
+      );
+
+      const row = screen.getByRole("button", {
+        name: "A long saved query for the customer records in this workspace Updated today",
+      });
+      expect(row.tagName).toBe("BUTTON");
+      fireEvent.click(row);
+      expect(onClick).toHaveBeenCalledOnce();
+      expect(screen.getByText("Updated today")).toBeTruthy();
+    },
+  );
+
   it("limits typed emphasis props to ghost treatments", () => {
     expectTypeOf<ListItemProps["emphasis"]>().toEqualTypeOf<
       "ghost-primary" | "ghost-secondary" | "ghost-tertiary" | undefined
@@ -180,17 +206,14 @@ describe("ListItem", () => {
     ).toBe("secondary");
   });
 
-  it("uses a full-width grid row by default", () => {
+  it("uses a full-width row by default", () => {
     render(<ListItem title="Full-width row" />);
 
     const item = screen.getByRole("button", { name: "Full-width row" });
 
     expect(item.classList.contains("dn-base-ui-list-item")).toBe(true);
     expect(listItemStyles).toMatch(
-      /\.dn-base-ui-list-item\s*\{[^}]*display:\s*grid;[^}]*width:\s*100%;[^}]*max-width:\s*100%;/s,
-    );
-    expect(listItemStyles).toMatch(
-      /\.dn-base-ui-list-item-end\s*\{[^}]*grid-column:\s*3;/s,
+      /\.dn-base-ui-list-item\s*\{[^}]*width:\s*100%;[^}]*max-width:\s*100%;/s,
     );
   });
 

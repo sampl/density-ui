@@ -5,6 +5,35 @@ import { densitySizes } from "../../../core/index";
 import { Heading } from "../../index";
 
 describe("Heading", () => {
+  it.each([
+    { start: false, end: false },
+    { start: true, end: false },
+    { start: false, end: true },
+    { start: true, end: true },
+  ])(
+    "renders optional slots without empty placeholders: %j",
+    ({ start, end }) => {
+      const { container } = render(
+        <Heading
+          title={<h2>Weekly visitors</h2>}
+          subtitle="Compared with last week"
+          childrenStart={start ? "Start" : undefined}
+          childrenEnd={end ? <button>More</button> : undefined}
+        />,
+      );
+
+      expect(
+        screen.getByRole("heading", { name: "Weekly visitors", level: 2 }),
+      ).toBeTruthy();
+      expect(screen.getByText("Compared with last week")).toBeTruthy();
+      expect(screen.queryByText("Start") != null).toBe(start);
+      expect(screen.queryByRole("button", { name: "More" }) != null).toBe(end);
+      expect(container.firstElementChild?.children.length).toBe(
+        1 + Number(start) + Number(end),
+      );
+    },
+  );
+
   it("renders title, subtitle, and start and end slots", () => {
     const { container } = render(
       <Heading

@@ -37,6 +37,7 @@ export function ComponentPreview({ id }: { id: string }) {
       {getComponentPreviewVariantRows(id).map((variant, index) => {
         const isButtonColorMatrix =
           id === "button" && variant.label === "color";
+        const hasLeadingIconInstances = variant.label === "Leading icon";
 
         return (
           <View
@@ -69,13 +70,15 @@ export function ComponentPreview({ id }: { id: string }) {
                   key={value.label}
                   padding={false}
                   style={
-                    hasFadeInstances
-                      ? fadePreviewStyle
-                      : hasWideInstances
-                        ? { flex: "1 1 100%", minWidth: 0 }
-                        : isButtonColorMatrix
-                          ? { minWidth: 0, width: "auto" }
-                          : { minWidth: "max-content", width: "auto" }
+                    hasLeadingIconInstances
+                      ? { minWidth: 0, width: "min(100%, 24rem)" }
+                      : hasFadeInstances
+                        ? fadePreviewStyle
+                        : hasWideInstances
+                          ? { flex: "1 1 100%", minWidth: 0 }
+                          : isButtonColorMatrix
+                            ? { minWidth: 0, width: "auto" }
+                            : { minWidth: "max-content", width: "auto" }
                   }
                 >
                   <Label size="xs" emphasis="ghost-tertiary">

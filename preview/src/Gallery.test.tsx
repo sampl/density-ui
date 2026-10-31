@@ -72,6 +72,38 @@ describe("Gallery", () => {
     expect(alertRows.some((row) => row.label === "Colors")).toBe(false);
   });
 
+  it.each([
+    [
+      "accordion",
+      ".dn-base-ui-accordion-header",
+      ".dn-base-ui-accordion-header-start",
+    ],
+    ["heading", ".dn-base-ui-heading", ".dn-base-ui-heading-start"],
+    ["alert", ".dn-base-ui-alert", ".dn-base-ui-alert__start"],
+    ["toast", ".dn-base-ui-toast", ".dn-base-ui-toast__start"],
+    ["list-item", ".dn-base-ui-list-item", ".dn-base-ui-list-item-start"],
+  ])(
+    "shows %s with and without a leading icon while retaining trailing content",
+    (id, rootSelector, startSelector) => {
+      window.location.hash = `#${id}`;
+      render(<Gallery />);
+
+      const examples = screen.getByLabelText("Leading icon");
+      const components = [...examples.querySelectorAll(rootSelector)];
+      expect(components).toHaveLength(2);
+      expect(within(examples).getByText("Without leading icon")).toBeTruthy();
+      expect(within(examples).getByText("With leading icon")).toBeTruthy();
+      expect(components[0]?.querySelector(startSelector)).toBeNull();
+      expect(
+        components[1]?.querySelector(`${startSelector} svg[aria-hidden=true]`),
+      ).toBeTruthy();
+      expect(components.map((component) => component.textContent)).toEqual([
+        "Section detailsDetails",
+        "Section detailsDetails",
+      ]);
+    },
+  );
+
   it("separates each subsequent prop group", () => {
     window.location.hash = "#button";
     const { container } = render(<Gallery />);

@@ -51,6 +51,7 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 - `www` is the public documentation surface.
 - For an internal, exhaustive preview while changing `density-ui/react`, run `pnpm --dir preview dev` from the root; its Vite source is isolated in `preview/`.
 - It provides a dedicated page for every built component, lists them alphabetically, offers a Cmd/Ctrl-K Command palette for jumping between them, and shows their representative finite variations.
+- Accordion, Heading, Alert, Toast, and ListItem slot examples show the same trailing content with and without leading icons, in both the gallery and copyable documentation examples.
 - `examples` and the `density-ui/react` preview are internal development dashboards, not public destinations.
 
 - Full app examples can be marked as secret in the examples registry.

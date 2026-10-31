@@ -2,9 +2,8 @@
   align-items: center;
   animation: dn-base-ui-toast-enter 200ms ease-out;
   color: var(--dn-color-text);
-  display: grid;
+  display: flex;
   gap: var(--dn-size-current-gap);
-  grid-template-columns: auto minmax(0, 1fr) auto;
   max-width: 100%;
   min-width: 24rem;
   padding-block: calc(
@@ -23,6 +22,7 @@
 }
 
 .dn-base-ui-toast__content {
+  flex: 1;
   min-width: 0;
 }
 
@@ -42,8 +42,9 @@
   font-size: var(--dn-size-step-down-font);
   line-height: var(--dn-size-step-down-line);
 }
+.dn-base-ui-toast__start,
 .dn-base-ui-toast__end {
-  justify-self: end;
+  flex: 0 0 auto;
 }
 
 .dn-base-ui-toast__dismiss {

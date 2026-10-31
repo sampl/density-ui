@@ -59,10 +59,8 @@
 }
 
 .dn-base-ui-accordion-header {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  display: flex;
   align-items: center;
-  justify-content: stretch;
   gap: var(--dn-size-current-gap);
   font-family: var(--dn-font-family);
   font-size: var(--dn-size-current-font);
@@ -81,6 +79,8 @@
 
 .dn-base-ui-accordion-header-content {
   display: grid;
+  /* The title absorbs remaining space even when either optional control edge is absent. */
+  flex: 1 1 auto;
   min-width: 0;
 }
 
@@ -94,6 +94,7 @@
 .dn-base-ui-accordion-header-start,
 .dn-base-ui-accordion-header-end {
   display: inline-grid;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
   min-width: 0;

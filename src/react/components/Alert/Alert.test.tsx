@@ -4,6 +4,29 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { Alert } from "../../index";
 
 describe("Alert", () => {
+  it.each([false, true])(
+    "keeps status content and trailing actions usable with a leading icon: %s",
+    (leading) => {
+      const onRetry = vi.fn();
+      render(
+        <Alert
+          childrenStart={
+            leading ? <span aria-hidden="true">!</span> : undefined
+          }
+          childrenEnd={<button onClick={onRetry}>Retry</button>}
+        >
+          Connection interrupted
+        </Alert>,
+      );
+
+      expect(screen.getByRole("status").textContent).toContain(
+        "Connection interrupted",
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+      expect(onRetry).toHaveBeenCalledOnce();
+    },
+  );
+
   it("renders its row slots and reports controlled dismissal", () => {
     const onOpenChange = vi.fn();
     render(

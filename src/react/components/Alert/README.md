@@ -8,3 +8,5 @@ Alert inherits the nearest size scope for its font family, font size, line heigh
 Set `color` to `destructive`, `warning`, or `success` for semantic status feedback, and combine it with any emphasis treatment.
 
 ## Implementation details
+
+- Message content fills the space between optional leading and trailing slots. Omitting a leading icon leaves no empty slot or extra gap, and trailing actions stay aligned to the edge.

@@ -1,9 +1,8 @@
 /* ListItem composes button interaction styling with label typography.
    It overrides the shared button's fixed height so two-line rows expand,
-   while max-width plus minmax(0, 1fr) keeps title/subtitle truncation stable. */
+   while bounded, flexible content keeps title/subtitle truncation stable. */
 .dn-base-ui-list-item {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  display: flex;
   align-items: center;
   justify-content: stretch;
   gap: var(--dn-size-current-gap);
@@ -52,6 +51,7 @@
 
 .dn-base-ui-list-item-content {
   display: grid;
+  flex: 1;
   min-width: 0;
   gap: 0.125rem;
 }
@@ -77,11 +77,8 @@
 .dn-base-ui-list-item-start,
 .dn-base-ui-list-item-end {
   display: inline-grid;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
   min-width: 0;
-}
-
-.dn-base-ui-list-item-end {
-  grid-column: 3;
 }

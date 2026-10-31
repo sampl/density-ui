@@ -1,9 +1,66 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Accordion } from "../../index";
 
+const accordionStyles = readFileSync(
+  "./src/react/components/Accordion/Accordion.css",
+  "utf8",
+);
+
 describe("Accordion", () => {
+  it.each([
+    { name: "title only", start: false, end: false },
+    { name: "trailing controls only", start: false, end: true },
+    { name: "leading content only", start: true, end: false },
+    { name: "both control edges", start: true, end: true },
+  ])("reserves flexible title space with $name", ({ start, end }) => {
+    const stylesheet = document.createElement("style");
+    stylesheet.textContent = accordionStyles;
+    document.head.append(stylesheet);
+
+    try {
+      const { container } = render(
+        <Accordion
+          items={[
+            {
+              id: "section",
+              label: "A section title that may need to truncate",
+              content: "Section content",
+              childrenStart: start ? <span>Leading icon</span> : undefined,
+              childrenEnd: end ? <span>Trailing action</span> : undefined,
+              chevronPosition: end ? "end" : "none",
+            },
+          ]}
+        />,
+      );
+      const header = container.querySelector<HTMLElement>(
+        ".dn-base-ui-accordion-header",
+      )!;
+      const title = header.querySelector<HTMLElement>(
+        ".dn-base-ui-accordion-header-content",
+      )!;
+      const controls = header.querySelectorAll<HTMLElement>(
+        ".dn-base-ui-accordion-header-start, .dn-base-ui-accordion-header-end",
+      );
+
+      expect(getComputedStyle(header).display).toBe("flex");
+      expect(getComputedStyle(title).flexGrow).toBe("1");
+      expect(getComputedStyle(title).flexShrink).toBe("1");
+      expect(getComputedStyle(title).minWidth).toBe("0");
+      const label = title.firstElementChild!;
+      expect(getComputedStyle(label).overflow).toBe("hidden");
+      expect(getComputedStyle(label).textOverflow).toBe("ellipsis");
+      expect(controls).toHaveLength(Number(start) + Number(end));
+      controls.forEach((control) => {
+        expect(getComputedStyle(control).flexShrink).toBe("0");
+      });
+    } finally {
+      stylesheet.remove();
+    }
+  });
+
   it("keeps default header and panel depth stable while expanding", async () => {
     const user = userEvent.setup();
 
