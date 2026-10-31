@@ -1,9 +1,10 @@
 /* macOS traffic-light controls retain their distinct circular anatomy. */
+/* Match macOS 26 geometry in CSS pixels, independent of density or font size. */
 
 .dn-base-ui-mac-traffic-lights {
   align-items: center;
   display: inline-flex;
-  gap: calc(var(--dn-size-current-gap) * 1.5);
+  gap: 9px;
 }
 
 .dn-base-ui-mac-traffic-light {
@@ -14,11 +15,11 @@
   cursor: default;
   display: block;
   flex: 0 0 auto;
-  height: calc(var(--dn-size-current-height) * 0.42);
-  min-height: 0.625rem;
-  min-width: 0.625rem;
+  height: 14px;
+  min-height: 14px;
+  min-width: 14px;
   padding: 0;
-  width: calc(var(--dn-size-current-height) * 0.42);
+  width: 14px;
 }
 
 .dn-base-ui-mac-traffic-light[data-dn-mac-traffic-light="close"] {
