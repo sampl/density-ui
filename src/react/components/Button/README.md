@@ -8,6 +8,7 @@ Actions, commands, and selectable controls.
 
 - Button uses the root `md` size context unless an ancestor supplies a size scope.
 - It applies `data-dn-clickable` for coordinated interactive states.
+- Disabled buttons retain their disabled colors on hover, press, and focus and use a disabled cursor. Focusable disabled buttons retain the keyboard focus indicator.
 - Its controlled `selected` prop applies each emphasis's persistent selected state, separately from pointer active and keyboard focus states.
 - Set `color` to `destructive`, `warning`, or `success` for semantic action color.
 - `radius` defaults to `"sm"`; use `"full"` for pill and circular controls.

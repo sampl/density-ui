@@ -1360,7 +1360,6 @@ const styles = {
   terminalToolbar: {
     gridTemplateColumns: "minmax(0, 1fr) auto",
     minWidth: 0,
-    padding: "0.25rem 0.5rem",
     borderBottom: "1px solid var(--dn-color-border)",
   },
   terminalTabActions: {

@@ -6,13 +6,16 @@
   border: 1px solid var(--dn-clickable-border);
   box-sizing: border-box;
   color: var(--dn-clickable-foreground);
-  cursor: pointer;
   transition:
     background-color 120ms ease,
     border-color 120ms ease,
     color 120ms ease,
     outline-color 120ms ease;
   user-select: none;
+}
+
+:where([data-dn-clickable]:not([data-dn-typable])) {
+  cursor: pointer;
 }
 
 :where([data-dn-clickable]:not([data-dn-typable]) :is(svg, [data-dn-icon])) {
@@ -297,7 +300,9 @@
   --dn-clickable-selected-active-foreground: var(--dn-color-text-tertiary);
 }
 
-:where([data-dn-clickable]:not([data-dn-typable])):hover {
+:where(
+  [data-dn-clickable]:not([data-dn-typable]):not(:disabled):not([data-disabled])
+):hover {
   --dn-clickable-background: var(
     --dn-clickable-hover-background,
     var(--dn-color-clickable-secondary-hover-background)
@@ -311,7 +316,9 @@
     var(--dn-color-clickable-secondary-hover-foreground)
   );
 }
-:where([data-dn-clickable]:not([data-dn-typable])):focus-visible {
+:where(
+  [data-dn-clickable]:not([data-dn-typable]):not(:disabled):not([data-disabled])
+):focus-visible {
   --dn-clickable-background: var(
     --dn-clickable-focus-background,
     var(--dn-color-clickable-secondary-focus-background)
@@ -325,7 +332,9 @@
     var(--dn-color-clickable-secondary-focus-foreground)
   );
 }
-:where([data-dn-clickable]:not([data-dn-typable])):active,
+:where(
+  [data-dn-clickable]:not([data-dn-typable]):not(:disabled):not([data-disabled])
+):active,
 :where([data-dn-clickable]:not([data-dn-typable])[data-pressed]) {
   --dn-clickable-background: var(
     --dn-clickable-active-background,
@@ -354,7 +363,11 @@
     var(--dn-color-clickable-secondary-selected-foreground)
   );
 }
-:where([data-dn-clickable]:not([data-dn-typable])[data-selected]):active,
+:where(
+  [data-dn-clickable]:not([data-dn-typable])[data-selected]:not(:disabled):not(
+      [data-disabled]
+    )
+):active,
 :where(
   [data-dn-clickable]:not([data-dn-typable])[data-selected][data-pressed]
 ) {

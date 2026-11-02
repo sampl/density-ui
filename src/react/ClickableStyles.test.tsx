@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { Label, Toggle, ToggleGroup } from "./index";
+import { Button, Label, Toggle, ToggleGroup } from "./index";
 
 const densitySizes = [
   "2xs",
@@ -99,7 +99,23 @@ const currentControlSizeTokenValues = (element: HTMLElement) => {
 type Specificity = readonly [number, number, number];
 
 const selectorSpecificity = (selectorText: string): Specificity => {
-  const selector = selectorText.replace(/:where\([^)]*\)/g, "");
+  // :where contributes no specificity, including nested functional selectors.
+  let selector = "";
+  for (let index = 0; index < selectorText.length; index += 1) {
+    if (!selectorText.startsWith(":where(", index)) {
+      selector += selectorText[index];
+      continue;
+    }
+
+    let depth = 1;
+    index += ":where(".length;
+    while (index < selectorText.length && depth > 0) {
+      if (selectorText[index] === "(") depth += 1;
+      if (selectorText[index] === ")") depth -= 1;
+      index += 1;
+    }
+    index -= 1;
+  }
   const idCount = selector.match(/#[\w-]+/g)?.length ?? 0;
   const classLikeCount =
     (selector.match(/\.[\w-]+/g)?.length ?? 0) +
@@ -153,13 +169,31 @@ const compareSpecificity = (
   return 0;
 };
 
+type InteractionState = "hover" | "active" | "focus-visible";
+type Interaction = InteractionState | readonly InteractionState[];
+
 const matchingSelectorSpecificity = (
   element: HTMLElement,
   selectorText: string,
+  interaction?: Interaction,
 ) => {
   const matchingSelectors = splitSelectorList(selectorText)
     .map((selector) => selector.trim())
-    .filter((selector) => elementMatches(element, selector));
+    .filter((selector) => {
+      // jsdom has no browser pointer/keyboard state machine. Match the real CSS
+      // against an explicit state while retaining its original specificity.
+      const stateSelector = interaction
+        ? selector.replace(/:(hover|active|focus-visible)\b/g, (_, state) =>
+            (typeof interaction === "string"
+              ? [interaction]
+              : interaction
+            ).includes(state)
+              ? ":is(*)"
+              : ":not(*)",
+          )
+        : selector;
+      return elementMatches(element, stateSelector);
+    });
 
   if (matchingSelectors.length === 0) {
     return null;
@@ -174,6 +208,7 @@ const matchingSelectorSpecificity = (
 const winningDeclarations = <Property extends string>(
   element: HTMLElement,
   properties: readonly Property[],
+  interaction?: Interaction,
 ) => {
   const declarations = new Map<
     Property,
@@ -181,7 +216,11 @@ const winningDeclarations = <Property extends string>(
   >();
 
   cssRules().forEach((rule, order) => {
-    const specificity = matchingSelectorSpecificity(element, rule.selectorText);
+    const specificity = matchingSelectorSpecificity(
+      element,
+      rule.selectorText,
+      interaction,
+    );
 
     if (!specificity) {
       return;
@@ -375,6 +414,146 @@ describe("foreground context", () => {
 });
 
 describe("clickable styles", () => {
+  it("ignores all nested :where arguments when calculating specificity", () => {
+    expect(
+      selectorSpecificity(
+        ":where([data-dn-clickable]:not([data-dn-typable]):disabled)",
+      ),
+    ).toEqual([0, 0, 0]);
+    expect(
+      selectorSpecificity(
+        ":where([data-dn-clickable]:not([data-dn-typable])):hover",
+      ),
+    ).toEqual([0, 1, 0]);
+  });
+
+  it.each([
+    "primary",
+    "secondary",
+    "outline",
+    "ghost-primary",
+    "ghost-secondary",
+    "ghost-tertiary",
+  ] as const)(
+    "keeps disabled %s controls unchanged through interactive states",
+    (emphasis) => {
+      render(
+        <>
+          <Button disabled emphasis={emphasis}>
+            Disabled native
+          </Button>
+          <Button
+            disabled
+            nativeButton={false}
+            render={<a href="#docs" />}
+            emphasis={emphasis}
+          >
+            Disabled link
+          </Button>
+          <Button disabled selected color="destructive" emphasis={emphasis}>
+            Disabled selected
+          </Button>
+          <Button disabled data-pressed="" emphasis={emphasis}>
+            Disabled pressed
+          </Button>
+          <Button emphasis={emphasis}>Enabled control</Button>
+          <Button selected emphasis={emphasis}>
+            Enabled selected
+          </Button>
+        </>,
+      );
+      const properties = [
+        "--dn-clickable-background",
+        "--dn-clickable-border",
+        "--dn-clickable-foreground",
+      ] as const;
+      for (const name of [
+        "Disabled native",
+        "Disabled link",
+        "Disabled selected",
+        "Disabled pressed",
+      ]) {
+        const control = screen.getByRole("button", { name });
+        const resting = winningDeclarations(control, properties);
+        expect(resting["--dn-clickable-background"]).toContain(
+          "--dn-clickable-disabled-background",
+        );
+        for (const state of ["hover", "active", "focus-visible"] as const) {
+          expect(winningDeclarations(control, properties, state)).toEqual(
+            resting,
+          );
+          expect(winningDeclarations(control, ["cursor"], state)).toEqual({
+            cursor: "not-allowed",
+          });
+        }
+      }
+      for (const name of ["Enabled control", "Enabled selected"]) {
+        const enabled = screen.getByRole("button", { name });
+        const resting = winningDeclarations(enabled, properties);
+        for (const state of ["hover", "active", "focus-visible"] as const) {
+          expect(winningDeclarations(enabled, properties, state)).not.toEqual(
+            resting,
+          );
+          expect(winningDeclarations(enabled, ["cursor"], state)).toEqual({
+            cursor: "pointer",
+          });
+        }
+      }
+    },
+  );
+
+  it("preserves selected active colors during simultaneous enabled interactions", () => {
+    render(
+      <>
+        <Button selected>Selected enabled</Button>
+        <Button selected disabled>
+          Selected disabled
+        </Button>
+      </>,
+    );
+    const properties = [
+      "--dn-clickable-background",
+      "--dn-clickable-border",
+      "--dn-clickable-foreground",
+    ] as const;
+    const enabled = screen.getByRole("button", { name: "Selected enabled" });
+    const disabled = screen.getByRole("button", { name: "Selected disabled" });
+    const active = winningDeclarations(enabled, properties, "active");
+    expect(active["--dn-clickable-background"]).toContain(
+      "--dn-clickable-selected-active-background",
+    );
+    for (const states of [
+      ["hover", "active"],
+      ["focus-visible", "active"],
+    ] as const) {
+      expect(winningDeclarations(enabled, properties, states)).toEqual(active);
+      expect(winningDeclarations(disabled, properties, states)).toEqual(
+        winningDeclarations(disabled, properties),
+      );
+    }
+  });
+
+  it("retains a keyboard focus indicator on focusable disabled buttons", () => {
+    render(
+      <Button disabled focusableWhenDisabled>
+        Focusable disabled
+      </Button>,
+    );
+    const control = screen.getByRole("button", { name: "Focusable disabled" });
+    control.focus();
+    expect(document.activeElement).toBe(control);
+    expect(
+      winningDeclarations(
+        control,
+        ["outline", "outline-offset"],
+        "focus-visible",
+      ),
+    ).toEqual({
+      outline: "2px solid var(--dn-color-focus)",
+      "outline-offset": "2px",
+    });
+  });
+
   it("separates public size primitives from derived size context", () => {
     expect(densityThemeCss).toContain("--dn-size-md-font: 0.875rem;");
     expect(densityThemeCss).not.toContain("--dn-size-current-font:");

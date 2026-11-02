@@ -5,17 +5,18 @@ import { readFile } from "node:fs/promises";
 const interactionStates = [
   {
     name: "hover",
-    selector: ":where([data-dn-clickable]:not([data-dn-typable])):hover",
+    selector:
+      ":where( [data-dn-clickable]:not([data-dn-typable]):not(:disabled):not([data-disabled]) ):hover",
   },
   {
     name: "focus",
     selector:
-      ":where([data-dn-clickable]:not([data-dn-typable])):focus-visible",
+      ":where( [data-dn-clickable]:not([data-dn-typable]):not(:disabled):not([data-disabled]) ):focus-visible",
   },
   {
     name: "active",
     selector:
-      ":where([data-dn-clickable]:not([data-dn-typable])):active, :where([data-dn-clickable]:not([data-dn-typable])[data-pressed])",
+      ":where( [data-dn-clickable]:not([data-dn-typable]):not(:disabled):not([data-disabled]) ):active, :where([data-dn-clickable]:not([data-dn-typable])[data-pressed])",
   },
   {
     name: "selected",
@@ -25,7 +26,7 @@ const interactionStates = [
   {
     name: "selected-active",
     selector:
-      ":where([data-dn-clickable]:not([data-dn-typable])[data-selected]):active, :where( [data-dn-clickable]:not([data-dn-typable])[data-selected][data-pressed] )",
+      ":where( [data-dn-clickable]:not([data-dn-typable])[data-selected]:not(:disabled):not([data-disabled]) ):active, :where( [data-dn-clickable]:not([data-dn-typable])[data-selected][data-pressed] )",
   },
   {
     name: "disabled",
@@ -35,7 +36,15 @@ const interactionStates = [
 ];
 const colorChannels = ["background", "border", "foreground"];
 
+function normalizeWhitespace(value) {
+  return value
+    .replace(/\s+/g, " ")
+    .replace(/\(\s+/g, "(")
+    .replace(/\s+\)/g, ")");
+}
+
 function findRuleDeclarations(styles, selector) {
+  selector = normalizeWhitespace(selector);
   let selectorStart = styles.indexOf(selector);
 
   while (selectorStart !== -1) {
@@ -61,12 +70,12 @@ function findRuleDeclarations(styles, selector) {
 }
 
 test("clickable interaction states fall back to secondary colors", async () => {
-  const clickableStyles = (
+  const clickableStyles = normalizeWhitespace(
     await readFile(
       new URL("../../src/core/styles/clickable.css", import.meta.url),
       "utf8",
-    )
-  ).replace(/\s+/g, " ");
+    ),
+  );
 
   for (const { name, selector } of interactionStates) {
     const ruleDeclarations = findRuleDeclarations(clickableStyles, selector);

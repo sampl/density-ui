@@ -4,6 +4,30 @@ import userEvent from "@testing-library/user-event";
 import { Button } from "../../index";
 
 describe("Button", () => {
+  it.each([true, false])(
+    "prevents clicks on disabled controls with nativeButton=%s",
+    async (nativeButton) => {
+      const onClick = vi.fn();
+      const user = userEvent.setup();
+      render(
+        <Button
+          disabled
+          nativeButton={nativeButton}
+          render={nativeButton ? undefined : <a href="#docs" />}
+          onClick={onClick}
+        >
+          Disabled action
+        </Button>,
+      );
+      const control = screen.getByRole("button", { name: "Disabled action" });
+      expect(control.hasAttribute("data-disabled")).toBe(true);
+      if (nativeButton) expect(control.hasAttribute("disabled")).toBe(true);
+      else expect(control.getAttribute("aria-disabled")).toBe("true");
+      await user.click(control);
+      expect(onClick).not.toHaveBeenCalled();
+    },
+  );
+
   it("renders Button with Density attributes and click behavior", async () => {
     const onClick = vi.fn();
     const user = userEvent.setup();
