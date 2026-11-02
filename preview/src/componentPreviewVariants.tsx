@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Label, type SelectGroup } from "density-ui/react";
+import { Input, Label, Switch, type SelectGroup } from "density-ui/react";
 import { componentApiMetadata } from "density-ui/react/component-api";
 import { builtComponents } from "./componentIndex";
 
@@ -223,6 +223,85 @@ export function getComponentPreviewVariantRows(
         },
       ],
     });
+  if (id === "heading")
+    rows.push(
+      {
+        label: "title",
+        values: [
+          {
+            label: "Text title",
+            props: { title: "Workspace settings" },
+          },
+        ],
+      },
+      {
+        label: "subtitle",
+        values: [
+          {
+            label: "Supporting text",
+            props: { subtitle: "Manage how your team works" },
+          },
+        ],
+      },
+    );
+  if (id === "field")
+    rows.push({
+      label: "hintPlacement",
+      values: [
+        {
+          label: "control",
+          props: { orientation: "horizontal", hintPlacement: "control" },
+        },
+        {
+          label: "label",
+          props: { orientation: "horizontal", hintPlacement: "label" },
+        },
+      ],
+    });
+  if (id === "field")
+    rows.push({
+      label: "controlAlign",
+      values: [
+        {
+          label: "start",
+          props: {
+            orientation: "horizontal",
+            hintPlacement: "label",
+            controlAlign: "start",
+            label: "Email notifications",
+            hint: "Get important workspace updates.",
+            children: <Switch checked readOnly />,
+          },
+        },
+        {
+          label: "end",
+          props: {
+            orientation: "horizontal",
+            hintPlacement: "label",
+            controlAlign: "end",
+            label: "Email notifications",
+            hint: "Get important workspace updates.",
+            children: <Switch checked readOnly />,
+          },
+        },
+      ],
+    });
+  if (id === "field") {
+    rows.push({
+      label: "Child size override",
+      values: [
+        {
+          label: "Small Field, large Input",
+          props: {
+            size: "sm",
+            label: "Large control",
+            hint: "The child overrides the Field scope.",
+            children: <Input size="lg" value="Aster Studio" readOnly />,
+          },
+        },
+      ],
+    });
+  }
   if (id === "select")
     rows.push({
       label: "Grouped items",
@@ -271,7 +350,10 @@ export function getComponentPreviewVariantRows(
       .filter((prop) => !(id === "button" && prop.name === "color"))
       .filter(
         (prop) =>
-          !rows.some((row) => row.label.toLocaleLowerCase() === prop.name),
+          !rows.some(
+            (row) =>
+              row.label.toLocaleLowerCase() === prop.name.toLocaleLowerCase(),
+          ),
       )
       .map((prop) => ({
         label: prop.name,

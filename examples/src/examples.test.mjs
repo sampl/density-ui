@@ -23,8 +23,8 @@ afterAll(async () => {
   await viteServer.close();
 });
 
-test("catalog includes all eight examples with the intended secret classification", () => {
-  assert.equal(examplesModule.allExamples.length, 8);
+test("catalog includes all nine examples with the intended secret classification", () => {
+  assert.equal(examplesModule.allExamples.length, 9);
   assert.deepEqual(
     examplesModule.allExamples.map(({ id, secret }) => ({
       id,
@@ -39,6 +39,7 @@ test("catalog includes all eight examples with the intended secret classificatio
       { id: "metrics-dashboard", secret: false },
       { id: "content-dashboard-cms", secret: true },
       { id: "database-administration", secret: true },
+      { id: "settings-page", secret: true },
     ],
   );
   assert.deepEqual(
@@ -62,6 +63,7 @@ test("all examples author Density presentation through React props", () => {
     "VideoEditorExample.tsx",
     "ContentDashboardExample.tsx",
     "DatabaseAdminExample.tsx",
+    "SettingsPageExample.tsx",
   ]) {
     const source = ts.createSourceFile(
       fileName,
@@ -213,7 +215,7 @@ test("preview sidebar includes every example and marks the selected example", as
   assert.equal(sidebar.match(/<nav /g)?.length, 2);
   assert.match(sidebar, /<h2[^>]*>Public<\/h2>/);
   assert.match(sidebar, /<h2[^>]*>Secret<\/h2>/);
-  assert.equal(sidebar.match(/<button /g)?.length, 8);
+  assert.equal(sidebar.match(/<button /g)?.length, 9);
   assert.equal(sidebar.match(/aria-current="page"/g)?.length, 1);
   assert.match(sidebar, /aria-current="page"[^>]*>.*?Code editor \(IDE\)/);
   for (const example of examplesModule.allExamples) {

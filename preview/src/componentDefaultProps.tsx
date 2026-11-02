@@ -168,7 +168,10 @@ export default function getComponentDefaultProps(
         children: <Input value="Value" />,
       };
     case "heading":
-      return { title: "Component heading" };
+      return {
+        title: "Component heading",
+        subtitle: "Supporting section details",
+      };
     case "input":
       return { value: "Value", "aria-label": "Input" };
     case "list-item":

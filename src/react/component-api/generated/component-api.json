@@ -1144,11 +1144,35 @@
           "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>"
         },
         {
+          "name": "controlAlign",
+          "required": false,
+          "type": "FieldControlAlign",
+          "values": ["start", "end"],
+          "defaultValue": "\"start\"",
+          "description": "End-aligns content-sized controls in labelled horizontal fields. Start, vertical, and unlabelled layouts keep their existing sizing.",
+          "renderedAs": {
+            "kind": "attribute",
+            "name": "data-dn-field-control-align"
+          }
+        },
+        {
           "name": "errorMessage",
           "required": false,
           "type": "React.ReactNode"
         },
         { "name": "hint", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "hintPlacement",
+          "required": false,
+          "type": "FieldHintPlacement",
+          "values": ["label", "control"],
+          "defaultValue": "\"control\"",
+          "description": "Places horizontal hints below the label or control. Vertical fields, unlabelled fields, and error messages keep supporting text by the control.",
+          "renderedAs": {
+            "kind": "attribute",
+            "name": "data-dn-field-hint-placement"
+          }
+        },
         { "name": "label", "required": false, "type": "React.ReactNode" },
         {
           "name": "orientation",
@@ -1156,6 +1180,14 @@
           "type": "FieldOrientation",
           "values": ["vertical", "horizontal"],
           "defaultValue": "\"vertical\""
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "description": "Establishes the size scope for label, supporting text, and unsized child controls. Omitted size inherits; explicit child sizes override locally.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ]
     },

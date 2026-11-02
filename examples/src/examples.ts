@@ -7,6 +7,7 @@ import DatabaseAdminExample from "./DatabaseAdminExample";
 import IdeExample from "./IdeExample";
 import MetricsDashboardExample from "./MetricsDashboardExample";
 import StockTradingExample from "./StockTradingExample";
+import SettingsPageExample from "./SettingsPageExample";
 import VideoEditorExample from "./VideoEditorExample";
 
 export type ExampleId =
@@ -17,7 +18,8 @@ export type ExampleId =
   | "ai-chat-app"
   | "metrics-dashboard"
   | "content-dashboard-cms"
-  | "database-administration";
+  | "database-administration"
+  | "settings-page";
 
 export type Example = {
   id: ExampleId;
@@ -104,6 +106,16 @@ export const allExamples: readonly Example[] = [
     explanation:
       "This example shows how Density supports database administration with persistent navigation, schema hierarchy, stacked query and table panels, and a compact record inspector.",
     component: DatabaseAdminExample,
+  },
+  {
+    id: "settings-page",
+    secret: true,
+    title: "Settings page",
+    summary:
+      "A SaaS settings page with category navigation and a focused general settings surface.",
+    explanation:
+      "This static example shows profile, workspace, and preference settings with Density form controls and a persistent category sidebar.",
+    component: SettingsPageExample,
   },
 ];
 

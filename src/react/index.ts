@@ -167,7 +167,12 @@ export type {
 export { Fade } from "./components/Fade/Fade";
 export type { FadeDirection, FadeProps } from "./components/Fade/Fade";
 export { Field } from "./components/Field/Field";
-export type { FieldOrientation, FieldProps } from "./components/Field/Field";
+export type {
+  FieldControlAlign,
+  FieldHintPlacement,
+  FieldOrientation,
+  FieldProps,
+} from "./components/Field/Field";
 export { FormActions } from "./components/FormActions/FormActions";
 export type {
   FormAction,

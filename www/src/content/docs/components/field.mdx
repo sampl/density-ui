@@ -7,11 +7,19 @@ import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro"
 
 import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import FieldControlAlignExample from "@/components/examples/components/field/FieldControlAlignExample";
 import FieldErrorExample from "@/components/examples/components/field/FieldErrorExample";
 import FieldExample from "@/components/examples/components/field/FieldExample";
+import FieldHintPlacementExample from "@/components/examples/components/field/FieldHintPlacementExample";
+import FieldSizeExample from "@/components/examples/components/field/FieldSizeExample";
+import FieldSizeInheritanceExample from "@/components/examples/components/field/FieldSizeInheritanceExample";
 import FieldOrientationExample from "@/components/examples/components/field/FieldOrientationExample";
+import fieldControlAlignExampleCode from "@/components/examples/components/field/FieldControlAlignExample.tsx?raw";
 import fieldErrorExampleCode from "@/components/examples/components/field/FieldErrorExample.tsx?raw";
 import fieldExampleCode from "@/components/examples/components/field/FieldExample.tsx?raw";
+import fieldHintPlacementExampleCode from "@/components/examples/components/field/FieldHintPlacementExample.tsx?raw";
+import fieldSizeExampleCode from "@/components/examples/components/field/FieldSizeExample.tsx?raw";
+import fieldSizeInheritanceExampleCode from "@/components/examples/components/field/FieldSizeInheritanceExample.tsx?raw";
 import fieldOrientationExampleCode from "@/components/examples/components/field/FieldOrientationExample.tsx?raw";
 
 import DocsTabs from "../../../components/docs/DocsTabs.astro";
@@ -28,6 +36,24 @@ Field wraps one control with a Density label, optional hint, and shared field la
 
 <CodeBlock code={fieldExampleCode} />
 
+## Size
+
+Set `size` on Field to size its label, supporting text, and controls together. Without a size, Field inherits its surrounding scope. Labels and supporting text remain one step smaller than the control, clamped at `2xs`.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <FieldSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={fieldSizeExampleCode} />
+
+Unsized controls inherit the Field scope. An explicit child size overrides it. Popup content remains outside the Field's light-DOM scope, so pass an explicit size to Select when its popup must use the same size.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <FieldSizeInheritanceExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={fieldSizeInheritanceExampleCode} />
+
 ## Orientation
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
@@ -35,6 +61,26 @@ Field wraps one control with a Density label, optional hint, and shared field la
 </InteractiveExampleWrapper>
 
 <CodeBlock code={fieldOrientationExampleCode} />
+
+## Hint placement
+
+Hints appear below the control by default. In a horizontal Field, set `hintPlacement="label"` to place the hint below the label, as in a settings row. Error messages stay below the control.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <FieldHintPlacementExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={fieldHintPlacementExampleCode} />
+
+## Control alignment
+
+Horizontal Fields use `controlAlign="start"` by default. Set `controlAlign="end"` to place a compact control at the trailing edge and give the label and hint the remaining space. Text inputs retain their natural sizing. Vertical Fields stay unchanged, and errors remain below the control.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <FieldControlAlignExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={fieldControlAlignExampleCode} />
 
 ## Error
 

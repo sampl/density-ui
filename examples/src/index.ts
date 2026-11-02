@@ -4,6 +4,7 @@ export { default as DawExample } from "./DawExample";
 export { default as DatabaseAdminExample } from "./DatabaseAdminExample";
 export { default as IdeExample } from "./IdeExample";
 export { default as MetricsDashboardExample } from "./MetricsDashboardExample";
+export { default as SettingsPageExample } from "./SettingsPageExample";
 export { default as StockTradingExample } from "./StockTradingExample";
 export { default as VideoEditorExample } from "./VideoEditorExample";
 

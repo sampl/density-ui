@@ -72,6 +72,77 @@ describe("Gallery", () => {
     expect(alertRows.some((row) => row.label === "Colors")).toBe(false);
   });
 
+  it("shows Field size scopes with inherited controls and explicit child overrides", () => {
+    window.location.hash = "#field";
+    render(<Gallery />);
+    const sizeExamples = screen.getByLabelText("size");
+    const inputs = within(sizeExamples).getAllByRole("textbox", {
+      name: "Field label",
+    });
+    expect(inputs).toHaveLength(8);
+    expect(
+      inputs.map((input) =>
+        input.closest(".dn-base-ui-field")?.getAttribute("data-dn-size"),
+      ),
+    ).toEqual(["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]);
+    expect(inputs.every((input) => !input.hasAttribute("data-dn-size"))).toBe(
+      true,
+    );
+    expect(screen.queryByLabelText("Select sizes")).toBeNull();
+    expect(screen.queryByLabelText("Switch sizes")).toBeNull();
+    const override = within(
+      screen.getByLabelText("Child size override"),
+    ).getByRole("textbox", { name: "Large control" });
+    expect(
+      override.closest(".dn-base-ui-field")?.getAttribute("data-dn-size"),
+    ).toBe("sm");
+    expect(override.getAttribute("data-dn-size")).toBe("lg");
+  });
+
+  it("shows each Field hint placement once in horizontal examples", () => {
+    window.location.hash = "#field";
+    render(<Gallery />);
+
+    const examples = screen.getByLabelText("hintPlacement");
+    const controls = within(examples).getAllByRole("textbox", {
+      name: "Field label",
+    });
+    expect(controls).toHaveLength(2);
+    expect(
+      controls.map((control) =>
+        control
+          .closest(".dn-base-ui-field")
+          ?.getAttribute("data-dn-field-orientation"),
+      ),
+    ).toEqual(["horizontal", "horizontal"]);
+    expect(within(examples).getAllByText("Helpful hint")).toHaveLength(2);
+  });
+
+  it("shows each Field control alignment once in horizontal examples", () => {
+    window.location.hash = "#field";
+    render(<Gallery />);
+    const examples = screen.getByLabelText("controlAlign");
+    const controls = within(examples).getAllByRole("switch", {
+      name: "Email notifications",
+    });
+    expect(controls).toHaveLength(2);
+    expect(
+      controls.map((control) =>
+        control
+          .closest(".dn-base-ui-field")
+          ?.getAttribute("data-dn-field-control-align"),
+      ),
+    ).toEqual(["start", "end"]);
+    expect(
+      controls.every(
+        (control) =>
+          control
+            .closest(".dn-base-ui-field")
+            ?.getAttribute("data-dn-field-orientation") === "horizontal",
+      ),
+    ).toBe(true);
+  });
+
   it.each([
     [
       "accordion",
@@ -345,6 +416,54 @@ describe("Gallery", () => {
     ).toBeNull();
     expect(
       within(dismissableVariants[1]!).getByRole("button", { name: "Close" }),
+    ).toBeTruthy();
+  });
+
+  it("gives ResizeRail examples bounded adjacent panel context", () => {
+    window.location.hash = "#resize-rail";
+    render(<Gallery />);
+    const samples = screen.getAllByRole("group", {
+      name: "Resize rail example",
+    });
+    expect(samples).toHaveLength(3);
+    expect(
+      samples.map((sample) =>
+        sample
+          .querySelector(".dn-base-ui-resize-rail")
+          ?.getAttribute("data-dn-resize-rail-orientation"),
+      ),
+    ).toEqual(["vertical", "vertical", "horizontal"]);
+    for (const sample of samples) {
+      expect(within(sample).getByText("Panel A")).toBeTruthy();
+      expect(within(sample).getByText("Panel B")).toBeTruthy();
+      expect(sample.style.height).toBe("10rem");
+      expect(sample.style.width).toBe("18rem");
+      expect(sample.style.maxWidth).toBe("100%");
+      const railOrientation = sample
+        .querySelector(".dn-base-ui-resize-rail")
+        ?.getAttribute("data-dn-resize-rail-orientation");
+      expect(sample.getAttribute("data-dn-orientation")).toBe(
+        railOrientation === "horizontal" ? "vertical" : "horizontal",
+      );
+    }
+  });
+
+  it("renders visible Heading title and subtitle prop examples", () => {
+    window.location.hash = "#heading";
+    render(<Gallery />);
+    const titleExamples = screen.getAllByLabelText("title");
+    const subtitleExamples = screen.getAllByLabelText("subtitle");
+    expect(titleExamples).toHaveLength(1);
+    expect(subtitleExamples).toHaveLength(1);
+    expect(
+      within(titleExamples[0]!)
+        .getByText("Workspace settings")
+        .closest(".dn-base-ui-heading-title"),
+    ).toBeTruthy();
+    expect(
+      within(subtitleExamples[0]!)
+        .getByText("Manage how your team works")
+        .closest(".dn-base-ui-heading-subtitle"),
     ).toBeTruthy();
   });
 

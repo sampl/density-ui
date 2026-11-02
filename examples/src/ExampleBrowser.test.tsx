@@ -44,6 +44,7 @@ test("picker groups public and secret examples and shares selection with navigat
     "Video editor",
     "Content dashboard (CMS)",
     "Database administration",
+    "Settings page",
   ]);
 
   await user.click(

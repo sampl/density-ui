@@ -1,10 +1,18 @@
 import * as React from "react";
-import { Button, Command, Label, Separator, View } from "density-ui/react";
+import {
+  Button,
+  Command,
+  Label,
+  Panel,
+  Separator,
+  View,
+} from "density-ui/react";
 import getComponentDefaultProps from "./componentDefaultProps";
 import { componentPreviewRegistry } from "./componentPreviewRegistry";
 import { getComponentPreviewVariantRows } from "./componentPreviewVariants";
 
 const wideComponentIds = new Set([
+  "field",
   "area-chart",
   "bar-chart",
   "histogram",
@@ -84,16 +92,55 @@ export function ComponentPreview({ id }: { id: string }) {
                   <Label size="xs" emphasis="ghost-tertiary">
                     {value.label}
                   </Label>
-                  {React.createElement(Component, {
-                    ...getComponentDefaultProps(id),
-                    ...value.props,
-                  })}
+                  {id === "resize-rail" ? (
+                    <ResizeRailPreviewFixture
+                      horizontal={value.props.orientation === "horizontal"}
+                    >
+                      {React.createElement(Component, {
+                        ...getComponentDefaultProps(id),
+                        ...value.props,
+                      })}
+                    </ResizeRailPreviewFixture>
+                  ) : (
+                    React.createElement(Component, {
+                      ...getComponentDefaultProps(id),
+                      ...value.props,
+                    })
+                  )}
                 </View>
               ))}
             </View>
           </View>
         );
       })}
+    </View>
+  );
+}
+
+function ResizeRailPreviewFixture({
+  horizontal,
+  children,
+}: {
+  horizontal: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <View
+      role="group"
+      aria-label="Resize rail example"
+      orientation={horizontal ? "vertical" : "horizontal"}
+      align="stretch"
+      gap="none"
+      padding={false}
+      style={{ height: "10rem", width: "18rem", maxWidth: "100%" }}
+    >
+      <Panel depth="2" style={{ flex: "1 1 0", minWidth: 0, minHeight: 0 }}>
+        Panel A
+      </Panel>
+      {children}
+      <Panel depth="3" style={{ flex: "1 1 0", minWidth: 0, minHeight: 0 }}>
+        Panel B
+      </Panel>
     </View>
   );
 }

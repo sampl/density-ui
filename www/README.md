@@ -85,6 +85,9 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 - Base UI component examples use the public single-component API only, with props such as `items`, `trigger`, `title`, `subtitle`, `children`, and `actions` instead of compound parts.
 - Keep Views around component examples minimal: omit default props so the layout container does not distract from the showcased component.
 
+- Field size examples cover the full size scale, inherited text/select/switch controls, and explicit child overrides; labels and supporting text keep their smaller hierarchy.
+- Field documentation compares control-side and label-side hints, plus start- and end-aligned controls, in horizontal settings rows; errors remain below the control.
+
 - Input-like component examples use local React state and the public controlled APIs so every demo remains interactive and easy to copy.
 
 - Overlay docs use an explicit consumer-owned React element trigger in every example.

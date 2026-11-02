@@ -12,6 +12,7 @@ import {
   Slider,
   Switch,
   Textarea,
+  View,
 } from "../../index";
 import { densityItems } from "../../test/componentFixtures";
 
@@ -58,6 +59,269 @@ describe("field labels and hints", () => {
     expect(hint.hasAttribute("data-dn-size")).toBe(false);
     expect(hint.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(input.getAttribute("aria-describedby")).toBe(hint.id);
+  });
+
+  it("inherits an ancestor size when no Field size is specified", () => {
+    render(
+      <View size="lg">
+        <Field label="Project" hint="Shared size scope">
+          <Input value="Beacon" readOnly />
+        </Field>
+      </View>,
+    );
+    const input = screen.getByRole("textbox", { name: "Project" });
+    const field = input.closest(".dn-base-ui-field");
+    expect(field?.hasAttribute("data-dn-size")).toBe(false);
+    expect(input.hasAttribute("data-dn-size")).toBe(false);
+    expect(input.closest("[data-dn-size]")?.getAttribute("data-dn-size")).toBe(
+      "lg",
+    );
+  });
+
+  it.each(["sm", "md", "lg"] as const)(
+    "establishes a %s scope for unsized text and controls",
+    (size) => {
+      render(
+        <>
+          <Field label="Project" hint="Workspace project" size={size}>
+            <Input value="Beacon" readOnly />
+          </Field>
+          <Field label="Density" size={size}>
+            <Select items={densityItems} value="compact" />
+          </Field>
+          <Field label="Notifications" size={size}>
+            <Switch checked={false} />
+          </Field>
+        </>,
+      );
+      for (const [role, name] of [
+        ["textbox", "Project"],
+        ["combobox", "Density"],
+        ["switch", "Notifications"],
+      ]) {
+        const control = screen.getByRole(role, { name });
+        const field = control.closest(".dn-base-ui-field");
+        expect(field?.getAttribute("data-dn-size")).toBe(size);
+        expect(control.hasAttribute("data-dn-size")).toBe(false);
+        expect(control.closest("[data-dn-size]")).toBe(field);
+        expect(screen.getByText(name).closest("[data-dn-size]")).toBe(field);
+      }
+      const input = screen.getByRole("textbox", { name: "Project" });
+      const hint = screen.getByText("Workspace project");
+      expect(hint.closest("[data-dn-size]")).toBe(
+        input.closest(".dn-base-ui-field"),
+      );
+      expect(input.getAttribute("aria-describedby")).toBe(hint.id);
+    },
+  );
+
+  it("preserves an explicit child size while the label and error use Field scope", () => {
+    render(
+      <Field label="Project" errorMessage="Project is required." size="lg">
+        <Input value="" readOnly size="sm" />
+      </Field>,
+    );
+    const input = screen.getByRole("textbox", { name: "Project" });
+    const field = input.closest(".dn-base-ui-field");
+    expect(field?.getAttribute("data-dn-size")).toBe("lg");
+    expect(input.getAttribute("data-dn-size")).toBe("sm");
+    expect(screen.getByText("Project").closest("[data-dn-size]")).toBe(field);
+    const error = screen.getByRole("alert");
+    expect(error.closest("[data-dn-size]")).toBe(field);
+    expect(input.getAttribute("aria-describedby")).toBe(error.id);
+    expect(input.getAttribute("aria-invalid")).toBe("true");
+  });
+
+  it("defaults to start alignment without changing field associations", () => {
+    render(
+      <Field label="Project" orientation="horizontal">
+        <Input value="Beacon" readOnly />
+      </Field>,
+    );
+    const input = screen.getByRole("textbox", { name: "Project" });
+    expect(
+      input
+        .closest(".dn-base-ui-field")
+        ?.getAttribute("data-dn-field-control-align"),
+    ).toBe("start");
+    expect(screen.getByText("Project").getAttribute("for")).toBe(input.id);
+  });
+
+  it("supports end alignment while preserving label-side hint associations", () => {
+    render(
+      <Field
+        label="Notifications"
+        hint="Keep up with important changes to your workspace."
+        orientation="horizontal"
+        hintPlacement="label"
+        controlAlign="end"
+      >
+        <Switch checked={false} />
+      </Field>,
+    );
+    const control = screen.getByRole("switch", { name: "Notifications" });
+    const hint = screen.getByText(
+      "Keep up with important changes to your workspace.",
+    );
+    expect(
+      control
+        .closest(".dn-base-ui-field")
+        ?.getAttribute("data-dn-field-control-align"),
+    ).toBe("end");
+    expect(control.getAttribute("aria-describedby")).toBe(hint.id);
+    expect(
+      screen.getByText("Notifications").parentElement?.contains(hint),
+    ).toBe(true);
+  });
+
+  it("keeps end-aligned errors below controls and accepts alignment on vertical fields", () => {
+    render(
+      <>
+        <Field
+          label="Project"
+          errorMessage="A project name is required."
+          orientation="horizontal"
+          controlAlign="end"
+        >
+          <Input value="" readOnly />
+        </Field>
+        <Field label="Region" controlAlign="end">
+          <Input value="US" readOnly />
+        </Field>
+      </>,
+    );
+    const input = screen.getByRole("textbox", { name: "Project" });
+    const error = screen.getByRole("alert");
+    expect(input.parentElement?.contains(error)).toBe(true);
+    expect(input.getAttribute("aria-invalid")).toBe("true");
+    expect(input.getAttribute("aria-describedby")).toBe(error.id);
+    expect(
+      screen
+        .getByRole("textbox", { name: "Region" })
+        .closest(".dn-base-ui-field")
+        ?.getAttribute("data-dn-field-orientation"),
+    ).toBe("vertical");
+  });
+
+  it("keeps hints under the control by default", () => {
+    render(
+      <Field
+        label="Language"
+        hint="Used throughout your workspace."
+        orientation="horizontal"
+      >
+        <Input value="English" readOnly />
+      </Field>,
+    );
+    const input = screen.getByRole("textbox", { name: "Language" });
+    const hint = screen.getByText("Used throughout your workspace.");
+    expect(input.parentElement?.contains(hint)).toBe(true);
+    expect(input.getAttribute("aria-describedby")).toBe(hint.id);
+  });
+
+  it("places horizontal hints beside the control under their label", () => {
+    render(
+      <Field
+        label="Language"
+        hint="Used throughout your workspace."
+        orientation="horizontal"
+        hintPlacement="label"
+      >
+        <Input
+          aria-describedby="external-description"
+          value="English"
+          readOnly
+        />
+      </Field>,
+    );
+    const input = screen.getByRole("textbox", { name: "Language" });
+    const label = screen.getByText("Language");
+    const hint = screen.getByText("Used throughout your workspace.");
+    expect(label.parentElement?.contains(hint)).toBe(true);
+    expect(label.parentElement?.contains(input)).toBe(false);
+    expect(label.getAttribute("for")).toBe(input.id);
+    expect(input.getAttribute("aria-describedby")).toBe(
+      `external-description ${hint.id}`,
+    );
+  });
+
+  it("keeps errors with the control when hints use the label side", () => {
+    render(
+      <Field
+        label="Language"
+        hint="Used throughout your workspace."
+        errorMessage="Choose a language."
+        orientation="horizontal"
+        hintPlacement="label"
+      >
+        <Input value="" readOnly />
+      </Field>,
+    );
+    const input = screen.getByRole("textbox", { name: "Language" });
+    const error = screen.getByRole("alert");
+    expect(screen.queryByText("Used throughout your workspace.")).toBeNull();
+    expect(input.parentElement?.contains(error)).toBe(true);
+    expect(input.getAttribute("aria-describedby")).toBe(error.id);
+    expect(input.getAttribute("aria-invalid")).toBe("true");
+  });
+
+  it("keeps vertical and unlabelled hints with the control", () => {
+    render(
+      <>
+        <Field label="Language" hint="Vertical hint" hintPlacement="label">
+          <Input value="English" readOnly />
+        </Field>
+        <Field
+          hint="Unlabelled hint"
+          orientation="horizontal"
+          hintPlacement="label"
+        >
+          <Input aria-label="Region" value="US" readOnly />
+        </Field>
+      </>,
+    );
+    expect(
+      screen
+        .getByRole("textbox", { name: "Language" })
+        .parentElement?.contains(screen.getByText("Vertical hint")),
+    ).toBe(true);
+    expect(
+      screen
+        .getByRole("textbox", { name: "Region" })
+        .parentElement?.contains(screen.getByText("Unlabelled hint")),
+    ).toBe(true);
+  });
+
+  it("associates label-side hints with explicit select and switch controls", () => {
+    render(
+      <>
+        <Field
+          label="Density"
+          hint="Select hint"
+          orientation="horizontal"
+          hintPlacement="label"
+        >
+          <Select items={densityItems} value="compact" />
+        </Field>
+        <Field
+          label="Notifications"
+          hint="Switch hint"
+          orientation="horizontal"
+          hintPlacement="label"
+        >
+          <Switch checked={false} />
+        </Field>
+      </>,
+    );
+    for (const [role, name, text] of [
+      ["combobox", "Density", "Select hint"],
+      ["switch", "Notifications", "Switch hint"],
+    ]) {
+      const control = screen.getByRole(role, { name });
+      const hint = screen.getByText(text);
+      expect(control.getAttribute("aria-describedby")).toBe(hint.id);
+      expect(screen.getByText(name).parentElement?.contains(hint)).toBe(true);
+    }
   });
 
   it("preserves explicit control ids and omits describedby without a hint", () => {

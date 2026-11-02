@@ -740,5 +740,27 @@
       }
     },
     "requirements": { "props": { "padding": ["renderedAs"] } }
+  },
+  "Field": {
+    "props": {
+      "size": {
+        "description": "Establishes the size scope for label, supporting text, and unsized child controls. Omitted size inherits; explicit child sizes override locally.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+      },
+      "controlAlign": {
+        "description": "End-aligns content-sized controls in labelled horizontal fields. Start, vertical, and unlabelled layouts keep their existing sizing.",
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-field-control-align"
+        }
+      },
+      "hintPlacement": {
+        "description": "Places horizontal hints below the label or control. Vertical fields, unlabelled fields, and error messages keep supporting text by the control.",
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-field-hint-placement"
+        }
+      }
+    }
   }
 }
