@@ -37,7 +37,7 @@ const chatMessageAuthorStyles: Record<ChatMessageAuthor, React.CSSProperties> =
 const userBubbleStyle: React.CSSProperties = {
   background: "var(--dn-color-depth-3)",
   padding:
-    "calc(var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor))",
+    "calc(0.5rem * var(--dn-padding-factor)) calc(0.75rem * var(--dn-padding-factor))",
 };
 
 export const ChatMessage = React.forwardRef<HTMLElement, ChatMessageProps>(
@@ -73,6 +73,7 @@ export const ChatMessage = React.forwardRef<HTMLElement, ChatMessageProps>(
       >
         <div
           className="dn-base-ui-chat-message-bubble"
+          data-dn-radius={author === "user" ? "sm" : undefined}
           data-dn-padding={author === "user" && !padding ? "false" : undefined}
           style={
             author === "user"

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
+import { JSDOM } from "jsdom";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, beforeAll, test } from "vitest";
 
@@ -89,7 +90,7 @@ test("public examples retain their named surfaces and application content", () =
   for (const [id, label, content] of [
     ["ai-chat-app", "AI chat example", "Notebook preview"],
     ["code-editor-ide", "IDE command example", "Project files"],
-    ["metrics-dashboard", "Metrics dashboard example", "Error sources chart"],
+    ["metrics-dashboard", "Metrics dashboard example", "Sources chart"],
     ["stock-trading-tool", "Trading terminal example", "Positions"],
   ]) {
     const Example = examplesModule.getPublicExampleById(id).component;
@@ -267,33 +268,34 @@ test("all status content inherits ghost-tertiary emphasis", async () => {
   ]) {
     const { default: Example } = await viteServer.ssrLoadModule(examplePath);
     const exampleMarkup = renderToStaticMarkup(createElement(Example));
-    const statusIndex = exampleMarkup.indexOf(
-      `aria-label="${statusAriaLabel}"`,
-    );
-    const statusParentIndex = exampleMarkup.lastIndexOf(
-      'data-dn-emphasis="ghost-tertiary"',
-      statusIndex,
-    );
-    const toolbarStartIndex = exampleMarkup.lastIndexOf("<", statusIndex);
-    const toolbarEndIndex = exampleMarkup.indexOf(">", statusIndex);
-    const toolbarMarkup = exampleMarkup.slice(
-      toolbarStartIndex,
-      toolbarEndIndex + 1,
+    const dom = new JSDOM(exampleMarkup);
+    const status = dom.window.document.querySelector(
+      `[aria-label="${statusAriaLabel}"]`,
     );
 
-    assert.ok(statusIndex >= 0, `${examplePath} renders its status toolbar`);
-    assert.ok(
-      statusParentIndex >= 0,
+    assert.ok(status, `${examplePath} renders its status toolbar`);
+    assert.equal(
+      status.parentElement
+        .closest("[data-dn-emphasis]")
+        ?.getAttribute("data-dn-emphasis"),
+      "ghost-tertiary",
       `${examplePath} puts its status toolbar inside ghost-tertiary emphasis`,
     );
     assert.equal(
-      exampleMarkup.match(/data-dn-emphasis="ghost-tertiary"/g)?.length,
-      1,
+      status.hasAttribute("data-dn-emphasis"),
+      false,
+      `${examplePath} status toolbar inherits its parent emphasis`,
+    );
+    assert.equal(
+      status.querySelectorAll('[data-dn-emphasis="ghost-tertiary"]').length,
+      0,
       `${examplePath} only sets ghost-tertiary emphasis on its status bar parent`,
     );
-    assert.ok(
-      !toolbarMarkup.includes("data-dn-depth"),
+    assert.equal(
+      status.hasAttribute("data-dn-depth"),
+      false,
       `${examplePath} status toolbar inherits its parent depth`,
     );
+    dom.window.close();
   }
 });

@@ -116,27 +116,4 @@ describe("ChatInput", () => {
 
     expect(screen.getByRole("button", { name: "Draft" })).not.toBeNull();
   });
-
-  it("supports boolean padding", () => {
-    render(
-      <>
-        {[true, false].map((padding) => (
-          <ChatInput
-            key={String(padding)}
-            aria-label={`Message ${String(padding)}`}
-            padding={padding}
-          />
-        ))}
-      </>,
-    );
-
-    for (const padding of [true, false]) {
-      const composer = screen.getByLabelText(
-        `Message ${String(padding)}`,
-      ).parentElement;
-      expect(composer?.getAttribute("data-dn-padding")).toBe(
-        padding ? null : "false",
-      );
-    }
-  });
 });

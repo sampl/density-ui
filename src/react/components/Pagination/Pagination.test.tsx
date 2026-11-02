@@ -38,31 +38,93 @@ describe("Pagination", () => {
     ).toBe("page");
   });
 
-  it("applies selected emphasis to the current page and subdued emphasis to other controls", () => {
+  it.each([
+    "primary",
+    "secondary",
+    "outline",
+    "ghost-primary",
+    "ghost-secondary",
+    "ghost-tertiary",
+  ] as const)(
+    "applies explicit %s emphasis to every pagination button",
+    (emphasis) => {
+      const { rerender } = render(
+        <Pagination
+          emphasis={emphasis}
+          onPageChange={vi.fn()}
+          page={2}
+          showFirstLast
+          size="lg"
+          totalPages={3}
+        />,
+      );
+
+      for (const button of screen.getAllByRole("button")) {
+        expect(button.getAttribute("data-dn-emphasis")).toBe(emphasis);
+        expect(button.getAttribute("data-dn-size")).toBe("lg");
+      }
+
+      rerender(
+        <Pagination
+          emphasis={emphasis}
+          onPageChange={vi.fn()}
+          page={2}
+          showFirstLast
+          showNumbers
+          totalPages={3}
+        />,
+      );
+
+      for (const button of screen.getAllByRole("button")) {
+        expect(button.getAttribute("data-dn-emphasis")).toBe(emphasis);
+      }
+      const currentPage = screen.getByRole("button", { name: "2" });
+      expect(currentPage.getAttribute("aria-current")).toBe("page");
+      expect(currentPage.hasAttribute("data-selected")).toBe(true);
+      expect(currentPage.hasAttribute("disabled")).toBe(true);
+    },
+  );
+
+  it("preserves subdued defaults when emphasis is omitted", () => {
     render(
       <Pagination
-        emphasis="primary"
         onPageChange={vi.fn()}
         page={2}
+        showFirstLast
         showNumbers
-        size="lg"
         totalPages={3}
       />,
     );
 
-    expect(
-      screen
-        .getByRole("button", { name: "2" })
-        .getAttribute("data-dn-emphasis"),
-    ).toBe("primary");
-    expect(
-      screen
-        .getByRole("button", { name: "1" })
-        .getAttribute("data-dn-emphasis"),
-    ).toBe("ghost-secondary");
-    expect(
-      screen.getByRole("button", { name: "2" }).getAttribute("data-dn-size"),
-    ).toBe("lg");
+    for (const button of screen.getAllByRole("button")) {
+      expect(button.getAttribute("data-dn-emphasis")).toBe(
+        button.getAttribute("aria-current") === "page"
+          ? "ghost-primary"
+          : "ghost-secondary",
+      );
+    }
+  });
+
+  it.each([1, 3])("keeps boundary controls disabled on page %s", (page) => {
+    const onPageChange = vi.fn();
+    render(
+      <Pagination
+        emphasis="primary"
+        onPageChange={onPageChange}
+        page={page}
+        showFirstLast
+        totalPages={3}
+      />,
+    );
+    const disabledNames =
+      page === 1 ? ["First page", "Previous page"] : ["Next page", "Last page"];
+
+    for (const name of disabledNames) {
+      const button = screen.getByRole("button", { name });
+      expect(button.hasAttribute("disabled")).toBe(true);
+      fireEvent.click(button);
+    }
+    expect(onPageChange).not.toHaveBeenCalled();
   });
 
   it("consumes an inherited size scope for pagination status typography", () => {

@@ -1,19 +1,6 @@
-:root {
-  color: #1a1a1a;
-  font-family: system-ui, sans-serif;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
+.example-browser {
   background: #ddd;
-  margin: 0;
-}
-
-button {
-  font: inherit;
+  min-height: 100vh;
 }
 
 .example-top-bar {

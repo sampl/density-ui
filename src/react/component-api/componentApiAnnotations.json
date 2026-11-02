@@ -133,15 +133,11 @@
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
-      "padding": {
-        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
-      },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
     },
     "requirements": {
       "props": {
         "emphasis": ["renderedAs"],
-        "padding": ["renderedAs"],
         "size": ["renderedAs"]
       }
     }
@@ -204,15 +200,11 @@
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
-      "padding": {
-        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
-      },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
     },
     "requirements": {
       "props": {
         "emphasis": ["renderedAs"],
-        "padding": ["renderedAs"],
         "size": ["renderedAs"]
       }
     }
@@ -479,15 +471,11 @@
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
-      "padding": {
-        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
-      },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
     },
     "requirements": {
       "props": {
         "emphasis": ["renderedAs"],
-        "padding": ["renderedAs"],
         "size": ["renderedAs"]
       }
     }

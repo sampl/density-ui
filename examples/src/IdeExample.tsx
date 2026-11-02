@@ -483,7 +483,7 @@ export default function IdeExample() {
                 <Button
                   type="button"
                   aria-label="Previous search result"
-                  emphasis="ghost-primary"
+                  emphasis="ghost-tertiary"
                   square
                 >
                   ←
@@ -491,7 +491,7 @@ export default function IdeExample() {
                 <Button
                   type="button"
                   aria-label="Next search result"
-                  emphasis="ghost-primary"
+                  emphasis="ghost-tertiary"
                   square
                 >
                   →
@@ -593,15 +593,6 @@ export default function IdeExample() {
                   square
                 >
                   <Settings aria-hidden="true" size={16} strokeWidth={1.75} />
-                </Button>
-                <Button
-                  type="button"
-                  aria-label="Open account"
-                  size="xl"
-                  emphasis="ghost-primary"
-                  square
-                >
-                  <UserRound aria-hidden="true" size={16} strokeWidth={1.75} />
                 </Button>
               </View>
             }
@@ -1081,46 +1072,48 @@ export default function IdeExample() {
                 gap="3xl"
                 style={styles.agentTranscript}
               >
-                {agentMessages.map((message) => (
-                  <ChatMessage
-                    key={`${message.author}-${message.text}`}
-                    author={message.author}
-                    size="sm"
-                    time={message.time}
-                    actions={
-                      message.author === "agent" ? (
-                        <>
-                          <Button
-                            aria-label="Copy response"
-                            emphasis="ghost-primary"
-                            size="xs"
-                            square
-                          >
-                            <Copy
-                              aria-hidden="true"
-                              size={12}
-                              strokeWidth={1.75}
-                            />
-                          </Button>
-                          <Button
-                            aria-label="Refresh response"
-                            emphasis="ghost-primary"
-                            size="xs"
-                            square
-                          >
-                            <RefreshCw
-                              aria-hidden="true"
-                              size={12}
-                              strokeWidth={1.75}
-                            />
-                          </Button>
-                        </>
-                      ) : undefined
-                    }
-                  >
-                    {message.text}
-                  </ChatMessage>
-                ))}
+                <View gap="3xl" padding={true}>
+                  {agentMessages.map((message) => (
+                    <ChatMessage
+                      key={`${message.author}-${message.text}`}
+                      author={message.author}
+                      size="sm"
+                      time={message.time}
+                      actions={
+                        message.author === "agent" ? (
+                          <>
+                            <Button
+                              aria-label="Copy response"
+                              emphasis="ghost-primary"
+                              size="xs"
+                              square
+                            >
+                              <Copy
+                                aria-hidden="true"
+                                size={12}
+                                strokeWidth={1.75}
+                              />
+                            </Button>
+                            <Button
+                              aria-label="Refresh response"
+                              emphasis="ghost-primary"
+                              size="xs"
+                              square
+                            >
+                              <RefreshCw
+                                aria-hidden="true"
+                                size={12}
+                                strokeWidth={1.75}
+                              />
+                            </Button>
+                          </>
+                        ) : undefined
+                      }
+                    >
+                      {message.text}
+                    </ChatMessage>
+                  ))}
+                </View>
               </Panel>
               <form
                 style={styles.agentComposer}
@@ -1409,7 +1402,6 @@ const styles = {
   agentTranscript: {
     minHeight: 0,
     overflow: "auto",
-    padding: "0.75rem",
   },
   agentComposer: {
     borderTop: "1px solid var(--dn-color-border)",

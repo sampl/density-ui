@@ -35,14 +35,17 @@ export function Pagination({
   const canGoPrevious = page > 1;
   const canGoNext = page < totalPages;
   const numberedPages = getNumberedPages(page, totalPages);
-  const inactiveButtonProps = { emphasis: "ghost-secondary" as const, size };
+  const navigationButtonProps = {
+    emphasis: emphasis ?? "ghost-secondary",
+    size,
+  };
 
   const pageButton = (targetPage: number) => (
     <Button
       aria-current={targetPage === page ? "page" : undefined}
       disabled={targetPage === page}
       emphasis={
-        targetPage === page ? (emphasis ?? "ghost-primary") : "ghost-secondary"
+        emphasis ?? (targetPage === page ? "ghost-primary" : "ghost-secondary")
       }
       onClick={() => onPageChange(targetPage)}
       selected={targetPage === page}
@@ -64,7 +67,7 @@ export function Pagination({
           disabled={!canGoPrevious}
           onClick={() => onPageChange(1)}
           square
-          {...inactiveButtonProps}
+          {...navigationButtonProps}
         >
           <ChevronsLeft aria-hidden="true" />
         </Button>
@@ -74,7 +77,7 @@ export function Pagination({
         disabled={!canGoPrevious}
         onClick={() => onPageChange(page - 1)}
         square
-        {...inactiveButtonProps}
+        {...navigationButtonProps}
       >
         <ChevronLeft aria-hidden="true" />
       </Button>
@@ -97,7 +100,7 @@ export function Pagination({
         disabled={!canGoNext}
         onClick={() => onPageChange(page + 1)}
         square
-        {...inactiveButtonProps}
+        {...navigationButtonProps}
       >
         <ChevronRight aria-hidden="true" />
       </Button>
@@ -107,7 +110,7 @@ export function Pagination({
           disabled={!canGoNext}
           onClick={() => onPageChange(totalPages)}
           square
-          {...inactiveButtonProps}
+          {...navigationButtonProps}
         >
           <ChevronsRight aria-hidden="true" />
         </Button>

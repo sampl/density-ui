@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { Button, Label, Toggle, ToggleGroup } from "./index";
+import { Button, Close, Label, Toggle, ToggleGroup } from "./index";
 
 const densitySizes = [
   "2xs",
@@ -41,6 +41,7 @@ beforeAll(() => {
     densityThemeCss,
     densityInternalCss,
     readFileSync("src/core/styles/clickable.css", "utf8"),
+    readFileSync("src/react/components/Close/Close.css", "utf8"),
     readFileSync("node_modules/modern-normalize/modern-normalize.css", "utf8"),
   ].join("\n");
   document.head.append(style);
@@ -499,6 +500,48 @@ describe("clickable styles", () => {
           });
         }
       }
+    },
+  );
+
+  it.each(["ghost-secondary", "ghost-tertiary"] as const)(
+    "keeps %s close actions transparent and brightens only enabled interactions",
+    (emphasis) => {
+      render(
+        <>
+          <Close aria-label="Enabled close" emphasis={emphasis} />
+          <Close aria-label="Disabled close" disabled emphasis={emphasis} />
+          <Button emphasis={emphasis}>Regular button</Button>
+        </>,
+      );
+      const enabled = screen.getByRole("button", { name: "Enabled close" });
+      const disabled = screen.getByRole("button", { name: "Disabled close" });
+      const properties = ["background", "border-color", "opacity"] as const;
+      expect(winningDeclarations(enabled, properties)).toEqual({
+        background: "transparent",
+        "border-color": "transparent",
+        opacity: "0.8",
+      });
+      for (const state of ["hover", "focus-visible", "active"] as const) {
+        expect(winningDeclarations(enabled, properties, state)).toEqual({
+          background: "transparent",
+          "border-color": "transparent",
+          opacity: state === "active" ? "0.8" : "1",
+        });
+        expect(winningDeclarations(disabled, properties, state)).toEqual({
+          background: "transparent",
+          "border-color": "transparent",
+        });
+      }
+      expect(
+        winningDeclarations(enabled, ["outline"], "focus-visible"),
+      ).toEqual({ outline: "2px solid var(--dn-color-focus)" });
+      expect(
+        winningDeclarations(
+          screen.getByRole("button", { name: "Regular button" }),
+          ["background", "opacity"],
+          "hover",
+        ),
+      ).toEqual({ background: "var(--dn-clickable-background)" });
     },
   );
 

@@ -162,7 +162,7 @@ export default function StockTradingExample() {
             <Panel
               scroll
               depth="2"
-              padding={true}
+              padding={false}
               style={styles.stockListPanel}
             >
               <View layout="grid" padding={false} style={styles.stockList}>
@@ -335,35 +335,6 @@ export default function StockTradingExample() {
               padding={false}
               style={styles.sidebarContent}
             >
-              <section aria-label="Breaking">
-                <Panel border="border" depth="2" style={styles.newsCard}>
-                  <Label as="strong" size="sm">
-                    Aster expands data center routing deal
-                  </Label>
-                  <Label
-                    as="p"
-                    emphasis="secondary"
-                    size="sm"
-                    style={styles.newsCopy}
-                  >
-                    Aster Labs shares moved higher in early trading after
-                    announcing a three-year routing contract with a major cloud
-                    infrastructure buyer. Analysts cited improving margins and
-                    stronger recurring revenue visibility.
-                  </Label>
-                  <Fade
-                    depth="2"
-                    direction="fade-out-bottom"
-                    style={styles.newsFade}
-                  >
-                    <div style={styles.newsFadeContent}>
-                      <Button type="button" emphasis="secondary" size="sm">
-                        Read more
-                      </Button>
-                    </div>
-                  </Fade>
-                </Panel>
-              </section>
               <form style={styles.ticketForm} aria-label="Order ticket">
                 <Panel border="border" depth="2" style={styles.ticket}>
                   <Input
@@ -424,6 +395,35 @@ export default function StockTradingExample() {
                       />
                     </View>
                   ))}
+                </Panel>
+              </section>
+              <section aria-label="Breaking">
+                <Panel border="border" depth="2" style={styles.newsCard}>
+                  <Label as="strong" size="sm">
+                    Aster expands data center routing deal
+                  </Label>
+                  <Label
+                    as="p"
+                    emphasis="secondary"
+                    size="sm"
+                    style={styles.newsCopy}
+                  >
+                    Aster Labs shares moved higher in early trading after
+                    announcing a three-year routing contract with a major cloud
+                    infrastructure buyer. Analysts cited improving margins and
+                    stronger recurring revenue visibility.
+                  </Label>
+                  <Fade
+                    depth="2"
+                    direction="fade-out-bottom"
+                    style={styles.newsFade}
+                  >
+                    <div style={styles.newsFadeContent}>
+                      <Button type="button" emphasis="secondary" size="sm">
+                        Read more
+                      </Button>
+                    </div>
+                  </Fade>
                 </Panel>
               </section>
             </View>
@@ -502,7 +502,7 @@ const styles = {
     overflow: "hidden",
   },
   sidebarContent: {
-    gridTemplateRows: "auto auto auto minmax(0, 1fr)",
+    gridTemplateRows: "auto minmax(0, 1fr) auto",
     flex: "1 1 auto",
     minHeight: 0,
   },

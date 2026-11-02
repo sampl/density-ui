@@ -15,10 +15,13 @@ import {
   type ChatMessageAuthor,
   Label,
 } from "density-ui/react";
+import { useId, useState } from "react";
 import {
+  Cloud,
   Copy,
   Folder,
   GitBranch,
+  Laptop,
   Mic,
   MessageSquarePlus,
   MoreHorizontal,
@@ -28,7 +31,6 @@ import {
   Plus,
   Search,
   RefreshCw,
-  Settings,
   Share2,
   Sparkles,
   type LucideIcon,
@@ -123,6 +125,9 @@ const messages: Array<{
 ];
 
 export default function AiChatAppExample() {
+  const controlsId = useId();
+  const [environment, setEnvironment] = useState("local");
+
   return (
     <Panel
       border="border"
@@ -166,45 +171,45 @@ export default function AiChatAppExample() {
                 );
               })}
               <Separator padding="sm" style={styles.sidebarDivider} />
-              <Input
-                aria-label="Search chats"
-                emphasis="secondary"
-                placeholder="Search"
-                size="sm"
-              />
-
-              {chatFolders.flatMap((folder) => [
-                <ListItem
-                  key={folder.title}
-                  as="button"
-                  type="button"
-                  title={folder.title}
-                  emphasis="ghost-tertiary"
-                  size="xs"
-                  childrenStart={
-                    <Folder aria-hidden="true" size={14} strokeWidth={1.75} />
-                  }
-                />,
-                ...folder.chats.map((chat) => (
-                  <ListItem
-                    key={chat}
-                    as="button"
-                    type="button"
-                    title={chat}
-                    childrenStart={<div style={styles.chatItemIndent} />}
-                  />
-                )),
-              ])}
+              <View gap="xl" padding={false}>
+                <Input
+                  aria-label="Search chats"
+                  emphasis="secondary"
+                  placeholder="Search"
+                  size="sm"
+                />
+                <View gap="xl" padding={false}>
+                  {chatFolders.map((folder) => (
+                    <View key={folder.title} gap="none" padding={false}>
+                      <ListItem
+                        as="button"
+                        type="button"
+                        title={folder.title}
+                        emphasis="ghost-secondary"
+                        size="xs"
+                        childrenStart={
+                          <Folder
+                            aria-hidden="true"
+                            size={14}
+                            strokeWidth={1.75}
+                          />
+                        }
+                      />
+                      {folder.chats.map((chat) => (
+                        <ListItem
+                          key={chat}
+                          as="button"
+                          type="button"
+                          title={chat}
+                          childrenStart={<div style={styles.chatItemIndent} />}
+                        />
+                      ))}
+                    </View>
+                  ))}
+                </View>
+              </View>
             </Panel>
             <View gap="md" padding={false}>
-              <ListItem
-                as="button"
-                type="button"
-                title="Settings"
-                childrenStart={
-                  <Settings aria-hidden="true" size={16} strokeWidth={1.75} />
-                }
-              />
               <Separator />
               <ListItem
                 as="div"
@@ -224,32 +229,29 @@ export default function AiChatAppExample() {
           gap="none"
           style={styles.chatPanel}
         >
-          <Panel border="border" padding={false} style={styles.chatHeader}>
+          <Panel padding={false} style={styles.chatHeader}>
             <Toolbar
               aria-label="Chat header"
               size="sm"
               childrenStart={
-                <>
-                  <Folder aria-hidden="true" size={16} strokeWidth={1.75} />
-                  <Panel orientation="horizontal">
-                    <Button type="button" emphasis="ghost-primary" size="sm">
-                      Launch plan
-                    </Button>
-                    <Button
-                      type="button"
-                      aria-label="Launch plan options"
-                      emphasis="ghost-primary"
-                      size="sm"
-                      square
-                    >
-                      <MoreHorizontal
-                        aria-hidden="true"
-                        size={16}
-                        strokeWidth={1.75}
-                      />
-                    </Button>
-                  </Panel>
-                </>
+                <Panel orientation="horizontal">
+                  <Button type="button" emphasis="ghost-primary" size="sm">
+                    Launch plan
+                  </Button>
+                  <Button
+                    type="button"
+                    aria-label="Launch plan options"
+                    emphasis="ghost-primary"
+                    size="sm"
+                    square
+                  >
+                    <MoreHorizontal
+                      aria-hidden="true"
+                      size={16}
+                      strokeWidth={1.75}
+                    />
+                  </Button>
+                </Panel>
               }
               childrenEnd={
                 <Panel aria-label="Chat tools" orientation="horizontal">
@@ -337,11 +339,6 @@ export default function AiChatAppExample() {
                       ) : undefined
                     }
                     padding={message.author === "user" ? true : undefined}
-                    style={
-                      message.author === "user"
-                        ? styles.userChatMessage
-                        : undefined
-                    }
                   >
                     {message.text}
                   </ChatMessage>
@@ -363,25 +360,78 @@ export default function AiChatAppExample() {
                   aria-label="Message"
                   defaultValue="Turn this into a launch checklist"
                   emphasis="secondary"
-                  padding={true}
+                  submitEmphasis="primary"
                   size="sm"
                   childrenStart={
                     <View
                       align="center"
                       gap="xs"
                       orientation="horizontal"
+                      wrap
                       padding={false}
                     >
+                      <Button
+                        type="button"
+                        aria-label="Add attachment"
+                        emphasis="ghost-primary"
+                        size="sm"
+                        square
+                      >
+                        <Plus aria-hidden="true" size={16} strokeWidth={1.75} />
+                      </Button>
+                      <Label id={`${controlsId}-environment`} hidden>
+                        Environment
+                      </Label>
                       <Select
-                        aria-label="Branch"
+                        aria-labelledby={`${controlsId}-environment`}
+                        value={environment}
+                        onValueChange={(value) => {
+                          if (typeof value === "string") setEnvironment(value);
+                        }}
+                        emphasis="ghost-tertiary"
+                        size="sm"
+                        items={[
+                          {
+                            value: "local",
+                            label: (
+                              <Label style={styles.pickerLabel}>
+                                <Laptop
+                                  aria-hidden="true"
+                                  size={14}
+                                  strokeWidth={1.75}
+                                />
+                                Local
+                              </Label>
+                            ),
+                          },
+                          {
+                            value: "cloud",
+                            label: (
+                              <Label style={styles.pickerLabel}>
+                                <Cloud
+                                  aria-hidden="true"
+                                  size={14}
+                                  strokeWidth={1.75}
+                                />
+                                Cloud
+                              </Label>
+                            ),
+                          },
+                        ]}
+                      />
+                      <Label id={`${controlsId}-branch`} hidden>
+                        Branch
+                      </Label>
+                      <Select
+                        aria-labelledby={`${controlsId}-branch`}
                         defaultValue="main"
-                        emphasis="secondary"
+                        emphasis="ghost-tertiary"
                         size="sm"
                         items={[
                           {
                             value: "main",
                             label: (
-                              <Label style={styles.branchLabel}>
+                              <Label style={styles.pickerLabel}>
                                 <GitBranch
                                   aria-hidden="true"
                                   size={14}
@@ -394,7 +444,7 @@ export default function AiChatAppExample() {
                           {
                             value: "alpha",
                             label: (
-                              <Label style={styles.branchLabel}>
+                              <Label style={styles.pickerLabel}>
                                 <GitBranch
                                   aria-hidden="true"
                                   size={14}
@@ -407,7 +457,7 @@ export default function AiChatAppExample() {
                           {
                             value: "docs",
                             label: (
-                              <Label style={styles.branchLabel}>
+                              <Label style={styles.pickerLabel}>
                                 <GitBranch
                                   aria-hidden="true"
                                   size={14}
@@ -419,25 +469,28 @@ export default function AiChatAppExample() {
                           },
                         ]}
                       />
+                      <Label id={`${controlsId}-model`} hidden>
+                        Model
+                      </Label>
                       <Select
-                        aria-label="Model"
-                        defaultValue="sonnet"
+                        aria-labelledby={`${controlsId}-model`}
+                        defaultValue="claude-sonnet-5-5"
+                        emphasis="ghost-tertiary"
                         size="sm"
                         items={[
-                          { value: "sonnet", label: "Sonnet" },
-                          { value: "opus", label: "Opus" },
-                          { value: "haiku", label: "Haiku" },
+                          {
+                            value: "claude-sonnet-5-5",
+                            label: "Claude Sonnet 5.5",
+                          },
+                          {
+                            value: "claude-opus-5-5",
+                            label: "Claude Opus 5.5",
+                          },
+                          { value: "gpt-6-astra", label: "GPT-6 Astra" },
+                          { value: "gpt-6-1-sol", label: "GPT-6.1 Sol" },
+                          { value: "gemini-4-argon", label: "Gemini 4 Argon" },
                         ]}
                       />
-                      <Button
-                        type="button"
-                        aria-label="Add attachment"
-                        emphasis="ghost-primary"
-                        size="sm"
-                        square
-                      >
-                        <Plus aria-hidden="true" size={16} strokeWidth={1.75} />
-                      </Button>
                     </View>
                   }
                   childrenEnd={
@@ -496,9 +549,6 @@ export default function AiChatAppExample() {
                   gap="3xl"
                   style={styles.notebookContent}
                 >
-                  <Label emphasis="secondary" size="xs">
-                    Launch checklist
-                  </Label>
                   <h2>Private alpha handoff</h2>
                   <p>
                     The team can finish the website and documentation work this
@@ -656,9 +706,6 @@ const styles = {
     padding: "1rem",
     paddingBottom: "7rem",
   },
-  userChatMessage: {
-    borderRadius: "calc(var(--dn-radius-control) * 2)",
-  },
   composerFade: {
     insetInline: "1px",
     width: "100%",
@@ -672,7 +719,7 @@ const styles = {
     padding: "0.75rem 1rem 1rem",
   },
   // Select labels remain phrasing content inside the trigger and option text.
-  branchLabel: {
+  pickerLabel: {
     display: "inline-flex",
     alignItems: "center",
     gap: "0.25rem",

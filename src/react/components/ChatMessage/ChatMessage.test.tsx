@@ -34,38 +34,67 @@ describe("ChatMessage", () => {
     );
   });
 
-  it("applies default local padding only to user bubbles", () => {
-    render(
-      <>
-        <ChatMessage author="agent">Agent reply</ChatMessage>
-        <ChatMessage author="user" size="sm">
-          User reply
-        </ChatMessage>
-      </>,
-    );
+  it.each(["sm", "md"] as const)(
+    "applies the same default user padding at %s size",
+    (size) => {
+      render(
+        <>
+          <ChatMessage author="agent">Agent reply</ChatMessage>
+          <ChatMessage author="user" size={size}>
+            User reply
+          </ChatMessage>
+        </>,
+      );
 
-    const agentMessage = screen.getByText("Agent reply").closest("article");
-    const userMessage = screen.getByText("User reply").closest("article");
+      const agentMessage = screen.getByText("Agent reply").closest("article");
+      const userMessage = screen.getByText("User reply").closest("article");
 
-    expect(agentMessage?.getAttribute("data-dn-author")).toBe("agent");
-    expect(agentMessage?.hasAttribute("data-dn-size")).toBe(false);
-    const agentBubble = agentMessage?.querySelector<HTMLElement>(
-      ".dn-base-ui-chat-message-bubble",
-    );
-    const userBubble = userMessage?.querySelector<HTMLElement>(
-      ".dn-base-ui-chat-message-bubble",
-    );
+      expect(agentMessage?.getAttribute("data-dn-author")).toBe("agent");
+      expect(agentMessage?.hasAttribute("data-dn-size")).toBe(false);
+      const agentBubble = agentMessage?.querySelector<HTMLElement>(
+        ".dn-base-ui-chat-message-bubble",
+      );
+      const userBubble = userMessage?.querySelector<HTMLElement>(
+        ".dn-base-ui-chat-message-bubble",
+      );
 
-    expect(agentBubble?.hasAttribute("data-dn-padding")).toBe(false);
-    expect(agentBubble?.style.padding).toBe("");
-    expect(userMessage?.getAttribute("data-dn-author")).toBe("user");
-    expect(userMessage?.getAttribute("data-dn-size")).toBe("sm");
-    expect(userBubble?.getAttribute("data-dn-padding")).toBeNull();
-    expect(userBubble?.style.padding).toBe(
-      "calc(var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor))",
-    );
-    expect(userMessage?.style.marginLeft).toBe("auto");
-  });
+      expect(agentBubble?.hasAttribute("data-dn-padding")).toBe(false);
+      expect(agentBubble?.style.padding).toBe("");
+      expect(userMessage?.getAttribute("data-dn-author")).toBe("user");
+      expect(userMessage?.getAttribute("data-dn-size")).toBe(size);
+      expect(userBubble?.getAttribute("data-dn-padding")).toBeNull();
+      expect(userBubble?.style.padding).toBe(
+        "calc(0.5rem * var(--dn-padding-factor)) calc(0.75rem * var(--dn-padding-factor))",
+      );
+      expect(userMessage?.style.marginLeft).toBe("auto");
+    },
+  );
+
+  it.each([true, false])(
+    "rounds only filled user bubbles when padding is %s",
+    (padding) => {
+      render(
+        <>
+          <ChatMessage author="agent" padding={padding}>
+            Agent reply
+          </ChatMessage>
+          <ChatMessage author="user" padding={padding}>
+            User reply
+          </ChatMessage>
+        </>,
+      );
+
+      const userBubble = screen
+        .getByText("User reply")
+        .closest(".dn-base-ui-chat-message-bubble");
+      const agentBubble = screen
+        .getByText("Agent reply")
+        .closest(".dn-base-ui-chat-message-bubble");
+
+      expect(userBubble?.getAttribute("data-dn-radius")).toBe("sm");
+      expect(agentBubble?.hasAttribute("data-dn-radius")).toBe(false);
+    },
+  );
 
   it("uses current typography for message content without adding a size scope", () => {
     const chatMessageStyles = readFileSync(
@@ -185,7 +214,7 @@ describe("ChatMessage", () => {
       );
       expect(userBubble?.style.padding).toBe(
         padding
-          ? "calc(var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor))"
+          ? "calc(0.5rem * var(--dn-padding-factor)) calc(0.75rem * var(--dn-padding-factor))"
           : "0px",
       );
     }

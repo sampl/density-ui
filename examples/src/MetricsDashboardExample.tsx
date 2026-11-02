@@ -376,11 +376,11 @@ export default function MetricsDashboardExample() {
                 border="border"
                 depth="2"
                 style={styles.errorSourcesChartCard}
-                aria-label="Error sources chart"
+                aria-label="Sources chart"
               >
                 <PieChart
                   aria-label="Error share by source"
-                  title="Error sources"
+                  title="Sources"
                   data={errorSourceData}
                   size="xs"
                   emphasis="secondary"
@@ -388,7 +388,7 @@ export default function MetricsDashboardExample() {
                   style={styles.chart}
                   childrenEnd={
                     <ToggleGroup
-                      aria-label="Error sources time range"
+                      aria-label="Sources time range"
                       defaultValue={["5h"]}
                       size="xs"
                     >

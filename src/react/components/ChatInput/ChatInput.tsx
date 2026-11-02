@@ -1,9 +1,5 @@
 import * as React from "react";
-import type {
-  DensityEmphasis,
-  DensityPadding,
-  DensitySize,
-} from "../../../core/index";
+import type { DensityEmphasis, DensitySize } from "../../../core/index";
 import { Button } from "../Button/Button";
 
 export type ChatInputProps =
@@ -14,7 +10,6 @@ export type ChatInputProps =
     emphasis?: DensityEmphasis;
     size?: DensitySize;
     optionsContent?: React.ReactNode;
-    padding?: DensityPadding;
     submitEmphasis?: DensityEmphasis;
   };
 
@@ -81,7 +76,6 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
       childrenStart,
       childrenEnd,
       optionsContent,
-      padding = true,
       submitEmphasis = emphasis ?? "primary",
       rows = 1,
       style,
@@ -90,7 +84,6 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
     const borderedDataProps = border
       ? {
           "data-dn-emphasis": emphasis,
-          "data-dn-padding": padding ? undefined : "false",
           "data-dn-radius": "sm",
           "data-dn-typable": "",
           "data-dn-size": size,
@@ -100,9 +93,8 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
         };
     const borderedStyle = border
       ? {
-          padding: padding
-            ? "calc(var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor))"
-            : 0,
+          padding:
+            "calc(var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor))",
         }
       : null;
 

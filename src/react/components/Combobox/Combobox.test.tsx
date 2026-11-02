@@ -126,30 +126,6 @@ describe("Combobox", () => {
     expect(onValueChange).not.toHaveBeenCalled();
   });
 
-  it("applies explicit padding to the popup", async () => {
-    const user = userEvent.setup();
-
-    render(
-      <Combobox
-        items={densityItems}
-        placeholder="Pick density"
-        value=""
-        padding={false}
-      />,
-    );
-
-    await user.type(screen.getByRole("combobox"), "compact");
-
-    expect(
-      (await screen.findByRole("option", { name: "Compact" }))
-        .closest(".dn-base-ui-combobox-popup")
-        ?.getAttribute("data-dn-padding"),
-    ).toBe("false");
-    expect(screen.getByRole("combobox").hasAttribute("data-dn-padding")).toBe(
-      false,
-    );
-  });
-
   it("applies emphasis only to the input trigger", async () => {
     const user = userEvent.setup();
 

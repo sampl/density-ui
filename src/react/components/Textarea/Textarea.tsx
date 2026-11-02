@@ -1,15 +1,10 @@
 import * as React from "react";
-import type {
-  DensityEmphasis,
-  DensityPadding,
-  DensitySize,
-} from "../../../core/index";
+import type { DensityEmphasis, DensitySize } from "../../../core/index";
 import { Field, type FieldOrientation } from "../Field/Field";
 import "./Textarea.css";
 
 export type TextareaEmphasis = DensityEmphasis;
 export type TextareaSize = DensitySize;
-export type TextareaPadding = DensityPadding;
 
 export type TextareaProps =
   React.TextareaHTMLAttributes<HTMLTextAreaElement> & {
@@ -19,7 +14,6 @@ export type TextareaProps =
     fieldOrientation?: FieldOrientation;
     emphasis?: TextareaEmphasis;
     size?: TextareaSize;
-    padding?: TextareaPadding;
   };
 
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
@@ -31,7 +25,6 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       fieldOrientation,
       emphasis,
       size,
-      padding = true,
       className,
       ...textareaProps
     } = props;
@@ -44,7 +37,6 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         data-dn-typable=""
         data-dn-radius="sm"
         data-dn-size={size}
-        data-dn-padding={padding ? undefined : "false"}
         {...textareaProps}
       />
     );

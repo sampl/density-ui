@@ -10,3 +10,5 @@ Standard close or dismiss actions.
 - It is a square Button with `radius="full"` by default; use its `radius` prop for a different shared radius utility value.
 - Its locally owned `size` prop creates a `data-dn-size` scope only when supplied; otherwise it consumes the nearest light-DOM size scope.
 - Its square hit target remains locked to the current Density size inside flex and grid parents.
+
+- Secondary and tertiary ghost close actions keep a transparent background and border in every state. Enabled actions use 80% opacity at rest and full opacity on hover or keyboard focus; disabled actions retain their disabled treatment.

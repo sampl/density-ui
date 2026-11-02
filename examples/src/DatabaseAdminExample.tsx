@@ -1,9 +1,9 @@
 import {
   Button,
-  ButtonGroup,
   Label,
   ListItem,
   Panel,
+  Pagination,
   ResizeRail,
   Tabs,
   Select,
@@ -14,8 +14,6 @@ import {
   type TreeItem,
 } from "density-ui/react";
 import {
-  ChevronLeft,
-  ChevronRight,
   Columns3,
   Database,
   FolderTree,
@@ -432,42 +430,9 @@ export default function DatabaseAdminExample() {
               <div>
                 <strong>customers</strong>
               </div>
-              <View
-                align="center"
-                gap="sm"
-                orientation="horizontal"
-                padding={false}
-              >
-                <Label emphasis="secondary" size="sm">
-                  5 of 1,248 rows
-                </Label>
-                <ButtonGroup aria-label="Results pagination" size="sm">
-                  <Button
-                    aria-label="Previous rows"
-                    emphasis="ghost-primary"
-                    square
-                    type="button"
-                  >
-                    <ChevronLeft
-                      aria-hidden="true"
-                      size={16}
-                      strokeWidth={1.75}
-                    />
-                  </Button>
-                  <Button
-                    aria-label="Next rows"
-                    emphasis="ghost-primary"
-                    square
-                    type="button"
-                  >
-                    <ChevronRight
-                      aria-hidden="true"
-                      size={16}
-                      strokeWidth={1.75}
-                    />
-                  </Button>
-                </ButtonGroup>
-              </View>
+              <Label emphasis="secondary" size="sm">
+                5 of 1,248 rows
+              </Label>
             </View>
             <Panel
               gap="none"
@@ -482,6 +447,16 @@ export default function DatabaseAdminExample() {
                 rows={customerRows}
               />
             </Panel>
+            <View aria-label="Results pagination" role="group" padding={false}>
+              <Pagination
+                page={1}
+                totalPages={Math.ceil(1248 / customerRows.length)}
+                onPageChange={() => {}}
+                showNumbers
+                showFirstLast
+                size="sm"
+              />
+            </View>
           </Panel>
         </main>
 
@@ -597,7 +572,7 @@ const styles = {
   },
   tablePanel: {
     display: "grid",
-    gridTemplateRows: "auto minmax(0, 1fr)",
+    gridTemplateRows: "auto minmax(0, 1fr) auto",
     minHeight: 0,
     overflow: "hidden",
   },

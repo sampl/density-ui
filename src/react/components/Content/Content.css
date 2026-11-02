@@ -12,21 +12,15 @@
 .dn-base-ui-content[data-dn-emphasis="secondary"] {
   color: var(--dn-color-text-secondary);
 }
-.dn-base-ui-content > :first-child {
-  margin-top: 0;
-}
-.dn-base-ui-content > :last-child {
-  margin-bottom: 0;
-}
 .dn-base-ui-content :is(h1, h2, h3, h4, h5, h6) {
   color: var(--dn-color-text);
   font-weight: 650;
   line-height: 1.15;
-  margin: 0 0 var(--dn-size-current-gap);
+  margin: calc(var(--dn-size-current-gap) * 4) 0
+    calc(var(--dn-size-current-gap) * 2);
 }
 .dn-base-ui-content h2 {
   padding-top: var(--dn-size-current-gap);
-  border-top: 1px solid var(--dn-color-border-translucent);
 }
 .dn-base-ui-content :is(p, ul, ol, blockquote, pre, figure, table, hr) {
   margin: 0 0 var(--dn-size-current-gap);
@@ -34,6 +28,13 @@
 .dn-base-ui-content hr {
   height: 1px;
   background: var(--dn-color-border-translucent);
+  margin: calc(var(--dn-size-current-gap) * 4) 0;
+}
+.dn-base-ui-content > :first-child {
+  margin-top: 0;
+}
+.dn-base-ui-content > :last-child {
+  margin-bottom: 0;
 }
 .dn-base-ui-content :is(ul, ol) {
   padding-left: calc(var(--dn-size-current-height) * 0.5);

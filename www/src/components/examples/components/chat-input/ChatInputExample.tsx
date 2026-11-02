@@ -48,7 +48,6 @@ export default function ChatInputExample() {
       <ChatInput
         aria-label="Message"
         defaultValue="Turn this into a launch checklist"
-        padding={true}
         childrenStart={
           <div
             style={{

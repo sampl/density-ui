@@ -27,10 +27,6 @@
   font-family: var(--dn-font-family);
 }
 
-.dn-base-ui-combobox-popup[data-dn-padding="false"] {
-  padding: 0;
-}
-
 .dn-base-ui-combobox-list {
   display: grid;
   gap: calc(var(--dn-size-current-gap) * 0.35);

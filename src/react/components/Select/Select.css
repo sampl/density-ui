@@ -18,10 +18,6 @@
   overscroll-behavior: contain;
 }
 
-.dn-base-ui-select-popup[data-dn-padding="false"] {
-  padding: 0;
-}
-
 .dn-base-ui-select-list {
   display: grid;
   gap: calc(var(--dn-size-current-gap) / 2);

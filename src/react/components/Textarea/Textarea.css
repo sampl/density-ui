@@ -12,7 +12,3 @@
   resize: vertical;
   width: 100%;
 }
-
-.dn-base-ui-textarea[data-dn-padding="false"] {
-  padding: 0;
-}

@@ -1,10 +1,6 @@
 import * as React from "react";
 import { Select as BaseSelect } from "@base-ui/react/select";
-import type {
-  DensityEmphasis,
-  DensityPadding,
-  DensitySize,
-} from "../../../core/index";
+import type { DensityEmphasis, DensitySize } from "../../../core/index";
 import { Field, type FieldOrientation } from "../Field/Field";
 import { ChevronRight } from "../../shared/icons/ChevronRight";
 import { ListItem } from "../ListItem/ListItem";
@@ -12,7 +8,6 @@ import { Label } from "../Label/Label";
 import "./Select.css";
 
 export type SelectButtonEmphasis = DensityEmphasis;
-export type SelectPadding = DensityPadding;
 export type SelectButtonSize = DensitySize;
 
 export type SelectItem = {
@@ -41,8 +36,6 @@ export type SelectProps = Omit<
   placeholder?: React.ReactNode;
   icon?: React.ReactNode;
   emphasis?: SelectButtonEmphasis;
-  /** Controls the popup surface inset. */
-  padding?: SelectPadding;
   size?: SelectButtonSize;
 };
 
@@ -58,7 +51,6 @@ export const Select = (props: SelectProps) => {
     placeholder,
     icon = defaultSelectIcon,
     emphasis,
-    padding = true,
     size,
     id,
     "aria-describedby": ariaDescribedBy,
@@ -130,7 +122,6 @@ export const Select = (props: SelectProps) => {
             className="dn-base-ui-select-popup"
             data-dn-radius="sm"
             data-dn-shadow="md"
-            data-dn-padding={padding ? undefined : "false"}
             data-dn-size={size}
           >
             <BaseSelect.List className="dn-base-ui-select-list">

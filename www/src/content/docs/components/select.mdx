@@ -15,7 +15,6 @@ import SelectIconExample from "@/components/examples/components/select/SelectIco
 import SelectEmphasisExample from "@/components/examples/components/select/SelectEmphasisExample";
 import SelectErrorExample from "@/components/examples/components/select/SelectErrorExample";
 import SelectSizeExample from "@/components/examples/components/select/SelectSizeExample";
-import SelectPaddingExample from "@/components/examples/components/select/SelectPaddingExample";
 import selectExampleCode from "@/components/examples/components/select/SelectExample.tsx?raw";
 import selectFieldExampleCode from "@/components/examples/components/select/SelectFieldExample.tsx?raw";
 import selectFieldOrientationExampleCode from "@/components/examples/components/select/SelectFieldOrientationExample.tsx?raw";
@@ -24,7 +23,6 @@ import selectIconExampleCode from "@/components/examples/components/select/Selec
 import selectEmphasisExampleCode from "@/components/examples/components/select/SelectEmphasisExample.tsx?raw";
 import selectErrorExampleCode from "@/components/examples/components/select/SelectErrorExample.tsx?raw";
 import selectSizeExampleCode from "@/components/examples/components/select/SelectSizeExample.tsx?raw";
-import selectPaddingExampleCode from "@/components/examples/components/select/SelectPaddingExample.tsx?raw";
 
 import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
@@ -76,15 +74,6 @@ Select renders Base UI's select primitives from one `items` prop and uses the sh
   <SelectSizeExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={selectSizeExampleCode} />
-
-## Padding
-
-Select adds padding around its popup list by default. Set `padding={false}` when the list should reach the popup edges. This does not affect the trigger.
-
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
-  <SelectPaddingExample client:load />
-</InteractiveExampleWrapper>
-<CodeBlock code={selectPaddingExampleCode} />
 
 </Fragment>
 <Fragment slot="api">

@@ -35,4 +35,27 @@ describe("Content", () => {
       /\.dn-base-ui-content pre\s*\{[^}]*border-radius:\s*var\(--dn-radius-control\);/s,
     );
   });
+
+  it("gives headings and rules stronger section spacing with flush outer edges", () => {
+    const contentStyles = readFileSync(
+      "./src/react/components/Content/Content.css",
+      "utf8",
+    );
+
+    expect(contentStyles).toMatch(
+      /:is\(h1, h2, h3, h4, h5, h6\)\s*\{[^}]*margin:\s*calc\(var\(--dn-size-current-gap\) \* 4\) 0\s*calc\(var\(--dn-size-current-gap\) \* 2\);/s,
+    );
+    expect(contentStyles).toMatch(
+      /\.dn-base-ui-content hr\s*\{[^}]*margin:\s*calc\(var\(--dn-size-current-gap\) \* 4\) 0;/s,
+    );
+    expect(contentStyles).toMatch(
+      /\.dn-base-ui-content > :first-child\s*\{\s*margin-top: 0;/,
+    );
+    expect(contentStyles).toMatch(
+      /\.dn-base-ui-content > :last-child\s*\{\s*margin-bottom: 0;/,
+    );
+    expect(
+      contentStyles.indexOf(".dn-base-ui-content > :first-child"),
+    ).toBeGreaterThan(contentStyles.indexOf(".dn-base-ui-content hr"));
+  });
 });

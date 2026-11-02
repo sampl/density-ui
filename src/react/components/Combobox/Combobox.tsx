@@ -1,17 +1,12 @@
 import * as React from "react";
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
-import type {
-  DensityEmphasis,
-  DensityPadding,
-  DensitySize,
-} from "../../../core/index";
+import type { DensityEmphasis, DensitySize } from "../../../core/index";
 import { Field, type FieldOrientation } from "../Field/Field";
 import { ListItem } from "../ListItem/ListItem";
 import "./Combobox.css";
 
 export type ComboboxInputEmphasis = DensityEmphasis;
 export type ComboboxInputSize = DensitySize;
-export type ComboboxPadding = DensityPadding;
 
 export type ComboboxItem = {
   value: string;
@@ -73,8 +68,6 @@ export type ComboboxProps = React.ComponentPropsWithoutRef<
   emptyLabel?: React.ReactNode;
   emphasis?: ComboboxInputEmphasis;
   size?: ComboboxInputSize;
-  /** Controls the popup surface inset. */
-  padding?: ComboboxPadding;
 };
 
 export const Combobox = (props: ComboboxProps) => {
@@ -88,7 +81,6 @@ export const Combobox = (props: ComboboxProps) => {
     emptyLabel = "No results",
     emphasis,
     size,
-    padding = true,
     id,
     "aria-describedby": ariaDescribedBy,
     "aria-labelledby": ariaLabelledBy,
@@ -126,7 +118,6 @@ export const Combobox = (props: ComboboxProps) => {
             className="dn-base-ui-combobox-popup"
             data-dn-radius="sm"
             data-dn-shadow="md"
-            data-dn-padding={padding ? undefined : "false"}
             data-dn-size={size}
           >
             <BaseCombobox.Empty className="dn-base-ui-combobox-empty">

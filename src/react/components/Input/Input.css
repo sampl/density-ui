@@ -10,7 +10,3 @@
     calc(var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor));
   width: 100%;
 }
-
-.dn-base-ui-input[data-dn-padding="false"] {
-  padding: 0;
-}

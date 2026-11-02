@@ -1,9 +1,24 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Input } from "../../index";
+import {
+  Input,
+  type InputProps,
+  type TextareaProps,
+  type ComboboxProps,
+  type SelectProps,
+  type ChatInputProps,
+} from "../../index";
 
 describe("Input", () => {
+  it("keeps text-entry spacing intrinsic in the public APIs", () => {
+    expectTypeOf<InputProps>().not.toHaveProperty("padding");
+    expectTypeOf<TextareaProps>().not.toHaveProperty("padding");
+    expectTypeOf<ComboboxProps>().not.toHaveProperty("padding");
+    expectTypeOf<SelectProps>().not.toHaveProperty("padding");
+    expectTypeOf<ChatInputProps>().not.toHaveProperty("padding");
+  });
+
   it("keeps Input controlled by React values", async () => {
     const user = userEvent.setup();
     const onInputChange = vi.fn();

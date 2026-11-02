@@ -203,7 +203,7 @@ describe("Select", () => {
     ).not.toMatch(/\.dn-base-ui-select-item\s*\{[^}]*grid-template-columns/);
   });
 
-  it("uses padded popup contents by default", async () => {
+  it("keeps intrinsic popup spacing", async () => {
     const user = userEvent.setup();
 
     render(<Select items={densityItems} value="compact" />);
@@ -217,12 +217,10 @@ describe("Select", () => {
     expect(popup?.hasAttribute("data-dn-padding")).toBe(false);
   });
 
-  it("applies padding only to the portalled popup at the resolved size", async () => {
+  it("applies the resolved size to the portalled popup", async () => {
     const user = userEvent.setup();
 
-    render(
-      <Select items={densityItems} padding={false} size="lg" value="compact" />,
-    );
+    render(<Select items={densityItems} size="lg" value="compact" />);
 
     const trigger = screen.getByRole("combobox");
     expect(trigger.hasAttribute("data-dn-padding")).toBe(false);
@@ -231,7 +229,7 @@ describe("Select", () => {
     const popup = (
       await screen.findByRole("option", { name: "Comfortable" })
     ).closest(".dn-base-ui-select-popup");
-    expect(popup?.getAttribute("data-dn-padding")).toBe("false");
+    expect(popup?.hasAttribute("data-dn-padding")).toBe(false);
     expect(popup?.getAttribute("data-dn-size")).toBe("lg");
   });
 });

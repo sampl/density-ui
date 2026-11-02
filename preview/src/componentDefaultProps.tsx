@@ -352,7 +352,7 @@ export default function getComponentDefaultProps(
       return {
         items: [
           { color: "success", title: "Revenue", subtitle: "$120k" },
-          { color: "warning", title: "Cost" },
+          { color: "warning", title: "Cost", subtitle: "$88k" },
         ],
       };
     case "avatar":

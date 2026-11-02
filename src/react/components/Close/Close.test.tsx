@@ -51,6 +51,14 @@ describe("Close", () => {
     },
   );
 
+  it("preserves a caller class alongside its local style class", () => {
+    render(<Close className="custom-close" />);
+
+    const close = screen.getByRole("button", { name: "Close" });
+    expect(close.classList.contains("dn-base-ui-close")).toBe(true);
+    expect(close.classList.contains("custom-close")).toBe(true);
+  });
+
   it("allows a custom radius", () => {
     render(<Close radius="none" />);
 

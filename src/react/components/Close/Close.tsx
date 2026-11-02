@@ -9,6 +9,7 @@ import type {
 } from "../../../core/index";
 import { Button } from "../Button/Button";
 import { X } from "./X";
+import "./Close.css";
 
 export type CloseColor = DensityColor;
 export type CloseEmphasis = DensityEmphasis;
@@ -32,6 +33,7 @@ export const Close = React.forwardRef<
   const {
     "aria-label": ariaLabel = "Close",
     radius = "full",
+    className,
     ...buttonProps
   } = props;
 
@@ -39,6 +41,7 @@ export const Close = React.forwardRef<
     <Button
       ref={ref}
       aria-label={ariaLabel}
+      className={["dn-base-ui-close", className].filter(Boolean).join(" ")}
       radius={radius}
       square
       {...buttonProps}

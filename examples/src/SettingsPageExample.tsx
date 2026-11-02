@@ -73,7 +73,6 @@ export default function SettingsPageExample() {
             orientation="vertical"
             activeId="general"
             items={categories}
-            padding={false}
           />
         </Panel>
         <View

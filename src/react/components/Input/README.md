@@ -10,3 +10,4 @@ Single-line text entry.
 - When emphasis is omitted, Input inherits ancestor emphasis or falls back to primary styling.
 - Dark primary and secondary have the same filled background without a visible border. Light primary has a light background and border; secondary has a subtle background without a visible border.
 - Keyboard focus keeps its visible indicator.
+- Text inset follows the control size and theme padding factor.
