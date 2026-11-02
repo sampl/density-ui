@@ -6,9 +6,25 @@ const selectionItems = [
   { value: "disabled", label: "Disabled", disabled: true },
 ];
 
+const scrollAreaActivity = [
+  "Project brief shared with the team",
+  "Design review scheduled for tomorrow",
+  "Preview build finished successfully",
+  "Release notes are ready for review",
+  "Customer feedback added to the backlog",
+  "Next milestone is ready to plan",
+  "Workspace permissions updated",
+  "Prototype feedback reviewed",
+  "Documentation changes published",
+  "Deployment checks completed",
+  "Shared assets updated",
+  "Sprint planning starts Monday",
+];
+
 /** Representative props required to render a component. */
 export default function getComponentDefaultProps(
   id: string,
+  variantProps: Record<string, unknown> = {},
 ): Record<string, unknown> {
   const button = <button type="button">Open</button>;
   const onChange = () => {};
@@ -199,18 +215,28 @@ export default function getComponentDefaultProps(
     case "scroll-area":
       return {
         children: (
-          <View gap="sm" padding>
+          <View
+            gap="sm"
+            padding
+            style={{
+              minWidth:
+                variantProps.orientation === "horizontal" ||
+                variantProps.orientation === "both"
+                  ? "28rem"
+                  : undefined,
+            }}
+          >
             <strong>Recent activity</strong>
-            <span>Project brief shared with the team</span>
-            <span>Design review scheduled for tomorrow</span>
-            <span>Preview build finished successfully</span>
-            <span>Release notes are ready for review</span>
-            <span>Customer feedback added to the backlog</span>
-            <span>Next milestone is ready to plan</span>
+            {(variantProps.orientation === "horizontal"
+              ? scrollAreaActivity.slice(0, 6)
+              : scrollAreaActivity
+            ).map((activity) => (
+              <span key={activity}>{activity}</span>
+            ))}
           </View>
         ),
         scrollbarVisibility: "always",
-        style: { height: "12rem" },
+        style: { height: "12rem", width: "18rem", maxWidth: "100%" },
       };
     case "skeleton":
       return {};
@@ -247,8 +273,8 @@ export default function getComponentDefaultProps(
     case "tabs":
       return {
         items: [
-          { id: "one", label: "One", content: "First panel" },
-          { id: "two", label: "Two", content: "Second panel" },
+          { id: "one", label: "One" },
+          { id: "two", label: "Two" },
         ],
         value: "one",
         onValueChange: onChange,

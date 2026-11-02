@@ -474,6 +474,40 @@ describe("Gallery", () => {
     ).toBeTruthy();
   });
 
+  it("bounds ScrollArea examples and overflows content along each demonstrated axis", () => {
+    window.location.hash = "#scroll-area";
+    const { container } = render(<Gallery />);
+    const samples = container.querySelectorAll<HTMLElement>(
+      "article .dn-base-ui-scroll-area",
+    );
+
+    expect(samples.length).toBeGreaterThan(0);
+    for (const sample of samples) {
+      expect(sample.style.height).toBe("12rem");
+      expect(sample.style.width).toBe("18rem");
+      expect(sample.style.maxWidth).toBe("100%");
+      expect(sample.parentElement?.style.minWidth).toBe("0");
+      const content = sample.querySelector<HTMLElement>(
+        ".dn-base-ui-scroll-area-content > div",
+      )!;
+      const isHorizontal = sample.classList.contains(
+        "dn-base-ui-scroll-area-horizontal",
+      );
+      const isVertical = sample.classList.contains(
+        "dn-base-ui-scroll-area-vertical",
+      );
+      expect(content.style.minWidth).toBe(isVertical ? "" : "28rem");
+      expect(content.querySelectorAll("span")).toHaveLength(
+        isHorizontal ? 6 : 12,
+      );
+    }
+
+    const orientations = within(screen.getByLabelText("orientation"));
+    expect(orientations.getByText("vertical")).toBeTruthy();
+    expect(orientations.getByText("horizontal")).toBeTruthy();
+    expect(orientations.getByText("both")).toBeTruthy();
+  });
+
   it("gives ResizeRail examples bounded adjacent panel context", () => {
     window.location.hash = "#resize-rail";
     render(<Gallery />);

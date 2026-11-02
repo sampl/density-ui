@@ -6,6 +6,8 @@
 
 Scrollable content with compact scrollbars.
 
+- Constrain the root's height for vertical scrolling and width for horizontal scrolling; content must exceed those bounds to scroll. Flex and grid containers must allow the example to shrink rather than expand to its content.
+
 ## Implementation details
 
 - ScrollArea uses transparent tracks and compact, low-contrast thumbs around overflowing content.

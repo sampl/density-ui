@@ -40,6 +40,7 @@ export function ComponentPreview({ id }: { id: string }) {
   if (!Component) return <p>Demo registration is missing.</p>;
   const hasWideInstances = wideComponentIds.has(id);
   const hasFadeInstances = id === "fade";
+  const hasScrollAreaInstances = id === "scroll-area";
 
   return (
     <View gap="lg" padding={false}>
@@ -88,13 +89,15 @@ export function ComponentPreview({ id }: { id: string }) {
                   style={
                     hasLeadingIconInstances
                       ? { minWidth: 0, width: "min(100%, 24rem)" }
-                      : hasFadeInstances
-                        ? fadePreviewStyle
-                        : hasWideInstances
-                          ? { flex: "1 1 100%", minWidth: 0 }
-                          : isButtonColorMatrix
-                            ? { minWidth: 0, width: "auto" }
-                            : { minWidth: "max-content", width: "auto" }
+                      : hasScrollAreaInstances
+                        ? { minWidth: 0, width: "min(100%, 18rem)" }
+                        : hasFadeInstances
+                          ? fadePreviewStyle
+                          : hasWideInstances
+                            ? { flex: "1 1 100%", minWidth: 0 }
+                            : isButtonColorMatrix
+                              ? { minWidth: 0, width: "auto" }
+                              : { minWidth: "max-content", width: "auto" }
                   }
                 >
                   <Label
@@ -115,7 +118,7 @@ export function ComponentPreview({ id }: { id: string }) {
                     </ResizeRailPreviewFixture>
                   ) : (
                     React.createElement(Component, {
-                      ...getComponentDefaultProps(id),
+                      ...getComponentDefaultProps(id, value.props),
                       ...value.props,
                     })
                   )}
