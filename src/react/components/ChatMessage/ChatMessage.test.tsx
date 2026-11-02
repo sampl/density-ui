@@ -4,6 +4,36 @@ import { render, screen } from "@testing-library/react";
 import { ChatMessage } from "../../index";
 
 describe("ChatMessage", () => {
+  it("keeps primary message foreground context and preserves a custom class", () => {
+    render(
+      <div data-dn-emphasis="secondary">
+        <ChatMessage author="agent" className="custom-message" time="Now">
+          Message
+        </ChatMessage>
+      </div>,
+    );
+    const message = screen.getByText("Message").closest("article");
+    expect(message?.classList.contains("custom-message")).toBe(true);
+    expect(message?.classList.contains("dn-base-ui-chat-message")).toBe(true);
+    const styles = readFileSync(
+      "./src/react/components/ChatMessage/ChatMessage.css",
+      "utf8",
+    );
+    expect(styles).toMatch(
+      /\.dn-base-ui-chat-message\s*\{[^}]*--dn-color-text-current: var\(--dn-color-text\);[^}]*--dn-color-text-step-down: var\(--dn-color-text-secondary\);/s,
+    );
+  });
+
+  it("uses contextual lower-contrast supporting text without a nested emphasis scope", () => {
+    const styles = readFileSync(
+      "./src/react/components/ChatMessage/ChatMessage.css",
+      "utf8",
+    );
+    expect(styles).toMatch(
+      /\.dn-base-ui-chat-message-footer\s*\{[^}]*color: var\(--dn-color-text-step-down\);/s,
+    );
+  });
+
   it("applies default local padding only to user bubbles", () => {
     render(
       <>

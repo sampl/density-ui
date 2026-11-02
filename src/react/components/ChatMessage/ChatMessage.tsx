@@ -51,6 +51,7 @@ export const ChatMessage = React.forwardRef<HTMLElement, ChatMessageProps>(
       time,
       actions,
       style,
+      className,
       children,
       ...messageProps
     } = props;
@@ -59,6 +60,9 @@ export const ChatMessage = React.forwardRef<HTMLElement, ChatMessageProps>(
       <article
         ref={ref}
         {...messageProps}
+        className={["dn-base-ui-chat-message", className]
+          .filter(Boolean)
+          .join(" ")}
         data-dn-author={author}
         data-dn-size={size}
         style={{

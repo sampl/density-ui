@@ -9,6 +9,39 @@ const listItemStyles = readFileSync(
 );
 
 describe("ListItem", () => {
+  it.each(["disabled", "data-disabled"])(
+    "keeps %s subtitle text in the disabled foreground",
+    (attribute) => {
+      render(
+        <ListItem
+          title="Unavailable"
+          subtitle="Try again later"
+          {...(attribute === "disabled"
+            ? { disabled: true }
+            : { "data-disabled": "" })}
+        />,
+      );
+      const subtitle = screen.getByText("Try again later");
+      expect(subtitle.hasAttribute("data-dn-emphasis")).toBe(false);
+      expect(listItemStyles).toMatch(
+        /\.dn-base-ui-list-item:is\(:disabled, \[data-disabled\]\)\s*\{[^}]*--dn-color-text-step-down: var\(--dn-clickable-foreground\);/s,
+      );
+    },
+  );
+
+  it("uses contextual lower-contrast supporting text without a nested emphasis scope", () => {
+    const styles = readFileSync(
+      "./src/react/components/ListItem/ListItem.css",
+      "utf8",
+    );
+    expect(styles).not.toMatch(
+      /\.dn-base-ui-list-item-title,\s*\.dn-base-ui-list-item-subtitle\s*\{[^}]*color:/s,
+    );
+    expect(styles).toMatch(
+      /\.dn-base-ui-list-item-subtitle\s*\{[^}]*color: var\(--dn-color-text-step-down\);/s,
+    );
+  });
+
   it.each([false, true])(
     "keeps its title, subtitle, and native click behavior with a leading icon: %s",
     (leading) => {
@@ -124,7 +157,7 @@ describe("ListItem", () => {
     expect(subtitle.classList.contains("dn-base-ui-list-item-subtitle")).toBe(
       true,
     );
-    expect(subtitle.getAttribute("data-dn-emphasis")).toBe("secondary");
+    expect(subtitle.hasAttribute("data-dn-emphasis")).toBe(false);
     expect(subtitle.hasAttribute("data-dn-size")).toBe(false);
   });
 

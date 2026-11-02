@@ -1,4 +1,6 @@
 .dn-base-ui-field {
+  --dn-color-text-current: var(--dn-color-text);
+  --dn-color-text-step-down: var(--dn-color-text-secondary);
   display: grid;
   gap: var(--dn-size-current-gap);
 }
@@ -58,6 +60,10 @@
   )
   > .dn-base-ui-field-control {
   justify-items: end;
+}
+
+.dn-base-ui-field-hint {
+  color: var(--dn-color-text-step-down);
 }
 
 .dn-base-ui-field-label {

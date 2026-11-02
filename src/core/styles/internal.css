@@ -3,6 +3,10 @@
 /* It also maps Density attributes to concrete styles without expanding the theme API. */
 /* Consumers configure theme.css; components consume the context established here. */
 :root {
+  /* Foreground aliases follow the same scope boundaries as inherited text color. */
+  --dn-color-text-current: var(--dn-color-text);
+  --dn-color-text-step-down: var(--dn-color-text-secondary);
+
   /* Transitional component default while individual components own ratios. */
   /* The focus ring is derived from the configurable focus-shadow color. */
   --dn-shadow-focus: 0 0 0 3px var(--dn-color-focus-shadow);
@@ -898,6 +902,8 @@
 
 /* Depth attributes select semantic surfaces while inheriting the mode's text color. */
 :where([data-dn-depth]) {
+  --dn-color-text-current: var(--dn-color-text);
+  --dn-color-text-step-down: var(--dn-color-text-secondary);
   color: var(--dn-color-text);
 }
 

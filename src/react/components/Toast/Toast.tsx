@@ -56,12 +56,7 @@ export function Toast({
           {title}
         </div>
         {subtitle && (
-          <div
-            className="dn-base-ui-toast__subtitle"
-            data-dn-emphasis="secondary"
-          >
-            {subtitle}
-          </div>
+          <div className="dn-base-ui-toast__subtitle">{subtitle}</div>
         )}
       </div>
       {childrenEnd && (

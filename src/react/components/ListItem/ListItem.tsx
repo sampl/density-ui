@@ -95,12 +95,7 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
         <span className="dn-base-ui-list-item-content">
           <span className="dn-base-ui-list-item-title">{title}</span>
           {subtitle != null ? (
-            <span
-              className="dn-base-ui-list-item-subtitle"
-              data-dn-emphasis="secondary"
-            >
-              {subtitle}
-            </span>
+            <span className="dn-base-ui-list-item-subtitle">{subtitle}</span>
           ) : null}
         </span>
         {childrenEnd != null ? (

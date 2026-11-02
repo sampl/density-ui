@@ -35,7 +35,7 @@
 }
 
 .dn-base-ui-heading-subtitle {
-  color: var(--dn-color-text-secondary);
+  color: var(--dn-color-text-step-down);
   font-size: var(--dn-size-step-down-font);
   line-height: var(--dn-size-step-down-line);
   margin: 0 0 0.125rem;

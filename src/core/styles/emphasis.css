@@ -6,13 +6,19 @@
   [data-dn-emphasis="outline"],
   [data-dn-emphasis="ghost-primary"]
 ) {
+  --dn-color-text-current: var(--dn-color-text);
+  --dn-color-text-step-down: var(--dn-color-text-secondary);
   color: var(--dn-color-text);
 }
 
 :where([data-dn-emphasis="secondary"], [data-dn-emphasis="ghost-secondary"]) {
+  --dn-color-text-current: var(--dn-color-text-secondary);
+  --dn-color-text-step-down: var(--dn-color-text-tertiary);
   color: var(--dn-color-text-secondary);
 }
 
 :where([data-dn-emphasis="ghost-tertiary"]) {
+  --dn-color-text-current: var(--dn-color-text-tertiary);
+  --dn-color-text-step-down: var(--dn-color-text-tertiary);
   color: var(--dn-color-text-tertiary);
 }

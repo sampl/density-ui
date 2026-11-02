@@ -5,6 +5,39 @@ import { describe, expect, it, vi } from "vitest";
 import { Toast } from "../../index";
 
 describe("Toast", () => {
+  it.each([undefined, "success", "warning", "destructive"] as const)(
+    "keeps %s subtitle foreground in the toast context",
+    (color) => {
+      render(<Toast title="Saved" subtitle="Ready to use" color={color} />);
+      expect(
+        screen.getByText("Ready to use").hasAttribute("data-dn-emphasis"),
+      ).toBe(false);
+      const styles = readFileSync(
+        "./src/react/components/Toast/Toast.css",
+        "utf8",
+      );
+      expect(styles).toMatch(
+        /\.dn-base-ui-toast\s*\{[^}]*--dn-color-text-current: var\(--dn-color-text\);[^}]*--dn-color-text-step-down: var\(--dn-color-text-secondary\);/s,
+      );
+      expect(styles).toMatch(
+        /\.dn-base-ui-toast\[data-dn-color\]\s*\{[^}]*--dn-color-text-current: var\(--dn-color-current-foreground\);[^}]*--dn-color-text-step-down: var\(--dn-color-current-foreground\);/s,
+      );
+    },
+  );
+
+  it("uses contextual lower-contrast supporting text without a nested emphasis scope", () => {
+    const styles = readFileSync(
+      "./src/react/components/Toast/Toast.css",
+      "utf8",
+    );
+    expect(styles).not.toMatch(
+      /\.dn-base-ui-toast__title,\s*\.dn-base-ui-toast__subtitle\s*\{[^}]*color:/s,
+    );
+    expect(styles).toMatch(
+      /\.dn-base-ui-toast__subtitle\s*\{[^}]*color: var\(--dn-color-text-step-down\);/s,
+    );
+  });
+
   it.each([false, true])(
     "keeps message content and trailing actions usable with a leading icon: %s",
     (leading) => {

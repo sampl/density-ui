@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
-import { beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { Label, Toggle, ToggleGroup } from "./index";
 
@@ -243,6 +243,136 @@ const inheritedNativeDeclarations = <Property extends string>(
 
   return Object.fromEntries(declarations);
 };
+
+describe("foreground context", () => {
+  const style = document.createElement("style");
+  const properties = [
+    "--dn-color-text-current",
+    "--dn-color-text-step-down",
+  ] as const;
+
+  beforeAll(() => {
+    style.textContent = densityEmphasisCss;
+    document.head.append(style);
+  });
+
+  afterAll(() => style.remove());
+
+  it("starts with primary text and secondary supporting text", () => {
+    render(<span>Default foreground</span>);
+
+    expect(
+      inheritedNativeDeclarations(
+        screen.getByText("Default foreground"),
+        properties,
+      ),
+    ).toEqual({
+      "--dn-color-text-current": "var(--dn-color-text)",
+      "--dn-color-text-step-down": "var(--dn-color-text-secondary)",
+    });
+  });
+
+  it.each([
+    ["primary", "text", "text-secondary"],
+    ["outline", "text", "text-secondary"],
+    ["ghost-primary", "text", "text-secondary"],
+    ["secondary", "text-secondary", "text-tertiary"],
+    ["ghost-secondary", "text-secondary", "text-tertiary"],
+    ["ghost-tertiary", "text-tertiary", "text-tertiary"],
+  ])(
+    "inherits %s foreground and clamps its supporting shade",
+    (emphasis, current, supporting) => {
+      render(
+        <div data-dn-emphasis={emphasis}>
+          <span>Inherited foreground</span>
+        </div>,
+      );
+
+      const text = screen.getByText("Inherited foreground");
+      expect(winningDeclarations(text, properties)).toEqual({});
+      expect(inheritedNativeDeclarations(text, properties)).toEqual({
+        "--dn-color-text-current": `var(--dn-color-${current})`,
+        "--dn-color-text-step-down": `var(--dn-color-${supporting})`,
+      });
+    },
+  );
+
+  it("resets an inherited tertiary context when a depth restores primary text", () => {
+    render(
+      <div data-dn-emphasis="ghost-tertiary">
+        <div data-dn-depth="3">
+          <span>Surface foreground</span>
+        </div>
+      </div>,
+    );
+
+    expect(
+      inheritedNativeDeclarations(screen.getByText("Surface foreground"), [
+        ...properties,
+        "color",
+      ]),
+    ).toEqual({
+      color: "var(--dn-color-text)",
+      "--dn-color-text-current": "var(--dn-color-text)",
+      "--dn-color-text-step-down": "var(--dn-color-text-secondary)",
+    });
+  });
+
+  it("lets explicit emphasis replace the foreground restored by depth on the same element", () => {
+    render(
+      <div data-dn-depth="3" data-dn-emphasis="secondary">
+        <span>Explicit surface foreground</span>
+      </div>,
+    );
+
+    expect(
+      inheritedNativeDeclarations(
+        screen.getByText("Explicit surface foreground"),
+        [...properties, "color"],
+      ),
+    ).toEqual({
+      color: "var(--dn-color-text-secondary)",
+      "--dn-color-text-current": "var(--dn-color-text-secondary)",
+      "--dn-color-text-step-down": "var(--dn-color-text-tertiary)",
+    });
+  });
+
+  it.each(["light", "dark"])(
+    "preserves inherited foreground across a nested %s palette until explicitly overridden",
+    (mode) => {
+      render(
+        <div data-dn-emphasis="ghost-tertiary">
+          <div data-dn-theme="density-acid" data-dn-color-mode={mode}>
+            <span>Inherited palette foreground</span>
+            <span data-dn-emphasis="secondary">Local palette foreground</span>
+          </div>
+        </div>,
+      );
+
+      const inherited = screen.getByText("Inherited palette foreground");
+      expect(
+        winningDeclarations(inherited.parentElement!, [...properties, "color"]),
+      ).toEqual({});
+      expect(
+        inheritedNativeDeclarations(inherited, [...properties, "color"]),
+      ).toEqual({
+        color: "var(--dn-color-text-tertiary)",
+        "--dn-color-text-current": "var(--dn-color-text-tertiary)",
+        "--dn-color-text-step-down": "var(--dn-color-text-tertiary)",
+      });
+      expect(
+        winningDeclarations(screen.getByText("Local palette foreground"), [
+          ...properties,
+          "color",
+        ]),
+      ).toEqual({
+        color: "var(--dn-color-text-secondary)",
+        "--dn-color-text-current": "var(--dn-color-text-secondary)",
+        "--dn-color-text-step-down": "var(--dn-color-text-tertiary)",
+      });
+    },
+  );
+});
 
 describe("clickable styles", () => {
   it("separates public size primitives from derived size context", () => {

@@ -1,3 +1,8 @@
+.dn-base-ui-chat-message {
+  --dn-color-text-current: var(--dn-color-text);
+  --dn-color-text-step-down: var(--dn-color-text-secondary);
+}
+
 .dn-base-ui-chat-message-content {
   font-family: var(--dn-font-family);
   font-size: var(--dn-size-current-font);
@@ -10,7 +15,7 @@
   gap: var(--dn-size-current-gap);
   align-items: center;
   margin-top: calc(var(--dn-size-current-gap) * 0.75);
-  color: var(--dn-color-text-secondary);
+  color: var(--dn-color-text-step-down);
   font-size: var(--dn-size-step-down-font);
   line-height: var(--dn-size-step-down-line);
 }

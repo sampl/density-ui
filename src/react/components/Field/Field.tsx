@@ -82,7 +82,6 @@ export const Field = (props: FieldProps) => {
     supportingMessage != null ? (
       <span
         className="dn-base-ui-field-hint"
-        data-dn-emphasis={hasError ? undefined : "secondary"}
         id={supportingMessageId}
         role={hasError ? "alert" : undefined}
       >

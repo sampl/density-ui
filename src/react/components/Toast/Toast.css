@@ -1,4 +1,6 @@
 .dn-base-ui-toast {
+  --dn-color-text-current: var(--dn-color-text);
+  --dn-color-text-step-down: var(--dn-color-text-secondary);
   align-items: center;
   animation: dn-base-ui-toast-enter 200ms ease-out;
   color: var(--dn-color-text);
@@ -16,6 +18,8 @@
 }
 
 .dn-base-ui-toast[data-dn-color] {
+  --dn-color-text-current: var(--dn-color-current-foreground);
+  --dn-color-text-step-down: var(--dn-color-current-foreground);
   background: var(--dn-color-current-background);
   color: var(--dn-color-current-foreground);
   outline: 1px solid var(--dn-color-current-border);
@@ -39,6 +43,7 @@
 }
 
 .dn-base-ui-toast__subtitle {
+  color: var(--dn-color-text-step-down);
   font-size: var(--dn-size-step-down-font);
   line-height: var(--dn-size-step-down-line);
 }

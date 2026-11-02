@@ -258,6 +258,15 @@ const internalSizeVariables = internalSizeTokenNames.map((name) =>
 );
 
 const internalTokenVariables = [
+  ...["current", "step-down"].map((context) =>
+    createVariable({
+      name: `--dn-color-text-${context}`,
+      category: "Color aliases",
+      description: `Internal inherited foreground alias for ${context.replaceAll("-", " ")} text.`,
+      owner: "src/internal.css",
+      visibility: "internal",
+    }),
+  ),
   createVariable({
     name: "--dn-shadow-focus",
     category: "Effects",

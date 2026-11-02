@@ -6,6 +6,8 @@ Labels, hints, errors, and layout for form controls.
 
 ## Implementation details
 
+- Labels retain primary text contrast; hints use one lower contrast step within that local context. Error messages retain destructive color.
+
 - Field uses native elements for labels, hints, error messages, and vertical or horizontal field layout.
 - Labels and supporting text inherit Field size stepped down once, clamped at `2xs`, and generated ids plus `aria-describedby` are added to the child.
 - Set `errorMessage` to replace the hint, mark the control invalid, and give its outline and supporting text destructive color.

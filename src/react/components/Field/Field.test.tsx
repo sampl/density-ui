@@ -22,6 +22,28 @@ const fieldStyles = readFileSync(
 );
 
 describe("field labels and hints", () => {
+  it("keeps hints below its primary label and errors destructive", () => {
+    expect(fieldStyles).toMatch(
+      /\.dn-base-ui-field\s*\{[^}]*--dn-color-text-current: var\(--dn-color-text\);[^}]*--dn-color-text-step-down: var\(--dn-color-text-secondary\);/s,
+    );
+    expect(fieldStyles).toMatch(
+      /\.dn-base-ui-field-hint\[role="alert"\]\s*\{[^}]*color: var\(--dn-color-destructive-foreground\);/s,
+    );
+  });
+
+  it("uses contextual lower-contrast supporting text without a nested emphasis scope", () => {
+    const styles = readFileSync(
+      "./src/react/components/Field/Field.css",
+      "utf8",
+    );
+    expect(styles).not.toMatch(
+      /\.dn-base-ui-field-label,\s*\.dn-base-ui-field-hint\s*\{[^}]*color:/s,
+    );
+    expect(styles).toMatch(
+      /\.dn-base-ui-field-hint\s*\{[^}]*color: var\(--dn-color-text-step-down\);/s,
+    );
+  });
+
   it("centers horizontal field labels against their controls", () => {
     render(
       <Field label="Project code" orientation="horizontal">
@@ -57,7 +79,7 @@ describe("field labels and hints", () => {
     expect(label.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(label.getAttribute("for")).toBe(input.id);
     expect(hint.hasAttribute("data-dn-size")).toBe(false);
-    expect(hint.getAttribute("data-dn-emphasis")).toBe("secondary");
+    expect(hint.hasAttribute("data-dn-emphasis")).toBe(false);
     expect(input.getAttribute("aria-describedby")).toBe(hint.id);
   });
 

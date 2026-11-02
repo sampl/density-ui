@@ -20,6 +20,11 @@
   text-decoration: none;
 }
 
+/* Supporting text must not become brighter than the disabled foreground. */
+.dn-base-ui-list-item:is(:disabled, [data-disabled]) {
+  --dn-color-text-step-down: var(--dn-clickable-foreground);
+}
+
 .dn-base-ui-list-item[data-dn-padding="false"] {
   padding-inline: 0;
 }
@@ -70,6 +75,7 @@
 }
 
 .dn-base-ui-list-item-subtitle {
+  color: var(--dn-color-text-step-down);
   font-size: var(--dn-size-step-down-font);
   line-height: var(--dn-size-step-down-line);
 }
