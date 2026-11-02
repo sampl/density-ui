@@ -121,29 +121,31 @@ export default function ContentDashboardExample() {
             padding={false}
           >
             <header style={styles.articleSidebarHeader}>
-              <View
-                align="center"
-                gap="sm"
-                orientation="horizontal"
-                padding={false}
-              >
-                <Panel depth="1" padding={false} style={styles.articleSearch}>
-                  <Input
-                    aria-label="Search articles"
-                    emphasis="secondary"
-                    placeholder="Search..."
-                    size="sm"
-                    style={styles.articleSearchInput}
-                  />
-                </Panel>
-                <Button
-                  type="button"
-                  aria-label="Add article"
-                  emphasis="ghost-primary"
-                  square
+              <View layout="grid" gap="xl" padding={false}>
+                <View
+                  align="center"
+                  gap="sm"
+                  orientation="horizontal"
+                  padding={false}
                 >
-                  <Plus aria-hidden="true" size={14} strokeWidth={1.75} />
-                </Button>
+                  <Panel depth="1" padding={false} style={styles.articleSearch}>
+                    <Input
+                      aria-label="Search articles"
+                      emphasis="secondary"
+                      placeholder="Search..."
+                      size="sm"
+                      style={styles.articleSearchInput}
+                    />
+                  </Panel>
+                  <Button
+                    type="button"
+                    aria-label="Add article"
+                    emphasis="ghost-primary"
+                    square
+                  >
+                    <Plus aria-hidden="true" size={14} strokeWidth={1.75} />
+                  </Button>
+                </View>
               </View>
             </header>
             <Panel
@@ -196,6 +198,7 @@ export default function ContentDashboardExample() {
               <Panel
                 orientation="vertical"
                 size="sm"
+                gap="3xl"
                 padding={false}
                 style={styles.formFields}
               >
@@ -237,18 +240,26 @@ export default function ContentDashboardExample() {
             padding={false}
           >
             <header style={styles.previewHeader}>
-              <Label as="strong" size="xs">
-                Preview
-              </Label>
               <View
-                align="center"
-                gap="sm"
                 orientation="horizontal"
+                align="center"
+                justify="between"
+                gap="none"
                 padding={false}
               >
-                <Badge emphasis="secondary" size="xs">
-                  Review
-                </Badge>
+                <Label as="strong" size="xs">
+                  Preview
+                </Label>
+                <View
+                  align="center"
+                  gap="sm"
+                  orientation="horizontal"
+                  padding={false}
+                >
+                  <Badge emphasis="secondary" size="xs">
+                    Review
+                  </Badge>
+                </View>
               </View>
             </header>
             <Content as="article" size="sm" style={styles.previewArticle}>
@@ -333,12 +344,9 @@ export default function ContentDashboardExample() {
 const styles = {
   shell: {
     display: "grid",
-    gap: 0,
     gridTemplateRows: "auto 1fr auto",
     aspectRatio: "16 / 9",
-    boxSizing: "border-box",
     width: "100%",
-    color: "var(--dn-color-text)",
     overflowX: "auto",
   },
   topBar: {
@@ -356,14 +364,11 @@ const styles = {
     borderRight: "1px solid var(--dn-color-border)",
   },
   articleSidebarHeader: {
-    display: "grid",
-    gap: "0.5rem",
     padding: "0.75rem",
     borderBottom: "1px solid var(--dn-color-border)",
   },
   articleSearchInput: {
     minWidth: 0,
-    width: "100%",
   },
   articleSearch: {
     flex: 1,
@@ -377,7 +382,6 @@ const styles = {
   main: {
     display: "flex",
     flexDirection: "column",
-    gap: 0,
     minWidth: "20rem",
     minHeight: 0,
   },
@@ -399,7 +403,6 @@ const styles = {
     gap: "0.25rem",
     color: "color-mix(in srgb, var(--dn-color-text) 64%, transparent)",
     display: "inline-flex",
-    margin: 0,
   },
   form: {
     minHeight: 0,
@@ -407,7 +410,6 @@ const styles = {
     padding: "1rem",
   },
   formFields: {
-    gap: "0.75rem",
     minHeight: 0,
     overflow: "hidden",
   },
@@ -435,10 +437,6 @@ const styles = {
     borderLeft: "1px solid var(--dn-color-border)",
   },
   previewHeader: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: 0,
     padding: "0.75rem",
     borderBottom: "1px solid var(--dn-color-border)",
   },

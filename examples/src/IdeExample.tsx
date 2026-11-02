@@ -503,7 +503,6 @@ export default function IdeExample() {
                 value={searchValue}
                 onChange={(event) => setSearchValue(event.target.value)}
                 size="sm"
-                style={styles.searchInput}
               />
             </View>
           }
@@ -835,7 +834,12 @@ export default function IdeExample() {
                 scrollAnchor="bottom"
                 style={styles.scrollArea}
               >
-                <pre style={styles.editor} aria-label="Editor">
+                <Label
+                  as="pre"
+                  size="xs"
+                  style={styles.editor}
+                  aria-label="Editor"
+                >
                   <code>
                     {[
                       'import { AccordionSidebar, AgentSidebar, EditorPanel } from "./panels";',
@@ -876,7 +880,7 @@ export default function IdeExample() {
                       </span>
                     ))}
                   </code>
-                </pre>
+                </Label>
               </ScrollArea>
             </Panel>
             <ResizeRail orientation="horizontal" />
@@ -972,7 +976,7 @@ export default function IdeExample() {
                 style={styles.terminalScrollPanel}
               >
                 <ScrollArea orientation="both" style={styles.scrollArea}>
-                  <pre style={styles.terminal}>
+                  <Label as="pre" size="xs" style={styles.terminal}>
                     <code>
                       <span style={styles.codePrompt}>$ </span>pnpm --filter www
                       ts{"\n"}
@@ -1006,7 +1010,7 @@ export default function IdeExample() {
                       <span> M src/IdeExample.tsx{"\n"}</span>
                       <span style={styles.codePrompt}>$ </span>
                     </code>
-                  </pre>
+                  </Label>
                 </ScrollArea>
               </Panel>
             </View>
@@ -1256,23 +1260,16 @@ const styles = {
   },
   shell: {
     aspectRatio: "16 / 9",
-    boxSizing: "border-box",
-    width: "100%",
     overflow: "hidden",
-    color: "var(--dn-color-text)",
   },
   windowToolbar: {
     borderBottom: "1px solid var(--dn-color-border)",
-    padding: "0.375rem 0.625rem",
   },
   projectButton: {
     marginLeft: "0.375rem",
   },
   toolbarSearch: {
     width: "min(26rem, 100%)",
-  },
-  searchInput: {
-    width: "100%",
   },
   workspace: {
     gridTemplateColumns: "3rem 15rem auto minmax(26rem, 1fr) auto 17rem",
@@ -1296,9 +1293,6 @@ const styles = {
     padding: "0.375rem 0 0.5rem 0.25rem",
   },
   fileRow: {
-    width: "100%",
-    justifyContent: "flex-start",
-    borderRadius: 0,
     textAlign: "left",
   },
   editorPanel: {
@@ -1328,7 +1322,6 @@ const styles = {
     padding: "1rem",
     color: "#d7dde8",
     fontFamily: "var(--font-mono, monospace)",
-    fontSize: "var(--dn-size-xs-font)",
     lineHeight: 1.6,
   },
   // ScrollArea needs a shrinkable parent to remain bounded by the editor grid row.
@@ -1343,7 +1336,6 @@ const styles = {
   // Keep code lines as phrasing content so the editor remains valid pre/code markup.
   codeLine: {
     display: "grid",
-    gap: 0,
     gridTemplateColumns: "3rem minmax(0, 1fr)",
     minWidth: "max-content",
   },
@@ -1371,7 +1363,6 @@ const styles = {
     padding: "0.75rem",
     color: "#d7dde8",
     fontFamily: "var(--font-mono, monospace)",
-    fontSize: "var(--dn-size-xs-font)",
     lineHeight: 1.5,
   },
   // The terminal shares the editor's bounded-scroll pattern below its fixed toolbar.
@@ -1402,10 +1393,6 @@ const styles = {
   },
   codeSuccess: {
     color: "#7bd88f",
-  },
-  tabPanel: {
-    padding: "0.75rem",
-    color: "color-mix(in srgb, var(--dn-color-text) 64%, transparent)",
   },
   agentSidebarLayout: {
     gridTemplateRows: "auto minmax(0, 1fr) auto",

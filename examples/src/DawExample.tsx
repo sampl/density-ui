@@ -74,7 +74,7 @@ export default function DawExample() {
   return (
     <Panel
       border="border"
-      gap="none"
+      gap="3xl"
       padding={false}
       style={styles.shell}
       aria-label="Audio workstation DAW example"
@@ -115,7 +115,7 @@ export default function DawExample() {
           }
         />
       </Panel>
-      <View layout="grid" padding={false} style={styles.grid}>
+      <View layout="grid" gap="3xl" padding={false} style={styles.grid}>
         <View layout="grid" gap="xl" padding={false} style={styles.trackList}>
           {tracks.map((track) => (
             <View
@@ -127,7 +127,12 @@ export default function DawExample() {
               style={styles.trackRow}
               depth="2"
             >
-              <View layout="grid" padding={false} style={styles.trackIdentity}>
+              <View
+                layout="grid"
+                gap="2xs"
+                padding={false}
+                style={styles.trackIdentity}
+              >
                 <strong>{track.name}</strong>
                 <span>{track.armed ? "Armed" : "Ready"}</span>
               </View>
@@ -254,13 +259,20 @@ export default function DawExample() {
           size="sm"
           padding={true}
           childrenStart={
-            <Label size="xs" style={styles.statusBarCluster}>
+            <View
+              size="xs"
+              orientation="horizontal"
+              align="center"
+              gap="xl"
+              padding={false}
+              style={styles.statusBarCluster}
+            >
               <Stat size="sm" label="Rate" value="44.1" unit="kHz" />
               <Label size="xs" aria-hidden="true">
                 ·
               </Label>
               <Stat size="sm" label="Depth" value="24" unit="bit" />
-            </Label>
+            </View>
           }
           childrenEnd={<Stat size="sm" label="Autosaved" value="10:42" />}
           childrenMiddle={<Stat size="sm" label="CPU" value="18" unit="%" />}
@@ -274,16 +286,11 @@ const styles = {
   shell: {
     display: "grid",
     gridTemplateRows: "auto minmax(0, 1fr) auto auto",
-    gap: "0.75rem",
     aspectRatio: "16 / 9",
-    boxSizing: "border-box",
-    width: "100%",
     padding: "1rem 1rem 0",
-    color: "var(--dn-color-text)",
   },
   grid: {
     gridTemplateColumns: "12rem minmax(16rem, 1fr) 11rem",
-    gap: "0.75rem",
     minHeight: 0,
     overflow: "auto",
   },
@@ -298,7 +305,6 @@ const styles = {
     border: "1px solid var(--dn-color-border)",
   },
   trackIdentity: {
-    gap: "0.125rem",
     minWidth: 0,
   },
   timeline: {
@@ -315,7 +321,6 @@ const styles = {
     display: "block",
     padding: "0.3125rem 0.5rem",
     background: "color-mix(in srgb, var(--dn-color-accent) 34%, #1f7a6d)",
-    color: "var(--dn-color-text)",
   },
   mixer: {
     gridTemplateColumns: "repeat(4, minmax(2.25rem, 1fr))",
@@ -352,11 +357,7 @@ const styles = {
     minWidth: 0,
   },
   statusBarCluster: {
-    display: "flex",
-    alignItems: "center",
-    padding: 0,
-    gap: 0,
-    columnGap: "0.5rem",
+    width: "auto",
     minWidth: 0,
   },
 } as const;

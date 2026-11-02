@@ -235,6 +235,7 @@ export default function StockTradingExample() {
                   orientation="horizontal"
                   align="start"
                   justify="between"
+                  gap="3xl"
                   padding={false}
                   style={styles.chartHeader}
                 >
@@ -245,7 +246,12 @@ export default function StockTradingExample() {
                     size="3xl"
                     value="$184.20"
                   />
-                  <View layout="grid" padding={false} style={styles.chartMeta}>
+                  <View
+                    layout="grid"
+                    gap="2xs"
+                    padding={false}
+                    style={styles.chartMeta}
+                  >
                     <Stat
                       color="success"
                       monospace
@@ -466,10 +472,7 @@ const styles = {
   shell: {
     gridTemplateRows: "auto minmax(0, 1fr) auto",
     aspectRatio: "16 / 9",
-    boxSizing: "border-box",
     minHeight: 0,
-    width: "100%",
-    color: "var(--dn-color-text)",
   },
   workspace: {
     gridTemplateColumns: "14rem minmax(32rem, 1fr) 17rem",
@@ -506,7 +509,6 @@ const styles = {
   relatedSection: {
     minHeight: 0,
   },
-  stockName: {},
   newsCard: {
     maxHeight: "12rem",
     position: "relative",
@@ -526,7 +528,6 @@ const styles = {
     paddingBottom: "0.75rem",
   },
   watchPanel: {
-    alignContent: "start",
     minHeight: 0,
     height: "100%",
   },
@@ -545,25 +546,20 @@ const styles = {
     minHeight: 0,
   },
   chartHeader: {
-    gap: "1rem",
     paddingBottom: "0.625rem",
   },
   chartMeta: {
     width: "auto",
     justifyItems: "end",
-    gap: "0.125rem",
   },
   chartStack: {
     gridTemplateRows: "minmax(0, 1fr) auto",
     minHeight: 0,
-    width: "100%",
   },
   primaryChart: {
     minHeight: 0,
-    width: "100%",
   },
   panel: {
-    alignContent: "start",
     minWidth: "12rem",
     minHeight: 0,
   },
@@ -573,7 +569,6 @@ const styles = {
     borderBottom: "1px solid var(--dn-color-border)",
   },
   ticket: {
-    alignContent: "start",
     minHeight: 0,
   },
   ticketForm: {

@@ -95,7 +95,7 @@ export default function SettingsPageExample() {
               }
               subtitle="Manage your profile, workspace, and preferences"
             />
-            <View padding={false} style={styles.sections}>
+            <View gap="3xl" padding={false}>
               <View
                 depth="2"
                 gap="xl"
@@ -237,9 +237,6 @@ const styles = {
   main: {
     paddingBlock:
       "calc(var(--dn-size-current-height) * 1.5 * var(--dn-padding-factor))",
-  },
-  sections: {
-    gap: "calc(var(--dn-size-current-gap) * 4)",
   },
   section: {
     padding:

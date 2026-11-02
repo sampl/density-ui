@@ -484,10 +484,7 @@ const styles = {
   shell: {
     gridTemplateRows: "auto minmax(0, 1fr) auto",
     aspectRatio: "16 / 9",
-    boxSizing: "border-box",
-    width: "100%",
     minHeight: 0,
-    color: "var(--dn-color-text)",
     overflow: "hidden",
   },
   topBar: {
@@ -513,12 +510,6 @@ const styles = {
   chartGrid: {
     gridTemplateColumns: "minmax(0, 2fr) minmax(14rem, 0.72fr)",
     gridTemplateRows: "auto minmax(0, 1fr)",
-    width: "100%",
-    minHeight: 0,
-  },
-  chartCard: {
-    display: "grid",
-    minWidth: 0,
     minHeight: 0,
   },
   leftColumnPanel: {
@@ -545,6 +536,5 @@ const styles = {
   },
   chart: {
     minHeight: 0,
-    width: "100%",
   },
 } as const;

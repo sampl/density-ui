@@ -136,6 +136,7 @@ Packaging and delivery:
 
 Frameworks and tooling:
 
+- Expose reusable custom-style lint rules and a preset through the public Density tooling so examples and consumer apps share the same checks and documented exceptions.
 - Add Next.js App Router/RSC or other framework adapters only when a consumer needs them, with deliberate client boundaries, directive preservation, CSS rules, and framework-specific tests. CommonJS and broader SSR support also need their own verification.
 - Consider new lint presets and automatic initialization or extraction CLIs only as separately implemented and documented features; no such commands are available today.
 - Keep unrelated source refactors and broad lint/test tooling redesigns separate from package delivery; pursue them when there is a concrete maintainability need.

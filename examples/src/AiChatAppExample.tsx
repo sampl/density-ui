@@ -165,7 +165,7 @@ export default function AiChatAppExample() {
                   />
                 );
               })}
-              <hr style={styles.sidebarDivider} />
+              <Separator padding="sm" style={styles.sidebarDivider} />
               <Input
                 aria-label="Search chats"
                 emphasis="secondary"
@@ -228,7 +228,6 @@ export default function AiChatAppExample() {
             <Toolbar
               aria-label="Chat header"
               size="sm"
-              style={styles.windowToolbar}
               childrenStart={
                 <>
                   <Folder aria-hidden="true" size={16} strokeWidth={1.75} />
@@ -300,6 +299,7 @@ export default function AiChatAppExample() {
               <View
                 layout="grid"
                 padding={false}
+                gap="3xl"
                 style={styles.messagesContent}
               >
                 {messages.map((message) => (
@@ -470,7 +470,6 @@ export default function AiChatAppExample() {
             <Toolbar
               aria-label="Notebook toolbar"
               size="sm"
-              style={styles.windowToolbar}
               childrenStart={
                 <Button type="button" emphasis="ghost-primary" size="sm">
                   Notebook
@@ -494,6 +493,7 @@ export default function AiChatAppExample() {
                 <View
                   layout="grid"
                   padding={false}
+                  gap="3xl"
                   style={styles.notebookContent}
                 >
                   <Label emphasis="secondary" size="xs">
@@ -586,9 +586,6 @@ const styles = {
   },
   shell: {
     aspectRatio: "16 / 9",
-    boxSizing: "border-box",
-    width: "100%",
-    color: "var(--dn-color-text)",
     overflowX: "auto",
   },
   sidebar: {
@@ -605,10 +602,7 @@ const styles = {
     minHeight: 0,
   },
   sidebarDivider: {
-    width: "100%",
-    border: 0,
-    borderTop: "1px solid var(--dn-color-border)",
-    margin: "0.5rem 0",
+    background: "var(--dn-color-border)",
   },
   chatItemIndent: {
     width: "14px",
@@ -635,9 +629,7 @@ const styles = {
     padding: 0,
   },
   notebookContent: {
-    boxSizing: "border-box",
     alignContent: "start",
-    gap: "0.75rem",
     padding: "1rem",
   },
   notebookLastParagraph: {
@@ -645,9 +637,6 @@ const styles = {
   },
   chatHeader: {
     position: "relative",
-  },
-  windowToolbar: {
-    padding: "0.375rem 0.625rem",
   },
   chatBody: {
     position: "relative",
@@ -657,16 +646,11 @@ const styles = {
     minHeight: 0,
   },
   messages: {
-    width: "100%",
     height: "100%",
-    boxSizing: "border-box",
     minHeight: 0,
   },
   messagesContent: {
     alignContent: "start",
-    gap: "0.75rem",
-    boxSizing: "border-box",
-    width: "100%",
     maxWidth: "37.5rem",
     margin: "0 auto",
     padding: "1rem",
@@ -676,16 +660,12 @@ const styles = {
     borderRadius: "calc(var(--dn-radius-control) * 2)",
   },
   composerFade: {
-    position: "absolute",
     insetInline: "1px",
-    bottom: 0,
     width: "100%",
-    height: "9rem",
     "--dn-fade-size": "9rem",
   },
   composer: {
     alignSelf: "end",
-    boxSizing: "border-box",
     width: "100%",
     maxWidth: "37.5rem",
     margin: "0 auto",

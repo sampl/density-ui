@@ -280,7 +280,7 @@ export default function DatabaseAdminExample() {
             size="sm"
             style={styles.schemaTree}
           />
-          <Panel border="border" padding={true} style={styles.savedQueries}>
+          <Panel border="border" padding={true}>
             <strong style={styles.savedQueriesTitle}>Saved queries</strong>
             {savedQueries.map((query) => (
               <ListItem as="div" key={query} size="sm" title={query} />
@@ -322,6 +322,7 @@ export default function DatabaseAdminExample() {
                           <View
                             layout="grid"
                             align="center"
+                            gap="3xl"
                             padding={false}
                             style={styles.queryLine}
                           >
@@ -337,6 +338,7 @@ export default function DatabaseAdminExample() {
                           <View
                             layout="grid"
                             align="center"
+                            gap="3xl"
                             padding={false}
                             style={styles.queryLine}
                           >
@@ -358,6 +360,7 @@ export default function DatabaseAdminExample() {
                           <View
                             layout="grid"
                             align="center"
+                            gap="3xl"
                             padding={false}
                             style={styles.queryLine}
                           >
@@ -541,10 +544,8 @@ const styles = {
   shell: {
     display: "grid",
     aspectRatio: "16 / 9",
-    boxSizing: "border-box",
     gridTemplateRows: "minmax(0, 1fr)",
     overflow: "hidden",
-    width: "100%",
   },
   workspace: {
     gridTemplateColumns: "3rem 15rem auto minmax(26rem, 1fr) auto 17rem",
@@ -565,24 +566,17 @@ const styles = {
   },
   databaseButton: { justifyContent: "flex-start", width: "100%" },
   schemaTree: { minHeight: 0, overflow: "auto", padding: "0.5rem" },
-  savedQueries: {
-    borderBottom: "none",
-    borderLeft: "none",
-    borderRight: "none",
-  },
   savedQueriesTitle: {
     display: "block",
     padding: "0.125rem 0.375rem 0.375rem",
   },
   mainArea: {
     display: "grid",
-    gap: 0,
     background: "var(--dn-color-surface-raised)",
     gridTemplateRows: "minmax(13rem, 0.8fr) auto minmax(0, 1.2fr)",
     minHeight: 0,
   },
   queryPanel: {
-    borderBottom: "none",
     minHeight: 0,
     overflow: "hidden",
   },
@@ -598,13 +592,11 @@ const styles = {
     background: "var(--dn-color-surface)",
     border: "1px solid var(--dn-color-border)",
     borderRadius: "0.375rem",
-    gap: "0.75rem",
     gridTemplateColumns: "5rem 1fr",
     padding: "0.625rem 0.75rem",
   },
   tablePanel: {
     display: "grid",
-    borderTop: "none",
     gridTemplateRows: "auto minmax(0, 1fr)",
     minHeight: 0,
     overflow: "hidden",
@@ -628,7 +620,6 @@ const styles = {
   },
   recordInspector: {
     display: "grid",
-    gap: 0,
     gridTemplateRows: "auto minmax(0, 1fr)",
     minHeight: 0,
     minWidth: "17rem",
