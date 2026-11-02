@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import {
+  Breadcrumb,
   Button,
   Command,
-  Label,
   ListItem,
   Panel,
+  Separator,
   Switch,
   Tooltip,
   View,
@@ -152,12 +153,27 @@ export function Gallery() {
       >
         {activeComponent ? (
           <article key={activeComponent.id}>
-            <Label size="md">{activeComponent.category}</Label>
-            <br />
-            <Label as="h1" title size="3xl">
+            <h1
+              style={{
+                position: "absolute",
+                width: 1,
+                height: 1,
+                padding: 0,
+                margin: -1,
+                overflow: "hidden",
+                clip: "rect(0, 0, 0, 0)",
+                whiteSpace: "nowrap",
+              }}
+            >
               {activeComponent.name}
-            </Label>
-            <hr />
+            </h1>
+            <Breadcrumb
+              items={[
+                { label: activeComponent.category },
+                { label: activeComponent.name },
+              ]}
+            />
+            <Separator padding="lg" />
             <ComponentPreview id={activeComponent.id} />
           </article>
         ) : null}

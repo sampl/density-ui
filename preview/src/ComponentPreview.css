@@ -1,0 +1,20 @@
+.gallery-variant-name {
+  overflow-wrap: anywhere;
+}
+
+.gallery-variant-values {
+  min-width: 0;
+}
+
+@media (min-width: 761px) {
+  .gallery-variant {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    align-items: start;
+    column-gap: 1rem;
+  }
+
+  .gallery-variant > [role="separator"] {
+    grid-column: 1 / -1;
+  }
+}

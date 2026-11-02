@@ -11,6 +11,35 @@ describe("Separator", () => {
     const separator = screen.getByRole("separator");
     expect(separator.classList.contains("dn-base-ui-separator")).toBe(true);
     expect(separator.getAttribute("aria-orientation")).toBe("horizontal");
+    expect(separator.getAttribute("data-dn-separator-padding")).toBe("none");
+  });
+
+  it.each(["none", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"] as const)(
+    "supports %s spacing around the separator",
+    (padding) => {
+      render(<Separator padding={padding} />);
+
+      expect(
+        screen.getByRole("separator").getAttribute("data-dn-separator-padding"),
+      ).toBe(padding);
+    },
+  );
+
+  it("spaces separators perpendicular to their hairline", () => {
+    const separatorStyles = readFileSync(
+      "./src/react/components/Separator/Separator.css",
+      "utf8",
+    );
+
+    expect(separatorStyles).toMatch(
+      /\[aria-orientation="horizontal"\]\s*\{\s*margin-inline:\s*0;/s,
+    );
+    expect(separatorStyles).toMatch(
+      /\[aria-orientation="vertical"\]\s*\{\s*margin-block:\s*0;/s,
+    );
+    expect(separatorStyles).toMatch(
+      /\[data-dn-separator-padding="lg"\]\s*\{\s*margin:\s*1rem;/s,
+    );
   });
 
   it("supports vertical separators", () => {

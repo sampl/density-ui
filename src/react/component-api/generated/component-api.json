@@ -2280,6 +2280,17 @@
           "values": ["vertical", "horizontal"],
           "defaultValue": "\"horizontal\"",
           "renderedAs": { "kind": "attribute", "name": "aria-orientation" }
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
+          "defaultValue": "\"none\"",
+          "renderedAs": {
+            "kind": "attribute",
+            "name": "data-dn-separator-padding"
+          }
         }
       ],
       "passthrough": { "sources": ["native"] }

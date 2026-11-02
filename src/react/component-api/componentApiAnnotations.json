@@ -485,9 +485,17 @@
     "props": {
       "orientation": {
         "renderedAs": { "kind": "attribute", "name": "aria-orientation" }
+      },
+      "padding": {
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-separator-padding"
+        }
       }
     },
-    "requirements": { "props": { "orientation": ["renderedAs"] } }
+    "requirements": {
+      "props": { "orientation": ["renderedAs"], "padding": ["renderedAs"] }
+    }
   },
   "Skeleton": {
     "props": {

@@ -10,6 +10,7 @@ import {
 import getComponentDefaultProps from "./componentDefaultProps";
 import { componentPreviewRegistry } from "./componentPreviewRegistry";
 import { getComponentPreviewVariantRows } from "./componentPreviewVariants";
+import "./ComponentPreview.css";
 
 const wideComponentIds = new Set([
   "field",
@@ -50,17 +51,24 @@ export function ComponentPreview({ id }: { id: string }) {
         return (
           <View
             aria-label={variant.label}
+            className="gallery-variant"
             data-gallery-variant=""
             gap="sm"
             key={variant.label}
             padding={false}
           >
             {index > 0 ? <Separator /> : null}
-            <Label title size="xl">
+            <Label
+              className="gallery-variant-name"
+              title
+              size="sm"
+              style={{ fontFamily: "var(--dn-font-family-mono)" }}
+            >
               {variant.label}
             </Label>
             <View
               align="start"
+              className="gallery-variant-values"
               gap="lg"
               layout={isButtonColorMatrix ? "grid" : "flex"}
               orientation={isButtonColorMatrix ? undefined : "horizontal"}
@@ -89,7 +97,11 @@ export function ComponentPreview({ id }: { id: string }) {
                             : { minWidth: "max-content", width: "auto" }
                   }
                 >
-                  <Label size="xs" emphasis="ghost-tertiary">
+                  <Label
+                    size="xs"
+                    emphasis="ghost-tertiary"
+                    style={{ fontFamily: "var(--dn-font-family-mono)" }}
+                  >
                     {value.label}
                   </Label>
                   {id === "resize-rail" ? (

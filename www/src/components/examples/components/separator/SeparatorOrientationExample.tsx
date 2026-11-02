@@ -1,4 +1,4 @@
-import { Separator, View } from "density-ui/react";
+import { Separator, Skeleton, View } from "density-ui/react";
 
 export default function SeparatorOrientationExample() {
   return (
@@ -6,11 +6,11 @@ export default function SeparatorOrientationExample() {
       align="stretch"
       orientation="horizontal"
       padding={false}
-      style={{ height: "12rem" }}
+      style={{ height: "3rem" }}
     >
-      <span>Before</span>
+      <Skeleton style={{ width: "6rem", height: "100%" }} />
       <Separator orientation="vertical" />
-      <span>After</span>
+      <Skeleton style={{ width: "6rem", height: "100%" }} />
     </View>
   );
 }

@@ -24,6 +24,30 @@ describe("Badge", () => {
     expect(screen.getByText("Preview").className).toContain("dn-base-ui-badge");
   });
 
+  it("keeps intrinsic width inside a stretching column", () => {
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "./src/react/components/Badge/Badge.css",
+      "utf8",
+    );
+    document.head.append(style);
+
+    try {
+      render(
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <span>A longer label</span>
+          <Badge>Preview</Badge>
+        </div>,
+      );
+
+      expect(getComputedStyle(screen.getByText("Preview")).inlineSize).toBe(
+        "fit-content",
+      );
+    } finally {
+      style.remove();
+    }
+  });
+
   it("renders a semantic status color", () => {
     render(<Badge color="warning">Needs review</Badge>);
 

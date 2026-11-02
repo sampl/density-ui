@@ -289,6 +289,7 @@ export type {
 export { Separator } from "./components/Separator/Separator";
 export type {
   SeparatorOrientation,
+  SeparatorPadding,
   SeparatorProps,
 } from "./components/Separator/Separator";
 export { Select } from "./components/Select/Select";

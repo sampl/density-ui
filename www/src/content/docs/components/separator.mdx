@@ -9,8 +9,10 @@ import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
 import SeparatorExample from "@/components/examples/components/separator/SeparatorExample";
 import SeparatorOrientationExample from "@/components/examples/components/separator/SeparatorOrientationExample";
+import SeparatorPaddingExample from "@/components/examples/components/separator/SeparatorPaddingExample";
 import separatorExampleCode from "@/components/examples/components/separator/SeparatorExample.tsx?raw";
 import separatorOrientationExampleCode from "@/components/examples/components/separator/SeparatorOrientationExample.tsx?raw";
+import separatorPaddingExampleCode from "@/components/examples/components/separator/SeparatorPaddingExample.tsx?raw";
 
 import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
@@ -35,6 +37,16 @@ Use `orientation="vertical"` to separate items arranged side by side.
 </InteractiveExampleWrapper>
 
 <CodeBlock code={separatorOrientationExampleCode} />
+
+## Padding
+
+Use `padding` to add space on both sides of the line. Horizontal separators add vertical spacing; vertical separators add horizontal spacing. The default is `none`.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SeparatorPaddingExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={separatorPaddingExampleCode} />
 
 </Fragment>
 <Fragment slot="api">

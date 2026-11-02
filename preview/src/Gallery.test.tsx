@@ -22,6 +22,61 @@ describe("Gallery", () => {
     delete document.body.dataset.dnColorMode;
   });
 
+  it("uses a breadcrumb and roomy Separator for the shared page header", () => {
+    window.location.hash = "#checkbox-group";
+    const { container } = render(<Gallery />);
+    const breadcrumb = screen.getByRole("navigation", { name: "Breadcrumb" });
+
+    expect(within(breadcrumb).getByText("Forms")).toBeTruthy();
+    expect(
+      within(breadcrumb)
+        .getByText("CheckboxGroup")
+        .getAttribute("aria-current"),
+    ).toBe("page");
+    expect(within(breadcrumb).queryByRole("link")).toBeNull();
+    expect(
+      screen.getByRole("heading", { level: 1, name: "CheckboxGroup" }).style
+        .clip,
+    ).toBe("rect(0px, 0px, 0px, 0px)");
+    expect(
+      container
+        .querySelector("article > [role=separator]")
+        ?.getAttribute("data-dn-separator-padding"),
+    ).toBe("lg");
+  });
+
+  it("uses monospace for prop names and values without changing example copy", () => {
+    window.location.hash = "#checkbox-group";
+    render(<Gallery />);
+    const sizes = within(screen.getByLabelText("size"));
+
+    expect(sizes.getByText("size").style.fontFamily).toBe(
+      "var(--dn-font-family-mono)",
+    );
+    expect(sizes.getByText("sm").style.fontFamily).toBe(
+      "var(--dn-font-family-mono)",
+    );
+    expect(sizes.getAllByText("First")[0]?.style.fontFamily).toBe("");
+  });
+
+  it("keeps compact prop headings beside their grouped values", () => {
+    window.location.hash = "#checkbox";
+    render(<Gallery />);
+
+    ["Default", "States", "emphasis", "fieldOrientation", "size"].forEach(
+      (name) => {
+        const row = screen.getByLabelText(name);
+        const heading = row.querySelector(":scope > .gallery-variant-name");
+        const values = row.querySelector(":scope > .gallery-variant-values");
+
+        expect(row.classList.contains("gallery-variant")).toBe(true);
+        expect(heading?.textContent).toBe(name);
+        expect(heading?.getAttribute("data-dn-size")).toBe("sm");
+        expect(values?.querySelector(".dn-base-ui-checkbox")).toBeTruthy();
+      },
+    );
+  });
+
   it("covers every built indexed component and lists them alphabetically", () => {
     expect(registeredComponentIds.sort()).toEqual(
       builtComponents.map((component) => component.id).sort(),

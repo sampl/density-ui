@@ -10,3 +10,33 @@
   width: 1px;
   height: auto;
 }
+.dn-base-ui-separator[data-dn-separator-padding="2xs"] {
+  margin: 0.125rem;
+}
+.dn-base-ui-separator[data-dn-separator-padding="xs"] {
+  margin: 0.25rem;
+}
+.dn-base-ui-separator[data-dn-separator-padding="sm"] {
+  margin: 0.5rem;
+}
+.dn-base-ui-separator[data-dn-separator-padding="md"] {
+  margin: 0.75rem;
+}
+.dn-base-ui-separator[data-dn-separator-padding="lg"] {
+  margin: 1rem;
+}
+.dn-base-ui-separator[data-dn-separator-padding="xl"] {
+  margin: 1.5rem;
+}
+.dn-base-ui-separator[data-dn-separator-padding="2xl"] {
+  margin: 2rem;
+}
+.dn-base-ui-separator[data-dn-separator-padding="3xl"] {
+  margin: 3rem;
+}
+.dn-base-ui-separator[aria-orientation="horizontal"] {
+  margin-inline: 0;
+}
+.dn-base-ui-separator[aria-orientation="vertical"] {
+  margin-block: 0;
+}

@@ -9,6 +9,7 @@
   font-size: var(--dn-size-step-down-font);
   font-weight: 400;
   gap: calc(var(--dn-size-current-gap) * 0.5);
+  inline-size: fit-content;
   line-height: var(--dn-size-step-down-line);
   max-width: 100%;
   min-height: calc(var(--dn-size-current-height) * 0.75);
