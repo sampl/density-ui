@@ -106,6 +106,17 @@
       }
     }
   },
+  "Breadcrumb": {
+    "props": {
+      "size": {
+        "description": "Sets the breadcrumb text and spacing size; inherits the surrounding size when omitted.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+      }
+    },
+    "requirements": {
+      "props": { "size": ["description", "renderedAs"] }
+    }
+  },
   "ButtonGroup": {
     "props": {
       "color": {

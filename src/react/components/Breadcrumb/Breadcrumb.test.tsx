@@ -2,8 +2,45 @@ import { render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Breadcrumb } from "../../index";
+import { densitySizes } from "../../../core/index";
 
 describe("Breadcrumb", () => {
+  it("inherits the surrounding size when size is omitted", () => {
+    render(
+      <div data-dn-size="lg">
+        <Breadcrumb items={[{ label: "Current" }]} />
+      </div>,
+    );
+
+    expect(screen.getByRole("navigation").hasAttribute("data-dn-size")).toBe(
+      false,
+    );
+  });
+
+  it.each(densitySizes)(
+    "applies the %s size to the breadcrumb scope",
+    (size) => {
+      render(
+        <div data-dn-size="md">
+          <Breadcrumb
+            items={[{ href: "/", label: "Home" }, { label: "Current" }]}
+            size={size}
+          />
+        </div>,
+      );
+
+      const breadcrumb = screen.getByRole("navigation", { name: "Breadcrumb" });
+      expect(breadcrumb.getAttribute("data-dn-size")).toBe(size);
+      expect(breadcrumb.querySelectorAll("[data-dn-size]")).toHaveLength(0);
+      expect(
+        screen.getByRole("link", { name: "Home" }).getAttribute("href"),
+      ).toBe("/");
+      expect(screen.getByText("Current").getAttribute("aria-current")).toBe(
+        "page",
+      );
+    },
+  );
+
   it("renders links and labels with the shared breadcrumb typography", () => {
     const { container } = render(
       <Breadcrumb

@@ -420,7 +420,15 @@
     {
       "name": "Breadcrumb",
       "props": [
-        { "name": "items", "required": true, "type": "BreadcrumbItem[]" }
+        { "name": "items", "required": true, "type": "BreadcrumbItem[]" },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "description": "Sets the breadcrumb text and spacing size; inherits the surrounding size when omitted.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
       ]
     },
     {

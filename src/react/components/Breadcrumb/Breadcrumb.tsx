@@ -1,3 +1,4 @@
+import type { DensitySize } from "../../../core/index";
 import { ChevronRight } from "../../shared/icons/ChevronRight";
 import "./Breadcrumb.css";
 
@@ -8,11 +9,12 @@ export type BreadcrumbItem = {
 
 export type BreadcrumbProps = {
   items: BreadcrumbItem[];
+  size?: DensitySize;
 };
 
-export function Breadcrumb({ items }: BreadcrumbProps) {
+export function Breadcrumb({ items, size }: BreadcrumbProps) {
   return (
-    <nav aria-label="Breadcrumb">
+    <nav aria-label="Breadcrumb" data-dn-size={size}>
       <ol className="dn-base-ui-breadcrumb">
         {items.map((item, index) => {
           const isCurrent = index === items.length - 1;

@@ -8,7 +8,9 @@ import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro"
 import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
 import BreadcrumbExample from "@/components/examples/components/breadcrumb/BreadcrumbExample";
+import BreadcrumbSizeExample from "@/components/examples/components/breadcrumb/BreadcrumbSizeExample";
 import breadcrumbExampleCode from "@/components/examples/components/breadcrumb/BreadcrumbExample.tsx?raw";
+import breadcrumbSizeExampleCode from "@/components/examples/components/breadcrumb/BreadcrumbSizeExample.tsx?raw";
 
 import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
@@ -22,6 +24,16 @@ Simple navigation trail with the shared Density chevron separator.
   <BreadcrumbExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={breadcrumbExampleCode} />
+
+## Size
+
+Use `size` to set the text and spacing scale. Breadcrumb inherits the surrounding size when omitted; chevron separators keep their fixed size.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <BreadcrumbSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={breadcrumbSizeExampleCode} />
 
 </Fragment>
 <Fragment slot="api">
