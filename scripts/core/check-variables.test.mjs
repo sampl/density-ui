@@ -458,7 +458,7 @@ test("surface utilities expose every public border, radius, and shadow value", a
   assert.match(internal, /--dn-radius-sm\);/);
 });
 
-test("typables keep standard colors distinct from explicit primary emphasis", async () => {
+test("typables default to primary colors while preserving emphasis overrides", async () => {
   const sourceDirectory = new URL("../../src/core/styles/", import.meta.url);
   const [clickable, typable, theme] = await Promise.all(
     ["clickable.css", "typable.css", "../themes/density-modern.css"].map(
@@ -473,10 +473,16 @@ test("typables keep standard colors distinct from explicit primary emphasis", as
   assert.doesNotMatch(clickable, /box-shadow/);
   assert.match(typable, /data-dn-typable/);
   assert.match(typable, /--dn-color-typable-secondary-normal-background/);
-  assert.match(
-    typable,
-    /--dn-typable-background: var\(\s*--dn-typable-normal-background,\s*var\(--dn-color-surface\)\s*\);/,
-  );
+  for (const state of ["normal", "focus", "disabled"]) {
+    for (const channel of ["background", "border", "foreground"]) {
+      assert.match(
+        typable,
+        new RegExp(
+          `--dn-typable-${channel}:\\s*var\\(\\s*--dn-typable-${state}-${channel},\\s*var\\(--dn-color-typable-primary-${state}-${channel}\\)\\s*\\);`,
+        ),
+      );
+    }
+  }
   assert.match(
     typable,
     /\[data-dn-emphasis="primary"\].*--dn-color-typable-primary-normal-background/s,
@@ -497,6 +503,63 @@ test("typables keep standard colors distinct from explicit primary emphasis", as
   );
   assert.doesNotMatch(typable, /\[data-dn-typable[^\n]*\):focus \{/);
   assert.doesNotMatch(typable, /box-shadow/);
+});
+
+test("typable primary and secondary share borderless dark treatment and retain focus indicators", async () => {
+  for (const themeName of ["modern", "acid"]) {
+    const theme = await readFile(
+      new URL(
+        `../../src/core/themes/density-${themeName}.css`,
+        import.meta.url,
+      ),
+      "utf8",
+    );
+    const darkStart = theme.indexOf('[data-dn-color-mode="dark"]');
+    assert.ok(darkStart > 0);
+    const light = theme.slice(0, darkStart);
+    const dark = theme.slice(darkStart);
+    const token = (styles, emphasis, state, channel) => {
+      const name = `--dn-color-typable-${emphasis}-${state}-${channel}`;
+      const match = styles.match(new RegExp(`${name}:\\s*([^;]+);`));
+      assert.ok(match, `expected ${themeName} ${name}`);
+      return match[1].replace(/\s+/g, "");
+    };
+
+    assert.equal(
+      token(light, "primary", "normal", "background"),
+      "var(--dn-color-surface)",
+    );
+    assert.equal(
+      token(light, "primary", "normal", "border"),
+      "var(--dn-color-border-translucent)",
+    );
+    assert.equal(
+      token(light, "secondary", "normal", "background"),
+      "var(--dn-color-surface-hover)",
+    );
+    assert.equal(token(light, "secondary", "normal", "border"), "transparent");
+
+    for (const emphasis of ["primary", "secondary"]) {
+      for (const state of ["normal", "focus", "disabled"]) {
+        assert.equal(
+          token(dark, emphasis, state, "background"),
+          "var(--dn-color-surface-hover)",
+        );
+        assert.equal(
+          token(dark, emphasis, state, "border"),
+          state === "focus" ? "var(--dn-color-focus)" : "transparent",
+        );
+        assert.equal(
+          token(dark, emphasis, state, "foreground"),
+          "var(--dn-color-text)",
+        );
+      }
+      assert.equal(
+        token(light, emphasis, "focus", "border"),
+        "var(--dn-color-focus)",
+      );
+    }
+  }
 });
 
 test("base ghost clickables use transparent depth-independent interaction overlays", async () => {

@@ -22,6 +22,7 @@ const [
   contentConfig,
   docsMobileNav,
   docsSearchPalette,
+  docsSearchPaletteStyles,
   docsSearch,
   docsNavigation,
   docsContent,
@@ -49,6 +50,7 @@ const [
   readPackageFile("src/content.config.ts"),
   readPackageFile("src/components/website/DocsMobileNav.tsx"),
   readPackageFile("src/components/website/DocsSearchPalette.tsx"),
+  readPackageFile("src/components/website/DocsSearchPalette.css"),
   readPackageFile("src/utils/docsSearch.ts"),
   readPackageFile("src/utils/docsNavigation.ts"),
   readPackageFile("src/components/docs/DocsContent.astro"),
@@ -194,6 +196,16 @@ expectMatch(
   docsSearchPalette,
   /@base-ui\/react\/dialog[\s\S]*Dialog\.Root[\s\S]*Dialog\.Popup/,
   "docs search uses the site-owned Base UI dialog primitive",
+);
+expectMatch(
+  docsSearchPalette,
+  /<Dialog\.Popup\b[^>]*\bdata-dn-shadow="3xl"/,
+  "docs search popup uses Density elevation styling",
+);
+expectNoMatch(
+  docsSearchPaletteStyles,
+  /\.docs-search-palette__popup\s*\{[^}]*\bbox-shadow\s*:/,
+  "docs search popup does not override Density elevation styling",
 );
 expectMatch(
   docsSearchPalette,

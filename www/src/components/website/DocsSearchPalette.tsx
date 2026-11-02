@@ -96,6 +96,7 @@ export default function DocsSearchPalette({ items }: DocsSearchPaletteProps) {
           <Dialog.Popup
             aria-describedby={undefined}
             className="docs-search-palette__popup"
+            data-dn-shadow="3xl"
           >
             <Dialog.Title
               className="docs-search-palette__title"

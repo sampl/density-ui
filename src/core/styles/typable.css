@@ -1,14 +1,18 @@
 /* Typables own field state; components own geometry. */
+/* Primary fallbacks preserve emphasis inherited from an ancestor. */
 
 :where([data-dn-typable]:not([data-dn-clickable])) {
   --dn-typable-background: var(
     --dn-typable-normal-background,
-    var(--dn-color-surface)
+    var(--dn-color-typable-primary-normal-background)
   );
-  --dn-typable-border: var(--dn-typable-normal-border, var(--dn-color-border));
+  --dn-typable-border: var(
+    --dn-typable-normal-border,
+    var(--dn-color-typable-primary-normal-border)
+  );
   --dn-typable-foreground: var(
     --dn-typable-normal-foreground,
-    var(--dn-color-text)
+    var(--dn-color-typable-primary-normal-foreground)
   );
   appearance: none;
   background: var(--dn-typable-background);
@@ -138,15 +142,15 @@
 :where([data-dn-typable]:not([data-dn-clickable])):focus-visible {
   --dn-typable-background: var(
     --dn-typable-focus-background,
-    var(--dn-typable-normal-background, var(--dn-color-surface))
+    var(--dn-color-typable-primary-focus-background)
   );
   --dn-typable-border: var(
     --dn-typable-focus-border,
-    var(--dn-typable-normal-border, var(--dn-color-focus))
+    var(--dn-color-typable-primary-focus-border)
   );
   --dn-typable-foreground: var(
     --dn-typable-focus-foreground,
-    var(--dn-typable-normal-foreground, var(--dn-color-text))
+    var(--dn-color-typable-primary-focus-foreground)
   );
 }
 :where(
@@ -155,14 +159,14 @@
 ) {
   --dn-typable-background: var(
     --dn-typable-disabled-background,
-    var(--dn-typable-normal-background, var(--dn-color-surface-hover))
+    var(--dn-color-typable-primary-disabled-background)
   );
   --dn-typable-border: var(
     --dn-typable-disabled-border,
-    var(--dn-typable-normal-border, var(--dn-color-border))
+    var(--dn-color-typable-primary-disabled-border)
   );
   --dn-typable-foreground: var(
     --dn-typable-disabled-foreground,
-    var(--dn-typable-normal-foreground, var(--dn-color-text))
+    var(--dn-color-typable-primary-disabled-foreground)
   );
 }

@@ -1820,15 +1820,13 @@
   /* Typable tokens must resolve inside this scope instead of inheriting the
      light-mode values that :root has already computed. */
   --dn-color-typable-primary-normal-background: var(--dn-color-surface-hover);
-  --dn-color-typable-primary-normal-border: var(--dn-color-border-translucent);
+  --dn-color-typable-primary-normal-border: transparent;
   --dn-color-typable-primary-normal-foreground: var(--dn-color-text);
   --dn-color-typable-primary-focus-background: var(--dn-color-surface-hover);
   --dn-color-typable-primary-focus-border: var(--dn-color-focus);
   --dn-color-typable-primary-focus-foreground: var(--dn-color-text);
   --dn-color-typable-primary-disabled-background: var(--dn-color-surface-hover);
-  --dn-color-typable-primary-disabled-border: var(
-    --dn-color-border-translucent
-  );
+  --dn-color-typable-primary-disabled-border: transparent;
   --dn-color-typable-primary-disabled-foreground: var(--dn-color-text);
   --dn-color-typable-secondary-normal-background: var(--dn-color-surface-hover);
   --dn-color-typable-secondary-normal-border: transparent;

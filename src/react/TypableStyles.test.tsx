@@ -20,14 +20,14 @@ beforeAll(() => {
 });
 
 describe("typable styles", () => {
-  it("uses a stable surface fallback and leaves emphasis aliases inheritable", () => {
+  it("uses primary fallbacks and leaves emphasis aliases inheritable", () => {
     const typableCss = readFileSync("src/core/styles/typable.css", "utf8");
     const typableBaseRule = typableCss.split(
       ':where([data-dn-emphasis="primary"])',
     )[0];
 
     expect(typableCss).toMatch(
-      /--dn-typable-background:\s*var\(\s*--dn-typable-normal-background,\s*var\(--dn-color-surface\)\s*\)/,
+      /--dn-typable-background:\s*var\(\s*--dn-typable-normal-background,\s*var\(--dn-color-typable-primary-normal-background\)\s*\)/,
     );
     expect(typableBaseRule).not.toContain("--dn-typable-normal-background:");
   });
@@ -36,10 +36,10 @@ describe("typable styles", () => {
     const typableCss = readFileSync("src/core/styles/typable.css", "utf8");
 
     expect(typableCss).toMatch(
-      /--dn-typable-background:\s*var\(\s*--dn-typable-focus-background,\s*var\(\s*--dn-typable-normal-background,/,
+      /--dn-typable-background:\s*var\(\s*--dn-typable-focus-background,\s*var\(--dn-color-typable-primary-focus-background\)/,
     );
     expect(typableCss).toMatch(
-      /--dn-typable-background:\s*var\(\s*--dn-typable-disabled-background,\s*var\(\s*--dn-typable-normal-background,/,
+      /--dn-typable-background:\s*var\(\s*--dn-typable-disabled-background,\s*var\(--dn-color-typable-primary-disabled-background\)/,
     );
     expect(typableCss).not.toContain(
       "var(--dn-typable-focus-background, var(--dn-typable-background))",
@@ -68,7 +68,7 @@ describe("typable styles", () => {
     expect(input.hasAttribute("data-dn-typable")).toBe(true);
   });
 
-  it("uses the translucent border fallback for dark primary inputs", () => {
+  it("uses a transparent border for dark primary inputs", () => {
     const themeCss = readFileSync("src/core/themes/density-modern.css", "utf8");
     const darkTheme = themeCss.split(':where([data-dn-color-mode="dark"])')[1];
 
@@ -76,7 +76,7 @@ describe("typable styles", () => {
       "--dn-color-typable-primary-normal-background: var(--dn-color-surface-hover)",
     );
     expect(darkTheme).toContain(
-      "--dn-color-typable-primary-normal-border: var(--dn-color-border-translucent);",
+      "--dn-color-typable-primary-normal-border: transparent;",
     );
   });
 
