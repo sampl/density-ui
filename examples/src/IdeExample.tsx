@@ -623,6 +623,7 @@ export default function IdeExample() {
             >
               <Accordion
                 defaultValue={["files", "staged", "history"]}
+                panelPadding={false}
                 fill
                 size="sm"
                 items={[

@@ -105,6 +105,22 @@ test("public examples retain their named surfaces and application content", () =
   }
 });
 
+test("IDE accordion sections render without panel padding", () => {
+  const Example =
+    examplesModule.getPublicExampleById("code-editor-ide").component;
+  const markup = renderToStaticMarkup(createElement(Example));
+  const panels = Array.from(
+    markup.matchAll(
+      /<div[^>]*class="dn-base-ui-accordion-panel"[^>]*>(<div[^>]*>)/g,
+    ),
+  );
+
+  assert.equal(panels.length, 3);
+  for (const [, panel] of panels) {
+    assert.match(panel, /data-dn-padding="false"/);
+  }
+});
+
 test("private examples retain named controls and semantic content", () => {
   const markupFor = (id) => {
     const Example = examplesModule.allExamples.find(
