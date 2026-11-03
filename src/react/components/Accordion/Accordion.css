@@ -133,13 +133,18 @@
 }
 
 .dn-base-ui-accordion-chevron-icon {
-  color: currentColor;
+  color: var(--dn-color-text-step-down);
   display: block;
   flex: 0 0 auto;
   height: 0.75rem;
   transform: rotate(0deg);
   transition: transform 150ms ease;
   width: 0.75rem;
+}
+
+.dn-base-ui-accordion-header:is(:disabled, [data-disabled])
+  .dn-base-ui-accordion-chevron-icon {
+  color: currentColor;
 }
 
 .dn-base-ui-accordion-header-end {

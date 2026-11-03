@@ -4,6 +4,7 @@ import { ChevronLeft } from "../../shared/icons/ChevronLeft";
 import { ChevronRight } from "../../shared/icons/ChevronRight";
 import { ChevronsLeft } from "../../shared/icons/ChevronsLeft";
 import { ChevronsRight } from "../../shared/icons/ChevronsRight";
+import "../../shared/icons/standalone-chevron.css";
 import "./Pagination.css";
 
 export type PaginationProps = {
@@ -69,7 +70,10 @@ export function Pagination({
           square
           {...navigationButtonProps}
         >
-          <ChevronsLeft aria-hidden="true" />
+          <ChevronsLeft
+            aria-hidden="true"
+            className="dn-base-ui-standalone-chevron"
+          />
         </Button>
       )}
       <Button
@@ -79,7 +83,10 @@ export function Pagination({
         square
         {...navigationButtonProps}
       >
-        <ChevronLeft aria-hidden="true" />
+        <ChevronLeft
+          aria-hidden="true"
+          className="dn-base-ui-standalone-chevron"
+        />
       </Button>
       {showNumbers ? (
         numberedPages.map((numberedPage, index) => (
@@ -102,7 +109,10 @@ export function Pagination({
         square
         {...navigationButtonProps}
       >
-        <ChevronRight aria-hidden="true" />
+        <ChevronRight
+          aria-hidden="true"
+          className="dn-base-ui-standalone-chevron"
+        />
       </Button>
       {showFirstLast && (
         <Button
@@ -112,7 +122,10 @@ export function Pagination({
           square
           {...navigationButtonProps}
         >
-          <ChevronsRight aria-hidden="true" />
+          <ChevronsRight
+            aria-hidden="true"
+            className="dn-base-ui-standalone-chevron"
+          />
         </Button>
       )}
     </nav>

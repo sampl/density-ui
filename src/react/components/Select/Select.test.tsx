@@ -159,18 +159,26 @@ describe("Select", () => {
     const trigger = screen.getByRole("combobox");
     expect(trigger.querySelector("svg")).toBeNull();
     expect(screen.getByText("Custom").textContent).toBe("Custom");
+    expect(
+      readFileSync("./src/react/components/Select/Select.css", "utf8"),
+    ).toMatch(/\.dn-base-ui-select-icon\s*\{[^}]*color:\s*currentColor;/s);
   });
 
-  it("uses the select foreground color for a contrasting chevron", () => {
+  it("steps down the built-in chevron color on neutral enabled triggers", () => {
     render(<Select items={densityItems} value="compact" />);
 
     expect(
       screen.getByRole("combobox").querySelector(".dn-base-ui-select-caret"),
     ).toBeTruthy();
-    expect(
-      readFileSync("./src/react/components/Select/Select.css", "utf8"),
-    ).toMatch(
-      /\.dn-base-ui-select-icon\s*\{[^}]*color:\s*currentColor;[^}]*\}/s,
+    const styles = readFileSync(
+      "./src/react/components/Select/Select.css",
+      "utf8",
+    );
+    expect(styles).toMatch(
+      /\.dn-base-ui-select-caret\s*\{[^}]*color:\s*var\(--dn-color-text-step-down\);/s,
+    );
+    expect(styles).toMatch(
+      /\.dn-base-ui-select-trigger:is\(\s*\[data-dn-emphasis="primary"\],\s*:disabled,\s*\[data-disabled\]\s*\)\s+\.dn-base-ui-select-caret\s*\{[^}]*color:\s*currentColor;/s,
     );
   });
 

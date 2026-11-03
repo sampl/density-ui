@@ -49,10 +49,20 @@
 }
 
 .dn-base-ui-select-caret {
+  color: var(--dn-color-text-step-down);
   display: block;
   width: 0.75rem;
   height: 0.75rem;
   transform: rotate(90deg);
+}
+
+.dn-base-ui-select-trigger:is(
+    [data-dn-emphasis="primary"],
+    :disabled,
+    [data-disabled]
+  )
+  .dn-base-ui-select-caret {
+  color: currentColor;
 }
 
 .dn-base-ui-select-item {

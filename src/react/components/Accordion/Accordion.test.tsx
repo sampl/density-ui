@@ -10,6 +10,15 @@ const accordionStyles = readFileSync(
 );
 
 describe("Accordion", () => {
+  it("steps down chevron color while preserving the disabled foreground", () => {
+    expect(accordionStyles).toMatch(
+      /\.dn-base-ui-accordion-chevron-icon\s*\{[^}]*color:\s*var\(--dn-color-text-step-down\);/s,
+    );
+    expect(accordionStyles).toMatch(
+      /\.dn-base-ui-accordion-header:is\(:disabled, \[data-disabled\]\)\s+\.dn-base-ui-accordion-chevron-icon\s*\{[^}]*color:\s*currentColor;/s,
+    );
+  });
+
   it.each([
     { name: "title only", start: false, end: false },
     { name: "trailing controls only", start: false, end: true },

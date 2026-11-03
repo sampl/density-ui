@@ -3,6 +3,7 @@ import * as React from "react";
 
 import { Button } from "../Button/Button";
 import { ChevronRight } from "../../shared/icons/ChevronRight";
+import "../../shared/icons/standalone-chevron.css";
 import "./ScrollArea.css";
 
 export type ScrollAreaOrientation = "vertical" | "horizontal" | "both";
@@ -139,7 +140,7 @@ export function ScrollArea({
           radius="full"
           square
         >
-          <ChevronRight className="dn-base-ui-scroll-area-return-to-bottom-icon" />
+          <ChevronRight className="dn-base-ui-scroll-area-return-to-bottom-icon dn-base-ui-standalone-chevron" />
         </Button>
       ) : null}
       {showVerticalScrollbar && (

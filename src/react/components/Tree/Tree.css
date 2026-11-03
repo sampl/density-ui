@@ -112,7 +112,7 @@
 }
 
 .dn-base-ui-tree-chevron-icon {
-  color: currentColor;
+  color: var(--dn-color-text-step-down);
   display: block;
   height: 0.75rem;
   transform: rotate(0deg);

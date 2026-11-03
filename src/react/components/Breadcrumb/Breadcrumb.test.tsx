@@ -62,8 +62,11 @@ describe("Breadcrumb", () => {
 
     const chevrons = [...container.querySelectorAll("svg")];
     expect(chevrons).toHaveLength(2);
+    expect(screen.getByRole("list").getAttribute("data-dn-emphasis")).toBe(
+      "primary",
+    );
     chevrons.forEach((chevron) => {
-      expect(chevron.getAttribute("data-dn-emphasis")).toBe("secondary");
+      expect(chevron.hasAttribute("data-dn-emphasis")).toBe(false);
     });
   });
 
@@ -78,6 +81,9 @@ describe("Breadcrumb", () => {
     );
     expect(breadcrumbStyles).toMatch(
       /\.dn-base-ui-breadcrumb\s+\.dn-base-ui-breadcrumb-label\s*\{[^}]*color:\s*var\(--dn-color-text\);/s,
+    );
+    expect(breadcrumbStyles).toMatch(
+      /\.dn-base-ui-breadcrumb__separator\s*\{[^}]*color:\s*var\(--dn-color-text-step-down\);/s,
     );
   });
 

@@ -38,6 +38,46 @@ describe("Pagination", () => {
     ).toBe("page");
   });
 
+  it("applies the standalone chevron treatment only to navigation icons", () => {
+    const { container } = render(
+      <Pagination
+        onPageChange={vi.fn()}
+        page={1}
+        showFirstLast
+        showNumbers
+        totalPages={3}
+      />,
+    );
+
+    expect(
+      container.querySelectorAll(".dn-base-ui-standalone-chevron"),
+    ).toHaveLength(4);
+    for (const name of [
+      "First page",
+      "Previous page",
+      "Next page",
+      "Last page",
+    ]) {
+      expect(
+        screen
+          .getByRole("button", { name })
+          .querySelector("svg.dn-base-ui-standalone-chevron")
+          ?.getAttribute("aria-hidden"),
+      ).toBe("true");
+    }
+
+    const styles = readFileSync(
+      "./src/react/shared/icons/standalone-chevron.css",
+      "utf8",
+    );
+    expect(styles).toMatch(
+      /\.dn-base-ui-standalone-chevron\s*\{[^}]*color:\s*var\(--dn-color-text-step-down\);/s,
+    );
+    expect(styles).toMatch(
+      /:is\(:disabled, \[data-disabled\]\) > \.dn-base-ui-standalone-chevron\s*\{[^}]*color:\s*var\(--dn-clickable-foreground\)/s,
+    );
+  });
+
   it.each([
     "primary",
     "secondary",

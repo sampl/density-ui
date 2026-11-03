@@ -15,7 +15,7 @@ export type BreadcrumbProps = {
 export function Breadcrumb({ items, size }: BreadcrumbProps) {
   return (
     <nav aria-label="Breadcrumb" data-dn-size={size}>
-      <ol className="dn-base-ui-breadcrumb">
+      <ol className="dn-base-ui-breadcrumb" data-dn-emphasis="primary">
         {items.map((item, index) => {
           const isCurrent = index === items.length - 1;
           return (
@@ -27,7 +27,6 @@ export function Breadcrumb({ items, size }: BreadcrumbProps) {
                 <ChevronRight
                   aria-hidden="true"
                   className="dn-base-ui-breadcrumb__separator"
-                  data-dn-emphasis="secondary"
                 />
               )}
               {item.href && !isCurrent ? (

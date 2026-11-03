@@ -113,6 +113,16 @@ describe("Tree", () => {
     expect(branch.hasAttribute("data-selected")).toBe(false);
   });
 
+  it("steps down chevron color and retains disabled row opacity", () => {
+    const styles = readFileSync("./src/react/components/Tree/Tree.css", "utf8");
+    expect(styles).toMatch(
+      /\.dn-base-ui-tree-chevron-icon\s*\{[^}]*color:\s*var\(--dn-color-text-step-down\);/s,
+    );
+    expect(styles).toMatch(
+      /\.dn-base-ui-tree-item\[data-disabled\]\s+\.dn-base-ui-tree-row\s*\{[^}]*opacity:\s*0\.5;/s,
+    );
+  });
+
   it("places branch chevrons at either edge or hides their icon", async () => {
     const onExpandedIdsChange = vi.fn();
     const user = userEvent.setup();

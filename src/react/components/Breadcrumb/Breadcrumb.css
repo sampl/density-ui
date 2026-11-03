@@ -26,7 +26,7 @@
 }
 
 .dn-base-ui-breadcrumb__separator {
-  color: var(--dn-color-text-secondary);
+  color: var(--dn-color-text-step-down);
   display: block;
   flex: 0 0 auto;
   height: 0.75rem;

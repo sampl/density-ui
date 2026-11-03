@@ -1,0 +1,7 @@
+.dn-base-ui-standalone-chevron {
+  color: var(--dn-color-text-step-down);
+}
+
+:is(:disabled, [data-disabled]) > .dn-base-ui-standalone-chevron {
+  color: var(--dn-clickable-foreground);
+}
