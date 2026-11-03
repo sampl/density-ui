@@ -1,22 +1,24 @@
-import { Fade, Skeleton } from "density-ui/react";
+import { Fade, Label } from "density-ui/react";
 
+// cspell:ignore amet adipiscing elit eiusmod tempor incididunt labore dolore aliqua
 export default function FadeExample() {
   return (
     <div
       style={{
-        alignContent: "start",
+        alignContent: "center",
         display: "grid",
-        gap: "0.75rem",
         height: "10rem",
+        marginInline: "auto",
         overflow: "hidden",
         position: "relative",
+        width: "min(100%, 12rem)",
       }}
     >
-      <Skeleton style={{ height: "2rem", width: "100%" }} />
-      <Skeleton style={{ height: "2rem", width: "90%" }} />
-      <Skeleton style={{ height: "2rem", width: "95%" }} />
-      <Skeleton style={{ height: "2rem", width: "80%" }} />
-      <Fade style={{ "--dn-fade-size": "4rem" }} />
+      <Label as="p" emphasis="primary" style={{ margin: 0 }}>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+        tempor incididunt ut labore et dolore magna aliqua.
+      </Label>
+      <Fade depth="2" style={{ "--dn-fade-size": "70%" }} />
     </div>
   );
 }

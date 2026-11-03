@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Accordion, View, Label } from "density-ui/react";
+import { Accordion, Skeleton, View } from "density-ui/react";
 
 export default function AccordionDepthExample() {
   const [depthOneItems, setDepthOneItems] = useState(["1"]);
@@ -18,11 +18,7 @@ export default function AccordionDepthExample() {
           {
             id: "1",
             label: "Depth 1",
-            content: (
-              <Label as="div" size="md" style={{ padding: "0.375rem 0.75rem" }}>
-                Accordion panel at depth 1.
-              </Label>
-            ),
+            content: <Skeleton style={{ width: "70%" }} />,
           },
         ]}
       />
@@ -35,11 +31,7 @@ export default function AccordionDepthExample() {
           {
             id: "2",
             label: "Depth 2",
-            content: (
-              <Label as="div" size="md" style={{ padding: "0.375rem 0.75rem" }}>
-                Accordion panel at depth 2.
-              </Label>
-            ),
+            content: <Skeleton style={{ width: "70%" }} />,
           },
         ]}
       />
@@ -52,11 +44,7 @@ export default function AccordionDepthExample() {
           {
             id: "3",
             label: "Depth 3",
-            content: (
-              <Label as="div" size="md" style={{ padding: "0.375rem 0.75rem" }}>
-                Accordion panel at depth 3.
-              </Label>
-            ),
+            content: <Skeleton style={{ width: "70%" }} />,
           },
         ]}
       />
@@ -69,11 +57,7 @@ export default function AccordionDepthExample() {
           {
             id: "4",
             label: "Depth 4",
-            content: (
-              <Label as="div" size="md" style={{ padding: "0.375rem 0.75rem" }}>
-                Accordion panel at depth 4.
-              </Label>
-            ),
+            content: <Skeleton style={{ width: "70%" }} />,
           },
         ]}
       />

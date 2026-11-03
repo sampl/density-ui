@@ -1,15 +1,19 @@
 import { useState } from "react";
-import { Accordion, View, Label } from "density-ui/react";
+import { Accordion, Skeleton, View } from "density-ui/react";
 
-const changes = [
-  "Add compact status controls",
-  "Document responsive table behavior",
-  "Refine keyboard navigation",
-  "Update package exports",
-  "Remove obsolete preview styles",
-  "Tighten component examples",
-  "Review release checklist",
-];
+function ScrollingPanelContent() {
+  return (
+    <View gap="md" padding={false}>
+      <Skeleton />
+      <Skeleton style={{ width: "80%" }} />
+      <Skeleton style={{ width: "90%" }} />
+      <Skeleton />
+      <Skeleton style={{ width: "70%" }} />
+      <Skeleton style={{ width: "90%" }} />
+      <Skeleton style={{ width: "80%" }} />
+    </View>
+  );
+}
 
 export default function AccordionScrollExample() {
   const [expandedItems, setExpandedItems] = useState(["changes", "history"]);
@@ -32,26 +36,14 @@ export default function AccordionScrollExample() {
             label: "Changes",
             chevronPosition: "end",
             scroll: true,
-            content: (
-              <View gap="md" layout="grid" padding={false}>
-                {changes.map((change) => (
-                  <Label key={change}>{change}</Label>
-                ))}
-              </View>
-            ),
+            content: <ScrollingPanelContent />,
           },
           {
             id: "history",
             label: "History",
             chevronPosition: "end",
             scroll: true,
-            content: (
-              <View gap="md" layout="grid" padding={false}>
-                {changes.map((change) => (
-                  <Label key={change}>{change}</Label>
-                ))}
-              </View>
-            ),
+            content: <ScrollingPanelContent />,
           },
         ]}
       />

@@ -6,6 +6,7 @@ import { test } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { sortComponentIndexEntriesByName } from "./componentIndex.ts";
 import {
   getIndexedComponentDocs,
   sortComponentDocsByTitle,
@@ -211,6 +212,23 @@ test("component grid derives built cards and category filters from the index", (
         .map((component) => component.category),
     ),
   ]);
+});
+
+test("catalog entries sort by display name without changing index order", () => {
+  const entries = [
+    { id: "first", name: "Tooltip" },
+    { id: "second", name: "AlertDialog" },
+    { id: "third", name: "Alert" },
+  ];
+
+  assert.deepEqual(
+    sortComponentIndexEntriesByName(entries).map(({ id }) => id),
+    ["third", "second", "first"],
+  );
+  assert.deepEqual(
+    entries.map(({ id }) => id),
+    ["first", "second", "third"],
+  );
 });
 
 test("desktop and mobile component navigation use the same indexed routes", () => {

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Accordion, View, Label } from "density-ui/react";
+import { Accordion, Skeleton, View } from "density-ui/react";
 
 export default function AccordionSizeExample() {
   const [smallItems, setSmallItems] = useState(["sm"]);
@@ -16,11 +16,7 @@ export default function AccordionSizeExample() {
           {
             id: "sm",
             label: "Small",
-            content: (
-              <Label as="div" emphasis="secondary">
-                Compact disclosure.
-              </Label>
-            ),
+            content: <Skeleton style={{ width: "70%" }} />,
           },
         ]}
       />
@@ -32,11 +28,7 @@ export default function AccordionSizeExample() {
           {
             id: "md",
             label: "Medium",
-            content: (
-              <Label as="div" emphasis="secondary">
-                Default disclosure.
-              </Label>
-            ),
+            content: <Skeleton style={{ width: "70%" }} />,
           },
         ]}
       />
@@ -48,11 +40,7 @@ export default function AccordionSizeExample() {
           {
             id: "lg",
             label: "Large",
-            content: (
-              <Label as="div" emphasis="secondary">
-                Roomier disclosure.
-              </Label>
-            ),
+            content: <Skeleton style={{ width: "70%" }} />,
           },
         ]}
       />

@@ -3,9 +3,19 @@ import { getCollection } from "astro:content";
 import type { ComponentType } from "react";
 import {
   componentIndex,
+  sortComponentIndexEntriesByName,
   type ComponentIndexEntry,
 } from "@/data/componentIndex";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import {
+  AlertDialogCatalogPreview,
+  CommandCatalogPreview,
+  DialogCatalogPreview,
+  DrawerCatalogPreview,
+  PopoverCatalogPreview,
+  PreviewCardCatalogPreview,
+  TooltipCatalogPreview,
+} from "./OverlayCatalogPreviews";
 import CardLink from "@/components/website/CardLink.astro";
 import AreaChartSparkExample from "@/components/examples/components/area-chart/AreaChartSparkExample";
 import BarChartSparkExample from "@/components/examples/components/bar-chart/BarChartSparkExample";
@@ -37,18 +47,44 @@ const componentDocs = (await getCollection("docs")).filter(
   (doc) => doc.id.startsWith("components/") && doc.id !== "components/index",
 );
 
-const componentCatalogItems = {
-  "components/alert": { previewName: "AlertDefaultExample" },
+const componentCatalogItems: Record<
+  string,
+  { previewName: string } | { Example: ComponentType }
+> = {
+  "components/alert": { previewName: "AlertCatalogExample" },
+  "components/alert-dialog": { Example: AlertDialogCatalogPreview },
   "components/area-chart": { previewName: "AreaChartSparkExample" },
+  "components/avatar": { previewName: "AvatarCatalogExample" },
   "components/bar-chart": { previewName: "BarChartSparkExample" },
+  "components/chat-input": { previewName: "ChatInputCatalogExample" },
+  "components/close": { previewName: "CloseCatalogExample" },
+  "components/combobox": { previewName: "ComboboxCatalogExample" },
+  "components/command": { Example: CommandCatalogPreview },
+  "components/dialog": { Example: DialogCatalogPreview },
+  "components/drawer": { Example: DrawerCatalogPreview },
+  "components/fade": { previewName: "FadeCatalogExample" },
+  "components/heading": { previewName: "HeadingCatalogExample" },
   "components/histogram": { previewName: "HistogramSparkExample" },
+  "components/input": { previewName: "InputCatalogExample" },
   "components/line-chart": { previewName: "LineChartSparkExample" },
+  "components/list-item": { previewName: "ListItemSubtitleExample" },
   "components/pagination": { previewName: "PaginationPageExample" },
   "components/pie-chart": { previewName: "PieChartSparkExample" },
+  "components/popover": { Example: PopoverCatalogPreview },
+  "components/preview-card": { Example: PreviewCardCatalogPreview },
   "components/radio-group": { previewName: "RadioExample" },
+  "components/resize-rail": { previewName: "ResizeRailCatalogExample" },
   "components/scatter-plot": { previewName: "ScatterPlotSparkExample" },
-  "components/toast": { previewName: "ToastDefaultExample" },
-} satisfies Record<string, { previewName?: string }>;
+  "components/select": { previewName: "SelectCatalogExample" },
+  "components/separator": { previewName: "SeparatorCatalogExample" },
+  "components/skeleton": { previewName: "SkeletonCatalogExample" },
+  "components/slider": { previewName: "SliderCatalogExample" },
+  "components/switch": { previewName: "SwitchCatalogExample" },
+  "components/textarea": { previewName: "TextareaCatalogExample" },
+  "components/toast": { previewName: "ToastCatalogExample" },
+  "components/tooltip": { Example: TooltipCatalogPreview },
+  "components/view": { previewName: "ViewCatalogExample" },
+};
 
 function categoryValueFromLabel(label: string) {
   return label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -73,6 +109,10 @@ const cards: CatalogCard[] = builtComponentIndexEntries.map((component) => {
   }
 
   const catalogItem = componentCatalogItems[doc.id];
+  if (catalogItem && "Example" in catalogItem) {
+    return { ...component, doc, Example: catalogItem.Example };
+  }
+
   const exampleName =
     catalogItem?.previewName ?? `${component.name}Example`;
   const examplePath = `../examples/components/${component.id}/${exampleName}.tsx`;
@@ -89,6 +129,8 @@ const cards: CatalogCard[] = builtComponentIndexEntries.map((component) => {
     Example: exampleModules[examplePath].default,
   };
 });
+
+const alphabeticalCards = sortComponentIndexEntriesByName(cards);
 
 const componentCategoryOptions = [
   { label: "All", value: "all" },
@@ -116,7 +158,7 @@ const componentCategoryOptions = [
 
 <div class="component-card-grid" data-component-card-grid>
   {
-    cards.map(({ aliases, category, doc, Example, name, status, densityDocsUrl }) => (
+    alphabeticalCards.map(({ aliases, category, doc, Example, name, status, densityDocsUrl }) => (
       <div
         data-component-card
         data-component-aliases={aliases?.join(" ")}

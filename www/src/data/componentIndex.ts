@@ -111,6 +111,14 @@ function validateComponentIndex(value: unknown): ComponentIndexEntry[] {
 
 export const componentIndex = validateComponentIndex(componentIndexJson);
 
+export function sortComponentIndexEntriesByName<
+  T extends Pick<ComponentIndexEntry, "name">,
+>(entries: readonly T[]): T[] {
+  return [...entries].sort((first, second) =>
+    first.name.localeCompare(second.name),
+  );
+}
+
 export function getBuiltComponentDocsUrls() {
   return componentIndex.flatMap((entry) =>
     entry.status === "built" && entry.densityDocsUrl

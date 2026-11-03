@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Accordion, View, Label } from "density-ui/react";
+import { Accordion, Skeleton, View } from "density-ui/react";
 
 export default function AccordionPaddingExample() {
   const [unpaddedItems, setUnpaddedItems] = useState(["unpadded"]);
@@ -16,11 +16,7 @@ export default function AccordionPaddingExample() {
           {
             id: "unpadded",
             label: "No padding",
-            content: (
-              <Label as="div" emphasis="secondary">
-                Flush disclosure content.
-              </Label>
-            ),
+            content: <Skeleton style={{ width: "70%" }} />,
           },
         ]}
       />
@@ -33,11 +29,7 @@ export default function AccordionPaddingExample() {
           {
             id: "padded",
             label: "Default padding",
-            content: (
-              <Label as="div" emphasis="secondary">
-                Default-sized disclosure content.
-              </Label>
-            ),
+            content: <Skeleton style={{ width: "70%" }} />,
           },
         ]}
       />

@@ -1,0 +1,78 @@
+.component-example-preview-catalog:has(> .catalog-overlay) {
+  position: relative;
+  height: 100%;
+  padding: 0;
+}
+
+.component-example-preview-catalog > .catalog-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+
+.catalog-overlay-surface {
+  position: relative;
+  display: grid;
+  gap: calc(var(--dn-size-current-gap) * 0.75);
+  width: min(100%, 13rem);
+  padding: 8px;
+}
+
+.catalog-overlay[data-placement="drawer"] {
+  place-items: end stretch;
+  padding: 0;
+  background: color-mix(in srgb, var(--dn-color-text) 10%, transparent);
+}
+
+.catalog-overlay[data-placement="drawer"] .catalog-overlay-surface {
+  align-content: start;
+  width: 100%;
+  border-radius: var(--dn-radius-sm) var(--dn-radius-sm) 0 0;
+}
+
+.catalog-overlay-drawer-handle {
+  justify-self: center;
+  width: 24px;
+  height: 3px;
+  background: var(--dn-color-border-strong);
+}
+
+.catalog-overlay-surface .catalog-overlay-skeleton {
+  height: 0.5rem;
+}
+
+.catalog-overlay-surface .catalog-overlay-skeleton + .catalog-overlay-skeleton {
+  width: 70%;
+}
+
+.catalog-overlay[data-placement="popover"] {
+  align-content: center;
+  gap: 10px;
+}
+
+.catalog-overlay[data-placement="popover"] .catalog-overlay-surface {
+  width: fit-content;
+  max-width: min(100%, 12rem);
+}
+
+.catalog-overlay[data-placement="tooltip"] .catalog-overlay-surface {
+  width: fit-content;
+  padding: 4px 8px;
+  font-size: var(--dn-size-step-down-font);
+  line-height: var(--dn-size-step-down-line);
+}
+
+.catalog-overlay:is([data-placement="popover"], [data-placement="tooltip"])
+  .catalog-overlay-surface::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 12px;
+  height: 6px;
+  background: var(--dn-color-surface);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  content: "";
+  transform: translateX(-50%);
+}
