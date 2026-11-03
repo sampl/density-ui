@@ -130,6 +130,14 @@ const docsSearchIndex = createDocsSearchIndex(await getCollection("docs"));
     box-shadow: 0 18px 50px rgb(0 0 0 / 12%);
   }
   @media (max-width: 760px) {
+    :global(html) {
+      scroll-padding-top: 4.5rem;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      background: var(--background);
+    }
     .site-header-visual {
       padding: 0 12px;
     }

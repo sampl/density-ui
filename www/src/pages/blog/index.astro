@@ -42,6 +42,7 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
       }
     </ol>
     <CTA
+      actionHref="/contact/"
       heading="Get updates from Density"
       subtext="Subscribe for new posts on building complex user interfaces."
       actionLabel="Subscribe for updates"

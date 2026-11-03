@@ -1,11 +1,19 @@
 ---
 interface Props {
+  actionHref?: string;
   actionLabel?: string;
   heading: string;
   subtext?: string;
 }
 
-const { actionLabel = "Book a free call", heading, subtext } = Astro.props;
+const consultingHref = "https://productdesignforstartups.com/services";
+const {
+  actionHref = consultingHref,
+  actionLabel = "Book a free call",
+  heading,
+  subtext,
+} = Astro.props;
+const isConsultingLink = actionHref === consultingHref;
 ---
 
 <section class="cta">
@@ -13,7 +21,12 @@ const { actionLabel = "Book a free call", heading, subtext } = Astro.props;
     <h2 class="www-heading-2">{heading}</h2>
     {subtext && <p class="www-body">{subtext}</p>}
   </div>
-  <a class="www-button" href="/contact/">{actionLabel}</a>
+  <a
+    class="www-button"
+    href={actionHref}
+    target={isConsultingLink ? "_blank" : undefined}
+    rel={isConsultingLink ? "noopener noreferrer" : undefined}
+  >{actionLabel}</a>
 </section>
 
 <style>

@@ -19,7 +19,7 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
   - A static SVG mark.
   - An animated pixel-tile version (a React SVG that builds the all-caps Density name from reusable 10×10 pixel glyph data, replaying a randomized tile appearance on hover or keyboard focus) that lives in `PixelLogo.tsx`.
 
-- Mobile site navigation uses a hamburger popover with large, left-aligned primary website links and generous tap targets.
+- The mobile site header stays at the top while scrolling, keeping the hamburger menu within reach. Its popover uses large, left-aligned primary website links and generous tap targets.
 
 - This package overrides the repo root `@/*` alias so Astro, TypeScript, and IDEs resolve imports from `www/src`.
 
@@ -132,8 +132,9 @@ Indicators provide decorative dot or swatch markers for compact status UI. Legen
 
 ## Blog
 
-- Blog posts are Astro content-collection MDX entries.
+- Blog posts are Astro content-collection MDX entries. Their table of contents is visible on desktop and hidden on mobile.
 - Set `draft: true` to keep a post out of the index and generated post pages; published posts show metadata, author, and the shared docs table of contents.
+- Consulting links on blog and example pages open the Product Design for Startups services page in a new tab.
 
 ## React and deployment guardrails
 
