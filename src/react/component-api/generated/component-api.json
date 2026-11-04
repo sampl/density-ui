@@ -1403,6 +1403,12 @@
     {
       "name": "Input",
       "props": [
+        { "name": "childrenEnd", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "React.ReactNode"
+        },
         {
           "name": "emphasis",
           "required": false,
@@ -1901,6 +1907,84 @@
         { "name": "animationKey", "required": false, "type": "React.Key" },
         { "name": "value", "required": true, "type": "number" }
       ]
+    },
+    {
+      "name": "NumberInput",
+      "props": [
+        { "name": "childrenEnd", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        { "name": "className", "required": false, "type": "string" },
+        {
+          "name": "disabled",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"]
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "errorMessage",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "fieldOrientation",
+          "required": false,
+          "type": "FieldOrientation",
+          "values": ["vertical", "horizontal"]
+        },
+        { "name": "form", "required": false, "type": "string" },
+        { "name": "hint", "required": false, "type": "React.ReactNode" },
+        { "name": "id", "required": false, "type": "string" },
+        { "name": "label", "required": false, "type": "React.ReactNode" },
+        { "name": "max", "required": false, "type": "number" },
+        { "name": "min", "required": false, "type": "number" },
+        { "name": "name", "required": false, "type": "string" },
+        {
+          "name": "onValueChange",
+          "required": true,
+          "type": "(value: number | null) => void"
+        },
+        { "name": "placeholder", "required": false, "type": "string" },
+        {
+          "name": "readOnly",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"]
+        },
+        {
+          "name": "required",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"]
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        { "name": "step", "required": false, "type": "number" },
+        { "name": "value", "required": true, "type": "number" }
+      ],
+      "passthrough": { "sources": ["native"] }
     },
     {
       "name": "Pagination",
@@ -3291,6 +3375,12 @@
       "code": "function-or-object-prop",
       "component": "CheckboxGroup",
       "prop": "items",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "NumberInput",
+      "prop": "onValueChange",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     },
     {

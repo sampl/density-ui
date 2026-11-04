@@ -11,3 +11,6 @@ Single-line text entry.
 - Dark primary and secondary have the same filled background without a visible border. Light primary has a light background and border; secondary has a subtle background without a visible border.
 - Keyboard focus keeps its visible indicator.
 - Text inset follows the control size and theme padding factor.
+- Use the start and end slots for icons, text, or controls within the input border. Slot content sits beside the editable text, and interactive elements keep their own keyboard focus.
+- Add-on text and icons that inherit the slot color use the theme’s next lower contrast step.
+- Inputs with add-ons retain a preferred editing width in content-sized layouts and can shrink in narrower containers.

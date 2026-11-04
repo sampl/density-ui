@@ -1,0 +1,84 @@
+.dn-base-ui-input-frame {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--dn-size-current-gap) / 2);
+  min-width: 0;
+  min-height: var(--dn-size-current-height);
+  width: 100%;
+  padding-inline: calc(
+    var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor)
+  );
+  font-family: var(--dn-font-family);
+  font-size: var(--dn-size-current-font);
+  line-height: var(--dn-size-current-line);
+}
+
+.dn-base-ui-input-frame-slot {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  color: var(--dn-color-text-step-down);
+}
+
+.dn-base-ui-input-frame > input {
+  /* Preserve the input's preferred width when the layout sizes to its content. */
+  flex: 1 1 auto;
+  align-self: stretch;
+  min-width: 0;
+  width: auto;
+  height: auto;
+  padding-inline: 0;
+  padding-block: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.dn-base-ui-input-frame:has(> input:focus-visible) {
+  --dn-typable-background: var(
+    --dn-typable-focus-background,
+    var(--dn-color-typable-primary-focus-background)
+  );
+  --dn-typable-border: var(
+    --dn-typable-focus-border,
+    var(--dn-color-typable-primary-focus-border)
+  );
+  --dn-typable-foreground: var(
+    --dn-typable-focus-foreground,
+    var(--dn-color-typable-primary-focus-foreground)
+  );
+
+  outline: 1px solid var(--dn-color-focus);
+}
+
+.dn-base-ui-input-frame > input:focus-visible {
+  outline: none;
+}
+
+.dn-base-ui-input-frame:has(> input:disabled) {
+  --dn-typable-background: var(
+    --dn-typable-disabled-background,
+    var(--dn-color-typable-primary-disabled-background)
+  );
+  --dn-typable-border: var(
+    --dn-typable-disabled-border,
+    var(--dn-color-typable-primary-disabled-border)
+  );
+  --dn-typable-foreground: var(
+    --dn-typable-disabled-foreground,
+    var(--dn-color-typable-primary-disabled-foreground)
+  );
+
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.dn-base-ui-input-frame:has(> input[aria-invalid="true"]) {
+  border-color: var(--dn-color-destructive-foreground);
+}
+
+:where([data-dn-debug-mode] .dn-base-ui-input-frame > input)::placeholder {
+  color: var(--dn-color-debug) !important;
+  opacity: 1;
+}

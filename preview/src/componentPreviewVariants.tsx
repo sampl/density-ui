@@ -277,6 +277,26 @@ export function getComponentPreviewVariantRows(
   ];
   const textContentRow = getTextContentRow(id);
   if (textContentRow) rows.push(textContentRow);
+  if (id === "input")
+    rows.push({
+      label: "Add-ons",
+      values: [
+        { label: "Leading icon", props: { childrenStart: leadingIcon } },
+        { label: "Trailing text", props: { childrenEnd: ".com" } },
+        {
+          label: "Both sides",
+          props: { childrenStart: "https://", childrenEnd: ".com" },
+        },
+      ],
+    });
+  if (id === "number-input")
+    rows.push({
+      label: "Numeric content",
+      values: [
+        { label: "Decimal with unit", props: { childrenEnd: "px" } },
+        { label: "Empty", props: { initialValue: null, placeholder: "0" } },
+      ],
+    });
   if (
     [
       "accordion",

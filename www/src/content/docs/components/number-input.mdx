@@ -1,0 +1,32 @@
+---
+title: NumberInput
+description: Enter integers and decimals with optional display units and keyboard stepping.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import NumberInputExample from "@/components/examples/components/number-input/NumberInputExample";
+import numberInputExampleCode from "@/components/examples/components/number-input/NumberInputExample.tsx?raw";
+
+# NumberInput
+
+Use NumberInput for numeric values that users can type or adjust with the up and down arrow keys. Clearing the field passes `null` to `onValueChange`.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <NumberInputExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={numberInputExampleCode} />
+
+Set `min` and `max` to bound the value, and `step` to set the arrow-key increment. Use `childrenStart` or `childrenEnd` to show a unit such as px alongside the editable value.
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="NumberInput" />
+</Fragment>
+</DocsTabs>

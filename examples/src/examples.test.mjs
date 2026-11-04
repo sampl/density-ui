@@ -1003,7 +1003,7 @@ test("design editor groups its controls around a single landscape frame", () => 
       ),
       (label) => label.textContent,
     ),
-    ["X", "Y", "Opacity (%)", "Format"],
+    ["X", "Y", "W", "H", "Opacity", "Format"],
   );
   assert.doesNotMatch(sections[1].textContent, /Resizing/);
   const resizing = sections[1].querySelector(".dn-base-ui-toggle-group");
@@ -1024,19 +1024,25 @@ test("design editor groups its controls around a single landscape frame", () => 
     assert.ok(mode.querySelector("svg"));
     assert.equal(mode.textContent, "");
   }
-  const numbers = Array.from(
-    inspector.querySelectorAll('input[type="number"]'),
-  );
-  assert.deepEqual(
-    numbers.map((input) => input.value),
-    ["0", "80", "1440", "1024", "100"],
-  );
-  assert.ok(numbers.every((input) => input.readOnly));
-  assert.equal(numbers.at(-1).min, "0");
-  assert.equal(numbers.at(-1).max, "100");
+  const labels = Array.from(inspector.querySelectorAll("label"));
+  for (const [name, value, unit] of [
+    ["X", 0, "px"],
+    ["Y", 80, "px"],
+    ["W", 1440, "px"],
+    ["H", 1024, "px"],
+    ["Opacity", 100, "%"],
+  ]) {
+    const input = labels.find((label) => label.textContent === name)?.control;
+    assert.equal(input?.value, new Intl.NumberFormat().format(value));
+    assert.ok(input.readOnly);
+    assert.equal(input.nextElementSibling?.textContent, unit);
+  }
+  const opacityBounds = sections[2].querySelector('input[type="number"]');
+  assert.equal(opacityBounds?.min, "0");
+  assert.equal(opacityBounds.max, "100");
 
   const inputs = inspector.querySelectorAll(
-    '.dn-base-ui-input, [role="combobox"]',
+    '.dn-base-ui-input, .dn-base-ui-input-frame, [role="combobox"]',
   );
   assert.equal(inputs.length, 7);
   for (const input of inputs) {

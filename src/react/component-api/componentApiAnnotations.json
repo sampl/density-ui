@@ -478,6 +478,17 @@
       }
     }
   },
+  "NumberInput": {
+    "props": {
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": { "emphasis": ["renderedAs"], "size": ["renderedAs"] }
+    }
+  },
   "Panel": {
     "props": {
       "border": {

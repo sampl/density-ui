@@ -32,6 +32,8 @@ const allowedDeclarations = new Set([
   "components/ToggleGroup/ToggleGroup.css:border-radius",
   "charts/shared/Chart.css:border",
   "charts/shared/Chart.css:border-radius",
+  // The frame owns the border; its editable input resets the native border.
+  "shared/InputFrame.css:border",
 ]);
 
 const findCssFiles = async (directory) => {

@@ -9,6 +9,7 @@ import {
   Input,
   Label,
   ListItem,
+  NumberInput,
   Panel,
   ScrollArea,
   Select,
@@ -605,24 +606,56 @@ export default function DesignEditorExample() {
           <Separator />
           <Panel role="group" aria-label="Position">
             <Label title>Position</Label>
-            <View orientation="horizontal" padding={false}>
+            <View
+              className="design-example-numeric-row"
+              layout="grid"
+              padding={false}
+            >
               <Field label="X" orientation="horizontal" size="sm">
-                <Input type="number" size="sm" value={0} readOnly />
+                <NumberInput
+                  size="sm"
+                  value={0}
+                  onValueChange={() => {}}
+                  readOnly
+                  childrenEnd="px"
+                />
               </Field>
               <Field label="Y" orientation="horizontal" size="sm">
-                <Input type="number" size="sm" value={80} readOnly />
+                <NumberInput
+                  size="sm"
+                  value={80}
+                  onValueChange={() => {}}
+                  readOnly
+                  childrenEnd="px"
+                />
               </Field>
             </View>
           </Panel>
           <Separator />
           <Panel role="group" aria-label="Layout">
             <Label title>Layout</Label>
-            <View orientation="horizontal" padding={false}>
-              <Field label="W">
-                <Input type="number" size="sm" value={1440} readOnly />
+            <View
+              className="design-example-numeric-row"
+              layout="grid"
+              padding={false}
+            >
+              <Field label="W" orientation="horizontal" size="sm">
+                <NumberInput
+                  size="sm"
+                  value={1440}
+                  onValueChange={() => {}}
+                  readOnly
+                  childrenEnd="px"
+                />
               </Field>
-              <Field label="H">
-                <Input type="number" size="sm" value={1024} readOnly />
+              <Field label="H" orientation="horizontal" size="sm">
+                <NumberInput
+                  size="sm"
+                  value={1024}
+                  onValueChange={() => {}}
+                  readOnly
+                  childrenEnd="px"
+                />
               </Field>
             </View>
             <ToggleGroup aria-label="Resizing" size="sm" value={["fixed"]}>
@@ -640,14 +673,15 @@ export default function DesignEditorExample() {
           <Separator />
           <Panel role="group" aria-label="Appearance">
             <Label title>Appearance</Label>
-            <Field label="Opacity (%)" orientation="horizontal" size="sm">
-              <Input
-                type="number"
+            <Field label="Opacity" orientation="horizontal" size="sm">
+              <NumberInput
                 size="sm"
                 min={0}
                 max={100}
                 value={100}
+                onValueChange={() => {}}
                 readOnly
+                childrenEnd="%"
               />
             </Field>
           </Panel>

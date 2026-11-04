@@ -12,11 +12,13 @@ import InputEmphasisExample from "@/components/examples/components/input/InputEm
 import InputErrorExample from "@/components/examples/components/input/InputErrorExample";
 import InputSizeExample from "@/components/examples/components/input/InputSizeExample";
 import InputFieldExample from "@/components/examples/components/input/InputFieldExample";
+import InputAddOnsExample from "@/components/examples/components/input/InputAddOnsExample";
 import inputExampleCode from "@/components/examples/components/input/InputExample.tsx?raw";
 import inputEmphasisExampleCode from "@/components/examples/components/input/InputEmphasisExample.tsx?raw";
 import inputErrorExampleCode from "@/components/examples/components/input/InputErrorExample.tsx?raw";
 import inputSizeExampleCode from "@/components/examples/components/input/InputSizeExample.tsx?raw";
 import inputFieldExampleCode from "@/components/examples/components/input/InputFieldExample.tsx?raw";
+import inputAddOnsExampleCode from "@/components/examples/components/input/InputAddOnsExample.tsx?raw";
 
 import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
@@ -31,6 +33,16 @@ The input wraps Base UI's input component with Density's shared control attribut
 </InteractiveExampleWrapper>
 
 <CodeBlock code={inputExampleCode} />
+
+## Add-ons
+
+Use `childrenStart` and `childrenEnd` for content alongside the editable value inside the field border.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <InputAddOnsExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={inputAddOnsExampleCode} />
 
 ## Field
 

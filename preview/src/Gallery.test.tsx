@@ -132,6 +132,26 @@ describe("Gallery", () => {
   });
 
   it.each([
+    ["input", "Project name"],
+    ["number-input", "Width in pixels"],
+  ])("shows visible labels for %s field orientations", (id, label) => {
+    window.location.hash = `#${id}`;
+    render(<Gallery />);
+
+    const row = within(screen.getByLabelText("fieldOrientation"));
+    expect(row.getAllByText(label, { selector: "label" })).toHaveLength(2);
+    expect(
+      row
+        .getAllByRole("textbox", { name: label })
+        .map((control) =>
+          control
+            .closest(".dn-base-ui-field")
+            ?.getAttribute("data-dn-field-orientation"),
+        ),
+    ).toEqual(expect.arrayContaining(["horizontal", "vertical"]));
+  });
+
+  it.each([
     ["checkbox", "Cards", "checkbox"],
     ["checkbox-group", "card", "checkbox"],
     ["radio-group", "card", "radio"],

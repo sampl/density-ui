@@ -210,7 +210,18 @@ export default function getComponentDefaultProps(
         subtitle: "Supporting section details",
       };
     case "input":
+      if (variantProps.fieldOrientation)
+        return { value: "Value", label: "Project name", readOnly: true };
       return { value: "Value", "aria-label": "Input" };
+    case "number-input":
+      return {
+        min: 0,
+        max: 100,
+        step: 0.5,
+        ...(variantProps.fieldOrientation
+          ? { label: "Width in pixels" }
+          : { "aria-label": "Width in pixels" }),
+      };
     case "list-item":
       return { title: "List item", subtitle: "Supporting text" };
     case "navigation":

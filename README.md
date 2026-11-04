@@ -78,6 +78,8 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - ScrollArea gallery examples have a bounded viewport and content that overflows along the demonstrated axes, including horizontal and both-axis scrolling.
 - Checkbox, CheckboxGroup, and RadioGroup gallery pages show interactive option cards with a selected option and a disabled option.
 - Input, Textarea, ChatInput, Combobox, Field, and Command gallery pages compare prefilled text, placeholder text, and empty entry.
+- Input and NumberInput gallery examples show content at the start and end of the field. NumberInput supports numeric editing and arrow-key adjustments, with optional display units alongside the value.
+- Input and NumberInput add-ons use the theme’s step-down text color for inherited text and icons.
 - Gallery page headers pair the category/component breadcrumb with component search, a light, dark, or system color mode selector, and a debug mode toggle. A generously spaced separator divides the header from the previews, and each page retains an accessible heading.
 - Variant headings and value captions use monospace. Compact variant headings occupy a fixed left column beside their examples on desktop and stack above them on mobile.
 - Text-entry controls use primary emphasis when no emphasis scope is present; ancestor emphasis still applies unless the control overrides it.
@@ -137,6 +139,10 @@ Apps consume compiled exports; rebuild the package after source changes. Dev/bui
 ## TODO
 
 ### Later
+
+Form controls:
+
+- Add a drag-to-adjust scrub area to NumberInput, such as dragging its unit indicator to change the value.
 
 Packaging and delivery:
 

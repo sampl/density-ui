@@ -6,11 +6,13 @@ import {
   Command,
   Input,
   Label,
+  NumberInput,
   Panel,
   RadioGroup,
   Separator,
   Skeleton,
   View,
+  type NumberInputProps,
 } from "density-ui/react";
 import getComponentDefaultProps, {
   selectionItems,
@@ -60,6 +62,16 @@ export function ComponentPreview({ id }: { id: string }) {
         const isButtonColorMatrix =
           id === "button" && variant.label === "color";
         const hasLeadingIconInstances = variant.label === "Leading icon";
+        const hasFramedTextInstances =
+          id === "number-input" ||
+          (id === "input" && variant.label === "Add-ons");
+        const instanceWidth = hasLeadingIconInstances
+          ? "24rem"
+          : hasScrollAreaInstances
+            ? "18rem"
+            : hasFramedTextInstances
+              ? "12rem"
+              : undefined;
         const isChoiceCardPreview =
           (id === "checkbox" && variant.label === "Cards") ||
           ((id === "checkbox-group" || id === "radio-group") &&
@@ -103,17 +115,15 @@ export function ComponentPreview({ id }: { id: string }) {
                   key={value.label}
                   padding={false}
                   style={
-                    hasLeadingIconInstances
-                      ? { minWidth: 0, width: "min(100%, 24rem)" }
-                      : hasScrollAreaInstances
-                        ? { minWidth: 0, width: "min(100%, 18rem)" }
-                        : hasFadeInstances
-                          ? fadePreviewStyle
-                          : hasWideInstances
-                            ? { flex: "1 1 100%", minWidth: 0 }
-                            : isButtonColorMatrix
-                              ? { minWidth: 0, width: "auto" }
-                              : { minWidth: "max-content", width: "auto" }
+                    instanceWidth
+                      ? { minWidth: 0, width: `min(100%, ${instanceWidth})` }
+                      : hasFadeInstances
+                        ? fadePreviewStyle
+                        : hasWideInstances
+                          ? { flex: "1 1 100%", minWidth: 0 }
+                          : isButtonColorMatrix
+                            ? { minWidth: 0, width: "auto" }
+                            : { minWidth: "max-content", width: "auto" }
                   }
                 >
                   <Label
@@ -125,7 +135,13 @@ export function ComponentPreview({ id }: { id: string }) {
                   </Label>
                   {id === "command" ? (
                     <CommandPreviewFixture {...value.props} />
-                  ) : variant.label === "Text content" && id !== "combobox" ? (
+                  ) : id === "number-input" ? (
+                    <NumberInputPreview
+                      {...getComponentDefaultProps(id, value.props)}
+                      {...value.props}
+                    />
+                  ) : (variant.label === "Text content" && id !== "combobox") ||
+                    (variant.label === "Add-ons" && id === "input") ? (
                     <TextEntryPreview id={id} {...value.props} />
                   ) : isChoiceCardPreview ? (
                     <ChoiceCardPreview
@@ -178,10 +194,14 @@ function TextEntryPreview({
   id,
   initialValue = "",
   placeholder,
+  childrenStart,
+  childrenEnd,
 }: {
   id: string;
   initialValue?: string;
   placeholder?: string;
+  childrenStart?: React.ReactNode;
+  childrenEnd?: React.ReactNode;
 }) {
   const [value, setValue] = React.useState(initialValue);
   const textProps = {
@@ -195,7 +215,20 @@ function TextEntryPreview({
   return React.createElement(componentPreviewRegistry[id], {
     ...componentProps,
     ...(id === "field" ? { children: <Input {...textProps} /> } : textProps),
+    ...(id === "input" && (childrenStart != null || childrenEnd != null)
+      ? { childrenStart, childrenEnd }
+      : {}),
   });
+}
+
+function NumberInputPreview({
+  initialValue = 24.5,
+  ...props
+}: Omit<NumberInputProps, "value" | "onValueChange"> & {
+  initialValue?: number | null;
+}) {
+  const [value, setValue] = React.useState(initialValue);
+  return <NumberInput {...props} value={value} onValueChange={setValue} />;
 }
 
 function ChoiceCardPreview({ card, radio }: { card: boolean; radio: boolean }) {

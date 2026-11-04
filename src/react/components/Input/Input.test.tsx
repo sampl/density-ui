@@ -1,6 +1,7 @@
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { createRef } from "react";
 import {
   Input,
   type InputProps,
@@ -11,6 +12,54 @@ import {
 } from "../../index";
 
 describe("Input", () => {
+  it("renders adornments alongside the editable control and keeps its field semantics", async () => {
+    const user = userEvent.setup();
+    const ref = createRef<HTMLInputElement>();
+    const onClear = vi.fn();
+    render(
+      <Input
+        ref={ref}
+        id="distance"
+        label="Distance"
+        errorMessage="Enter a distance"
+        className="distance"
+        childrenStart={<span>km</span>}
+        childrenEnd={<button onClick={onClear}>Clear</button>}
+      />,
+    );
+
+    const input = screen.getByRole("textbox", { name: "Distance" });
+    expect(ref.current).toBe(input);
+    expect(input.id).toBe("distance");
+    expect(input.classList.contains("distance")).toBe(true);
+    expect(input.getAttribute("aria-invalid")).toBe("true");
+    expect(input.parentElement?.contains(screen.getByText("km"))).toBe(true);
+    await user.click(screen.getByText("Distance"));
+    expect(document.activeElement).toBe(input);
+    const button = screen.getByRole("button", { name: "Clear" });
+    await user.tab();
+    expect(document.activeElement).toBe(button);
+    await user.keyboard("{Enter}");
+    expect(onClear).toHaveBeenCalledOnce();
+  });
+
+  it("retains the editable node and its value when a conditional slot empties", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(
+      <Input aria-label="Search" childrenEnd={<span>Clear</span>} />,
+    );
+    const input = screen.getByRole<HTMLInputElement>("textbox", {
+      name: "Search",
+    });
+    await user.type(input, "Density");
+
+    rerender(<Input aria-label="Search" childrenEnd={null} />);
+
+    expect(screen.getByRole("textbox", { name: "Search" })).toBe(input);
+    expect(document.activeElement).toBe(input);
+    expect(input.value).toBe("Density");
+  });
+
   it("keeps text-entry spacing intrinsic in the public APIs", () => {
     expectTypeOf<InputProps>().not.toHaveProperty("padding");
     expectTypeOf<TextareaProps>().not.toHaveProperty("padding");

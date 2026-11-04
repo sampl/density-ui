@@ -160,6 +160,9 @@
 .design-example-sidebar {
   overflow: auto;
 }
+.design-example-numeric-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .design-example-file-header {
   grid-template-columns: auto minmax(0, 1fr) auto;
 }

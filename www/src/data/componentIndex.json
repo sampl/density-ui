@@ -2272,11 +2272,12 @@
     }
   },
   {
-    "id": "number-field",
-    "name": "NumberField",
+    "id": "number-input",
+    "aliases": ["number field"],
+    "name": "NumberInput",
     "category": "Forms",
-    "status": "planned",
-    "densityDocsUrl": null,
+    "status": "built",
+    "densityDocsUrl": "/docs/components/number-input/",
     "external": {
       "shadcn": null,
       "baseUi": "https://base-ui.com/react/components/number-field",
