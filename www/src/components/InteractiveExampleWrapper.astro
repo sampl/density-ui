@@ -325,6 +325,7 @@ const isCatalog = presentation === "catalog";
     color: white;
     opacity: 0;
     text-decoration: none;
+    transition: opacity 200ms ease;
   }
 
   .component-example-preview-button {
@@ -337,7 +338,7 @@ const isCatalog = presentation === "catalog";
     font-size: var(--text-size-sm);
     font-weight: 500;
     opacity: 0;
-    transition: opacity 200ms ease 200ms;
+    transition: opacity 200ms ease;
   }
 
   .component-example-shell-preview:hover .component-example-preview-link,
@@ -354,6 +355,13 @@ const isCatalog = presentation === "catalog";
   .component-example-preview-link:focus-visible {
     outline: 2px solid white;
     outline-offset: -6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .component-example-preview-link,
+    .component-example-preview-button {
+      transition: none;
+    }
   }
 
   .component-example-toolbar {

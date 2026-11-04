@@ -10,6 +10,8 @@ const allowedDeclarations = new Set([
   "components/Badge/Badge.css:border",
   "components/ButtonGroup/ButtonGroup.css:border-radius",
   "components/Checkbox/Checkbox.css:box-shadow",
+  // Content resets native hr borders so its background hairline stays consistent.
+  "components/Content/Content.css:border",
   // Content owns rounded code-block anatomy for arbitrary nested prose markup.
   "components/Content/Content.css:border-radius",
   "components/Field/Field.css:box-shadow",

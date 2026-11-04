@@ -110,7 +110,7 @@ if (!cardHref || !cardTitle) {
     overflow: hidden;
     transition:
       border-color 120ms ease,
-      box-shadow 120ms ease,
+      box-shadow 200ms ease,
       transform 120ms ease;
   }
 
@@ -123,6 +123,12 @@ if (!cardHref || !cardTitle) {
   .example-card:focus-within {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .example-card {
+      transition: none;
+    }
   }
 
   .example-card-media {

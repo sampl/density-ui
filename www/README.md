@@ -64,7 +64,7 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 
 - Shared example previews can optionally set a minimum content width.
 - Demos use the available width at or above that minimum and uniformly scale down below it, with pointer interactions controlled per preview.
-- Non-interactive previews that link to an example detail page dim on hover and show a centered eye-icon Preview link.
+- Linked, non-interactive previews fade in a dimming overlay and centered eye-icon Preview link on hover or keyboard focus. Card shadows fade in and out on hover. These changes are instant with reduced motion enabled.
 - Component docs use a full-width, generously padded neutral `data-dn-depth="2"` surface without an extra `Panel` around each component.
 - The component catalog uses the same surface in a compact centered layout.
 - Non-doc previews opt out with `showSurface={false}`.
