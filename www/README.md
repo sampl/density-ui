@@ -105,7 +105,7 @@ Indicators provide decorative dot or swatch markers for compact status UI. Legen
 - Progress demos use partial determinate values with a single indeterminate example; depth surfaces provide both background and readable default text color.
 - Chart demos use deterministic generated data, with generators kept beside their examples so the data remains reproducible.
 
-- Style and Panel docs describe Density size and emphasis scopes: ancestor `data-dn-size` and `data-dn-emphasis` values apply to size-aware components and clickable or typable descendants in the same light DOM, while explicit child attributes override the scope.
+- Style and View docs describe Density size and emphasis scopes: ancestor `data-dn-size` and `data-dn-emphasis` values apply to size-aware components and clickable or typable descendants in the same light DOM, while explicit child attributes override the scope.
 - Ghost-secondary and ghost-tertiary keep ghost-primary clickable treatment while using secondary and tertiary foreground colors.
 - Docs must call out that React portals and Shadow DOM form scope boundaries and show explicit override examples.
 

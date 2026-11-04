@@ -11,7 +11,26 @@ describe("View", () => {
     expect(view.getAttribute("data-dn-orientation")).toBe("vertical");
     expect(view.getAttribute("data-dn-padding")).toBeNull();
     expect(view.hasAttribute("data-dn-gap")).toBe(false);
+    expect(view.hasAttribute("data-dn-border")).toBe(false);
     expect(view.style.width).toBe("100%");
+  });
+
+  it.each(["none", "border"] as const)("renders border=%s", (border) => {
+    const { container } = render(<View border={border} />);
+
+    expect(container.firstElementChild?.getAttribute("data-dn-border")).toBe(
+      border,
+    );
+  });
+
+  it("preserves an explicit border data attribute", () => {
+    const { container } = render(
+      <View border="none" data-dn-border="border" />,
+    );
+
+    expect(container.firstElementChild?.getAttribute("data-dn-border")).toBe(
+      "border",
+    );
   });
 
   it("allows callers to override its default width", () => {

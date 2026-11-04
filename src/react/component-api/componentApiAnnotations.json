@@ -701,6 +701,9 @@
       "align": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-align" }
       },
+      "border": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
+      },
       "depth": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
       },
@@ -728,6 +731,7 @@
     "requirements": {
       "props": {
         "align": ["renderedAs"],
+        "border": ["renderedAs"],
         "depth": ["renderedAs"],
         "emphasis": ["renderedAs"],
         "gap": ["renderedAs"],

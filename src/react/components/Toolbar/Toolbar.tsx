@@ -5,6 +5,7 @@ import type {
   DensityPadding,
   DensitySize,
 } from "../../../core/index";
+import { View } from "../View/View";
 
 export type ToolbarProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
@@ -61,20 +62,23 @@ export const Toolbar = React.forwardRef<HTMLDivElement, ToolbarProps>(
     } = props;
 
     return (
-      <div
+      <View
         ref={ref}
-        data-dn-border={border}
-        data-dn-depth={depth}
-        data-dn-padding={padding ? undefined : "false"}
-        data-dn-size={size}
+        border={border}
+        depth={depth}
+        gap="none"
+        layout="grid"
+        orientation={orientation}
+        padding={padding}
+        size={size}
         style={{
+          // The slots are placed explicitly. Preserve row auto-flow for any
+          // implicit tracks while View uses orientation to set its grid flow.
+          gridAutoFlow: "row",
           ...style,
           ...(orientation === "horizontal"
             ? horizontalRootStyle
             : verticalRootStyle),
-          padding: padding
-            ? "calc(var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor))"
-            : 0,
         }}
         {...toolbarProps}
       >
@@ -126,7 +130,7 @@ export const Toolbar = React.forwardRef<HTMLDivElement, ToolbarProps>(
             {childrenEnd}
           </div>
         ) : null}
-      </div>
+      </View>
     );
   },
 );

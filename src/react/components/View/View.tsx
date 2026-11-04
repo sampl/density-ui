@@ -1,6 +1,7 @@
 import * as React from "react";
 import type {
   DensityAlignment,
+  DensityBorder,
   DensityDepth,
   DensityEmphasis,
   DensityGap,
@@ -13,6 +14,7 @@ import type {
 } from "../../../core/index";
 
 export type ViewAlign = DensityAlignment;
+export type ViewBorder = DensityBorder;
 export type ViewDepth = DensityDepth;
 export type ViewEmphasis = DensityEmphasis;
 export type ViewGap = DensityGap;
@@ -25,6 +27,7 @@ export type ViewHoverVisibility = DensityHoverVisibility;
 
 export type ViewProps = React.HTMLAttributes<HTMLDivElement> & {
   align?: ViewAlign;
+  border?: ViewBorder;
   depth?: ViewDepth;
   emphasis?: ViewEmphasis;
   gap?: ViewGap;
@@ -40,6 +43,7 @@ export type ViewProps = React.HTMLAttributes<HTMLDivElement> & {
 export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
   {
     align,
+    border,
     depth,
     emphasis,
     gap,
@@ -59,6 +63,7 @@ export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
     <div
       ref={ref}
       data-dn-align={align}
+      data-dn-border={border}
       data-dn-depth={depth}
       data-dn-emphasis={emphasis}
       data-dn-gap={gap}

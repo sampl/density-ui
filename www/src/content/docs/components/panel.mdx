@@ -34,7 +34,7 @@ When `scroll` is enabled, `scrollAnchor="bottom"` starts a transcript at its lat
 
 <DocsTabs>
 <Fragment slot="documentation">
-Panel is a native div wrapper for flexbox layout surfaces. Use it to group related content, choose a Density depth, control padding, and optionally show a standard border. Its `size` and `emphasis` attributes can also establish Density scopes for size-aware components and interaction primitives in the Panel's light DOM.
+Panel uses [View](/docs/components/view/) to group related content and adds optional scrolling and dismissal. It defaults to vertical flex, depth 1, padding enabled, and no border.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <PanelExample client:load />
@@ -64,15 +64,13 @@ Set `dismissable` to show a Close control. Handle `onDismiss` to remove the Pane
 
 ## Size and emphasis scopes
 
-Use a Panel to set shared context for the size-aware components, clickables, and typables it contains. Descendants inherit the Panel's size and emphasis unless they set their own attribute.
+Panel follows the [View scoping rules](/docs/components/view/#emphasis).
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <PanelScopeExample client:load />
 </InteractiveExampleWrapper>
 
 <CodeBlock code={panelScopeExampleCode} />
-
-Scopes apply only within the Panel's light DOM. They do not cross React portals or Shadow DOM, so popup and overlay content must receive explicit context or be rendered by an overlay component that forwards it.
 
 ## Size
 
@@ -92,7 +90,7 @@ Scopes apply only within the Panel's light DOM. They do not cross React portals 
 
 ## Border
 
-Set `border="border"` to give the Panel the standard layout-safe Density outline. Set `border="none"` or omit it for no outline.
+Panel defaults to `border="none"` and accepts the [View border values](/docs/components/view/#border).
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <PanelBorderExample client:load />

@@ -2904,6 +2904,13 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-align" }
         },
         {
+          "name": "border",
+          "required": false,
+          "type": "\"none\" | \"border\"",
+          "values": ["none", "border"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
+        },
+        {
           "name": "depth",
           "required": false,
           "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",

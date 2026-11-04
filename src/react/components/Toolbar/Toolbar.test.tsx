@@ -19,10 +19,9 @@ describe("Toolbar", () => {
     expect(toolbar.getAttribute("data-dn-border")).toBe("none");
     expect(toolbar.hasAttribute("data-dn-size")).toBe(false);
     expect(toolbar.getAttribute("aria-label")).toBe("Document actions");
-    expect(toolbar?.getAttribute("data-dn-padding")).toBeNull();
-    expect(toolbar.style.padding).toBe(
-      "calc(var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor))",
-    );
+    expect(toolbar.getAttribute("data-dn-padding")).toBeNull();
+    expect(toolbar.getAttribute("data-dn-layout")).toBe("grid");
+    expect(toolbar.style.padding).toBe("");
     expect(toolbar.style.gridTemplateColumns).toBe("1fr auto 1fr");
     expect(toolbar.style.gridTemplateRows).toBe("");
 
@@ -85,7 +84,23 @@ describe("Toolbar", () => {
     expect(toolbar.getAttribute("data-dn-border")).toBe("border");
     expect(toolbar.getAttribute("data-dn-padding")).toBe("false");
     expect(toolbar.getAttribute("data-dn-size")).toBe("lg");
-    expect(toolbar.style.padding).toBe("0px");
+    expect(toolbar.style.padding).toBe("");
+  });
+
+  it("allows caller padding while retaining the toolbar grid", () => {
+    render(
+      <Toolbar
+        aria-label="Document actions"
+        childrenMiddle="Middle tools"
+        style={{ gridTemplateColumns: "1fr", padding: "4px", width: "50%" }}
+      />,
+    );
+
+    const toolbar = screen.getByLabelText("Document actions");
+    expect(toolbar.style.padding).toBe("4px");
+    expect(toolbar.style.gridTemplateColumns).toBe("1fr auto 1fr");
+    expect(toolbar.style.width).toBe("100%");
+    expect(screen.getByText("Middle tools").style.gridColumn).toBe("2");
   });
 
   it("does not introduce a depth scope inside an emphasis scope", () => {

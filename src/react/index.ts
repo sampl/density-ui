@@ -232,6 +232,7 @@ export type { PaginationProps } from "./components/Pagination/Pagination";
 export { View } from "./components/View/View";
 export type {
   ViewAlign,
+  ViewBorder,
   ViewDepth,
   ViewEmphasis,
   ViewGap,

@@ -11,6 +11,7 @@ import ViewExample from "@/components/examples/components/view/ViewExample";
 import ViewLayoutExample from "@/components/examples/components/view/ViewLayoutExample";
 import ViewOrientationExample from "@/components/examples/components/view/ViewOrientationExample";
 import ViewPaddingExample from "@/components/examples/components/view/ViewPaddingExample";
+import ViewBorderExample from "@/components/examples/components/view/ViewBorderExample";
 import ViewGapExample from "@/components/examples/components/view/ViewGapExample";
 import ViewJustifyExample from "@/components/examples/components/view/ViewJustifyExample";
 import ViewAlignExample from "@/components/examples/components/view/ViewAlignExample";
@@ -22,6 +23,7 @@ import viewExampleCode from "@/components/examples/components/view/ViewExample.t
 import viewLayoutExampleCode from "@/components/examples/components/view/ViewLayoutExample.tsx?raw";
 import viewOrientationExampleCode from "@/components/examples/components/view/ViewOrientationExample.tsx?raw";
 import viewPaddingExampleCode from "@/components/examples/components/view/ViewPaddingExample.tsx?raw";
+import viewBorderExampleCode from "@/components/examples/components/view/ViewBorderExample.tsx?raw";
 import viewGapExampleCode from "@/components/examples/components/view/ViewGapExample.tsx?raw";
 import viewJustifyExampleCode from "@/components/examples/components/view/ViewJustifyExample.tsx?raw";
 import viewAlignExampleCode from "@/components/examples/components/view/ViewAlignExample.tsx?raw";
@@ -34,15 +36,13 @@ import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
 # View
 
-A View is a React convenience wrapper for common layout options such as background, color, padding, gap, and alignment.
+A View is a React layout and surface primitive. Panel and Toolbar use it for shared styling.
 
 <DocsTabs>
 <Fragment slot="documentation">
 You can still lay out components with Tailwind, raw CSS, or any other approach. View simply encourages you to use Density's size and emphasis system, especially its inheritable CSS properties.
 
-Views have a property called `depth`, which essentially sets their background color. Use depth to subtly distinguish Views from each other.
-
-View defaults to a padded vertical flexbox stack. Use it to choose flexbox or grid layout, control orientation, spacing, alignment, wrapping, depth, and emphasis without local layout styles.
+View defaults to a padded vertical flexbox stack. Use it to choose flexbox or grid layout and control orientation, spacing, alignment, wrapping, border, depth, and emphasis.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <ViewExample client:load />
@@ -74,13 +74,23 @@ Set the primary flex direction or grid auto-flow direction.
 
 ## Padding
 
-View uses size-derived padding by default. Set `padding={false}` to make that View flush without changing descendant padding.
+View uses size-derived padding by default. Set `padding={false}` to make that View flush without changing descendant padding. A CSS class or inline style can override the padding on View, Panel, or Toolbar.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <ViewPaddingExample client:load />
 </InteractiveExampleWrapper>
 
 <CodeBlock code={viewPaddingExampleCode} />
+
+## Border
+
+Set `border="border"` to draw the standard Density outline without affecting layout. Use `border="none"` to clear the outline. Omitting the prop leaves the outline alone.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ViewBorderExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={viewBorderExampleCode} />
 
 ## Gap
 
@@ -124,7 +134,7 @@ Set `wrap` for horizontal flex layouts whose children may continue onto another 
 
 ## Depth
 
-Set depth when a View needs a Density surface.
+Set depth when a View needs a themed background and foreground. Omit depth to inherit the surrounding surface context.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <ViewDepthExample client:load />
@@ -134,7 +144,9 @@ Set depth when a View needs a Density surface.
 
 ## Emphasis
 
-Set emphasis to establish context for clickable and typable descendants in the View's light DOM.
+Set `size` to establish context for size-aware descendants, or `emphasis` to establish context for clickable and typable descendants. A descendant can override the inherited scope by setting its own value.
+
+Scopes apply within the View's light DOM. React portals and Shadow DOM form scope boundaries, so pass the intended value explicitly to content rendered across a boundary.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <ViewEmphasisExample client:load />

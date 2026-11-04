@@ -69,7 +69,7 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
     return (
       <View
         ref={ref}
-        data-dn-border={border}
+        border={border}
         depth={depth}
         emphasis={emphasis}
         gap={gap}

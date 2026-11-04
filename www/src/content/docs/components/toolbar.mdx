@@ -1,6 +1,6 @@
 ---
 title: Toolbar
-description: Use Density's generic three-slot layout bar for horizontal controls.
+description: Arrange controls in a three-slot horizontal or vertical Toolbar.
 ---
 
 import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
@@ -20,7 +20,7 @@ import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
 # Toolbar
 
-Toolbar is a native div wrapper for three-part horizontal control layouts. Use `childrenStart`, `children`, and `childrenEnd` to place arbitrary content into start, centered middle, and end slots.
+Toolbar uses [View](/docs/components/view/) to lay out controls horizontally or vertically. Use `childrenStart`, `childrenMiddle`, and `childrenEnd` to place content in the start, middle, and end tracks. Toolbar defaults to horizontal layout, inherited size and depth, padding enabled, and no border.
 
 <DocsTabs>
 <Fragment slot="documentation">
