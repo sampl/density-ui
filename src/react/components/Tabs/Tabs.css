@@ -66,6 +66,7 @@
   min-width: 0;
   padding: 0
     calc(var(--dn-size-current-height) * 0.3125 * var(--dn-padding-factor));
+  text-align: start;
   width: fit-content;
   max-width: 24rem;
 }
@@ -235,7 +236,6 @@
   border-block-end-color: transparent;
   font-weight: 400;
   overflow: hidden;
-  text-align: start;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

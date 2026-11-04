@@ -14,7 +14,11 @@ export type BreadcrumbProps = {
 
 export function Breadcrumb({ items, size }: BreadcrumbProps) {
   return (
-    <nav aria-label="Breadcrumb" data-dn-size={size}>
+    <nav
+      aria-label="Breadcrumb"
+      className="dn-base-ui-breadcrumb-nav"
+      data-dn-size={size}
+    >
       <ol className="dn-base-ui-breadcrumb" data-dn-emphasis="primary">
         {items.map((item, index) => {
           const isCurrent = index === items.length - 1;

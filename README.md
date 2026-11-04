@@ -28,6 +28,8 @@ export function Search() {
 
 Core-only applications import `density-ui/core.css` and optionally `density-ui/core`. Core imports do not load React, component code, browser globals, or lint tools. JavaScript imports never apply the global reset implicitly. The global stylesheet includes the normalize reset, Modern and Acid themes, shared mechanics, and primitives. React CSS contains component anatomy styles. Check integration with existing global styles, nested theme scopes, and portals; size and emphasis do not inherit across portals.
 
+Native links inside a Density theme, color mode, or depth scope inherit the surrounding text color and keep their browser underline and focus indicator. Custom link styles can override the inherited color.
+
 ## Public modules
 
 Use explicit entrypoints; there is no root component barrel.

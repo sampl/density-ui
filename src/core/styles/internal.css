@@ -42,6 +42,12 @@
   color-scheme: dark;
 }
 
+/* Scoped native links follow the surrounding text. Author link styles can override this. */
+:where([data-dn-theme], [data-dn-color-mode], [data-dn-depth])
+  :where(a:any-link) {
+  color: inherit;
+}
+
 :where([data-dn-color="destructive"]) {
   --dn-color-current-background: var(--dn-color-destructive-background);
   --dn-color-current-border: var(--dn-color-destructive-border);

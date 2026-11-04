@@ -1,3 +1,4 @@
+// cspell:ignore Mbps precip
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
@@ -33,17 +34,21 @@ test("catalog includes the intended public and secret examples", () => {
     [
       { id: "code-editor-ide", secret: false },
       { id: "digital-audio-workstation", secret: true },
+      { id: "company-wiki", secret: true },
       { id: "video-editor", secret: true },
       { id: "stock-trading-tool", secret: false },
       { id: "ai-chat-app", secret: false },
       { id: "metrics-dashboard", secret: false },
+      { id: "home-automation", secret: true },
       { id: "content-dashboard-cms", secret: true },
       { id: "database-administration", secret: true },
       { id: "settings-page", secret: true },
       { id: "onboarding-wizard", secret: true },
+      { id: "saas-login", secret: true },
       { id: "kanban-board", secret: true },
       { id: "map-explorer", secret: true },
       { id: "design-editor", secret: true },
+      { id: "web-browser", secret: true },
     ],
   );
   assert.deepEqual(
@@ -57,20 +62,188 @@ test("catalog includes the intended public and secret examples", () => {
   );
 });
 
+test("home automation shows climate, fixed light states, and simulated room presence", () => {
+  const { component: HomeAutomation } =
+    examplesModule.getExampleById("home-automation");
+  assert.equal(
+    examplesModule.getPublicExampleById("home-automation"),
+    undefined,
+  );
+  const { document } = new JSDOM(
+    renderToStaticMarkup(createElement(HomeAutomation)),
+  ).window;
+
+  const header = document.querySelector('[role="group"][aria-label="Home"]');
+  const homeStatus = document.querySelector(
+    '[role="group"][aria-label="Home status"]',
+  );
+  assert.equal(header.textContent, "Cedar House");
+  assert.equal(homeStatus.parentElement, header.parentElement.lastElementChild);
+  assert.equal(
+    homeStatus.parentElement.getAttribute("data-dn-emphasis"),
+    "ghost-tertiary",
+  );
+  const onlineBadge = homeStatus.querySelector(
+    '[data-dn-color="success"][data-dn-emphasis="secondary"]',
+  );
+  assert.match(onlineBadge.textContent, /All systems online/);
+  assert.ok(
+    onlineBadge.querySelector(
+      '[data-dn-color="success"][data-dn-indicator-style="dot"]',
+    ),
+  );
+  for (const [metric, reading] of [
+    ["CPU", "24%"],
+    ["Memory", "61%"],
+    ["Network", "8 Mbps"],
+  ]) {
+    const spark = homeStatus.querySelector(
+      `[aria-label="${metric} usage over the last nine minutes"]`,
+    );
+    assert.ok(spark);
+    assert.equal(
+      spark.previousElementSibling.textContent,
+      `${metric} ${reading}`,
+    );
+  }
+  assert.doesNotMatch(
+    document.body.textContent,
+    /Home overview|Climate, devices, and people at a glance/,
+  );
+  assert.match(
+    header.nextElementSibling.textContent,
+    /Overview.*Lighting.*Climate/,
+  );
+  assert.equal(
+    document.querySelector(
+      'nav[aria-label="Home controls"] [aria-current="page"]',
+    ).textContent,
+    "Overview",
+  );
+  const monitoringHeading = Array.from(document.querySelectorAll("h2")).find(
+    (heading) => heading.textContent === "Stats",
+  );
+  const monitoringCards = monitoringHeading.nextElementSibling;
+  assert.equal(document.querySelector("meter"), null);
+  for (const [name, value] of [
+    ["Indoor temperature", "22.4"],
+    ["Indoor humidity", "46"],
+    ["Outdoor temperature", "18"],
+    ["Energy usage", "8.6"],
+  ]) {
+    const card = monitoringCards.querySelector(
+      `[role="group"][aria-label="${name}"]`,
+    );
+    assert.ok(
+      card.querySelector(`[aria-label="${name} over the last 24 hours"]`),
+    );
+    assert.ok(card.textContent.includes(value));
+  }
+  const media = document.querySelector(
+    '[role="group"][aria-label="Now playing"]',
+  );
+  assert.equal(media.previousElementSibling.textContent, "Now playing");
+  assert.ok(
+    media.querySelector('[role="img"][aria-label="Night Signal album cover"]'),
+  );
+  assert.deepEqual(
+    Array.from(media.querySelectorAll("button"), (button) => [
+      button.getAttribute("aria-label"),
+      button.getAttribute("data-dn-size"),
+      button.querySelector("svg").getAttribute("width"),
+      button.querySelector("svg").getAttribute("fill"),
+    ]),
+    [
+      ["Previous track", "xl", "20", "currentColor"],
+      ["Pause", "xl", "20", "currentColor"],
+      ["Next track", "xl", "20", "currentColor"],
+    ],
+  );
+  const weather = document.querySelector(
+    '[role="group"][aria-label="Today’s weather"]',
+  );
+  assert.equal(media.parentElement.nextElementSibling, weather.parentElement);
+  assert.match(weather.textContent, /18°C.*Partly cloudy/);
+  assert.match(weather.textContent, /Chance of precip/);
+  assert.ok(
+    weather.querySelector('[aria-label="Today’s temperature forecast"]'),
+  );
+  assert.ok(
+    weather.querySelector(
+      '[aria-label="Today’s precipitation chance forecast"]',
+    ),
+  );
+  const volumeSlider = media.querySelector('input[type="range"]');
+  assert.equal(volumeSlider.value, "42");
+  const transport = volumeSlider.closest(".home-automation-transport");
+  assert.equal(transport.querySelectorAll("button").length, 3);
+  const volumeLabel = document.getElementById(
+    volumeSlider.getAttribute("aria-labelledby"),
+  );
+  assert.ok(volumeLabel.querySelector('svg[aria-label="Volume"]'));
+  assert.equal(volumeLabel.textContent, "");
+  assert.deepEqual(
+    Array.from(document.querySelectorAll('[role="switch"]'), (light) => [
+      light.getAttribute("aria-label"),
+      light.getAttribute("aria-checked"),
+    ]),
+    [
+      ["Living room floor lamp", "true"],
+      ["Kitchen pendant lights", "true"],
+      ["Office desk lamp", "false"],
+      ["Bedroom bedside lamp", "false"],
+      ["Entry overhead light", "true"],
+      ["Kitchen cabinet lights", "true"],
+      ["Living room reading lamp", "false"],
+      ["Office ceiling light", "false"],
+    ],
+  );
+  assert.doesNotMatch(document.body.textContent, /4 of 8 on/);
+  const floorPlan = document.querySelector(
+    '[aria-label="Floor plan room map"]',
+  );
+  assert.equal(floorPlan.previousElementSibling.textContent, "Rooms");
+  assert.doesNotMatch(
+    floorPlan.textContent,
+    /Ground floor|Simulated locations|Maya|Alex|Jules|Dog/,
+  );
+  assert.equal(floorPlan.querySelector("svg pattern"), null);
+  assert.deepEqual(
+    Array.from(floorPlan.querySelectorAll('[role="img"]'), (person) =>
+      person.getAttribute("aria-label"),
+    ),
+    [
+      "Maya in Living room",
+      "Dog in Living room",
+      "Alex in Kitchen",
+      "Jules in Office",
+    ],
+  );
+  assert.equal(
+    floorPlan.querySelector('[aria-label="Maya in Living room"]')
+      .nextElementSibling,
+    floorPlan.querySelector('[aria-label="Dog in Living room"]'),
+  );
+});
+
 test("all examples author Density presentation through React props", () => {
   for (const fileName of [
     "MapExplorerExample.tsx",
     "DesignEditorExample.tsx",
+    "WebBrowserExample.tsx",
     "AiChatAppExample.tsx",
     "IdeExample.tsx",
     "MetricsDashboardExample.tsx",
+    "HomeAutomationExample.tsx",
     "StockTradingExample.tsx",
     "DawExample.tsx",
+    "CompanyWikiExample.tsx",
     "VideoEditorExample.tsx",
     "ContentDashboardExample.tsx",
     "DatabaseAdminExample.tsx",
     "SettingsPageExample.tsx",
     "OnboardingWizardExample.tsx",
+    "SaasLoginExample.tsx",
     "KanbanBoardExample.tsx",
   ]) {
     const source = ts.createSourceFile(
@@ -91,6 +264,102 @@ test("all examples author Density presentation through React props", () => {
     };
     visit(source);
   }
+});
+
+test("private browser example shows fixed window chrome and a new tab page", () => {
+  const { component: Example } = examplesModule.getExampleById("web-browser");
+  const { document } = new JSDOM(renderToStaticMarkup(createElement(Example)))
+    .window;
+  const window = document.querySelector('[aria-label="Web browser example"]');
+
+  assert.equal(examplesModule.getPublicExampleById("web-browser"), undefined);
+  assert.ok(window.classList.contains("dn-base-ui-window"));
+  assert.equal(
+    window.querySelectorAll('[aria-label="Window controls"] button').length,
+    3,
+  );
+  assert.equal(
+    window.querySelector('[role="tab"][aria-selected="true"]').textContent,
+    "New tab",
+  );
+  assert.equal(
+    window.querySelector('[role="tablist"][aria-label="Browser tabs"]').dataset
+      .dnTabsStyle,
+    "button",
+  );
+  const tabList = window.querySelector('[role="tablist"]');
+  const tabStrip = tabList.closest(".web-browser-tab-strip");
+  assert.equal(
+    tabList
+      .closest(".web-browser-tabs")
+      .nextElementSibling.getAttribute("aria-label"),
+    "New tab",
+  );
+  const profile = tabStrip.lastElementChild;
+  assert.equal(profile.getAttribute("aria-label"), "Browser profile");
+  assert.ok(profile.querySelector(".dn-base-ui-avatar"));
+  assert.equal(tabStrip.querySelector('[aria-label="Search tabs"]'), null);
+  const closeButtons = tabList.querySelectorAll('button[aria-label="Close"]');
+  assert.equal(closeButtons.length, 1);
+  assert.ok(
+    closeButtons[0].parentElement.querySelector('[aria-selected="true"]'),
+  );
+  assert.equal(
+    window.querySelector("h1").textContent,
+    "What are you looking for today?",
+  );
+  const navigation = window.querySelector('[aria-label="Browser navigation"]');
+  assert.equal(navigation.dataset.dnSize, "md");
+  assert.equal(navigation.dataset.dnLayout, "grid");
+  assert.deepEqual(
+    Array.from(navigation.querySelectorAll("button"), (button) =>
+      button.getAttribute("aria-label"),
+    ),
+    [
+      "Back",
+      "Forward",
+      "Reload",
+      "Home",
+      "Bookmark this page",
+      "Pin",
+      "Plugins",
+      "Meter",
+      "Browser menu",
+    ],
+  );
+  for (const label of ["Address bar", "Search the web"]) {
+    assert.ok(window.querySelector(`input[aria-label="${label}"]`).readOnly);
+  }
+  assert.equal(
+    navigation.querySelector('input[aria-label="Address bar"]').dataset.dnSize,
+    "md",
+  );
+  const favoriteButtons = window.querySelectorAll(
+    '[aria-label="Favorites"] button',
+  );
+  assert.deepEqual(
+    Array.from(favoriteButtons, (button) => button.textContent),
+    ["GitHub", "Gmail", "AP News", "NYC 311", "Add shortcut"],
+  );
+  assert.equal(
+    window.querySelectorAll('[aria-label="Favorites"] img[alt=""]').length,
+    4,
+  );
+  assert.equal(
+    window.querySelectorAll('[aria-label="Recent pages"] li').length,
+    3,
+  );
+  assert.equal(
+    window.querySelectorAll('[aria-label="Recent pages"] li svg').length,
+    3,
+  );
+  assert.equal(
+    window.querySelector(
+      '[aria-label="Recent pages"] .dn-base-ui-list-item-subtitle',
+    ),
+    null,
+  );
+  assert.doesNotMatch(window.textContent, /Fieldwork/);
 });
 
 test("Kanban board shows project issues, workflow states, and matching totals", () => {
@@ -254,11 +523,29 @@ test("onboarding wizard shows the third step and workspace choices", () => {
   );
   assert.equal(topBar.querySelector("button svg"), null);
 
-  const choices = [...document.querySelectorAll('[role="checkbox"]')];
-  assert.deepEqual(
-    choices.map((choice) => choice.getAttribute("aria-checked")),
-    ["true", "true", "false"],
+  const goals = document.querySelector(
+    '[role="group"][aria-label="Workspace goals"]',
   );
+  assert.ok(goals);
+  const choices = [...goals.querySelectorAll('[role="checkbox"]')];
+  assert.deepEqual(
+    choices
+      .filter((choice) => choice.getAttribute("aria-checked") === "true")
+      .map((choice) => choice.getAttribute("aria-label")),
+    ["Manage projects", "Share knowledge"],
+  );
+  assert.equal(choices.length, 7);
+  for (const choice of choices) {
+    assert.ok(choice.matches('[data-dn-choice-card][data-dn-size="xl"]'));
+    assert.equal(choice.getAttribute("aria-readonly"), "true");
+    assert.ok(
+      choice.querySelector(
+        ".onboarding-wizard-choice-icon[aria-hidden='true']",
+      ),
+    );
+    // cspell:ignore describedby
+    assert.ok(document.getElementById(choice.getAttribute("aria-describedby")));
+  }
   assert.deepEqual(
     [...document.querySelectorAll("button")].map(
       (button) => button.textContent,

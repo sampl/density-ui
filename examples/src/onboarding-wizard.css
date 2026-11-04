@@ -72,13 +72,15 @@
   margin-top: 0.75rem;
 }
 
-.onboarding-wizard .onboarding-wizard-choice {
-  align-items: start;
-  min-height: 3rem;
+.onboarding-wizard .onboarding-wizard-choice-content {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--dn-size-current-gap);
 }
 
-.onboarding-wizard .onboarding-wizard-choice .dn-base-ui-checkbox-control {
-  border: 1px solid var(--dn-color-border);
+.onboarding-wizard .onboarding-wizard-choice-icon {
+  color: var(--dn-color-text-secondary);
 }
 
 .onboarding-wizard .onboarding-wizard-choice-description {

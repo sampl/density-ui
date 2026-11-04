@@ -11,6 +11,24 @@ const items = [
 const tabsStyles = readFileSync("./src/react/components/Tabs/Tabs.css", "utf8");
 
 describe("Tabs", () => {
+  it.each(["button", "block", "underline"] as const)(
+    "aligns %s tab labels to the start",
+    (tabStyle) => {
+      const style = document.createElement("style");
+      style.textContent = tabsStyles;
+      document.head.append(style);
+
+      try {
+        render(<Tabs items={items} tabStyle={tabStyle} value="overview" />);
+        for (const tab of screen.getAllByRole("tab")) {
+          expect(getComputedStyle(tab).textAlign).toBe("start");
+        }
+      } finally {
+        style.remove();
+      }
+    },
+  );
+
   it("colors only the selected underline in debug mode", () => {
     const style = document.createElement("style");
     style.textContent = tabsStyles;

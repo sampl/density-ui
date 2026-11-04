@@ -1,34 +1,42 @@
 import type { ComponentType } from "react";
 
 import AiChatAppExample from "./AiChatAppExample";
+import CompanyWikiExample from "./CompanyWikiExample";
 import ContentDashboardExample from "./ContentDashboardExample";
 import DawExample from "./DawExample";
 import DatabaseAdminExample from "./DatabaseAdminExample";
 import IdeExample from "./IdeExample";
 import KanbanBoardExample from "./KanbanBoardExample";
+import HomeAutomationExample from "./HomeAutomationExample";
 import MetricsDashboardExample from "./MetricsDashboardExample";
 import OnboardingWizardExample from "./OnboardingWizardExample";
+import SaasLoginExample from "./SaasLoginExample";
 import StockTradingExample from "./StockTradingExample";
 import SettingsPageExample from "./SettingsPageExample";
 import VideoEditorExample from "./VideoEditorExample";
 
 import MapExplorerExample from "./MapExplorerExample";
 import DesignEditorExample from "./DesignEditorExample";
+import WebBrowserExample from "./WebBrowserExample";
 
 export type ExampleId =
   | "map-explorer"
   | "design-editor"
   | "code-editor-ide"
   | "digital-audio-workstation"
+  | "company-wiki"
   | "video-editor"
   | "stock-trading-tool"
   | "ai-chat-app"
   | "metrics-dashboard"
+  | "home-automation"
   | "content-dashboard-cms"
   | "database-administration"
   | "settings-page"
   | "onboarding-wizard"
-  | "kanban-board";
+  | "saas-login"
+  | "kanban-board"
+  | "web-browser";
 
 export type Example = {
   id: ExampleId;
@@ -58,6 +66,16 @@ export const allExamples: readonly Example[] = [
     explanation:
       "This example uses an audio workstation to stress-test horizontal timelines, repeated track controls, nested toolbars, and signal-heavy status surfaces.",
     component: DawExample,
+  },
+  {
+    id: "company-wiki",
+    secret: true,
+    title: "Company wiki",
+    summary:
+      "An internal handbook with nested page navigation and an onboarding guide.",
+    explanation:
+      "This example pairs a compact wiki tree and page toolbar with a focused reading area for long-form documentation.",
+    component: CompanyWikiExample,
   },
   {
     id: "video-editor",
@@ -95,6 +113,16 @@ export const allExamples: readonly Example[] = [
     explanation:
       "This example shows a Grafana-style monitoring surface with dense charts, alert context, time controls, and scan-friendly status panels.",
     component: MetricsDashboardExample,
+  },
+  {
+    id: "home-automation",
+    secret: true,
+    title: "Home automation",
+    summary:
+      "A smart home dashboard with climate readings, favorite lights, and a room presence map.",
+    explanation:
+      "This example pairs device cards and media controls with climate and energy trends, then layers household avatars over a floor plan using Density Canvas and CanvasOverlay.",
+    component: HomeAutomationExample,
   },
   {
     id: "content-dashboard-cms",
@@ -136,6 +164,15 @@ export const allExamples: readonly Example[] = [
     component: OnboardingWizardExample,
   },
   {
+    id: "saas-login",
+    secret: true,
+    title: "SaaS login",
+    summary: "A split login screen with a workspace analytics preview.",
+    explanation:
+      "A static Northstar sign-in screen pairs credential, social, and single sign-on options with a layered workspace activity chart and fixed pagination.",
+    component: SaasLoginExample,
+  },
+  {
     id: "kanban-board",
     secret: true,
     title: "Kanban board",
@@ -163,6 +200,16 @@ export const allExamples: readonly Example[] = [
     explanation:
       "A static Figma-inspired workspace with docked layers and properties, a selected design frame, and floating drawing and zoom controls.",
     component: DesignEditorExample,
+  },
+  {
+    id: "web-browser",
+    secret: true,
+    title: "Web browser",
+    summary:
+      "A macOS browser window with tabs, navigation, and a search-led start page.",
+    explanation:
+      "A static new tab page with compact browser controls, a centered search field, favorite shortcuts, and recently visited pages.",
+    component: WebBrowserExample,
   },
 ];
 

@@ -2,6 +2,7 @@ import {
   Avatar,
   Button,
   Checkbox,
+  CheckboxGroup,
   Heading,
   Indicator,
   Label,
@@ -9,7 +10,18 @@ import {
   Panel,
   View,
 } from "density-ui/react";
-import { ArrowLeft, ArrowRight, Layers } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  CalendarDays,
+  ChartNoAxesCombined,
+  Kanban,
+  Layers,
+  MessageSquare,
+  Target,
+  Zap,
+} from "lucide-react";
 import { useId } from "react";
 
 const steps = [
@@ -24,19 +36,41 @@ const choices = [
   {
     title: "Manage projects",
     description: "Plan work, assign tasks, and track deadlines.",
-    checked: true,
+    icon: Kanban,
   },
   {
     title: "Share knowledge",
     description: "Give your team one place for docs and decisions.",
-    checked: true,
+    icon: BookOpen,
   },
   {
     title: "Track team goals",
     description: "Set shared goals and see how they’re progressing.",
-    checked: false,
+    icon: Target,
+  },
+  {
+    title: "Coordinate schedules",
+    description: "Keep milestones and team events on a shared calendar.",
+    icon: CalendarDays,
+  },
+  {
+    title: "Discuss work",
+    description: "Keep feedback and conversations close to the work.",
+    icon: MessageSquare,
+  },
+  {
+    title: "Report on progress",
+    description: "Share status updates and spot trends across projects.",
+    icon: ChartNoAxesCombined,
+  },
+  {
+    title: "Automate routine work",
+    description: "Save time on recurring tasks and reminders.",
+    icon: Zap,
   },
 ];
+
+const selectedChoices = ["Manage projects", "Share knowledge"];
 
 export default function OnboardingWizardExample() {
   const titleId = useId();
@@ -161,35 +195,42 @@ export default function OnboardingWizardExample() {
                 />
               </View>
 
-              <View
-                role="group"
+              <CheckboxGroup
                 aria-label="Workspace goals"
                 className="onboarding-wizard-choices"
-                gap="md"
-                padding={false}
+                value={selectedChoices}
+                card
               >
-                {choices.map(({ title, description, checked }, index) => (
+                {choices.map(({ title, description, icon: Icon }, index) => (
                   <Checkbox
                     aria-label={title}
                     aria-describedby={`${titleId}-choice-${index}`}
-                    className="onboarding-wizard-choice"
                     key={title}
                     size="xl"
-                    checked={checked}
+                    value={title}
                     readOnly
                   >
-                    <Label title>{title}</Label>
-                    <Label
-                      id={`${titleId}-choice-${index}`}
-                      className="onboarding-wizard-choice-description"
-                      emphasis="ghost-secondary"
-                      size="md"
-                    >
-                      {description}
-                    </Label>
+                    <span className="onboarding-wizard-choice-content">
+                      <Icon
+                        aria-hidden="true"
+                        className="onboarding-wizard-choice-icon"
+                        size={20}
+                      />
+                      <span>
+                        <Label title>{title}</Label>
+                        <Label
+                          id={`${titleId}-choice-${index}`}
+                          className="onboarding-wizard-choice-description"
+                          emphasis="ghost-secondary"
+                          size="md"
+                        >
+                          {description}
+                        </Label>
+                      </span>
+                    </span>
                   </Checkbox>
                 ))}
-              </View>
+              </CheckboxGroup>
             </View>
 
             <View

@@ -1,0 +1,112 @@
+.company-wiki-preview {
+  container-type: inline-size;
+}
+
+.company-wiki {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.company-wiki-sidebar {
+  border-inline-end: 1px solid var(--dn-color-border-translucent);
+}
+
+.company-wiki-sidebar-inner {
+  height: 100%;
+}
+
+.company-wiki-sidebar-pages {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.company-wiki-search-and-favorites {
+  gap: calc(var(--dn-size-current-gap) * 2);
+}
+
+.company-wiki-favorites-divider {
+  flex-shrink: 0;
+}
+
+.company-wiki-page-icon {
+  display: inline-block;
+  inline-size: 1.25em;
+  line-height: 1;
+  text-align: center;
+}
+
+.company-wiki-sidebar-actions {
+  display: inline-flex;
+  flex: none;
+}
+
+.company-wiki-notifications {
+  position: relative;
+}
+
+.company-wiki-notification-dot {
+  position: absolute;
+  inset-block-end: calc(50% - 7px);
+  inset-inline-end: calc(50% - 8px);
+}
+
+.company-wiki-main {
+  min-width: 0;
+}
+
+.company-wiki-toolbar {
+  flex: none;
+  border-block-end: 1px solid var(--dn-color-border-translucent);
+}
+
+.company-wiki-toolbar .dn-base-ui-breadcrumb {
+  color: var(--dn-color-text-secondary);
+}
+
+.company-wiki-toolbar .dn-base-ui-breadcrumb__separator {
+  color: var(--dn-color-text-tertiary);
+}
+
+.company-wiki-edit-status {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.company-wiki-article-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.company-wiki-article {
+  width: 100%;
+  padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
+}
+
+.company-wiki-article-icon {
+  display: block;
+  font-size: calc(var(--dn-size-current-height) * 1.25);
+  line-height: 1;
+}
+
+.company-wiki-article-icon + h1 {
+  margin-block-start: var(--dn-size-current-gap);
+}
+
+@container (width < 40rem) {
+  .company-wiki {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 18rem clamp(22rem, 55dvh, 34rem);
+    aspect-ratio: auto;
+  }
+
+  .company-wiki-sidebar {
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--dn-color-border-translucent);
+  }
+}

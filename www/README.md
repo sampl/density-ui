@@ -56,8 +56,8 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 - Accordion, Heading, Alert, Toast, and ListItem slot examples show the same trailing content with and without leading icons, in both the gallery and copyable documentation examples.
 - `examples` and the `density-ui/react` preview are internal development dashboards, not public destinations.
 
-- Full app examples can be marked as secret in the examples registry. Map explorer and design editor are currently secret, like the audio workstation.
-- Secret examples stay out of public navigation, the carousel, the examples index, and generated detail routes unless the local show-secret constant is forced on for review.
+- Full app examples can be marked as secret in the examples registry. Home automation, Map explorer, and Design editor are secret, like the audio workstation.
+- Secret examples stay out of public navigation, the carousel, the examples index, and generated detail routes and appear in the internal examples browser’s Secret group.
 
 - Full app examples use the public `density-ui/react` chart, timeline, content, badge, and label components so their data displays, activity streams, rich text previews, and status labels share the same responsive, accessible, theme-aware behavior as component documentation.
 - Use `Label` for app UI text, `Stat` for numeric values, and `Content` for long-form copy.

@@ -27,6 +27,7 @@
 }
 .dn-base-ui-content hr {
   height: 1px;
+  border: 0;
   background: var(--dn-color-border-translucent);
   margin: calc(var(--dn-size-current-gap) * 4) 0;
 }
@@ -37,7 +38,7 @@
   margin-bottom: 0;
 }
 .dn-base-ui-content :is(ul, ol) {
-  padding-left: calc(var(--dn-size-current-height) * 0.5);
+  padding-inline-start: 4ch;
 }
 .dn-base-ui-content li + li {
   margin-top: calc(var(--dn-size-current-gap) * 0.5);

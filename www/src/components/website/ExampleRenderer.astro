@@ -7,6 +7,7 @@ import {
   DawExample,
   DatabaseAdminExample,
   IdeExample,
+  HomeAutomationExample,
   MetricsDashboardExample,
   StockTradingExample,
   VideoEditorExample,
@@ -35,6 +36,8 @@ const { id, hydrate = false } = Astro.props;
     (hydrate ? <StockTradingExample client:load /> : <StockTradingExample />)}
   {id === "ai-chat-app" &&
     (hydrate ? <AiChatAppExample client:load /> : <AiChatAppExample />)}
+  {id === "home-automation" &&
+    (hydrate ? <HomeAutomationExample client:load /> : <HomeAutomationExample />)}
   {id === "metrics-dashboard" &&
     (hydrate ? <MetricsDashboardExample client:load /> : <MetricsDashboardExample />)}
   {id === "content-dashboard-cms" &&

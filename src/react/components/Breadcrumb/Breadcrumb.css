@@ -1,3 +1,7 @@
+.dn-base-ui-breadcrumb-nav {
+  min-inline-size: 0;
+}
+
 .dn-base-ui-breadcrumb {
   align-items: center;
   color: var(--dn-color-text);
@@ -22,7 +26,11 @@
   font-style: inherit;
   font-weight: inherit;
   line-height: var(--dn-size-current-line);
+  min-inline-size: 0;
+  overflow: hidden;
   text-decoration: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .dn-base-ui-breadcrumb__separator {

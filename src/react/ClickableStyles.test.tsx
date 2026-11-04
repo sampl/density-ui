@@ -776,6 +776,47 @@ describe("clickable styles", () => {
     }
   });
 
+  it("inherits color for plain links inside Density scopes and allows custom colors", () => {
+    const customStyle = document.createElement("style");
+    customStyle.textContent = ".custom-link { color: rebeccapurple; }";
+    document.head.prepend(customStyle);
+
+    try {
+      render(
+        <>
+          <a href="#outside">Outside Density</a>
+          <div data-dn-theme="density-modern">
+            <a href="#theme">Themed link</a>
+          </div>
+          <div data-dn-color-mode="dark">
+            <a href="#mode">Dark mode link</a>
+            <a className="custom-link" href="#custom">
+              Custom link
+            </a>
+          </div>
+          <div data-dn-depth="1">
+            <a href="#depth">Surface link</a>
+          </div>
+        </>,
+      );
+
+      const color = ["color"] as const;
+      const link = (name: string) => screen.getByRole("link", { name });
+
+      expect(winningDeclarations(link("Outside Density"), color)).toEqual({});
+      for (const name of ["Themed link", "Dark mode link", "Surface link"]) {
+        expect(winningDeclarations(link(name), color)).toEqual({
+          color: "inherit",
+        });
+      }
+      expect(winningDeclarations(link("Custom link"), color)).toEqual({
+        color: "rebeccapurple",
+      });
+    } finally {
+      customStyle.remove();
+    }
+  });
+
   it("keeps clickable anchor colors ahead of a later generic anchor reset", () => {
     const reset = document.createElement("style");
     reset.textContent =
@@ -784,14 +825,14 @@ describe("clickable styles", () => {
 
     try {
       render(
-        <>
+        <div data-dn-depth="1">
           <button data-dn-clickable="" data-dn-emphasis="primary" type="button">
             Button
           </button>
           <a data-dn-clickable="" data-dn-emphasis="primary" href="#anchor">
             Anchor
           </a>
-        </>,
+        </div>,
       );
 
       const button = screen.getByRole("button", { name: "Button" });

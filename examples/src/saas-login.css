@@ -1,0 +1,84 @@
+.saas-login {
+  container-type: inline-size;
+}
+
+.saas-login .saas-login-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 42rem;
+}
+
+.saas-login .saas-login-auth,
+.saas-login .saas-login-preview {
+  min-width: 0;
+}
+
+.saas-login .saas-login-auth {
+  padding: clamp(0.75rem, 2.5cqi, 2.25rem);
+}
+
+.saas-login .saas-login-form {
+  align-self: center;
+  max-width: 22rem;
+}
+
+.saas-login .saas-login-credentials {
+  margin-block-start: calc(2 * var(--dn-size-current-gap));
+}
+
+.saas-login .saas-login-overview {
+  max-width: 25rem;
+  /* Twice the largest Density gap. */
+  row-gap: 1.25rem;
+}
+
+.saas-login .saas-login-preview {
+  border-inline-start: 1px solid var(--dn-color-border);
+  padding: clamp(1.75rem, 5.5cqi, 4.5rem);
+}
+
+.saas-login .saas-login-pagination > nav {
+  justify-content: center;
+}
+
+.saas-login .saas-login-submit {
+  margin-block-start: var(--dn-size-current-gap);
+}
+
+.saas-login .saas-login-divider {
+  margin-block: var(--dn-size-current-gap);
+}
+
+.saas-login .saas-login-divider > span {
+  flex-shrink: 0;
+}
+
+.saas-login .saas-login-providers {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.saas-login .saas-login-signup {
+  max-width: max-content;
+}
+
+.saas-login .saas-login-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+@container (max-width: 22rem) {
+  .saas-login .saas-login-footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 50rem) {
+  .saas-login .saas-login-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .saas-login .saas-login-preview {
+    border-inline-start: 0;
+    border-top: 1px solid var(--dn-color-border);
+  }
+}
