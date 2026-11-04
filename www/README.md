@@ -137,7 +137,8 @@ Indicators provide decorative dot or swatch markers for compact status UI. Legen
 ## Blog
 
 - Blog posts are Astro content-collection MDX entries. Their table of contents is visible on desktop and hidden on mobile.
-- Set `draft: true` to keep a post out of the index and generated post pages; published posts show metadata, author, and the shared docs table of contents.
+- Set `draft: true` to keep a post out of the index and generated post pages. Published posts show metadata, author, and the shared docs table of contents.
+- The footer’s Product section links to the blog index and Contact.
 - Consulting links on blog and example pages open the Product Design for Startups services page in a new tab.
 
 ## React and deployment guardrails

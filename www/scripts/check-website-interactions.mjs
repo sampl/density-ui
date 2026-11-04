@@ -114,9 +114,19 @@ expectMatch(
   "mobile website navigation popover gives its larger links ample room",
 );
 expectNoMatch(
+  siteNav,
+  /href: "\/(?:blog|contact)\//,
+  "primary navigation excludes Blog and Contact",
+);
+expectMatch(
   siteFooter,
-  /href="\/(?:blog|compare-design-systems)\//,
-  "footer does not expose blog or comparison routes",
+  /<h2[^>]*>Product<\/h2>[^<]*<a href="\/pricing\/">Pricing<\/a>\s*<a href="\/contact\/">Contact<\/a>\s*<a href="\/blog\/">Blog<\/a>/,
+  "the Product section of the footer links to Pricing, Contact, and Blog",
+);
+expectNoMatch(
+  siteFooter,
+  /href="\/compare-design-systems\//,
+  "the footer does not expose the comparison route",
 );
 expectMatch(
   pagination,
