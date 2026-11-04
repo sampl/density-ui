@@ -38,6 +38,13 @@ function ControlledTree(props: {
 }
 
 describe("Tree", () => {
+  it("uses step-down color for standalone slot icons", () => {
+    const styles = readFileSync("./src/react/components/Tree/Tree.css", "utf8");
+    expect(styles).toMatch(
+      /\.dn-base-ui-tree-start > svg,\s*\.dn-base-ui-tree-end > svg\s*\{[^}]*color: var\(--dn-color-text-step-down\);/s,
+    );
+  });
+
   it("aligns its content to the start of its grid container", () => {
     const treeStyles = readFileSync(
       "./src/react/components/Tree/Tree.css",

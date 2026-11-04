@@ -90,3 +90,8 @@
   justify-content: center;
   min-width: 0;
 }
+
+.dn-base-ui-list-item-start > svg,
+.dn-base-ui-list-item-end > svg {
+  color: var(--dn-color-text-step-down);
+}

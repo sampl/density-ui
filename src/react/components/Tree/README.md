@@ -14,4 +14,5 @@ Controlled nested hierarchical navigation and selection.
 - Rows use the shared ghost clickable treatment: transparent unless an item supplies `depth`, surface-hover on hover, and the translucent surface-selected overlay when selected.
 - Nested groups indent their children, and `showChildHairline` adds a hairline beside each group.
 - Optional `childrenStart` and `childrenEnd` content keeps embedded controls from activating the row.
+- Standalone SVG icons that follow the text color use the same lower contrast as the chevron in either slot.
 - Consumers such as the IDE own file and folder icon choices.

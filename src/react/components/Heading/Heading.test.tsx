@@ -5,6 +5,16 @@ import { densitySizes } from "../../../core/index";
 import { Heading } from "../../index";
 
 describe("Heading", () => {
+  it("steps down standalone icons in both slots", () => {
+    const styles = readFileSync(
+      "./src/react/components/Heading/Heading.css",
+      "utf8",
+    );
+    expect(styles).toMatch(
+      /\.dn-base-ui-heading-start > svg,\s*\.dn-base-ui-heading-end > svg\s*\{[^}]*color: var\(--dn-color-text-step-down\);/s,
+    );
+  });
+
   it("uses contextual lower-contrast supporting text without a nested emphasis scope", () => {
     const styles = readFileSync(
       "./src/react/components/Heading/Heading.css",

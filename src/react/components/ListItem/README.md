@@ -7,6 +7,7 @@ Full-width rows in lists, menus, and navigations.
 ## Implementation details
 
 - Subtitle text is one neutral contrast step below the row emphasis, clamped at tertiary. Disabled titles and subtitles share the disabled foreground. Hover and selected states retain the row's contrast hierarchy.
+- Standalone SVG icons that follow the text color use the same lower contrast as the subtitle in either slot, including the disabled foreground on disabled rows.
 
 - ListItem is the shared full-width row primitive for button-like list rows, menus, navigations, select targets, and combobox targets. Accordion headers and tree rows own their distinct anatomy while using the same clickable styling contract.
 - It always renders the outer control with `data-dn-clickable` and defaults to `ghost-primary` emphasis, while title and subtitle use component-local typography for predictable sizing and truncation.

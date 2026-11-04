@@ -84,7 +84,9 @@ export const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
                 ) : null}
               </span>
               {item.childrenEnd != null ? (
-                <span>{item.childrenEnd}</span>
+                <span className="dn-base-ui-timeline-end">
+                  {item.childrenEnd}
+                </span>
               ) : null}
             </>
           </li>

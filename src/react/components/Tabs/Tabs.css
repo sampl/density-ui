@@ -123,6 +123,22 @@
   min-width: 0;
 }
 
+.dn-base-ui-tabs-start > svg,
+.dn-base-ui-tabs-end > svg {
+  color: var(--dn-color-text-step-down);
+}
+
+:is(
+    .dn-base-ui-tabs-tab:is(:disabled, [data-disabled]),
+    .dn-base-ui-tabs-tab[data-dn-emphasis="primary"][data-dn-tabs-style="button"],
+    .dn-base-ui-tabs-item[data-dn-emphasis="primary"][data-dn-tabs-style="button"]
+      > .dn-base-ui-tabs-tab
+  )
+  > :is(.dn-base-ui-tabs-start, .dn-base-ui-tabs-end)
+  > svg {
+  color: currentColor;
+}
+
 .dn-base-ui-tabs-list[data-dn-tabs-style="block"] {
   align-items: end;
 }

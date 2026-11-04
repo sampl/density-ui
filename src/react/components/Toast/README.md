@@ -7,3 +7,4 @@ Controlled status feedback and a fixed layout primitive for stacking toast items
 - Neutral Toasts retain primary title text and secondary subtitle text. Status Toasts use the same semantic foreground for both, including success green. Subtitles keep their smaller typography.
 
 - Title and subtitle fill the space between optional leading and trailing slots. Omitting a leading icon leaves no empty slot or extra gap, and trailing actions stay aligned to the edge.
+- Standalone SVG icons that follow the text color use the subtitle's contrast in either slot, including the semantic foreground in a status Toast.

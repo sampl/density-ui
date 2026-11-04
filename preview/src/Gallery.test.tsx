@@ -22,6 +22,31 @@ describe("Gallery", () => {
     delete document.body.dataset.dnColorMode;
   });
 
+  it.each(["navigation", "tabs", "tree"])(
+    "shows %s item icons only in the leading icon comparison",
+    (component) => {
+      window.location.hash = `#${component}`;
+      const { container } = render(<Gallery />);
+      const comparison = screen.getByLabelText("Leading icon");
+      const startIcon = `.dn-base-ui-${component}-start > svg[aria-hidden="true"]`;
+      const endIcon = `.dn-base-ui-${component}-end > svg[aria-hidden="true"]`;
+      const [withoutIcon, withIcon] = comparison.querySelector(
+        ".gallery-variant-values",
+      )!.children;
+
+      expect(withoutIcon.querySelector(startIcon)).toBeNull();
+      expect(withIcon.querySelector(startIcon)).toBeTruthy();
+      expect(withoutIcon.querySelector(endIcon)).toBeTruthy();
+      expect(withIcon.querySelector(endIcon)).toBeTruthy();
+      expect(
+        container.querySelectorAll(`[data-gallery-variant] ${startIcon}`),
+      ).toHaveLength(1);
+      expect(
+        container.querySelectorAll(`[data-gallery-variant] ${endIcon}`),
+      ).toHaveLength(2);
+    },
+  );
+
   it("uses a breadcrumb and roomy Separator for the shared page header", () => {
     window.location.hash = "#checkbox-group";
     const { container } = render(<Gallery />);

@@ -10,6 +10,12 @@ const navigationStyles = readFileSync(
 );
 
 describe("Navigation", () => {
+  it("uses step-down color for standalone slot icons", () => {
+    expect(navigationStyles).toMatch(
+      /\.dn-base-ui-navigation-control:not\(\[aria-disabled="true"\]\)\s*> :is\(\.dn-base-ui-navigation-start, \.dn-base-ui-navigation-end\)\s*> svg\s*\{[^}]*color: var\(--dn-color-text-step-down\);/s,
+    );
+  });
+
   it("renders horizontal navigation with controlled button items", async () => {
     const onActiveIdChange = vi.fn();
     const user = userEvent.setup();

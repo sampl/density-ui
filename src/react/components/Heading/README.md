@@ -7,6 +7,7 @@ Section, panel, and chart headings.
 ## Implementation details
 
 - Subtitle text is one neutral contrast step below the title: primary to secondary, secondary to tertiary, and tertiary stays tertiary. Explicit emphasis establishes a new context; omitted emphasis inherits the nearest context.
+- Standalone SVG icons that follow the text color use the same contrast step as the subtitle in either slot.
 - Visual debug mode colors subtitle text with the debug foreground.
 
 - Heading renders a title, optional subtitle, and optional start and end slots for section and chart headings; its size and emphasis inherit from the nearest presentation scope unless explicitly set. It has local padding by default; use `padding={false}` when a containing surface already provides it.

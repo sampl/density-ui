@@ -10,6 +10,12 @@ const accordionStyles = readFileSync(
 );
 
 describe("Accordion", () => {
+  it("uses step-down color for standalone slot icons", () => {
+    expect(accordionStyles).toMatch(
+      /\.dn-base-ui-accordion-header:not\(:disabled, \[data-disabled\]\)\s*> :is\(\.dn-base-ui-accordion-header-start, \.dn-base-ui-accordion-header-end\)\s*> svg\s*\{[^}]*color: var\(--dn-color-text-step-down\);/s,
+    );
+  });
+
   it("steps down chevron color while preserving the disabled foreground", () => {
     expect(accordionStyles).toMatch(
       /\.dn-base-ui-accordion-chevron-icon\s*\{[^}]*color:\s*var\(--dn-color-text-step-down\);/s,

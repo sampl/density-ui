@@ -151,3 +151,8 @@
 .dn-base-ui-tree-end {
   margin-inline-start: auto;
 }
+
+.dn-base-ui-tree-start > svg,
+.dn-base-ui-tree-end > svg {
+  color: var(--dn-color-text-step-down);
+}

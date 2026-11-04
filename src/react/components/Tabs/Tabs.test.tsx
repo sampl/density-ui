@@ -11,6 +11,15 @@ const items = [
 const tabsStyles = readFileSync("./src/react/components/Tabs/Tabs.css", "utf8");
 
 describe("Tabs", () => {
+  it("uses step-down color for standalone slot icons", () => {
+    expect(tabsStyles).toMatch(
+      /\.dn-base-ui-tabs-start > svg,\s*\.dn-base-ui-tabs-end > svg\s*\{[^}]*color: var\(--dn-color-text-step-down\);/s,
+    );
+    expect(tabsStyles).toMatch(
+      /\.dn-base-ui-tabs-tab:is\(:disabled, \[data-disabled\]\),\s*\.dn-base-ui-tabs-tab\[data-dn-emphasis="primary"\]\[data-dn-tabs-style="button"\],\s*\.dn-base-ui-tabs-item\[data-dn-emphasis="primary"\]\[data-dn-tabs-style="button"\]\s*> \.dn-base-ui-tabs-tab\s*\)\s*> :is\(\.dn-base-ui-tabs-start, \.dn-base-ui-tabs-end\)\s*> svg\s*\{[^}]*color: currentColor;/s,
+    );
+  });
+
   it("reports item dismissal without selecting the tab", () => {
     const onItemDismiss = vi.fn();
     const onValueChange = vi.fn();

@@ -195,8 +195,8 @@ export default function getComponentDefaultProps(
     case "navigation":
       return {
         items: [
-          { id: "one", label: "One" },
-          { id: "two", label: "Two" },
+          { id: "one", label: "Projects" },
+          { id: "two", label: "Activity" },
         ],
         activeId: "one",
         onActiveIdChange: onChange,
@@ -273,8 +273,8 @@ export default function getComponentDefaultProps(
     case "tabs":
       return {
         items: [
-          { id: "one", label: "One" },
-          { id: "two", label: "Two" },
+          { id: "one", label: "Files" },
+          { id: "two", label: "Activity" },
         ],
         value: "one",
         onValueChange: onChange,

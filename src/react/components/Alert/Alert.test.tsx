@@ -4,6 +4,16 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { Alert } from "../../index";
 
 describe("Alert", () => {
+  it("steps down standalone icons in both slots for neutral alerts", () => {
+    const styles = readFileSync(
+      "./src/react/components/Alert/Alert.css",
+      "utf8",
+    );
+    expect(styles).toMatch(
+      /\.dn-base-ui-alert:not\(\[data-dn-color\]\)\s*> :is\(\s*\.dn-base-ui-alert__start,\s*\.dn-base-ui-alert__end\s*\)\s*> svg\s*\{[^}]*color: var\(--dn-color-text-step-down\);/s,
+    );
+  });
+
   it.each([false, true])(
     "keeps status content and trailing actions usable with a leading icon: %s",
     (leading) => {

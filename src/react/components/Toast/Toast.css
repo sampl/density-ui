@@ -52,6 +52,11 @@
   flex: 0 0 auto;
 }
 
+.dn-base-ui-toast__start > svg,
+.dn-base-ui-toast__end > svg {
+  color: var(--dn-color-text-step-down);
+}
+
 .dn-base-ui-toast__dismiss {
   position: absolute;
   top: var(--dn-size-current-gap);

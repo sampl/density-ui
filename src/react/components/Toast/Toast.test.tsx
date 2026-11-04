@@ -5,6 +5,16 @@ import { describe, expect, it, vi } from "vitest";
 import { Toast } from "../../index";
 
 describe("Toast", () => {
+  it("uses step-down color for standalone slot icons", () => {
+    const styles = readFileSync(
+      "./src/react/components/Toast/Toast.css",
+      "utf8",
+    );
+    expect(styles).toMatch(
+      /\.dn-base-ui-toast__start > svg,\s*\.dn-base-ui-toast__end > svg\s*\{[^}]*color: var\(--dn-color-text-step-down\);/s,
+    );
+  });
+
   it.each([undefined, "success", "warning", "destructive"] as const)(
     "keeps %s subtitle foreground in the toast context",
     (color) => {

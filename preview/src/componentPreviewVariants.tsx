@@ -32,10 +32,75 @@ const leadingIcon = (
   </svg>
 );
 
+const folderIcon = (
+  <svg
+    aria-hidden="true"
+    width="16"
+    height="16"
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+  >
+    <path d="M2 4h4l2 2h6v6H2z" strokeLinejoin="round" />
+  </svg>
+);
+
+const activityIcon = (
+  <svg
+    aria-hidden="true"
+    width="16"
+    height="16"
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+  >
+    <path
+      d="M2 8h3l2-4 2 8 2-4h3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+const fileIcon = (
+  <svg
+    aria-hidden="true"
+    width="16"
+    height="16"
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+  >
+    <path d="M4 2h5l3 3v9H4zM9 2v3h3" strokeLinejoin="round" />
+  </svg>
+);
+
 function leadingIconProps(
   id: string,
   withIcon: boolean,
 ): Record<string, unknown> {
+  if (id === "navigation" || id === "tabs")
+    return {
+      items: [
+        {
+          id: "one",
+          label: id === "navigation" ? "Projects" : "Files",
+          childrenStart: withIcon ? folderIcon : undefined,
+        },
+        { id: "two", label: "Activity", childrenEnd: activityIcon },
+      ],
+    };
+  if (id === "tree")
+    return {
+      items: [
+        {
+          id: "src",
+          label: "src",
+          childrenStart: withIcon ? folderIcon : undefined,
+          children: [{ id: "index", label: "index.ts", childrenEnd: fileIcon }],
+        },
+      ],
+    };
   const childrenEnd = <Label size="xs">Details</Label>;
   const childrenStart = withIcon ? leadingIcon : undefined;
   if (id === "accordion")
@@ -118,7 +183,18 @@ export function getComponentPreviewVariantRows(
   const rows: ComponentPreviewVariantRow[] = [
     { label: "Default", values: [{ label: "Default", props: {} }] },
   ];
-  if (["accordion", "heading", "alert", "toast", "list-item"].includes(id))
+  if (
+    [
+      "accordion",
+      "heading",
+      "alert",
+      "toast",
+      "list-item",
+      "navigation",
+      "tabs",
+      "tree",
+    ].includes(id)
+  )
     rows.push({
       label: "Leading icon",
       values: [

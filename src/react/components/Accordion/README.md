@@ -13,6 +13,7 @@ Expandable, controlled sections for dense layouts.
 - End content and an end chevron share an aligned trailing control group, in that order.
 - The title fills available header space and truncates when needed; optional leading content may be omitted without moving trailing controls away from the right edge.
 - Visible chevrons use size-aware alignment at their selected control edge.
+- Standalone SVG icons that follow the text color use the same contrast as the chevron, including the control foreground on disabled headers.
 - `headerDepth`, `headerPadding`, `panelDepth`, and `panelPadding` set shared presentation defaults; items may override their own header depth and panel padding.
 - When set, `size` establishes one typography scope on the accordion root. Both headers and raw expanded content inherit it; the expanded content renders in a `Panel` at depth `2` with local padding by default and transitions smoothly when opening and closing. Callers may set per-item `panelPadding={false}` for flush sidebar compositions.
 - Set `fill` when an Accordion fills a height-constrained parent, then set `scroll` on items whose expanded content should fill its available space and scroll independently.

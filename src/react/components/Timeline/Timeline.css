@@ -50,6 +50,12 @@
   padding-block-start: calc(var(--dn-size-current-gap) * 1.2);
 }
 
+.dn-base-ui-timeline-item:not([data-dn-color])
+  > :is(.dn-base-ui-timeline-marker, .dn-base-ui-timeline-end)
+  > svg {
+  color: var(--dn-color-text-step-down);
+}
+
 .dn-base-ui-timeline-content {
   display: grid;
   gap: calc(var(--dn-size-current-gap) * 0.25);

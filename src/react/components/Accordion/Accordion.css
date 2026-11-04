@@ -152,6 +152,12 @@
   gap: var(--dn-size-current-gap);
 }
 
+.dn-base-ui-accordion-header:not(:disabled, [data-disabled])
+  > :is(.dn-base-ui-accordion-header-start, .dn-base-ui-accordion-header-end)
+  > svg {
+  color: var(--dn-color-text-step-down);
+}
+
 .dn-base-ui-accordion-chevron-icon--start {
   /* Intentionally overlaps nearby whitespace to keep the chevron visually aligned with its edge. */
   margin-inline-start: calc(var(--dn-size-current-gap) * -0.25);

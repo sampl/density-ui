@@ -4,6 +4,41 @@ import { readFileSync } from "node:fs";
 import { Timeline } from "../../index";
 
 describe("Timeline", () => {
+  it("uses step-down color for standalone slot icons", () => {
+    const styles = readFileSync(
+      "./src/react/components/Timeline/Timeline.css",
+      "utf8",
+    );
+    const iconRule = styles.match(
+      /([^{}]+)\{\s*color: var\(--dn-color-text-step-down\);\s*\}/,
+    );
+    expect(iconRule).not.toBeNull();
+
+    const { container } = render(
+      <Timeline
+        items={[
+          {
+            id: "build",
+            title: "Build",
+            childrenStart: <svg data-testid="marker" />,
+            childrenEnd: <svg data-testid="trailing" />,
+          },
+          {
+            id: "deploy",
+            title: "Deploy",
+            color: "success",
+            childrenStart: <svg />,
+            childrenEnd: <svg />,
+          },
+        ]}
+      />,
+    );
+    expect([...container.querySelectorAll(iconRule![1].trim())]).toEqual([
+      screen.getByTestId("marker"),
+      screen.getByTestId("trailing"),
+    ]);
+  });
+
   it("keeps title typography and foreground in Timeline-owned CSS", () => {
     const timelineStyles = readFileSync(
       "./src/react/components/Timeline/Timeline.css",
