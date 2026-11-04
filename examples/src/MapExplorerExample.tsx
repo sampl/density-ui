@@ -5,7 +5,6 @@ import {
   Canvas,
   CanvasOverlay,
   Input,
-  Label,
   ListItem,
   MapCompass,
   MapLocationDot,
@@ -13,19 +12,16 @@ import {
   Panel,
   Select,
   Slider,
+  Tabs,
   View,
 } from "density-ui/react";
 import {
-  Bookmark,
-  Coffee,
   Hand,
   Minus,
   MousePointer2,
-  Orbit,
   PenTool,
   Plus,
   Search,
-  Utensils,
 } from "lucide-react";
 import { useId } from "react";
 import { MapExplorerMap } from "./MapExplorerMap";
@@ -116,13 +112,16 @@ export default function MapExplorerExample() {
         gap="xl"
         className="map-example-sidebar"
       >
-        <View orientation="horizontal" padding={false}>
-          <Button emphasis="secondary">
-            <Bookmark size={15} />
-            Saved
-          </Button>
-          <Button emphasis="ghost-secondary">Recent</Button>
-        </View>
+        <Tabs
+          aria-label="Places"
+          value="saved"
+          tabStyle="underline"
+          padding={false}
+          items={[
+            { id: "saved", label: "Saved" },
+            { id: "recent", label: "Recent" },
+          ]}
+        />
         {savedPlaces.map(([name, category, detail, status, color]) => (
           <ListItem
             as="div"
@@ -151,7 +150,7 @@ export default function MapExplorerExample() {
         className="map-example-canvas"
         overlays={
           <>
-            <CanvasOverlay position="top-left" padding={false}>
+            <CanvasOverlay position="top-right" padding={false}>
               <View
                 orientation="horizontal"
                 padding={false}
@@ -175,41 +174,10 @@ export default function MapExplorerExample() {
                 />
               </View>
             </CanvasOverlay>
-            <CanvasOverlay
-              position="top"
-              surface="translucent"
-              padding
-              className="map-example-collection"
-            >
-              <View orientation="horizontal" align="center" padding={false}>
-                <Label title size="lg">
-                  A day by the water
-                </Label>
-                <Label emphasis="ghost-secondary">
-                  Your weekend collection · {savedPlaces.length} places
-                </Label>
-              </View>
-            </CanvasOverlay>
-            <CanvasOverlay
-              position="top-right"
-              padding={false}
-              surface="translucent"
-            >
-              <View orientation="horizontal" padding={false} gap="none">
-                <Button emphasis="ghost-primary">
-                  <Utensils size={15} />
-                  Restaurants
-                </Button>
-                <Button emphasis="ghost-primary">
-                  <Coffee size={15} />
-                  Coffee
-                </Button>
-              </View>
-            </CanvasOverlay>
             <CanvasOverlay position="bottom-left" surface="transparent">
               <MapScale metersPerPixel={2} />
             </CanvasOverlay>
-            <CanvasOverlay position="bottom-left" surface="translucent">
+            <CanvasOverlay position="top-left" surface="translucent">
               <span id={mapTypeLabelId} hidden>
                 Map type
               </span>
@@ -235,9 +203,6 @@ export default function MapExplorerExample() {
                 <Button square emphasis="ghost-primary" aria-label="Grab tool">
                   <Hand size={20} />
                 </Button>
-                <Button square emphasis="ghost-primary" aria-label="Orbit tool">
-                  <Orbit size={20} />
-                </Button>
                 <Button square emphasis="ghost-primary" aria-label="Pen tool">
                   <PenTool size={20} />
                 </Button>
@@ -246,17 +211,16 @@ export default function MapExplorerExample() {
             <CanvasOverlay position="bottom-right" surface="transparent">
               <MapCompass angle={18} />
             </CanvasOverlay>
-            <CanvasOverlay
-              position="bottom-right"
-              surface="translucent"
-              padding={false}
-            >
+            <CanvasOverlay position="bottom-right" surface="translucent">
               <Button
+                square
+                size="lg"
                 emphasis="ghost-primary"
-                aria-label="3D view off"
-                aria-pressed={false}
+                aria-label="Current location"
               >
-                3D
+                <span aria-hidden="true">
+                  <MapLocationDot size="sm" />
+                </span>
               </Button>
             </CanvasOverlay>
             <CanvasOverlay position="bottom-right" surface="translucent">
@@ -294,16 +258,17 @@ export default function MapExplorerExample() {
                 </Button>
               </View>
             </CanvasOverlay>
-            <CanvasOverlay position="bottom-right" surface="translucent">
+            <CanvasOverlay
+              position="bottom-right"
+              surface="translucent"
+              padding={false}
+            >
               <Button
-                square
-                size="lg"
                 emphasis="ghost-primary"
-                aria-label="Current location"
+                aria-label="3D view off"
+                aria-pressed={false}
               >
-                <span aria-hidden="true">
-                  <MapLocationDot size="sm" />
-                </span>
+                3D
               </Button>
             </CanvasOverlay>
           </>

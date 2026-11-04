@@ -22,6 +22,8 @@ import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
 Tree renders an accessible nested tree from one `items` prop. It keeps selection and expansion controlled independently. Clicking a branch row selects it and toggles its expansion; the chevron only toggles expansion. Start and end content can contain normal interactive controls without activating the row.
 
+Set `chevronPosition: "none"` on a branch to hide the chevron and remove its space while keeping accessible expansion. Set it on a leaf to remove its leading alignment spacer. Apply it to both branches and leaves to align rows of the same depth in a tree without visible chevrons.
+
 <DocsTabs>
 <Fragment slot="documentation">
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>

@@ -12,14 +12,8 @@
   margin-top: auto;
 }
 .map-example-canvas {
-  container-type: inline-size;
   height: 100%;
   min-height: 45rem;
-}
-@container (width < 56rem) {
-  .map-example-collection {
-    margin-block-start: 2.75rem;
-  }
 }
 .map-example-zoom .map-example-zoom-slider {
   height: 5rem;
@@ -165,6 +159,9 @@
 }
 .design-example-sidebar {
   overflow: auto;
+}
+.design-example-file-header {
+  grid-template-columns: auto minmax(0, 1fr) auto;
 }
 .design-example-layers {
   flex: 1;

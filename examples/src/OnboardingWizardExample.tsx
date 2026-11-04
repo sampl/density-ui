@@ -105,23 +105,12 @@ export default function OnboardingWizardExample() {
             Aster
           </Label>
         </View>
-        <View
-          className="onboarding-wizard-cluster"
-          orientation="horizontal"
-          align="center"
-          gap="md"
-          padding={false}
-        >
-          <Button emphasis="ghost-secondary" size="md" type="button">
-            Log out
-          </Button>
-          <Avatar
-            role="img"
-            aria-label="Mira Chen"
-            alt="Mira Chen"
-            fallback="MC"
-          />
-        </View>
+        <Avatar
+          role="img"
+          aria-label="Mira Chen"
+          alt="Mira Chen"
+          fallback="MC"
+        />
       </View>
 
       <View

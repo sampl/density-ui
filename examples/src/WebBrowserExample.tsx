@@ -26,9 +26,12 @@ import {
   Search,
   Star,
 } from "lucide-react";
+import apNewsIcon from "./assets/browser/ap-news.png?url";
+import githubIcon from "./assets/browser/github.ico?url";
+import gmailIcon from "./assets/browser/gmail.ico?url";
+import nyc311Icon from "./assets/browser/nyc-311.ico?url";
+import profilePhoto from "./assets/sampl.webp?url";
 import "./web-browser.css";
-
-const profilePhoto = new URL("./assets/sampl.webp", import.meta.url).href;
 
 const siteArtwork = {
   notes: <path d="M5 5h10v2H7v2h6v2H7v4H5z" />,
@@ -76,39 +79,19 @@ const tabs = [
 const favorites = [
   {
     title: "GitHub",
-    icon: (
-      <img
-        alt=""
-        src={new URL("./assets/browser/github.ico", import.meta.url).href}
-      />
-    ),
+    icon: <img alt="" src={githubIcon} />,
   },
   {
     title: "Gmail",
-    icon: (
-      <img
-        alt=""
-        src={new URL("./assets/browser/gmail.ico", import.meta.url).href}
-      />
-    ),
+    icon: <img alt="" src={gmailIcon} />,
   },
   {
     title: "AP News",
-    icon: (
-      <img
-        alt=""
-        src={new URL("./assets/browser/ap-news.png", import.meta.url).href}
-      />
-    ),
+    icon: <img alt="" src={apNewsIcon} />,
   },
   {
     title: "NYC 311",
-    icon: (
-      <img
-        alt=""
-        src={new URL("./assets/browser/nyc-311.ico", import.meta.url).href}
-      />
-    ),
+    icon: <img alt="" src={nyc311Icon} />,
   },
   {
     title: "Add shortcut",

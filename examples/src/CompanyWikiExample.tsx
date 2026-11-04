@@ -50,6 +50,7 @@ function page(id: string, label: string, emoji: string): TreeItem {
   return {
     id,
     label,
+    chevronPosition: "none",
     childrenStart: wikiIcon(emoji),
   };
 }

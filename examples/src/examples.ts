@@ -69,7 +69,6 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "company-wiki",
-    secret: true,
     title: "Company wiki",
     summary:
       "An internal handbook with nested page navigation and an onboarding guide.",
@@ -116,7 +115,6 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "home-automation",
-    secret: true,
     title: "Home automation",
     summary:
       "A smart home dashboard with climate readings, favorite lights, and a room presence map.",
@@ -126,7 +124,6 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "content-dashboard-cms",
-    secret: true,
     title: "Content dashboard (CMS)",
     summary:
       "An editorial workspace for planning, reviewing, publishing, and tracking content.",
@@ -136,7 +133,6 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "database-administration",
-    secret: true,
     title: "Database administration",
     summary:
       "A database workspace for building queries, scanning records, and inspecting row details.",
@@ -194,7 +190,6 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "design-editor",
-    secret: true,
     title: "Design editor",
     summary: "A design canvas between a layer tree and property inspector.",
     explanation:
@@ -203,7 +198,6 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "web-browser",
-    secret: true,
     title: "Web browser",
     summary:
       "A macOS browser window with tabs, navigation, and a search-led start page.",

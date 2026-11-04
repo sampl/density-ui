@@ -56,13 +56,14 @@ if (!cardHref || !cardTitle) {
               colorMode="dark"
               presentation="thumbnail"
             >
-              {/* These two full-app examples render density-react charts,
+              {/* These full-app examples render density-react charts,
                   which need client JS to measure their frame before they
                   show anything but a loading spinner; the other examples
                   render fine unhydrated. */}
               <ExampleRenderer
                 id={example.id}
                 hydrate={
+                  example.id === "home-automation" ||
                   example.id === "metrics-dashboard" ||
                   example.id === "stock-trading-tool"
                 }

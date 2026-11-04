@@ -208,6 +208,7 @@ export default function StockTradingExample() {
                 rows={watchListRows}
                 size="sm"
                 dividers
+                hover={true}
               />
             </View>
           </Panel>

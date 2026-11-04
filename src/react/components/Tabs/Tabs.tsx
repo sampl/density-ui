@@ -184,7 +184,7 @@ export const Tabs = React.forwardRef<
             {item.dismissable ? (
               <Close
                 className="dn-base-ui-tabs-dismiss"
-                emphasis="ghost-primary"
+                emphasis="ghost-secondary"
                 size={size}
                 onClick={(event) => {
                   event.preventDefault();

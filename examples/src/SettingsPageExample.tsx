@@ -7,6 +7,7 @@ import {
   Navigation,
   Panel,
   Select,
+  Separator,
   Switch,
   View,
 } from "density-ui/react";
@@ -62,7 +63,7 @@ export default function SettingsPageExample() {
             aria-label="Search settings"
             type="search"
             size="lg"
-            emphasis="outline"
+            emphasis="secondary"
             placeholder="Search settings..."
             value=""
             readOnly
@@ -94,111 +95,107 @@ export default function SettingsPageExample() {
               }
               subtitle="Manage your profile, workspace, and preferences"
             />
-            <View gap="3xl" padding={false}>
+            <View padding={false} style={styles.groups}>
               <View
                 depth="2"
-                gap="xl"
+                gap="xs"
                 style={styles.section}
                 role="group"
                 aria-label="Profile"
               >
-                <View padding={false} gap="xl">
-                  <Field
-                    orientation="horizontal"
-                    hintPlacement="label"
-                    controlAlign="end"
-                    label="Full name"
-                  >
-                    <Input emphasis="secondary" value="Mira Chen" readOnly />
-                  </Field>
-                  <Field
-                    orientation="horizontal"
-                    hintPlacement="label"
-                    controlAlign="end"
-                    label="Email address"
-                  >
-                    <Input
-                      emphasis="secondary"
-                      type="email"
-                      value="mira@aster.design"
-                      readOnly
-                    />
-                  </Field>
-                </View>
+                <Field
+                  orientation="horizontal"
+                  hintPlacement="label"
+                  controlAlign="end"
+                  label="Full name"
+                >
+                  <Input emphasis="secondary" value="Mira Chen" readOnly />
+                </Field>
+                <Separator padding="sm" />
+                <Field
+                  orientation="horizontal"
+                  hintPlacement="label"
+                  controlAlign="end"
+                  label="Email address"
+                >
+                  <Input
+                    emphasis="secondary"
+                    type="email"
+                    value="mira@aster.design"
+                    readOnly
+                  />
+                </Field>
               </View>
               <View
                 depth="2"
-                gap="xl"
+                gap="xs"
                 style={styles.section}
                 role="group"
                 aria-label="Workspace"
               >
-                <View padding={false} gap="xl">
-                  <Field
-                    orientation="horizontal"
-                    hintPlacement="label"
-                    controlAlign="end"
-                    label="Workspace name"
-                  >
-                    <Input emphasis="secondary" value="Aster Studio" readOnly />
-                  </Field>
-                  <Field
-                    orientation="horizontal"
-                    hintPlacement="label"
-                    controlAlign="end"
-                    label="Website"
-                  >
-                    <Input
-                      emphasis="secondary"
-                      type="url"
-                      value="https://aster.design"
-                      readOnly
-                    />
-                  </Field>
-                </View>
+                <Field
+                  orientation="horizontal"
+                  hintPlacement="label"
+                  controlAlign="end"
+                  label="Workspace name"
+                >
+                  <Input emphasis="secondary" value="Aster Studio" readOnly />
+                </Field>
+                <Separator padding="sm" />
+                <Field
+                  orientation="horizontal"
+                  hintPlacement="label"
+                  controlAlign="end"
+                  label="Website"
+                >
+                  <Input
+                    emphasis="secondary"
+                    type="url"
+                    value="https://aster.design"
+                    readOnly
+                  />
+                </Field>
               </View>
               <View
                 depth="2"
-                gap="xl"
+                gap="xs"
                 style={styles.section}
                 role="group"
                 aria-label="Preferences"
               >
-                <View padding={false} gap="xl">
-                  <Field
-                    orientation="horizontal"
-                    hintPlacement="label"
-                    controlAlign="end"
-                    label="Language"
-                  >
-                    <Select
-                      emphasis="secondary"
-                      value="en"
-                      readOnly
-                      items={[
-                        { value: "en", label: "English (United States)" },
-                      ]}
-                    />
-                  </Field>
-                  <Field
-                    orientation="horizontal"
-                    hintPlacement="label"
-                    controlAlign="end"
-                    label="Time zone"
-                  >
-                    <Select
-                      emphasis="secondary"
-                      value="america-new-york"
-                      readOnly
-                      items={[
-                        {
-                          value: "america-new-york",
-                          label: "New York (Eastern Time)",
-                        },
-                      ]}
-                    />
-                  </Field>
-                </View>
+                <Field
+                  orientation="horizontal"
+                  hintPlacement="label"
+                  controlAlign="end"
+                  label="Language"
+                >
+                  <Select
+                    emphasis="secondary"
+                    value="en"
+                    readOnly
+                    items={[{ value: "en", label: "English (United States)" }]}
+                  />
+                </Field>
+                <Separator padding="sm" />
+                <Field
+                  orientation="horizontal"
+                  hintPlacement="label"
+                  controlAlign="end"
+                  label="Time zone"
+                >
+                  <Select
+                    emphasis="secondary"
+                    value="america-new-york"
+                    readOnly
+                    items={[
+                      {
+                        value: "america-new-york",
+                        label: "New York (Eastern Time)",
+                      },
+                    ]}
+                  />
+                </Field>
+                <Separator padding="sm" />
                 <Field
                   orientation="horizontal"
                   hintPlacement="label"
@@ -208,6 +205,7 @@ export default function SettingsPageExample() {
                 >
                   <Switch checked readOnly />
                 </Field>
+                <Separator padding="sm" />
                 <Field
                   orientation="horizontal"
                   hintPlacement="label"
@@ -236,6 +234,10 @@ const styles = {
   main: {
     paddingBlock:
       "calc(var(--dn-size-current-height) * 1.5 * var(--dn-padding-factor))",
+  },
+  groups: {
+    // Double the 3xl gap, the largest named option.
+    gap: "1.25rem",
   },
   section: {
     padding:

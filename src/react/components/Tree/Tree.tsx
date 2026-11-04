@@ -143,12 +143,12 @@ function TreeRows(props: {
                   <ChevronRight className="dn-base-ui-tree-chevron-icon" />
                 )}
               </AriaButton>
-            ) : (
+            ) : chevronPosition !== "none" ? (
               <span
                 className="dn-base-ui-tree-chevron-spacer"
                 aria-hidden="true"
               />
-            )}
+            ) : null}
             {item.childrenStart != null ? (
               <span
                 className="dn-base-ui-tree-start"

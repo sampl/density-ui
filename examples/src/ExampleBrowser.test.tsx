@@ -32,9 +32,15 @@ test("picker groups public and secret examples and shares selection with navigat
       .map((option) => option.textContent),
   ).toEqual([
     "Code editor (IDE)",
+    "Company wiki",
     "Trading terminal",
     "AI chat",
     "Metrics dashboard",
+    "Home automation",
+    "Content dashboard (CMS)",
+    "Database administration",
+    "Design editor",
+    "Web browser",
   ]);
   expect(
     within(secretGroup)
@@ -42,18 +48,12 @@ test("picker groups public and secret examples and shares selection with navigat
       .map((option) => option.textContent),
   ).toEqual([
     "Audio workstation (DAW)",
-    "Company wiki",
     "Video editor",
-    "Home automation",
-    "Content dashboard (CMS)",
-    "Database administration",
     "Settings page",
     "Onboarding wizard",
     "SaaS login",
     "Kanban board",
     "Map explorer",
-    "Design editor",
-    "Web browser",
   ]);
 
   await user.click(

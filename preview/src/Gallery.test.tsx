@@ -49,6 +49,33 @@ describe("Gallery", () => {
     },
   );
 
+  it("compares the same wiki tree with and without chevron space", () => {
+    window.location.hash = "#tree";
+    render(<Gallery />);
+
+    const examples = within(screen.getByLabelText("Chevron spacing"));
+    const visible = examples.getByRole("treegrid", {
+      name: "Wiki with chevrons",
+    });
+    const hidden = examples.getByRole("treegrid", {
+      name: "Wiki without chevrons",
+    });
+    for (const tree of [visible, hidden]) {
+      expect(within(tree).getByRole("row", { name: "Company" })).toBeTruthy();
+      expect(
+        within(tree).getByRole("row", { name: "About Aster" }),
+      ).toBeTruthy();
+      expect(within(tree).getByText("🏢")).toBeTruthy();
+      expect(within(tree).getByText("📖")).toBeTruthy();
+    }
+    expect(visible.querySelector(".dn-base-ui-tree-chevron-icon")).toBeTruthy();
+    expect(
+      visible.querySelector(".dn-base-ui-tree-chevron-spacer"),
+    ).toBeTruthy();
+    expect(hidden.querySelector(".dn-base-ui-tree-chevron-icon")).toBeNull();
+    expect(hidden.querySelector(".dn-base-ui-tree-chevron-spacer")).toBeNull();
+  });
+
   it("uses a breadcrumb and roomy Separator for the shared page header", () => {
     window.location.hash = "#checkbox-group";
     const { container } = render(<Gallery />);

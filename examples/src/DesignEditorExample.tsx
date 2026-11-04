@@ -40,9 +40,8 @@ import {
   Type,
 } from "lucide-react";
 import { useId, type ReactNode } from "react";
+import editorAvatar from "./assets/sampl.webp?url";
 import "./spatial-examples.css";
-
-const editorAvatar = new URL("./assets/sampl.webp", import.meta.url).href;
 
 function LayerLock({ layer }: { layer: string }) {
   return (
@@ -175,6 +174,13 @@ function MountainLandscape() {
           <stop offset="1" stopColor="#284e5f" />
         </linearGradient>
         <path
+          id={`${id}-lake`}
+          d="M0 333Q83 330 139 338T266 340Q329 333 384 338T514 334Q608 327 720 329V512H0Z"
+        />
+        <clipPath id={`${id}-waterline`}>
+          <use href={`#${id}-lake`} />
+        </clipPath>
+        <path
           id={`${id}-pine`}
           d="M0 0 4 11 2 10 6 18 3 17 8 25 1 24V29H-1V24L-8 25-3 17-6 18-2 10-4 11Z"
         />
@@ -197,35 +203,37 @@ function MountainLandscape() {
         />
       </g>
 
-      <path
-        fill="#8b9bab"
-        d="M0 251 49 224 89 180 117 192 147 166 185 204 240 180 278 214 326 180 358 202 404 167 442 199 483 162 520 183 555 151 573 166 590 155 633 193 672 185 720 213V344H0Z"
-      />
-      <path
-        fill="#d5d5d5"
-        opacity=".8"
-        d="M89 180 117 192 147 166 185 204 154 184 148 191 139 179 119 200 108 193 94 190 70 200ZM483 162 520 183 555 151 573 166 590 155 633 193 599 172 588 178 580 167 570 179 554 163 543 180 529 178 520 191 502 177 480 175 462 181Z"
-      />
-      <path
-        fill={paint("rock")}
-        d="M0 273 41 250 69 239 107 202 125 209 153 179 172 182 223 130 248 141 288 103 316 120 346 158 366 163 408 210 448 214 488 251 519 248 562 267 613 253 663 267 720 253V340H0Z"
-      />
-      <path
-        fill="#35495b"
-        d="M0 283 69 239 107 202 126 214 114 239 160 211 153 231 195 201 223 130 245 150 227 193 249 176 244 199 288 103 285 153 269 180 286 185 264 232 305 214 329 163 351 189 366 163 405 217 443 247 477 248 510 273V330H0Z"
-      />
-      <path
-        fill={paint("snow")}
-        d="M107 202 125 209 153 179 172 182 223 130 248 141 288 103 316 120 346 158 366 163 408 210 369 188 355 184 354 195 340 173 322 160 326 173 306 145 301 165 291 149 275 180 273 159 259 170 264 150 247 158 231 151 222 160 213 157 200 175 187 178 175 193 172 187 160 192 143 195 128 216Z"
-      />
-      <path
-        fill="#f8e9d9"
-        d="M224 132 248 141 288 103 316 120 326 133 307 126 293 115 283 130 275 125 255 146 245 145 241 150Z"
-      />
-      <path
-        fill="#a1b4c5"
-        d="M173 196 198 183 224 162 208 183 193 190 177 209ZM281 174 294 151 295 167 308 180 300 177 305 196 288 181 275 202ZM340 181 366 204 357 202 370 222 350 204ZM231 202 250 179 244 199 238 204 243 209 226 230Z"
-      />
+      <g id={`${id}-ridge`}>
+        <path
+          fill="#8b9bab"
+          d="M0 251 49 224 89 180 117 192 147 166 185 204 240 180 278 214 326 180 358 202 404 167 442 199 483 162 520 183 555 151 573 166 590 155 633 193 672 185 720 213V344H0Z"
+        />
+        <path
+          fill="#d5d5d5"
+          opacity=".8"
+          d="M89 180 117 192 147 166 185 204 154 184 148 191 139 179 119 200 108 193 94 190 70 200ZM483 162 520 183 555 151 573 166 590 155 633 193 599 172 588 178 580 167 570 179 554 163 543 180 529 178 520 191 502 177 480 175 462 181Z"
+        />
+        <path
+          fill={paint("rock")}
+          d="M0 273 41 250 69 239 107 202 125 209 153 179 172 182 223 130 248 141 288 103 316 120 346 158 366 163 408 210 448 214 488 251 519 248 562 267 613 253 663 267 720 253V340H0Z"
+        />
+        <path
+          fill="#35495b"
+          d="M0 283 69 239 107 202 126 214 114 239 160 211 153 231 195 201 223 130 245 150 227 193 249 176 244 199 288 103 285 153 269 180 286 185 264 232 305 214 329 163 351 189 366 163 405 217 443 247 477 248 510 273V330H0Z"
+        />
+        <path
+          fill={paint("snow")}
+          d="M107 202 125 209 153 179 172 182 223 130 248 141 288 103 316 120 346 158 366 163 408 210 369 188 355 184 354 195 340 173 322 160 326 173 306 145 301 165 291 149 275 180 273 159 259 170 264 150 247 158 231 151 222 160 213 157 200 175 187 178 175 193 172 187 160 192 143 195 128 216Z"
+        />
+        <path
+          fill="#f8e9d9"
+          d="M224 132 248 141 288 103 316 120 326 133 307 126 293 115 283 130 275 125 255 146 245 145 241 150Z"
+        />
+        <path
+          fill="#a1b4c5"
+          d="M173 196 198 183 224 162 208 183 193 190 177 209ZM281 174 294 151 295 167 308 180 300 177 305 196 288 181 275 202ZM340 181 366 204 357 202 370 222 350 204ZM231 202 250 179 244 199 238 204 243 209 226 230Z"
+        />
+      </g>
       <path
         fill="#526f76"
         d="M0 295Q55 280 110 289L157 270 205 286 234 276 289 298 334 295 374 309 430 290 463 296 511 276 557 292 594 269 653 283 720 260V342H0Z"
@@ -235,20 +243,15 @@ function MountainLandscape() {
         d="M0 309 38 291 62 295 96 285 135 290 173 302 221 295 269 313 326 318 388 323 447 316 486 302 530 311 570 294 610 301 656 285 690 291 720 278V345H0Z"
       />
 
-      <path
-        fill={paint("water")}
-        d="M0 333Q83 330 139 338T266 340Q329 333 384 338T514 334Q608 327 720 329V512H0Z"
-      />
-      <path
-        fill="#485e71"
-        opacity=".44"
-        d="M35 340 175 340 221 351 257 349 284 365 311 361 343 376 327 389 290 381 265 389 238 376 199 372 151 358 124 360Z"
-      />
-      <path
-        fill="#e4d4cb"
-        opacity=".33"
-        d="M415 346 511 343 569 350 683 345 628 358 574 362 489 357ZM199 369 269 373 304 392 255 381 220 381Z"
-      />
+      <use href={`#${id}-lake`} fill={paint("water")} />
+      <g clipPath={paint("waterline")}>
+        {/* Mirror the ridge at the shoreline and compress its height in the lake. */}
+        <use
+          href={`#${id}-ridge`}
+          transform="translate(0 338) scale(1 -.68) translate(0 -338)"
+          opacity=".42"
+        />
+      </g>
       <g fill="none" stroke="#e4d9cb" strokeLinecap="round">
         <path
           opacity=".54"
@@ -334,11 +337,12 @@ export default function DesignEditorExample() {
           gap="none"
           padding={false}
         >
-          <Panel gap="lg">
+          <Panel>
             <View
-              orientation="horizontal"
+              className="design-example-file-header"
+              layout="grid"
               align="center"
-              justify="between"
+              gap="sm"
               padding={false}
             >
               <svg
@@ -351,6 +355,12 @@ export default function DesignEditorExample() {
               >
                 <path d="M2 12 12 2h10L12 12H2Zm0 10 10-10h10L12 22H2Z" />
               </svg>
+              <View padding={false} align="start" gap="xs">
+                <Label title>Website illustrations</Label>
+                <Label emphasis="ghost-secondary" size="sm">
+                  Design team · Draft
+                </Label>
+              </View>
               <Button
                 square
                 emphasis="ghost-secondary"
@@ -358,12 +368,6 @@ export default function DesignEditorExample() {
               >
                 <Ellipsis size={16} />
               </Button>
-            </View>
-            <View padding={false} gap="sm">
-              <Label title>Website illustrations</Label>
-              <Label emphasis="ghost-secondary" size="sm">
-                Design team · Draft
-              </Label>
             </View>
           </Panel>
           <Separator />

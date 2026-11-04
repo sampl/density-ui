@@ -36,6 +36,11 @@ import {
   Zap,
 } from "lucide-react";
 
+import albumCover from "./assets/home-automation/afterglow.webp?url";
+import alexPortrait from "./assets/home-automation/alex.webp?url";
+import dogPortrait from "./assets/home-automation/dog.webp?url";
+import julesPortrait from "./assets/home-automation/jules.webp?url";
+import mayaPortrait from "./assets/home-automation/maya.webp?url";
 import "./home-automation.css";
 
 const navigation = [
@@ -176,14 +181,12 @@ const rooms = [
     person: {
       name: "Maya",
       initials: "M",
-      portrait: new URL("./assets/home-automation/maya.webp", import.meta.url)
-        .href,
+      portrait: mayaPortrait,
     },
     pet: {
       name: "Dog",
       initials: "D",
-      portrait: new URL("./assets/home-automation/dog.webp", import.meta.url)
-        .href,
+      portrait: dogPortrait,
     },
   },
   {
@@ -192,8 +195,7 @@ const rooms = [
     person: {
       name: "Alex",
       initials: "A",
-      portrait: new URL("./assets/home-automation/alex.webp", import.meta.url)
-        .href,
+      portrait: alexPortrait,
     },
   },
   {
@@ -202,8 +204,7 @@ const rooms = [
     person: {
       name: "Jules",
       initials: "J",
-      portrait: new URL("./assets/home-automation/jules.webp", import.meta.url)
-        .href,
+      portrait: julesPortrait,
     },
   },
 ];
@@ -303,10 +304,7 @@ function MediaCard() {
       >
         <img
           className="home-automation-album"
-          src={
-            new URL("./assets/home-automation/afterglow.webp", import.meta.url)
-              .href
-          }
+          src={albumCover}
           alt="Night Signal album cover"
           width={480}
           height={480}

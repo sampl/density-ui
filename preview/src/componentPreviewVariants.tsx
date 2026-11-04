@@ -1,5 +1,11 @@
 import * as React from "react";
-import { Input, Label, Switch, type SelectGroup } from "density-ui/react";
+import {
+  Input,
+  Label,
+  Switch,
+  type SelectGroup,
+  type TreeProps,
+} from "density-ui/react";
 import { componentApiMetadata } from "density-ui/react/component-api";
 import { selectionItems } from "./componentDefaultProps";
 import { builtComponents } from "./componentIndex";
@@ -134,6 +140,32 @@ function componentId(componentName: string): string {
     .toLowerCase();
 }
 
+function wikiTreeProps(chevronPosition: "start" | "none") {
+  return {
+    "aria-label":
+      chevronPosition === "none"
+        ? "Wiki without chevrons"
+        : "Wiki with chevrons",
+    expandedIds: ["company"],
+    items: [
+      {
+        id: "company",
+        label: "Company",
+        childrenStart: <span aria-hidden="true">🏢</span>,
+        chevronPosition,
+        children: [
+          {
+            id: "about",
+            label: "About Aster",
+            childrenStart: <span aria-hidden="true">📖</span>,
+            chevronPosition,
+          },
+        ],
+      },
+    ],
+  } satisfies TreeProps;
+}
+
 /** Public props with finite values that the gallery can safely render. */
 export const finitePreviewPropsByComponent = Object.fromEntries(
   componentApiMetadata.components
@@ -262,6 +294,14 @@ export function getComponentPreviewVariantRows(
       values: [
         { label: "Without leading icon", props: leadingIconProps(id, false) },
         { label: "With leading icon", props: leadingIconProps(id, true) },
+      ],
+    });
+  if (id === "tree")
+    rows.push({
+      label: "Chevron spacing",
+      values: [
+        { label: "Visible chevrons", props: wikiTreeProps("start") },
+        { label: "Hidden chevrons", props: wikiTreeProps("none") },
       ],
     });
   if (["button", "checkbox", "switch", "toggle"].includes(id))

@@ -11,6 +11,7 @@ export { default as MetricsDashboardExample } from "./MetricsDashboardExample";
 export { default as SettingsPageExample } from "./SettingsPageExample";
 export { default as StockTradingExample } from "./StockTradingExample";
 export { default as VideoEditorExample } from "./VideoEditorExample";
+export { default as WebBrowserExample } from "./WebBrowserExample";
 
 export {
   allExamples,

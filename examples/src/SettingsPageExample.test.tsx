@@ -125,28 +125,57 @@ test("settings are grouped in three distinct section surfaces", () => {
   render(<SettingsPageExample />);
   const main = screen.getByRole("main", { name: "General settings" });
   expect(main.getAttribute("data-dn-depth")).toBe("1");
-  expect(within(main).queryByRole("separator")).toBeNull();
+  expect(within(main).getAllByRole("separator")).toHaveLength(5);
   expect(
     within(main)
       .getByRole("heading", { name: "General" })
       .closest("[data-dn-depth]"),
   ).toBe(main);
-  for (const [name, labels] of [
-    ["Profile", ["Full name", "Email address"]],
-    ["Workspace", ["Workspace name", "Website"]],
-    ["Preferences", ["Language", "Time zone"]],
+  for (const [name, rows] of [
+    [
+      "Profile",
+      [
+        ["textbox", "Full name"],
+        ["textbox", "Email address"],
+      ],
+    ],
+    [
+      "Workspace",
+      [
+        ["textbox", "Workspace name"],
+        ["textbox", "Website"],
+      ],
+    ],
+    [
+      "Preferences",
+      [
+        ["combobox", "Language"],
+        ["combobox", "Time zone"],
+        ["switch", "Email notifications"],
+        ["switch", "Product updates"],
+      ],
+    ],
   ] as const) {
     const surface = within(main).getByRole("group", { name });
     expect(surface?.getAttribute("data-dn-depth")).toBe("2");
-    for (const label of labels) {
-      expect(screen.getByLabelText(label).closest("[data-dn-depth]")).toBe(
-        surface,
-      );
+    const controls = rows.map(([role, label]) =>
+      within(surface).getByRole(role, { name: label }),
+    );
+    for (const control of controls) {
+      expect(control.closest("[data-dn-depth]")).toBe(surface);
     }
-  }
-  const preferences = within(main).getByRole("group", { name: "Preferences" });
-  for (const toggle of within(main).getAllByRole("switch")) {
-    expect(toggle.closest("[data-dn-depth]")).toBe(preferences);
+    const separators = within(surface).getAllByRole("separator");
+    expect(separators).toHaveLength(controls.length - 1);
+    for (const [index, separator] of separators.entries()) {
+      expect(
+        controls[index].compareDocumentPosition(separator) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      expect(
+        separator.compareDocumentPosition(controls[index + 1]) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    }
   }
 });
 
@@ -184,7 +213,7 @@ test("settings row labels name their controls and toggles retain accessible hint
   }
 });
 
-test("main inputs and selects use secondary emphasis while search stays outlined", () => {
+test("settings inputs, selects, and sidebar search use secondary emphasis", () => {
   render(<SettingsPageExample />);
   const main = screen.getByRole("main", { name: "General settings" });
   const inputs = within(main).getAllByRole("textbox");
@@ -199,5 +228,5 @@ test("main inputs and selects use secondary emphasis while search stays outlined
     screen
       .getByRole("searchbox", { name: "Search settings" })
       .getAttribute("data-dn-emphasis"),
-  ).toBe("outline");
+  ).toBe("secondary");
 });

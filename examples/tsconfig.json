@@ -3,6 +3,7 @@
   "compilerOptions": {
     "baseUrl": ".",
     "jsx": "react-jsx",
+    "types": ["vite/client"],
     "noEmit": true
   },
   "include": ["src"]

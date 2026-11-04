@@ -3,6 +3,7 @@ import {
   MapExplorerExample,
   DesignEditorExample,
   AiChatAppExample,
+  CompanyWikiExample,
   ContentDashboardExample,
   DawExample,
   DatabaseAdminExample,
@@ -11,6 +12,7 @@ import {
   MetricsDashboardExample,
   StockTradingExample,
   VideoEditorExample,
+  WebBrowserExample,
 } from "examples";
 import type { ExampleId } from "@/examples";
 
@@ -28,6 +30,8 @@ const { id, hydrate = false } = Astro.props;
   {id === "design-editor" && (hydrate ? <DesignEditorExample client:load /> : <DesignEditorExample />)}
   {id === "code-editor-ide" &&
     (hydrate ? <IdeExample client:load /> : <IdeExample />)}
+  {id === "company-wiki" &&
+    (hydrate ? <CompanyWikiExample client:load /> : <CompanyWikiExample />)}
   {id === "digital-audio-workstation" &&
     (hydrate ? <DawExample client:load /> : <DawExample />)}
   {id === "video-editor" &&
@@ -44,6 +48,8 @@ const { id, hydrate = false } = Astro.props;
     (hydrate ? <ContentDashboardExample client:load /> : <ContentDashboardExample />)}
   {id === "database-administration" &&
     (hydrate ? <DatabaseAdminExample client:load /> : <DatabaseAdminExample />)}
+  {id === "web-browser" &&
+    (hydrate ? <WebBrowserExample client:load /> : <WebBrowserExample />)}
 </div>
 
 <style>

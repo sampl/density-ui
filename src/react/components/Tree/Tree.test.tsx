@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import * as React from "react";
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Tree } from "../../index";
 
@@ -9,6 +9,7 @@ function ControlledTree(props: {
   onSelect?: () => void;
   onAction?: () => void;
   disabled?: boolean;
+  hideChevron?: boolean;
 }) {
   const [selectedId, setSelectedId] = React.useState<string>();
   const [expandedIds, setExpandedIds] = React.useState<string[]>([]);
@@ -24,6 +25,7 @@ function ControlledTree(props: {
         {
           id: "src",
           label: "src",
+          chevronPosition: props.hideChevron ? "none" : undefined,
           disabled: props.disabled,
           childrenEnd: props.onAction ? (
             <button onClick={props.onAction}>More</button>
@@ -110,7 +112,10 @@ describe("Tree", () => {
     render(<ControlledTree onAction={onAction} />);
 
     const branch = screen.getByRole("row", { name: /src/i });
-    await user.click(screen.getByRole("button", { name: /expand src/i }));
+    const chevron = screen.getByRole("button", { name: /expand src/i });
+    expect(chevron.previousElementSibling).toBeNull();
+    expect(chevron.querySelector(".dn-base-ui-tree-chevron-icon")).toBeTruthy();
+    await user.click(chevron);
     expect(branch.getAttribute("aria-expanded")).toBe("true");
     expect(branch.hasAttribute("data-selected")).toBe(false);
 
@@ -175,9 +180,61 @@ describe("Tree", () => {
 
     const endBranch = screen.getAllByRole("row", { name: "src" })[1];
     const endChevron = endBranch.querySelector(".dn-base-ui-tree-chevron--end");
+    expect(
+      endBranch.querySelector(".dn-base-ui-tree-chevron-spacer"),
+    ).toBeTruthy();
     expect(endChevron?.previousElementSibling?.textContent).toBe("More");
     await user.click(endChevron!);
     expect(onExpandedIdsChange).toHaveBeenLastCalledWith(["src-end"]);
+  });
+
+  it("omits the leading spacer only on leaves with a hidden chevron", () => {
+    render(
+      <Tree
+        aria-label="Files with mixed chevron positions"
+        items={[
+          { id: "hidden", label: "Hidden slot", chevronPosition: "none" },
+          { id: "default", label: "Default slot" },
+        ]}
+      />,
+    );
+
+    const hidden = screen.getByRole("row", { name: "Hidden slot" });
+    const defaultRow = screen.getByRole("row", { name: "Default slot" });
+    expect(hidden.querySelector(".dn-base-ui-tree-chevron-spacer")).toBeNull();
+    expect(
+      defaultRow.querySelector(".dn-base-ui-tree-chevron-spacer"),
+    ).toBeTruthy();
+  });
+
+  it("keeps hidden branch expansion accessible without reserving space", async () => {
+    const styles = readFileSync("./src/react/components/Tree/Tree.css", "utf8");
+    const user = userEvent.setup();
+    render(<ControlledTree hideChevron />);
+
+    const branch = screen.getByRole("row", { name: "src" });
+    const expand = within(branch).getByRole("button", { name: /expand src/i });
+    expect(expand.querySelector("svg")).toBeNull();
+    expect(styles).toMatch(
+      /\.dn-base-ui-tree-chevron--hidden\s*\{[^}]*position:\s*absolute;/s,
+    );
+
+    fireEvent.click(expand);
+    expect(branch.getAttribute("aria-expanded")).toBe("true");
+    expect(
+      within(branch).getByRole("button", { name: /collapse src/i }),
+    ).toBeTruthy();
+
+    await user.click(screen.getByText("src"));
+    expect(branch.getAttribute("aria-expanded")).toBe("false");
+    await user.click(screen.getByText("src"));
+    expect(branch.getAttribute("aria-expanded")).toBe("true");
+
+    branch.focus();
+    fireEvent.keyDown(branch, { key: "ArrowLeft" });
+    expect(branch.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.keyDown(branch, { key: "ArrowRight" });
+    expect(branch.getAttribute("aria-expanded")).toBe("true");
   });
 
   it("uses tree keyboard navigation and does not activate disabled branches", async () => {

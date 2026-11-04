@@ -9,7 +9,8 @@ Controlled nested hierarchical navigation and selection.
 - Tree is a controlled accessible nested tree built with React Aria Components.
 - `selectedId` and `expandedIds` are independent controlled state.
 - Clicking a branch row selects it and toggles its expansion, while its default start-positioned chevron toggles only expansion.
-- Branch items may set `chevronPosition` to `start`, `end`, or `none`; `none` hides the icon while retaining the accessible expansion control and aligned rows.
+- Branch items show their chevron at the start by default and can move it to the end.
+- Set `chevronPosition` to `none` on each branch or leaf that should omit the leading chevron space. Branches retain an accessible expansion control. Leaves keep the leading alignment spacer by default.
 - Visible chevrons use size-aware alignment at their selected control edge.
 - Rows use the shared ghost clickable treatment: transparent unless an item supplies `depth`, surface-hover on hover, and the translucent surface-selected overlay when selected.
 - Nested groups indent their children, and `showChildHairline` adds a hairline beside each group. Debug mode highlights the hairlines in red.

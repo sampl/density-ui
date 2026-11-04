@@ -34,30 +34,36 @@ test("catalog includes the intended public and secret examples", () => {
     [
       { id: "code-editor-ide", secret: false },
       { id: "digital-audio-workstation", secret: true },
-      { id: "company-wiki", secret: true },
+      { id: "company-wiki", secret: false },
       { id: "video-editor", secret: true },
       { id: "stock-trading-tool", secret: false },
       { id: "ai-chat-app", secret: false },
       { id: "metrics-dashboard", secret: false },
-      { id: "home-automation", secret: true },
-      { id: "content-dashboard-cms", secret: true },
-      { id: "database-administration", secret: true },
+      { id: "home-automation", secret: false },
+      { id: "content-dashboard-cms", secret: false },
+      { id: "database-administration", secret: false },
       { id: "settings-page", secret: true },
       { id: "onboarding-wizard", secret: true },
       { id: "saas-login", secret: true },
       { id: "kanban-board", secret: true },
       { id: "map-explorer", secret: true },
-      { id: "design-editor", secret: true },
-      { id: "web-browser", secret: true },
+      { id: "design-editor", secret: false },
+      { id: "web-browser", secret: false },
     ],
   );
   assert.deepEqual(
     examplesModule.publicExamples.map(({ id }) => id),
     [
       "code-editor-ide",
+      "company-wiki",
       "stock-trading-tool",
       "ai-chat-app",
       "metrics-dashboard",
+      "home-automation",
+      "content-dashboard-cms",
+      "database-administration",
+      "design-editor",
+      "web-browser",
     ],
   );
 });
@@ -65,10 +71,6 @@ test("catalog includes the intended public and secret examples", () => {
 test("home automation shows climate, fixed light states, and simulated room presence", () => {
   const { component: HomeAutomation } =
     examplesModule.getExampleById("home-automation");
-  assert.equal(
-    examplesModule.getPublicExampleById("home-automation"),
-    undefined,
-  );
   const { document } = new JSDOM(
     renderToStaticMarkup(createElement(HomeAutomation)),
   ).window;
@@ -267,13 +269,12 @@ test("all examples author Density presentation through React props", () => {
   }
 });
 
-test("private browser example shows fixed window chrome and a new tab page", () => {
+test("web browser example shows fixed window chrome and a new tab page", () => {
   const { component: Example } = examplesModule.getExampleById("web-browser");
   const { document } = new JSDOM(renderToStaticMarkup(createElement(Example)))
     .window;
   const window = document.querySelector('[aria-label="Web browser example"]');
 
-  assert.equal(examplesModule.getPublicExampleById("web-browser"), undefined);
   assert.ok(window.classList.contains("dn-base-ui-window"));
   assert.equal(
     window.querySelectorAll('[aria-label="Window controls"] button').length,
@@ -520,9 +521,9 @@ test("onboarding wizard shows the third step and workspace choices", () => {
     [...topBar.querySelectorAll('button, [role="img"]')].map(
       (element) => element.getAttribute("aria-label") ?? element.textContent,
     ),
-    ["Log out", "Mira Chen"],
+    ["Mira Chen"],
   );
-  assert.equal(topBar.querySelector("button svg"), null);
+  assert.equal(topBar.querySelector("button, a"), null);
 
   const goals = document.querySelector(
     '[role="group"][aria-label="Workspace goals"]',
@@ -551,7 +552,7 @@ test("onboarding wizard shows the third step and workspace choices", () => {
     [...document.querySelectorAll("button")].map(
       (button) => button.textContent,
     ),
-    ["Log out", "Previous", "Next"],
+    ["Previous", "Next"],
   );
 });
 
@@ -591,7 +592,7 @@ test("IDE accordion sections render without panel padding", () => {
   }
 });
 
-test("map explorer separates its floating controls and enlarges map search", () => {
+test("map explorer positions its floating controls around the map", () => {
   const Example = examplesModule.allExamples.find(
     (example) => example.id === "map-explorer",
   ).component;
@@ -608,6 +609,10 @@ test("map explorer separates its floating controls and enlarges map search", () 
     document.querySelector('[aria-label="Search map"]').dataset.dnSize,
     "lg",
   );
+  assert.equal(
+    overlayFor('[aria-label="Search places"]').dataset.position,
+    "top-right",
+  );
   assert.equal(document.querySelector('[aria-label="Directions"]'), null);
   const newRoute = Array.from(document.querySelectorAll("button")).find(
     (button) => button.textContent.trim() === "New Route",
@@ -623,8 +628,8 @@ test("map explorer separates its floating controls and enlarges map search", () 
   const scale = overlayFor(".dn-base-ui-map-scale");
   const layerPicker = mapType.closest(".dn-base-ui-canvas-overlay");
   assert.equal(scale.dataset.surface, "transparent");
-  assert.equal(scale.parentElement.dataset.position, "bottom-left");
-  assert.equal(scale.nextElementSibling, layerPicker);
+  assert.equal(scale.dataset.position, "bottom-left");
+  assert.equal(layerPicker.dataset.position, "top-left");
   const tools = document.querySelector(
     '[role="group"][aria-label="Map tools"]',
   );
@@ -636,7 +641,7 @@ test("map explorer separates its floating controls and enlarges map search", () 
     Array.from(tools.querySelectorAll("button"), (button) =>
       button.getAttribute("aria-label"),
     ),
-    ["Pointer tool", "Grab tool", "Orbit tool", "Pen tool"],
+    ["Pointer tool", "Grab tool", "Pen tool"],
   );
   const compass = overlayFor(".dn-base-ui-map-compass");
   const stack = compass.parentElement;
@@ -680,10 +685,10 @@ test("map explorer separates its floating controls and enlarges map search", () 
   assert.equal(locationButton.dataset.dnSize, "lg");
   const location = locationButton.closest(".dn-base-ui-canvas-overlay");
   assert.equal(stack.firstElementChild, compass);
-  assert.equal(compass.nextElementSibling, viewControl);
-  assert.equal(viewControl.nextElementSibling, zoom);
-  assert.equal(zoom.nextElementSibling, location);
-  assert.equal(stack.lastElementChild, location);
+  assert.equal(compass.nextElementSibling, location);
+  assert.equal(location.nextElementSibling, zoom);
+  assert.equal(zoom.nextElementSibling, viewControl);
+  assert.equal(stack.lastElementChild, viewControl);
   assert.equal(viewControl.dataset.dnPadding, "false");
   const buttonDot = locationButton.querySelector(
     '[aria-hidden="true"] .dn-base-ui-map-location-dot',
@@ -698,7 +703,7 @@ test("map explorer separates its floating controls and enlarges map search", () 
   assert.match(document.body.textContent, /New Route/);
   assert.doesNotMatch(
     document.body.textContent,
-    /Atlas|Map layers|Illustrative city|Sample places/,
+    /Atlas|Map layers|Illustrative city|Sample places|A day by the water|Your weekend collection|RestaurantsCoffee/,
   );
 });
 
@@ -709,6 +714,17 @@ test("map explorer presents nine unnumbered places with status badges", () => {
   const { document } = new JSDOM(renderToStaticMarkup(createElement(Example)))
     .window;
   const sidebar = document.querySelector('[aria-label="Saved places"]');
+  const tabs = sidebar.querySelector('[role="tablist"]');
+  assert.equal(tabs.dataset.dnTabsStyle, "underline");
+  assert.deepEqual(
+    Array.from(tabs.querySelectorAll('[role="tab"]'), (tab) => tab.textContent),
+    ["Saved", "Recent"],
+  );
+  assert.equal(tabs.querySelector("svg"), null);
+  assert.equal(
+    tabs.querySelector('[role="tab"][aria-selected="true"]').textContent,
+    "Saved",
+  );
   const places = [...sidebar.querySelectorAll(".dn-base-ui-list-item")];
 
   assert.deepEqual(
@@ -756,13 +772,6 @@ test("map explorer presents nine unnumbered places with status badges", () => {
       "On time",
     ],
   );
-  const collection = document.querySelector(".map-example-collection");
-  assert.equal(collection.dataset.position, "top");
-  assert.match(
-    collection.textContent,
-    /A day by the waterYour weekend collection · 9 places/,
-  );
-  assert.doesNotMatch(sidebar.textContent, /A day by the water/);
   assert.equal(sidebar.querySelector("button.dn-base-ui-list-item"), null);
   assert.doesNotMatch(sidebar.textContent, /0[1-4](?:Harbor|The|Garden|North)/);
 });
@@ -803,7 +812,7 @@ test("map explorer shows a waterfront map with a route and named places", () => 
   assert.equal(piers.nextElementSibling, shoreline);
 });
 
-test("private examples retain named controls and semantic content", () => {
+test("examples retain named controls and semantic content", () => {
   const markupFor = (id) => {
     const Example = examplesModule.allExamples.find(
       (example) => example.id === id,
@@ -817,7 +826,6 @@ test("private examples retain named controls and semantic content", () => {
   assert.match(design, /aria-label="Design editor example"/);
   assert.match(design, /aria-label="Properties sidebar"/);
   assert.equal(examplesModule.getPublicExampleById("map-explorer"), undefined);
-  assert.equal(examplesModule.getPublicExampleById("design-editor"), undefined);
 
   const daw = markupFor("digital-audio-workstation");
   assert.match(daw, /aria-label="Audio workstation DAW example"/);
@@ -847,11 +855,50 @@ test("private examples retain named controls and semantic content", () => {
 
   const database = markupFor("database-administration");
   assert.match(database, /aria-label="Database views"/);
+  assert.match(database, /aria-label="More database actions"/);
+  assert.match(database, /aria-label="Database connection"/);
   assert.match(database, /aria-label="Database schema"/);
   assert.match(database, /<main[ >]/);
   assert.match(database, /<aside[ >]/);
-  assert.match(database, /<th scope="row">/);
+  assert.match(database, /10 of 1,248 rows/);
+  assert.match(database, /Mateo Rivera/);
+  assert.match(database, /aria-label="AND conditions"/);
+  assert.deepEqual(
+    Array.from(
+      database.matchAll(/<span[^>]*>(SELECT|FROM|WHERE|AND)<\/span>/g),
+      ([, keyword]) => keyword,
+    ),
+    ["SELECT", "FROM", "WHERE", "AND", "AND"],
+  );
+  assert.match(database, /aria-label="Close"/);
+  assert.match(
+    database,
+    /aria-label="Row details"[\s\S]*?<form[\s\S]*?Customer ID[\s\S]*?<button[^>]*type="submit"[^>]*>Save<\/button>/,
+  );
   assert.match(database, /aria-label="Results pagination"/);
+});
+
+test("database saved queries keep both activity states selectable", () => {
+  const { component: Example } = examplesModule.getExampleById(
+    "database-administration",
+  );
+  const { document } = new JSDOM(renderToStaticMarkup(createElement(Example)))
+    .window;
+  const queries = document.querySelector('[aria-label="Saved queries"]');
+  const buttons = [...queries.querySelectorAll("button")];
+
+  assert.deepEqual(
+    buttons.map((button) => button.textContent),
+    ["Active customers", "Monthly revenue", "Recent orders"],
+  );
+  assert.ok(buttons.every((button) => !button.disabled));
+  assert.ok(
+    buttons.every((button) =>
+      button.querySelector('[data-dn-indicator-style="dot"]'),
+    ),
+  );
+  assert.ok(buttons.some((button) => button.getAttribute("aria-describedby")));
+  assert.ok(buttons.some((button) => !button.getAttribute("aria-describedby")));
 });
 
 test("design editor groups its controls around a single landscape frame", () => {

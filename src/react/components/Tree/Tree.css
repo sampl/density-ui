@@ -124,8 +124,14 @@
   width: 0.75rem;
 }
 
-.dn-base-ui-tree-chevron--hidden {
-  cursor: inherit;
+.dn-base-ui-tree-row > .dn-base-ui-tree-chevron--hidden {
+  /* Keep React Aria's expansion control available to screen readers without a layout slot. */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin-inline-start: 0;
+  clip-path: inset(50%);
+  pointer-events: none;
 }
 
 .dn-base-ui-tree-chevron--end {

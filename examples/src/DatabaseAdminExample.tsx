@@ -1,10 +1,14 @@
 import {
   Button,
+  FormActions,
+  Indicator,
+  Input,
   Label,
   ListItem,
   Panel,
   Pagination,
   ResizeRail,
+  ScrollArea,
   Tabs,
   Select,
   Table,
@@ -14,17 +18,22 @@ import {
   type TreeItem,
 } from "density-ui/react";
 import {
-  Columns3,
+  Bug,
   Database,
+  Ellipsis,
   FolderTree,
+  GripVertical,
+  HardDrive,
   Home,
   KeyRound,
+  Network,
+  Plug,
   Search,
   Settings,
   Table2,
-  X,
+  Terminal,
 } from "lucide-react";
-import { useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 
 function createTableItem(
   id: string,
@@ -95,7 +104,30 @@ const schemaItems: TreeItem[] = [
   },
 ];
 
-const savedQueries = ["Active customers", "Monthly revenue", "Recent orders"];
+const savedQueries = [
+  { title: "Active customers", recent: true },
+  { title: "Monthly revenue", recent: false },
+  { title: "Recent orders", recent: true },
+];
+
+const customerTotal = 1248;
+const customerTotalLabel = customerTotal.toLocaleString("en-US");
+
+function QueryRow({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <View
+      layout="grid"
+      align="center"
+      gap="md"
+      padding={false}
+      style={styles.queryLine}
+    >
+      <GripVertical aria-hidden="true" size={14} strokeWidth={1.75} />
+      <Label style={styles.queryKeyword}>{label}</Label>
+      {children}
+    </View>
+  );
+}
 
 const customerColumns = [
   { key: "id", header: "Customer ID" },
@@ -178,7 +210,47 @@ const customerRows = [
   },
 ];
 
+const initialCustomer = {
+  ...customerRows[0],
+  created: "May 14, 2026",
+  lastActive: "Today, 10:42 AM",
+};
+
+const customerFields = [
+  { key: "id", label: "Customer ID" },
+  { key: "name", label: "Name" },
+  { key: "email", label: "Email" },
+  { key: "plan", label: "Plan" },
+  { key: "status", label: "Status" },
+  { key: "created", label: "Created" },
+  { key: "lastActive", label: "Last active" },
+] as const;
+
+function customerOptions(key: "plan" | "status") {
+  return [...new Set(customerRows.map((row) => row[key]))].map((value) => ({
+    label: value,
+    value,
+  }));
+}
+
+const customerSelectOptions = {
+  plan: customerOptions("plan"),
+  status: customerOptions("status"),
+};
+
+const databaseViews = [
+  { label: "Database", icon: Database },
+  { label: "Schemas", icon: FolderTree, selected: true },
+  { label: "Search", icon: Search },
+  { label: "Console", icon: Terminal },
+  { label: "Debug panel", icon: Bug },
+  { label: "File storage", icon: HardDrive },
+  { label: "Connections", icon: Plug },
+  { label: "Network", icon: Network },
+];
+
 export default function DatabaseAdminExample() {
+  const recentActivityId = useId();
   const [expandedIds, setExpandedIds] = useState<string[]>([
     "public",
     "customers",
@@ -187,6 +259,12 @@ export default function DatabaseAdminExample() {
     "app",
   ]);
   const [selectedId, setSelectedId] = useState<string | undefined>("customers");
+  const [customer, setCustomer] = useState(initialCustomer);
+  const [draft, setDraft] = useState(initialCustomer);
+
+  function updateDraft(key: keyof typeof initialCustomer, value: string) {
+    setDraft((previous) => ({ ...previous, [key]: value }));
+  }
 
   return (
     <Panel border="border" gap="none" padding={false} style={styles.shell}>
@@ -198,55 +276,31 @@ export default function DatabaseAdminExample() {
           role="navigation"
           size="sm"
           style={styles.globalNavigation}
-          childrenStart={
-            <>
+          childrenStart={databaseViews.map(
+            ({ label, icon: Icon, selected }) => (
               <Button
-                aria-label="Database"
+                aria-label={label}
                 emphasis="ghost-primary"
+                key={label}
+                selected={selected}
                 size="xl"
                 square
                 type="button"
               >
-                <Database aria-hidden="true" size={18} strokeWidth={1.75} />
+                <Icon aria-hidden="true" size={18} strokeWidth={1.75} />
               </Button>
-              <Button
-                aria-label="Schemas"
-                emphasis="ghost-primary"
-                selected
-                size="xl"
-                square
-                type="button"
-              >
-                <FolderTree aria-hidden="true" size={18} strokeWidth={1.75} />
-              </Button>
-              <Button
-                aria-label="Search"
-                emphasis="ghost-primary"
-                size="xl"
-                square
-                type="button"
-              >
-                <Search aria-hidden="true" size={18} strokeWidth={1.75} />
-              </Button>
-            </>
-          }
+            ),
+          )}
           childrenEnd={
-            <View
-              layout="grid"
-              gap="md"
-              padding={false}
-              style={styles.globalNavFooter}
+            <Button
+              aria-label="Settings"
+              emphasis="ghost-primary"
+              size="xl"
+              square
+              type="button"
             >
-              <Button
-                aria-label="Settings"
-                emphasis="ghost-primary"
-                size="xl"
-                square
-                type="button"
-              >
-                <Settings aria-hidden="true" size={16} strokeWidth={1.75} />
-              </Button>
-            </View>
+              <Settings aria-hidden="true" size={18} strokeWidth={1.75} />
+            </Button>
           }
         />
 
@@ -256,7 +310,13 @@ export default function DatabaseAdminExample() {
           role="complementary"
           style={styles.sidebar}
         >
-          <div style={styles.sidebarHeader}>
+          <View
+            align="center"
+            gap="xs"
+            orientation="horizontal"
+            padding={false}
+            style={styles.sidebarHeader}
+          >
             <Button
               emphasis="ghost-primary"
               size="sm"
@@ -266,42 +326,79 @@ export default function DatabaseAdminExample() {
               <Home aria-hidden="true" size={14} strokeWidth={1.75} />
               northstar_prod
             </Button>
-          </div>
-          <Tree
-            aria-label="Database schema"
-            expandedIds={expandedIds}
-            items={schemaItems}
-            onExpandedIdsChange={setExpandedIds}
-            onSelectedIdChange={setSelectedId}
-            selectedId={selectedId}
-            showChildHairline
-            size="sm"
-            style={styles.schemaTree}
-          />
-          <Panel border="border" padding={true}>
-            <strong style={styles.savedQueriesTitle}>Saved queries</strong>
-            {savedQueries.map((query) => (
-              <ListItem as="div" key={query} size="sm" title={query} />
+            <Button
+              aria-label="More database actions"
+              emphasis="ghost-primary"
+              size="sm"
+              square
+              type="button"
+            >
+              <Ellipsis aria-hidden="true" size={14} strokeWidth={1.75} />
+            </Button>
+            <Button
+              aria-label="Database connection"
+              emphasis="ghost-primary"
+              size="sm"
+              square
+              type="button"
+            >
+              <Plug aria-hidden="true" size={14} strokeWidth={1.75} />
+            </Button>
+          </View>
+          <ScrollArea>
+            <Tree
+              aria-label="Database schema"
+              expandedIds={expandedIds}
+              items={schemaItems}
+              onExpandedIdsChange={setExpandedIds}
+              onSelectedIdChange={setSelectedId}
+              selectedId={selectedId}
+              showChildHairline
+              size="sm"
+              style={styles.schemaTree}
+            />
+          </ScrollArea>
+          <Panel
+            aria-label="Saved queries"
+            border="border"
+            gap="xs"
+            role="group"
+          >
+            <Label as="h2" title>
+              Saved queries
+            </Label>
+            <span hidden id={recentActivityId}>
+              Recent activity
+            </span>
+            {savedQueries.map(({ title, recent }) => (
+              <ListItem
+                aria-describedby={recent ? recentActivityId : undefined}
+                childrenStart={
+                  <Indicator
+                    style={
+                      recent ? styles.recentQueryDot : styles.quietQueryDot
+                    }
+                  />
+                }
+                key={title}
+                size="sm"
+                title={title}
+                type="button"
+              />
             ))}
           </Panel>
         </Panel>
         <ResizeRail orientation="vertical" />
 
         <main style={styles.mainArea}>
-          <Panel border="border" padding={false} style={styles.queryPanel}>
+          <Panel border="border" padding={true} style={styles.queryPanel}>
             <View
               layout="grid"
               padding={false}
               gap="none"
               style={styles.queryBuilder}
             >
-              <View
-                align="center"
-                justify="between"
-                orientation="horizontal"
-                padding={false}
-                style={styles.queryTabBar}
-              >
+              <View padding={false}>
                 <Tabs
                   aria-label="Query mode"
                   value="build-query"
@@ -309,41 +406,30 @@ export default function DatabaseAdminExample() {
                   items={[
                     {
                       id: "build-query",
-                      label: "Build Query",
+                      label: "Query builder",
                       content: (
                         <View
                           layout="grid"
-                          gap="xl"
+                          gap="xs"
                           padding={false}
                           style={styles.queryBody}
                         >
-                          <View
-                            layout="grid"
-                            align="center"
-                            gap="3xl"
-                            padding={false}
-                            style={styles.queryLine}
-                          >
-                            <Label title>Select</Label>
-                            <Button
-                              emphasis="secondary"
-                              size="sm"
-                              type="button"
-                            >
-                              id, name, email, plan, status
-                            </Button>
-                          </View>
-                          <View
-                            layout="grid"
-                            align="center"
-                            gap="3xl"
-                            padding={false}
-                            style={styles.queryLine}
-                          >
-                            <Label title>From</Label>
+                          <QueryRow label="SELECT">
+                            <View orientation="horizontal" padding={false}>
+                              <Button
+                                emphasis="secondary"
+                                size="sm"
+                                type="button"
+                              >
+                                id, name, email, plan, status
+                              </Button>
+                            </View>
+                          </QueryRow>
+                          <QueryRow label="FROM">
                             <Select
                               aria-label="Source table"
                               defaultValue="customers"
+                              emphasis="secondary"
                               items={[
                                 {
                                   value: "customers",
@@ -354,15 +440,8 @@ export default function DatabaseAdminExample() {
                               ]}
                               size="sm"
                             />
-                          </View>
-                          <View
-                            layout="grid"
-                            align="center"
-                            gap="3xl"
-                            padding={false}
-                            style={styles.queryLine}
-                          >
-                            <Label title>Where</Label>
+                          </QueryRow>
+                          <QueryRow label="WHERE">
                             <View
                               align="center"
                               gap="xs"
@@ -372,6 +451,7 @@ export default function DatabaseAdminExample() {
                               <Select
                                 aria-label="Filter column"
                                 defaultValue="status"
+                                emphasis="secondary"
                                 items={[
                                   { value: "status", label: "status" },
                                   { value: "plan", label: "plan" },
@@ -389,6 +469,7 @@ export default function DatabaseAdminExample() {
                               <Select
                                 aria-label="Filter value"
                                 defaultValue="active"
+                                emphasis="secondary"
                                 items={[
                                   { value: "active", label: "active" },
                                   { value: "paused", label: "paused" },
@@ -397,6 +478,85 @@ export default function DatabaseAdminExample() {
                                 size="sm"
                               />
                             </View>
+                          </QueryRow>
+                          <View
+                            aria-label="AND conditions"
+                            gap="none"
+                            padding={false}
+                            role="group"
+                            style={styles.conditionGroup}
+                          >
+                            {[
+                              {
+                                field: "plan",
+                                operator: "is",
+                                value: "Enterprise",
+                              },
+                              { field: "email", operator: "is set" },
+                            ].map(
+                              (
+                                { field, operator, value },
+                                index,
+                                conditions,
+                              ) => (
+                                <View
+                                  key={field}
+                                  padding={false}
+                                  style={styles.conditionItem}
+                                >
+                                  <span
+                                    aria-hidden="true"
+                                    style={{
+                                      ...styles.conditionGuide,
+                                      bottom:
+                                        index === conditions.length - 1
+                                          ? "calc(50% - 0.125rem)"
+                                          : 0,
+                                    }}
+                                  />
+                                  <span
+                                    aria-hidden="true"
+                                    style={styles.conditionBranch}
+                                  />
+                                  <QueryRow label="AND">
+                                    <View
+                                      align="center"
+                                      gap="xs"
+                                      orientation="horizontal"
+                                      padding={false}
+                                    >
+                                      <Button
+                                        emphasis="secondary"
+                                        size="sm"
+                                        type="button"
+                                      >
+                                        {field}
+                                      </Button>
+                                      <Button
+                                        emphasis={
+                                          operator === "is set"
+                                            ? "secondary"
+                                            : "ghost-primary"
+                                        }
+                                        size="sm"
+                                        type="button"
+                                      >
+                                        {operator}
+                                      </Button>
+                                      {value && (
+                                        <Button
+                                          emphasis="secondary"
+                                          size="sm"
+                                          type="button"
+                                        >
+                                          {value}
+                                        </Button>
+                                      )}
+                                    </View>
+                                  </QueryRow>
+                                </View>
+                              ),
+                            )}
                           </View>
                         </View>
                       ),
@@ -404,15 +564,6 @@ export default function DatabaseAdminExample() {
                     { id: "sql", label: "SQL", content: null, disabled: true },
                   ]}
                 />
-                <Button
-                  aria-label="Toggle columns"
-                  emphasis="ghost-primary"
-                  size="sm"
-                  square
-                  type="button"
-                >
-                  <Columns3 aria-hidden="true" size={16} strokeWidth={1.75} />
-                </Button>
               </View>
             </View>
           </Panel>
@@ -427,11 +578,11 @@ export default function DatabaseAdminExample() {
               padding={false}
               style={styles.panelTitle}
             >
-              <div>
-                <strong>customers</strong>
-              </div>
+              <Label as="h2" title>
+                Customers
+              </Label>
               <Label emphasis="secondary" size="sm">
-                5 of 1,248 rows
+                {customerRows.length} of {customerTotalLabel} rows
               </Label>
             </View>
             <Panel
@@ -443,14 +594,21 @@ export default function DatabaseAdminExample() {
               <Table
                 size="sm"
                 dividers
+                hover={true}
                 columns={customerColumns}
-                rows={customerRows}
+                rows={[customer, ...customerRows.slice(1)]}
               />
             </Panel>
-            <View aria-label="Results pagination" role="group" padding={false}>
+            <View
+              aria-label="Results pagination"
+              orientation="horizontal"
+              role="group"
+              padding={false}
+              style={styles.pagination}
+            >
               <Pagination
                 page={1}
-                totalPages={Math.ceil(1248 / customerRows.length)}
+                totalPages={Math.ceil(customerTotal / customerRows.length)}
                 onPageChange={() => {}}
                 showNumbers
                 showFirstLast
@@ -462,63 +620,71 @@ export default function DatabaseAdminExample() {
 
         <ResizeRail orientation="vertical" />
 
-        <aside style={styles.recordInspector}>
-          <View
-            orientation="horizontal"
-            align="center"
-            justify="between"
-            padding={false}
-            gap="none"
-            style={styles.inspectorHeader}
-          >
-            <strong>Maya Chen</strong>
-            <Button
-              aria-label="Close record inspector"
-              emphasis="ghost-primary"
-              size="sm"
-              square
-              style={styles.closeButton}
-              type="button"
+        <aside aria-label="Row details" style={styles.recordInspector}>
+          <Panel dismissable size="sm" style={styles.inspectorPanel}>
+            <Label as="h2" title style={styles.inspectorHeader}>
+              Row
+            </Label>
+            <form
+              noValidate
+              onSubmit={(event) => {
+                event.preventDefault();
+                setCustomer(draft);
+              }}
+              style={styles.properties}
             >
-              <X aria-hidden="true" size={16} strokeWidth={1.75} />
-            </Button>
-          </View>
-          <View
-            emphasis="secondary"
-            size="sm"
-            gap="none"
-            padding={false}
-            style={styles.properties}
-          >
-            <table style={styles.table}>
-              <tbody>
-                {[
-                  ["Customer ID", "CUS-1042"],
-                  ["Email", "maya@northstar.co"],
-                  ["Plan", "Enterprise"],
-                  ["Status", "Active"],
-                  ["Created", "May 14, 2026"],
-                  ["Last active", "Today, 10:42 AM"],
-                ].map(([property, value]) => (
-                  <tr key={property}>
-                    <th scope="row">{property}</th>
-                    <td>{value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </View>
+              <View gap="sm" padding={false}>
+                {customerFields.map(({ key, label }) =>
+                  key === "plan" || key === "status" ? (
+                    <Select
+                      key={key}
+                      label={label}
+                      emphasis="secondary"
+                      items={customerSelectOptions[key]}
+                      value={draft[key]}
+                      onValueChange={(value) => {
+                        if (typeof value === "string") updateDraft(key, value);
+                      }}
+                    />
+                  ) : (
+                    <Input
+                      key={key}
+                      label={label}
+                      emphasis="secondary"
+                      type={key === "email" ? "email" : "text"}
+                      value={draft[key]}
+                      onChange={(event) => updateDraft(key, event.target.value)}
+                    />
+                  ),
+                )}
+                <FormActions>
+                  <Button
+                    emphasis="secondary"
+                    onClick={() => setDraft(customer)}
+                    size="md"
+                    type="button"
+                  >
+                    Cancel
+                  </Button>
+                  <Button emphasis="primary" size="md" type="submit">
+                    Save
+                  </Button>
+                </FormActions>
+              </View>
+            </form>
+          </Panel>
         </aside>
       </View>
     </Panel>
   );
 }
 
-// Keep native main/aside landmarks and row-heading table semantics alongside layout components.
+// Keep native main/aside landmarks and form semantics alongside layout components.
 const styles = {
   shell: {
     display: "grid",
     aspectRatio: "16 / 9",
+    minHeight: "35rem",
     gridTemplateRows: "minmax(0, 1fr)",
     overflow: "hidden",
   },
@@ -539,81 +705,90 @@ const styles = {
     borderBottom: "1px solid var(--dn-color-border)",
     padding: "0.5rem",
   },
-  databaseButton: { justifyContent: "flex-start", width: "100%" },
-  schemaTree: { minHeight: 0, overflow: "auto", padding: "0.5rem" },
-  savedQueriesTitle: {
-    display: "block",
-    padding: "0.125rem 0.375rem 0.375rem",
+  databaseButton: { flex: 1, justifyContent: "flex-start" },
+  schemaTree: { padding: "0.5rem" },
+  recentQueryDot: { backgroundColor: "#3b82f6" },
+  quietQueryDot: {
+    backgroundColor: "var(--dn-color-clickable-ghost-disabled-foreground)",
   },
   mainArea: {
     display: "grid",
     background: "var(--dn-color-surface-raised)",
-    gridTemplateRows: "minmax(13rem, 0.8fr) auto minmax(0, 1.2fr)",
+    gridTemplateRows: "minmax(min-content, 1fr) auto auto",
     minHeight: 0,
+    overflowY: "auto",
   },
   queryPanel: {
     minHeight: 0,
     overflow: "hidden",
+    paddingBlock: 0,
   },
   queryBuilder: {
     gridTemplateRows: "auto minmax(0, 1fr)",
     height: "100%",
   },
-  queryTabBar: {
-    padding: "0 0.5rem 0 1rem",
-  },
-  queryBody: { padding: "1rem" },
+  queryBody: { paddingBlock: "0.5rem" },
   queryLine: {
     background: "var(--dn-color-surface)",
     border: "1px solid var(--dn-color-border)",
     borderRadius: "0.375rem",
-    gridTemplateColumns: "5rem 1fr",
-    padding: "0.625rem 0.75rem",
+    gridTemplateColumns: "auto 3.25rem minmax(0, 1fr)",
+    padding: "0.125rem 0.5rem",
+  },
+  queryKeyword: { fontFamily: "var(--dn-font-family-mono)" },
+  conditionGroup: { paddingInlineStart: "1rem", marginBlockStart: "-0.25rem" },
+  conditionItem: {
+    paddingBlockStart: "0.25rem",
+    paddingInlineStart: "1rem",
+    position: "relative",
+  },
+  conditionGuide: {
+    position: "absolute",
+    insetBlockStart: 0,
+    insetInlineStart: 0,
+    borderInlineStart: "1px solid var(--dn-color-border-strong)",
+  },
+  conditionBranch: {
+    position: "absolute",
+    insetInlineStart: 0,
+    inlineSize: "1rem",
+    // Offset the midpoint by half the padding above the row.
+    insetBlockStart: "calc(50% + 0.125rem)",
+    borderBlockStart: "1px solid var(--dn-color-border-strong)",
   },
   tablePanel: {
-    display: "grid",
-    gridTemplateRows: "auto minmax(0, 1fr) auto",
+    alignSelf: "start",
+    maxHeight: "100%",
     minHeight: 0,
     overflow: "hidden",
   },
   panelTitle: {
+    flexShrink: 0,
     borderBottom: "1px solid var(--dn-color-border)",
     padding: "0.25rem 0.25rem 0.5rem",
   },
   // Panel's `scroll` prop supplies the vertical ScrollArea itself; minHeight: 0
-  // is kept here only because it's a CSS grid-item-shrink hack with no Density
-  // prop equivalent (same pattern as leftColumnPanel/alertTimelineCard in
-  // MetricsDashboardExample.tsx and messages in AiChatAppExample.tsx) — without
-  // it this grid row would grow to fit all table rows instead of scrolling.
-  tableScrollPanel: { minHeight: 0 },
-  table: {
-    // Tables reset text styles, so inherit the surrounding presentation scope explicitly.
-    color: "inherit",
-    fontSize: "var(--dn-size-sm-font)",
-    lineHeight: "inherit",
-    width: "100%",
-  },
+  // lets it shrink inside the results panel when the workspace is short.
+  tableScrollPanel: { minHeight: 0, whiteSpace: "nowrap" },
+  pagination: { alignSelf: "center", flexShrink: 0, width: "max-content" },
   recordInspector: {
-    display: "grid",
-    gridTemplateRows: "auto minmax(0, 1fr)",
     minHeight: 0,
     minWidth: "17rem",
     overflow: "hidden",
   },
-  inspectorHeader: {
-    borderBottom: "1px solid var(--dn-color-border)",
-    padding: "0.75rem 1rem",
+  inspectorPanel: {
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr) auto",
+    gridTemplateRows: "auto minmax(0, 1fr)",
+    height: "100%",
   },
-  closeButton: { marginRight: "-0.25rem" },
+  inspectorHeader: { gridArea: "1 / 1", alignSelf: "center" },
   properties: {
-    display: "block",
+    borderTop: "1px solid var(--dn-color-border)",
+    gridColumn: "1 / -1",
+    gridRow: 2,
     minHeight: 0,
     overflow: "auto",
-    padding: "0.75rem 1rem",
-  },
-  globalNavFooter: {
-    width: "auto",
-    justifyItems: "center",
-    padding: "0.5rem 0",
+    paddingBlockStart: "0.5rem",
   },
 } as const;
