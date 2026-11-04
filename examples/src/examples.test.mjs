@@ -855,8 +855,6 @@ test("examples retain named controls and semantic content", () => {
 
   const database = markupFor("database-administration");
   assert.match(database, /aria-label="Database views"/);
-  assert.match(database, /aria-label="More database actions"/);
-  assert.match(database, /aria-label="Database connection"/);
   assert.match(database, /aria-label="Database schema"/);
   assert.match(database, /<main[ >]/);
   assert.match(database, /<aside[ >]/);

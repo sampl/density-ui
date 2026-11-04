@@ -19,19 +19,20 @@ import {
 } from "density-ui/react";
 import {
   Bug,
+  Building2,
   Database,
-  Ellipsis,
   FolderTree,
   GripVertical,
   HardDrive,
-  Home,
   KeyRound,
   Network,
   Plug,
   Search,
+  Server,
   Settings,
   Table2,
   Terminal,
+  type LucideIcon,
 } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 
@@ -249,6 +250,75 @@ const databaseViews = [
   { label: "Network", icon: Network },
 ];
 
+function contextOptions(labels: string[], Icon: LucideIcon) {
+  return labels.map((label) => ({
+    value: label,
+    label: (
+      <Label style={styles.contextOption}>
+        <Icon aria-hidden="true" size={14} strokeWidth={1.75} />
+        {label}
+      </Label>
+    ),
+  }));
+}
+
+function DatabaseContextBar() {
+  const contextId = useId();
+  const context = [
+    {
+      name: "Workspace",
+      value: "Northstar",
+      items: contextOptions(["Northstar", "Northstar Labs"], Building2),
+    },
+    {
+      name: "Database",
+      value: "northstar_prod",
+      items: contextOptions(["northstar_prod", "northstar_staging"], Database),
+    },
+    {
+      name: "Environment",
+      value: "Production",
+      items: contextOptions(["Production", "Staging"], Server),
+    },
+  ];
+
+  return (
+    <header style={styles.topBar}>
+      <Toolbar
+        size="sm"
+        childrenStart={
+          <nav aria-label="Database context">
+            <ol style={styles.contextTrail}>
+              {context.map(({ name, value, items }, index) => {
+                const labelId = `${contextId}-${name.toLowerCase()}`;
+                return (
+                  <li key={name} style={styles.contextCrumb}>
+                    {index > 0 && (
+                      <Label aria-hidden="true" emphasis="ghost-tertiary">
+                        /
+                      </Label>
+                    )}
+                    <Label hidden id={labelId}>
+                      {name}
+                    </Label>
+                    <Select
+                      aria-labelledby={labelId}
+                      emphasis="ghost-secondary"
+                      items={items}
+                      size="sm"
+                      value={value}
+                    />
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
+        }
+      />
+    </header>
+  );
+}
+
 export default function DatabaseAdminExample() {
   const recentActivityId = useId();
   const [expandedIds, setExpandedIds] = useState<string[]>([
@@ -268,83 +338,46 @@ export default function DatabaseAdminExample() {
 
   return (
     <Panel border="border" gap="none" padding={false} style={styles.shell}>
+      <Toolbar
+        aria-label="Database views"
+        orientation="vertical"
+        padding={true}
+        role="navigation"
+        size="sm"
+        style={styles.globalNavigation}
+        childrenStart={databaseViews.map(({ label, icon: Icon, selected }) => (
+          <Button
+            aria-label={label}
+            emphasis="ghost-primary"
+            key={label}
+            selected={selected}
+            size="xl"
+            square
+            type="button"
+          >
+            <Icon aria-hidden="true" size={18} strokeWidth={1.75} />
+          </Button>
+        ))}
+        childrenEnd={
+          <Button
+            aria-label="Settings"
+            emphasis="ghost-primary"
+            size="xl"
+            square
+            type="button"
+          >
+            <Settings aria-hidden="true" size={18} strokeWidth={1.75} />
+          </Button>
+        }
+      />
+      <DatabaseContextBar />
       <View layout="grid" padding={false} gap="none" style={styles.workspace}>
-        <Toolbar
-          aria-label="Database views"
-          orientation="vertical"
-          padding={true}
-          role="navigation"
-          size="sm"
-          style={styles.globalNavigation}
-          childrenStart={databaseViews.map(
-            ({ label, icon: Icon, selected }) => (
-              <Button
-                aria-label={label}
-                emphasis="ghost-primary"
-                key={label}
-                selected={selected}
-                size="xl"
-                square
-                type="button"
-              >
-                <Icon aria-hidden="true" size={18} strokeWidth={1.75} />
-              </Button>
-            ),
-          )}
-          childrenEnd={
-            <Button
-              aria-label="Settings"
-              emphasis="ghost-primary"
-              size="xl"
-              square
-              type="button"
-            >
-              <Settings aria-hidden="true" size={18} strokeWidth={1.75} />
-            </Button>
-          }
-        />
-
         <Panel
           depth="3"
           padding={false}
           role="complementary"
           style={styles.sidebar}
         >
-          <View
-            align="center"
-            gap="xs"
-            orientation="horizontal"
-            padding={false}
-            style={styles.sidebarHeader}
-          >
-            <Button
-              emphasis="ghost-primary"
-              size="sm"
-              style={styles.databaseButton}
-              type="button"
-            >
-              <Home aria-hidden="true" size={14} strokeWidth={1.75} />
-              northstar_prod
-            </Button>
-            <Button
-              aria-label="More database actions"
-              emphasis="ghost-primary"
-              size="sm"
-              square
-              type="button"
-            >
-              <Ellipsis aria-hidden="true" size={14} strokeWidth={1.75} />
-            </Button>
-            <Button
-              aria-label="Database connection"
-              emphasis="ghost-primary"
-              size="sm"
-              square
-              type="button"
-            >
-              <Plug aria-hidden="true" size={14} strokeWidth={1.75} />
-            </Button>
-          </View>
           <ScrollArea>
             <Tree
               aria-label="Database schema"
@@ -633,44 +666,49 @@ export default function DatabaseAdminExample() {
               }}
               style={styles.properties}
             >
-              <View gap="sm" padding={false}>
-                {customerFields.map(({ key, label }) =>
-                  key === "plan" || key === "status" ? (
-                    <Select
-                      key={key}
-                      label={label}
-                      emphasis="secondary"
-                      items={customerSelectOptions[key]}
-                      value={draft[key]}
-                      onValueChange={(value) => {
-                        if (typeof value === "string") updateDraft(key, value);
-                      }}
-                    />
-                  ) : (
-                    <Input
-                      key={key}
-                      label={label}
-                      emphasis="secondary"
-                      type={key === "email" ? "email" : "text"}
-                      value={draft[key]}
-                      onChange={(event) => updateDraft(key, event.target.value)}
-                    />
-                  ),
-                )}
-                <FormActions>
-                  <Button
-                    emphasis="secondary"
-                    onClick={() => setDraft(customer)}
-                    size="md"
-                    type="button"
-                  >
-                    Cancel
-                  </Button>
-                  <Button emphasis="primary" size="md" type="submit">
-                    Save
-                  </Button>
-                </FormActions>
-              </View>
+              <ScrollArea>
+                <View gap="sm" padding={false}>
+                  {customerFields.map(({ key, label }) =>
+                    key === "plan" || key === "status" ? (
+                      <Select
+                        key={key}
+                        label={label}
+                        emphasis="secondary"
+                        items={customerSelectOptions[key]}
+                        value={draft[key]}
+                        onValueChange={(value) => {
+                          if (typeof value === "string")
+                            updateDraft(key, value);
+                        }}
+                      />
+                    ) : (
+                      <Input
+                        key={key}
+                        label={label}
+                        emphasis="secondary"
+                        type={key === "email" ? "email" : "text"}
+                        value={draft[key]}
+                        onChange={(event) =>
+                          updateDraft(key, event.target.value)
+                        }
+                      />
+                    ),
+                  )}
+                </View>
+              </ScrollArea>
+              <FormActions>
+                <Button
+                  emphasis="secondary"
+                  onClick={() => setDraft(customer)}
+                  size="md"
+                  type="button"
+                >
+                  Cancel
+                </Button>
+                <Button emphasis="primary" size="md" type="submit">
+                  Save
+                </Button>
+              </FormActions>
             </form>
           </Panel>
         </aside>
@@ -685,27 +723,53 @@ const styles = {
     display: "grid",
     aspectRatio: "16 / 9",
     minHeight: "35rem",
-    gridTemplateRows: "minmax(0, 1fr)",
+    gridTemplateAreas: '"rail header" "rail workspace"',
+    gridTemplateColumns: "3rem minmax(0, 1fr)",
+    gridTemplateRows: "auto minmax(0, 1fr)",
     overflow: "hidden",
   },
+  topBar: {
+    borderBottom: "1px solid var(--dn-color-border)",
+    gridArea: "header",
+    overflowX: "auto",
+  },
+  contextTrail: {
+    alignItems: "center",
+    display: "flex",
+    gap: "0.25rem",
+    listStyle: "none",
+    margin: 0,
+    padding: 0,
+    width: "max-content",
+  },
+  contextCrumb: {
+    alignItems: "center",
+    display: "flex",
+    gap: "0.25rem",
+  },
+  // A Select label appears inside the trigger and the popup's option text.
+  contextOption: {
+    alignItems: "center",
+    display: "inline-flex",
+    gap: "0.25rem",
+  },
   workspace: {
-    gridTemplateColumns: "3rem 15rem auto minmax(26rem, 1fr) auto 17rem",
+    gridArea: "workspace",
+    gridTemplateColumns: "15rem auto minmax(26rem, 1fr) auto 17rem",
     minHeight: 0,
     overflowX: "auto",
   },
-  globalNavigation: { borderRight: "1px solid var(--dn-color-border)" },
+  globalNavigation: {
+    borderRight: "1px solid var(--dn-color-border)",
+    gridArea: "rail",
+  },
   sidebar: {
     display: "grid",
-    gridTemplateRows: "auto minmax(0, 1fr) auto",
+    gridTemplateRows: "minmax(0, 1fr) auto",
     minHeight: 0,
     minWidth: "15rem",
     overflow: "hidden",
   },
-  sidebarHeader: {
-    borderBottom: "1px solid var(--dn-color-border)",
-    padding: "0.5rem",
-  },
-  databaseButton: { flex: 1, justifyContent: "flex-start" },
   schemaTree: { padding: "0.5rem" },
   recentQueryDot: { backgroundColor: "#3b82f6" },
   quietQueryDot: {
@@ -785,10 +849,12 @@ const styles = {
   inspectorHeader: { gridArea: "1 / 1", alignSelf: "center" },
   properties: {
     borderTop: "1px solid var(--dn-color-border)",
+    display: "grid",
     gridColumn: "1 / -1",
     gridRow: 2,
+    gridTemplateRows: "minmax(0, 1fr) auto",
     minHeight: 0,
-    overflow: "auto",
     paddingBlockStart: "0.5rem",
+    rowGap: "var(--dn-size-current-gap)",
   },
 } as const;

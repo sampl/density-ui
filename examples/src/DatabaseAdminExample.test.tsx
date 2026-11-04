@@ -9,6 +9,27 @@ if (!Element.prototype.getAnimations) {
   Element.prototype.getAnimations = () => [];
 }
 
+test("the context breadcrumb shows rich selectors with fixed sample values", async () => {
+  const user = userEvent.setup();
+  render(<DatabaseAdminExample />);
+  const breadcrumb = within(
+    screen.getByRole("navigation", { name: "Database context" }),
+  );
+  expect(
+    breadcrumb.getAllByRole("combobox").map((selector) => selector.textContent),
+  ).toEqual(["Northstar", "northstar_prod", "Production"]);
+
+  const environment = breadcrumb.getByRole("combobox", { name: "Environment" });
+  await user.click(environment);
+  expect(
+    await screen.findByRole("option", { name: "Production" }),
+  ).toBeTruthy();
+  await user.click(screen.getByRole("option", { name: "Staging" }));
+  expect(environment.textContent).toBe("Production");
+  expect(screen.getByRole("cell", { name: "Maya Chen" })).toBeTruthy();
+  expect(screen.getAllByText("northstar_prod")).toHaveLength(1);
+});
+
 test("the database rail displays its view shortcuts in order", () => {
   render(<DatabaseAdminExample />);
   const rail = within(
