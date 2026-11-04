@@ -5,7 +5,9 @@ import ContentDashboardExample from "./ContentDashboardExample";
 import DawExample from "./DawExample";
 import DatabaseAdminExample from "./DatabaseAdminExample";
 import IdeExample from "./IdeExample";
+import KanbanBoardExample from "./KanbanBoardExample";
 import MetricsDashboardExample from "./MetricsDashboardExample";
+import OnboardingWizardExample from "./OnboardingWizardExample";
 import StockTradingExample from "./StockTradingExample";
 import SettingsPageExample from "./SettingsPageExample";
 import VideoEditorExample from "./VideoEditorExample";
@@ -19,7 +21,9 @@ export type ExampleId =
   | "metrics-dashboard"
   | "content-dashboard-cms"
   | "database-administration"
-  | "settings-page";
+  | "settings-page"
+  | "onboarding-wizard"
+  | "kanban-board";
 
 export type Example = {
   id: ExampleId;
@@ -116,6 +120,25 @@ export const allExamples: readonly Example[] = [
     explanation:
       "This static example shows profile, workspace, and preference settings with Density form controls and a persistent category sidebar.",
     component: SettingsPageExample,
+  },
+  {
+    id: "onboarding-wizard",
+    secret: true,
+    title: "Onboarding wizard",
+    summary: "A workspace setup wizard with progress and large checkboxes.",
+    explanation:
+      "This example shows a SaaS onboarding screen with a two-column panel, clear step states, and a focused workspace goals form.",
+    component: OnboardingWizardExample,
+  },
+  {
+    id: "kanban-board",
+    secret: true,
+    title: "Kanban board",
+    summary:
+      "A dense engineering board with project navigation, issue cards, and workflow totals.",
+    explanation:
+      "This example uses layered Density views for four workflow columns and their cards, with project context, priorities, assignees, and story points visible at a glance.",
+    component: KanbanBoardExample,
   },
 ];
 

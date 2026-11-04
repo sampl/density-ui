@@ -45,6 +45,8 @@ test("picker groups public and secret examples and shares selection with navigat
     "Content dashboard (CMS)",
     "Database administration",
     "Settings page",
+    "Onboarding wizard",
+    "Kanban board",
   ]);
 
   await user.click(
@@ -96,4 +98,39 @@ test("picker groups public and secret examples and shares selection with navigat
       .getByRole("region", { name: "AI chat" })
       .getAttribute("data-dn-color-mode"),
   ).toBe("dark");
+});
+
+test("preview controls apply the selected theme, color mode, and Density debug mode", async () => {
+  const user = userEvent.setup();
+  const { unmount } = render(<ExampleBrowser />);
+  const preview = screen.getByRole("region", { name: "Code editor (IDE)" });
+  const controls = screen.getByRole("toolbar", { name: "Example controls" });
+  const theme = within(controls).getByRole("combobox", { name: "Theme" });
+  const darkMode = within(controls).getByRole("checkbox", {
+    name: "Dark mode",
+  });
+  const debugMode = within(controls).getByRole("checkbox", {
+    name: "Debug mode",
+  });
+
+  expect(preview.getAttribute("data-dn-theme")).toBe("density-modern");
+  expect(preview.getAttribute("data-dn-color-mode")).toBe("dark");
+  expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(false);
+
+  await user.click(theme);
+  await user.click(await screen.findByRole("option", { name: "Acid" }));
+  await user.click(darkMode);
+  await user.click(debugMode);
+
+  expect(preview.getAttribute("data-dn-theme")).toBe("density-acid");
+  expect(preview.getAttribute("data-dn-color-mode")).toBe("light");
+  expect(document.body.hasAttribute("data-dn-theme")).toBe(false);
+  expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(true);
+
+  await user.click(debugMode);
+  expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(false);
+
+  await user.click(debugMode);
+  unmount();
+  expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(false);
 });

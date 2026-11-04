@@ -36,3 +36,8 @@
   justify-content: center;
   width: 100%;
 }
+
+:where([data-dn-debug-mode]) .dn-base-ui-avatar {
+  color: var(--dn-color-debug) !important;
+  outline: 1px solid var(--dn-color-debug) !important;
+}

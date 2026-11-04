@@ -24,8 +24,7 @@ afterAll(async () => {
   await viteServer.close();
 });
 
-test("catalog includes all nine examples with the intended secret classification", () => {
-  assert.equal(examplesModule.allExamples.length, 9);
+test("catalog includes the intended public and secret examples", () => {
   assert.deepEqual(
     examplesModule.allExamples.map(({ id, secret }) => ({
       id,
@@ -41,6 +40,8 @@ test("catalog includes all nine examples with the intended secret classification
       { id: "content-dashboard-cms", secret: true },
       { id: "database-administration", secret: true },
       { id: "settings-page", secret: true },
+      { id: "onboarding-wizard", secret: true },
+      { id: "kanban-board", secret: true },
     ],
   );
   assert.deepEqual(
@@ -65,6 +66,8 @@ test("all examples author Density presentation through React props", () => {
     "ContentDashboardExample.tsx",
     "DatabaseAdminExample.tsx",
     "SettingsPageExample.tsx",
+    "OnboardingWizardExample.tsx",
+    "KanbanBoardExample.tsx",
   ]) {
     const source = ts.createSourceFile(
       fileName,
@@ -84,6 +87,180 @@ test("all examples author Density presentation through React props", () => {
     };
     visit(source);
   }
+});
+
+test("Kanban board shows project issues, workflow states, and matching totals", () => {
+  const { component: KanbanBoard } =
+    examplesModule.getExampleById("kanban-board");
+  const { document } = new JSDOM(
+    renderToStaticMarkup(createElement(KanbanBoard)),
+  ).window;
+  const workspace = document.querySelector('[aria-label="Project workspace"]');
+  const board = document.querySelector('[aria-label="Issue board"]');
+
+  assert.ok(workspace);
+  assert.ok(board);
+  assert.equal(document.querySelectorAll('[role="banner"], header').length, 0);
+  assert.doesNotMatch(
+    workspace.textContent,
+    /Product engineering|Engineering lead/,
+  );
+  assert.equal(
+    workspace.querySelector(
+      '[aria-label="Resources"] .dn-base-ui-list-item-title',
+    ).textContent,
+    "Team members",
+  );
+  const footerItems = workspace.querySelectorAll(
+    '[aria-label="Sidebar footer"] .dn-base-ui-list-item-title',
+  );
+  assert.deepEqual(
+    Array.from(footerItems, (item) => item.textContent),
+    ["Help center", "Settings"],
+  );
+  const actions = document.querySelector(
+    '[role="group"][aria-label="Board actions"]',
+  );
+  assert.deepEqual(
+    Array.from(
+      actions.querySelectorAll("button:not(:disabled)"),
+      (button) =>
+        button.getAttribute("aria-label") ?? button.textContent.trim(),
+    ),
+    ["Share", "Export", "More actions"],
+  );
+  const filters = document.querySelector(
+    '[role="toolbar"][aria-label="Board filters"]',
+  );
+  assert.deepEqual(
+    Array.from(
+      filters.querySelectorAll('button[role="combobox"]:not(:disabled)'),
+      (filter) => filter.textContent.trim(),
+    ),
+    ["Project", "Type", "Priority", "Assignee"],
+  );
+  assert.equal(filters.parentElement.getAttribute("data-dn-depth"), "2");
+  assert.equal(
+    filters.querySelectorAll('button[data-dn-emphasis="ghost-secondary"]')
+      .length,
+    4,
+  );
+  assert.match(workspace.textContent, /API gateway/);
+  assert.match(workspace.textContent, /Mobile app/);
+  assert.match(workspace.textContent, /Developer portal/);
+  assert.equal(
+    workspace.querySelectorAll('[aria-label="Projects"] .dn-base-ui-badge')
+      .length,
+    4,
+  );
+  assert.doesNotMatch(
+    document.body.textContent,
+    /Delivery across all four projects/,
+  );
+
+  const columns = Array.from(board.querySelectorAll('[role="region"]'));
+  assert.deepEqual(
+    columns.map((column) => column.querySelector("h2").textContent),
+    ["Backlog", "In progress", "In review", "Done"],
+  );
+
+  const expectedCounts = [24, 7, 8, 4];
+  const issueIds = new Set();
+
+  for (const [index, column] of columns.entries()) {
+    assert.equal(column.getAttribute("data-dn-depth"), "2");
+    assert.equal(column.getAttribute("data-dn-padding"), "false");
+    assert.equal(
+      column.querySelectorAll(":scope > .dn-base-ui-separator").length,
+      2,
+    );
+    assert.equal(column.querySelectorAll(".dn-base-ui-indicator").length, 1);
+    const cards = Array.from(column.querySelectorAll('[role="article"]'));
+    assert.equal(cards.length, expectedCounts[index]);
+    for (const card of cards) {
+      const issueId = card.querySelector(
+        '[data-dn-font-family="mono"]',
+      ).textContent;
+      assert.match(issueId, /^(API|MOB|WEB|INF)-\d+$/);
+      assert.ok(!issueIds.has(issueId), `Duplicate issue ID: ${issueId}`);
+      issueIds.add(issueId);
+      assert.equal(card.hasAttribute("tabindex"), false);
+      assert.equal(card.getAttribute("data-dn-depth"), "3");
+      assert.equal(card.querySelector(".dn-base-ui-indicator"), null);
+      assert.equal(card.querySelector('[role="separator"]'), null);
+      assert.ok(
+        !card.textContent.includes(column.querySelector("h2").textContent),
+      );
+    }
+    const points = cards.reduce((sum, card) => {
+      const estimate = card.textContent.match(/(\d+) pts/);
+      assert.ok(estimate);
+      return sum + Number(estimate[1]);
+    }, 0);
+    const summary = column.querySelector(
+      '[role="group"][aria-label="Column totals"]',
+    );
+    assert.match(
+      summary.textContent,
+      new RegExp(`^${cards.length} issues${points} points$`),
+    );
+  }
+  assert.doesNotMatch(
+    board.textContent,
+    /Ready for planning|Work underway|Awaiting approval|Completed this cycle/,
+  );
+  const overLimit = board.querySelectorAll(
+    '.kanban-column-limit[data-dn-color="warning"]',
+  );
+  assert.deepEqual(
+    Array.from(overLimit, (badge) => badge.textContent),
+    ["WIP 7/4", "WIP 8/4"],
+  );
+  assert.match(document.body.textContent, /43 issues/);
+  assert.match(document.body.textContent, /1 blocked/);
+});
+
+test("onboarding wizard shows the third step and workspace choices", () => {
+  const { component: Example } =
+    examplesModule.getExampleById("onboarding-wizard");
+  const { document } = new JSDOM(renderToStaticMarkup(createElement(Example)))
+    .window;
+
+  const steps = document.querySelector('[aria-label="Onboarding steps"]');
+  assert.equal(steps.querySelectorAll("li.dn-base-ui-list-item").length, 5);
+  assert.equal(steps.querySelector("button, [tabindex]"), null);
+  assert.equal(
+    steps.querySelector('[aria-current="step"]').textContent,
+    "Goals",
+  );
+  assert.ok(steps.querySelector('[aria-label="Team details, complete"]'));
+  assert.equal(steps.querySelectorAll('[aria-label$=", complete"]').length, 2);
+  assert.equal(steps.querySelectorAll('[aria-label$=", upcoming"]').length, 2);
+  assert.equal(
+    document.querySelector("h1").textContent,
+    "How will you use your workspace?",
+  );
+  assert.doesNotMatch(document.body.textContent, /Workspace setup/);
+  const topBar = document.querySelector('[role="banner"]');
+  assert.deepEqual(
+    [...topBar.querySelectorAll('button, [role="img"]')].map(
+      (element) => element.getAttribute("aria-label") ?? element.textContent,
+    ),
+    ["Log out", "Mira Chen"],
+  );
+  assert.equal(topBar.querySelector("button svg"), null);
+
+  const choices = [...document.querySelectorAll('[role="checkbox"]')];
+  assert.deepEqual(
+    choices.map((choice) => choice.getAttribute("aria-checked")),
+    ["true", "true", "false"],
+  );
+  assert.deepEqual(
+    [...document.querySelectorAll("button")].map(
+      (button) => button.textContent,
+    ),
+    ["Log out", "Previous", "Next"],
+  );
 });
 
 test("public examples retain their named surfaces and application content", () => {
@@ -207,7 +384,6 @@ test("preview browser exposes example selection and dark mode together above the
     controls,
     /<span id="example-picker-label" hidden="">Example<\/span>/,
   );
-  assert.doesNotMatch(controls, /dn-base-ui-field-label/);
   assert.match(controls, /Code editor \(IDE\)/);
   assert.match(controls, /Dark mode/);
   assert.match(controls, /aria-checked="true"/);
@@ -232,7 +408,10 @@ test("preview sidebar includes every example and marks the selected example", as
   assert.equal(sidebar.match(/<nav /g)?.length, 2);
   assert.match(sidebar, /<h2[^>]*>Public<\/h2>/);
   assert.match(sidebar, /<h2[^>]*>Secret<\/h2>/);
-  assert.equal(sidebar.match(/<button /g)?.length, 9);
+  assert.equal(
+    sidebar.match(/<button /g)?.length,
+    examplesModule.allExamples.length,
+  );
   assert.equal(sidebar.match(/aria-current="page"/g)?.length, 1);
   assert.match(sidebar, /aria-current="page"[^>]*>.*?Code editor \(IDE\)/);
   for (const example of examplesModule.allExamples) {

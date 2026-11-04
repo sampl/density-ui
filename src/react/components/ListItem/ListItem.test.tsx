@@ -250,6 +250,18 @@ describe("ListItem", () => {
     );
   });
 
+  it("truncates text with an ellipsis before the trailing slot in a bounded row", () => {
+    expect(listItemStyles).toMatch(
+      /\.dn-base-ui-list-item\s*\{[^}]*min-width:\s*0;/s,
+    );
+    expect(listItemStyles).toMatch(
+      /\.dn-base-ui-list-item-content\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\);/s,
+    );
+    expect(listItemStyles).toMatch(
+      /\.dn-base-ui-list-item-title,\s*\.dn-base-ui-list-item-subtitle\s*\{[^}]*overflow:\s*hidden;[^}]*text-overflow:\s*ellipsis;[^}]*white-space:\s*nowrap;/s,
+    );
+  });
+
   it("always marks a ListItem as a behaviorally inert reveal host", () => {
     render(<ListItem title="Draft" />);
 

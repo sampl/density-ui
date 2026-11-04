@@ -41,6 +41,10 @@
   margin: 0 0 0.125rem;
 }
 
+:where([data-dn-debug-mode]) .dn-base-ui-heading-subtitle {
+  color: var(--dn-color-debug) !important;
+}
+
 .dn-base-ui-heading-start,
 .dn-base-ui-heading-end {
   align-self: center;

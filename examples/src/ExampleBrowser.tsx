@@ -1,13 +1,21 @@
 import { useEffect, useState } from "react";
 import {
   Checkbox,
+  getDensityDebugMode,
   Label,
   Navigation,
   Select,
+  setDensityDebugMode,
   View,
   type SelectGroup,
 } from "density-ui/react";
+import { densityThemes } from "density-ui/themes";
 import { allExamples } from "./examples";
+
+const themeItems = densityThemes.map(({ id, name }) => ({
+  value: id,
+  label: name,
+}));
 
 const exampleGroups: SelectGroup[] = [
   {
@@ -35,6 +43,8 @@ export default function ExampleBrowser() {
     string | undefined
   >(allExamples[0]?.id);
   const [isDarkMode, setIsDarkMode] = useState(true);
+  const [theme, setTheme] = useState(themeItems[0]?.value);
+  const [isDebugMode, setIsDebugMode] = useState(getDensityDebugMode);
   const [isPickerOpen, setIsPickerOpen] = useState(false);
   const selectedExample = allExamples.find(
     (example) => example.id === selectedExampleId,
@@ -46,6 +56,12 @@ export default function ExampleBrowser() {
     window.addEventListener("resize", closePicker);
     return () => window.removeEventListener("resize", closePicker);
   }, []);
+
+  useEffect(() => {
+    const originalDebugMode = getDensityDebugMode();
+    setDensityDebugMode(isDebugMode);
+    return () => setDensityDebugMode(originalDebugMode);
+  }, [isDebugMode]);
 
   if (!selectedExample) {
     return <p>No examples are registered.</p>;
@@ -84,6 +100,20 @@ export default function ExampleBrowser() {
         <Checkbox checked={isDarkMode} onCheckedChange={setIsDarkMode}>
           Dark mode
         </Checkbox>
+        <Select
+          label="Theme"
+          fieldOrientation="horizontal"
+          items={themeItems}
+          value={theme}
+          onValueChange={(value) => {
+            if (typeof value === "string") {
+              setTheme(value);
+            }
+          }}
+        />
+        <Checkbox checked={isDebugMode} onCheckedChange={setIsDebugMode}>
+          Debug mode
+        </Checkbox>
       </View>
       <div className="example-workspace">
         <aside aria-label="Examples" className="example-sidebar">
@@ -111,6 +141,7 @@ export default function ExampleBrowser() {
           aria-label={selectedExample.title}
           className="example-preview"
           data-dn-color-mode={isDarkMode ? "dark" : "light"}
+          data-dn-theme={theme}
         >
           <SelectedExample />
         </section>

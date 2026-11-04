@@ -1,0 +1,68 @@
+.kanban-example {
+  height: 48rem;
+  overflow: hidden;
+}
+
+.kanban-example .kanban-sidebar {
+  flex: 0 0 clamp(10rem, 17%, 13rem);
+  border-inline-end: 1px solid var(--dn-color-border);
+}
+
+.kanban-example .kanban-sidebar-scroll,
+.kanban-example .kanban-board-scroll,
+.kanban-example .kanban-column-scroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.kanban-example .kanban-filter-surface,
+.kanban-example .kanban-column,
+.kanban-example .kanban-card {
+  border-radius: var(--dn-radius-sm);
+}
+
+.kanban-example .kanban-column-limit {
+  margin-inline-start: auto;
+}
+
+.kanban-example .kanban-main {
+  min-width: 0;
+}
+
+.kanban-example .kanban-intro {
+  padding: 1rem;
+}
+
+.kanban-example .kanban-board-actions,
+.kanban-example .kanban-card-meta {
+  max-width: max-content;
+}
+
+.kanban-example
+  .kanban-board-scroll
+  .dn-base-ui-scroll-area-content:has(> .kanban-board) {
+  height: 100%;
+}
+
+.kanban-example .kanban-board {
+  height: 100%;
+  grid-template-columns: repeat(4, minmax(12.5rem, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  min-width: min-content;
+  padding: 0 1rem 1rem;
+}
+
+.kanban-example .kanban-column {
+  min-height: 0;
+}
+
+.kanban-example svg.lucide {
+  flex: none;
+  inline-size: var(--dn-size-sm-font);
+  block-size: var(--dn-size-sm-font);
+}
+
+.kanban-example .kanban-sidebar-item svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
