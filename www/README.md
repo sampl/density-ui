@@ -72,6 +72,7 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 - Non-doc previews opt out with `showSurface={false}`.
 - The wrapper owns thumbnail clipping; example index cards show the full scaled demo.
 - Docs examples and individual example pages include debug and light/dark toggles; the debug control turns Density CSS diagnostics on for the page, while the color control affects only its preview.
+- Individual example pages have a primary “Copy code” link beside the title. It currently opens Contact.
 - Docs examples keep their natural size.
 
 ## Component documentation
