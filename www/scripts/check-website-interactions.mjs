@@ -268,7 +268,6 @@ for (const [title, source] of [
   ["Code review", codeReview],
   ["Coverage", coverage],
   ["MCP server", mcpServer],
-  ["Skills", agentSkills],
   ["Tests", tests],
 ]) {
   expectMatch(
@@ -277,6 +276,12 @@ for (const [title, source] of [
     `${title} is a coming-soon tools page`,
   );
 }
+
+expectNoMatch(
+  agentSkills,
+  /^comingSoon: true$/m,
+  "Skills is available in private beta",
+);
 
 expectMatch(
   debuggerPage,

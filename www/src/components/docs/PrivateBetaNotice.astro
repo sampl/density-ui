@@ -1,0 +1,34 @@
+---
+import { Alert } from "density-ui/react";
+---
+
+<div class="notice">
+  <Alert>
+    <span class="message">
+      Density is in private beta. <a href="/contact/">Contact me</a> for access to
+      the GitHub repository.
+    </span>
+  </Alert>
+</div>
+
+<style>
+  .notice {
+    margin-block-end: 1rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+
+  .message {
+    display: block;
+    padding: 4px 8px;
+    font-size: var(--text-size-md);
+    line-height: 1.5;
+  }
+
+  .message a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+</style>

@@ -4,9 +4,11 @@ on:
   pull_request:
     branches:
       - main
+  push:
+    branches:
+      - main
 
-# TODO: Add a push-to-main verification run once the initial pull-request gate
-# has settled. Cloudflare continues to publish the documentation site on merges.
+# Cloudflare continues to publish the documentation site on merges.
 
 permissions:
   contents: read
@@ -46,3 +48,22 @@ jobs:
 
       - name: Pack and install isolated consumers
         run: pnpm pack:local && pnpm test:package
+
+      - name: Write alpha archive checksum
+        if: github.event_name == 'push'
+        working-directory: artifacts/packages
+        run: |
+          for archive in density-ui-*.tgz; do
+            sha256sum "$archive" > "$archive.sha256"
+          done
+
+      - name: Upload verified alpha archive
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: density-alpha
+          path: |
+            artifacts/packages/density-ui-*.tgz
+            artifacts/packages/density-ui-*.tgz.sha256
+          if-no-files-found: error
+          retention-days: 30

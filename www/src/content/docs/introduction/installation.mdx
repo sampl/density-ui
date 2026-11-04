@@ -4,12 +4,69 @@ description: Get Density from GitHub and use its CSS or React components.
 order: 3
 ---
 
+import PrivateBetaNotice from "@/components/docs/PrivateBetaNotice.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+
 # Install Density
 
-Copy a maintainer-provided, verified archive to `vendor/density-ui-0.1.0.tgz` (use its actual version), run `pnpm add ./vendor/density-ui-0.1.0.tgz`, and commit the archive, manifest, and lockfile together. Check that the recorded dependency is a relative `file:` path. Third-party dependencies still download from npm.
+<PrivateBetaNotice />
 
-React consumers also declare compatible React and ReactDOM dependencies. Import `density-ui/core.css`, then `density-ui/react.css` once at the application entry. Import components from `density-ui/react`; use controlled values and change callbacks. Core-only consumers need just `core.css` and optionally `density-ui/core`.
+## Before you start
 
-The CSS applies a global reset and includes both built-in themes. Verify typography, layout, controls, nested scopes, and portal overlays against the app's own styles. Start with one small screen. The installed skill is readable at `node_modules/density-ui/skills/SKILL.md`; registration with an editor is a separate action.
+Sign in to GitHub with an account that can read the Density repository. In your
+app, use Node.js 22 or newer and pnpm. If you're building a React app, your
+project also needs React and React DOM that match Density's peer dependencies.
 
-The supported initial integration is TypeScript React/Vite, plus framework-neutral core use and the repository's Astro docs. Consult the release verification record for tested React versions. Do not claim Next.js/RSC, CommonJS, or universal SSR support.
+## Download Density
+
+1. Open [successful Density builds on GitHub](https://github.com/sampl/density-ui/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush+is%3Asuccess).
+2. Open the newest run that still lists `density-alpha` under **Artifacts**.
+3. Download `density-alpha` and unzip it. Inside you'll find the installable
+   `.tgz` and a `.sha256` checksum file.
+
+Artifacts expire after 30 days. If the newest run has no downloadable artifact,
+look for an earlier successful run with one.
+
+To verify the download, run this from the unzipped folder on macOS or Linux.
+Replace `X.Y.Z` with the version in the filename. A matching checksum prints
+`OK`.
+
+<CodeBlock lang="sh" code="shasum -a 256 -c density-ui-X.Y.Z.tgz.sha256" />
+
+## Install it in your project
+
+Create a `vendor/` directory next to your project's `package.json` and put the
+`.tgz` there. Run this from your project root, replacing `X.Y.Z` with the version in the downloaded filename.
+
+<CodeBlock lang="sh" code="pnpm add ./vendor/density-ui-X.Y.Z.tgz" />
+
+Check that `package.json` lists `density-ui` with a relative
+`file:./vendor/density-ui-X.Y.Z.tgz` path. Commit the archive, `package.json`,
+and lockfile together so teammates and CI use the same build. Third-party
+dependencies still download from npm.
+
+To update an existing installation, use an archive with a new version in its
+filename. Keep the existing vendored archive if the new build uses the same
+filename.
+
+## Verify your setup
+
+In your React app's entry file, import the styles in this order. Then try one
+component on a screen.
+
+<CodeBlock
+  lang="tsx"
+  code={`import "density-ui/core.css";
+import "density-ui/react.css";
+import { Button } from "density-ui/react";`}
+/>
+
+For a CSS-only app, import only `density-ui/core.css`. The core stylesheet
+applies a global reset and includes both built-in themes.
+
+Run your app and its production build. Check that the test screen renders with
+Density styling and that its typography, layout, and overlays work with your
+app's existing styles.
+
+The tested setups include framework-neutral CSS, TypeScript React with Vite,
+and the Density Astro docs. For agent setup, see [Skills](/docs/tools/agent-skills/).

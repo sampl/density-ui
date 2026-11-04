@@ -1,10 +1,33 @@
 ---
 title: Skills
-description: Use agent skills with Density.
+description: Install the Density skill in your coding agent.
 order: 4
-comingSoon: true
 ---
 
-The package includes one skill at `node_modules/density-ui/skills/SKILL.md`, with resources for core styling, React, installation, themes, migration, and updates. Read or register that directory using your agent's supported skill workflow. Installing the archive does not register the skill automatically.
+import PrivateBetaNotice from "@/components/docs/PrivateBetaNotice.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
 
-Install the versioned archive described in the installation guide. Use the skill and component metadata from that same installed version.
+# Skills
+
+<PrivateBetaNotice />
+
+The Density skill helps coding agents use Density to build UI.
+
+### Install the skill
+
+Run the command below and follow the prompts for your coding agent.
+
+For now, you [need read access to the GitHub Density repository](/contact) to install Density.
+
+<CodeBlock lang="sh" code="npx skills add sampl/density-ui" />
+
+The Density skill guides your agent through installation, core styling, React
+components, themes, migration, and updates. The installed Markdown guides are
+available locally for offline use.
+
+### Find the bundled copy
+
+The [Density package](/docs/introduction/installation/) also includes the skill at
+`node_modules/density-ui/skills/SKILL.md`. Your agent can read that copy locally
+alongside the component metadata for the installed package. Installing the
+package does not register the skill with your agent.

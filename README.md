@@ -4,13 +4,7 @@ Density provides CSS foundations and controlled React components for data-dense 
 
 ## Install a local snapshot
 
-Obtain a verified archive from the maintainer, copy it into your project's `vendor/` directory, and install it:
-
-```sh
-pnpm add ./vendor/density-ui-0.1.2.tgz
-```
-
-Commit the archive, `package.json`, and lockfile together. The dependency should read `"density-ui": "file:./vendor/density-ui-0.1.2.tgz"`. Third-party runtime dependencies download from npm. No checkout links or overrides are required.
+Sign in to GitHub with read access and download `density-alpha` from the latest successful [default-branch CI run](https://github.com/sampl/density-ui/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush+is%3Asuccess) that has the artifact. Unzip it and follow the [installation guide](https://densityui.com/docs/introduction/installation/) to install the `.tgz` in your project.
 
 React applications declare React and ReactDOM compatible with the package's peer ranges. Import the styles once at the application entry in this order:
 
@@ -102,7 +96,7 @@ pnpm test:package
 
 - Authored Node/ESM scripts and configuration use `.mjs`; generated library ESM uses `.js` under `type: module`. UI and application source use TypeScript.
 - Vitest tests run through `pnpm test`; `pnpm check` keeps executable validation separate.
-- GitHub Actions validates pull requests to `main`, including package installation checks. The intended branch policy requires the `CI` check to pass before merging.
+- GitHub Actions validates pull requests to `main` and pushes to `main`, including package installation checks. The intended branch policy requires the `CI` check to pass before merging.
 - Cloudflare publishes the documentation website on merges to `main`; GitHub Actions does not manage that deployment.
 
 Apps consume compiled exports; rebuild the package after source changes. Dev/build wrappers build the library first, and `build:apps` builds the supporting projects in order. Avoid concurrent library builds that clean the shared distribution while another app is checking it. Source aliases must not be the reason an application passes verification.
@@ -117,7 +111,8 @@ Apps consume compiled exports; rebuild the package after source changes. Dev/bui
 - Before delivering a new version, run `pnpm validate`, `pnpm build:apps`, and `pnpm pack:local`, then install Chromium with `pnpm exec playwright install chromium` and run `pnpm test:package`. An existing immutable archive can be retested without repacking; bump the version before creating a replacement snapshot.
 - Consumer tests install the exact archive outside the workspace with normal dependency downloads, no borrowed dependencies or source aliases. They cover core without a direct React dependency, advertised React versions, strict Bundler/NodeNext declarations, Node helpers/tooling, production builds, and frozen installs with update/rollback.
 - Browser checks cover button/input state, dialog focus and dismissal, measured charts, both themes and color modes, nested scopes, portals, and existing global styles. Rendered-module checks keep React out of core and chart, animation, and metadata code out of a small component import. Do not add consumer D3 types or relax size expectations to conceal a broken declaration or build boundary.
-- Recheck the real consumer's global CSS, overlays, controlled interactions, and production build when integrating a release. PR CI runs the validation and artifact gates without publishing or committing archives; local checks do not replace the required green CI check.
+- Recheck the real consumer's global CSS, overlays, controlled interactions, and production build when integrating a release.
+- After package checks pass on a push to `main`, CI uploads the archive and its SHA-256 checksum as the `density-alpha` workflow artifact for 30 days.
 
 ## Verification and size baselines
 
