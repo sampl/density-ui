@@ -1,6 +1,6 @@
 import { Button, Input, Skeleton, Toggle, View } from "density-ui/react";
 
-const selectionItems = [
+export const selectionItems = [
   { value: "first", label: "First" },
   { value: "second", label: "Second" },
   { value: "disabled", label: "Disabled", disabled: true },

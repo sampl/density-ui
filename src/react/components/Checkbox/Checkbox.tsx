@@ -1,6 +1,10 @@
 import * as React from "react";
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import type { DensityEmphasis, DensitySize } from "../../../core/index";
+import {
+  CheckboxCardContext,
+  choiceCardAttributes,
+} from "../../shared/choiceCard";
 import { Checkmark } from "./Checkmark";
 import { Field, type FieldOrientation } from "../Field/Field";
 import "./Checkbox.css";
@@ -23,6 +27,7 @@ export const Checkbox = React.forwardRef<
   React.ComponentRef<typeof BaseCheckbox.Root>,
   CheckboxProps
 >((props, ref) => {
+  const card = React.useContext(CheckboxCardContext);
   const {
     children,
     label,
@@ -44,6 +49,7 @@ export const Checkbox = React.forwardRef<
       className={rootClassName}
       data-dn-emphasis={emphasis}
       data-dn-size={size}
+      {...(card ? choiceCardAttributes : undefined)}
       {...rootProps}
     >
       <span

@@ -1,0 +1,32 @@
+[data-dn-choice-card] {
+  padding: calc(var(--dn-size-current-gap) * 1.5 * var(--dn-padding-factor));
+  background-color: var(--dn-color-surface);
+  outline-color: var(--dn-color-card-border);
+  transition:
+    background-color 120ms ease,
+    outline-color 120ms ease;
+}
+
+[data-dn-choice-card]:not([data-disabled]) {
+  cursor: pointer;
+}
+
+[data-dn-choice-card][data-checked] {
+  background-color: var(--dn-color-surface-selected-translucent);
+  outline-color: var(--dn-color-border-strong);
+}
+
+[data-dn-choice-card]:not([data-disabled]):hover {
+  background-color: var(--dn-color-surface-hover);
+  outline-color: var(--dn-color-border-strong);
+}
+
+[data-dn-choice-card]:where([data-checked]):not([data-disabled]):hover {
+  background-color: var(--dn-color-surface-active);
+  outline-color: var(--dn-color-accent);
+}
+
+[data-dn-choice-card]:not([data-disabled]):active {
+  background-color: var(--dn-color-surface-active);
+  outline-color: var(--dn-color-accent-active);
+}

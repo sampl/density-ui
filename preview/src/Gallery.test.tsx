@@ -102,6 +102,31 @@ describe("Gallery", () => {
     );
   });
 
+  it.each([
+    ["checkbox", "Cards", "checkbox"],
+    ["checkbox-group", "card", "checkbox"],
+    ["radio-group", "card", "radio"],
+  ])("shows interactive card options on #%s", (id, rowLabel, role) => {
+    window.location.hash = `#${id}`;
+    render(<Gallery />);
+
+    const row = screen.getByLabelText(rowLabel);
+    const cards = Array.from(row.querySelectorAll("[data-dn-choice-card]"));
+    const [first, second, disabled] = cards;
+    expect(cards).toHaveLength(3);
+    expect(cards.every((card) => card.getAttribute("role") === role)).toBe(
+      true,
+    );
+    expect(first?.getAttribute("aria-checked")).toBe("true");
+    expect(second?.getAttribute("aria-checked")).toBe("false");
+    expect(disabled?.getAttribute("aria-disabled")).toBe("true");
+
+    fireEvent.click(disabled!);
+    expect(disabled?.getAttribute("aria-checked")).toBe("false");
+    fireEvent.click(second!);
+    expect(second?.getAttribute("aria-checked")).toBe("true");
+  });
+
   it("covers every built indexed component and lists them alphabetically", () => {
     expect(registeredComponentIds.sort()).toEqual(
       builtComponents.map((component) => component.id).sort(),

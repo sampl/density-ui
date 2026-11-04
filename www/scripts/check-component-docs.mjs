@@ -205,6 +205,7 @@ const representativeApiContracts = [
     id: "radio-group",
     name: "RadioGroup",
     props: [
+      "card",
       "emphasis",
       "errorMessage",
       "fieldOrientation",

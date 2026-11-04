@@ -217,6 +217,11 @@ export function getComponentPreviewVariantRows(
         { label: "Disabled", props: { disabled: true } },
       ],
     });
+  if (id === "checkbox")
+    rows.push({
+      label: "Cards",
+      values: [{ label: "CheckboxGroup", props: { card: true } }],
+    });
   if (
     [
       "area-chart",

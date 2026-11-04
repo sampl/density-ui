@@ -13,7 +13,7 @@
 
 ## Architecture
 
-- Build static, realistic interfaces with realistic sample data. Example workflows can be illustrative and generally should have no React state. Preview browser controls can manage their own state.
+- Build full app examples as static UI showcases. Prioritize visual fidelity and illustrate workflows with realistic sample data and fixed application state. Preview browser controls can manage their own state.
 - Keep normal Density component interaction feedback, including built-in animations. Show controls such as toggles with fixed controlled values. Avoid storing changes in example state, persisting values, or using uncontrolled props to make controls remember changes.
 - Examples use public `density-ui/react` components and Density tokens so their data displays, activity streams, rich text previews, and status labels share the same responsive, accessible, theme-aware behavior as the component documentation.
 - Use `Label` for app UI text, `Stat` for numeric presentation, and `Content` for long-form copy.

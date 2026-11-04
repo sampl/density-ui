@@ -688,6 +688,13 @@
       "name": "CheckboxGroup",
       "props": [
         {
+          "name": "card",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        {
           "name": "checkboxProps",
           "required": false,
           "type": "Omit<CheckboxProps, \"children\" | \"label\" | \"value\" | \"hint\" | \"errorMessage\" | \"fieldOrientation\">"
@@ -2016,6 +2023,12 @@
     {
       "name": "RadioGroup",
       "props": [
+        {
+          "name": "card",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"]
+        },
         {
           "name": "emphasis",
           "required": false,

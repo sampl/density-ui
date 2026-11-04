@@ -73,6 +73,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - Navigation, Tabs, and Tree show leading icons in a dedicated comparison, with the same trailing icon in both examples. Other variants use plain items.
 - ResizeRail gallery examples place each rail between bounded adjacent panels so both orientations remain visible in context; the rail remains a decorative affordance.
 - ScrollArea gallery examples have a bounded viewport and content that overflows along the demonstrated axes, including horizontal and both-axis scrolling.
+- Checkbox, CheckboxGroup, and RadioGroup gallery pages show interactive option cards with a selected option and a disabled option.
 - Gallery page headers use a category/component breadcrumb and a generously spaced separator, retaining an accessible page heading. Variant headings and value captions use monospace. Compact variant headings occupy a fixed left column beside their examples on desktop and stack above them on mobile.
 - Text-entry controls use primary emphasis when no emphasis scope is present; ancestor emphasis still applies unless the control overrides it.
 - In dark mode, primary and secondary text-entry controls share a filled surface without a visible border. In light mode, primary has a light surface and border; secondary has a subtle fill without a visible border. Keyboard focus retains a visible indicator.

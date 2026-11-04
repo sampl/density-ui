@@ -51,7 +51,7 @@
   user-select: none;
 }
 
-.dn-base-ui-checkbox:focus-visible {
+.dn-base-ui-checkbox:focus-visible:not([data-dn-choice-card]) {
   outline: 0;
 }
 

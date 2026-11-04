@@ -1,13 +1,17 @@
 import * as React from "react";
 import {
   Button,
+  CheckboxGroup,
   Command,
   Label,
   Panel,
+  RadioGroup,
   Separator,
   View,
 } from "density-ui/react";
-import getComponentDefaultProps from "./componentDefaultProps";
+import getComponentDefaultProps, {
+  selectionItems,
+} from "./componentDefaultProps";
 import { componentPreviewRegistry } from "./componentPreviewRegistry";
 import { getComponentPreviewVariantRows } from "./componentPreviewVariants";
 import "./ComponentPreview.css";
@@ -48,6 +52,10 @@ export function ComponentPreview({ id }: { id: string }) {
         const isButtonColorMatrix =
           id === "button" && variant.label === "color";
         const hasLeadingIconInstances = variant.label === "Leading icon";
+        const isChoiceCardPreview =
+          (id === "checkbox" && variant.label === "Cards") ||
+          ((id === "checkbox-group" || id === "radio-group") &&
+            variant.label === "card");
 
         return (
           <View
@@ -107,7 +115,12 @@ export function ComponentPreview({ id }: { id: string }) {
                   >
                     {value.label}
                   </Label>
-                  {id === "resize-rail" ? (
+                  {isChoiceCardPreview ? (
+                    <ChoiceCardPreview
+                      card={value.props.card === true}
+                      radio={id === "radio-group"}
+                    />
+                  ) : id === "resize-rail" ? (
                     <ResizeRailPreviewFixture
                       horizontal={value.props.orientation === "horizontal"}
                     >
@@ -129,6 +142,29 @@ export function ComponentPreview({ id }: { id: string }) {
         );
       })}
     </View>
+  );
+}
+
+function ChoiceCardPreview({ card, radio }: { card: boolean; radio: boolean }) {
+  const [checkedValues, setCheckedValues] = React.useState(["first"]);
+  const [radioValue, setRadioValue] = React.useState<unknown>("first");
+
+  return radio ? (
+    <RadioGroup
+      aria-label="Options"
+      card={card}
+      items={selectionItems}
+      value={radioValue}
+      onValueChange={setRadioValue}
+    />
+  ) : (
+    <CheckboxGroup
+      aria-label="Options"
+      card={card}
+      items={selectionItems}
+      value={checkedValues}
+      onValueChange={setCheckedValues}
+    />
   );
 }
 

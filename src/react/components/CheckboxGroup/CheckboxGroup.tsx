@@ -1,6 +1,7 @@
 import * as React from "react";
 import { CheckboxGroup as BaseCheckboxGroup } from "@base-ui/react/checkbox-group";
 import type { DensitySize } from "../../../core/index";
+import { CheckboxCardContext } from "../../shared/choiceCard";
 import { Checkbox } from "../Checkbox/Checkbox";
 import type { CheckboxProps } from "../Checkbox/Checkbox";
 import { Field, type FieldOrientation } from "../Field/Field";
@@ -21,6 +22,7 @@ export type CheckboxGroupProps = React.ComponentPropsWithoutRef<
   fieldOrientation?: FieldOrientation;
   items?: CheckboxGroupItem[];
   size?: DensitySize;
+  card?: boolean;
   checkboxProps?: Omit<
     CheckboxProps,
     | "value"
@@ -45,6 +47,7 @@ export const CheckboxGroup = React.forwardRef<
     items,
     checkboxProps,
     size,
+    card = false,
     className,
     ...groupProps
   } = props;
@@ -59,18 +62,20 @@ export const CheckboxGroup = React.forwardRef<
       data-dn-size={size}
       {...groupProps}
     >
-      {children ??
-        items?.map((item) => (
-          <Checkbox
-            key={item.value}
-            value={item.value}
-            disabled={item.disabled}
-            {...checkboxProps}
-            size={checkboxProps?.["size"] ?? size}
-          >
-            {item.label}
-          </Checkbox>
-        ))}
+      <CheckboxCardContext.Provider value={card}>
+        {children ??
+          items?.map((item) => (
+            <Checkbox
+              key={item.value}
+              value={item.value}
+              disabled={item.disabled}
+              {...checkboxProps}
+              size={checkboxProps?.["size"] ?? size}
+            >
+              {item.label}
+            </Checkbox>
+          ))}
+      </CheckboxCardContext.Provider>
     </BaseCheckboxGroup>
   );
 

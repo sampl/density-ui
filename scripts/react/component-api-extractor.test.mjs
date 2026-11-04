@@ -181,6 +181,7 @@ test("records Close and RadioGroup Density props as local public props", () => {
       .find((component) => component.name === "RadioGroup")
       ?.props.map((prop) => prop.name),
     [
+      "card",
       "emphasis",
       "errorMessage",
       "fieldOrientation",
