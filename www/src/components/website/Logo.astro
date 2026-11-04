@@ -24,34 +24,53 @@ const {
 } = Astro.props;
 ---
 
-{
-  LOGO_VARIANT === "animated" ? (
-    <PixelLogo
-      animateOnLoad={animateOnLoad}
-      className={className}
-      href={href}
-      tone={tone}
-      client:load
-    />
-  ) : LOGO_VARIANT === "text" ? (
-    <a
-      aria-label="Density"
-      class:list={["logo-word", tone === "text" && "logo-text", className]}
-      href={href}
-    >
-      Density
-    </a>
-  ) : (
-    <a
-      aria-label="Density"
-      class:list={["logo-root", tone === "text" && "logo-text", className]}
-      href={href}
-      set:html={logoMarkup}
-    />
-  )
-}
+<div class="logo-brand">
+  {
+    LOGO_VARIANT === "animated" ? (
+      <PixelLogo
+        animateOnLoad={animateOnLoad}
+        className={className}
+        href={href}
+        tone={tone}
+        client:load
+      />
+    ) : LOGO_VARIANT === "text" ? (
+      <a
+        aria-label="Density"
+        class:list={["logo-word", tone === "text" && "logo-text", className]}
+        href={href}
+      >
+        Density
+      </a>
+    ) : (
+      <a
+        aria-label="Density"
+        class:list={["logo-root", tone === "text" && "logo-text", className]}
+        href={href}
+        set:html={logoMarkup}
+      />
+    )
+  }
+  <span class="logo-status">Alpha</span>
+</div>
 
 <style>
+  .logo-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo-status {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 4px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: var(--text-size-xs);
+    line-height: 1;
+  }
+
   .logo-root {
     color: currentColor;
     display: inline-flex;

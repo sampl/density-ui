@@ -73,17 +73,22 @@ test("home automation shows climate, fixed light states, and simulated room pres
     renderToStaticMarkup(createElement(HomeAutomation)),
   ).window;
 
-  const header = document.querySelector('[role="group"][aria-label="Home"]');
+  const shell = document.querySelector(
+    '[aria-label="Home automation example"]',
+  );
+  const sidebar = shell.querySelector('[aria-label="Home sidebar"]');
   const homeStatus = document.querySelector(
     '[role="group"][aria-label="Home status"]',
   );
-  assert.equal(header.textContent, "Cedar House");
-  assert.equal(homeStatus.parentElement, header.parentElement.lastElementChild);
+  assert.equal(shell.firstElementChild, sidebar);
+  assert.equal(homeStatus.parentElement, shell.lastElementChild);
+  const [statusStart, statusEnd] = homeStatus.children;
+  assert.equal(homeStatus.children.length, 2);
   assert.equal(
     homeStatus.parentElement.getAttribute("data-dn-emphasis"),
     "ghost-tertiary",
   );
-  const onlineBadge = homeStatus.querySelector(
+  const onlineBadge = statusStart.querySelector(
     '[data-dn-color="success"][data-dn-emphasis="secondary"]',
   );
   assert.match(onlineBadge.textContent, /All systems online/);
@@ -97,7 +102,7 @@ test("home automation shows climate, fixed light states, and simulated room pres
     ["Memory", "61%"],
     ["Network", "8 Mbps"],
   ]) {
-    const spark = homeStatus.querySelector(
+    const spark = statusEnd.querySelector(
       `[aria-label="${metric} usage over the last nine minutes"]`,
     );
     assert.ok(spark);
@@ -110,10 +115,7 @@ test("home automation shows climate, fixed light states, and simulated room pres
     document.body.textContent,
     /Home overview|Climate, devices, and people at a glance/,
   );
-  assert.match(
-    header.nextElementSibling.textContent,
-    /Overview.*Lighting.*Climate/,
-  );
+  assert.match(sidebar.textContent, /Overview.*Lighting.*Climate/);
   assert.equal(
     document.querySelector(
       'nav[aria-label="Home controls"] [aria-current="page"]',
@@ -143,9 +145,8 @@ test("home automation shows climate, fixed light states, and simulated room pres
     '[role="group"][aria-label="Now playing"]',
   );
   assert.equal(media.previousElementSibling.textContent, "Now playing");
-  assert.ok(
-    media.querySelector('[role="img"][aria-label="Night Signal album cover"]'),
-  );
+  const album = media.querySelector('img[alt="Night Signal album cover"]');
+  assert.match(album.getAttribute("src"), /afterglow\.webp$/);
   assert.deepEqual(
     Array.from(media.querySelectorAll("button"), (button) => [
       button.getAttribute("aria-label"),
@@ -559,7 +560,7 @@ test("public examples retain their named surfaces and application content", () =
     ["ai-chat-app", "AI chat example", "Notebook preview"],
     ["code-editor-ide", "IDE command example", "Project files"],
     ["metrics-dashboard", "Metrics dashboard example", "Sources chart"],
-    ["stock-trading-tool", "Trading terminal example", "Positions"],
+    ["stock-trading-tool", "Trading terminal example", "Watch list"],
   ]) {
     const Example = examplesModule.getPublicExampleById(id).component;
     const markup = renderToStaticMarkup(createElement(Example));
@@ -1003,29 +1004,97 @@ test("design editor groups its controls around a single landscape frame", () => 
   assert.equal(tools.querySelectorAll('button svg[width="20"]').length, 7);
 });
 
-test("trading preserves ticker selection and signed semantic changes", () => {
+test("trading combines watch list data in a single table", () => {
   const Example =
     examplesModule.getPublicExampleById("stock-trading-tool").component;
   const markup = renderToStaticMarkup(createElement(Example));
-  const buttons = markup.match(/<button\b[^>]*>[\s\S]*?<\/button>/g) ?? [];
-  const selected = buttons.find((button) => button.includes(">ASTER</span>"));
-  const unselected = buttons.find((button) => button.includes(">NORTH</span>"));
+  const { document } = new JSDOM(markup).window;
+  const watchList = document.querySelector('[aria-label="Watch list"]');
 
-  assert.ok(selected && unselected, "both ticker rows render");
-  assert.match(selected.slice(0, selected.indexOf(">")), /data-dn-depth="4"/);
-  assert.match(selected.slice(0, selected.indexOf(">")), /data-selected=""/);
-  assert.doesNotMatch(
-    unselected.slice(0, unselected.indexOf(">")),
-    /data-dn-depth|data-selected/,
+  assert.equal(document.querySelectorAll("table").length, 1);
+  const tableContent = watchList.querySelector(
+    ".stock-trading-watch-list-content",
   );
-  assert.match(
-    selected,
-    /<span data-dn-color="success"[^>]*data-dn-size="xs"[^>]*>[\s\S]*?dn-base-ui-stat-value[^>]*>\+1\.4%/,
+  assert.equal(watchList.getAttribute("data-dn-border"), "border");
+  assert.ok(tableContent.querySelector("table"));
+  assert.equal(tableContent.getAttribute("data-dn-padding"), null);
+  assert.deepEqual(
+    Array.from(
+      watchList.querySelectorAll("th"),
+      (header) => header.textContent,
+    ),
+    ["Symbol", "Company", "Price", "Trend", "Change"],
   );
-  assert.match(
-    unselected,
-    /<span data-dn-color="destructive"[^>]*data-dn-size="xs"[^>]*>[\s\S]*?dn-base-ui-stat-value[^>]*>-0\.6%/,
+  const rows = [...watchList.querySelectorAll("tbody tr")];
+  const symbols = rows.map((row) => row.cells[0].textContent);
+  assert.equal(symbols.length, 26);
+  assert.equal(new Set(symbols).size, symbols.length);
+
+  const [aster, north] = rows;
+  assert.equal(
+    aster.cells[0].querySelector('[aria-current="true"]').textContent,
+    "ASTER",
   );
+  assert.equal(watchList.querySelectorAll('[aria-current="true"]').length, 1);
+  assert.equal(aster.cells[1].textContent, "Aster Labs");
+  assert.equal(
+    aster.cells[2].querySelector(".dn-base-ui-stat-value").textContent,
+    "$184.20",
+  );
+  assert.ok(
+    aster.cells[3].querySelector(
+      '.stock-trading-sparkline > [aria-label="ASTER intraday trend"]',
+    ),
+  );
+  assert.equal(
+    aster.cells[4].querySelector(
+      '[data-dn-color="success"] .dn-base-ui-stat-value',
+    ).textContent,
+    "+1.4%",
+  );
+  assert.equal(
+    north.cells[4].querySelector(
+      '[data-dn-color="destructive"] .dn-base-ui-stat-value',
+    ).textContent,
+    "-0.6%",
+  );
+});
+
+test("trading places the order ticket and news together below the charts", () => {
+  const Example =
+    examplesModule.getPublicExampleById("stock-trading-tool").component;
+  const markup = renderToStaticMarkup(createElement(Example));
+  const { document } = new JSDOM(markup).window;
+  const main = document.querySelector('[role="main"]');
+  const chart = main.querySelector('[aria-label="Aster Labs price chart"]');
+  const order = main.querySelector('form[aria-label="Order ticket"]');
+  const news = main.querySelector('[aria-label="Breaking"]');
+
+  assert.equal(order.parentElement, news.parentElement);
+  assert.equal(chart.nextElementSibling, order.parentElement);
+  assert.deepEqual(
+    Array.from(
+      order.querySelectorAll("button"),
+      (button) => button.textContent,
+    ),
+    ["Buy", "Sell"],
+  );
+  assert.equal(
+    order.firstElementChild.getAttribute("data-dn-border"),
+    "border",
+  );
+  assert.equal(news.firstElementChild.getAttribute("data-dn-border"), "border");
+  const fields = order.querySelector(".stock-trading-order-fields");
+  assert.ok(fields.querySelector('input[aria-label="Date"]'));
+  assert.equal(
+    fields.querySelector('input[aria-label="Quantity"]').value,
+    "25",
+  );
+  assert.ok(
+    news.textContent.includes("Aster expands data center routing deal"),
+  );
+  assert.equal(document.querySelector('[aria-label="Positions"]'), null);
+  assert.equal(document.querySelectorAll('[role="complementary"]').length, 1);
 });
 
 test("preview browser exposes example selection and dark mode together above the selected example", async () => {

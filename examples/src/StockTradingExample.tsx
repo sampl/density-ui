@@ -6,11 +6,11 @@ import {
   Fade,
   Input,
   LineChart,
-  ListItem,
   Label,
   Navigation,
   Panel,
   Stat,
+  Table,
   Toolbar,
   View,
 } from "density-ui/react";
@@ -24,6 +24,7 @@ import {
 import asterLabsPriceSeries from "./data/aster-labs-price-series.json";
 import asterLabsVolumeSeries from "./data/aster-labs-volume-series.json";
 import tickerSparklines from "./data/ticker-sparklines.json";
+import "./stock-trading.css";
 
 const tickerSparklineData: Record<
   string,
@@ -69,11 +70,47 @@ const watchList = [
   { symbol: "PULSE", name: "Pulse devices", price: "$64.13", change: "+1.9%" },
 ];
 
-const positions = [
-  { symbol: "ASTER", quantity: "50", value: "$9,210" },
-  { symbol: "HELIO", quantity: "120", value: "$5,012" },
-  { symbol: "METRO", quantity: "30", value: "$2,430" },
+const watchListColumns = [
+  { key: "symbol", header: "Symbol" },
+  { key: "company", header: "Company" },
+  { key: "price", header: "Price" },
+  { key: "trend", header: "Trend" },
+  { key: "change", header: "Change" },
 ];
+
+const watchListRows = watchList.map(({ symbol, name, price, change }) => {
+  const isGain = change.startsWith("+");
+
+  return {
+    symbol: (
+      <Label aria-current={symbol === "ASTER" ? true : undefined}>
+        {symbol}
+      </Label>
+    ),
+    company: <Label>{name}</Label>,
+    price: <Stat monospace size="sm" value={price} />,
+    trend: (
+      <View className="stock-trading-sparkline" padding={false}>
+        <LineChart
+          aria-label={`${symbol} intraday trend`}
+          color={isGain ? "positive" : "negative"}
+          data={tickerSparklineData[symbol]}
+          padding={false}
+          spark
+          yDomain="data"
+        />
+      </View>
+    ),
+    change: (
+      <Stat
+        color={isGain ? "success" : "destructive"}
+        monospace
+        size="sm"
+        value={change}
+      />
+    ),
+  };
+});
 
 const terminalTabs = [
   {
@@ -106,18 +143,19 @@ const terminalTabs = [
 
 export default function StockTradingExample() {
   return (
-    <Panel border="border" gap="none" padding={false}>
+    <Panel border="border" className="stock-trading" gap="none" padding={false}>
       <View
         role="region"
         layout="grid"
         padding={false}
         gap="none"
-        style={styles.shell}
+        className="stock-trading-shell"
         aria-label="Trading terminal example"
       >
         <header>
           <Toolbar
             aria-label="Trading toolbar"
+            className="stock-trading-toolbar"
             border="border"
             depth="3"
             size="sm"
@@ -149,74 +187,36 @@ export default function StockTradingExample() {
             }
           />
         </header>
-        <View layout="grid" padding={false} gap="none" style={styles.workspace}>
-          <View
-            role="complementary"
-            layout="flex"
-            orientation="vertical"
+        <View
+          layout="grid"
+          padding={false}
+          gap="none"
+          className="stock-trading-workspace"
+        >
+          <Panel
+            aria-label="Watch list"
+            border="border"
+            className="stock-trading-watch-list"
+            depth="2"
             padding={false}
-            gap="none"
-            style={styles.stockListSidebar}
-            aria-label="Stock list"
+            role="complementary"
+            scroll
           >
-            <Panel
-              scroll
-              depth="2"
-              padding={false}
-              style={styles.stockListPanel}
-            >
-              <View layout="grid" padding={false} style={styles.stockList}>
-                {watchList.map((item) => (
-                  <ListItem
-                    key={item.symbol}
-                    as="button"
-                    type="button"
-                    title={item.symbol}
-                    subtitle={item.name}
-                    size="sm"
-                    depth={item.symbol === "ASTER" ? "4" : undefined}
-                    data-selected={item.symbol === "ASTER" ? "" : undefined}
-                    childrenEnd={
-                      <View
-                        align="center"
-                        gap="xs"
-                        orientation="horizontal"
-                        padding={false}
-                      >
-                        <LineChart
-                          aria-label={`${item.symbol} intraday trend`}
-                          color={
-                            item.change.startsWith("+")
-                              ? "positive"
-                              : "negative"
-                          }
-                          data={tickerSparklineData[item.symbol]}
-                          spark
-                          style={styles.tickerSparkline}
-                          yDomain="data"
-                        />
-                        <Stat
-                          color={
-                            item.change.startsWith("+")
-                              ? "success"
-                              : "destructive"
-                          }
-                          size="xs"
-                          value={item.change}
-                        />
-                      </View>
-                    }
-                  />
-                ))}
-              </View>
-            </Panel>
-          </View>
+            <View className="stock-trading-watch-list-content" padding>
+              <Table
+                columns={watchListColumns}
+                rows={watchListRows}
+                size="sm"
+                dividers
+              />
+            </View>
+          </Panel>
           <View
             role="main"
             layout="grid"
             padding={false}
             gap="none"
-            style={styles.main}
+            className="stock-trading-main"
           >
             <Panel
               gap="none"
@@ -293,62 +293,26 @@ export default function StockTradingExample() {
               </View>
               <Fade depth="2" direction="fade-out-bottom" />
             </Panel>
-            <section aria-label="Positions">
-              <Panel border="border" depth="2" style={styles.panel}>
-                <View size="sm" emphasis="secondary" padding={false} gap="none">
-                  <table>
-                    <tbody>
-                      {positions.map((position) => (
-                        <tr key={position.symbol}>
-                          <td>
-                            <Label size="sm">{position.symbol}</Label>
-                          </td>
-                          <td>
-                            <Stat
-                              monospace
-                              size="sm"
-                              value={position.quantity}
-                            />
-                          </td>
-                          <td>
-                            <Stat monospace size="sm" value={position.value} />
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </View>
-              </Panel>
-            </section>
-          </View>
-          <Panel
-            depth="2"
-            padding={false}
-            gap="none"
-            style={styles.sidebar}
-            aria-label="Market sidebar"
-            role="complementary"
-          >
             <View
               layout="grid"
-              gap="none"
               padding={false}
-              style={styles.sidebarContent}
+              gap="none"
+              className="stock-trading-widgets"
             >
-              <form style={styles.ticketForm} aria-label="Order ticket">
-                <Panel border="border" depth="2" style={styles.ticket}>
-                  <Input
-                    aria-label="Date"
-                    fieldOrientation="horizontal"
-                    label="Date"
-                    type="date"
-                  />
-                  <Input
-                    aria-label="Quantity"
-                    defaultValue="25"
-                    fieldOrientation="horizontal"
-                    label="Quantity"
-                  />
+              <form aria-label="Order ticket">
+                <Panel border="border" depth="2">
+                  <View
+                    className="stock-trading-order-fields"
+                    layout="grid"
+                    padding={false}
+                  >
+                    <Input aria-label="Date" label="Date" type="date" />
+                    <Input
+                      aria-label="Quantity"
+                      defaultValue="25"
+                      label="Quantity"
+                    />
+                  </View>
                   <View
                     layout="grid"
                     gap="xl"
@@ -364,39 +328,6 @@ export default function StockTradingExample() {
                   </View>
                 </Panel>
               </form>
-              <section aria-label="Related" style={styles.relatedSection}>
-                <Panel
-                  scroll
-                  border="border"
-                  depth="2"
-                  style={styles.watchPanel}
-                >
-                  {watchList.map((item) => (
-                    <View
-                      key={item.symbol}
-                      layout="grid"
-                      gap="3xl"
-                      padding={false}
-                      style={styles.watchRow}
-                    >
-                      <Label size="sm" title>
-                        {item.symbol}
-                      </Label>
-                      <Stat monospace size="sm" value={item.price} />
-                      <Stat
-                        color={
-                          item.change.startsWith("+")
-                            ? "success"
-                            : "destructive"
-                        }
-                        monospace
-                        size="sm"
-                        value={item.change}
-                      />
-                    </View>
-                  ))}
-                </Panel>
-              </section>
               <section aria-label="Breaking">
                 <Panel border="border" depth="2" style={styles.newsCard}>
                   <Label as="strong" size="sm">
@@ -427,11 +358,12 @@ export default function StockTradingExample() {
                 </Panel>
               </section>
             </View>
-          </Panel>
+          </View>
         </View>
         <Panel padding={false} border="border" emphasis="ghost-tertiary">
           <Toolbar
             aria-label="Trading status"
+            className="stock-trading-toolbar"
             size="sm"
             padding={true}
             childrenStart={<Label size="xs">Connected</Label>}
@@ -469,46 +401,6 @@ export default function StockTradingExample() {
 }
 
 const styles = {
-  shell: {
-    gridTemplateRows: "auto minmax(0, 1fr) auto",
-    aspectRatio: "16 / 9",
-    minHeight: 0,
-  },
-  workspace: {
-    gridTemplateColumns: "14rem minmax(32rem, 1fr) 17rem",
-    minHeight: 0,
-    overflowX: "auto",
-  },
-  stockListSidebar: {
-    minWidth: "14rem",
-    minHeight: 0,
-    borderRight: "1px solid var(--dn-color-border)",
-    overflow: "hidden",
-  },
-  stockListPanel: {
-    flex: "1 1 auto",
-    minHeight: 0,
-  },
-  stockList: {
-    alignContent: "start",
-  },
-  tickerSparkline: {
-    width: "3rem",
-  },
-  sidebar: {
-    minWidth: "17rem",
-    minHeight: 0,
-    borderLeft: "1px solid var(--dn-color-border)",
-    overflow: "hidden",
-  },
-  sidebarContent: {
-    gridTemplateRows: "auto minmax(0, 1fr) auto",
-    flex: "1 1 auto",
-    minHeight: 0,
-  },
-  relatedSection: {
-    minHeight: 0,
-  },
   newsCard: {
     maxHeight: "12rem",
     position: "relative",
@@ -526,15 +418,6 @@ const styles = {
     alignSelf: "end",
     justifySelf: "center",
     paddingBottom: "0.75rem",
-  },
-  watchPanel: {
-    minHeight: 0,
-    height: "100%",
-  },
-  main: {
-    gridTemplateRows: "minmax(0, 1fr) auto",
-    minWidth: "32rem",
-    minHeight: 0,
   },
   chartCard: {
     minHeight: 0,
@@ -558,21 +441,6 @@ const styles = {
   },
   primaryChart: {
     minHeight: 0,
-  },
-  panel: {
-    minWidth: "12rem",
-    minHeight: 0,
-  },
-  watchRow: {
-    gridTemplateColumns: "3rem 1fr auto",
-    padding: "0.375rem 0",
-    borderBottom: "1px solid var(--dn-color-border)",
-  },
-  ticket: {
-    minHeight: 0,
-  },
-  ticketForm: {
-    minWidth: "11rem",
   },
   actions: {
     gridTemplateColumns: "1fr 1fr",

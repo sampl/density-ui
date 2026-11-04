@@ -806,14 +806,26 @@ describe("Gallery", () => {
     expect(sidebar.style.height).toBe("100vh");
     expect(sidebar.style.position).toBe("sticky");
     expect(preview.getAttribute("data-dn-depth")).toBe("1");
-    expect(
-      screen.getByRole("button", { name: "Jump to a component" }),
-    ).toBeTruthy();
     expect(screen.queryByText("Components")).toBeNull();
     expect(screen.getByRole("link", { name: "Accordion" }).className).toContain(
       "dn-base-ui-list-item",
     );
     expect(container.querySelector(".gallery-sidebar")).toBeNull();
+  });
+
+  it("groups the compact search button with the preview controls", () => {
+    render(<Gallery />);
+    const preview = within(screen.getByLabelText("Component preview"));
+    const search = preview.getByRole("button", { name: "Jump to a component" });
+    const colorMode = preview.getByRole("combobox", { name: "Color mode" });
+    const debug = preview.getByRole("button", { name: "Debug mode" });
+
+    expect(search.parentElement).toBe(debug.parentElement);
+    expect(search.parentElement?.contains(colorMode)).toBe(true);
+    expect(search.getAttribute("data-dn-size")).toBe(
+      debug.getAttribute("data-dn-size"),
+    );
+    expect(search.querySelector("svg")?.getAttribute("width")).toBe("1em");
   });
 
   it("sets the gallery color mode from the preview header", async () => {

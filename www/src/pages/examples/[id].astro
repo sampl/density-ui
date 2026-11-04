@@ -39,7 +39,9 @@ const otherExamples = examples.filter(
       <h1 class="www-heading-1">{example.title}</h1>
 
       <InteractiveExampleWrapper
-        minimumContentWidth={1200}
+        minimumContentWidth={
+          example.id === "stock-trading-tool" ? undefined : 1200
+        }
         showSurface={false}
         allowToggleDebugMode
         allowToggleColorMode

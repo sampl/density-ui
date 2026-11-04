@@ -1,0 +1,77 @@
+// @vitest-environment jsdom
+import "../../src/react/test/setup";
+import { render, screen, within } from "@testing-library/react";
+import { expect, test } from "vitest";
+import ContentDashboardExample from "./ContentDashboardExample";
+
+test("the article sidebar matches control sizes and spaces the rows inside the scroll area", () => {
+  render(<ContentDashboardExample />);
+
+  const sidebar = within(
+    screen.getByRole("complementary", { name: "Articles" }),
+  );
+  const search = sidebar.getByRole("textbox", { name: "Search articles" });
+  const add = sidebar.getByRole("button", { name: "Add article" });
+  expect(search.getAttribute("data-dn-size")).toBe("md");
+  expect(add.getAttribute("data-dn-size")).toBe("md");
+
+  const first = sidebar.getByRole("button", { name: /^Homepage refresh/ });
+  const second = sidebar.getByRole("button", { name: /^Release notes/ });
+  expect(first.nextElementSibling).toBe(second);
+  expect(first.parentElement?.getAttribute("data-dn-gap")).toBe("xl");
+  expect(first.closest(".dn-base-ui-scroll-area-viewport")).toBeTruthy();
+});
+
+test("the editor and preview use larger labels and the top bar keeps navigation and actions", () => {
+  render(<ContentDashboardExample />);
+
+  const toolbar = within(
+    screen.getByRole("group", { name: "Content toolbar" }),
+  );
+  expect(toolbar.queryByText("CMS", { exact: true })).toBeNull();
+  expect(
+    toolbar.getByRole("navigation", { name: "Content sections" }),
+  ).toBeTruthy();
+  expect(toolbar.getByRole("button", { name: "Export" })).toBeTruthy();
+  expect(toolbar.getByRole("button", { name: "Publish" })).toBeTruthy();
+
+  const editor = within(screen.getByRole("main"));
+  expect(editor.getByText("Edit article").getAttribute("data-dn-size")).toBe(
+    "sm",
+  );
+  expect(editor.queryByText("saved", { exact: true })).toBeNull();
+  expect(editor.getByRole("button", { name: "Save" })).toBeTruthy();
+
+  const preview = within(
+    screen.getByRole("complementary", { name: "Article preview" }),
+  );
+  expect(preview.getByText("Preview").getAttribute("data-dn-size")).toBe("sm");
+  expect(preview.queryByText("Review")).toBeNull();
+  expect(preview.queryByText("Product updates")).toBeNull();
+  expect(
+    preview.getByRole("heading", { name: "Homepage refresh" }),
+  ).toBeTruthy();
+});
+
+test("the editor form and preview article scroll independently below their headers", () => {
+  render(<ContentDashboardExample />);
+
+  const viewport = ".dn-base-ui-scroll-area-viewport";
+  const editor = within(screen.getByRole("main"));
+  const formViewport = editor.getByLabelText("Thumbnail").closest(viewport);
+  const preview = within(
+    screen.getByRole("complementary", { name: "Article preview" }),
+  );
+  const articleViewport = preview.getByRole("article").closest(viewport);
+
+  expect(formViewport?.contains(editor.getByLabelText("Body"))).toBe(true);
+  expect(articleViewport?.contains(preview.getByText("Why it matters"))).toBe(
+    true,
+  );
+  expect(formViewport).not.toBe(articleViewport);
+  expect(editor.getByText("Edit article").closest(viewport)).toBeNull();
+  expect(
+    editor.getByRole("button", { name: "Save" }).closest(viewport),
+  ).toBeNull();
+  expect(preview.getByText("Preview").closest(viewport)).toBeNull();
+});

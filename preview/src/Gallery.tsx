@@ -133,22 +133,6 @@ export function Gallery() {
           width: "fit-content",
         }}
       >
-        <View orientation="horizontal" padding={false} hoverVisibility="hover">
-          <Tooltip
-            content="Jump to a component (⌘K / Ctrl+K)"
-            trigger={
-              <Button
-                aria-label="Jump to a component"
-                emphasis="ghost-primary"
-                onClick={() => setIsCommandOpen(true)}
-                size="sm"
-                square
-              >
-                <Search aria-hidden="true" />
-              </Button>
-            }
-          />
-        </View>
         <nav aria-label="All components">
           <View gap="2xs" padding={false}>
             {alphabetizedBuiltComponents.map((component) => (
@@ -205,6 +189,20 @@ export function Gallery() {
                 padding={false}
                 style={{ marginInlineStart: "auto", width: "auto" }}
               >
+                <Tooltip
+                  content="Jump to a component (⌘K / Ctrl+K)"
+                  trigger={
+                    <Button
+                      aria-label="Jump to a component"
+                      emphasis="ghost-primary"
+                      onClick={() => setIsCommandOpen(true)}
+                      size="sm"
+                      square
+                    >
+                      <Search />
+                    </Button>
+                  }
+                />
                 <span id={colorModeLabelId} hidden>
                   Color mode
                 </span>

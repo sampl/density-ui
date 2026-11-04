@@ -4,6 +4,8 @@ import CTA from "@/components/website/CTA.astro";
 import Section from "@/components/website/Section.astro";
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import { examples } from "@/examples";
+
+const EXAMPLES_PER_ROW: 2 | 3 = 2;
 ---
 
 <SiteLayout title="Examples" description="Example Density apps">
@@ -16,7 +18,7 @@ import { examples } from "@/examples";
       Density works for a range of professional tools across industries
     </p>
 
-    <div class="examples-grid">
+    <div class="examples-grid" style={{ "--examples-per-row": EXAMPLES_PER_ROW }}>
       {examples.map((example) => <CardLink example={example} />)}
     </div>
 
@@ -33,9 +35,18 @@ import { examples } from "@/examples";
   }
 
   .examples-grid {
+    --examples-grid-gap: 40px;
+    --examples-column-share: calc(
+      (100% + var(--examples-grid-gap)) / var(--examples-per-row) -
+        var(--examples-grid-gap)
+    );
+
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-    gap: 40px;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, max(320px, var(--examples-column-share))), 1fr)
+    );
+    gap: var(--examples-grid-gap);
     margin-top: 36px;
   }
 </style>

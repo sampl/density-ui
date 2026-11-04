@@ -1,19 +1,27 @@
 .home-automation-shell {
   display: grid;
   grid-template-columns: 13rem minmax(0, 1fr);
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: 1fr auto;
   aspect-ratio: 16 / 9;
   container: home-automation / inline-size;
 }
 
-.home-automation-top-bar {
-  grid-column: 1 / -1;
-  border-block-end: 1px solid var(--dn-color-border);
-  padding: 0.75rem clamp(1rem, 2.5cqi, 2rem);
-}
-
 .home-automation-status-bar {
   grid-column: 1 / -1;
+}
+
+.home-automation-status-layout {
+  display: grid;
+  grid-template-columns: max-content 1fr minmax(0, max-content);
+  grid-template-areas: "start center end";
+}
+
+.home-automation-status-start {
+  grid-area: start;
+}
+
+.home-automation-status-end {
+  grid-area: end;
 }
 
 .home-automation-system-metric {
@@ -74,6 +82,10 @@
   flex: 1;
 }
 
+.home-automation-forecasts {
+  margin-block-start: auto;
+}
+
 .home-automation-playback {
   max-inline-size: max-content;
 }
@@ -93,28 +105,23 @@
 
 .home-automation-media-content {
   column-gap: 1rem;
+  container-type: size;
+  flex: 1;
+  min-block-size: 8.5rem;
+}
+
+.home-automation-media-controls {
+  flex: 1;
+  min-inline-size: 0;
 }
 
 .home-automation-album {
+  align-self: center;
   flex: none;
-  inline-size: 7rem;
-  block-size: 7rem;
-}
-
-.home-automation-album-background {
-  fill: var(--dn-color-chart-series-1);
-}
-
-.home-automation-album-sun {
-  fill: var(--dn-color-chart-series-4);
-}
-
-.home-automation-album-mountain {
-  fill: var(--dn-color-chart-series-2);
-}
-
-.home-automation-album-ridge {
-  fill: var(--dn-color-depth-3);
+  border-radius: var(--dn-radius-md);
+  /* Give the art the full card height while leaving room for the controls. */
+  inline-size: min(100cqh, calc(100cqw - 9rem));
+  block-size: auto;
 }
 
 .home-automation-canvas {
@@ -125,27 +132,19 @@
 
 .home-automation-floor-viewport {
   position: absolute;
-  inset: 0 0 2rem;
-  display: grid;
-  place-items: center;
+  inset: 0;
+  container-type: size;
 }
 
 .home-automation-floor {
-  position: relative;
-  max-inline-size: min(calc(100% - 1.25rem), 17rem);
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  translate: -50% -50%;
+  /* Crop past the SVG gutters along the axis that limits the scale. */
+  min-inline-size: min(110cqw, 218cqh);
+  max-inline-size: 218cqh;
   aspect-ratio: 320 / 172;
-}
-
-.home-automation-floor[data-zoom="80"] {
-  scale: 0.8;
-}
-
-.home-automation-floor[data-zoom="120"] {
-  scale: 1.2;
-}
-
-.home-automation-floor[data-zoom="140"] {
-  scale: 1.4;
 }
 
 .home-automation-floor-drawing {
@@ -154,19 +153,8 @@
   block-size: 100%;
 }
 
-.home-automation-floor-drawing text {
-  fill: var(--dn-color-text-secondary);
-  font-family: var(--dn-font-family);
-  font-size: 12px;
-  font-weight: 500;
-}
-
 .home-automation-floor-fill {
-  fill: var(--dn-color-depth-2);
-}
-
-.home-automation-floor-detail {
-  fill: var(--dn-color-depth-3);
+  fill: var(--dn-color-depth-1);
 }
 
 .home-automation-floor-walls {
@@ -231,11 +219,6 @@
 
   .home-automation-media-content {
     column-gap: 0.5rem;
-  }
-
-  .home-automation-album {
-    inline-size: 4.5rem;
-    block-size: 4.5rem;
   }
 }
 

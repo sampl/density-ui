@@ -107,15 +107,21 @@ expectMatch(
   "offers an accessible eye-icon Preview link for linked inert previews",
 );
 
-for (const consumer of consumers) {
+const [cardLink, homepage, detailPage] = consumers;
+
+for (const consumer of [cardLink, homepage]) {
   expectMatch(
     consumer,
     /minimumContentWidth=\{1200\}/,
-    "uses the shared virtual content minimum in every preview consumer",
+    "uses the shared virtual content minimum for linked previews",
   );
 }
 
-const [cardLink, homepage, detailPage] = consumers;
+expectMatch(
+  detailPage,
+  /minimumContentWidth=\{\s*example\.id === "stock-trading-tool" \? undefined : 1200\s*\}/,
+  "lets the stock trading detail stack while preserving scaling for other details",
+);
 
 expectNoMatch(
   `${cardLink}\n${homepage}`,

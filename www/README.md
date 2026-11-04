@@ -14,12 +14,12 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 
 - Website-only UI pieces such as CTA blocks, breadcrumbs, and example cards live in `src/components/website`.
 
-- The shared navigation and footer wordmark renders through `Logo.astro`, which defaults to a plain Impact text wordmark.
+- The navigation and footer show an Alpha badge beside the shared wordmark. The wordmark defaults to plain Impact text.
 - Two other renderings are available via the `LOGO_VARIANT` const flag in `Logo.astro:
   - A static SVG mark.
   - An animated pixel-tile version (a React SVG that builds the all-caps Density name from reusable 10×10 pixel glyph data, replaying a randomized tile appearance on hover or keyboard focus) that lives in `PixelLogo.tsx`.
 
-- The mobile site header stays at the top while scrolling, keeping the hamburger menu within reach. Its popover uses large, left-aligned primary website links and generous tap targets.
+- The mobile site header stays at the top while scrolling, with documentation search next to the hamburger menu. The menu uses large, left-aligned primary website links and generous tap targets.
 
 - This package overrides the repo root `@/*` alias so Astro, TypeScript, and IDEs resolve imports from `www/src`.
 
@@ -49,10 +49,11 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 - The Introduction uses focused, stacked component examples: equivalent toolbars across the size scale, simple form groups across emphasis levels, and semantic-color toolbars for normal, destructive, warning, and success states.
 - A final mixed component group conveys the breadth of the library, followed by a dense table-and-chart visualization.
 - Full app examples live in the sibling `examples` package and are imported by the site.
+- The examples index shows up to two cards per row and stacks them on narrow screens. Set `EXAMPLES_PER_ROW` in `src/pages/examples.astro` to `3` to fit an extra card on wide screens.
 
 - `www` is the public documentation surface.
 - For an internal, exhaustive preview while changing `density-ui/react`, run `pnpm --dir preview dev` from the root; its Vite source is isolated in `preview/`.
-- It provides a dedicated page for every built component, lists them alphabetically, offers a Cmd/Ctrl-K Command palette for jumping between them, and shows their representative finite variations.
+- It provides a dedicated page for every built component, lists them alphabetically, and shows their representative finite variations. Open the Command palette from the preview header search button or with Cmd/Ctrl-K to jump between components.
 - Accordion, Heading, Alert, Toast, and ListItem slot examples show the same trailing content with and without leading icons, in both the gallery and copyable documentation examples.
 - `examples` and the `density-ui/react` preview are internal development dashboards, not public destinations.
 
@@ -63,7 +64,7 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 - Use `Label` for app UI text, `Stat` for numeric values, and `Content` for long-form copy.
 
 - Shared example previews can optionally set a minimum content width.
-- Demos use the available width at or above that minimum and uniformly scale down below it, with pointer interactions controlled per preview.
+- Demos use the available width at or above that minimum and uniformly scale down below it, with pointer interactions controlled per preview. The interactive stock trading detail uses its available width so the terminal can stack on narrow screens.
 - Linked, non-interactive previews fade in a dimming overlay and centered eye-icon Preview link on hover or keyboard focus. Card shadows fade in and out on hover. These changes are instant with reduced motion enabled.
 - Component docs use a full-width, generously padded neutral `data-dn-depth="2"` surface without an extra `Panel` around each component.
 - The component catalog uses the same surface in a compact centered layout.

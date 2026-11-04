@@ -19,7 +19,6 @@ import {
 import {
   CloudSun,
   Droplets,
-  House,
   Lamp,
   LayoutDashboard,
   Lightbulb,
@@ -36,8 +35,6 @@ import {
   Volume2,
   Zap,
 } from "lucide-react";
-
-import { useState } from "react";
 
 import "./home-automation.css";
 
@@ -132,6 +129,7 @@ const energyUsage = [
 
 const weatherForecast = [
   {
+    chart: "area",
     label: "Temperature",
     chartLabel: "Today’s temperature forecast",
     unit: " °C",
@@ -139,11 +137,15 @@ const weatherForecast = [
     samples: [13, 12, 14, 18, 21, 20, 18, 15],
   },
   {
+    chart: "bar",
     label: "Chance of precip",
     chartLabel: "Today’s precipitation chance forecast",
     unit: "%",
     color: "chart-3",
-    samples: [10, 5, 10, 20, 35, 40, 25, 15],
+    samples: [
+      10, 8, 6, 5, 5, 7, 10, 12, 15, 20, 24, 30, 35, 37, 39, 40, 36, 31, 25, 21,
+      18, 15, 12, 10,
+    ],
   },
 ] as const;
 
@@ -151,19 +153,16 @@ const systemMetrics = [
   {
     label: "CPU",
     unit: "%",
-    color: "chart-1",
     samples: [14, 18, 15, 27, 22, 18, 19, 30, 24],
   },
   {
     label: "Memory",
     unit: "%",
-    color: "chart-2",
     samples: [57, 57, 58, 58, 59, 61, 60, 60, 61],
   },
   {
     label: "Network",
     unit: " Mbps",
-    color: "chart-3",
     samples: [3, 4, 9, 6, 13, 5, 7, 11, 8],
   },
 ] as const;
@@ -174,8 +173,6 @@ const rooms = [
   {
     id: "living",
     name: "Living room",
-    labelX: 70,
-    labelY: 41,
     person: {
       name: "Maya",
       initials: "M",
@@ -192,8 +189,6 @@ const rooms = [
   {
     id: "kitchen",
     name: "Kitchen",
-    labelX: 175,
-    labelY: 32,
     person: {
       name: "Alex",
       initials: "A",
@@ -204,8 +199,6 @@ const rooms = [
   {
     id: "office",
     name: "Office",
-    labelX: 264,
-    labelY: 32,
     person: {
       name: "Jules",
       initials: "J",
@@ -213,8 +206,6 @@ const rooms = [
         .href,
     },
   },
-  { id: "entry", name: "Entry", labelX: 175, labelY: 135 },
-  { id: "bedroom", name: "Bedroom", labelX: 264, labelY: 135 },
 ];
 
 const lights = [
@@ -310,34 +301,23 @@ function MediaCard() {
         align="stretch"
         padding={false}
       >
-        <svg
+        <img
           className="home-automation-album"
-          viewBox="0 0 64 64"
-          role="img"
-          aria-label="Night Signal album cover"
+          src={
+            new URL("./assets/home-automation/afterglow.webp", import.meta.url)
+              .href
+          }
+          alt="Night Signal album cover"
+          width={480}
+          height={480}
+        />
+        <View
+          className="home-automation-media-controls"
+          orientation="vertical"
+          justify="between"
+          gap="sm"
+          padding={false}
         >
-          <rect
-            width="64"
-            height="64"
-            rx="5"
-            className="home-automation-album-background"
-          />
-          <circle
-            cx="41"
-            cy="22"
-            r="13"
-            className="home-automation-album-sun"
-          />
-          <path
-            d="M0 49 19 24l14 18 9-10 22 19v13H0Z"
-            className="home-automation-album-mountain"
-          />
-          <path
-            d="M0 56 20 47l17 7 27-7v17H0Z"
-            className="home-automation-album-ridge"
-          />
-        </svg>
-        <View orientation="vertical" justify="between" gap="sm" padding={false}>
           <View orientation="vertical" gap="none" padding={false}>
             <Label title>Afterglow</Label>
             <Label size="xs" emphasis="secondary">
@@ -415,44 +395,61 @@ function Weather() {
             Partly cloudy
           </Label>
         </View>
-        {weatherForecast.map(({ label, chartLabel, unit, color, samples }) => (
-          <View key={label} orientation="vertical" gap="xs" padding={false}>
-            <View
-              orientation="horizontal"
-              align="center"
-              justify="between"
-              padding={false}
-            >
-              <Label size="xs">{label}</Label>
-              <Label size="xs" emphasis="secondary">
-                {Math.min(...samples)}–{Math.max(...samples)}
-                {unit}
-              </Label>
-            </View>
-            <AreaChart
-              aria-label={chartLabel}
-              data={samples.map((y, index) => ({
-                x: index * 3,
-                label: formatHour(index * 3),
-                y,
-              }))}
-              color={color}
-              padding={false}
-              spark
-            />
-          </View>
-        ))}
+        <View
+          className="home-automation-forecasts"
+          orientation="vertical"
+          gap="lg"
+          padding={false}
+        >
+          {weatherForecast.map(
+            ({ chart, label, chartLabel, unit, color, samples }) => (
+              <View key={label} orientation="vertical" gap="xs" padding={false}>
+                <View
+                  orientation="horizontal"
+                  align="center"
+                  justify="between"
+                  padding={false}
+                >
+                  <Label size="xs">{label}</Label>
+                  <Label size="xs" emphasis="secondary">
+                    {Math.min(...samples)}–{Math.max(...samples)}
+                    {unit}
+                  </Label>
+                </View>
+                {chart === "bar" ? (
+                  <BarChart
+                    aria-label={chartLabel}
+                    data={samples.map((value, hour) => ({
+                      label: formatHour(hour),
+                      value,
+                    }))}
+                    color={color}
+                    padding={false}
+                    spark
+                  />
+                ) : (
+                  <AreaChart
+                    aria-label={chartLabel}
+                    data={samples.map((y, index) => ({
+                      x: index * 3,
+                      label: formatHour(index * 3),
+                      y,
+                    }))}
+                    color={color}
+                    padding={false}
+                    spark
+                  />
+                )}
+              </View>
+            ),
+          )}
+        </View>
       </Panel>
     </View>
   );
 }
 
-const floorPlanZoomLevels = [80, 100, 120, 140] as const;
-
 function FloorPlan() {
-  const [zoomIndex, setZoomIndex] = useState(1);
-  const zoom = floorPlanZoomLevels[zoomIndex];
-
   return (
     <View
       className="home-automation-floor-section"
@@ -482,25 +479,16 @@ function FloorPlan() {
                 size="sm"
                 emphasis="ghost-primary"
                 square
-                disabled={zoomIndex === 0}
-                onClick={() => setZoomIndex((index) => Math.max(0, index - 1))}
+                disabled
               >
                 <Minus aria-hidden size={14} />
               </Button>
-              <Label size="xs" role="status" aria-label="Floor plan zoom">
-                {zoom}%
-              </Label>
               <Button
                 aria-label="Zoom into floor plan"
                 size="sm"
                 emphasis="ghost-primary"
                 square
-                disabled={zoomIndex === floorPlanZoomLevels.length - 1}
-                onClick={() =>
-                  setZoomIndex((index) =>
-                    Math.min(floorPlanZoomLevels.length - 1, index + 1),
-                  )
-                }
+                disabled
               >
                 <Plus aria-hidden size={14} />
               </Button>
@@ -509,24 +497,17 @@ function FloorPlan() {
         }
       >
         <View className="home-automation-floor-viewport" padding={false}>
-          <View
-            className="home-automation-floor"
-            data-zoom={zoom}
-            padding={false}
-          >
+          <View className="home-automation-floor" padding={false}>
             <svg
               className="home-automation-floor-drawing"
               viewBox="0 0 320 172"
+              preserveAspectRatio="xMidYMid meet"
               role="group"
               aria-label="Architectural floor plan"
             >
               <path
                 className="home-automation-floor-fill"
                 d="M12 12H308V160H12Z"
-              />
-              <path
-                className="home-automation-floor-detail"
-                d="M130 12H220V98H130ZM220 98H308V160H220Z"
               />
               <path
                 className="home-automation-floor-walls"
@@ -536,11 +517,6 @@ function FloorPlan() {
                 className="home-automation-floor-doors"
                 d="M130 104H105A25 25 0 0 0 130 129 M158 98V72A26 26 0 0 1 184 98 M248 98V72A26 26 0 0 1 274 98 M220 120H245A25 25 0 0 1 220 145 M158 160V134A26 26 0 0 1 184 160"
               />
-              {rooms.map(({ id, name, labelX, labelY }) => (
-                <text key={id} x={labelX} y={labelY} textAnchor="middle">
-                  {name}
-                </text>
-              ))}
             </svg>
             {rooms.map(
               ({ id, name, person, pet }) =>
@@ -588,20 +564,6 @@ export default function HomeAutomationExample() {
       gap="none"
       padding={false}
     >
-      <View
-        className="home-automation-top-bar"
-        role="group"
-        aria-label="Home"
-        orientation="horizontal"
-        align="center"
-        gap="sm"
-      >
-        <House aria-hidden size={20} />
-        <Label size="lg" title>
-          Cedar House
-        </Label>
-      </View>
-
       <Panel className="home-automation-sidebar" aria-label="Home sidebar">
         <Navigation
           aria-label="Home controls"
@@ -687,42 +649,56 @@ export default function HomeAutomationExample() {
         emphasis="ghost-tertiary"
       >
         <View
+          className="home-automation-status-layout"
           role="group"
           aria-label="Home status"
           size="sm"
-          orientation="horizontal"
           align="center"
-          justify="center"
-          gap="xl"
-          wrap
+          gap="lg"
         >
-          <Badge color="success" emphasis="secondary" size="xs">
-            <Indicator color="success" size="xs" />
-            All systems online
-          </Badge>
-          {systemMetrics.map(({ label, unit, color, samples }) => (
-            <View
-              className="home-automation-system-metric"
-              key={label}
-              orientation="horizontal"
-              align="center"
-              gap="xs"
-              padding={false}
-            >
-              <Label size="xs">
-                {label} {samples.at(-1)}
-                {unit}
-              </Label>
-              <AreaChart
-                className="home-automation-system-spark"
-                aria-label={`${label} usage over the last nine minutes`}
-                data={samples.map((y, minute) => ({ x: minute, y }))}
-                color={color}
+          <View
+            className="home-automation-status-start"
+            orientation="horizontal"
+            padding={false}
+          >
+            <Badge color="success" emphasis="secondary" size="xs">
+              <Indicator color="success" size="xs" />
+              All systems online
+            </Badge>
+          </View>
+          <View
+            className="home-automation-status-end"
+            orientation="horizontal"
+            align="center"
+            justify="end"
+            gap="xl"
+            padding={false}
+            wrap
+          >
+            {systemMetrics.map(({ label, unit, samples }) => (
+              <View
+                className="home-automation-system-metric"
+                key={label}
+                orientation="horizontal"
+                align="center"
+                gap="xs"
                 padding={false}
-                spark
-              />
-            </View>
-          ))}
+              >
+                <Label size="xs">
+                  {label} {samples.at(-1)}
+                  {unit}
+                </Label>
+                <AreaChart
+                  className="home-automation-system-spark"
+                  aria-label={`${label} usage over the last nine minutes`}
+                  data={samples.map((y, minute) => ({ x: minute, y }))}
+                  color="neutral"
+                  padding={false}
+                  spark
+                />
+              </View>
+            ))}
+          </View>
         </View>
       </Panel>
     </Panel>

@@ -1,18 +1,18 @@
 import {
   Avatar,
-  Badge,
   Button,
   Content,
   Input,
   ListItem,
   Navigation,
   Panel,
+  ScrollArea,
   Textarea,
   Toolbar,
   View,
   Label,
 } from "density-ui/react";
-import { Check, Download, Globe, Plus } from "lucide-react";
+import { Download, Globe, Plus } from "lucide-react";
 
 const articles = [
   { title: "Homepage refresh", status: "Review", owner: "Mira", time: "10:24" },
@@ -84,6 +84,7 @@ export default function ContentDashboardExample() {
         <header style={styles.topBar}>
           <Toolbar
             aria-label="Content toolbar"
+            role="group"
             depth="1"
             size="sm"
             childrenStart={
@@ -133,7 +134,7 @@ export default function ContentDashboardExample() {
                       aria-label="Search articles"
                       emphasis="secondary"
                       placeholder="Search..."
-                      size="sm"
+                      size="md"
                       style={styles.articleSearchInput}
                     />
                   </Panel>
@@ -141,6 +142,7 @@ export default function ContentDashboardExample() {
                     type="button"
                     aria-label="Add article"
                     emphasis="ghost-primary"
+                    size="md"
                     square
                   >
                     <Plus aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -148,40 +150,26 @@ export default function ContentDashboardExample() {
                 </View>
               </View>
             </header>
-            <Panel
-              scroll
-              orientation="vertical"
-              gap="xl"
-              style={styles.articleList}
-            >
-              {articles.map((article, index) => (
-                <ListItem
-                  key={article.title}
-                  as="button"
-                  type="button"
-                  title={article.title}
-                  subtitle={`${article.status} · ${article.owner} · Updated ${article.time}`}
-                  depth={index === 0 ? "3" : undefined}
-                />
-              ))}
+            <Panel scroll style={styles.articleList}>
+              <View orientation="vertical" gap="xl" padding={false}>
+                {articles.map((article, index) => (
+                  <ListItem
+                    key={article.title}
+                    as="button"
+                    type="button"
+                    title={article.title}
+                    subtitle={`${article.status} · ${article.owner} · Updated ${article.time}`}
+                    depth={index === 0 ? "3" : undefined}
+                  />
+                ))}
+              </View>
             </Panel>
           </Panel>
           <main style={styles.main}>
             <header style={styles.editorHeader}>
-              <View
-                align="center"
-                gap="xs"
-                orientation="horizontal"
-                padding={false}
-              >
-                <Label as="strong" size="xs">
-                  Edit article
-                </Label>
-                <Label emphasis="secondary" size="xs" style={styles.mutedText}>
-                  <Check aria-hidden="true" size={12} strokeWidth={1.75} />
-                  saved
-                </Label>
-              </View>
+              <Label as="strong" size="sm">
+                Edit article
+              </Label>
               <View
                 layout="grid"
                 gap="xl"
@@ -194,43 +182,44 @@ export default function ContentDashboardExample() {
                 </Button>
               </View>
             </header>
-            <form style={styles.form}>
-              <Panel
-                orientation="vertical"
-                size="sm"
-                gap="3xl"
-                padding={false}
-                style={styles.formFields}
-              >
-                {fields.map((field) => (
-                  <Input
-                    key={field.label}
-                    label={field.label}
-                    defaultValue={field.value}
+            <ScrollArea>
+              <form style={styles.form}>
+                <Panel
+                  orientation="vertical"
+                  size="sm"
+                  gap="3xl"
+                  padding={false}
+                >
+                  {fields.map((field) => (
+                    <Input
+                      key={field.label}
+                      label={field.label}
+                      defaultValue={field.value}
+                    />
+                  ))}
+                  <Textarea
+                    label="Subtitle"
+                    defaultValue="A compact refresh to help teams publish sharper launch content without leaving the CMS."
+                    style={styles.shortTextArea}
                   />
-                ))}
-                <Textarea
-                  label="Subtitle"
-                  defaultValue="A compact refresh to help teams publish sharper launch content without leaving the CMS."
-                  style={styles.shortTextArea}
-                />
-                <Textarea
-                  label="Body"
-                  defaultValue={`The homepage refresh tightens the story around dense, professional tools for product teams.\n\nThis draft updates the lead section, reorganizes proof points, and adds a clearer path from examples into documentation.`}
-                  style={styles.bodyTextArea}
-                />
-                <label style={styles.thumbnailField}>
-                  <Label emphasis="secondary" size="xs">
-                    Thumbnail
-                  </Label>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    style={styles.fileInput}
+                  <Textarea
+                    label="Body"
+                    defaultValue={`The homepage refresh tightens the story around dense, professional tools for product teams.\n\nThis draft updates the lead section, reorganizes proof points, and adds a clearer path from examples into documentation.`}
+                    style={styles.bodyTextArea}
                   />
-                </label>
-              </Panel>
-            </form>
+                  <label style={styles.thumbnailField}>
+                    <Label emphasis="secondary" size="xs">
+                      Thumbnail
+                    </Label>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      style={styles.fileInput}
+                    />
+                  </label>
+                </Panel>
+              </form>
+            </ScrollArea>
           </main>
           <Panel
             style={styles.previewPanel}
@@ -240,81 +229,62 @@ export default function ContentDashboardExample() {
             padding={false}
           >
             <header style={styles.previewHeader}>
-              <View
-                orientation="horizontal"
-                align="center"
-                justify="between"
-                gap="none"
-                padding={false}
-              >
-                <Label as="strong" size="xs">
-                  Preview
-                </Label>
+              <Label as="strong" size="sm">
+                Preview
+              </Label>
+            </header>
+            <ScrollArea>
+              <Content as="article" size="sm" style={styles.previewArticle}>
+                <h2>Homepage refresh</h2>
+                <p>
+                  A compact refresh to help teams publish sharper launch content
+                  without leaving the CMS.
+                </p>
                 <View
                   align="center"
                   gap="sm"
                   orientation="horizontal"
                   padding={false}
                 >
-                  <Badge emphasis="secondary" size="xs">
-                    Review
-                  </Badge>
+                  <Avatar
+                    alt="Mira Chen"
+                    fallback="MC"
+                    size="sm"
+                    src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=128&q=80"
+                  />
+                  <span>
+                    <strong>Mira Chen</strong>
+                    <br />
+                    <Label emphasis="secondary">Content strategist</Label>
+                  </span>
                 </View>
-              </View>
-            </header>
-            <Content as="article" size="sm" style={styles.previewArticle}>
-              <Label emphasis="secondary" size="xs">
-                Product updates
-              </Label>
-              <h2>Homepage refresh</h2>
-              <p>
-                A compact refresh to help teams publish sharper launch content
-                without leaving the CMS.
-              </p>
-              <View
-                align="center"
-                gap="sm"
-                orientation="horizontal"
-                padding={false}
-              >
-                <Avatar
-                  alt="Mira Chen"
-                  fallback="MC"
-                  size="sm"
-                  src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=128&q=80"
+                <img
+                  src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80"
+                  alt=""
+                  style={styles.previewImage}
                 />
-                <span>
-                  <strong>Mira Chen</strong>
-                  <br />
-                  <Label emphasis="secondary">Content strategist</Label>
-                </span>
-              </View>
-              <img
-                src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80"
-                alt=""
-                style={styles.previewImage}
-              />
-              <p>
-                The homepage refresh tightens the story around dense,
-                professional tools for product teams.
-              </p>
-              <p>
-                This draft updates the lead section, reorganizes proof points,
-                and adds a clearer path from examples into documentation.
-              </p>
-              <h3>What is changing</h3>
-              <p>
-                The new structure leads with the product promise, follows with
-                practical examples, and gives visitors a faster route to the
-                documentation they need.
-              </p>
-              <h3>Why it matters</h3>
-              <p>
-                Clearer hierarchy helps product teams understand the value of
-                the system before they choose a component or start an
-                implementation.
-              </p>
-            </Content>
+                <p>
+                  The homepage refresh tightens the story around dense,
+                  professional tools for product teams.
+                </p>
+                <p>
+                  This draft updates the lead section, reorganizes proof points,
+                  and adds a clearer path from examples into documentation.
+                </p>
+                <h3>What is changing</h3>
+                <p>
+                  The new structure leads with the product promise, follows with
+                  practical examples, and gives visitors a faster route to the
+                  documentation they need.
+                </p>
+                <h3>Why it matters</h3>
+                <p>
+                  Clearer hierarchy helps product teams understand the value of
+                  the system before they choose a component or start an
+                  implementation.
+                </p>
+              </Content>
+            </ScrollArea>
           </Panel>
         </View>
         <Panel padding={false} border="border" emphasis="ghost-tertiary">
@@ -364,7 +334,7 @@ const styles = {
     borderRight: "1px solid var(--dn-color-border)",
   },
   articleSidebarHeader: {
-    padding: "0.75rem",
+    padding: "0.625rem",
     borderBottom: "1px solid var(--dn-color-border)",
   },
   articleSearchInput: {
@@ -380,8 +350,8 @@ const styles = {
     minHeight: 0,
   },
   main: {
-    display: "flex",
-    flexDirection: "column",
+    display: "grid",
+    gridTemplateRows: "auto minmax(0, 1fr)",
     minWidth: "20rem",
     minHeight: 0,
   },
@@ -398,20 +368,8 @@ const styles = {
     gridTemplateColumns: "auto auto auto",
     marginLeft: "auto",
   },
-  mutedText: {
-    alignItems: "center",
-    gap: "0.25rem",
-    color: "color-mix(in srgb, var(--dn-color-text) 64%, transparent)",
-    display: "inline-flex",
-  },
   form: {
-    minHeight: 0,
-    overflow: "hidden",
     padding: "1rem",
-  },
-  formFields: {
-    minHeight: 0,
-    overflow: "hidden",
   },
   shortTextArea: {
     minHeight: "4rem",
@@ -431,7 +389,7 @@ const styles = {
   },
   previewPanel: {
     display: "grid",
-    gridTemplateRows: "auto 1fr",
+    gridTemplateRows: "auto minmax(0, 1fr)",
     minWidth: "28rem",
     minHeight: 0,
     borderLeft: "1px solid var(--dn-color-border)",
@@ -444,9 +402,7 @@ const styles = {
     display: "grid",
     gap: "0.625rem",
     alignContent: "start",
-    minHeight: 0,
     padding: "1rem",
-    overflow: "hidden",
   },
   previewImage: {
     width: "100%",

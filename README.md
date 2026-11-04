@@ -78,7 +78,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - ScrollArea gallery examples have a bounded viewport and content that overflows along the demonstrated axes, including horizontal and both-axis scrolling.
 - Checkbox, CheckboxGroup, and RadioGroup gallery pages show interactive option cards with a selected option and a disabled option.
 - Input, Textarea, ChatInput, Combobox, Field, and Command gallery pages compare prefilled text, placeholder text, and empty entry.
-- Gallery page headers pair the category/component breadcrumb with a light, dark, or system color mode selector and a debug mode toggle. A generously spaced separator divides the header from the previews, and each page retains an accessible heading.
+- Gallery page headers pair the category/component breadcrumb with component search, a light, dark, or system color mode selector, and a debug mode toggle. A generously spaced separator divides the header from the previews, and each page retains an accessible heading.
 - Variant headings and value captions use monospace. Compact variant headings occupy a fixed left column beside their examples on desktop and stack above them on mobile.
 - Text-entry controls use primary emphasis when no emphasis scope is present; ancestor emphasis still applies unless the control overrides it.
 - In dark mode, primary and secondary text-entry controls share a filled surface without a visible border. In light mode, primary has a light surface and border; secondary has a subtle fill without a visible border. Keyboard focus retains a visible indicator.

@@ -23,18 +23,16 @@ const docsSearchIndex = createDocsSearchIndex(await getCollection("docs"));
       <div class="site-header-content">
         <Logo animateOnLoad className="site-mark" />
         <div class="site-header-navigation">
+          <DocsSearchPalette items={docsSearchIndex} client:load />
           <nav class="site-nav" aria-label="Primary">
-            {
-              <DocsSearchPalette items={docsSearchIndex} client:load />
-            }
             {
               primaryNavigationItems.map((item) => (
                 <SiteNavButton href={item.href}>{item.title}</SiteNavButton>
               ))
             }
           </nav>
+          <MobileSiteNav items={primaryNavigationItems} client:load />
         </div>
-        <MobileSiteNav items={primaryNavigationItems} client:load />
       </div>
     </div>
   </Section>
