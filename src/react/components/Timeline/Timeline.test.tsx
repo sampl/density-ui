@@ -1,9 +1,62 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { Timeline } from "../../index";
+import { setDensityDebugMode, Timeline } from "../../index";
 
 describe("Timeline", () => {
+  it("colors timeline titles, markers, and the optional hairline in debug mode", () => {
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "src/react/components/Timeline/Timeline.css",
+      "utf8",
+    );
+    document.head.append(style);
+
+    try {
+      render(
+        <Timeline
+          showHairline
+          items={[
+            { id: "build", title: "Build", childrenStart: "1" },
+            { id: "deploy", title: "Deploy", color: "success" },
+          ]}
+        />,
+      );
+      const [first, last] = screen.getAllByRole("listitem");
+      const elements = [
+        screen.getByText("Build"),
+        screen.getByText("1"),
+        screen.getByText("Deploy"),
+        last.querySelector(".dn-base-ui-indicator")!,
+      ];
+      const color = "var(--dn-color-debug)";
+      const colors = () =>
+        elements.map((element) => getComputedStyle(element).color);
+      const normal = colors();
+      // jsdom does not compute styles for pseudo-elements.
+      const hairlineRule = [...style.sheet!.cssRules].find(
+        (rule): rule is CSSStyleRule =>
+          rule instanceof CSSStyleRule &&
+          rule.selectorText.endsWith("::before") &&
+          rule.style.background === color,
+      )!;
+      const matchesHairline = (element: Element) =>
+        element.matches(hairlineRule.selectorText.replace(/::before$/, ""));
+      expect(matchesHairline(first)).toBe(false);
+
+      setDensityDebugMode(true);
+      expect(colors()).toEqual(elements.map(() => color));
+      expect(matchesHairline(first)).toBe(true);
+      expect(matchesHairline(last)).toBe(false);
+
+      setDensityDebugMode(false);
+      expect(colors()).toEqual(normal);
+    } finally {
+      setDensityDebugMode(false);
+      style.remove();
+    }
+  });
+
   it("uses step-down color for standalone slot icons", () => {
     const styles = readFileSync(
       "./src/react/components/Timeline/Timeline.css",

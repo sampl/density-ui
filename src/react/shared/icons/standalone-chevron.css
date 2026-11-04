@@ -3,5 +3,5 @@
 }
 
 :is(:disabled, [data-disabled]) > .dn-base-ui-standalone-chevron {
-  color: var(--dn-clickable-foreground);
+  color: currentColor;
 }

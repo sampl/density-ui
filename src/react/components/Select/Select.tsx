@@ -117,7 +117,11 @@ export const Select = (props: SelectProps) => {
         trigger
       )}
       <BaseSelect.Portal>
-        <BaseSelect.Positioner className="dn-base-ui-select-positioner">
+        <BaseSelect.Positioner
+          align="start"
+          alignItemWithTrigger={false}
+          className="dn-base-ui-select-positioner"
+        >
           <BaseSelect.Popup
             className="dn-base-ui-select-popup"
             data-dn-radius="sm"

@@ -1,9 +1,49 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { Pagination } from "../../index";
+import { Pagination, setDensityDebugMode } from "../../index";
 
 describe("Pagination", () => {
+  it("colors the page status and ellipses in debug mode without an explicit size", () => {
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "src/react/components/Pagination/Pagination.css",
+      "utf8",
+    );
+    document.head.append(style);
+
+    try {
+      render(
+        <>
+          <Pagination onPageChange={vi.fn()} page={2} totalPages={5} />
+          <Pagination
+            onPageChange={vi.fn()}
+            page={5}
+            showNumbers
+            totalPages={10}
+          />
+        </>,
+      );
+      const status = screen.getByText("Page 2 of 5");
+      const ellipses = screen.getAllByText("…");
+      expect(ellipses).toHaveLength(2);
+      const elements = [status, ...ellipses];
+      const colors = () =>
+        elements.map((element) => getComputedStyle(element).color);
+      const normal = colors();
+      expect(normal).not.toContain("var(--dn-color-debug)");
+
+      setDensityDebugMode(true);
+      expect(colors()).toEqual(elements.map(() => "var(--dn-color-debug)"));
+
+      setDensityDebugMode(false);
+      expect(colors()).toEqual(normal);
+    } finally {
+      setDensityDebugMode(false);
+      style.remove();
+    }
+  });
+
   it("uses full-width compact pagination without first and last controls by default", () => {
     const onPageChange = vi.fn();
     const { container } = render(
@@ -74,7 +114,7 @@ describe("Pagination", () => {
       /\.dn-base-ui-standalone-chevron\s*\{[^}]*color:\s*var\(--dn-color-text-step-down\);/s,
     );
     expect(styles).toMatch(
-      /:is\(:disabled, \[data-disabled\]\) > \.dn-base-ui-standalone-chevron\s*\{[^}]*color:\s*var\(--dn-clickable-foreground\)/s,
+      /:is\(:disabled, \[data-disabled\]\) > \.dn-base-ui-standalone-chevron\s*\{[^}]*color:\s*currentColor;/s,
     );
   });
 

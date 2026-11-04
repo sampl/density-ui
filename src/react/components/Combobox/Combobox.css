@@ -50,3 +50,7 @@
   padding: calc(var(--dn-size-current-gap) * 0.75)
     calc(var(--dn-size-current-gap) * 1.25);
 }
+
+:where([data-dn-debug-mode]) .dn-base-ui-combobox-empty-message {
+  color: var(--dn-color-debug);
+}

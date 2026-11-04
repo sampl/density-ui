@@ -1,11 +1,13 @@
 import {
+  act,
   fireEvent,
   render,
   screen,
   waitFor,
   within,
 } from "@testing-library/react";
-import { beforeEach, describe, expect, it } from "vitest";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Skeleton } from "density-ui/react";
 import { Gallery } from "./Gallery";
 import { alphabetizedBuiltComponents, builtComponents } from "./componentIndex";
@@ -335,6 +337,37 @@ describe("Gallery", () => {
     expect((dialogProps.children as { type: unknown }).type).toBe(Skeleton);
   });
 
+  it("places Separator gallery examples between loading placeholders", () => {
+    window.location.hash = "#separator";
+    render(<Gallery />);
+
+    const examples = screen.getAllByRole("group", {
+      name: "Separator example",
+    });
+    const orientations = examples.map((example) => {
+      const separator = within(example).getByRole("separator");
+      const orientation = separator.getAttribute("aria-orientation");
+      expect(example.children).toHaveLength(3);
+      expect(
+        separator.previousElementSibling?.classList.contains(
+          "dn-base-ui-skeleton",
+        ),
+      ).toBe(true);
+      expect(
+        separator.nextElementSibling?.classList.contains("dn-base-ui-skeleton"),
+      ).toBe(true);
+      expect(example.getAttribute("data-dn-orientation")).toBe(
+        orientation === "vertical" ? "horizontal" : "vertical",
+      );
+      return orientation;
+    });
+
+    expect(orientations).toEqual(
+      expect.arrayContaining(["horizontal", "vertical"]),
+    );
+    expect(screen.queryByText("Representative content")).toBeNull();
+  });
+
   it("renders View preview instances as full-width rows", () => {
     window.location.hash = "#view";
     const { container } = render(<Gallery />);
@@ -409,6 +442,27 @@ describe("Gallery", () => {
     expect(anchorButton.tagName).toBe("A");
     expect(spanButton.tagName).toBe("SPAN");
     expect(divButton.tagName).toBe("DIV");
+  });
+
+  it.each([
+    ["input", "textbox"],
+    ["textarea", "textbox"],
+    ["chat-input", "textbox"],
+    ["combobox", "combobox"],
+    ["field", "textbox"],
+  ])("compares text content states on #%s", (id, role) => {
+    window.location.hash = `#${id}`;
+    render(<Gallery />);
+
+    const row = within(screen.getByLabelText("Text content"));
+    const [prefilled, placeholder, empty] =
+      row.getAllByRole<HTMLInputElement>(role);
+    expect(prefilled?.value).toBeTruthy();
+    expect(prefilled?.getAttribute("placeholder")).toBeFalsy();
+    expect(placeholder?.value).toBe("");
+    expect(placeholder?.getAttribute("placeholder")).toBeTruthy();
+    expect(empty?.value).toBe("");
+    expect(empty?.getAttribute("placeholder")).toBeFalsy();
   });
 
   it("uses complete fixtures for Pagination, Combobox, Fade, and Avatar", () => {
@@ -693,7 +747,7 @@ describe("Gallery", () => {
       await screen.findByRole("dialog", { name: "Command palette" }),
     ).toBeTruthy();
 
-    fireEvent.change(screen.getByRole("combobox"), {
+    fireEvent.change(within(screen.getByRole("dialog")).getByRole("combobox"), {
       target: { value: "settings" },
     });
     await waitFor(() =>
@@ -701,6 +755,26 @@ describe("Gallery", () => {
     );
     expect(screen.queryByRole("option", { name: "Open project" })).toBeNull();
   });
+
+  it.each([
+    ["Open with prefilled text", true, false],
+    ["Open with placeholder", false, true],
+    ["Open empty", false, false],
+  ])(
+    "previews the Command search state from %s",
+    async (name, value, placeholder) => {
+      window.location.hash = "#command";
+      render(<Gallery />);
+
+      fireEvent.click(screen.getByRole("button", { name }));
+      const dialog = await screen.findByRole("dialog", {
+        name: "Command palette",
+      });
+      const input = within(dialog).getByRole<HTMLInputElement>("combobox");
+      expect(Boolean(input.value)).toBe(value);
+      expect(Boolean(input.getAttribute("placeholder"))).toBe(placeholder);
+    },
+  );
 
   it("opens the component command from search or Cmd/Ctrl+K and navigates from it", async () => {
     render(<Gallery />);
@@ -722,8 +796,8 @@ describe("Gallery", () => {
     ).toBeTruthy();
   });
 
-  it("uses base UI shell components and changes the document color mode", () => {
-    const { container, unmount } = render(<Gallery />);
+  it("uses base UI shell components", () => {
+    const { container } = render(<Gallery />);
     const sidebar = screen.getByLabelText("Components");
     const preview = screen.getByLabelText("Component preview");
     expect(sidebar.getAttribute("data-dn-depth")).toBe("2");
@@ -732,7 +806,6 @@ describe("Gallery", () => {
     expect(sidebar.style.height).toBe("100vh");
     expect(sidebar.style.position).toBe("sticky");
     expect(preview.getAttribute("data-dn-depth")).toBe("1");
-    expect(screen.getByRole("switch", { name: "Dark mode" })).toBeTruthy();
     expect(
       screen.getByRole("button", { name: "Jump to a component" }),
     ).toBeTruthy();
@@ -740,11 +813,75 @@ describe("Gallery", () => {
     expect(screen.getByRole("link", { name: "Accordion" }).className).toContain(
       "dn-base-ui-list-item",
     );
-    expect(document.body.dataset.dnColorMode).toBe("dark");
-    fireEvent.click(screen.getByRole("switch", { name: "Dark mode" }));
-    expect(document.body.dataset.dnColorMode).toBe("light");
-    unmount();
-    expect(document.body.dataset.dnColorMode).toBeUndefined();
     expect(container.querySelector(".gallery-sidebar")).toBeNull();
+  });
+
+  it("sets the gallery color mode from the preview header", async () => {
+    const user = userEvent.setup();
+    const systemPreference = Object.assign(new EventTarget(), {
+      matches: false,
+    });
+    vi.stubGlobal("matchMedia", vi.fn().mockReturnValue(systemPreference));
+    try {
+      const { unmount } = render(<Gallery />);
+      const preview = within(screen.getByLabelText("Component preview"));
+      const colorMode = preview.getByRole("combobox", { name: "Color mode" });
+      expect(
+        preview
+          .getByRole("navigation", { name: "Breadcrumb" })
+          .parentElement?.contains(colorMode),
+      ).toBe(true);
+
+      const chooseMode = async (name: string) => {
+        await user.click(colorMode);
+        await user.click(await screen.findByRole("option", { name }));
+      };
+
+      expect(document.body.dataset.dnColorMode).toBe("dark");
+      await chooseMode("Light");
+      expect(document.body.dataset.dnColorMode).toBe("light");
+      await chooseMode("System");
+      expect(document.body.dataset.dnColorMode).toBe("light");
+      act(() => {
+        systemPreference.matches = true;
+        systemPreference.dispatchEvent(new Event("change"));
+      });
+      expect(document.body.dataset.dnColorMode).toBe("dark");
+      await chooseMode("Dark");
+      act(() => {
+        systemPreference.matches = false;
+        systemPreference.dispatchEvent(new Event("change"));
+      });
+      expect(document.body.dataset.dnColorMode).toBe("dark");
+      unmount();
+      expect(document.body.dataset.dnColorMode).toBeUndefined();
+    } finally {
+      // cspell:ignore unstub
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("toggles document debug mode from the preview header and cleans up", () => {
+    const { unmount } = render(<Gallery />);
+    const preview = within(screen.getByLabelText("Component preview"));
+    const debug = preview.getByRole("button", {
+      name: "Debug mode",
+      pressed: false,
+    });
+    expect(
+      preview
+        .getByRole("navigation", { name: "Breadcrumb" })
+        .parentElement?.contains(debug),
+    ).toBe(true);
+
+    fireEvent.click(debug);
+    expect(debug.getAttribute("aria-pressed")).toBe("true");
+    expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(true);
+    fireEvent.click(debug);
+    expect(debug.getAttribute("aria-pressed")).toBe("false");
+    expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(false);
+    fireEvent.click(debug);
+    unmount();
+    expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(false);
   });
 });

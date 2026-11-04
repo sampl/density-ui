@@ -7,6 +7,10 @@
   background: var(--dn-color-skeleton-translucent);
 }
 
+:where([data-dn-debug-mode]) .dn-base-ui-skeleton {
+  outline: 1px solid var(--dn-color-debug) !important;
+}
+
 .dn-base-ui-skeleton[data-dn-pulse="true"] {
   animation: dn-base-ui-skeleton-pulse 1.5s ease-in-out infinite;
 }

@@ -12,3 +12,4 @@ Scrollable content with compact scrollbars.
 
 - ScrollArea uses transparent tracks and compact, low-contrast thumbs around overflowing content.
 - `scrollbarVisibility` defaults to `hover`, which reveals scrubbers during hover, scrolling, or keyboard focus; set it to `always` for persistent scrubbers.
+- Visual debug mode draws a red outline inside each visible scrollbar track.

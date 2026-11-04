@@ -1,9 +1,46 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Drawer } from "../../index";
+import { Drawer, setDensityDebugMode } from "../../index";
 
 describe("Drawer", () => {
+  it("colors the popup, body text, and swipe handle in debug mode", () => {
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "src/react/components/Drawer/Drawer.css",
+      "utf8",
+    );
+    document.head.append(style);
+
+    try {
+      render(
+        <Drawer open title="Project details">
+          <p>Drawer content</p>
+        </Drawer>,
+      );
+      const content = screen.getByText("Drawer content");
+      const popup = screen.getByRole("dialog", { name: "Project details" });
+      const handle = popup.querySelector(".dn-base-ui-drawer-handle")!;
+      const appearance = () => [
+        getComputedStyle(content).color,
+        getComputedStyle(popup).outline,
+        getComputedStyle(handle).background,
+      ];
+      const normal = appearance();
+      const color = "var(--dn-color-debug)";
+
+      setDensityDebugMode(true);
+      expect(appearance()).toEqual([color, `1px solid ${color}`, color]);
+
+      setDensityDebugMode(false);
+      expect(appearance()).toEqual(normal);
+    } finally {
+      setDensityDebugMode(false);
+      style.remove();
+    }
+  });
+
   it("keeps swipe dismissal on its handle", async () => {
     const user = userEvent.setup();
 

@@ -853,6 +853,10 @@
   --dn-color-mac-traffic-zoom: #39ff14;
   --dn-color-mac-traffic-zoom-border: #22a822;
 
+  /* Map tokens */
+  --dn-color-map-compass-north: #f87171;
+  --dn-color-map-location: #60a5fa;
+
   /* Surface and foreground tokens */
   --dn-color-surface: #000000;
   --dn-color-surface-hover: #020602;
@@ -1807,6 +1811,10 @@
   --dn-color-mac-traffic-minimize-border: #b3b300;
   --dn-color-mac-traffic-zoom: #39ff14;
   --dn-color-mac-traffic-zoom-border: #22a822;
+
+  /* Map tokens */
+  --dn-color-map-compass-north: #f87171;
+  --dn-color-map-location: #60a5fa;
 
   /* Surface and foreground tokens */
   --dn-color-surface: #000000;

@@ -1,6 +1,7 @@
 import * as React from "react";
 import type { DensityEmphasis, DensitySize } from "../../../core/index";
 import { Button } from "../Button/Button";
+import "./ChatInput.css";
 
 export type ChatInputProps =
   React.TextareaHTMLAttributes<HTMLTextAreaElement> & {
@@ -78,6 +79,7 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
       optionsContent,
       submitEmphasis = emphasis ?? "primary",
       rows = 1,
+      className,
       style,
       ...textareaProps
     } = props;
@@ -102,6 +104,9 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
       <div {...borderedDataProps} style={{ ...wrapperStyle, ...borderedStyle }}>
         <textarea
           ref={ref}
+          className={["dn-base-ui-chat-input", className]
+            .filter(Boolean)
+            .join(" ")}
           rows={rows}
           style={{ ...textareaStyle, ...style }}
           {...textareaProps}

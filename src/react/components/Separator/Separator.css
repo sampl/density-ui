@@ -5,6 +5,11 @@
   border: 0;
   background: var(--dn-color-border-translucent);
 }
+
+:where([data-dn-debug-mode]) .dn-base-ui-separator {
+  background: var(--dn-color-debug) !important;
+}
+
 .dn-base-ui-separator[aria-orientation="vertical"] {
   align-self: stretch;
   width: 1px;

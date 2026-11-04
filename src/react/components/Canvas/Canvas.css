@@ -1,0 +1,39 @@
+.dn-base-ui-canvas {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  inline-size: 100%;
+  block-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.dn-base-ui-canvas-scene,
+.dn-base-ui-canvas-overlays {
+  position: absolute;
+  inset: 0;
+}
+
+.dn-base-ui-canvas-scene {
+  overflow: hidden;
+  z-index: 0;
+}
+
+.dn-base-ui-canvas-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  inline-size: 100%;
+  block-size: 100%;
+  color: var(--dn-color-border);
+  pointer-events: none;
+}
+
+.dn-base-ui-canvas-overlays {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.dn-base-ui-canvas-overlay-slot {
+  display: contents;
+}

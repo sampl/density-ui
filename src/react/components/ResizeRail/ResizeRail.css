@@ -38,3 +38,7 @@
   height: 3px;
   transform: translateY(-50%);
 }
+
+:where([data-dn-debug-mode]) .dn-base-ui-resize-rail__target {
+  background-color: var(--dn-color-debug) !important;
+}

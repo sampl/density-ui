@@ -1,9 +1,54 @@
 import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { Alert } from "../../index";
+import { Alert, setDensityDebugMode } from "../../index";
 
 describe("Alert", () => {
+  it("colors neutral and status alert content and outlines in debug mode", () => {
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "src/react/components/Alert/Alert.css",
+      "utf8",
+    );
+    document.head.append(style);
+
+    try {
+      render(
+        <>
+          <Alert>Neutral message</Alert>
+          <Alert color="warning">Status message</Alert>
+        </>,
+      );
+
+      const alerts = screen.getAllByRole("status");
+      const messages = [
+        screen.getByText("Neutral message"),
+        screen.getByText("Status message"),
+      ];
+      const color = "var(--dn-color-debug)";
+      const appearances = () =>
+        alerts.map((alert) => [
+          getComputedStyle(alert).color,
+          getComputedStyle(alert).outline,
+        ]);
+      const normal = appearances();
+
+      setDensityDebugMode(true);
+      expect(appearances()).toEqual(
+        normal.map(() => [color, `1px solid ${color}`]),
+      );
+      expect(
+        messages.map((message) => getComputedStyle(message).color),
+      ).toEqual([color, color]);
+
+      setDensityDebugMode(false);
+      expect(appearances()).toEqual(normal);
+    } finally {
+      setDensityDebugMode(false);
+      style.remove();
+    }
+  });
+
   it("steps down standalone icons in both slots for neutral alerts", () => {
     const styles = readFileSync(
       "./src/react/components/Alert/Alert.css",

@@ -33,6 +33,11 @@
   padding: 0;
 }
 
+:where([data-dn-debug-mode]) .dn-base-ui-alert-dialog-popup {
+  color: var(--dn-color-debug) !important;
+  outline: 1px solid var(--dn-color-debug) !important;
+}
+
 .dn-base-ui-alert-dialog-popup > :first-child {
   margin-top: 0;
 }

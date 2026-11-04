@@ -42,6 +42,8 @@ test("catalog includes the intended public and secret examples", () => {
       { id: "settings-page", secret: true },
       { id: "onboarding-wizard", secret: true },
       { id: "kanban-board", secret: true },
+      { id: "map-explorer", secret: true },
+      { id: "design-editor", secret: true },
     ],
   );
   assert.deepEqual(
@@ -57,6 +59,8 @@ test("catalog includes the intended public and secret examples", () => {
 
 test("all examples author Density presentation through React props", () => {
   for (const fileName of [
+    "MapExplorerExample.tsx",
+    "DesignEditorExample.tsx",
     "AiChatAppExample.tsx",
     "IdeExample.tsx",
     "MetricsDashboardExample.tsx",
@@ -299,6 +303,218 @@ test("IDE accordion sections render without panel padding", () => {
   }
 });
 
+test("map explorer separates its floating controls and enlarges map search", () => {
+  const Example = examplesModule.allExamples.find(
+    (example) => example.id === "map-explorer",
+  ).component;
+  const { document } = new JSDOM(renderToStaticMarkup(createElement(Example)))
+    .window;
+  const overlayFor = (selector) =>
+    document.querySelector(selector).closest(".dn-base-ui-canvas-overlay");
+
+  assert.equal(
+    document.querySelector('[aria-label="Search places"]').dataset.dnSize,
+    "lg",
+  );
+  assert.equal(
+    document.querySelector('[aria-label="Search map"]').dataset.dnSize,
+    "lg",
+  );
+  assert.equal(document.querySelector('[aria-label="Directions"]'), null);
+  const newRoute = Array.from(document.querySelectorAll("button")).find(
+    (button) => button.textContent.trim() === "New Route",
+  );
+  assert.ok(newRoute);
+  assert.equal(newRoute.querySelector("svg"), null);
+  const mapType = document.querySelector(".dn-base-ui-select-trigger");
+  assert.equal(
+    document.getElementById(mapType.getAttribute("aria-labelledby"))
+      .textContent,
+    "Map type",
+  );
+  const scale = overlayFor(".dn-base-ui-map-scale");
+  const layerPicker = mapType.closest(".dn-base-ui-canvas-overlay");
+  assert.equal(scale.dataset.surface, "transparent");
+  assert.equal(scale.parentElement.dataset.position, "bottom-left");
+  assert.equal(scale.nextElementSibling, layerPicker);
+  const tools = document.querySelector(
+    '[role="group"][aria-label="Map tools"]',
+  );
+  const toolOverlay = tools.closest(".dn-base-ui-canvas-overlay");
+  assert.equal(toolOverlay.dataset.position, "bottom");
+  assert.equal(toolOverlay.hasAttribute("data-dn-padding"), false);
+  assert.equal(tools.dataset.dnSize, "xl");
+  assert.deepEqual(
+    Array.from(tools.querySelectorAll("button"), (button) =>
+      button.getAttribute("aria-label"),
+    ),
+    ["Pointer tool", "Grab tool", "Orbit tool", "Pen tool"],
+  );
+  const compass = overlayFor(".dn-base-ui-map-compass");
+  const stack = compass.parentElement;
+  assert.equal(stack.dataset.position, "bottom-right");
+  const zoom = overlayFor('[aria-label="Zoom in"]');
+  assert.equal(zoom, overlayFor('[aria-label="Zoom out"]'));
+  const zoomIn = zoom.querySelector('[aria-label="Zoom in"]');
+  const zoomOut = zoom.querySelector('[aria-label="Zoom out"]');
+  const zoomSlider = zoom.querySelector('input[type="range"]');
+  assert.ok(zoomSlider);
+  assert.equal(zoomSlider.getAttribute("aria-orientation"), "vertical");
+  assert.equal(
+    document
+      .getElementById(zoomSlider.getAttribute("aria-labelledby"))
+      .textContent.trim(),
+    "Zoom",
+  );
+  const sliderRoot = zoomSlider.closest(".dn-base-ui-slider");
+  assert.equal(zoomIn.nextElementSibling, sliderRoot);
+  assert.equal(sliderRoot.nextElementSibling, zoomOut);
+  assert.equal(zoomIn.parentElement.dataset.dnOrientation, "vertical");
+  assert.deepEqual(
+    Array.from(
+      zoom.querySelectorAll("button"),
+      (button) => button.dataset.dnSize,
+    ),
+    ["lg", "lg"],
+  );
+  assert.notEqual(zoom, compass);
+  const viewControl = overlayFor('[aria-label="3D view off"]');
+  assert.notEqual(viewControl, zoom);
+  assert.deepEqual(
+    Array.from(viewControl.querySelectorAll("button"), (button) =>
+      button.getAttribute("aria-label"),
+    ),
+    ["3D view off"],
+  );
+  const locationButton = document.querySelector(
+    'button[aria-label="Current location"]',
+  );
+  assert.equal(locationButton.dataset.dnSize, "lg");
+  const location = locationButton.closest(".dn-base-ui-canvas-overlay");
+  assert.equal(stack.firstElementChild, compass);
+  assert.equal(compass.nextElementSibling, viewControl);
+  assert.equal(viewControl.nextElementSibling, zoom);
+  assert.equal(zoom.nextElementSibling, location);
+  assert.equal(stack.lastElementChild, location);
+  assert.equal(viewControl.dataset.dnPadding, "false");
+  const buttonDot = locationButton.querySelector(
+    '[aria-hidden="true"] .dn-base-ui-map-location-dot',
+  );
+  assert.equal(buttonDot.dataset.dnSize, "sm");
+  assert.equal(
+    buttonDot.querySelector(
+      ".dn-base-ui-map-location-dot-accuracy, .dn-base-ui-map-location-dot-pulse",
+    ),
+    null,
+  );
+  assert.match(document.body.textContent, /New Route/);
+  assert.doesNotMatch(
+    document.body.textContent,
+    /Atlas|Map layers|Illustrative city|Sample places/,
+  );
+});
+
+test("map explorer presents nine unnumbered places with status badges", () => {
+  const Example = examplesModule.allExamples.find(
+    (example) => example.id === "map-explorer",
+  ).component;
+  const { document } = new JSDOM(renderToStaticMarkup(createElement(Example)))
+    .window;
+  const sidebar = document.querySelector('[aria-label="Saved places"]');
+  const places = [...sidebar.querySelectorAll(".dn-base-ui-list-item")];
+
+  assert.deepEqual(
+    places.map(
+      (place) => place.querySelector(".dn-base-ui-list-item-title").textContent,
+    ),
+    [
+      "Harbor coffee",
+      "The glasshouse",
+      "Garden square",
+      "North pier",
+      "Harbor park",
+      "Old port market",
+      "Maritime museum",
+      "Dock street bakery",
+      "Harbor ferry",
+    ],
+  );
+  assert.deepEqual(
+    places
+      .slice(0, 4)
+      .map((place) =>
+        [...place.querySelector(".dn-base-ui-list-item-subtitle").childNodes]
+          .filter((node) => node.nodeType === 3)
+          .map((node) => node.textContent),
+      ),
+    [
+      ["Coffee & breakfast", "4.9 · Opens at 7 am"],
+      ["Seasonal dining", "4.8 · Waterfront terrace"],
+      ["Park & gardens", "Open now · Free entry"],
+      ["Scenic viewpoint", "12 min walk · Sunset spot"],
+    ],
+  );
+  assert.deepEqual(
+    places.map((place) => place.querySelector(".dn-base-ui-badge").textContent),
+    [
+      "Open",
+      "Book ahead",
+      "Free entry",
+      "Open",
+      "Free entry",
+      "Weekends",
+      "Tickets",
+      "Open",
+      "On time",
+    ],
+  );
+  const collection = document.querySelector(".map-example-collection");
+  assert.equal(collection.dataset.position, "top");
+  assert.match(
+    collection.textContent,
+    /A day by the waterYour weekend collection · 9 places/,
+  );
+  assert.doesNotMatch(sidebar.textContent, /A day by the water/);
+  assert.equal(sidebar.querySelector("button.dn-base-ui-list-item"), null);
+  assert.doesNotMatch(sidebar.textContent, /0[1-4](?:Harbor|The|Garden|North)/);
+});
+
+test("map explorer shows a waterfront map with a route and named places", () => {
+  const Example = examplesModule.allExamples.find(
+    (example) => example.id === "map-explorer",
+  ).component;
+  const { document } = new JSDOM(renderToStaticMarkup(createElement(Example)))
+    .window;
+  const map = document.querySelector(
+    'svg[aria-label="Illustrative waterfront street map"]',
+  );
+
+  assert.ok(map.querySelector('path[aria-label="Selected route"]'));
+  assert.match(map.textContent, /Harbor bay/);
+  assert.match(map.textContent, /Harbor park/);
+  assert.match(map.textContent, /North pier/);
+  const mapDot = map.querySelector(
+    '.dn-base-ui-map-location-dot[aria-label="Current location"]',
+  );
+  assert.equal(mapDot.dataset.dnSize, "xl");
+  assert.equal(
+    mapDot
+      .querySelector(".dn-base-ui-map-location-dot-accuracy circle")
+      .getAttribute("r"),
+    "47.5",
+  );
+  assert.ok(mapDot.querySelector(".dn-base-ui-map-location-dot-pulse"));
+
+  const piers = map.querySelector(".map-example-piers");
+  const shoreline = map.querySelector(".map-example-land");
+  assert.equal(piers.children.length, 5);
+  for (const pier of piers.children) {
+    assert.equal(pier.localName, "rect");
+    assert.match(pier.getAttribute("transform"), /^rotate\(-?\d+ \d+ \d+\)$/);
+  }
+  assert.equal(piers.nextElementSibling, shoreline);
+});
+
 test("private examples retain named controls and semantic content", () => {
   const markupFor = (id) => {
     const Example = examplesModule.allExamples.find(
@@ -306,6 +522,15 @@ test("private examples retain named controls and semantic content", () => {
     ).component;
     return renderToStaticMarkup(createElement(Example));
   };
+  const map = markupFor("map-explorer");
+  assert.match(map, /aria-label="Map explorer example"/);
+  assert.match(map, /aria-label="Harbor district map"/);
+  const design = markupFor("design-editor");
+  assert.match(design, /aria-label="Design editor example"/);
+  assert.match(design, /aria-label="Properties sidebar"/);
+  assert.equal(examplesModule.getPublicExampleById("map-explorer"), undefined);
+  assert.equal(examplesModule.getPublicExampleById("design-editor"), undefined);
+
   const daw = markupFor("digital-audio-workstation");
   assert.match(daw, /aria-label="Audio workstation DAW example"/);
   assert.match(daw, /aria-label="Transport controls"/);
@@ -339,6 +564,156 @@ test("private examples retain named controls and semantic content", () => {
   assert.match(database, /<aside[ >]/);
   assert.match(database, /<th scope="row">/);
   assert.match(database, /aria-label="Results pagination"/);
+});
+
+test("design editor groups its controls around a single landscape frame", () => {
+  const Example = examplesModule.allExamples.find(
+    (example) => example.id === "design-editor",
+  ).component;
+  const { document } = new JSDOM(renderToStaticMarkup(createElement(Example)))
+    .window;
+
+  const sidebar = document.querySelector('[aria-label="Layers sidebar"]');
+  assert.match(sidebar.textContent, /Website illustrations/);
+  assert.equal(sidebar.getAttribute("data-dn-padding"), "false");
+  assert.equal(sidebar.getAttribute("data-dn-gap"), "none");
+  const pages = sidebar.querySelector('[aria-label="Pages"]');
+  const layers = sidebar.querySelector('[aria-label="Layers"]');
+  const assets = sidebar.querySelector('[aria-label="Assets"]');
+  assert.deepEqual(
+    Array.from(sidebar.querySelectorAll(':scope > [role="group"]'), (panel) =>
+      panel.getAttribute("aria-label"),
+    ),
+    ["Pages", "Layers", "Assets"],
+  );
+  assert.deepEqual(
+    Array.from(sidebar.firstElementChild.querySelectorAll("button"), (button) =>
+      button.getAttribute("aria-label"),
+    ),
+    ["File options"],
+  );
+  assert.match(assets.textContent, /Alpine landscape/);
+  assert.ok(assets.querySelectorAll(".dn-base-ui-list-item").length > 1);
+  assert.equal(assets.querySelector(".dn-base-ui-list-item-subtitle"), null);
+  for (const section of [pages, layers, assets]) {
+    assert.ok(section.querySelector(".dn-base-ui-scroll-area-viewport"));
+    assert.equal(section.getAttribute("data-dn-border"), "none");
+    assert.equal(
+      section.previousElementSibling.getAttribute("role"),
+      "separator",
+    );
+  }
+  for (const [panel, firstAction, addAction] of [
+    [pages, "Search pages", "Add page"],
+    [layers, "Collapse all layers", "Add layer"],
+  ]) {
+    const action = panel.querySelector(`button[aria-label="${firstAction}"]`);
+    assert.ok(action?.querySelector("svg"));
+    assert.equal(
+      action.nextElementSibling.getAttribute("aria-label"),
+      addAction,
+    );
+  }
+  assert.deepEqual(
+    Array.from(pages.querySelectorAll(".dn-base-ui-list-item"), (page) =>
+      page.textContent.trim(),
+    ),
+    ["Exploration", "Website", "Components"],
+  );
+  const currentPage = pages.querySelector('[aria-current="page"]');
+  assert.equal(currentPage.textContent, "Website");
+  for (const page of pages.querySelectorAll(".dn-base-ui-list-item")) {
+    const indicator = page.querySelector(".dn-base-ui-indicator");
+    assert.ok(indicator);
+    assert.equal(
+      indicator.classList.contains("design-example-page-indicator-inactive"),
+      page !== currentPage,
+    );
+  }
+  assert.ok(layers.querySelector('[aria-label="Design layers"]'));
+
+  const frame = document.querySelector(".design-example-frame");
+  assert.equal(frame.childElementCount, 1);
+  assert.equal(
+    frame.firstElementChild.getAttribute("aria-label"),
+    "Illustrated mountain landscape",
+  );
+  assert.match(frame.parentElement.textContent, /Desktop · 1440 × 1024/);
+
+  const inspector = document.querySelector('[aria-label="Properties sidebar"]');
+  const avatar = inspector.querySelector(".dn-base-ui-avatar");
+  assert.equal(avatar?.getAttribute("data-dn-size"), "sm");
+  assert.equal(avatar.getAttribute("aria-label"), "Sam Pierce Lolla");
+  const share = avatar.nextElementSibling;
+  assert.equal(share.textContent, "Share");
+  const publish = share.nextElementSibling;
+  assert.equal(publish.textContent, "Publish");
+  assert.equal(publish.getAttribute("data-dn-emphasis"), "primary");
+  assert.ok(publish.querySelector("svg"));
+  const sections = Array.from(
+    inspector.querySelectorAll(':scope > [role="group"]'),
+  );
+  assert.deepEqual(
+    sections.map((section) => section.getAttribute("aria-label")),
+    ["Position", "Layout", "Appearance", "Fill", "Stroke", "Effects", "Export"],
+  );
+  for (const section of sections) {
+    assert.equal(
+      section.previousElementSibling.getAttribute("role"),
+      "separator",
+    );
+  }
+  assert.deepEqual(
+    Array.from(
+      inspector.querySelectorAll(
+        '[data-dn-field-orientation="horizontal"] label',
+      ),
+      (label) => label.textContent,
+    ),
+    ["X", "Y", "Opacity (%)", "Format"],
+  );
+  assert.doesNotMatch(sections[1].textContent, /Resizing/);
+  const resizing = sections[1].querySelector(".dn-base-ui-toggle-group");
+  assert.equal(resizing?.getAttribute("aria-label"), "Resizing");
+  const modes = Array.from(resizing?.querySelectorAll("button") ?? []);
+  assert.deepEqual(
+    modes.map((mode) => [
+      mode.getAttribute("aria-label"),
+      mode.getAttribute("aria-pressed"),
+    ]),
+    [
+      ["Fixed size", "true"],
+      ["Hug contents", "false"],
+      ["Fill container", "false"],
+    ],
+  );
+  for (const mode of modes) {
+    assert.ok(mode.querySelector("svg"));
+    assert.equal(mode.textContent, "");
+  }
+  const numbers = Array.from(
+    inspector.querySelectorAll('input[type="number"]'),
+  );
+  assert.deepEqual(
+    numbers.map((input) => input.value),
+    ["0", "80", "1440", "1024", "100"],
+  );
+  assert.ok(numbers.every((input) => input.readOnly));
+  assert.equal(numbers.at(-1).min, "0");
+  assert.equal(numbers.at(-1).max, "100");
+
+  const inputs = inspector.querySelectorAll(
+    '.dn-base-ui-input, [role="combobox"]',
+  );
+  assert.equal(inputs.length, 7);
+  for (const input of inputs) {
+    assert.equal(input.getAttribute("data-dn-size"), "sm");
+  }
+
+  const tools = document.querySelector('[data-position="bottom"]');
+  assert.equal(tools.hasAttribute("data-dn-padding"), false);
+  assert.equal(tools.firstElementChild.dataset.dnGap, "xs");
+  assert.equal(tools.querySelectorAll('button svg[width="20"]').length, 7);
 });
 
 test("trading preserves ticker selection and signed semantic changes", () => {

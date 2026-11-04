@@ -1,3 +1,8 @@
+/* Replace the stepped foreground even inside scopes that define it locally. */
+:where([data-dn-debug-mode], [data-dn-debug-mode] *) {
+  --dn-color-text-step-down: var(--dn-color-debug) !important;
+}
+
 :where(
   [data-dn-debug-mode]
     :is(
@@ -19,6 +24,15 @@
 ) {
   color: var(--dn-color-debug) !important;
   outline: 1px solid var(--dn-color-debug) !important;
+}
+
+:where([data-dn-debug-mode] [data-dn-typable])::placeholder {
+  color: var(--dn-color-debug) !important;
+  opacity: 1;
+}
+
+:where([data-dn-debug-mode] [data-dn-border="border"]) {
+  outline-color: var(--dn-color-debug);
 }
 
 :where([data-dn-debug-mode] :is([data-dn-chart-mark], .dn-base-ui-chart-area)) {

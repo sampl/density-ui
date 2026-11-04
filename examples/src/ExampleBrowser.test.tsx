@@ -4,6 +4,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import ExampleBrowser from "./ExampleBrowser";
+import DesignEditorExample from "./DesignEditorExample";
 
 vi.mock("./examples", async (importOriginal) => {
   const examples = await importOriginal<typeof import("./examples")>();
@@ -47,6 +48,8 @@ test("picker groups public and secret examples and shares selection with navigat
     "Settings page",
     "Onboarding wizard",
     "Kanban board",
+    "Map explorer",
+    "Design editor",
   ]);
 
   await user.click(
@@ -133,4 +136,29 @@ test("preview controls apply the selected theme, color mode, and Density debug m
   await user.click(debugMode);
   unmount();
   expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(false);
+});
+
+test("design editor opens with at least fifteen layers and hidden chevrons", () => {
+  render(<DesignEditorExample />);
+  const tree = screen.getByRole("treegrid", { name: "Design layers" });
+  expect(within(tree).getAllByRole("row").length).toBeGreaterThanOrEqual(15);
+  expect(
+    within(tree).getAllByRole("button", { name: /^Collapse / }),
+  ).toHaveLength(6);
+  expect(tree.querySelector(".dn-base-ui-tree-chevron-icon")).toBeNull();
+});
+
+test("design editor shows trailing lock actions on sample layers", () => {
+  render(<DesignEditorExample />);
+  const tree = screen.getByRole("treegrid", { name: "Design layers" });
+  for (const name of ["Landscape", "Alpine lake", "Sky gradient"]) {
+    const row = within(tree).getByRole("row", { name });
+    const lock = within(row).getByRole("button", { name: `Lock ${name}` });
+    expect(lock.closest(".dn-base-ui-tree-end")).toBeTruthy();
+    expect(lock.getAttribute("data-dn-emphasis")).toBe("ghost-tertiary");
+    expect(lock.querySelector("svg")).toBeTruthy();
+  }
+
+  const desktop = within(tree).getByRole("row", { name: "Desktop" });
+  expect(within(desktop).queryByRole("button", { name: /^Lock / })).toBeNull();
 });

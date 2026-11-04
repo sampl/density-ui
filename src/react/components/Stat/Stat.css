@@ -17,3 +17,8 @@
 [data-dn-color] .dn-base-ui-stat-value {
   color: var(--dn-color-current-foreground);
 }
+
+:where([data-dn-debug-mode])
+  :is(.dn-base-ui-stat-unit, .dn-base-ui-stat-value) {
+  color: var(--dn-color-debug) !important;
+}

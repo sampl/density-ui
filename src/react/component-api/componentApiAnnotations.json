@@ -49,6 +49,35 @@
       "passthrough": ["description"]
     }
   },
+  "Canvas": {
+    "props": {
+      "background": {
+        "description": "Adds a decorative SVG pattern behind the scene. Defaults to dots. Use null for a plain surface."
+      },
+      "depth": {
+        "description": "Sets the Density surface depth. Defaults to depth 2.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+      },
+      "overlays": {
+        "description": "CanvasOverlay elements to display above the scene. Direct overlays with the same position stack vertically in order."
+      }
+    }
+  },
+  "CanvasOverlay": {
+    "props": {
+      "padding": {
+        "description": "Adds the standard Density inset when true. Defaults to false.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+      },
+      "position": {
+        "description": "Anchors the surface to one of the nine positions within the Canvas.",
+        "defaultValue": "\"top-left\""
+      },
+      "surface": {
+        "description": "Uses an opaque surface, a frosted backdrop, or a fully transparent overlay."
+      }
+    }
+  },
   "Accordion": {
     "props": {
       "headerDepth": {
@@ -289,6 +318,62 @@
     },
     "requirements": {
       "props": { "orientation": ["renderedAs"], "size": ["renderedAs"] }
+    }
+  },
+  "MapCompass": {
+    "props": {
+      "angle": {
+        "description": "The current map bearing, in degrees clockwise from north."
+      },
+      "label": {
+        "description": "The accessible name. Defaults to Compass."
+      },
+      "onRotate": {
+        "description": "Receives the requested bearing when the user drags the dial or uses the keyboard. Omit for a read-only compass."
+      },
+      "size": {
+        "description": "Sets the compass size. Inherits the surrounding Density size when omitted."
+      }
+    }
+  },
+  "MapLocationDot": {
+    "props": {
+      "accuracyRadius": {
+        "description": "Radius of the accuracy ring in CSS pixels. Omit to hide the ring."
+      },
+      "label": {
+        "description": "The accessible name. Defaults to Current location."
+      },
+      "pulsing": {
+        "description": "Shows a pulse around the dot and respects the user's reduced-motion preference."
+      },
+      "size": {
+        "description": "Sets the dot size. Inherits the surrounding Density size when omitted."
+      }
+    }
+  },
+  "MapScale": {
+    "props": {
+      "emphasis": {
+        "description": "Sets the label and bar foreground. Inherits the surrounding Density emphasis when omitted.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "maxWidth": {
+        "description": "The maximum width of the scale bar in CSS pixels. Defaults to 120."
+      },
+      "metersPerPixel": {
+        "description": "The number of ground meters represented by one CSS pixel at the scale bar's position."
+      },
+      "size": {
+        "description": "Sets the Density size scope. The label is one size step smaller than the local or inherited size.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+      },
+      "units": {
+        "description": "Shows meters and kilometers in metric mode, or feet and miles in imperial mode. Defaults to metric."
+      }
+    },
+    "requirements": {
+      "props": { "emphasis": ["renderedAs"], "size": ["renderedAs"] }
     }
   },
   "Drawer": {

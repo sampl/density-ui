@@ -1,12 +1,15 @@
 import * as React from "react";
 import {
   Button,
+  Canvas,
   CheckboxGroup,
   Command,
+  Input,
   Label,
   Panel,
   RadioGroup,
   Separator,
+  Skeleton,
   View,
 } from "density-ui/react";
 import getComponentDefaultProps, {
@@ -38,17 +41,22 @@ const fadePreviewStyle: React.CSSProperties = {
 
 /** Renders one gallery route using its registered component, fixtures, and variants. */
 export function ComponentPreview({ id }: { id: string }) {
-  if (id === "command") return <CommandPreviewFixture />;
-
   const Component = componentPreviewRegistry[id];
   if (!Component) return <p>Demo registration is missing.</p>;
   const hasWideInstances = wideComponentIds.has(id);
   const hasFadeInstances = id === "fade";
   const hasScrollAreaInstances = id === "scroll-area";
+  const variants = getComponentPreviewVariantRows(id);
+  const visibleVariants =
+    id === "command"
+      ? variants.filter(
+          ({ label }) => label === "Default" || label === "Text content",
+        )
+      : variants;
 
   return (
     <View gap="lg" padding={false}>
-      {getComponentPreviewVariantRows(id).map((variant, index) => {
+      {visibleVariants.map((variant, index) => {
         const isButtonColorMatrix =
           id === "button" && variant.label === "color";
         const hasLeadingIconInstances = variant.label === "Leading icon";
@@ -115,10 +123,25 @@ export function ComponentPreview({ id }: { id: string }) {
                   >
                     {value.label}
                   </Label>
-                  {isChoiceCardPreview ? (
+                  {id === "command" ? (
+                    <CommandPreviewFixture {...value.props} />
+                  ) : variant.label === "Text content" && id !== "combobox" ? (
+                    <TextEntryPreview id={id} {...value.props} />
+                  ) : isChoiceCardPreview ? (
                     <ChoiceCardPreview
                       card={value.props.card === true}
                       radio={id === "radio-group"}
+                    />
+                  ) : id === "canvas-overlay" ? (
+                    <Canvas
+                      style={{
+                        width: 152,
+                        height: 100,
+                      }}
+                      overlays={React.createElement(Component, {
+                        ...getComponentDefaultProps(id, value.props),
+                        ...value.props,
+                      })}
                     />
                   ) : id === "resize-rail" ? (
                     <ResizeRailPreviewFixture
@@ -129,6 +152,12 @@ export function ComponentPreview({ id }: { id: string }) {
                         ...value.props,
                       })}
                     </ResizeRailPreviewFixture>
+                  ) : id === "separator" ? (
+                    <SeparatorPreviewFixture
+                      vertical={value.props.orientation === "vertical"}
+                    >
+                      {React.createElement(Component, value.props)}
+                    </SeparatorPreviewFixture>
                   ) : (
                     React.createElement(Component, {
                       ...getComponentDefaultProps(id, value.props),
@@ -143,6 +172,30 @@ export function ComponentPreview({ id }: { id: string }) {
       })}
     </View>
   );
+}
+
+function TextEntryPreview({
+  id,
+  initialValue = "",
+  placeholder,
+}: {
+  id: string;
+  initialValue?: string;
+  placeholder?: string;
+}) {
+  const [value, setValue] = React.useState(initialValue);
+  const textProps = {
+    value,
+    placeholder,
+    onChange: (
+      event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    ) => setValue(event.currentTarget.value),
+  };
+  const componentProps = getComponentDefaultProps(id);
+  return React.createElement(componentPreviewRegistry[id], {
+    ...componentProps,
+    ...(id === "field" ? { children: <Input {...textProps} /> } : textProps),
+  });
 }
 
 function ChoiceCardPreview({ card, radio }: { card: boolean; radio: boolean }) {
@@ -165,6 +218,32 @@ function ChoiceCardPreview({ card, radio }: { card: boolean; radio: boolean }) {
       value={checkedValues}
       onValueChange={setCheckedValues}
     />
+  );
+}
+
+function SeparatorPreviewFixture({
+  children,
+  vertical,
+}: {
+  children: React.ReactNode;
+  vertical: boolean;
+}) {
+  const skeletonStyle = vertical ? { flex: "1 1 0", minWidth: 0 } : undefined;
+
+  return (
+    <View
+      role="group"
+      aria-label="Separator example"
+      orientation={vertical ? "horizontal" : "vertical"}
+      align="stretch"
+      gap="xs"
+      padding={false}
+      style={{ width: "8rem" }}
+    >
+      <Skeleton style={skeletonStyle} />
+      {children}
+      <Skeleton style={skeletonStyle} />
+    </View>
   );
 }
 
@@ -196,9 +275,17 @@ function ResizeRailPreviewFixture({
   );
 }
 
-function CommandPreviewFixture() {
+function CommandPreviewFixture({
+  initialValue = "",
+  placeholder,
+  triggerLabel = "Open",
+}: {
+  initialValue?: string;
+  placeholder?: string;
+  triggerLabel?: string;
+}) {
   const [open, setOpen] = React.useState(false);
-  const [inputValue, setInputValue] = React.useState("");
+  const [inputValue, setInputValue] = React.useState(initialValue);
 
   return (
     <Command
@@ -216,7 +303,8 @@ function CommandPreviewFixture() {
       onInputValueChange={setInputValue}
       onOpenChange={setOpen}
       open={open}
-      trigger={<Button>Open</Button>}
+      placeholder={placeholder}
+      trigger={<Button>{triggerLabel}</Button>}
     />
   );
 }

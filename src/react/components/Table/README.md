@@ -11,3 +11,4 @@ Structured tabular data.
 - `padding` controls only the outer wrapper and defaults to `false`; `cellPadding` independently controls the header and body-cell insets and defaults to `true`. Rows keep accepting React nodes; `{ content, padding: false }` makes an individual body cell flush.
 - `dividers`, `zebra`, and `hover` are opt-in; zebra rows use the depth adjacent to their containing surface, stepping shallower from depth 7.
 - `border` defaults to `"none"` and accepts `"border"` for the shared layout-safe outline.
+- Visual debug mode colors table text and existing rules and outlines red.

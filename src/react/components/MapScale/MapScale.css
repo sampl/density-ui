@@ -1,0 +1,23 @@
+.dn-base-ui-map-scale {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: var(--dn-color-text-current);
+  font-family: var(--dn-font-family-mono);
+  font-size: var(--dn-size-step-down-font);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--dn-size-step-down-line);
+  text-align: start;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.dn-base-ui-map-scale-line {
+  block-size: 6px;
+  fill: none;
+  stroke: currentColor;
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-map-scale {
+  color: var(--dn-color-debug) !important;
+}

@@ -90,3 +90,14 @@
   font-size: var(--dn-size-current-font);
   line-height: var(--dn-size-current-line);
 }
+
+:where([data-dn-debug-mode]) .dn-base-ui-command-group-label,
+:where([data-dn-debug-mode]) .dn-base-ui-command-empty {
+  color: var(--dn-color-debug);
+}
+
+:where([data-dn-debug-mode])
+  .dn-base-ui-command-group
+  + .dn-base-ui-command-group::before {
+  background-color: var(--dn-color-debug);
+}

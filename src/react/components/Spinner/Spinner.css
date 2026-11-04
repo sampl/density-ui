@@ -28,6 +28,15 @@
   color: var(--dn-color-text-secondary);
 }
 
+:where([data-dn-debug-mode]) .dn-base-ui-spinner-label {
+  color: var(--dn-color-debug);
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-spinner-indicator {
+  border-color: color-mix(in srgb, var(--dn-color-debug) 30%, transparent);
+  border-top-color: var(--dn-color-debug);
+}
+
 @keyframes dn-base-ui-spinner-spin {
   to {
     transform: rotate(360deg);

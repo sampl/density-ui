@@ -1,0 +1,69 @@
+---
+title: Canvas
+description: Fill a bounded area with a map, drawing, or other scene.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import CanvasBackgroundExample from "@/components/examples/components/canvas/CanvasBackgroundExample";
+import CanvasDepthExample from "@/components/examples/components/canvas/CanvasDepthExample";
+import CanvasExample from "@/components/examples/components/canvas/CanvasExample";
+import CanvasLayersExample from "@/components/examples/components/canvas/CanvasLayersExample";
+import canvasBackgroundExampleCode from "@/components/examples/components/canvas/CanvasBackgroundExample.tsx?raw";
+import canvasDepthExampleCode from "@/components/examples/components/canvas/CanvasDepthExample.tsx?raw";
+import canvasExampleCode from "@/components/examples/components/canvas/CanvasExample.tsx?raw";
+import canvasLayersExampleCode from "@/components/examples/components/canvas/CanvasLayersExample.tsx?raw";
+
+# Canvas
+
+Canvas fills a bounded area with a caller-provided scene. Give its container a definite height or set a height on Canvas itself.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CanvasExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={canvasExampleCode} />
+
+## Background
+
+Canvas draws a repeating SVG dot pattern by default. Use `background="grid"` for a grid or `background={null}` for a plain surface. The pattern follows the active theme and leaves pointer input available to the scene.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CanvasBackgroundExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={canvasBackgroundExampleCode} />
+
+## Depth
+
+Canvas defaults to depth 2. Set `depth` to choose a different Density surface.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CanvasDepthExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={canvasDepthExampleCode} />
+
+## Overlays
+
+Pass [CanvasOverlay](/docs/components/canvas-overlay/) elements through `overlays` to keep their controls above the scene and anchored to the Canvas edges. Uncovered parts of the overlay layer pass pointer input through to the scene.
+
+Direct CanvasOverlay elements with the same position stack vertically in the order you pass them. The first sits closest to a top anchor, and the last sits closest to a bottom anchor. Each overlay retains its own surface and padding.
+
+Attach panning and zooming to your scene content. Controls in `overlays` stay in place as the scene moves.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CanvasLayersExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={canvasLayersExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Canvas" />
+</Fragment>
+</DocsTabs>

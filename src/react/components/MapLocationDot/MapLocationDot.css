@@ -1,0 +1,66 @@
+.dn-base-ui-map-location-dot {
+  display: inline-grid;
+  position: relative;
+  inline-size: calc(var(--dn-size-current-height) * 0.45);
+  aspect-ratio: 1;
+  flex: none;
+  vertical-align: middle;
+  pointer-events: none;
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-map-location-dot {
+  --dn-color-map-location: var(--dn-color-debug) !important;
+}
+
+.dn-base-ui-map-location-dot-accuracy,
+.dn-base-ui-map-location-dot-pulse,
+.dn-base-ui-map-location-dot-center {
+  position: absolute;
+}
+
+.dn-base-ui-map-location-dot-accuracy {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  stroke: color-mix(in srgb, var(--dn-color-map-location) 38%, transparent);
+  fill: color-mix(in srgb, var(--dn-color-map-location) 16%, transparent);
+}
+
+.dn-base-ui-map-location-dot-pulse,
+.dn-base-ui-map-location-dot-center {
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.dn-base-ui-map-location-dot-pulse {
+  stroke: var(--dn-color-map-location);
+  fill: color-mix(in srgb, var(--dn-color-map-location) 24%, transparent);
+  animation: dn-base-ui-map-location-dot-pulse 1.8s ease-out infinite;
+}
+
+.dn-base-ui-map-location-dot-center {
+  stroke: var(--dn-color-surface);
+  fill: var(--dn-color-map-location);
+}
+
+@keyframes dn-base-ui-map-location-dot-pulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dn-base-ui-map-location-dot-pulse {
+    animation: none;
+    opacity: 0.5;
+    transform: scale(1.7);
+  }
+}

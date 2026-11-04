@@ -1,0 +1,694 @@
+import {
+  Avatar,
+  Button,
+  ButtonGroup,
+  Canvas,
+  CanvasOverlay,
+  Field,
+  Indicator,
+  Input,
+  Label,
+  ListItem,
+  Panel,
+  ScrollArea,
+  Select,
+  Separator,
+  Toggle,
+  ToggleGroup,
+  Tree,
+  View,
+  type TreeItem,
+} from "density-ui/react";
+import {
+  ChevronsDownUp,
+  Circle,
+  Ellipsis,
+  Folder,
+  Frame,
+  Globe,
+  Hand,
+  Image,
+  Lock,
+  Maximize2,
+  Minimize2,
+  MousePointer2,
+  PenTool,
+  Play,
+  Plus,
+  Search,
+  Square,
+  Type,
+} from "lucide-react";
+import { useId, type ReactNode } from "react";
+import "./spatial-examples.css";
+
+const editorAvatar = new URL("./assets/sampl.webp", import.meta.url).href;
+
+function LayerLock({ layer }: { layer: string }) {
+  return (
+    <Button
+      square
+      size="xs"
+      emphasis="ghost-tertiary"
+      aria-label={`Lock ${layer}`}
+    >
+      <Lock aria-hidden="true" size={12} />
+    </Button>
+  );
+}
+
+const layers: TreeItem[] = [
+  {
+    id: "desktop",
+    label: "Desktop",
+    childrenStart: <Frame size={14} />,
+    chevronPosition: "none",
+    children: [
+      {
+        id: "landscape",
+        label: "Landscape",
+        childrenStart: <Image size={14} />,
+        childrenEnd: <LayerLock layer="Landscape" />,
+        chevronPosition: "none",
+        children: [
+          {
+            id: "foreground",
+            label: "Foreground",
+            childrenStart: <Folder size={14} />,
+            chevronPosition: "none",
+            children: [
+              { id: "shore", label: "Rocky shore" },
+              { id: "pines", label: "Pines" },
+              { id: "grasses", label: "Shore grasses" },
+            ],
+          },
+          {
+            id: "lake",
+            label: "Alpine lake",
+            childrenStart: <Folder size={14} />,
+            childrenEnd: <LayerLock layer="Alpine lake" />,
+            chevronPosition: "none",
+            children: [
+              { id: "ripples", label: "Ripples" },
+              { id: "reflection", label: "Mountain reflections" },
+              { id: "water", label: "Water" },
+            ],
+          },
+          {
+            id: "mountains",
+            label: "Mountain range",
+            childrenStart: <Folder size={14} />,
+            chevronPosition: "none",
+            children: [
+              { id: "foothills", label: "Forested foothills" },
+              { id: "snow", label: "Snowfields" },
+              { id: "ridge", label: "Main ridge" },
+              { id: "summits", label: "Distant summits" },
+            ],
+          },
+          {
+            id: "sky",
+            label: "Sky",
+            childrenStart: <Folder size={14} />,
+            chevronPosition: "none",
+            children: [
+              { id: "clouds", label: "High clouds" },
+              { id: "glow", label: "Horizon glow" },
+              {
+                id: "sky-gradient",
+                label: "Sky gradient",
+                childrenEnd: <LayerLock layer="Sky gradient" />,
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+];
+
+const pages = ["Exploration", "Website", "Components"];
+
+const assets = [
+  "Alpine landscape",
+  "Mountain ridge",
+  "Snowfield",
+  "Lake reflection",
+  "Pine silhouette",
+  "Sky gradient",
+];
+
+function MountainLandscape() {
+  const id = useId();
+  const paint = (name: string) => `url(#${id}-${name})`;
+
+  return (
+    <svg
+      className="design-example-landscape"
+      viewBox="0 0 720 512"
+      role="img"
+      aria-label="Illustrated mountain landscape"
+    >
+      <defs>
+        <linearGradient id={`${id}-sky`} x2="0" y2="1">
+          <stop stopColor="#668db2" />
+          <stop offset=".48" stopColor="#b6c6d3" />
+          <stop offset=".7" stopColor="#eed7be" />
+          <stop offset="1" stopColor="#e6b89e" />
+        </linearGradient>
+        <radialGradient id={`${id}-glow`} cx=".79" cy=".62" r=".56">
+          <stop stopColor="#fff1c8" stopOpacity=".86" />
+          <stop offset="1" stopColor="#fff1c8" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={`${id}-rock`} x2=".3" y2="1">
+          <stop stopColor="#748394" />
+          <stop offset=".54" stopColor="#48586c" />
+          <stop offset="1" stopColor="#293e50" />
+        </linearGradient>
+        <linearGradient id={`${id}-snow`} x2=".15" y2="1">
+          <stop stopColor="#fff0dd" />
+          <stop offset="1" stopColor="#96a9bd" />
+        </linearGradient>
+        <linearGradient id={`${id}-water`} x2=".15" y2="1">
+          <stop stopColor="#a9aab0" />
+          <stop offset=".25" stopColor="#839da8" />
+          <stop offset="1" stopColor="#284e5f" />
+        </linearGradient>
+        <path
+          id={`${id}-pine`}
+          d="M0 0 4 11 2 10 6 18 3 17 8 25 1 24V29H-1V24L-8 25-3 17-6 18-2 10-4 11Z"
+        />
+      </defs>
+
+      <rect width="720" height="512" fill={paint("sky")} />
+      <rect width="720" height="330" fill={paint("glow")} />
+      <g fill="#f9e7d8">
+        <path
+          opacity=".42"
+          d="M19 93C71 83 110 84 145 77S242 72 279 64C236 81 187 87 157 86S73 95 19 93Z"
+        />
+        <path
+          opacity=".52"
+          d="M423 110C458 98 488 100 524 92S607 88 665 82C620 97 564 103 531 102S468 112 423 110Z"
+        />
+        <path
+          opacity=".3"
+          d="M506 130Q586 111 694 114 653 125 608 125T506 130Z"
+        />
+      </g>
+
+      <path
+        fill="#8b9bab"
+        d="M0 251 49 224 89 180 117 192 147 166 185 204 240 180 278 214 326 180 358 202 404 167 442 199 483 162 520 183 555 151 573 166 590 155 633 193 672 185 720 213V344H0Z"
+      />
+      <path
+        fill="#d5d5d5"
+        opacity=".8"
+        d="M89 180 117 192 147 166 185 204 154 184 148 191 139 179 119 200 108 193 94 190 70 200ZM483 162 520 183 555 151 573 166 590 155 633 193 599 172 588 178 580 167 570 179 554 163 543 180 529 178 520 191 502 177 480 175 462 181Z"
+      />
+      <path
+        fill={paint("rock")}
+        d="M0 273 41 250 69 239 107 202 125 209 153 179 172 182 223 130 248 141 288 103 316 120 346 158 366 163 408 210 448 214 488 251 519 248 562 267 613 253 663 267 720 253V340H0Z"
+      />
+      <path
+        fill="#35495b"
+        d="M0 283 69 239 107 202 126 214 114 239 160 211 153 231 195 201 223 130 245 150 227 193 249 176 244 199 288 103 285 153 269 180 286 185 264 232 305 214 329 163 351 189 366 163 405 217 443 247 477 248 510 273V330H0Z"
+      />
+      <path
+        fill={paint("snow")}
+        d="M107 202 125 209 153 179 172 182 223 130 248 141 288 103 316 120 346 158 366 163 408 210 369 188 355 184 354 195 340 173 322 160 326 173 306 145 301 165 291 149 275 180 273 159 259 170 264 150 247 158 231 151 222 160 213 157 200 175 187 178 175 193 172 187 160 192 143 195 128 216Z"
+      />
+      <path
+        fill="#f8e9d9"
+        d="M224 132 248 141 288 103 316 120 326 133 307 126 293 115 283 130 275 125 255 146 245 145 241 150Z"
+      />
+      <path
+        fill="#a1b4c5"
+        d="M173 196 198 183 224 162 208 183 193 190 177 209ZM281 174 294 151 295 167 308 180 300 177 305 196 288 181 275 202ZM340 181 366 204 357 202 370 222 350 204ZM231 202 250 179 244 199 238 204 243 209 226 230Z"
+      />
+      <path
+        fill="#526f76"
+        d="M0 295Q55 280 110 289L157 270 205 286 234 276 289 298 334 295 374 309 430 290 463 296 511 276 557 292 594 269 653 283 720 260V342H0Z"
+      />
+      <path
+        fill="#35535d"
+        d="M0 309 38 291 62 295 96 285 135 290 173 302 221 295 269 313 326 318 388 323 447 316 486 302 530 311 570 294 610 301 656 285 690 291 720 278V345H0Z"
+      />
+
+      <path
+        fill={paint("water")}
+        d="M0 333Q83 330 139 338T266 340Q329 333 384 338T514 334Q608 327 720 329V512H0Z"
+      />
+      <path
+        fill="#485e71"
+        opacity=".44"
+        d="M35 340 175 340 221 351 257 349 284 365 311 361 343 376 327 389 290 381 265 389 238 376 199 372 151 358 124 360Z"
+      />
+      <path
+        fill="#e4d4cb"
+        opacity=".33"
+        d="M415 346 511 343 569 350 683 345 628 358 574 362 489 357ZM199 369 269 373 304 392 255 381 220 381Z"
+      />
+      <g fill="none" stroke="#e4d9cb" strokeLinecap="round">
+        <path
+          opacity=".54"
+          d="M20 353h89m16 0h24m183 1h56m12 0h59m91 5h111M219 391h101m14 0h50m72-15h142m-245 37h81"
+        />
+        <path
+          opacity=".32"
+          d="M73 378h116m-65 32h71m219 18h159m-267 20h146m-99 22h71m-164-75h66m217-1h101"
+        />
+      </g>
+
+      <path
+        fill="#304749"
+        d="M0 418 30 422 59 418 98 430 127 436 154 450 199 460 240 484 289 512H0ZM720 407 688 411 649 430 623 429 592 445 554 453 525 475 475 489 437 512H720Z"
+      />
+      <g fill="#203d3d">
+        <use href={`#${id}-pine`} transform="translate(13 334) scale(3.4)" />
+        <use href={`#${id}-pine`} transform="translate(38 352) scale(2.8)" />
+        <use href={`#${id}-pine`} transform="translate(63 365) scale(2.3)" />
+        <use href={`#${id}-pine`} transform="translate(87 390) scale(1.5)" />
+        <use href={`#${id}-pine`} transform="translate(712 311) scale(4)" />
+        <use href={`#${id}-pine`} transform="translate(683 339) scale(3.5)" />
+        <use href={`#${id}-pine`} transform="translate(653 363) scale(2.7)" />
+        <use href={`#${id}-pine`} transform="translate(626 383) scale(1.9)" />
+        <use href={`#${id}-pine`} transform="translate(609 401) scale(1.5)" />
+      </g>
+      <path
+        fill="#50605a"
+        d="M0 456 23 447 49 453 62 471 37 480 0 477ZM89 474 105 463 130 471 140 486 119 493 86 490ZM671 463 696 450 720 457V480L696 486 666 478ZM578 487 591 477 614 479 626 493 609 503 578 499Z"
+      />
+      <path
+        fill="none"
+        stroke="#79846b"
+        strokeLinecap="round"
+        d="M25 496l-6-12m10 13 3-16m122 19-4-12m8 11 4-13m490 11 4-16m-1 16 9-11m-118 19 4-11m-8 11-4-9"
+      />
+    </svg>
+  );
+}
+
+function SectionHeader({
+  title,
+  addLabel,
+  children,
+}: {
+  title: string;
+  addLabel: string;
+  children?: ReactNode;
+}) {
+  return (
+    <View
+      orientation="horizontal"
+      align="center"
+      justify="between"
+      padding={false}
+    >
+      <Label title>{title}</Label>
+      <ButtonGroup aria-label={`${title} actions`} size="sm">
+        {children}
+        <Button square emphasis="ghost-secondary" aria-label={addLabel}>
+          <Plus size={14} />
+        </Button>
+      </ButtonGroup>
+    </View>
+  );
+}
+
+export default function DesignEditorExample() {
+  return (
+    <Panel
+      aria-label="Design editor example"
+      border="border"
+      padding={false}
+      gap="none"
+      className="design-example-shell"
+    >
+      <View className="design-example-workspace" padding={false} gap="none">
+        <Panel
+          role="complementary"
+          aria-label="Layers sidebar"
+          className="design-example-sidebar"
+          depth="1"
+          gap="none"
+          padding={false}
+        >
+          <Panel gap="lg">
+            <View
+              orientation="horizontal"
+              align="center"
+              justify="between"
+              padding={false}
+            >
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                role="img"
+                aria-label="Studio"
+              >
+                <path d="M2 12 12 2h10L12 12H2Zm0 10 10-10h10L12 22H2Z" />
+              </svg>
+              <Button
+                square
+                emphasis="ghost-secondary"
+                aria-label="File options"
+              >
+                <Ellipsis size={16} />
+              </Button>
+            </View>
+            <View padding={false} gap="sm">
+              <Label title>Website illustrations</Label>
+              <Label emphasis="ghost-secondary" size="sm">
+                Design team · Draft
+              </Label>
+            </View>
+          </Panel>
+          <Separator />
+          <Panel role="group" aria-label="Pages" gap="xs">
+            <SectionHeader title="Pages" addLabel="Add page">
+              <Button
+                square
+                emphasis="ghost-secondary"
+                aria-label="Search pages"
+              >
+                <Search size={14} />
+              </Button>
+            </SectionHeader>
+            <ScrollArea className="design-example-pages-scroll">
+              {pages.map((page) => {
+                const current = page === "Website";
+                return (
+                  <ListItem
+                    key={page}
+                    type="button"
+                    title={page}
+                    active={current}
+                    aria-current={current ? "page" : undefined}
+                    childrenStart={
+                      <Indicator
+                        size="sm"
+                        className={
+                          current
+                            ? undefined
+                            : "design-example-page-indicator-inactive"
+                        }
+                      />
+                    }
+                  />
+                );
+              })}
+            </ScrollArea>
+          </Panel>
+          <Separator />
+          <Panel
+            role="group"
+            aria-label="Layers"
+            gap="sm"
+            className="design-example-layers"
+          >
+            <SectionHeader title="Layers" addLabel="Add layer">
+              <Button
+                square
+                emphasis="ghost-secondary"
+                aria-label="Collapse all layers"
+              >
+                <ChevronsDownUp size={14} />
+              </Button>
+            </SectionHeader>
+            <ScrollArea className="design-example-layer-scroll">
+              <Tree
+                aria-label="Design layers"
+                items={layers}
+                expandedIds={[
+                  "desktop",
+                  "landscape",
+                  "foreground",
+                  "lake",
+                  "mountains",
+                  "sky",
+                ]}
+                selectedId="desktop"
+                size="sm"
+              />
+            </ScrollArea>
+          </Panel>
+          <Separator />
+          <Panel role="group" aria-label="Assets" gap="xs">
+            <Label title>Assets</Label>
+            <ScrollArea className="design-example-assets-scroll">
+              {assets.map((asset) => (
+                <ListItem
+                  key={asset}
+                  as="div"
+                  title={asset}
+                  childrenStart={<Image size={14} aria-hidden="true" />}
+                />
+              ))}
+            </ScrollArea>
+          </Panel>
+        </Panel>
+        <Canvas
+          aria-label="Website design canvas"
+          background="dots"
+          className="design-example-canvas"
+          overlays={
+            <>
+              <CanvasOverlay position="bottom" padding surface="translucent">
+                <View
+                  orientation="horizontal"
+                  padding={false}
+                  gap="xs"
+                  justify="center"
+                  wrap
+                >
+                  <Button
+                    square
+                    aria-label="Selection tool"
+                    emphasis="secondary"
+                  >
+                    <MousePointer2 size={20} />
+                  </Button>
+                  <Button
+                    square
+                    aria-label="Hand tool"
+                    emphasis="ghost-primary"
+                  >
+                    <Hand size={20} />
+                  </Button>
+                  <Button
+                    square
+                    aria-label="Frame tool"
+                    emphasis="ghost-primary"
+                  >
+                    <Frame size={20} />
+                  </Button>
+                  <Button
+                    square
+                    aria-label="Rectangle tool"
+                    emphasis="ghost-primary"
+                  >
+                    <Square size={20} />
+                  </Button>
+                  <Button square aria-label="Pen tool" emphasis="ghost-primary">
+                    <PenTool size={20} />
+                  </Button>
+                  <Button
+                    square
+                    aria-label="Text tool"
+                    emphasis="ghost-primary"
+                  >
+                    <Type size={20} />
+                  </Button>
+                  <Button
+                    square
+                    aria-label="Comment tool"
+                    emphasis="ghost-primary"
+                  >
+                    <Circle size={20} />
+                  </Button>
+                </View>
+              </CanvasOverlay>
+              <CanvasOverlay position="top-right" padding={false}>
+                <Select
+                  aria-label="Canvas zoom"
+                  value="75"
+                  readOnly
+                  emphasis="ghost-primary"
+                  items={[
+                    { value: "75", label: "75%" },
+                    { value: "100", label: "100%" },
+                    { value: "fit", label: "Fit canvas" },
+                  ]}
+                />
+              </CanvasOverlay>
+            </>
+          }
+        >
+          <View className="design-example-frame-wrap" padding={false} gap="sm">
+            <Label size="sm" emphasis="ghost-secondary">
+              Desktop · 1440 × 1024
+            </Label>
+            <Panel
+              className="design-example-frame"
+              padding={false}
+              gap="none"
+              border="border"
+              depth="1"
+            >
+              <MountainLandscape />
+            </Panel>
+          </View>
+        </Canvas>
+        <Panel
+          role="complementary"
+          aria-label="Properties sidebar"
+          className="design-example-sidebar"
+          depth="1"
+          gap="none"
+          padding={false}
+        >
+          <Panel gap="lg">
+            <View
+              orientation="horizontal"
+              align="center"
+              justify="between"
+              padding={false}
+            >
+              <Button
+                square
+                emphasis="ghost-primary"
+                aria-label="Present design"
+              >
+                <Play size={15} />
+              </Button>
+              <View
+                orientation="horizontal"
+                align="center"
+                justify="end"
+                padding={false}
+                gap="xs"
+                size="sm"
+              >
+                <Avatar
+                  role="img"
+                  aria-label="Sam Pierce Lolla"
+                  alt="Sam Pierce Lolla"
+                  fallback="SPL"
+                  size="sm"
+                  src={editorAvatar}
+                />
+                <Button emphasis="secondary">Share</Button>
+                <Button emphasis="primary">
+                  <Globe aria-hidden="true" size={14} />
+                  Publish
+                </Button>
+              </View>
+            </View>
+            <View orientation="horizontal" padding={false}>
+              <Button emphasis="secondary">Design</Button>
+              <Button emphasis="ghost-secondary">Prototype</Button>
+            </View>
+            <View padding={false} gap="sm">
+              <Label title>Desktop</Label>
+              <Label emphasis="ghost-secondary" size="sm">
+                Frame
+              </Label>
+            </View>
+          </Panel>
+          <Separator />
+          <Panel role="group" aria-label="Position">
+            <Label title>Position</Label>
+            <View orientation="horizontal" padding={false}>
+              <Field label="X" orientation="horizontal" size="sm">
+                <Input type="number" size="sm" value={0} readOnly />
+              </Field>
+              <Field label="Y" orientation="horizontal" size="sm">
+                <Input type="number" size="sm" value={80} readOnly />
+              </Field>
+            </View>
+          </Panel>
+          <Separator />
+          <Panel role="group" aria-label="Layout">
+            <Label title>Layout</Label>
+            <View orientation="horizontal" padding={false}>
+              <Field label="W">
+                <Input type="number" size="sm" value={1440} readOnly />
+              </Field>
+              <Field label="H">
+                <Input type="number" size="sm" value={1024} readOnly />
+              </Field>
+            </View>
+            <ToggleGroup aria-label="Resizing" size="sm" value={["fixed"]}>
+              <Toggle value="fixed" aria-label="Fixed size">
+                <Square aria-hidden="true" size={14} />
+              </Toggle>
+              <Toggle value="hug" aria-label="Hug contents">
+                <Minimize2 aria-hidden="true" size={14} />
+              </Toggle>
+              <Toggle value="fill" aria-label="Fill container">
+                <Maximize2 aria-hidden="true" size={14} />
+              </Toggle>
+            </ToggleGroup>
+          </Panel>
+          <Separator />
+          <Panel role="group" aria-label="Appearance">
+            <Label title>Appearance</Label>
+            <Field label="Opacity (%)" orientation="horizontal" size="sm">
+              <Input
+                type="number"
+                size="sm"
+                min={0}
+                max={100}
+                value={100}
+                readOnly
+              />
+            </Field>
+          </Panel>
+          <Separator />
+          <Panel role="group" aria-label="Fill">
+            <SectionHeader title="Fill" addLabel="Add fill" />
+            <Input
+              size="sm"
+              aria-label="Fill color"
+              value="Surface / Primary"
+              readOnly
+            />
+          </Panel>
+          <Separator />
+          <Panel role="group" aria-label="Stroke">
+            <SectionHeader title="Stroke" addLabel="Add stroke" />
+            <Label emphasis="ghost-secondary" size="sm">
+              No stroke
+            </Label>
+          </Panel>
+          <Separator />
+          <Panel role="group" aria-label="Effects">
+            <SectionHeader title="Effects" addLabel="Add effect" />
+            <Label emphasis="ghost-secondary" size="sm">
+              No effects
+            </Label>
+          </Panel>
+          <Separator />
+          <Panel role="group" aria-label="Export">
+            <Label title>Export</Label>
+            <Field label="Format" orientation="horizontal" size="sm">
+              <Select
+                aria-label="Export format"
+                size="sm"
+                value="png"
+                readOnly
+                items={[{ value: "png", label: "PNG" }]}
+              />
+            </Field>
+            <Button size="sm" emphasis="secondary">
+              Export Desktop
+            </Button>
+          </Panel>
+        </Panel>
+      </View>
+    </Panel>
+  );
+}

@@ -12,7 +12,12 @@ import StockTradingExample from "./StockTradingExample";
 import SettingsPageExample from "./SettingsPageExample";
 import VideoEditorExample from "./VideoEditorExample";
 
+import MapExplorerExample from "./MapExplorerExample";
+import DesignEditorExample from "./DesignEditorExample";
+
 export type ExampleId =
+  | "map-explorer"
+  | "design-editor"
   | "code-editor-ide"
   | "digital-audio-workstation"
   | "video-editor"
@@ -139,6 +144,25 @@ export const allExamples: readonly Example[] = [
     explanation:
       "This example uses layered Density views for four workflow columns and their cards, with project context, priorities, assignees, and story points visible at a glance.",
     component: KanbanBoardExample,
+  },
+  {
+    id: "map-explorer",
+    secret: true,
+    title: "Map explorer",
+    summary:
+      "A map workspace with saved places and floating navigation controls.",
+    explanation:
+      "A static Google Maps-inspired interface with an illustrative street map, docked saved places, and floating search, layers, compass, location, and scale controls.",
+    component: MapExplorerExample,
+  },
+  {
+    id: "design-editor",
+    secret: true,
+    title: "Design editor",
+    summary: "A design canvas between a layer tree and property inspector.",
+    explanation:
+      "A static Figma-inspired workspace with docked layers and properties, a selected design frame, and floating drawing and zoom controls.",
+    component: DesignEditorExample,
   },
 ];
 

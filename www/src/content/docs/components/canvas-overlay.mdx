@@ -1,0 +1,77 @@
+---
+title: CanvasOverlay
+description: Anchor existing controls in a surface above a canvas.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import CanvasOverlayCompositionExample from "@/components/examples/components/canvas-overlay/CanvasOverlayCompositionExample";
+import CanvasOverlayExample from "@/components/examples/components/canvas-overlay/CanvasOverlayExample";
+import CanvasOverlayPaddingExample from "@/components/examples/components/canvas-overlay/CanvasOverlayPaddingExample";
+import CanvasOverlayPositionExample from "@/components/examples/components/canvas-overlay/CanvasOverlayPositionExample";
+import CanvasOverlaySurfaceExample from "@/components/examples/components/canvas-overlay/CanvasOverlaySurfaceExample";
+import canvasOverlayCompositionExampleCode from "@/components/examples/components/canvas-overlay/CanvasOverlayCompositionExample.tsx?raw";
+import canvasOverlayExampleCode from "@/components/examples/components/canvas-overlay/CanvasOverlayExample.tsx?raw";
+import canvasOverlayPaddingExampleCode from "@/components/examples/components/canvas-overlay/CanvasOverlayPaddingExample.tsx?raw";
+import canvasOverlayPositionExampleCode from "@/components/examples/components/canvas-overlay/CanvasOverlayPositionExample.tsx?raw";
+import canvasOverlaySurfaceExampleCode from "@/components/examples/components/canvas-overlay/CanvasOverlaySurfaceExample.tsx?raw";
+
+# CanvasOverlay
+
+CanvasOverlay wraps existing controls in a surface that fits its content. Place it in the `overlays` slot of a bounded [Canvas](/docs/components/canvas/).
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CanvasOverlayExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={canvasOverlayExampleCode} />
+
+## Position
+
+Choose a corner, the middle of an edge, or the center. The default is `top-left`. The anchor controls placement and the content controls its own layout.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CanvasOverlayPositionExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={canvasOverlayPositionExampleCode} />
+
+## Surface
+
+The default `solid` surface is opaque. Use `surface="translucent"` for a lightly frosted backdrop or `surface="transparent"` to show the scene through the overlay without a background, blur, border, or shadow. Browsers without backdrop blur use the solid surface for translucent overlays.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CanvasOverlaySurfaceExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={canvasOverlaySurfaceExampleCode} />
+
+## Padding
+
+Overlays fit flush around their contents by default. Set `padding` to add the standard Density inset. Ghost buttons let the overlay provide the shared background around a button group.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CanvasOverlayPaddingExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={canvasOverlayPaddingExampleCode} />
+
+## Composition
+
+Use View, Toolbar, or Panel to arrange controls that share one surface. For separate surfaces at the same anchor, pass multiple CanvasOverlay elements with the same position to Canvas. Add a bounded ScrollArea or a scrolling Panel when the content can grow beyond the available height.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CanvasOverlayCompositionExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={canvasOverlayCompositionExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="CanvasOverlay" />
+</Fragment>
+</DocsTabs>

@@ -20,6 +20,11 @@
   outline: 1px solid var(--dn-color-current-surface-border);
 }
 
+:where([data-dn-debug-mode]) .dn-base-ui-alert {
+  color: var(--dn-color-debug) !important;
+  outline: 1px solid var(--dn-color-debug) !important;
+}
+
 .dn-base-ui-alert__content {
   flex: 1;
   min-width: 0;

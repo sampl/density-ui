@@ -1,7 +1,7 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
-import { Table, type TableProps } from "../../index";
+import { setDensityDebugMode, Table, type TableProps } from "../../index";
 
 const columns = [
   { key: "name", header: "Name" },
@@ -13,6 +13,49 @@ const rows = [
 ];
 
 describe("Table", () => {
+  it("colors table text and existing rules and outlines in debug mode", () => {
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "src/react/components/Table/Table.css",
+      "utf8",
+    );
+    document.head.append(style);
+
+    try {
+      const { rerender } = render(
+        <Table columns={columns} rows={rows} border="border" dividers />,
+      );
+      const table = screen.getByRole("table");
+      const wrapper = table.closest(".dn-base-ui-table-wrapper")!;
+      const [header, , divider] = screen.getAllByRole("row");
+      const color = "var(--dn-color-debug)";
+      const ruleColors = () => [
+        getComputedStyle(header).borderBottomColor,
+        getComputedStyle(divider).borderTopColor,
+        getComputedStyle(wrapper).outlineColor,
+      ];
+      const normal = ruleColors();
+
+      setDensityDebugMode(true);
+      expect(ruleColors()).toEqual([color, color, color]);
+      expect(getComputedStyle(screen.getByText("Name")).color).toBe(color);
+      expect(getComputedStyle(screen.getByText("Ada Lovelace")).color).toBe(
+        color,
+      );
+
+      setDensityDebugMode(false);
+      expect(ruleColors()).toEqual(normal);
+
+      rerender(<Table columns={columns} rows={rows} />);
+      const withoutOptionalRules = ruleColors();
+      setDensityDebugMode(true);
+      expect(ruleColors()).toEqual([color, ...withoutOptionalRules.slice(1)]);
+    } finally {
+      setDensityDebugMode(false);
+      style.remove();
+    }
+  });
+
   it("renders columns and rows in order", () => {
     render(<Table columns={columns} rows={rows} />);
 

@@ -72,9 +72,12 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - Private projects are the [website](www/README.md), [examples](examples/README.md), component gallery at `preview/`, and [evaluations](evals/README.md). The gallery and examples are internal development dashboards. The gallery includes flat and grouped Select options, plus paired leading-icon examples for Accordion, Heading, Alert, Toast, and ListItem that retain their trailing content.
 - Navigation, Tabs, and Tree show leading icons in a dedicated comparison, with the same trailing icon in both examples. Other variants use plain items.
 - ResizeRail gallery examples place each rail between bounded adjacent panels so both orientations remain visible in context; the rail remains a decorative affordance.
+- Separator gallery examples place each divider between two loading placeholders, arranged along the axis the divider separates.
 - ScrollArea gallery examples have a bounded viewport and content that overflows along the demonstrated axes, including horizontal and both-axis scrolling.
 - Checkbox, CheckboxGroup, and RadioGroup gallery pages show interactive option cards with a selected option and a disabled option.
-- Gallery page headers use a category/component breadcrumb and a generously spaced separator, retaining an accessible page heading. Variant headings and value captions use monospace. Compact variant headings occupy a fixed left column beside their examples on desktop and stack above them on mobile.
+- Input, Textarea, ChatInput, Combobox, Field, and Command gallery pages compare prefilled text, placeholder text, and empty entry.
+- Gallery page headers pair the category/component breadcrumb with a light, dark, or system color mode selector and a debug mode toggle. A generously spaced separator divides the header from the previews, and each page retains an accessible heading.
+- Variant headings and value captions use monospace. Compact variant headings occupy a fixed left column beside their examples on desktop and stack above them on mobile.
 - Text-entry controls use primary emphasis when no emphasis scope is present; ancestor emphasis still applies unless the control overrides it.
 - In dark mode, primary and secondary text-entry controls share a filled surface without a visible border. In light mode, primary has a light surface and border; secondary has a subtle fill without a visible border. Keyboard focus retains a visible indicator.
 - Core owns the shared token and attribute contract and stays framework-independent and icon-free. Component anatomy CSS stays local until multiple consumers justify a durable shared attribute.
@@ -82,6 +85,13 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - Built-in chevrons in Select, Accordion, Tree, Breadcrumb, Pagination, and ScrollArea use the theme’s step-down color. Primary Select triggers and disabled controls with a dedicated foreground use their control foreground.
 - Standalone icons that follow the text color use the step-down color in Accordion, Alert, Heading, ListItem, Navigation, Tabs, Timeline, Toast, and Tree slots. Status and control states with their own icon foreground preserve that contrast.
 - React exposes single-component APIs with controlled interactive state, data-driven collection items, and explicit overlay triggers. Keep compound Base UI parts private.
+- Canvas fills a bounded area with a caller-owned scene. It defaults to a dotted depth 2 surface and also supports grid and plain backgrounds.
+- Canvas stacks overlays that share an anchor, keeping each overlay's own surface and padding.
+- CanvasOverlay anchors controls above the scene with a solid, frosted, or transparent surface. Overlays fit flush around their contents by default and can opt into padding.
+- Map widgets work as standalone controls or indicators. The compass takes a heading and reports requested rotations, the location dot shows optional accuracy and a pulse, and the scale legend converts screen distance to metric or imperial distance.
+- Debug mode highlights stepped foregrounds, Tree child guides, text entry placeholders, compass markings, the location marker, and the scale legend in red.
+- Components inherit core debug foregrounds. When component-owned text, icons, lines, or other anatomy set their own colors, add local debug styles where needed using `--dn-color-debug`. Use outlines for new perimeter highlights so layout stays stable.
+- Rebuild the package before checking visual debug mode in the gallery. Toggle it on and off for the default without explicit size or emphasis and for supported variants, including disabled states and portalled content.
 - Component API metadata combines compiler-proven props with editorial runtime annotations. Regenerate it explicitly with `pnpm generate:component-api`; builds check freshness without rewriting it.
 - Repository-maintainer skills stay outside the package file allowlist. The root `skills/` directory contains the one consumer skill.
 

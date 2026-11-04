@@ -1,12 +1,15 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import {
   Breadcrumb,
   Button,
   Command,
+  getDensityDebugMode,
   ListItem,
   Panel,
+  Select,
   Separator,
-  Switch,
+  setDensityDebugMode,
+  Toggle,
   Tooltip,
   View,
 } from "density-ui/react";
@@ -16,6 +19,14 @@ import { ComponentPreview } from "./ComponentPreview";
 
 const LinkListItem = ListItem as React.ElementType;
 
+type ColorMode = "light" | "dark" | "system";
+
+const colorModeItems: { value: ColorMode; label: string }[] = [
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+  { value: "system", label: "System" },
+];
+
 function getComponentIdFromHash() {
   const componentId = window.location.hash.replace(/^#\/?/, "");
   return builtComponents.some((component) => component.id === componentId)
@@ -24,7 +35,9 @@ function getComponentIdFromHash() {
 }
 
 export function Gallery() {
-  const [isDarkMode, setIsDarkMode] = useState(true);
+  const [colorMode, setColorMode] = useState<ColorMode>("dark");
+  const [isDebugMode, setIsDebugMode] = useState(getDensityDebugMode);
+  const colorModeLabelId = useId();
   const [activeComponentId, setActiveComponentId] = useState(
     getComponentIdFromHash,
   );
@@ -42,11 +55,32 @@ export function Gallery() {
   }, []);
 
   useEffect(() => {
-    document.body.dataset.dnColorMode = isDarkMode ? "dark" : "light";
+    const systemPreference =
+      colorMode === "system"
+        ? window.matchMedia("(prefers-color-scheme: dark)")
+        : undefined;
+    const applyColorMode = () => {
+      document.body.dataset.dnColorMode =
+        colorMode === "system"
+          ? systemPreference?.matches
+            ? "dark"
+            : "light"
+          : colorMode;
+    };
+
+    applyColorMode();
+    systemPreference?.addEventListener("change", applyColorMode);
     return () => {
+      systemPreference?.removeEventListener("change", applyColorMode);
       delete document.body.dataset.dnColorMode;
     };
-  }, [isDarkMode]);
+  }, [colorMode]);
+
+  useEffect(() => {
+    const originalDebugMode = getDensityDebugMode();
+    setDensityDebugMode(isDebugMode);
+    return () => setDensityDebugMode(originalDebugMode);
+  }, [isDebugMode]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -99,12 +133,7 @@ export function Gallery() {
           width: "fit-content",
         }}
       >
-        <View
-          orientation="horizontal"
-          padding={false}
-          style={{ justifyContent: "space-between" }}
-          hoverVisibility="hover"
-        >
+        <View orientation="horizontal" padding={false} hoverVisibility="hover">
           <Tooltip
             content="Jump to a component (⌘K / Ctrl+K)"
             trigger={
@@ -118,11 +147,6 @@ export function Gallery() {
                 <Search aria-hidden="true" />
               </Button>
             }
-          />
-          <Switch
-            aria-label="Dark mode"
-            checked={isDarkMode}
-            onCheckedChange={setIsDarkMode}
           />
         </View>
         <nav aria-label="All components">
@@ -167,12 +191,44 @@ export function Gallery() {
             >
               {activeComponent.name}
             </h1>
-            <Breadcrumb
-              items={[
-                { label: activeComponent.category },
-                { label: activeComponent.name },
-              ]}
-            />
+            <View orientation="horizontal" align="center" padding={false} wrap>
+              <Breadcrumb
+                items={[
+                  { label: activeComponent.category },
+                  { label: activeComponent.name },
+                ]}
+              />
+              <View
+                orientation="horizontal"
+                align="center"
+                gap="sm"
+                padding={false}
+                style={{ marginInlineStart: "auto", width: "auto" }}
+              >
+                <span id={colorModeLabelId} hidden>
+                  Color mode
+                </span>
+                <Select
+                  aria-labelledby={colorModeLabelId}
+                  items={colorModeItems}
+                  size="sm"
+                  value={colorMode}
+                  onValueChange={(value) => {
+                    const item = colorModeItems.find(
+                      (item) => item.value === value,
+                    );
+                    if (item) setColorMode(item.value);
+                  }}
+                />
+                <Toggle
+                  size="sm"
+                  pressed={isDebugMode}
+                  onPressedChange={setIsDebugMode}
+                >
+                  Debug mode
+                </Toggle>
+              </View>
+            </View>
             <Separator padding="lg" />
             <ComponentPreview id={activeComponent.id} />
           </article>

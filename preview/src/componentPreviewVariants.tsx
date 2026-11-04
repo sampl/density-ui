@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Input, Label, Switch, type SelectGroup } from "density-ui/react";
 import { componentApiMetadata } from "density-ui/react/component-api";
+import { selectionItems } from "./componentDefaultProps";
 import { builtComponents } from "./componentIndex";
 
 type DocumentedProp = {
@@ -173,6 +174,65 @@ export type ComponentPreviewVariantRow = {
   values: ComponentPreviewVariant[];
 };
 
+const textContentSamples: Record<
+  string,
+  { text: string; placeholder: string }
+> = {
+  "chat-input": {
+    text: "Can you review this draft?",
+    placeholder: "Write a message",
+  },
+  combobox: { text: "First", placeholder: "Search" },
+  command: { text: "Settings", placeholder: "Type a command or search…" },
+  field: { text: "Aster Studio", placeholder: "Enter a name" },
+  input: { text: "Aster Studio", placeholder: "Enter a name" },
+  textarea: {
+    text: "Review the draft before Friday.",
+    placeholder: "Add notes",
+  },
+};
+
+function getTextContentRow(id: string): ComponentPreviewVariantRow | undefined {
+  const sample = textContentSamples[id];
+  if (!sample) return;
+
+  const states = [
+    {
+      label: "Prefilled",
+      initialValue: sample.text,
+      triggerLabel: "Open with prefilled text",
+    },
+    {
+      label: "Placeholder",
+      placeholder: sample.placeholder,
+      triggerLabel: "Open with placeholder",
+    },
+    { label: "Empty", triggerLabel: "Open empty" },
+  ];
+
+  return {
+    label: "Text content",
+    values: states.map(({ label, initialValue, placeholder, triggerLabel }) => {
+      if (id === "combobox") {
+        return {
+          label,
+          props: {
+            value: initialValue ? selectionItems[0] : null,
+            placeholder,
+          },
+        };
+      }
+      if (id === "command") {
+        return {
+          label,
+          props: { initialValue, placeholder: placeholder ?? "", triggerLabel },
+        };
+      }
+      return { label, props: { initialValue, placeholder } };
+    }),
+  };
+}
+
 /**
  * Combines finite generated prop values with the gallery's intentional visual
  * and interaction scenarios. This is presentation policy, not public API.
@@ -183,6 +243,8 @@ export function getComponentPreviewVariantRows(
   const rows: ComponentPreviewVariantRow[] = [
     { label: "Default", values: [{ label: "Default", props: {} }] },
   ];
+  const textContentRow = getTextContentRow(id);
+  if (textContentRow) rows.push(textContentRow);
   if (
     [
       "accordion",
@@ -222,6 +284,52 @@ export function getComponentPreviewVariantRows(
       label: "Cards",
       values: [{ label: "CheckboxGroup", props: { card: true } }],
     });
+  if (id === "canvas")
+    rows.push({
+      label: "Plain background",
+      values: [{ label: "No pattern", props: { background: null } }],
+    });
+  if (id === "map-compass")
+    rows.push({
+      label: "angle",
+      values: [
+        { label: "0°", props: { angle: 0 } },
+        { label: "45°", props: { angle: 45 } },
+        { label: "135°", props: { angle: 135 } },
+        { label: "270°", props: { angle: 270 } },
+      ],
+    });
+  if (id === "map-location-dot")
+    rows.push({
+      label: "accuracyRadius",
+      values: [
+        {
+          label: "16 px",
+          props: { accuracyRadius: 16, style: { margin: 32 } },
+        },
+        {
+          label: "32 px",
+          props: { accuracyRadius: 32, style: { margin: 32 } },
+        },
+      ],
+    });
+  if (id === "map-scale")
+    rows.push(
+      {
+        label: "metersPerPixel",
+        values: [
+          { label: "2 m/px", props: { metersPerPixel: 2 } },
+          { label: "25 m/px", props: { metersPerPixel: 25 } },
+        ],
+      },
+      {
+        label: "maxWidth",
+        values: [
+          { label: "72 px", props: { maxWidth: 72 } },
+          { label: "120 px", props: { maxWidth: 120 } },
+        ],
+      },
+    );
   if (
     [
       "area-chart",

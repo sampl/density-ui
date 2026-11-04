@@ -9,6 +9,7 @@ const sourceDirectory = join(packageDirectory, "src/react");
 const allowedExternalProperties = new Set([
   "--accordion-panel-height",
   "--anchor-width",
+  "--available-height",
 ]);
 const sourceExtensions = new Set([".css", ".ts", ".tsx"]);
 

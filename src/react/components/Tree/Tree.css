@@ -52,6 +52,10 @@
   background: var(--dn-color-border-translucent);
 }
 
+:where([data-dn-debug-mode]) .dn-base-ui-tree-rail {
+  background-color: var(--dn-color-debug);
+}
+
 .dn-base-ui-tree-row > :not(.dn-base-ui-tree-rails) {
   position: relative;
 }

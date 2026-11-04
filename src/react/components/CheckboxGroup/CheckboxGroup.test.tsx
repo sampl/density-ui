@@ -1,10 +1,70 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Checkbox, CheckboxGroup } from "../../index";
+import { readFileSync } from "node:fs";
+import {
+  Checkbox,
+  CheckboxGroup,
+  RadioGroup,
+  setDensityDebugMode,
+} from "../../index";
 import { densityItems } from "../../test/componentFixtures";
 
 describe("CheckboxGroup", () => {
+  it("uses red labels and card outlines for all choice states in debug mode", () => {
+    const style = document.createElement("style");
+    style.textContent = [
+      "src/react/components/Checkbox/Checkbox.css",
+      "src/react/components/RadioGroup/RadioGroup.css",
+      "src/react/shared/choiceCard.css",
+    ]
+      .map((file) => readFileSync(file, "utf8"))
+      .join("\n");
+    document.head.append(style);
+
+    try {
+      render(
+        <>
+          <Checkbox label="Horizontal field" fieldOrientation="horizontal">
+            Control label
+          </Checkbox>
+          <CheckboxGroup card items={densityItems} value={["compact"]} />
+          <RadioGroup card items={densityItems} value="compact" />
+        </>,
+      );
+
+      const cards = [
+        ...screen.getByRole("group").querySelectorAll("[data-dn-choice-card]"),
+        ...screen
+          .getByRole("radiogroup")
+          .querySelectorAll("[data-dn-choice-card]"),
+      ];
+      expect(cards).toHaveLength(6);
+      const labels = [
+        screen.getByText("Control label"),
+        ...screen.getAllByText("Compact"),
+        ...screen.getAllByText("Comfortable"),
+        ...screen.getAllByText("Disabled"),
+      ];
+      const debugColor = "var(--dn-color-debug)";
+      const colors = () => [
+        ...labels.map((label) => getComputedStyle(label).color),
+        ...cards.map((card) => getComputedStyle(card).outlineColor),
+      ];
+      const normalColors = colors();
+      expect(normalColors).not.toContain(debugColor);
+
+      setDensityDebugMode(true);
+      expect(colors()).toEqual(normalColors.map(() => debugColor));
+
+      setDensityDebugMode(false);
+      expect(colors()).toEqual(normalColors);
+    } finally {
+      setDensityDebugMode(false);
+      style.remove();
+    }
+  });
+
   it("renders CheckboxGroup size and checkbox options", () => {
     render(
       <CheckboxGroup

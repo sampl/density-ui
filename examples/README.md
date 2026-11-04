@@ -30,6 +30,14 @@
 
 ## Examples
 
+- **Map explorer** (secret). A static Google Maps-inspired layout with docked saved places, a fictional waterfront street map, and floating search, layers, location, compass, scale, zoom, orbit, and 3D controls.
+  - The sidebar lists nine unnumbered saved places with a name, category, details, and a status badge. The collection title and place count sit together in an overlay at the top center of the map.
+  - The map uses theme-derived grays for land, water, streets, buildings, parks, and place markers. The selected route is blue.
+  - Rectangular piers extend from the water into the land, with the shoreline covering their inner ends.
+  - The transparent scale sits above the layer picker at the lower left. A padded toolbar at the bottom center groups the pointer, grab, orbit, and pen tools.
+  - At the lower right, the compass sits above the 3D button, zoom controls, and large current-location button. A vertical slider sits between the zoom-in and zoom-out buttons. The map uses a large, pulsing location dot with a wide accuracy area. The button uses a smaller, steady dot. Both use the standard location-dot color.
+- **Design editor** (secret). A static Figma-inspired workspace with full-width sidebar panels separated by dividers. Pages, Layers, and Assets each have a scroll area. Every page has a dot, with a quieter color for inactive pages. Pages has search and add controls, Layers has collapse and add controls, and its tree branches use frame, image, and folder icons. Sample layers have trailing lock buttons. Assets lists illustration parts without subtitles. The inspector pairs a small photo avatar with Share and Publish above position, layout and resizing, appearance, fill, stroke, effects, and export. Position, opacity, and format place their labels beside the controls. Position, dimensions, and opacity use number inputs. Resizing shows icon toggles with Fixed size selected. A single labeled frame on the dotted canvas shows a layered alpine illustration. The canvas keeps its frame inset and the workspace stacks on narrow previews.
+
 - **AI chat**: Searchable workspace navigation, a long scrolling transcript, fading overlaid composer, and a static notebook preview with share and edit controls. Density spacing separates the search field and each chat group; labels and rows within a group remain contiguous. Composer controls start with attachment, then environment, branch, and model pickers, wrapping as space narrows. Environment defaults to Local and can switch to Cloud with a matching icon; this selection is local preview state without execution or persistence. All three pickers use ghost-tertiary emphasis, and the model list represents public offerings from Anthropic, OpenAI, and Google.
 - **Content dashboard**: An editorial CMS with article search and list, compact editing form, saved state, and content preview.
 - **DAW**: An audio workstation with transport controls, tracks, effects chain, and technical session status.
@@ -72,6 +80,8 @@
 ### Later
 
 Retained one-off styles (replace when Density supports the same presentation without changing the examples):
+
+- **Map explorer and design editor**. Shell grids, bounded canvas dimensions, map marker positioning, design frame placement, and schematic scene geometry.
 
 - **AI chat**: Shell columns, aspect ratio, and horizontal overflow; sidebar sizing and layering; navigation flex fill and shrink limits; sidebar divider color and chat-item indentation; chat and notebook pane grids, sizing, scrolling, and notebook border; notebook copy spacing; message viewport sizing and centered transcript spacing; composer overlay positioning, fade size, centered width, and padding; inline picker-label display.
 - **Content dashboard**: Shell dimensions and overflow; workspace columns; toolbar and sidebar borders; article-sidebar sizing and header padding; search-field fill and sizing; article-list alignment and shrink limit; editor dimensions and header spacing; action columns and auto margin; saved-label alignment, gap, color, inline display, and margin; form clipping and padding; field shrink limits; textarea heights and resize behavior; file-input font and color; preview-pane dimensions and border, header padding and border, article alignment, padding, clipping, and image crop, dimensions, and border.

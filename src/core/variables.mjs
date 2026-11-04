@@ -66,6 +66,8 @@ const colorTokenNames = [
   "mac-traffic-minimize-border",
   "mac-traffic-zoom",
   "mac-traffic-zoom-border",
+  "map-compass-north",
+  "map-location",
   "surface",
   "surface-active",
   "surface-hover",

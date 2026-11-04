@@ -136,6 +136,26 @@ describe("Select", () => {
     expect(onValueChange).toHaveBeenCalledTimes(1);
   });
 
+  it("opens above or below the trigger and aligns to its start when clicked", async () => {
+    const user = userEvent.setup();
+    render(<Select items={densityItems} value="compact" />);
+
+    await user.click(screen.getByRole("combobox"));
+
+    const listbox = await screen.findByRole("listbox");
+    const positioner = listbox.closest(".dn-base-ui-select-positioner");
+    expect(positioner?.getAttribute("data-side")).toMatch(/^(top|bottom)$/);
+    expect(positioner?.getAttribute("data-align")).toBe("start");
+  });
+
+  it("caps the popup height to the available space on its chosen side", () => {
+    expect(
+      readFileSync("./src/react/components/Select/Select.css", "utf8"),
+    ).toMatch(
+      /\.dn-base-ui-select-popup\s*\{[^}]*max-height:[^;]*var\(--available-height\)/,
+    );
+  });
+
   it("keeps primary selected value inside the control", () => {
     render(<Select emphasis="primary" items={densityItems} value="compact" />);
 
@@ -223,6 +243,11 @@ describe("Select", () => {
 
     expect(popup).not.toBeNull();
     expect(popup?.hasAttribute("data-dn-padding")).toBe(false);
+    expect(
+      readFileSync("./src/react/components/Select/Select.css", "utf8"),
+    ).toMatch(
+      /\.dn-base-ui-select-popup\s*\{[^}]*padding:\s*calc\(\s*var\(--dn-size-current-height\)\s*\*\s*0\.125\s*\*\s*var\(--dn-padding-factor\)\s*\)/,
+    );
   });
 
   it("applies the resolved size to the portalled popup", async () => {

@@ -31,6 +31,11 @@
   user-select: none;
 }
 
+:where([data-dn-debug-mode]) .dn-base-ui-scroll-area-scrollbar {
+  outline: 1px solid var(--dn-color-debug) !important;
+  outline-offset: -1px;
+}
+
 .dn-base-ui-scroll-area-scrollbar-hover .dn-base-ui-scroll-area-scrollbar {
   opacity: 0;
   pointer-events: none;

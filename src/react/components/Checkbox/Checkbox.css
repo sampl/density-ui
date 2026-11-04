@@ -68,7 +68,11 @@
   opacity: 0.7;
 }
 
-:where([data-dn-debug-mode]) .dn-base-ui-checkbox-control {
+:where([data-dn-debug-mode])
+  :is(.dn-base-ui-checkbox-control, .dn-base-ui-checkbox-label) {
   color: var(--dn-color-debug) !important;
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-checkbox-control {
   outline: 1px solid var(--dn-color-debug) !important;
 }

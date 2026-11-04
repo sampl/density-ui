@@ -24,3 +24,7 @@
   margin-block: calc(var(--dn-size-current-gap) * 0.5);
   background: var(--dn-color-border);
 }
+
+:where([data-dn-debug-mode]) .dn-base-ui-context-menu-separator {
+  background-color: var(--dn-color-debug);
+}

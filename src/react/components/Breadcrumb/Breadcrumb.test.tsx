@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { Breadcrumb } from "../../index";
+import { Breadcrumb, setDensityDebugMode } from "../../index";
 import { densitySizes } from "../../../core/index";
 
 describe("Breadcrumb", () => {
@@ -80,7 +80,7 @@ describe("Breadcrumb", () => {
       /\.dn-base-ui-breadcrumb\s*\{[^}]*color:\s*var\(--dn-color-text\);[^}]*font-family:\s*var\(--dn-font-family\);[^}]*font-size:\s*var\(--dn-size-current-font\);[^}]*line-height:\s*var\(--dn-size-current-line\);/s,
     );
     expect(breadcrumbStyles).toMatch(
-      /\.dn-base-ui-breadcrumb\s+\.dn-base-ui-breadcrumb-label\s*\{[^}]*color:\s*var\(--dn-color-text\);/s,
+      /\.dn-base-ui-breadcrumb\s+\.dn-base-ui-breadcrumb-label\s*\{[^}]*color:\s*inherit;/s,
     );
     expect(breadcrumbStyles).toMatch(
       /\.dn-base-ui-breadcrumb__separator\s*\{[^}]*color:\s*var\(--dn-color-text-step-down\);/s,
@@ -116,10 +116,59 @@ describe("Breadcrumb", () => {
           ".dn-base-ui-breadcrumb .dn-base-ui-breadcrumb-label",
     );
 
-    expect(matchingRule?.style.color).toBe("var(--dn-color-text)");
+    expect(matchingRule?.style.color).toBe("inherit");
     expect(container.querySelector("a")).toBe(link);
 
     componentStyle.remove();
     competingStyle.remove();
+  });
+
+  it("uses the debug foreground for links, labels, and separators", () => {
+    const style = document.createElement("style");
+    style.textContent = [
+      "src/react/components/Breadcrumb/Breadcrumb.css",
+      "src/core/styles/debug.css",
+    ]
+      .map((file) => readFileSync(file, "utf8"))
+      .join("\n");
+    document.head.append(style);
+
+    try {
+      const { container } = render(
+        <Breadcrumb
+          items={[
+            { href: "/", label: "Home" },
+            { label: "Library" },
+            { label: "Current" },
+          ]}
+        />,
+      );
+      const list = screen.getByRole("list");
+      const labels = [
+        screen.getByRole("link", { name: "Home" }),
+        screen.getByText("Library"),
+        screen.getByText("Current"),
+      ];
+      const separators = container.querySelectorAll("svg");
+      const stepDownColor = "--dn-color-text-step-down";
+      const debugColor = "var(--dn-color-debug)";
+
+      expect(getComputedStyle(list).color).toBe("var(--dn-color-text)");
+      setDensityDebugMode(true);
+      expect(getComputedStyle(list).color).toBe(debugColor);
+      for (const label of labels) {
+        expect(getComputedStyle(label).color).toBe("inherit");
+        expect(getComputedStyle(label.parentElement!).color).toBe(debugColor);
+      }
+      for (const separator of separators) {
+        expect(getComputedStyle(separator).color).toBe(`var(${stepDownColor})`);
+        expect(
+          getComputedStyle(separator).getPropertyValue(stepDownColor),
+        ).toBe(debugColor);
+      }
+    } finally {
+      setDensityDebugMode(false);
+      style.remove();
+    }
   });
 });

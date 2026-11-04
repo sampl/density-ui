@@ -2,9 +2,45 @@ import { render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import * as React from "react";
 import { describe, expect, it } from "vitest";
-import { Separator } from "../../index";
+import { Separator, setDensityDebugMode } from "../../index";
 
 describe("Separator", () => {
+  it("colors horizontal and vertical hairlines in debug mode", () => {
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "src/react/components/Separator/Separator.css",
+      "utf8",
+    );
+    document.head.append(style);
+
+    try {
+      render(
+        <>
+          <Separator render={<hr />} />
+          <Separator orientation="vertical" />
+        </>,
+      );
+      const separators = screen.getAllByRole("separator");
+      const backgrounds = () =>
+        separators.map((separator) => getComputedStyle(separator).background);
+      const normal = backgrounds();
+      expect(normal).toEqual(
+        separators.map(() => "var(--dn-color-border-translucent)"),
+      );
+
+      setDensityDebugMode(true);
+      expect(backgrounds()).toEqual(
+        separators.map(() => "var(--dn-color-debug)"),
+      );
+
+      setDensityDebugMode(false);
+      expect(backgrounds()).toEqual(normal);
+    } finally {
+      setDensityDebugMode(false);
+      style.remove();
+    }
+  });
+
   it("renders a horizontal separator with the separator presentation by default", () => {
     render(<Separator />);
 

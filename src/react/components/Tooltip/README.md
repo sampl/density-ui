@@ -8,3 +8,4 @@ Brief contextual descriptions for controls.
 
 - Tooltip owns a fixed, theme-aware pill popup surface rather than exposing depth.
 - Tooltip text uses the surrounding size scope's one-step-down typography.
+- Visual debug mode colors the popup outline and text red.

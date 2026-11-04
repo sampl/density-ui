@@ -1,8 +1,42 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Stat } from "../../index";
+import { setDensityDebugMode, Stat } from "../../index";
 
 describe("Stat", () => {
+  it("colors neutral and semantic values and units in debug mode", () => {
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "src/react/components/Stat/Stat.css",
+      "utf8",
+    );
+    document.head.append(style);
+
+    try {
+      render(
+        <>
+          <Stat value="8" unit="ms" />
+          <Stat color="warning" value="2" unit="requests" />
+        </>,
+      );
+      const elements = ["8", "ms", "2", "requests"].map((text) =>
+        screen.getByText(text),
+      );
+      const colors = () =>
+        elements.map((element) => getComputedStyle(element).color);
+      const normal = colors();
+
+      setDensityDebugMode(true);
+      expect(colors()).toEqual(elements.map(() => "var(--dn-color-debug)"));
+
+      setDensityDebugMode(false);
+      expect(colors()).toEqual(normal);
+    } finally {
+      setDensityDebugMode(false);
+      style.remove();
+    }
+  });
+
   it("applies density size to label, value, and unit", () => {
     render(<Stat label="Revenue" unit="USD" value="$42k" size="xl" />);
 

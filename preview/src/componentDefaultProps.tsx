@@ -1,4 +1,11 @@
-import { Button, Input, Skeleton, Toggle, View } from "density-ui/react";
+import {
+  Button,
+  CanvasOverlay,
+  Input,
+  Skeleton,
+  Toggle,
+  View,
+} from "density-ui/react";
 
 export const selectionItems = [
   { value: "first", label: "First" },
@@ -29,6 +36,20 @@ export default function getComponentDefaultProps(
   const button = <button type="button">Open</button>;
   const onChange = () => {};
   switch (id) {
+    case "canvas":
+      return {
+        overlays: (
+          <CanvasOverlay position="top-left" padding>
+            <Skeleton style={{ width: 72 }} />
+          </CanvasOverlay>
+        ),
+        style: {
+          width: 240,
+          height: 140,
+        },
+      };
+    case "canvas-overlay":
+      return { children: <Skeleton style={{ width: 72 }} /> };
     case "accordion":
       return {
         items: [
@@ -348,6 +369,12 @@ export default function getComponentDefaultProps(
       };
     case "indicator":
       return {};
+    case "map-compass":
+      return { angle: 45, label: "Map bearing" };
+    case "map-location-dot":
+      return { label: "Current location" };
+    case "map-scale":
+      return { metersPerPixel: 2 };
     case "legend":
       return {
         items: [

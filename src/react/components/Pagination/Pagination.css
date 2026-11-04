@@ -16,3 +16,7 @@
 .dn-base-ui-pagination__status {
   white-space: nowrap;
 }
+
+:where([data-dn-debug-mode]) .dn-base-ui-pagination {
+  color: var(--dn-color-debug) !important;
+}

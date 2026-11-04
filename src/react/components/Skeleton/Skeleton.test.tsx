@@ -2,7 +2,7 @@ import { render } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import * as React from "react";
 import { describe, expect, it } from "vitest";
-import { Skeleton, type SkeletonProps } from "../../index";
+import { setDensityDebugMode, Skeleton, type SkeletonProps } from "../../index";
 
 describe("Skeleton", () => {
   it("renders as a decorative, static placeholder by default", () => {
@@ -37,6 +37,32 @@ describe("Skeleton", () => {
     expect(
       readFileSync("./src/react/components/Skeleton/Skeleton.css", "utf8"),
     ).toContain("background: var(--dn-color-skeleton-translucent);");
+  });
+
+  it("outlines placeholders that inherit their size in debug mode", () => {
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "src/react/components/Skeleton/Skeleton.css",
+      "utf8",
+    );
+    document.head.append(style);
+
+    try {
+      const ref = React.createRef<HTMLSpanElement>();
+      render(<Skeleton ref={ref} />);
+      const skeleton = ref.current!;
+      const debugOutline = "1px solid var(--dn-color-debug)";
+
+      expect(skeleton.hasAttribute("data-dn-size")).toBe(false);
+      expect(getComputedStyle(skeleton).outline).not.toBe(debugOutline);
+      setDensityDebugMode(true);
+      expect(getComputedStyle(skeleton).outline).toBe(debugOutline);
+      setDensityDebugMode(false);
+      expect(getComputedStyle(skeleton).outline).not.toBe(debugOutline);
+    } finally {
+      setDensityDebugMode(false);
+      style.remove();
+    }
   });
 
   it("forwards its ref and native span attributes", () => {

@@ -82,3 +82,12 @@
 .dn-base-ui-switch-label {
   min-width: 0;
 }
+
+:where([data-dn-debug-mode]) .dn-base-ui-switch-label {
+  color: var(--dn-color-debug) !important;
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-switch-track,
+:where([data-dn-debug-mode]) .dn-base-ui-switch-thumb {
+  outline: 1px solid var(--dn-color-debug) !important;
+}

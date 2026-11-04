@@ -1,0 +1,59 @@
+.dn-base-ui-map-compass {
+  display: inline-flex;
+  inline-size: calc(var(--dn-size-current-height) * 1.5);
+  aspect-ratio: 1;
+  flex: none;
+  vertical-align: middle;
+}
+
+.dn-base-ui-map-compass[role="slider"] {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.dn-base-ui-map-compass[role="slider"]:active {
+  cursor: grabbing;
+}
+
+.dn-base-ui-map-compass:focus-visible {
+  outline: 2px solid var(--dn-color-focus);
+  outline-offset: 2px;
+}
+
+.dn-base-ui-map-compass svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.dn-base-ui-map-compass-face {
+  fill: var(--dn-color-surface);
+  stroke: var(--dn-color-border-strong);
+}
+
+.dn-base-ui-map-compass-ticks {
+  stroke: var(--dn-color-border-strong);
+  stroke-linecap: round;
+}
+
+.dn-base-ui-map-compass-north {
+  fill: var(--dn-color-map-compass-north);
+}
+
+.dn-base-ui-map-compass-south {
+  fill: var(--dn-color-text-secondary);
+}
+
+.dn-base-ui-map-compass-pivot {
+  fill: var(--dn-color-surface);
+}
+
+:where([data-dn-debug-mode])
+  :is(.dn-base-ui-map-compass-face, .dn-base-ui-map-compass-ticks) {
+  stroke: var(--dn-color-debug) !important;
+}
+
+:where([data-dn-debug-mode])
+  :is(.dn-base-ui-map-compass-north, .dn-base-ui-map-compass-south) {
+  fill: var(--dn-color-debug) !important;
+}

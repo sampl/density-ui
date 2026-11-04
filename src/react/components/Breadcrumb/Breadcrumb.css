@@ -16,7 +16,7 @@
   display: contents;
 }
 .dn-base-ui-breadcrumb .dn-base-ui-breadcrumb-label {
-  color: var(--dn-color-text);
+  color: inherit;
   font-family: var(--dn-font-family);
   font-size: var(--dn-size-current-font);
   font-style: inherit;

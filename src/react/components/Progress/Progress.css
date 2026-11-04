@@ -52,3 +52,16 @@
   background: transparent;
   outline: 1px solid var(--dn-color-border-strong);
 }
+
+:where([data-dn-debug-mode]) .dn-base-ui-progress-label,
+:where([data-dn-debug-mode]) .dn-base-ui-progress-value {
+  color: var(--dn-color-debug);
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-progress-track {
+  outline: 1px solid var(--dn-color-debug) !important;
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-progress-indicator {
+  background-color: var(--dn-color-debug) !important;
+}

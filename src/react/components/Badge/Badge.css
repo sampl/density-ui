@@ -59,3 +59,7 @@
   border-color: var(--dn-color-current-surface-border);
   color: var(--dn-color-current-surface-foreground);
 }
+
+:where([data-dn-debug-mode]) .dn-base-ui-badge {
+  color: var(--dn-color-debug) !important;
+}

@@ -1,0 +1,55 @@
+---
+title: MapCompass
+description: Show a map bearing and optionally let users rotate it.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import MapCompassExample from "@/components/examples/components/map-compass/MapCompassExample";
+import MapCompassRotateExample from "@/components/examples/components/map-compass/MapCompassRotateExample";
+import MapCompassSizeExample from "@/components/examples/components/map-compass/MapCompassSizeExample";
+import mapCompassExampleCode from "@/components/examples/components/map-compass/MapCompassExample.tsx?raw";
+import mapCompassRotateExampleCode from "@/components/examples/components/map-compass/MapCompassRotateExample.tsx?raw";
+import mapCompassSizeExampleCode from "@/components/examples/components/map-compass/MapCompassSizeExample.tsx?raw";
+
+# MapCompass
+
+MapCompass displays a bearing in degrees clockwise from north. Pass the map's current bearing as `angle`. Use `label` to give the compass a more specific accessible name.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MapCompassExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={mapCompassExampleCode} />
+
+## Rotation
+
+Pass `onRotate` to make the compass interactive. Update the map bearing when the callback fires and pass the current value back as `angle`.
+
+Drag around the dial to change the bearing. With the compass focused, use the arrow keys to step by 1°, Page Up and Page Down to step by 15°, and Home and End to move to 0° and 359°.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MapCompassRotateExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={mapCompassRotateExampleCode} />
+
+## Size
+
+MapCompass inherits the surrounding Density size unless you set `size` explicitly.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MapCompassSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={mapCompassSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="MapCompass" />
+</Fragment>
+</DocsTabs>

@@ -8,12 +8,12 @@
   min-width: var(--anchor-width);
   max-width: min(24rem, calc(100vw - 2rem));
   padding: calc(
-    var(--dn-size-current-height) * 0.1875 * var(--dn-padding-factor)
+    var(--dn-size-current-height) * 0.125 * var(--dn-padding-factor)
   );
   color: var(--dn-color-text);
   background: var(--dn-color-surface);
   font-family: var(--dn-font-family);
-  max-height: min(20rem, calc(100vh - 2rem));
+  max-height: min(20rem, calc(100vh - 2rem), var(--available-height));
   overflow-y: auto;
   overscroll-behavior: contain;
 }

@@ -1,3 +1,5 @@
+export { default as MapExplorerExample } from "./MapExplorerExample";
+export { default as DesignEditorExample } from "./DesignEditorExample";
 export { default as AiChatAppExample } from "./AiChatAppExample";
 export { default as ContentDashboardExample } from "./ContentDashboardExample";
 export { default as DawExample } from "./DawExample";

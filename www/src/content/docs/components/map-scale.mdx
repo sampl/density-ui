@@ -1,0 +1,77 @@
+---
+title: MapScale
+description: Show the ground distance represented by a map scale bar.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import MapScaleEmphasisExample from "@/components/examples/components/map-scale/MapScaleEmphasisExample";
+import MapScaleExample from "@/components/examples/components/map-scale/MapScaleExample";
+import MapScaleSizeExample from "@/components/examples/components/map-scale/MapScaleSizeExample";
+import MapScaleUnitsExample from "@/components/examples/components/map-scale/MapScaleUnitsExample";
+import MapScaleWidthExample from "@/components/examples/components/map-scale/MapScaleWidthExample";
+import mapScaleEmphasisExampleCode from "@/components/examples/components/map-scale/MapScaleEmphasisExample.tsx?raw";
+import mapScaleExampleCode from "@/components/examples/components/map-scale/MapScaleExample.tsx?raw";
+import mapScaleSizeExampleCode from "@/components/examples/components/map-scale/MapScaleSizeExample.tsx?raw";
+import mapScaleUnitsExampleCode from "@/components/examples/components/map-scale/MapScaleUnitsExample.tsx?raw";
+import mapScaleWidthExampleCode from "@/components/examples/components/map-scale/MapScaleWidthExample.tsx?raw";
+
+# MapScale
+
+MapScale converts ground resolution into a labeled distance bar. Pass the number of meters represented by one CSS pixel as `metersPerPixel`. Update it when the map's ground resolution changes.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MapScaleExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={mapScaleExampleCode} />
+
+## Units
+
+MapScale uses meters and kilometers by default. Set `units="imperial"` to show feet and miles. Keep passing meters per CSS pixel in either mode.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MapScaleUnitsExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={mapScaleUnitsExampleCode} />
+
+## Maximum width
+
+Set `maxWidth` to limit the bar width in CSS pixels. It defaults to 120. MapScale chooses a round distance that fits within that width.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MapScaleWidthExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={mapScaleWidthExampleCode} />
+
+## Size
+
+The monospaced label aligns with the start of the bar and uses text one step smaller than the specified or inherited Density size. The bar width follows the ground resolution.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MapScaleSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={mapScaleSizeExampleCode} />
+
+## Emphasis
+
+Set `emphasis` to control the color of the label and bar. MapScale inherits the surrounding emphasis when omitted.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MapScaleEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={mapScaleEmphasisExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="MapScale" />
+</Fragment>
+</DocsTabs>

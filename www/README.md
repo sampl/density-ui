@@ -44,6 +44,7 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 
 - Example components live in `src/components/examples`, split into `styles` for raw Density CSS style demos and `components` for `density-ui/react` component docs.
 - Component demos live in a kebab-case folder named for their documented component, while reusable chart data lives in `components/charts`.
+- Canvas opens with a layer selector at the upper left and grouped zoom controls at the lower right of a dotted surface. Its overlay demo shows a button at all nine positions.
 - Examples use `View` directly for left-aligned columns and centered wrapping rows; specialized layouts stay local to the example.
 - The Introduction uses focused, stacked component examples: equivalent toolbars across the size scale, simple form groups across emphasis levels, and semantic-color toolbars for normal, destructive, warning, and success states.
 - A final mixed component group conveys the breadth of the library, followed by a dense table-and-chart visualization.
@@ -55,7 +56,7 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 - Accordion, Heading, Alert, Toast, and ListItem slot examples show the same trailing content with and without leading icons, in both the gallery and copyable documentation examples.
 - `examples` and the `density-ui/react` preview are internal development dashboards, not public destinations.
 
-- Full app examples can be marked as secret in the examples registry.
+- Full app examples can be marked as secret in the examples registry. Map explorer and design editor are currently secret, like the audio workstation.
 - Secret examples stay out of public navigation, the carousel, the examples index, and generated detail routes unless the local show-secret constant is forced on for review.
 
 - Full app examples use the public `density-ui/react` chart, timeline, content, badge, and label components so their data displays, activity streams, rich text previews, and status labels share the same responsive, accessible, theme-aware behavior as component documentation.
@@ -75,7 +76,7 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 
 - Individual component pages put the page title and summary above a Docs/API tab strip.
 - Docs is the default panel and contains all examples and h2 sections; API contains only the props table without a heading.
-- All 65 component API tabs render generated `density-ui/react/component-api` metadata through `ComponentApiTable`, rather than hand-authored tables. Metadata stays behind this separate public entrypoint so ordinary component imports do not load documentation assets.
+- Component API tabs render generated `density-ui/react/component-api` metadata through `ComponentApiTable`. Metadata stays behind this separate public entrypoint so ordinary component imports do not load documentation assets.
 - The page table of contents lists Docs h2s only.
 
 - Component docs begin with the idiomatic simplest controlled example for the component.

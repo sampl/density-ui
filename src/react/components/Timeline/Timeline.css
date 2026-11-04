@@ -89,3 +89,19 @@
 .dn-base-ui-timeline-item[data-dn-color] .dn-base-ui-timeline-title {
   color: var(--dn-color-current-foreground);
 }
+
+:where([data-dn-debug-mode])
+  :is(
+    .dn-base-ui-timeline-item,
+    .dn-base-ui-timeline-title,
+    .dn-base-ui-timeline-marker,
+    .dn-base-ui-timeline-marker > .dn-base-ui-indicator
+  ) {
+  color: var(--dn-color-debug) !important;
+}
+
+:where([data-dn-debug-mode])
+  .dn-base-ui-timeline--show-hairline
+  .dn-base-ui-timeline-item:not(:last-child)::before {
+  background: var(--dn-color-debug);
+}

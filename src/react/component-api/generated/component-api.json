@@ -549,6 +549,76 @@
       "passthrough": { "sources": ["native"] }
     },
     {
+      "name": "Canvas",
+      "props": [
+        {
+          "name": "background",
+          "required": false,
+          "type": "CanvasBackground",
+          "values": ["dots", "grid"],
+          "defaultValue": "\"dots\"",
+          "description": "Adds a decorative SVG pattern behind the scene. Defaults to dots. Use null for a plain surface."
+        },
+        {
+          "name": "depth",
+          "required": false,
+          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
+          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "defaultValue": "\"2\"",
+          "description": "Sets the Density surface depth. Defaults to depth 2.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+        },
+        {
+          "name": "overlays",
+          "required": false,
+          "type": "ReactNode",
+          "description": "CanvasOverlay elements to display above the scene. Direct overlays with the same position stack vertically in order."
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "CanvasOverlay",
+      "props": [
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "description": "Adds the standard Density inset when true. Defaults to false.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        {
+          "name": "position",
+          "required": false,
+          "type": "CanvasOverlayPosition",
+          "values": [
+            "center",
+            "top-left",
+            "top",
+            "top-right",
+            "left",
+            "right",
+            "bottom-left",
+            "bottom",
+            "bottom-right"
+          ],
+          "defaultValue": "\"top-left\"",
+          "description": "Anchors the surface to one of the nine positions within the Canvas."
+        },
+        {
+          "name": "surface",
+          "required": false,
+          "type": "CanvasOverlaySurface",
+          "values": ["solid", "translucent", "transparent"],
+          "defaultValue": "\"solid\"",
+          "description": "Uses an opaque surface, a frosted backdrop, or a fully transparent overlay."
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
       "name": "ChatInput",
       "props": [
         {
@@ -1642,6 +1712,126 @@
         }
       ],
       "passthrough": { "sources": ["native"] }
+    },
+    {
+      "name": "MapCompass",
+      "props": [
+        {
+          "name": "angle",
+          "required": true,
+          "type": "number",
+          "description": "The current map bearing, in degrees clockwise from north."
+        },
+        { "name": "className", "required": false, "type": "string" },
+        {
+          "name": "label",
+          "required": false,
+          "type": "string",
+          "defaultValue": "\"Compass\"",
+          "description": "The accessible name. Defaults to Compass."
+        },
+        {
+          "name": "onRotate",
+          "required": false,
+          "type": "(angle: number) => void",
+          "description": "Receives the requested bearing when the user drags the dial or uses the keyboard. Omit for a read-only compass."
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "description": "Sets the compass size. Inherits the surrounding Density size when omitted."
+        },
+        { "name": "style", "required": false, "type": "CSSProperties" }
+      ]
+    },
+    {
+      "name": "MapLocationDot",
+      "props": [
+        {
+          "name": "accuracyRadius",
+          "required": false,
+          "type": "number",
+          "defaultValue": "0",
+          "description": "Radius of the accuracy ring in CSS pixels. Omit to hide the ring."
+        },
+        { "name": "className", "required": false, "type": "string" },
+        {
+          "name": "label",
+          "required": false,
+          "type": "string",
+          "defaultValue": "\"Current location\"",
+          "description": "The accessible name. Defaults to Current location."
+        },
+        {
+          "name": "pulsing",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "description": "Shows a pulse around the dot and respects the user's reduced-motion preference."
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "description": "Sets the dot size. Inherits the surrounding Density size when omitted."
+        },
+        { "name": "style", "required": false, "type": "CSSProperties" }
+      ]
+    },
+    {
+      "name": "MapScale",
+      "props": [
+        { "name": "className", "required": false, "type": "string" },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "description": "Sets the label and bar foreground. Inherits the surrounding Density emphasis when omitted.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "maxWidth",
+          "required": false,
+          "type": "number",
+          "defaultValue": "120",
+          "description": "The maximum width of the scale bar in CSS pixels. Defaults to 120."
+        },
+        {
+          "name": "metersPerPixel",
+          "required": true,
+          "type": "number",
+          "description": "The number of ground meters represented by one CSS pixel at the scale bar's position."
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "description": "Sets the Density size scope. The label is one size step smaller than the local or inherited size.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        { "name": "style", "required": false, "type": "CSSProperties" },
+        {
+          "name": "units",
+          "required": false,
+          "type": "\"metric\" | \"imperial\"",
+          "values": ["metric", "imperial"],
+          "defaultValue": "\"metric\"",
+          "description": "Shows meters and kilometers in metric mode, or feet and miles in imperial mode. Defaults to metric."
+        }
+      ]
     },
     {
       "name": "Navigation",
@@ -3167,6 +3357,12 @@
       "code": "function-or-object-prop",
       "component": "MacTrafficLights",
       "prop": "onZoom",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "MapCompass",
+      "prop": "onRotate",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     },
     {

@@ -1,9 +1,51 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Popover } from "../../index";
+import { Popover, PreviewCard, setDensityDebugMode } from "../../index";
 
 describe("Popover", () => {
+  it.each([
+    { Overlay: Popover, name: "Popover", className: "popover" },
+    { Overlay: PreviewCard, name: "PreviewCard", className: "preview-card" },
+  ])(
+    "colors the $name popup text and outline in debug mode",
+    ({ Overlay, name, className }) => {
+      const style = document.createElement("style");
+      style.textContent = readFileSync(
+        `src/react/components/${name}/${name}.css`,
+        "utf8",
+      );
+      document.head.append(style);
+
+      try {
+        render(
+          <Overlay open trigger={<a href="#details">Open details</a>}>
+            <p>Project details</p>
+          </Overlay>,
+        );
+        const content = screen.getByText("Project details");
+        const popup = content.closest(`.dn-base-ui-${className}-popup`)!;
+        const appearance = () => [
+          getComputedStyle(popup).color,
+          getComputedStyle(popup).outline,
+          getComputedStyle(content).color,
+        ];
+        const normal = appearance();
+        const color = "var(--dn-color-debug)";
+
+        setDensityDebugMode(true);
+        expect(appearance()).toEqual([color, `1px solid ${color}`, color]);
+
+        setDensityDebugMode(false);
+        expect(appearance()).toEqual(normal);
+      } finally {
+        setDensityDebugMode(false);
+        style.remove();
+      }
+    },
+  );
+
   it.each([
     [undefined, null],
     [false, "false"],

@@ -11,3 +11,7 @@
   width: calc(var(--dn-size-current-gap) * 1.2);
   height: calc(var(--dn-size-current-gap) * 1.2);
 }
+
+:where([data-dn-debug-mode]) .dn-base-ui-indicator {
+  color: var(--dn-color-debug) !important;
+}

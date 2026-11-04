@@ -1,0 +1,4 @@
+:where([data-dn-debug-mode] .dn-base-ui-chat-input)::placeholder {
+  color: var(--dn-color-debug) !important;
+  opacity: 1;
+}

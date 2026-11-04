@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { Tabs } from "../../index";
+import { setDensityDebugMode, Tabs } from "../../index";
 
 const items = [
   { id: "overview", label: "Overview" },
@@ -11,6 +11,32 @@ const items = [
 const tabsStyles = readFileSync("./src/react/components/Tabs/Tabs.css", "utf8");
 
 describe("Tabs", () => {
+  it("colors only the selected underline in debug mode", () => {
+    const style = document.createElement("style");
+    style.textContent = tabsStyles;
+    document.head.append(style);
+
+    try {
+      render(<Tabs items={items} tabStyle="underline" value="overview" />);
+      const underlines = () =>
+        screen
+          .getAllByRole("tab")
+          .map((tab) =>
+            getComputedStyle(tab).getPropertyValue("border-block-end-color"),
+          );
+      const normal = underlines();
+
+      setDensityDebugMode(true);
+      expect(underlines()).toEqual(["var(--dn-color-debug)", normal[1]]);
+
+      setDensityDebugMode(false);
+      expect(underlines()).toEqual(normal);
+    } finally {
+      setDensityDebugMode(false);
+      style.remove();
+    }
+  });
+
   it("uses step-down color for standalone slot icons", () => {
     expect(tabsStyles).toMatch(
       /\.dn-base-ui-tabs-start > svg,\s*\.dn-base-ui-tabs-end > svg\s*\{[^}]*color: var\(--dn-color-text-step-down\);/s,

@@ -19,6 +19,11 @@
   padding: 0;
 }
 
+:where([data-dn-debug-mode]) .dn-base-ui-tooltip-popup {
+  color: var(--dn-color-debug) !important;
+  outline: 1px solid var(--dn-color-debug) !important;
+}
+
 .dn-base-ui-tooltip-arrow {
   fill: var(--dn-color-surface-hover);
 }

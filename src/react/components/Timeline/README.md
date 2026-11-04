@@ -9,3 +9,4 @@ Ordered events and activity history.
 - Timeline renders ordered item data with title, optional detail, optional metadata, optional semantic `color`, and optional start/end slots.
 - An item's `childrenStart` replaces its default size-aware `Indicator`; set `showHairline` to connect markers vertically.
 - On neutral items, standalone SVG icons that follow the text color use one lower neutral contrast step in either slot. On status items, the marker keeps its neutral secondary foreground and trailing icons follow the status foreground.
+- Visual debug mode colors event text, markers, and connecting lines red.

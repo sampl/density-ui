@@ -1,0 +1,65 @@
+---
+title: MapLocationDot
+description: Mark the user's current location on a map.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import MapLocationDotAccuracyExample from "@/components/examples/components/map-location-dot/MapLocationDotAccuracyExample";
+import MapLocationDotExample from "@/components/examples/components/map-location-dot/MapLocationDotExample";
+import MapLocationDotPulsingExample from "@/components/examples/components/map-location-dot/MapLocationDotPulsingExample";
+import MapLocationDotSizeExample from "@/components/examples/components/map-location-dot/MapLocationDotSizeExample";
+import mapLocationDotAccuracyExampleCode from "@/components/examples/components/map-location-dot/MapLocationDotAccuracyExample.tsx?raw";
+import mapLocationDotExampleCode from "@/components/examples/components/map-location-dot/MapLocationDotExample.tsx?raw";
+import mapLocationDotPulsingExampleCode from "@/components/examples/components/map-location-dot/MapLocationDotPulsingExample.tsx?raw";
+import mapLocationDotSizeExampleCode from "@/components/examples/components/map-location-dot/MapLocationDotSizeExample.tsx?raw";
+
+# MapLocationDot
+
+MapLocationDot marks the user's current location. Center the dot over the map's projected coordinates. Its accessible name defaults to “Current location” and can be set with `label`.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MapLocationDotExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={mapLocationDotExampleCode} />
+
+## Accuracy radius
+
+Set `accuracyRadius` in CSS pixels to show the area around the reported location. If the device reports accuracy in meters, divide it by the map's meters per CSS pixel.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MapLocationDotAccuracyExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={mapLocationDotAccuracyExampleCode} />
+
+## Pulsing
+
+Set `pulsing` to draw attention to the marker. The pulse respects the user's reduced-motion preference.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MapLocationDotPulsingExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={mapLocationDotPulsingExampleCode} />
+
+## Size
+
+MapLocationDot inherits the surrounding Density size unless you set `size` explicitly.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MapLocationDotSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={mapLocationDotSizeExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="MapLocationDot" />
+</Fragment>
+</DocsTabs>

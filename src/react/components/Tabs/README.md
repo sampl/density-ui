@@ -11,3 +11,4 @@ Selectable sections and document navigation.
 - The selected block tab receives Tabs' depth, which defaults to `1`, so it can join the matching surface without giving inactive tabs a surface.
 - Standalone SVG icons that follow the text color use one lower neutral contrast step in either slot. Disabled tabs and primary button-style tabs use the control foreground for their icons.
 - Use `value` and `onValueChange`, and omit item content for document navigation.
+- Visual debug mode colors the selected underline red.

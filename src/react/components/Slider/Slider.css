@@ -75,3 +75,16 @@
   width: max(0.125rem, calc(var(--dn-size-current-height) * 0.12));
   height: 100%;
 }
+
+:where([data-dn-debug-mode]) .dn-base-ui-slider-value {
+  color: var(--dn-color-debug);
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-slider-track,
+:where([data-dn-debug-mode]) .dn-base-ui-slider-thumb {
+  outline: 1px solid var(--dn-color-debug) !important;
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-slider-indicator {
+  background-color: var(--dn-color-debug) !important;
+}

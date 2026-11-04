@@ -62,6 +62,14 @@ export type {
   ButtonGroupProps,
   ButtonGroupSize,
 } from "./components/ButtonGroup/ButtonGroup";
+export { Canvas } from "./components/Canvas/Canvas";
+export type { CanvasBackground, CanvasProps } from "./components/Canvas/Canvas";
+export { CanvasOverlay } from "./components/CanvasOverlay/CanvasOverlay";
+export type {
+  CanvasOverlayPosition,
+  CanvasOverlayProps,
+  CanvasOverlaySurface,
+} from "./components/CanvasOverlay/CanvasOverlay";
 export { Breadcrumb } from "./components/Breadcrumb/Breadcrumb";
 export type {
   BreadcrumbItem,
@@ -205,6 +213,12 @@ export type {
   MacTrafficLightsProps,
   MacTrafficLightsVariant,
 } from "./components/MacTrafficLights/MacTrafficLights";
+export { MapCompass } from "./components/MapCompass/MapCompass";
+export type { MapCompassProps } from "./components/MapCompass/MapCompass";
+export { MapLocationDot } from "./components/MapLocationDot/MapLocationDot";
+export type { MapLocationDotProps } from "./components/MapLocationDot/MapLocationDot";
+export { MapScale } from "./components/MapScale/MapScale";
+export type { MapScaleProps } from "./components/MapScale/MapScale";
 export { Window } from "./components/Window/Window";
 export type { WindowPadding, WindowProps } from "./components/Window/Window";
 export { Tabs } from "./components/Tabs/Tabs";

@@ -1,9 +1,57 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { AlertDialog } from "../../index";
+import { AlertDialog, Dialog, setDensityDebugMode } from "../../index";
 
 describe("AlertDialog", () => {
+  it.each([
+    { Modal: AlertDialog, role: "alertdialog", name: "AlertDialog" },
+    { Modal: Dialog, role: "dialog", name: "Dialog" },
+  ])(
+    "colors $name popup content and outline in debug mode",
+    ({ Modal, role, name }) => {
+      const style = document.createElement("style");
+      style.textContent = [
+        `src/react/components/${name}/${name}.css`,
+        "src/react/components/Heading/Heading.css",
+      ]
+        .map((file) => readFileSync(file, "utf8"))
+        .join("\n");
+      document.head.append(style);
+
+      try {
+        render(
+          <Modal open title="Delete project" subtitle="Confirm your choice">
+            <p>Project data will be removed.</p>
+          </Modal>,
+        );
+        const popup = screen.getByRole(role, { name: "Delete project" });
+        const title = screen.getByText("Delete project");
+        const subtitle = screen.getByText("Confirm your choice");
+        const body = screen.getByText("Project data will be removed.");
+        const color = "var(--dn-color-debug)";
+        const appearance = () => [
+          getComputedStyle(popup).color,
+          getComputedStyle(popup).outline,
+          getComputedStyle(body).color,
+        ];
+        const normal = appearance();
+
+        setDensityDebugMode(true);
+        expect(appearance()).toEqual([color, `1px solid ${color}`, color]);
+        expect(getComputedStyle(title.parentElement!).color).toBe("inherit");
+        expect(getComputedStyle(subtitle.parentElement!).color).toBe(color);
+
+        setDensityDebugMode(false);
+        expect(appearance()).toEqual(normal);
+      } finally {
+        setDensityDebugMode(false);
+        style.remove();
+      }
+    },
+  );
+
   it("opens and closes AlertDialog through supplied form actions", async () => {
     const user = userEvent.setup();
 

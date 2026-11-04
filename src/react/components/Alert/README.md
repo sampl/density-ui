@@ -11,3 +11,4 @@ Set `color` to `destructive`, `warning`, or `success` for semantic status feedba
 
 - Message content fills the space between optional leading and trailing slots. Omitting a leading icon leaves no empty slot or extra gap, and trailing actions stay aligned to the edge.
 - Standalone SVG icons that follow the text color are one neutral contrast step below the alert's emphasis in either slot. Alerts with a status color use their surface foreground for these icons.
+- Visual debug mode colors the alert content and perimeter red, including alerts with a status color.

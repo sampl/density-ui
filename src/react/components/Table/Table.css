@@ -44,3 +44,17 @@
 .dn-base-ui-table[data-dn-row-hover] tbody tr:hover {
   background: var(--dn-color-surface-hover);
 }
+
+:where([data-dn-debug-mode]) :is(.dn-base-ui-table, .dn-base-ui-table th) {
+  color: var(--dn-color-debug) !important;
+}
+
+:where([data-dn-debug-mode])
+  :is(.dn-base-ui-table thead tr, .dn-base-ui-table[data-dn-dividers] tr + tr) {
+  border-color: var(--dn-color-debug);
+}
+
+:where([data-dn-debug-mode])
+  .dn-base-ui-table-wrapper[data-dn-border="border"] {
+  outline-color: var(--dn-color-debug);
+}

@@ -13,6 +13,11 @@
   padding: 0;
 }
 
+:where([data-dn-debug-mode]) .dn-base-ui-preview-card-popup {
+  color: var(--dn-color-debug) !important;
+  outline: 1px solid var(--dn-color-debug) !important;
+}
+
 .dn-base-ui-preview-card-dismiss {
   position: absolute;
   top: var(--dn-size-current-gap);

@@ -1,6 +1,7 @@
 import { fireEvent, render, waitFor } from "@testing-library/react";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ScrollArea } from "../../index";
+import { ScrollArea, setDensityDebugMode } from "../../index";
 
 describe("ScrollArea", () => {
   it("hides scrollbars until hover by default", () => {
@@ -23,6 +24,61 @@ describe("ScrollArea", () => {
         ".dn-base-ui-scroll-area-scrollbar-always",
       ),
     ).not.toBeNull();
+  });
+
+  it("outlines both scrollbars only in debug mode", async () => {
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "src/react/components/ScrollArea/ScrollArea.css",
+      "utf8",
+    );
+    document.head.append(style);
+
+    try {
+      const { container, getByText } = render(
+        <ScrollArea orientation="both" scrollbarVisibility="always">
+          <div>Scrollable content</div>
+        </ScrollArea>,
+      );
+      const viewport = getByText("Scrollable content").closest(
+        ".dn-base-ui-scroll-area-viewport",
+      )!;
+      Object.defineProperties(viewport, {
+        clientHeight: { configurable: true, value: 100 },
+        clientWidth: { configurable: true, value: 100 },
+        getAnimations: { configurable: true, value: () => [] },
+        scrollHeight: { configurable: true, value: 400 },
+        scrollWidth: { configurable: true, value: 400 },
+      });
+      fireEvent.scroll(viewport);
+
+      const scrollbars = await waitFor(() => {
+        const elements = container.querySelectorAll(
+          ".dn-base-ui-scroll-area-scrollbar",
+        );
+        expect(elements).toHaveLength(2);
+        return [...elements];
+      });
+      expect(
+        scrollbars.map((bar) => bar.getAttribute("data-orientation")),
+      ).toEqual(["vertical", "horizontal"]);
+      const outline = "1px solid var(--dn-color-debug)";
+      for (const bar of scrollbars) {
+        expect(getComputedStyle(bar).outline).not.toBe(outline);
+      }
+      setDensityDebugMode(true);
+      for (const bar of scrollbars) {
+        expect(getComputedStyle(bar).outline).toBe(outline);
+        expect(getComputedStyle(bar).outlineOffset).toBe("-1px");
+      }
+      setDensityDebugMode(false);
+      for (const bar of scrollbars) {
+        expect(getComputedStyle(bar).outline).not.toBe(outline);
+      }
+    } finally {
+      setDensityDebugMode(false);
+      style.remove();
+    }
   });
 
   it("anchors the viewport to the bottom when requested", async () => {

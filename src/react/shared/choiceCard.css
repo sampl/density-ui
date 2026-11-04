@@ -30,3 +30,7 @@
   background-color: var(--dn-color-surface-active);
   outline-color: var(--dn-color-accent-active);
 }
+
+:where([data-dn-debug-mode]) [data-dn-choice-card] {
+  outline-color: var(--dn-color-debug) !important;
+}

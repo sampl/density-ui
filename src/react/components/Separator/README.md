@@ -10,3 +10,4 @@ Visual and semantic division between content.
 - Its component-local styling renders identically on a generic element and a native `hr`, so consumers can choose either semantic element without changing the divider color.
 - Optional named padding adds space on both sides of the line: vertical space for horizontal separators, horizontal space for vertical separators. It defaults to none; sizes run from 2xs through 3xl, with lg adding 1rem per side.
 - Spacing uses outer margins so the divider stays a 1px hairline.
+- Visual debug mode colors the divider red.
