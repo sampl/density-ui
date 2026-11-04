@@ -131,6 +131,12 @@
     "./core.css": "./dist/core.css",
     "./react.css": "./dist/react.css",
     "./themes/density-modern.css": "./dist/themes/density-modern.css",
-    "./themes/density-acid.css": "./dist/themes/density-acid.css"
+    "./themes/density-acid.css": "./dist/themes/density-acid.css",
+    "./themes/density-one-dark.css": "./dist/themes/density-one-dark.css",
+    "./themes/density-solarized.css": "./dist/themes/density-solarized.css",
+    "./themes/density-gruvbox.css": "./dist/themes/density-gruvbox.css",
+    "./themes/density-dracula.css": "./dist/themes/density-dracula.css",
+    "./themes/density-catppuccin.css": "./dist/themes/density-catppuccin.css",
+    "./themes/density-nord.css": "./dist/themes/density-nord.css"
   }
 }

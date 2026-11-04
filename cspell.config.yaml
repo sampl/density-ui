@@ -12,17 +12,21 @@ words:
   - Arakis
   - Astra
   - Barle
+  - Catppuccin
   - Combobox
   - Greptile
+  - Gruvbox
   - IHDR
   - Keanu
   - Lagerfeld
   - Lolla
   - Mateo
+  - Nord
   - Northstar
   - Okafor
   - Pagefind
   - Priya
+  - Schoonover
   - Segoe
   - Theo
   - Unstar
@@ -53,6 +57,7 @@ words:
   - navigations
   - networkidle
   - nums
+  - nvim
   - packability
   - playwright
   - pressable

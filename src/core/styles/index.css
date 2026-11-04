@@ -8,6 +8,12 @@
 /* Built-in themes */
 @import "../themes/density-modern.css";
 @import "../themes/density-acid.css";
+@import "../themes/density-one-dark.css";
+@import "../themes/density-solarized.css";
+@import "../themes/density-gruvbox.css";
+@import "../themes/density-dracula.css";
+@import "../themes/density-catppuccin.css";
+@import "../themes/density-nord.css";
 
 /* Core */
 @import "./internal.css";

@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { densityThemes } from "../src/core/themes.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 process.chdir(root);
@@ -61,8 +62,8 @@ await build({
 await cp("dist/.core-css/core.css", "dist/core.css");
 await rm("dist/.core-css", { recursive: true });
 await mkdir("dist/themes", { recursive: true });
-for (const name of ["density-modern", "density-acid"])
-  await cp(`src/core/themes/${name}.css`, `dist/themes/${name}.css`);
+for (const { id } of densityThemes)
+  await cp(`src/core/themes/${id}.css`, `dist/themes/${id}.css`);
 run("pnpm", ["exec", "tsc", "--project", "tsconfig.build.json"]);
 // The framework-neutral helpers and lint plugins are authored ESM with hand-written declarations.
 for (const [source, target] of [

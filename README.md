@@ -26,7 +26,7 @@ export function Search() {
 }
 ```
 
-Core-only applications import `density-ui/core.css` and optionally `density-ui/core`. Core imports do not load React, component code, browser globals, or lint tools. JavaScript imports never apply the global reset implicitly. The global stylesheet includes the normalize reset, Modern and Acid themes, shared mechanics, and primitives. React CSS contains component anatomy styles. Check integration with existing global styles, nested theme scopes, and portals; size and emphasis do not inherit across portals.
+Core-only applications import `density-ui/core.css` and optionally `density-ui/core`. Core imports do not load React, component code, browser globals, or lint tools. JavaScript imports never apply the global reset implicitly. The global stylesheet includes the normalize reset, built-in themes, shared mechanics, and primitives. React CSS contains component anatomy styles. Check integration with existing global styles, nested theme scopes, and portals; size and emphasis do not inherit across portals.
 
 Native links inside a Density theme, color mode, or depth scope inherit the surrounding text color and keep their browser underline and focus indicator. Custom link styles can override the inherited color.
 
@@ -38,7 +38,7 @@ Use explicit entrypoints; there is no root component barrel.
 - `density-ui/react`: components, props, chart types, and browser-safe helpers.
 - `density-ui/react/component-api`: version-matching metadata, annotations, and adapters.
 - `density-ui/themes`: theme metadata.
-- `density-ui/themes/density-modern.css` and `density-ui/themes/density-acid.css`: standalone theme tokens.
+- `density-ui/themes/density-{theme}.css`: standalone theme tokens for `modern`, `acid`, `one-dark`, `solarized`, `gruvbox`, `dracula`, `catppuccin`, and `nord`.
 - `density-ui/variables` and `density-ui/theme-check`: token registries and theme validation.
 - `density-ui/eslint/core` and `density-ui/eslint/react`: optional ESLint plugins.
 - `density-ui/stylelint`: optional Stylelint plugin.
@@ -122,7 +122,7 @@ Apps consume compiled exports; rebuild the package after source changes. Dev/bui
 
 - `build:package` cleans the generated distribution, checks metadata freshness, builds ESM with Vite 7, emits declarations with TypeScript, prepares separate stylesheets and tooling assets, and checks exports and preview types. Component-local source CSS is extracted into the React stylesheet; compiled JavaScript must not load private CSS files. Preserve core CSS order and zero-specificity selectors, custom properties, and overlay styles when changing extraction.
 - Keep framework boundaries intact: core stays React-free at runtime, browser entrypoints avoid Node-only imports, and ordinary component imports exclude metadata and lint initialization. CSS is side-effectful; preserve JavaScript tree shaking when adding initialization.
-- Allowlist compiled output, the consumer README and skill, and required third-party notices. Exclude supporting projects, source, tests, fixtures, internal docs, maintainer scripts, caches, machine paths, and source maps. Keep Density's current unlicensed position and notices for included normalize CSS.
+- Allowlist compiled output, the consumer README and skill, and required third-party notices. Exclude supporting projects, source, tests, fixtures, internal docs, maintainer scripts, caches, machine paths, and source maps. Density remains unlicensed and ships the upstream copyright notices and MIT terms for the included normalize CSS and adapted editor palettes in [Third-party notices](THIRD_PARTY_NOTICES.md). Include the applicable notices when distributing the theme CSS separately.
 - `pack:local` performs one canonical build and inspects the actual versioned archive. It refuses to overwrite an existing filename. Keep the root package private; local packing requires no registry publication or install-time build.
 - Archives and adjacent release/verification records live under ignored `artifacts/packages/`. Each delivery records its version, source commit and working-tree state, checksum, validation results, dependency graph, and representative JS/CSS sizes. The archive bytes, rather than the build folder alone, are the delivered contract.
 - Before delivering a new version, run `pnpm validate`, `pnpm build:apps`, and `pnpm pack:local`, then install Chromium with `pnpm exec playwright install chromium` and run `pnpm test:package`. An existing immutable archive can be retested without repacking; bump the version before creating a replacement snapshot.
@@ -153,6 +153,8 @@ Packaging and delivery:
 
 Frameworks and tooling:
 
+- Make explicit light and dark mode overrides inside nested named themes use the nearest theme palette. Overlapping selectors can currently resolve by stylesheet order. Verify nested scopes in either order and preserve the supported browser range.
+- Make explicit themes and color modes on the document root take precedence over Modern's default palette.
 - Expose reusable custom-style lint rules and a preset through the public Density tooling so examples and consumer apps share the same checks and documented exceptions.
 - Add Next.js App Router/RSC or other framework adapters only when a consumer needs them, with deliberate client boundaries, directive preservation, CSS rules, and framework-specific tests. CommonJS and broader SSR support also need their own verification.
 - Consider new lint presets and automatic initialization or extraction CLIs only as separately implemented and documented features; no such commands are available today.

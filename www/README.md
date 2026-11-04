@@ -34,6 +34,7 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 - **Blog** (`/blog/`) contains draft and published long-form posts about dense user-interface design.
 - **Installation** (`/docs/introduction/installation/`) walks users through downloading a verified GitHub Actions artifact, installing it, and checking their setup.
 - **Configuration** (`/docs/introduction/configuration/`) explains scoped Density CSS property customization, links to the complete `theme.css` reference, and shows how to build custom components with the attribute API.
+- Interactive documentation examples let readers compare Modern, Acid, One Dark, Solarized, Gruvbox, Dracula, Catppuccin, and Nord in light and dark modes.
 - **Foundations** (`/docs/foundations/`) documents React component size, color, and emphasis props.
 - **Advanced** (`/docs/advanced/`, Beta) documents Density CSS attributes for color, depth, border, radius, shadow, emphasis, size, typography, clickable and typable field states, and contextual reveal behavior.
 - **Components** (`/docs/components/`) lists built components alphabetically by display name, with compact, non-interactive previews that fit on mobile. The component index supplies membership, names, categories, aliases, and routes for the public catalog, as well as membership and names for the internal preview. Component docs provide card descriptions. The catalog uses the table-of-contents space for three cards per row on wide desktop screens.

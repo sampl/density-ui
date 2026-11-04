@@ -20,9 +20,10 @@ const expectNoMatch = (source, pattern, description) => {
   }
 };
 
-const wrapper = await readPackageFile(
-  "src/components/InteractiveExampleWrapper.astro",
-);
+const [wrapper, siteLayout] = await Promise.all([
+  readPackageFile("src/components/InteractiveExampleWrapper.astro"),
+  readPackageFile("src/layouts/SiteLayout.astro"),
+]);
 const consumers = await Promise.all(
   [
     "src/components/website/CardLink.astro",
@@ -43,8 +44,13 @@ expectMatch(
 );
 expectMatch(
   wrapper,
-  /import \{ densityThemes \} from "density-ui\/themes"[\s\S]*density-ui\/themes\/density-modern\.css[\s\S]*density-ui\/themes\/density-acid\.css/,
-  "imports the public Density theme metadata and CSS entries",
+  /import \{ densityThemes \} from "density-ui\/themes"/,
+  "imports the public Density theme metadata",
+);
+expectMatch(
+  siteLayout,
+  /import "density-ui\/core\.css"/,
+  "loads the built-in theme styles through the site layout",
 );
 expectMatch(
   wrapper,

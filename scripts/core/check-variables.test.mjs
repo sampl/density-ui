@@ -15,6 +15,7 @@ import {
   validateVariables,
 } from "./check-variables.mjs";
 import densityStylelintRule from "../../src/core/tooling/stylelint-density-colors.mjs";
+import { densityThemes } from "../../src/core/themes.mjs";
 import {
   inspectDensityTheme,
   validateDensityTheme,
@@ -60,7 +61,10 @@ test("reports definition-only variables without failing validation", async () =>
 test("every built-in theme exactly matches the theme registry", async () => {
   const themes = await inspectThemes();
 
-  assert.equal(themes.length, 2);
+  assert.deepEqual(
+    themes.map(({ sourceFile }) => path.basename(sourceFile, ".css")).sort(),
+    densityThemes.map(({ id }) => id).sort(),
+  );
   for (const { report } of themes) {
     assert.deepEqual(report.undocumentedDeclarations, []);
     assert.deepEqual(report.imaginaryVariables, []);

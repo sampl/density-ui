@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import {
   mkdir,
   mkdtemp,
+  readFile,
   rename,
   rm,
   symlink,
@@ -20,7 +21,7 @@ import { densityThemes } from "density-ui/themes";
 import { validateDensityTheme } from "density-ui/theme-check";
 import { densityThemeVariableNames } from "density-ui/variables";
 
-test("publishes lint plugins through supported package exports", () => {
+test("publishes lint plugins and theme metadata through supported exports", () => {
   assert.deepEqual(Object.keys(densityEslintPlugin.rules), [
     "no-rogue-inline-style-tokens",
     "no-ui-text-style-overrides",
@@ -30,6 +31,12 @@ test("publishes lint plugins through supported package exports", () => {
   assert.deepEqual(densityThemes, [
     { id: "density-modern", name: "Modern" },
     { id: "density-acid", name: "Acid" },
+    { id: "density-one-dark", name: "One Dark" },
+    { id: "density-solarized", name: "Solarized" },
+    { id: "density-gruvbox", name: "Gruvbox" },
+    { id: "density-dracula", name: "Dracula" },
+    { id: "density-catppuccin", name: "Catppuccin" },
+    { id: "density-nord", name: "Nord" },
   ]);
   assert.deepEqual(
     validateDensityTheme(
@@ -41,7 +48,7 @@ test("publishes lint plugins through supported package exports", () => {
   );
 });
 
-test("packed package resolves both lint-plugin exports for a consumer", async () => {
+test("packed package provides lint plugins, theme stylesheets, and third-party notices", async () => {
   const packageDirectory = path.resolve(
     path.dirname(fileURLToPath(import.meta.url)),
     "../..",
@@ -75,6 +82,12 @@ test("packed package resolves both lint-plugin exports for a consumer", async ()
     );
 
     execFileSync("tar", ["-xzf", archivePath], { cwd: temporaryDirectory });
+    assert.deepEqual(
+      await readFile(
+        path.join(temporaryDirectory, "package", "THIRD_PARTY_NOTICES.md"),
+      ),
+      await readFile(path.join(packageDirectory, "THIRD_PARTY_NOTICES.md")),
+    );
     await mkdir(consumerNodeModulesDirectory, { recursive: true });
     await symlink(
       path.join(packageDirectory, "node_modules", "stylelint"),
@@ -88,13 +101,19 @@ test("packed package resolves both lint-plugin exports for a consumer", async ()
     await writeFile(
       path.join(temporaryDirectory, "consumer.mjs"),
       [
+        'import { access, readFile } from "node:fs/promises";',
         'import eslintPlugin from "density-ui/eslint/core";',
         'import stylelintPlugin from "density-ui/stylelint";',
         'import { densityThemes } from "density-ui/themes";',
         'import { validateDensityTheme } from "density-ui/theme-check";',
         'import { densityThemeVariableNames } from "density-ui/variables";',
         "validateDensityTheme(':root { ' + densityThemeVariableNames.map((name) => name + ': initial;').join(' ') + ' }');",
-        "if (!eslintPlugin.rules || !stylelintPlugin.ruleName || densityThemes.length !== 2) process.exit(1);",
+        "if (!eslintPlugin.rules || !stylelintPlugin.ruleName) process.exit(1);",
+        'const coreCss = await readFile(new URL(import.meta.resolve("density-ui/core.css")), "utf8");',
+        "for (const { id } of densityThemes) {",
+        "  await access(new URL(import.meta.resolve(`density-ui/themes/${id}.css`)));",
+        '  if (!coreCss.includes(`[data-dn-theme=${id}]`) && !coreCss.includes(`[data-dn-theme="${id}"]`)) throw new Error(`Theme missing from core.css: ${id}`);',
+        "}",
       ].join("\n"),
     );
 
