@@ -10,6 +10,7 @@ import {
   Panel,
   Separator,
   Select,
+  Tabs,
   Toolbar,
   View,
   type ChatMessageAuthor,
@@ -19,6 +20,7 @@ import { useId, useState } from "react";
 import {
   Cloud,
   Copy,
+  FileText,
   Folder,
   GitBranch,
   Laptop,
@@ -26,7 +28,6 @@ import {
   MessageSquarePlus,
   MoreHorizontal,
   PanelRight,
-  Pencil,
   Plug,
   Plus,
   Search,
@@ -35,6 +36,16 @@ import {
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
+import "./document-tabs.css";
+
+const documentTabs = [
+  {
+    id: "launch-plan",
+    label: "Launch plan",
+    childrenStart: <FileText aria-hidden="true" size={16} />,
+    dismissable: true,
+  },
+];
 
 const actionRows: Array<{ label: string; icon: LucideIcon }> = [
   { label: "New chat", icon: MessageSquarePlus },
@@ -273,6 +284,14 @@ export default function AiChatAppExample() {
                       size={16}
                       strokeWidth={1.75}
                     />
+                  </Button>
+                  <Button
+                    type="button"
+                    aria-label="Share"
+                    emphasis="ghost-primary"
+                    square
+                  >
+                    <Share2 aria-hidden="true" size={16} strokeWidth={1.75} />
                   </Button>
                   <Button
                     type="button"
@@ -520,27 +539,33 @@ export default function AiChatAppExample() {
             padding={false}
             style={styles.notebookPanel}
           >
-            <Toolbar
-              aria-label="Notebook toolbar"
-              size="sm"
-              childrenStart={
-                <Button type="button" emphasis="ghost-primary" size="sm">
-                  Notebook
-                </Button>
-              }
-              childrenEnd={
-                <Panel aria-label="Notebook tools" orientation="horizontal">
-                  <Button type="button" emphasis="primary" size="sm">
-                    <Share2 aria-hidden="true" size={14} strokeWidth={1.75} />
-                    Share
-                  </Button>
-                  <Button type="button" emphasis="secondary" size="sm">
-                    <Pencil aria-hidden="true" size={14} strokeWidth={1.75} />
-                    Edit
-                  </Button>
-                </Panel>
-              }
-            />
+            <View
+              className="document-tab-strip"
+              orientation="horizontal"
+              align="center"
+              gap="xs"
+              depth="2"
+              padding={false}
+            >
+              <Tabs
+                className="document-tabs"
+                listProps={{ "aria-label": "Document tabs" }}
+                value="launch-plan"
+                items={documentTabs}
+                tabStyle="button"
+                gap="xs"
+                size="md"
+                padding={false}
+              />
+              <Button
+                aria-label="New tab"
+                emphasis="ghost-secondary"
+                size="md"
+                square
+              >
+                <Plus aria-hidden="true" size={16} />
+              </Button>
+            </View>
             <Panel scroll padding={false} style={styles.notebookPreview}>
               <Content as="article" size="sm" style={styles.notebookArticle}>
                 <View

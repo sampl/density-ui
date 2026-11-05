@@ -287,7 +287,6 @@ const styles = {
     display: "grid",
     gridTemplateRows: "auto minmax(0, 1fr) auto auto",
     aspectRatio: "16 / 9",
-    padding: "1rem 1rem 0",
   },
   grid: {
     gridTemplateColumns: "12rem minmax(16rem, 1fr) 11rem",

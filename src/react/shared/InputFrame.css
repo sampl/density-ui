@@ -24,7 +24,7 @@
   /* Preserve the input's preferred width when the layout sizes to its content. */
   flex: 1 1 auto;
   align-self: stretch;
-  min-width: 0;
+  min-width: 2ch;
   width: auto;
   height: auto;
   padding-inline: 0;

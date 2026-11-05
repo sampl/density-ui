@@ -12,6 +12,7 @@ import TabsContentExample from "@/components/examples/components/tabs/TabsConten
 import TabsEmphasisExample from "@/components/examples/components/tabs/TabsEmphasisExample";
 import TabsSizeExample from "@/components/examples/components/tabs/TabsSizeExample";
 import TabsOrientationExample from "@/components/examples/components/tabs/TabsOrientationExample";
+import TabsScrollableExample from "@/components/examples/components/tabs/TabsScrollableExample";
 import TabsGapExample from "@/components/examples/components/tabs/TabsGapExample";
 import TabsPaddingExample from "@/components/examples/components/tabs/TabsPaddingExample";
 import TabsTabStyleExample from "@/components/examples/components/tabs/TabsTabStyleExample";
@@ -22,6 +23,7 @@ import tabsContentExampleCode from "@/components/examples/components/tabs/TabsCo
 import tabsEmphasisExampleCode from "@/components/examples/components/tabs/TabsEmphasisExample.tsx?raw";
 import tabsSizeExampleCode from "@/components/examples/components/tabs/TabsSizeExample.tsx?raw";
 import tabsOrientationExampleCode from "@/components/examples/components/tabs/TabsOrientationExample.tsx?raw";
+import tabsScrollableExampleCode from "@/components/examples/components/tabs/TabsScrollableExample.tsx?raw";
 import tabsGapExampleCode from "@/components/examples/components/tabs/TabsGapExample.tsx?raw";
 import tabsPaddingExampleCode from "@/components/examples/components/tabs/TabsPaddingExample.tsx?raw";
 import tabsTabStyleExampleCode from "@/components/examples/components/tabs/TabsTabStyleExample.tsx?raw";
@@ -81,6 +83,16 @@ Vertical tabs place the tab list beside the selected panel.
 </InteractiveExampleWrapper>
 
 <CodeBlock code={tabsOrientationExampleCode} />
+
+## Scrolling
+
+Set `scrollable` to use Density's ScrollArea for the tab list. Constrain the available width for horizontal tabs or the height for vertical tabs. Tab panels stay outside the scroll area.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TabsScrollableExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tabsScrollableExampleCode} />
 
 ## Tab style
 

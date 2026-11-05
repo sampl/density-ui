@@ -43,6 +43,10 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.stock-trading-widget {
+  height: 100%;
+}
+
 @container stock-trading (width < 56rem) {
   .stock-trading-shell {
     aspect-ratio: auto;

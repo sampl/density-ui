@@ -757,18 +757,16 @@ export default function IdeExample() {
               gap="none"
               style={styles.editorTabsBar}
             >
-              <div style={styles.tabStrip}>
-                <Tabs
-                  tabStyle="block"
-                  aria-label="Open buffers"
-                  padding={false}
-                  value={selectedEditorTab}
-                  onValueChange={setSelectedEditorTab}
-                  onItemDismiss={dismissEditorTab}
-                  listProps={{ style: styles.pageTabs }}
-                  items={editorTabs}
-                />
-              </div>
+              <Tabs
+                tabStyle="block"
+                aria-label="Open buffers"
+                padding={false}
+                scrollable
+                value={selectedEditorTab}
+                onValueChange={setSelectedEditorTab}
+                onItemDismiss={dismissEditorTab}
+                items={editorTabs}
+              />
               <View
                 align="center"
                 gap="2xs"
@@ -914,7 +912,7 @@ export default function IdeExample() {
                     type="button"
                     aria-label="New terminal"
                     size="sm"
-                    emphasis="ghost-primary"
+                    emphasis="ghost-secondary"
                     square
                   >
                     <Plus aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -923,7 +921,7 @@ export default function IdeExample() {
                     type="button"
                     aria-label="Split terminal"
                     size="sm"
-                    emphasis="ghost-primary"
+                    emphasis="ghost-secondary"
                     square
                   >
                     <SplitSquareHorizontal
@@ -936,7 +934,7 @@ export default function IdeExample() {
                     type="button"
                     aria-label="Kill terminal"
                     size="sm"
-                    emphasis="ghost-primary"
+                    emphasis="ghost-secondary"
                     square
                   >
                     <Trash2 aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -945,7 +943,7 @@ export default function IdeExample() {
                     type="button"
                     aria-label="Terminal layout"
                     size="sm"
-                    emphasis="ghost-primary"
+                    emphasis="ghost-secondary"
                     square
                   >
                     <Columns2 aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -954,7 +952,7 @@ export default function IdeExample() {
                     type="button"
                     aria-label="More terminal actions"
                     size="sm"
-                    emphasis="ghost-primary"
+                    emphasis="ghost-secondary"
                     square
                   >
                     <Ellipsis aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -1126,6 +1124,7 @@ export default function IdeExample() {
                   defaultValue="Turn this into a launch checklist"
                   emphasis="ghost-primary"
                   size="sm"
+                  submitEmphasis="primary"
                   optionsContent={
                     <View
                       align="center"
@@ -1137,6 +1136,7 @@ export default function IdeExample() {
                       <Select
                         aria-label="Model"
                         defaultValue="sonnet"
+                        emphasis="ghost-tertiary"
                         size="sm"
                         items={[
                           { value: "sonnet", label: "Sonnet" },
@@ -1189,28 +1189,27 @@ export default function IdeExample() {
                 </View>
               </View>
             }
-            childrenEnd={
-              <Bell aria-label="Notifications" size={14} strokeWidth={1.75} />
-            }
             childrenMiddle={
+              <View
+                layout="flex"
+                style={styles.inlineLayout}
+                orientation="horizontal"
+                align="center"
+                gap="xs"
+                padding={false}
+              >
+                <CircleX aria-hidden="true" size={14} strokeWidth={1.75} />
+                <Label size="xs">0</Label>
+                <TriangleAlert
+                  aria-hidden="true"
+                  size={14}
+                  strokeWidth={1.75}
+                />
+                <Label size="xs">5</Label>
+              </View>
+            }
+            childrenEnd={
               <>
-                <View
-                  layout="flex"
-                  style={styles.inlineLayout}
-                  orientation="horizontal"
-                  align="center"
-                  gap="xs"
-                  padding={false}
-                >
-                  <CircleX aria-hidden="true" size={14} strokeWidth={1.75} />
-                  <Label size="xs">0</Label>
-                  <TriangleAlert
-                    aria-hidden="true"
-                    size={14}
-                    strokeWidth={1.75}
-                  />
-                  <Label size="xs">5</Label>
-                </View>
                 <View
                   layout="flex"
                   style={styles.inlineLayout}
@@ -1233,6 +1232,7 @@ export default function IdeExample() {
                   <Database aria-hidden="true" size={14} strokeWidth={1.75} />
                   <Label size="xs">Connect</Label>
                 </View>
+                <Bell aria-label="Notifications" size={14} strokeWidth={1.75} />
               </>
             }
           />
@@ -1296,15 +1296,6 @@ const styles = {
   editorTabsBar: {
     gridTemplateColumns: "minmax(0, 1fr) auto",
     borderBottom: "1px solid var(--dn-color-border)",
-  },
-  tabStrip: {
-    minWidth: 0,
-    overflowX: "auto",
-    overflowY: "hidden",
-  },
-  pageTabs: {
-    width: "max-content",
-    maxWidth: "none",
   },
   tabActions: {
     flex: "0 0 auto",

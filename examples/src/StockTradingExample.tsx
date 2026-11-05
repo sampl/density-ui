@@ -301,7 +301,11 @@ export default function StockTradingExample() {
               className="stock-trading-widgets"
             >
               <form aria-label="Order ticket">
-                <Panel border="border" depth="2">
+                <Panel
+                  border="border"
+                  depth="2"
+                  className="stock-trading-widget"
+                >
                   <View
                     className="stock-trading-order-fields"
                     layout="grid"
@@ -330,7 +334,12 @@ export default function StockTradingExample() {
                 </Panel>
               </form>
               <section aria-label="Breaking">
-                <Panel border="border" depth="2" style={styles.newsCard}>
+                <Panel
+                  border="border"
+                  depth="2"
+                  className="stock-trading-widget"
+                  style={styles.newsCard}
+                >
                   <Label as="strong" size="sm">
                     Aster expands data center routing deal
                   </Label>

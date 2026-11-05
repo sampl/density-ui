@@ -13,6 +13,7 @@ export type SliderProps = React.ComponentPropsWithoutRef<
   hint?: React.ReactNode;
   errorMessage?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
+  showFill?: boolean;
   showValue?: boolean;
   valueLabel?: React.ReactNode;
   size?: SliderSize;
@@ -28,6 +29,7 @@ export const Slider = React.forwardRef<
     hint,
     errorMessage,
     fieldOrientation,
+    showFill = true,
     showValue = false,
     valueLabel,
     size,
@@ -57,7 +59,9 @@ export const Slider = React.forwardRef<
               className="dn-base-ui-slider-track"
               data-dn-radius="sm"
             >
-              <BaseSlider.Indicator className="dn-base-ui-slider-indicator" />
+              {showFill ? (
+                <BaseSlider.Indicator className="dn-base-ui-slider-indicator" />
+              ) : null}
               <BaseSlider.Thumb
                 className="dn-base-ui-slider-thumb"
                 data-dn-radius="full"

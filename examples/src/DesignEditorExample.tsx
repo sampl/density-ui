@@ -4,9 +4,9 @@ import {
   ButtonGroup,
   Canvas,
   CanvasOverlay,
+  Close,
   Field,
   Indicator,
-  Input,
   Label,
   ListItem,
   NumberInput,
@@ -14,6 +14,7 @@ import {
   ScrollArea,
   Select,
   Separator,
+  Textarea,
   Toggle,
   ToggleGroup,
   Tree,
@@ -24,6 +25,7 @@ import {
   ChevronsDownUp,
   Circle,
   Ellipsis,
+  Eye,
   Folder,
   Frame,
   Globe,
@@ -320,7 +322,46 @@ function SectionHeader({
   );
 }
 
+function PaintRow({
+  color,
+  kind,
+  children,
+}: {
+  color: string;
+  kind: "Fill" | "Stroke";
+  children?: ReactNode;
+}) {
+  const name = kind.toLowerCase();
+  return (
+    <View
+      className="design-example-paint-row"
+      orientation="horizontal"
+      align="center"
+      padding={false}
+      size="sm"
+    >
+      <Button square emphasis="ghost-secondary" aria-label={`Hide ${name}`}>
+        <Eye aria-hidden="true" size={14} />
+      </Button>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+        <rect width="16" height="16" rx="2" fill={color} />
+      </svg>
+      <Textarea
+        aria-label={`${kind} color`}
+        className="design-example-paint-color"
+        value={color}
+        rows={1}
+        readOnly
+      />
+      {children}
+      <Close emphasis="ghost-secondary" aria-label={`Remove ${name}`} />
+    </View>
+  );
+}
+
 export default function DesignEditorExample() {
+  const exportLabelId = useId();
+
   return (
     <Panel
       aria-label="Design editor example"
@@ -567,7 +608,7 @@ export default function DesignEditorExample() {
                 emphasis="ghost-primary"
                 aria-label="Present design"
               >
-                <Play size={15} />
+                <Play aria-hidden="true" size={15} fill="currentColor" />
               </Button>
               <View
                 orientation="horizontal"
@@ -688,39 +729,74 @@ export default function DesignEditorExample() {
           <Separator />
           <Panel role="group" aria-label="Fill">
             <SectionHeader title="Fill" addLabel="Add fill" />
-            <Input
-              size="sm"
-              aria-label="Fill color"
-              value="Surface / Primary"
-              readOnly
-            />
+            <PaintRow kind="Fill" color="#B6C6D3" />
           </Panel>
           <Separator />
           <Panel role="group" aria-label="Stroke">
             <SectionHeader title="Stroke" addLabel="Add stroke" />
-            <Label emphasis="ghost-secondary" size="sm">
-              No stroke
-            </Label>
+            <PaintRow kind="Stroke" color="#293E50">
+              <NumberInput
+                aria-label="Stroke width"
+                className="design-example-stroke-width"
+                size="sm"
+                value={1}
+                onValueChange={() => {}}
+                readOnly
+                childrenEnd="px"
+              />
+            </PaintRow>
           </Panel>
           <Separator />
           <Panel role="group" aria-label="Effects">
             <SectionHeader title="Effects" addLabel="Add effect" />
-            <Label emphasis="ghost-secondary" size="sm">
+            <Label emphasis="ghost-tertiary" size="sm">
               No effects
             </Label>
           </Panel>
           <Separator />
           <Panel role="group" aria-label="Export">
             <Label title>Export</Label>
-            <Field label="Format" orientation="horizontal" size="sm">
-              <Select
-                aria-label="Export format"
+            {[1, 2].map((scale) => (
+              <View
+                key={scale}
+                className="design-example-export-row"
+                layout="grid"
+                align="center"
+                padding={false}
                 size="sm"
-                value="png"
-                readOnly
-                items={[{ value: "png", label: "PNG" }]}
-              />
-            </Field>
+              >
+                <Label hidden id={`${exportLabelId}-format-${scale}`}>
+                  Export format {scale}
+                </Label>
+                <Select
+                  aria-labelledby={`${exportLabelId}-format-${scale}`}
+                  value="png"
+                  readOnly
+                  items={[
+                    { value: "png", label: "PNG" },
+                    { value: "jpg", label: "JPG" },
+                    { value: "svg", label: "SVG" },
+                  ]}
+                />
+                <Label hidden id={`${exportLabelId}-scale-${scale}`}>
+                  Export scale {scale}
+                </Label>
+                <Select
+                  aria-labelledby={`${exportLabelId}-scale-${scale}`}
+                  value={String(scale)}
+                  readOnly
+                  items={[
+                    { value: "1", label: "1x" },
+                    { value: "2", label: "2x" },
+                    { value: "3", label: "3x" },
+                  ]}
+                />
+                <Close
+                  emphasis="ghost-secondary"
+                  aria-label={`Remove export ${scale}`}
+                />
+              </View>
+            ))}
             <Button size="sm" emphasis="secondary">
               Export Desktop
             </Button>

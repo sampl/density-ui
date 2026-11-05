@@ -1,6 +1,7 @@
 import {
   AreaChart,
   Avatar,
+  BarChart,
   Button,
   Indicator,
   Histogram,
@@ -186,6 +187,10 @@ const serviceRows = [
 ];
 
 const p95LatencySamples = p95LatencySeries.map(({ y }) => y);
+const serviceLatencyData = serviceRows.map(({ service, latency }) => ({
+  label: service,
+  value: Number.parseInt(latency, 10),
+}));
 
 const errorSourceData = [
   { label: "Application", value: 42 },
@@ -323,7 +328,7 @@ export default function MetricsDashboardExample() {
                     animate
                     size="xs"
                     emphasis="secondary"
-                    height={300}
+                    height={100}
                     style={styles.chart}
                     yDomain="data"
                     childrenEnd={
@@ -363,6 +368,16 @@ export default function MetricsDashboardExample() {
                         ))}
                       </ToggleGroup>
                     }
+                  />
+                  <BarChart
+                    aria-label="P95 latency by service in milliseconds"
+                    title="P95 latency by service"
+                    color="chart-2"
+                    data={serviceLatencyData}
+                    animate
+                    size="xs"
+                    emphasis="secondary"
+                    height={100}
                   />
                   <Table
                     size="sm"

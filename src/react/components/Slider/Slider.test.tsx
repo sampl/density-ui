@@ -53,6 +53,26 @@ describe("Slider", () => {
         ?.getAttribute("data-orientation"),
     ).toBe("vertical");
   });
+
+  it("keeps the rail, thumb, and value when the fill is hidden", () => {
+    render(
+      <Slider
+        label="Zoom"
+        orientation="vertical"
+        showFill={false}
+        value={50}
+        onValueChange={() => {}}
+      />,
+    );
+
+    const slider = screen.getByRole("slider", { name: "Zoom" });
+    const root = slider.closest(".dn-base-ui-slider");
+
+    expect(slider.getAttribute("value")).toBe("50");
+    expect(root?.querySelector(".dn-base-ui-slider-track")).toBeTruthy();
+    expect(root?.querySelector(".dn-base-ui-slider-thumb")).toBeTruthy();
+    expect(root?.querySelector(".dn-base-ui-slider-indicator")).toBeNull();
+  });
 });
 
 it("keeps the thumb visible above a contrasting rail", () => {

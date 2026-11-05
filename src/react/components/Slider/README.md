@@ -7,6 +7,7 @@ Choosing a numeric value from a range.
 ## Implementation details
 
 - Slider uses private control anatomy styles, with a visible full-span rail and centered thumb.
+- Set `showFill={false}` to hide the active fill while keeping the rail and thumb visible.
 - It defaults to a horizontal rail.
 - Set `orientation="vertical"` to render a tall, narrow control that fills its available height.
 - Give the slider or its containing layout a definite height when using the vertical orientation.

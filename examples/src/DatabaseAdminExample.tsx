@@ -1,4 +1,5 @@
 import {
+  Avatar,
   Button,
   FormActions,
   Indicator,
@@ -35,6 +36,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
+import profilePhoto from "./assets/sampl.webp?url";
 
 function createTableItem(
   id: string,
@@ -313,6 +315,15 @@ function DatabaseContextBar() {
               })}
             </ol>
           </nav>
+        }
+        childrenEnd={
+          <Avatar
+            role="img"
+            aria-label="Sam Pierce Lolla"
+            alt="Sam Pierce Lolla"
+            fallback="SPL"
+            src={profilePhoto}
+          />
         }
       />
     </header>
@@ -667,7 +678,7 @@ export default function DatabaseAdminExample() {
               style={styles.properties}
             >
               <ScrollArea>
-                <View gap="sm" padding={false}>
+                <View gap="sm">
                   {customerFields.map(({ key, label }) =>
                     key === "plan" || key === "status" ? (
                       <Select

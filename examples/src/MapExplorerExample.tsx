@@ -5,7 +5,6 @@ import {
   Canvas,
   CanvasOverlay,
   Input,
-  ListItem,
   MapCompass,
   MapLocationDot,
   MapScale,
@@ -13,6 +12,7 @@ import {
   Select,
   Slider,
   Tabs,
+  Timeline,
   View,
 } from "density-ui/react";
 import {
@@ -112,38 +112,47 @@ export default function MapExplorerExample() {
         gap="xl"
         className="map-example-sidebar"
       >
-        <Tabs
-          aria-label="Places"
-          value="saved"
-          tabStyle="underline"
+        <View
+          orientation="horizontal"
+          align="center"
+          justify="between"
           padding={false}
-          items={[
-            { id: "saved", label: "Saved" },
-            { id: "recent", label: "Recent" },
-          ]}
-        />
-        {savedPlaces.map(([name, category, detail, status, color]) => (
-          <ListItem
-            as="div"
-            key={name}
-            title={name}
-            childrenEnd={
-              <Badge color={color} emphasis="secondary" size="xs">
-                {status}
-              </Badge>
-            }
-            subtitle={
+        >
+          <Tabs
+            aria-label="Places"
+            value="saved"
+            tabStyle="underline"
+            padding={false}
+            items={[
+              { id: "saved", label: "Saved" },
+              { id: "recent", label: "Recent" },
+            ]}
+          />
+          <Button aria-label="New route" emphasis="secondary" square>
+            <Plus aria-hidden="true" size={16} />
+          </Button>
+        </View>
+        <Timeline
+          aria-label="Saved places list"
+          size="sm"
+          showHairline
+          items={savedPlaces.map(([name, category, detail, status, color]) => ({
+            id: name,
+            title: name,
+            detail: (
               <>
                 {category}
                 <br />
                 {detail}
               </>
-            }
-          />
-        ))}
-        <View padding={false} className="spatial-example-bottom">
-          <Button>New Route</Button>
-        </View>
+            ),
+            childrenEnd: (
+              <Badge color={color} emphasis="secondary" size="xs">
+                {status}
+              </Badge>
+            ),
+          }))}
+        />
       </Panel>
       <Canvas
         aria-label="Harbor district map"
@@ -246,6 +255,7 @@ export default function MapExplorerExample() {
                   aria-labelledby={zoomLabelId}
                   className="map-example-zoom-slider"
                   orientation="vertical"
+                  showFill={false}
                   value={50}
                 />
                 <Button

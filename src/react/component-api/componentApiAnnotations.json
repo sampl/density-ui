@@ -698,6 +698,9 @@
       "padding": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       },
+      "scrollable": {
+        "description": "Lets the tab list scroll in its orientation while keeping tab panels outside the scroll area."
+      },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
     },
     "requirements": {

@@ -11,6 +11,7 @@ import type {
 } from "../../../core/index";
 import "./Tabs.css";
 import { Close } from "../Close/Close";
+import { ScrollArea } from "../ScrollArea/ScrollArea";
 
 export type TabsItem = {
   id: string;
@@ -41,6 +42,7 @@ export type TabsProps = Omit<
   gap?: DensityGap;
   orientation?: DensityOrientation;
   padding?: DensityPadding;
+  scrollable?: boolean;
   size?: DensitySize;
   tabStyle?: TabsTabStyle;
   listProps?: Omit<React.HTMLAttributes<HTMLDivElement>, "children">;
@@ -87,6 +89,7 @@ export const Tabs = React.forwardRef<
     gap,
     orientation = "horizontal",
     padding = true,
+    scrollable = false,
     size,
     tabStyle = "button",
     listProps,
@@ -215,7 +218,16 @@ export const Tabs = React.forwardRef<
       {...rootProps}
       data-dn-gap={hasContent ? gap : undefined}
     >
-      {tabList}
+      {scrollable ? (
+        <ScrollArea
+          className="dn-base-ui-tabs-scroll-area"
+          orientation={orientation}
+        >
+          {tabList}
+        </ScrollArea>
+      ) : (
+        tabList
+      )}
       {items.map((item) =>
         item.content != null ? (
           <BaseTabs.Panel

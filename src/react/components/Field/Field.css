@@ -43,6 +43,7 @@
 
 .dn-base-ui-field-control {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: calc(var(--dn-size-current-gap) * 0.75);
   min-width: 0;
 }

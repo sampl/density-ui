@@ -32,6 +32,7 @@ import gmailIcon from "./assets/browser/gmail.ico?url";
 import nyc311Icon from "./assets/browser/nyc-311.ico?url";
 import profilePhoto from "./assets/sampl.webp?url";
 import "./web-browser.css";
+import "./document-tabs.css";
 
 const siteArtwork = {
   notes: <path d="M5 5h10v2H7v2h6v2H7v4H5z" />,
@@ -126,7 +127,7 @@ export default function WebBrowserExample() {
       className="web-browser"
     >
       <View
-        className="web-browser-tab-strip"
+        className="document-tab-strip web-browser-tab-strip"
         orientation="horizontal"
         align="center"
         gap="xs"
@@ -135,7 +136,7 @@ export default function WebBrowserExample() {
       >
         <MacTrafficLights className="web-browser-lights" />
         <Tabs
-          className="web-browser-tabs"
+          className="document-tabs web-browser-tabs"
           listProps={{ "aria-label": "Browser tabs" }}
           value="new"
           items={tabs}
@@ -333,7 +334,7 @@ export default function WebBrowserExample() {
                 <ListItem
                   key={title}
                   as="li"
-                  title={title}
+                  title={<Label emphasis="secondary">{title}</Label>}
                   childrenStart={icon}
                   childrenEnd={
                     <Label size="sm" emphasis="ghost-tertiary">

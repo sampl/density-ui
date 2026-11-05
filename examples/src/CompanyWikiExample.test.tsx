@@ -14,15 +14,19 @@ test("the wiki presents a selected article in its nested page tree", () => {
   expect(favorites.getByText("Operating principles")).toBeTruthy();
   expect(favorites.getByText("Team directory")).toBeTruthy();
   expect(sidebar.getByText("Company handbook")).toBeTruthy();
-  for (const name of [
-    "Calendar",
-    "Chat",
-    "Notifications, unread",
-    "Settings",
-    "Help",
-  ]) {
-    expect(sidebar.getByRole("button", { name })).toBeTruthy();
+  const calendar = sidebar.getByRole("button", { name: "Calendar" });
+  const help = sidebar.getByRole("button", { name: "Help" });
+  const sidebarToggle = sidebar.getByRole("button", { name: "Toggle sidebar" });
+  const notifications = sidebar.getByRole("button", {
+    name: "Notifications, unread",
+  });
+  expect(calendar.nextElementSibling).toBe(help);
+  expect(sidebarToggle.nextElementSibling).toBe(notifications);
+  for (const button of [calendar, help, sidebarToggle, notifications]) {
+    expect(button.getAttribute("data-dn-emphasis")).toBe("ghost-tertiary");
   }
+  expect(sidebar.getByRole("button", { name: "Settings" })).toBeTruthy();
+  expect(sidebar.queryByRole("button", { name: "Chat" })).toBeNull();
   expect(sidebar.getByText("Mira Chen")).toBeTruthy();
   const tree = sidebar.getByRole("treegrid", { name: "Wiki pages" });
   for (const name of ["Company", "People", "Engineering"]) {
@@ -65,7 +69,6 @@ test("the page toolbar pairs the breadcrumb with page actions", () => {
   ).toBe("page");
   expect(within(toolbar).getByText("Edited 1h ago")).toBeTruthy();
   for (const name of [
-    "Toggle sidebar",
     "Edit",
     "Share",
     "Add to favorites",

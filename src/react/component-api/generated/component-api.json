@@ -2594,6 +2594,13 @@
         { "name": "hint", "required": false, "type": "React.ReactNode" },
         { "name": "label", "required": false, "type": "React.ReactNode" },
         {
+          "name": "showFill",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true"
+        },
+        {
           "name": "showValue",
           "required": false,
           "type": "boolean",
@@ -2870,6 +2877,14 @@
           "values": ["false", "true"],
           "defaultValue": "true",
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        {
+          "name": "scrollable",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "description": "Lets the tab list scroll in its orientation while keeping tab panels outside the scroll area."
         },
         {
           "name": "size",

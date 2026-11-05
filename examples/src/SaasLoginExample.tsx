@@ -121,7 +121,6 @@ export default function SaasLoginExample() {
             role="form"
             aria-labelledby={loginHeadingId}
             className="saas-login-form"
-            gap="3xl"
             padding={false}
           >
             <Heading

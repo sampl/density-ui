@@ -195,15 +195,18 @@ export default function ContentDashboardExample() {
                       key={field.label}
                       label={field.label}
                       defaultValue={field.value}
+                      size="md"
                     />
                   ))}
                   <Textarea
                     label="Subtitle"
+                    size="md"
                     defaultValue="A compact refresh to help teams publish sharper launch content without leaving the CMS."
                     style={styles.shortTextArea}
                   />
                   <Textarea
                     label="Body"
+                    size="md"
                     defaultValue={`The homepage refresh tightens the story around dense, professional tools for product teams.\n\nThis draft updates the lead section, reorganizes proof points, and adds a clearer path from examples into documentation.`}
                     style={styles.bodyTextArea}
                   />

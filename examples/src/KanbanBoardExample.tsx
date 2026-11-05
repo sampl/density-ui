@@ -8,7 +8,6 @@ import {
   Panel,
   ScrollArea,
   Select,
-  Separator,
   Stat,
   View,
   type IndicatorColor,
@@ -57,13 +56,12 @@ const people = {
 
 const workflow = [
   { name: "Backlog" },
-  { name: "In progress", color: "warning", limit: 4 },
-  { name: "In review", limit: 4 },
+  { name: "In progress", color: "warning" },
+  { name: "In review" },
   { name: "Done", color: "success" },
 ] satisfies {
   name: string;
   color?: IndicatorColor;
-  limit?: number;
 }[];
 
 type Status = "Backlog" | "In progress" | "In review" | "Done";
@@ -699,7 +697,6 @@ function WorkspaceSidebar() {
         <Avatar alt="" fallback="R" />
         <Label title>Relay</Label>
       </View>
-      <Separator />
       <ScrollArea className="kanban-sidebar-scroll">
         <View gap="3xl">
           {sidebarGroups.map(({ name, items }) => (
@@ -710,7 +707,7 @@ function WorkspaceSidebar() {
               role="group"
               aria-label={name}
             >
-              <Label size="xs" title emphasis="ghost-secondary">
+              <Label size="xs" title emphasis="ghost-tertiary">
                 {name}
               </Label>
               <View gap="none" padding={false}>
@@ -720,7 +717,6 @@ function WorkspaceSidebar() {
           ))}
         </View>
       </ScrollArea>
-      <Separator />
       <View role="group" aria-label="Sidebar footer" gap="none">
         <SidebarItems items={sidebarFooterItems} />
       </View>
@@ -827,18 +823,7 @@ function BoardColumn({ column, cards }: { column: Column; cards: Issue[] }) {
         <Badge size="xs" emphasis="secondary">
           {cards.length}
         </Badge>
-        {column.limit !== undefined && (
-          <Badge
-            className="kanban-column-limit"
-            size="xs"
-            emphasis="secondary"
-            color={cards.length >= column.limit ? "warning" : undefined}
-          >
-            WIP {cards.length}/{column.limit}
-          </Badge>
-        )}
       </View>
-      <Separator />
       <ScrollArea className="kanban-column-scroll">
         <View gap="sm">
           {cards.map((card) => (
@@ -846,7 +831,6 @@ function BoardColumn({ column, cards }: { column: Column; cards: Issue[] }) {
           ))}
         </View>
       </ScrollArea>
-      <Separator />
       <View
         role="group"
         aria-label="Column totals"
@@ -926,6 +910,8 @@ export default function KanbanBoardExample() {
               </View>
             </View>
             <View
+              role="group"
+              aria-label="Board summary"
               orientation="horizontal"
               align="center"
               wrap

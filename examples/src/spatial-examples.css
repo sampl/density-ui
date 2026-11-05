@@ -8,8 +8,8 @@
   min-height: 0;
   overflow: auto;
 }
-.spatial-example-bottom {
-  margin-top: auto;
+.map-example-sidebar .dn-base-ui-timeline-detail {
+  white-space: normal;
 }
 .map-example-canvas {
   height: 100%;
@@ -23,44 +23,41 @@
   width: 100%;
   height: 100%;
 }
-.map-example-base-art,
-.map-example-places {
-  filter: grayscale(1);
-}
 .map-example-water {
-  fill: color-mix(in oklch, var(--dn-color-surface), var(--dn-color-text) 21%);
+  fill: color-mix(
+    in oklch,
+    var(--dn-color-surface),
+    var(--dn-color-map-location) 25%
+  );
 }
 .map-example-water-lines,
 .map-example-park-paths {
   fill: none;
+  stroke-width: 1;
+}
+.map-example-water-lines {
   stroke: color-mix(
     in oklch,
     var(--dn-color-surface),
-    var(--dn-color-text) 25%
+    var(--dn-color-map-location) 40%
   );
-  stroke-width: 1;
 }
 .map-example-piers,
 .map-example-land {
-  fill: color-mix(in oklch, var(--dn-color-surface), var(--dn-color-text) 6%);
-  stroke: color-mix(
-    in oklch,
-    var(--dn-color-surface),
-    var(--dn-color-text) 25%
-  );
+  fill: var(--dn-color-depth-4);
+  stroke: var(--dn-color-border-strong);
   stroke-width: 1.4;
 }
 .map-example-parks {
-  fill: color-mix(in oklch, var(--dn-color-surface), var(--dn-color-text) 13%);
-  stroke: color-mix(
-    in oklch,
-    var(--dn-color-surface),
-    var(--dn-color-text) 25%
-  );
+  fill: var(--dn-color-success-background);
+  stroke: var(--dn-color-success-border);
   stroke-width: 0.8;
 }
+.map-example-park-paths {
+  stroke: var(--dn-color-success-border);
+}
 .map-example-buildings {
-  fill: color-mix(in oklch, var(--dn-color-surface), var(--dn-color-text) 13%);
+  fill: var(--dn-color-depth-5);
 }
 .map-example-roads {
   fill: none;
@@ -68,53 +65,37 @@
   stroke-linejoin: round;
 }
 .map-example-local-road-edge {
-  stroke: color-mix(
-    in oklch,
-    var(--dn-color-surface),
-    var(--dn-color-text) 13%
-  );
+  stroke: var(--dn-color-border);
   stroke-width: 7;
 }
 .map-example-local-road {
-  stroke: var(--dn-color-surface);
+  stroke: var(--dn-color-depth-2);
   stroke-width: 5;
 }
 .map-example-main-road-edge {
-  stroke: color-mix(
-    in oklch,
-    var(--dn-color-surface),
-    var(--dn-color-text) 25%
-  );
+  stroke: var(--dn-color-border-strong);
   stroke-width: 12;
 }
 .map-example-main-road {
-  stroke: var(--dn-color-surface);
+  stroke: var(--dn-color-depth-1);
   stroke-width: 10;
 }
 .map-example-highway-edge {
-  stroke: color-mix(
-    in oklch,
-    var(--dn-color-surface),
-    var(--dn-color-text) 25%
-  );
+  stroke: var(--dn-color-border-strong);
   stroke-width: 18;
 }
 .map-example-highway {
-  stroke: var(--dn-color-surface);
+  stroke: var(--dn-color-depth-1);
   stroke-width: 15;
 }
 .map-example-highway-median {
-  stroke: color-mix(
-    in oklch,
-    var(--dn-color-surface),
-    var(--dn-color-text) 25%
-  );
+  stroke: var(--dn-color-border);
   stroke-width: 1;
 }
 .map-example-labels,
 .map-example-places {
-  fill: color-mix(in oklch, var(--dn-color-surface), var(--dn-color-text) 76%);
-  stroke: color-mix(in oklch, var(--dn-color-surface), var(--dn-color-text) 6%);
+  fill: var(--dn-color-text-secondary);
+  stroke: var(--dn-color-depth-4);
   stroke-width: 3;
   stroke-linejoin: round;
   paint-order: stroke;
@@ -127,7 +108,7 @@
   text-transform: uppercase;
 }
 .map-example-places circle {
-  fill: color-mix(in oklch, var(--dn-color-surface), var(--dn-color-text) 76%);
+  fill: var(--dn-color-text-secondary);
   stroke: var(--dn-color-surface);
   stroke-width: 1.5;
 }
@@ -163,6 +144,9 @@
 .design-example-numeric-row {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+.design-example-export-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+}
 .design-example-file-header {
   grid-template-columns: auto minmax(0, 1fr) auto;
 }
@@ -192,6 +176,22 @@
 .design-example-landscape {
   width: 100%;
   height: auto;
+}
+
+.design-example-paint-row > svg {
+  flex: none;
+}
+
+.design-example-paint-row .design-example-paint-color {
+  flex: 1 1 0;
+  block-size: var(--dn-size-current-height);
+  min-block-size: 0;
+  min-inline-size: 0;
+  resize: none;
+}
+
+.design-example-paint-row .design-example-stroke-width {
+  inline-size: 2ch;
 }
 
 @container (width < 58rem) {

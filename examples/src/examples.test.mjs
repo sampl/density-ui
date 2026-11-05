@@ -356,6 +356,12 @@ test("web browser example shows fixed window chrome and a new tab page", () => {
     3,
   );
   assert.equal(
+    window.querySelectorAll(
+      '[aria-label="Recent pages"] li .dn-base-ui-list-item-title [data-dn-emphasis="secondary"]',
+    ).length,
+    3,
+  );
+  assert.equal(
     window.querySelector(
       '[aria-label="Recent pages"] .dn-base-ui-list-item-subtitle',
     ),
@@ -375,6 +381,16 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
 
   assert.ok(workspace);
   assert.ok(board);
+  assert.equal(workspace.querySelector(':scope > [role="separator"]'), null);
+  assert.deepEqual(
+    Array.from(
+      workspace.querySelectorAll(
+        '.dn-base-ui-label[data-dn-emphasis="ghost-tertiary"]',
+      ),
+      (label) => label.textContent,
+    ),
+    ["Workspace", "Engineering", "Projects", "Resources"],
+  );
   assert.equal(document.querySelectorAll('[role="banner"], header').length, 0);
   assert.doesNotMatch(
     workspace.textContent,
@@ -445,10 +461,7 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
   for (const [index, column] of columns.entries()) {
     assert.equal(column.getAttribute("data-dn-depth"), "2");
     assert.equal(column.getAttribute("data-dn-padding"), "false");
-    assert.equal(
-      column.querySelectorAll(":scope > .dn-base-ui-separator").length,
-      2,
-    );
+    assert.equal(column.querySelector(":scope > [role='separator']"), null);
     assert.equal(column.querySelectorAll(".dn-base-ui-indicator").length, 1);
     const cards = Array.from(column.querySelectorAll('[role="article"]'));
     assert.equal(cards.length, expectedCounts[index]);
@@ -484,12 +497,18 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
     board.textContent,
     /Ready for planning|Work underway|Awaiting approval|Completed this cycle/,
   );
-  const overLimit = board.querySelectorAll(
-    '.kanban-column-limit[data-dn-color="warning"]',
-  );
+  assert.doesNotMatch(board.textContent, /WIP \d+\/\d+/);
+  const summary = document.querySelector('[aria-label="Board summary"]');
+  const headingRow = summary.previousElementSibling;
+  assert.equal(headingRow.getAttribute("data-dn-justify"), "between");
+  assert.equal(headingRow.firstElementChild.tagName, "H1");
+  assert.equal(headingRow.lastElementChild, actions);
   assert.deepEqual(
-    Array.from(overLimit, (badge) => badge.textContent),
-    ["WIP 7/4", "WIP 8/4"],
+    Array.from(
+      summary.querySelectorAll(".dn-base-ui-badge"),
+      (badge) => badge.textContent,
+    ),
+    ["Cycle 18 · Nov 2–13", "43 issues", "4 done", "1 blocked"],
   );
   assert.match(document.body.textContent, /43 issues/);
   assert.match(document.body.textContent, /1 blocked/);
@@ -524,6 +543,9 @@ test("onboarding wizard shows the third step and workspace choices", () => {
     ["Mira Chen"],
   );
   assert.equal(topBar.querySelector("button, a"), null);
+  const copyright = document.querySelector(".onboarding-wizard-footer > span");
+  assert.match(copyright.textContent, /© 2026 Aster/);
+  assert.equal(copyright.dataset.dnEmphasis, "ghost-tertiary");
 
   const goals = document.querySelector(
     '[role="group"][aria-label="Workspace goals"]',
@@ -592,6 +614,84 @@ test("IDE accordion sections render without panel padding", () => {
   }
 });
 
+test("IDE editor tabs scroll independently of their actions", () => {
+  const Example =
+    examplesModule.getPublicExampleById("code-editor-ide").component;
+  const { document } = new JSDOM(renderToStaticMarkup(createElement(Example)))
+    .window;
+  const tabList = document.querySelector(
+    '[role="tablist"][aria-label="Open buffers"]',
+  );
+  const scrollArea = tabList.closest(".dn-base-ui-scroll-area-horizontal");
+  const actions = document.querySelector('[aria-label="Editor actions"]');
+
+  assert.ok(scrollArea);
+  assert.ok(actions);
+  assert.equal(scrollArea.contains(actions), false);
+});
+
+test("metrics shows a compact requests chart and compares latency by service", () => {
+  const Example =
+    examplesModule.getPublicExampleById("metrics-dashboard").component;
+  const { document } = new JSDOM(renderToStaticMarkup(createElement(Example)))
+    .window;
+  const requests = document.querySelector(
+    '.dn-base-ui-chart[aria-label="Requests over the last four hours"]',
+  );
+  assert.equal(
+    requests.style.getPropertyValue("--dn-base-ui-chart-height"),
+    "100px",
+  );
+  const latency = document.querySelector(
+    '.dn-base-ui-chart[aria-label="P95 latency by service in milliseconds"]',
+  );
+  assert.ok(latency);
+  assert.ok(latency.textContent.includes("P95 latency by service"));
+});
+
+test("IDE aligns collaboration status right and softens terminal actions", () => {
+  const Example =
+    examplesModule.getPublicExampleById("code-editor-ide").component;
+  const { document } = new JSDOM(renderToStaticMarkup(createElement(Example)))
+    .window;
+  const status = document.querySelector('[aria-label="IDE status"]');
+  const statusEnd = status.lastElementChild;
+  assert.equal(statusEnd.style.justifySelf, "end");
+  assert.equal(statusEnd.textContent, "Live collabConnect");
+  assert.ok(statusEnd.querySelector('[aria-label="Notifications"]'));
+
+  const terminal = document.querySelector(
+    '[role="region"][aria-label="Terminal"]',
+  );
+  const actions = [...terminal.querySelectorAll('button:not([role="tab"])')];
+  assert.deepEqual(
+    actions.map((button) => button.getAttribute("aria-label")),
+    [
+      "New terminal",
+      "Split terminal",
+      "Kill terminal",
+      "Terminal layout",
+      "More terminal actions",
+    ],
+  );
+  assert.ok(
+    actions.every((button) => button.dataset.dnEmphasis === "ghost-secondary"),
+  );
+});
+
+test("IDE chat emphasizes sending over model selection", () => {
+  const Example =
+    examplesModule.getPublicExampleById("code-editor-ide").component;
+  const { document } = new JSDOM(renderToStaticMarkup(createElement(Example)))
+    .window;
+  const composer = document.querySelector('[aria-label="Ask agent"]').form;
+  const modelPicker = composer.querySelector('button[role="combobox"]');
+  const sendButton = composer.querySelector('[aria-label="Send message"]');
+
+  assert.equal(modelPicker.dataset.dnEmphasis, "ghost-tertiary");
+  assert.equal(sendButton.dataset.dnEmphasis, "primary");
+});
+
 test("map explorer positions its floating controls around the map", () => {
   const Example = examplesModule.allExamples.find(
     (example) => example.id === "map-explorer",
@@ -614,11 +714,6 @@ test("map explorer positions its floating controls around the map", () => {
     "top-right",
   );
   assert.equal(document.querySelector('[aria-label="Directions"]'), null);
-  const newRoute = Array.from(document.querySelectorAll("button")).find(
-    (button) => button.textContent.trim() === "New Route",
-  );
-  assert.ok(newRoute);
-  assert.equal(newRoute.querySelector("svg"), null);
   const mapType = document.querySelector(".dn-base-ui-select-trigger");
   assert.equal(
     document.getElementById(mapType.getAttribute("aria-labelledby"))
@@ -660,6 +755,7 @@ test("map explorer positions its floating controls around the map", () => {
     "Zoom",
   );
   const sliderRoot = zoomSlider.closest(".dn-base-ui-slider");
+  assert.equal(sliderRoot.querySelector(".dn-base-ui-slider-indicator"), null);
   assert.equal(zoomIn.nextElementSibling, sliderRoot);
   assert.equal(sliderRoot.nextElementSibling, zoomOut);
   assert.equal(zoomIn.parentElement.dataset.dnOrientation, "vertical");
@@ -700,7 +796,6 @@ test("map explorer positions its floating controls around the map", () => {
     ),
     null,
   );
-  assert.match(document.body.textContent, /New Route/);
   assert.doesNotMatch(
     document.body.textContent,
     /Atlas|Map layers|Illustrative city|Sample places|A day by the water|Your weekend collection|RestaurantsCoffee/,
@@ -725,11 +820,17 @@ test("map explorer presents nine unnumbered places with status badges", () => {
     tabs.querySelector('[role="tab"][aria-selected="true"]').textContent,
     "Saved",
   );
-  const places = [...sidebar.querySelectorAll(".dn-base-ui-list-item")];
+  const newRoute = tabs.parentElement.nextElementSibling;
+  assert.equal(newRoute.getAttribute("aria-label"), "New route");
+  assert.equal(newRoute.dataset.dnEmphasis, "secondary");
+  assert.ok(newRoute.querySelector("svg.lucide-plus"));
+  const timeline = sidebar.querySelector('ol[aria-label="Saved places list"]');
+  assert.ok(timeline);
+  const places = [...timeline.querySelectorAll("li")];
 
   assert.deepEqual(
     places.map(
-      (place) => place.querySelector(".dn-base-ui-list-item-title").textContent,
+      (place) => place.querySelector(".dn-base-ui-timeline-title").textContent,
     ),
     [
       "Harbor coffee",
@@ -747,7 +848,7 @@ test("map explorer presents nine unnumbered places with status badges", () => {
     places
       .slice(0, 4)
       .map((place) =>
-        [...place.querySelector(".dn-base-ui-list-item-subtitle").childNodes]
+        [...place.querySelector(".dn-base-ui-timeline-detail").childNodes]
           .filter((node) => node.nodeType === 3)
           .map((node) => node.textContent),
       ),
@@ -772,7 +873,6 @@ test("map explorer presents nine unnumbered places with status badges", () => {
       "On time",
     ],
   );
-  assert.equal(sidebar.querySelector("button.dn-base-ui-list-item"), null);
   assert.doesNotMatch(sidebar.textContent, /0[1-4](?:Harbor|The|Garden|North)/);
 });
 
@@ -974,6 +1074,11 @@ test("design editor groups its controls around a single landscape frame", () => 
   assert.match(frame.parentElement.textContent, /Desktop · 1440 × 1024/);
 
   const inspector = document.querySelector('[aria-label="Properties sidebar"]');
+  assert.ok(
+    inspector.querySelector(
+      '[aria-label="Present design"] svg[fill="currentColor"]',
+    ),
+  );
   const avatar = inspector.querySelector(".dn-base-ui-avatar");
   assert.equal(avatar?.getAttribute("data-dn-size"), "sm");
   assert.equal(avatar.getAttribute("aria-label"), "Sam Pierce Lolla");
@@ -990,6 +1095,27 @@ test("design editor groups its controls around a single landscape frame", () => 
     sections.map((section) => section.getAttribute("aria-label")),
     ["Position", "Layout", "Appearance", "Fill", "Stroke", "Effects", "Export"],
   );
+  for (const paint of ["Fill", "Stroke"]) {
+    const section = inspector.querySelector(`[aria-label="${paint}"]`);
+    const name = paint.toLowerCase();
+    const visibility = section.querySelector(
+      `button[aria-label="Hide ${name}"]`,
+    );
+    const color = section.querySelector(
+      `textarea[aria-label="${paint} color"]`,
+    );
+    assert.ok(visibility.querySelector("svg"));
+    assert.equal(
+      visibility.nextElementSibling.querySelector("rect").getAttribute("fill"),
+      color.value,
+    );
+    assert.ok(section.querySelector(`button[aria-label="Remove ${name}"] svg`));
+  }
+  const strokeWidth = inspector.querySelector(
+    '[aria-label="Stroke"] input[aria-label="Stroke width"]',
+  );
+  assert.equal(strokeWidth.value, "1");
+  assert.equal(strokeWidth.nextElementSibling?.textContent, "px");
   for (const section of sections) {
     assert.equal(
       section.previousElementSibling.getAttribute("role"),
@@ -1003,7 +1129,7 @@ test("design editor groups its controls around a single landscape frame", () => 
       ),
       (label) => label.textContent,
     ),
-    ["X", "Y", "W", "H", "Opacity", "Format"],
+    ["X", "Y", "W", "H", "Opacity"],
   );
   assert.doesNotMatch(sections[1].textContent, /Resizing/);
   const resizing = sections[1].querySelector(".dn-base-ui-toggle-group");
@@ -1042,11 +1168,11 @@ test("design editor groups its controls around a single landscape frame", () => 
   assert.equal(opacityBounds.max, "100");
 
   const inputs = inspector.querySelectorAll(
-    '.dn-base-ui-input, .dn-base-ui-input-frame, [role="combobox"]',
+    '.dn-base-ui-input, .dn-base-ui-input-frame, textarea, [role="combobox"]',
   );
-  assert.equal(inputs.length, 7);
+  assert.equal(inputs.length, 12);
   for (const input of inputs) {
-    assert.equal(input.getAttribute("data-dn-size"), "sm");
+    assert.equal(input.closest("[data-dn-size]").dataset.dnSize, "sm");
   }
 
   const tools = document.querySelector('[data-position="bottom"]');

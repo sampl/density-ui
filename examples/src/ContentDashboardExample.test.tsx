@@ -41,6 +41,11 @@ test("the editor and preview use larger labels and the top bar keeps navigation 
   );
   expect(editor.queryByText("saved", { exact: true })).toBeNull();
   expect(editor.getByRole("button", { name: "Save" })).toBeTruthy();
+  expect(
+    editor
+      .getAllByRole("textbox")
+      .map((control) => control.getAttribute("data-dn-size")),
+  ).toEqual(["md", "md", "md", "md", "md", "md"]);
 
   const preview = within(
     screen.getByRole("complementary", { name: "Article preview" }),

@@ -1,0 +1,27 @@
+.document-tab-strip {
+  min-height: 2.75rem;
+  padding: 0.375rem 0.75rem;
+  background: color-mix(
+    in srgb,
+    var(--dn-color-depth-2),
+    var(--dn-color-accent) 7%
+  );
+}
+
+.document-tabs {
+  min-width: 0;
+}
+
+.document-tab-strip .document-tabs .dn-base-ui-tabs-item {
+  flex: 1 1 0;
+  max-width: 11rem;
+  border-radius: var(--dn-radius-full);
+}
+
+.document-tabs .dn-base-ui-tabs-tab {
+  flex: 1 1 auto;
+}
+
+.document-tab-strip .document-tabs .dn-base-ui-tabs-tab[data-dn-radius="sm"] {
+  border-radius: var(--dn-radius-full);
+}

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -12,6 +13,27 @@ import {
 } from "../../index";
 
 describe("Input", () => {
+  it("keeps editable space and preferred sizing beside trailing content", () => {
+    render(
+      <>
+        <style>{readFileSync("src/react/shared/InputFrame.css", "utf8")}</style>
+        <Input
+          aria-label="Address"
+          value="density"
+          readOnly
+          childrenEnd=".com"
+        />
+      </>,
+    );
+
+    const input = screen.getByRole("textbox", { name: "Address" });
+    const style = getComputedStyle(input);
+    expect(style.minWidth).toBe("2ch");
+    expect(style.width).toBe("auto");
+    expect(style.flexBasis).toBe("auto");
+    expect(getComputedStyle(input.nextElementSibling!).flexShrink).toBe("0");
+  });
+
   it("renders adornments alongside the editable control and keeps its field semantics", async () => {
     const user = userEvent.setup();
     const ref = createRef<HTMLInputElement>();

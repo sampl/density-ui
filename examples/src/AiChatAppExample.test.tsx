@@ -64,3 +64,27 @@ test("environment selection updates the composer label and icon", async () => {
   expect(environment.querySelector(".lucide-laptop")).toBeTruthy();
   expect(environment.querySelector(".lucide-cloud")).toBeNull();
 });
+
+test("the chat header shares the conversation and the preview shows a document tab", () => {
+  render(<AiChatAppExample />);
+  const tools = within(screen.getByLabelText("Chat tools"));
+  const share = tools.getByRole("button", { name: "Share" });
+  expect(share.textContent).toBe("");
+  expect(share.getAttribute("data-dn-emphasis")).toBe(
+    tools
+      .getByRole("button", { name: "Search" })
+      .getAttribute("data-dn-emphasis"),
+  );
+
+  const preview = within(
+    screen.getByRole("complementary", { name: "Notebook preview" }),
+  );
+  const tabs = preview.getByRole("tablist", { name: "Document tabs" });
+  expect(tabs.getAttribute("data-dn-tabs-style")).toBe("button");
+  expect(
+    within(tabs).getByRole("tab", { name: "Launch plan", selected: true }),
+  ).toBeTruthy();
+  expect(preview.getByRole("button", { name: "New tab" })).toBeTruthy();
+  expect(preview.queryByRole("button", { name: "Edit" })).toBeNull();
+  expect(preview.getByRole("article")).toBeTruthy();
+});

@@ -18,6 +18,10 @@ test("the context breadcrumb shows rich selectors with fixed sample values", asy
   expect(
     breadcrumb.getAllByRole("combobox").map((selector) => selector.textContent),
   ).toEqual(["Northstar", "northstar_prod", "Production"]);
+  const header = screen.getByRole("banner");
+  expect(
+    within(header).getByRole("img", { name: "Sam Pierce Lolla" }),
+  ).toBeTruthy();
 
   const environment = breadcrumb.getByRole("combobox", { name: "Environment" });
   await user.click(environment);

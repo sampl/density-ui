@@ -5,7 +5,6 @@
 
 .onboarding-wizard .onboarding-wizard-top {
   padding: 0.625rem clamp(1rem, 4cqi, 2.5rem);
-  border-bottom: 1px solid var(--dn-color-border);
 }
 
 .onboarding-wizard .onboarding-wizard-cluster {

@@ -125,7 +125,7 @@ export function MapExplorerMap() {
           <path d={land} />
         </clipPath>
       </defs>
-      <g className="map-example-base-art">
+      <g>
         <rect width="1000" height="760" className="map-example-water" />
         <path
           className="map-example-water-lines"

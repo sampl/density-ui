@@ -20,6 +20,7 @@
 .saas-login .saas-login-form {
   align-self: center;
   max-width: 22rem;
+  row-gap: 1rem;
 }
 
 .saas-login .saas-login-credentials {

@@ -248,7 +248,7 @@ export default function OnboardingWizardExample() {
         align="center"
         padding={false}
       >
-        <Label size="sm" emphasis="ghost-secondary">
+        <Label size="sm" emphasis="ghost-tertiary">
           © 2026 Aster
         </Label>
       </View>

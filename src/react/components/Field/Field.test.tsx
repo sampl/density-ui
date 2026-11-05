@@ -7,6 +7,7 @@ import {
   Combobox,
   Field,
   Input,
+  NumberInput,
   RadioGroup,
   Select,
   Slider,
@@ -22,6 +23,29 @@ const fieldStyles = readFileSync(
 );
 
 describe("field labels and hints", () => {
+  it("lets nested input roots fit the control column beside horizontal labels", () => {
+    render(
+      <>
+        <style>{fieldStyles}</style>
+        <Field label="Position" orientation="horizontal">
+          <NumberInput value={1440} onValueChange={() => {}} childrenEnd="px" />
+        </Field>
+        <Field label="Domain" orientation="horizontal">
+          <Input value="density" readOnly childrenEnd=".com" />
+        </Field>
+      </>,
+    );
+
+    for (const label of ["Position", "Domain"]) {
+      const wrapper = screen
+        .getByLabelText(label)
+        .closest(".dn-base-ui-field-control");
+      expect(getComputedStyle(wrapper!).gridTemplateColumns).toBe(
+        "minmax(0, 1fr)",
+      );
+    }
+  });
+
   it("keeps hints below its primary label and errors destructive", () => {
     expect(fieldStyles).toMatch(
       /\.dn-base-ui-field\s*\{[^}]*--dn-color-text-current: var\(--dn-color-text\);[^}]*--dn-color-text-step-down: var\(--dn-color-text-secondary\);/s,

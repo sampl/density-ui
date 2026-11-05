@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { setDensityDebugMode, Tabs } from "../../index";
 
 const items = [
@@ -105,7 +105,73 @@ describe("Tabs", () => {
     const overview = screen.getByRole("tab", { name: "Overview" });
     expect(overview.hasAttribute("data-dn-clickable")).toBe(true);
     expect(overview.getAttribute("data-dn-radius")).toBe("sm");
+    expect(overview.closest(".dn-base-ui-scroll-area")).toBeNull();
   });
+
+  it.each(["horizontal", "vertical"] as const)(
+    "scrolls only the %s tab list and preserves keyboard navigation",
+    async (orientation) => {
+      const onValueChange = vi.fn();
+      const listRef = vi.fn();
+      const itemsWithContent = [
+        { ...items[0], content: "Overview content" },
+        { ...items[1], content: "Activity content" },
+      ];
+
+      render(
+        <Tabs
+          aria-label="Project sections"
+          items={itemsWithContent}
+          listRef={listRef}
+          onValueChange={onValueChange}
+          orientation={orientation}
+          scrollable
+          value="overview"
+        />,
+      );
+
+      const tabList = screen.getByRole("tablist", { name: "Project sections" });
+      const scrollArea = tabList.closest(
+        `.dn-base-ui-scroll-area-${orientation}`,
+      );
+      expect(scrollArea).not.toBeNull();
+      expect(scrollArea?.contains(screen.getByRole("tabpanel"))).toBe(false);
+      expect(listRef).toHaveBeenCalledWith(tabList);
+
+      const viewport = tabList.closest(".dn-base-ui-scroll-area-viewport")!;
+      Object.defineProperties(viewport, {
+        clientHeight: { configurable: true, value: 100 },
+        clientWidth: { configurable: true, value: 100 },
+        getAnimations: { configurable: true, value: () => [] },
+        scrollHeight: {
+          configurable: true,
+          value: orientation === "vertical" ? 200 : 100,
+        },
+        scrollWidth: {
+          configurable: true,
+          value: orientation === "horizontal" ? 200 : 100,
+        },
+      });
+      fireEvent.scroll(viewport);
+      await waitFor(() => {
+        const scrollbar = scrollArea?.querySelector(
+          ".dn-base-ui-scroll-area-scrollbar",
+        );
+        expect(scrollbar?.getAttribute("data-orientation")).toBe(orientation);
+      });
+
+      const overview = screen.getByRole("tab", { name: "Overview" });
+      overview.focus();
+      fireEvent.keyDown(overview, {
+        key: orientation === "horizontal" ? "ArrowRight" : "ArrowDown",
+      });
+      await waitFor(() => {
+        expect(document.activeElement).toBe(
+          screen.getByRole("tab", { name: "Activity" }),
+        );
+      });
+    },
+  );
 
   it("renders tab start content, labels, and end content in order", () => {
     render(
@@ -307,7 +373,7 @@ describe("Tabs", () => {
       /\.dn-base-ui-tabs-with-content\s*\{[^}]*display:\s*grid;/s,
     );
     expect(tabsStyles).toMatch(
-      /\.dn-base-ui-tabs-with-content\s+\.dn-base-ui-tabs-list\s*\{[^}]*grid-column:\s*1;[^}]*grid-row:\s*1;/s,
+      /\.dn-base-ui-tabs-with-content\s*>\s*:is\(\.dn-base-ui-tabs-list,\s*\.dn-base-ui-tabs-scroll-area\)\s*\{[^}]*grid-column:\s*1;[^}]*grid-row:\s*1;/s,
     );
     expect(tabsStyles).toMatch(
       /\.dn-base-ui-tabs-with-content\s+\.dn-base-ui-tabs-panel\s*\{[^}]*grid-column:\s*1;[^}]*grid-row:\s*2;/s,
@@ -316,7 +382,7 @@ describe("Tabs", () => {
       /\.dn-base-ui-tabs\.dn-base-ui-tabs-vertical\.dn-base-ui-tabs-with-content\s*\{[^}]*grid-template-columns:\s*auto minmax\(0, 1fr\);[^}]*min-width:\s*0;[^}]*width:\s*100%;/s,
     );
     expect(tabsStyles).toMatch(
-      /\.dn-base-ui-tabs\.dn-base-ui-tabs-vertical\.dn-base-ui-tabs-with-content\s*\.dn-base-ui-tabs-list\s*\{[^}]*grid-column:\s*1;[^}]*grid-row:\s*1;/s,
+      /\.dn-base-ui-tabs\.dn-base-ui-tabs-vertical\.dn-base-ui-tabs-with-content\s*>\s*:is\(\.dn-base-ui-tabs-list,\s*\.dn-base-ui-tabs-scroll-area\)\s*\{[^}]*grid-column:\s*1;[^}]*grid-row:\s*1;/s,
     );
     expect(tabsStyles).toMatch(
       /\.dn-base-ui-tabs\.dn-base-ui-tabs-vertical\.dn-base-ui-tabs-with-content\s*\.dn-base-ui-tabs-panel\s*\{[^}]*grid-column:\s*2;[^}]*grid-row:\s*1;/s,

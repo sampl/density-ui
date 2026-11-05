@@ -20,7 +20,6 @@ import {
   Calendar,
   CircleHelp,
   Ellipsis,
-  MessageCircle,
   PanelLeft,
   Settings,
   Share2,
@@ -136,25 +135,21 @@ export default function CompanyWikiExample() {
                 </Label>
                 <span className="company-wiki-sidebar-actions">
                   <Button
-                    aria-label="Calendar"
-                    emphasis="ghost-secondary"
+                    aria-label="Toggle sidebar"
+                    emphasis="ghost-tertiary"
                     size="sm"
                     square
                   >
-                    <Calendar aria-hidden="true" size={16} />
-                  </Button>
-                  <Button
-                    aria-label="Chat"
-                    emphasis="ghost-secondary"
-                    size="sm"
-                    square
-                  >
-                    <MessageCircle aria-hidden="true" size={16} />
+                    <PanelLeft
+                      aria-hidden="true"
+                      size={16}
+                      strokeWidth={1.75}
+                    />
                   </Button>
                   <Button
                     aria-label="Notifications, unread"
                     className="company-wiki-notifications"
-                    emphasis="ghost-secondary"
+                    emphasis="ghost-tertiary"
                     size="sm"
                     square
                   >
@@ -230,6 +225,9 @@ export default function CompanyWikiExample() {
                 <Label>Mira Chen</Label>
               </View>
               <span className="company-wiki-sidebar-actions">
+                <Button aria-label="Calendar" emphasis="ghost-tertiary" square>
+                  <Calendar aria-hidden="true" size={16} />
+                </Button>
                 <Button aria-label="Help" emphasis="ghost-tertiary" square>
                   <CircleHelp aria-hidden="true" size={16} />
                 </Button>
@@ -252,22 +250,13 @@ export default function CompanyWikiExample() {
             className="company-wiki-toolbar"
             size="sm"
             childrenStart={
-              <>
-                <Button
-                  aria-label="Toggle sidebar"
-                  emphasis="ghost-primary"
-                  square
-                >
-                  <PanelLeft aria-hidden="true" size={14} strokeWidth={1.75} />
-                </Button>
-                <Breadcrumb
-                  items={[
-                    { label: "People" },
-                    { label: "Getting started" },
-                    { label: onboardingTitle },
-                  ]}
-                />
-              </>
+              <Breadcrumb
+                items={[
+                  { label: "People" },
+                  { label: "Getting started" },
+                  { label: onboardingTitle },
+                ]}
+              />
             }
             childrenEnd={
               <>
