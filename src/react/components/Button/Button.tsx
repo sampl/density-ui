@@ -10,6 +10,7 @@ import type {
   DensitySize,
 } from "../../../core/index";
 import "./Button.css";
+import { Spinner } from "../Spinner/Spinner";
 
 export type ButtonEmphasis = DensityEmphasis;
 export type ButtonColor = DensityColor;
@@ -23,6 +24,7 @@ export type ButtonProps = BaseButtonProps & {
   emphasis?: ButtonEmphasis;
   size?: ButtonSize;
   selected?: boolean;
+  working?: boolean;
   radius?: ButtonRadius;
   square?: boolean;
   padding?: ButtonPadding;
@@ -38,6 +40,10 @@ export const Button = React.forwardRef<
     emphasis,
     size,
     selected = false,
+    working = false,
+    disabled,
+    children,
+    "aria-busy": ariaBusy,
     radius = "sm",
     square = false,
     padding = true,
@@ -82,7 +88,17 @@ export const Button = React.forwardRef<
       style={buttonStyle}
       type={nativeButton ? (type ?? "button") : type}
       {...buttonProps}
-    />
+      disabled={disabled || working}
+      aria-busy={working ? true : ariaBusy}
+    >
+      {working && <Spinner />}
+      {working && square ? (
+        // Keep the original accessible name while the spinner occupies the square.
+        <span className="dn-base-ui-button-working-content">{children}</span>
+      ) : (
+        children
+      )}
+    </BaseButton>
   );
 });
 

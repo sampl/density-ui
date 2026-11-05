@@ -31,6 +31,10 @@
           "kind": "style",
           "name": "aspect-ratio, padding, width"
         }
+      },
+      "working": {
+        "description": "Disables the button and shows a size-aware spinner before its content. Square buttons show only the spinner while preserving their shape and accessible name.",
+        "renderedAs": { "kind": "attribute", "name": "aria-busy" }
       }
     },
     "passthrough": {
@@ -44,7 +48,8 @@
         "radius": ["description", "renderedAs"],
         "selected": ["description", "renderedAs"],
         "size": ["description", "renderedAs"],
-        "square": ["description", "renderedAs"]
+        "square": ["description", "renderedAs"],
+        "working": ["description", "renderedAs"]
       },
       "passthrough": ["description"]
     }

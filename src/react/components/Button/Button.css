@@ -17,3 +17,11 @@
 .dn-base-ui-button[data-dn-padding="false"] {
   padding: 0;
 }
+
+.dn-base-ui-button-working-content {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

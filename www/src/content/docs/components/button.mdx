@@ -13,6 +13,7 @@ import ButtonShapeExample from "@/components/examples/components/button/ButtonSh
 import ButtonSizeExample from "@/components/examples/components/button/ButtonSizeExample";
 import ButtonSelectedExample from "@/components/examples/components/button/ButtonSelectedExample";
 import ButtonHoverVisibilityExample from "@/components/examples/components/button/ButtonHoverVisibilityExample";
+import ButtonWorkingExample from "@/components/examples/components/button/ButtonWorkingExample";
 import buttonColorExampleCode from "@/components/examples/components/button/ButtonColorExample.tsx?raw";
 import buttonContentExampleCode from "@/components/examples/components/button/ButtonContentExample.tsx?raw";
 import buttonExampleCode from "@/components/examples/components/button/ButtonExample.tsx?raw";
@@ -21,6 +22,7 @@ import buttonShapeExampleCode from "@/components/examples/components/button/Butt
 import buttonSizeExampleCode from "@/components/examples/components/button/ButtonSizeExample.tsx?raw";
 import buttonSelectedExampleCode from "@/components/examples/components/button/ButtonSelectedExample.tsx?raw";
 import buttonHoverVisibilityExampleCode from "@/components/examples/components/button/ButtonHoverVisibilityExample.tsx?raw";
+import buttonWorkingExampleCode from "@/components/examples/components/button/ButtonWorkingExample.tsx?raw";
 
 import DocsTabs from "../../../components/docs/DocsTabs.astro";
 import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
@@ -36,6 +38,20 @@ The button wraps Base UI's button component with Density's shared control attrib
 </InteractiveExampleWrapper>
 
 <CodeBlock code={buttonExampleCode} />
+
+## Working
+
+Set `working` while an action is running to disable the button and show a spinner before its existing label and icons. The spinner follows the button's explicit or inherited size. Working buttons use the same interaction, colors, cursor, and focus rules as disabled buttons and expose their busy state to assistive technology.
+
+Square and circular icon buttons replace their visible content with the spinner while retaining their shape and accessible name. When work finishes, set `working` to `false`; an explicitly disabled button stays disabled.
+
+When using `render` for a custom element, pass an empty element such as `render={<a href="/reports" />}` and provide the label as Button children so the spinner can appear alongside it.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ButtonWorkingExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={buttonWorkingExampleCode} />
 
 ## Icons and dots
 

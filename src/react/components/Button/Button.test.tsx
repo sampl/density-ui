@@ -4,6 +4,100 @@ import userEvent from "@testing-library/user-event";
 import { Button } from "../../index";
 
 describe("Button", () => {
+  it("retains content supplied by a custom render element", () => {
+    render(<Button nativeButton={false} render={<a href="#docs">Docs</a>} />);
+    expect(screen.getByRole("button", { name: "Docs" })).toBeTruthy();
+  });
+  it.each([true, false])(
+    "prevents pointer and keyboard activation while working with nativeButton=%s",
+    async (nativeButton) => {
+      const onClick = vi.fn();
+      const user = userEvent.setup();
+      render(
+        <Button
+          working
+          focusableWhenDisabled
+          nativeButton={nativeButton}
+          render={nativeButton ? undefined : <a href="#docs" />}
+          onClick={onClick}
+        >
+          Save changes
+        </Button>,
+      );
+      const control = screen.getByRole("button", { name: "Save changes" });
+      expect(control.hasAttribute("data-disabled")).toBe(true);
+      expect(control.getAttribute("aria-busy")).toBe("true");
+      await user.click(control);
+      control.focus();
+      await user.keyboard("{Enter} ");
+      expect(onClick).not.toHaveBeenCalled();
+    },
+  );
+
+  it("prepends a decorative spinner before the existing content", () => {
+    render(
+      <Button working size="sm">
+        <svg aria-hidden="true" />
+        Save changes
+      </Button>,
+    );
+    const control = screen.getByRole("button", { name: "Save changes" });
+    expect(control.firstElementChild?.className).toContain(
+      "dn-base-ui-spinner",
+    );
+    expect(control.firstElementChild?.getAttribute("aria-hidden")).toBe("true");
+    expect(control.querySelector("svg")).toBeTruthy();
+    expect(control.getAttribute("data-dn-size")).toBe("sm");
+    expect(control.firstElementChild?.hasAttribute("data-dn-size")).toBe(false);
+  });
+
+  it.each(["sm", "full"] as const)(
+    "replaces square button content while working with radius=%s and preserves its name",
+    (radius) => {
+      render(
+        <Button working square radius={radius}>
+          <svg aria-hidden="true" />
+          Save changes
+        </Button>,
+      );
+      const control = screen.getByRole("button", { name: "Save changes" });
+      expect(control.style.aspectRatio).toBe("1 / 1");
+      expect(control.style.width).toBe("var(--dn-size-current-height)");
+      expect(screen.getByText("Save changes").className).toBe(
+        "dn-base-ui-button-working-content",
+      );
+      expect(control.querySelectorAll(".dn-base-ui-spinner")).toHaveLength(1);
+    },
+  );
+
+  it("restores normal content and interaction after working ends unless disabled", async () => {
+    const onClick = vi.fn();
+    const user = userEvent.setup();
+    const { rerender } = render(
+      <Button working onClick={onClick}>
+        Save
+      </Button>,
+    );
+    const control = screen.getByRole("button", { name: "Save" });
+    rerender(
+      <Button working={false} onClick={onClick}>
+        Save
+      </Button>,
+    );
+    expect(control.hasAttribute("aria-busy")).toBe(false);
+    expect(control.querySelector(".dn-base-ui-spinner")).toBeNull();
+    await user.click(control);
+    expect(onClick).toHaveBeenCalledTimes(1);
+    rerender(
+      <Button disabled working={false} onClick={onClick}>
+        Save
+      </Button>,
+    );
+    await user.click(control);
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(control.hasAttribute("disabled")).toBe(true);
+  });
+
   it.each([true, false])(
     "prevents clicks on disabled controls with nativeButton=%s",
     async (nativeButton) => {

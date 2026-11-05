@@ -437,6 +437,44 @@ export function getComponentPreviewVariantRows(
       ],
     });
   if (id === "button")
+    rows.push(
+      {
+        label: "Working size",
+        values: (
+          finitePreviewPropsByComponent[id]?.find(
+            (prop) => prop.name === "size",
+          )?.values ?? []
+        ).map((size) => ({
+          label: String(size),
+          props: { working: true, size },
+        })),
+      },
+      {
+        label: "Working shape",
+        values: [
+          {
+            label: "Square",
+            props: {
+              working: true,
+              square: true,
+              children: leadingIcon,
+              "aria-label": "Add item",
+            },
+          },
+          {
+            label: "Circle",
+            props: {
+              working: true,
+              square: true,
+              radius: "full",
+              children: leadingIcon,
+              "aria-label": "Add item",
+            },
+          },
+        ],
+      },
+    );
+  if (id === "button")
     rows.push({
       label: "color",
       values: buttonColors.flatMap((color) =>

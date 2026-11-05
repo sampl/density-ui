@@ -179,6 +179,7 @@ const representativeApiContracts = [
       "selected",
       "size",
       "square",
+      "working",
     ],
     passthroughSources: ["base-ui"],
   },
