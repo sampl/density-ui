@@ -39,7 +39,6 @@ const leadingIcon = (
     stroke="currentColor"
   >
     <circle cx="8" cy="8" r="5" />
-    <path d="M8 5v6M5 8h6" />
   </svg>
 );
 
@@ -281,6 +280,54 @@ export function getComponentPreviewVariantRows(
   ];
   const textContentRow = getTextContentRow(id);
   if (textContentRow) rows.push(textContentRow);
+  if (id === "badge") {
+    rows.push({
+      label: "Icon content",
+      values: [
+        { label: "Text only", props: { children: "Complete" } },
+        {
+          label: "Leading icon",
+          props: { children: "Complete", childrenStart: leadingIcon },
+        },
+        {
+          label: "Trailing icon",
+          props: { children: "Complete", childrenEnd: leadingIcon },
+        },
+        {
+          label: "Both sides",
+          props: {
+            children: "Complete",
+            childrenStart: leadingIcon,
+            childrenEnd: leadingIcon,
+          },
+        },
+        {
+          label: "Icon only",
+          props: {
+            children: undefined,
+            childrenStart: leadingIcon,
+            role: "img",
+            "aria-label": "Complete",
+          },
+        },
+      ],
+    });
+    rows.push({
+      label: "Icon only",
+      values: ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"].map(
+        (size) => ({
+          label: size,
+          props: {
+            children: undefined,
+            childrenStart: leadingIcon,
+            size,
+            role: "img",
+            "aria-label": `Complete at ${size}`,
+          },
+        }),
+      ),
+    });
+  }
   if (id === "meter-linear" || id === "meter-radial")
     rows.push(
       {

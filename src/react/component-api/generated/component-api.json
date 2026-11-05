@@ -292,6 +292,12 @@
     {
       "name": "Badge",
       "props": [
+        { "name": "childrenEnd", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "React.ReactNode"
+        },
         {
           "name": "color",
           "required": false,

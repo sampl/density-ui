@@ -14,6 +14,8 @@ export type BadgeSize = DensitySize;
 export type BadgeHoverVisibility = DensityHoverVisibility;
 
 export type BadgeProps = React.HTMLAttributes<HTMLSpanElement> & {
+  childrenStart?: React.ReactNode;
+  childrenEnd?: React.ReactNode;
   color?: BadgeColor;
   emphasis?: BadgeEmphasis;
   size?: BadgeSize;
@@ -22,10 +24,17 @@ export type BadgeProps = React.HTMLAttributes<HTMLSpanElement> & {
   onDismiss?: () => void;
 };
 
+function hasContent(content: React.ReactNode): boolean {
+  if (Array.isArray(content)) return content.some(hasContent);
+  return content != null && typeof content !== "boolean" && content !== "";
+}
+
 export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
   function Badge(
     {
       children,
+      childrenStart,
+      childrenEnd,
       color,
       emphasis,
       size,
@@ -37,6 +46,11 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
     },
     ref,
   ) {
+    const hasStart = hasContent(childrenStart);
+    const hasEnd = hasContent(childrenEnd);
+    const iconOnly =
+      !hasContent(children) && hasStart !== hasEnd && !dismissable;
+
     return (
       <span
         ref={ref}
@@ -45,12 +59,19 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
         data-dn-emphasis={emphasis}
         data-dn-radius="full"
         data-dn-size={size}
+        data-dn-icon-only={iconOnly ? "" : undefined}
         data-dn-reveal-target={
           hoverVisibility === "always" ? undefined : hoverVisibility
         }
         {...badgeProps}
       >
+        {hasStart ? (
+          <span className="dn-base-ui-badge-start">{childrenStart}</span>
+        ) : null}
         {children}
+        {hasEnd ? (
+          <span className="dn-base-ui-badge-end">{childrenEnd}</span>
+        ) : null}
         {dismissable ? (
           <Close
             className="dn-base-ui-badge-dismiss"

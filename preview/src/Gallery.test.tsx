@@ -24,6 +24,50 @@ describe("Gallery", () => {
     delete document.body.dataset.dnColorMode;
   });
 
+  it("shows text, leading, trailing, and accessible icon-only badges", () => {
+    window.location.hash = "#badge";
+    render(<Gallery />);
+
+    const examples = screen.getByLabelText("Icon content");
+    const badges = examples.querySelectorAll(".dn-base-ui-badge");
+    expect(badges).toHaveLength(5);
+    expect(badges[0]?.querySelector("svg")).toBeNull();
+    expect(badges[1]?.firstElementChild?.querySelector("svg")).toBeTruthy();
+    expect(badges[2]?.lastElementChild?.querySelector("svg")).toBeTruthy();
+    expect(badges[3]?.querySelectorAll("svg")).toHaveLength(2);
+    expect(
+      within(examples)
+        .getByRole("img", { name: "Complete" })
+        .querySelector("svg"),
+    ).toBeTruthy();
+  });
+
+  it("compares circular icon-only badges across the full size scale", () => {
+    window.location.hash = "#badge";
+    render(<Gallery />);
+
+    const examples = screen.getByLabelText("Icon only");
+    const badges = within(examples).getAllByRole("img");
+    expect(badges.map((badge) => badge.getAttribute("data-dn-size"))).toEqual([
+      "2xs",
+      "xs",
+      "sm",
+      "md",
+      "lg",
+      "xl",
+      "2xl",
+      "3xl",
+    ]);
+    for (const badge of badges) {
+      expect(badge.hasAttribute("data-dn-icon-only")).toBe(true);
+      expect(badge.querySelectorAll('svg[aria-hidden="true"]')).toHaveLength(1);
+      expect(badge.textContent).toBe("");
+      expect(badge.getAttribute("aria-label")).toBe(
+        `Complete at ${badge.getAttribute("data-dn-size")}`,
+      );
+    }
+  });
+
   it.each(["meter-linear", "meter-radial"])(
     "provides accessible readings and separate stacked fixtures for %s",
     (id) => {

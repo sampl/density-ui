@@ -6,6 +6,112 @@ import { Badge } from "../../index";
 describe("Badge", () => {
   it("exports the public component", () => expect(Badge).toBeDefined());
 
+  it("renders slots around its existing children and before dismissal", () => {
+    const onDismiss = vi.fn();
+    render(
+      <Badge
+        childrenStart={<svg aria-label="Start" />}
+        childrenEnd={<svg aria-label="End" />}
+        dismissable
+        onDismiss={onDismiss}
+      >
+        <strong>Complete</strong>
+      </Badge>,
+    );
+
+    const badge = screen.getByText("Complete").parentElement!;
+    expect(Array.from(badge.children)).toEqual([
+      screen.getByLabelText("Start").parentElement,
+      screen.getByText("Complete"),
+      screen.getByLabelText("End").parentElement,
+      screen.getByRole("button", { name: "Close" }),
+    ]);
+    expect(badge.hasAttribute("childrenStart")).toBe(false);
+    expect(badge.hasAttribute("childrenEnd")).toBe(false);
+    expect(badge.hasAttribute("data-dn-icon-only")).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(["childrenStart", "childrenEnd"] as const)(
+    "uses a compact circle for a single %s icon with an accessible name",
+    (slot) => {
+      render(
+        <Badge
+          {...{ [slot]: <svg aria-hidden="true" /> }}
+          role="img"
+          aria-label="Complete"
+        />,
+      );
+
+      const badge = screen.getByRole("img", { name: "Complete" });
+      expect(badge.hasAttribute("data-dn-icon-only")).toBe(true);
+      expect(badge.children.length).toBe(1);
+    },
+  );
+
+  it.each([undefined, null, false, true, ""])(
+    "treats empty main children %s as absent",
+    (children) => {
+      const { container } = render(
+        <Badge childrenStart={<svg />}>{children}</Badge>,
+      );
+      expect(
+        container.firstElementChild?.hasAttribute("data-dn-icon-only"),
+      ).toBe(true);
+    },
+  );
+
+  it.each([
+    { children: 0 },
+    { children: "Complete" },
+    { childrenEnd: <svg /> },
+    { dismissable: true },
+  ])("keeps a pill when another item is present: %j", (props) => {
+    const { container } = render(<Badge childrenStart={<svg />} {...props} />);
+    expect(container.firstElementChild?.hasAttribute("data-dn-icon-only")).toBe(
+      false,
+    );
+    if (props.children === 0) expect(screen.getByText("0")).toBeTruthy();
+  });
+
+  it.each([
+    { children: [], iconOnly: true },
+    { children: [null, false, "", [undefined, true]], iconOnly: true },
+    { children: [null, [0]], iconOnly: false },
+    { children: [false, ["Complete"]], iconOnly: false },
+  ])(
+    "checks array content when inferring its shape: %j",
+    ({ children, iconOnly }) => {
+      const { container } = render(
+        <Badge childrenStart={<svg />}>{children}</Badge>,
+      );
+      expect(
+        container.firstElementChild?.hasAttribute("data-dn-icon-only"),
+      ).toBe(iconOnly);
+    },
+  );
+
+  it("does not render wrappers for slots containing only empty array items", () => {
+    const { container } = render(
+      <Badge childrenStart={[]} childrenEnd={[null, [false, ""]]} />,
+    );
+    expect(container.firstElementChild?.children.length).toBe(0);
+    expect(container.firstElementChild?.hasAttribute("data-dn-icon-only")).toBe(
+      false,
+    );
+  });
+
+  it("does not add empty slot wrappers or classify an empty badge as icon-only", () => {
+    const { container } = render(
+      <Badge childrenStart={false} childrenEnd="" />,
+    );
+    expect(container.firstElementChild?.children.length).toBe(0);
+    expect(container.firstElementChild?.hasAttribute("data-dn-icon-only")).toBe(
+      false,
+    );
+  });
+
   it("reports dismissal only when dismissable", () => {
     const onDismiss = vi.fn();
     render(

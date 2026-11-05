@@ -9,6 +9,7 @@ import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
 import BadgeColorExample from "@/components/examples/components/badge/BadgeColorExample";
 import BadgeContentExample from "@/components/examples/components/badge/BadgeContentExample";
+import BadgeIconOnlyExample from "@/components/examples/components/badge/BadgeIconOnlyExample";
 import BadgeExample from "@/components/examples/components/badge/BadgeExample";
 import BadgeEmphasisExample from "@/components/examples/components/badge/BadgeEmphasisExample";
 import BadgeSizeExample from "@/components/examples/components/badge/BadgeSizeExample";
@@ -16,6 +17,7 @@ import BadgeHoverVisibilityExample from "@/components/examples/components/badge/
 import BadgeDismissableExample from "@/components/examples/components/badge/BadgeDismissableExample";
 import badgeColorExampleCode from "@/components/examples/components/badge/BadgeColorExample.tsx?raw";
 import badgeContentExampleCode from "@/components/examples/components/badge/BadgeContentExample.tsx?raw";
+import badgeIconOnlyExampleCode from "@/components/examples/components/badge/BadgeIconOnlyExample.tsx?raw";
 import badgeExampleCode from "@/components/examples/components/badge/BadgeExample.tsx?raw";
 import badgeEmphasisExampleCode from "@/components/examples/components/badge/BadgeEmphasisExample.tsx?raw";
 import badgeSizeExampleCode from "@/components/examples/components/badge/BadgeSizeExample.tsx?raw";
@@ -46,15 +48,25 @@ Set `color` to `destructive`, `warning`, or `success` for semantic status labels
 
 <CodeBlock code={badgeColorExampleCode} />
 
-## Icons and dots
+## Icons
 
-Use icons and decorative dots alongside a badge's text label.
+Use `childrenStart` for a leading icon and `childrenEnd` for a trailing icon. Use either slot, both, or neither. Slot SVG icons automatically scale with the badge and inherit its text color. Badge controls the gap around slot content; non-SVG content keeps its own sizing. Hide decorative icons from assistive technology when the text already conveys their meaning.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <BadgeContentExample client:load />
 </InteractiveExampleWrapper>
 
 <CodeBlock code={badgeContentExampleCode} />
+
+## Icon only
+
+A single occupied slot without main children makes a compact circular badge. Supply an accessible name for the badge and hide its decorative SVG. Badges with both slots occupied or a dismiss control keep their normal pill layout.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <BadgeIconOnlyExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={badgeIconOnlyExampleCode} />
 
 ## Hover visibility
 
