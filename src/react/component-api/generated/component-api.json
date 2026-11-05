@@ -3826,8 +3826,7 @@
           "name": "depth",
           "required": false,
           "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
-          "values": ["1", "2", "3", "4", "5", "6", "7"],
-          "defaultValue": "\"1\""
+          "values": ["1", "2", "3", "4", "5", "6", "7"]
         },
         {
           "name": "emphasis",
@@ -3906,7 +3905,7 @@
           "name": "tabStyle",
           "required": false,
           "type": "TabsTabStyle",
-          "values": ["button", "block", "underline"],
+          "values": ["button", "block", "underline", "well"],
           "defaultValue": "\"button\""
         },
         { "name": "value", "required": true, "type": "string" }

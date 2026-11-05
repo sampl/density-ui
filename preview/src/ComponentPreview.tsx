@@ -6,6 +6,8 @@ import {
   Command,
   Input,
   Text,
+  Tabs,
+  type TabsProps,
   NumberInput,
   Panel,
   RadioCards,
@@ -142,6 +144,8 @@ export function ComponentPreview({ id }: { id: string }) {
                   </Text>
                   {id === "command" ? (
                     <CommandPreviewFixture {...value.props} />
+                  ) : id === "tabs" ? (
+                    <TabsPreview {...value.props} />
                   ) : id === "number-input" ? (
                     <NumberInputPreview
                       {...getComponentDefaultProps(id, value.props)}
@@ -226,6 +230,15 @@ function TextEntryPreview({
       ? { childrenStart, childrenEnd }
       : {}),
   });
+}
+
+function TabsPreview(props: Record<string, unknown>) {
+  const tabsProps = {
+    ...getComponentDefaultProps("tabs"),
+    ...props,
+  } as TabsProps;
+  const [value, setValue] = React.useState(tabsProps.value);
+  return <Tabs {...tabsProps} value={value} onValueChange={setValue} />;
 }
 
 function NumberInputPreview({

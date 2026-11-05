@@ -24,6 +24,24 @@ describe("Gallery", () => {
     delete document.body.dataset.dnColorMode;
   });
 
+  it("lets the well tab preview change selection on its contrasting default track", () => {
+    window.location.hash = "#tabs";
+    render(<Gallery />);
+    const tabStyles = screen.getByLabelText("tabStyle");
+    const well = tabStyles.querySelector(
+      '[role="tablist"][data-dn-tabs-style="well"]',
+    );
+    expect(well?.getAttribute("data-dn-depth")).toBe("2");
+    const tabs = within(well as HTMLElement);
+    const activity = tabs.getByRole("tab", { name: "Activity" });
+    expect(activity.getAttribute("aria-selected")).toBe("false");
+    fireEvent.click(activity);
+    expect(activity.getAttribute("aria-selected")).toBe("true");
+    expect(
+      tabs.getByRole("tab", { name: "Files" }).getAttribute("aria-selected"),
+    ).toBe("false");
+  });
+
   it("shows text, leading, trailing, and accessible icon-only badges", () => {
     window.location.hash = "#badge";
     render(<Gallery />);

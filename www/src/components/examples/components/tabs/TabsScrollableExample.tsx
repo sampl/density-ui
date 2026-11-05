@@ -15,6 +15,7 @@ export default function TabsScrollableExample() {
   return (
     <Tabs
       aria-label="Project sections"
+      depth="2"
       items={items}
       onValueChange={setValue}
       scrollable

@@ -1,4 +1,4 @@
-import { Tabs, View } from "density-ui/react";
+import { Tabs, View, type TabsTabStyle } from "density-ui/react";
 import { useState } from "react";
 
 const items = [
@@ -7,16 +7,13 @@ const items = [
   { id: "settings", label: "Settings" },
 ];
 
-function StyledTabs({
-  tabStyle,
-}: {
-  tabStyle: "button" | "block" | "underline";
-}) {
+function StyledTabs({ tabStyle }: { tabStyle: TabsTabStyle }) {
   const [value, setValue] = useState("overview");
 
   return (
     <Tabs
       aria-label={`${tabStyle} tabs`}
+      depth={tabStyle === "well" ? "1" : undefined}
       items={items}
       onValueChange={setValue}
       tabStyle={tabStyle}
@@ -31,6 +28,7 @@ export default function TabsTabStyleExample() {
       <StyledTabs tabStyle="button" />
       <StyledTabs tabStyle="block" />
       <StyledTabs tabStyle="underline" />
+      <StyledTabs tabStyle="well" />
     </View>
   );
 }

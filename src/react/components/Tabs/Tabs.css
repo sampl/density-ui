@@ -277,3 +277,89 @@
   .dn-base-ui-tabs-tab[data-dn-tabs-style="underline"][data-selected] {
   border-block-end-color: var(--dn-color-debug);
 }
+
+.dn-base-ui-tabs-list[data-dn-tabs-style="well"] {
+  width: fit-content;
+  max-width: 100%;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Scrollable wells keep the track at its content width inside the viewport. */
+.dn-base-ui-tabs-scroll-area
+  .dn-base-ui-tabs-list[data-dn-tabs-style="well"][data-dn-orientation="horizontal"] {
+  min-width: 0;
+  max-width: none;
+}
+
+.dn-base-ui-tabs-list[data-dn-tabs-style="well"] > .dn-base-ui-tabs-item {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border: 0;
+}
+
+.dn-base-ui-tabs-tab[data-dn-tabs-style="well"] {
+  background: transparent;
+  border-color: transparent;
+  color: var(--dn-color-text-secondary);
+}
+
+.dn-base-ui-tabs-tab[data-dn-tabs-style="well"][aria-selected="true"] {
+  color: var(--dn-color-text);
+}
+
+.dn-base-ui-tabs-tab[data-dn-tabs-style="well"]:is(:disabled, [data-disabled]) {
+  color: var(--dn-clickable-disabled-foreground);
+}
+
+.dn-base-ui-tabs-list[data-dn-tabs-style="well"][data-dn-orientation="vertical"]
+  > .dn-base-ui-tabs-item {
+  width: auto;
+}
+
+.dn-base-ui-tabs-list[data-dn-tabs-style="well"][data-dn-orientation="vertical"]
+  .dn-base-ui-tabs-tab {
+  flex: 1;
+  width: auto;
+  max-width: none;
+}
+
+/* stylelint-disable density/no-rogue-tokens -- Base UI owns the active-tab geometry variables. */
+.dn-base-ui-tabs-well-indicator {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  box-sizing: border-box;
+  left: var(--active-tab-left);
+  top: var(--active-tab-top);
+  width: var(--active-tab-width);
+  height: var(--active-tab-height);
+  background: var(--dn-clickable-selected-background);
+  transition:
+    left 180ms ease-out,
+    top 180ms ease-out,
+    width 180ms ease-out,
+    height 180ms ease-out;
+}
+
+/* The square Close control follows the measured tab inside its borderless row. */
+.dn-base-ui-tabs-well-indicator[data-dn-dismissable] {
+  width: calc(var(--active-tab-width) + var(--dn-size-current-height));
+}
+
+.dn-base-ui-tabs-well-indicator[data-dn-dismissable]:dir(rtl) {
+  left: calc(var(--active-tab-left) - var(--dn-size-current-height));
+}
+
+/* stylelint-enable density/no-rogue-tokens */
+
+:where([data-dn-debug-mode]) .dn-base-ui-tabs-well-indicator {
+  outline: 1px solid var(--dn-color-debug);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dn-base-ui-tabs-well-indicator {
+    transition: none;
+  }
+}

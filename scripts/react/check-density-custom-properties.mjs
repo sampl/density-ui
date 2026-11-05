@@ -8,6 +8,10 @@ const sourceDirectory = join(packageDirectory, "src/react");
 // Base UI supplies these positioning and transition measurements to its parts.
 const allowedExternalProperties = new Set([
   "--accordion-panel-height",
+  "--active-tab-left",
+  "--active-tab-top",
+  "--active-tab-width",
+  "--active-tab-height",
   "--anchor-width",
   "--available-height",
   "--available-width",

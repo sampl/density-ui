@@ -11,7 +11,7 @@ const items = [
 const tabsStyles = readFileSync("./src/react/components/Tabs/Tabs.css", "utf8");
 
 describe("Tabs", () => {
-  it.each(["button", "block", "underline"] as const)(
+  it.each(["button", "block", "underline", "well"] as const)(
     "aligns %s tab labels to the start",
     (tabStyle) => {
       const style = document.createElement("style");
@@ -25,6 +25,138 @@ describe("Tabs", () => {
         }
       } finally {
         style.remove();
+      }
+    },
+  );
+
+  it("uses depth for the well without adding surfaces to individual tabs", () => {
+    render(<Tabs items={items} tabStyle="well" depth="4" value="overview" />);
+    expect(screen.getByRole("tablist").getAttribute("data-dn-depth")).toBe("4");
+    for (const tab of screen.getAllByRole("tab")) {
+      expect(tab.hasAttribute("data-dn-depth")).toBe(false);
+    }
+    expect(screen.getByRole("presentation", { hidden: true }).className).toBe(
+      "dn-base-ui-tabs-well-indicator",
+    );
+  });
+
+  it.each(["horizontal", "vertical"] as const)(
+    "keeps a %s well sized to its tabs",
+    (orientation) => {
+      const style = document.createElement("style");
+      style.textContent = tabsStyles;
+      document.head.append(style);
+      try {
+        render(
+          <Tabs
+            items={items}
+            tabStyle="well"
+            orientation={orientation}
+            value="overview"
+          />,
+        );
+        const listStyle = getComputedStyle(screen.getByRole("tablist"));
+        expect(listStyle.width).toBe("fit-content");
+        expect(listStyle.maxWidth).toBe("100%");
+      } finally {
+        style.remove();
+      }
+    },
+  );
+
+  it("gives the selected well tile a button fill and subtle shadow without a border", () => {
+    const style = document.createElement("style");
+    style.textContent = tabsStyles;
+    document.head.append(style);
+    try {
+      render(<Tabs items={items} tabStyle="well" value="overview" />);
+      const indicator = screen.getByRole("presentation", { hidden: true });
+      expect(indicator.hasAttribute("data-dn-border")).toBe(false);
+      expect(indicator.getAttribute("data-dn-shadow")).toBe("xs");
+      expect(indicator.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
+      expect(getComputedStyle(indicator).background).toBe(
+        "var(--dn-clickable-selected-background)",
+      );
+    } finally {
+      style.remove();
+    }
+  });
+
+  it("keeps an explicitly requested well depth", () => {
+    render(<Tabs items={items} tabStyle="well" depth="1" value="overview" />);
+    expect(screen.getByRole("tablist").getAttribute("data-dn-depth")).toBe("1");
+  });
+
+  it("updates the well highlight extent when selection moves to a dismissable tab", () => {
+    const wellItems = [
+      ...items,
+      { id: "document", label: "Document", dismissable: true },
+    ];
+    const { rerender } = render(
+      <Tabs items={wellItems} tabStyle="well" value="overview" />,
+    );
+    expect(
+      screen
+        .getByRole("presentation", { hidden: true })
+        .hasAttribute("data-dn-dismissable"),
+    ).toBe(false);
+    rerender(<Tabs items={wellItems} tabStyle="well" value="document" />);
+    expect(
+      screen
+        .getByRole("presentation", { hidden: true })
+        .hasAttribute("data-dn-dismissable"),
+    ).toBe(true);
+    expect(
+      screen
+        .getByRole("tab", { name: "Document" })
+        .getAttribute("aria-selected"),
+    ).toBe("true");
+  });
+
+  it("retains well surfaces and orientation inside a scroll area", () => {
+    render(
+      <Tabs
+        items={items}
+        tabStyle="well"
+        orientation="vertical"
+        scrollable
+        value="overview"
+      />,
+    );
+    const list = screen.getByRole("tablist");
+    expect(list.getAttribute("data-dn-depth")).toBe("2");
+    expect(list.getAttribute("data-dn-orientation")).toBe("vertical");
+    expect(list.closest(".dn-base-ui-tabs-scroll-area")).not.toBeNull();
+  });
+
+  it.each([
+    ["horizontal", ["fade-out-left", "fade-out-right"]],
+    ["vertical", ["fade-out-top", "fade-out-bottom"]],
+  ] as const)(
+    "fades overflowing edges of %s tab lists at their requested depth",
+    (orientation, directions) => {
+      const { container } = render(
+        <Tabs
+          items={items}
+          orientation={orientation}
+          scrollable
+          depth="4"
+          value="overview"
+        />,
+      );
+      const fades = [
+        ...container.querySelectorAll<HTMLElement>(
+          ".dn-base-ui-scroll-area-fade",
+        ),
+      ];
+      expect(fades.map((fade) => fade.dataset.dnFadeDirection)).toEqual(
+        directions,
+      );
+      for (const fade of fades) {
+        expect(fade.style.getPropertyValue("--dn-fade-color")).toBe(
+          "var(--dn-color-depth-4)",
+        );
+        expect(fade.getAttribute("aria-hidden")).toBe("true");
       }
     },
   );

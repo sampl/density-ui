@@ -27,6 +27,8 @@ const allowedDeclarations = new Set([
   "components/Spinner/Spinner.css:border",
   "components/Spinner/Spinner.css:border-radius",
   "components/Switch/Switch.css:border",
+  // Well rows clear clickable borders so the moving selection shadow owns elevation.
+  "components/Tabs/Tabs.css:border",
   "components/Tree/Tree.css:border",
   "components/Tree/Tree.css:border-radius",
   "components/ToggleGroup/ToggleGroup.css:border-radius",

@@ -23,7 +23,7 @@ export type TabsItem = {
   dismissable?: boolean;
 };
 
-export type TabsTabStyle = "button" | "block" | "underline";
+export type TabsTabStyle = "button" | "block" | "underline" | "well";
 
 export type TabsProps = Omit<
   BaseTabsRootProps,
@@ -85,7 +85,7 @@ export const Tabs = React.forwardRef<
     value,
     onValueChange,
     emphasis,
-    depth = "1",
+    depth,
     gap,
     orientation = "horizontal",
     padding = true,
@@ -102,6 +102,7 @@ export const Tabs = React.forwardRef<
   ref,
 ) {
   const hasContent = items.some((item) => item.content != null);
+  const resolvedDepth = depth ?? (tabStyle === "well" ? "2" : "1");
 
   const tabList = (
     <BaseTabs.List
@@ -110,6 +111,8 @@ export const Tabs = React.forwardRef<
       aria-label={ariaLabel ?? listProps?.["aria-label"]}
       className={getListClassName(listProps?.className)}
       data-dn-gap={gap}
+      data-dn-depth={tabStyle === "well" ? resolvedDepth : undefined}
+      data-dn-radius={tabStyle === "well" ? "md" : undefined}
       data-dn-orientation={orientation}
       data-dn-padding={padding ? undefined : "false"}
       data-dn-tabs-style={tabStyle}
@@ -124,7 +127,7 @@ export const Tabs = React.forwardRef<
             data-dn-clickable={item.dismissable ? "" : undefined}
             data-dn-depth={
               item.dismissable && tabStyle === "block" && selected
-                ? depth
+                ? resolvedDepth
                 : undefined
             }
             data-dn-emphasis={
@@ -135,7 +138,9 @@ export const Tabs = React.forwardRef<
                 : undefined
             }
             data-dn-radius={
-              item.dismissable && tabStyle === "button" ? "sm" : undefined
+              tabStyle === "well" || (item.dismissable && tabStyle === "button")
+                ? "sm"
+                : undefined
             }
             data-dn-tabs-style={item.dismissable ? tabStyle : undefined}
             data-selected={item.dismissable && selected ? "" : undefined}
@@ -156,16 +161,18 @@ export const Tabs = React.forwardRef<
                 item.dismissable
                   ? undefined
                   : tabStyle === "block" && selected
-                    ? depth
+                    ? resolvedDepth
                     : undefined
               }
               data-dn-clickable={item.dismissable ? undefined : ""}
               data-dn-radius={
-                item.dismissable
-                  ? "none"
-                  : tabStyle === "button"
-                    ? "sm"
-                    : "none"
+                tabStyle === "well"
+                  ? "sm"
+                  : item.dismissable
+                    ? "none"
+                    : tabStyle === "button"
+                      ? "sm"
+                      : "none"
               }
               data-dn-tabs-style={tabStyle}
               data-dn-active={selected ? "" : undefined}
@@ -199,7 +206,22 @@ export const Tabs = React.forwardRef<
           </div>
         );
       })}
-      <BaseTabs.Indicator />
+      <BaseTabs.Indicator
+        data-dn-radius={tabStyle === "well" ? "sm" : undefined}
+        data-dn-shadow={tabStyle === "well" ? "xs" : undefined}
+        data-dn-emphasis={
+          tabStyle === "well" ? (emphasis ?? "ghost-primary") : undefined
+        }
+        className={
+          tabStyle === "well" ? "dn-base-ui-tabs-well-indicator" : undefined
+        }
+        data-dn-dismissable={
+          tabStyle === "well" &&
+          items.some((item) => item.id === value && item.dismissable)
+            ? ""
+            : undefined
+        }
+      />
     </BaseTabs.List>
   );
 
@@ -222,6 +244,8 @@ export const Tabs = React.forwardRef<
         <ScrollArea
           className="dn-base-ui-tabs-scroll-area"
           orientation={orientation}
+          showFades
+          fadeDepth={resolvedDepth}
         >
           {tabList}
         </ScrollArea>
