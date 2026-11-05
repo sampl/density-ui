@@ -416,3 +416,6 @@ export type {
   TableScrollbarVisibility,
   TableSize,
 } from "./components/Table/Table";
+
+export { Marquee } from "./components/Marquee/Marquee";
+export type { MarqueeProps } from "./components/Marquee/Marquee";

@@ -3,7 +3,8 @@
 }
 
 .stock-trading-shell {
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
   aspect-ratio: 16 / 9;
   min-height: 38rem;
 }
@@ -78,4 +79,20 @@
   .stock-trading-toolbar .dn-base-ui-navigation-list {
     flex-wrap: wrap;
   }
+}
+
+.stock-trading-ticker {
+  padding-block: var(--dn-size-current-gap);
+}
+
+.stock-trading-ticker .dn-base-ui-marquee-content {
+  gap: calc(var(--dn-size-current-gap) * 3);
+  padding-inline-end: calc(var(--dn-size-current-gap) * 3);
+}
+
+.stock-trading-ticker-item {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--dn-size-current-gap);
 }

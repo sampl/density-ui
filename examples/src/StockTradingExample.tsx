@@ -6,6 +6,7 @@ import {
   Fade,
   Input,
   LineChart,
+  Marquee,
   Text,
   Navigation,
   Panel,
@@ -150,6 +151,26 @@ export default function StockTradingExample() {
         className="stock-trading-shell"
         aria-label="Trading terminal example"
       >
+        <Panel border="border" depth="3" padding={false}>
+          <Marquee
+            aria-label="Stock ticker"
+            className="stock-trading-ticker"
+            speed={40}
+          >
+            {watchList.map(({ symbol, price, change }) => (
+              <span key={symbol} className="stock-trading-ticker-item">
+                <Text size="sm">{symbol}</Text>
+                <Stat size="sm" monospace value={price} />
+                <Stat
+                  size="sm"
+                  monospace
+                  color={change.startsWith("+") ? "success" : "destructive"}
+                  value={change}
+                />
+              </span>
+            ))}
+          </Marquee>
+        </Panel>
         <header>
           <Toolbar
             aria-label="Trading toolbar"

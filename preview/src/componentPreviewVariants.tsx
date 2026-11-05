@@ -907,6 +907,15 @@ export function getComponentPreviewVariantRows(
         },
       ],
     });
+  if (id === "marquee")
+    rows.push({
+      label: "speed",
+      values: [
+        { label: "20 px/s", props: { speed: 20 } },
+        { label: "80 px/s", props: { speed: 80 } },
+        { label: "stopped", props: { speed: 0 } },
+      ],
+    });
   if (id === "spinner")
     rows.push({
       label: "orientation",

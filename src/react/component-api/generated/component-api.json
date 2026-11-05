@@ -2300,6 +2300,19 @@
       ]
     },
     {
+      "name": "Marquee",
+      "props": [
+        { "name": "children", "required": true, "type": "React.ReactNode" },
+        {
+          "name": "speed",
+          "required": false,
+          "type": "number",
+          "defaultValue": "40"
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
       "name": "MeterLinear",
       "props": [
         { "name": "className", "required": false, "type": "string" },

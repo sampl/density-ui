@@ -29,6 +29,12 @@ export default function getComponentDefaultProps(
   const button = <button type="button">Open</button>;
   const onChange = () => {};
   switch (id) {
+    case "marquee":
+      return {
+        children: "ASTER +1.4% · NORTH -0.6% · HELIO +2.1%",
+        style: { width: 280, maxWidth: "100%" },
+        "aria-label": "Sample stock ticker",
+      };
     case "canvas":
       return {
         overlays: (

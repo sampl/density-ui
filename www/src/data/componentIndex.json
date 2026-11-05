@@ -2480,5 +2480,20 @@
       "mui": "https://mui.com/material-ui/react-use-media-query/",
       "antDesign": null
     }
+  },
+  {
+    "id": "marquee",
+    "name": "Marquee",
+    "category": "Layout",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/marquee/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
   }
 ]

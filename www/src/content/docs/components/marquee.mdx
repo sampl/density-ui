@@ -1,0 +1,45 @@
+---
+title: Marquee
+description: Scroll a repeating strip of content horizontally at a constant speed.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import MarqueeExample from "@/components/examples/components/marquee/MarqueeExample";
+import MarqueeSpeedExample from "@/components/examples/components/marquee/MarqueeSpeedExample";
+import marqueeExampleCode from "@/components/examples/components/marquee/MarqueeExample.tsx?raw";
+import marqueeSpeedExampleCode from "@/components/examples/components/marquee/MarqueeSpeedExample.tsx?raw";
+
+# Marquee
+
+Marquee moves content continuously to the left and pauses while hovered or keyboard-focused. It repeats short content to fill the available width. Use static, non-interactive content without element IDs: visual copies are hidden from assistive technology and cannot receive focus.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MarqueeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={marqueeExampleCode} />
+
+## Speed
+
+`speed` is the distance in pixels traveled each second and defaults to `40`. A value of `0`, a negative value, or a value that is not finite stops the animation. Content and viewport size changes update the loop distance automatically.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MarqueeSpeedExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={marqueeSpeedExampleCode} />
+
+## Reduced motion
+
+When the system requests reduced motion, Marquee shows one stationary content sequence with horizontal scrolling. Stopped marquees also allow horizontal scrolling. The root is keyboard-focusable by default.
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Marquee" />
+</Fragment>
+</DocsTabs>

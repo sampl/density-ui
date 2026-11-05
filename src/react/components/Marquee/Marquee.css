@@ -1,0 +1,56 @@
+.dn-base-ui-marquee {
+  /* Repeats must never contribute to a parent grid or flex intrinsic width. */
+  contain: inline-size;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.dn-base-ui-marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+.dn-base-ui-marquee-content {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--dn-size-current-gap);
+  padding-inline-end: var(--dn-size-current-gap);
+  white-space: nowrap;
+}
+
+.dn-base-ui-marquee[data-moving="true"] {
+  overflow: hidden;
+}
+
+.dn-base-ui-marquee[data-moving="true"] .dn-base-ui-marquee-track {
+  animation: dn-base-ui-marquee-scroll var(--dn-marquee-duration) linear
+    infinite;
+}
+
+.dn-base-ui-marquee:hover .dn-base-ui-marquee-track,
+.dn-base-ui-marquee:focus-within .dn-base-ui-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes dn-base-ui-marquee-scroll {
+  to {
+    transform: translateX(var(--dn-marquee-distance));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dn-base-ui-marquee[data-moving="true"] {
+    overflow-x: auto;
+  }
+
+  .dn-base-ui-marquee[data-moving="true"] .dn-base-ui-marquee-track {
+    animation: none;
+  }
+
+  .dn-base-ui-marquee-copy {
+    display: none;
+  }
+}
