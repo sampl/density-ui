@@ -15,7 +15,7 @@ export type DocsNavigationItem = {
 };
 
 export type DocsNavigationGroup = {
-  id: "introduction" | "tools" | "foundations" | "components" | "advanced";
+  id: "introduction" | "tools" | "components" | "advanced";
   children: CollectionEntry<"docs">[];
   topLevel?: CollectionEntry<"docs">;
 };
@@ -32,10 +32,6 @@ export function docsHref(doc: CollectionEntry<"docs">) {
 export function getDocsSection(doc: CollectionEntry<"docs">) {
   if (doc.id === "index" || doc.id.startsWith("introduction/")) {
     return "Introduction";
-  }
-
-  if (doc.id.startsWith("foundations")) {
-    return "Foundations";
   }
 
   if (doc.id.startsWith("advanced")) {
@@ -64,13 +60,6 @@ export function getDocsNavigationGroups(docs: CollectionEntry<"docs">[]) {
   const introductionDoc = orderedDocs.find((doc) => doc.id === "index");
   const introductionDocs = orderedDocs.filter((doc) =>
     doc.id.startsWith("introduction/"),
-  );
-  const foundationsDoc = orderedDocs.find(
-    (doc) => doc.id === "foundations" || doc.id === "foundations/index",
-  );
-  const foundationDocs = orderedDocs.filter(
-    (doc) =>
-      doc.id.startsWith("foundations/") && doc.id !== "foundations/index",
   );
   const advancedDoc = orderedDocs.find(
     (doc) => doc.id === "advanced" || doc.id === "advanced/index",
@@ -108,11 +97,6 @@ export function getDocsNavigationGroups(docs: CollectionEntry<"docs">[]) {
       id: "tools",
       topLevel: toolsDoc,
       children: toolDocs,
-    },
-    {
-      id: "foundations",
-      topLevel: foundationsDoc,
-      children: foundationDocs,
     },
     {
       id: "components",
@@ -201,13 +185,6 @@ export function getDocsBreadcrumbItems(doc: CollectionEntry<"docs">) {
   if (doc.id.startsWith("tools/") && doc.id !== "tools/index") {
     return [
       { href: "/docs/tools/", label: "Tools" },
-      { label: doc.data.title },
-    ];
-  }
-
-  if (doc.id.startsWith("foundations/") && doc.id !== "foundations/index") {
-    return [
-      { href: "/docs/foundations/", label: "Foundations" },
       { label: doc.data.title },
     ];
   }

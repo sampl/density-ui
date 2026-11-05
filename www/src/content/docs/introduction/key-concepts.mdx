@@ -1,0 +1,88 @@
+---
+title: Key concepts
+description: Understand Density's visual hierarchy, data visualization, styling concepts, and visual debug mode.
+order: 2
+---
+
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import DataVisualizationExample from "@/components/examples/components/DataVisualizationExample";
+import IntroductionVisualHierarchyExample from "@/components/examples/components/IntroductionVisualHierarchyExample";
+import ComponentLibraryDepthExample from "@/components/examples/components/ComponentLibraryDepthExample";
+import DepthsExample from "@/components/examples/styles/DepthsExample";
+import InheritedSizeScopeExample from "@/components/examples/styles/InheritedSizeScopeExample";
+import SemanticColorPickerExample from "@/components/examples/styles/SemanticColorPickerExample";
+import InheritedEmphasisScopeExample from "@/components/examples/styles/InheritedEmphasisScopeExample";
+
+# Key concepts
+
+## Visual hierarchy
+
+Density supports six different layers of button emphasis, for example, compared to just `primary` and `secondary` options in many design systems.
+
+This means designers have a lot more room to draw attention to the critical parts of the UI--and add plenty more data--without confusing users.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <IntroductionVisualHierarchyExample client:load />
+</InteractiveExampleWrapper>
+
+## Data visualization
+
+Density is designed specifically to visualize large amounts of complex data.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DataVisualizationExample client:load />
+</InteractiveExampleWrapper>
+
+## Size
+
+Density's size attribute coordinates padding, gaps, and spacing across a whole interface.
+
+Unlike most component libraries, where size is set per-component, components _inherit_ size from their parent by default. This makes consistency and packability the norm rather than the exception. Elements align harmoniously even on very large screens.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <InheritedSizeScopeExample client:load />
+</InteractiveExampleWrapper>
+
+You can also use Density's size system in your own custom components with the [advanced DOM API](/docs/advanced/#size).
+
+## Color
+
+Density provides a unified semantic color layer for consistent, legible color across components. This means buttons, charts, legends, and more all share the same meaningful colors.
+
+Colors support various warning levels, categorical chart data, and linear scales in [perceptually even color spaces](https://bottosson.github.io/posts/oklab/). Setting a color variable in [Density config](/docs/introduction/configuration/) can apply this color to badges, charts, legends, table cells, and more.
+
+<InteractiveExampleWrapper allowToggleColorMode>
+  <SemanticColorPickerExample client:load />
+</InteractiveExampleWrapper>
+
+You can also use Density's color system in your own custom components with the [advanced DOM API](/docs/advanced/#color).
+
+## Depth
+
+Density provides seven depth levels for consistent surfaces across your interface. Each level sets the background and default text color, so panels and nested regions stay readable in light and dark modes.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DepthsExample client:load />
+</InteractiveExampleWrapper>
+
+You can also use Density's depth system in your own custom components with the [advanced DOM API](/docs/advanced/#depth).
+
+## Emphasis
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <InheritedEmphasisScopeExample client:load />
+</InteractiveExampleWrapper>
+
+You can also use Density's emphasis system in your own custom components with the [advanced DOM API](/docs/advanced/#emphasis).
+
+## Visual debug mode
+
+Density includes built-in tools to verify and debug complex interfaces. Visual debug mode adds red outlines and text to Density elements, making it easier to see which parts of an interface use the system. Chart marks, axes, grids, and lines receive matching diagnostic styling.
+
+Click the binoculars on the example below to see it in action:
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ComponentLibraryDepthExample client:load />
+</InteractiveExampleWrapper>
+
+See [Visual debug mode](/docs/tools/debugger/) to enable it in your own application.

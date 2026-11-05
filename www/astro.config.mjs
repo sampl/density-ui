@@ -13,6 +13,12 @@ const PUBLIC_SITE_URL = "https://densityui.com";
 // like use-sync-external-store expect Node's module object when external.
 export default defineConfig({
   site: PUBLIC_SITE_URL,
+  redirects: {
+    "/docs/foundations/": "/docs/introduction/key-concepts/",
+    "/docs/foundations/size/": "/docs/introduction/key-concepts/#size",
+    "/docs/foundations/color/": "/docs/introduction/key-concepts/#color",
+    "/docs/foundations/emphasis/": "/docs/introduction/key-concepts/#emphasis",
+  },
   devToolbar: {
     enabled: false,
   },

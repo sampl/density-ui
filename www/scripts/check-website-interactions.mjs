@@ -161,8 +161,13 @@ expectMatch(
 );
 expectMatch(
   docsNavigation,
-  /id: "tools"[\s\S]*id: "foundations"[\s\S]*id: "components"[\s\S]*id: "advanced"/,
-  "docs navigation lists tools, foundations, components, and advanced in order",
+  /id: "introduction"[\s\S]*id: "tools"[\s\S]*id: "components"[\s\S]*id: "advanced"/,
+  "docs navigation lists introduction, tools, components, and advanced in order",
+);
+expectNoMatch(
+  docsNavigation,
+  /foundations/i,
+  "Foundations has moved into Introduction key concepts",
 );
 expectMatch(
   docsSidebar,

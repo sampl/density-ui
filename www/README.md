@@ -29,13 +29,14 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 - **Contact** (`/contact/`) is the contact page.
 - **Pricing** (`/pricing/`) has Open source, Startup, and Enterprise tiers kept in sync with the Density presentations, plus an FAQ section built with `FaqAccordion` (`src/components/website/FaqAccordion.tsx`), a marketing-styled accordion built directly on `@base-ui/react` rather than the `density-ui/react` package's dense-UI `Accordion`.
 - **Examples** (`/examples/`) lists compact IDE, trading terminal, AI chat, and metrics dashboard patterns. The index uses large application demos without debug or light/dark toggles.
-- **Documentation** (`/docs/`) has Introduction, Tools, Foundations, Components, and Advanced navigation, including a mobile current-page drawer with text filtering and a Cmd/Ctrl-K title-and-summary search palette from the shared header. Docs pages use link cards with optional embedded media, subtitles, body text, and icons for component previews and introduction links; previous/next navigation uses compact chevron links.
-- **Introduction** (`/docs/`) is the documentation landing page and explains how Density’s CSS core, React components, and AI tools work together.
+- **Documentation** (`/docs/`) has Introduction, Tools, Components, and Advanced navigation, including a mobile current-page drawer with text filtering and a Cmd/Ctrl-K title-and-summary search palette from the shared header. Docs pages use link cards with optional embedded media, subtitles, body text, and icons for component previews and introduction links; previous/next navigation uses compact chevron links.
+- **Introduction** (`/docs/`) is a short documentation landing page with links to What's in the box, Key concepts, Installation, and Configuration, in that order.
+- **What's in the box** (`/docs/introduction/whats-in-the-box/`) explains the component library, AI tooling, advanced Density core, and full app examples, with a link to the examples gallery and an embedded Trading terminal.
+- **Key concepts** (`/docs/introduction/key-concepts/`) introduces visual hierarchy, data visualization, size, color, depth, and emphasis, then closes with a visual debug mode example and a link to the full debugger guide.
 - **Blog** (`/blog/`) contains draft and published long-form posts about dense user-interface design.
 - **Installation** (`/docs/introduction/installation/`) walks users through downloading a verified GitHub Actions artifact, installing it, and checking their setup.
 - **Configuration** (`/docs/introduction/configuration/`) explains scoped Density CSS property customization, links to the complete `theme.css` reference, and shows how to build custom components with the attribute API.
 - Interactive documentation examples let readers compare Modern, Acid, One Dark, Solarized, Gruvbox, Dracula, Catppuccin, and Nord in light and dark modes.
-- **Foundations** (`/docs/foundations/`) documents React component size, color, and emphasis props.
 - **Advanced** (`/docs/advanced/`, Beta) documents Density CSS attributes for color, depth, border, radius, shadow, emphasis, size, typography, clickable and typable field states, and contextual reveal behavior.
 - **Components** (`/docs/components/`) lists built components alphabetically by display name, with compact, non-interactive previews that fit on mobile. The component index supplies membership, names, categories, aliases, and routes for the public catalog, as well as membership and names for the internal preview. Component docs provide card descriptions. The catalog uses the table-of-contents space for three cards per row on wide desktop screens.
 - **Tools** (`/docs/tools/`) lists [Agents.md](/docs/tools/agents/), [Code review](/docs/tools/code-review/), [Coverage](/docs/tools/coverage/), [Linting](/docs/tools/code-checks/), [llms.txt](/docs/tools/llms-txt/), [MCP server](/docs/tools/mcp-server/), [Skills](/docs/tools/agent-skills/), [Tests](/docs/tools/tests/), and [Visual debug mode](/docs/tools/debugger/) in alphabetical order. Agents.md, Code review, Coverage, llms.txt, MCP server, and Tests titles and navigation entries carry a coming soon badge.
@@ -51,8 +52,8 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 - Card examples use mutually exclusive built-in title/subtitle and custom content modes. Custom content includes icons and supplies its own layout and text styling so it is visibly distinct from the built-in treatment. CheckboxCards custom content places large icons above the text.
 - Canvas opens with a layer selector at the upper left and grouped zoom controls at the lower right of a dotted surface. Its overlay demo shows a button at all nine positions.
 - Examples use `View` directly for left-aligned columns and centered wrapping rows; specialized layouts stay local to the example.
-- The Introduction uses focused, stacked component examples: equivalent toolbars across the size scale, simple form groups across emphasis levels, and semantic-color toolbars for normal, destructive, warning, and success states.
-- A final mixed component group conveys the breadth of the library, followed by a dense table-and-chart visualization.
+- Key concepts uses focused examples of visual hierarchy, data visualization, inherited size and emphasis, semantic color, and seven depth levels. It closes with a mixed component group for trying visual debug mode. The shared explanation of button emphasis appears under visual hierarchy.
+- What's in the box keeps the component example, mixed component group, and custom CSS composition example, and embeds the responsive Trading terminal with debug and color mode controls.
 - Full app examples live in the sibling `examples` package and are imported by the site.
 - The examples index shows up to two cards per row and stacks them on narrow screens. Set `EXAMPLES_PER_ROW` in `src/pages/examples.astro` to `3` to fit an extra card on wide screens.
 
@@ -124,12 +125,13 @@ Indicators provide decorative dot or swatch markers for compact status UI. Legen
 ## Documentation navigation
 
 - The docs use an Astro content collection in `src/content/docs`.
-- Docs pages render through a catch-all route with a persistent side nav for Introduction, Tools, Foundations, Components, Advanced, and their child pages.
+- Docs pages render through a catch-all route with a persistent side nav for Introduction, Tools, Components, Advanced, and their child pages.
+- Former Foundations URLs redirect to Key concepts and its size, color, and emphasis sections using static HTML redirects.
 - Docs may mark an entry as `comingSoon` to show a compact "Soon" badge in navigation and the full "Coming soon" badge beside a docs-page title.
 - Desktop docs nav stays sticky with the page content, and the docs layout drops secondary table-of-contents navigation before the main content gets squeezed on narrower screens.
 - The shared header search uses the same built navigation entries with their content-collection titles, descriptions, URLs, sections, and optional component-index aliases; aliases affect matching only, so results continue to display their documentation title and summary.
 - `src/data/componentIndex.json` is the authoritative component navigation source: it records built Density docs, planned components, optional aliases, and equivalent official external documentation URLs.
-- Both desktop and mobile docs navigation show only built entries, alphabetized by their documentation title.
+- Both desktop and mobile component navigation show only built entries, alphabetized by their documentation title.
 - A comparison or backlog presentation is intentionally deferred until there is a dedicated docs experience for it.
 
 - Docs are a subsection of the Density website, not a standalone documentation app.

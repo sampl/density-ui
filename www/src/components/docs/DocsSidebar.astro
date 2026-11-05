@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { BookOpenText, LayoutGrid, Palette, Settings2, Wrench } from "lucide-react";
+import { BookOpenText, LayoutGrid, Settings2, Wrench } from "lucide-react";
 import ComingSoonBadge from "./ComingSoonBadge.astro";
 import {
   docsHref,
@@ -17,7 +17,6 @@ const { currentDoc, groups } = Astro.props;
 const currentSlug = docsSlug(currentDoc);
 const icons = {
   introduction: BookOpenText,
-  foundations: Palette,
   tools: Wrench,
   components: LayoutGrid,
   advanced: Settings2,
