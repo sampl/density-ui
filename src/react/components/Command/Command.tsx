@@ -10,6 +10,7 @@ import type {
 import "../Dialog/Dialog.css";
 import { ListItem } from "../ListItem/ListItem";
 import "./Command.css";
+import "../../shared/overlayMotion.css";
 
 export type CommandItemSize = DensitySize;
 export type CommandItemColor = DensityColor;
@@ -109,9 +110,9 @@ export const Command = (props: CommandProps) => {
     <BaseDialog.Root open={open} onOpenChange={onOpenChange}>
       {trigger != null ? <BaseDialog.Trigger render={trigger} /> : null}
       <BaseDialog.Portal>
-        <BaseDialog.Backdrop className="dn-base-ui-command-backdrop" />
+        <BaseDialog.Backdrop className="dn-base-ui-command-backdrop dn-overlay-motion dn-overlay-motion-backdrop" />
         <BaseDialog.Popup
-          className="dn-base-ui-dialog-popup dn-base-ui-command-popup"
+          className="dn-base-ui-dialog-popup dn-base-ui-command-popup dn-overlay-motion dn-overlay-motion-modal"
           data-dn-depth={depth}
           data-dn-padding={padding ? undefined : "false"}
           data-dn-radius="sm"

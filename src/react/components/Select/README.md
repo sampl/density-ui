@@ -6,6 +6,7 @@ Single selection from a fixed list.
 
 ## Implementation details
 
+- The popup fades and subtly scales from its anchor over 140ms on entry and 100ms on exit. Reduced motion and immediate transitions are instant.
 - The built-in disclosure chevron sits at the trigger’s trailing edge and uses one lower neutral contrast step. Primary and disabled triggers use their control foreground for the chevron.
 - Debug mode highlights the built-in chevron in red.
 - The popup aligns with the trigger’s leading edge. It opens below the trigger and can flip above it when space is limited. Long lists scroll within the available space.

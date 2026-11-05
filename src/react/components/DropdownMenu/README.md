@@ -7,6 +7,7 @@
 
 ## Implementation details
 
+- Menus and submenus fade and subtly scale from their anchor over 140ms on entry and 100ms on exit. Reduced motion and immediate transitions are instant.
 - Base UI owns opening, dismissal, focus, typeahead, native links, and submenu navigation. ListItem supplies row anatomy without adding another interactive element.
 - The consumer-owned trigger must forward its ref and every received prop to its interactive DOM root.
 - Items accept leading and trailing display content. Submenus retain trailing content beside their built-in disclosure chevron.

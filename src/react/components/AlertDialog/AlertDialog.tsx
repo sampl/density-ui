@@ -6,6 +6,7 @@ import type {
   DensitySize,
 } from "../../../core/index";
 import "./AlertDialog.css";
+import "../../shared/overlayMotion.css";
 import { Button } from "../Button/Button";
 import { Close } from "../Close/Close";
 import { FormActions, type FormAction } from "../FormActions/FormActions";
@@ -58,9 +59,9 @@ export const AlertDialog = (props: AlertDialogProps) => {
         />
       ) : null}
       <BaseAlertDialog.Portal>
-        <BaseAlertDialog.Backdrop className="dn-base-ui-alert-dialog-backdrop" />
+        <BaseAlertDialog.Backdrop className="dn-base-ui-alert-dialog-backdrop dn-overlay-motion dn-overlay-motion-backdrop" />
         <BaseAlertDialog.Popup
-          className="dn-base-ui-alert-dialog-popup"
+          className="dn-base-ui-alert-dialog-popup dn-overlay-motion dn-overlay-motion-modal"
           data-dn-emphasis={emphasis}
           data-dn-padding={padding ? undefined : "false"}
           data-dn-radius="sm"

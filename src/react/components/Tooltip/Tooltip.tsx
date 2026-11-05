@@ -2,6 +2,7 @@ import * as React from "react";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import type { DensityPadding } from "../../../core/index";
 import "./Tooltip.css";
+import "../../shared/overlayMotion.css";
 
 export type TooltipPadding = DensityPadding;
 
@@ -23,7 +24,7 @@ export const Tooltip = (props: TooltipProps) => {
         <BaseTooltip.Portal>
           <BaseTooltip.Positioner className="dn-base-ui-tooltip-positioner">
             <BaseTooltip.Popup
-              className="dn-base-ui-tooltip-popup"
+              className="dn-base-ui-tooltip-popup dn-overlay-motion dn-overlay-motion-anchored"
               data-dn-padding={padding ? undefined : "false"}
               data-dn-radius="full"
             >

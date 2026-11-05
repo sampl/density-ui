@@ -15,6 +15,7 @@ const allowedExternalProperties = new Set([
   "--anchor-width",
   "--available-height",
   "--available-width",
+  "--transform-origin",
 ]);
 const sourceExtensions = new Set([".css", ".ts", ".tsx"]);
 

@@ -4,6 +4,7 @@ import type { DensityEmphasis, DensitySize } from "../../../core/index";
 import { Field, type FieldOrientation } from "../Field/Field";
 import { ListItem } from "../ListItem/ListItem";
 import "./Combobox.css";
+import "../../shared/overlayMotion.css";
 
 export type ComboboxInputEmphasis = DensityEmphasis;
 export type ComboboxInputSize = DensitySize;
@@ -115,7 +116,7 @@ export const Combobox = (props: ComboboxProps) => {
       <BaseCombobox.Portal>
         <BaseCombobox.Positioner>
           <BaseCombobox.Popup
-            className="dn-base-ui-combobox-popup"
+            className="dn-base-ui-combobox-popup dn-overlay-motion dn-overlay-motion-anchored"
             data-dn-radius="sm"
             data-dn-shadow="md"
             data-dn-size={size}

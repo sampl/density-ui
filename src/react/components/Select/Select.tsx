@@ -6,6 +6,7 @@ import { ChevronRight } from "../../shared/icons/ChevronRight";
 import { ListItem } from "../ListItem/ListItem";
 import { Text } from "../Text/Text";
 import "./Select.css";
+import "../../shared/overlayMotion.css";
 
 export type SelectButtonEmphasis = DensityEmphasis;
 export type SelectButtonSize = DensitySize;
@@ -123,7 +124,7 @@ export const Select = (props: SelectProps) => {
           className="dn-base-ui-select-positioner"
         >
           <BaseSelect.Popup
-            className="dn-base-ui-select-popup"
+            className="dn-base-ui-select-popup dn-overlay-motion dn-overlay-motion-anchored"
             data-dn-radius="sm"
             data-dn-shadow="md"
             data-dn-size={size}

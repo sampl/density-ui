@@ -6,6 +6,7 @@ import type {
   DensitySize,
 } from "../../../core/index";
 import "./PreviewCard.css";
+import "../../shared/overlayMotion.css";
 import { Close } from "../Close/Close";
 import { Heading } from "../Heading/Heading";
 
@@ -43,7 +44,7 @@ export const PreviewCard = (props: PreviewCardProps) => {
       <BasePreviewCard.Portal>
         <BasePreviewCard.Positioner>
           <BasePreviewCard.Popup
-            className="dn-base-ui-preview-card-popup"
+            className="dn-base-ui-preview-card-popup dn-overlay-motion dn-overlay-motion-anchored"
             data-dn-padding={padding ? undefined : "false"}
             data-dn-radius="sm"
             data-dn-shadow="md"

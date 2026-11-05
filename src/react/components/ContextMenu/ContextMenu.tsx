@@ -8,6 +8,7 @@ import type {
 } from "../../../core/index";
 import { ListItem } from "../ListItem/ListItem";
 import "./ContextMenu.css";
+import "../../shared/overlayMotion.css";
 
 export type ContextMenuItemSize = DensitySize;
 export type ContextMenuItemColor = DensityColor;
@@ -56,7 +57,7 @@ export const ContextMenu = (props: ContextMenuProps) => {
       <BaseContextMenu.Portal>
         <BaseContextMenu.Positioner>
           <BaseContextMenu.Popup
-            className="dn-base-ui-context-menu-popup"
+            className="dn-base-ui-context-menu-popup dn-overlay-motion dn-overlay-motion-anchored"
             data-dn-depth={depth}
             data-dn-padding={padding ? undefined : "false"}
             data-dn-size={size}

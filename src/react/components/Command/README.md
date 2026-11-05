@@ -6,6 +6,7 @@ Searchable command palettes for quick actions.
 
 ## Implementation details
 
+- The popup fades and subtly scales over 180ms on entry and 120ms on exit, with a matching backdrop fade. Reduced motion is instant. Filtering updates the open palette without replaying its entry.
 - Command is a controlled dialog overlay that accepts an optional consumer-owned trigger, so it also supports application-level keyboard shortcuts without generated trigger markup.
 - The popup stays anchored near the upper viewport while its result list scrolls within a bottom-aware height limit.
 - It filters grouped action items by label and keywords, uses `ListItem` anatomy with Base UI combobox semantics, and closes before running an enabled action.

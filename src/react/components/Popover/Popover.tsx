@@ -6,6 +6,7 @@ import type {
   DensitySize,
 } from "../../../core/index";
 import "./Popover.css";
+import "../../shared/overlayMotion.css";
 import { Button } from "../Button/Button";
 import { Close } from "../Close/Close";
 import { Heading } from "../Heading/Heading";
@@ -49,7 +50,7 @@ export const Popover = (props: PopoverProps) => {
       <BasePopover.Portal>
         <BasePopover.Positioner className="dn-base-ui-popover-positioner">
           <BasePopover.Popup
-            className="dn-base-ui-popover-popup"
+            className="dn-base-ui-popover-popup dn-overlay-motion dn-overlay-motion-anchored"
             data-dn-padding={padding ? undefined : "false"}
             data-dn-radius="sm"
             data-dn-shadow="md"

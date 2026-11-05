@@ -1,0 +1,72 @@
+/* Keep popup motion separate from the transforms used to position overlays. */
+.dn-overlay-motion {
+  opacity: 1;
+  transition-property: opacity, scale;
+  transition-duration: 140ms;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dn-overlay-motion-anchored {
+  scale: 1;
+  /* Base UI supplies the collision-aware anchor origin on the positioner. */
+  /* stylelint-disable-next-line density/no-rogue-tokens */
+  transform-origin: var(--transform-origin);
+}
+
+.dn-overlay-motion-modal,
+.dn-overlay-motion-backdrop {
+  transition-duration: 180ms;
+}
+
+.dn-overlay-motion-modal {
+  scale: 1;
+  /* Centering translation follows scale, so scale from the positioned origin. */
+  transform-origin: 0 0;
+}
+
+.dn-overlay-motion[data-starting-style],
+.dn-overlay-motion[data-ending-style] {
+  opacity: 0;
+}
+
+.dn-overlay-motion-anchored[data-starting-style],
+.dn-overlay-motion-anchored[data-ending-style],
+.dn-overlay-motion-modal[data-starting-style],
+.dn-overlay-motion-modal[data-ending-style] {
+  scale: 0.98;
+}
+
+.dn-overlay-motion[data-ending-style] {
+  transition-duration: 100ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
+}
+
+.dn-overlay-motion-modal[data-ending-style],
+.dn-overlay-motion-backdrop[data-ending-style] {
+  transition-duration: 120ms;
+}
+
+.dn-overlay-motion-drawer,
+.dn-overlay-motion-drawer-backdrop {
+  transition-duration: 200ms;
+}
+
+.dn-overlay-motion-drawer {
+  transition-property: opacity, transform;
+}
+
+.dn-overlay-motion-drawer[data-ending-style],
+.dn-overlay-motion-drawer-backdrop[data-ending-style] {
+  transition-duration: 150ms;
+}
+
+.dn-overlay-motion[data-instant] {
+  transition-duration: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dn-overlay-motion,
+  .dn-overlay-motion[data-ending-style] {
+    transition-duration: 0s;
+  }
+}

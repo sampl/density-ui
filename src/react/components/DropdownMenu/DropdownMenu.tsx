@@ -9,6 +9,7 @@ import type {
 import { ChevronRight } from "../../shared/icons/ChevronRight";
 import { ListItem } from "../ListItem/ListItem";
 import "./DropdownMenu.css";
+import "../../shared/overlayMotion.css";
 
 export type DropdownMenuItemSize = DensitySize;
 export type DropdownMenuItemColor = DensityColor;
@@ -156,7 +157,7 @@ const DropdownMenuContent = ({
       {...position}
     >
       <BaseMenu.Popup
-        className="dn-base-ui-dropdown-menu-popup"
+        className="dn-base-ui-dropdown-menu-popup dn-overlay-motion dn-overlay-motion-anchored"
         data-dn-size={size}
         data-dn-depth={depth}
         data-dn-padding={padding ? undefined : "false"}

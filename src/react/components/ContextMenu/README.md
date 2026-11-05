@@ -6,6 +6,7 @@ Right-click and long-press action menus.
 
 ## Implementation details
 
+- The popup fades and subtly scales from its anchor over 140ms on entry and 100ms on exit. Reduced motion and immediate transitions are instant.
 - ContextMenu composes Base UI's right-click and long-press menu behavior with Density item styling and a component-owned popup surface.
 - Its consumer-owned trigger must forward its ref and every received prop to the interactive DOM root so Base UI can attach its interaction handlers.
 - Items use `ghost-primary` emphasis for now; expose menu-item emphasis only when callers need hierarchy choices.

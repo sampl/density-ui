@@ -6,6 +6,7 @@ import type {
   DensitySize,
 } from "../../../core/index";
 import "./Drawer.css";
+import "../../shared/overlayMotion.css";
 import { Button } from "../Button/Button";
 import { Close } from "../Close/Close";
 import { FormActions, type FormAction } from "../FormActions/FormActions";
@@ -58,10 +59,10 @@ export const Drawer = (props: DrawerProps) => {
         />
       ) : null}
       <BaseDrawer.Portal>
-        <BaseDrawer.Backdrop className="dn-base-ui-drawer-backdrop" />
+        <BaseDrawer.Backdrop className="dn-base-ui-drawer-backdrop dn-overlay-motion dn-overlay-motion-drawer-backdrop" />
         <BaseDrawer.Viewport className="dn-base-ui-drawer-viewport">
           <BaseDrawer.Popup
-            className="dn-base-ui-drawer-popup"
+            className="dn-base-ui-drawer-popup dn-overlay-motion dn-overlay-motion-drawer"
             data-dn-emphasis={emphasis}
             data-dn-padding={padding ? undefined : "false"}
             data-dn-radius="sm"

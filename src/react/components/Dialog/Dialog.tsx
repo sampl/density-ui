@@ -6,6 +6,7 @@ import type {
   DensitySize,
 } from "../../../core/index";
 import "./Dialog.css";
+import "../../shared/overlayMotion.css";
 import { Button } from "../Button/Button";
 import { Close } from "../Close/Close";
 import { FormActions, type FormAction } from "../FormActions/FormActions";
@@ -58,9 +59,9 @@ export const Dialog = (props: DialogProps) => {
         />
       ) : null}
       <BaseDialog.Portal>
-        <BaseDialog.Backdrop className="dn-base-ui-dialog-backdrop" />
+        <BaseDialog.Backdrop className="dn-base-ui-dialog-backdrop dn-overlay-motion dn-overlay-motion-backdrop" />
         <BaseDialog.Popup
-          className="dn-base-ui-dialog-popup"
+          className="dn-base-ui-dialog-popup dn-overlay-motion dn-overlay-motion-modal"
           data-dn-emphasis={emphasis}
           data-dn-padding={padding ? undefined : "false"}
           data-dn-radius="sm"
