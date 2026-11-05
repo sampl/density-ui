@@ -3,9 +3,10 @@ import { getCollection } from "astro:content";
 import type { ComponentType } from "react";
 import {
   componentIndex,
-  sortComponentIndexEntriesByName,
   type ComponentIndexEntry,
 } from "@/data/componentIndex";
+import { getComponentPreviewCards } from "@/utils/componentPreviewCards";
+import type { RelatedComponentDocs } from "@/utils/componentRelationships";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
 import {
   AlertDialogCatalogPreview,
@@ -32,6 +33,12 @@ import {
 type ExampleModule = {
   default: ComponentType;
 };
+
+interface Props {
+  relatedComponents?: readonly RelatedComponentDocs[];
+}
+
+const { relatedComponents } = Astro.props;
 
 type BuiltComponentIndexEntry = ComponentIndexEntry & {
   status: "built";
@@ -138,7 +145,10 @@ const cards: CatalogCard[] = builtComponentIndexEntries.map((component) => {
   };
 });
 
-const alphabeticalCards = sortComponentIndexEntriesByName(cards);
+const previewCards = getComponentPreviewCards(
+  cards.map((card) => ({ ...card, description: card.doc.data.description })),
+  relatedComponents,
+);
 
 const componentCategoryOptions = [
   { label: "All", value: "all" },
@@ -149,24 +159,26 @@ const componentCategoryOptions = [
 ];
 ---
 
-<div class="component-filter-tabs" aria-label="Component filters">
-  {
-    componentCategoryOptions.map((category, index) => (
-      <button
-        type="button"
-        class="component-filter-tab"
-        data-component-filter-tab={category.value}
-        aria-pressed={index === 0 ? "true" : "false"}
-      >
-        {category.label}
-      </button>
-    ))
-  }
-</div>
+{
+  !relatedComponents && (
+    <div class="component-filter-tabs" aria-label="Component filters">
+      {componentCategoryOptions.map((category, index) => (
+        <button
+          type="button"
+          class="component-filter-tab"
+          data-component-filter-tab={category.value}
+          aria-pressed={index === 0 ? "true" : "false"}
+        >
+          {category.label}
+        </button>
+      ))}
+    </div>
+  )
+}
 
 <div class="component-card-grid" data-component-card-grid>
   {
-    alphabeticalCards.map(({ aliases, category, doc, Example, name, status, densityDocsUrl }) => (
+    previewCards.map(({ aliases, category, doc, Example, name, status, densityDocsUrl, description }) => (
       <div
         data-component-card
         data-component-aliases={aliases?.join(" ")}
@@ -176,7 +188,7 @@ const componentCategoryOptions = [
         <CardLink
           href={densityDocsUrl}
           title={name}
-          text={doc.data.description}
+          text={description}
         >
           <InteractiveExampleWrapper
             disableInteractions

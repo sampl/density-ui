@@ -315,9 +315,59 @@ function mergeAnnotation(prop, annotation) {
   };
 }
 
+function validateRelatedComponents(
+  componentName,
+  relationships,
+  componentNames,
+) {
+  const field = `Component API annotations for ${componentName}.relatedComponents`;
+  if (!Array.isArray(relationships)) return [`${field} must be an array.`];
+
+  const errors = [];
+  const targets = new Set();
+  for (const [index, relationship] of relationships.entries()) {
+    const entry = `${field}[${index}]`;
+    if (
+      !relationship ||
+      typeof relationship !== "object" ||
+      Array.isArray(relationship)
+    ) {
+      errors.push(`${entry} must be an object.`);
+      continue;
+    }
+    for (const key of Object.keys(relationship)) {
+      if (!["component", "description"].includes(key)) {
+        errors.push(`${entry} uses unknown field ${key}.`);
+      }
+    }
+    if (
+      typeof relationship.description !== "string" ||
+      !relationship.description.trim()
+    ) {
+      errors.push(`${entry}.description must be a non-empty string.`);
+    }
+    const target = relationship.component;
+    if (typeof target !== "string" || !target.trim()) {
+      errors.push(`${entry}.component must be a non-empty string.`);
+      continue;
+    }
+    if (!componentNames.has(target))
+      errors.push(`${entry} references unknown component ${target}.`);
+    if (target === componentName)
+      errors.push(`${entry} cannot reference its own component.`);
+    if (targets.has(target))
+      errors.push(`${entry} duplicates related component ${target}.`);
+    targets.add(target);
+  }
+  return errors;
+}
+
 /** Rejects annotation keys that would otherwise silently drift from public APIs. */
 export function validateComponentApiAnnotations(metadata, annotations) {
   const errors = [];
+  const componentNames = new Set(
+    metadata.components.map((component) => component.name),
+  );
   if (
     !annotations ||
     typeof annotations !== "object" ||
@@ -345,10 +395,26 @@ export function validateComponentApiAnnotations(metadata, annotations) {
       continue;
     }
     for (const key of Object.keys(componentAnnotation))
-      if (!new Set(["props", "passthrough", "requirements"]).has(key))
+      if (
+        !new Set([
+          "props",
+          "passthrough",
+          "requirements",
+          "relatedComponents",
+        ]).has(key)
+      )
         errors.push(
           `Component API annotations for ${componentName} use unknown field ${key}.`,
         );
+    if (componentAnnotation.relatedComponents !== undefined) {
+      errors.push(
+        ...validateRelatedComponents(
+          componentName,
+          componentAnnotation.relatedComponents,
+          componentNames,
+        ),
+      );
+    }
     if (
       componentAnnotation.props !== undefined &&
       (!componentAnnotation.props ||
@@ -656,6 +722,9 @@ export function extractComponentApi({
       name: componentName,
       props: props.sort((left, right) => left.name.localeCompare(right.name)),
       ...(passthrough ? { passthrough } : {}),
+      ...(componentAnnotations.relatedComponents !== undefined
+        ? { relatedComponents: componentAnnotations.relatedComponents }
+        : {}),
     });
   }
   return {

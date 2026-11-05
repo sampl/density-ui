@@ -107,7 +107,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - Debug mode highlights stepped foregrounds, Tree child guides, text entry placeholders, compass markings, the location marker, and the scale legend in red.
 - Components inherit core debug foregrounds. When component-owned text, icons, lines, or other anatomy set their own colors, add local debug styles where needed using `--dn-color-debug`. Use outlines for new perimeter highlights so layout stays stable.
 - Rebuild the package before checking visual debug mode in the gallery. Toggle it on and off for the default without explicit size or emphasis and for supported variants, including disabled states and portalled content.
-- Component API metadata combines compiler-proven props with editorial runtime annotations. Regenerate it explicitly with `pnpm generate:component-api`; builds check freshness without rewriting it.
+- Component API metadata combines compiler-proven props with editorial runtime annotations and related-component guidance. Relationships have separately written descriptions in each direction and ship through `density-ui/react/component-api`; the website uses the same data for See also bullets in Docs and Related preview tabs. Regenerate metadata explicitly with `pnpm generate:component-api`; builds check freshness without rewriting it.
 - Repository-maintainer skills stay outside the package file allowlist. The root `skills/` directory contains the one consumer skill.
 
 ```sh

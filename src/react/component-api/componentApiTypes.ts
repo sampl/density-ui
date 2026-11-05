@@ -32,10 +32,16 @@ export interface ComponentApiPassthrough {
   description?: string;
 }
 
+export interface ComponentApiRelatedComponent {
+  component: string;
+  description: string;
+}
+
 export interface ComponentApiComponent {
   name: string;
   props: ComponentApiProp[];
   passthrough?: ComponentApiPassthrough;
+  relatedComponents?: ComponentApiRelatedComponent[];
 }
 
 export interface ComponentApiMetadata {
@@ -45,6 +51,7 @@ export interface ComponentApiMetadata {
 }
 
 export interface ComponentApiComponentAnnotations {
+  relatedComponents?: ComponentApiRelatedComponent[];
   props?: Record<
     string,
     Pick<ComponentApiProp, "description" | "defaultValue" | "renderedAs">

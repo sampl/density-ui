@@ -57,7 +57,17 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
-      "passthrough": { "sources": ["base-ui"] }
+      "passthrough": { "sources": ["base-ui"] },
+      "relatedComponents": [
+        {
+          "component": "Tabs",
+          "description": "Switches between sections instead of expanding them in place."
+        },
+        {
+          "component": "Tree",
+          "description": "Adds nested hierarchy and row selection to expandable content."
+        }
+      ]
     },
     {
       "name": "Alert",
@@ -108,6 +118,16 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+        }
+      ],
+      "relatedComponents": [
+        {
+          "component": "Toast",
+          "description": "Shows status feedback in a floating notification instead of the page flow."
+        },
+        {
+          "component": "AlertDialog",
+          "description": "Requests a decision in a modal instead of showing inline feedback."
         }
       ]
     },
@@ -176,7 +196,17 @@
           "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>"
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Dialog",
+          "description": "A general-purpose modal without a confirmation-specific purpose."
+        },
+        {
+          "component": "Alert",
+          "description": "Shows inline feedback without interrupting the current task."
+        }
+      ]
     },
     {
       "name": "AreaChart",
@@ -265,7 +295,17 @@
           "description": "Whether the y-axis includes zero or zooms to the padded data range."
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "LineChart",
+          "description": "Shows the same kind of trend without a filled area."
+        },
+        {
+          "component": "BarChart",
+          "description": "Compares categories instead of emphasizing a continuous trend."
+        }
+      ]
     },
     {
       "name": "Avatar",
@@ -343,7 +383,17 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Indicator",
+          "description": "A compact color marker without a text label."
+        },
+        {
+          "component": "Text",
+          "description": "Plain UI text without a badge surface."
+        }
+      ]
     },
     {
       "name": "BarChart",
@@ -421,7 +471,21 @@
         { "name": "subtitle", "required": false, "type": "React.ReactNode" },
         { "name": "title", "required": false, "type": "React.ReactNode" }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Histogram",
+          "description": "Groups numeric values into bins instead of comparing named categories."
+        },
+        {
+          "component": "LineChart",
+          "description": "Emphasizes trends across ordered values instead of separate bars."
+        },
+        {
+          "component": "PieChart",
+          "description": "Emphasizes each category's share of a whole."
+        }
+      ]
     },
     {
       "name": "Breadcrumb",
@@ -434,6 +498,16 @@
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "description": "Sets the breadcrumb text and spacing size; inherits the surrounding size when omitted.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "relatedComponents": [
+        {
+          "component": "Navigation",
+          "description": "Offers navigation choices instead of showing the current location's ancestry."
+        },
+        {
+          "component": "Tree",
+          "description": "Shows a navigable hierarchy instead of a single path through it."
         }
       ]
     },
@@ -541,7 +615,21 @@
       "passthrough": {
         "sources": ["base-ui"],
         "description": "Base UI button and native button props are forwarded to the underlying button."
-      }
+      },
+      "relatedComponents": [
+        {
+          "component": "Toggle",
+          "description": "Like a button but with an on/off state"
+        },
+        {
+          "component": "Close",
+          "description": "A button specialized for dismissing content."
+        },
+        {
+          "component": "ListItem",
+          "description": "A full-width action row with a title, subtitle, and optional content on either side."
+        }
+      ]
     },
     {
       "name": "ButtonGroup",
@@ -561,7 +649,21 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "ToggleGroup",
+          "description": "Groups controls that have selected states instead of independent actions."
+        },
+        {
+          "component": "FormActions",
+          "description": "Aligns action controls without joining their edges."
+        },
+        {
+          "component": "Toolbar",
+          "description": "Adds start, middle, and end regions for a larger action bar."
+        }
+      ]
     },
     {
       "name": "Canvas",
@@ -590,7 +692,17 @@
           "description": "CanvasOverlay elements to display above the scene. Direct overlays with the same position stack vertically in order."
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "View",
+          "description": "A general layout container without a scene background or anchored overlays."
+        },
+        {
+          "component": "Panel",
+          "description": "A contained layout region instead of a scene surface."
+        }
+      ]
     },
     {
       "name": "CanvasOverlay",
@@ -631,7 +743,17 @@
           "description": "Uses an opaque surface, a frosted backdrop, or a fully transparent overlay."
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Popover",
+          "description": "Anchors a popup to a trigger instead of a fixed position within a canvas."
+        },
+        {
+          "component": "Panel",
+          "description": "A content region in the layout instead of an anchored canvas surface."
+        }
+      ]
     },
     {
       "name": "ChatInput",
@@ -690,7 +812,17 @@
           "defaultValue": "emphasis ?? \"primary\""
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Textarea",
+          "description": "Multi-line text entry without built-in submit and control regions."
+        },
+        {
+          "component": "Input",
+          "description": "Single-line entry instead of a message composer."
+        }
+      ]
     },
     {
       "name": "ChatMessage",
@@ -727,7 +859,13 @@
         },
         { "name": "time", "required": false, "type": "React.ReactNode" }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "ChatInput",
+          "description": "Composes messages instead of displaying them."
+        }
+      ]
     },
     {
       "name": "Checkbox",
@@ -768,7 +906,21 @@
         },
         { "name": "subtitle", "required": false, "type": "React.ReactNode" }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Switch",
+          "description": "Presents a binary setting as an on/off switch."
+        },
+        {
+          "component": "CheckboxGroup",
+          "description": "Manages a set of related checkbox choices."
+        },
+        {
+          "component": "Toggle",
+          "description": "Presents an on/off choice as a pressable button."
+        }
+      ]
     },
     {
       "name": "CheckboxCards",
@@ -849,7 +1001,17 @@
       "passthrough": {
         "sources": ["native"],
         "description": "Base UI group and native group props are forwarded to the group. Use item accessible-name props for cards containing rich content."
-      }
+      },
+      "relatedComponents": [
+        {
+          "component": "CheckboxGroup",
+          "description": "The same multi-select pattern with compact checkbox rows."
+        },
+        {
+          "component": "RadioCards",
+          "description": "Similar cards, but only one option can be selected."
+        }
+      ]
     },
     {
       "name": "CheckboxGroup",
@@ -881,7 +1043,21 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "CheckboxCards",
+          "description": "Presents multi-select choices as cards with richer content."
+        },
+        {
+          "component": "RadioGroup",
+          "description": "Allows one selection instead of several."
+        },
+        {
+          "component": "Checkbox",
+          "description": "A single independent checkbox instead of a related set."
+        }
+      ]
     },
     {
       "name": "Close",
@@ -945,7 +1121,17 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
-      "passthrough": { "sources": ["base-ui"] }
+      "passthrough": { "sources": ["base-ui"] },
+      "relatedComponents": [
+        {
+          "component": "Button",
+          "description": "A general-purpose action control with a custom label and appearance."
+        },
+        {
+          "component": "MacTrafficLights",
+          "description": "A macOS-style group of window actions instead of a single dismiss button."
+        }
+      ]
     },
     {
       "name": "Combobox",
@@ -1004,7 +1190,21 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Select",
+          "description": "Similar but no text filtering"
+        },
+        {
+          "component": "Command",
+          "description": "Filters actions in a command palette instead of choosing a field value."
+        },
+        {
+          "component": "Input",
+          "description": "Accepts free text without a list of selectable options."
+        }
+      ]
     },
     {
       "name": "Command",
@@ -1073,6 +1273,20 @@
           "required": false,
           "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>"
         }
+      ],
+      "relatedComponents": [
+        {
+          "component": "Combobox",
+          "description": "Filters options for selecting a value instead of running an action."
+        },
+        {
+          "component": "DropdownMenu",
+          "description": "Opens an action menu without a search field."
+        },
+        {
+          "component": "ContextMenu",
+          "description": "Shows contextual actions on right-click or long press."
+        }
       ]
     },
     {
@@ -1098,7 +1312,17 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Text",
+          "description": "Short UI copy instead of long-form prose."
+        },
+        {
+          "component": "Heading",
+          "description": "A standalone title with an optional subtitle and surrounding content."
+        }
+      ]
     },
     {
       "name": "ContextMenu",
@@ -1133,7 +1357,17 @@
           "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>"
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "DropdownMenu",
+          "description": "Opens actions from an explicit trigger instead of right-click or long press."
+        },
+        {
+          "component": "Command",
+          "description": "Adds search filtering to a palette of actions."
+        }
+      ]
     },
     {
       "name": "Dialog",
@@ -1198,7 +1432,21 @@
           "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>"
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "AlertDialog",
+          "description": "A modal specialized for confirming consequential actions."
+        },
+        {
+          "component": "Drawer",
+          "description": "Places modal content at the screen edge instead of in a dialog popup."
+        },
+        {
+          "component": "Popover",
+          "description": "Anchors content to a trigger instead of presenting a general modal."
+        }
+      ]
     },
     {
       "name": "Drawer",
@@ -1265,7 +1513,17 @@
           "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>"
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Dialog",
+          "description": "Presents modal content in a dialog popup instead of a side or bottom sheet."
+        },
+        {
+          "component": "Panel",
+          "description": "Keeps a content region in the page layout instead of an overlay."
+        }
+      ]
     },
     {
       "name": "DropdownMenu",
@@ -1300,7 +1558,21 @@
           "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>"
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "ContextMenu",
+          "description": "Opens contextual actions on right-click or long press instead of a trigger."
+        },
+        {
+          "component": "Command",
+          "description": "Adds text search for finding actions."
+        },
+        {
+          "component": "Select",
+          "description": "Chooses a field value instead of running actions or following links."
+        }
+      ]
     },
     {
       "name": "Fade",
@@ -1382,12 +1654,28 @@
           "description": "Establishes the size scope for label, supporting text, and unsized child controls. Omitted size inherits; explicit child sizes override locally.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
+      ],
+      "relatedComponents": [
+        {
+          "component": "View",
+          "description": "General layout without automatic labels, hints, errors, or control associations."
+        }
       ]
     },
     {
       "name": "FormActions",
       "props": [],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "ButtonGroup",
+          "description": "Joins related buttons into one compact group."
+        },
+        {
+          "component": "Toolbar",
+          "description": "Adds separate start, middle, and end regions instead of right-aligned actions."
+        }
+      ]
     },
     {
       "name": "Heading",
@@ -1426,6 +1714,16 @@
         },
         { "name": "subtitle", "required": false, "type": "React.ReactNode" },
         { "name": "title", "required": false, "type": "React.ReactNode" }
+      ],
+      "relatedComponents": [
+        {
+          "component": "Text",
+          "description": "Short UI text without a structured subtitle or surrounding slots."
+        },
+        {
+          "component": "Content",
+          "description": "Provides typography and spacing for an entire prose section."
+        }
       ]
     },
     {
@@ -1492,7 +1790,17 @@
         { "name": "subtitle", "required": false, "type": "React.ReactNode" },
         { "name": "title", "required": false, "type": "React.ReactNode" }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "BarChart",
+          "description": "Compares named categories instead of binning numeric values."
+        },
+        {
+          "component": "ScatterPlot",
+          "description": "Shows individual pairs of numeric values instead of a distribution."
+        }
+      ]
     },
     {
       "name": "Indicator",
@@ -1523,7 +1831,17 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Badge",
+          "description": "Adds a short text label or count instead of showing only a color marker."
+        },
+        {
+          "component": "Legend",
+          "description": "Pairs color markers with titles and optional subtitles."
+        }
+      ]
     },
     {
       "name": "Input",
@@ -1569,7 +1887,21 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
-      "passthrough": { "sources": ["base-ui"] }
+      "passthrough": { "sources": ["base-ui"] },
+      "relatedComponents": [
+        {
+          "component": "Textarea",
+          "description": "Accepts multiple lines instead of a single line."
+        },
+        {
+          "component": "NumberInput",
+          "description": "Adds numeric values, range limits, and step adjustments."
+        },
+        {
+          "component": "Combobox",
+          "description": "Adds a filterable list of selectable options."
+        }
+      ]
     },
     {
       "name": "Legend",
@@ -1606,7 +1938,17 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Indicator",
+          "description": "A standalone decorative marker without a label."
+        },
+        {
+          "component": "Badge",
+          "description": "A compact status or category label instead of a series key."
+        }
+      ]
     },
     {
       "name": "LineChart",
@@ -1695,7 +2037,21 @@
           "description": "Whether the y-axis includes zero or zooms to the padded data range."
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "AreaChart",
+          "description": "Adds a filled area beneath the trend line."
+        },
+        {
+          "component": "ScatterPlot",
+          "description": "Shows individual paired values without connecting them."
+        },
+        {
+          "component": "BarChart",
+          "description": "Compares discrete categories with bars."
+        }
+      ]
     },
     {
       "name": "ListItem",
@@ -1751,7 +2107,21 @@
         { "name": "title", "required": true, "type": "React.ReactNode" },
         { "name": "value", "required": false, "type": "unknown" }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Button",
+          "description": "A compact action control instead of a full-width row."
+        },
+        {
+          "component": "Navigation",
+          "description": "Adds a navigation landmark and active-item state to a collection of items."
+        },
+        {
+          "component": "Tree",
+          "description": "Adds nested hierarchy, expansion, and selection to rows."
+        }
+      ]
     },
     {
       "name": "MacTrafficLights",
@@ -1801,7 +2171,13 @@
           "defaultValue": "\"Zoom\""
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Close",
+          "description": "A single dismiss control without macOS window styling."
+        }
+      ]
     },
     {
       "name": "MapCompass",
@@ -2032,7 +2408,21 @@
       "passthrough": {
         "sources": ["native"],
         "description": "Base UI Meter accessibility, formatting, and native props target the semantic meter. Style and className target its layout wrapper."
-      }
+      },
+      "relatedComponents": [
+        {
+          "component": "MeterRadial",
+          "description": "Shows the same measurement as a ring or arc instead of a straight track."
+        },
+        {
+          "component": "Progress",
+          "description": "Represents task completion instead of a measurement."
+        },
+        {
+          "component": "Slider",
+          "description": "Lets people change a value instead of only displaying it."
+        }
+      ]
     },
     {
       "name": "MeterRadial",
@@ -2148,7 +2538,21 @@
       "passthrough": {
         "sources": ["native"],
         "description": "Base UI Meter accessibility, formatting, and native props target the semantic meter. Style and className target its layout wrapper; style can override the default 120px diameter."
-      }
+      },
+      "relatedComponents": [
+        {
+          "component": "MeterLinear",
+          "description": "Shows the same measurement on a straight track instead of a ring or arc."
+        },
+        {
+          "component": "Progress",
+          "description": "Represents task completion instead of a measurement."
+        },
+        {
+          "component": "PieChart",
+          "description": "Compares category shares as slices instead of fills along a meter."
+        }
+      ]
     },
     {
       "name": "Navigation",
@@ -2204,7 +2608,21 @@
           "defaultValue": "\"button\""
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Tabs",
+          "description": "Switches between sections with tab semantics and optional panels."
+        },
+        {
+          "component": "Breadcrumb",
+          "description": "Shows the current location's ancestry instead of navigation choices."
+        },
+        {
+          "component": "Tree",
+          "description": "Adds expandable levels for hierarchical navigation."
+        }
+      ]
     },
     {
       "name": "NumberInput",
@@ -2282,7 +2700,17 @@
         { "name": "step", "required": false, "type": "number" },
         { "name": "value", "required": true, "type": "number" }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Input",
+          "description": "Free text entry instead of numeric editing."
+        },
+        {
+          "component": "Slider",
+          "description": "Chooses a numeric value along a range instead of typing it."
+        }
+      ]
     },
     {
       "name": "Pagination",
@@ -2327,6 +2755,12 @@
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
         },
         { "name": "totalPages", "required": true, "type": "number" }
+      ],
+      "relatedComponents": [
+        {
+          "component": "ScrollArea",
+          "description": "Reveals overflowing content by scrolling instead of changing pages."
+        }
       ]
     },
     {
@@ -2430,7 +2864,21 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "View",
+          "description": "A general layout primitive without Panel's optional scrolling and dismissal."
+        },
+        {
+          "component": "Drawer",
+          "description": "Moves content into an edge overlay instead of an in-page region."
+        },
+        {
+          "component": "ScrollArea",
+          "description": "Adds scrolling without Panel's content-region presentation."
+        }
+      ]
     },
     {
       "name": "PieChart",
@@ -2478,7 +2926,17 @@
         { "name": "subtitle", "required": false, "type": "React.ReactNode" },
         { "name": "title", "required": false, "type": "React.ReactNode" }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "BarChart",
+          "description": "Makes category values easier to compare along a shared axis."
+        },
+        {
+          "component": "MeterRadial",
+          "description": "Shows quantities against a defined range as a ring or arc."
+        }
+      ]
     },
     {
       "name": "Popover",
@@ -2520,7 +2978,21 @@
           "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>"
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Tooltip",
+          "description": "A brief control description instead of a general content popup."
+        },
+        {
+          "component": "PreviewCard",
+          "description": "Shows a related-content preview on hover or focus."
+        },
+        {
+          "component": "Dialog",
+          "description": "Presents modal content instead of an anchored popup."
+        }
+      ]
     },
     {
       "name": "PreviewCard",
@@ -2555,7 +3027,17 @@
           "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>"
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Tooltip",
+          "description": "Brief descriptive text instead of a richer content preview."
+        },
+        {
+          "component": "Popover",
+          "description": "Opens anchored content from an explicit trigger instead of hover or focus."
+        }
+      ]
     },
     {
       "name": "Progress",
@@ -2590,7 +3072,21 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Spinner",
+          "description": "Indicates ongoing work without a known completion value."
+        },
+        {
+          "component": "MeterLinear",
+          "description": "Shows a measurement instead of task completion."
+        },
+        {
+          "component": "Skeleton",
+          "description": "Reserves space for pending content instead of showing completion."
+        }
+      ]
     },
     {
       "name": "RadioCards",
@@ -2657,7 +3153,17 @@
       "passthrough": {
         "sources": ["native"],
         "description": "Base UI group and native group props are forwarded to the group. Use item accessible-name props for cards containing rich content."
-      }
+      },
+      "relatedComponents": [
+        {
+          "component": "RadioGroup",
+          "description": "The same single-select pattern with compact radio rows."
+        },
+        {
+          "component": "CheckboxCards",
+          "description": "Similar cards, but several options can be selected."
+        }
+      ]
     },
     {
       "name": "RadioGroup",
@@ -2696,7 +3202,21 @@
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "RadioCards",
+          "description": "Presents single-select choices as cards with richer content."
+        },
+        {
+          "component": "CheckboxGroup",
+          "description": "Allows several selections instead of one."
+        },
+        {
+          "component": "Select",
+          "description": "Keeps options in a popup instead of showing them all at once."
+        }
+      ]
     },
     {
       "name": "ResizeRail",
@@ -2714,7 +3234,13 @@
           }
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Separator",
+          "description": "A visual and semantic divider without a resize affordance. ResizeRail is decorative and does not resize panels."
+        }
+      ]
     },
     {
       "name": "ScatterPlot",
@@ -2796,7 +3322,17 @@
           "description": "Whether the y-axis includes zero or zooms to the padded data range."
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "LineChart",
+          "description": "Connects ordered values to emphasize a trend."
+        },
+        {
+          "component": "Histogram",
+          "description": "Summarizes a numeric distribution instead of showing paired values."
+        }
+      ]
     },
     {
       "name": "ScrollArea",
@@ -2831,7 +3367,17 @@
           "defaultValue": "false"
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Panel",
+          "description": "Adds a contained content region with optional built-in scrolling."
+        },
+        {
+          "component": "Pagination",
+          "description": "Splits content into discrete pages instead of a continuous scroll area."
+        }
+      ]
     },
     {
       "name": "Select",
@@ -2889,7 +3435,18 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        { "component": "Combobox", "description": "Adds text filtering." },
+        {
+          "component": "RadioGroup",
+          "description": "Shows every option inline instead of in a popup."
+        },
+        {
+          "component": "DropdownMenu",
+          "description": "Runs actions or follows links instead of choosing a field value."
+        }
+      ]
     },
     {
       "name": "Separator",
@@ -2914,7 +3471,13 @@
           }
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "ResizeRail",
+          "description": "Shows a decorative resize affordance between panels instead of a semantic divider. It does not resize them."
+        }
+      ]
     },
     {
       "name": "Skeleton",
@@ -2934,7 +3497,17 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Spinner",
+          "description": "Shows an indeterminate loading indicator instead of a content-shaped placeholder."
+        },
+        {
+          "component": "Progress",
+          "description": "Shows known task completion instead of reserving space for content."
+        }
+      ]
     },
     {
       "name": "Slider",
@@ -2975,7 +3548,17 @@
         },
         { "name": "valueLabel", "required": false, "type": "React.ReactNode" }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "NumberInput",
+          "description": "Accepts a precise typed value instead of selecting along a track."
+        },
+        {
+          "component": "MeterLinear",
+          "description": "Displays a measurement without allowing it to be changed."
+        }
+      ]
     },
     {
       "name": "Spinner",
@@ -2997,7 +3580,17 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Progress",
+          "description": "Shows how far a task has progressed when completion is known."
+        },
+        {
+          "component": "Skeleton",
+          "description": "Uses a content-shaped placeholder instead of a loading indicator."
+        }
+      ]
     },
     {
       "name": "Stat",
@@ -3050,7 +3643,17 @@
         { "name": "unit", "required": false, "type": "string" },
         { "name": "value", "required": true, "type": "string | number" }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Text",
+          "description": "General UI text instead of a labeled numeric metric."
+        },
+        {
+          "component": "MeterLinear",
+          "description": "Shows a measurement against a range instead of only a labeled value."
+        }
+      ]
     },
     {
       "name": "Switch",
@@ -3090,7 +3693,17 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Checkbox",
+          "description": "An independent selection control instead of an on/off setting."
+        },
+        {
+          "component": "Toggle",
+          "description": "Presents an on/off state as a pressable button instead of a switch."
+        }
+      ]
     },
     {
       "name": "Table",
@@ -3166,6 +3779,16 @@
           "values": ["false", "true"],
           "defaultValue": "false",
           "renderedAs": { "kind": "attribute", "name": "data-dn-zebra" }
+        }
+      ],
+      "relatedComponents": [
+        {
+          "component": "ListItem",
+          "description": "A flexible row without aligned columns or table semantics."
+        },
+        {
+          "component": "Tree",
+          "description": "Shows hierarchical items instead of tabular rows and columns."
         }
       ]
     },
@@ -3261,7 +3884,21 @@
         },
         { "name": "value", "required": true, "type": "string" }
       ],
-      "passthrough": { "sources": ["base-ui"] }
+      "passthrough": { "sources": ["base-ui"] },
+      "relatedComponents": [
+        {
+          "component": "Accordion",
+          "description": "Expands sections in place instead of switching between panels."
+        },
+        {
+          "component": "Navigation",
+          "description": "Provides app or page navigation instead of tab-panel semantics."
+        },
+        {
+          "component": "ToggleGroup",
+          "description": "Selects options instead of switching between content panels."
+        }
+      ]
     },
     {
       "name": "Text",
@@ -3314,7 +3951,21 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-text-title" }
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Heading",
+          "description": "Adds a structured title, optional subtitle, and surrounding slots."
+        },
+        {
+          "component": "Content",
+          "description": "Styles long-form prose instead of short UI copy."
+        },
+        {
+          "component": "Stat",
+          "description": "Specializes in labeled values and numeric presentation."
+        }
+      ]
     },
     {
       "name": "Textarea",
@@ -3354,7 +4005,17 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Input",
+          "description": "Accepts a single line instead of multiple lines."
+        },
+        {
+          "component": "ChatInput",
+          "description": "Adds submit and control regions for composing messages."
+        }
+      ]
     },
     {
       "name": "Timeline",
@@ -3375,7 +4036,17 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "ListItem",
+          "description": "A general row without event markers or connecting lines."
+        },
+        {
+          "component": "Table",
+          "description": "Aligns event details into columns instead of a chronological stream."
+        }
+      ]
     },
     {
       "name": "Toast",
@@ -3422,6 +4093,16 @@
         },
         { "name": "subtitle", "required": false, "type": "ReactNode" },
         { "name": "title", "required": true, "type": "ReactNode" }
+      ],
+      "relatedComponents": [
+        {
+          "component": "Alert",
+          "description": "Keeps status feedback in the page flow instead of a floating notification."
+        },
+        {
+          "component": "AlertDialog",
+          "description": "Requires a modal decision instead of showing status feedback."
+        }
       ]
     },
     {
@@ -3456,7 +4137,21 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
-      "passthrough": { "sources": ["base-ui"] }
+      "passthrough": { "sources": ["base-ui"] },
+      "relatedComponents": [
+        {
+          "component": "Button",
+          "description": "Triggers an action without an on/off state."
+        },
+        {
+          "component": "Switch",
+          "description": "Presents an on/off setting as a switch instead of a pressable button."
+        },
+        {
+          "component": "ToggleGroup",
+          "description": "Groups related toggles with shared edges and selection behavior."
+        }
+      ]
     },
     {
       "name": "ToggleGroup",
@@ -3469,7 +4164,25 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
-      "passthrough": { "sources": ["base-ui"] }
+      "passthrough": { "sources": ["base-ui"] },
+      "relatedComponents": [
+        {
+          "component": "ButtonGroup",
+          "description": "Groups independent actions instead of selected-state controls."
+        },
+        {
+          "component": "RadioGroup",
+          "description": "Presents a single choice as radio options instead of adjacent toggle buttons."
+        },
+        {
+          "component": "Toggle",
+          "description": "A standalone on/off control instead of a group."
+        },
+        {
+          "component": "Tabs",
+          "description": "Switches between content panels instead of selecting options."
+        }
+      ]
     },
     {
       "name": "Toolbar",
@@ -3523,7 +4236,21 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "ButtonGroup",
+          "description": "Joins buttons into a compact group instead of separate layout regions."
+        },
+        {
+          "component": "FormActions",
+          "description": "A simpler right-aligned action row."
+        },
+        {
+          "component": "View",
+          "description": "General layout without dedicated start, middle, and end regions."
+        }
+      ]
     },
     {
       "name": "Tooltip",
@@ -3543,7 +4270,17 @@
           "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>"
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "PreviewCard",
+          "description": "Shows a richer preview instead of a brief description."
+        },
+        {
+          "component": "Popover",
+          "description": "An anchored popup for general content instead of a control description."
+        }
+      ]
     },
     {
       "name": "Tree",
@@ -3592,6 +4329,20 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
         { "name": "style", "required": false, "type": "React.CSSProperties" }
+      ],
+      "relatedComponents": [
+        {
+          "component": "Navigation",
+          "description": "A flat navigation list instead of an expandable hierarchy."
+        },
+        {
+          "component": "Accordion",
+          "description": "Expands content sections instead of selecting hierarchical rows."
+        },
+        {
+          "component": "Breadcrumb",
+          "description": "Shows one path through a hierarchy instead of the full tree."
+        }
       ]
     },
     {
@@ -3693,7 +4444,21 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-wrap" }
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Panel",
+          "description": "Adds optional scrolling and dismissal to a contained layout region."
+        },
+        {
+          "component": "Toolbar",
+          "description": "Adds dedicated start, middle, and end regions for controls."
+        },
+        {
+          "component": "Canvas",
+          "description": "Provides a scene surface with a patterned background and anchored overlays."
+        }
+      ]
     },
     {
       "name": "Window",
@@ -3715,7 +4480,17 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         }
       ],
-      "passthrough": { "sources": ["native"] }
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Panel",
+          "description": "A general content region without desktop-window presentation."
+        },
+        {
+          "component": "Dialog",
+          "description": "A functional modal overlay instead of a desktop window preview."
+        }
+      ]
     }
   ],
   "diagnostics": [

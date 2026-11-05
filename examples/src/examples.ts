@@ -1,3 +1,4 @@
+// cspell:ignore Webflow Squarespace Supabase
 import type { ComponentType } from "react";
 
 import AiChatAppExample from "./AiChatAppExample";
@@ -43,6 +44,7 @@ export type Example = {
   title: string;
   summary: string;
   explanation: string;
+  comparators?: readonly string[];
   secret?: true;
   component: ComponentType;
 };
@@ -55,6 +57,13 @@ export const allExamples: readonly Example[] = [
       "A compact workspace for editing code, reviewing files, and scanning tool panels.",
     explanation:
       "This example shows how Density handles a technical workspace with persistent navigation, stacked panels, compact controls, and an editor surface that stays readable without wasting space.",
+    comparators: [
+      "Visual Studio Code",
+      "Cursor",
+      "JetBrains",
+      "Sublime Text",
+      "Zed",
+    ],
     component: IdeExample,
   },
   {
@@ -74,6 +83,7 @@ export const allExamples: readonly Example[] = [
       "An internal handbook with nested page navigation and an onboarding guide.",
     explanation:
       "This example pairs a compact wiki tree and page toolbar with a focused reading area for long-form documentation.",
+    comparators: ["Notion", "Confluence"],
     component: CompanyWikiExample,
   },
   {
@@ -93,6 +103,7 @@ export const allExamples: readonly Example[] = [
       "A financial workspace for market data, charts, orders, and portfolio context.",
     explanation:
       "This example explores dense financial UI with tabular data, chart context, rapid scanning, and high-contrast state changes.",
+    comparators: ["TradingView", "Bloomberg Terminal"],
     component: StockTradingExample,
   },
   {
@@ -102,6 +113,7 @@ export const allExamples: readonly Example[] = [
       "A chat product surface with conversation history, model controls, and output panes.",
     explanation:
       "This example shows how conversational products can support focused reading while keeping project context, controls, and generated artifacts close at hand.",
+    comparators: ["ChatGPT", "Claude", "Grok", "T3 Code", "OpenCode"],
     component: AiChatAppExample,
   },
   {
@@ -111,6 +123,7 @@ export const allExamples: readonly Example[] = [
       "An operations dashboard for service health, incidents, alerts, and live metrics.",
     explanation:
       "This example shows a Grafana-style monitoring surface with dense charts, alert context, time controls, and scan-friendly status panels.",
+    comparators: ["Grafana", "Datadog"],
     component: MetricsDashboardExample,
   },
   {
@@ -120,6 +133,7 @@ export const allExamples: readonly Example[] = [
       "A smart home dashboard with climate readings, favorite lights, and a room presence map.",
     explanation:
       "This example pairs device cards and media controls with climate and energy trends, then layers household avatars over a floor plan using Density Canvas and CanvasOverlay.",
+    comparators: ["Home Assistant", "openHAB"],
     component: HomeAutomationExample,
   },
   {
@@ -129,6 +143,7 @@ export const allExamples: readonly Example[] = [
       "An editorial workspace for planning, reviewing, publishing, and tracking content.",
     explanation:
       "This example shows a content management dashboard with editorial queues, publishing controls, analytics, and review status all visible in one dense workspace.",
+    comparators: ["Contentful", "Sanity", "Webflow", "Squarespace", "Wix"],
     component: ContentDashboardExample,
   },
   {
@@ -138,6 +153,7 @@ export const allExamples: readonly Example[] = [
       "A database workspace for building queries, scanning records, and inspecting row details.",
     explanation:
       "This example shows how Density supports database administration with persistent navigation, schema hierarchy, stacked query and table panels, and a compact record inspector.",
+    comparators: ["Supabase", "pgAdmin", "DBeaver", "TablePlus", "DataGrip"],
     component: DatabaseAdminExample,
   },
   {
@@ -194,6 +210,7 @@ export const allExamples: readonly Example[] = [
     summary: "A design canvas between a layer tree and property inspector.",
     explanation:
       "A static Figma-inspired workspace with docked layers and properties, a selected design frame, and floating drawing and zoom controls.",
+    comparators: ["Figma", "Framer", "Photoshop", "Illustrator", "Affinity"],
     component: DesignEditorExample,
   },
   {
@@ -203,6 +220,13 @@ export const allExamples: readonly Example[] = [
       "A macOS browser window with tabs, navigation, and a search-led start page.",
     explanation:
       "A static new tab page with compact browser controls, a centered search field, favorite shortcuts, and recently visited pages.",
+    comparators: [
+      "Google Chrome",
+      "Safari",
+      "Firefox",
+      "Opera",
+      "Microsoft Edge",
+    ],
     component: WebBrowserExample,
   },
 ];

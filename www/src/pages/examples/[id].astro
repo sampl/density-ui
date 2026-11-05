@@ -59,6 +59,13 @@ const otherExamples = examples.filter(
 
       <section class="example-explanation">
         <p class="www-eyebrow">{example.explanation}</p>
+        {
+          example.comparators?.length ? (
+            <p class="www-eyebrow">
+              Compare to: {example.comparators.join(", ")}
+            </p>
+          ) : null
+        }
       </section>
 
       <CTA

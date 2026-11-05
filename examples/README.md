@@ -2,6 +2,7 @@
 
 - Full app examples for Density.
 - These examples are React components that show how `density-ui/react` works in realistic product surfaces such as IDEs, trading terminals, chat apps, dashboards, and editors.
+- The shared example descriptions can include an ordered list of comparable products for the website's individual example pages.
 
 ## Local preview
 

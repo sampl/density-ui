@@ -79,14 +79,17 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 - The wrapper owns thumbnail clipping; example index cards show the full scaled demo.
 - Docs examples and individual example pages include debug and light/dark toggles; the debug control turns Density CSS diagnostics on for the page, while the color control affects only its preview.
 - Individual example pages have a primary “Copy code” link beside the title. It currently opens Contact.
+- Individual example pages show comparable product names as plain text below the caption, prefixed with “Compare to:”. The names come from the shared example descriptions and render in the initial HTML; cards omit this line.
 - Docs examples keep their natural size.
 - Shared previews form a boundary for article styling: headings, links, lists, and tables inside a preview keep Density presentation while theme and size contexts still inherit.
 
 ## Component documentation
 
-- Individual component pages put the page title and summary above a Docs/API tab strip.
+- Individual component pages put the page title and summary above Docs/API tabs, followed by a Related tab when useful relationships exist.
 - Docs is the default panel and contains all examples and h2 sections; API contains only the props table without a heading.
 - Component API tabs render generated `density-ui/react/component-api` metadata through `ComponentApiTable`. Metadata stays behind this separate public entrypoint so ordinary component imports do not load documentation assets.
+- See also closes each component's Docs tab with linked comparison bullets from packaged component metadata. The Related tab shows the same components in authored order using the catalog's non-interactive preview cards and relationship descriptions. Both are hidden when no useful relationships exist.
+- Relationships are authored separately in each direction and link only to components with documentation pages; the website resolves their routes without duplicating the copy.
 - The page table of contents lists Docs h2s only.
 
 - Component docs begin with the idiomatic simplest controlled example for the component.

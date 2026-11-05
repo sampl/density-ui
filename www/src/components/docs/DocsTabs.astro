@@ -1,8 +1,12 @@
 ---
-import { CodeXml, List } from "lucide-react";
+import { CodeXml, List, Link } from "lucide-react";
+import { getRelatedComponentDocs } from "../../utils/componentRelationships";
+import ComponentGrid from "./ComponentGrid.astro";
 
 const documentationPanelId = "component-documentation-panel";
 const apiPanelId = "component-api-panel";
+const relatedPanelId = "component-related-panel";
+const relatedComponents = getRelatedComponentDocs(Astro.url.pathname);
 ---
 
 <div class="docs-tabs" data-docs-tabs>
@@ -30,6 +34,22 @@ const apiPanelId = "component-api-panel";
       <span aria-hidden="true"><CodeXml size={14} /></span>
       API
     </button>
+    {
+      relatedComponents.length > 0 && (
+        <button
+          aria-controls={relatedPanelId}
+          aria-selected="false"
+          class="docs-tab"
+          id="component-related-tab"
+          role="tab"
+          tabindex="-1"
+          type="button"
+        >
+          <span aria-hidden="true"><Link size={14} /></span>
+          Related
+        </button>
+      )
+    }
   </div>
 
   <div
@@ -38,6 +58,21 @@ const apiPanelId = "component-api-panel";
     role="tabpanel"
   >
     <slot name="documentation" />
+    {
+      relatedComponents.length > 0 && (
+        <section aria-labelledby="component-see-also-heading">
+          <h2 id="component-see-also-heading">See also</h2>
+          <ul>
+            {relatedComponents.map((component) => (
+              <li>
+                <a href={component.href}>{component.name}</a>{" — "}
+                {component.description}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
   </div>
   <div
     aria-labelledby="component-api-tab"
@@ -47,12 +82,24 @@ const apiPanelId = "component-api-panel";
   >
     <slot name="api" />
   </div>
+  {
+    relatedComponents.length > 0 && (
+      <div
+        aria-labelledby="component-related-tab"
+        hidden
+        id={relatedPanelId}
+        role="tabpanel"
+      >
+        <ComponentGrid relatedComponents={relatedComponents} />
+      </div>
+    )
+  }
 </div>
 
 <script>
   document.querySelectorAll<HTMLElement>("[data-docs-tabs]").forEach((tabsRoot) => {
-    const tabs = Array.from(tabsRoot.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-    const panels = Array.from(tabsRoot.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    const tabs = Array.from(tabsRoot.querySelectorAll<HTMLButtonElement>(':scope > [role="tablist"] > [role="tab"]'));
+    const panels = Array.from(tabsRoot.querySelectorAll<HTMLElement>(':scope > [role="tabpanel"]'));
 
     const selectTab = (selectedTab: HTMLButtonElement) => {
       tabs.forEach((tab, index) => {

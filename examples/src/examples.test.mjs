@@ -1,4 +1,5 @@
 // cspell:ignore Mbps precip valuenow valuetext
+// cspell:ignore Webflow Squarespace Supabase
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
@@ -23,6 +24,59 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await viteServer.close();
+});
+
+test("public examples expose their comparable products in editorial order", () => {
+  assert.deepEqual(
+    Object.fromEntries(
+      examplesModule.publicExamples.map(({ id, comparators }) => [
+        id,
+        comparators,
+      ]),
+    ),
+    {
+      "code-editor-ide": [
+        "Visual Studio Code",
+        "Cursor",
+        "JetBrains",
+        "Sublime Text",
+        "Zed",
+      ],
+      "company-wiki": ["Notion", "Confluence"],
+      "stock-trading-tool": ["TradingView", "Bloomberg Terminal"],
+      "ai-chat-app": ["ChatGPT", "Claude", "Grok", "T3 Code", "OpenCode"],
+      "metrics-dashboard": ["Grafana", "Datadog"],
+      "home-automation": ["Home Assistant", "openHAB"],
+      "content-dashboard-cms": [
+        "Contentful",
+        "Sanity",
+        "Webflow",
+        "Squarespace",
+        "Wix",
+      ],
+      "database-administration": [
+        "Supabase",
+        "pgAdmin",
+        "DBeaver",
+        "TablePlus",
+        "DataGrip",
+      ],
+      "design-editor": [
+        "Figma",
+        "Framer",
+        "Photoshop",
+        "Illustrator",
+        "Affinity",
+      ],
+      "web-browser": [
+        "Google Chrome",
+        "Safari",
+        "Firefox",
+        "Opera",
+        "Microsoft Edge",
+      ],
+    },
+  );
 });
 
 test("catalog includes the intended public and secret examples", () => {

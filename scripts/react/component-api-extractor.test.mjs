@@ -154,6 +154,88 @@ test("applies and validates editorial annotations without masking missing props"
   );
 });
 
+test("preserves ordered directional component relationships", () => {
+  const relatedComponents = [
+    {
+      component: "Overlay",
+      description: "Shows controls above other content.",
+    },
+    {
+      component: "Collection",
+      description: "Offers a collection of controls.",
+    },
+  ];
+  const reverseRelationship = {
+    component: "SimpleControl",
+    description: "Offers a simpler control within the overlay.",
+  };
+  const annotations = {
+    SimpleControl: { relatedComponents },
+    Overlay: { relatedComponents: [reverseRelationship] },
+  };
+  const metadata = extractComponentApi({
+    entryFile: path.join(fixturesDirectory, "index.ts"),
+    annotations,
+  });
+
+  assert.deepEqual(validateComponentApiAnnotations(metadata, annotations), []);
+  assert.deepEqual(
+    metadata.components.find((component) => component.name === "SimpleControl")
+      ?.relatedComponents,
+    relatedComponents,
+  );
+  assert.deepEqual(
+    metadata.components.find((component) => component.name === "Overlay")
+      ?.relatedComponents,
+    [reverseRelationship],
+  );
+  assert.equal(
+    metadata.components.find((component) => component.name === "Collection")
+      ?.relatedComponents,
+    undefined,
+  );
+});
+
+test("rejects invalid component relationships", () => {
+  const metadata = extractComponentApi({
+    entryFile: path.join(fixturesDirectory, "index.ts"),
+  });
+  const invalidRelationships = [
+    null,
+    {},
+    "Overlay",
+    [null],
+    [[]],
+    [{}],
+    [{ component: "Overlay" }],
+    [{ component: "Overlay", description: "  " }],
+    [{ component: "Overlay", description: 1 }],
+    [{ component: "  ", description: "A comparison." }],
+    [{ component: "Missing", description: "A comparison." }],
+    [{ component: "SimpleControl", description: "A comparison." }],
+    [{ component: "Overlay", description: "A comparison.", url: "/overlay/" }],
+    [
+      { component: "Overlay", description: "One comparison." },
+      { component: "Overlay", description: "Another comparison." },
+    ],
+  ];
+
+  for (const relatedComponents of invalidRelationships) {
+    assert.ok(
+      validateComponentApiAnnotations(metadata, {
+        SimpleControl: { relatedComponents },
+      }).length > 0,
+      `Expected invalid relationships: ${JSON.stringify(relatedComponents)}`,
+    );
+  }
+  assert.deepEqual(
+    validateComponentApiAnnotations(metadata, {
+      SimpleControl: { relatedComponents: [] },
+    }),
+    [],
+  );
+});
+
 test("rejects malformed and missing required editorial annotations", () => {
   const metadata = extractComponentApi({
     entryFile: path.join(fixturesDirectory, "index.ts"),

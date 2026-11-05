@@ -26,4 +26,5 @@ export {
   type ComponentApiPassthrough,
   type ComponentApiPassthroughSource,
   type ComponentApiProp,
+  type ComponentApiRelatedComponent,
 } from "./componentApiTypes";
