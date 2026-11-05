@@ -383,7 +383,7 @@ test("size-aware components consume inherited typography, height, and padding", 
       "utf8",
     ),
     readFile(
-      new URL("../../src/react/components/Label/Label.css", import.meta.url),
+      new URL("../../src/react/components/Text/Text.css", import.meta.url),
       "utf8",
     ),
   ]);

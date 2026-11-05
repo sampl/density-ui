@@ -1,7 +1,7 @@
 import {
   Button,
   ButtonGroup,
-  Label,
+  Text,
   Select,
   Toolbar,
   View,
@@ -42,7 +42,7 @@ export default function InheritedSizeScopeExample() {
               </Button>
             </ButtonGroup>
           }
-          childrenMiddle={<Label>Document toolbar</Label>}
+          childrenMiddle={<Text>Document toolbar</Text>}
           childrenEnd={
             <View gap="sm" orientation="horizontal" padding={false}>
               <Select

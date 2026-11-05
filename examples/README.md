@@ -16,7 +16,7 @@
 - Build full app examples as static UI showcases. Prioritize visual fidelity and illustrate workflows with realistic sample data and fixed application state. Preview browser controls can manage their own state.
 - Keep normal Density component interaction feedback, including built-in animations. Show controls such as toggles with fixed controlled values. Use local state when the example demonstrates a complete interaction such as saving or canceling a row edit. Keep changes in the current preview session.
 - Examples use public `density-ui/react` components and Density tokens so their data displays, activity streams, rich text previews, and status labels share the same responsive, accessible, theme-aware behavior as the component documentation.
-- Use `Label` for app UI text, `Stat` for numeric presentation, and `Content` for long-form copy.
+- Use `Text` for app UI text, `Stat` for numeric presentation, and `Content` for long-form copy.
 - All examples use React presentation props instead of authored Density CSS attributes. Native semantic elements and unsupported presentation keep custom styles, including grid layouts on panels and inline text layouts.
 - Use Density components and React props for supported layout, alignment, and spacing. Keep custom styles only where an equivalent is unavailable; the TODO inventory below tracks those remaining instances. The development browser uses Density attributes to scope the preview’s theme and color mode.
 - Rely on Density's reset, component sizing, inherited foregrounds, and layout defaults instead of repeating those styles in examples. Keep the custom dimensions and spacing needed by each application surface.

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CheckboxCards, Label, View } from "density-ui/react";
+import { CheckboxCards, Text, View } from "density-ui/react";
 
 const items = [
   { value: "research", label: "Research" },
@@ -11,7 +11,7 @@ export default function CheckboxCardsGapExample() {
   const [value, setValue] = useState(["research"]);
   return (
     <View gap="lg" padding={false}>
-      <Label>none</Label>
+      <Text>none</Text>
       <CheckboxCards
         aria-label="Project phases"
         items={items}
@@ -19,7 +19,7 @@ export default function CheckboxCardsGapExample() {
         onValueChange={setValue}
         gap="none"
       />
-      <Label>2xs</Label>
+      <Text>2xs</Text>
       <CheckboxCards
         aria-label="Project phases"
         items={items}
@@ -27,7 +27,7 @@ export default function CheckboxCardsGapExample() {
         onValueChange={setValue}
         gap="2xs"
       />
-      <Label>xs</Label>
+      <Text>xs</Text>
       <CheckboxCards
         aria-label="Project phases"
         items={items}
@@ -35,7 +35,7 @@ export default function CheckboxCardsGapExample() {
         onValueChange={setValue}
         gap="xs"
       />
-      <Label>sm</Label>
+      <Text>sm</Text>
       <CheckboxCards
         aria-label="Project phases"
         items={items}
@@ -43,7 +43,7 @@ export default function CheckboxCardsGapExample() {
         onValueChange={setValue}
         gap="sm"
       />
-      <Label>md</Label>
+      <Text>md</Text>
       <CheckboxCards
         aria-label="Project phases"
         items={items}
@@ -51,7 +51,7 @@ export default function CheckboxCardsGapExample() {
         onValueChange={setValue}
         gap="md"
       />
-      <Label>lg</Label>
+      <Text>lg</Text>
       <CheckboxCards
         aria-label="Project phases"
         items={items}
@@ -59,7 +59,7 @@ export default function CheckboxCardsGapExample() {
         onValueChange={setValue}
         gap="lg"
       />
-      <Label>xl</Label>
+      <Text>xl</Text>
       <CheckboxCards
         aria-label="Project phases"
         items={items}
@@ -67,7 +67,7 @@ export default function CheckboxCardsGapExample() {
         onValueChange={setValue}
         gap="xl"
       />
-      <Label>2xl</Label>
+      <Text>2xl</Text>
       <CheckboxCards
         aria-label="Project phases"
         items={items}
@@ -75,7 +75,7 @@ export default function CheckboxCardsGapExample() {
         onValueChange={setValue}
         gap="2xl"
       />
-      <Label>3xl</Label>
+      <Text>3xl</Text>
       <CheckboxCards
         aria-label="Project phases"
         items={items}

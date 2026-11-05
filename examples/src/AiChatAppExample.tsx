@@ -14,7 +14,7 @@ import {
   Toolbar,
   View,
   type ChatMessageAuthor,
-  Label,
+  Text,
 } from "density-ui/react";
 import { useId, useState } from "react";
 import {
@@ -398,9 +398,9 @@ export default function AiChatAppExample() {
                       >
                         <Plus aria-hidden="true" size={16} strokeWidth={1.75} />
                       </Button>
-                      <Label id={`${controlsId}-environment`} hidden>
+                      <Text id={`${controlsId}-environment`} hidden>
                         Environment
-                      </Label>
+                      </Text>
                       <Select
                         aria-labelledby={`${controlsId}-environment`}
                         value={environment}
@@ -413,34 +413,34 @@ export default function AiChatAppExample() {
                           {
                             value: "local",
                             label: (
-                              <Label style={styles.pickerLabel}>
+                              <Text style={styles.pickerLabel}>
                                 <Laptop
                                   aria-hidden="true"
                                   size={14}
                                   strokeWidth={1.75}
                                 />
                                 Local
-                              </Label>
+                              </Text>
                             ),
                           },
                           {
                             value: "cloud",
                             label: (
-                              <Label style={styles.pickerLabel}>
+                              <Text style={styles.pickerLabel}>
                                 <Cloud
                                   aria-hidden="true"
                                   size={14}
                                   strokeWidth={1.75}
                                 />
                                 Cloud
-                              </Label>
+                              </Text>
                             ),
                           },
                         ]}
                       />
-                      <Label id={`${controlsId}-branch`} hidden>
+                      <Text id={`${controlsId}-branch`} hidden>
                         Branch
-                      </Label>
+                      </Text>
                       <Select
                         aria-labelledby={`${controlsId}-branch`}
                         defaultValue="main"
@@ -450,47 +450,47 @@ export default function AiChatAppExample() {
                           {
                             value: "main",
                             label: (
-                              <Label style={styles.pickerLabel}>
+                              <Text style={styles.pickerLabel}>
                                 <GitBranch
                                   aria-hidden="true"
                                   size={14}
                                   strokeWidth={1.75}
                                 />
                                 main
-                              </Label>
+                              </Text>
                             ),
                           },
                           {
                             value: "alpha",
                             label: (
-                              <Label style={styles.pickerLabel}>
+                              <Text style={styles.pickerLabel}>
                                 <GitBranch
                                   aria-hidden="true"
                                   size={14}
                                   strokeWidth={1.75}
                                 />
                                 alpha-launch
-                              </Label>
+                              </Text>
                             ),
                           },
                           {
                             value: "docs",
                             label: (
-                              <Label style={styles.pickerLabel}>
+                              <Text style={styles.pickerLabel}>
                                 <GitBranch
                                   aria-hidden="true"
                                   size={14}
                                   strokeWidth={1.75}
                                 />
                                 docs-refresh
-                              </Label>
+                              </Text>
                             ),
                           },
                         ]}
                       />
-                      <Label id={`${controlsId}-model`} hidden>
+                      <Text id={`${controlsId}-model`} hidden>
                         Model
-                      </Label>
+                      </Text>
                       <Select
                         aria-labelledby={`${controlsId}-model`}
                         defaultValue="claude-sonnet-5-5"

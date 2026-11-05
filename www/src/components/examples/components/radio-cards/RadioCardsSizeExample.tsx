@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { RadioCards, Label, View } from "density-ui/react";
+import { RadioCards, Text, View } from "density-ui/react";
 
 const items = [
   { value: "research", label: "Research" },
@@ -11,7 +11,7 @@ export default function RadioCardsSizeExample() {
   const [value, setValue] = useState("research");
   return (
     <View gap="lg" padding={false}>
-      <Label>2xs</Label>
+      <Text>2xs</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}
@@ -21,7 +21,7 @@ export default function RadioCardsSizeExample() {
         }}
         size="2xs"
       />
-      <Label>xs</Label>
+      <Text>xs</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}
@@ -31,7 +31,7 @@ export default function RadioCardsSizeExample() {
         }}
         size="xs"
       />
-      <Label>sm</Label>
+      <Text>sm</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}
@@ -41,7 +41,7 @@ export default function RadioCardsSizeExample() {
         }}
         size="sm"
       />
-      <Label>md</Label>
+      <Text>md</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}
@@ -51,7 +51,7 @@ export default function RadioCardsSizeExample() {
         }}
         size="md"
       />
-      <Label>lg</Label>
+      <Text>lg</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}
@@ -61,7 +61,7 @@ export default function RadioCardsSizeExample() {
         }}
         size="lg"
       />
-      <Label>xl</Label>
+      <Text>xl</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}
@@ -71,7 +71,7 @@ export default function RadioCardsSizeExample() {
         }}
         size="xl"
       />
-      <Label>2xl</Label>
+      <Text>2xl</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}
@@ -81,7 +81,7 @@ export default function RadioCardsSizeExample() {
         }}
         size="2xl"
       />
-      <Label>3xl</Label>
+      <Text>3xl</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}

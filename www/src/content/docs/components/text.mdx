@@ -1,0 +1,89 @@
+---
+title: Text
+description: Use Density Text for compact app UI text.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import TextAsExample from "@/components/examples/components/text/TextAsExample";
+import TextEmphasisExample from "@/components/examples/components/text/TextEmphasisExample";
+import TextExample from "@/components/examples/components/text/TextExample";
+import TextSizeExample from "@/components/examples/components/text/TextSizeExample";
+import TextTitleExample from "@/components/examples/components/text/TextTitleExample";
+import TextHoverVisibilityExample from "@/components/examples/components/text/TextHoverVisibilityExample";
+import textAsExampleCode from "@/components/examples/components/text/TextAsExample.tsx?raw";
+import textEmphasisExampleCode from "@/components/examples/components/text/TextEmphasisExample.tsx?raw";
+import textExampleCode from "@/components/examples/components/text/TextExample.tsx?raw";
+import textSizeExampleCode from "@/components/examples/components/text/TextSizeExample.tsx?raw";
+import textTitleExampleCode from "@/components/examples/components/text/TextTitleExample.tsx?raw";
+import textHoverVisibilityExampleCode from "@/components/examples/components/text/TextHoverVisibilityExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# Text
+
+Text renders compact UI text with Density typography. Use it for app UI text, Stat for numeric values, and Content for long-form copy.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TextExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={textExampleCode} />
+
+`size` and `emphasis` inherit from the nearest Density scope. Set either prop to override its scope for this component.
+
+## As
+
+Set `as` when the text needs a semantic HTML element, such as a heading.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TextAsExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={textAsExampleCode} />
+
+## Emphasis
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TextEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={textEmphasisExampleCode} />
+
+## Hover visibility
+
+Inside a reveal host such as ListItem, set `hoverVisibility="hover"` to show Text while its host is hovered or contains keyboard focus. Use `not-hover` for the inverse; `always` is the default.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TextHoverVisibilityExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={textHoverVisibilityExampleCode} />
+
+## Size
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TextSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={textSizeExampleCode} />
+
+## Title
+
+Set `title` to use the size-aware title weight and line height.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TextTitleExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={textTitleExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Text" />
+</Fragment>
+</DocsTabs>

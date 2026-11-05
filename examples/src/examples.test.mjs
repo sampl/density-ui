@@ -385,7 +385,7 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
   assert.deepEqual(
     Array.from(
       workspace.querySelectorAll(
-        '.dn-base-ui-label[data-dn-emphasis="ghost-tertiary"]',
+        '.dn-base-ui-text[data-dn-emphasis="ghost-tertiary"]',
       ),
       (label) => label.textContent,
     ),

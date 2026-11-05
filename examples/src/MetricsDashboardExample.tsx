@@ -16,7 +16,7 @@ import {
   ToggleGroup,
   Toolbar,
   View,
-  Label,
+  Text,
 } from "density-ui/react";
 import p95LatencySeries from "./data/p95-latency-series.json";
 import requestsSeries from "./data/requests-series.json";
@@ -457,9 +457,9 @@ export default function MetricsDashboardExample() {
                 padding={false}
               >
                 <CircleCheck aria-hidden="true" size={14} strokeWidth={1.75} />
-                <Label size="xs">Live</Label>
+                <Text size="xs">Live</Text>
                 <Database aria-hidden="true" size={14} strokeWidth={1.75} />
-                <Label size="xs">18 panels loaded</Label>
+                <Text size="xs">18 panels loaded</Text>
               </View>
             }
             childrenEnd={
@@ -474,9 +474,9 @@ export default function MetricsDashboardExample() {
                   size={14}
                   strokeWidth={1.75}
                 />
-                <Label size="xs">2 incidents watched</Label>
+                <Text size="xs">2 incidents watched</Text>
                 <UsersRound aria-hidden="true" size={14} strokeWidth={1.75} />
-                <Label size="xs">4 responders online</Label>
+                <Text size="xs">4 responders online</Text>
                 <Button
                   aria-label="Notifications"
                   emphasis="ghost-primary"

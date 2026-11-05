@@ -406,7 +406,7 @@
       "props": { "emphasis": ["renderedAs"], "size": ["renderedAs"] }
     }
   },
-  "Label": {
+  "Text": {
     "props": {
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
@@ -416,7 +416,7 @@
       },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
       "title": {
-        "renderedAs": { "kind": "attribute", "name": "data-dn-label-title" }
+        "renderedAs": { "kind": "attribute", "name": "data-dn-text-title" }
       }
     },
     "requirements": {

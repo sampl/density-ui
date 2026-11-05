@@ -195,12 +195,12 @@ export type {
 } from "./components/FormActions/FormActions";
 export { Input } from "./components/Input/Input";
 export type { InputProps, InputSize } from "./components/Input/Input";
-export { Label } from "./components/Label/Label";
+export { Text } from "./components/Text/Text";
 export type {
-  LabelEmphasis,
-  LabelHoverVisibility,
-  LabelProps,
-} from "./components/Label/Label";
+  TextEmphasis,
+  TextHoverVisibility,
+  TextProps,
+} from "./components/Text/Text";
 export { ListItem } from "./components/ListItem/ListItem";
 export type {
   ListItemDepth,

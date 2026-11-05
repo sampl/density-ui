@@ -3,7 +3,7 @@ import {
   Button,
   Canvas,
   CanvasOverlay,
-  Label,
+  Text,
   Select,
   View,
 } from "density-ui/react";
@@ -23,7 +23,7 @@ export default function CanvasOverlayCompositionExample() {
       overlays={
         <CanvasOverlay position="top-right" padding>
           <View padding={false}>
-            <Label id={labelId}>Layers</Label>
+            <Text id={labelId}>Layers</Text>
             <View align="center" orientation="horizontal" padding={false}>
               <Select
                 aria-labelledby={labelId}

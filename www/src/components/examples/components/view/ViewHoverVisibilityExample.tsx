@@ -1,4 +1,4 @@
-import { Label, ListItem, View } from "density-ui/react";
+import { Text, ListItem, View } from "density-ui/react";
 
 export default function ViewHoverVisibilityExample() {
   return (
@@ -8,7 +8,7 @@ export default function ViewHoverVisibilityExample() {
         title="Release notes"
         childrenEnd={
           <View hoverVisibility="hover" padding={false}>
-            <Label>View details</Label>
+            <Text>View details</Text>
           </View>
         }
       />

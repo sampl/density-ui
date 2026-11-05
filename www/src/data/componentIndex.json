@@ -1431,15 +1431,15 @@
     }
   },
   {
-    "id": "label",
-    "name": "Label",
-    "category": "Forms",
+    "id": "text",
+    "name": "Text",
+    "category": "Other",
     "status": "built",
-    "densityDocsUrl": "/docs/components/label/",
+    "densityDocsUrl": "/docs/components/text/",
     "external": {
-      "shadcn": "https://ui.shadcn.com/docs/components/label",
-      "baseUi": "https://base-ui.com/react/components/label",
-      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/label",
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
       "radixThemes": null,
       "mui": null,
       "antDesign": null

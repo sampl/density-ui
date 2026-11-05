@@ -1,4 +1,4 @@
-import { AreaChart, Label, LineChart, Table, View } from "density-ui/react";
+import { AreaChart, Text, LineChart, Table, View } from "density-ui/react";
 
 import { asterLabsPriceSeries } from "./charts/asterLabsPriceSeries";
 
@@ -11,7 +11,7 @@ const dataSeries = [
 ];
 
 const tableRows = dataSeries.map(({ sparklineStart, title }) => ({
-  title: <Label>{title}</Label>,
+  title: <Text>{title}</Text>,
   trend: (
     <LineChart
       aria-label={`${title} trend`}

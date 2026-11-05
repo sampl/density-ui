@@ -1,10 +1,10 @@
-.dn-base-ui-label {
+.dn-base-ui-text {
   font-family: var(--dn-font-family);
   font-size: var(--dn-size-current-font);
   line-height: var(--dn-size-current-line);
 }
 
-.dn-base-ui-label[data-dn-label-title] {
+.dn-base-ui-text[data-dn-text-title] {
   font-weight: var(--dn-size-current-title-font-weight);
   line-height: var(--dn-size-current-title-line);
   margin: 0;

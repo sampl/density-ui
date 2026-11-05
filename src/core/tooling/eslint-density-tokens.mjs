@@ -223,7 +223,7 @@ const noUiTextStyleOverrides = {
         context.report({
           node,
           message:
-            "Unexpected {{ propertyName }} override in app UI text. Use the Label component's size, emphasis, or title API instead.",
+            "Unexpected {{ propertyName }} override in app UI text. Use the Text component's size, emphasis, or title API instead.",
           data: { propertyName },
         });
       },

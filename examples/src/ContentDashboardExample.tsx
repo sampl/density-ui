@@ -10,7 +10,7 @@ import {
   Textarea,
   Toolbar,
   View,
-  Label,
+  Text,
 } from "density-ui/react";
 import { Download, Globe, Plus } from "lucide-react";
 
@@ -167,9 +167,9 @@ export default function ContentDashboardExample() {
           </Panel>
           <main style={styles.main}>
             <header style={styles.editorHeader}>
-              <Label as="strong" size="sm">
+              <Text as="strong" size="sm">
                 Edit article
-              </Label>
+              </Text>
               <View
                 layout="grid"
                 gap="xl"
@@ -211,9 +211,9 @@ export default function ContentDashboardExample() {
                     style={styles.bodyTextArea}
                   />
                   <label style={styles.thumbnailField}>
-                    <Label emphasis="secondary" size="xs">
+                    <Text emphasis="secondary" size="xs">
                       Thumbnail
-                    </Label>
+                    </Text>
                     <input
                       type="file"
                       accept="image/*"
@@ -232,9 +232,9 @@ export default function ContentDashboardExample() {
             padding={false}
           >
             <header style={styles.previewHeader}>
-              <Label as="strong" size="sm">
+              <Text as="strong" size="sm">
                 Preview
-              </Label>
+              </Text>
             </header>
             <ScrollArea>
               <Content as="article" size="sm" style={styles.previewArticle}>
@@ -258,7 +258,7 @@ export default function ContentDashboardExample() {
                   <span>
                     <strong>Mira Chen</strong>
                     <br />
-                    <Label emphasis="secondary">Content strategist</Label>
+                    <Text emphasis="secondary">Content strategist</Text>
                   </span>
                 </View>
                 <img
@@ -295,15 +295,15 @@ export default function ContentDashboardExample() {
             aria-label="Content dashboard status"
             size="sm"
             padding={true}
-            childrenStart={<Label size="xs">Connected</Label>}
-            childrenEnd={<Label size="xs">Production preview ready</Label>}
+            childrenStart={<Text size="xs">Connected</Text>}
+            childrenEnd={<Text size="xs">Production preview ready</Text>}
             childrenMiddle={
               <>
-                <Label size="xs">4 unpublished edits</Label>
-                <Label aria-hidden="true" size="xs">
+                <Text size="xs">4 unpublished edits</Text>
+                <Text aria-hidden="true" size="xs">
                   ·
-                </Label>
-                <Label size="xs">Last sync 10:24 AM</Label>
+                </Text>
+                <Text size="xs">Last sync 10:24 AM</Text>
               </>
             }
           />

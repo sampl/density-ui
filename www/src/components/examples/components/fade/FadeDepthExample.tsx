@@ -1,5 +1,5 @@
 import type * as React from "react";
-import { Fade, Label, View } from "density-ui/react";
+import { Fade, Text, View } from "density-ui/react";
 
 // cspell:ignore amet adipiscing elit eiusmod tempor incididunt labore dolore aliqua
 function FadePreview({
@@ -20,10 +20,10 @@ function FadePreview({
         width: "min(100%, 12rem)",
       }}
     >
-      <Label as="p" emphasis="primary" style={{ margin: 0 }}>
+      <Text as="p" emphasis="primary" style={{ margin: 0 }}>
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
         tempor incididunt ut labore et dolore magna aliqua.
-      </Label>
+      </Text>
       <Fade depth={depth} style={{ "--dn-fade-size": "70%" }} />
     </View>
   );

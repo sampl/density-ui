@@ -7,7 +7,7 @@ import {
   Close,
   Field,
   Indicator,
-  Label,
+  Text,
   ListItem,
   NumberInput,
   Panel,
@@ -311,7 +311,7 @@ function SectionHeader({
       justify="between"
       padding={false}
     >
-      <Label title>{title}</Label>
+      <Text title>{title}</Text>
       <ButtonGroup aria-label={`${title} actions`} size="sm">
         {children}
         <Button square emphasis="ghost-secondary" aria-label={addLabel}>
@@ -398,10 +398,10 @@ export default function DesignEditorExample() {
                 <path d="M2 12 12 2h10L12 12H2Zm0 10 10-10h10L12 22H2Z" />
               </svg>
               <View padding={false} align="start" gap="xs">
-                <Label title>Website illustrations</Label>
-                <Label emphasis="ghost-secondary" size="sm">
+                <Text title>Website illustrations</Text>
+                <Text emphasis="ghost-secondary" size="sm">
                   Design team · Draft
-                </Label>
+                </Text>
               </View>
               <Button
                 square
@@ -483,7 +483,7 @@ export default function DesignEditorExample() {
           </Panel>
           <Separator />
           <Panel role="group" aria-label="Assets" gap="xs">
-            <Label title>Assets</Label>
+            <Text title>Assets</Text>
             <ScrollArea className="design-example-assets-scroll">
               {assets.map((asset) => (
                 <ListItem
@@ -574,9 +574,9 @@ export default function DesignEditorExample() {
           }
         >
           <View className="design-example-frame-wrap" padding={false} gap="sm">
-            <Label size="sm" emphasis="ghost-secondary">
+            <Text size="sm" emphasis="ghost-secondary">
               Desktop · 1440 × 1024
-            </Label>
+            </Text>
             <Panel
               className="design-example-frame"
               padding={false}
@@ -638,15 +638,15 @@ export default function DesignEditorExample() {
               <Button emphasis="ghost-secondary">Prototype</Button>
             </View>
             <View padding={false} gap="sm">
-              <Label title>Desktop</Label>
-              <Label emphasis="ghost-secondary" size="sm">
+              <Text title>Desktop</Text>
+              <Text emphasis="ghost-secondary" size="sm">
                 Frame
-              </Label>
+              </Text>
             </View>
           </Panel>
           <Separator />
           <Panel role="group" aria-label="Position">
-            <Label title>Position</Label>
+            <Text title>Position</Text>
             <View
               className="design-example-numeric-row"
               layout="grid"
@@ -674,7 +674,7 @@ export default function DesignEditorExample() {
           </Panel>
           <Separator />
           <Panel role="group" aria-label="Layout">
-            <Label title>Layout</Label>
+            <Text title>Layout</Text>
             <View
               className="design-example-numeric-row"
               layout="grid"
@@ -713,7 +713,7 @@ export default function DesignEditorExample() {
           </Panel>
           <Separator />
           <Panel role="group" aria-label="Appearance">
-            <Label title>Appearance</Label>
+            <Text title>Appearance</Text>
             <Field label="Opacity" orientation="horizontal" size="sm">
               <NumberInput
                 size="sm"
@@ -749,13 +749,13 @@ export default function DesignEditorExample() {
           <Separator />
           <Panel role="group" aria-label="Effects">
             <SectionHeader title="Effects" addLabel="Add effect" />
-            <Label emphasis="ghost-tertiary" size="sm">
+            <Text emphasis="ghost-tertiary" size="sm">
               No effects
-            </Label>
+            </Text>
           </Panel>
           <Separator />
           <Panel role="group" aria-label="Export">
-            <Label title>Export</Label>
+            <Text title>Export</Text>
             {[1, 2].map((scale) => (
               <View
                 key={scale}
@@ -765,9 +765,9 @@ export default function DesignEditorExample() {
                 padding={false}
                 size="sm"
               >
-                <Label hidden id={`${exportLabelId}-format-${scale}`}>
+                <Text hidden id={`${exportLabelId}-format-${scale}`}>
                   Export format {scale}
-                </Label>
+                </Text>
                 <Select
                   aria-labelledby={`${exportLabelId}-format-${scale}`}
                   value="png"
@@ -778,9 +778,9 @@ export default function DesignEditorExample() {
                     { value: "svg", label: "SVG" },
                   ]}
                 />
-                <Label hidden id={`${exportLabelId}-scale-${scale}`}>
+                <Text hidden id={`${exportLabelId}-scale-${scale}`}>
                   Export scale {scale}
-                </Label>
+                </Text>
                 <Select
                   aria-labelledby={`${exportLabelId}-scale-${scale}`}
                   value={String(scale)}

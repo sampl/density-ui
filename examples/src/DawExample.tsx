@@ -5,7 +5,7 @@ import {
   Stat,
   Toolbar,
   View,
-  Label,
+  Text,
 } from "density-ui/react";
 import {
   Circle,
@@ -168,12 +168,12 @@ export default function DawExample() {
               style={styles.clipLane}
               depth="2"
             >
-              <Label
+              <Text
                 size="xs"
                 style={{ ...styles.clip, width: `${58 + index * 8}%` }}
               >
                 {track.name} region
-              </Label>
+              </Text>
             </View>
           ))}
         </View>
@@ -187,7 +187,7 @@ export default function DawExample() {
               style={styles.channel}
               depth="2"
             >
-              <Label size="xs">{track.name}</Label>
+              <Text size="xs">{track.name}</Text>
               <View
                 orientation="horizontal"
                 align="end"
@@ -200,9 +200,9 @@ export default function DawExample() {
                   style={{ ...styles.meterFill, height: `${track.level}%` }}
                 />
               </View>
-              <Label as="small" size="xs">
+              <Text as="small" size="xs">
                 {track.pan}
-              </Label>
+              </Text>
             </View>
           ))}
         </View>
@@ -221,12 +221,12 @@ export default function DawExample() {
           padding={false}
           style={styles.effectsHeader}
         >
-          <Label as="strong" size="xs">
+          <Text as="strong" size="xs">
             Vocal bus effects
-          </Label>
-          <Label emphasis="secondary" size="xs">
+          </Text>
+          <Text emphasis="secondary" size="xs">
             Chain active
-          </Label>
+          </Text>
         </View>
         <View
           layout="grid"
@@ -243,12 +243,12 @@ export default function DawExample() {
               size="2xs"
               style={styles.effectCard}
             >
-              <Label as="strong" size="2xs">
+              <Text as="strong" size="2xs">
                 {effect.name}
-              </Label>
-              <Label emphasis="secondary" size="2xs">
+              </Text>
+              <Text emphasis="secondary" size="2xs">
                 {effect.config}
-              </Label>
+              </Text>
             </Panel>
           ))}
         </View>
@@ -268,9 +268,9 @@ export default function DawExample() {
               style={styles.statusBarCluster}
             >
               <Stat size="sm" label="Rate" value="44.1" unit="kHz" />
-              <Label size="xs" aria-hidden="true">
+              <Text size="xs" aria-hidden="true">
                 ·
-              </Label>
+              </Text>
               <Stat size="sm" label="Depth" value="24" unit="bit" />
             </View>
           }

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CheckboxCards, Label, View } from "density-ui/react";
+import { CheckboxCards, Text, View } from "density-ui/react";
 
 const items = [
   { value: "research", label: "Research" },
@@ -11,7 +11,7 @@ export default function CheckboxCardsDepthExample() {
   const [value, setValue] = useState(["research"]);
   return (
     <View gap="lg" padding={false}>
-      <Label>1</Label>
+      <Text>1</Text>
       <CheckboxCards
         aria-label="Project phases"
         items={items}
@@ -19,7 +19,7 @@ export default function CheckboxCardsDepthExample() {
         onValueChange={setValue}
         depth="1"
       />
-      <Label>2</Label>
+      <Text>2</Text>
       <CheckboxCards
         aria-label="Project phases"
         items={items}
@@ -27,7 +27,7 @@ export default function CheckboxCardsDepthExample() {
         onValueChange={setValue}
         depth="2"
       />
-      <Label>3</Label>
+      <Text>3</Text>
       <CheckboxCards
         aria-label="Project phases"
         items={items}
@@ -35,7 +35,7 @@ export default function CheckboxCardsDepthExample() {
         onValueChange={setValue}
         depth="3"
       />
-      <Label>4</Label>
+      <Text>4</Text>
       <CheckboxCards
         aria-label="Project phases"
         items={items}
@@ -43,7 +43,7 @@ export default function CheckboxCardsDepthExample() {
         onValueChange={setValue}
         depth="4"
       />
-      <Label>5</Label>
+      <Text>5</Text>
       <CheckboxCards
         aria-label="Project phases"
         items={items}
@@ -51,7 +51,7 @@ export default function CheckboxCardsDepthExample() {
         onValueChange={setValue}
         depth="5"
       />
-      <Label>6</Label>
+      <Text>6</Text>
       <CheckboxCards
         aria-label="Project phases"
         items={items}
@@ -59,7 +59,7 @@ export default function CheckboxCardsDepthExample() {
         onValueChange={setValue}
         depth="6"
       />
-      <Label>7</Label>
+      <Text>7</Text>
       <CheckboxCards
         aria-label="Project phases"
         items={items}

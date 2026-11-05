@@ -2,7 +2,7 @@ import {
   Badge,
   Button,
   Indicator,
-  Label,
+  Text,
   Toolbar,
   View,
 } from "density-ui/react";
@@ -13,7 +13,7 @@ export default function IntroductionVisualHierarchyExample() {
       <Toolbar
         aria-label="Project controls"
         size="sm"
-        childrenStart={<Label>Project Atlas</Label>}
+        childrenStart={<Text>Project Atlas</Text>}
         childrenEnd={
           <View gap="sm" orientation="horizontal" padding={false}>
             <Button emphasis="ghost-secondary" size="sm" type="button">
@@ -30,7 +30,7 @@ export default function IntroductionVisualHierarchyExample() {
         <Badge color="warning" emphasis="outline" size="xs">
           Review needed
         </Badge>
-        <Label size="xs">3 changes need approval</Label>
+        <Text size="xs">3 changes need approval</Text>
       </View>
       <View align="center" gap="sm" orientation="horizontal" padding={false}>
         <Button emphasis="ghost-tertiary" size="xs" type="button">

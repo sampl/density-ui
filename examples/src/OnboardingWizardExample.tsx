@@ -4,7 +4,7 @@ import {
   CheckboxCards,
   Heading,
   Indicator,
-  Label,
+  Text,
   ListItem,
   Panel,
   View,
@@ -100,9 +100,9 @@ export default function OnboardingWizardExample() {
           padding={false}
         >
           <Layers aria-hidden="true" size={24} strokeWidth={1.75} />
-          <Label size="xl" title>
+          <Text size="xl" title>
             Aster
-          </Label>
+          </Text>
         </View>
         <Avatar
           role="img"
@@ -148,7 +148,7 @@ export default function OnboardingWizardExample() {
                         ? "ghost-secondary"
                         : "ghost-primary"
                   }
-                  title={<Label title={status === "current"}>{title}</Label>}
+                  title={<Text title={status === "current"}>{title}</Text>}
                   childrenStart={
                     <Indicator
                       className={`onboarding-wizard-dot-${status}`}
@@ -168,16 +168,16 @@ export default function OnboardingWizardExample() {
               padding={false}
             >
               <View gap="sm" padding={false}>
-                <Label size="sm" emphasis="ghost-secondary">
+                <Text size="sm" emphasis="ghost-secondary">
                   Step 3 of 5
-                </Label>
+                </Text>
                 <Heading
                   size="2xl"
                   padding={false}
                   title={
-                    <Label as="h1" id={titleId} title>
+                    <Text as="h1" id={titleId} title>
                       How will you use your workspace?
-                    </Label>
+                    </Text>
                   }
                   subtitle="Select all that apply to your team"
                 />
@@ -204,15 +204,15 @@ export default function OnboardingWizardExample() {
                           size={20}
                         />
                         <span>
-                          <Label title>{title}</Label>
-                          <Label
+                          <Text title>{title}</Text>
+                          <Text
                             id={`${titleId}-choice-${index}`}
                             className="onboarding-wizard-choice-description"
                             emphasis="ghost-secondary"
                             size="md"
                           >
                             {description}
-                          </Label>
+                          </Text>
                         </span>
                       </span>
                     ),
@@ -247,9 +247,9 @@ export default function OnboardingWizardExample() {
         align="center"
         padding={false}
       >
-        <Label size="sm" emphasis="ghost-tertiary">
+        <Text size="sm" emphasis="ghost-tertiary">
           © 2026 Aster
-        </Label>
+        </Text>
       </View>
     </Panel>
   );

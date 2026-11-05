@@ -62,8 +62,8 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 - Full app examples can be marked as secret in the examples registry. Public examples include the design editor, web browser, database administration, content dashboard, home automation, and company wiki.
 - Secret examples stay out of public navigation, the carousel, the examples index, and generated detail routes and appear in the internal examples browser’s Secret group.
 
-- Full app examples use the public `density-ui/react` chart, timeline, content, badge, and label components so their data displays, activity streams, rich text previews, and status labels share the same responsive, accessible, theme-aware behavior as component documentation.
-- Use `Label` for app UI text, `Stat` for numeric values, and `Content` for long-form copy.
+- Full app examples use the public `density-ui/react` chart, timeline, content, badge, and text components so their data displays, activity streams, rich text previews, and status labels share the same responsive, accessible, theme-aware behavior as component documentation.
+- Use `Text` for app UI text, `Stat` for numeric values, and `Content` for long-form copy.
 
 - Shared example previews can optionally set a minimum content width.
 - Demos use the available width at or above that minimum and uniformly scale down below it, with pointer interactions controlled per preview. The interactive stock trading detail uses its available width so the terminal can stack on narrow screens.

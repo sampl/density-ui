@@ -11,7 +11,7 @@ import {
   Toolbar,
   Tree,
   View,
-  Label,
+  Text,
 } from "density-ui/react";
 import { useState, type CSSProperties } from "react";
 import {
@@ -240,9 +240,9 @@ export default function VideoEditorExample() {
             gap="sm"
           >
             <Panel orientation="horizontal">
-              <Label as="strong" size="xs">
+              <Text as="strong" size="xs">
                 Project media
-              </Label>
+              </Text>
               <Stat size="xs" label="Assets" value="24" />
             </Panel>
             <View orientation="horizontal" gap="sm" padding={false} wrap>
@@ -269,7 +269,7 @@ export default function VideoEditorExample() {
                     padding={false}
                     gap="xs"
                   >
-                    <Label size="2xs">{item.name}</Label>
+                    <Text size="2xs">{item.name}</Text>
                     <Stat size="2xs" label="Duration" value={item.duration} />
                   </View>
                 </Button>
@@ -331,9 +331,9 @@ export default function VideoEditorExample() {
             padding={false}
           >
             <View padding={true} align="center" justify="center">
-              <Label emphasis="secondary" size="2xs">
+              <Text emphasis="secondary" size="2xs">
                 {row.name}
-              </Label>
+              </Text>
             </View>
             <Separator orientation="vertical" />
             {/* Density has no prop or data-dn-* attribute for proportional
@@ -363,7 +363,7 @@ export default function VideoEditorExample() {
                     backgroundColor: segment.color,
                   }}
                 >
-                  <Label size="xs">{segment.label}</Label>
+                  <Text size="xs">{segment.label}</Text>
                 </Panel>
               ))}
             </View>

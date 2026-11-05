@@ -7,7 +7,7 @@ import {
   Checkbox,
   Input,
   ListItem,
-  Label,
+  Text,
   MacTrafficLights,
   Tabs,
   Panel,
@@ -672,14 +672,14 @@ export default function IdeExample() {
                     content: (
                       <div style={styles.accordionPanel}>
                         <View layout="grid" gap="xs" padding={false}>
-                          <Label
+                          <Text
                             emphasis="secondary"
                             size="xs"
                             style={{ paddingTop: "0.25rem" }}
                             title
                           >
                             Staged
-                          </Label>
+                          </Text>
                           {stagedChanges.map((change) => (
                             <ListItem
                               key={change.file}
@@ -694,14 +694,14 @@ export default function IdeExample() {
                               }
                             />
                           ))}
-                          <Label
+                          <Text
                             emphasis="secondary"
                             size="xs"
                             style={{ paddingTop: "0.25rem" }}
                             title
                           >
                             Unstaged
-                          </Label>
+                          </Text>
                           {unstagedChanges.map((change) => (
                             <ListItem
                               key={change.file}
@@ -823,7 +823,7 @@ export default function IdeExample() {
                 scrollAnchor="bottom"
                 style={styles.scrollArea}
               >
-                <Label
+                <Text
                   as="pre"
                   size="xs"
                   style={styles.editor}
@@ -869,7 +869,7 @@ export default function IdeExample() {
                       </span>
                     ))}
                   </code>
-                </Label>
+                </Text>
               </ScrollArea>
             </Panel>
             <ResizeRail orientation="horizontal" />
@@ -965,7 +965,7 @@ export default function IdeExample() {
                 style={styles.terminalScrollPanel}
               >
                 <ScrollArea orientation="both" style={styles.scrollArea}>
-                  <Label as="pre" size="xs" style={styles.terminal}>
+                  <Text as="pre" size="xs" style={styles.terminal}>
                     <code>
                       <span style={styles.codePrompt}>$ </span>pnpm --filter www
                       ts{"\n"}
@@ -999,7 +999,7 @@ export default function IdeExample() {
                       <span> M src/IdeExample.tsx{"\n"}</span>
                       <span style={styles.codePrompt}>$ </span>
                     </code>
-                  </Label>
+                  </Text>
                 </ScrollArea>
               </Panel>
             </View>
@@ -1027,9 +1027,9 @@ export default function IdeExample() {
                 padding={true}
                 style={styles.agentHeader}
               >
-                <Label emphasis="secondary" size="xs">
+                <Text emphasis="secondary" size="xs">
                   Agent
-                </Label>
+                </Text>
                 <View
                   align="center"
                   gap="2xs"
@@ -1174,7 +1174,7 @@ export default function IdeExample() {
                   padding={false}
                 >
                   <GitBranch aria-hidden="true" size={14} strokeWidth={1.75} />
-                  <Label size="xs">main</Label>
+                  <Text size="xs">main</Text>
                 </View>
                 <View
                   layout="flex"
@@ -1185,7 +1185,7 @@ export default function IdeExample() {
                   padding={false}
                 >
                   <Check aria-hidden="true" size={14} strokeWidth={1.75} />
-                  <Label size="xs">Formatting</Label>
+                  <Text size="xs">Formatting</Text>
                 </View>
               </View>
             }
@@ -1199,13 +1199,13 @@ export default function IdeExample() {
                 padding={false}
               >
                 <CircleX aria-hidden="true" size={14} strokeWidth={1.75} />
-                <Label size="xs">0</Label>
+                <Text size="xs">0</Text>
                 <TriangleAlert
                   aria-hidden="true"
                   size={14}
                   strokeWidth={1.75}
                 />
-                <Label size="xs">5</Label>
+                <Text size="xs">5</Text>
               </View>
             }
             childrenEnd={
@@ -1219,7 +1219,7 @@ export default function IdeExample() {
                   padding={false}
                 >
                   <UserRound aria-hidden="true" size={14} strokeWidth={1.75} />
-                  <Label size="xs">Live collab</Label>
+                  <Text size="xs">Live collab</Text>
                 </View>
                 <View
                   layout="flex"
@@ -1230,7 +1230,7 @@ export default function IdeExample() {
                   padding={false}
                 >
                   <Database aria-hidden="true" size={14} strokeWidth={1.75} />
-                  <Label size="xs">Connect</Label>
+                  <Text size="xs">Connect</Text>
                 </View>
                 <Bell aria-label="Notifications" size={14} strokeWidth={1.75} />
               </>

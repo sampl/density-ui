@@ -4,7 +4,7 @@ import {
   FormActions,
   Indicator,
   Input,
-  Label,
+  Text,
   ListItem,
   Panel,
   Pagination,
@@ -126,7 +126,7 @@ function QueryRow({ label, children }: { label: string; children: ReactNode }) {
       style={styles.queryLine}
     >
       <GripVertical aria-hidden="true" size={14} strokeWidth={1.75} />
-      <Label style={styles.queryKeyword}>{label}</Label>
+      <Text style={styles.queryKeyword}>{label}</Text>
       {children}
     </View>
   );
@@ -256,10 +256,10 @@ function contextOptions(labels: string[], Icon: LucideIcon) {
   return labels.map((label) => ({
     value: label,
     label: (
-      <Label style={styles.contextOption}>
+      <Text style={styles.contextOption}>
         <Icon aria-hidden="true" size={14} strokeWidth={1.75} />
         {label}
-      </Label>
+      </Text>
     ),
   }));
 }
@@ -296,13 +296,13 @@ function DatabaseContextBar() {
                 return (
                   <li key={name} style={styles.contextCrumb}>
                     {index > 0 && (
-                      <Label aria-hidden="true" emphasis="ghost-tertiary">
+                      <Text aria-hidden="true" emphasis="ghost-tertiary">
                         /
-                      </Label>
+                      </Text>
                     )}
-                    <Label hidden id={labelId}>
+                    <Text hidden id={labelId}>
                       {name}
-                    </Label>
+                    </Text>
                     <Select
                       aria-labelledby={labelId}
                       emphasis="ghost-secondary"
@@ -408,9 +408,9 @@ export default function DatabaseAdminExample() {
             gap="xs"
             role="group"
           >
-            <Label as="h2" title>
+            <Text as="h2" title>
               Saved queries
-            </Label>
+            </Text>
             <span hidden id={recentActivityId}>
               Recent activity
             </span>
@@ -622,12 +622,12 @@ export default function DatabaseAdminExample() {
               padding={false}
               style={styles.panelTitle}
             >
-              <Label as="h2" title>
+              <Text as="h2" title>
                 Customers
-              </Label>
-              <Label emphasis="secondary" size="sm">
+              </Text>
+              <Text emphasis="secondary" size="sm">
                 {customerRows.length} of {customerTotalLabel} rows
-              </Label>
+              </Text>
             </View>
             <Panel
               gap="none"
@@ -666,9 +666,9 @@ export default function DatabaseAdminExample() {
 
         <aside aria-label="Row details" style={styles.recordInspector}>
           <Panel dismissable size="sm" style={styles.inspectorPanel}>
-            <Label as="h2" title style={styles.inspectorHeader}>
+            <Text as="h2" title style={styles.inspectorHeader}>
               Row
-            </Label>
+            </Text>
             <form
               noValidate
               onSubmit={(event) => {

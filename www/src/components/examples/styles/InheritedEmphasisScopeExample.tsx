@@ -1,4 +1,4 @@
-import { Button, Input, Label, View } from "density-ui/react";
+import { Button, Input, Text, View } from "density-ui/react";
 
 const emphasisLevels = [
   "primary",
@@ -20,7 +20,7 @@ export default function InheritedEmphasisScopeExample() {
           orientation="horizontal"
           padding={true}
         >
-          <Label style={{ whiteSpace: "nowrap" }}>Text label</Label>
+          <Text style={{ whiteSpace: "nowrap" }}>Text label</Text>
           <Input
             aria-label={`${emphasis} text input`}
             defaultValue="Text input"

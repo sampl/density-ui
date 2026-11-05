@@ -3,7 +3,7 @@ import {
   Field,
   Heading,
   Input,
-  Label,
+  Text,
   Navigation,
   Panel,
   Select,
@@ -53,9 +53,9 @@ export default function SettingsPageExample() {
             <Heading
               padding={false}
               title={
-                <Label as="h2" title>
+                <Text as="h2" title>
                   Settings
-                </Label>
+                </Text>
               }
             />
           </View>
@@ -89,9 +89,9 @@ export default function SettingsPageExample() {
               padding={false}
               size="xl"
               title={
-                <Label as="h1" title>
+                <Text as="h1" title>
                   General
-                </Label>
+                </Text>
               }
               subtitle="Manage your profile, workspace, and preferences"
             />

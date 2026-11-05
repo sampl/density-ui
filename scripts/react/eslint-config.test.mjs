@@ -89,8 +89,8 @@ test("rejects interactive labels in inline cards, aliases, and local item arrays
 
 test("accepts static card content and leaves unrelated component labels alone", async () => {
   const cases = [
-    `import { CheckboxCards, View, Label } from "density-ui/react";
-     const items = [{ value: "a", label: <View><Label>Team</Label><img alt="" src="/team.png" /></View> }];
+    `import { CheckboxCards, View, Text } from "density-ui/react";
+     const items = [{ value: "a", label: <View><Text>Team</Text><img alt="" src="/team.png" /></View> }];
      const view = <CheckboxCards items={items} />;`,
     `import { RadioCards } from "density-ui/react";
      const view = <RadioCards items={[{ value: "a", label: <span onMouseEnter={() => {}} contentEditable={false}>Help</span> }]} />;`,

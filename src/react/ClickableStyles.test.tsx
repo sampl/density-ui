@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { Button, Close, Label, Toggle, ToggleGroup } from "./index";
+import { Button, Close, Text, Toggle, ToggleGroup } from "./index";
 
 const densitySizes = [
   "2xs",
@@ -720,7 +720,7 @@ describe("clickable styles", () => {
     try {
       render(
         <div data-dn-depth="1">
-          <Label>Footer status</Label>
+          <Text>Footer status</Text>
           <svg aria-label="Footer status icon">
             <path stroke="currentColor" />
           </svg>
@@ -756,8 +756,8 @@ describe("clickable styles", () => {
     try {
       render(
         <div data-dn-depth="1">
-          <Label emphasis="secondary">Secondary status</Label>
-          <Label emphasis="ghost-tertiary">Tertiary status</Label>
+          <Text emphasis="secondary">Secondary status</Text>
+          <Text emphasis="ghost-tertiary">Tertiary status</Text>
         </div>,
       );
 

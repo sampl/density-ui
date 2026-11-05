@@ -1,12 +1,12 @@
 import * as React from "react";
-import { Label } from "density-ui/react";
+import { Text } from "density-ui/react";
 
 export const ContextMenuExampleTarget = React.forwardRef<
   HTMLDivElement,
   Omit<React.ComponentPropsWithoutRef<"div">, "title">
 >(function ContextMenuExampleTarget(props, ref) {
   return (
-    <Label
+    <Text
       as="div"
       {...props}
       ref={ref}
@@ -23,7 +23,7 @@ export const ContextMenuExampleTarget = React.forwardRef<
       }}
     >
       Right-click me!
-    </Label>
+    </Text>
   );
 });
 

@@ -5,7 +5,7 @@ import {
   CheckboxCards,
   Command,
   Input,
-  Label,
+  Text,
   NumberInput,
   Panel,
   RadioCards,
@@ -89,14 +89,14 @@ export function ComponentPreview({ id }: { id: string }) {
             padding={false}
           >
             {index > 0 ? <Separator /> : null}
-            <Label
+            <Text
               className="gallery-variant-name"
               title
               size="sm"
               style={{ fontFamily: "var(--dn-font-family-mono)" }}
             >
               {variant.label}
-            </Label>
+            </Text>
             <View
               align="start"
               className="gallery-variant-values"
@@ -128,13 +128,13 @@ export function ComponentPreview({ id }: { id: string }) {
                             : { minWidth: "max-content", width: "auto" }
                   }
                 >
-                  <Label
+                  <Text
                     size="xs"
                     emphasis="ghost-tertiary"
                     style={{ fontFamily: "var(--dn-font-family-mono)" }}
                   >
                     {value.label}
-                  </Label>
+                  </Text>
                   {id === "command" ? (
                     <CommandPreviewFixture {...value.props} />
                   ) : id === "number-input" ? (
@@ -243,8 +243,8 @@ function ChoiceCardPreview({
     ...item,
     label: (
       <View gap="xs" padding={false}>
-        <Label title>{item.label}</Label>
-        <Label emphasis="secondary">Workspace option</Label>
+        <Text title>{item.label}</Text>
+        <Text emphasis="secondary">Workspace option</Text>
       </View>
     ),
   }));

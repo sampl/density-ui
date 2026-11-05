@@ -1,4 +1,4 @@
-import { Label, Table, View } from "density-ui/react";
+import { Text, Table, View } from "density-ui/react";
 
 const columns = [
   { key: "id", header: "ID" },
@@ -68,17 +68,17 @@ export default function TableScrollExample() {
   return (
     <View align="start" gap="md" padding={false}>
       <View align="start" gap="xs" padding={false}>
-        <Label as="div" emphasis="secondary" size="sm">
+        <Text as="div" emphasis="secondary" size="sm">
           Default scrollbar (visible on hover)
-        </Label>
+        </Text>
         <div style={{ maxWidth: "420px" }}>
           <Table columns={columns} rows={rows} />
         </div>
       </View>
       <View align="start" gap="xs" padding={false}>
-        <Label as="div" emphasis="secondary" size="sm">
+        <Text as="div" emphasis="secondary" size="sm">
           Always-visible scrollbar
-        </Label>
+        </Text>
         <div style={{ maxWidth: "420px" }}>
           <Table scrollbarVisibility="always" columns={columns} rows={rows} />
         </div>

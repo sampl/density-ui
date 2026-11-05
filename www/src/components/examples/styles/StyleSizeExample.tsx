@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Input, Label, View } from "density-ui/react";
+import { Button, Input, Text, View } from "density-ui/react";
 
 const sizeValues = ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"] as const;
 
@@ -21,7 +21,7 @@ export default function StyleSizeExample() {
           padding={false}
           style={{ gridTemplateColumns: "3rem minmax(0, 1fr) auto" }}
         >
-          <Label size="xs">{size}</Label>
+          <Text size="xs">{size}</Text>
           <Input
             emphasis="primary"
             value={inputValues[size] ?? ""}

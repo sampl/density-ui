@@ -4,7 +4,7 @@ import type { DensityEmphasis, DensitySize } from "../../../core/index";
 import { Field, type FieldOrientation } from "../Field/Field";
 import { ChevronRight } from "../../shared/icons/ChevronRight";
 import { ListItem } from "../ListItem/ListItem";
-import { Label } from "../Label/Label";
+import { Text } from "../Text/Text";
 import "./Select.css";
 
 export type SelectButtonEmphasis = DensityEmphasis;
@@ -136,9 +136,9 @@ export const Select = (props: SelectProps) => {
                     className="dn-base-ui-select-group"
                   >
                     <BaseSelect.GroupLabel className="dn-base-ui-select-group-label">
-                      <Label size="xs" emphasis="secondary">
+                      <Text size="xs" emphasis="secondary">
                         {item.label}
-                      </Label>
+                      </Text>
                     </BaseSelect.GroupLabel>
                     {item.items.map(renderItem)}
                   </BaseSelect.Group>

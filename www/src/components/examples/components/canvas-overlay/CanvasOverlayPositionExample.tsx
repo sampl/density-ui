@@ -1,4 +1,4 @@
-import { Canvas, CanvasOverlay, Label } from "density-ui/react";
+import { Canvas, CanvasOverlay, Text } from "density-ui/react";
 
 export default function CanvasOverlayPositionExample() {
   return (
@@ -7,31 +7,31 @@ export default function CanvasOverlayPositionExample() {
       overlays={
         <>
           <CanvasOverlay position="top-left" padding>
-            <Label>Top left</Label>
+            <Text>Top left</Text>
           </CanvasOverlay>
           <CanvasOverlay position="top" padding>
-            <Label>Top</Label>
+            <Text>Top</Text>
           </CanvasOverlay>
           <CanvasOverlay position="top-right" padding>
-            <Label>Top right</Label>
+            <Text>Top right</Text>
           </CanvasOverlay>
           <CanvasOverlay position="left" padding>
-            <Label>Left</Label>
+            <Text>Left</Text>
           </CanvasOverlay>
           <CanvasOverlay position="center" padding>
-            <Label>Center</Label>
+            <Text>Center</Text>
           </CanvasOverlay>
           <CanvasOverlay position="right" padding>
-            <Label>Right</Label>
+            <Text>Right</Text>
           </CanvasOverlay>
           <CanvasOverlay position="bottom-left" padding>
-            <Label>Bottom left</Label>
+            <Text>Bottom left</Text>
           </CanvasOverlay>
           <CanvasOverlay position="bottom" padding>
-            <Label>Bottom</Label>
+            <Text>Bottom</Text>
           </CanvasOverlay>
           <CanvasOverlay position="bottom-right" padding>
-            <Label>Bottom right</Label>
+            <Text>Bottom right</Text>
           </CanvasOverlay>
         </>
       }

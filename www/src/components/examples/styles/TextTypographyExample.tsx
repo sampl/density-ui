@@ -2,7 +2,7 @@ import { View } from "density-ui/react";
 
 const sizeValues = ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"] as const;
 
-export default function LabelTypographyExample() {
+export default function TextTypographyExample() {
   return (
     <View align="stretch" gap="md" padding={false}>
       {sizeValues.map((size) => (
@@ -23,28 +23,28 @@ export default function LabelTypographyExample() {
 
             data-dn-size={size}
           >
-            Primary label
+            Primary text
           </span>
           <span
             data-dn-emphasis="secondary"
 
             data-dn-size={size}
           >
-            Secondary label
+            Secondary text
           </span>
           <span
             data-dn-emphasis="ghost-secondary"
 
             data-dn-size={size}
           >
-            Ghost secondary label
+            Ghost secondary text
           </span>
           <span
             data-dn-emphasis="ghost-tertiary"
 
             data-dn-size={size}
           >
-            Ghost tertiary label
+            Ghost tertiary text
           </span>
         </View>
       ))}

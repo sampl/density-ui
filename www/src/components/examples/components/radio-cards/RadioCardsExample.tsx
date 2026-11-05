@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { RadioCards, Label, View } from "density-ui/react";
+import { RadioCards, Text, View } from "density-ui/react";
 
 export default function RadioCardsExample() {
   const [value, setValue] = useState("research");
@@ -13,8 +13,8 @@ export default function RadioCardsExample() {
           "aria-label": "Research",
           label: (
             <View gap="xs" padding={false}>
-              <Label title>Research</Label>
-              <Label emphasis="secondary">Understand the problem</Label>
+              <Text title>Research</Text>
+              <Text emphasis="secondary">Understand the problem</Text>
             </View>
           ),
         },
@@ -23,8 +23,8 @@ export default function RadioCardsExample() {
           "aria-label": "Design",
           label: (
             <View gap="xs" padding={false}>
-              <Label title>Design</Label>
-              <Label emphasis="secondary">Explore a solution</Label>
+              <Text title>Design</Text>
+              <Text emphasis="secondary">Explore a solution</Text>
             </View>
           ),
         },

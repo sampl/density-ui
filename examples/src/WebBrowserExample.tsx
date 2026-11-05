@@ -3,7 +3,7 @@ import {
   Button,
   Heading,
   Input,
-  Label,
+  Text,
   ListItem,
   MacTrafficLights,
   Separator,
@@ -291,9 +291,9 @@ export default function WebBrowserExample() {
           </View>
 
           <View aria-label="Favorites" role="group" padding={false} gap="sm">
-            <Label as="h2" title>
+            <Text as="h2" title>
               Favorites
-            </Label>
+            </Text>
             <View className="web-browser-favorites" padding={false} gap="sm">
               {favorites.map(({ title, icon }) => (
                 <Button
@@ -302,7 +302,7 @@ export default function WebBrowserExample() {
                   emphasis="ghost-secondary"
                 >
                   <span className="web-browser-shortcut-icon">{icon}</span>
-                  <Label size="sm">{title}</Label>
+                  <Text size="sm">{title}</Text>
                 </Button>
               ))}
             </View>
@@ -315,9 +315,9 @@ export default function WebBrowserExample() {
               justify="between"
               padding={false}
             >
-              <Label as="h2" title>
+              <Text as="h2" title>
                 Recent pages
-              </Label>
+              </Text>
               <Button emphasis="ghost-tertiary" size="sm">
                 <History aria-hidden="true" size={14} />
                 History
@@ -334,12 +334,12 @@ export default function WebBrowserExample() {
                 <ListItem
                   key={title}
                   as="li"
-                  title={<Label emphasis="secondary">{title}</Label>}
+                  title={<Text emphasis="secondary">{title}</Text>}
                   childrenStart={icon}
                   childrenEnd={
-                    <Label size="sm" emphasis="ghost-tertiary">
+                    <Text size="sm" emphasis="ghost-tertiary">
                       {visited}
-                    </Label>
+                    </Text>
                   }
                 />
               ))}

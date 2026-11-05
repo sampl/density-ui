@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CheckboxCards, Label, View } from "density-ui/react";
+import { CheckboxCards, Text, View } from "density-ui/react";
 
 const items = [
   { value: "research", label: "Research" },
@@ -11,7 +11,7 @@ export default function CheckboxCardsFieldOrientationExample() {
   const [value, setValue] = useState(["research"]);
   return (
     <View gap="lg" padding={false}>
-      <Label>vertical</Label>
+      <Text>vertical</Text>
       <CheckboxCards
         aria-label="Project phases"
         items={items}
@@ -20,7 +20,7 @@ export default function CheckboxCardsFieldOrientationExample() {
         fieldOrientation="vertical"
         label="Project phases"
       />
-      <Label>horizontal</Label>
+      <Text>horizontal</Text>
       <CheckboxCards
         aria-label="Project phases"
         items={items}

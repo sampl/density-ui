@@ -1,7 +1,7 @@
 import * as React from "react";
 import {
   Input,
-  Label,
+  Text,
   Switch,
   type SelectGroup,
   type TreeProps,
@@ -110,7 +110,7 @@ function leadingIconProps(
         },
       ],
     };
-  const childrenEnd = <Label size="xs">Details</Label>;
+  const childrenEnd = <Text size="xs">Details</Text>;
   const childrenStart = withIcon ? leadingIcon : undefined;
   if (id === "accordion")
     return {

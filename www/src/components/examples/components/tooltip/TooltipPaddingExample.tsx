@@ -1,15 +1,15 @@
-import { Tooltip, View, Label } from "density-ui/react";
+import { Tooltip, View, Text } from "density-ui/react";
 
 export default function TooltipPaddingExample() {
   return (
     <View orientation="horizontal" padding={false}>
       <Tooltip
-        trigger={<Label>None</Label>}
+        trigger={<Text>None</Text>}
         content="No padding"
         padding={false}
       />
       <Tooltip
-        trigger={<Label>Padding enabled</Label>}
+        trigger={<Text>Padding enabled</Text>}
         content="Size-derived padding"
       />
     </View>

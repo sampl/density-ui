@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { RadioCards, Label, View } from "density-ui/react";
+import { RadioCards, Text, View } from "density-ui/react";
 
 const items = [
   { value: "research", label: "Research" },
@@ -11,7 +11,7 @@ export default function RadioCardsDepthExample() {
   const [value, setValue] = useState("research");
   return (
     <View gap="lg" padding={false}>
-      <Label>1</Label>
+      <Text>1</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}
@@ -21,7 +21,7 @@ export default function RadioCardsDepthExample() {
         }}
         depth="1"
       />
-      <Label>2</Label>
+      <Text>2</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}
@@ -31,7 +31,7 @@ export default function RadioCardsDepthExample() {
         }}
         depth="2"
       />
-      <Label>3</Label>
+      <Text>3</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}
@@ -41,7 +41,7 @@ export default function RadioCardsDepthExample() {
         }}
         depth="3"
       />
-      <Label>4</Label>
+      <Text>4</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}
@@ -51,7 +51,7 @@ export default function RadioCardsDepthExample() {
         }}
         depth="4"
       />
-      <Label>5</Label>
+      <Text>5</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}
@@ -61,7 +61,7 @@ export default function RadioCardsDepthExample() {
         }}
         depth="5"
       />
-      <Label>6</Label>
+      <Text>6</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}
@@ -71,7 +71,7 @@ export default function RadioCardsDepthExample() {
         }}
         depth="6"
       />
-      <Label>7</Label>
+      <Text>7</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}

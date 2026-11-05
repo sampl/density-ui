@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { RadioCards, Label, View } from "density-ui/react";
+import { RadioCards, Text, View } from "density-ui/react";
 
 const items = [
   { value: "research", label: "Research" },
@@ -11,7 +11,7 @@ export default function RadioCardsIndicatorExample() {
   const [value, setValue] = useState("research");
   return (
     <View gap="lg" padding={false}>
-      <Label>Hidden</Label>
+      <Text>Hidden</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}
@@ -21,7 +21,7 @@ export default function RadioCardsIndicatorExample() {
         }}
         showIndicator={false}
       />
-      <Label>Visible</Label>
+      <Text>Visible</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}

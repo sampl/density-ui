@@ -5,7 +5,7 @@ import {
   Content,
   Indicator,
   Input,
-  Label,
+  Text,
   ListItem,
   Panel,
   ScrollArea,
@@ -130,9 +130,9 @@ export default function CompanyWikiExample() {
                 gap="sm"
                 padding={false}
               >
-                <Label size="sm" title>
+                <Text size="sm" title>
                   Company handbook
-                </Label>
+                </Text>
                 <span className="company-wiki-sidebar-actions">
                   <Button
                     aria-label="Toggle sidebar"
@@ -180,9 +180,9 @@ export default function CompanyWikiExample() {
                   gap="sm"
                   padding={false}
                 >
-                  <Label size="xs" title emphasis="ghost-secondary">
+                  <Text size="xs" title emphasis="ghost-secondary">
                     Favorites
-                  </Label>
+                  </Text>
                   <View gap="none" padding={false}>
                     <ListItem
                       as="div"
@@ -201,9 +201,9 @@ export default function CompanyWikiExample() {
               </View>
               <Separator className="company-wiki-favorites-divider" />
               <View gap="sm" padding={false}>
-                <Label size="xs" title emphasis="ghost-secondary">
+                <Text size="xs" title emphasis="ghost-secondary">
                   Pages
-                </Label>
+                </Text>
                 <Tree
                   aria-label="Wiki pages"
                   items={wikiPages}
@@ -222,7 +222,7 @@ export default function CompanyWikiExample() {
                   size="sm"
                   src={miraAvatar}
                 />
-                <Label>Mira Chen</Label>
+                <Text>Mira Chen</Text>
               </View>
               <span className="company-wiki-sidebar-actions">
                 <Button aria-label="Calendar" emphasis="ghost-tertiary" square>
@@ -260,12 +260,12 @@ export default function CompanyWikiExample() {
             }
             childrenEnd={
               <>
-                <Label
+                <Text
                   className="company-wiki-edit-status"
                   emphasis="ghost-tertiary"
                 >
                   Edited 1h ago
-                </Label>
+                </Text>
                 <Button emphasis="ghost-secondary">Edit</Button>
                 <Button emphasis="secondary">
                   <Share2 aria-hidden="true" size={14} />
@@ -311,12 +311,12 @@ export default function CompanyWikiExample() {
                   size="xs"
                   src={jordanAvatar}
                 />
-                <Label size="sm" emphasis="secondary">
+                <Text size="sm" emphasis="secondary">
                   Jordan Lee · People Operations
-                </Label>
-                <Label size="sm" emphasis="ghost-tertiary">
+                </Text>
+                <Text size="sm" emphasis="ghost-tertiary">
                   Updated <time dateTime="2026-10-28">Oct 28, 2026</time>
-                </Label>
+                </Text>
               </View>
               <hr />
               <p>

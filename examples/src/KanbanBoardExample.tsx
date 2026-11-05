@@ -3,7 +3,7 @@ import {
   Badge,
   Button,
   Indicator,
-  Label,
+  Text,
   ListItem,
   Panel,
   ScrollArea,
@@ -695,7 +695,7 @@ function WorkspaceSidebar() {
     >
       <View orientation="horizontal" align="center" size="md">
         <Avatar alt="" fallback="R" />
-        <Label title>Relay</Label>
+        <Text title>Relay</Text>
       </View>
       <ScrollArea className="kanban-sidebar-scroll">
         <View gap="3xl">
@@ -707,9 +707,9 @@ function WorkspaceSidebar() {
               role="group"
               aria-label={name}
             >
-              <Label size="xs" title emphasis="ghost-tertiary">
+              <Text size="xs" title emphasis="ghost-tertiary">
                 {name}
-              </Label>
+              </Text>
               <View gap="none" padding={false}>
                 <SidebarItems items={items} />
               </View>
@@ -751,9 +751,9 @@ function IssueCard({ issue }: { issue: Issue }) {
             {issue.type}
           </Badge>
         </View>
-        <Label as="h3" title id={titleId}>
+        <Text as="h3" title id={titleId}>
           {issue.title}
-        </Label>
+        </Text>
       </View>
       <View
         orientation="horizontal"
@@ -776,9 +776,9 @@ function IssueCard({ issue }: { issue: Issue }) {
           gap="2xs"
           padding={false}
         >
-          <Label size="xs" emphasis="ghost-secondary">
+          <Text size="xs" emphasis="ghost-secondary">
             {issue.points} pts
-          </Label>
+          </Text>
           {issue.comments !== undefined && (
             <Badge
               size="xs"
@@ -817,9 +817,9 @@ function BoardColumn({ column, cards }: { column: Column; cards: Issue[] }) {
     >
       <View orientation="horizontal" align="center">
         <Indicator size="sm" color={column.color} />
-        <Label as="h2" title id={titleId}>
+        <Text as="h2" title id={titleId}>
           {column.name}
-        </Label>
+        </Text>
         <Badge size="xs" emphasis="secondary">
           {cards.length}
         </Badge>
@@ -837,12 +837,12 @@ function BoardColumn({ column, cards }: { column: Column; cards: Issue[] }) {
         orientation="horizontal"
         justify="between"
       >
-        <Label size="xs" emphasis="ghost-tertiary">
+        <Text size="xs" emphasis="ghost-tertiary">
           {cards.length} issues
-        </Label>
-        <Label size="xs" emphasis="ghost-tertiary">
+        </Text>
+        <Text size="xs" emphasis="ghost-tertiary">
           {points} points
-        </Label>
+        </Text>
       </View>
     </View>
   );
@@ -873,9 +873,7 @@ export default function KanbanBoardExample() {
       >
         <View className="kanban-intro" gap="3xl">
           <View gap="sm" padding={false}>
-            <Label emphasis="ghost-secondary">
-              Engineering / Issue tracking
-            </Label>
+            <Text emphasis="ghost-secondary">Engineering / Issue tracking</Text>
             <View
               orientation="horizontal"
               align="center"
@@ -883,9 +881,9 @@ export default function KanbanBoardExample() {
               wrap
               padding={false}
             >
-              <Label as="h1" size="2xl" title>
+              <Text as="h1" size="2xl" title>
                 Engineering board
-              </Label>
+              </Text>
               <View
                 role="group"
                 aria-label="Board actions"

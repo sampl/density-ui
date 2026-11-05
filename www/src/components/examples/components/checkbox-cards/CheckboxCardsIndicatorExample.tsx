@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CheckboxCards, Label, View } from "density-ui/react";
+import { CheckboxCards, Text, View } from "density-ui/react";
 
 const items = [
   { value: "research", label: "Research" },
@@ -11,7 +11,7 @@ export default function CheckboxCardsIndicatorExample() {
   const [value, setValue] = useState(["research"]);
   return (
     <View gap="lg" padding={false}>
-      <Label>Hidden</Label>
+      <Text>Hidden</Text>
       <CheckboxCards
         aria-label="Project phases"
         items={items}
@@ -19,7 +19,7 @@ export default function CheckboxCardsIndicatorExample() {
         onValueChange={setValue}
         showIndicator={false}
       />
-      <Label>Visible</Label>
+      <Text>Visible</Text>
       <CheckboxCards
         aria-label="Project phases"
         items={items}

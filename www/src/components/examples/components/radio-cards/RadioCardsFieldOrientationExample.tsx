@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { RadioCards, Label, View } from "density-ui/react";
+import { RadioCards, Text, View } from "density-ui/react";
 
 const items = [
   { value: "research", label: "Research" },
@@ -11,7 +11,7 @@ export default function RadioCardsFieldOrientationExample() {
   const [value, setValue] = useState("research");
   return (
     <View gap="lg" padding={false}>
-      <Label>vertical</Label>
+      <Text>vertical</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}
@@ -22,7 +22,7 @@ export default function RadioCardsFieldOrientationExample() {
         fieldOrientation="vertical"
         label="Project phases"
       />
-      <Label>horizontal</Label>
+      <Text>horizontal</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}

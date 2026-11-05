@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import {
   Checkbox,
   getDensityDebugMode,
-  Label,
+  Text,
   Navigation,
   Select,
   setDensityDebugMode,
@@ -120,9 +120,9 @@ export default function ExampleBrowser() {
           <View padding={false} gap="xl">
             {exampleGroups.map((group, index) => (
               <View key={index} padding={false}>
-                <Label as="h2" id={`example-group-${index}`} title>
+                <Text as="h2" id={`example-group-${index}`} title>
                   {group.label}
-                </Label>
+                </Text>
                 <Navigation
                   aria-labelledby={`example-group-${index}`}
                   orientation="vertical"

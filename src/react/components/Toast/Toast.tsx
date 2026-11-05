@@ -52,7 +52,7 @@ export function Toast({
         <div className="dn-base-ui-toast__start">{childrenStart}</div>
       )}
       <div className="dn-base-ui-toast__content">
-        <div className="dn-base-ui-toast__title" data-dn-label-title>
+        <div className="dn-base-ui-toast__title" data-dn-text-title>
           {title}
         </div>
         {subtitle && (

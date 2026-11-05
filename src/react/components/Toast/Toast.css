@@ -35,7 +35,7 @@
   font-family: var(--dn-font-family);
 }
 
-.dn-base-ui-toast__title[data-dn-label-title] {
+.dn-base-ui-toast__title[data-dn-text-title] {
   font-size: var(--dn-size-current-font);
   font-weight: var(--dn-size-current-title-font-weight);
   line-height: var(--dn-size-current-title-line);

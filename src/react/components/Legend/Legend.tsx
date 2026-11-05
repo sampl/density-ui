@@ -1,7 +1,7 @@
 import type { DensityColor, DensitySize } from "../../../core/index";
 import * as React from "react";
 import { Indicator, type IndicatorStyle } from "../Indicator/Indicator";
-import { Label } from "../Label/Label";
+import { Text } from "../Text/Text";
 import "./Legend.css";
 
 export type LegendSize = DensitySize;
@@ -73,17 +73,17 @@ export const Legend = React.forwardRef<HTMLDivElement, LegendProps>(
               size={size}
             />
             <span className="dn-base-ui-legend-item-content">
-              <Label className="dn-base-ui-legend-item-title" size={titleSize}>
+              <Text className="dn-base-ui-legend-item-title" size={titleSize}>
                 {item.title}
-              </Label>
+              </Text>
               {item.subtitle != null ? (
-                <Label
+                <Text
                   className="dn-base-ui-legend-item-subtitle"
                   emphasis="secondary"
                   size={subtitleSize}
                 >
                   {item.subtitle}
-                </Label>
+                </Text>
               ) : null}
             </span>
           </div>

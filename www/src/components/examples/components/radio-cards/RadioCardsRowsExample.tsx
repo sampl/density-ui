@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { RadioCards, Label, View } from "density-ui/react";
+import { RadioCards, Text, View } from "density-ui/react";
 
 const items = [
   { value: "research", label: "Research" },
@@ -14,7 +14,7 @@ export default function RadioCardsRowsExample() {
   const [value, setValue] = useState("research");
   return (
     <View gap="lg" padding={false}>
-      <Label>1</Label>
+      <Text>1</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}
@@ -24,7 +24,7 @@ export default function RadioCardsRowsExample() {
         }}
         rows={1}
       />
-      <Label>2</Label>
+      <Text>2</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}
@@ -34,7 +34,7 @@ export default function RadioCardsRowsExample() {
         }}
         rows={2}
       />
-      <Label>3</Label>
+      <Text>3</Text>
       <RadioCards
         aria-label="Project phases"
         items={items}

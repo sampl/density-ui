@@ -3,7 +3,7 @@ import {
   Button,
   Heading,
   Input,
-  Label,
+  Text,
   Pagination,
   Panel,
   Separator,
@@ -89,7 +89,7 @@ const workspaceActivity = [
 function PreviewLink({ children }: { children: string }) {
   return (
     <a href="#" onClick={(event) => event.preventDefault()}>
-      <Label size="sm">{children}</Label>
+      <Text size="sm">{children}</Text>
     </a>
   );
 }
@@ -125,9 +125,9 @@ export default function SaasLoginExample() {
           >
             <Heading
               title={
-                <Label as="h1" id={loginHeadingId} title>
+                <Text as="h1" id={loginHeadingId} title>
                   Welcome back
-                </Label>
+                </Text>
               }
               subtitle="Log into your Northstar account"
               size="3xl"
@@ -171,9 +171,9 @@ export default function SaasLoginExample() {
               padding={false}
             >
               <Separator />
-              <Label size="sm" emphasis="ghost-tertiary">
+              <Text size="sm" emphasis="ghost-tertiary">
                 Or continue with
-              </Label>
+              </Text>
               <Separator />
             </View>
 
@@ -227,9 +227,9 @@ export default function SaasLoginExample() {
                 wrap
                 padding={false}
               >
-                <Label size="sm" emphasis="ghost-secondary">
+                <Text size="sm" emphasis="ghost-secondary">
                   New around here?
-                </Label>
+                </Text>
                 <PreviewLink>Sign up</PreviewLink>
               </View>
               <PreviewLink>Forgot password?</PreviewLink>
@@ -244,7 +244,7 @@ export default function SaasLoginExample() {
             gap="sm"
             padding={false}
           >
-            <Label size="sm">© 2026 Northstar</Label>
+            <Text size="sm">© 2026 Northstar</Text>
             <View
               orientation="horizontal"
               align="center"
@@ -269,9 +269,9 @@ export default function SaasLoginExample() {
           <View className="saas-login-overview" padding={false}>
             <Heading
               title={
-                <Label as="h2" id={overviewHeadingId} title>
+                <Text as="h2" id={overviewHeadingId} title>
                   Track, manage, and provision new resources
-                </Label>
+                </Text>
               }
               size="3xl"
               padding={false}

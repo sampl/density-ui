@@ -4,23 +4,23 @@ import type {
   DensitySize,
 } from "../../../core/index";
 import * as React from "react";
-import "./Label.css";
+import "./Text.css";
 
-export type LabelEmphasis = Extract<
+export type TextEmphasis = Extract<
   DensityEmphasis,
   "primary" | "secondary" | "ghost-secondary" | "ghost-tertiary"
 >;
-export type LabelHoverVisibility = DensityHoverVisibility;
+export type TextHoverVisibility = DensityHoverVisibility;
 
-export type LabelProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & {
+export type TextProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & {
   as?: React.ElementType;
-  emphasis?: LabelEmphasis;
+  emphasis?: TextEmphasis;
   size?: DensitySize;
   title?: boolean;
-  hoverVisibility?: LabelHoverVisibility;
+  hoverVisibility?: TextHoverVisibility;
 };
 
-export const Label = React.forwardRef<HTMLElement, LabelProps>(function Label(
+export const Text = React.forwardRef<HTMLElement, TextProps>(function Text(
   { as, emphasis, size, title = false, hoverVisibility = "always", ...props },
   ref,
 ) {
@@ -32,12 +32,12 @@ export const Label = React.forwardRef<HTMLElement, LabelProps>(function Label(
       ref={ref}
       className={
         props.className
-          ? `dn-base-ui-label ${props.className}`
-          : "dn-base-ui-label"
+          ? `dn-base-ui-text ${props.className}`
+          : "dn-base-ui-text"
       }
       data-dn-emphasis={emphasis}
       data-dn-size={size}
-      data-dn-label-title={title ? "" : undefined}
+      data-dn-text-title={title ? "" : undefined}
       data-dn-reveal-target={
         hoverVisibility === "always" ? undefined : hoverVisibility
       }
@@ -45,4 +45,4 @@ export const Label = React.forwardRef<HTMLElement, LabelProps>(function Label(
   );
 });
 
-Label.displayName = "Label";
+Text.displayName = "Text";

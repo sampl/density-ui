@@ -1521,52 +1521,6 @@
       "passthrough": { "sources": ["base-ui"] }
     },
     {
-      "name": "Label",
-      "props": [
-        {
-          "name": "as",
-          "required": false,
-          "type": "React.ElementType<any, keyof React.JSX.IntrinsicElements>"
-        },
-        {
-          "name": "emphasis",
-          "required": false,
-          "type": "LabelEmphasis",
-          "values": [
-            "primary",
-            "secondary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
-          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
-        },
-        {
-          "name": "hoverVisibility",
-          "required": false,
-          "type": "\"always\" | \"hover\" | \"not-hover\"",
-          "values": ["always", "hover", "not-hover"],
-          "defaultValue": "\"always\"",
-          "renderedAs": { "kind": "attribute", "name": "data-dn-reveal-target" }
-        },
-        {
-          "name": "size",
-          "required": false,
-          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
-          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
-        },
-        {
-          "name": "title",
-          "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "false",
-          "renderedAs": { "kind": "attribute", "name": "data-dn-label-title" }
-        }
-      ],
-      "passthrough": { "sources": ["native"] }
-    },
-    {
       "name": "Legend",
       "props": [
         { "name": "items", "required": true, "type": "LegendItem[]" },
@@ -3038,6 +2992,52 @@
         { "name": "value", "required": true, "type": "string" }
       ],
       "passthrough": { "sources": ["base-ui"] }
+    },
+    {
+      "name": "Text",
+      "props": [
+        {
+          "name": "as",
+          "required": false,
+          "type": "React.ElementType<any, keyof React.JSX.IntrinsicElements>"
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "TextEmphasis",
+          "values": [
+            "primary",
+            "secondary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "hoverVisibility",
+          "required": false,
+          "type": "\"always\" | \"hover\" | \"not-hover\"",
+          "values": ["always", "hover", "not-hover"],
+          "defaultValue": "\"always\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-reveal-target" }
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-text-title" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
     },
     {
       "name": "TextAnimation",

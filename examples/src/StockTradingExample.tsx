@@ -6,7 +6,7 @@ import {
   Fade,
   Input,
   LineChart,
-  Label,
+  Text,
   Navigation,
   Panel,
   Stat,
@@ -83,11 +83,9 @@ const watchListRows = watchList.map(({ symbol, name, price, change }) => {
 
   return {
     symbol: (
-      <Label aria-current={symbol === "ASTER" ? true : undefined}>
-        {symbol}
-      </Label>
+      <Text aria-current={symbol === "ASTER" ? true : undefined}>{symbol}</Text>
     ),
-    company: <Label>{name}</Label>,
+    company: <Text>{name}</Text>,
     price: <Stat monospace size="sm" value={price} />,
     trend: (
       <View className="stock-trading-sparkline" padding={false}>
@@ -340,10 +338,10 @@ export default function StockTradingExample() {
                   className="stock-trading-widget"
                   style={styles.newsCard}
                 >
-                  <Label as="strong" size="sm">
+                  <Text as="strong" size="sm">
                     Aster expands data center routing deal
-                  </Label>
-                  <Label
+                  </Text>
+                  <Text
                     as="p"
                     emphasis="secondary"
                     size="sm"
@@ -353,7 +351,7 @@ export default function StockTradingExample() {
                     announcing a three-year routing contract with a major cloud
                     infrastructure buyer. Analysts cited improving margins and
                     stronger recurring revenue visibility.
-                  </Label>
+                  </Text>
                   <Fade
                     depth="2"
                     direction="fade-out-bottom"
@@ -376,7 +374,7 @@ export default function StockTradingExample() {
             className="stock-trading-toolbar"
             size="sm"
             padding={true}
-            childrenStart={<Label size="xs">Connected</Label>}
+            childrenStart={<Text size="xs">Connected</Text>}
             childrenEnd={
               <Stat
                 monospace

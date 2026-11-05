@@ -8,7 +8,7 @@ import {
   Canvas,
   CanvasOverlay,
   Indicator,
-  Label,
+  Text,
   Navigation,
   Panel,
   Slider,
@@ -238,12 +238,12 @@ function ClimateCard({
     >
       <View orientation="horizontal" align="center" padding={false} gap="xs">
         <Icon aria-hidden size={16} />
-        <Label title>{label}</Label>
+        <Text title>{label}</Text>
       </View>
       <Stat value={String(current)} unit={unit} size="3xl" />
-      <Label size="xs" emphasis="secondary">
+      <Text size="xs" emphasis="secondary">
         {range}
-      </Label>
+      </Text>
       <AreaChart
         aria-label={`${label} over the last 24 hours`}
         color={color}
@@ -271,12 +271,12 @@ function EnergyCard() {
     >
       <View orientation="horizontal" align="center" padding={false} gap="xs">
         <Zap aria-hidden size={16} />
-        <Label title>Energy usage</Label>
+        <Text title>Energy usage</Text>
       </View>
       <Stat value={total.toFixed(1)} unit="kWh" size="3xl" />
-      <Label size="xs" emphasis="secondary">
+      <Text size="xs" emphasis="secondary">
         Last 24 hours
-      </Label>
+      </Text>
       <BarChart
         aria-label="Energy usage over the last 24 hours"
         color="chart-5"
@@ -317,10 +317,10 @@ function MediaCard() {
           padding={false}
         >
           <View orientation="vertical" gap="none" padding={false}>
-            <Label title>Afterglow</Label>
-            <Label size="xs" emphasis="secondary">
+            <Text title>Afterglow</Text>
+            <Text size="xs" emphasis="secondary">
               Night Signal
-            </Label>
+            </Text>
           </View>
           <View
             className="home-automation-transport"
@@ -372,9 +372,9 @@ function MediaCard() {
 function Weather() {
   return (
     <View orientation="vertical" gap="sm" padding={false}>
-      <Label as="h2" title>
+      <Text as="h2" title>
         Weather
-      </Label>
+      </Text>
       <Panel
         className="home-automation-card home-automation-weather"
         role="group"
@@ -389,9 +389,9 @@ function Weather() {
             unit="°C"
             size="xl"
           />
-          <Label size="xs" emphasis="secondary">
+          <Text size="xs" emphasis="secondary">
             Partly cloudy
-          </Label>
+          </Text>
         </View>
         <View
           className="home-automation-forecasts"
@@ -408,11 +408,11 @@ function Weather() {
                   justify="between"
                   padding={false}
                 >
-                  <Label size="xs">{label}</Label>
-                  <Label size="xs" emphasis="secondary">
+                  <Text size="xs">{label}</Text>
+                  <Text size="xs" emphasis="secondary">
                     {Math.min(...samples)}–{Math.max(...samples)}
                     {unit}
-                  </Label>
+                  </Text>
                 </View>
                 {chart === "bar" ? (
                   <BarChart
@@ -455,9 +455,9 @@ function FloorPlan() {
       gap="sm"
       padding={false}
     >
-      <Label as="h2" title>
+      <Text as="h2" title>
         Rooms
-      </Label>
+      </Text>
       <Canvas
         className="home-automation-canvas home-automation-card"
         aria-label="Floor plan room map"
@@ -575,9 +575,9 @@ export default function HomeAutomationExample() {
 
       <Panel className="home-automation-dashboard" depth="2">
         <View orientation="vertical" gap="sm" padding={false}>
-          <Label as="h2" title>
+          <Text as="h2" title>
             Stats
-          </Label>
+          </Text>
           <View className="home-automation-monitoring" padding={false}>
             {climate.map((reading) => (
               <ClimateCard key={reading.label} reading={reading} />
@@ -590,18 +590,18 @@ export default function HomeAutomationExample() {
         <View className="home-automation-overview" padding={false}>
           <FloorPlan />
           <View orientation="vertical" gap="sm" padding={false}>
-            <Label as="h2" title>
+            <Text as="h2" title>
               Now playing
-            </Label>
+            </Text>
             <MediaCard />
           </View>
           <Weather />
         </View>
 
         <View orientation="vertical" gap="sm" padding={false}>
-          <Label as="h2" title>
+          <Text as="h2" title>
             Lights
-          </Label>
+          </Text>
           <View className="home-automation-lights" padding={false}>
             {lights.map(({ name, room, on, icon: Icon }) => (
               <Panel
@@ -629,10 +629,10 @@ export default function HomeAutomationExample() {
                   />
                 </View>
                 <View orientation="vertical" gap="none" padding={false}>
-                  <Label title>{name}</Label>
-                  <Label size="xs" emphasis="secondary">
+                  <Text title>{name}</Text>
+                  <Text size="xs" emphasis="secondary">
                     {room} · {on ? "On" : "Off"}
-                  </Label>
+                  </Text>
                 </View>
               </Panel>
             ))}
@@ -682,10 +682,10 @@ export default function HomeAutomationExample() {
                 gap="xs"
                 padding={false}
               >
-                <Label size="xs">
+                <Text size="xs">
                   {label} {samples.at(-1)}
                   {unit}
-                </Label>
+                </Text>
                 <AreaChart
                   className="home-automation-system-spark"
                   aria-label={`${label} usage over the last nine minutes`}

@@ -1,4 +1,4 @@
-import { Canvas, CanvasOverlay, Label } from "density-ui/react";
+import { Canvas, CanvasOverlay, Text } from "density-ui/react";
 
 export default function CanvasOverlaySurfaceExample() {
   return (
@@ -7,13 +7,13 @@ export default function CanvasOverlaySurfaceExample() {
       overlays={
         <>
           <CanvasOverlay position="top" surface="solid" padding>
-            <Label>Solid</Label>
+            <Text>Solid</Text>
           </CanvasOverlay>
           <CanvasOverlay position="center" surface="translucent" padding>
-            <Label>Translucent</Label>
+            <Text>Translucent</Text>
           </CanvasOverlay>
           <CanvasOverlay position="bottom" surface="transparent" padding>
-            <Label>Transparent</Label>
+            <Text>Transparent</Text>
           </CanvasOverlay>
         </>
       }
