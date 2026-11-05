@@ -1,7 +1,9 @@
 import { ScrollArea as BaseScrollArea } from "@base-ui/react/scroll-area";
 import * as React from "react";
+import type { DensityDepth } from "../../../core/index";
 
 import { Button } from "../Button/Button";
+import { Fade } from "../Fade/Fade";
 import { ChevronRight } from "../../shared/icons/ChevronRight";
 import "../../shared/icons/standalone-chevron.css";
 import "./ScrollArea.css";
@@ -19,6 +21,8 @@ export type ScrollAreaProps = Omit<
   scrollbarVisibility?: ScrollAreaScrollbarVisibility;
   scrollAnchor?: ScrollAreaScrollAnchor;
   showReturnToBottom?: boolean;
+  showFades?: boolean;
+  fadeDepth?: DensityDepth;
 };
 
 export function ScrollArea({
@@ -28,6 +32,8 @@ export function ScrollArea({
   scrollbarVisibility = "hover",
   scrollAnchor = "top",
   showReturnToBottom = false,
+  showFades = false,
+  fadeDepth = "1",
   ...props
 }: ScrollAreaProps) {
   const viewportRef = React.useRef<HTMLDivElement>(null);
@@ -131,6 +137,23 @@ export function ScrollArea({
           {children}
         </BaseScrollArea.Content>
       </BaseScrollArea.Viewport>
+      {showFades &&
+        [
+          ...(showVerticalScrollbar
+            ? (["fade-out-top", "fade-out-bottom"] as const)
+            : []),
+          ...(showHorizontalScrollbar
+            ? (["fade-out-left", "fade-out-right"] as const)
+            : []),
+        ].map((direction) => (
+          <Fade
+            key={direction}
+            aria-hidden="true"
+            className="dn-base-ui-scroll-area-fade"
+            depth={fadeDepth}
+            direction={direction}
+          />
+        ))}
       {showReturnToBottom && isAwayFromBottom ? (
         <Button
           aria-label="Return to bottom"

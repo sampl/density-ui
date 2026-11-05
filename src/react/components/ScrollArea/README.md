@@ -12,4 +12,6 @@ Scrollable content with compact scrollbars.
 
 - ScrollArea uses transparent tracks and compact, low-contrast thumbs around overflowing content.
 - `scrollbarVisibility` defaults to `hover`, which reveals scrubbers during hover, scrolling, or keyboard focus; set it to `always` for persistent scrubbers.
+- `showFades` opts into short, 24px surface gradients at edges with hidden content along the chosen orientation. Each fade disappears with a brief opacity transition when its end is reached; content that fits has no visible fades. Reduced motion removes the transition.
+- Set `fadeDepth` to match the containing Density surface; it defaults to depth 1. Fades stay fixed above the scrolling content, allow pointer interaction through them, and leave scrollbars and the return action above them.
 - Visual debug mode draws a red outline inside each visible scrollbar track.

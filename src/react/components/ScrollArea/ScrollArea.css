@@ -13,11 +13,46 @@
   min-width: 100%;
 }
 
+.dn-base-ui-scroll-area-fade {
+  --dn-fade-size: 24px;
+
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+/* Fade positions follow inline direction, so horizontal gradients must too. */
+.dn-base-ui-scroll-area:dir(rtl)
+  > .dn-base-ui-scroll-area-fade[data-dn-fade-direction="fade-out-left"]
+  .dn-base-ui-fade-gradient,
+.dn-base-ui-scroll-area:dir(rtl)
+  > .dn-base-ui-scroll-area-fade[data-dn-fade-direction="fade-out-right"]
+  .dn-base-ui-fade-gradient {
+  transform: scaleX(-1);
+}
+
+/* Base UI owns edge detection, including content resizes and bottom anchoring. */
+.dn-base-ui-scroll-area[data-overflow-y-start]
+  > .dn-base-ui-scroll-area-fade[data-dn-fade-direction="fade-out-top"],
+.dn-base-ui-scroll-area[data-overflow-y-end]
+  > .dn-base-ui-scroll-area-fade[data-dn-fade-direction="fade-out-bottom"],
+.dn-base-ui-scroll-area[data-overflow-x-start]
+  > .dn-base-ui-scroll-area-fade[data-dn-fade-direction="fade-out-left"],
+.dn-base-ui-scroll-area[data-overflow-x-end]
+  > .dn-base-ui-scroll-area-fade[data-dn-fade-direction="fade-out-right"] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dn-base-ui-scroll-area-fade {
+    transition: none;
+  }
+}
+
 .dn-base-ui-scroll-area-return-to-bottom {
   position: absolute;
   left: 50%;
   bottom: 0.75rem;
-  z-index: 1;
+  z-index: 2;
   transform: translateX(-50%);
 }
 
@@ -26,6 +61,7 @@
 }
 
 .dn-base-ui-scroll-area-scrollbar {
+  z-index: 2;
   display: flex;
   touch-action: none;
   user-select: none;

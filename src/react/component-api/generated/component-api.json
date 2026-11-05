@@ -3352,6 +3352,13 @@
       "props": [
         { "name": "children", "required": true, "type": "React.ReactNode" },
         {
+          "name": "fadeDepth",
+          "required": false,
+          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
+          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "defaultValue": "\"1\""
+        },
+        {
           "name": "orientation",
           "required": false,
           "type": "ScrollAreaOrientation",
@@ -3371,6 +3378,13 @@
           "type": "ScrollAreaScrollbarVisibility",
           "values": ["always", "hover"],
           "defaultValue": "\"hover\""
+        },
+        {
+          "name": "showFades",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
         },
         {
           "name": "showReturnToBottom",
