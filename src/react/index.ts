@@ -179,6 +179,15 @@ export type {
   DrawerPadding,
   DrawerProps,
 } from "./components/Drawer/Drawer";
+export { DropdownMenu } from "./components/DropdownMenu/DropdownMenu";
+export type {
+  DropdownMenuItem,
+  DropdownMenuItemColor,
+  DropdownMenuItemSize,
+  DropdownMenuPadding,
+  DropdownMenuPopupDepth,
+  DropdownMenuProps,
+} from "./components/DropdownMenu/DropdownMenu";
 export { Fade } from "./components/Fade/Fade";
 export type { FadeDirection, FadeProps } from "./components/Fade/Fade";
 export { Field } from "./components/Field/Field";

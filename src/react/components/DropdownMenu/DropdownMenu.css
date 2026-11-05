@@ -1,0 +1,63 @@
+/* Keep row treatment aligned with ContextMenu and Command through Density tokens. */
+.dn-base-ui-dropdown-menu-popup {
+  box-sizing: border-box;
+  display: grid;
+  gap: calc(var(--dn-size-current-gap) * 0.35);
+  min-width: min(
+    calc(var(--dn-size-current-height) * 6),
+    var(--available-width)
+  );
+  max-width: var(--available-width);
+  max-height: var(--available-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: calc(
+    var(--dn-size-current-height) * 0.1875 * var(--dn-padding-factor)
+  );
+  color: var(--dn-color-text);
+  font-family: var(--dn-font-family);
+}
+
+.dn-base-ui-dropdown-menu-popup[data-dn-padding="false"] {
+  padding: 0;
+}
+
+.dn-base-ui-dropdown-menu-item {
+  width: 100%;
+}
+
+.dn-base-ui-dropdown-menu-item[data-dn-clickable][data-highlighted] {
+  --dn-clickable-background: var(--dn-clickable-hover-background);
+  --dn-clickable-border: var(--dn-clickable-hover-border);
+  --dn-clickable-foreground: var(--dn-clickable-hover-foreground);
+}
+
+.dn-base-ui-dropdown-menu-trailing {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dn-size-current-gap);
+}
+
+.dn-base-ui-dropdown-menu-chevron {
+  width: 0.75rem;
+  height: 0.75rem;
+  color: var(--dn-color-text-step-down);
+}
+
+:where([dir="rtl"]) .dn-base-ui-dropdown-menu-chevron {
+  transform: rotate(180deg);
+}
+
+.dn-base-ui-dropdown-menu-separator {
+  height: 1px;
+  margin-block: calc(var(--dn-size-current-gap) * 0.25);
+  background: var(--dn-color-border);
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-dropdown-menu-separator {
+  background-color: var(--dn-color-debug);
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-dropdown-menu-chevron {
+  color: var(--dn-color-debug);
+}

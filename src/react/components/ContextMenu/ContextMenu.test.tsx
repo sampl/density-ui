@@ -84,6 +84,41 @@ describe("ContextMenu", () => {
     ).toBe("ghost-primary");
   });
 
+  it("renders start and end slots at the parent size and highlights keyboard navigation", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <ContextMenu
+        trigger={<button type="button">Open context menu</button>}
+        size="sm"
+        items={[
+          {
+            id: "rename",
+            label: "Rename",
+            childrenStart: <span aria-hidden="true">Start icon</span>,
+            childrenEnd: <span aria-hidden="true">End icon</span>,
+          },
+        ]}
+      />,
+    );
+
+    fireEvent.contextMenu(
+      screen.getByRole("button", { name: "Open context menu" }),
+    );
+    const item = await screen.findByRole("menuitem", { name: "Rename" });
+
+    expect(item.querySelector(".dn-base-ui-list-item-start")?.textContent).toBe(
+      "Start icon",
+    );
+    expect(item.querySelector(".dn-base-ui-list-item-end")?.textContent).toBe(
+      "End icon",
+    );
+    expect(item.getAttribute("data-dn-size")).toBe("sm");
+
+    await user.keyboard("{ArrowDown}");
+    expect(item.hasAttribute("data-highlighted")).toBe(true);
+  });
+
   it("calls item click handlers", async () => {
     const onClick = vi.fn();
     const user = userEvent.setup();

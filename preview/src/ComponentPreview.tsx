@@ -342,8 +342,26 @@ function CommandPreviewFixture({
           id: "actions",
           label: "Actions",
           items: [
-            { id: "open", label: "Open project", onSelect: () => {} },
+            {
+              id: "open",
+              label: "Open project",
+              childrenStart: <span aria-hidden="true">↗</span>,
+              childrenEnd: "⌘O",
+              onSelect: () => {},
+            },
             { id: "settings", label: "Settings", onSelect: () => {} },
+            {
+              id: "delete",
+              label: "Delete",
+              color: "destructive",
+              onSelect: () => {},
+            },
+            {
+              id: "unavailable",
+              label: "Unavailable",
+              disabled: true,
+              onSelect: () => {},
+            },
           ],
         },
       ]}

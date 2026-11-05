@@ -9,7 +9,6 @@
   max-height: min(32rem, calc(80vh - 1rem));
   overflow: hidden;
   color: var(--dn-color-text);
-  background: var(--dn-color-surface);
   font-family: var(--dn-font-family);
   top: 20vh;
   transform: translateX(-50%);

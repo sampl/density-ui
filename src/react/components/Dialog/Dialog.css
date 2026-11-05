@@ -15,7 +15,6 @@
   padding: calc(
     var(--dn-size-current-height) * 0.375 * var(--dn-padding-factor)
   );
-  background: var(--dn-color-surface);
   color: var(--dn-color-text);
   font-family: var(--dn-font-family);
   position: fixed;
@@ -27,6 +26,11 @@
   max-height: calc(100vh - 2rem);
   overflow: auto;
   transform: translate(-50%, -50%);
+}
+
+/* Command reuses this popup geometry while Density depth owns its surface. */
+.dn-base-ui-dialog-popup:not([data-dn-depth]) {
+  background: var(--dn-color-surface);
 }
 
 .dn-base-ui-dialog-popup[data-dn-padding="false"] {

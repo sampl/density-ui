@@ -26,6 +26,8 @@ import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
 ContextMenu composes Base UI's context menu primitives with Density item styling for right-click actions. Its trigger is a consumer-owned React element; the component owns its menu-item interaction and popup surface styling, never the trigger.
 
+DropdownMenu, ContextMenu, and Command share compact ListItem styling and `childrenStart`/`childrenEnd` row slots. Use [DropdownMenu](/docs/components/dropdown-menu/) for actions opened from a trigger.
+
 <DocsTabs>
 <Fragment slot="documentation">
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>

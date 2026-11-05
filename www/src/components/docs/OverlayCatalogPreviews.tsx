@@ -101,6 +101,22 @@ export function PopoverCatalogPreview() {
   );
 }
 
+export function DropdownMenuCatalogPreview() {
+  return (
+    <OverlaySurface placement="popover" target="Actions">
+      <ListItem
+        as="div"
+        title="Duplicate"
+        size="sm"
+        childrenStart={<FileText aria-hidden="true" size={14} />}
+        childrenEnd="⌘D"
+      />
+      <ListItem as="div" title="Share" size="sm" childrenEnd="›" />
+      <ListItem as="div" title="Delete" size="sm" color="destructive" />
+    </OverlaySurface>
+  );
+}
+
 export function PreviewCardCatalogPreview() {
   return (
     <OverlaySurface placement="popover" target="Preview Density">

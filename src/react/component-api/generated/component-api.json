@@ -1261,6 +1261,41 @@
       "passthrough": { "sources": ["native"] }
     },
     {
+      "name": "DropdownMenu",
+      "props": [
+        {
+          "name": "depth",
+          "required": false,
+          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
+          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "defaultValue": "\"1\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+        },
+        { "name": "items", "required": true, "type": "DropdownMenuItem[]" },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "trigger",
+          "required": true,
+          "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>"
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
       "name": "Fade",
       "props": [
         {
@@ -3594,6 +3629,12 @@
       "code": "function-or-object-prop",
       "component": "Drawer",
       "prop": "actions",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "DropdownMenu",
+      "prop": "items",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     },
     {

@@ -6,7 +6,6 @@
   padding: calc(
     var(--dn-size-current-height) * 0.1875 * var(--dn-padding-factor)
   );
-  background: var(--dn-color-surface);
   color: var(--dn-color-text);
   font-family: var(--dn-font-family);
 }
@@ -17,6 +16,12 @@
 
 .dn-base-ui-context-menu-item {
   width: 100%;
+}
+
+.dn-base-ui-context-menu-item[data-dn-clickable][data-highlighted] {
+  --dn-clickable-background: var(--dn-clickable-hover-background);
+  --dn-clickable-border: var(--dn-clickable-hover-border);
+  --dn-clickable-foreground: var(--dn-clickable-hover-foreground);
 }
 
 .dn-base-ui-context-menu-separator {

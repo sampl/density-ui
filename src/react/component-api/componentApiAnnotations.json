@@ -290,6 +290,24 @@
       }
     }
   },
+  "DropdownMenu": {
+    "props": {
+      "depth": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+      },
+      "padding": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+      },
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+    },
+    "requirements": {
+      "props": {
+        "depth": ["renderedAs"],
+        "padding": ["renderedAs"],
+        "size": ["renderedAs"]
+      }
+    }
+  },
   "Indicator": {
     "props": {
       "color": {

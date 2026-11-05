@@ -318,6 +318,57 @@ export function getComponentPreviewVariantRows(
         { label: "With leading icon", props: leadingIconProps(id, true) },
       ],
     });
+  if (id === "dropdown-menu")
+    rows.push({
+      label: "Separators",
+      values: [
+        {
+          label: "Grouped actions",
+          props: {
+            items: [
+              { id: "open", label: "Open" },
+              { id: "rename", label: "Rename" },
+              { type: "separator", id: "sharing" },
+              { id: "share", label: "Share" },
+              { id: "copy", label: "Copy link" },
+              { type: "separator", id: "destructive" },
+              { id: "delete", label: "Delete", color: "destructive" },
+            ],
+          },
+        },
+      ],
+    });
+  if (id === "dropdown-menu" || id === "context-menu")
+    rows.push({
+      label: "Item slots",
+      values: [
+        {
+          label: "Leading and trailing content",
+          props: {
+            items: [
+              {
+                id: "open",
+                label: "Open",
+                childrenStart: folderIcon,
+                childrenEnd: "⌘O",
+              },
+              {
+                id: "delete",
+                label: "Delete",
+                color: "destructive",
+                childrenStart: fileIcon,
+              },
+              {
+                id: "disabled",
+                label: "Unavailable",
+                disabled: true,
+                childrenStart: folderIcon,
+              },
+            ],
+          },
+        },
+      ],
+    });
   if (id === "tree")
     rows.push({
       label: "Chevron spacing",
@@ -416,6 +467,7 @@ export function getComponentPreviewVariantRows(
       "context-menu",
       "dialog",
       "drawer",
+      "dropdown-menu",
       "popover",
       "preview-card",
       "tooltip",

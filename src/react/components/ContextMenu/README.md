@@ -11,3 +11,6 @@ Right-click and long-press action menus.
 - Items use `ghost-primary` emphasis for now; expose menu-item emphasis only when callers need hierarchy choices.
 - Items can set `color` to `destructive`, `warning`, or `success`.
 - Debug mode highlights menu separators in red.
+- Items support leading and trailing presentation content and inherit the menu size. Keep slots display-only so each action remains one keyboard-navigable control.
+- ContextMenu, DropdownMenu, and Command keep matching row anatomy, slot APIs, semantic colors, sizing, and pointer/keyboard highlights through Density styling; their overlay behavior remains separate.
+- See `../DropdownMenu/README.md` for trigger-opened menus and `../Command/README.md` for searchable actions. See `../../../../README.md` for package guidance.

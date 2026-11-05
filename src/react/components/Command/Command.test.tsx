@@ -100,6 +100,65 @@ describe("Command", () => {
     ).toBe("");
   });
 
+  it("supports start/end slots while preserving aliases and explicit null overrides", async () => {
+    render(
+      <Command
+        items={[
+          {
+            id: "actions",
+            items: [
+              {
+                id: "slots",
+                label: "Slots",
+                childrenStart: "Start slot",
+                childrenEnd: "End slot",
+                icon: "Old icon",
+                shortcut: "Old shortcut",
+                onSelect: vi.fn(),
+              },
+              {
+                id: "aliases",
+                label: "Aliases",
+                icon: "Alias icon",
+                shortcut: "Alias shortcut",
+                onSelect: vi.fn(),
+              },
+              {
+                id: "suppressed",
+                label: "Suppressed",
+                childrenStart: null,
+                childrenEnd: null,
+                icon: "Hidden icon",
+                shortcut: "Hidden shortcut",
+                onSelect: vi.fn(),
+              },
+            ],
+          },
+        ]}
+        open
+        size="sm"
+        onOpenChange={() => {}}
+        inputValue=""
+        onInputValueChange={() => {}}
+      />,
+    );
+
+    const slots = await screen.findByRole("option", {
+      name: "Start slot Slots End slot",
+    });
+    expect(slots.getAttribute("data-dn-size")).toBe("sm");
+    expect(screen.queryByText("Old icon")).toBeNull();
+    expect(screen.queryByText("Old shortcut")).toBeNull();
+    expect(
+      screen.getByRole("option", { name: "Alias icon Aliases Alias shortcut" }),
+    ).toBeTruthy();
+    const suppressed = screen.getByRole("option", { name: "Suppressed" });
+    expect(suppressed.querySelector(".dn-base-ui-list-item-start")).toBeNull();
+    expect(suppressed.querySelector(".dn-base-ui-list-item-end")).toBeNull();
+    expect(screen.queryByText("Hidden icon")).toBeNull();
+    expect(screen.queryByText("Hidden shortcut")).toBeNull();
+  });
+
   it("uses a fixed upper viewport anchor with a bounded scrolling result list", () => {
     const commandStyles = readFileSync(
       "./src/react/components/Command/Command.css",

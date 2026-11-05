@@ -1269,8 +1269,8 @@
     "aliases": ["dropdown", "select", "popover"],
     "name": "DropdownMenu",
     "category": "Navigation",
-    "status": "planned",
-    "densityDocsUrl": null,
+    "status": "built",
+    "densityDocsUrl": "/docs/components/dropdown-menu/",
     "external": {
       "shadcn": "https://ui.shadcn.com/docs/components/dropdown-menu",
       "baseUi": "https://base-ui.com/react/components/menu",

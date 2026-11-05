@@ -810,6 +810,41 @@ describe("Gallery", () => {
     }
   });
 
+  it("shows grouped dropdown actions with two separators", async () => {
+    const user = userEvent.setup();
+    window.location.hash = "#dropdown-menu";
+    render(<Gallery />);
+    const example = within(screen.getByLabelText("Separators"));
+
+    await user.click(example.getByRole("button", { name: "Open" }));
+    const menu = await screen.findByRole("menu");
+    expect(within(menu).getAllByRole("separator")).toHaveLength(2);
+    expect(within(menu).getByRole("menuitem", { name: "Open" })).toBeTruthy();
+    expect(within(menu).getByRole("menuitem", { name: "Share" })).toBeTruthy();
+    expect(within(menu).getByRole("menuitem", { name: "Delete" })).toBeTruthy();
+  });
+
+  it("opens dropdown items, follows links, and reveals nested actions", async () => {
+    const user = userEvent.setup();
+    window.location.hash = "#dropdown-menu";
+    render(<Gallery />);
+    const example = within(screen.getByLabelText("Default"));
+
+    await user.click(example.getByRole("button", { name: "Open" }));
+    expect(
+      await screen.findByRole("menuitem", { name: "Rename" }),
+    ).toBeTruthy();
+    expect(
+      screen
+        .getByRole("menuitem", { name: "Documentation" })
+        .getAttribute("href"),
+    ).toBe("#dropdown-menu");
+    await user.hover(screen.getByRole("menuitem", { name: "Share" }));
+    expect(
+      await screen.findByRole("menuitem", { name: "Copy link" }),
+    ).toBeTruthy();
+  });
+
   it("opens and filters the controlled Command gallery demo", async () => {
     window.location.hash = "#command";
     render(<Gallery />);

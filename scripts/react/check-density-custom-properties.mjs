@@ -10,6 +10,7 @@ const allowedExternalProperties = new Set([
   "--accordion-panel-height",
   "--anchor-width",
   "--available-height",
+  "--available-width",
 ]);
 const sourceExtensions = new Set([".css", ".ts", ".tsx"]);
 

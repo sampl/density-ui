@@ -20,6 +20,8 @@ export type CommandItem = {
   id: string;
   label: React.ReactNode;
   keywords?: string[];
+  childrenStart?: React.ReactNode;
+  childrenEnd?: React.ReactNode;
   icon?: React.ReactNode;
   shortcut?: React.ReactNode;
   disabled?: boolean;
@@ -159,8 +161,16 @@ export const Command = (props: CommandProps) => {
                         className="dn-base-ui-command-item"
                         value={item}
                         title={item.label}
-                        childrenStart={item.icon}
-                        childrenEnd={item.shortcut}
+                        childrenStart={
+                          item.childrenStart !== undefined
+                            ? item.childrenStart
+                            : item.icon
+                        }
+                        childrenEnd={
+                          item.childrenEnd !== undefined
+                            ? item.childrenEnd
+                            : item.shortcut
+                        }
                         disabled={item.disabled}
                         size={size}
                         data-dn-color={item.color}

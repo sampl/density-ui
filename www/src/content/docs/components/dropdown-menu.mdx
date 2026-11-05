@@ -1,0 +1,112 @@
+---
+title: DropdownMenu
+description: Show actions, links, and nested menus from a trigger.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import DropdownMenuExample from "@/components/examples/components/dropdown-menu/DropdownMenuExample";
+import dropdownMenuExampleCode from "@/components/examples/components/dropdown-menu/DropdownMenuExample.tsx?raw";
+import DropdownMenuItemsExample from "@/components/examples/components/dropdown-menu/DropdownMenuItemsExample";
+import dropdownMenuItemsExampleCode from "@/components/examples/components/dropdown-menu/DropdownMenuItemsExample.tsx?raw";
+import DropdownMenuSizeExample from "@/components/examples/components/dropdown-menu/DropdownMenuSizeExample";
+import dropdownMenuSizeExampleCode from "@/components/examples/components/dropdown-menu/DropdownMenuSizeExample.tsx?raw";
+import DropdownMenuPaddingExample from "@/components/examples/components/dropdown-menu/DropdownMenuPaddingExample";
+import dropdownMenuPaddingExampleCode from "@/components/examples/components/dropdown-menu/DropdownMenuPaddingExample.tsx?raw";
+import DropdownMenuDepthExample from "@/components/examples/components/dropdown-menu/DropdownMenuDepthExample";
+import dropdownMenuDepthExampleCode from "@/components/examples/components/dropdown-menu/DropdownMenuDepthExample.tsx?raw";
+import DropdownMenuSideExample from "@/components/examples/components/dropdown-menu/DropdownMenuSideExample";
+import dropdownMenuSideExampleCode from "@/components/examples/components/dropdown-menu/DropdownMenuSideExample.tsx?raw";
+import DropdownMenuAlignExample from "@/components/examples/components/dropdown-menu/DropdownMenuAlignExample";
+import dropdownMenuAlignExampleCode from "@/components/examples/components/dropdown-menu/DropdownMenuAlignExample.tsx?raw";
+import DropdownMenuOffsetsExample from "@/components/examples/components/dropdown-menu/DropdownMenuOffsetsExample";
+import dropdownMenuOffsetsExampleCode from "@/components/examples/components/dropdown-menu/DropdownMenuOffsetsExample.tsx?raw";
+
+# DropdownMenu
+
+DropdownMenu opens actions and navigation from a consumer-owned trigger. Base UI handles keyboard navigation, typeahead, focus, and dismissal.
+
+<DocsTabs>
+<Fragment slot="documentation">
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DropdownMenuExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={dropdownMenuExampleCode} />
+
+Use `open` and `onOpenChange` for controlled state, or `defaultOpen` for an initial uncontrolled state. Custom triggers must forward their ref and all received props to their interactive root.
+
+## Items
+
+Use actions, native links, separators, and recursive submenus. Actions and submenu triggers support `disabled`; links retain native navigation and have no disabled state. Selecting an action or link closes the menu.
+
+Rows accept `childrenStart` and `childrenEnd` for icons, shortcuts, or other presentation content. Use these slots for presentation content only. Submenu chevrons appear after trailing content. Set `color="destructive"` for destructive actions; `warning` and `success` are also supported. For rich labels, provide `textValue` for typeahead.
+
+[ContextMenu](/docs/components/context-menu/) and [Command](/docs/components/command/) use the same slot names and ListItem styling. Their interaction behavior remains separate.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DropdownMenuItemsExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={dropdownMenuItemsExampleCode} />
+
+## Size
+
+The parent size applies to all rows, separators, and nested menus. Portals do not inherit a trigger ancestor’s size scope; pass `size` explicitly when needed.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DropdownMenuSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={dropdownMenuSizeExampleCode} />
+
+## Padding
+
+Padding is enabled by default and applies to nested menus too.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DropdownMenuPaddingExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={dropdownMenuPaddingExampleCode} />
+
+## Depth
+
+Depth defaults to `1` and applies to every menu surface.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DropdownMenuDepthExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={dropdownMenuDepthExampleCode} />
+
+## Side
+
+Choose a physical or logical side. Base UI can adjust placement to fit the viewport.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DropdownMenuSideExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={dropdownMenuSideExampleCode} />
+
+## Align
+
+Alignment defaults to `start` along the chosen side.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DropdownMenuAlignExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={dropdownMenuAlignExampleCode} />
+
+## Offsets
+
+Use `sideOffset` for the distance from the trigger and `alignOffset` for a shift along its edge. Both default to zero.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DropdownMenuOffsetsExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={dropdownMenuOffsetsExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="DropdownMenu" />
+</Fragment>
+</DocsTabs>

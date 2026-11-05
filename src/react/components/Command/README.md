@@ -11,3 +11,7 @@ Searchable command palettes for quick actions.
 - It filters grouped action items by label and keywords, uses `ListItem` anatomy with Base UI combobox semantics, and closes before running an enabled action.
 - Group labels and shortcuts are display-only; command actions remain one keyboard-navigable control per row.
 - Debug mode highlights group labels, group dividers, and the empty results message in red.
+- Items support leading and trailing presentation content and inherit the palette size. Keep slots display-only so each action remains one keyboard-navigable control.
+- Explicit start/end slots take precedence over the existing icon/shortcut aliases; explicit null hides an alias.
+- Command, DropdownMenu, and ContextMenu keep matching row anatomy, slot APIs, semantic colors, sizing, and pointer/keyboard highlights through Density styling; their overlay behavior remains separate.
+- See `../DropdownMenu/README.md` for trigger-opened menus and `../ContextMenu/README.md` for contextual actions. See `../../../../README.md` for package guidance.

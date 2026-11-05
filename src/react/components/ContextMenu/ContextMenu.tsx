@@ -19,6 +19,8 @@ export type ContextMenuItem =
       type?: "item";
       id: string;
       label: React.ReactNode;
+      childrenStart?: React.ReactNode;
+      childrenEnd?: React.ReactNode;
       color?: ContextMenuItemColor;
       disabled?: boolean;
       onClick?: () => void;
@@ -77,6 +79,8 @@ export const ContextMenu = (props: ContextMenuProps) => {
                   key={item.id}
                   className="dn-base-ui-context-menu-item"
                   title={item.label}
+                  childrenStart={item.childrenStart}
+                  childrenEnd={item.childrenEnd}
                   disabled={item.disabled}
                   onClick={item.onClick}
                   size={size}

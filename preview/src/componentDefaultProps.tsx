@@ -198,6 +198,29 @@ export default function getComponentDefaultProps(
           </>
         ),
       };
+    case "dropdown-menu":
+      return {
+        trigger: button,
+        items: [
+          { id: "rename", label: "Rename" },
+          {
+            type: "link",
+            id: "docs",
+            label: "Documentation",
+            href: "#dropdown-menu",
+          },
+          {
+            type: "submenu",
+            id: "share",
+            label: "Share",
+            items: [{ id: "copy", label: "Copy link" }],
+          },
+          { type: "separator", id: "separator" },
+          { id: "archive", label: "Archive", disabled: true },
+          { type: "separator", id: "destructive" },
+          { id: "delete", label: "Delete", color: "destructive" },
+        ],
+      };
     case "context-menu":
       return { trigger: button, items: [{ id: "rename", label: "Rename" }] };
     case "field":
