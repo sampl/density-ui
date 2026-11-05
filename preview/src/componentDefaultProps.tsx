@@ -269,6 +269,20 @@ export default function getComponentDefaultProps(
       };
     case "progress":
       return { value: 60, "aria-label": "Progress" };
+    case "meter-linear":
+    case "meter-radial":
+      return {
+        ...(variantProps.items ? {} : { value: 60 }),
+        "aria-label": "Storage used",
+        ...(id === "meter-linear"
+          ? {
+              style:
+                variantProps.orientation === "vertical"
+                  ? { height: 180 }
+                  : { width: 240 },
+            }
+          : {}),
+      };
     case "scroll-area":
       return {
         children: (

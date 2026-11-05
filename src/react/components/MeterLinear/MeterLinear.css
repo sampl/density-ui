@@ -1,0 +1,195 @@
+.dn-base-ui-meter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dn-size-current-gap);
+  color: var(--dn-color-text);
+  font-size: var(--dn-size-current-font);
+  line-height: var(--dn-size-current-line);
+  min-inline-size: 0;
+}
+
+.dn-base-ui-meter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dn-size-current-gap);
+}
+
+.dn-base-ui-meter-value {
+  color: var(--dn-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.dn-base-ui-meter-track, .dn-base-ui-meter-ring) {
+  /* Meter fills convey a reading; subtle control surfaces lack enough contrast. */
+  color: var(--dn-color-text-current, var(--dn-color-text));
+}
+
+.dn-base-ui-meter-body,
+.dn-base-ui-meter-reading {
+  min-inline-size: 0;
+}
+
+.dn-base-ui-meter-body {
+  position: relative;
+}
+
+.dn-base-ui-meter-track {
+  display: flex;
+  inline-size: 100%;
+  block-size: max(0.1875rem, calc(var(--dn-size-current-height) * 0.18));
+  overflow: hidden;
+}
+
+.dn-base-ui-meter-track[data-dn-meter-segmented] {
+  gap: max(0.0625rem, calc(var(--dn-size-current-height) * 0.06));
+}
+
+.dn-base-ui-meter-block {
+  position: relative;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  background: var(--dn-color-surface-active);
+  overflow: hidden;
+}
+
+.dn-base-ui-meter-fill {
+  position: absolute;
+  display: block;
+  block-size: 100%;
+  background: currentColor;
+}
+
+.dn-base-ui-meter-fill[data-dn-meter-separated]::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: 0;
+  inline-size: min(1px, 50%);
+  block-size: 100%;
+  background: var(--dn-color-surface-active);
+}
+
+.dn-base-ui-meter[data-dn-emphasis="outline"] .dn-base-ui-meter-block {
+  background: transparent;
+  outline: 1px solid var(--dn-color-text-secondary);
+  outline-offset: -1px;
+}
+
+.dn-base-ui-meter[data-dn-meter-orientation="vertical"] {
+  inline-size: fit-content;
+  block-size: 100%;
+}
+
+.dn-base-ui-meter[data-dn-meter-orientation="vertical"] .dn-base-ui-meter-body {
+  flex: 1 1 0;
+  min-block-size: 0;
+}
+
+.dn-base-ui-meter[data-dn-meter-orientation="vertical"]
+  .dn-base-ui-meter-reading {
+  block-size: 100%;
+}
+
+.dn-base-ui-meter[data-dn-meter-orientation="vertical"]
+  .dn-base-ui-meter-track {
+  flex-direction: column-reverse;
+  inline-size: max(0.1875rem, calc(var(--dn-size-current-height) * 0.18));
+  block-size: 100%;
+}
+
+.dn-base-ui-meter[data-dn-meter-orientation="vertical"]
+  .dn-base-ui-meter-block {
+  min-block-size: 0;
+}
+
+.dn-base-ui-meter[data-dn-meter-orientation="vertical"] .dn-base-ui-meter-fill {
+  inline-size: 100%;
+}
+
+.dn-base-ui-meter[data-dn-meter-orientation="vertical"]
+  .dn-base-ui-meter-fill[data-dn-meter-separated]::before {
+  inline-size: 100%;
+  block-size: min(1px, 50%);
+}
+
+.dn-base-ui-radial-meter {
+  inline-size: 120px;
+  flex: none;
+}
+
+.dn-base-ui-meter-ring {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  overflow: visible;
+}
+
+.dn-base-ui-meter-ring-track,
+.dn-base-ui-meter-ring-fill {
+  fill: none;
+  stroke-width: max(0.1875rem, calc(var(--dn-size-current-height) * 0.18));
+}
+
+.dn-base-ui-meter-ring-track {
+  stroke: var(--dn-color-surface-active);
+}
+
+.dn-base-ui-meter-ring-fill {
+  stroke: currentColor;
+}
+
+.dn-base-ui-meter-center {
+  position: absolute;
+  inset: 20%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-meter-label,
+:where([data-dn-debug-mode]) .dn-base-ui-meter-value {
+  color: var(--dn-color-debug) !important;
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-meter-block {
+  outline: 1px solid var(--dn-color-debug);
+  outline-offset: -1px;
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-meter-fill {
+  background: var(--dn-color-debug) !important;
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-meter-ring-track,
+:where([data-dn-debug-mode]) .dn-base-ui-meter-ring-fill {
+  stroke: var(--dn-color-debug) !important;
+}
+
+@media (forced-colors: active) {
+  .dn-base-ui-meter-block {
+    background: Canvas;
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  .dn-base-ui-meter-fill {
+    background: Highlight !important;
+    forced-color-adjust: none;
+  }
+
+  .dn-base-ui-meter-fill[data-dn-meter-separated]::before {
+    background: Canvas;
+    forced-color-adjust: none;
+  }
+
+  .dn-base-ui-meter-ring-track {
+    stroke: CanvasText !important;
+  }
+
+  .dn-base-ui-meter-ring-fill {
+    stroke: Highlight !important;
+    forced-color-adjust: none;
+  }
+}

@@ -150,8 +150,17 @@ test("component index records requested component aliases", () => {
   ]);
   assert.deepEqual(aliasesById.select, ["dropdown", "popover"]);
   assert.deepEqual(aliasesById.popover, ["dropdown", "select"]);
-  assert.deepEqual(aliasesById.progress, ["meter"]);
-  assert.deepEqual(aliasesById.meter, ["progress"]);
+  assert.deepEqual(aliasesById.progress, []);
+  assert.deepEqual(aliasesById["meter-linear"], [
+    "meter",
+    "linear meter",
+    "gauge",
+  ]);
+  assert.deepEqual(aliasesById["meter-radial"], [
+    "dial",
+    "ring",
+    "circular meter",
+  ]);
   assert.deepEqual(aliasesById.badge, ["KBD", "keyboard"]);
   assert.deepEqual(aliasesById.separator, ["divider", "hr"]);
   assert.deepEqual(aliasesById["radio-group"], []);

@@ -1,3 +1,4 @@
+// cspell:ignore Mbps
 import {
   AreaChart,
   Avatar,
@@ -6,9 +7,12 @@ import {
   Indicator,
   Histogram,
   Input,
+  Legend,
+  MeterLinear,
+  MeterRadial,
   Navigation,
   Panel,
-  PieChart,
+  Separator,
   Stat,
   Table,
   Timeline,
@@ -18,6 +22,7 @@ import {
   View,
   Text,
 } from "density-ui/react";
+import { useId } from "react";
 import p95LatencySeries from "./data/p95-latency-series.json";
 import requestsSeries from "./data/requests-series.json";
 import {
@@ -192,14 +197,8 @@ const serviceLatencyData = serviceRows.map(({ service, latency }) => ({
   value: Number.parseInt(latency, 10),
 }));
 
-const errorSourceData = [
-  { label: "Application", value: 42 },
-  { label: "Dependencies", value: 27 },
-  { label: "Network", value: 19 },
-  { label: "Client", value: 12 },
-];
-
 export default function MetricsDashboardExample() {
+  const diskBreakdownId = useId();
   return (
     <Panel border="border" gap="none" padding={false}>
       <View
@@ -353,7 +352,7 @@ export default function MetricsDashboardExample() {
                     animate
                     size="xs"
                     emphasis="secondary"
-                    height={100}
+                    height={75}
                     style={styles.chart}
                     childrenEnd={
                       <ToggleGroup
@@ -390,31 +389,57 @@ export default function MetricsDashboardExample() {
               <Panel
                 border="border"
                 depth="2"
-                style={styles.errorSourcesChartCard}
-                aria-label="Sources chart"
+                style={styles.resourceMetricsCard}
+                aria-label="Network and disk metrics"
               >
-                <PieChart
-                  aria-label="Error share by source"
-                  title="Sources"
-                  data={errorSourceData}
-                  size="xs"
-                  emphasis="secondary"
-                  height={176}
-                  style={styles.chart}
-                  childrenEnd={
-                    <ToggleGroup
-                      aria-label="Sources time range"
-                      defaultValue={["5h"]}
-                      size="xs"
-                    >
-                      {chartDurations.map((duration) => (
-                        <Toggle key={duration} value={duration}>
-                          {duration}
-                        </Toggle>
-                      ))}
-                    </ToggleGroup>
-                  }
-                />
+                <View align="center" gap="xs" padding={false}>
+                  <MeterRadial
+                    aria-label="Network utilization"
+                    value={620}
+                    max={1000}
+                    sweepAngle={240}
+                    segments={10}
+                    size="xl"
+                    style={{ width: 180, maxWidth: "100%" }}
+                    valueText="620 Mbps of 1,000 Mbps capacity (62%)"
+                  >
+                    <Stat value={620} unit="Mbps" size="lg" />
+                  </MeterRadial>
+                </View>
+                <Separator />
+                <View gap="xs" padding={false}>
+                  <MeterLinear
+                    label="Disk storage"
+                    items={[
+                      { label: "Data", value: 480, color: "chart-1" },
+                      { label: "Backups", value: 160, color: "chart-2" },
+                      { label: "Logs", value: 12, color: "chart-3" },
+                    ]}
+                    max={1000}
+                    size="sm"
+                    showValue
+                    valueText="760 GB / 1 TB"
+                    aria-describedby={diskBreakdownId}
+                  />
+                  <Legend
+                    id={diskBreakdownId}
+                    aria-label="Disk storage breakdown"
+                    size="sm"
+                    items={[
+                      {
+                        color: "chart-1",
+                        title: "Data",
+                        subtitle: "480 GB",
+                      },
+                      {
+                        color: "chart-2",
+                        title: "Backups",
+                        subtitle: "160 GB",
+                      },
+                      { color: "chart-3", title: "Logs", subtitle: "12 GB" },
+                    ]}
+                  />
+                </View>
               </Panel>
               <Panel
                 border="border"
@@ -537,7 +562,7 @@ const styles = {
     alignContent: "start",
     minWidth: 0,
   },
-  errorSourcesChartCard: {
+  resourceMetricsCard: {
     gridColumn: "2",
     gridRow: "1",
     minWidth: 0,

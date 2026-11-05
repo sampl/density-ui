@@ -1,0 +1,5 @@
+.component-example-preview-catalog.component-example-preview-surface:has(
+    > .meter-catalog-preview
+  ) {
+  padding: calc(var(--dn-size-current-gap) * 2);
+}

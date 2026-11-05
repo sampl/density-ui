@@ -331,6 +331,9 @@
   },
   "Legend": {
     "props": {
+      "items": {
+        "description": "Color-label mappings with optional supporting text. Item colors accept Density status colors or chart colors matching meter and chart series."
+      },
       "orientation": {
         "renderedAs": {
           "kind": "attribute",
@@ -562,6 +565,107 @@
       }
     },
     "requirements": { "props": { "padding": ["renderedAs"] } }
+  },
+  "MeterLinear": {
+    "props": {
+      "color": {
+        "description": "Sets a scalar fill to a theme chart color. Omit to retain the surrounding foreground and emphasis; stacked quantities use per-item colors."
+      },
+      "emphasis": {
+        "description": "Applies the Density emphasis to the scalar fill.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "size": {
+        "description": "Sets track thickness; inherits the surrounding size when omitted.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+      },
+      "label": {
+        "description": "Displays and associates the meter's accessible label. Otherwise supply an ARIA accessible name."
+      },
+      "showValue": {
+        "description": "Displays the formatted reading beside the label. Defaults to false.",
+        "defaultValue": "false"
+      },
+      "valueText": {
+        "description": "Overrides visible and default accessible value text. Explicit ARIA value text takes precedence for accessibility."
+      },
+      "value": {
+        "description": "The scalar reading. Overflow remains in value text while visual fill and the accessible numeric value stay bounded. Mutually exclusive with items."
+      },
+      "min": {
+        "description": "The scalar scale minimum. Defaults to 0; stacked quantities always use a zero baseline.",
+        "defaultValue": "0"
+      },
+      "max": {
+        "description": "The scale capacity. Defaults to 100 and must be finite and greater than min. Overflow is allowed.",
+        "defaultValue": "100"
+      },
+      "items": {
+        "description": "Stacked quantities with labels, values, and optional chart colors. Their sum supplies the reading. Invalid amounts count as zero; overflowing totals scale categories proportionally. Mutually exclusive with value, min, and segments."
+      },
+      "segments": {
+        "description": "A positive integer splits a scalar track into equal blocks, including proportional fill of the last block. Omit for continuous fill."
+      },
+      "orientation": {
+        "description": "Horizontal fill follows text direction. Vertical fill rises from the bottom and needs a caller-provided height.",
+        "defaultValue": "\"horizontal\""
+      }
+    },
+    "passthrough": {
+      "description": "Base UI Meter accessibility, formatting, and native props target the semantic meter. Style and className target its layout wrapper."
+    }
+  },
+  "MeterRadial": {
+    "props": {
+      "color": {
+        "description": "Sets a scalar fill to a theme chart color. Omit to retain the surrounding foreground and emphasis; stacked quantities use per-item colors."
+      },
+      "emphasis": {
+        "description": "Applies the Density emphasis to the scalar fill.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "size": {
+        "description": "Sets arc thickness; inherits the surrounding size when omitted.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+      },
+      "label": {
+        "description": "Displays and associates the meter's accessible label. Otherwise supply an ARIA accessible name."
+      },
+      "showValue": {
+        "description": "Displays the formatted reading in the center unless children supplies custom content. Defaults to false.",
+        "defaultValue": "false"
+      },
+      "valueText": {
+        "description": "Overrides visible and default accessible value text. Explicit ARIA value text takes precedence for accessibility."
+      },
+      "value": {
+        "description": "The scalar reading. Overflow remains in value text while visual fill and the accessible numeric value stay bounded. Mutually exclusive with items."
+      },
+      "min": {
+        "description": "The scalar scale minimum. Defaults to 0; stacked quantities always use a zero baseline.",
+        "defaultValue": "0"
+      },
+      "max": {
+        "description": "The scale capacity. Defaults to 100 and must be finite and greater than min. Overflow is allowed.",
+        "defaultValue": "100"
+      },
+      "items": {
+        "description": "Stacked quantities with labels, values, and optional chart colors. Their sum supplies the reading. Invalid amounts count as zero; overflowing totals scale categories proportionally. Mutually exclusive with value, min, and segments."
+      },
+      "segments": {
+        "description": "A positive integer splits a scalar arc into equal blocks, including proportional fill of the last block. Omit for continuous fill."
+      },
+      "sweepAngle": {
+        "description": "The clockwise arc sweep in degrees. Partial arcs are symmetric around the top with an opening centered at the bottom. Defaults to 360 for a full ring.",
+        "defaultValue": "360"
+      },
+      "children": {
+        "description": "Static center content, outside the meter role. Replaces the default visible reading."
+      }
+    },
+    "passthrough": {
+      "description": "Base UI Meter accessibility, formatting, and native props target the semantic meter. Style and className target its layout wrapper; style can override the default 120px diameter."
+    }
   },
   "Progress": {
     "props": {

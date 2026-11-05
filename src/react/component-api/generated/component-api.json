@@ -1567,7 +1567,12 @@
     {
       "name": "Legend",
       "props": [
-        { "name": "items", "required": true, "type": "LegendItem[]" },
+        {
+          "name": "items",
+          "required": true,
+          "type": "LegendItem[]",
+          "description": "Color-label mappings with optional supporting text. Item colors accept Density status colors or chart colors matching meter and chart series."
+        },
         {
           "name": "legendStyle",
           "required": false,
@@ -1910,6 +1915,233 @@
           "description": "Shows meters and kilometers in metric mode, or feet and miles in imperial mode. Defaults to metric."
         }
       ]
+    },
+    {
+      "name": "MeterLinear",
+      "props": [
+        { "name": "className", "required": false, "type": "string" },
+        {
+          "name": "color",
+          "required": false,
+          "type": "ChartColor",
+          "values": [
+            "chart-1",
+            "chart-2",
+            "chart-3",
+            "chart-4",
+            "chart-5",
+            "chart-6",
+            "positive",
+            "negative",
+            "neutral"
+          ],
+          "description": "Sets a scalar fill to a theme chart color. Omit to retain the surrounding foreground and emphasis; stacked quantities use per-item colors."
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "description": "Applies the Density emphasis to the scalar fill.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "items",
+          "required": false,
+          "type": "import(\"density-ui/react\").MeterItem[]",
+          "description": "Stacked quantities with labels, values, and optional chart colors. Their sum supplies the reading. Invalid amounts count as zero; overflowing totals scale categories proportionally. Mutually exclusive with value, min, and segments."
+        },
+        {
+          "name": "label",
+          "required": false,
+          "type": "React.ReactNode",
+          "description": "Displays and associates the meter's accessible label. Otherwise supply an ARIA accessible name."
+        },
+        {
+          "name": "max",
+          "required": false,
+          "type": "number",
+          "description": "The scale capacity. Defaults to 100 and must be finite and greater than min. Overflow is allowed.",
+          "defaultValue": "100"
+        },
+        {
+          "name": "min",
+          "required": false,
+          "type": "number",
+          "description": "The scalar scale minimum. Defaults to 0; stacked quantities always use a zero baseline.",
+          "defaultValue": "0"
+        },
+        {
+          "name": "orientation",
+          "required": false,
+          "type": "MeterLinearOrientation",
+          "values": ["vertical", "horizontal"],
+          "defaultValue": "\"horizontal\"",
+          "description": "Horizontal fill follows text direction. Vertical fill rises from the bottom and needs a caller-provided height."
+        },
+        {
+          "name": "segments",
+          "required": false,
+          "type": "number",
+          "description": "A positive integer splits a scalar track into equal blocks, including proportional fill of the last block. Omit for continuous fill."
+        },
+        {
+          "name": "showValue",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Displays the formatted reading beside the label. Defaults to false.",
+          "defaultValue": "false"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "description": "Sets track thickness; inherits the surrounding size when omitted.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        { "name": "style", "required": false, "type": "React.CSSProperties" },
+        {
+          "name": "value",
+          "required": false,
+          "type": "number",
+          "description": "The scalar reading. Overflow remains in value text while visual fill and the accessible numeric value stay bounded. Mutually exclusive with items."
+        },
+        {
+          "name": "valueText",
+          "required": false,
+          "type": "string",
+          "description": "Overrides visible and default accessible value text. Explicit ARIA value text takes precedence for accessibility."
+        }
+      ],
+      "passthrough": {
+        "sources": ["native"],
+        "description": "Base UI Meter accessibility, formatting, and native props target the semantic meter. Style and className target its layout wrapper."
+      }
+    },
+    {
+      "name": "MeterRadial",
+      "props": [
+        {
+          "name": "children",
+          "required": false,
+          "type": "React.ReactNode",
+          "description": "Static center content, outside the meter role. Replaces the default visible reading."
+        },
+        { "name": "className", "required": false, "type": "string" },
+        {
+          "name": "color",
+          "required": false,
+          "type": "import(\"density-ui/react\").ChartColor",
+          "values": [
+            "chart-1",
+            "chart-2",
+            "chart-3",
+            "chart-4",
+            "chart-5",
+            "chart-6",
+            "positive",
+            "negative",
+            "neutral"
+          ],
+          "description": "Sets a scalar fill to a theme chart color. Omit to retain the surrounding foreground and emphasis; stacked quantities use per-item colors."
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "description": "Applies the Density emphasis to the scalar fill.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "items",
+          "required": false,
+          "type": "import(\"density-ui/react\").MeterItem[]",
+          "description": "Stacked quantities with labels, values, and optional chart colors. Their sum supplies the reading. Invalid amounts count as zero; overflowing totals scale categories proportionally. Mutually exclusive with value, min, and segments."
+        },
+        {
+          "name": "label",
+          "required": false,
+          "type": "React.ReactNode",
+          "description": "Displays and associates the meter's accessible label. Otherwise supply an ARIA accessible name."
+        },
+        {
+          "name": "max",
+          "required": false,
+          "type": "number",
+          "description": "The scale capacity. Defaults to 100 and must be finite and greater than min. Overflow is allowed.",
+          "defaultValue": "100"
+        },
+        {
+          "name": "min",
+          "required": false,
+          "type": "number",
+          "description": "The scalar scale minimum. Defaults to 0; stacked quantities always use a zero baseline.",
+          "defaultValue": "0"
+        },
+        {
+          "name": "segments",
+          "required": false,
+          "type": "number",
+          "description": "A positive integer splits a scalar arc into equal blocks, including proportional fill of the last block. Omit for continuous fill."
+        },
+        {
+          "name": "showValue",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Displays the formatted reading in the center unless children supplies custom content. Defaults to false.",
+          "defaultValue": "false"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "description": "Sets arc thickness; inherits the surrounding size when omitted.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        { "name": "style", "required": false, "type": "React.CSSProperties" },
+        {
+          "name": "sweepAngle",
+          "required": false,
+          "type": "number",
+          "defaultValue": "360",
+          "description": "The clockwise arc sweep in degrees. Partial arcs are symmetric around the top with an opening centered at the bottom. Defaults to 360 for a full ring."
+        },
+        {
+          "name": "value",
+          "required": false,
+          "type": "number",
+          "description": "The scalar reading. Overflow remains in value text while visual fill and the accessible numeric value stay bounded. Mutually exclusive with items."
+        },
+        {
+          "name": "valueText",
+          "required": false,
+          "type": "string",
+          "description": "Overrides visible and default accessible value text. Explicit ARIA value text takes precedence for accessibility."
+        }
+      ],
+      "passthrough": {
+        "sources": ["native"],
+        "description": "Base UI Meter accessibility, formatting, and native props target the semantic meter. Style and className target its layout wrapper; style can override the default 120px diameter."
+      }
     },
     {
       "name": "Navigation",
@@ -3713,6 +3945,18 @@
       "code": "function-or-object-prop",
       "component": "PreviewCard",
       "prop": "onDismiss",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "MeterLinear",
+      "prop": "items",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "MeterRadial",
+      "prop": "items",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     },
     {

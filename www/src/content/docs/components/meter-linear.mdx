@@ -1,0 +1,126 @@
+---
+title: MeterLinear
+description: Display a bounded measurement as a horizontal or vertical bar.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import MeterLinearExample from "@/components/examples/components/meter-linear/MeterLinearExample";
+import meterLinearExampleCode from "@/components/examples/components/meter-linear/MeterLinearExample.tsx?raw";
+import MeterLinearOrientationExample from "@/components/examples/components/meter-linear/MeterLinearOrientationExample";
+import meterLinearOrientationExampleCode from "@/components/examples/components/meter-linear/MeterLinearOrientationExample.tsx?raw";
+import MeterLinearSegmentsExample from "@/components/examples/components/meter-linear/MeterLinearSegmentsExample";
+import meterLinearSegmentsExampleCode from "@/components/examples/components/meter-linear/MeterLinearSegmentsExample.tsx?raw";
+import MeterLinearValueExample from "@/components/examples/components/meter-linear/MeterLinearValueExample";
+import meterLinearValueExampleCode from "@/components/examples/components/meter-linear/MeterLinearValueExample.tsx?raw";
+import MeterLinearItemsExample from "@/components/examples/components/meter-linear/MeterLinearItemsExample";
+import meterLinearItemsExampleCode from "@/components/examples/components/meter-linear/MeterLinearItemsExample.tsx?raw";
+import MeterLinearColorExample from "@/components/examples/components/meter-linear/MeterLinearColorExample";
+import meterLinearColorExampleCode from "@/components/examples/components/meter-linear/MeterLinearColorExample.tsx?raw";
+import MeterLinearDirectionExample from "@/components/examples/components/meter-linear/MeterLinearDirectionExample";
+import meterLinearDirectionExampleCode from "@/components/examples/components/meter-linear/MeterLinearDirectionExample.tsx?raw";
+import MeterLinearEmphasisExample from "@/components/examples/components/meter-linear/MeterLinearEmphasisExample";
+import meterLinearEmphasisExampleCode from "@/components/examples/components/meter-linear/MeterLinearEmphasisExample.tsx?raw";
+import MeterLinearSizeExample from "@/components/examples/components/meter-linear/MeterLinearSizeExample";
+import meterLinearSizeExampleCode from "@/components/examples/components/meter-linear/MeterLinearSizeExample.tsx?raw";
+
+# MeterLinear
+
+Meters display a measurement within a known range. For task completion or an indeterminate loading state, use [Progress](/docs/components/progress/) instead.
+
+Provide a visible `label`, `aria-label`, or `aria-labelledby`. Base UI supplies the meter semantics; decorative tracks and segments do not add screen-reader readings.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MeterLinearExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={meterLinearExampleCode} />
+
+## Orientation
+
+Horizontal follows text direction. Vertical fills from bottom to top; supply a definite height.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MeterLinearOrientationExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={meterLinearOrientationExampleCode} />
+
+## Segments
+
+Omit `segments` for a continuous track. A positive integer creates equal blocks; the final block fills proportionally.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MeterLinearSegmentsExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={meterLinearSegmentsExampleCode} />
+
+## Value and overflow
+
+Values are hidden by default. Enable `showValue` to display the reading. `valueText` customizes visible and accessible text; an explicit `aria-valuetext` overrides the accessible text only.
+
+Overflow is allowed: fill stops at the maximum, while text preserves the actual reading, such as 120%. The accessible numeric reading stays bounded at the maximum; accessible value text communicates the actual amount. Number-formatting options format the actual amount rather than the capped fill.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MeterLinearValueExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={meterLinearValueExampleCode} />
+
+## Stacked quantities
+
+Pass `items` instead of `value` to show quantities sharing a capacity. The meter sums item amounts from a zero baseline; `max` defaults to 100. Stacked mode does not support equal-block `segments`. Small visual gaps separate categories while preserving their numeric values and proportions.
+
+Overflowing totals scale all categories proportionally into a full track. Negative or non-finite item amounts count as zero. Item colors use the existing chart palette.
+
+Compose a caller-owned Legend, as below, and connect it with `aria-describedby`. This example stacks its entries vertically. Text labels and amounts keep the breakdown readable without color; MeterLinear does not generate a legend.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MeterLinearItemsExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={meterLinearItemsExampleCode} />
+
+## Text direction
+
+The horizontal fill follows the surrounding text direction, including right-to-left layouts.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MeterLinearDirectionExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={meterLinearDirectionExampleCode} />
+
+## Color
+
+Use `color` for a scalar reading from Density’s chart palette, including positive, negative, and neutral chart colors. Omit it to retain the current emphasis foreground. Stacked quantities use their per-item colors instead.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MeterLinearColorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={meterLinearColorExampleCode} />
+
+## Emphasis
+
+Emphasis follows Density scopes unless set explicitly.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MeterLinearEmphasisExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={meterLinearEmphasisExampleCode} />
+
+## Size
+
+Size controls track thickness. Larger sizes make the fill more prominent. It does not set a vertical meter’s height.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MeterLinearSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={meterLinearSizeExampleCode} />
+
+Valid scalar ranges have finite bounds with `min < max`. Inherited Base UI formatting, locale, and native ARIA props pass through; numeric values are controlled by the caller. Threshold ranges are not included.
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="MeterLinear" />
+</Fragment>
+</DocsTabs>

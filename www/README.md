@@ -109,6 +109,7 @@ Indicators provide decorative dot or swatch markers for compact status UI. Legen
 
 - Component examples should keep default form controls minimal, use clear interaction targets for context menus, and separate alternative orientations or variations vertically.
 - Progress demos use partial determinate values with a single indeterminate example; depth surfaces provide both background and readable default text color.
+- MeterLinear and MeterRadial document measurements separately from task Progress. Examples cover horizontal and vertical bars, equal blocks, rings and partial arcs, optional value text, and overflow. Radial examples use Stat for custom numeric center content and a vertical Legend for stacked quantities. Scalar color examples use the theme’s chart palette. Stacked sections have small visual gaps. Partial arcs use a sweep angle and a symmetric bottom opening. Callers connect legends as accessible descriptions; neither meter generates a legend.
 - Chart demos use deterministic generated data, with generators kept beside their examples so the data remains reproducible.
 
 - Style and View docs describe Density size and emphasis scopes: ancestor `data-dn-size` and `data-dn-emphasis` values apply to size-aware components and clickable or typable descendants in the same light DOM, while explicit child attributes override the scope.

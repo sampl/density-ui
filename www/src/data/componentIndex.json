@@ -612,7 +612,6 @@
   },
   {
     "id": "progress",
-    "aliases": ["meter"],
     "name": "Progress",
     "category": "Forms",
     "status": "built",
@@ -627,15 +626,31 @@
     }
   },
   {
-    "id": "meter",
-    "aliases": ["progress"],
-    "name": "Meter",
+    "id": "meter-linear",
+    "aliases": ["meter", "linear meter", "gauge"],
+    "name": "MeterLinear",
     "category": "Forms",
-    "status": "planned",
-    "densityDocsUrl": null,
+    "status": "built",
+    "densityDocsUrl": "/docs/components/meter-linear/",
     "external": {
       "shadcn": null,
-      "baseUi": null,
+      "baseUi": "https://base-ui.com/react/components/meter",
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "meter-radial",
+    "aliases": ["dial", "ring", "circular meter"],
+    "name": "MeterRadial",
+    "category": "Forms",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/meter-radial/",
+    "external": {
+      "shadcn": null,
+      "baseUi": "https://base-ui.com/react/components/meter",
       "radixPrimitives": null,
       "radixThemes": null,
       "mui": null,

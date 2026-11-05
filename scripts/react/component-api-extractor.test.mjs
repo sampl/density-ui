@@ -19,7 +19,14 @@ test("extracts public component props from representative component families", (
 
   assert.deepEqual(
     metadata.components.map((component) => component.name),
-    ["Chart", "Collection", "ExternalControl", "Overlay", "SimpleControl"],
+    [
+      "Chart",
+      "Collection",
+      "ExternalControl",
+      "Overlay",
+      "Reading",
+      "SimpleControl",
+    ],
   );
   assert.deepEqual(
     metadata.components.find((component) => component.name === "SimpleControl")
@@ -52,6 +59,36 @@ test("extracts public component props from representative component families", (
       .find((component) => component.name === "Chart")
       ?.props.every((prop) => !("source" in prop)),
     true,
+  );
+});
+
+test("includes mutually exclusive union props in the public API", () => {
+  const metadata = extractComponentApi({
+    entryFile: path.join(fixturesDirectory, "index.ts"),
+  });
+  const reading = metadata.components.find(
+    (component) => component.name === "Reading",
+  );
+
+  assert.deepEqual(
+    reading?.props.map((prop) => prop.name),
+    ["items", "label", "segments", "value"],
+  );
+  assert.equal(
+    reading?.props.find((prop) => prop.name === "value")?.required,
+    false,
+  );
+  assert.equal(
+    reading?.props.find((prop) => prop.name === "segments")?.type,
+    "number",
+  );
+  assert.deepEqual(
+    validateComponentApiAnnotations(metadata, {
+      Reading: {
+        props: { items: { description: "Stacked reading quantities." } },
+      },
+    }),
+    [],
   );
 });
 

@@ -3,6 +3,7 @@ import {
   Input,
   Text,
   Switch,
+  Stat,
   type SelectGroup,
   type TreeProps,
 } from "density-ui/react";
@@ -279,6 +280,100 @@ export function getComponentPreviewVariantRows(
   ];
   const textContentRow = getTextContentRow(id);
   if (textContentRow) rows.push(textContentRow);
+  if (id === "meter-linear" || id === "meter-radial")
+    rows.push(
+      {
+        label: "Readings",
+        values: [
+          { label: "Empty", props: { value: 0, showValue: true } },
+          { label: "Full", props: { value: 100, showValue: true } },
+          {
+            label: "Over capacity",
+            props: {
+              value: 120,
+              showValue: true,
+              valueText: "120 GB used of 100 GB capacity",
+            },
+          },
+        ],
+      },
+      {
+        label: "Segmentation",
+        values: [
+          { label: "Continuous", props: { value: 62, showValue: true } },
+          {
+            label: "Equal blocks",
+            props: { value: 62, segments: 10, showValue: true },
+          },
+        ],
+      },
+      {
+        label: "Stacked quantities",
+        values: [
+          {
+            label: "Storage categories",
+            props: {
+              items: [
+                { label: "Apps", value: 35 },
+                { label: "Photos", value: 25 },
+                { label: "Documents", value: 15 },
+              ],
+              showValue: true,
+              "aria-label": "Storage used by apps, photos, and documents",
+            },
+          },
+          {
+            label: "Over capacity",
+            props: {
+              items: [
+                { label: "Apps", value: 60 },
+                { label: "Photos", value: 40 },
+                { label: "Documents", value: 20 },
+              ],
+              showValue: true,
+              valueText: "120 GB used of 100 GB capacity",
+            },
+          },
+        ],
+      },
+    );
+  if (id === "meter-linear")
+    rows.push({
+      label: "Direction",
+      values: [
+        { label: "Left to right", props: { dir: "ltr" } },
+        { label: "Right to left", props: { dir: "rtl" } },
+      ],
+    });
+  if (id === "meter-radial")
+    rows.push(
+      {
+        label: "Arc",
+        values: [
+          { label: "Full ring", props: { showValue: true } },
+          {
+            label: "Partial arc",
+            props: { sweepAngle: 240, showValue: true },
+          },
+          {
+            label: "Segmented arc",
+            props: { sweepAngle: 240, segments: 10 },
+          },
+        ],
+      },
+      {
+        label: "Center content",
+        values: [
+          {
+            label: "Custom reading",
+            props: {
+              children: <Stat value={60} unit="GB" size="lg" />,
+              valueText: "60 GB used of 100 GB capacity",
+            },
+          },
+        ],
+      },
+    );
   if (id === "input")
     rows.push({
       label: "Add-ons",

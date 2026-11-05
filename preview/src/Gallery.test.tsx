@@ -24,6 +24,61 @@ describe("Gallery", () => {
     delete document.body.dataset.dnColorMode;
   });
 
+  it.each(["meter-linear", "meter-radial"])(
+    "provides accessible readings and separate stacked fixtures for %s",
+    (id) => {
+      const rows = getComponentPreviewVariantRows(id);
+      const readings = rows.find((row) => row.label === "Readings")!;
+      expect(readings.values.map((value) => value.label)).toEqual([
+        "Empty",
+        "Full",
+        "Over capacity",
+      ]);
+      const stacked = rows.find((row) => row.label === "Stacked quantities")!
+        .values[0]!.props;
+      const props = { ...getComponentDefaultProps(id, stacked), ...stacked };
+      expect(props.value).toBeUndefined();
+      expect(props.segments).toBeUndefined();
+      expect(props.items).toHaveLength(3);
+      expect(getComponentDefaultProps(id)["aria-label"]).toBeTruthy();
+    },
+  );
+
+  it("uses a sweep-only partial arc in the radial meter gallery", () => {
+    const arc = getComponentPreviewVariantRows("meter-radial").find(
+      (row) => row.label === "Arc",
+    )!;
+    const partial = arc.values.find((value) => value.label === "Partial arc")!;
+
+    expect(partial.props.sweepAngle).toBe(240);
+    expect(arc.values.every((value) => !("startAngle" in value.props))).toBe(
+      true,
+    );
+  });
+
+  it.each(["meter-linear", "meter-radial"])(
+    "shows the full chart palette for scalar %s readings",
+    (id) => {
+      const colors = getComponentPreviewVariantRows(id).find(
+        (row) => row.label === "color",
+      )!;
+
+      expect(colors.values.map((value) => value.props.color).sort()).toEqual(
+        [
+          "chart-1",
+          "chart-2",
+          "chart-3",
+          "chart-4",
+          "chart-5",
+          "chart-6",
+          "positive",
+          "negative",
+          "neutral",
+        ].sort(),
+      );
+    },
+  );
+
   it.each(["navigation", "tabs", "tree"])(
     "shows %s item icons only in the leading icon comparison",
     (component) => {

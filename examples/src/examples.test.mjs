@@ -1,4 +1,4 @@
-// cspell:ignore Mbps precip
+// cspell:ignore Mbps precip valuenow valuetext
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
@@ -584,7 +584,11 @@ test("public examples retain their named surfaces and application content", () =
   for (const [id, label, content] of [
     ["ai-chat-app", "AI chat example", "Notebook preview"],
     ["code-editor-ide", "IDE command example", "Project files"],
-    ["metrics-dashboard", "Metrics dashboard example", "Sources chart"],
+    [
+      "metrics-dashboard",
+      "Metrics dashboard example",
+      "Network and disk metrics",
+    ],
     ["stock-trading-tool", "Trading terminal example", "Watch list"],
   ]) {
     const Example = examplesModule.getPublicExampleById(id).component;
@@ -649,6 +653,58 @@ test("metrics shows a compact requests chart and compares latency by service", (
   );
   assert.ok(latency);
   assert.ok(latency.textContent.includes("P95 latency by service"));
+});
+
+test("metrics shows network utilization and a described disk storage breakdown", () => {
+  const Example =
+    examplesModule.getPublicExampleById("metrics-dashboard").component;
+  const { document } = new JSDOM(renderToStaticMarkup(createElement(Example)))
+    .window;
+  const resources = document.querySelector(
+    '[aria-label="Network and disk metrics"]',
+  );
+  const network = resources.querySelector(
+    '[role="meter"][aria-label="Network utilization"]',
+  );
+  assert.equal(network.getAttribute("aria-valuenow"), "620");
+  assert.equal(network.getAttribute("aria-valuemax"), "1000");
+  assert.equal(
+    network.getAttribute("aria-valuetext"),
+    "620 Mbps of 1,000 Mbps capacity (62%)",
+  );
+  assert.ok(resources.textContent.includes("620"));
+  assert.ok(resources.textContent.includes("Mbps"));
+
+  const disk = [...resources.querySelectorAll('[role="meter"]')].find(
+    (meter) =>
+      document.getElementById(meter.getAttribute("aria-labelledby"))
+        ?.textContent === "Disk storage",
+  );
+  assert.equal(disk.getAttribute("aria-valuenow"), "652");
+  assert.equal(disk.getAttribute("aria-valuemax"), "1000");
+  assert.equal(disk.getAttribute("aria-valuetext"), "760 GB / 1 TB");
+  const breakdown = document.getElementById(
+    disk.getAttribute("aria-describedby"),
+  );
+  assert.ok(breakdown.matches(".dn-base-ui-legend"));
+  assert.equal(breakdown.getAttribute("aria-label"), "Disk storage breakdown");
+  assert.deepEqual(
+    [...breakdown.querySelectorAll(".dn-base-ui-legend-item")].map((item) => ({
+      color: item
+        .querySelector(".dn-base-ui-indicator")
+        .getAttribute("data-dn-legend-color"),
+      title: item.querySelector(".dn-base-ui-legend-item-title").textContent,
+      value: item
+        .querySelector(".dn-base-ui-legend-item-subtitle")
+        .textContent.trim(),
+    })),
+    [
+      { color: "chart-1", title: "Data", value: "480 GB" },
+      { color: "chart-2", title: "Backups", value: "160 GB" },
+      { color: "chart-3", title: "Logs", value: "12 GB" },
+    ],
+  );
+  assert.equal(resources.querySelectorAll('[role="meter"]').length, 2);
 });
 
 test("IDE aligns collaboration status right and softens terminal actions", () => {

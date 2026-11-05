@@ -217,7 +217,7 @@ function collectPublicMembers({
     }
     return;
   }
-  if (ts.isIntersectionTypeNode(typeNode)) {
+  if (ts.isIntersectionTypeNode(typeNode) || ts.isUnionTypeNode(typeNode)) {
     for (const member of typeNode.types)
       collectPublicMembers({
         typeNode: member,

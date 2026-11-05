@@ -21,6 +21,45 @@ describe("Legend", () => {
     expect(screen.getByText("$120k")).toBeTruthy();
   });
 
+  it("supports chart colors beside existing semantic status colors", () => {
+    const { container } = render(
+      <Legend
+        items={[
+          { color: "chart-1", title: "Database", subtitle: "480 GB" },
+          { color: "chart-2", title: "Backups", subtitle: "160 GB" },
+          { color: "chart-3", title: "Logs", subtitle: "120 GB" },
+          { color: "positive", title: "Growth" },
+          { color: "negative", title: "Decline" },
+          { color: "neutral", title: "No change" },
+          { color: "success", title: "Healthy" },
+        ]}
+      />,
+    );
+    const markers = container.querySelectorAll(".dn-base-ui-indicator");
+    expect(
+      Array.from(markers, (marker) =>
+        marker.getAttribute("data-dn-legend-color"),
+      ),
+    ).toEqual([
+      "chart-1",
+      "chart-2",
+      "chart-3",
+      "positive",
+      "negative",
+      "neutral",
+      "success",
+    ]);
+    expect(markers[0].hasAttribute("data-dn-color")).toBe(false);
+    expect(markers[6].getAttribute("data-dn-color")).toBe("success");
+    for (const marker of markers)
+      expect(marker.getAttribute("aria-hidden")).toBe("true");
+    expect(screen.getByText("Database")).toBeTruthy();
+    expect(screen.getByText("480 GB")).toBeTruthy();
+    expect(
+      container.querySelector(".dn-base-ui-legend-item-content")?.textContent,
+    ).toBe("Database 480 GB");
+  });
+
   it("passes custom style and size to every indicator", () => {
     const { container } = render(
       <Legend aria-label="Revenue" items={items} legendStyle="dot" size="xl" />,
