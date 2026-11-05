@@ -43,6 +43,8 @@ Use explicit entrypoints; there is no root component barrel.
 - `density-ui/eslint/core` and `density-ui/eslint/react`: optional ESLint plugins.
 - `density-ui/stylelint`: optional Stylelint plugin.
 
+The React ESLint rule `no-interactive-card-content` rejects nested controls in CheckboxCards and RadioCards item labels. Enable it as an error in consumer ESLint configurations. It follows inline content and local constants, including import aliases and namespaces. Custom component internals, imported content, and dynamic expressions require caller review.
+
 Tool consumers install the compatible ESLint/Stylelint peer shown in `package.json`; applications do not need them. Metadata and tooling load only through their own entrypoints and can run in Node without a DOM or CSS loader.
 
 - The package ships compiled ESM and declarations; consumers do not compile Density's TypeScript source. Only the explicit public exports are supported, not arbitrary source or distribution paths.
@@ -76,7 +78,8 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - ResizeRail gallery examples place each rail between bounded adjacent panels so both orientations remain visible in context; the rail remains a decorative affordance.
 - Separator gallery examples place each divider between two loading placeholders, arranged along the axis the divider separates.
 - ScrollArea gallery examples have a bounded viewport and content that overflows along the demonstrated axes, including horizontal and both-axis scrolling.
-- Checkbox, CheckboxGroup, and RadioGroup gallery pages show interactive option cards with a selected option and a disabled option.
+- CheckboxCards and RadioCards provide separate selectable-card collections with rich item labels, optional indicators, shared size and depth, and a row count. Cards fill across before continuing down. Their gallery pages show interactive selection and disabled options.
+- Use CheckboxGroup and RadioGroup for standard controls. Their former `card` option has moved to CheckboxCards and RadioCards; set `showIndicator` to retain the visible control.
 - Input, Textarea, ChatInput, Combobox, Field, and Command gallery pages compare prefilled text, placeholder text, and empty entry.
 - Input and NumberInput gallery examples show content at the start and end of the field. NumberInput supports numeric editing and arrow-key adjustments, with optional display units alongside the value.
 - Input and NumberInput add-ons use the theme’s step-down text color for inherited text and icons.

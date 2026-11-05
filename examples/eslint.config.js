@@ -28,6 +28,7 @@ export default tseslint.config(
         },
       ],
       "density-react/no-uncontrolled-component-props": "warn",
+      "density-react/no-interactive-card-content": "error",
     },
   },
   {

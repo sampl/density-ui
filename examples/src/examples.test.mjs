@@ -559,8 +559,10 @@ test("onboarding wizard shows the third step and workspace choices", () => {
     ["Manage projects", "Share knowledge"],
   );
   assert.equal(choices.length, 7);
+  assert.equal(goals.getAttribute("data-dn-size"), "xl");
+  assert.equal(goals.querySelector(".dn-base-ui-checkbox-control"), null);
   for (const choice of choices) {
-    assert.ok(choice.matches('[data-dn-choice-card][data-dn-size="xl"]'));
+    assert.ok(choice.matches("[data-dn-choice-card]"));
     assert.equal(choice.getAttribute("aria-readonly"), "true");
     assert.ok(
       choice.querySelector(

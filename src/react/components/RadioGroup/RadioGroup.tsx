@@ -2,9 +2,9 @@ import * as React from "react";
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import type { DensityEmphasis, DensitySize } from "../../../core/index";
-import { choiceCardAttributes } from "../../shared/choiceCard";
 import { Field, type FieldOrientation } from "../Field/Field";
 import "./RadioGroup.css";
+import "../CheckboxGroup/CheckboxGroup.css";
 
 export type RadioEmphasis = DensityEmphasis;
 export type RadioSize = DensitySize;
@@ -25,7 +25,6 @@ export type RadioGroupProps = React.ComponentPropsWithoutRef<
   fieldOrientation?: FieldOrientation;
   emphasis?: RadioEmphasis;
   size?: RadioSize;
-  card?: boolean;
 };
 
 export const RadioGroup = React.forwardRef<
@@ -40,7 +39,6 @@ export const RadioGroup = React.forwardRef<
     fieldOrientation,
     emphasis,
     size,
-    card,
     className,
     ...groupProps
   } = props;
@@ -63,7 +61,6 @@ export const RadioGroup = React.forwardRef<
           disabled={item.disabled}
           data-dn-emphasis={emphasis}
           data-dn-size={size}
-          {...(card ? choiceCardAttributes : undefined)}
         >
           <span
             aria-hidden

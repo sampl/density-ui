@@ -45,6 +45,7 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 
 - Example components live in `src/components/examples`, split into `styles` for raw Density CSS style demos and `components` for `density-ui/react` component docs.
 - Component demos live in a kebab-case folder named for their documented component, while reusable chart data lives in `components/charts`.
+- CheckboxCards and RadioCards document rich item content, optional indicators, row counts, gap, depth, size, and field wrappers. Their default indicators are hidden; the standard CheckboxGroup and RadioGroup pages link to these separate card components.
 - Canvas opens with a layer selector at the upper left and grouped zoom controls at the lower right of a dotted surface. Its overlay demo shows a button at all nine positions.
 - Examples use `View` directly for left-aligned columns and centered wrapping rows; specialized layouts stay local to the example.
 - The Introduction uses focused, stacked component examples: equivalent toolbars across the size scale, simple form groups across emphasis levels, and semantic-color toolbars for normal, destructive, warning, and success states.
@@ -172,6 +173,8 @@ Visual inspiration:
 - Better Auth
 
 ## Linting
+
+CheckboxCards and RadioCards examples reject statically visible interactive item content as a lint error. Review custom component internals and imported or dynamic content separately.
 
 Example code linting rejects hard-coded colors and font sizes so demos keep using Density tokens. Component demos also reject named custom style-object definitions; use `View`, component props, and composable Density attributes for supported layout and presentation. Literal local style props remain available for specialized geometry that Density does not model. Style demos and other website code can still use local site styling.
 

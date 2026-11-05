@@ -755,15 +755,89 @@
       "passthrough": { "sources": ["native"] }
     },
     {
-      "name": "CheckboxGroup",
+      "name": "CheckboxCards",
       "props": [
         {
-          "name": "card",
+          "name": "depth",
+          "required": false,
+          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
+          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "description": "Sets the base surface depth of every card. Omit to use the current theme surface.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+        },
+        {
+          "name": "errorMessage",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "fieldOrientation",
+          "required": false,
+          "type": "FieldOrientation",
+          "values": ["vertical", "horizontal"]
+        },
+        { "name": "form", "required": false, "type": "string" },
+        {
+          "name": "gap",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
+          "description": "Sets spacing between cards. Omit to use the current size gap.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-gap" }
+        },
+        { "name": "hint", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "items",
+          "required": true,
+          "type": "CheckboxCardsItem[]",
+          "description": "Cards with unique values, rich React labels, optional disabled states, and accessible names. Keep independently interactive controls outside card content."
+        },
+        { "name": "label", "required": false, "type": "React.ReactNode" },
+        { "name": "name", "required": false, "type": "string" },
+        {
+          "name": "readOnly",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"]
+        },
+        {
+          "name": "required",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"]
+        },
+        {
+          "name": "rows",
+          "required": false,
+          "type": "number",
+          "defaultValue": "1",
+          "description": "Sets the positive integer row count. Defaults to 1. Cards fill across each row before continuing down; invalid values use 1."
+        },
+        {
+          "name": "showIndicator",
           "required": false,
           "type": "boolean",
           "values": ["false", "true"],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "description": "Shows the decorative checkbox or radio indicator. Defaults to false. Selection and keyboard focus remain visible on the card."
         },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "description": "Sets the inherited size of the group, including card spacing and content. Omit to inherit the surrounding size.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": {
+        "sources": ["native"],
+        "description": "Base UI group and native group props are forwarded to the group. Use item accessible-name props for cards containing rich content."
+      }
+    },
+    {
+      "name": "CheckboxGroup",
+      "props": [
         {
           "name": "checkboxProps",
           "required": false,
@@ -2295,14 +2369,75 @@
       "passthrough": { "sources": ["native"] }
     },
     {
-      "name": "RadioGroup",
+      "name": "RadioCards",
       "props": [
         {
-          "name": "card",
+          "name": "depth",
+          "required": false,
+          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
+          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "description": "Sets the base surface depth of every card. Omit to use the current theme surface.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+        },
+        {
+          "name": "errorMessage",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "fieldOrientation",
+          "required": false,
+          "type": "FieldOrientation",
+          "values": ["vertical", "horizontal"]
+        },
+        {
+          "name": "gap",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
+          "description": "Sets spacing between cards. Omit to use the current size gap.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-gap" }
+        },
+        { "name": "hint", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "items",
+          "required": true,
+          "type": "RadioCardsItem[]",
+          "description": "Cards with unique values, rich React labels, optional disabled states, and accessible names. Keep independently interactive controls outside card content."
+        },
+        { "name": "label", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "rows",
+          "required": false,
+          "type": "number",
+          "defaultValue": "1",
+          "description": "Sets the positive integer row count. Defaults to 1. Cards fill across each row before continuing down; invalid values use 1."
+        },
+        {
+          "name": "showIndicator",
           "required": false,
           "type": "boolean",
-          "values": ["false", "true"]
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "description": "Shows the decorative checkbox or radio indicator. Defaults to false. Selection and keyboard focus remain visible on the card."
         },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "description": "Sets the inherited size of the group, including card spacing and content. Omit to inherit the surrounding size.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": {
+        "sources": ["native"],
+        "description": "Base UI group and native group props are forwarded to the group. Use item accessible-name props for cards containing rich content."
+      }
+    },
+    {
+      "name": "RadioGroup",
+      "props": [
         {
           "name": "emphasis",
           "required": false,
@@ -3388,6 +3523,12 @@
     },
     {
       "code": "function-or-object-prop",
+      "component": "CheckboxCards",
+      "prop": "items",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
       "component": "CheckboxGroup",
       "prop": "items",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
@@ -3522,6 +3663,12 @@
       "code": "function-or-object-prop",
       "component": "PreviewCard",
       "prop": "onDismiss",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "RadioCards",
+      "prop": "items",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     },
     {

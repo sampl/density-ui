@@ -1,0 +1,127 @@
+---
+title: CheckboxCards
+description: Choose any number of options using selectable cards with custom content.
+---
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import CheckboxCardsExample from "@/components/examples/components/checkbox-cards/CheckboxCardsExample";
+import checkboxCardsExampleCode from "@/components/examples/components/checkbox-cards/CheckboxCardsExample.tsx?raw";
+import CheckboxCardsIndicatorExample from "@/components/examples/components/checkbox-cards/CheckboxCardsIndicatorExample";
+import checkboxCardsIndicatorExampleCode from "@/components/examples/components/checkbox-cards/CheckboxCardsIndicatorExample.tsx?raw";
+import CheckboxCardsRowsExample from "@/components/examples/components/checkbox-cards/CheckboxCardsRowsExample";
+import checkboxCardsRowsExampleCode from "@/components/examples/components/checkbox-cards/CheckboxCardsRowsExample.tsx?raw";
+import CheckboxCardsGapExample from "@/components/examples/components/checkbox-cards/CheckboxCardsGapExample";
+import checkboxCardsGapExampleCode from "@/components/examples/components/checkbox-cards/CheckboxCardsGapExample.tsx?raw";
+import CheckboxCardsDepthExample from "@/components/examples/components/checkbox-cards/CheckboxCardsDepthExample";
+import checkboxCardsDepthExampleCode from "@/components/examples/components/checkbox-cards/CheckboxCardsDepthExample.tsx?raw";
+import CheckboxCardsSizeExample from "@/components/examples/components/checkbox-cards/CheckboxCardsSizeExample";
+import checkboxCardsSizeExampleCode from "@/components/examples/components/checkbox-cards/CheckboxCardsSizeExample.tsx?raw";
+import CheckboxCardsLabelExample from "@/components/examples/components/checkbox-cards/CheckboxCardsLabelExample";
+import checkboxCardsLabelExampleCode from "@/components/examples/components/checkbox-cards/CheckboxCardsLabelExample.tsx?raw";
+import CheckboxCardsHintExample from "@/components/examples/components/checkbox-cards/CheckboxCardsHintExample";
+import checkboxCardsHintExampleCode from "@/components/examples/components/checkbox-cards/CheckboxCardsHintExample.tsx?raw";
+import CheckboxCardsErrorExample from "@/components/examples/components/checkbox-cards/CheckboxCardsErrorExample";
+import checkboxCardsErrorExampleCode from "@/components/examples/components/checkbox-cards/CheckboxCardsErrorExample.tsx?raw";
+import CheckboxCardsFieldOrientationExample from "@/components/examples/components/checkbox-cards/CheckboxCardsFieldOrientationExample";
+import checkboxCardsFieldOrientationExampleCode from "@/components/examples/components/checkbox-cards/CheckboxCardsFieldOrientationExample.tsx?raw";
+
+# CheckboxCards
+
+Choose any number of options from a set of cards. Each item accepts a React node as its label, including text, icons, images, and composed layouts. Set an item’s accessible name when its content needs a shorter or clearer label. Keep independently interactive controls outside the selectable card.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxCardsExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxCardsExampleCode} />
+
+## Show indicator
+
+Indicators are hidden by default. Enable `showIndicator` to display the checkbox or radio. The whole card keeps its selection and focus styling.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxCardsIndicatorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxCardsIndicatorExampleCode} />
+
+## Rows
+
+Set a positive integer row count. The default is one row. Cards fill across before continuing down, using equal-width columns. Invalid row counts use one row.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxCardsRowsExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxCardsRowsExampleCode} />
+
+## Gap
+
+Spacing follows the current size by default. Set a gap explicitly or use `none` for adjacent cards.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxCardsGapExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxCardsGapExampleCode} />
+
+## Depth
+
+Depth changes the base surface of every card. Omit it to use the current theme surface. Selected, hovered, and pressed cards retain visible state styling.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxCardsDepthExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxCardsDepthExampleCode} />
+
+## Size
+
+Size scopes the entire collection, including spacing, indicators, and content. Omit it to inherit the surrounding Density size.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxCardsSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxCardsSizeExampleCode} />
+
+## Label
+
+The group label describes the collection. Each item label supplies its card content.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxCardsLabelExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxCardsLabelExampleCode} />
+
+## Hint
+
+Use a hint to explain the selection.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxCardsHintExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxCardsHintExampleCode} />
+
+## Error
+
+Use an error message for collection validation feedback.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxCardsErrorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxCardsErrorExampleCode} />
+
+## Field orientation
+
+Arrange the group label above or beside the cards.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxCardsFieldOrientationExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxCardsFieldOrientationExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="CheckboxCards" />
+</Fragment>
+</DocsTabs>

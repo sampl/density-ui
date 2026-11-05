@@ -1,18 +1,57 @@
+.dn-base-ui-choice-cards {
+  display: grid;
+  grid-auto-flow: row;
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  min-width: 0;
+  color: var(--dn-color-text);
+  font-size: var(--dn-size-current-font);
+  line-height: var(--dn-size-current-line);
+}
+
+:where(.dn-base-ui-choice-cards:not([data-dn-gap])) {
+  gap: var(--dn-size-current-gap);
+}
+
 [data-dn-choice-card] {
+  display: grid;
+  align-items: start;
+  min-width: 0;
+  box-sizing: border-box;
   padding: calc(var(--dn-size-current-gap) * 1.5 * var(--dn-padding-factor));
-  background-color: var(--dn-color-surface);
+  color: var(--dn-color-text);
+  font-family: var(--dn-font-family);
+  text-align: start;
   outline-color: var(--dn-color-card-border);
   transition:
     background-color 120ms ease,
     outline-color 120ms ease;
 }
 
+[data-dn-choice-card]:not([data-dn-depth]) {
+  background-color: var(--dn-color-surface);
+}
+
+[data-dn-choice-card][data-dn-show-indicator] {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--dn-size-current-gap);
+}
+
+.dn-base-ui-choice-card-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 [data-dn-choice-card]:not([data-disabled]) {
   cursor: pointer;
+  user-select: none;
 }
 
 [data-dn-choice-card][data-checked] {
-  background-color: var(--dn-color-surface-selected-translucent);
+  background-image: linear-gradient(
+    var(--dn-color-surface-selected-translucent),
+    var(--dn-color-surface-selected-translucent)
+  );
   outline-color: var(--dn-color-border-strong);
 }
 
@@ -31,6 +70,32 @@
   outline-color: var(--dn-color-accent-active);
 }
 
+[data-dn-choice-card]:focus-visible:not([data-disabled]) {
+  outline: 2px solid var(--dn-color-focus);
+  outline-offset: 2px;
+}
+
+[data-dn-choice-card][data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+[data-dn-choice-card][data-checked] .dn-base-ui-checkbox-control {
+  color: var(--dn-color-accent);
+}
+
+[data-dn-choice-card][data-disabled] .dn-base-ui-checkbox-control {
+  color: var(--dn-color-text-secondary);
+}
+
+[data-dn-choice-card][data-disabled] .dn-base-ui-radio-indicator {
+  background-color: var(--dn-color-text-secondary);
+}
+
 :where([data-dn-debug-mode]) [data-dn-choice-card] {
   outline-color: var(--dn-color-debug) !important;
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-choice-card-content {
+  color: var(--dn-color-debug) !important;
 }

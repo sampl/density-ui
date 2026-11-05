@@ -1,6 +1,7 @@
 import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 import densityTokens from "density-ui/eslint/core";
+import densityReact from "density-ui/eslint/react";
 import densityWwwExamples from "./eslint-density-examples.mjs";
 
 export default tseslint.config(
@@ -10,6 +11,7 @@ export default tseslint.config(
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     plugins: {
       density: densityTokens,
+      "density-react": densityReact,
     },
     languageOptions: {
       ecmaVersion: 2020,
@@ -18,6 +20,7 @@ export default tseslint.config(
     rules: {
       "no-undef": "off",
       "density/no-rogue-inline-style-tokens": "error",
+      "density-react/no-interactive-card-content": "error",
     },
   },
   {

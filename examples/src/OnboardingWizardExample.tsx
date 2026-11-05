@@ -1,8 +1,7 @@
 import {
   Avatar,
   Button,
-  Checkbox,
-  CheckboxGroup,
+  CheckboxCards,
   Heading,
   Indicator,
   Label,
@@ -184,42 +183,42 @@ export default function OnboardingWizardExample() {
                 />
               </View>
 
-              <CheckboxGroup
+              <CheckboxCards
                 aria-label="Workspace goals"
                 className="onboarding-wizard-choices"
                 value={selectedChoices}
-                card
-              >
-                {choices.map(({ title, description, icon: Icon }, index) => (
-                  <Checkbox
-                    aria-label={title}
-                    aria-describedby={`${titleId}-choice-${index}`}
-                    key={title}
-                    size="xl"
-                    value={title}
-                    readOnly
-                  >
-                    <span className="onboarding-wizard-choice-content">
-                      <Icon
-                        aria-hidden="true"
-                        className="onboarding-wizard-choice-icon"
-                        size={20}
-                      />
-                      <span>
-                        <Label title>{title}</Label>
-                        <Label
-                          id={`${titleId}-choice-${index}`}
-                          className="onboarding-wizard-choice-description"
-                          emphasis="ghost-secondary"
-                          size="md"
-                        >
-                          {description}
-                        </Label>
+                rows={choices.length}
+                size="xl"
+                showIndicator={false}
+                readOnly
+                items={choices.map(
+                  ({ title, description, icon: Icon }, index) => ({
+                    value: title,
+                    "aria-label": title,
+                    "aria-describedby": `${titleId}-choice-${index}`,
+                    label: (
+                      <span className="onboarding-wizard-choice-content">
+                        <Icon
+                          aria-hidden="true"
+                          className="onboarding-wizard-choice-icon"
+                          size={20}
+                        />
+                        <span>
+                          <Label title>{title}</Label>
+                          <Label
+                            id={`${titleId}-choice-${index}`}
+                            className="onboarding-wizard-choice-description"
+                            emphasis="ghost-secondary"
+                            size="md"
+                          >
+                            {description}
+                          </Label>
+                        </span>
                       </span>
-                    </span>
-                  </Checkbox>
-                ))}
-              </CheckboxGroup>
+                    ),
+                  }),
+                )}
+              />
             </View>
 
             <View

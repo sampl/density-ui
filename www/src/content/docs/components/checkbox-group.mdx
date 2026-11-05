@@ -7,7 +7,6 @@ import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro"
 
 import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
-import CheckboxGroupCardExample from "@/components/examples/components/checkbox-group/CheckboxGroupCardExample";
 import CheckboxGroupCheckboxPropsExample from "@/components/examples/components/checkbox-group/CheckboxGroupCheckboxPropsExample";
 import CheckboxGroupErrorExample from "@/components/examples/components/checkbox-group/CheckboxGroupErrorExample";
 import CheckboxGroupExample from "@/components/examples/components/checkbox-group/CheckboxGroupExample";
@@ -15,7 +14,6 @@ import CheckboxGroupFieldOrientationExample from "@/components/examples/componen
 import CheckboxGroupHintExample from "@/components/examples/components/checkbox-group/CheckboxGroupHintExample";
 import CheckboxGroupLabelExample from "@/components/examples/components/checkbox-group/CheckboxGroupLabelExample";
 import CheckboxGroupSizeExample from "@/components/examples/components/checkbox-group/CheckboxGroupSizeExample";
-import checkboxGroupCardExampleCode from "@/components/examples/components/checkbox-group/CheckboxGroupCardExample.tsx?raw";
 import checkboxGroupCheckboxPropsExampleCode from "@/components/examples/components/checkbox-group/CheckboxGroupCheckboxPropsExample.tsx?raw";
 import checkboxGroupErrorExampleCode from "@/components/examples/components/checkbox-group/CheckboxGroupErrorExample.tsx?raw";
 import checkboxGroupExampleCode from "@/components/examples/components/checkbox-group/CheckboxGroupExample.tsx?raw";
@@ -38,14 +36,7 @@ CheckboxGroup wraps Base UI's checkbox group and coordinates a set of Checkbox c
 
 <CodeBlock code={checkboxGroupExampleCode} />
 
-## Card style
-
-Enable `card` to give each checkbox option a padded, bordered surface. Set `disabled: true` on an item to make it unavailable.
-
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
-  <CheckboxGroupCardExample client:load />
-</InteractiveExampleWrapper>
-<CodeBlock code={checkboxGroupCardExampleCode} />
+Use [CheckboxCards](/docs/components/checkbox-cards/) for selectable cards with custom content.
 
 ## Label
 

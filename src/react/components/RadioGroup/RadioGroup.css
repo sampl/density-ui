@@ -42,7 +42,7 @@
   user-select: none;
 }
 
-.dn-base-ui-radio:focus-visible:not([data-dn-choice-card]) {
+.dn-base-ui-radio:focus-visible {
   outline: 0;
 }
 

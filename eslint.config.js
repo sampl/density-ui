@@ -21,6 +21,7 @@ export default tseslint.config(
       "@typescript-eslint/no-empty-object-type": "off",
       "density/no-rogue-inline-style-tokens": "warn",
       "density-react/no-uncontrolled-component-props": "error",
+      "density-react/no-interactive-card-content": "error",
     },
   },
   {

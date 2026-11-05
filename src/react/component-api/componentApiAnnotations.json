@@ -872,5 +872,79 @@
         }
       }
     }
+  },
+  "CheckboxCards": {
+    "props": {
+      "items": {
+        "description": "Cards with unique values, rich React labels, optional disabled states, and accessible names. Keep independently interactive controls outside card content."
+      },
+      "showIndicator": {
+        "description": "Shows the decorative checkbox or radio indicator. Defaults to false. Selection and keyboard focus remain visible on the card."
+      },
+      "rows": {
+        "description": "Sets the positive integer row count. Defaults to 1. Cards fill across each row before continuing down; invalid values use 1."
+      },
+      "depth": {
+        "description": "Sets the base surface depth of every card. Omit to use the current theme surface.",
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-depth"
+        }
+      },
+      "size": {
+        "description": "Sets the inherited size of the group, including card spacing and content. Omit to inherit the surrounding size.",
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-size"
+        }
+      },
+      "gap": {
+        "description": "Sets spacing between cards. Omit to use the current size gap.",
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-gap"
+        }
+      }
+    },
+    "passthrough": {
+      "description": "Base UI group and native group props are forwarded to the group. Use item accessible-name props for cards containing rich content."
+    }
+  },
+  "RadioCards": {
+    "props": {
+      "items": {
+        "description": "Cards with unique values, rich React labels, optional disabled states, and accessible names. Keep independently interactive controls outside card content."
+      },
+      "showIndicator": {
+        "description": "Shows the decorative checkbox or radio indicator. Defaults to false. Selection and keyboard focus remain visible on the card."
+      },
+      "rows": {
+        "description": "Sets the positive integer row count. Defaults to 1. Cards fill across each row before continuing down; invalid values use 1."
+      },
+      "depth": {
+        "description": "Sets the base surface depth of every card. Omit to use the current theme surface.",
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-depth"
+        }
+      },
+      "size": {
+        "description": "Sets the inherited size of the group, including card spacing and content. Omit to inherit the surrounding size.",
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-size"
+        }
+      },
+      "gap": {
+        "description": "Sets spacing between cards. Omit to use the current size gap.",
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-gap"
+        }
+      }
+    },
+    "passthrough": {
+      "description": "Base UI group and native group props are forwarded to the group. Use item accessible-name props for cards containing rich content."
+    }
   }
 }

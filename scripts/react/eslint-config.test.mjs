@@ -24,6 +24,10 @@ test("exports the Base UI authoring plugin through its public subpath", () => {
     typeof densityBaseUi.rules["no-uncontrolled-component-props"].create,
     "function",
   );
+  assert.equal(
+    typeof densityBaseUi.rules["no-interactive-card-content"]?.create,
+    "function",
+  );
 });
 
 test("loads Density CSS lint rules through its public subpath", () => {
@@ -49,4 +53,63 @@ test("rejects uncontrolled Base UI component props", async () => {
   `);
 
   assert(ruleIds.includes("density-react/no-uncontrolled-component-props"));
+});
+
+test("rejects interactive labels in inline cards, aliases, and local item arrays", async () => {
+  const cases = [
+    `import { CheckboxCards } from "density-ui/react";
+     const view = <CheckboxCards items={[{ value: "a", label: <button>Buy</button> }]} />;`,
+    `import { RadioCards as Plans, Button as Action } from "density-ui/react";
+     const plans = [{ value: "a", label: <Action>Buy</Action> }];
+     const view = <Plans items={plans} />;`,
+    `import * as Density from "density-ui/react";
+     const description = <a href="/help">Help</a>;
+     const plans = [{ value: "a", label: <span>{description}</span> }];
+     const view = <Density.RadioCards items={plans} />;`,
+    `import { CheckboxCards } from "../../index";
+     const plans = ["a"].map(value => ({ value, label: <input /> }));
+     const view = <CheckboxCards items={plans} />;`,
+    `import { RadioCards } from "density-ui/react";
+     const items = [{ value: "a", label: <span role="switch">Auto</span> }] as const;
+     const view = <RadioCards items={items} />;`,
+    `import { CheckboxCards } from "density-ui/react";
+     const label = <span tabIndex={-1}>Details</span>;
+     const items = [{ value: "a", label }];
+     const view = <CheckboxCards items={items} />;`,
+    `import { CheckboxCards } from "density-ui/react";
+     const view = <CheckboxCards items={[{ value: "a", label: <span contentEditable /> }]} />;`,
+    `import { RadioCards } from "density-ui/react";
+     const view = <RadioCards items={[{ value: "a", label: <span onKeyDown={() => {}}>Run</span> }]} />;`,
+  ];
+  for (const code of cases) {
+    const ruleIds = await lintBaseUiCode(code);
+    assert(ruleIds.includes("density-react/no-interactive-card-content"), code);
+  }
+});
+
+test("accepts static card content and leaves unrelated component labels alone", async () => {
+  const cases = [
+    `import { CheckboxCards, View, Label } from "density-ui/react";
+     const items = [{ value: "a", label: <View><Label>Team</Label><img alt="" src="/team.png" /></View> }];
+     const view = <CheckboxCards items={items} />;`,
+    `import { RadioCards } from "density-ui/react";
+     const view = <RadioCards items={[{ value: "a", label: <span onMouseEnter={() => {}} contentEditable={false}>Help</span> }]} />;`,
+    `import { RadioCards } from "other-library";
+     const view = <RadioCards items={[{ value: "a", label: <button>Buy</button> }]} />;`,
+    `import { RadioGroup } from "density-ui/react";
+     const view = <RadioGroup items={[{ value: "a", label: <button>Buy</button> }]} />;`,
+    `import { RadioCards } from "density-ui/react";
+     const label = <button>Outside</button>;
+     function Example() {
+       const label = <span>Inside</span>;
+       return <RadioCards items={[{ value: "a", label }]} />;
+     }`,
+  ];
+  for (const code of cases) {
+    const ruleIds = await lintBaseUiCode(code);
+    assert(
+      !ruleIds.includes("density-react/no-interactive-card-content"),
+      code,
+    );
+  }
 });

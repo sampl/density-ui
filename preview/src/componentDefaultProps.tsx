@@ -125,6 +125,7 @@ export default function getComponentDefaultProps(
         height: 160,
         title: "Share",
       };
+    case "radio-cards":
     case "radio-group":
       return {
         "aria-label": "Options",
@@ -159,6 +160,7 @@ export default function getComponentDefaultProps(
       };
     case "checkbox":
       return { checked: true, onCheckedChange: onChange, children: "Enabled" };
+    case "checkbox-cards":
     case "checkbox-group":
       return {
         "aria-label": "Options",

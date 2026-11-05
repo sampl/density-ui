@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
-import { RadioGroup } from "../../index";
+import { RadioCards, RadioGroup } from "../../index";
 import { densityItems } from "../../test/componentFixtures";
 
 describe("RadioGroup", () => {
@@ -58,9 +58,8 @@ describe("RadioGroup", () => {
       const [value, setValue] = useState<unknown>("compact");
 
       return (
-        <RadioGroup
+        <RadioCards
           aria-label="Default density"
-          card
           items={[compactItem, disabledItem, comfortableItem]}
           value={value}
           onValueChange={(nextValue, details) => {

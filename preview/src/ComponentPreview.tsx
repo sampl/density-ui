@@ -2,13 +2,15 @@ import * as React from "react";
 import {
   Button,
   Canvas,
-  CheckboxGroup,
+  CheckboxCards,
   Command,
   Input,
   Label,
   NumberInput,
   Panel,
-  RadioGroup,
+  RadioCards,
+  type CheckboxCardsProps,
+  type RadioCardsProps,
   Separator,
   Skeleton,
   View,
@@ -23,6 +25,8 @@ import "./ComponentPreview.css";
 
 const wideComponentIds = new Set([
   "field",
+  "checkbox-cards",
+  "radio-cards",
   "area-chart",
   "bar-chart",
   "histogram",
@@ -73,9 +77,7 @@ export function ComponentPreview({ id }: { id: string }) {
               ? "12rem"
               : undefined;
         const isChoiceCardPreview =
-          (id === "checkbox" && variant.label === "Cards") ||
-          ((id === "checkbox-group" || id === "radio-group") &&
-            variant.label === "card");
+          id === "checkbox-cards" || id === "radio-cards";
 
         return (
           <View
@@ -145,8 +147,8 @@ export function ComponentPreview({ id }: { id: string }) {
                     <TextEntryPreview id={id} {...value.props} />
                   ) : isChoiceCardPreview ? (
                     <ChoiceCardPreview
-                      card={value.props.card === true}
-                      radio={id === "radio-group"}
+                      {...value.props}
+                      radio={id === "radio-cards"}
                     />
                   ) : id === "canvas-overlay" ? (
                     <Canvas
@@ -231,23 +233,35 @@ function NumberInputPreview({
   return <NumberInput {...props} value={value} onValueChange={setValue} />;
 }
 
-function ChoiceCardPreview({ card, radio }: { card: boolean; radio: boolean }) {
+function ChoiceCardPreview({
+  radio,
+  ...props
+}: { radio: boolean } & Partial<CheckboxCardsProps & RadioCardsProps>) {
   const [checkedValues, setCheckedValues] = React.useState(["first"]);
   const [radioValue, setRadioValue] = React.useState<unknown>("first");
+  const items = selectionItems.map((item) => ({
+    ...item,
+    label: (
+      <View gap="xs" padding={false}>
+        <Label title>{item.label}</Label>
+        <Label emphasis="secondary">Workspace option</Label>
+      </View>
+    ),
+  }));
 
   return radio ? (
-    <RadioGroup
+    <RadioCards
       aria-label="Options"
-      card={card}
-      items={selectionItems}
+      {...props}
+      items={items}
       value={radioValue}
       onValueChange={setRadioValue}
     />
   ) : (
-    <CheckboxGroup
+    <CheckboxCards
       aria-label="Options"
-      card={card}
-      items={selectionItems}
+      {...props}
+      items={items}
       value={checkedValues}
       onValueChange={setCheckedValues}
     />

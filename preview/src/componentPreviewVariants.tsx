@@ -7,7 +7,9 @@ import {
   type TreeProps,
 } from "density-ui/react";
 import { componentApiMetadata } from "density-ui/react/component-api";
-import { selectionItems } from "./componentDefaultProps";
+import getComponentDefaultProps, {
+  selectionItems,
+} from "./componentDefaultProps";
 import { builtComponents } from "./componentIndex";
 
 type DocumentedProp = {
@@ -339,10 +341,14 @@ export function getComponentPreviewVariantRows(
         { label: "Disabled", props: { disabled: true } },
       ],
     });
-  if (id === "checkbox")
+  if (id === "checkbox-cards" || id === "radio-cards")
     rows.push({
-      label: "Cards",
-      values: [{ label: "CheckboxGroup", props: { card: true } }],
+      label: "rows",
+      values: [
+        { label: "1", props: { rows: 1 } },
+        { label: "2", props: { rows: 2 } },
+        { label: "3", props: { rows: 3 } },
+      ],
     });
   if (id === "canvas")
     rows.push({
@@ -608,7 +614,16 @@ export function getComponentPreviewVariantRows(
         label: prop.name,
         values: prop.values.map((value) => ({
           label: String(value),
-          props: { [prop.name]: value },
+          props: {
+            ...(prop.name === "fieldOrientation"
+              ? {
+                  label:
+                    getComponentDefaultProps(id, { fieldOrientation: value })
+                      .label ?? "Field label",
+                }
+              : {}),
+            [prop.name]: value,
+          },
         })),
       })),
   );

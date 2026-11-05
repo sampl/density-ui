@@ -5,7 +5,8 @@ import { readFileSync } from "node:fs";
 import {
   Checkbox,
   CheckboxGroup,
-  RadioGroup,
+  CheckboxCards,
+  RadioCards,
   setDensityDebugMode,
 } from "../../index";
 import { densityItems } from "../../test/componentFixtures";
@@ -28,8 +29,8 @@ describe("CheckboxGroup", () => {
           <Checkbox label="Horizontal field" fieldOrientation="horizontal">
             Control label
           </Checkbox>
-          <CheckboxGroup card items={densityItems} value={["compact"]} />
-          <RadioGroup card items={densityItems} value="compact" />
+          <CheckboxCards items={densityItems} value={["compact"]} />
+          <RadioCards items={densityItems} value="compact" />
         </>,
       );
 
@@ -92,9 +93,8 @@ describe("CheckboxGroup", () => {
     const onValueChange = vi.fn();
 
     render(
-      <CheckboxGroup
+      <CheckboxCards
         aria-label="Selectable phases"
-        card
         items={densityItems}
         value={["disabled"]}
         onValueChange={onValueChange}
@@ -119,12 +119,12 @@ describe("CheckboxGroup", () => {
     );
   });
 
-  it("applies card styling to custom Checkbox children only inside the group", async () => {
+  it("supports custom Checkbox children without card styling", async () => {
     const user = userEvent.setup();
 
     render(
       <>
-        <CheckboxGroup aria-label="Selectable phases" card>
+        <CheckboxGroup aria-label="Selectable phases">
           <div>
             <Checkbox value="compact">Compact</Checkbox>
           </div>
@@ -135,7 +135,7 @@ describe("CheckboxGroup", () => {
 
     const compact = screen.getByRole("checkbox", { name: "Compact" });
     const independent = screen.getByRole("checkbox", { name: "Independent" });
-    expect(compact.hasAttribute("data-dn-choice-card")).toBe(true);
+    expect(compact.hasAttribute("data-dn-choice-card")).toBe(false);
     expect(independent.hasAttribute("data-dn-choice-card")).toBe(false);
 
     await user.tab();

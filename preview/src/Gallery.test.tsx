@@ -151,10 +151,35 @@ describe("Gallery", () => {
     ).toEqual(expect.arrayContaining(["horizontal", "vertical"]));
   });
 
+  it.each(["checkbox-cards", "radio-cards", "checkbox-group"])(
+    "shows associated labels for %s field orientations",
+    (id) => {
+      window.location.hash = `#${id}`;
+      render(<Gallery />);
+
+      const row = within(screen.getByLabelText("fieldOrientation"));
+      const labels = row.getAllByText("Field label", { selector: "label" });
+      expect(labels).toHaveLength(2);
+      expect(
+        labels.map((label) =>
+          label
+            .closest(".dn-base-ui-field")
+            ?.getAttribute("data-dn-field-orientation"),
+        ),
+      ).toEqual(expect.arrayContaining(["horizontal", "vertical"]));
+      for (const label of labels) {
+        const control = document.getElementById(
+          (label as HTMLLabelElement).htmlFor,
+        );
+        expect(control).toBeTruthy();
+        expect(control?.getAttribute("aria-labelledby")).toContain(label.id);
+      }
+    },
+  );
+
   it.each([
-    ["checkbox", "Cards", "checkbox"],
-    ["checkbox-group", "card", "checkbox"],
-    ["radio-group", "card", "radio"],
+    ["checkbox-cards", "Default", "checkbox"],
+    ["radio-cards", "Default", "radio"],
   ])("shows interactive card options on #%s", (id, rowLabel, role) => {
     window.location.hash = `#${id}`;
     render(<Gallery />);

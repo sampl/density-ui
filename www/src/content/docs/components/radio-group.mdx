@@ -5,14 +5,12 @@ description: Use Density's Base UI radio group wrapper.
 
 import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
-import RadioCardExample from "@/components/examples/components/radio-group/RadioCardExample";
 import RadioExample from "@/components/examples/components/radio-group/RadioExample";
 import RadioEmphasisExample from "@/components/examples/components/radio-group/RadioEmphasisExample";
 import RadioErrorExample from "@/components/examples/components/radio-group/RadioErrorExample";
 import RadioSizeExample from "@/components/examples/components/radio-group/RadioSizeExample";
 import RadioFieldExample from "@/components/examples/components/radio-group/RadioFieldExample";
 import RadioFieldOrientationExample from "@/components/examples/components/radio-group/RadioFieldOrientationExample";
-import radioCardExampleCode from "@/components/examples/components/radio-group/RadioCardExample.tsx?raw";
 import radioExampleCode from "@/components/examples/components/radio-group/RadioExample.tsx?raw";
 import radioEmphasisExampleCode from "@/components/examples/components/radio-group/RadioEmphasisExample.tsx?raw";
 import radioErrorExampleCode from "@/components/examples/components/radio-group/RadioErrorExample.tsx?raw";
@@ -35,14 +33,7 @@ RadioGroup composes Base UI's radio group, root, and indicator with Density cont
 
 <CodeBlock code={radioExampleCode} />
 
-## Card style
-
-Enable `card` to give each radio option a padded, bordered surface. Set `disabled: true` on an item to make it unavailable.
-
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
-  <RadioCardExample client:load />
-</InteractiveExampleWrapper>
-<CodeBlock code={radioCardExampleCode} />
+Use [RadioCards](/docs/components/radio-cards/) for selectable cards with custom content.
 
 ## Label and hint
 

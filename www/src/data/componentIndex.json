@@ -200,6 +200,21 @@
     }
   },
   {
+    "id": "checkbox-cards",
+    "name": "CheckboxCards",
+    "category": "Forms",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/checkbox-cards/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
     "id": "checkbox-group",
     "name": "CheckboxGroup",
     "category": "Forms",
@@ -963,7 +978,6 @@
       "antDesign": null
     }
   },
-
   {
     "id": "accessible-icon",
     "name": "AccessibleIcon",
@@ -2321,8 +2335,8 @@
     "id": "radio-cards",
     "name": "RadioCards",
     "category": "Forms",
-    "status": "planned",
-    "densityDocsUrl": null,
+    "status": "built",
+    "densityDocsUrl": "/docs/components/radio-cards/",
     "external": {
       "shadcn": null,
       "baseUi": null,

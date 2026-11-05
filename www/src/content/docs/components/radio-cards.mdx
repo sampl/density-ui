@@ -1,0 +1,127 @@
+---
+title: RadioCards
+description: Choose one option using selectable cards with custom content.
+---
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import RadioCardsExample from "@/components/examples/components/radio-cards/RadioCardsExample";
+import radioCardsExampleCode from "@/components/examples/components/radio-cards/RadioCardsExample.tsx?raw";
+import RadioCardsIndicatorExample from "@/components/examples/components/radio-cards/RadioCardsIndicatorExample";
+import radioCardsIndicatorExampleCode from "@/components/examples/components/radio-cards/RadioCardsIndicatorExample.tsx?raw";
+import RadioCardsRowsExample from "@/components/examples/components/radio-cards/RadioCardsRowsExample";
+import radioCardsRowsExampleCode from "@/components/examples/components/radio-cards/RadioCardsRowsExample.tsx?raw";
+import RadioCardsGapExample from "@/components/examples/components/radio-cards/RadioCardsGapExample";
+import radioCardsGapExampleCode from "@/components/examples/components/radio-cards/RadioCardsGapExample.tsx?raw";
+import RadioCardsDepthExample from "@/components/examples/components/radio-cards/RadioCardsDepthExample";
+import radioCardsDepthExampleCode from "@/components/examples/components/radio-cards/RadioCardsDepthExample.tsx?raw";
+import RadioCardsSizeExample from "@/components/examples/components/radio-cards/RadioCardsSizeExample";
+import radioCardsSizeExampleCode from "@/components/examples/components/radio-cards/RadioCardsSizeExample.tsx?raw";
+import RadioCardsLabelExample from "@/components/examples/components/radio-cards/RadioCardsLabelExample";
+import radioCardsLabelExampleCode from "@/components/examples/components/radio-cards/RadioCardsLabelExample.tsx?raw";
+import RadioCardsHintExample from "@/components/examples/components/radio-cards/RadioCardsHintExample";
+import radioCardsHintExampleCode from "@/components/examples/components/radio-cards/RadioCardsHintExample.tsx?raw";
+import RadioCardsErrorExample from "@/components/examples/components/radio-cards/RadioCardsErrorExample";
+import radioCardsErrorExampleCode from "@/components/examples/components/radio-cards/RadioCardsErrorExample.tsx?raw";
+import RadioCardsFieldOrientationExample from "@/components/examples/components/radio-cards/RadioCardsFieldOrientationExample";
+import radioCardsFieldOrientationExampleCode from "@/components/examples/components/radio-cards/RadioCardsFieldOrientationExample.tsx?raw";
+
+# RadioCards
+
+Choose one option from a set of cards. Each item accepts a React node as its label, including text, icons, images, and composed layouts. Set an item’s accessible name when its content needs a shorter or clearer label. Keep independently interactive controls outside the selectable card.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RadioCardsExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={radioCardsExampleCode} />
+
+## Show indicator
+
+Indicators are hidden by default. Enable `showIndicator` to display the checkbox or radio. The whole card keeps its selection and focus styling.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RadioCardsIndicatorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={radioCardsIndicatorExampleCode} />
+
+## Rows
+
+Set a positive integer row count. The default is one row. Cards fill across before continuing down, using equal-width columns. Invalid row counts use one row.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RadioCardsRowsExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={radioCardsRowsExampleCode} />
+
+## Gap
+
+Spacing follows the current size by default. Set a gap explicitly or use `none` for adjacent cards.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RadioCardsGapExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={radioCardsGapExampleCode} />
+
+## Depth
+
+Depth changes the base surface of every card. Omit it to use the current theme surface. Selected, hovered, and pressed cards retain visible state styling.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RadioCardsDepthExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={radioCardsDepthExampleCode} />
+
+## Size
+
+Size scopes the entire collection, including spacing, indicators, and content. Omit it to inherit the surrounding Density size.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RadioCardsSizeExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={radioCardsSizeExampleCode} />
+
+## Label
+
+The group label describes the collection. Each item label supplies its card content.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RadioCardsLabelExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={radioCardsLabelExampleCode} />
+
+## Hint
+
+Use a hint to explain the selection.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RadioCardsHintExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={radioCardsHintExampleCode} />
+
+## Error
+
+Use an error message for collection validation feedback.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RadioCardsErrorExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={radioCardsErrorExampleCode} />
+
+## Field orientation
+
+Arrange the group label above or beside the cards.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RadioCardsFieldOrientationExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={radioCardsFieldOrientationExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="RadioCards" />
+</Fragment>
+</DocsTabs>
