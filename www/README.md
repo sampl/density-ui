@@ -79,6 +79,7 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 - Docs examples and individual example pages include debug and light/dark toggles; the debug control turns Density CSS diagnostics on for the page, while the color control affects only its preview.
 - Individual example pages have a primary “Copy code” link beside the title. It currently opens Contact.
 - Docs examples keep their natural size.
+- Shared previews form a boundary for article styling: headings, links, lists, and tables inside a preview keep Density presentation while theme and size contexts still inherit.
 
 ## Component documentation
 
@@ -173,6 +174,7 @@ Keep the React SSR guardrails in `astro.config.mjs`:
 - `src/styles/tokens.css` owns site variables, `src/styles/reset.css` owns minimal browser-wide defaults, and `src/styles/classes.css` owns reusable website classes.
 - Reusable global classes use the `www-` prefix.
 - Bare element typography should stay out of global CSS; use explicit heading, body, or local scoped classes instead.
+- Article typography uses native CSS `@scope`, ending at shared preview boundaries. Browsers must support `@scope`; there is no legacy fallback.
 
 Visual inspiration:
 
