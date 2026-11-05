@@ -1,11 +1,4 @@
-import {
-  Button,
-  CanvasOverlay,
-  Input,
-  Skeleton,
-  Toggle,
-  View,
-} from "density-ui/react";
+import { Button, CanvasOverlay, Input, Skeleton, View } from "density-ui/react";
 
 export const selectionItems = [
   { value: "first", label: "First" },
@@ -385,16 +378,12 @@ export default function getComponentDefaultProps(
       return { pressed: true, onPressedChange: onChange, children: "Selected" };
     case "toggle-group":
       return {
-        children: (
-          <>
-            <Toggle pressed onPressedChange={onChange}>
-              Day
-            </Toggle>
-            <Toggle pressed={false} onPressedChange={onChange}>
-              Week
-            </Toggle>
-          </>
-        ),
+        items: [
+          { value: "day", label: "Day" },
+          { value: "week", label: "Week" },
+        ],
+        value: ["day"],
+        onValueChange: onChange,
       };
     case "toolbar":
       return {

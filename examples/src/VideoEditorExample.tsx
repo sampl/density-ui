@@ -6,7 +6,6 @@ import {
   ScrollArea,
   Separator,
   Stat,
-  Toggle,
   ToggleGroup,
   Toolbar,
   Tree,
@@ -195,21 +194,18 @@ export default function VideoEditorExample() {
               value={selectedMediaTabs}
               onValueChange={setSelectedMediaTabs}
               size="sm"
-            >
-              {mediaTabs.map((tab) => {
+              items={mediaTabs.map((tab) => {
                 const TabIcon = tab.icon;
 
-                return (
-                  <Toggle
-                    key={tab.label}
-                    value={tab.label}
-                    aria-label={tab.label}
-                  >
+                return {
+                  value: tab.label,
+                  label: (
                     <TabIcon aria-hidden="true" size={16} strokeWidth={1.75} />
-                  </Toggle>
-                );
+                  ),
+                  "aria-label": tab.label,
+                };
               })}
-            </ToggleGroup>
+            />
             <Tree
               size="xs"
               aria-label="Media folders"

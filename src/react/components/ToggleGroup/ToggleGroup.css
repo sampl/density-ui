@@ -8,10 +8,6 @@
   position: relative;
 }
 
-.dn-base-ui-toggle-group > .dn-base-ui-toggle + .dn-base-ui-toggle {
-  margin-inline-start: -1px;
-}
-
 .dn-base-ui-toggle-group > .dn-base-ui-toggle:first-child {
   border-end-start-radius: var(--dn-radius-sm);
   border-start-start-radius: var(--dn-radius-sm);

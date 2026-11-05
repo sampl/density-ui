@@ -614,11 +614,11 @@ describe("clickable styles", () => {
           <Toggle pressed={false} size={size} onPressedChange={() => {}}>
             Explicit {size}
           </Toggle>
-          <ToggleGroup size={size}>
-            <Toggle pressed={false} onPressedChange={() => {}}>
-              Inherited {size}
-            </Toggle>
-          </ToggleGroup>
+          <ToggleGroup
+            size={size}
+            value={[]}
+            items={[{ value: "inherited", label: `Inherited ${size}` }]}
+          />
         </>,
       );
 
@@ -636,17 +636,19 @@ describe("clickable styles", () => {
     },
   );
 
-  it("allows an explicit child toggle size to override the group size scope", () => {
+  it("allows an explicit group size to override an ancestor size scope", () => {
     render(
       <>
         <Toggle pressed={false} size="lg" onPressedChange={() => {}}>
           Explicit lg
         </Toggle>
-        <ToggleGroup size="xs">
-          <Toggle pressed={false} size="lg" onPressedChange={() => {}}>
-            Override lg
-          </Toggle>
-        </ToggleGroup>
+        <div data-dn-size="xs">
+          <ToggleGroup
+            size="lg"
+            value={[]}
+            items={[{ value: "override", label: "Override lg" }]}
+          />
+        </div>
       </>,
     );
 
@@ -657,7 +659,9 @@ describe("clickable styles", () => {
       name: "Override lg",
     });
 
-    expect(overrideToggle.getAttribute("data-dn-size")).toBe("lg");
+    expect(
+      overrideToggle.closest("[data-dn-size]")?.getAttribute("data-dn-size"),
+    ).toBe("lg");
     expect(currentControlSizeTokenValues(overrideToggle)).toEqual(
       currentControlSizeTokenValues(explicitToggle),
     );

@@ -16,7 +16,6 @@ import {
   Stat,
   Table,
   Timeline,
-  Toggle,
   ToggleGroup,
   Toolbar,
   View,
@@ -335,13 +334,11 @@ export default function MetricsDashboardExample() {
                         aria-label="Requests time range"
                         defaultValue={["5h"]}
                         size="xs"
-                      >
-                        {chartDurations.map((duration) => (
-                          <Toggle key={duration} value={duration}>
-                            {duration}
-                          </Toggle>
-                        ))}
-                      </ToggleGroup>
+                        items={chartDurations.map((duration) => ({
+                          value: duration,
+                          label: duration,
+                        }))}
+                      />
                     }
                   />
                   <Histogram
@@ -359,13 +356,11 @@ export default function MetricsDashboardExample() {
                         aria-label="P95 latency time range"
                         defaultValue={["5h"]}
                         size="xs"
-                      >
-                        {chartDurations.map((duration) => (
-                          <Toggle key={duration} value={duration}>
-                            {duration}
-                          </Toggle>
-                        ))}
-                      </ToggleGroup>
+                        items={chartDurations.map((duration) => ({
+                          value: duration,
+                          label: duration,
+                        }))}
+                      />
                     }
                   />
                   <BarChart

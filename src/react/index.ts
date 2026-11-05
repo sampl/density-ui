@@ -379,6 +379,8 @@ export type {
 export { ToggleGroup } from "./components/ToggleGroup/ToggleGroup";
 export type {
   ToggleGroupProps,
+  ToggleGroupItem,
+  ToggleGroupEmphasis,
   ToggleGroupSize,
 } from "./components/ToggleGroup/ToggleGroup";
 export { Toolbar } from "./components/Toolbar/Toolbar";

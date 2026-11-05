@@ -15,7 +15,6 @@ import {
   Select,
   Separator,
   Textarea,
-  Toggle,
   ToggleGroup,
   Tree,
   View,
@@ -699,17 +698,28 @@ export default function DesignEditorExample() {
                 />
               </Field>
             </View>
-            <ToggleGroup aria-label="Resizing" size="sm" value={["fixed"]}>
-              <Toggle value="fixed" aria-label="Fixed size">
-                <Square aria-hidden="true" size={14} />
-              </Toggle>
-              <Toggle value="hug" aria-label="Hug contents">
-                <Minimize2 aria-hidden="true" size={14} />
-              </Toggle>
-              <Toggle value="fill" aria-label="Fill container">
-                <Maximize2 aria-hidden="true" size={14} />
-              </Toggle>
-            </ToggleGroup>
+            <ToggleGroup
+              aria-label="Resizing"
+              size="sm"
+              value={["fixed"]}
+              items={[
+                {
+                  value: "fixed",
+                  label: <Square aria-hidden="true" size={14} />,
+                  "aria-label": "Fixed size",
+                },
+                {
+                  value: "hug",
+                  label: <Minimize2 aria-hidden="true" size={14} />,
+                  "aria-label": "Hug contents",
+                },
+                {
+                  value: "fill",
+                  label: <Maximize2 aria-hidden="true" size={14} />,
+                  "aria-label": "Fill container",
+                },
+              ]}
+            />
           </Panel>
           <Separator />
           <Panel role="group" aria-label="Appearance">

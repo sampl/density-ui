@@ -61,6 +61,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 
 ## Migrating older checkouts
 
+- Replace composed Toggle children in ToggleGroup with items containing a value and label. Use an optional accessible label for icon-only items and group emphasis for shared button styling. Selection values remain arrays.
 - Replace card item labels with either a built-in title and optional subtitle, or custom content. These modes are mutually exclusive; custom content owns its layout and typography. Checkbox and radio group item labels remain unchanged.
 - Replace `NumberAnimation` with `Stat` using its `value`, `animate`, and `animationKey` props. Replace `TextAnimation` with `Text`, passing its former `text` as children and keeping `animate` and `animationKey`. The standalone components and prop types have been removed. Animation remains off by default and replays on mount or key changes; content updates alone render immediately.
 - Replace `Label` with `Text` and rename its associated types to `TextProps`, `TextEmphasis`, and `TextHoverVisibility`. Text keeps the same rendering and props; the old component exports have been removed.

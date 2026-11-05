@@ -1,6 +1,6 @@
 ---
 title: ToggleGroup
-description: Use Density's Base UI toggle group wrapper.
+description: Select related options with a group of toggle buttons.
 ---
 
 import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
@@ -11,12 +11,16 @@ import ToggleGroupExample from "@/components/examples/components/toggle-group/To
 import ToggleGroupSizeExample from "@/components/examples/components/toggle-group/ToggleGroupSizeExample";
 import toggleGroupExampleCode from "@/components/examples/components/toggle-group/ToggleGroupExample.tsx?raw";
 import toggleGroupSizeExampleCode from "@/components/examples/components/toggle-group/ToggleGroupSizeExample.tsx?raw";
+import ToggleGroupEmphasisExample from "@/components/examples/components/toggle-group/ToggleGroupEmphasisExample";
+import toggleGroupEmphasisExampleCode from "@/components/examples/components/toggle-group/ToggleGroupEmphasisExample.tsx?raw";
 
 import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
 # ToggleGroup
 
-ToggleGroup wraps Base UI's toggle group and applies Density size attributes to the group.
+ToggleGroup renders related toggle buttons from `items`. Each item has a `value` and `label`, with optional `disabled` and `aria-label` properties. Use `aria-label` for icon-only items.
+
+Selection values are arrays in both single and multiple selection modes. Set `multiple` to allow several selected items; single selection allows clearing the selected item. Base UI handles keyboard navigation and disabled states.
 
 <DocsTabs>
 <Fragment slot="documentation">
@@ -33,6 +37,16 @@ ToggleGroup wraps Base UI's toggle group and applies Density size attributes to 
 </InteractiveExampleWrapper>
 
 <CodeBlock code={toggleGroupSizeExampleCode} />
+
+## Emphasis
+
+Emphasis applies to every button. Size and emphasis inherit the surrounding Density scope when omitted.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ToggleGroupEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={toggleGroupEmphasisExampleCode} />
 
 </Fragment>
 <Fragment slot="api">

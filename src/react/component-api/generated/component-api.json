@@ -4157,6 +4157,25 @@
       "name": "ToggleGroup",
       "props": [
         {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "items",
+          "required": true,
+          "type": "ToggleGroupItem<Value>[]"
+        },
+        {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
@@ -4749,6 +4768,12 @@
     {
       "code": "function-or-object-prop",
       "component": "Timeline",
+      "prop": "items",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "ToggleGroup",
       "prop": "items",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     },

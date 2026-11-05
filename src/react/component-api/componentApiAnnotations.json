@@ -1375,9 +1375,14 @@
   },
   "ToggleGroup": {
     "props": {
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
     },
-    "requirements": { "props": { "size": ["renderedAs"] } },
+    "requirements": {
+      "props": { "emphasis": ["renderedAs"], "size": ["renderedAs"] }
+    },
     "relatedComponents": [
       {
         "component": "ButtonGroup",

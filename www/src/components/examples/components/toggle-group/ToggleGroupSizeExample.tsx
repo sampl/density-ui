@@ -1,5 +1,5 @@
 import { useState, type ComponentProps } from "react";
-import { Toggle, ToggleGroup, View } from "density-ui/react";
+import { ToggleGroup, View } from "density-ui/react";
 
 function SizeToggleGroup({
   size,
@@ -14,10 +14,11 @@ function SizeToggleGroup({
       onValueChange={setValue}
       size={size}
       value={value}
-    >
-      <Toggle value="day">Day</Toggle>
-      <Toggle value="week">Week</Toggle>
-    </ToggleGroup>
+      items={[
+        { value: "day", label: "Day" },
+        { value: "week", label: "Week" },
+      ]}
+    />
   );
 }
 
