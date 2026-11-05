@@ -61,6 +61,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 
 ## Migrating older checkouts
 
+- Replace `NumberAnimation` with `Stat` using its `value`, `animate`, and `animationKey` props. Replace `TextAnimation` with `Text`, passing its former `text` as children and keeping `animate` and `animationKey`. The standalone components and prop types have been removed. Animation remains off by default and replays on mount or key changes; content updates alone render immediately.
 - Replace `Label` with `Text` and rename its associated types to `TextProps`, `TextEmphasis`, and `TextHoverVisibility`. Text keeps the same rendering and props; the old component exports have been removed.
 - Replace the side-effect `density-css` import with `density-ui/core.css`; React applications also import `density-ui/react.css` explicitly after it.
 - Components and helpers previously imported from `density-base-ui` use `density-ui/react`. Metadata previously exported there or through its component API subpath uses `density-ui/react/component-api` separately.

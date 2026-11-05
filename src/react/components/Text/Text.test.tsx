@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
-import { createRef } from "react";
-import { describe, expect, it } from "vitest";
+import { createRef, type ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
 
 import { Text } from "../../index";
 
@@ -78,5 +79,107 @@ describe("Text", () => {
     expect(
       screen.getByText("Queued").getAttribute("data-dn-reveal-target"),
     ).toBe("hover");
+  });
+
+  it("preserves primitive string children for custom and text-only elements", () => {
+    function ChildType({ children }: { children?: ReactNode }) {
+      return <span>{typeof children}</span>;
+    }
+
+    const { container } = render(<Text as={ChildType}>Plain text</Text>);
+    expect(container.textContent).toBe("string");
+    expect(renderToStaticMarkup(<Text as="title">Plain text</Text>)).toContain(
+      ">Plain text</title>",
+    );
+  });
+
+  it("preserves the static value when rendered as a textarea", () => {
+    // React recommends value or defaultValue, but existing polymorphic children remain supported.
+    const warning = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      render(
+        <Text as="textarea" aria-label="Notes">
+          Plain text
+        </Text>,
+      );
+      expect(
+        (screen.getByRole("textbox", { name: "Notes" }) as HTMLTextAreaElement)
+          .value,
+      ).toBe("Plain text");
+    } finally {
+      warning.mockRestore();
+    }
+  });
+
+  it("reveals string children in comma-separated parts without losing whitespace", () => {
+    const { container } = render(
+      <Text animate>{"First,  second,\tthird"}</Text>,
+    );
+    const text = container.firstElementChild;
+
+    expect(text?.textContent).toBe("First,  second,\tthird");
+    expect(
+      Array.from(text?.children ?? []).map((part) => part.textContent),
+    ).toEqual(["First,", "  second,", "\tthird"]);
+  });
+
+  it("keeps text updates static until animationKey changes", () => {
+    const { container, rerender } = render(
+      <Text animate animationKey={0}>
+        First, second
+      </Text>,
+    );
+    const text = container.firstElementChild;
+    const initialPart = text?.firstElementChild;
+
+    rerender(
+      <Text animate animationKey={0}>
+        Updated, text
+      </Text>,
+    );
+    expect(text?.textContent).toBe("Updated, text");
+    expect(text?.children).toHaveLength(0);
+
+    rerender(
+      <Text animate animationKey={1}>
+        Updated, text
+      </Text>,
+    );
+    expect(text?.children).toHaveLength(2);
+    expect(text?.firstElementChild).not.toBe(initialPart);
+  });
+
+  it("renders static text by default and when animation is disabled", () => {
+    const { container, rerender } = render(<Text>First, second</Text>);
+    expect(container.firstElementChild?.children).toHaveLength(0);
+
+    rerender(
+      <Text animate animationKey={0}>
+        First, second
+      </Text>,
+    );
+    rerender(
+      <Text animate={false} animationKey={0}>
+        First, second
+      </Text>,
+    );
+    expect(container.firstElementChild?.children).toHaveLength(0);
+    expect(container.textContent).toBe("First, second");
+  });
+
+  it("preserves rich children and consumes animation props", () => {
+    const { container } = render(
+      <Text animate animationKey="replay" as="p" className="custom-text">
+        <strong>First, second</strong>
+      </Text>,
+    );
+    const text = container.firstElementChild;
+
+    expect(text?.tagName).toBe("P");
+    expect(text?.classList.contains("custom-text")).toBe(true);
+    expect(text?.children).toHaveLength(1);
+    expect(text?.firstElementChild?.tagName).toBe("STRONG");
+    expect(text?.hasAttribute("animate")).toBe(false);
+    expect(text?.hasAttribute("animationKey")).toBe(false);
   });
 });

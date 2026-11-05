@@ -47,7 +47,7 @@ Use `label` and `unit` to keep metric text in the correct DOM order:
 
 ## Animate
 
-Set `animate` with a numeric `value` to count up from zero when the Stat mounts. Change `animationKey` to replay an enabled animation. Formatted string values remain static.
+Set `animate` with a numeric `value` to count up from zero over 0.75 seconds when the Stat mounts. Change `animationKey` to replay an enabled animation. Value updates alone render immediately. Numeric values are rounded to integers; formatted string values remain static.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <StatAnimateExample client:load />

@@ -363,10 +363,6 @@ export default function getComponentDefaultProps(
       };
     case "toast":
       return { title: "Saved", subtitle: "Changes are live" };
-    case "number-animation":
-      return { value: 100 };
-    case "text-animation":
-      return { text: "First, second, third" };
     case "toggle":
       return { pressed: true, onPressedChange: onChange, children: "Selected" };
     case "toggle-group":

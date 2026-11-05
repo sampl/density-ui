@@ -1,5 +1,5 @@
 import * as React from "react";
-import { NumberAnimation } from "../NumberAnimation/NumberAnimation";
+import { AnimatedStatValue } from "./AnimatedStatValue";
 import type {
   DensityColor,
   DensityEmphasis,
@@ -84,7 +84,7 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
             data-dn-font-family={monospace ? "mono" : undefined}
           >
             {typeof value === "number" ? (
-              <NumberAnimation
+              <AnimatedStatValue
                 animationKey={animationKey}
                 animate={shouldAnimate}
                 value={value}

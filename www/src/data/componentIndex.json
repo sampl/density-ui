@@ -520,21 +520,6 @@
     }
   },
   {
-    "id": "number-animation",
-    "name": "NumberAnimation",
-    "category": "Other",
-    "status": "built",
-    "densityDocsUrl": "/docs/components/number-animation/",
-    "external": {
-      "shadcn": null,
-      "baseUi": null,
-      "radixPrimitives": null,
-      "radixThemes": null,
-      "mui": null,
-      "antDesign": null
-    }
-  },
-  {
     "id": "navigation",
     "name": "Navigation",
     "category": "Native",
@@ -855,21 +840,6 @@
       "radixThemes": "https://www.radix-ui.com/themes/docs/components/text-area",
       "mui": "https://mui.com/material-ui/react-text-field/",
       "antDesign": "https://ant.design/components/input/"
-    }
-  },
-  {
-    "id": "text-animation",
-    "name": "TextAnimation",
-    "category": "Other",
-    "status": "built",
-    "densityDocsUrl": "/docs/components/text-animation/",
-    "external": {
-      "shadcn": null,
-      "baseUi": null,
-      "radixPrimitives": null,
-      "radixThemes": null,
-      "mui": null,
-      "antDesign": null
     }
   },
   {

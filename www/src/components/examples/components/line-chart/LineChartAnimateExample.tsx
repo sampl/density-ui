@@ -7,7 +7,7 @@ export default function LineChartAnimateExample() {
   const [animationKey, setAnimationKey] = useState(0);
 
   return (
-    <View>
+    <View align="start" gap="3xl">
       <LineChart
         key={animationKey}
         animate

@@ -1,7 +1,7 @@
 import { animate, useMotionValue } from "motion/react";
 import * as React from "react";
 
-export type NumberAnimationProps = {
+type AnimatedStatValueProps = {
   animationKey?: React.Key;
   animate?: boolean;
   value: number;
@@ -9,11 +9,11 @@ export type NumberAnimationProps = {
 
 const NUMBER_ANIMATION_DURATION_SECONDS = 0.75;
 
-export function NumberAnimation({
+export function AnimatedStatValue({
   animationKey,
   animate: shouldAnimate = false,
   value,
-}: NumberAnimationProps) {
+}: AnimatedStatValueProps) {
   const motionValue = useMotionValue(shouldAnimate ? 0 : value);
   const [displayValue, setDisplayValue] = React.useState(motionValue.get());
   const hasMounted = React.useRef(false);

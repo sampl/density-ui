@@ -665,29 +665,6 @@ describe("Gallery", () => {
     expect(screen.getAllByText("mph").length).toBeGreaterThan(0);
   });
 
-  it("uses a numeric NumberAnimation fixture", () => {
-    window.location.hash = "#number-animation";
-    render(<Gallery />);
-
-    expect(getComponentDefaultProps("number-animation")).toMatchObject({
-      value: 100,
-    });
-    expect(screen.getAllByText("100").length).toBeGreaterThan(0);
-    expect(screen.queryByText("NaN")).toBeNull();
-  });
-
-  it("uses a text fixture for TextAnimation", () => {
-    window.location.hash = "#text-animation";
-    render(<Gallery />);
-
-    expect(getComponentDefaultProps("text-animation")).toMatchObject({
-      text: "First, second, third",
-    });
-    expect(screen.getAllByText("First, second, third").length).toBeGreaterThan(
-      0,
-    );
-  });
-
   it("renders a Toast Close control only for dismissable=true", () => {
     window.location.hash = "#toast";
     render(<Gallery />);

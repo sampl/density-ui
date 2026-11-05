@@ -2200,19 +2200,6 @@
       "passthrough": { "sources": ["native"] }
     },
     {
-      "name": "NumberAnimation",
-      "props": [
-        {
-          "name": "animate",
-          "required": false,
-          "type": "boolean",
-          "values": ["false", "true"]
-        },
-        { "name": "animationKey", "required": false, "type": "React.Key" },
-        { "name": "value", "required": true, "type": "number" }
-      ]
-    },
-    {
       "name": "NumberInput",
       "props": [
         { "name": "childrenEnd", "required": false, "type": "React.ReactNode" },
@@ -3273,6 +3260,13 @@
       "name": "Text",
       "props": [
         {
+          "name": "animate",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"]
+        },
+        { "name": "animationKey", "required": false, "type": "React.Key" },
+        {
           "name": "as",
           "required": false,
           "type": "React.ElementType<any, keyof React.JSX.IntrinsicElements>"
@@ -3314,19 +3308,6 @@
         }
       ],
       "passthrough": { "sources": ["native"] }
-    },
-    {
-      "name": "TextAnimation",
-      "props": [
-        {
-          "name": "animate",
-          "required": false,
-          "type": "boolean",
-          "values": ["false", "true"]
-        },
-        { "name": "animationKey", "required": false, "type": "React.Key" },
-        { "name": "text", "required": true, "type": "string" }
-      ]
     },
     {
       "name": "Textarea",

@@ -6,7 +6,7 @@ export default function StatAnimateExample() {
   const [animationKey, setAnimationKey] = useState(0);
 
   return (
-    <View>
+    <View align="start" gap="3xl">
       <Stat animationKey={animationKey} animate label="CPU" value={97} />
       <Button onClick={() => setAnimationKey((key) => key + 1)}>
         <RefreshCw aria-hidden="true" size={14} />

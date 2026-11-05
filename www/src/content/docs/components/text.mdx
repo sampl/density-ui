@@ -7,12 +7,14 @@ import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro"
 
 import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import TextAnimateExample from "@/components/examples/components/text/TextAnimateExample";
 import TextAsExample from "@/components/examples/components/text/TextAsExample";
 import TextEmphasisExample from "@/components/examples/components/text/TextEmphasisExample";
 import TextExample from "@/components/examples/components/text/TextExample";
 import TextSizeExample from "@/components/examples/components/text/TextSizeExample";
 import TextTitleExample from "@/components/examples/components/text/TextTitleExample";
 import TextHoverVisibilityExample from "@/components/examples/components/text/TextHoverVisibilityExample";
+import textAnimateExampleCode from "@/components/examples/components/text/TextAnimateExample.tsx?raw";
 import textAsExampleCode from "@/components/examples/components/text/TextAsExample.tsx?raw";
 import textEmphasisExampleCode from "@/components/examples/components/text/TextEmphasisExample.tsx?raw";
 import textExampleCode from "@/components/examples/components/text/TextExample.tsx?raw";
@@ -35,6 +37,16 @@ Text renders compact UI text with Density typography. Use it for app UI text, St
 <CodeBlock code={textExampleCode} />
 
 `size` and `emphasis` inherit from the nearest Density scope. Set either prop to override its scope for this component.
+
+## Animate
+
+Set `animate` to fade plain string children in comma-separated parts, preserving commas and whitespace. Parts appear 0.15 seconds apart when Text mounts. Change `animationKey` to replay an enabled animation. Content updates alone render immediately; rich children remain static.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TextAnimateExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={textAnimateExampleCode} />
 
 ## As
 

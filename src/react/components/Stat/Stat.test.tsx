@@ -121,6 +121,31 @@ describe("Stat", () => {
     );
   });
 
+  it("renders numeric values immediately and preserves rounding by default", () => {
+    const { container } = render(<Stat value={42.6} />);
+    expect(container.textContent).toBe("43");
+  });
+
+  it("shows numeric updates immediately until animationKey changes", () => {
+    const { container, rerender } = render(
+      <Stat animate animationKey={0} value={42} />,
+    );
+    expect(container.textContent).toBe("0");
+
+    rerender(<Stat animate animationKey={0} value={75} />);
+    expect(container.textContent).toBe("75");
+
+    rerender(<Stat animate animationKey={1} value={75} />);
+    expect(container.textContent).toBe("0");
+
+    rerender(<Stat animate={false} animationKey={1} value={75} />);
+    expect(container.textContent).toBe("75");
+    expect(container.firstElementChild?.hasAttribute("animate")).toBe(false);
+    expect(container.firstElementChild?.hasAttribute("animationKey")).toBe(
+      false,
+    );
+  });
+
   it("forwards animationKey only to numeric values", () => {
     const { container, rerender } = render(
       <Stat animate animationKey={0} value={42} />,

@@ -149,7 +149,9 @@ describe("ChatMessage", () => {
       '[data-dn-author="user"] .dn-base-ui-chat-message-content',
     );
 
-    expect(agentContent?.querySelectorAll("span")).toHaveLength(2);
+    expect(
+      agentContent?.querySelectorAll(".dn-base-ui-text > span"),
+    ).toHaveLength(2);
     expect(userContent?.querySelectorAll("span")).toHaveLength(0);
   });
 
@@ -160,7 +162,7 @@ describe("ChatMessage", () => {
       </ChatMessage>,
     );
 
-    const initialTextPart = container.querySelector("span");
+    const initialTextPart = container.querySelector(".dn-base-ui-text > span");
 
     rerender(
       <ChatMessage animate animationKey={1} author="agent">
@@ -168,7 +170,9 @@ describe("ChatMessage", () => {
       </ChatMessage>,
     );
 
-    expect(container.querySelector("span")).not.toBe(initialTextPart);
+    expect(container.querySelector(".dn-base-ui-text > span")).not.toBe(
+      initialTextPart,
+    );
 
     rerender(
       <ChatMessage animate animationKey={2} author="user">

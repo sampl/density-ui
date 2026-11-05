@@ -1,5 +1,5 @@
 import * as React from "react";
-import { TextAnimation } from "../TextAnimation/TextAnimation";
+import { Text } from "../Text/Text";
 import type { DensityPadding } from "../../../core/index";
 import "./ChatMessage.css";
 
@@ -85,11 +85,9 @@ export const ChatMessage = React.forwardRef<HTMLElement, ChatMessageProps>(
         >
           <div className="dn-base-ui-chat-message-content">
             {author === "agent" && typeof children === "string" ? (
-              <TextAnimation
-                animationKey={animationKey}
-                animate={shouldAnimate}
-                text={children}
-              />
+              <Text animationKey={animationKey} animate={shouldAnimate}>
+                {children}
+              </Text>
             ) : (
               children
             )}

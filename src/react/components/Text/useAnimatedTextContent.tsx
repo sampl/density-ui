@@ -1,7 +1,7 @@
 import * as React from "react";
 import { motion } from "motion/react";
 
-export type TextAnimationProps = {
+type AnimatedTextContentOptions = {
   animationKey?: React.Key;
   animate?: boolean;
   text: string;
@@ -33,11 +33,11 @@ function splitTextAtCommas(text: string) {
   return textParts.length > 0 ? textParts : [text];
 }
 
-export function TextAnimation({
+export function useAnimatedTextContent({
   animationKey,
   animate: shouldAnimate = false,
   text,
-}: TextAnimationProps) {
+}: AnimatedTextContentOptions) {
   const [animationState, setAnimationState] = React.useState(() => ({
     animationKey: shouldAnimate ? animationKey : null,
     isActive: shouldAnimate,
@@ -75,7 +75,7 @@ export function TextAnimation({
     animationState.text === text;
 
   if (!shouldRenderAnimation) {
-    return <>{text}</>;
+    return text;
   }
 
   return (

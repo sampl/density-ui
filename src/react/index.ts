@@ -106,12 +106,8 @@ export type {
   ChatMessageProps,
   ChatMessageSize,
 } from "./components/ChatMessage/ChatMessage";
-export { NumberAnimation } from "./components/NumberAnimation/NumberAnimation";
-export type { NumberAnimationProps } from "./components/NumberAnimation/NumberAnimation";
 export { NumberInput } from "./components/NumberInput/NumberInput";
 export type { NumberInputProps } from "./components/NumberInput/NumberInput";
-export { TextAnimation } from "./components/TextAnimation/TextAnimation";
-export type { TextAnimationProps } from "./components/TextAnimation/TextAnimation";
 export { ChatInput } from "./components/ChatInput/ChatInput";
 export type { ChatInputProps } from "./components/ChatInput/ChatInput";
 export { Combobox } from "./components/Combobox/Combobox";
