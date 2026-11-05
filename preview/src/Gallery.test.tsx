@@ -256,6 +256,46 @@ describe("Gallery", () => {
     expect(second?.getAttribute("aria-checked")).toBe("true");
   });
 
+  it.each([
+    "checkbox",
+    "checkbox-group",
+    "radio-group",
+    "checkbox-cards",
+    "radio-cards",
+  ])("shows subtitle content on #%s", (id) => {
+    window.location.hash = `#${id}`;
+    render(<Gallery />);
+
+    const row = within(screen.getByLabelText("subtitle"));
+    const subtitles = row.getAllByText(
+      "Receive a weekly summary of workspace activity.",
+    );
+    expect(subtitles).toHaveLength(id.endsWith("cards") ? 2 : 1);
+    expect(
+      row.getAllByRole(id.startsWith("radio") ? "radio" : "checkbox", {
+        name: /Receive a weekly summary of workspace activity/,
+      }),
+    ).toHaveLength(id.endsWith("cards") ? 2 : 1);
+  });
+
+  it.each(["checkbox-cards", "radio-cards"])(
+    "shows custom card content with icons on #%s",
+    (id) => {
+      window.location.hash = `#${id}`;
+      render(<Gallery />);
+
+      const row = within(screen.getByLabelText("content"));
+      const cards = row.getAllByRole(
+        id.startsWith("radio") ? "radio" : "checkbox",
+      );
+      expect(cards).toHaveLength(3);
+      for (const card of cards) {
+        expect(card.querySelector('svg[aria-hidden="true"]')).toBeTruthy();
+        expect(card.textContent).toContain("Custom workspace content");
+      }
+    },
+  );
+
   it("covers every built indexed component and lists them alphabetically", () => {
     expect(registeredComponentIds.sort()).toEqual(
       builtComponents.map((component) => component.id).sort(),

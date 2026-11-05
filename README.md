@@ -43,7 +43,7 @@ Use explicit entrypoints; there is no root component barrel.
 - `density-ui/eslint/core` and `density-ui/eslint/react`: optional ESLint plugins.
 - `density-ui/stylelint`: optional Stylelint plugin.
 
-The React ESLint rule `no-interactive-card-content` rejects nested controls in CheckboxCards and RadioCards item labels. Enable it as an error in consumer ESLint configurations. It follows inline content and local constants, including import aliases and namespaces. Custom component internals, imported content, and dynamic expressions require caller review.
+The React ESLint rule `no-interactive-card-content` rejects nested controls in CheckboxCards and RadioCards item titles, subtitles, and custom content. Enable it as an error in consumer ESLint configurations. It follows inline content and local constants, including import aliases and namespaces. Custom component internals, imported content, and dynamic expressions require caller review.
 
 Tool consumers install the compatible ESLint/Stylelint peer shown in `package.json`; applications do not need them. Metadata and tooling load only through their own entrypoints and can run in Node without a DOM or CSS loader.
 
@@ -61,6 +61,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 
 ## Migrating older checkouts
 
+- Replace card item labels with either a built-in title and optional subtitle, or custom content. These modes are mutually exclusive; custom content owns its layout and typography. Checkbox and radio group item labels remain unchanged.
 - Replace `NumberAnimation` with `Stat` using its `value`, `animate`, and `animationKey` props. Replace `TextAnimation` with `Text`, passing its former `text` as children and keeping `animate` and `animationKey`. The standalone components and prop types have been removed. Animation remains off by default and replays on mount or key changes; content updates alone render immediately.
 - Replace `Label` with `Text` and rename its associated types to `TextProps`, `TextEmphasis`, and `TextHoverVisibility`. Text keeps the same rendering and props; the old component exports have been removed.
 - Replace the side-effect `density-css` import with `density-ui/core.css`; React applications also import `density-ui/react.css` explicitly after it.
@@ -80,7 +81,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - ResizeRail gallery examples place each rail between bounded adjacent panels so both orientations remain visible in context; the rail remains a decorative affordance.
 - Separator gallery examples place each divider between two loading placeholders, arranged along the axis the divider separates.
 - ScrollArea gallery examples have a bounded viewport and content that overflows along the demonstrated axes, including horizontal and both-axis scrolling.
-- CheckboxCards and RadioCards provide separate selectable-card collections with rich item labels, optional indicators, shared size and depth, and a row count. Cards fill across before continuing down. Their gallery pages show interactive selection and disabled options.
+- CheckboxCards and RadioCards provide separate selectable-card collections with built-in titles and subtitles or custom content, optional indicators, shared size and depth, and a row count. Cards fill across before continuing down. Their gallery pages show interactive selection, disabled options, and icon-based custom layouts.
 - Use CheckboxGroup and RadioGroup for standard controls. Their former `card` option has moved to CheckboxCards and RadioCards; set `showIndicator` to retain the visible control.
 - Input, Textarea, ChatInput, Combobox, Field, and Command gallery pages compare prefilled text, placeholder text, and empty entry.
 - Input and NumberInput gallery examples show content at the start and end of the field. NumberInput supports numeric editing and arrow-key adjustments, with optional display units alongside the value.
@@ -91,7 +92,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - Text-entry controls use primary emphasis when no emphasis scope is present; ancestor emphasis still applies unless the control overrides it.
 - In dark mode, primary and secondary text-entry controls share a filled surface without a visible border. In light mode, primary has a light surface and border; secondary has a subtle fill without a visible border. Keyboard focus retains a visible indicator.
 - Core owns the shared token and attribute contract and stays framework-independent and icon-free. Component anatomy CSS stays local until multiple consumers justify a durable shared attribute.
-- Supporting text uses one lower neutral contrast step than its main text: primary to secondary, secondary to tertiary, and tertiary stays tertiary. Heading subtitles inherit their emphasis context; ChatMessage footers, ListItem subtitles, Toast subtitles, and Field hints use the same relationship while preserving each component’s main-text color. Disabled ListItem text shares the disabled foreground, status Toast text shares the status foreground, and Field errors retain destructive color.
+- Supporting text uses one lower neutral contrast step than its main text: primary to secondary, secondary to tertiary, and tertiary stays tertiary. Heading subtitles inherit their emphasis context; ChatMessage footers, ListItem subtitles, checkbox and radio subtitles (including cards), Toast subtitles, and Field hints use the same relationship while preserving each component’s main-text color. Disabled ListItem text shares the disabled foreground, status Toast text shares the status foreground, and Field errors retain destructive color.
 - Built-in chevrons in Select, Accordion, Tree, Breadcrumb, Pagination, and ScrollArea use the theme’s step-down color. Primary Select triggers and disabled controls with a dedicated foreground use their control foreground.
 - Standalone icons that follow the text color use the step-down color in Accordion, Alert, Heading, ListItem, Navigation, Tabs, Timeline, Toast, and Tree slots. Status and control states with their own icon foreground preserve that contrast.
 - DropdownMenu provides actions, native links, separators, and nested menus from a caller-owned trigger. It shares ListItem presentation and leading/trailing row slots with ContextMenu and Command while keeping menu behavior separate. See [DropdownMenu](src/react/components/DropdownMenu/README.md).

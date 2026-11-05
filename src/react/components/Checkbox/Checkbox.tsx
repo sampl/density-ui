@@ -4,6 +4,7 @@ import type { DensityEmphasis, DensitySize } from "../../../core/index";
 import { Checkmark } from "./Checkmark";
 import { Field, type FieldOrientation } from "../Field/Field";
 import "./Checkbox.css";
+import "../../shared/choiceText.css";
 
 export type CheckboxEmphasis = DensityEmphasis;
 export type CheckboxSize = DensitySize;
@@ -12,6 +13,7 @@ export type CheckboxProps = React.ComponentPropsWithoutRef<
   typeof BaseCheckbox.Root
 > & {
   label?: React.ReactNode;
+  subtitle?: React.ReactNode;
   hint?: React.ReactNode;
   errorMessage?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
@@ -25,6 +27,7 @@ export const Checkbox = React.forwardRef<
 >((props, ref) => {
   const {
     children,
+    subtitle,
     label,
     hint,
     errorMessage,
@@ -44,6 +47,7 @@ export const Checkbox = React.forwardRef<
       className={rootClassName}
       data-dn-emphasis={emphasis}
       data-dn-size={size}
+      data-dn-choice-has-subtitle={subtitle != null ? "" : undefined}
       {...rootProps}
     >
       <span
@@ -56,7 +60,12 @@ export const Checkbox = React.forwardRef<
           <Checkmark />
         </BaseCheckbox.Indicator>
       </span>
-      {children ? (
+      {subtitle != null ? (
+        <span className="dn-base-ui-checkbox-label dn-base-ui-choice-text">
+          <span>{children}</span>
+          <span className="dn-base-ui-choice-subtitle">{subtitle}</span>
+        </span>
+      ) : children ? (
         <span className="dn-base-ui-checkbox-label">{children}</span>
       ) : null}
     </BaseCheckbox.Root>

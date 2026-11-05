@@ -5,6 +5,8 @@ description: Use Density's Base UI checkbox wrapper.
 
 import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
 
+import CheckboxSubtitleExample from "@/components/examples/components/checkbox/CheckboxSubtitleExample";
+import checkboxSubtitleExampleCode from "@/components/examples/components/checkbox/CheckboxSubtitleExample.tsx?raw";
 import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
 import CheckboxExample from "@/components/examples/components/checkbox/CheckboxExample";
@@ -35,6 +37,15 @@ Checkbox renders Base UI's checkbox root and indicator from one component.
 </InteractiveExampleWrapper>
 
 <CodeBlock code={checkboxExampleCode} />
+
+## Subtitle
+
+Pass `subtitle` below the main checkbox text. Subtitles wrap and use a smaller size and lower contrast, following ListItem styling.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxSubtitleExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxSubtitleExampleCode} />
 
 ## Label
 

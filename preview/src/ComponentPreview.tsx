@@ -69,13 +69,18 @@ export function ComponentPreview({ id }: { id: string }) {
         const hasFramedTextInstances =
           id === "number-input" ||
           (id === "input" && variant.label === "Add-ons");
-        const instanceWidth = hasLeadingIconInstances
-          ? "24rem"
-          : hasScrollAreaInstances
-            ? "18rem"
-            : hasFramedTextInstances
-              ? "12rem"
-              : undefined;
+        const instanceWidth =
+          variant.label === "subtitle"
+            ? hasWideInstances
+              ? "32rem"
+              : "18rem"
+            : hasLeadingIconInstances
+              ? "24rem"
+              : hasScrollAreaInstances
+                ? "18rem"
+                : hasFramedTextInstances
+                  ? "12rem"
+                  : undefined;
         const isChoiceCardPreview =
           id === "checkbox-cards" || id === "radio-cards";
 
@@ -239,21 +244,17 @@ function ChoiceCardPreview({
 }: { radio: boolean } & Partial<CheckboxCardsProps & RadioCardsProps>) {
   const [checkedValues, setCheckedValues] = React.useState(["first"]);
   const [radioValue, setRadioValue] = React.useState<unknown>("first");
-  const items = selectionItems.map((item) => ({
+  const items = selectionItems.map(({ label, ...item }) => ({
     ...item,
-    label: (
-      <View gap="xs" padding={false}>
-        <Text title>{item.label}</Text>
-        <Text emphasis="secondary">Workspace option</Text>
-      </View>
-    ),
+    title: label,
+    subtitle: "Workspace option",
   }));
 
   return radio ? (
     <RadioCards
       aria-label="Options"
       {...props}
-      items={items}
+      items={props.items ?? items}
       value={radioValue}
       onValueChange={setRadioValue}
     />
@@ -261,7 +262,7 @@ function ChoiceCardPreview({
     <CheckboxCards
       aria-label="Options"
       {...props}
-      items={items}
+      items={props.items ?? items}
       value={checkedValues}
       onValueChange={setCheckedValues}
     />

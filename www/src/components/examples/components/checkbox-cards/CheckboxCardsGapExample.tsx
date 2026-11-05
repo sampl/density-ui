@@ -2,9 +2,9 @@ import { useState } from "react";
 import { CheckboxCards, Text, View } from "density-ui/react";
 
 const items = [
-  { value: "research", label: "Research" },
-  { value: "design", label: "Design" },
-  { value: "launch", label: "Launch", disabled: true },
+  { value: "research", title: "Research" },
+  { value: "design", title: "Design" },
+  { value: "launch", title: "Launch", disabled: true },
 ];
 
 export default function CheckboxCardsGapExample() {

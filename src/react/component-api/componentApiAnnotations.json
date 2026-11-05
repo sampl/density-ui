@@ -1003,7 +1003,7 @@
   "CheckboxCards": {
     "props": {
       "items": {
-        "description": "Cards with unique values, rich React labels, optional disabled states, and accessible names. Keep independently interactive controls outside card content."
+        "description": "Cards with unique values and either a built-in title with optional subtitle or custom content, plus optional disabled states and accessible names. Custom content owns its layout and styling. Keep independently interactive controls outside cards."
       },
       "showIndicator": {
         "description": "Shows the decorative checkbox or radio indicator. Defaults to false. Selection and keyboard focus remain visible on the card."
@@ -1040,7 +1040,7 @@
   "RadioCards": {
     "props": {
       "items": {
-        "description": "Cards with unique values, rich React labels, optional disabled states, and accessible names. Keep independently interactive controls outside card content."
+        "description": "Cards with unique values and either a built-in title with optional subtitle or custom content, plus optional disabled states and accessible names. Custom content owns its layout and styling. Keep independently interactive controls outside cards."
       },
       "showIndicator": {
         "description": "Shows the decorative checkbox or radio indicator. Defaults to false. Selection and keyboard focus remain visible on the card."

@@ -3,6 +3,10 @@ title: RadioCards
 description: Choose one option using selectable cards with custom content.
 ---
 
+import RadioCardsContentExample from "@/components/examples/components/radio-cards/RadioCardsContentExample";
+import radioCardsContentExampleCode from "@/components/examples/components/radio-cards/RadioCardsContentExample.tsx?raw";
+import RadioCardsSubtitleExample from "@/components/examples/components/radio-cards/RadioCardsSubtitleExample";
+import radioCardsSubtitleExampleCode from "@/components/examples/components/radio-cards/RadioCardsSubtitleExample.tsx?raw";
 import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
 import DocsTabs from "../../../components/docs/DocsTabs.astro";
@@ -30,7 +34,7 @@ import radioCardsFieldOrientationExampleCode from "@/components/examples/compone
 
 # RadioCards
 
-Choose one option from a set of cards. Each item accepts a React node as its label, including text, icons, images, and composed layouts. Set an item’s accessible name when its content needs a shorter or clearer label. Keep independently interactive controls outside the selectable card.
+Choose one option from a set of cards. Set each item’s `title` and optional `subtitle` for built-in text styling, or `content` for a custom layout. These modes are mutually exclusive. Custom content owns its layout and typography. Keep independently interactive controls outside the selectable card.
 
 <DocsTabs>
 <Fragment slot="documentation">
@@ -38,6 +42,24 @@ Choose one option from a set of cards. Each item accepts a React node as its lab
   <RadioCardsExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={radioCardsExampleCode} />
+
+## Subtitle
+
+Set `subtitle` on a built-in item to add supporting text below its title. Subtitles wrap and use a smaller size and lower contrast, following ListItem styling.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RadioCardsSubtitleExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={radioCardsSubtitleExampleCode} />
+
+## Content
+
+Use `content` instead of `title` and `subtitle` for icons, images, or composed layouts. Supply the content’s text styling and spacing explicitly. Set an accessible name when custom content needs a shorter or clearer label.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RadioCardsContentExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={radioCardsContentExampleCode} />
 
 ## Show indicator
 
@@ -86,7 +108,7 @@ Size scopes the entire collection, including spacing, indicators, and content. O
 
 ## Label
 
-The group label describes the collection. Each item label supplies its card content.
+The group label describes the collection. Each item supplies either a title with an optional subtitle or custom content.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <RadioCardsLabelExample client:load />

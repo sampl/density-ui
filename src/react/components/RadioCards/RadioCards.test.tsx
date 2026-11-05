@@ -16,8 +16,8 @@ describe("RadioCards", () => {
           value="first"
           onValueChange={onValueChange}
           items={[
-            { value: "first", label: "First" },
-            { value: "second", label: "Second", [state]: false },
+            { value: "first", title: "First" },
+            { value: "second", title: "Second", [state]: false },
           ]}
         />,
       );
@@ -39,7 +39,7 @@ describe("RadioCards", () => {
           items={[
             {
               value: "first",
-              label: (
+              content: (
                 <div>
                   <strong>First</strong>
                   <p>Details</p>
@@ -47,8 +47,8 @@ describe("RadioCards", () => {
               ),
               "aria-label": "First",
             },
-            { value: "disabled", label: "Disabled", disabled: true },
-            { value: "last", label: "Last" },
+            { value: "disabled", title: "Disabled", disabled: true },
+            { value: "last", title: "Last" },
           ]}
         />
       );
@@ -86,8 +86,8 @@ describe("RadioCards", () => {
           size="lg"
           depth="4"
           items={[
-            { value: "basic", label: "Basic" },
-            { value: "pro", label: "Pro" },
+            { value: "basic", title: "Basic" },
+            { value: "pro", title: "Pro" },
           ]}
         />
       </form>,

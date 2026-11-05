@@ -3,6 +3,8 @@ title: RadioGroup
 description: Use Density's Base UI radio group wrapper.
 ---
 
+import RadioGroupSubtitleExample from "@/components/examples/components/radio-group/RadioGroupSubtitleExample";
+import radioGroupSubtitleExampleCode from "@/components/examples/components/radio-group/RadioGroupSubtitleExample.tsx?raw";
 import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
 import RadioExample from "@/components/examples/components/radio-group/RadioExample";
@@ -34,6 +36,15 @@ RadioGroup composes Base UI's radio group, root, and indicator with Density cont
 <CodeBlock code={radioExampleCode} />
 
 Use [RadioCards](/docs/components/radio-cards/) for selectable cards with custom content.
+
+## Subtitle
+
+Set `subtitle` on an item to add supporting text below its label. Subtitles wrap and use a smaller size and lower contrast, following ListItem styling.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RadioGroupSubtitleExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={radioGroupSubtitleExampleCode} />
 
 ## Label and hint
 

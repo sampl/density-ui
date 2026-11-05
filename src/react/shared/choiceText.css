@@ -1,0 +1,28 @@
+.dn-base-ui-choice-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 0.125rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.dn-base-ui-choice-subtitle {
+  color: var(--dn-color-text-step-down);
+  font-size: var(--dn-size-step-down-font);
+  line-height: var(--dn-size-step-down-line);
+}
+
+/* Center the indicator on the first text line, even when the content wraps. */
+[data-dn-choice-has-subtitle]
+  > :is(.dn-base-ui-checkbox-control, .dn-base-ui-radio-control) {
+  align-self: start;
+  margin-block-start: max(
+    0px,
+    calc((var(--dn-size-current-line) - var(--dn-size-current-font) * 1.08) / 2)
+  );
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-choice-subtitle {
+  color: var(--dn-color-debug) !important;
+}

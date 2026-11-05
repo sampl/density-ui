@@ -37,6 +37,21 @@
   gap: var(--dn-size-current-gap);
 }
 
+/* Card titles use a tighter line height than standard choice labels. */
+[data-dn-choice-card][data-dn-choice-has-title]
+  > :is(.dn-base-ui-checkbox-control, .dn-base-ui-radio-control) {
+  margin-block-start: max(
+    0px,
+    calc(
+      (
+          var(--dn-size-current-font) * var(--dn-size-current-title-line) -
+            var(--dn-size-current-font) * 1.08
+        ) /
+        2
+    )
+  );
+}
+
 .dn-base-ui-choice-card-content {
   min-width: 0;
   overflow-wrap: anywhere;

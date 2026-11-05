@@ -18,8 +18,8 @@
 
 .onboarding-wizard .onboarding-wizard-panel {
   display: grid;
-  grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.6fr);
-  max-width: 53rem;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  max-width: 68rem;
   border-radius: var(--dn-radius-2xl);
 }
 
@@ -73,8 +73,8 @@
 
 .onboarding-wizard .onboarding-wizard-choice-content {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   gap: var(--dn-size-current-gap);
 }
 
@@ -103,5 +103,12 @@
   .onboarding-wizard .onboarding-wizard-sidebar {
     border-inline-end: 0;
     border-bottom: 1px solid var(--dn-color-border);
+  }
+}
+
+@container (max-width: 34rem) {
+  .onboarding-wizard .onboarding-wizard-choices {
+    /* Override the row-count layout when two cards no longer fit. */
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 }

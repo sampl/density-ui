@@ -9,6 +9,7 @@ import {
 } from "../../shared/choiceCard";
 import { Checkmark } from "../Checkbox/Checkmark";
 import { Field, type FieldOrientation } from "../Field/Field";
+import { Text } from "../Text/Text";
 import "../Checkbox/Checkbox.css";
 
 export type CheckboxCardsItem = ChoiceCardItem &
@@ -76,16 +77,20 @@ export const CheckboxCards = React.forwardRef<
       data-dn-gap={gap}
       style={choiceCardsStyle(items.length, rows, style)}
     >
-      {items.map(
-        ({
-          label: content,
+      {items.map((choice) => {
+        const {
+          title,
+          content,
+          subtitle,
           disabled: itemDisabled,
           readOnly: itemReadOnly,
           required: itemRequired,
           name: itemName,
           form: itemForm,
           ...item
-        }) => (
+        } = choice;
+        const hasCustomContent = content !== undefined;
+        return (
           <BaseCheckbox.Root
             {...item}
             {...choiceCardAttributes}
@@ -93,6 +98,10 @@ export const CheckboxCards = React.forwardRef<
             render={<div />}
             className="dn-base-ui-choice-card"
             data-dn-depth={depth}
+            data-dn-choice-has-title={hasCustomContent ? undefined : ""}
+            data-dn-choice-has-subtitle={
+              !hasCustomContent && subtitle != null ? "" : undefined
+            }
             data-dn-show-indicator={showIndicator ? "" : undefined}
             disabled={disabled || itemDisabled}
             readOnly={readOnly || itemReadOnly}
@@ -112,10 +121,23 @@ export const CheckboxCards = React.forwardRef<
                 </BaseCheckbox.Indicator>
               </span>
             ) : null}
-            <div className="dn-base-ui-choice-card-content">{content}</div>
+            {hasCustomContent ? (
+              <div className="dn-base-ui-choice-card-content">{content}</div>
+            ) : subtitle != null ? (
+              <div className="dn-base-ui-choice-card-content dn-base-ui-choice-text">
+                <Text as="div" title>
+                  {title}
+                </Text>
+                <div className="dn-base-ui-choice-subtitle">{subtitle}</div>
+              </div>
+            ) : (
+              <Text as="div" title className="dn-base-ui-choice-card-content">
+                {title}
+              </Text>
+            )}
           </BaseCheckbox.Root>
-        ),
-      )}
+        );
+      })}
     </BaseCheckboxGroup>
   );
 

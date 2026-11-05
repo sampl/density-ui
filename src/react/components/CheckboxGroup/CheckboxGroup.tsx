@@ -9,6 +9,7 @@ import "./CheckboxGroup.css";
 export type CheckboxGroupItem = {
   value: string;
   label: React.ReactNode;
+  subtitle?: React.ReactNode;
   disabled?: boolean;
 };
 
@@ -24,6 +25,7 @@ export type CheckboxGroupProps = React.ComponentPropsWithoutRef<
   checkboxProps?: Omit<
     CheckboxProps,
     | "value"
+    | "subtitle"
     | "children"
     | "label"
     | "hint"
@@ -66,6 +68,7 @@ export const CheckboxGroup = React.forwardRef<
             value={item.value}
             disabled={item.disabled}
             {...checkboxProps}
+            subtitle={item.subtitle}
             size={checkboxProps?.["size"] ?? size}
           >
             {item.label}

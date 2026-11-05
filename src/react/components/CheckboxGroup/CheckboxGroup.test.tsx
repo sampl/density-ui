@@ -11,6 +11,11 @@ import {
 } from "../../index";
 import { densityItems } from "../../test/componentFixtures";
 
+const densityCardItems = densityItems.map(({ label, ...item }) => ({
+  ...item,
+  title: label,
+}));
+
 describe("CheckboxGroup", () => {
   it("uses red labels and card outlines for all choice states in debug mode", () => {
     const style = document.createElement("style");
@@ -29,8 +34,8 @@ describe("CheckboxGroup", () => {
           <Checkbox label="Horizontal field" fieldOrientation="horizontal">
             Control label
           </Checkbox>
-          <CheckboxCards items={densityItems} value={["compact"]} />
-          <RadioCards items={densityItems} value="compact" />
+          <CheckboxCards items={densityCardItems} value={["compact"]} />
+          <RadioCards items={densityCardItems} value="compact" />
         </>,
       );
 
@@ -95,7 +100,7 @@ describe("CheckboxGroup", () => {
     render(
       <CheckboxCards
         aria-label="Selectable phases"
-        items={densityItems}
+        items={densityCardItems}
         value={["disabled"]}
         onValueChange={onValueChange}
       />,

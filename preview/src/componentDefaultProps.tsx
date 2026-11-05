@@ -126,6 +126,15 @@ export default function getComponentDefaultProps(
         title: "Share",
       };
     case "radio-cards":
+      return {
+        "aria-label": "Options",
+        items: selectionItems.map(({ label, ...item }) => ({
+          ...item,
+          title: label,
+        })),
+        value: "first",
+        onValueChange: onChange,
+      };
     case "radio-group":
       return {
         "aria-label": "Options",
@@ -161,6 +170,15 @@ export default function getComponentDefaultProps(
     case "checkbox":
       return { checked: true, onCheckedChange: onChange, children: "Enabled" };
     case "checkbox-cards":
+      return {
+        "aria-label": "Options",
+        items: selectionItems.map(({ label, ...item }) => ({
+          ...item,
+          title: label,
+        })),
+        value: ["first"],
+        onValueChange: onChange,
+      };
     case "checkbox-group":
       return {
         "aria-label": "Options",

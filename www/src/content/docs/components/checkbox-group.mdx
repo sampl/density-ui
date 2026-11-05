@@ -5,6 +5,8 @@ description: Use Density's Base UI checkbox group wrapper.
 
 import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
 
+import CheckboxGroupSubtitleExample from "@/components/examples/components/checkbox-group/CheckboxGroupSubtitleExample";
+import checkboxGroupSubtitleExampleCode from "@/components/examples/components/checkbox-group/CheckboxGroupSubtitleExample.tsx?raw";
 import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
 import CheckboxGroupCheckboxPropsExample from "@/components/examples/components/checkbox-group/CheckboxGroupCheckboxPropsExample";
@@ -37,6 +39,15 @@ CheckboxGroup wraps Base UI's checkbox group and coordinates a set of Checkbox c
 <CodeBlock code={checkboxGroupExampleCode} />
 
 Use [CheckboxCards](/docs/components/checkbox-cards/) for selectable cards with custom content.
+
+## Subtitle
+
+Set `subtitle` on an item to add supporting text below its label. Subtitles wrap and use a smaller size and lower contrast, following ListItem styling.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxGroupSubtitleExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxGroupSubtitleExampleCode} />
 
 ## Label
 

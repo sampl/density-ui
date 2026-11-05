@@ -2,12 +2,12 @@ import { useState } from "react";
 import { RadioCards, Text, View } from "density-ui/react";
 
 const items = [
-  { value: "research", label: "Research" },
-  { value: "design", label: "Design" },
-  { value: "build", label: "Build" },
-  { value: "review", label: "Review" },
-  { value: "test", label: "Test" },
-  { value: "launch", label: "Launch", disabled: true },
+  { value: "research", title: "Research" },
+  { value: "design", title: "Design" },
+  { value: "build", title: "Build" },
+  { value: "review", title: "Review" },
+  { value: "test", title: "Test" },
+  { value: "launch", title: "Launch", disabled: true },
 ];
 
 export default function RadioCardsRowsExample() {

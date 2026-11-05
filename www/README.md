@@ -46,7 +46,9 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 - Example components live in `src/components/examples`, split into `styles` for raw Density CSS style demos and `components` for `density-ui/react` component docs.
 - Component demos live in a kebab-case folder named for their documented component, while reusable chart data lives in `components/charts`.
 - DropdownMenu documents actions, native links, nested menus, row slots, semantic colors, and placement. Its rows share visual conventions and slot names with ContextMenu and Command.
-- CheckboxCards and RadioCards document rich item content, optional indicators, row counts, gap, depth, size, and field wrappers. Their default indicators are hidden; the standard CheckboxGroup and RadioGroup pages link to these separate card components.
+- Checkbox, CheckboxGroup, RadioGroup, CheckboxCards, and RadioCards document wrapping subtitles below the main option text with smaller, lower-contrast styling.
+- CheckboxCards and RadioCards document built-in titles and subtitles, custom content, optional indicators, row counts, gap, depth, size, and field wrappers. Their default indicators are hidden; the standard CheckboxGroup and RadioGroup pages link to these separate card components.
+- Card examples use mutually exclusive built-in title/subtitle and custom content modes. Custom content includes icons and supplies its own layout and text styling so it is visibly distinct from the built-in treatment. CheckboxCards custom content places large icons above the text.
 - Canvas opens with a layer selector at the upper left and grouped zoom controls at the lower right of a dotted surface. Its overlay demo shows a button at all nine positions.
 - Examples use `View` directly for left-aligned columns and centered wrapping rows; specialized layouts stay local to the example.
 - The Introduction uses focused, stacked component examples: equivalent toolbars across the size scale, simple form groups across emphasis levels, and semantic-color toolbars for normal, destructive, warning, and success states.

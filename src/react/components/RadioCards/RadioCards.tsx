@@ -8,6 +8,7 @@ import {
   type ChoiceCardsLayoutProps,
 } from "../../shared/choiceCard";
 import { Field, type FieldOrientation } from "../Field/Field";
+import { Text } from "../Text/Text";
 import "../RadioGroup/RadioGroup.css";
 
 export type RadioCardsItem = ChoiceCardItem &
@@ -68,14 +69,18 @@ export const RadioCards = React.forwardRef<
       data-dn-gap={gap}
       style={choiceCardsStyle(items.length, rows, style)}
     >
-      {items.map(
-        ({
-          label: content,
+      {items.map((choice) => {
+        const {
+          title,
+          content,
+          subtitle,
           disabled: itemDisabled,
           readOnly: itemReadOnly,
           required: itemRequired,
           ...item
-        }) => (
+        } = choice;
+        const hasCustomContent = content !== undefined;
+        return (
           <BaseRadio.Root
             {...item}
             {...choiceCardAttributes}
@@ -83,6 +88,10 @@ export const RadioCards = React.forwardRef<
             render={<div />}
             className="dn-base-ui-choice-card"
             data-dn-depth={depth}
+            data-dn-choice-has-title={hasCustomContent ? undefined : ""}
+            data-dn-choice-has-subtitle={
+              !hasCustomContent && subtitle != null ? "" : undefined
+            }
             data-dn-show-indicator={showIndicator ? "" : undefined}
             disabled={disabled || itemDisabled}
             readOnly={readOnly || itemReadOnly}
@@ -101,10 +110,23 @@ export const RadioCards = React.forwardRef<
                 />
               </span>
             ) : null}
-            <div className="dn-base-ui-choice-card-content">{content}</div>
+            {hasCustomContent ? (
+              <div className="dn-base-ui-choice-card-content">{content}</div>
+            ) : subtitle != null ? (
+              <div className="dn-base-ui-choice-card-content dn-base-ui-choice-text">
+                <Text as="div" title>
+                  {title}
+                </Text>
+                <div className="dn-base-ui-choice-subtitle">{subtitle}</div>
+              </div>
+            ) : (
+              <Text as="div" title className="dn-base-ui-choice-card-content">
+                {title}
+              </Text>
+            )}
           </BaseRadio.Root>
-        ),
-      )}
+        );
+      })}
     </BaseRadioGroup>
   );
 

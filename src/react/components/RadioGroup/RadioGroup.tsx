@@ -4,6 +4,7 @@ import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import type { DensityEmphasis, DensitySize } from "../../../core/index";
 import { Field, type FieldOrientation } from "../Field/Field";
 import "./RadioGroup.css";
+import "../../shared/choiceText.css";
 import "../CheckboxGroup/CheckboxGroup.css";
 
 export type RadioEmphasis = DensityEmphasis;
@@ -12,6 +13,7 @@ export type RadioSize = DensitySize;
 export type RadioItem = {
   value: string;
   label: React.ReactNode;
+  subtitle?: React.ReactNode;
   disabled?: boolean;
 };
 
@@ -61,6 +63,7 @@ export const RadioGroup = React.forwardRef<
           disabled={item.disabled}
           data-dn-emphasis={emphasis}
           data-dn-size={size}
+          data-dn-choice-has-subtitle={item.subtitle != null ? "" : undefined}
         >
           <span
             aria-hidden
@@ -73,7 +76,16 @@ export const RadioGroup = React.forwardRef<
               data-dn-radius="full"
             />
           </span>
-          <span className="dn-base-ui-radio-label">{item.label}</span>
+          {item.subtitle != null ? (
+            <span className="dn-base-ui-radio-label dn-base-ui-choice-text">
+              <span>{item.label}</span>
+              <span className="dn-base-ui-choice-subtitle">
+                {item.subtitle}
+              </span>
+            </span>
+          ) : (
+            <span className="dn-base-ui-radio-label">{item.label}</span>
+          )}
         </BaseRadio.Root>
       ))}
     </BaseRadioGroup>

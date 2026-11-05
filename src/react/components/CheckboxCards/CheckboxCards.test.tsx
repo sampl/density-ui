@@ -15,7 +15,7 @@ describe("CheckboxCards", () => {
         items={[
           {
             value: "projects",
-            label: (
+            content: (
               <div>
                 <strong>Projects</strong>
                 <p>Plan work</p>
@@ -24,7 +24,7 @@ describe("CheckboxCards", () => {
             "aria-label": "Projects",
             "aria-describedby": "project-detail",
           },
-          { value: "disabled", label: "Disabled", disabled: true },
+          { value: "disabled", title: "Disabled", disabled: true },
         ]}
         value={["disabled"]}
         onValueChange={onValueChange}
@@ -59,8 +59,8 @@ describe("CheckboxCards", () => {
             onValueChange={setValue}
             showIndicator
             items={[
-              { value: "saved", label: "Saved", readOnly: true },
-              { value: "new", label: "New" },
+              { value: "saved", title: "Saved", readOnly: true },
+              { value: "new", title: "New" },
             ]}
           />
         </form>
@@ -102,7 +102,7 @@ describe("CheckboxCards", () => {
           {...{ [state]: true }}
           value={[]}
           onValueChange={onValueChange}
-          items={[{ value: "option", label: "Option", [state]: false }]}
+          items={[{ value: "option", title: "Option", [state]: false }]}
         />,
       );
       await user.click(screen.getByRole("checkbox", { name: "Option" }));
@@ -121,7 +121,7 @@ describe("CheckboxCards", () => {
           gap="lg"
           items={Array.from({ length: 5 }, (_, index) => ({
             value: String(index),
-            label: String(index),
+            title: String(index),
           }))}
         />,
       );

@@ -559,11 +559,12 @@ test("onboarding wizard shows the third step and workspace choices", () => {
     ["Manage projects", "Share knowledge"],
   );
   assert.equal(choices.length, 7);
-  assert.equal(goals.getAttribute("data-dn-size"), "xl");
+  assert.equal(goals.getAttribute("data-dn-size"), "md");
+  assert.equal(goals.style.gridTemplateColumns, "repeat(2, minmax(0, 1fr))");
   assert.equal(goals.querySelector(".dn-base-ui-checkbox-control"), null);
   for (const choice of choices) {
     assert.ok(choice.matches("[data-dn-choice-card]"));
-    assert.equal(choice.getAttribute("aria-readonly"), "true");
+    assert.notEqual(choice.getAttribute("aria-readonly"), "true");
     assert.ok(
       choice.querySelector(
         ".onboarding-wizard-choice-icon[aria-hidden='true']",

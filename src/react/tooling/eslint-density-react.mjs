@@ -146,7 +146,7 @@ const noInteractiveCardContent = {
     schema: [],
     messages: {
       interactive:
-        "Card content must be noninteractive. Move this control outside the CheckboxCards or RadioCards item label.",
+        "Card content must be noninteractive. Move this control outside the CheckboxCards or RadioCards item title, subtitle, or custom content.",
     },
   },
   create(context) {
@@ -254,7 +254,10 @@ const noInteractiveCardContent = {
         );
         if (items?.value?.type !== "JSXExpressionContainer") return;
         walk(items.value.expression, (child) => {
-          if (child.type === "Property" && propertyName(child) === "label")
+          if (
+            child.type === "Property" &&
+            ["title", "subtitle", "content"].includes(propertyName(child))
+          )
             inspectContent(child.value);
         });
       },

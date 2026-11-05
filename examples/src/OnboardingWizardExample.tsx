@@ -21,7 +21,7 @@ import {
   Target,
   Zap,
 } from "lucide-react";
-import { useId } from "react";
+import { useId, useState } from "react";
 
 const steps = [
   { title: "Your account", status: "complete" },
@@ -69,10 +69,12 @@ const choices = [
   },
 ];
 
-const selectedChoices = ["Manage projects", "Share knowledge"];
-
 export default function OnboardingWizardExample() {
   const titleId = useId();
+  const [selectedChoices, setSelectedChoices] = useState([
+    "Manage projects",
+    "Share knowledge",
+  ]);
 
   return (
     <Panel
@@ -187,21 +189,21 @@ export default function OnboardingWizardExample() {
                 aria-label="Workspace goals"
                 className="onboarding-wizard-choices"
                 value={selectedChoices}
-                rows={choices.length}
-                size="xl"
+                onValueChange={setSelectedChoices}
+                rows={4}
+                size="md"
                 showIndicator={false}
-                readOnly
                 items={choices.map(
                   ({ title, description, icon: Icon }, index) => ({
                     value: title,
                     "aria-label": title,
                     "aria-describedby": `${titleId}-choice-${index}`,
-                    label: (
+                    content: (
                       <span className="onboarding-wizard-choice-content">
                         <Icon
                           aria-hidden="true"
                           className="onboarding-wizard-choice-icon"
-                          size={20}
+                          size={32}
                         />
                         <span>
                           <Text title>{title}</Text>
@@ -209,7 +211,7 @@ export default function OnboardingWizardExample() {
                             id={`${titleId}-choice-${index}`}
                             className="onboarding-wizard-choice-description"
                             emphasis="ghost-secondary"
-                            size="md"
+                            size="sm"
                           >
                             {description}
                           </Text>

@@ -52,7 +52,9 @@ describe("RadioGroup", () => {
   it("renders option cards and skips disabled options during keyboard navigation", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
-    const [compactItem, comfortableItem, disabledItem] = densityItems;
+    const [compactItem, comfortableItem, disabledItem] = densityItems.map(
+      ({ label, ...item }) => ({ ...item, title: label }),
+    );
 
     function Example() {
       const [value, setValue] = useState<unknown>("compact");

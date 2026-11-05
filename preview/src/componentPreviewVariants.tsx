@@ -4,6 +4,7 @@ import {
   Text,
   Switch,
   Stat,
+  View,
   type SelectGroup,
   type TreeProps,
 } from "density-ui/react";
@@ -488,14 +489,103 @@ export function getComponentPreviewVariantRows(
       ],
     });
   if (id === "checkbox-cards" || id === "radio-cards")
+    rows.push(
+      {
+        label: "rows",
+        values: [
+          { label: "1", props: { rows: 1 } },
+          { label: "2", props: { rows: 2 } },
+          { label: "3", props: { rows: 3 } },
+        ],
+      },
+      {
+        label: "content",
+        values: [
+          {
+            label: "Custom layout",
+            props: {
+              items: selectionItems.map((item) => ({
+                value: item.value,
+                disabled: item.disabled,
+                content: (
+                  <View
+                    orientation={
+                      id === "checkbox-cards" ? "vertical" : "horizontal"
+                    }
+                    align="start"
+                    gap="sm"
+                    padding={false}
+                  >
+                    {id === "checkbox-cards"
+                      ? React.cloneElement(folderIcon, {
+                          width: 32,
+                          height: 32,
+                        })
+                      : folderIcon}
+                    <View gap="xs" padding={false}>
+                      <Text title>{item.label}</Text>
+                      <Text size="sm" emphasis="secondary">
+                        Custom workspace content
+                      </Text>
+                    </View>
+                  </View>
+                ),
+              })),
+            },
+          },
+        ],
+      },
+    );
+  if (
+    [
+      "checkbox",
+      "checkbox-group",
+      "radio-group",
+      "checkbox-cards",
+      "radio-cards",
+    ].includes(id)
+  ) {
+    const props =
+      id === "checkbox"
+        ? { subtitle: "Receive a weekly summary of workspace activity." }
+        : {
+            items: [
+              {
+                value: "first",
+                ...(id.endsWith("cards")
+                  ? { title: "Email" }
+                  : { label: "Email" }),
+                subtitle: "Receive a weekly summary of workspace activity.",
+              },
+              {
+                value: "second",
+                ...(id.endsWith("cards")
+                  ? { title: "Push" }
+                  : { label: "Push" }),
+                subtitle: "See updates on your device as they happen.",
+              },
+              {
+                value: "third",
+                ...(id.endsWith("cards") ? { title: "SMS" } : { label: "SMS" }),
+                subtitle: "Text message notifications are unavailable.",
+                disabled: true,
+              },
+            ],
+          };
     rows.push({
-      label: "rows",
-      values: [
-        { label: "1", props: { rows: 1 } },
-        { label: "2", props: { rows: 2 } },
-        { label: "3", props: { rows: 3 } },
-      ],
+      label: "subtitle",
+      values:
+        id === "checkbox-cards" || id === "radio-cards"
+          ? [
+              { label: "Without indicators", props },
+              {
+                label: "With indicators",
+                props: { ...props, showIndicator: true },
+              },
+            ]
+          : [{ label: "Supporting text", props }],
     });
+  }
   if (id === "canvas")
     rows.push({
       label: "Plain background",

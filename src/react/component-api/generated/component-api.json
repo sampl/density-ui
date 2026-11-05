@@ -759,7 +759,8 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
-        }
+        },
+        { "name": "subtitle", "required": false, "type": "React.ReactNode" }
       ],
       "passthrough": { "sources": ["native"] }
     },
@@ -799,7 +800,7 @@
           "name": "items",
           "required": true,
           "type": "CheckboxCardsItem[]",
-          "description": "Cards with unique values, rich React labels, optional disabled states, and accessible names. Keep independently interactive controls outside card content."
+          "description": "Cards with unique values and either a built-in title with optional subtitle or custom content, plus optional disabled states and accessible names. Custom content owns its layout and styling. Keep independently interactive controls outside cards."
         },
         { "name": "label", "required": false, "type": "React.ReactNode" },
         { "name": "name", "required": false, "type": "string" },
@@ -850,7 +851,7 @@
         {
           "name": "checkboxProps",
           "required": false,
-          "type": "Omit<CheckboxProps, \"children\" | \"label\" | \"value\" | \"hint\" | \"errorMessage\" | \"fieldOrientation\">"
+          "type": "Omit<CheckboxProps, \"children\" | \"subtitle\" | \"label\" | \"value\" | \"hint\" | \"errorMessage\" | \"fieldOrientation\">"
         },
         {
           "name": "errorMessage",
@@ -2620,7 +2621,7 @@
           "name": "items",
           "required": true,
           "type": "RadioCardsItem[]",
-          "description": "Cards with unique values, rich React labels, optional disabled states, and accessible names. Keep independently interactive controls outside card content."
+          "description": "Cards with unique values and either a built-in title with optional subtitle or custom content, plus optional disabled states and accessible names. Custom content owns its layout and styling. Keep independently interactive controls outside cards."
         },
         { "name": "label", "required": false, "type": "React.ReactNode" },
         {

@@ -1,6 +1,7 @@
 import type * as React from "react";
 import type { DensityDepth, DensityGap, DensitySize } from "../../core/index";
 import "./choiceCard.css";
+import "./choiceText.css";
 
 // cspell:ignore labelledby describedby
 export type ChoiceCardItem = Pick<
@@ -12,11 +13,13 @@ export type ChoiceCardItem = Pick<
   | "aria-description"
 > & {
   value: string;
-  label: React.ReactNode;
   disabled?: boolean;
   readOnly?: boolean;
   required?: boolean;
-};
+} & (
+    | { title: React.ReactNode; subtitle?: React.ReactNode; content?: never }
+    | { content: React.ReactNode; title?: never; subtitle?: never }
+  );
 
 export type ChoiceCardsLayoutProps = {
   depth?: DensityDepth;

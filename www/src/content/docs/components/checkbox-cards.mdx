@@ -3,6 +3,10 @@ title: CheckboxCards
 description: Choose any number of options using selectable cards with custom content.
 ---
 
+import CheckboxCardsContentExample from "@/components/examples/components/checkbox-cards/CheckboxCardsContentExample";
+import checkboxCardsContentExampleCode from "@/components/examples/components/checkbox-cards/CheckboxCardsContentExample.tsx?raw";
+import CheckboxCardsSubtitleExample from "@/components/examples/components/checkbox-cards/CheckboxCardsSubtitleExample";
+import checkboxCardsSubtitleExampleCode from "@/components/examples/components/checkbox-cards/CheckboxCardsSubtitleExample.tsx?raw";
 import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
 import DocsTabs from "../../../components/docs/DocsTabs.astro";
@@ -30,7 +34,7 @@ import checkboxCardsFieldOrientationExampleCode from "@/components/examples/comp
 
 # CheckboxCards
 
-Choose any number of options from a set of cards. Each item accepts a React node as its label, including text, icons, images, and composed layouts. Set an item’s accessible name when its content needs a shorter or clearer label. Keep independently interactive controls outside the selectable card.
+Choose any number of options from a set of cards. Set each item’s `title` and optional `subtitle` for built-in text styling, or `content` for a custom layout. These modes are mutually exclusive. Custom content owns its layout and typography. Keep independently interactive controls outside the selectable card.
 
 <DocsTabs>
 <Fragment slot="documentation">
@@ -38,6 +42,24 @@ Choose any number of options from a set of cards. Each item accepts a React node
   <CheckboxCardsExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={checkboxCardsExampleCode} />
+
+## Subtitle
+
+Set `subtitle` on a built-in item to add supporting text below its title. Subtitles wrap and use a smaller size and lower contrast, following ListItem styling.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxCardsSubtitleExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxCardsSubtitleExampleCode} />
+
+## Content
+
+Use `content` instead of `title` and `subtitle` for icons, images, or composed layouts. Supply the content’s text styling and spacing explicitly. Set an accessible name when custom content needs a shorter or clearer label.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CheckboxCardsContentExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxCardsContentExampleCode} />
 
 ## Show indicator
 
@@ -86,7 +108,7 @@ Size scopes the entire collection, including spacing, indicators, and content. O
 
 ## Label
 
-The group label describes the collection. Each item label supplies its card content.
+The group label describes the collection. Each item supplies either a title with an optional subtitle or custom content.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <CheckboxCardsLabelExample client:load />
