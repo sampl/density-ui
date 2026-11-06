@@ -13,4 +13,5 @@ Single-line text entry.
 - Text inset follows the control size and theme padding factor.
 - Use the start and end slots for icons, text, or controls within the input border. Slot content sits beside the editable text, and interactive elements keep their own keyboard focus.
 - Add-on text and icons that inherit the slot color use the theme’s next lower contrast step.
+- Debug mode colors inherited start and end slot text and icons red, including NumberInput add-ons and disabled fields. Nested controls retain their own explicit colors.
 - Inputs with add-ons retain a preferred editing width in content-sized layouts and can shrink in narrower containers. The editable input keeps a minimum width of two characters beside its add-ons.

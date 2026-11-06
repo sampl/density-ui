@@ -1,0 +1,137 @@
+import { readFileSync } from "node:fs";
+import postcss from "postcss";
+import { describe, expect, it } from "vitest";
+import { contrastRatio } from "../../src/theme/contrast.mjs";
+
+const themeTokens = (theme, mode) => {
+  const tokens = new Map();
+  const css = readFileSync(
+    new URL(`../../src/theme/themes/density-${theme}.css`, import.meta.url),
+    "utf8",
+  );
+  postcss.parse(css).walkRules((rule) => {
+    const dark = rule.selector.includes('data-dn-color-mode="dark"');
+    if (dark && mode !== "dark") return;
+    rule.walkDecls(({ prop, value }) => tokens.set(prop, value));
+  });
+  return tokens;
+};
+
+const palette = (theme, mode) => {
+  const tokens = themeTokens(theme, mode);
+  const color = (name) => {
+    const value = tokens.get(`--dn-color-${name}`);
+    const reference = /^var\(\s*--dn-color-([\w-]+)\s*\)$/.exec(value);
+    if (reference) return color(reference[1]);
+    expect(value).toMatch(/^#[\da-f]{6}$/i);
+    return value
+      .slice(1)
+      .match(/../g)
+      .map((channel) => Number.parseInt(channel, 16))
+      .concat(1);
+  };
+  return color;
+};
+
+it("uses Modern's proportional UI font while retaining Acid's explicit monospace font", () => {
+  const acid = themeTokens("acid", "light");
+  const modern = themeTokens("modern", "light");
+  expect(acid.get("--dn-font-family")).toBe(modern.get("--dn-font-family"));
+  expect(acid.get("--dn-font-family-mono")).toBe(
+    modern.get("--dn-font-family-mono"),
+  );
+  expect(acid.get("--dn-font-family")).not.toBe(
+    acid.get("--dn-font-family-mono"),
+  );
+});
+
+describe.each(["light", "dark"])("saturated palettes in %s mode", (mode) => {
+  it("uses green control surfaces and a visible green focus indicator in Acid", () => {
+    const tokens = themeTokens("acid", mode);
+    const color = palette("acid", mode);
+    const backgrounds = ["clickable-primary-disabled-background"];
+    for (const emphasis of ["secondary", "outline"]) {
+      for (const state of [
+        "normal",
+        "hover",
+        "focus",
+        "active",
+        "selected",
+        "selected-active",
+        "disabled",
+      ]) {
+        backgrounds.push(`clickable-${emphasis}-${state}-background`);
+      }
+    }
+    for (const token of backgrounds) {
+      if (tokens.get(`--dn-color-${token}`) === "transparent") continue;
+      const [red, green, blue] = color(token);
+      expect(green).toBeGreaterThan(red);
+      expect(green).toBeGreaterThan(blue);
+    }
+    const [red, green, blue] = color("focus");
+    expect(green).toBeGreaterThan(red);
+    expect(green).toBeGreaterThan(blue);
+    expect(
+      contrastRatio(color("focus"), color("surface")),
+    ).toBeGreaterThanOrEqual(3);
+    expect(
+      contrastRatio(
+        color("clickable-secondary-normal-foreground"),
+        color("clickable-secondary-normal-background"),
+      ),
+    ).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("keeps Modern red accents saturated and destructive actions readable", () => {
+    const color = palette("modern", mode);
+    for (const token of [
+      "destructive",
+      "destructive-foreground",
+      "chart-negative",
+      "debug",
+      "map-compass-north",
+    ]) {
+      const [red, green, blue] = color(token);
+      expect(red).toBeGreaterThanOrEqual(3 * Math.max(green, blue));
+    }
+    for (const emphasis of ["primary", "secondary"]) {
+      expect(
+        contrastRatio(
+          color(`clickable-destructive-${emphasis}-normal-foreground`),
+          color(`clickable-destructive-${emphasis}-normal-background`),
+        ),
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it("uses distinct fluorescent Acid chart colors and readable status actions", () => {
+    const color = palette("acid", mode);
+    const series = Array.from({ length: 6 }, (_, index) =>
+      color(`chart-series-${index + 1}`),
+    );
+    expect(new Set(series.map(String)).size).toBe(6);
+    for (const channels of [
+      ...series,
+      color("chart-positive"),
+      color("chart-negative"),
+    ]) {
+      const rgb = channels.slice(0, 3);
+      expect(Math.max(...rgb)).toBe(255);
+      expect(Math.max(...rgb) - Math.min(...rgb)).toBeGreaterThanOrEqual(235);
+    }
+    for (const status of ["success", "destructive"]) {
+      expect(
+        color(`chart-${status === "success" ? "positive" : "negative"}`),
+      ).toEqual(color(status));
+      for (const emphasis of ["primary", "secondary"]) {
+        expect(
+          contrastRatio(
+            color(`clickable-${status}-${emphasis}-normal-foreground`),
+            color(`clickable-${status}-${emphasis}-normal-background`),
+          ),
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+});

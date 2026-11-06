@@ -1,5 +1,6 @@
 import * as React from "react";
 import {
+  Button,
   Input,
   Text,
   Switch,
@@ -17,6 +18,7 @@ import { builtComponents } from "./componentIndex";
 type DocumentedProp = {
   name: string;
   values: Array<boolean | string>;
+  declaredDefault?: string;
 };
 
 const buttonColors = ["destructive", "warning", "success"] as const;
@@ -182,6 +184,7 @@ export const finitePreviewPropsByComponent = Object.fromEntries(
       component.props.map((prop): DocumentedProp => ({
         name: prop.name,
         values: getFinitePropValues(prop.values),
+        declaredDefault: prop.defaultValue,
       })),
     ]),
 );
@@ -203,6 +206,7 @@ function getFinitePropValues(
 export type ComponentPreviewVariant = {
   label: string;
   props: Record<string, unknown>;
+  isDefault?: boolean;
 };
 export type ComponentPreviewVariantRow = {
   label: string;
@@ -278,6 +282,96 @@ export function getComponentPreviewVariantRows(
   const rows: ComponentPreviewVariantRow[] = [
     { label: "Default", values: [{ label: "Default", props: {} }] },
   ];
+  if (id === "switch")
+    rows.push({
+      label: "Text labels",
+      values: [
+        { label: "With label", props: { children: "Enabled" } },
+        { label: "Without label", props: {} },
+      ],
+    });
+  if (id === "form-actions")
+    rows.push(
+      {
+        label: "Action emphasis",
+        values: buttonEmphases.map((emphasis) => ({
+          label: emphasis,
+          props: {
+            children: (
+              <>
+                <Button emphasis="secondary">Cancel</Button>
+                <Button emphasis={emphasis}>Save</Button>
+              </>
+            ),
+          },
+        })),
+      },
+      {
+        label: "Action colors",
+        values: buttonColors.map((color) => ({
+          label: color,
+          props: {
+            children: (
+              <>
+                <Button emphasis="secondary">Cancel</Button>
+                <Button color={color} emphasis="primary">
+                  Save
+                </Button>
+              </>
+            ),
+          },
+        })),
+      },
+      {
+        label: "Action states",
+        values: [
+          {
+            label: "Disabled",
+            props: {
+              children: (
+                <>
+                  <Button emphasis="secondary">Cancel</Button>
+                  <Button emphasis="primary" disabled>
+                    Save
+                  </Button>
+                </>
+              ),
+            },
+          },
+          {
+            label: "Working",
+            props: {
+              children: (
+                <>
+                  <Button emphasis="secondary">Cancel</Button>
+                  <Button emphasis="primary" working>
+                    Saving
+                  </Button>
+                </>
+              ),
+            },
+          },
+        ],
+      },
+      {
+        label: "Wrapping",
+        values: [
+          {
+            label: "Narrow action row",
+            props: {
+              style: { width: "10rem", maxWidth: "100%" },
+              children: (
+                <>
+                  <Button emphasis="secondary">Cancel</Button>
+                  <Button emphasis="secondary">Save draft</Button>
+                  <Button emphasis="primary">Publish</Button>
+                </>
+              ),
+            },
+          },
+        ],
+      },
+    );
   if (id === "window") {
     rows.push(
       {
@@ -1026,5 +1120,38 @@ export function getComponentPreviewVariantRows(
         })),
       })),
   );
-  return rows;
+  return rows.map((row) => {
+    const prop = finitePreviewPropsByComponent[id]?.find(
+      (candidate) => candidate.name.toLowerCase() === row.label.toLowerCase(),
+    );
+    const defaultValue = prop && getLiteralDefault(prop);
+    if (!prop || defaultValue === undefined) return row;
+    return {
+      ...row,
+      values: row.values.map((variant) => ({
+        ...variant,
+        isDefault:
+          variant.props[prop.name] !== undefined &&
+          String(variant.props[prop.name]) === String(defaultValue),
+      })),
+    };
+  });
+}
+
+function getLiteralDefault(
+  prop: DocumentedProp,
+): boolean | string | number | undefined {
+  if (prop.declaredDefault === undefined) return;
+  try {
+    const value: unknown = JSON.parse(prop.declaredDefault);
+    if (
+      typeof value === "string" ||
+      typeof value === "boolean" ||
+      typeof value === "number"
+    )
+      return value;
+  } catch {
+    // Editorial defaults can be unquoted finite values; expressions stay unresolved.
+    if (prop.values.includes(prop.declaredDefault)) return prop.declaredDefault;
+  }
 }

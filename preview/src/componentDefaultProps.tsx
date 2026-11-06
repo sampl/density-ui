@@ -246,6 +246,16 @@ export default function getComponentDefaultProps(
         hint: "Helpful hint",
         children: <Input value="Value" />,
       };
+    case "form-actions":
+      return {
+        style: { width: "20rem", maxWidth: "100%" },
+        children: (
+          <>
+            <Button emphasis="secondary">Cancel</Button>
+            <Button emphasis="primary">Save</Button>
+          </>
+        ),
+      };
     case "heading":
       return {
         title: "Component heading",
@@ -346,16 +356,27 @@ export default function getComponentDefaultProps(
         showValue: true,
       };
     case "switch":
-      return { checked: true, onCheckedChange: onChange, children: "Enabled" };
+      return {
+        checked: true,
+        onCheckedChange: onChange,
+        "aria-label": "Enabled",
+      };
     case "table":
       return {
         columns: [
           { key: "name", header: "Name" },
           { key: "value", header: "Value" },
+          { key: "status", header: "Status" },
         ],
         rows: [
-          { name: { content: "Alpha", padding: "lg" }, value: "24" },
-          { name: "Beta", value: "16" },
+          {
+            name: { content: "Alpha", padding: "lg" },
+            value: "24",
+            status: "Active",
+          },
+          { name: "Beta", value: "16", status: "Draft" },
+          { name: "Gamma", value: "32", status: "Active" },
+          { name: "Delta", value: "8", status: "Archived" },
         ],
       };
     case "tabs":

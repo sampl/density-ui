@@ -64,8 +64,8 @@ test("themes expose semantic status colors and clickables scope their use", asyn
   ]);
 
   assert.equal((theme.match(/--dn-color-destructive:/g) ?? []).length, 2);
-  assert.match(theme, /--dn-color-destructive: #dc2626;/);
-  assert.match(theme, /--dn-color-destructive: #f87171;/);
+  assert.match(theme, /--dn-color-destructive: #e60000;/);
+  assert.match(theme, /--dn-color-destructive: #ff4040;/);
   for (const color of ["destructive", "warning", "success"]) {
     for (const channel of ["background", "border", "foreground"]) {
       assert.equal(

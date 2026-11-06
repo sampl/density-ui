@@ -19,6 +19,104 @@ import {
 import getComponentDefaultProps from "./componentDefaultProps";
 
 describe("Gallery", () => {
+  it("gives every table example three columns and four body rows", () => {
+    window.location.hash = "#table";
+    render(<Gallery />);
+
+    for (const table of screen.getAllByRole("table")) {
+      expect(within(table).getAllByRole("columnheader")).toHaveLength(3);
+      expect(within(table).getAllByRole("row")).toHaveLength(5);
+      expect(
+        within(table).getByRole("columnheader", { name: "Status" }),
+      ).toBeTruthy();
+    }
+  });
+
+  it("keeps visible switch text in one comparison while naming every switch", () => {
+    window.location.hash = "#switch";
+    render(<Gallery />);
+
+    expect(screen.getAllByText("Enabled")).toHaveLength(1);
+    const comparison = within(screen.getByLabelText("Text labels"));
+    expect(comparison.getAllByRole("switch", { name: "Enabled" })).toHaveLength(
+      2,
+    );
+    expect(
+      screen.getAllByRole("switch", { name: /Enabled|Field label/ }),
+    ).toHaveLength(
+      screen
+        .getAllByRole("switch")
+        .filter((control) => control.closest("[data-gallery-variant]")).length,
+    );
+  });
+
+  it("marks declared defaults in generated and authored prop rows", () => {
+    const defaultValues = (id: string, label: string) =>
+      getComponentPreviewVariantRows(id)
+        .find((row) => row.label === label)!
+        .values.filter((value) => value.isDefault)
+        .map((value) => value.label);
+
+    expect(defaultValues("table", "cellPadding")).toEqual(["md"]);
+    expect(defaultValues("window", "osControls")).toEqual(["none"]);
+    expect(defaultValues("map-scale", "maxWidth")).toEqual(["120 px"]);
+    expect(defaultValues("list-item", "emphasis")).toEqual(["ghost-primary"]);
+    expect(defaultValues("chat-input", "submitEmphasis")).toEqual([]);
+    expect(defaultValues("switch", "size")).toEqual([]);
+
+    window.location.hash = "#table";
+    render(<Gallery />);
+    expect(
+      within(screen.getByLabelText("cellPadding")).getByText("md*"),
+    ).toBeTruthy();
+    expect(screen.getByText("* Default value where available.")).toBeTruthy();
+  });
+
+  it("previews form action emphasis, colors, states, and wrapping", () => {
+    window.location.hash = "#form-actions";
+    render(<Gallery />);
+
+    const defaults = within(screen.getByLabelText("Default"));
+    expect(
+      defaults
+        .getByRole("button", { name: "Save" })
+        .getAttribute("data-dn-emphasis"),
+    ).toBe("primary");
+    expect(
+      defaults
+        .getByRole("button", { name: "Cancel" })
+        .getAttribute("data-dn-emphasis"),
+    ).toBe("secondary");
+    const emphases = within(
+      screen.getByLabelText("Action emphasis"),
+    ).getAllByRole("button", { name: "Save" });
+    expect(
+      emphases.map((button) => button.getAttribute("data-dn-emphasis")),
+    ).toEqual([
+      "primary",
+      "secondary",
+      "outline",
+      "ghost-primary",
+      "ghost-secondary",
+      "ghost-tertiary",
+    ]);
+    expect(
+      within(screen.getByLabelText("Action colors"))
+        .getAllByRole("button", { name: "Save" })
+        .map((button) => button.getAttribute("data-dn-color")),
+    ).toEqual(["destructive", "warning", "success"]);
+    const states = within(screen.getByLabelText("Action states"));
+    expect(
+      states.getByRole("button", { name: "Save" }).hasAttribute("disabled"),
+    ).toBe(true);
+    expect(
+      states.getByRole("button", { name: "Saving" }).getAttribute("aria-busy"),
+    ).toBe("true");
+    expect(
+      within(screen.getByLabelText("Wrapping")).getAllByRole("button"),
+    ).toHaveLength(3);
+  });
+
   it("previews Window-owned OS controls and removes standalone traffic lights", () => {
     expect(registeredComponentIds).not.toContain("mac-traffic-lights");
     const rows = getComponentPreviewVariantRows("window");
@@ -885,7 +983,7 @@ describe("Gallery", () => {
     }
 
     const orientations = within(screen.getByLabelText("orientation"));
-    expect(orientations.getByText("vertical")).toBeTruthy();
+    expect(orientations.getByText("vertical*")).toBeTruthy();
     expect(orientations.getByText("horizontal")).toBeTruthy();
     expect(orientations.getByText("both")).toBeTruthy();
   });

@@ -5,6 +5,8 @@ import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
 import {
   Input,
+  NumberInput,
+  setDensityDebugMode,
   type InputProps,
   type TextareaProps,
   type ComboboxProps,
@@ -13,6 +15,66 @@ import {
 } from "../../index";
 
 describe("Input", () => {
+  it.each(["Input", "NumberInput"])(
+    "colors %s leading and trailing icons only while debug mode is on",
+    (component) => {
+      const style = document.createElement("style");
+      style.textContent = readFileSync(
+        "src/react/shared/InputFrame.css",
+        "utf8",
+      );
+      document.head.append(style);
+      const slots = {
+        childrenStart: <svg aria-label="Leading icon" />,
+        childrenEnd: (
+          <>
+            <svg aria-label="Trailing icon" />
+            <button style={{ color: "var(--dn-color-text)" }}>Clear</button>
+          </>
+        ),
+      };
+
+      try {
+        const { container } = render(
+          component === "Input" ? (
+            <Input aria-label="Value" disabled {...slots} />
+          ) : (
+            <NumberInput
+              aria-label="Value"
+              disabled
+              value={1}
+              onValueChange={vi.fn()}
+              {...slots}
+            />
+          ),
+        );
+        const elements = [
+          ...container.querySelectorAll(".dn-base-ui-input-frame-slot"),
+        ];
+        const colors = () =>
+          elements.map((element) => getComputedStyle(element).color);
+        expect(elements).toHaveLength(2);
+        expect(colors()).toEqual(
+          elements.map(() => "var(--dn-color-text-step-down)"),
+        );
+
+        setDensityDebugMode(true);
+        expect(colors()).toEqual(elements.map(() => "var(--dn-color-debug)"));
+        expect(
+          getComputedStyle(screen.getByRole("button", { name: "Clear" })).color,
+        ).toBe("var(--dn-color-text)");
+
+        setDensityDebugMode(false);
+        expect(colors()).toEqual(
+          elements.map(() => "var(--dn-color-text-step-down)"),
+        );
+      } finally {
+        setDensityDebugMode(false);
+        style.remove();
+      }
+    },
+  );
+
   it("keeps editable space and preferred sizing beside trailing content", () => {
     render(
       <>

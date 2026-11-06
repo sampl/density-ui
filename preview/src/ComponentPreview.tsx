@@ -67,6 +67,13 @@ export function ComponentPreview({ id }: { id: string }) {
 
   return (
     <View gap="lg" padding={false}>
+      {visibleVariants.some((variant) =>
+        variant.values.some((value) => value.isDefault),
+      ) ? (
+        <Text size="xs" emphasis="ghost-tertiary">
+          * Default value where available.
+        </Text>
+      ) : null}
       {visibleVariants.map((variant, index) => {
         const isButtonColorMatrix =
           id === "button" && variant.label === "color";
@@ -85,9 +92,11 @@ export function ComponentPreview({ id }: { id: string }) {
                 ? "18rem"
                 : id === "window"
                   ? "24rem"
-                  : hasFramedTextInstances || id === "slider"
-                    ? "12rem"
-                    : undefined;
+                  : id === "form-actions"
+                    ? "20rem"
+                    : hasFramedTextInstances || id === "slider"
+                      ? "12rem"
+                      : undefined;
         const isChoiceCardPreview =
           id === "checkbox-cards" || id === "radio-cards";
 
@@ -146,6 +155,7 @@ export function ComponentPreview({ id }: { id: string }) {
                     style={{ fontFamily: "var(--dn-font-family-mono)" }}
                   >
                     {value.label}
+                    {value.isDefault ? "*" : ""}
                   </Text>
                   {id === "command" ? (
                     <CommandPreviewFixture {...value.props} />

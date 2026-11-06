@@ -152,7 +152,7 @@
   --dn-color-chart-axis: var(--dn-color-border-strong);
   --dn-color-chart-grid: var(--dn-color-border);
   --dn-color-chart-label: var(--dn-color-text-secondary);
-  --dn-color-chart-negative: #c2413b;
+  --dn-color-chart-negative: #e60000;
   --dn-color-chart-positive: #24834d;
   --dn-color-chart-series-1: #2563eb;
   --dn-color-chart-series-2: #9333ea;
@@ -166,7 +166,7 @@
   --dn-color-primary-hover: #1f2937;
   --dn-color-primary-active: #374151;
   /* Semantic clickable color and emphasis tokens. */
-  --dn-color-destructive: #dc2626;
+  --dn-color-destructive: #e60000;
   --dn-color-clickable-destructive-primary-normal-background: var(
     --dn-color-destructive
   );
@@ -821,9 +821,9 @@
   --dn-color-clickable-warning-ghost-selected-active-foreground: var(
     --dn-color-warning-foreground
   );
-  --dn-color-destructive-background: #fff7f7;
-  --dn-color-destructive-border: #fee2e2;
-  --dn-color-destructive-foreground: #b91c1c;
+  --dn-color-destructive-background: #fff5f5;
+  --dn-color-destructive-border: #ffc2c2;
+  --dn-color-destructive-foreground: #c90000;
   --dn-color-success-background: #f7fdf8;
   --dn-color-success-border: #dcfce7;
   --dn-color-success-foreground: #166534;
@@ -832,7 +832,7 @@
   --dn-color-warning-foreground: #854d0e;
 
   /* Diagnostic and focus tokens */
-  --dn-color-debug: #dc2626;
+  --dn-color-debug: #e60000;
   --dn-color-focus: #475569;
   --dn-color-focus-shadow: rgb(71 85 105 / 18%);
 
@@ -854,7 +854,7 @@
   --dn-color-mac-traffic-zoom-border: #1dad2b;
 
   /* Map tokens */
-  --dn-color-map-compass-north: #dc2626;
+  --dn-color-map-compass-north: #e60000;
   --dn-color-map-location: #2563eb;
 
   /* Surface and foreground tokens */
@@ -1112,7 +1112,7 @@
   --dn-color-chart-axis: var(--dn-color-border-strong);
   --dn-color-chart-grid: var(--dn-color-border);
   --dn-color-chart-label: var(--dn-color-text-secondary);
-  --dn-color-chart-negative: #ec8984;
+  --dn-color-chart-negative: #ff4040;
   --dn-color-chart-positive: #72c893;
   --dn-color-chart-series-1: #60a5fa;
   --dn-color-chart-series-2: #c084fc;
@@ -1126,7 +1126,7 @@
   --dn-color-primary-hover: #e5e7eb;
   --dn-color-primary-active: #d1d5db;
   /* Semantic clickable color and emphasis tokens. */
-  --dn-color-destructive: #f87171;
+  --dn-color-destructive: #ff4040;
   --dn-color-clickable-destructive-primary-normal-background: var(
     --dn-color-destructive
   );
@@ -1781,9 +1781,9 @@
   --dn-color-clickable-warning-ghost-selected-active-foreground: var(
     --dn-color-warning-foreground
   );
-  --dn-color-destructive-background: #261a1a;
-  --dn-color-destructive-border: #5f2929;
-  --dn-color-destructive-foreground: #fca5a5;
+  --dn-color-destructive-background: #2b0808;
+  --dn-color-destructive-border: #a30000;
+  --dn-color-destructive-foreground: #ff4d4d;
   --dn-color-success-background: #18231b;
   --dn-color-success-border: #1c4a2a;
   --dn-color-success-foreground: #86efac;
@@ -1792,7 +1792,7 @@
   --dn-color-warning-foreground: #facc15;
 
   /* Diagnostic and focus tokens */
-  --dn-color-debug: #d18484;
+  --dn-color-debug: #ff4040;
   --dn-color-focus: var(--dn-color-text-tertiary);
   --dn-color-focus-shadow: rgb(209 213 219 / 24%);
 
@@ -1814,7 +1814,7 @@
   --dn-color-mac-traffic-zoom-border: #1dad2b;
 
   /* Map tokens */
-  --dn-color-map-compass-north: #f87171;
+  --dn-color-map-compass-north: #ff4040;
   --dn-color-map-location: #60a5fa;
 
   /* Surface and foreground tokens */

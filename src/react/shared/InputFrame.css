@@ -20,6 +20,10 @@
   color: var(--dn-color-text-step-down);
 }
 
+:where([data-dn-debug-mode]) .dn-base-ui-input-frame-slot {
+  color: var(--dn-color-debug) !important;
+}
+
 .dn-base-ui-input-frame > input {
   /* Preserve the input's preferred width when the layout sizes to its content. */
   flex: 1 1 auto;

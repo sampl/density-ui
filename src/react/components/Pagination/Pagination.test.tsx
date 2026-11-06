@@ -144,6 +144,43 @@ describe("Pagination", () => {
     ).toBe(true);
   });
 
+  it.each(["primary", "secondary"] as const)(
+    "uses the %s control foreground or stepped foreground for navigation chevrons",
+    (emphasis) => {
+      render(
+        <>
+          <style>
+            {readFileSync(
+              "src/react/shared/icons/standalone-chevron.css",
+              "utf8",
+            )}
+          </style>
+          <Pagination
+            emphasis={emphasis}
+            onPageChange={vi.fn()}
+            page={1}
+            totalPages={3}
+            arrowStyle="prevNextFirstLast"
+          />
+        </>,
+      );
+
+      for (const name of [
+        "First page",
+        "Previous page",
+        "Next page",
+        "Last page",
+      ]) {
+        const button = screen.getByRole("button", { name });
+        expect(getComputedStyle(button.querySelector("svg")!).color).toBe(
+          emphasis === "primary" || button.hasAttribute("disabled")
+            ? getComputedStyle(button).color
+            : "var(--dn-color-text-step-down)",
+        );
+      }
+    },
+  );
+
   it.each([
     [1, 1, 10, false, true],
     [10, 6, 15, true, true],
@@ -287,7 +324,7 @@ describe("Pagination", () => {
       /\.dn-base-ui-standalone-chevron\s*\{[^}]*color:\s*var\(--dn-color-text-step-down\);/s,
     );
     expect(styles).toMatch(
-      /:is\(:disabled, \[data-disabled\]\) > \.dn-base-ui-standalone-chevron\s*\{[^}]*color:\s*currentColor;/s,
+      /:is\(\[data-dn-emphasis="primary"\], :disabled, \[data-disabled\]\)\s*>\s*\.dn-base-ui-standalone-chevron\s*\{[^}]*color:\s*currentColor;/s,
     );
   });
 
