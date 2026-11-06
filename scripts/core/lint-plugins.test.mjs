@@ -17,9 +17,9 @@ import { RuleTester } from "eslint";
 
 import densityEslintPlugin from "density-ui/eslint/core";
 import densityStylelintPlugin from "density-ui/stylelint";
-import { densityThemes } from "density-ui/themes";
-import { validateDensityTheme } from "density-ui/theme-check";
-import { densityThemeVariableNames } from "density-ui/variables";
+import { densityThemes } from "density-ui/theme";
+import { validateTheme } from "density-ui/theme/validate";
+import { densityThemeVariableNames } from "density-ui/theme";
 
 test("publishes lint plugins and theme metadata through supported exports", () => {
   assert.deepEqual(Object.keys(densityEslintPlugin.rules), [
@@ -38,13 +38,11 @@ test("publishes lint plugins and theme metadata through supported exports", () =
     { id: "density-catppuccin", name: "Catppuccin" },
     { id: "density-nord", name: "Nord" },
   ]);
-  assert.deepEqual(
-    validateDensityTheme(
-      `:root { ${densityThemeVariableNames
-        .map((name) => `${name}: initial;`)
-        .join(" ")} }`,
-    ).errors,
-    [],
+  assert.ok(densityThemeVariableNames.length > 0);
+  assert.ok(
+    validateTheme(":root { --dn-misspelled: red; }").findings.some(
+      ({ code }) => code === "unknown-variable",
+    ),
   );
 });
 
@@ -89,11 +87,20 @@ test("packed package provides lint plugins, theme stylesheets, and third-party n
       await readFile(path.join(packageDirectory, "THIRD_PARTY_NOTICES.md")),
     );
     await mkdir(consumerNodeModulesDirectory, { recursive: true });
-    await symlink(
-      path.join(packageDirectory, "node_modules", "stylelint"),
-      path.join(consumerNodeModulesDirectory, "stylelint"),
-      "dir",
-    );
+    for (const dependency of [
+      "stylelint",
+      "postcss",
+      "@asamuzakjp/css-color",
+      "css-tree",
+    ]) {
+      const target = path.join(consumerNodeModulesDirectory, dependency);
+      await mkdir(path.dirname(target), { recursive: true });
+      await symlink(
+        path.join(packageDirectory, "node_modules", dependency),
+        target,
+        "dir",
+      );
+    }
     await rename(
       path.join(temporaryDirectory, "package"),
       path.join(consumerNodeModulesDirectory, "density-ui"),
@@ -104,15 +111,17 @@ test("packed package provides lint plugins, theme stylesheets, and third-party n
         'import { access, readFile } from "node:fs/promises";',
         'import eslintPlugin from "density-ui/eslint/core";',
         'import stylelintPlugin from "density-ui/stylelint";',
-        'import { densityThemes } from "density-ui/themes";',
-        'import { validateDensityTheme } from "density-ui/theme-check";',
-        'import { densityThemeVariableNames } from "density-ui/variables";',
-        "validateDensityTheme(':root { ' + densityThemeVariableNames.map((name) => name + ': initial;').join(' ') + ' }');",
+        'import { densityThemes } from "density-ui/theme";',
+        'import { validateTheme } from "density-ui/theme/validate";',
+        'import { densityThemeVariableNames } from "density-ui/theme";',
+        "if (!validateTheme(':root { --dn-misspelled: red; }').findings.length) throw new Error('Missing validation findings');",
         "if (!eslintPlugin.rules || !stylelintPlugin.ruleName) process.exit(1);",
         'const coreCss = await readFile(new URL(import.meta.resolve("density-ui/core.css")), "utf8");',
+        'const themeCss = await readFile(new URL(import.meta.resolve("density-ui/themes.css")), "utf8");',
+        'if (coreCss.includes("--dn-color-depth-1:")) throw new Error("Core bundles theme values");',
         "for (const { id } of densityThemes) {",
         "  await access(new URL(import.meta.resolve(`density-ui/themes/${id}.css`)));",
-        '  if (!coreCss.includes(`[data-dn-theme=${id}]`) && !coreCss.includes(`[data-dn-theme="${id}"]`)) throw new Error(`Theme missing from core.css: ${id}`);',
+        '  if (!themeCss.includes(`[data-dn-theme=${id}]`) && !themeCss.includes(`[data-dn-theme="${id}"]`)) throw new Error(`Theme missing from themes.css: ${id}`);',
         "}",
       ].join("\n"),
     );

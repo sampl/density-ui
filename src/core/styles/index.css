@@ -1,19 +1,9 @@
-/* Density's global style sheet assembles reset, theme, mechanics, and primitives. */
-/* Import order ensures user-configurable values exist before internal aliases consume them. */
+/* Density's Core style sheet assembles reset, mechanics, and primitives. */
+/* Load theme values separately before applying Density styles to content. */
 /* Consumers should import this entrypoint rather than individual implementation files. */
 
 /* Dependencies */
 @import "modern-normalize/modern-normalize.css";
-
-/* Built-in themes */
-@import "../themes/density-modern.css";
-@import "../themes/density-acid.css";
-@import "../themes/density-one-dark.css";
-@import "../themes/density-solarized.css";
-@import "../themes/density-gruvbox.css";
-@import "../themes/density-dracula.css";
-@import "../themes/density-catppuccin.css";
-@import "../themes/density-nord.css";
 
 /* Core */
 @import "./internal.css";

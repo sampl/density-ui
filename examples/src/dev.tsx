@@ -1,4 +1,5 @@
 import "density-ui/core.css";
+import "density-ui/themes.css";
 import "density-ui/react.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

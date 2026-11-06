@@ -57,12 +57,16 @@ component on a screen.
 <CodeBlock
   lang="tsx"
   code={`import "density-ui/core.css";
+import "density-ui/themes.css";
 import "density-ui/react.css";
 import { Button } from "density-ui/react";`}
 />
 
-For a CSS-only app, import only `density-ui/core.css`. The core stylesheet
-applies a global reset and includes both built-in themes.
+For a CSS-only app, import `density-ui/core.css` followed by `density-ui/themes.css`
+for Core and every built-in theme.
+For selective loading, import `density-ui/core.css` plus a chosen
+`density-ui/themes/density-{theme}.css`. Core applies the global reset and mechanics;
+it does not load theme values.
 
 Run your app and its production build. Check that the test screen renders with
 Density styling and that its typography, layout, and overlays work with your

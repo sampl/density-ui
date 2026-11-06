@@ -1,0 +1,213 @@
+// cspell:ignore oklch
+import { describe, expect, it } from "vitest";
+import { densityThemeVariables } from "../../src/theme/index.mjs";
+import { validateTheme } from "../../src/theme/validate.mjs";
+import { contrastRatio } from "../../src/theme/contrast.mjs";
+
+const values = () =>
+  Object.fromEntries(
+    densityThemeVariables.map(({ name, valueType }) => [
+      name,
+      valueType === "color"
+        ? name.endsWith("background") || name.includes("depth-")
+          ? "white"
+          : "black"
+        : valueType === "number"
+          ? "1"
+          : valueType === "length"
+            ? "1rem"
+            : valueType === "shadow"
+              ? "none"
+              : "sans-serif",
+    ]),
+  );
+const declarations = (tokens) =>
+  Object.entries(tokens)
+    .map(([name, value]) => `${name}: ${value};`)
+    .join("\n");
+const theme = (
+  tokens = values(),
+  selector = ':where([data-dn-theme="test"])',
+) => `${selector} {\n${declarations(tokens)}\n}`;
+
+describe("theme validation", () => {
+  it("accepts a complete light-only theme and reports its appearance", () => {
+    const report = validateTheme(theme());
+    expect(report.findings).toEqual([]);
+    expect(report.valid).toBe(true);
+    expect(report.themes).toEqual([{ id: "test", appearances: ["light"] }]);
+  });
+
+  it("merges shared foundations into dark-only colors without inventing light", () => {
+    const shared = {};
+    const colors = {};
+    for (const variable of densityThemeVariables)
+      (variable.valueType === "color" ? colors : shared)[variable.name] =
+        values()[variable.name];
+    const report = validateTheme(
+      `${theme(shared)}\n${theme(colors, ':where([data-dn-theme="test"][data-dn-color-mode="dark"])')}`,
+    );
+    expect(report.findings).toEqual([]);
+    expect(report.themes).toEqual([{ id: "test", appearances: ["dark"] }]);
+  });
+
+  it("requires explicitly requested appearances", () => {
+    const report = validateTheme(theme(), { mode: "both" });
+    expect(
+      report.findings.some(
+        ({ code, appearance }) =>
+          code === "missing-variable" && appearance === "dark",
+      ),
+    ).toBe(true);
+    expect(report.valid).toBe(false);
+  });
+
+  it("tracks completeness separately for each theme and appearance", () => {
+    const tokens = values();
+    delete tokens["--dn-color-text"];
+    const report = validateTheme(
+      `${theme()}\n${theme(tokens, ':where([data-dn-theme="other"][data-dn-color-mode="dark"])')}`,
+    );
+    expect(report.findings).toContainEqual(
+      expect.objectContaining({
+        code: "missing-variable",
+        theme: "other",
+        appearance: "dark",
+        variables: ["--dn-color-text"],
+      }),
+    );
+  });
+
+  it("resolves helper variables, fallbacks, aliases, and modern CSS colors", () => {
+    const tokens = values();
+    tokens["--helper"] = "oklch(0% 0 0)";
+    tokens["--dn-color-text"] = "var(--helper)";
+    tokens["--dn-color-text-secondary"] =
+      "var(--absent, color-mix(in srgb, black, black))";
+    tokens["--dn-color-text-tertiary"] = "rgb(from black r g b)";
+    expect(validateTheme(theme(tokens)).findings).toEqual([]);
+  });
+
+  it("reports cycles, missing references, invalid colors, and reserved names with locations", () => {
+    const tokens = values();
+    tokens["--dn-color-text"] = "var(--cycle)";
+    tokens["--cycle"] = "var(--dn-color-text)";
+    tokens["--dn-color-focus"] = "var(--missing)";
+    tokens["--dn-color-accent"] = "not-a-color";
+    tokens["--dn-made-up"] = "white";
+    const report = validateTheme(theme(tokens), { from: "example.css" });
+    for (const code of [
+      "unresolved-variable",
+      "invalid-value",
+      "unknown-variable",
+    ])
+      expect(report.findings.some((finding) => finding.code === code)).toBe(
+        true,
+      );
+    expect(
+      report.findings.find(({ code }) => code === "invalid-value").location,
+    ).toEqual(
+      expect.objectContaining({
+        file: "example.css",
+        line: expect.any(Number),
+        column: expect.any(Number),
+      }),
+    );
+  });
+
+  it("reports reserved typos even in an otherwise undeclared appearance", () => {
+    const report = validateTheme(
+      `${theme()}\n:where([data-dn-theme="test"][data-dn-color-mode="dark"]) { --dn-made-up: white; }`,
+    );
+    expect(report.findings).toContainEqual(
+      expect.objectContaining({
+        code: "unknown-variable",
+        appearance: "dark",
+        variables: ["--dn-made-up"],
+      }),
+    );
+  });
+
+  it("does not use a fallback to hide a cyclic custom-property definition", () => {
+    const tokens = values();
+    tokens["--dn-color-text"] = "var(--helper, black)";
+    tokens["--helper"] = "var(--dn-color-text)";
+    expect(validateTheme(theme(tokens)).findings).toContainEqual(
+      expect.objectContaining({
+        code: "unresolved-variable",
+        variables: ["--dn-color-text"],
+      }),
+    );
+  });
+
+  it("detects cycles inside unused fallback branches", () => {
+    const tokens = values();
+    tokens["--base"] = "black";
+    tokens["--helper"] = "var(--base, var(--helper))";
+    tokens["--dn-color-text"] = "var(--helper)";
+    expect(validateTheme(theme(tokens)).findings).toContainEqual(
+      expect.objectContaining({
+        code: "unresolved-variable",
+        variables: ["--dn-color-text"],
+      }),
+    );
+  });
+
+  it("rejects invalid appearance values beyond colors", () => {
+    const tokens = values();
+    tokens["--dn-size-md-font"] = "red";
+    tokens["--dn-padding-factor"] = "1px";
+    tokens["--dn-font-family"] = "12px";
+    tokens["--dn-shadow-sm"] = "banana";
+    const invalid = validateTheme(theme(tokens)).findings.filter(
+      ({ code }) => code === "invalid-value",
+    );
+    expect(invalid).toHaveLength(4);
+  });
+
+  it("composites translucent foregrounds and never assumes an alpha background backdrop", () => {
+    const tokens = values();
+    tokens["--dn-color-text"] = "rgb(0 0 0 / 10%)";
+    tokens["--dn-color-depth-2"] = "rgb(255 255 255 / 50%)";
+    const report = validateTheme(theme(tokens));
+    expect(report.findings).toContainEqual(
+      expect.objectContaining({
+        code: "contrast-failure",
+        ratio: expect.any(Number),
+        minimum: 4.5,
+      }),
+    );
+    expect(report.findings).toContainEqual(
+      expect.objectContaining({
+        code: "unresolved-contrast",
+        variables: expect.arrayContaining(["--dn-color-depth-2"]),
+      }),
+    );
+    expect(
+      contrastRatio([0, 0, 0, 0.5], [255, 255, 255, 0.5], [255, 255, 255, 1]),
+    ).toBeCloseTo(3.97665, 4);
+    expect(contrastRatio([0, 0, 0, 1], [255, 255, 255, 0.5])).toBeNull();
+  });
+
+  it("reports syntax, unsupported scopes, important declarations, and unknown targets", () => {
+    expect(validateTheme(":root {").findings[0].code).toBe("css-syntax");
+    expect(
+      validateTheme(
+        `@media (prefers-color-scheme: dark) { ${theme()} }`,
+      ).findings.some(({ code }) => code === "unsupported-scope"),
+    ).toBe(true);
+    expect(
+      validateTheme(".button { --dn-color-text: red }").findings.some(
+        ({ code }) => code === "unsupported-scope",
+      ),
+    ).toBe(true);
+    expect(
+      validateTheme(
+        theme({ ...values(), "--dn-color-text": "black !important" }),
+      ).findings.some(({ code }) => code === "unsupported-important"),
+    ).toBe(true);
+    expect(validateTheme(theme(), { theme: "absent" }).findings[0].code).toBe(
+      "missing-theme",
+    );
+  });
+});

@@ -120,6 +120,7 @@ try {
       "main.tsx",
       react
         ? `import "density-ui/core.css";
+import "density-ui/themes.css";
 import "density-ui/react.css";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -130,7 +131,8 @@ function App() {
 }
 createRoot(document.getElementById("root")!).render(<App/>);
 `
-        : `import "density-ui/core.css"; import { densitySizes } from "density-ui/core"; document.getElementById("root")!.textContent = densitySizes.join(",");`,
+        : `import "density-ui/core.css";
+import "density-ui/themes.css"; import { densitySizes } from "density-ui/core"; document.getElementById("root")!.textContent = densitySizes.join(",");`,
     );
     run("pnpm", ["exec", "tsc"], directory);
     run("pnpm", ["exec", "vite", "build"], directory);
@@ -191,7 +193,7 @@ export default defineConfig({
     await write(
       directory,
       "node.ts",
-      'import { densitySizes } from "density-ui/core"; import { getComponentApi } from "density-ui/react/component-api"; import { densityThemes } from "density-ui/themes"; import { densityVariableNames } from "density-ui/variables"; import { validateDensityTheme } from "density-ui/theme-check"; console.log(densitySizes, getComponentApi("Button"), densityThemes, densityVariableNames, validateDensityTheme);',
+      'import { densitySizes } from "density-ui/core"; import { getComponentApi } from "density-ui/react/component-api"; import { densityThemes } from "density-ui/theme"; import { densityThemeVariableNames } from "density-ui/theme"; import { validateTheme } from "density-ui/theme/validate"; console.log(densitySizes, getComponentApi("Button"), densityThemes, densityThemeVariableNames, validateTheme);',
     );
     run(
       "pnpm",
@@ -215,7 +217,7 @@ export default defineConfig({
       [
         "--input-type=module",
         "-e",
-        'await import("density-ui/core"); await import("density-ui/react/component-api"); await import("density-ui/themes"); await import("density-ui/variables"); await import("density-ui/theme-check"); await import("density-ui/eslint/core"); await import("density-ui/eslint/react");',
+        'await import("density-ui/core"); await import("density-ui/react/component-api"); await import("density-ui/theme"); await import("density-ui/theme/validate"); await import("density-ui/eslint/core"); await import("density-ui/eslint/react");',
       ],
       directory,
     );

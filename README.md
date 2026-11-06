@@ -10,6 +10,7 @@ React applications declare React and ReactDOM compatible with the package's peer
 
 ```tsx
 import "density-ui/core.css";
+import "density-ui/themes.css";
 import "density-ui/react.css";
 import { useState } from "react";
 import { Button, Input, View } from "density-ui/react";
@@ -26,7 +27,7 @@ export function Search() {
 }
 ```
 
-Core-only applications import `density-ui/core.css` and optionally `density-ui/core`. Core imports do not load React, component code, browser globals, or lint tools. JavaScript imports never apply the global reset implicitly. The global stylesheet includes the normalize reset, built-in themes, shared mechanics, and primitives. React CSS contains component anatomy styles. Check integration with existing global styles, nested theme scopes, and portals; size and emphasis do not inherit across portals.
+Core-only applications import `density-ui/core.css`, followed by `density-ui/themes.css` for every built-in theme or a chosen standalone theme. Core JavaScript imports do not load React, component code, browser globals, or lint tools. JavaScript imports never apply the global reset implicitly. Core CSS includes the normalize reset, shared mechanics, and primitives; `density-ui/themes.css` loads all built-in theme definitions separately. React CSS contains component anatomy styles. Check integration with existing global styles, nested theme scopes, and portals; size and emphasis do not inherit across portals.
 
 Native links inside a Density theme, color mode, or depth scope inherit the surrounding text color and keep their browser underline and focus indicator. Custom link styles can override the inherited color.
 
@@ -37,9 +38,10 @@ Use explicit entrypoints; there is no root component barrel.
 - `density-ui/core`: attribute values and types.
 - `density-ui/react`: components, props, chart types, and browser-safe helpers.
 - `density-ui/react/component-api`: version-matching metadata, annotations, and adapters.
-- `density-ui/themes`: theme metadata.
+- `density-ui/theme`: theme IDs, appearance metadata, exact variable types, and declared contrast relationships.
 - `density-ui/themes/density-{theme}.css`: standalone theme tokens for `modern`, `acid`, `one-dark`, `solarized`, `gruvbox`, `dracula`, `catppuccin`, and `nord`.
-- `density-ui/variables` and `density-ui/theme-check`: token registries and theme validation.
+- `density-ui/theme/validate`: non-rendering CSS theme validation; `density-theme-check` exposes the same checks as a CLI.
+- `density-ui/core.css`, `density-ui/themes.css`, and `density-ui/all.css`: Core mechanics, all theme definitions, or their convenience combination. React CSS is separate.
 - `density-ui/eslint/core` and `density-ui/eslint/react`: optional ESLint plugins.
 - `density-ui/stylelint`: optional Stylelint plugin.
 
@@ -50,6 +52,17 @@ Tool consumers install the compatible ESLint/Stylelint peer shown in `package.js
 - The package ships compiled ESM and declarations; consumers do not compile Density's TypeScript source. Only the explicit public exports are supported, not arbitrary source or distribution paths.
 - React and ReactDOM are compatible optional peers and use the consuming application's instance. Base UI, Motion, React Aria Components, and D3 remain external runtime dependencies. Core-only installation can therefore download React-related dependencies even though importing or bundling core does not use them.
 - Build tools stay development-only. D3 declarations belong in consumer dependencies only if the public declaration graph requires them; isolated consumer checks currently pass without separately installing them.
+
+## Theme authoring and validation
+
+- Author complete themes in CSS. Each supplied light or dark appearance must provide every registered value; shared definitions apply to each appearance. Scoped application overrides remain supported by CSS, but partial-override validation is not available yet.
+- The dependency-free theme catalog describes names, categories, purposes, value kinds, and known foreground/background relationships. Its exact TypeScript declarations are generated from the same definitions; regenerate them with `pnpm generate:theme-types` after catalog changes.
+- Authors may reference private helper properties outside the reserved `--dn-*` namespace. Unknown Density property names, missing values, invalid references, unsupported scopes, and unresolved checks produce explicit findings.
+- The validator supports Density's existing root/named-theme and explicit color-mode selector patterns. It does not reproduce arbitrary browser cascade, conditional rules, imports, rendering, or component state behavior. Other modules own rendered accessibility checks.
+- Required contrast relationships begin with 4.5:1 for text and 3:1 for focus indicators. The catalog declares permitted combinations and any backdrop needed for transparency; passing these checks does not establish accessibility of a rendered application.
+- The JavaScript API returns structured findings. Run `density-theme-check theme.css` for the CLI; use `--mode light|dark|both`, `--theme <id>`, `--json`, and `--fail-on error|warning|none` to select appearances, output, and failure policy. By default it validates supplied appearances and fails error findings.
+- Color parsing uses the supported capabilities of the declared resolver, including variable references and alpha colors. Other value kinds receive CSS grammar checks without computing layout or relative units. Context-dependent colors, reference cycles, and unknown compositing backgrounds are reported rather than assumed readable; cycles remain unresolved even when an outer fallback could recover. Support gaps remain tracked below.
+- The six adapted editor themes retain their existing passing contrast tests. The full audit reports eight Modern and eleven Acid contrast failures; these are deferred without palette changes or new exceptions. Catalog consistency checks remain separate from palette policy.
 
 ## Agent guidance and updates
 
@@ -68,19 +81,24 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - Replace card item labels with either a built-in title and optional subtitle, or custom content. These modes are mutually exclusive; custom content owns its layout and typography. Checkbox and radio group item labels remain unchanged.
 - Replace `NumberAnimation` with `Stat` using its `value`, `animate`, and `animationKey` props. Replace `TextAnimation` with `Text`, passing its former `text` as children and keeping `animate` and `animationKey`. The standalone components and prop types have been removed. Animation remains off by default and replays on mount or key changes; content updates alone render immediately.
 - Replace `Label` with `Text` and rename its associated types to `TextProps`, `TextEmphasis`, and `TextHoverVisibility`. Text keeps the same rendering and props; the old component exports have been removed.
-- Replace the side-effect `density-css` import with `density-ui/core.css`; React applications also import `density-ui/react.css` explicitly after it.
+- Replace the side-effect `density-css` import with `density-ui/core.css` followed by `density-ui/themes.css`; React applications also import `density-ui/react.css` explicitly afterward.
 - Components and helpers previously imported from `density-base-ui` use `density-ui/react`. Metadata previously exported there or through its component API subpath uses `density-ui/react/component-api` separately.
-- Replace `density-css/contract` with `density-ui/core`. Variables, themes, theme validation, and standalone theme CSS keep their documented subpaths under `density-ui` instead of `density-css`.
+- Replace `density-css/contract` with `density-ui/core`. Theme metadata and public variable registries use `density-ui/theme`; validation uses `density-ui/theme/validate`. The old `themes`, `variables`, and `theme-check` JavaScript subpaths are removed. Standalone theme CSS keeps its documented subpaths.
+- `density-ui/core.css` no longer loads themes. Import `density-ui/themes.css` afterward for all built-in themes, or import a chosen standalone theme.
 - The former core ESLint, React ESLint, and CSS Stylelint plugin imports become `density-ui/eslint/core`, `density-ui/eslint/react`, and `density-ui/stylelint` respectively.
 - Use one archive dependency and the bundled consumer skill; legacy workspace aliases and shim packages are not retained.
 
 ## Repository development
 
 - Use Node.js 24.x and pnpm 9.15.9 for development; the package requires Node.js 22 or newer.
-- The repository root owns the one distributable manifest and version. Library implementation lives under `src/core/` and `src/react/`; those modules do not have separate package manifests.
-- Core owns styles, themes, token registries, validation, and its lint tooling. React owns components, charts, private helpers, component API metadata, and React lint tooling. Keep helpers and tooling beside their owning module; source ownership does not make every file public.
+- The repository root owns the one distributable manifest and version. Library implementation lives under `src/core/`, `src/theme/`, and `src/react/`; those modules do not have separate package manifests.
+- Core owns component mechanics, layout, internal aliases, and token-usage lint tooling. Theme owns appearance definitions, public metadata, and non-rendering validation. React owns components, charts, private helpers, component API metadata, and React lint tooling. Keep helpers and tooling beside their owning module; source ownership does not make every file public.
 - Public entrypoints select supported exports, and library modules use relative internal imports so a clean build never depends on a preexisting distribution.
-- Private projects are the [website](www/README.md), [examples](examples/README.md), component gallery at `preview/`, and [evaluations](evals/README.md). The gallery and examples are internal development dashboards. The gallery includes flat and grouped Select options, plus paired leading-icon examples for Accordion, Heading, Alert, Toast, and ListItem that retain their trailing content.
+- Private projects are the [website](www/README.md), [examples](examples/README.md), component gallery at `preview/`, theme preview at `theme-preview/`, and [evaluations](evals/README.md). The gallery and examples are internal development dashboards. The gallery includes flat and grouped Select options, plus paired leading-icon examples for Accordion, Heading, Alert, Toast, and ListItem that retain their trailing content.
+- The theme preview has a theme picker and light/dark toggle, a searchable inventory of every public theme color in collapsible groups, and one interactive test interface covering the main color families and specialized widgets. It consumes public package exports like the gallery and examples.
+- Its color filter and group headers stay visible, with at most one color list expanded and scrolling at a time. The test interface includes a small Canvas with map indicators.
+- Specimen panes meet at decorative resize rails and keep padding inside each pane.
+- Sample actions stay fixed; fields and checkboxes keep normal interaction feedback.
 - Tabs gallery examples keep selection interactive so the well highlight can slide between tabs. The well defaults to depth 2; explicit depths are preserved.
 - Navigation, Tabs, and Tree show leading icons in a dedicated comparison, with the same trailing icon in both examples. Tree also compares wiki rows with visible and hidden chevrons to show how the leading space changes. Other variants use plain items.
 - Badge compares text, leading and trailing icons, and icon-only content. A dedicated icon-only row shows circular badges across the full size scale.
@@ -99,7 +117,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - Avatar gallery examples compare no initials, one initial, several initials, and a local photo source. Window examples have a useful width that shrinks to their container. The gallery exposes Command backdrop, Spinner emphasis, and Tooltip radius options.
 - Text-entry controls use primary emphasis when no emphasis scope is present; ancestor emphasis still applies unless the control overrides it.
 - In dark mode, primary and secondary text-entry controls share a filled surface without a visible border. In light mode, primary has a light surface and border; secondary has a subtle fill without a visible border. Keyboard focus retains a visible indicator.
-- Core owns the shared token and attribute contract and stays framework-independent and icon-free. Component anatomy CSS stays local until multiple consumers justify a durable shared attribute.
+- Core owns the shared attribute contract and internal aliases and stays framework-independent and icon-free. Theme owns the configurable appearance contract. Component anatomy CSS stays local until multiple consumers justify a durable shared attribute.
 - Supporting text uses one lower neutral contrast step than its main text: primary to secondary, secondary to tertiary, and tertiary stays tertiary. Heading subtitles inherit their emphasis context; ChatMessage footers, ListItem subtitles, checkbox and radio subtitles (including cards), Toast subtitles, and Field hints use the same relationship while preserving each component’s main-text color. Disabled ListItem text shares the disabled foreground, status Toast text shares the status foreground, and Field errors retain destructive color.
 - Built-in chevrons in Select, Accordion, Tree, Breadcrumb, Pagination, and ScrollArea use the theme’s step-down color. Primary Select triggers and disabled controls with a dedicated foreground use their control foreground.
 - Standalone icons that follow the text color use the step-down color in Accordion, Alert, Heading, ListItem, Navigation, Tabs, Timeline, Toast, and Tree slots. Status and control states with their own icon foreground preserve that contrast.
@@ -125,6 +143,7 @@ pnpm build:package
 pnpm build:apps
 pnpm --dir examples dev
 pnpm --dir preview dev
+pnpm --dir theme-preview dev
 pnpm --dir www dev
 pnpm validate
 pnpm pack:local
@@ -168,8 +187,18 @@ Packaging and delivery:
 
 - Decide registry name availability, accounts, publication, and any separate license change before offering a registry release.
 - Consider reproducible archives, CDN bundles, strict offline installation, and avoiding unused React dependency downloads without weakening the single-package contract.
-- Consider per-component installs or selective component CSS, split theme delivery, and an optional reset only as explicit API changes.
+- Consider per-component installs or selective component CSS and an optional reset only as explicit API changes.
 - Consider a distribution watch mode for development while keeping clean production and consumer verification independent of source aliases.
+
+Theme:
+
+- Resolve Modern and Acid's known contrast failures, including Acid's focus color; consider whether fewer depth levels would simplify readable combinations.
+
+- Consider making each theme definition represent only one appearance instead of combining light and dark.
+- Add validation of partial overrides against a complete base theme.
+- Add a Stylelint adapter backed by the shared validator.
+- Extend supported CSS scopes and context-dependent color resolution when concrete consumer needs justify them.
+- Inventory additional required contrast relationships beyond the initial text, focus, primary control, and semantic-status pairs.
 
 Frameworks and tooling:
 

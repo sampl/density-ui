@@ -14,21 +14,23 @@
     "check:surface-style-utilities": "node scripts/react/check-surface-style-utilities.mjs",
     "check:tab-slot-prop-names": "node scripts/react/check-tab-slot-prop-names.mjs",
     "generate:component-api": "node scripts/react/generate-component-api.mjs",
-    "check:variables": "node scripts/core/check-variables.mjs",
+    "check:variables": "pnpm check:theme-types && node scripts/theme/check-variables.mjs && node scripts/core/check-variables.mjs",
     "ts:library": "tsc --noEmit",
-    "ts": "pnpm build:package && pnpm ts:library && pnpm -r --filter ./www --filter ./examples --filter ./evals --filter ./preview run ts",
+    "ts": "pnpm build:package && pnpm ts:library && pnpm -r --filter ./www --filter ./examples --filter ./evals --filter ./theme-preview --filter ./preview run ts",
     "test:library": "vitest run",
-    "test": "pnpm test:library && pnpm -r --filter ./www --filter ./examples --filter ./evals --filter ./preview run test",
-    "lint": "eslint src scripts && stylelint \"src/**/*.css\" && pnpm -r --filter ./www --filter ./examples --filter ./evals --filter ./preview run lint",
+    "test": "pnpm test:library && pnpm -r --filter ./www --filter ./examples --filter ./evals --filter ./theme-preview --filter ./preview run test",
+    "lint": "eslint src scripts && stylelint \"src/**/*.css\" && pnpm -r --filter ./www --filter ./examples --filter ./evals --filter ./theme-preview --filter ./preview run lint",
     "spellcheck": "cspell . --no-progress",
     "format": "prettier --ignore-unknown --write .",
     "format:check": "prettier --ignore-unknown --check .",
-    "check": "pnpm check:variables && pnpm check:icons && pnpm check:component-api && pnpm check:legacy-density-attributes && pnpm check:density-custom-properties && pnpm check:surface-style-utilities && pnpm check:tab-slot-prop-names && pnpm -r --filter ./www --filter ./examples --filter ./evals run check",
+    "check": "pnpm check:variables && pnpm check:icons && pnpm check:component-api && pnpm check:legacy-density-attributes && pnpm check:density-custom-properties && pnpm check:surface-style-utilities && pnpm check:tab-slot-prop-names && pnpm -r --filter ./www --filter ./examples --filter ./evals --filter ./theme-preview run check",
     "build:package": "node scripts/build-package.mjs",
     "pack:local": "node scripts/pack-local.mjs",
     "test:package": "node scripts/test-package.mjs",
     "validate": "pnpm ts && pnpm lint && pnpm spellcheck && pnpm format:check && pnpm test && pnpm check",
-    "build:apps": "pnpm build:package && pnpm --dir preview build:app && pnpm --dir examples build:app && pnpm --dir www build:app"
+    "build:apps": "pnpm build:package && pnpm --dir preview build:app && pnpm --dir theme-preview build:app && pnpm --dir examples build:app && pnpm --dir www build:app",
+    "generate:theme-types": "node scripts/theme/generate-types.mjs",
+    "check:theme-types": "node scripts/theme/generate-types.mjs --check"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
@@ -69,7 +71,10 @@
     "d3": "^7.9.0",
     "modern-normalize": "^3.0.1",
     "motion": "^12.43.0",
-    "react-aria-components": "^1.20.0"
+    "react-aria-components": "^1.20.0",
+    "@asamuzakjp/css-color": "3.2.0",
+    "postcss": "^8.5.32",
+    "css-tree": "3.2.1"
   },
   "peerDependencies": {
     "eslint": "^9.0.0",
@@ -100,18 +105,6 @@
       "types": "./dist/react/index.d.ts",
       "import": "./dist/react/index.js"
     },
-    "./themes": {
-      "types": "./dist/core/themes.d.ts",
-      "import": "./dist/core/themes.js"
-    },
-    "./variables": {
-      "types": "./dist/core/variables.d.ts",
-      "import": "./dist/core/variables.js"
-    },
-    "./theme-check": {
-      "types": "./dist/core/theme-check.d.ts",
-      "import": "./dist/core/theme-check.js"
-    },
     "./react/component-api": {
       "types": "./dist/react/component-api/index.d.ts",
       "import": "./dist/react/component-api/index.js"
@@ -137,6 +130,19 @@
     "./themes/density-gruvbox.css": "./dist/themes/density-gruvbox.css",
     "./themes/density-dracula.css": "./dist/themes/density-dracula.css",
     "./themes/density-catppuccin.css": "./dist/themes/density-catppuccin.css",
-    "./themes/density-nord.css": "./dist/themes/density-nord.css"
+    "./themes/density-nord.css": "./dist/themes/density-nord.css",
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "import": "./dist/theme/index.js"
+    },
+    "./theme/validate": {
+      "types": "./dist/theme/validate.d.ts",
+      "import": "./dist/theme/validate.js"
+    },
+    "./themes.css": "./dist/themes.css",
+    "./all.css": "./dist/all.css"
+  },
+  "bin": {
+    "density-theme-check": "./dist/theme/cli.js"
   }
 }

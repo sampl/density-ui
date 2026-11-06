@@ -8,9 +8,15 @@ importers:
 
   .:
     dependencies:
+      '@asamuzakjp/css-color':
+        specifier: 3.2.0
+        version: 3.2.0
       '@base-ui/react':
         specifier: ^1.6.0
         version: 1.8.0(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      css-tree:
+        specifier: 3.2.1
+        version: 3.2.1
       d3:
         specifier: ^7.9.0
         version: 7.9.0
@@ -20,6 +26,9 @@ importers:
       motion:
         specifier: ^12.43.0
         version: 12.43.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      postcss:
+        specifier: ^8.5.32
+        version: 8.5.32
       react-aria-components:
         specifier: ^1.20.0
         version: 1.21.1(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -190,6 +199,18 @@ importers:
         version: 2.1.9(@types/node@24.13.6)(jsdom@26.1.0)(lightningcss@1.33.0)
 
   preview:
+    dependencies:
+      density-ui:
+        specifier: workspace:*
+        version: link:..
+      react:
+        specifier: ^19.2.4
+        version: 19.3.0
+      react-dom:
+        specifier: ^19.2.4
+        version: 19.3.0(react@19.3.0)
+
+  theme-preview:
     dependencies:
       density-ui:
         specifier: workspace:*

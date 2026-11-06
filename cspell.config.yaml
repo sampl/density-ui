@@ -91,6 +91,7 @@ ignorePaths:
   - pnpm-lock.yaml
   - src/react/component-api/generated/component-api.json
   - preview/dist/**
+  - theme-preview/dist/**
   - examples/dist/**
   - www/.astro/**
   - www/dist/**

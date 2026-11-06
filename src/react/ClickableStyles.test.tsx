@@ -29,7 +29,7 @@ const controlSizeTokens = [
 ] as const;
 
 const densityThemeCss = readFileSync(
-  "src/core/themes/density-modern.css",
+  "src/theme/themes/density-modern.css",
   "utf8",
 );
 const densityInternalCss = readFileSync("src/core/styles/internal.css", "utf8");

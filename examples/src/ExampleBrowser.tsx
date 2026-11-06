@@ -9,7 +9,7 @@ import {
   View,
   type SelectGroup,
 } from "density-ui/react";
-import { densityThemes } from "density-ui/themes";
+import { densityThemes } from "density-ui/theme";
 import { allExamples } from "./examples";
 
 const themeItems = densityThemes.map(({ id, name }) => ({

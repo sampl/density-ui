@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { densityThemes } from "../src/core/themes.mjs";
+import { densityThemes } from "../src/theme/index.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 process.chdir(root);
@@ -14,6 +14,7 @@ export function run(command, args, options = {}) {
 }
 await rm("dist", { recursive: true, force: true });
 run("node", ["scripts/react/check-component-api.mjs"]);
+run("node", ["scripts/theme/generate-types.mjs", "--check"]);
 const manifest = JSON.parse(await readFile("package.json", "utf8"));
 const external = (id) =>
   [
@@ -46,30 +47,33 @@ await build({
     },
   },
 });
-// Build the global CSS independently to keep reset/theme styles out of React CSS.
-await build({
-  configFile: false,
-  build: {
-    emptyOutDir: false,
-    outDir: "dist/.core-css",
-    lib: {
-      entry: "scripts/core-css-entry.mjs",
-      formats: ["es"],
-      cssFileName: "core",
+// Build each global CSS entry independently to keep themes and reset out of React CSS.
+for (const name of ["core", "themes", "all"]) {
+  const temporary = `dist/.${name}-css`;
+  await build({
+    configFile: false,
+    build: {
+      emptyOutDir: false,
+      outDir: temporary,
+      lib: {
+        entry: `scripts/${name}-css-entry.mjs`,
+        formats: ["es"],
+        cssFileName: name,
+      },
     },
-  },
-});
-await cp("dist/.core-css/core.css", "dist/core.css");
-await rm("dist/.core-css", { recursive: true });
+  });
+  await cp(`${temporary}/${name}.css`, `dist/${name}.css`);
+  await rm(temporary, { recursive: true });
+}
 await mkdir("dist/themes", { recursive: true });
 for (const { id } of densityThemes)
-  await cp(`src/core/themes/${id}.css`, `dist/themes/${id}.css`);
+  await cp(`src/theme/themes/${id}.css`, `dist/themes/${id}.css`);
 run("pnpm", ["exec", "tsc", "--project", "tsconfig.build.json"]);
 // The framework-neutral helpers and lint plugins are authored ESM with hand-written declarations.
 for (const [source, target] of [
-  ["core/themes", "core/themes"],
+  ["theme/index", "theme/index"],
+  ["theme/validate", "theme/validate"],
   ["core/variables", "core/variables"],
-  ["core/theme-check", "core/theme-check"],
   ["core/tooling/eslint-density-tokens", "core/tooling/eslint-density-tokens"],
   [
     "core/tooling/stylelint-density-colors",
@@ -84,6 +88,18 @@ for (const [source, target] of [
   );
   await cp(`src/${source}.d.ts`, `dist/${target}.d.ts`);
 }
+await writeFile(
+  "dist/theme/contrast.js",
+  (await readFile("src/theme/contrast.mjs", "utf8")).replaceAll(
+    '.mjs"',
+    '.js"',
+  ),
+);
+await writeFile(
+  "dist/theme/cli.js",
+  (await readFile("src/theme/cli.mjs", "utf8")).replaceAll('.mjs"', '.js"'),
+  { mode: 0o755 },
+);
 // NodeNext requires explicit relative JS extensions in declarations too.
 async function declarations(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -112,3 +128,4 @@ async function declarations(directory) {
 await declarations("dist");
 run("node", ["scripts/check-package.mjs"]);
 run("pnpm", ["--dir", "preview", "ts"]);
+run("pnpm", ["--dir", "theme-preview", "ts"]);

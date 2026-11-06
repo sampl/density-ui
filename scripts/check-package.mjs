@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { access, readFile, readdir } from "node:fs/promises";
+import { isBuiltin } from "node:module";
+import { access, readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import ts from "typescript";
 
@@ -14,6 +15,17 @@ export async function checkPackage(directory = ".") {
     typeof value === "string" ? [value] : Object.values(value),
   ))
     await access(path.join(directory, target));
+  for (const target of Object.values(manifest.bin ?? {})) {
+    const source = await readFile(path.join(directory, target), "utf8");
+    assert(
+      (await stat(path.join(directory, target))).mode & 0o111,
+      `Bin is not executable: ${target}`,
+    );
+    assert(
+      source.startsWith("#!/usr/bin/env node\n"),
+      `Missing Node shebang: ${target}`,
+    );
+  }
   for (const dependencies of [
     manifest.dependencies,
     manifest.peerDependencies,
@@ -70,6 +82,7 @@ export async function checkPackage(directory = ".") {
           }
           visit(syntax);
           for (const specifier of specifiers) {
+            if (isBuiltin(specifier)) continue;
             if (!specifier.startsWith(".")) {
               const dependency = specifier.startsWith("@")
                 ? specifier.split("/").slice(0, 2).join("/")

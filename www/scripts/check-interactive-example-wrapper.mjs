@@ -44,13 +44,13 @@ expectMatch(
 );
 expectMatch(
   wrapper,
-  /import \{ densityThemes \} from "density-ui\/themes"/,
+  /import \{ densityThemes \} from "density-ui\/theme"/,
   "imports the public Density theme metadata",
 );
 expectMatch(
   siteLayout,
-  /import "density-ui\/core\.css"/,
-  "loads the built-in theme styles through the site layout",
+  /import "density-ui\/core\.css";\s*import "density-ui\/themes\.css"/,
+  "loads Core before the built-in theme styles through the site layout",
 );
 expectMatch(
   wrapper,

@@ -10,7 +10,7 @@ import CodeBlock from "@/components/CodeBlock.astro";
 
 ## Built-in themes
 
-Density includes Modern, Acid, One Dark, Solarized, Gruvbox, Dracula, Catppuccin, and Nord in `density-ui/core.css`. Modern is the default. Set `data-dn-theme` to select a theme for an application or a section, and set `data-dn-color-mode` to select its light or dark palette. Use `density-ui/themes` for the supported theme IDs and display names.
+Density includes Modern, Acid, One Dark, Solarized, Gruvbox, Dracula, Catppuccin, and Nord in `density-ui/themes.css`. Import `density-ui/core.css` first, followed by `density-ui/themes.css`. Modern is the default. Set `data-dn-theme` to select a theme for an application or a section, and set `data-dn-color-mode` to select its light or dark palette. Use `density-ui/theme` for the supported theme IDs and display names.
 
 The editor-inspired themes adapt MIT-licensed palettes from [Atom One Dark](https://github.com/atom/one-dark-syntax/blob/master/LICENSE.md) and [One Light](https://github.com/atom/one-light-syntax/blob/master/LICENSE.md), [Solarized](https://github.com/altercation/solarized/blob/master/LICENSE), [Gruvbox via gruvbox.nvim](https://github.com/ellisonleao/gruvbox.nvim/blob/main/LICENSE), [Dracula](https://github.com/dracula/dracula-theme/blob/main/LICENSE), [Catppuccin](https://github.com/catppuccin/palette/blob/main/LICENSE), and [Nord](https://github.com/nordtheme/nord/blob/develop/license). The Density package includes the copyright and license text in `THIRD_PARTY_NOTICES.md`.
 
@@ -25,7 +25,7 @@ The editor-inspired themes adapt MIT-licensed palettes from [Atom One Dark](http
 
 ## CSS properties
 
-Configure Density styles to match your brand with theme `--dn-*` CSS properties. Set a property on an ancestor to customize the Density styles in that subtree. See [Density Modern on GitHub](https://github.com/sampl/density-ui/blob/main/src/core/themes/density-modern.css) for the full list of supported properties.
+Configure Density styles to match your brand with theme `--dn-*` CSS properties. Set a property on an ancestor to customize the Density styles in that subtree. See [Density Modern on GitHub](https://github.com/sampl/density-ui/blob/main/src/theme/themes/density-modern.css) for the full list of supported properties.
 
 For example, a parent can give primary buttons one color while a nested part of the interface uses its own primary-button color:
 
@@ -49,3 +49,18 @@ For example, a parent can give primary buttons one color while a nested part of 
 }`}
 lang="css"
 />
+
+## Validate a complete theme
+
+Use `density-ui/theme` for the typed appearance catalog, descriptions, value kinds,
+and known contrast relationships. CSS remains the authoring format; private helper
+variables outside the reserved `--dn-*` namespace can supply Density values.
+
+Run `density-theme-check theme.css` to validate complete light, dark, or combined
+definitions. The `density-ui/theme/validate` JavaScript API returns structured
+findings for the same checks. The CLI fails error findings by default; use
+`--fail-on error|warning|none` to choose enforcement and `--json` for structured output.
+
+Validation checks declared Density color relationships without rendering components.
+Unsupported CSS scopes, unresolved values, and missing transparency context are
+reported explicitly. Partial overrides and rendered accessibility require separate checks.

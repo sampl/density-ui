@@ -1,0 +1,3 @@
+/* Convenience entrypoint for Core and every built-in theme. React CSS is separate. */
+@import "./core/styles/index.css";
+@import "./theme/themes.css";

@@ -16,9 +16,9 @@ pnpm add ./vendor/density-ui-VERSION.tgz
 
 Check that the dependency in `package.json` is a relative `file:` path. Commit the archive, manifest, and lockfile together. Third-party dependencies still download from npm. For an existing Density installation, follow [updates and rollback](updates.md).
 
-React consumers also declare compatible React and ReactDOM dependencies. Import `density-ui/core.css`, then `density-ui/react.css` once at the application entry. Import components from `density-ui/react`; use controlled values and change callbacks. Core-only consumers need just `core.css` and optionally `density-ui/core`.
+React consumers also declare compatible React and ReactDOM dependencies. Import `density-ui/core.css`, `density-ui/themes.css`, then `density-ui/react.css` once at the application entry. Import components from `density-ui/react`; use controlled values and change callbacks. Core-only consumers load `density-ui/core.css`, followed by `density-ui/themes.css` for all built-ins or a chosen standalone theme, and optionally import `density-ui/core`.
 
-The CSS applies a global reset and includes both built-in themes. Run the project's production build and render one small screen to verify typography, layout, controls, nested scopes, and portal overlays against the app's own styles.
+`core.css` applies the Core reset and mechanics and excludes theme values. `themes.css` loads all built-in theme definitions. Run the project's production build and render one small screen to verify typography, layout, controls, nested scopes, and portal overlays against the app's own styles.
 
 The archive includes this skill at `node_modules/density-ui/skills/SKILL.md` for local reading. To register it separately with an agent, run `npx skills add sampl/density-ui` from the consumer project with GitHub credentials that can read the repo.
 

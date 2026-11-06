@@ -17,4 +17,4 @@ Inspect the installed `density-ui` version and application entrypoint before cha
 - [Updates and rollback](resources/updates.md): move between immutable package snapshots.
 - [Examples](resources/accessing-density-examples.md): locate canonical source examples.
 
-Use `density-ui/core` for contract values and `density-ui/react` for components. Import `density-ui/core.css` then `density-ui/react.css` explicitly once for React applications. Metadata is separate at `density-ui/react/component-api`. Do not invent registry releases or initialization CLIs. Core and React are modules of one package and share this skill.
+Use `density-ui/core` for contract values and `density-ui/react` for components. Import `density-ui/core.css`, `density-ui/themes.css`, then `density-ui/react.css` explicitly once for React applications. Metadata is separate at `density-ui/react/component-api`. Do not invent registry releases or initialization CLIs. Core, Theme, and React are modules of one package and share this skill.

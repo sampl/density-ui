@@ -1,11 +1,8 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import {
-  densityThemeVariables,
-  densityVariables,
-} from "../../src/core/variables.mjs";
-import { inspectDensityTheme } from "../../src/core/theme-check.mjs";
+import { densityVariables } from "../../src/core/variables.mjs";
+import { inspectThemes } from "../theme/check-variables.mjs";
 
 const packageDirectory = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -14,7 +11,6 @@ const packageDirectory = path.resolve(
 const customPropertyPattern = /--[A-Za-z0-9_-]+/g;
 const declarationPattern = /(^|[;{]\s*)(--[A-Za-z0-9_-]+)\s*:/gm;
 const variableReferencePattern = /var\(\s*(--[A-Za-z0-9_-]+)/g;
-const themesDirectory = path.join(packageDirectory, "src/core", "themes");
 
 const stripComments = (source) => source.replaceAll(/\/\*[\s\S]*?\*\//g, "");
 
@@ -49,6 +45,10 @@ export const inspectVariables = async ({
   const references = new Set();
   const rogueProperties = new Set();
   const files = await getCssFiles(sourceDirectory);
+  if (sourceDirectory === path.join(packageDirectory, "src/core"))
+    files.push(
+      ...(await getCssFiles(path.join(packageDirectory, "src/theme"))),
+    );
 
   for (const file of files) {
     const source = stripComments(await readFile(file, "utf8"));
@@ -89,41 +89,6 @@ export const inspectVariables = async ({
     undefinedReferences,
     definitionOnly,
   };
-};
-
-export const inspectThemeVariables = async ({
-  sourceFile = path.join(themesDirectory, "density-modern.css"),
-  variables = densityThemeVariables,
-} = {}) => {
-  const source = stripComments(await readFile(sourceFile, "utf8"));
-  if (variables === densityThemeVariables) {
-    const report = inspectDensityTheme(source);
-    return { ...report, imaginaryVariables: report.missingDeclarations };
-  }
-  const declarations = collectMatches(source, declarationPattern, 2);
-  const documented = new Set(variables.map((variable) => variable.name));
-
-  return {
-    undocumentedDeclarations: [...declarations]
-      .filter((name) => name.startsWith("--dn-") && !documented.has(name))
-      .sort(),
-    imaginaryVariables: [...documented]
-      .filter((name) => !declarations.has(name))
-      .sort(),
-  };
-};
-
-export const inspectThemes = async () => {
-  const files = (await readdir(themesDirectory, { withFileTypes: true }))
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".css"))
-    .map((entry) => path.join(themesDirectory, entry.name));
-
-  return Promise.all(
-    files.map(async (sourceFile) => ({
-      sourceFile,
-      report: await inspectThemeVariables({ sourceFile }),
-    })),
-  );
 };
 
 export const validateVariables = async (options) => {
