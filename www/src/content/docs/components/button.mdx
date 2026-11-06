@@ -14,6 +14,8 @@ import ButtonSizeExample from "@/components/examples/components/button/ButtonSiz
 import ButtonSelectedExample from "@/components/examples/components/button/ButtonSelectedExample";
 import ButtonHoverVisibilityExample from "@/components/examples/components/button/ButtonHoverVisibilityExample";
 import ButtonWorkingExample from "@/components/examples/components/button/ButtonWorkingExample";
+import ButtonChevronExample from "@/components/examples/components/button/ButtonChevronExample";
+import buttonChevronExampleCode from "@/components/examples/components/button/ButtonChevronExample.tsx?raw";
 import buttonColorExampleCode from "@/components/examples/components/button/ButtonColorExample.tsx?raw";
 import buttonContentExampleCode from "@/components/examples/components/button/ButtonContentExample.tsx?raw";
 import buttonExampleCode from "@/components/examples/components/button/ButtonExample.tsx?raw";
@@ -62,6 +64,18 @@ Use icons and decorative dots alongside a button's text label.
 </InteractiveExampleWrapper>
 
 <CodeBlock code={buttonContentExampleCode} />
+
+## Chevron
+
+Set `showChevron` to add a decorative downward chevron after the content. It defaults to `false`. Working square buttons continue to show only their spinner.
+
+When using a custom `render` element, leave that element empty and provide the label as Button children so the chevron appears alongside it.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ButtonChevronExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={buttonChevronExampleCode} />
 
 ## Emphasis
 

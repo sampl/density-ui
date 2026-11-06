@@ -177,6 +177,7 @@ const representativeApiContracts = [
       "padding",
       "radius",
       "selected",
+      "showChevron",
       "size",
       "square",
       "working",

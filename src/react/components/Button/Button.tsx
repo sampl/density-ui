@@ -11,6 +11,7 @@ import type {
 } from "../../../core/index";
 import "./Button.css";
 import { Spinner } from "../Spinner/Spinner";
+import { ChevronRight } from "../../shared/icons/ChevronRight";
 
 export type ButtonEmphasis = DensityEmphasis;
 export type ButtonColor = DensityColor;
@@ -25,6 +26,7 @@ export type ButtonProps = BaseButtonProps & {
   size?: ButtonSize;
   selected?: boolean;
   working?: boolean;
+  showChevron?: boolean;
   radius?: ButtonRadius;
   square?: boolean;
   padding?: ButtonPadding;
@@ -41,6 +43,7 @@ export const Button = React.forwardRef<
     size,
     selected = false,
     working = false,
+    showChevron = false,
     disabled,
     children,
     "aria-busy": ariaBusy,
@@ -97,6 +100,9 @@ export const Button = React.forwardRef<
         <span className="dn-base-ui-button-working-content">{children}</span>
       ) : (
         children
+      )}
+      {showChevron && !(working && square) && (
+        <ChevronRight className="dn-base-ui-button-chevron" />
       )}
     </BaseButton>
   );

@@ -7,6 +7,55 @@ import { Select } from "../../index";
 import { densityItems } from "../../test/componentFixtures";
 
 describe("Select", () => {
+  it("hides the complete indicator slot without changing selection behavior", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    const { rerender } = render(
+      <Select items={densityItems} value="compact" />,
+    );
+    const trigger = screen.getByRole("combobox");
+    expect(trigger.querySelector(".dn-base-ui-select-caret")).toBeTruthy();
+    rerender(
+      <Select
+        items={densityItems}
+        value="compact"
+        showChevron={false}
+        onValueChange={onValueChange}
+      />,
+    );
+    expect(trigger.querySelector(".dn-base-ui-select-icon")).toBeNull();
+    expect(trigger.querySelector(".dn-base-ui-list-item-end")).toBeNull();
+    await user.click(trigger);
+    await user.click(
+      await screen.findByRole("option", { name: "Comfortable" }),
+    );
+    expect(onValueChange).toHaveBeenCalledWith(
+      "comfortable",
+      expect.objectContaining({ reason: "item-press" }),
+    );
+  });
+
+  it("lets showChevron hide custom indicators and restore them", () => {
+    const { rerender } = render(
+      <Select
+        items={densityItems}
+        value="compact"
+        icon={<span>Custom</span>}
+        showChevron={false}
+      />,
+    );
+    expect(screen.queryByText("Custom")).toBeNull();
+    rerender(
+      <Select
+        items={densityItems}
+        value="compact"
+        icon={<span>Custom</span>}
+        showChevron
+      />,
+    );
+    expect(screen.getByText("Custom")).toBeTruthy();
+  });
+
   const groupedItems = [
     {
       label: <strong>Public</strong>,

@@ -4,6 +4,44 @@ import userEvent from "@testing-library/user-event";
 import { Button } from "../../index";
 
 describe("Button", () => {
+  it("shows a decorative trailing chevron only when requested", () => {
+    const { rerender } = render(<Button>Actions</Button>);
+    const button = screen.getByRole("button", { name: "Actions" });
+    expect(button.querySelector(".dn-base-ui-button-chevron")).toBeNull();
+
+    rerender(
+      <Button showChevron>
+        Actions<span>More</span>
+      </Button>,
+    );
+    const chevron = button.querySelector(".dn-base-ui-button-chevron");
+    expect(chevron).toBeTruthy();
+    expect(button.lastElementChild).toBe(chevron);
+    expect(chevron?.getAttribute("aria-hidden")).toBe("true");
+    expect(screen.getByRole("button", { name: "Actions More" })).toBe(button);
+    expect(button.hasAttribute("showChevron")).toBe(false);
+
+    rerender(<Button showChevron={false}>Actions</Button>);
+    expect(button.querySelector(".dn-base-ui-button-chevron")).toBeNull();
+  });
+
+  it("keeps working chevrons except on spinner-only square buttons", () => {
+    const { rerender } = render(
+      <Button working showChevron>
+        Save
+      </Button>,
+    );
+    const button = screen.getByRole("button", { name: "Save" });
+    expect(button.querySelector(".dn-base-ui-button-chevron")).toBeTruthy();
+    rerender(
+      <Button working square showChevron>
+        Save
+      </Button>,
+    );
+    expect(button.querySelector(".dn-base-ui-button-chevron")).toBeNull();
+    expect(button.querySelector(".dn-base-ui-spinner")).toBeTruthy();
+  });
+
   it("keeps working button emphasis while lowering its spinner emphasis", () => {
     render(
       <Button working emphasis="primary">
@@ -22,6 +60,17 @@ describe("Button", () => {
   it("retains content supplied by a custom render element", () => {
     render(<Button nativeButton={false} render={<a href="#docs">Docs</a>} />);
     expect(screen.getByRole("button", { name: "Docs" })).toBeTruthy();
+  });
+
+  it("adds a chevron to custom render elements with Button children", () => {
+    render(
+      <Button nativeButton={false} render={<a href="#docs" />} showChevron>
+        Docs
+      </Button>,
+    );
+    const button = screen.getByRole("button", { name: "Docs" });
+    expect(button.tagName).toBe("A");
+    expect(button.querySelector(".dn-base-ui-button-chevron")).toBeTruthy();
   });
   it.each([true, false])(
     "prevents pointer and keyboard activation while working with nativeButton=%s",

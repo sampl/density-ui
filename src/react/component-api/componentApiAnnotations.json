@@ -1,6 +1,9 @@
 {
   "Button": {
     "props": {
+      "showChevron": {
+        "description": "Shows a decorative downward chevron after the content, except on working square buttons. Defaults to false."
+      },
       "color": {
         "description": "Applies a Density status color.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
@@ -1079,6 +1082,9 @@
   },
   "Select": {
     "props": {
+      "showChevron": {
+        "description": "Shows the trailing disclosure indicator, including a custom icon. Defaults to true; false removes its space."
+      },
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },

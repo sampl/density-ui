@@ -44,6 +44,8 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 
 ## Examples and previews
 
+- Button and Select document `showChevron` with visible and hidden examples; their defaults are `false` and `true`, respectively.
+
 - Window documentation compares macOS and Windows controls, controlled maximize/restore, header content, body padding, border, and depth. OS controls belong to Window rather than a standalone component.
 
 - Example components live in `src/components/examples`, split into `styles` for raw Density CSS style demos and `components` for `density-ui/react` component docs.

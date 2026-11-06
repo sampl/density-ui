@@ -583,6 +583,14 @@
           "renderedAs": { "kind": "attribute", "name": "data-selected" }
         },
         {
+          "name": "showChevron",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "description": "Shows a decorative downward chevron after the content, except on working square buttons. Defaults to false."
+        },
+        {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
@@ -3408,6 +3416,14 @@
         },
         { "name": "label", "required": false, "type": "React.ReactNode" },
         { "name": "placeholder", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "showChevron",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true",
+          "description": "Shows the trailing disclosure indicator, including a custom icon. Defaults to true; false removes its space."
+        },
         {
           "name": "size",
           "required": false,

@@ -12,6 +12,8 @@ import SelectFieldExample from "@/components/examples/components/select/SelectFi
 import SelectFieldOrientationExample from "@/components/examples/components/select/SelectFieldOrientationExample";
 import SelectPlaceholderExample from "@/components/examples/components/select/SelectPlaceholderExample";
 import SelectIconExample from "@/components/examples/components/select/SelectIconExample";
+import SelectChevronExample from "@/components/examples/components/select/SelectChevronExample";
+import selectChevronExampleCode from "@/components/examples/components/select/SelectChevronExample.tsx?raw";
 import SelectEmphasisExample from "@/components/examples/components/select/SelectEmphasisExample";
 import SelectErrorExample from "@/components/examples/components/select/SelectErrorExample";
 import SelectSizeExample from "@/components/examples/components/select/SelectSizeExample";
@@ -64,7 +66,19 @@ Select renders Base UI's select primitives from one `items` prop and uses the sh
   <SelectIconExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={selectIconExampleCode} />
+
+## Chevron
+
+`showChevron` defaults to `true`. Set it to `false` to remove the trailing indicator and its space, including a custom `icon`.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SelectChevronExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={selectChevronExampleCode} />
+
 ## Emphasis
+
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <SelectEmphasisExample client:load />
 </InteractiveExampleWrapper>

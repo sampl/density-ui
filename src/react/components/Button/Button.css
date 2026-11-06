@@ -18,6 +18,20 @@
   padding: 0;
 }
 
+.dn-base-ui-button-chevron {
+  color: var(--dn-color-text-step-down);
+  display: block;
+  flex: 0 0 auto;
+  width: 0.75rem;
+  height: 0.75rem;
+  transform: rotate(90deg);
+}
+
+.dn-base-ui-button:is([data-dn-emphasis="primary"], :disabled, [data-disabled])
+  .dn-base-ui-button-chevron {
+  color: currentColor;
+}
+
 .dn-base-ui-button-working-content {
   position: absolute;
   width: 1px;

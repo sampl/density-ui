@@ -36,6 +36,7 @@ export type SelectProps = Omit<
   fieldOrientation?: FieldOrientation;
   placeholder?: React.ReactNode;
   icon?: React.ReactNode;
+  showChevron?: boolean;
   emphasis?: SelectButtonEmphasis;
   size?: SelectButtonSize;
 };
@@ -51,6 +52,7 @@ export const Select = (props: SelectProps) => {
     fieldOrientation,
     placeholder,
     icon = defaultSelectIcon,
+    showChevron = true,
     emphasis,
     size,
     id,
@@ -92,9 +94,11 @@ export const Select = (props: SelectProps) => {
       aria-labelledby={ariaLabelledBy}
       title={<BaseSelect.Value placeholder={placeholder} />}
       childrenEnd={
-        <BaseSelect.Icon className="dn-base-ui-select-icon">
-          {icon}
-        </BaseSelect.Icon>
+        showChevron ? (
+          <BaseSelect.Icon className="dn-base-ui-select-icon">
+            {icon}
+          </BaseSelect.Icon>
+        ) : null
       }
       className="dn-base-ui-select-trigger"
       data-dn-emphasis={emphasis}
