@@ -1,3 +1,6 @@
+export { default as TransitOperationsExample } from "./TransitOperationsExample";
+export { default as AgriculturePlantingExample } from "./AgriculturePlantingExample";
+export { default as MarsRoverExample } from "./MarsRoverExample";
 export { default as MapExplorerExample } from "./MapExplorerExample";
 export { default as DesignEditorExample } from "./DesignEditorExample";
 export { default as AiChatAppExample } from "./AiChatAppExample";

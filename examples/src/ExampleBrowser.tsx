@@ -38,10 +38,19 @@ const exampleGroups: SelectGroup[] = [
   },
 ];
 
+function getExampleIdFromUrl() {
+  const id =
+    typeof window === "undefined"
+      ? null
+      : new URLSearchParams(window.location.search).get("example");
+  return (
+    allExamples.find((example) => example.id === id)?.id ?? allExamples[0]?.id
+  );
+}
+
 export default function ExampleBrowser() {
-  const [selectedExampleId, setSelectedExampleId] = useState<
-    string | undefined
-  >(allExamples[0]?.id);
+  const [selectedExampleId, setSelectedExampleId] =
+    useState(getExampleIdFromUrl);
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [theme, setTheme] = useState(themeItems[0]?.value);
   const [isDebugMode, setIsDebugMode] = useState(getDensityDebugMode);
@@ -49,6 +58,27 @@ export default function ExampleBrowser() {
   const selectedExample = allExamples.find(
     (example) => example.id === selectedExampleId,
   );
+
+  const selectExample = (id: string | undefined) => {
+    const example = allExamples.find((example) => example.id === id);
+    if (!example) return;
+
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("example") !== example.id) {
+      url.searchParams.set("example", example.id);
+      window.history.pushState(window.history.state, "", url);
+    }
+    setSelectedExampleId(example.id);
+  };
+
+  useEffect(() => {
+    const restoreExample = () => {
+      setSelectedExampleId(getExampleIdFromUrl());
+      setIsPickerOpen(false);
+    };
+    window.addEventListener("popstate", restoreExample);
+    return () => window.removeEventListener("popstate", restoreExample);
+  }, []);
 
   useEffect(() => {
     // The menu is portalled, so hiding its trigger on resize must also close it.
@@ -92,7 +122,7 @@ export default function ExampleBrowser() {
             onOpenChange={setIsPickerOpen}
             onValueChange={(value) => {
               if (typeof value === "string") {
-                setSelectedExampleId(value);
+                selectExample(value);
               }
             }}
           />
@@ -127,7 +157,7 @@ export default function ExampleBrowser() {
                   aria-labelledby={`example-group-${index}`}
                   orientation="vertical"
                   activeId={selectedExample.id}
-                  onActiveIdChange={setSelectedExampleId}
+                  onActiveIdChange={selectExample}
                   items={group.items.map((item) => ({
                     id: item.value,
                     label: item.label,

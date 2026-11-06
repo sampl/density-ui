@@ -1,6 +1,9 @@
 // cspell:ignore Webflow Squarespace Supabase
 import type { ComponentType } from "react";
 
+import TransitOperationsExample from "./TransitOperationsExample";
+
+import AgriculturePlantingExample from "./AgriculturePlantingExample";
 import AiChatAppExample from "./AiChatAppExample";
 import CompanyWikiExample from "./CompanyWikiExample";
 import ContentDashboardExample from "./ContentDashboardExample";
@@ -10,6 +13,7 @@ import IdeExample from "./IdeExample";
 import KanbanBoardExample from "./KanbanBoardExample";
 import HomeAutomationExample from "./HomeAutomationExample";
 import MetricsDashboardExample from "./MetricsDashboardExample";
+import MarsRoverExample from "./MarsRoverExample";
 import OnboardingWizardExample from "./OnboardingWizardExample";
 import SaasLoginExample from "./SaasLoginExample";
 import StockTradingExample from "./StockTradingExample";
@@ -21,6 +25,9 @@ import DesignEditorExample from "./DesignEditorExample";
 import WebBrowserExample from "./WebBrowserExample";
 
 export type ExampleId =
+  | "transit-operations"
+  | "agriculture-planting"
+  | "mars-rover"
   | "map-explorer"
   | "design-editor"
   | "code-editor-ide"
@@ -203,6 +210,36 @@ export const allExamples: readonly Example[] = [
     explanation:
       "A static Google Maps-inspired interface with an illustrative street map, docked saved places, and floating search, layers, compass, location, and scale controls.",
     component: MapExplorerExample,
+  },
+  {
+    id: "agriculture-planting",
+    secret: true,
+    title: "Planting console",
+    summary:
+      "A wide in-cab precision planting display with field guidance and row health.",
+    explanation:
+      "A static tractor operator console pairs an authored field map with planting readings, generous touch controls, and a blocked-row alert. All sample content is fixed and works offline.",
+    component: AgriculturePlantingExample,
+  },
+  {
+    id: "mars-rover",
+    secret: true,
+    title: "Mars rover",
+    summary:
+      "A scientific driving console with rover cameras, route planning, telemetry, and robotic arm controls.",
+    explanation:
+      "A static rover scene pairs offline Mars imagery with planned collection stops, mapping overlays, simultaneous drive and robotic arm controls, and fixed power and communication readings.",
+    component: MarsRoverExample,
+  },
+  {
+    id: "transit-operations",
+    secret: true,
+    title: "Transit operations",
+    summary:
+      "A dense subway dispatch workspace with actual NYC route geometry and fixed sample trains.",
+    explanation:
+      "A private static operations showcase pairs bundled Lower Manhattan and Brooklyn subway geometry with nine illustrative trains, service alerts, selected-train details, and a delay table. No live data or operational connection.",
+    component: TransitOperationsExample,
   },
   {
     id: "design-editor",

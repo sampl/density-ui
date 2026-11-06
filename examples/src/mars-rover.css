@@ -1,0 +1,233 @@
+.mars-shell {
+  container-type: inline-size;
+  overflow: hidden;
+}
+/* cspell:ignore topbar */
+.mars-topbar {
+  border-block-end: 1px solid var(--dn-color-border);
+}
+.mars-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  min-block-size: 60rem;
+}
+.mars-right-sidebar {
+  border-inline-start: 1px solid var(--dn-color-border);
+}
+.mars-visual-workspace {
+  display: grid;
+  grid-template-rows: auto minmax(28rem, 1fr) 11rem 15rem;
+  min-inline-size: 0;
+}
+.mars-view-toolbar {
+  border-block-end: 1px solid var(--dn-color-border);
+}
+.mars-rover-viewport {
+  min-block-size: 23rem;
+}
+.mars-rover-image,
+.mars-scene-hud {
+  position: absolute;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.mars-scene-hud {
+  pointer-events: none;
+}
+.mars-scene-route {
+  fill: none;
+  stroke: var(--dn-color-map-location);
+  stroke-width: 2;
+  stroke-dasharray: 8 9;
+  opacity: 0.7;
+}
+.mars-science-marker {
+  fill: none;
+  stroke: var(--dn-color-warning);
+  stroke-width: 2;
+}
+.mars-science-label {
+  position: absolute;
+  inset-inline-start: 65%;
+  inset-block-start: 47%;
+  align-items: flex-start;
+  background: transparent;
+}
+.mars-camera-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--dn-color-border);
+}
+.mars-camera {
+  position: relative;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+.mars-camera + .mars-camera {
+  border-inline-start: 1px solid var(--dn-color-border);
+}
+.mars-camera-image {
+  position: absolute;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.mars-camera-caption {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  padding: var(--dn-size-current-gap);
+  background: color-mix(in oklch, var(--dn-color-depth-1) 85%, transparent);
+}
+.mars-camera-crosshair {
+  position: absolute;
+  inset-inline-start: calc(50% - 11px);
+  inset-block-start: calc(50% - 11px);
+  color: var(--dn-color-text-primary);
+  opacity: 0.6;
+}
+.mars-map-section {
+  min-block-size: 0;
+}
+.mars-map {
+  flex: 1;
+  min-block-size: 0;
+}
+.mars-topography {
+  position: absolute;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.mars-map-ground {
+  fill: var(--dn-color-depth-3);
+  opacity: 0.35;
+}
+.mars-contours {
+  fill: none;
+  stroke: var(--dn-color-border-strong);
+  stroke-width: 1.2;
+}
+.mars-grid-line {
+  fill: none;
+  stroke: var(--dn-color-border);
+  stroke-width: 0.5;
+}
+.mars-map-tracks,
+.mars-map-planned {
+  fill: none;
+  stroke: var(--dn-color-map-location);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.mars-map-planned {
+  stroke-dasharray: 7 5;
+}
+.mars-waypoints {
+  fill: var(--dn-color-surface);
+  stroke: var(--dn-color-map-location);
+  stroke-width: 2;
+}
+.mars-map-labels {
+  fill: var(--dn-color-text-secondary);
+  font: var(--dn-size-xs-font) var(--dn-font-family-mono);
+}
+.mars-map-position {
+  position: relative;
+  inline-size: 36px;
+  block-size: 36px;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+.mars-route-plan {
+  min-block-size: 0;
+}
+.mars-route-list {
+  block-size: 11rem;
+  min-block-size: 0;
+}
+.mars-nasa-logo {
+  inline-size: 3rem;
+  block-size: 2.5rem;
+  object-fit: contain;
+}
+/* Keep science readings independently scrollable alongside the other controls. */
+.mars-science-payload,
+.mars-payload-content {
+  min-block-size: 0;
+}
+.mars-payload-scroll {
+  block-size: 8rem;
+  min-block-size: 0;
+}
+.mars-route-list .dn-base-ui-timeline-detail {
+  white-space: normal;
+}
+.mars-direction-pad {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  flex: none;
+}
+.mars-direction-pad > :first-child {
+  grid-column: 2;
+}
+.mars-direction-pad > :nth-child(2) {
+  grid-column: 1;
+}
+.mars-direction-pad > :last-child {
+  grid-column: 2;
+}
+.mars-three-readings {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.mars-arm-diagram {
+  inline-size: 100%;
+  block-size: 5rem;
+}
+.mars-arm-guide {
+  fill: none;
+  stroke: var(--dn-color-border);
+  stroke-dasharray: 2 4;
+}
+.mars-arm-body {
+  fill: var(--dn-color-depth-2);
+  stroke: var(--dn-color-text-secondary);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mars-footer {
+  border-block-start: 1px solid var(--dn-color-border);
+}
+
+.mars-monospace {
+  font-family: var(--dn-font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.mars-topbar > *,
+.mars-status-item {
+  inline-size: auto;
+  flex: 0 0 auto;
+}
+.mars-topbar,
+.mars-footer {
+  white-space: nowrap;
+}
+.mars-topbar,
+.mars-footer {
+  overflow-x: auto;
+}
+.mars-footer > * {
+  min-inline-size: max-content;
+}
+@container (max-width: 56rem) {
+  .mars-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mars-right-sidebar {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--dn-color-border);
+  }
+}

@@ -1,0 +1,218 @@
+.planting-shell {
+  overflow: auto;
+  container-type: inline-size;
+}
+.planting-header {
+  align-items: center;
+  justify-content: space-between;
+  min-width: 68rem;
+  border-bottom: 1px solid var(--dn-color-border);
+}
+.planting-header-status {
+  width: auto;
+}
+.planting-workspace {
+  display: grid;
+  grid-template-columns: minmax(40rem, 2.2fr) minmax(22rem, 1fr);
+  min-width: 68rem;
+  height: 50rem;
+}
+.planting-map-column {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+}
+.planting-canvas {
+  min-height: 0;
+}
+.planting-camera-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--dn-color-border);
+}
+.planting-field-progress .dn-base-ui-progress-indicator {
+  background: var(--dn-color-success);
+}
+.planting-readings {
+  min-height: 0;
+  border-left: 1px solid var(--dn-color-border);
+}
+.planting-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.planting-quality-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.planting-scene {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.planting-field {
+  fill: color-mix(in oklch, var(--dn-color-warning-border), transparent 93%);
+  stroke: var(--dn-color-warning);
+  stroke-width: 3;
+}
+.planting-coverage,
+.planting-active-coverage {
+  fill: color-mix(in oklch, var(--dn-color-success), transparent 60%);
+}
+.planting-completed-lines {
+  stroke: var(--dn-color-success-border);
+  stroke-width: 2;
+  opacity: 0.75;
+}
+.planting-planned-lines {
+  stroke: var(--dn-color-text-tertiary);
+  stroke-width: 2;
+  stroke-dasharray: 8 9;
+  opacity: 0.65;
+}
+.planting-active-line {
+  stroke: var(--dn-color-map-location);
+  stroke-width: 3;
+}
+.planting-headland {
+  fill: none;
+  stroke: var(--dn-color-text-tertiary);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+}
+.planting-map-labels {
+  fill: var(--dn-color-text);
+  font-family: var(--dn-font-family);
+  font-size: var(--dn-size-lg-font);
+  paint-order: stroke;
+  stroke: var(--dn-color-surface);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.planting-map-subtitle {
+  font-size: var(--dn-size-sm-font);
+  fill: var(--dn-color-text-secondary);
+}
+.planting-heading-cone {
+  fill: color-mix(in oklch, var(--dn-color-map-location), transparent 85%);
+}
+.planting-tires {
+  fill: var(--dn-color-text);
+  stroke: var(--dn-color-surface);
+  stroke-width: 1;
+}
+.planting-tractor {
+  fill: var(--dn-color-warning-border);
+  stroke: var(--dn-color-text);
+  stroke-width: 2;
+}
+.planting-implement {
+  fill: none;
+  stroke: var(--dn-color-text);
+  stroke-width: 5;
+}
+.planting-planter-unit {
+  fill: var(--dn-color-success);
+  stroke: var(--dn-color-surface);
+  stroke-width: 1.5;
+}
+.planting-blocked-unit {
+  fill: var(--dn-color-destructive);
+  stroke: var(--dn-color-surface);
+  stroke-width: 1.5;
+}
+.planting-location {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+}
+.planting-row-strip {
+  min-width: 68rem;
+  border-top: 1px solid var(--dn-color-border);
+}
+.planting-rows {
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+}
+.planting-row {
+  align-items: center;
+  padding-block: var(--dn-size-current-gap);
+  border-radius: var(--dn-radius-sm);
+  background: var(--dn-color-success-background);
+  outline: 1px solid var(--dn-color-success-border);
+  color: var(--dn-color-success-foreground);
+}
+.planting-row-indicator path {
+  fill: none;
+  stroke: var(--dn-color-success-foreground);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.planting-row-blocked {
+  background: var(--dn-color-destructive-background);
+  outline: 1px solid var(--dn-color-destructive-border);
+  color: var(--dn-color-destructive-foreground);
+}
+.planting-row-blocked .planting-row-indicator path {
+  stroke: var(--dn-color-destructive-foreground);
+}
+.planting-tractor-3d {
+  height: 100%;
+  pointer-events: none;
+}
+.planting-camera {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--dn-radius-sm);
+}
+.planting-camera-image {
+  height: 8rem;
+}
+.planting-camera-visual {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.planting-camera-sky {
+  fill: color-mix(
+    in oklch,
+    var(--dn-color-surface),
+    var(--dn-color-map-location) 20%
+  );
+}
+.planting-camera-soil {
+  fill: color-mix(
+    in oklch,
+    var(--dn-color-depth-3),
+    var(--dn-color-warning-border) 24%
+  );
+}
+.planting-camera-furrows {
+  stroke: var(--dn-color-border-strong);
+  stroke-width: 3;
+}
+.planting-camera-frame {
+  fill: none;
+  stroke: var(--dn-color-success-border);
+  stroke-width: 7;
+}
+
+/* BarChart has one public series color; fixed sample categories need local mark colors. */
+.planting-spacing-chart .dn-base-ui-chart-mark {
+  fill: var(--dn-color-success);
+}
+.planting-spacing-chart .dn-base-ui-chart-mark[aria-label*="· yellow:"] {
+  fill: var(--dn-color-warning);
+}
+.planting-spacing-chart .dn-base-ui-chart-mark[aria-label*="· orange:"] {
+  fill: color-mix(
+    in oklch,
+    var(--dn-color-warning),
+    var(--dn-color-destructive) 45%
+  );
+}
+.planting-spacing-chart .dn-base-ui-chart-mark[aria-label*="· red:"] {
+  fill: var(--dn-color-destructive);
+}

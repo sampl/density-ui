@@ -1,0 +1,876 @@
+// cspell:ignore Singulation Downforce naip FieldSAFE fieldsafe
+import { useId } from "react";
+import {
+  Alert,
+  Avatar,
+  Badge,
+  BarChart,
+  Button,
+  Canvas,
+  CanvasOverlay,
+  MapCompass,
+  MapLocationDot,
+  MapScale,
+  MeterLinear,
+  Panel,
+  Progress,
+  Separator,
+  Stat,
+  Table,
+  Text,
+  View,
+} from "density-ui/react";
+import {
+  ArrowLeft,
+  ArrowUp,
+  CircleAlert,
+  Crosshair,
+  ExternalLink,
+  Layers,
+  Maximize2,
+  Minus,
+  Plus,
+  Satellite,
+  Settings2,
+  Sprout,
+  Tractor,
+} from "lucide-react";
+import PlantingTractor3D from "./PlantingTractor3D";
+import forwardCameraArchive from "./assets/agriculture/fieldsafe-camera-archive.jpg";
+import farmerPortrait from "./assets/agriculture/farmer-david-brandt.jpg";
+import fieldAerial from "./assets/agriculture/field-naip.jpg";
+import "./agriculture-planting.css";
+
+const rowUnits = Array.from({ length: 16 }, (_, index) => index + 1);
+const fieldBoundary =
+  "M285 289 941 281 948 676 467 676 445 627 393 580 285 553Z";
+
+// Sample colors are authored illustration categories, not agronomic thresholds.
+const recentSpacingSamples = (
+  [
+    [6.2, "green"],
+    [6.8, "green"],
+    [5.7, "green"],
+    [7.3, "green"],
+    [6.4, "green"],
+    [6.6, "green"],
+    [5.9, "green"],
+    [7.1, "green"],
+    [6.0, "green"],
+    [7.0, "green"],
+    [5.5, "yellow"],
+    [7.5, "yellow"],
+    [6.3, "green"],
+    [6.7, "green"],
+    [5.8, "green"],
+    [7.2, "green"],
+    [6.1, "green"],
+    [6.9, "green"],
+    [5.6, "green"],
+    [7.4, "green"],
+    [6.4, "green"],
+    [6.6, "green"],
+    [4.8, "orange"],
+    [8.2, "orange"],
+    [6.2, "green"],
+    [6.8, "green"],
+    [5.4, "yellow"],
+    [7.6, "yellow"],
+    [6.3, "green"],
+    [6.7, "green"],
+    [3.2, "red"],
+    [9.8, "red"],
+    [6.0, "green"],
+    [7.0, "green"],
+    [5.7, "green"],
+    [7.3, "green"],
+    [6.4, "green"],
+    [6.6, "green"],
+    [4.1, "orange"],
+    [8.9, "orange"],
+    [6.1, "green"],
+    [6.9, "green"],
+    [5.3, "yellow"],
+    [7.7, "yellow"],
+    [6.2, "green"],
+    [6.8, "green"],
+    [5.8, "green"],
+    [7.2, "green"],
+    [6.4, "green"],
+    [6.6, "green"],
+  ] as const
+).map(([value, color], index) => ({
+  label: `Sample ${index + 1} · ${color}`,
+  value,
+}));
+
+function PlantingMap() {
+  const fieldClip = useId();
+  return (
+    <svg
+      className="planting-scene"
+      viewBox="0 0 980 700"
+      preserveAspectRatio="xMidYMid slice"
+      role="img"
+      aria-label="Field boundary, planting coverage, and tractor guidance"
+    >
+      <defs>
+        <clipPath id={fieldClip}>
+          <path d={fieldBoundary} />
+        </clipPath>
+      </defs>
+      <image
+        href={fieldAerial}
+        width="980"
+        height="700"
+        preserveAspectRatio="xMidYMid slice"
+      />
+      <path
+        className="planting-field"
+        d={fieldBoundary}
+        aria-label="Field boundary"
+      />
+      <g clipPath={`url(#${fieldClip})`}>
+        <path
+          className="planting-coverage"
+          d="M100 60H538V720H100Z"
+          aria-label="Completed planting passes"
+        />
+        <g className="planting-completed-lines">
+          {[178, 223, 268, 313, 358, 403, 448, 493].map((x) => (
+            <path key={x} d={`M${x} 75V720`} />
+          ))}
+        </g>
+        <g
+          className="planting-planned-lines"
+          aria-label="Planned guidance passes"
+        >
+          {[583, 628, 673, 718, 763, 808].map((x) => (
+            <path key={x} d={`M${x} 75V720`} />
+          ))}
+        </g>
+        <path className="planting-active-coverage" d="M516 393H560V720H516Z" />
+        <path className="planting-active-line" d="M538 80V720" />
+        <path
+          className="planting-headland"
+          d="M303 307 923 300 930 658 480 658 459 613 405 565 303 539Z"
+        />
+      </g>
+      <g className="planting-map-labels">
+        <text x="356" y="334">
+          North field
+        </text>
+        <text x="356" y="358" className="planting-map-subtitle">
+          80.0 ac · Corn
+        </text>
+        <text x="538" y="315" textAnchor="middle">
+          A
+        </text>
+        <text x="538" y="645" textAnchor="middle">
+          B
+        </text>
+        <text
+          x="725"
+          y="450"
+          textAnchor="middle"
+          className="planting-map-subtitle"
+        >
+          Next pass
+        </text>
+        <text
+          x="210"
+          y="490"
+          transform="rotate(-90 210 490)"
+          className="planting-map-subtitle"
+        >
+          Farm lane
+        </text>
+      </g>
+      <g
+        transform="translate(538 366)"
+        role="img"
+        aria-label="Tractor and 16-row planter"
+      >
+        <path className="planting-heading-cone" d="M0 -22 -47 -108H47Z" />
+        <foreignObject x="-54" y="-87" width="108" height="132">
+          <PlantingTractor3D />
+        </foreignObject>
+        <path className="planting-implement" d="M0 26V45M-65 46H65" />
+        <g role="group" aria-label="Physical planter row indicators">
+          {rowUnits.map((row) => (
+            <rect
+              key={row}
+              x={-63 + (row - 1) * 8}
+              y="42"
+              width="6"
+              height="16"
+              rx="2"
+              role="img"
+              aria-label={`Planter row ${row}, ${row === 7 ? "blocked" : "planting normally"}`}
+              className={
+                row === 7 ? "planting-blocked-unit" : "planting-planter-unit"
+              }
+            />
+          ))}
+        </g>
+      </g>
+      <foreignObject x="525" y="352" width="26" height="26" overflow="visible">
+        <MapLocationDot
+          size="xs"
+          className="planting-location"
+          label="Tractor position"
+        />
+      </foreignObject>
+    </svg>
+  );
+}
+
+function CameraPreview({ rear = false }: { rear?: boolean }) {
+  return (
+    <Panel
+      padding={false}
+      gap="none"
+      className="planting-camera"
+      border="border"
+    >
+      <Canvas
+        background={null}
+        className="planting-camera-image"
+        overlays={
+          <CanvasOverlay position="top-right" surface="translucent">
+            <Button
+              square
+              size="lg"
+              emphasis="ghost-primary"
+              aria-label={rear ? "Expand rear planter" : "Expand forward field"}
+            >
+              <Maximize2 size={20} aria-hidden="true" />
+            </Button>
+          </CanvasOverlay>
+        }
+      >
+        {rear ? (
+          <svg
+            viewBox="0 0 240 118"
+            role="img"
+            aria-label="Rear planter illustration"
+            className="planting-camera-visual"
+          >
+            <rect width="240" height="118" className="planting-camera-sky" />
+            <path
+              d="M0 40 45 35 100 40 168 34 240 39V118H0Z"
+              className="planting-camera-soil"
+            />
+            <g className="planting-camera-furrows">
+              {[-140, -70, 0, 70, 140, 210, 280, 350].map((x) => (
+                <path key={x} d={`M${120 + (x - 120) * 0.16} 40 ${x} 118`} />
+              ))}
+            </g>
+            {rear ? (
+              <g>
+                <path
+                  d="M14 69H226M120 70V118"
+                  className="planting-camera-frame"
+                />
+                {Array.from({ length: 8 }, (_, i) => (
+                  <g key={i}>
+                    <rect
+                      x={18 + i * 27}
+                      y="65"
+                      width="14"
+                      height="15"
+                      rx="3"
+                      className="planting-tractor"
+                    />
+                    <rect
+                      x={20 + i * 27}
+                      y="79"
+                      width="10"
+                      height="20"
+                      rx="4"
+                      className="planting-tires"
+                    />
+                  </g>
+                ))}
+              </g>
+            ) : (
+              <path
+                d="M60 118 78 103H163L181 118Z"
+                className="planting-tractor"
+              />
+            )}
+          </svg>
+        ) : (
+          <img
+            src={forwardCameraArchive}
+            alt="FieldSAFE tractor-camera archive, mowing safety test"
+            className="planting-camera-visual"
+          />
+        )}
+      </Canvas>
+      <View orientation="horizontal" justify="between" padding gap="sm">
+        <Text size="xs" title>
+          {rear ? "Rear planter" : "Forward field"}
+        </Text>
+      </View>
+    </Panel>
+  );
+}
+
+export default function AgriculturePlantingExample() {
+  return (
+    <Panel
+      aria-label="Planting console example"
+      border="border"
+      padding={false}
+      gap="none"
+      size="lg"
+      className="planting-shell"
+    >
+      <Panel
+        role="group"
+        aria-label="Field and operator"
+        orientation="horizontal"
+        size="xl"
+        className="planting-header"
+      >
+        <View orientation="horizontal" align="center" padding={false} gap="lg">
+          <Button
+            square
+            size="xl"
+            emphasis="secondary"
+            aria-label="Back to fields"
+          >
+            <ArrowLeft size={24} />
+          </Button>
+          <View padding={false} gap="xs">
+            <Text size="xl" title>
+              North field
+            </Text>
+            <Text size="sm" emphasis="secondary">
+              Cedar Creek Farm · Spring planting
+            </Text>
+          </View>
+        </View>
+        <View
+          orientation="horizontal"
+          align="center"
+          justify="end"
+          padding={false}
+          className="planting-header-status"
+        >
+          <Badge
+            size="lg"
+            emphasis="secondary"
+            color="success"
+            childrenStart={<Satellite />}
+          >
+            RTK fixed
+          </Badge>
+          <Badge size="lg" emphasis="secondary" childrenStart={<Tractor />}>
+            Tractor 03
+          </Badge>
+          <Text size="lg">
+            <time dateTime="10:42">10:42 AM</time>
+          </Text>
+          <Avatar
+            alt="Illustrative farmer portrait"
+            src={farmerPortrait}
+            fallback=""
+            size="xl"
+            role="img"
+            aria-label="Illustrative farmer portrait"
+          />
+          <Button
+            square
+            size="xl"
+            emphasis="secondary"
+            aria-label="Planting settings"
+          >
+            <Settings2 size={24} />
+          </Button>
+        </View>
+      </Panel>
+      <Panel padding={false} gap="none" className="planting-workspace">
+        <Panel padding={false} gap="none" className="planting-map-column">
+          <Canvas
+            background={null}
+            aria-label="North field planting map"
+            className="planting-canvas"
+            overlays={
+              <>
+                <CanvasOverlay position="top-left" padding>
+                  <View
+                    padding={false}
+                    orientation="horizontal"
+                    align="center"
+                    gap="lg"
+                  >
+                    <ArrowUp size={28} aria-hidden="true" />
+                    <View padding={false} gap="xs">
+                      <Text title size="lg">
+                        Pass 09 / 16
+                      </Text>
+                      <Text size="sm" emphasis="secondary">
+                        A–B straight · Heading 000°
+                      </Text>
+                    </View>
+                  </View>
+                </CanvasOverlay>
+                <CanvasOverlay position="top-right" surface="transparent">
+                  <MapCompass angle={0} size="xl" />
+                </CanvasOverlay>
+                <CanvasOverlay position="bottom-left" padding>
+                  <Stat
+                    label="Ground speed"
+                    value="5.2"
+                    unit="mph"
+                    size="3xl"
+                    orientation="vertical"
+                    monospace
+                  />
+                </CanvasOverlay>
+                <CanvasOverlay position="bottom-left" surface="transparent">
+                  <MapScale metersPerPixel={0.65} units="imperial" size="lg" />
+                </CanvasOverlay>
+                <CanvasOverlay position="bottom-right" padding>
+                  <View padding={false} gap="sm">
+                    <Button
+                      square
+                      size="xl"
+                      emphasis="secondary"
+                      aria-label="Zoom in"
+                    >
+                      <Plus size={24} />
+                    </Button>
+                    <Button
+                      square
+                      size="xl"
+                      emphasis="secondary"
+                      aria-label="Zoom out"
+                    >
+                      <Minus size={24} />
+                    </Button>
+                    <Button
+                      square
+                      size="xl"
+                      emphasis="secondary"
+                      aria-label="Center on tractor"
+                    >
+                      <Crosshair size={24} />
+                    </Button>
+                    <Button
+                      square
+                      size="xl"
+                      emphasis="secondary"
+                      aria-label="Map layers"
+                    >
+                      <Layers size={24} />
+                    </Button>
+                  </View>
+                </CanvasOverlay>
+                <CanvasOverlay position="top" padding>
+                  <View
+                    orientation="horizontal"
+                    padding={false}
+                    gap="lg"
+                    align="center"
+                  >
+                    <Badge color="success" emphasis="secondary" size="lg">
+                      Guidance engaged
+                    </Badge>
+                    <Stat
+                      value="0.8"
+                      unit="in"
+                      label="Right of line"
+                      size="lg"
+                      monospace
+                    />
+                  </View>
+                </CanvasOverlay>
+              </>
+            }
+          >
+            <PlantingMap />
+          </Canvas>
+          <Panel
+            padding={false}
+            gap="sm"
+            className="planting-camera-row"
+            aria-label="Camera previews"
+          >
+            <CameraPreview />
+            <CameraPreview rear />
+          </Panel>
+        </Panel>
+        <Panel
+          role="complementary"
+          aria-label="Planting readings and settings"
+          size="lg"
+          padding={false}
+          scroll
+          scrollbarVisibility="always"
+          className="planting-readings"
+        >
+          <View gap="lg">
+            <View
+              orientation="horizontal"
+              align="center"
+              justify="between"
+              padding={false}
+            >
+              <Text as="h2" size="lg" title>
+                Planting
+              </Text>
+              <Badge emphasis="secondary" size="md" childrenStart={<Sprout />}>
+                Corn
+              </Badge>
+            </View>
+            <View
+              padding={false}
+              orientation="horizontal"
+              align="center"
+              justify="between"
+            >
+              <Text title>Field progress</Text>
+              <Stat value="62" unit="%" size="xl" monospace color="success" />
+            </View>
+            <Progress
+              aria-label="Field planting progress"
+              value={62}
+              size="lg"
+              className="planting-field-progress"
+            />
+            <View padding={false} gap="xs">
+              <Text size="sm" emphasis="secondary">
+                49.6 of 80.0 ac planted
+              </Text>
+              <Text size="sm" emphasis="secondary">
+                Speed target 5.0–5.5 mph
+              </Text>
+            </View>
+            <Separator padding="none" />
+            <View
+              role="group"
+              aria-label="Planting prescription"
+              padding={false}
+              gap="lg"
+            >
+              <View padding={false} gap="sm">
+                <Text as="h3" size="lg" title>
+                  Planting prescription
+                </Text>
+                <View padding={false} orientation="horizontal">
+                  <Button
+                    size="sm"
+                    emphasis="secondary"
+                    radius="full"
+                    aria-label="Open prescription"
+                  >
+                    Open prescription{" "}
+                    <ExternalLink size={16} aria-hidden="true" />
+                  </Button>
+                </View>
+              </View>
+              <View padding={false} gap="xs">
+                <View
+                  padding={false}
+                  orientation="horizontal"
+                  align="center"
+                  justify="between"
+                >
+                  <Text title>Cedar CX-114</Text>
+                  <Badge size="sm" emphasis="secondary">
+                    Corn
+                  </Badge>
+                </View>
+                <Text size="sm" emphasis="secondary">
+                  Fictional sample hybrid
+                </Text>
+              </View>
+              <View
+                padding={false}
+                orientation="horizontal"
+                justify="between"
+                align="center"
+              >
+                <Text title>Zone B · Loam</Text>
+                <Badge size="sm" color="success" emphasis="secondary">
+                  Active
+                </Badge>
+              </View>
+              <View padding={false} gap="sm">
+                <View padding={false} className="planting-metrics">
+                  <Stat
+                    label="Prescribed"
+                    value="32,000"
+                    size="lg"
+                    orientation="vertical"
+                    monospace
+                  />
+                  <Stat
+                    label="Actual"
+                    value="30,000"
+                    size="lg"
+                    orientation="vertical"
+                    monospace
+                  />
+                </View>
+                <Text size="sm" emphasis="secondary">
+                  seeds/ac · Actual across all 16 rows
+                </Text>
+              </View>
+              <View
+                role="group"
+                aria-label="Zone population rates"
+                padding={false}
+              >
+                <Table
+                  size="sm"
+                  dividers
+                  columns={[
+                    { key: "zone", header: "Zone" },
+                    { key: "rate", header: "seeds/ac" },
+                  ]}
+                  rows={[
+                    { zone: "A · Ridge", rate: "30,000" },
+                    {
+                      zone: (
+                        <Badge emphasis="secondary" size="xs">
+                          B · Loam · Active
+                        </Badge>
+                      ),
+                      rate: "32,000",
+                    },
+                    { zone: "C · Lowland", rate: "34,000" },
+                  ]}
+                />
+              </View>
+              <Text size="sm" emphasis="secondary">
+                Next: Zone C · Lowland
+              </Text>
+            </View>
+            <Separator padding="none" />
+            <View
+              role="group"
+              aria-label="Placement quality"
+              padding={false}
+              gap="lg"
+            >
+              <Text as="h3" size="lg" title>
+                Placement quality
+              </Text>
+              <View
+                padding={false}
+                gap="sm"
+                className="planting-quality-metrics"
+              >
+                <Stat
+                  label="Singulation"
+                  value="99.4"
+                  unit="%"
+                  size="lg"
+                  orientation="vertical"
+                  monospace
+                />
+                <Stat
+                  label="Skips"
+                  value="0.4"
+                  unit="%"
+                  size="lg"
+                  orientation="vertical"
+                  monospace
+                />
+                <Stat
+                  label="Multiples"
+                  value="0.2"
+                  unit="%"
+                  size="lg"
+                  orientation="vertical"
+                  monospace
+                />
+              </View>
+              <View
+                padding={false}
+                orientation="horizontal"
+                align="center"
+                justify="between"
+              >
+                <Text title>Spacing consistency</Text>
+                <Stat
+                  label="Mean seed spacing"
+                  value="6.5"
+                  unit="in"
+                  size="lg"
+                  orientation="vertical"
+                  monospace
+                />
+              </View>
+              <BarChart
+                aria-label="Recent seed spacing samples in inches"
+                data={recentSpacingSamples}
+                height={105}
+                showXAxisLabels={false}
+                color="positive"
+                className="planting-spacing-chart"
+                size="xs"
+                padding={false}
+              />
+              <Text size="sm" emphasis="secondary">
+                50 recent samples · Active rows only
+              </Text>
+              <View padding={false} orientation="horizontal" justify="between">
+                <Text size="sm" emphasis="secondary">
+                  Planting depth
+                </Text>
+                <Text size="sm">2.0 in</Text>
+              </View>
+              <View padding={false} orientation="horizontal" justify="between">
+                <Text size="sm" emphasis="secondary">
+                  Row spacing
+                </Text>
+                <Text size="sm">16 rows · 30 in</Text>
+              </View>
+            </View>
+            <Separator padding="none" />
+            <View
+              role="group"
+              aria-label="Ground contact"
+              padding={false}
+              gap="lg"
+            >
+              <Text as="h3" size="lg" title>
+                Ground contact
+              </Text>
+              <View padding={false} className="planting-metrics" gap="sm">
+                <Stat
+                  label="Applied downforce"
+                  value="120"
+                  unit="lb"
+                  size="lg"
+                  orientation="vertical"
+                  monospace
+                />
+                <Stat
+                  label="Measured margin"
+                  value="80"
+                  unit="lb"
+                  size="lg"
+                  orientation="vertical"
+                  monospace
+                />
+              </View>
+              <View padding={false} gap="sm">
+                <View
+                  padding={false}
+                  orientation="horizontal"
+                  justify="between"
+                >
+                  <Text size="sm" emphasis="secondary">
+                    Gauge-wheel contact
+                  </Text>
+                  <Stat value="99.1" unit="%" size="lg" monospace />
+                </View>
+                <MeterLinear
+                  aria-label="Gauge-wheel ground contact"
+                  value={99.1}
+                  max={100}
+                  size="lg"
+                  color="chart-2"
+                />
+                <Text size="sm" emphasis="secondary">
+                  Target margin 75 lb
+                </Text>
+              </View>
+            </View>
+            <Separator padding="none" />
+            <View
+              role="group"
+              aria-label="Seed system"
+              padding={false}
+              gap="lg"
+            >
+              <Text as="h3" size="lg" title>
+                Seed system
+              </Text>
+              <View padding={false} className="planting-metrics" gap="sm">
+                <Stat
+                  label="Vacuum"
+                  value="16.5"
+                  unit="in H₂O"
+                  size="lg"
+                  orientation="vertical"
+                  monospace
+                />
+                <Stat
+                  label="Seed remaining"
+                  value="68"
+                  unit="%"
+                  size="lg"
+                  orientation="vertical"
+                  monospace
+                />
+              </View>
+              <Text size="sm" emphasis="secondary">
+                Estimated seed coverage 42.0 ac
+              </Text>
+              <Alert
+                color="destructive"
+                emphasis="secondary"
+                size="lg"
+                childrenStart={<CircleAlert size={24} />}
+              >
+                <Text title>Row 7 blocked</Text>
+                <br />
+                <Text size="sm">Seed flow stopped. Inspect seed tube.</Text>
+              </Alert>
+            </View>
+          </View>
+        </Panel>
+      </Panel>
+      <Panel
+        aria-label="Planter row health"
+        gap="lg"
+        size="lg"
+        className="planting-row-strip"
+      >
+        <View
+          role="list"
+          aria-label="16 planter rows"
+          layout="grid"
+          padding={false}
+          gap="sm"
+          className="planting-rows"
+        >
+          {rowUnits.map((row) => (
+            <Panel
+              key={row}
+              role="listitem"
+              aria-label={`Row ${row}, ${row === 7 ? "blocked" : "planting normally"}`}
+              depth="2"
+              gap="sm"
+              padding={false}
+              className={`planting-row ${row === 7 ? "planting-row-blocked" : ""}`}
+            >
+              <Text size="md">{String(row).padStart(2, "0")}</Text>
+              <svg
+                width="24"
+                height="36"
+                viewBox="0 0 24 36"
+                aria-hidden="true"
+                className="planting-row-indicator"
+              >
+                {row === 7 ? (
+                  <path d="M12 9V20M12 25V27" />
+                ) : (
+                  <path d="m8 18 3 3 6-7" />
+                )}
+              </svg>
+              <Text size="xs">{row === 7 ? "Blocked" : "OK"}</Text>
+            </Panel>
+          ))}
+        </View>
+      </Panel>
+    </Panel>
+  );
+}

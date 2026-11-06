@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import "../../src/react/test/setup";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { expect, test, vi } from "vitest";
+import { beforeEach, expect, test, vi } from "vitest";
 import ExampleBrowser from "./ExampleBrowser";
 import DesignEditorExample from "./DesignEditorExample";
 
@@ -15,6 +15,67 @@ vi.mock("./examples", async (importOriginal) => {
       component: () => <p>{example.title} preview</p>,
     })),
   };
+});
+
+beforeEach(() => {
+  window.history.replaceState(null, "", "/");
+});
+
+test.each([
+  ["company-wiki", "Company wiki"],
+  ["agriculture-planting", "Planting console"],
+  ["mars-rover", "Mars rover"],
+  ["unknown-example", "Code editor (IDE)"],
+  ["", "Code editor (IDE)"],
+])("opening example=%s selects %s", (id, title) => {
+  window.history.replaceState(null, "", `/?example=${id}`);
+  render(<ExampleBrowser />);
+
+  expect(screen.getByRole("region", { name: title })).toBeTruthy();
+  expect(screen.getByRole("combobox", { name: "Example" }).textContent).toBe(
+    title,
+  );
+});
+
+test("sidebar and picker preserve the URL and selection across reloads and history", async () => {
+  const user = userEvent.setup();
+  window.history.replaceState({ preview: true }, "", "/?review=active#preview");
+  const { unmount } = render(<ExampleBrowser />);
+  const sidebar = screen.getByRole("complementary", { name: "Examples" });
+
+  await user.click(
+    within(sidebar).getByRole("button", { name: "Company wiki" }),
+  );
+  expect(window.location.search).toBe("?review=active&example=company-wiki");
+  expect(window.location.hash).toBe("#preview");
+  expect(window.history.state).toEqual({ preview: true });
+
+  await user.click(screen.getByRole("combobox", { name: "Example" }));
+  await user.click(await screen.findByRole("option", { name: "Mars rover" }));
+  expect(window.location.search).toBe("?review=active&example=mars-rover");
+
+  unmount();
+  render(<ExampleBrowser />);
+  expect(screen.getByRole("region", { name: "Mars rover" })).toBeTruthy();
+
+  window.history.back();
+  await waitFor(() => {
+    expect(screen.getByRole("region", { name: "Company wiki" })).toBeTruthy();
+  });
+  window.history.back();
+  await waitFor(() => {
+    expect(
+      screen.getByRole("region", { name: "Code editor (IDE)" }),
+    ).toBeTruthy();
+  });
+  window.history.forward();
+  await waitFor(() => {
+    expect(screen.getByRole("region", { name: "Company wiki" })).toBeTruthy();
+  });
+  window.history.forward();
+  await waitFor(() => {
+    expect(screen.getByRole("region", { name: "Mars rover" })).toBeTruthy();
+  });
 });
 
 test("picker groups public and secret examples and shares selection with navigation", async () => {
@@ -54,6 +115,9 @@ test("picker groups public and secret examples and shares selection with navigat
     "SaaS login",
     "Kanban board",
     "Map explorer",
+    "Planting console",
+    "Mars rover",
+    "Transit operations",
   ]);
 
   await user.click(

@@ -101,6 +101,9 @@ test("catalog includes the intended public and secret examples", () => {
       { id: "saas-login", secret: true },
       { id: "kanban-board", secret: true },
       { id: "map-explorer", secret: true },
+      { id: "agriculture-planting", secret: true },
+      { id: "mars-rover", secret: true },
+      { id: "transit-operations", secret: true },
       { id: "design-editor", secret: false },
       { id: "web-browser", secret: false },
     ],
@@ -120,6 +123,14 @@ test("catalog includes the intended public and secret examples", () => {
       "web-browser",
     ],
   );
+});
+
+test("Mars rover is available internally and excluded from public website lookup", () => {
+  const mars = examplesModule.getExampleById("mars-rover");
+  assert.equal(mars.title, "Mars rover");
+  assert.equal(mars.secret, true);
+  assert.equal(examplesModule.getPublicExampleById("mars-rover"), undefined);
+  assert.equal(examplesModule.publicExamples.includes(mars), false);
 });
 
 test("home automation shows climate, fixed light states, and simulated room presence", () => {
@@ -286,6 +297,7 @@ test("home automation shows climate, fixed light states, and simulated room pres
 test("all examples author Density presentation through React props", () => {
   for (const fileName of [
     "MapExplorerExample.tsx",
+    "AgriculturePlantingExample.tsx",
     "DesignEditorExample.tsx",
     "WebBrowserExample.tsx",
     "AiChatAppExample.tsx",
@@ -1498,4 +1510,57 @@ test("all status content inherits ghost-tertiary emphasis", async () => {
     );
     dom.window.close();
   }
+});
+
+test("planting console keeps its field, readings, and blocked row private and static", () => {
+  const example = examplesModule.getExampleById("agriculture-planting");
+  assert.equal(example.secret, true);
+  assert.equal(examplesModule.getPublicExampleById(example.id), undefined);
+  const { document } = new JSDOM(
+    renderToStaticMarkup(createElement(example.component)),
+  ).window;
+  const console = document.querySelector(
+    '[aria-label="Planting console example"]',
+  );
+  assert.ok(console);
+  assert.ok(console.querySelector('[aria-label="North field planting map"]'));
+  for (const label of [
+    "Field boundary",
+    "Completed planting passes",
+    "Planned guidance passes",
+    "Tractor and 16-row planter",
+  ]) {
+    assert.ok(console.querySelector(`[aria-label="${label}"]`));
+  }
+  assert.match(console.textContent, /5.2.*mph/);
+  assert.match(console.textContent, /32,000.*seeds\/ac/);
+  assert.match(console.textContent, /68.*%/);
+  const progress = console.querySelector('[role="progressbar"]');
+  assert.equal(progress.getAttribute("aria-valuenow"), "62");
+  const rows = console.querySelector('[aria-label="Planter row health"]');
+  assert.equal(rows.querySelectorAll('[role="listitem"]').length, 16);
+  assert.equal(
+    rows.querySelectorAll('[aria-label$="planting normally"]').length,
+    15,
+  );
+  assert.ok(rows.querySelector('[aria-label="Row 7, blocked"]'));
+  assert.match(
+    console.querySelector('[aria-label="Seed system"] [role="status"]')
+      .textContent,
+    /Row 7 blocked/,
+  );
+  assert.equal(console.querySelectorAll("video, iframe").length, 0);
+  assert.equal(console.querySelectorAll("img").length, 1);
+  assert.ok(
+    console.querySelector(
+      'img[alt="FieldSAFE tractor-camera archive, mowing safety test"]',
+    ),
+  );
+  assert.ok(console.querySelector('[aria-label="Rear planter illustration"]'));
+  assert.equal(
+    console
+      .querySelector('[aria-label="Tractor position"]')
+      .getAttribute("role"),
+    "img",
+  );
 });

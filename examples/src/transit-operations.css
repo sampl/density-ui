@@ -1,0 +1,193 @@
+.transit-shell {
+  min-inline-size: 75rem;
+  overflow: hidden;
+}
+.transit-header,
+.transit-summary,
+.transit-map-column > .dn-base-ui-toolbar {
+  border-block-end: 1px solid var(--dn-color-border);
+}
+.transit-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.transit-summary-cell + .transit-summary-cell {
+  border-inline-start: 1px solid var(--dn-color-border);
+}
+.transit-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+}
+.transit-map-column {
+  min-inline-size: 0;
+}
+.transit-sidebar {
+  border-inline-start: 1px solid var(--dn-color-border);
+}
+.transit-map {
+  min-block-size: 41rem;
+  flex: 1;
+  background: color-mix(
+    in oklch,
+    var(--dn-color-depth-1),
+    var(--dn-color-map-location) 9%
+  );
+}
+.transit-map-scene {
+  position: absolute;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.transit-water {
+  fill: color-mix(
+    in oklch,
+    var(--dn-color-depth-1),
+    var(--dn-color-map-location) 9%
+  );
+}
+.transit-land {
+  fill: var(--dn-color-depth-3);
+  stroke: var(--dn-color-border-strong);
+  stroke-width: 1;
+}
+.transit-water-wave {
+  fill: none;
+  stroke: var(--dn-color-map-location);
+  stroke-width: 1;
+  opacity: 0.12;
+}
+.transit-route-casing {
+  fill: none;
+  stroke: var(--dn-color-depth-1);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.transit-track {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Fixed route identity colors from MTA Colors 3uhz-sej2, verified 2026-11-05.
+   Keep these independent of theme health/chart colors across every route appearance. */
+.transit-line-red {
+  --transit-route-color: #d82233;
+}
+.transit-line-green {
+  --transit-route-color: #009952;
+}
+.transit-line-purple {
+  --transit-route-color: #9a38a1;
+}
+.transit-line-blue {
+  --transit-route-color: #0062cf;
+}
+.transit-line-orange {
+  --transit-route-color: #eb6800;
+}
+.transit-line-yellow {
+  --transit-route-color: #f6bc26;
+}
+.transit-line-light-green {
+  --transit-route-color: #799534;
+}
+.transit-line-brown {
+  --transit-route-color: #8e5c33;
+}
+.transit-line-gray {
+  --transit-route-color: #7c858c;
+}
+.transit-line-teal {
+  --transit-route-color: #008eb7;
+}
+.transit-line-sir {
+  --transit-route-color: #08179c;
+}
+.transit-track,
+.transit-vehicle {
+  color: var(--transit-route-color);
+}
+.transit-route-badge.dn-base-ui-badge {
+  background: var(--transit-route-color);
+  color: var(--dn-color-depth-1);
+}
+.transit-route-glyph,
+.transit-vehicle text {
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight: bold;
+  font-size: var(--dn-size-xs-font);
+}
+.transit-stations {
+  fill: var(--dn-color-depth-1);
+  stroke: var(--dn-color-text-secondary);
+  stroke-width: 1.3;
+}
+.transit-map-labels,
+.transit-station-labels {
+  fill: var(--dn-color-text-secondary);
+  stroke: var(--dn-color-depth-3);
+  stroke-width: 3;
+  paint-order: stroke;
+  stroke-linejoin: round;
+  font-family: var(--dn-font-family);
+  font-size: var(--dn-size-xs-font);
+}
+.transit-district-label {
+  font-size: var(--dn-size-md-font);
+  letter-spacing: 2px;
+}
+.transit-station-labels {
+  font-size: var(--dn-size-xs-font);
+}
+.transit-vehicle-marker {
+  fill: currentColor;
+  stroke: var(--dn-color-depth-1);
+  stroke-width: 2;
+}
+.transit-delay-dot {
+  fill: var(--dn-color-warning);
+  stroke: var(--dn-color-depth-1);
+  stroke-width: 1.5;
+}
+.transit-selected-ring {
+  fill: none;
+  stroke: var(--dn-color-warning);
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+}
+.transit-selected-dot {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.45;
+}
+.transit-map-callout rect {
+  fill: var(--dn-color-depth-1);
+  stroke: var(--dn-color-warning);
+  stroke-width: 1;
+}
+.transit-map-callout text {
+  fill: var(--dn-color-text);
+  font-family: var(--dn-font-family-mono);
+  font-size: var(--dn-size-xs-font);
+}
+.transit-alert {
+  border-inline-start: 2px solid var(--dn-color-warning);
+}
+.transit-vehicle-panel {
+  border-block-start: 1px solid var(--dn-color-border);
+}
+.transit-mono {
+  font-family: var(--dn-font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+.transit-footer {
+  border-block-start: 1px solid var(--dn-color-border);
+}
+
+.transit-load-meter {
+  inline-size: 3rem;
+}
