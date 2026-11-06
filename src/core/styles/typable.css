@@ -19,6 +19,8 @@
   border: 1px solid var(--dn-typable-border);
   box-sizing: border-box;
   color: var(--dn-typable-foreground);
+  /* Start the focus fade from transparent rather than the text color. */
+  outline-color: transparent;
   transition:
     background-color 120ms ease,
     border-color 120ms ease,

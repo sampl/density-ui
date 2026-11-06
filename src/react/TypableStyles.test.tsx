@@ -20,6 +20,19 @@ beforeAll(() => {
 });
 
 describe("typable styles", () => {
+  it("fades the focus outline from transparent instead of the text color", () => {
+    const typableCss = readFileSync("src/core/styles/typable.css", "utf8");
+    const base = typableCss.match(
+      /:where\(\[data-dn-typable\]:not\(\[data-dn-clickable\]\)\)\s*\{([^}]+)\}/,
+    )?.[1];
+    const focus = typableCss.match(
+      /:where\(\[data-dn-typable\]:not\(\[data-dn-clickable\]\)\):focus-visible\s*\{([^}]+)\}/,
+    )?.[1];
+
+    expect(base).toContain("outline-color: transparent;");
+    expect(base).toContain("outline-color 120ms ease");
+    expect(focus).toContain("outline: 1px solid var(--dn-color-focus)");
+  });
   it("keeps framed text and number inputs to one flush focus outline", () => {
     render(
       <>
