@@ -5,26 +5,15 @@ import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { JSDOM } from "jsdom";
 import { renderToStaticMarkup } from "react-dom/server";
-import { afterAll, beforeAll, test } from "vitest";
-
-import { createServer } from "vite";
+import { test } from "vitest";
 import ts from "typescript";
-
-let examplesModule;
-let viteServer;
-
-beforeAll(async () => {
-  viteServer = await createServer({
-    configFile: false,
-    logLevel: "silent",
-    server: { middlewareMode: true },
-  });
-  examplesModule = await viteServer.ssrLoadModule("/src/examples.ts");
-});
-
-afterAll(async () => {
-  await viteServer.close();
-});
+import * as examplesModule from "./examples";
+import ExampleBrowser from "./ExampleBrowser";
+import StockTradingExample from "./StockTradingExample";
+import MetricsDashboardExample from "./MetricsDashboardExample";
+import ContentDashboardExample from "./ContentDashboardExample";
+import DawExample from "./DawExample";
+import IdeExample from "./IdeExample";
 
 test("public examples expose their comparable products in editorial order", () => {
   assert.deepEqual(
@@ -1411,10 +1400,7 @@ test("trading places the order ticket and news together below the charts", () =>
   assert.equal(document.querySelectorAll('[role="complementary"]').length, 1);
 });
 
-test("preview browser exposes example selection and dark mode together above the selected example", async () => {
-  const { default: ExampleBrowser } = await viteServer.ssrLoadModule(
-    "/src/ExampleBrowser.tsx",
-  );
+test("preview browser exposes example selection and dark mode together above the selected example", () => {
   const markup = renderToStaticMarkup(createElement(ExampleBrowser));
   const controlsStart = markup.indexOf('aria-label="Example controls"');
   const previewStart = markup.indexOf('class="example-preview"');
@@ -1437,10 +1423,7 @@ test("preview browser exposes example selection and dark mode together above the
   assert.doesNotMatch(markup, /example-list/);
 });
 
-test("preview sidebar includes every example and marks the selected example", async () => {
-  const { default: ExampleBrowser } = await viteServer.ssrLoadModule(
-    "/src/ExampleBrowser.tsx",
-  );
+test("preview sidebar includes every example and marks the selected example", () => {
   const markup = renderToStaticMarkup(createElement(ExampleBrowser));
   const sidebarLabel = markup.indexOf('aria-label="Examples"');
   const sidebarStart = markup.lastIndexOf("<aside", sidebarLabel);
@@ -1467,30 +1450,34 @@ test("preview sidebar includes every example and marks the selected example", as
   }
 });
 
-test("all status content inherits ghost-tertiary emphasis", async () => {
-  for (const { examplePath, statusAriaLabel } of [
+test("all status content inherits ghost-tertiary emphasis", () => {
+  for (const { component: Example, examplePath, statusAriaLabel } of [
     {
+      component: StockTradingExample,
       examplePath: "/src/StockTradingExample.tsx",
       statusAriaLabel: "Trading status",
     },
     {
+      component: MetricsDashboardExample,
       examplePath: "/src/MetricsDashboardExample.tsx",
       statusAriaLabel: "Metrics dashboard status",
     },
     {
+      component: ContentDashboardExample,
       examplePath: "/src/ContentDashboardExample.tsx",
       statusAriaLabel: "Content dashboard status",
     },
     {
+      component: DawExample,
       examplePath: "/src/DawExample.tsx",
       statusAriaLabel: "DAW status",
     },
     {
+      component: IdeExample,
       examplePath: "/src/IdeExample.tsx",
       statusAriaLabel: "IDE status",
     },
   ]) {
-    const { default: Example } = await viteServer.ssrLoadModule(examplePath);
     const exampleMarkup = renderToStaticMarkup(createElement(Example));
     const dom = new JSDOM(exampleMarkup);
     const status = dom.window.document.querySelector(

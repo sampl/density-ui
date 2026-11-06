@@ -101,6 +101,7 @@
 
 `pnpm test` runs every Examples test with Vitest. `pnpm check` runs the package type check and linting separately from the test suite.
 
+- Catalog and rendered-markup tests import examples through Vitest’s module pipeline without starting a separate Vite server.
 - `pnpm lint` imports the public Density CSS and Base UI lint plugins.
 - CheckboxCards and RadioCards reject statically visible interactive item content as a lint error. Review custom component internals and imported or dynamic content separately.
 - Examples should pass the public Density linters and related checks. If an example can’t pass a check, discuss it with the project owner before proceeding. Agree on an explicit exception, a fix using existing Density components, or an extension to Density that supports the example’s use case.
