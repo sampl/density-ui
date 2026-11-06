@@ -38,7 +38,10 @@ export function ThemePreview() {
   );
   const scope = useRef<HTMLDivElement>(null);
   const themeLabelId = useId();
-  const mode = dark ? "dark" : "light";
+  const modeHintId = useId();
+  const selectedTheme = densityThemes.find((entry) => entry.id === theme)!;
+  const supportsDark = selectedTheme.colorModes.includes("dark");
+  const mode = dark && supportsDark ? "dark" : "light";
   const visibleColors = filterColors(query);
   const searching = query.trim().length > 0;
 
@@ -149,13 +152,34 @@ export function ThemePreview() {
             items={themeItems}
             value={theme}
             onValueChange={(value) => {
-              const selected = themeItems.find((item) => item.value === value);
-              if (selected) setTheme(selected.value);
+              const selected = densityThemes.find(
+                (entry) => entry.id === value,
+              );
+              if (!selected) return;
+              setTheme(selected.id);
+              setDark((current) => {
+                const requested = current ? "dark" : "light";
+                return (
+                  (selected.colorModes.includes(requested)
+                    ? requested
+                    : selected.colorModes[0]) === "dark"
+                );
+              });
             }}
           />
-          <Switch checked={dark} onCheckedChange={setDark}>
+          <Switch
+            checked={mode === "dark"}
+            onCheckedChange={setDark}
+            disabled={!supportsDark}
+            aria-describedby={!supportsDark ? modeHintId : undefined}
+          >
             Dark mode
           </Switch>
+          {!supportsDark && (
+            <Text id={modeHintId} size="sm">
+              {selectedTheme.name} supports light mode only.
+            </Text>
+          )}
         </View>
       </header>
 

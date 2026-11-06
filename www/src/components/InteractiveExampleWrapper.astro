@@ -86,6 +86,9 @@ const isCatalog = presentation === "catalog";
             </span>
           </button>
         )}
+        {(allowToggleColorMode || allowThemePicker) && (
+          <span data-dn-color-mode-hint hidden />
+        )}
         {allowThemePicker && (
           <label class="component-example-theme-picker">
             <span class="component-example-visually-hidden">Theme</span>
@@ -149,6 +152,7 @@ const isCatalog = presentation === "catalog";
 </div>
 
 <script>
+  import { initializePreviewAppearance } from "./previewAppearance";
   import {
     getDensityDebugMode,
     setDensityDebugMode,
@@ -193,62 +197,10 @@ const isCatalog = presentation === "catalog";
     }
   }
 
-  const colorModeToggleButtons = document.querySelectorAll<HTMLButtonElement>(
-    "[data-dn-color-mode-toggle]",
-  );
-
-  const updateColorModeToggle = (
-    button: HTMLButtonElement,
-    preview: HTMLElement,
-  ) => {
-    const isDarkMode = preview.dataset.dnColorMode === "dark";
-    button.setAttribute("aria-pressed", String(isDarkMode));
-    button.setAttribute(
-      "aria-label",
-      isDarkMode ? "Switch to light mode" : "Switch to dark mode",
-    );
-    button.setAttribute(
-      "title",
-      isDarkMode ? "Switch to light mode" : "Switch to dark mode",
-    );
-    const label = button.querySelector(
-      "[data-dn-color-mode-toggle-label]",
-    );
-    if (label) {
-      label.textContent = isDarkMode ? "Dark mode" : "Light mode";
-    }
-  };
-
-  for (const button of colorModeToggleButtons) {
-    const preview = button
-      .closest<HTMLElement>(".component-example-shell")
-      ?.querySelector<HTMLElement>("[data-dn-color-mode-preview]");
-
-    if (!preview) continue;
-
-    updateColorModeToggle(button, preview);
-    button.addEventListener("click", () => {
-      preview.dataset.dnColorMode =
-        preview.dataset.dnColorMode === "dark" ? "light" : "dark";
-      updateColorModeToggle(button, preview);
-    });
-  }
-
-  const themePickerSelects = document.querySelectorAll<HTMLSelectElement>(
-    "[data-dn-theme-picker]",
-  );
-
-  for (const select of themePickerSelects) {
-    const preview = select
-      .closest<HTMLElement>(".component-example-shell")
-      ?.querySelector<HTMLElement>("[data-dn-theme-preview]");
-
-    if (!preview) continue;
-
-    select.value = preview.dataset.dnTheme ?? select.value;
-    select.addEventListener("change", () => {
-      preview.dataset.dnTheme = select.value;
-    });
+  for (const shell of document.querySelectorAll<HTMLElement>(
+    ".component-example-shell",
+  )) {
+    initializePreviewAppearance(shell);
   }
 
   const scaledExampleWrappers = document.querySelectorAll<HTMLElement>(

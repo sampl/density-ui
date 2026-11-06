@@ -74,7 +74,7 @@ test("contrast relationships use known colors and explicitly cover the baseline"
 });
 
 test("built-in theme metadata and generated declarations stay consistent", async () => {
-  assert.equal(densityThemes.length, 8);
+  assert.equal(densityThemes.length, 9);
   const actual = await readFile(
     new URL("../../src/theme/index.d.ts", import.meta.url),
     "utf8",

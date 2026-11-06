@@ -242,3 +242,27 @@ test("design editor shows trailing lock actions on sample layers", () => {
   const desktop = within(tree).getByRole("row", { name: "Desktop" });
   expect(within(desktop).queryByRole("button", { name: /^Lock / })).toBeNull();
 });
+
+test("light-only themes normalize the local preview without recoloring the body", async () => {
+  const user = userEvent.setup();
+  render(<ExampleBrowser />);
+  const preview = screen.getByRole("region", { name: "Code editor (IDE)" });
+  const theme = screen.getByRole("combobox", { name: "Theme" });
+  const darkMode = screen.getByRole("checkbox", { name: "Dark mode" });
+  await user.click(theme);
+  await user.click(await screen.findByRole("option", { name: "Redmond 95" }));
+  expect(preview.dataset.dnTheme).toBe("density-redmond-95");
+  expect(preview.dataset.dnColorMode).toBe("light");
+  expect(darkMode.getAttribute("aria-checked")).toBe("false");
+  expect(darkMode.getAttribute("aria-disabled")).toBe("true");
+  expect(screen.getByText("Redmond 95 supports light mode only.")).toBeTruthy();
+  expect(document.body.hasAttribute("data-dn-theme")).toBe(false);
+  await user.click(darkMode);
+  expect(preview.dataset.dnColorMode).toBe("light");
+  await user.click(theme);
+  await user.click(await screen.findByRole("option", { name: "Modern" }));
+  expect(darkMode.getAttribute("aria-disabled")).not.toBe("true");
+  expect(preview.dataset.dnColorMode).toBe("light");
+  await user.click(darkMode);
+  expect(preview.dataset.dnColorMode).toBe("dark");
+});

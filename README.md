@@ -39,7 +39,7 @@ Use explicit entrypoints; there is no root component barrel.
 - `density-ui/react`: components, props, chart types, and browser-safe helpers.
 - `density-ui/react/component-api`: version-matching metadata, annotations, and adapters.
 - `density-ui/theme`: theme IDs, appearance metadata, exact variable types, and declared contrast relationships.
-- `density-ui/themes/density-{theme}.css`: standalone theme tokens for `modern`, `acid`, `one-dark`, `solarized`, `gruvbox`, `dracula`, `catppuccin`, and `nord`.
+- `density-ui/themes/density-{theme}.css`: standalone theme tokens for `modern`, `acid`, `one-dark`, `solarized`, `gruvbox`, `dracula`, `catppuccin`, `nord`, and `redmond-95`.
 - `density-ui/theme/validate`: non-rendering CSS theme validation; `density-theme-check` exposes the same checks as a CLI.
 - `density-ui/core.css`, `density-ui/themes.css`, and `density-ui/all.css`: Core mechanics, all theme definitions, or their convenience combination. React CSS is separate.
 - `density-ui/eslint/core` and `density-ui/eslint/react`: optional ESLint plugins.
@@ -55,6 +55,7 @@ Tool consumers install the compatible ESLint/Stylelint peer shown in `package.js
 
 ## Theme authoring and validation
 
+- Built-in theme metadata includes each theme’s supported `colorModes`. Redmond 95 is light-only: select it with `data-dn-theme="density-redmond-95"` and `data-dn-color-mode="light"`. Its neutral gray surfaces, square corners, gray controls and selection with black text, white fields, navy focus and chart accents, and crisp surface shadows recall Windows 95 within the existing token contract; controls retain Density’s anatomy rather than reproducing beveled edges or historical window chrome.
 - Author complete themes in CSS. Each supplied light or dark appearance must provide every registered value; shared definitions apply to each appearance. Scoped application overrides remain supported by CSS, but partial-override validation is not available yet.
 - The dependency-free theme catalog describes names, categories, purposes, value kinds, and known foreground/background relationships. Its exact TypeScript declarations are generated from the same definitions; regenerate them with `pnpm generate:theme-types` after catalog changes.
 - Authors may reference private helper properties outside the reserved `--dn-*` namespace. Unknown Density property names, missing values, invalid references, unsupported scopes, and unresolved checks produce explicit findings.
@@ -98,6 +99,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - Public entrypoints select supported exports, and library modules use relative internal imports so a clean build never depends on a preexisting distribution.
 - Private projects are the [website](www/README.md), [examples](examples/README.md), component gallery at `preview/`, theme preview at `theme-preview/`, and [evaluations](evals/README.md). The gallery and examples are internal development dashboards. The gallery includes flat and grouped Select options, plus paired leading-icon examples for Accordion, Heading, Alert, Toast, and ListItem that retain their trailing content.
 - The theme preview has a theme picker and light/dark toggle, a searchable inventory of every public theme color in collapsible groups, and one interactive test interface covering the main color families and specialized widgets. It consumes public package exports like the gallery and examples.
+- Theme and example pickers respect supported color modes: selecting Redmond 95 switches to light and disables dark mode. Returning to a theme with both appearances retains light until changed.
 - Its color filter and group headers stay visible, with at most one color list expanded and scrolling at a time. The test interface includes a small Canvas with map indicators.
 - Specimen panes meet at decorative resize rails and keep padding inside each pane.
 - Sample actions stay fixed; fields and checkboxes keep normal interaction feedback.

@@ -20,9 +20,10 @@ const expectNoMatch = (source, pattern, description) => {
   }
 };
 
-const [wrapper, siteLayout] = await Promise.all([
+const [wrapper, siteLayout, appearance] = await Promise.all([
   readPackageFile("src/components/InteractiveExampleWrapper.astro"),
   readPackageFile("src/layouts/SiteLayout.astro"),
+  readPackageFile("src/components/previewAppearance.ts"),
 ]);
 const consumers = await Promise.all(
   [
@@ -64,6 +65,11 @@ expectMatch(
 );
 expectMatch(
   wrapper,
+  /initializePreviewAppearance\(shell\)/,
+  "initializes scoped appearance controls",
+);
+expectMatch(
+  appearance,
   /preview\.dataset\.dnTheme = select\.value/,
   "updates only the owning preview root when its theme changes",
 );

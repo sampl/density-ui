@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import {
   Checkbox,
   getDensityDebugMode,
@@ -55,6 +55,10 @@ export default function ExampleBrowser() {
   const [theme, setTheme] = useState(themeItems[0]?.value);
   const [isDebugMode, setIsDebugMode] = useState(getDensityDebugMode);
   const [isPickerOpen, setIsPickerOpen] = useState(false);
+  const modeHintId = useId();
+  const selectedTheme = densityThemes.find((entry) => entry.id === theme)!;
+  const supportsDark = selectedTheme.colorModes.includes("dark");
+  const mode = isDarkMode && supportsDark ? "dark" : "light";
   const selectedExample = allExamples.find(
     (example) => example.id === selectedExampleId,
   );
@@ -127,18 +131,36 @@ export default function ExampleBrowser() {
             }}
           />
         </span>
-        <Checkbox checked={isDarkMode} onCheckedChange={setIsDarkMode}>
+        <Checkbox
+          checked={mode === "dark"}
+          onCheckedChange={setIsDarkMode}
+          disabled={!supportsDark}
+          aria-describedby={!supportsDark ? modeHintId : undefined}
+        >
           Dark mode
         </Checkbox>
+        {!supportsDark && (
+          <Text id={modeHintId} size="sm">
+            {selectedTheme.name} supports light mode only.
+          </Text>
+        )}
         <Select
           label="Theme"
           fieldOrientation="horizontal"
           items={themeItems}
           value={theme}
           onValueChange={(value) => {
-            if (typeof value === "string") {
-              setTheme(value);
-            }
+            const selected = densityThemes.find((entry) => entry.id === value);
+            if (!selected) return;
+            setTheme(selected.id);
+            setIsDarkMode((current) => {
+              const requested = current ? "dark" : "light";
+              return (
+                (selected.colorModes.includes(requested)
+                  ? requested
+                  : selected.colorModes[0]) === "dark"
+              );
+            });
           }}
         />
         <Checkbox checked={isDebugMode} onCheckedChange={setIsDebugMode}>
@@ -170,7 +192,7 @@ export default function ExampleBrowser() {
         <section
           aria-label={selectedExample.title}
           className="example-preview"
-          data-dn-color-mode={isDarkMode ? "dark" : "light"}
+          data-dn-color-mode={mode}
           data-dn-theme={theme}
         >
           <SelectedExample />

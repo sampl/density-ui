@@ -313,5 +313,11 @@ export const densityThemes = Object.freeze(
     { id: "density-dracula", name: "Dracula" },
     { id: "density-catppuccin", name: "Catppuccin" },
     { id: "density-nord", name: "Nord" },
-  ].map((theme) => Object.freeze(theme)),
+    { id: "density-redmond-95", name: "Redmond 95", colorModes: ["light"] },
+  ].map((theme) =>
+    Object.freeze({
+      ...theme,
+      colorModes: Object.freeze(theme.colorModes ?? ["light", "dark"]),
+    }),
+  ),
 );

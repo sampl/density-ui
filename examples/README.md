@@ -12,7 +12,7 @@
 - This internal development dashboard is for checking complete product examples only, not individual component changes or styles.
 - At widths of 1300px and above, choose an example from the sidebar. Below 1300px, use the top-bar example picker. Both controls share the selected example and group examples under the same Public and Secret headings.
 - Link directly with `?example=<example-id>`, such as `?example=agriculture-planting` or `?example=mars-rover`. Both controls update the URL while preserving other query parameters and the fragment; refreshing and browser Back/Forward retain the URL's selection. Missing or unknown IDs show the first example. Secret examples support these internal links and remain excluded from the public website.
-- Dark mode and Theme apply to the selected preview. Debug mode enables Density’s visual diagnostics across the preview page.
+- Dark mode and Theme apply to the selected preview. Selecting Redmond 95 switches to light mode and disables Dark mode; switching to another theme retains light mode and enables the toggle again. Debug mode enables Density’s visual diagnostics across the preview page.
 - The preview wraps the selected example's natural dimensions with 2rem of padding on every side. Examples retain their own aspect ratios and fill the available width; the page scrolls when needed.
 
 ## Architecture

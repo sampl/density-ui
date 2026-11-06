@@ -28,16 +28,24 @@ test("publishes lint plugins and theme metadata through supported exports", () =
   ]);
   assert.equal(typeof densityStylelintPlugin, "object");
   assert.ok(densityStylelintPlugin.ruleName);
-  assert.deepEqual(densityThemes, [
-    { id: "density-modern", name: "Modern" },
-    { id: "density-acid", name: "Acid" },
-    { id: "density-one-dark", name: "One Dark" },
-    { id: "density-solarized", name: "Solarized" },
-    { id: "density-gruvbox", name: "Gruvbox" },
-    { id: "density-dracula", name: "Dracula" },
-    { id: "density-catppuccin", name: "Catppuccin" },
-    { id: "density-nord", name: "Nord" },
-  ]);
+  assert.deepEqual(
+    densityThemes,
+    [
+      { id: "density-modern", name: "Modern" },
+      { id: "density-acid", name: "Acid" },
+      { id: "density-one-dark", name: "One Dark" },
+      { id: "density-solarized", name: "Solarized" },
+      { id: "density-gruvbox", name: "Gruvbox" },
+      { id: "density-dracula", name: "Dracula" },
+      { id: "density-catppuccin", name: "Catppuccin" },
+      { id: "density-nord", name: "Nord" },
+      { id: "density-redmond-95", name: "Redmond 95" },
+    ].map((theme) => ({
+      ...theme,
+      colorModes:
+        theme.id === "density-redmond-95" ? ["light"] : ["light", "dark"],
+    })),
+  );
   assert.ok(densityThemeVariableNames.length > 0);
   assert.ok(
     validateTheme(":root { --dn-misspelled: red; }").findings.some(

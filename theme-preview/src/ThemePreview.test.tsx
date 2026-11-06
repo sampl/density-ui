@@ -32,6 +32,32 @@ describe("Theme preview", () => {
     ).toBe("dark");
   });
 
+  it("keeps a light-only theme and its portal scope in light mode", async () => {
+    const user = userEvent.setup();
+    render(<ThemePreview />);
+    const darkMode = screen.getByRole("switch", { name: "Dark mode" });
+    await user.click(screen.getByRole("combobox", { name: "Theme" }));
+    await user.click(await screen.findByRole("option", { name: "Redmond 95" }));
+    expect(screen.getByLabelText("Theme preview").dataset.dnColorMode).toBe(
+      "light",
+    );
+    expect(document.body.dataset.dnTheme).toBe("density-redmond-95");
+    expect(document.body.dataset.dnColorMode).toBe("light");
+    expect(darkMode.getAttribute("aria-checked")).toBe("false");
+    expect(darkMode.getAttribute("aria-disabled")).toBe("true");
+    expect(
+      screen.getByText("Redmond 95 supports light mode only."),
+    ).toBeTruthy();
+    await user.click(darkMode);
+    expect(document.body.dataset.dnColorMode).toBe("light");
+    await user.click(screen.getByRole("combobox", { name: "Theme" }));
+    await user.click(await screen.findByRole("option", { name: "Nord" }));
+    expect(darkMode.getAttribute("aria-disabled")).not.toBe("true");
+    expect(darkMode.getAttribute("aria-checked")).toBe("false");
+    await user.click(darkMode);
+    expect(document.body.dataset.dnColorMode).toBe("dark");
+  });
+
   it("lists every public theme color with its own live swatch in expandable groups", async () => {
     const user = userEvent.setup();
     render(<ThemePreview />);

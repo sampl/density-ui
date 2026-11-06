@@ -46,6 +46,7 @@ export interface DensityThemeContrastPair {
 export interface DensityTheme {
   readonly id: string;
   readonly name: string;
+  readonly colorModes: readonly ("light" | "dark")[];
 }
 
 export const densityThemeVariables: readonly DensityThemeVariable[];

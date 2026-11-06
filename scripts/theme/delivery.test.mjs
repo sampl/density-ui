@@ -13,7 +13,7 @@ test("Core CSS excludes themes while the convenience entrypoint composes both", 
   ]);
   assert.doesNotMatch(core, /@import[^;]*themes\//);
   assert.match(core, /modern-normalize/);
-  assert.equal((themes.match(/@import/g) ?? []).length, 8);
+  assert.equal((themes.match(/@import/g) ?? []).length, 9);
   assert.match(all, /@import "\.\/core\/styles\/index\.css"/);
   assert.match(all, /@import "\.\/theme\/themes\.css"/);
 });

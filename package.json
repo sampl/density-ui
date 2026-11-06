@@ -131,6 +131,7 @@
     "./themes/density-dracula.css": "./dist/themes/density-dracula.css",
     "./themes/density-catppuccin.css": "./dist/themes/density-catppuccin.css",
     "./themes/density-nord.css": "./dist/themes/density-nord.css",
+    "./themes/density-redmond-95.css": "./dist/themes/density-redmond-95.css",
     "./theme": {
       "types": "./dist/theme/index.d.ts",
       "import": "./dist/theme/index.js"
