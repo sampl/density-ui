@@ -36,9 +36,9 @@ import {
   Tractor,
 } from "lucide-react";
 import PlantingTractor3D from "./PlantingTractor3D";
-import forwardCameraArchive from "./assets/agriculture/fieldsafe-camera-archive.jpg";
-import farmerPortrait from "./assets/agriculture/farmer-david-brandt.jpg";
-import fieldAerial from "./assets/agriculture/field-naip.jpg";
+import forwardCameraArchive from "./assets/agriculture/fieldsafe-camera-archive.jpg?url";
+import farmerPortrait from "./assets/agriculture/farmer-david-brandt.jpg?url";
+import fieldAerial from "./assets/agriculture/field-naip.jpg?url";
 import "./agriculture-planting.css";
 
 const rowUnits = Array.from({ length: 16 }, (_, index) => index + 1);

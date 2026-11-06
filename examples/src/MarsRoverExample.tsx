@@ -46,12 +46,12 @@ import {
   Satellite,
   ScanLine,
 } from "lucide-react";
-import nasaLogo from "./assets/mars/nasa-logo.svg";
-import roverScene from "./assets/mars/rover-scene.jpg";
-import orbitalScene from "./assets/mars/jezero-orbital.jpg";
-import navigationStill from "./assets/mars/navcam-tracks.jpg";
-import hazardStill from "./assets/mars/hazcam-first-drive.jpg";
-import rockStill from "./assets/mars/watson-abrasion.jpg";
+import nasaLogo from "./assets/mars/nasa-logo.svg?url";
+import roverScene from "./assets/mars/rover-scene.jpg?url";
+import orbitalScene from "./assets/mars/jezero-orbital.jpg?url";
+import navigationStill from "./assets/mars/navcam-tracks.jpg?url";
+import hazardStill from "./assets/mars/hazcam-first-drive.jpg?url";
+import rockStill from "./assets/mars/watson-abrasion.jpg?url";
 import "./mars-rover.css";
 
 const routeStops = [

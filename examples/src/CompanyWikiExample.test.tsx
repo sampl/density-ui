@@ -39,7 +39,7 @@ test("the wiki presents a selected article in its nested page tree", () => {
       row
         .querySelector(".dn-base-ui-tree-row")
         ?.getAttribute("data-dn-emphasis"),
-    ).toBe("secondary");
+    ).toBe("ghost-primary");
   }
   for (const name of ["Company", "People", "Engineering"]) {
     expect(

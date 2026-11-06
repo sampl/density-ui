@@ -3,7 +3,7 @@ import { useState } from "react";
 
 function EmphasizedTree({ emphasis }: { emphasis: TreeEmphasis }) {
   const [expandedIds, setExpandedIds] = useState(["pages"]);
-  const [selectedId, setSelectedId] = useState<string>("guide");
+  const [selectedId, setSelectedId] = useState<string | undefined>("guide");
 
   return (
     <Tree
