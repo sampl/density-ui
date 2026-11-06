@@ -1,3 +1,4 @@
+import { examplePortraits } from "./examplePortraits";
 // cspell:ignore Mbps
 import {
   AreaChart,
@@ -264,7 +265,12 @@ export default function MetricsDashboardExample() {
                     strokeWidth={1.75}
                   />
                 </Button>
-                <Avatar alt="Maya Chen" fallback="MC" size="sm" />
+                <Avatar
+                  alt="Maya Chen"
+                  fallback="MC"
+                  size="sm"
+                  src={examplePortraits[0].src}
+                />
               </View>
             }
           />

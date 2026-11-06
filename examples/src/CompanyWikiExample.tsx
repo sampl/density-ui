@@ -1,3 +1,4 @@
+import { examplePortraits } from "./examplePortraits";
 import {
   Avatar,
   Breadcrumb,
@@ -29,10 +30,6 @@ import "./company-wiki.css";
 
 const onboardingTitle = "New hire onboarding";
 const onboardingId = "new-hire-onboarding";
-const miraAvatar =
-  "https://images.unsplash.com/photo-1758600587833-c07c5bda5c70?auto=format&fit=crop&crop=faces&w=96&h=96&q=80";
-const jordanAvatar =
-  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=128&q=80";
 const expandedPages = ["company", "people", "getting-started", "engineering"];
 const principlesEmoji = "🧭";
 const directoryEmoji = "📇";
@@ -221,7 +218,7 @@ export default function CompanyWikiExample() {
                   alt=""
                   fallback="MC"
                   size="sm"
-                  src={miraAvatar}
+                  src={examplePortraits[0].src}
                 />
                 <Text>Mira Chen</Text>
               </View>
@@ -310,7 +307,7 @@ export default function CompanyWikiExample() {
                   alt=""
                   fallback="JL"
                   size="xs"
-                  src={jordanAvatar}
+                  src={examplePortraits[3].src}
                 />
                 <Text size="sm" emphasis="secondary">
                   Jordan Lee · People Operations

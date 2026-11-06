@@ -1,6 +1,7 @@
 import * as React from "react";
 import type {
   DensityBorder,
+  DensityColor,
   DensityEmphasis,
   DensityPadding,
   DensityRowPadding,
@@ -29,6 +30,7 @@ export type TableColumn = {
 
 export type TableCellItem = {
   content: React.ReactNode;
+  color?: DensityColor;
   padding?: TablePadding;
   cellPadding?: TablePadding;
 };
@@ -40,6 +42,7 @@ export type TableRow = Record<string, TableCell>;
 export type TableProps = {
   columns: TableColumn[];
   rows: TableRow[];
+  getRowColor?: (row: TableRow, index: number) => DensityColor | undefined;
   size?: TableSize;
   emphasis?: TableEmphasis;
   padding?: TablePadding;
@@ -56,6 +59,7 @@ export type TableProps = {
 export function Table({
   columns,
   rows,
+  getRowColor,
   size,
   emphasis,
   padding = false,
@@ -108,7 +112,7 @@ export function Table({
             {rows.map((row, rowIndex) => (
               // No row id in this pass (sorting and selection are deferred), so
               // array index is a stable-enough React key.
-              <tr key={rowIndex}>
+              <tr key={rowIndex} data-dn-color={getRowColor?.(row, rowIndex)}>
                 {columns.map((column) => {
                   const cell = row[column.key];
                   const cellItem = asTableCellItem(cell);
@@ -116,6 +120,7 @@ export function Table({
                   return (
                     <td
                       key={column.key}
+                      data-dn-color={cellItem.color}
                       data-dn-padding={
                         cellItem.padding === false ? "false" : undefined
                       }

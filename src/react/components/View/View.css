@@ -1,0 +1,9 @@
+.dn-base-ui-view-state {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-height: calc(var(--dn-size-current-height) * 4);
+  min-width: 0;
+  width: 100%;
+}

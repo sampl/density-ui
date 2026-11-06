@@ -5,6 +5,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import AgriculturePlantingExample from "./AgriculturePlantingExample";
+import { examplePortraits } from "./examplePortraits";
 
 if (!Element.prototype.getAnimations) {
   Element.prototype.getAnimations = () => [];
@@ -91,7 +92,7 @@ test("planter row indicators match the compact health strip without repeated hea
   expect(screen.getByLabelText("Planter row health")).toBeTruthy();
 });
 
-test("illustrative farmer portrait loads from the bundled offline photo", () => {
+test("illustrative farmer portrait loads the shared fixed thumbnail", () => {
   const imageLoader = vi.spyOn(window, "Image").mockImplementation(function () {
     const image = document.createElement("img");
     Object.defineProperties(image, {
@@ -103,10 +104,10 @@ test("illustrative farmer portrait loads from the bundled offline photo", () => 
   try {
     render(<AgriculturePlantingExample />);
     const portrait = screen.getByAltText("Illustrative farmer portrait");
-    expect(portrait.getAttribute("src")).toMatch(
-      /assets\/agriculture\/farmer-david-brandt/,
+    expect(portrait.getAttribute("src")).toBe(examplePortraits[11].src);
+    expect(new URL(portrait.getAttribute("src")!).searchParams.get("w")).toBe(
+      "96",
     );
-    expect(portrait.getAttribute("src")).not.toMatch(/^https?:/);
   } finally {
     imageLoader.mockRestore();
   }

@@ -182,6 +182,21 @@ body {
   display: none;
 }
 
+.theme-specimen-summary {
+  max-height: 48rem;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.theme-specimen-summary > * {
+  flex-shrink: 0;
+}
+
+.theme-specimen-data-table {
+  height: 18rem;
+  min-width: 0;
+}
+
 .theme-specimen-summary > .theme-specimen-pane:first-child {
   box-shadow: var(--dn-shadow-sm);
 }
@@ -202,6 +217,11 @@ body {
 
   .theme-specimen-columns {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .theme-specimen-summary {
+    max-height: none;
+    overflow-y: visible;
   }
 
   .theme-specimen-column-rail-vertical {

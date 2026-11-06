@@ -1386,6 +1386,166 @@
       ]
     },
     {
+      "name": "DataTable",
+      "props": [
+        {
+          "name": "border",
+          "required": false,
+          "type": "\"none\" | \"border\"",
+          "values": ["none", "border"],
+          "defaultValue": "\"none\""
+        },
+        {
+          "name": "cellPadding",
+          "required": false,
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\"",
+          "values": ["xs", "sm", "md", "lg", "xl", "none"],
+          "defaultValue": "\"md\""
+        },
+        { "name": "className", "required": false, "type": "string" },
+        {
+          "name": "columns",
+          "required": true,
+          "type": "DataTableColumn<T>[]",
+          "description": "Defines stable column IDs, headers, raw sorting accessors, optional rich cells, semantic cell colors, and sorting availability."
+        },
+        {
+          "name": "dividers",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true"
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "import(\"density-ui/react\").TableEmphasis",
+          "values": ["ghost-primary", "ghost-secondary", "ghost-tertiary"]
+        },
+        {
+          "name": "emptyState",
+          "required": false,
+          "type": "EmptyStateProps",
+          "description": "Customizes the shared EmptyState shown when the supplied rows are empty."
+        },
+        {
+          "name": "error",
+          "required": false,
+          "type": "import(\"density-ui/react\").EmptyAndErrorStatePresentationProps",
+          "description": "Replaces the entire table, including headers and pagination, with the shared ErrorState."
+        },
+        {
+          "name": "getRowColor",
+          "required": false,
+          "type": "(row: T) => DensityColor | undefined",
+          "description": "Applies semantic row background and foreground. An explicit cell color overrides the row and diagnostics remain visible on hover and zebra stripes."
+        },
+        {
+          "name": "getRowId",
+          "required": true,
+          "type": "(row: T) => string",
+          "description": "Returns a stable unique ID used for row identity and controlled selection."
+        },
+        {
+          "name": "hover",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        {
+          "name": "loading",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "description": "Keeps table headers and row structure while rendering Skeleton cells and announcing loading. Error takes priority."
+        },
+        {
+          "name": "loadingLabel",
+          "required": false,
+          "type": "string",
+          "defaultValue": "\"Loading table\""
+        },
+        {
+          "name": "onRowClick",
+          "required": false,
+          "type": "(row: T) => void",
+          "description": "Makes native table rows focusable and handles ordinary row clicks or Enter/Space activation separately from selection. Nested controls and portalled custom actions do not trigger it."
+        },
+        {
+          "name": "onSelectedRowIdsChange",
+          "required": false,
+          "type": "(ids: string[]) => void",
+          "description": "Enables leading selection checkboxes and reports the next selected IDs. The caller owns counts, bulk actions, and unloaded server records."
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        },
+        {
+          "name": "pageSize",
+          "required": false,
+          "type": "number",
+          "description": "Overrides automatic fixed-height row fitting. Without a measurable bounded container, auto-fit falls back to 25 rows. Explicit larger pages scroll below sticky headers and above fixed pagination."
+        },
+        {
+          "name": "pagination",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true",
+          "description": "Enables built-in client-side pagination over the supplied rows."
+        },
+        { "name": "rows", "required": true, "type": "T[]" },
+        {
+          "name": "scrollbarVisibility",
+          "required": false,
+          "type": "import(\"density-ui/react\").ScrollAreaScrollbarVisibility",
+          "values": ["always", "hover"],
+          "defaultValue": "\"hover\""
+        },
+        {
+          "name": "selectedRowIds",
+          "required": false,
+          "type": "string[]",
+          "defaultValue": "[]",
+          "description": "Caller-owned selected IDs. Selection persists across sorting and pagination; the header checkbox selects all supplied rows across pages."
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+        },
+        { "name": "style", "required": false, "type": "React.CSSProperties" },
+        {
+          "name": "zebra",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false"
+        }
+      ],
+      "relatedComponents": [
+        {
+          "component": "Table",
+          "description": "Provides the same visual table foundation for simple caller-rendered content without sorting, selection, or pagination."
+        },
+        {
+          "component": "ErrorState",
+          "description": "Provides the standalone error presentation used for whole-table errors."
+        },
+        {
+          "component": "EmptyState",
+          "description": "Provides the standalone empty presentation used for empty datasets."
+        }
+      ]
+    },
+    {
       "name": "Dialog",
       "props": [
         { "name": "actions", "required": false, "type": "FormAction[]" },
@@ -1587,6 +1747,132 @@
         {
           "component": "Select",
           "description": "Chooses a field value instead of running actions or following links."
+        }
+      ]
+    },
+    {
+      "name": "EmptyState",
+      "props": [
+        {
+          "name": "action",
+          "required": false,
+          "type": "import(\"density-ui/react\").StateAction",
+          "description": "Optional caller-owned action with a label, callback, and disabled state. Uses secondary button styling."
+        },
+        {
+          "name": "description",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode",
+          "description": "Compatible alias for subtitle. An explicit subtitle takes precedence."
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "TextEmphasis",
+          "values": [
+            "primary",
+            "secondary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "defaultValue": "\"ghost-tertiary\"",
+          "description": "Controls both title and subtitle text using Text emphasis values. Defaults to ghost-tertiary; icons retain their own presentation and the action remains secondary.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "icon",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode",
+          "description": "Optional caller-provided icon rendered above the title. The caller controls its accessible labeling."
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+        },
+        {
+          "name": "subtitle",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode",
+          "description": "Optional supporting text below the shared Text title. Takes precedence over the description alias."
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode",
+          "defaultValue": "\"No items\"",
+          "description": "Empty result title, announced as status."
+        }
+      ],
+      "relatedComponents": [
+        {
+          "component": "View",
+          "description": "Uses this presentation when explicitly marked empty."
+        },
+        {
+          "component": "DataTable",
+          "description": "Uses this presentation when its supplied rows are empty."
+        },
+        {
+          "component": "ErrorState",
+          "description": "Presents an error with an optional destructive action."
+        }
+      ]
+    },
+    {
+      "name": "ErrorState",
+      "props": [
+        {
+          "name": "action",
+          "required": false,
+          "type": "import(\"density-ui/react\").StateAction",
+          "description": "Optional caller-owned action with a label, callback, and disabled state. Uses tertiary destructive button styling."
+        },
+        {
+          "name": "description",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode",
+          "description": "Compatible alias for subtitle. An explicit subtitle takes precedence."
+        },
+        {
+          "name": "icon",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode",
+          "description": "Optional caller-provided icon rendered above the title. The caller controls its accessible labeling."
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+        },
+        {
+          "name": "subtitle",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode",
+          "description": "Optional supporting text below the shared Text title. Takes precedence over the description alias."
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode",
+          "defaultValue": "\"Something went wrong\"",
+          "description": "Error title, announced through an alert."
+        }
+      ],
+      "relatedComponents": [
+        {
+          "component": "View",
+          "description": "Can replace all children with this error presentation."
+        },
+        {
+          "component": "DataTable",
+          "description": "Can replace the entire table and pagination with this error presentation."
+        },
+        {
+          "component": "EmptyState",
+          "description": "Presents an empty result with an optional secondary action."
         }
       ]
     },
@@ -3793,6 +4079,11 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
+          "name": "getRowColor",
+          "required": false,
+          "type": "(row: TableRow, index: number) => DensityColor | undefined"
+        },
+        {
           "name": "hover",
           "required": false,
           "type": "boolean",
@@ -3841,6 +4132,10 @@
         {
           "component": "Tree",
           "description": "Shows hierarchical items instead of tabular rows and columns."
+        },
+        {
+          "component": "DataTable",
+          "description": "Adds raw-value sorting, controlled row selection, automatic page sizing, pagination, and shared loading, empty, and error states."
         }
       ]
     },
@@ -4499,6 +4794,26 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
+          "name": "empty",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "description": "Explicitly replaces children with EmptyState. View does not infer emptiness; error and loading take priority."
+        },
+        {
+          "name": "emptyState",
+          "required": false,
+          "type": "EmptyStateProps",
+          "description": "Customizes the shared empty title, subtitle, optional icon, size, and secondary action."
+        },
+        {
+          "name": "error",
+          "required": false,
+          "type": "import(\"density-ui/react\").EmptyAndErrorStatePresentationProps",
+          "description": "Replaces all children and other states with the shared ErrorState and optional destructive action."
+        },
+        {
           "name": "gap",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
@@ -4527,6 +4842,21 @@
           "values": ["grid", "flex"],
           "defaultValue": "\"flex\"",
           "renderedAs": { "kind": "attribute", "name": "data-dn-layout" }
+        },
+        {
+          "name": "loading",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "description": "Replaces children with a centered Spinner and an accessible loading announcement. Error takes priority over loading."
+        },
+        {
+          "name": "loadingLabel",
+          "required": false,
+          "type": "React.ReactNode",
+          "defaultValue": "\"Loading\"",
+          "description": "Labels the loading Spinner. Defaults to Loading."
         },
         {
           "name": "orientation",
@@ -4572,6 +4902,14 @@
         {
           "component": "Canvas",
           "description": "Provides a scene surface with a patterned background and anchored overlays."
+        },
+        {
+          "component": "ErrorState",
+          "description": "Renders the same error presentation independently of a View."
+        },
+        {
+          "component": "EmptyState",
+          "description": "Renders the same empty presentation independently of a View."
         }
       ]
     },
@@ -4999,6 +5337,54 @@
       "code": "function-or-object-prop",
       "component": "Table",
       "prop": "rows",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Table",
+      "prop": "getRowColor",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "DataTable",
+      "prop": "rows",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "DataTable",
+      "prop": "columns",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "DataTable",
+      "prop": "getRowId",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "DataTable",
+      "prop": "getRowColor",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "DataTable",
+      "prop": "selectedRowIds",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "DataTable",
+      "prop": "onSelectedRowIdsChange",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "DataTable",
+      "prop": "onRowClick",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     }
   ]

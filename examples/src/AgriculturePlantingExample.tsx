@@ -1,3 +1,4 @@
+import { examplePortraits } from "./examplePortraits";
 // cspell:ignore Singulation Downforce naip FieldSAFE fieldsafe
 import { useId } from "react";
 import {
@@ -37,7 +38,6 @@ import {
 } from "lucide-react";
 import PlantingTractor3D from "./PlantingTractor3D";
 import forwardCameraArchive from "./assets/agriculture/fieldsafe-camera-archive.jpg?url";
-import farmerPortrait from "./assets/agriculture/farmer-david-brandt.jpg?url";
 import fieldAerial from "./assets/agriculture/field-naip.jpg?url";
 import "./agriculture-planting.css";
 
@@ -375,7 +375,7 @@ export default function AgriculturePlantingExample() {
           </Text>
           <Avatar
             alt="Illustrative farmer portrait"
-            src={farmerPortrait}
+            src={examplePortraits[11].src}
             fallback=""
             size="xl"
             role="img"

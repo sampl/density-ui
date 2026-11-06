@@ -16,3 +16,20 @@ test("the terminal opens with fictional stock prices and signed changes above it
     ticker.compareDocumentPosition(toolbar) & Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy();
 });
+
+test("watch list changes use shared semantic cell backgrounds and text", () => {
+  render(<StockTradingExample />);
+  const table = screen.getByRole("table");
+  expect(
+    within(table)
+      .getByText("+1.4%")
+      .closest("td")
+      ?.getAttribute("data-dn-color"),
+  ).toBe("success");
+  expect(
+    within(table)
+      .getByText("-0.6%")
+      .closest("td")
+      ?.getAttribute("data-dn-color"),
+  ).toBe("destructive");
+});

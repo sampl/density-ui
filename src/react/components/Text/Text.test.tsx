@@ -3,7 +3,8 @@ import { createRef, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-import { Text } from "../../index";
+import { Text, ScrollArea, setDensityDebugMode } from "../../index";
+import { readFileSync } from "node:fs";
 
 describe("Text", () => {
   it("renders a text presentation span with inherited size by default", () => {
@@ -182,4 +183,50 @@ describe("Text", () => {
     expect(text?.hasAttribute("animate")).toBe(false);
     expect(text?.hasAttribute("animationKey")).toBe(false);
   });
+});
+
+it("highlights ordinary text and titles inside scroll surfaces only in debug mode", () => {
+  const styles = document.createElement("style");
+  styles.textContent = [
+    "src/core/styles/internal.css",
+    "src/core/styles/emphasis.css",
+    "src/core/styles/debug.css",
+    "src/react/components/ScrollArea/ScrollArea.css",
+    "src/react/components/Text/Text.css",
+  ]
+    .map((file) => readFileSync(file, "utf8"))
+    .join("\n");
+  document.head.append(styles);
+  try {
+    render(
+      <div data-dn-color="destructive">
+        <ScrollArea>
+          <Text title>History</Text>
+          <Text>Profile updated</Text>
+          <Text emphasis="ghost-secondary">Supporting detail</Text>
+          <span data-dn-text-title="">Native title</span>
+        </ScrollArea>
+      </div>,
+    );
+    const texts = [
+      screen.getByText("History"),
+      screen.getByText("Profile updated"),
+      screen.getByText("Supporting detail"),
+      screen.getByText("Native title"),
+    ];
+    const normalColors = texts.map((text) => getComputedStyle(text).color);
+    const debugColor = "var(--dn-color-debug)";
+    expect(normalColors.every((color) => color !== debugColor)).toBe(true);
+    setDensityDebugMode(true);
+    expect(texts.map((text) => getComputedStyle(text).color)).toEqual(
+      texts.map(() => debugColor),
+    );
+    setDensityDebugMode(false);
+    expect(texts.map((text) => getComputedStyle(text).color)).toEqual(
+      normalColors,
+    );
+  } finally {
+    setDensityDebugMode(false);
+    styles.remove();
+  }
 });

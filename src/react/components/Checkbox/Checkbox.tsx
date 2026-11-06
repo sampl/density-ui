@@ -57,7 +57,11 @@ export const Checkbox = React.forwardRef<
         data-dn-radius="xs"
       >
         <BaseCheckbox.Indicator className="dn-base-ui-checkbox-indicator">
-          <Checkmark />
+          {rootProps.indeterminate ? (
+            <span aria-hidden="true">−</span>
+          ) : (
+            <Checkmark />
+          )}
         </BaseCheckbox.Indicator>
       </span>
       {subtitle != null ? (

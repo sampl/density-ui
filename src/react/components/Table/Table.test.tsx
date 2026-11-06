@@ -355,3 +355,22 @@ describe("Table", () => {
     ).toBe(true);
   });
 });
+
+it("exposes row and explicit cell semantic colors", () => {
+  render(
+    <Table
+      columns={columns}
+      rows={[{ name: { content: "Ada", color: "success" }, role: "Engineer" }]}
+      getRowColor={() => "destructive"}
+    />,
+  );
+  expect(
+    screen.getByRole("cell", { name: "Ada" }).getAttribute("data-dn-color"),
+  ).toBe("success");
+  expect(
+    screen
+      .getByRole("cell", { name: "Engineer" })
+      .closest("tr")
+      ?.getAttribute("data-dn-color"),
+  ).toBe("destructive");
+});

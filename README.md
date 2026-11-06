@@ -50,7 +50,7 @@ The React ESLint rule `no-interactive-card-content` rejects nested controls in C
 Tool consumers install the compatible ESLint/Stylelint peer shown in `package.json`; applications do not need them. Metadata and tooling load only through their own entrypoints and can run in Node without a DOM or CSS loader.
 
 - The package ships compiled ESM and declarations; consumers do not compile Density's TypeScript source. Only the explicit public exports are supported, not arbitrary source or distribution paths.
-- React and ReactDOM are compatible optional peers and use the consuming application's instance. Base UI, Motion, React Aria Components, and D3 remain external runtime dependencies. Core-only installation can therefore download React-related dependencies even though importing or bundling core does not use them.
+- React and ReactDOM are compatible optional peers and use the consuming application's instance. Base UI, Motion, React Aria Components, TanStack Table, and D3 remain external runtime dependencies. Core-only installation can therefore download React-related dependencies even though importing or bundling core does not use them.
 - Build tools stay development-only. D3 declarations belong in consumer dependencies only if the public declaration graph requires them; isolated consumer checks currently pass without separately installing them.
 
 ## Theme authoring and validation
@@ -64,8 +64,8 @@ Tool consumers install the compatible ESLint/Stylelint peer shown in `package.js
 - The JavaScript API returns structured findings. Run `density-theme-check theme.css` for the CLI; use `--mode light|dark|both`, `--theme <id>`, `--json`, and `--fail-on error|warning|none` to select appearances, output, and failure policy. By default it validates supplied appearances and fails error findings.
 - Color parsing uses the supported capabilities of the declared resolver, including variable references and alpha colors. Other value kinds receive CSS grammar checks without computing layout or relative units. Context-dependent colors, reference cycles, and unknown compositing backgrounds are reported rather than assumed readable; cycles remain unresolved even when an outer fallback could recover. Support gaps remain tracked below.
 - Modern uses saturated reds for destructive actions, negative chart values, and red diagnostic and compass accents. Acid uses fluorescent chart series and positive/negative accents in both color modes, with dark success/destructive backgrounds and black text on primary status actions.
-- Acid uses the same proportional UI typeface as Modern, retaining monospace for code and explicitly requested mono text. Secondary and outline controls, disabled fills, focus indicators, and subtle shadows use its green palette instead of neutral grays.
-- The six adapted editor themes retain their existing passing contrast tests. The full audit reports eight Modern and four Acid contrast failures; these remain deferred without new exceptions. Changed semantic action colors have focused contrast coverage. Catalog consistency checks remain separate from palette policy.
+- Acid uses the same proportional UI typeface as Modern, retaining monospace for code and explicitly requested mono text. Secondary and outline controls, disabled fills, focus indicators, and subtle shadows use its green palette instead of neutral grays. Supporting text keeps the primary green’s saturation while stepping down in brightness; disabled foregrounds follow the matching text tier.
+- The six adapted editor themes retain their existing passing contrast tests. The full audit reports eight Modern contrast failures, which remain deferred without new exceptions; Acid now passes its declared contrast relationships in both color modes. Changed semantic action colors have focused contrast coverage. Catalog consistency checks remain separate from palette policy.
 
 ## Agent guidance and updates
 
@@ -102,14 +102,15 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - Private projects are the [website](www/README.md), [examples](examples/README.md), component gallery at `preview/`, theme preview at `theme-preview/`, and [evaluations](evals/README.md). The previews and examples are internal development dashboards. The gallery includes flat and grouped Select options, plus paired leading-icon examples for Accordion, Heading, Alert, Toast, and ListItem that retain their trailing content.
 - Core owns shared attributes, scoped aliases, layout, and interaction styling; Theme supplies appearance values and React supplies component anatomy. Core's exported row-padding values belong to component geometry and are not a shared Core CSS attribute. Combining clickable and typable attributes is currently unsupported: both primitives exclude that combination.
 - The theme preview has a theme picker and light/dark toggle, a searchable inventory of every public theme color in collapsible groups, and one interactive test interface covering the main color families and specialized widgets. It consumes public package exports like the gallery and examples.
+- Full app examples share a small, fixed Unsplash avatar pool with credited photo sources, small row thumbnails, and larger profile variants. Fictional records keep their assigned portrait across sorting and selection; the shared catalog stays in the examples package.
 - Theme and example pickers respect supported color modes: selecting Redmond 95 switches to light and disables dark mode. Returning to a theme with both appearances retains light until changed.
-- Its color filter and group headers stay visible, with at most one color list expanded and scrolling at a time. The test interface includes a small Canvas with map indicators.
+- Its color filter and group headers stay visible, with at most one color list expanded and scrolling at a time. The test interface includes a small Canvas with map indicators and a selectable, sortable service DataTable beneath it. The right specimen column scrolls when its chart, map, and table exceed the available display height.
 - Specimen panes meet at decorative resize rails and keep padding inside each pane.
 - Sample actions stay fixed; fields and checkboxes keep normal interaction feedback.
 - Tabs gallery examples keep selection interactive so the well highlight can slide between tabs. The well defaults to depth 2; explicit depths are preserved.
 - Navigation, Tabs, and Tree show leading icons in a dedicated comparison, with the same trailing icon in both examples. Tree also compares wiki rows with visible and hidden chevrons to show how the leading space changes. Other variants use plain items.
 - Badge compares text, leading and trailing icons, and icon-only content. A dedicated icon-only row shows circular badges across the full size scale.
-- Table gallery examples contain three columns and four body rows. Switch examples omit visible labels except for one comparison with and without text; every switch retains an accessible name.
+- Table gallery examples contain three columns and four body rows. DataTable gallery samples add employee department, location, app count, and invitation status. Switch examples omit visible labels except for one comparison with and without text; every switch retains an accessible name.
 - FormActions gallery examples compose primary and secondary buttons, emphasis and status variations, disabled and working actions, and wrapping in a narrow space.
 - ResizeRail gallery examples place each rail between bounded adjacent panels so both orientations remain visible in context; the rail remains a decorative affordance.
 - Separator gallery examples place each divider between two loading placeholders, arranged along the axis the divider separates.
@@ -210,7 +211,7 @@ Packaging and delivery:
 
 Theme:
 
-- Resolve Modern and Acid's known contrast failures, including Acid's focus color; consider whether fewer depth levels would simplify readable combinations.
+- Resolve Modern's known contrast failures; consider whether fewer depth levels would simplify readable combinations.
 
 - Consider making each theme definition represent only one appearance instead of combining light and dark.
 - Add validation of partial overrides against a complete base theme.

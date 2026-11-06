@@ -74,6 +74,11 @@ if (typeof window !== "undefined") {
     value: (handle: number) => window.clearTimeout(handle),
   });
 
+  if (!Element.prototype.getAnimations) {
+    // jsdom has no running Web Animations; scroll areas query these after focus changes.
+    Element.prototype.getAnimations = () => [];
+  }
+
   if (!HTMLElement.prototype.hasPointerCapture) {
     HTMLElement.prototype.hasPointerCapture = vi.fn(() => false);
   }

@@ -1,3 +1,4 @@
+import { examplePortraits } from "./examplePortraits";
 import {
   AreaChart,
   Avatar,
@@ -100,14 +101,10 @@ const watchListRows = watchList.map(({ symbol, name, price, change }) => {
         />
       </View>
     ),
-    change: (
-      <Stat
-        color={isGain ? "success" : "destructive"}
-        monospace
-        size="sm"
-        value={change}
-      />
-    ),
+    change: {
+      color: isGain ? ("success" as const) : ("destructive" as const),
+      content: <Stat monospace size="sm" value={change} />,
+    },
   };
 });
 
@@ -200,7 +197,7 @@ export default function StockTradingExample() {
                   alt="Jordan Lee"
                   fallback="JL"
                   size="sm"
-                  src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=128&q=80"
+                  src={examplePortraits[3].src}
                 />
               </>
             }

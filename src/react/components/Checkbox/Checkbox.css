@@ -42,7 +42,8 @@
   height: 1.2em;
 }
 
-.dn-base-ui-checkbox[data-checked] .dn-base-ui-checkbox-control {
+.dn-base-ui-checkbox[data-checked] .dn-base-ui-checkbox-control,
+.dn-base-ui-checkbox[data-indeterminate] .dn-base-ui-checkbox-control {
   color: var(--dn-color-accent);
 }
 

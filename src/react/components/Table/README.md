@@ -14,3 +14,21 @@ Structured tabular data.
 - `dividers`, `zebra`, and `hover` are opt-in; zebra rows use the depth adjacent to their containing surface, stepping shallower from depth 7.
 - `border` defaults to `"none"` and accepts `"border"` for the shared layout-safe outline.
 - Visual debug mode colors table text and existing rules and outlines red.
+
+## Data tables
+
+- Public DataTable adds headless TanStack sorting, pagination, and optional controlled selection while sharing Table’s visual foundation. Row dividers are enabled by default and can be turned off; simple Table keeps dividers opt-in.
+- Columns separate raw accessors from rich rendered cells. Accessor columns sort on header click by default, with the entire header cell as the hover and click target; custom action-only columns do not sort. Row identities come from the caller and remain stable through sorting and pagination.
+- Selection belongs to the caller. Only checkbox cells select rows; the header selects every supplied record across pages. Partial selection has a mixed checkbox. Callers own selected counts, bulk actions, and eligibility rules. Unloaded server records are outside this selection model.
+- Pagination is enabled by default. DataTable measures available body space and fixed-height rows to fit a page automatically; without measurable bounds it uses 25 rows. An explicit page size overrides fitting. Place it in a bounded, shrinkable container for automatic sizing and scrolling.
+- Column headers stay visible while overflowing content scrolls in ScrollArea; pagination stays centered below the viewport. Uniform row height combines a size-derived content budget with the actual cell-padding scale and theme padding factor. Increasing cell padding expands every row without reducing its content space or changing typography and control sizes; smaller padding reduces row height. The content viewport reserves the collapsed divider, and only content exceeding its size-derived budget is clipped.
+- Loading retains column headers and native table structure with cell Skeletons and an accessible status announcement. Empty datasets keep headers and center the shared EmptyState in the remaining allocated table area. An error replaces all table content, including headers and pagination, with the standalone ErrorState presentation.
+- Both table components support semantic row and cell colors. Explicit cell colors override their row; diagnostic backgrounds and text stay visible during hover and zebra striping. Simple Table accepts row colors through its callback and cell colors through cell descriptors.
+- DataTable row activation is optional. With a row callback, native table rows are keyboard focusable and Enter or Space invokes the same callback as an ordinary row click. Hover and keyboard focus cover the whole row while preserving semantic colors. Checkbox selection, nested controls, and portaled actions retain their own interaction and do not activate the row.
+
+## TODO
+
+### Later
+
+- Add column and cell emphasis to Table and DataTable so callers can set text hierarchy without wrapping each cell’s content.
+- Support variable-height rows in automatic page fitting.

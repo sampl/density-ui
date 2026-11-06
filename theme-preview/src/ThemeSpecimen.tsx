@@ -5,6 +5,7 @@ import {
   Canvas,
   CanvasOverlay,
   Checkbox,
+  DataTable,
   Input,
   Legend,
   LineChart,
@@ -27,12 +28,27 @@ const requests = [
   { x: "Fri", y: 68 },
 ];
 
+const services = [
+  { id: "gateway", name: "API gateway", requests: 1240, status: "Healthy" },
+  { id: "auth", name: "Authentication", requests: 830, status: "Healthy" },
+  {
+    id: "billing",
+    name: "Billing worker",
+    requests: 12,
+    status: "Unavailable",
+  },
+  { id: "search", name: "Search index", requests: 420, status: "Degraded" },
+  { id: "sync", name: "Data sync", requests: 260, status: "Healthy" },
+  { id: "events", name: "Event processor", requests: 690, status: "Healthy" },
+];
+
 export function ThemeSpecimen() {
   // Preserve native field and checkbox feedback without adding product workflows.
   const [project, setProject] = useState("Northstar workspace");
   const [owner, setOwner] = useState("Sam Pierce Lolla");
   const [email, setEmail] = useState("sam@");
   const [notifications, setNotifications] = useState(true);
+  const [selectedServiceIds, setSelectedServiceIds] = useState<string[]>([]);
 
   return (
     <Window
@@ -228,6 +244,50 @@ export function ThemeSpecimen() {
                   <MapLocationDot accuracyRadius={18} />
                 </View>
               </Canvas>
+            </View>
+            <ResizeRail
+              orientation="horizontal"
+              className="theme-specimen-rail"
+            />
+            <View className="theme-specimen-pane" padding={false}>
+              <Text title>Workspace services</Text>
+              <View className="theme-specimen-data-table" padding={false}>
+                <DataTable
+                  rows={services}
+                  columns={[
+                    {
+                      id: "name",
+                      header: "Service",
+                      accessor: (service) => service.name,
+                    },
+                    {
+                      id: "requests",
+                      header: "Requests",
+                      accessor: (service) => service.requests,
+                    },
+                    {
+                      id: "status",
+                      header: "Status",
+                      accessor: (service) => service.status,
+                      color: (service) =>
+                        service.status === "Degraded"
+                          ? "warning"
+                          : service.status === "Healthy"
+                            ? "success"
+                            : undefined,
+                    },
+                  ]}
+                  getRowId={(service) => service.id}
+                  getRowColor={(service) =>
+                    service.status === "Unavailable" ? "destructive" : undefined
+                  }
+                  selectedRowIds={selectedServiceIds}
+                  onSelectedRowIdsChange={setSelectedServiceIds}
+                  dividers
+                  zebra
+                  hover
+                />
+              </View>
             </View>
           </View>
         </div>

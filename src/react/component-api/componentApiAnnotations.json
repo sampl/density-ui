@@ -1300,6 +1300,10 @@
       {
         "component": "Tree",
         "description": "Shows hierarchical items instead of tabular rows and columns."
+      },
+      {
+        "component": "DataTable",
+        "description": "Adds raw-value sorting, controlled row selection, automatic page sizing, pagination, and shared loading, empty, and error states."
       }
     ]
   },
@@ -1563,7 +1567,22 @@
       "padding": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       },
-      "wrap": { "renderedAs": { "kind": "attribute", "name": "data-dn-wrap" } }
+      "wrap": { "renderedAs": { "kind": "attribute", "name": "data-dn-wrap" } },
+      "loading": {
+        "description": "Replaces children with a centered Spinner and an accessible loading announcement. Error takes priority over loading."
+      },
+      "loadingLabel": {
+        "description": "Labels the loading Spinner. Defaults to Loading."
+      },
+      "empty": {
+        "description": "Explicitly replaces children with EmptyState. View does not infer emptiness; error and loading take priority."
+      },
+      "emptyState": {
+        "description": "Customizes the shared empty title, subtitle, optional icon, size, and secondary action."
+      },
+      "error": {
+        "description": "Replaces all children and other states with the shared ErrorState and optional destructive action."
+      }
     },
     "requirements": {
       "props": {
@@ -1592,6 +1611,14 @@
       {
         "component": "Canvas",
         "description": "Provides a scene surface with a patterned background and anchored overlays."
+      },
+      {
+        "component": "ErrorState",
+        "description": "Renders the same error presentation independently of a View."
+      },
+      {
+        "component": "EmptyState",
+        "description": "Renders the same empty presentation independently of a View."
       }
     ]
   },
@@ -1938,6 +1965,127 @@
       {
         "component": "AlertDialog",
         "description": "Requires a modal decision instead of showing status feedback."
+      }
+    ]
+  },
+  "ErrorState": {
+    "props": {
+      "subtitle": {
+        "description": "Optional supporting text below the shared Text title. Takes precedence over the description alias."
+      },
+      "icon": {
+        "description": "Optional caller-provided icon rendered above the title. The caller controls its accessible labeling."
+      },
+      "action": {
+        "description": "Optional caller-owned action with a label, callback, and disabled state. Uses tertiary destructive button styling."
+      },
+      "description": {
+        "description": "Compatible alias for subtitle. An explicit subtitle takes precedence."
+      },
+      "title": {
+        "description": "Error title, announced through an alert."
+      }
+    },
+    "relatedComponents": [
+      {
+        "component": "View",
+        "description": "Can replace all children with this error presentation."
+      },
+      {
+        "component": "DataTable",
+        "description": "Can replace the entire table and pagination with this error presentation."
+      },
+      {
+        "component": "EmptyState",
+        "description": "Presents an empty result with an optional secondary action."
+      }
+    ]
+  },
+  "EmptyState": {
+    "props": {
+      "emphasis": {
+        "description": "Controls both title and subtitle text using Text emphasis values. Defaults to ghost-tertiary; icons retain their own presentation and the action remains secondary.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "subtitle": {
+        "description": "Optional supporting text below the shared Text title. Takes precedence over the description alias."
+      },
+      "icon": {
+        "description": "Optional caller-provided icon rendered above the title. The caller controls its accessible labeling."
+      },
+      "action": {
+        "description": "Optional caller-owned action with a label, callback, and disabled state. Uses secondary button styling."
+      },
+      "description": {
+        "description": "Compatible alias for subtitle. An explicit subtitle takes precedence."
+      },
+      "title": {
+        "description": "Empty result title, announced as status."
+      }
+    },
+    "relatedComponents": [
+      {
+        "component": "View",
+        "description": "Uses this presentation when explicitly marked empty."
+      },
+      {
+        "component": "DataTable",
+        "description": "Uses this presentation when its supplied rows are empty."
+      },
+      {
+        "component": "ErrorState",
+        "description": "Presents an error with an optional destructive action."
+      }
+    ]
+  },
+  "DataTable": {
+    "props": {
+      "columns": {
+        "description": "Defines stable column IDs, headers, raw sorting accessors, optional rich cells, semantic cell colors, and sorting availability."
+      },
+      "getRowId": {
+        "description": "Returns a stable unique ID used for row identity and controlled selection."
+      },
+      "getRowColor": {
+        "description": "Applies semantic row background and foreground. An explicit cell color overrides the row and diagnostics remain visible on hover and zebra stripes."
+      },
+      "selectedRowIds": {
+        "description": "Caller-owned selected IDs. Selection persists across sorting and pagination; the header checkbox selects all supplied rows across pages."
+      },
+      "onSelectedRowIdsChange": {
+        "description": "Enables leading selection checkboxes and reports the next selected IDs. The caller owns counts, bulk actions, and unloaded server records."
+      },
+      "onRowClick": {
+        "description": "Makes native table rows focusable and handles ordinary row clicks or Enter/Space activation separately from selection. Nested controls and portalled custom actions do not trigger it."
+      },
+      "pageSize": {
+        "description": "Overrides automatic fixed-height row fitting. Without a measurable bounded container, auto-fit falls back to 25 rows. Explicit larger pages scroll below sticky headers and above fixed pagination."
+      },
+      "pagination": {
+        "description": "Enables built-in client-side pagination over the supplied rows."
+      },
+      "loading": {
+        "description": "Keeps table headers and row structure while rendering Skeleton cells and announcing loading. Error takes priority."
+      },
+      "error": {
+        "description": "Replaces the entire table, including headers and pagination, with the shared ErrorState."
+      },
+      "emptyState": {
+        "description": "Customizes the shared EmptyState shown when the supplied rows are empty."
+      }
+    },
+    "relatedComponents": [
+      {
+        "component": "Table",
+        "description": "Provides the same visual table foundation for simple caller-rendered content without sorting, selection, or pagination."
+      },
+      {
+        "component": "ErrorState",
+        "description": "Provides the standalone error presentation used for whole-table errors."
+      },
+      {
+        "component": "EmptyState",
+        "description": "Provides the standalone empty presentation used for empty datasets."
       }
     ]
   }

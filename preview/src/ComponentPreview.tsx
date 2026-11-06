@@ -26,6 +26,9 @@ import { getComponentPreviewVariantRows } from "./componentPreviewVariants";
 import "./ComponentPreview.css";
 
 const wideComponentIds = new Set([
+  "data-table",
+  "empty-state",
+  "error-state",
   "field",
   "checkbox-cards",
   "radio-cards",

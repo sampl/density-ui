@@ -1,0 +1,123 @@
+.dn-base-ui-data-table {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+
+.dn-base-ui-data-table-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+.dn-base-ui-data-table-scroll {
+  height: 100%;
+}
+
+/* Empty content fills the allocated viewport below the retained column headers. */
+.dn-base-ui-data-table-scroll[data-dn-empty] .dn-base-ui-scroll-area-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.dn-base-ui-data-table-scroll[data-dn-empty] .dn-base-ui-table {
+  flex: 0 0 auto;
+}
+
+.dn-base-ui-data-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--dn-color-surface);
+}
+
+.dn-base-ui-data-table tbody tr {
+  /* A size-derived content budget plus the same vertical insets owned by each td. */
+  /* stylelint-disable density/no-rogue-tokens */
+  height: calc(
+    var(--dn-size-current-height) * 1.25 + var(--dn-size-current-height) *
+      0.25 * var(--dn-padding-factor) * var(--dn-row-padding-scale)
+  );
+  /* stylelint-enable density/no-rogue-tokens */
+}
+
+.dn-base-ui-data-table-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--dn-size-current-gap);
+  /* Keep content space independent of insets; reserve the collapsed one-pixel rule. */
+  height: calc(var(--dn-size-current-height) * 1.25 - 1px);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.dn-base-ui-data-table-select {
+  width: 1%;
+  cursor: pointer;
+}
+
+.dn-base-ui-data-table .dn-base-ui-data-table-sortable-header {
+  padding: 0;
+}
+
+.dn-base-ui-data-table .dn-base-ui-data-table-sort {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+  /* Move the table inset into the button so its complete cell is interactive. */
+  /* stylelint-disable density/no-rogue-tokens */
+  min-height: calc(
+    var(--dn-size-current-height) + var(--dn-size-current-height) * 0.25 *
+      var(--dn-padding-factor) * var(--dn-row-padding-scale)
+  );
+  padding: calc(
+      var(--dn-size-current-height) * 0.125 * var(--dn-padding-factor) *
+        var(--dn-row-padding-scale)
+    )
+    calc(
+      var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor) *
+        var(--dn-row-padding-scale)
+    );
+  /* stylelint-enable density/no-rogue-tokens */
+  font: inherit;
+}
+
+.dn-base-ui-data-table-sort:focus-visible {
+  outline: 1px solid var(--dn-color-focus);
+}
+
+.dn-base-ui-data-table-pagination {
+  flex: 0 0 auto;
+  padding: var(--dn-size-current-gap);
+}
+
+.dn-base-ui-data-table-pagination > .dn-base-ui-pagination {
+  justify-content: center;
+}
+
+.dn-base-ui-data-table-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.dn-base-ui-data-table tbody tr[data-dn-row-interactive] {
+  cursor: pointer;
+}
+
+.dn-base-ui-data-table tbody tr[data-dn-row-interactive]:hover {
+  outline: 1px solid var(--dn-color-border);
+  outline-offset: -1px;
+}
+
+.dn-base-ui-data-table tbody tr[data-dn-row-interactive]:focus-visible {
+  outline: 1px solid var(--dn-color-focus);
+  outline-offset: -1px;
+}

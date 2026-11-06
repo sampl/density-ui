@@ -46,6 +46,54 @@ it("uses Modern's proportional UI font while retaining Acid's explicit monospace
 });
 
 describe.each(["light", "dark"])("saturated palettes in %s mode", (mode) => {
+  it("keeps Acid supporting text saturated, ordered, and readable on neutral surfaces", () => {
+    const tokens = themeTokens("acid", mode);
+    const color = palette("acid", mode);
+    const saturation = (channels) => {
+      const maximum = Math.max(...channels.slice(0, 3));
+      return (maximum - Math.min(...channels.slice(0, 3))) / maximum;
+    };
+    const primary = color("text");
+    const secondary = color("text-secondary");
+    const tertiary = color("text-tertiary");
+    expect(saturation(secondary)).toBeCloseTo(saturation(primary), 2);
+    expect(saturation(tertiary)).toBeCloseTo(saturation(primary), 2);
+    expect(contrastRatio(primary, color("surface"))).toBeGreaterThan(
+      contrastRatio(secondary, color("surface")),
+    );
+    expect(contrastRatio(secondary, color("surface"))).toBeGreaterThan(
+      contrastRatio(tertiary, color("surface")),
+    );
+    const surfaces = [
+      "surface",
+      "surface-hover",
+      "surface-active",
+      ...Array.from({ length: 7 }, (_, index) => `depth-${index + 1}`),
+    ];
+    for (const emphasis of ["primary", "secondary", "outline", "ghost"]) {
+      for (const state of ["normal", "focus"])
+        surfaces.push(`typable-${emphasis}-${state}-background`);
+    }
+    for (const emphasis of ["secondary", "outline"]) {
+      for (const state of ["normal", "focus", "hover", "active"])
+        surfaces.push(`clickable-${emphasis}-${state}-background`);
+    }
+    for (const surface of surfaces) {
+      if (tokens.get(`--dn-color-${surface}`) === "transparent") continue;
+      expect(contrastRatio(secondary, color(surface))).toBeGreaterThanOrEqual(
+        7,
+      );
+      expect(contrastRatio(tertiary, color(surface))).toBeGreaterThanOrEqual(
+        4.5,
+      );
+    }
+    for (const emphasis of ["primary", "secondary", "outline", "ghost"]) {
+      expect(color(`clickable-${emphasis}-disabled-foreground`)).toEqual(
+        mode === "light" ? secondary : tertiary,
+      );
+    }
+  });
+
   it("uses green control surfaces and a visible green focus indicator in Acid", () => {
     const tokens = themeTokens("acid", mode);
     const color = palette("acid", mode);

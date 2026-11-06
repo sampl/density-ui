@@ -747,6 +747,9 @@ export default function TransitOperationsExample() {
           size="xs"
           dividers
           hover
+          getRowColor={(_row, index) =>
+            vehicles[index].delay >= 3 ? "warning" : undefined
+          }
           columns={[
             { key: "vehicle", header: "Vehicle" },
             { key: "line", header: "Line" },
@@ -791,16 +794,23 @@ export default function TransitOperationsExample() {
                 {vehicle.status}
               </Badge>
             ),
-            delay: (
-              <Stat
-                value={
-                  vehicle.delay === 0 ? "On time" : `+${vehicle.delay} min`
-                }
-                color={vehicle.delay >= 3 ? "warning" : undefined}
-                size="xs"
-                monospace
-              />
-            ),
+            delay: {
+              color:
+                vehicle.delay === 0
+                  ? "success"
+                  : vehicle.delay >= 3
+                    ? "warning"
+                    : undefined,
+              content: (
+                <Stat
+                  value={
+                    vehicle.delay === 0 ? "On time" : `+${vehicle.delay} min`
+                  }
+                  size="xs"
+                  monospace
+                />
+              ),
+            },
             headway: <Stat value={vehicle.headway} size="xs" monospace />,
             load: (
               <View

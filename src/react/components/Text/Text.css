@@ -9,3 +9,7 @@
   line-height: var(--dn-size-current-title-line);
   margin: 0;
 }
+
+:where([data-dn-debug-mode]) .dn-base-ui-text {
+  color: var(--dn-color-debug);
+}

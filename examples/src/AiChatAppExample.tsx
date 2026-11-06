@@ -1,3 +1,4 @@
+import { examplePortraits } from "./examplePortraits";
 import {
   Avatar,
   Button,
@@ -227,7 +228,12 @@ export default function AiChatAppExample() {
                 title="Karl Lagerfeld"
                 subtitle="Pro workspace"
                 childrenStart={
-                  <Avatar alt="Karl Lagerfeld" fallback="KL" size="lg" />
+                  <Avatar
+                    alt="Karl Lagerfeld"
+                    fallback="KL"
+                    size="lg"
+                    src={examplePortraits[7].src}
+                  />
                 }
               />
             </View>

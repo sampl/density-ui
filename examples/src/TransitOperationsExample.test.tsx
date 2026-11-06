@@ -176,3 +176,18 @@ test("train table shows measured occupancy without vehicle icons", () => {
     table.getByText("A-071").closest("td")?.querySelector("svg"),
   ).toBeNull();
 });
+
+test("train delays use shared warning rows and success cells for on-time trains", () => {
+  render(<TransitOperationsExample />);
+  const table = within(screen.getByLabelText("Train status table"));
+  expect(
+    table.getByText("A-071").closest("tr")?.getAttribute("data-dn-color"),
+  ).toBe("warning");
+  const onTime = table.getByText("F-112").closest("tr")!;
+  expect(
+    within(onTime)
+      .getByText("On time")
+      .closest("td")
+      ?.getAttribute("data-dn-color"),
+  ).toBe("success");
+});

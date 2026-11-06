@@ -13,6 +13,13 @@ import type {
   DensitySize,
 } from "../../../core/index";
 
+import { EmptyState } from "../EmptyState/EmptyState";
+import type { EmptyStateProps } from "../EmptyState/EmptyState";
+import { ErrorState } from "../ErrorState/ErrorState";
+import type { ErrorStateProps } from "../ErrorState/ErrorState";
+import { Spinner } from "../Spinner/Spinner";
+import "./View.css";
+
 export type ViewAlign = DensityAlignment;
 export type ViewBorder = DensityBorder;
 export type ViewDepth = DensityDepth;
@@ -26,6 +33,11 @@ export type ViewSize = DensitySize;
 export type ViewHoverVisibility = DensityHoverVisibility;
 
 export type ViewProps = React.HTMLAttributes<HTMLDivElement> & {
+  loading?: boolean;
+  loadingLabel?: React.ReactNode;
+  empty?: boolean;
+  emptyState?: EmptyStateProps;
+  error?: ErrorStateProps;
   align?: ViewAlign;
   border?: ViewBorder;
   depth?: ViewDepth;
@@ -42,6 +54,13 @@ export type ViewProps = React.HTMLAttributes<HTMLDivElement> & {
 
 export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
   {
+    loading = false,
+    loadingLabel = "Loading",
+    empty = false,
+    emptyState,
+    error,
+    children,
+    "aria-busy": ariaBusy,
     align,
     border,
     depth,
@@ -81,7 +100,20 @@ export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
         ...style,
       }}
       {...viewProps}
-    />
+      aria-busy={!error && loading ? true : ariaBusy}
+    >
+      {error ? (
+        <ErrorState {...error} />
+      ) : loading ? (
+        <div className="dn-base-ui-view-state">
+          <Spinner label={loadingLabel ?? "Loading"} />
+        </div>
+      ) : empty ? (
+        <EmptyState {...emptyState} />
+      ) : (
+        children
+      )}
+    </div>
   );
 });
 

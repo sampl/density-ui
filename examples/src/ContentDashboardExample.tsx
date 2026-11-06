@@ -1,3 +1,4 @@
+import { examplePortraits } from "./examplePortraits";
 import {
   Avatar,
   Button,
@@ -253,7 +254,7 @@ export default function ContentDashboardExample() {
                     alt="Mira Chen"
                     fallback="MC"
                     size="sm"
-                    src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=128&q=80"
+                    src={examplePortraits[4].src}
                   />
                   <span>
                     <strong>Mira Chen</strong>

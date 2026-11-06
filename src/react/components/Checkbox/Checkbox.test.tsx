@@ -33,3 +33,15 @@ describe("Checkbox", () => {
     expect(onCheckboxChange).toHaveBeenCalledTimes(1);
   });
 });
+
+it("announces and displays partial selection with a dash", () => {
+  render(<Checkbox aria-label="Select all" checked={false} indeterminate />);
+  const checkbox = screen.getByRole("checkbox", { name: "Select all" });
+  expect(checkbox.getAttribute("aria-checked")).toBe("mixed");
+  expect(
+    checkbox.querySelector(".dn-base-ui-checkbox-indicator")?.textContent,
+  ).toBe("−");
+  expect(
+    checkbox.querySelector(".dn-base-ui-checkbox-indicator svg"),
+  ).toBeNull();
+});

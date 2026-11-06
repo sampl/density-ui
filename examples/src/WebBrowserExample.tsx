@@ -1,3 +1,4 @@
+import { examplePortraits } from "./examplePortraits";
 import {
   Avatar,
   Button,
@@ -29,7 +30,6 @@ import apNewsIcon from "./assets/browser/ap-news.png?url";
 import githubIcon from "./assets/browser/github.ico?url";
 import gmailIcon from "./assets/browser/gmail.ico?url";
 import nyc311Icon from "./assets/browser/nyc-311.ico?url";
-import profilePhoto from "./assets/sampl.webp?url";
 import "./web-browser.css";
 import "./document-tabs.css";
 
@@ -165,7 +165,7 @@ export default function WebBrowserExample() {
               alt="Sam Pierce Lolla"
               fallback="SPL"
               size="sm"
-              src={profilePhoto}
+              src={examplePortraits[3].src}
             />
           </Button>
         </View>

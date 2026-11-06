@@ -1,0 +1,69 @@
+---
+title: EmptyState
+description: Present an empty result with an optional caller-owned action.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import EmptyStateExample from "@/components/examples/components/empty-state/EmptyStateExample";
+import emptyStateExampleCode from "@/components/examples/components/empty-state/EmptyStateExample.tsx?raw";
+import EmptyStateEmphasisExample from "@/components/examples/components/empty-state/EmptyStateEmphasisExample";
+import emptyStateEmphasisExampleCode from "@/components/examples/components/empty-state/EmptyStateEmphasisExample.tsx?raw";
+import EmptyStateActionExample from "@/components/examples/components/empty-state/EmptyStateActionExample";
+import emptyStateActionExampleCode from "@/components/examples/components/empty-state/EmptyStateActionExample.tsx?raw";
+
+# EmptyState
+
+Present an empty result with an optional caller-owned action.
+
+<DocsTabs>
+<Fragment slot="documentation">
+Use EmptyState independently or pass its presentation props to View or DataTable. The empty title is announced as status.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <EmptyStateExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={emptyStateExampleCode} />
+
+## Emphasis
+
+`emphasis` controls both the title and subtitle text. It defaults to `ghost-tertiary` and accepts the same four values as Text: `primary`, `secondary`, `ghost-secondary`, and `ghost-tertiary`. The icon keeps its own presentation, and the optional action stays secondary.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <EmptyStateEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={emptyStateEmphasisExampleCode} />
+
+## Action
+
+An optional action supplies a label, callback, and disabled state. It uses a secondary button; the caller owns what happens next.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <EmptyStateActionExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={emptyStateActionExampleCode} />
+
+## Title and subtitle
+
+Set `title` and `subtitle` to explain the empty result. The default title is “No items”.
+
+`description` remains a compatible alias for `subtitle`. When both are supplied, `subtitle` takes precedence. Titles use the shared Text title typography.
+
+## Icon
+
+Pass an optional React node through `icon` to show an icon above the title. The caller controls its icon artwork and accessible labeling.
+
+## Size
+
+Set `size` to any Density size, or inherit the surrounding size scope.
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="EmptyState" />
+</Fragment>
+</DocsTabs>

@@ -361,6 +361,82 @@ export default function getComponentDefaultProps(
         onCheckedChange: onChange,
         "aria-label": "Enabled",
       };
+    case "data-table":
+      return {
+        rows: [
+          {
+            id: "ada",
+            name: "Ada Lovelace",
+            department: "Engineering",
+            location: "London",
+            apps: 12,
+            status: "Active",
+          },
+          {
+            id: "grace",
+            name: "Grace Hopper",
+            department: "Platform",
+            location: "New York",
+            apps: 8,
+            status: "Pending",
+          },
+          {
+            id: "katherine",
+            name: "Katherine Johnson",
+            department: "Data science",
+            location: "Washington, DC",
+            apps: 16,
+            status: "Active",
+          },
+          {
+            id: "margaret",
+            name: "Margaret Hamilton",
+            department: "Engineering",
+            location: "Boston",
+            apps: 6,
+            status: "Active",
+          },
+        ],
+        columns: [
+          {
+            id: "name",
+            header: "Name",
+            accessor: (row: { name: string }) => row.name,
+          },
+          {
+            id: "department",
+            header: "Department",
+            accessor: (row: { department: string }) => row.department,
+          },
+          {
+            id: "location",
+            header: "Location",
+            accessor: (row: { location: string }) => row.location,
+          },
+          {
+            id: "apps",
+            header: "Apps",
+            accessor: (row: { apps: number }) => row.apps,
+          },
+          {
+            id: "status",
+            header: "Status",
+            accessor: (row: { status: string }) => row.status,
+          },
+        ],
+        getRowId: (row: { id: string }) => row.id,
+        style: { height: 280, width: "100%" },
+      };
+    case "empty-state":
+      return {
+        title: "No employees",
+        subtitle: "Employees appear here when you invite them.",
+      };
+    case "error-state":
+      return {
+        title: "Unable to load employees",
+        subtitle: "Try again to load your employee directory.",
+      };
     case "table":
       return {
         columns: [

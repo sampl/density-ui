@@ -1308,3 +1308,75 @@ describe("Gallery", () => {
     expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(false);
   });
 });
+
+it("previews DataTable selection, semantic colors, and shared states", () => {
+  window.location.hash = "#data-table";
+  render(<Gallery />);
+  const selection = within(screen.getByLabelText("Selection"));
+  expect(
+    selection
+      .getByRole("checkbox", { name: "Select all rows" })
+      .getAttribute("aria-checked"),
+  ).toBe("mixed");
+  fireEvent.click(selection.getByRole("checkbox", { name: "Select all rows" }));
+  expect(
+    selection
+      .getByRole("checkbox", { name: "Select row grace" })
+      .getAttribute("aria-checked"),
+  ).toBe("true");
+  const colors = within(screen.getByLabelText("Semantic colors"));
+  expect(
+    colors
+      .getByRole("cell", { name: "Ada Lovelace" })
+      .closest("tr")
+      ?.getAttribute("data-dn-color"),
+  ).toBe("destructive");
+  expect(
+    colors.getByRole("cell", { name: "Pending" }).getAttribute("data-dn-color"),
+  ).toBe("warning");
+  expect(
+    screen.getByLabelText("States").querySelectorAll(".dn-base-ui-skeleton")
+      .length,
+  ).toBeGreaterThan(0);
+  expect(
+    within(screen.getByLabelText("States")).getByText("No employees"),
+  ).toBeTruthy();
+  expect(
+    within(screen.getByLabelText("States")).getByText(
+      "Unable to load employees",
+    ),
+  ).toBeTruthy();
+});
+
+it.each(["empty-state", "error-state"])(
+  "previews standalone %s and caller actions",
+  (id) => {
+    window.location.hash = `#${id}`;
+    render(<Gallery />);
+    expect(screen.queryByText("Demo registration is missing.")).toBeNull();
+    expect(
+      within(screen.getByLabelText("Action")).getByRole("button"),
+    ).toBeTruthy();
+  },
+);
+
+it("uses useful employee details in the DataTable gallery sample", () => {
+  window.location.hash = "#data-table";
+  render(<Gallery />);
+  const table = within(screen.getByLabelText("Default")).getByRole("table");
+  expect(
+    within(table)
+      .getAllByRole("columnheader")
+      .map((header) => header.textContent),
+  ).toEqual(["Name", "Department", "Location", "Apps", "Status"]);
+  const ada = within(table)
+    .getByRole("cell", { name: "Ada Lovelace" })
+    .closest("tr")!;
+  expect(within(ada).getByRole("cell", { name: "Engineering" })).toBeTruthy();
+  expect(within(ada).getByRole("cell", { name: "London" })).toBeTruthy();
+  const grace = within(table)
+    .getByRole("cell", { name: "Grace Hopper" })
+    .closest("tr")!;
+  expect(within(grace).getByRole("cell", { name: "Platform" })).toBeTruthy();
+  expect(within(grace).getByRole("cell", { name: "New York" })).toBeTruthy();
+});

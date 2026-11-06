@@ -2480,5 +2480,50 @@
       "mui": null,
       "antDesign": null
     }
+  },
+  {
+    "id": "data-table",
+    "name": "DataTable",
+    "category": "Data display",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/data-table/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "empty-state",
+    "name": "EmptyState",
+    "category": "Status",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/empty-state/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "error-state",
+    "name": "ErrorState",
+    "category": "Status",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/error-state/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
   }
 ]

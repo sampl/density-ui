@@ -65,3 +65,12 @@
   .dn-base-ui-table-wrapper[data-dn-border="border"] {
   outline-color: var(--dn-color-debug);
 }
+
+/* Semantic diagnostics remain visible under zebra striping and pointer hover. */
+.dn-base-ui-table[data-dn-zebra] tbody tr[data-dn-color],
+.dn-base-ui-table[data-dn-row-hover] tbody tr[data-dn-color]:hover,
+.dn-base-ui-table tbody tr[data-dn-color],
+.dn-base-ui-table tbody td[data-dn-color] {
+  background: var(--dn-color-current-background);
+  color: var(--dn-color-current-foreground);
+}

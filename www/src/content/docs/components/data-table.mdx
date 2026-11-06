@@ -1,0 +1,99 @@
+---
+title: DataTable
+description: Sort, select, and paginate dense records with stable row identity.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import DataTableExample from "@/components/examples/components/data-table/DataTableExample";
+import dataTableExampleCode from "@/components/examples/components/data-table/DataTableExample.tsx?raw";
+import DataTablePageSizeExample from "@/components/examples/components/data-table/DataTablePageSizeExample";
+import dataTablePageSizeExampleCode from "@/components/examples/components/data-table/DataTablePageSizeExample.tsx?raw";
+import DataTableLoadingExample from "@/components/examples/components/data-table/DataTableLoadingExample";
+import dataTableLoadingExampleCode from "@/components/examples/components/data-table/DataTableLoadingExample.tsx?raw";
+import DataTableEmptyExample from "@/components/examples/components/data-table/DataTableEmptyExample";
+import dataTableEmptyExampleCode from "@/components/examples/components/data-table/DataTableEmptyExample.tsx?raw";
+import DataTableErrorExample from "@/components/examples/components/data-table/DataTableErrorExample";
+import dataTableErrorExampleCode from "@/components/examples/components/data-table/DataTableErrorExample.tsx?raw";
+
+# DataTable
+
+Sort, select, and paginate dense records with stable row identity.
+
+<DocsTabs>
+<Fragment slot="documentation">
+Use DataTable for interactive datasets and Table for simple React-content rows. Header buttons sort raw accessor values independently of rich cell rendering. Every row needs a stable unique ID.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DataTableExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={dataTableExampleCode} />
+
+## Selection
+
+Pass caller-owned `selectedRowIds` and `onSelectedRowIdsChange` to enable the leading checkbox column. The entire checkbox cell selects; ordinary row clicks do not. The header selects all supplied records across pages and shows a mixed state for partial selection. Selection persists across sorting and pagination. The caller owns selected counts and bulk actions; unloaded server records are outside this contract.
+
+## Automatic pagination
+
+Pagination is enabled by default. A bounded wrapper lets DataTable fit fixed-height rows to available space automatically. Without a measurable bound, it falls back to 25 rows. Headers stay visible while scrolling and pagination stays below the viewport.
+
+## Page size
+
+An explicit `pageSize` overrides automatic fitting. Pages larger than the visible capacity scroll inside ScrollArea. Set `pagination={false}` to show all supplied rows in that scroll area.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DataTablePageSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={dataTablePageSizeExampleCode} />
+
+## Loading
+
+Loading preserves headers and table structure, renders Skeleton cells, and announces `loadingLabel`.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DataTableLoadingExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={dataTableLoadingExampleCode} />
+
+## Empty state
+
+An empty supplied dataset shows the shared EmptyState. Customize its title, subtitle, and optional secondary action through `emptyState`.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DataTableEmptyExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={dataTableEmptyExampleCode} />
+
+## Error
+
+An `error` replaces everything, including headers, rows, and pagination, with ErrorState. It takes priority over loading.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <DataTableErrorExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={dataTableErrorExampleCode} />
+
+## Semantic colors
+
+Use `getRowColor` and column `color` for destructive, warning, or success backgrounds and text. Explicit cell colors override row colors. Semantic rows retain their diagnostic color during hover and zebra striping.
+
+## Row interaction
+
+Set `onRowClick` to make native table rows focusable and activate them by clicking ordinary row content or pressing Enter or Space. Keyboard focus uses the same row highlight as hover. Nested buttons, selection cells, and portalled actions do not open the row. Trailing custom cells can contain standard DropdownMenu triggers.
+
+## Shared presentation
+
+DataTable shares Table’s size, emphasis, padding, cell padding, divider, zebra, hover, border, and scrollbar options.
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="DataTable" />
+</Fragment>
+</DocsTabs>

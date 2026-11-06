@@ -1,0 +1,57 @@
+---
+title: ErrorState
+description: Present an error with an optional caller-owned destructive action.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ErrorStateExample from "@/components/examples/components/error-state/ErrorStateExample";
+import errorStateExampleCode from "@/components/examples/components/error-state/ErrorStateExample.tsx?raw";
+import ErrorStateActionExample from "@/components/examples/components/error-state/ErrorStateActionExample";
+import errorStateActionExampleCode from "@/components/examples/components/error-state/ErrorStateActionExample.tsx?raw";
+
+# ErrorState
+
+Present an error with an optional caller-owned destructive action.
+
+<DocsTabs>
+<Fragment slot="documentation">
+ErrorState works independently of View and DataTable. It announces its title and subtitle as an alert.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ErrorStateExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={errorStateExampleCode} />
+
+## Action
+
+An optional action supplies a label, callback, and disabled state. It uses a tertiary destructive button; the caller owns retry or recovery behavior.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ErrorStateActionExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={errorStateActionExampleCode} />
+
+## Title and subtitle
+
+Set `title` and `subtitle` to explain the error. The default title is “Something went wrong”.
+
+`description` remains a compatible alias for `subtitle`. When both are supplied, `subtitle` takes precedence. Titles use the shared Text title typography.
+
+## Icon
+
+Pass an optional React node through `icon` to show an icon above the title. The caller controls its icon artwork and accessible labeling.
+
+## Size
+
+Set `size` to any Density size, or inherit the surrounding size scope.
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="ErrorState" />
+</Fragment>
+</DocsTabs>

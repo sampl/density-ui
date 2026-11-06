@@ -1,3 +1,4 @@
+import { examplePortraits } from "./examplePortraits";
 import {
   Avatar,
   Button,
@@ -42,7 +43,6 @@ import {
   Type,
 } from "lucide-react";
 import { useId, type ReactNode } from "react";
-import editorAvatar from "./assets/sampl.webp?url";
 import "./spatial-examples.css";
 
 function LayerLock({ layer }: { layer: string }) {
@@ -625,7 +625,7 @@ export default function DesignEditorExample() {
                   alt="Sam Pierce Lolla"
                   fallback="SPL"
                   size="sm"
-                  src={editorAvatar}
+                  src={examplePortraits[3].src}
                 />
                 <Button emphasis="secondary">Share</Button>
                 <Button emphasis="primary">

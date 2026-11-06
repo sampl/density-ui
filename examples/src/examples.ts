@@ -10,6 +10,7 @@ import ContentDashboardExample from "./ContentDashboardExample";
 import DawExample from "./DawExample";
 import DatabaseAdminExample from "./DatabaseAdminExample";
 import IdeExample from "./IdeExample";
+import EmployeeDirectoryExample from "./EmployeeDirectoryExample";
 import KanbanBoardExample from "./KanbanBoardExample";
 import HomeAutomationExample from "./HomeAutomationExample";
 import MetricsDashboardExample from "./MetricsDashboardExample";
@@ -25,6 +26,7 @@ import DesignEditorExample from "./DesignEditorExample";
 import WebBrowserExample from "./WebBrowserExample";
 
 export type ExampleId =
+  | "employee-directory"
   | "transit-operations"
   | "agriculture-planting"
   | "mars-rover"
@@ -72,6 +74,17 @@ export const allExamples: readonly Example[] = [
       "Zed",
     ],
     component: IdeExample,
+  },
+  {
+    id: "employee-directory",
+    secret: true,
+    title: "Employee directory",
+    summary:
+      "A people workspace for employee access, invitations, and profiles.",
+    explanation:
+      "This interactive example combines a sortable, selectable employee table with a profile inspector and local invitation actions.",
+    comparators: ["Rippling", "BambooHR", "Okta"],
+    component: EmployeeDirectoryExample,
   },
   {
     id: "digital-audio-workstation",

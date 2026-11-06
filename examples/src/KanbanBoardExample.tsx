@@ -1,3 +1,4 @@
+import { examplePortraits } from "./examplePortraits";
 import {
   Avatar,
   Badge,
@@ -52,6 +53,14 @@ const people = {
   SR: "Sam Rivera",
   NP: "Nina Patel",
   AT: "Alex Taylor",
+} as const;
+
+const assigneePortraits = {
+  MC: examplePortraits[0],
+  JL: examplePortraits[3],
+  SR: examplePortraits[9],
+  NP: examplePortraits[4],
+  AT: examplePortraits[1],
 } as const;
 
 const workflow = [
@@ -796,6 +805,7 @@ function IssueCard({ issue }: { issue: Issue }) {
             title={assignee}
             alt=""
             fallback={issue.owner ?? "–"}
+            src={issue.owner ? assigneePortraits[issue.owner].src : undefined}
           />
         </View>
       </View>

@@ -282,6 +282,83 @@ export function getComponentPreviewVariantRows(
   const rows: ComponentPreviewVariantRow[] = [
     { label: "Default", values: [{ label: "Default", props: {} }] },
   ];
+  if (id === "empty-state" || id === "error-state")
+    rows.push({
+      label: "Action",
+      values: [
+        {
+          label: "With action",
+          props: {
+            action: {
+              label: id === "error-state" ? "Try again" : "Invite employee",
+              onClick: () => {},
+            },
+          },
+        },
+      ],
+    });
+  if (id === "data-table") {
+    const defaults = getComponentDefaultProps(id);
+    const columns = defaults.columns as Array<Record<string, unknown>>;
+    rows.push(
+      {
+        label: "Selection",
+        values: [
+          {
+            label: "Partial selection",
+            props: {
+              selectedRowIds: ["ada"],
+              onSelectedRowIdsChange: () => {},
+            },
+          },
+        ],
+      },
+      {
+        label: "Semantic colors",
+        values: [
+          {
+            label: "Rows and cells",
+            props: {
+              getRowColor: (row: { id: string }) =>
+                row.id === "ada" ? "destructive" : undefined,
+              columns: columns.map((column) =>
+                column.id === "status"
+                  ? {
+                      ...column,
+                      color: (row: { status: string }) =>
+                        row.status === "Pending" ? "warning" : undefined,
+                    }
+                  : column,
+              ),
+            },
+          },
+        ],
+      },
+      {
+        label: "States",
+        values: [
+          { label: "Loading", props: { loading: true } },
+          {
+            label: "Empty",
+            props: { rows: [], emptyState: { title: "No employees" } },
+          },
+          {
+            label: "Error",
+            props: {
+              error: {
+                title: "Unable to load employees",
+                action: { label: "Try again", onClick: () => {} },
+              },
+            },
+          },
+        ],
+      },
+      {
+        label: "Page size",
+        values: [{ label: "Two rows", props: { pageSize: 2 } }],
+      },
+    );
+  }
   if (id === "switch")
     rows.push({
       label: "Text labels",

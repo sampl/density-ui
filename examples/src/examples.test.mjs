@@ -76,6 +76,7 @@ test("catalog includes the intended public and secret examples", () => {
     })),
     [
       { id: "code-editor-ide", secret: false },
+      { id: "employee-directory", secret: true },
       { id: "digital-audio-workstation", secret: true },
       { id: "company-wiki", secret: false },
       { id: "video-editor", secret: true },
@@ -1561,5 +1562,18 @@ test("planting console keeps its field, readings, and blocked row private and st
       .querySelector('[aria-label="Tractor position"]')
       .getAttribute("role"),
     "img",
+  );
+});
+
+test("employee directory remains a secret example with direct internal lookup", () => {
+  const employeeDirectory = examplesModule.getExampleById("employee-directory");
+  assert.equal(employeeDirectory.secret, true);
+  assert.equal(
+    examplesModule.getPublicExampleById("employee-directory"),
+    undefined,
+  );
+  assert.equal(
+    examplesModule.publicExamples.includes(employeeDirectory),
+    false,
   );
 });

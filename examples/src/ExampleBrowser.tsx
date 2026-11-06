@@ -56,6 +56,7 @@ export default function ExampleBrowser() {
   const [isDebugMode, setIsDebugMode] = useState(getDensityDebugMode);
   const [isPickerOpen, setIsPickerOpen] = useState(false);
   const modeHintId = useId();
+  const themeLabelId = useId();
   const selectedTheme = densityThemes.find((entry) => entry.id === theme)!;
   const supportsDark = selectedTheme.colorModes.includes("dark");
   const mode = isDarkMode && supportsDark ? "dark" : "light";
@@ -144,9 +145,11 @@ export default function ExampleBrowser() {
             {selectedTheme.name} supports light mode only.
           </Text>
         )}
+        <span id={themeLabelId} hidden>
+          Theme
+        </span>
         <Select
-          label="Theme"
-          fieldOrientation="horizontal"
+          aria-labelledby={themeLabelId}
           items={themeItems}
           value={theme}
           onValueChange={(value) => {

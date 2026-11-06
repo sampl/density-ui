@@ -22,6 +22,10 @@ import {
   Command,
   Content,
   ContextMenu,
+  DataTable,
+  EmptyState,
+  ErrorState,
+  type DataTableProps,
   Dialog,
   Drawer,
   DropdownMenu,
@@ -100,6 +104,9 @@ export const componentPreviewRegistry: Record<string, React.ElementType> = {
   command: Command,
   content: Content,
   "context-menu": ContextMenu,
+  "data-table": DataTableSpecimen,
+  "empty-state": EmptyState,
+  "error-state": ErrorState,
   dialog: Dialog,
   indicator: Indicator,
   drawer: Drawer,
@@ -155,3 +162,27 @@ export const componentPreviewRegistry: Record<string, React.ElementType> = {
 };
 
 export const registeredComponentIds = Object.keys(componentPreviewRegistry);
+
+function DataTableSpecimen(
+  props: DataTableProps<{
+    id: string;
+    name: string;
+    department: string;
+    location: string;
+    apps: number;
+    status: string;
+  }>,
+) {
+  const [selectedRowIds, setSelectedRowIds] = React.useState(
+    props.selectedRowIds ?? [],
+  );
+  return (
+    <DataTable
+      {...props}
+      selectedRowIds={selectedRowIds}
+      onSelectedRowIdsChange={
+        props.onSelectedRowIdsChange ? setSelectedRowIds : undefined
+      }
+    />
+  );
+}

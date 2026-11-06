@@ -45,6 +45,8 @@ It is not the internal component-preview dashboard.
 
 ## Examples and previews
 
+- DataTable documents controlled selection, raw-value sorting, automatic and explicit page sizing, semantic colors, custom row actions, and loading, empty, and error states. View documents explicit loading, empty, and error props; ErrorState and EmptyState are also standalone components with caller-owned actions.
+
 - Button and Select document `showChevron` with visible and hidden examples; their defaults are `false` and `true`, respectively.
 
 - Window documentation compares macOS and Windows controls, controlled maximize/restore, header content, body padding, border, and depth. OS controls belong to Window rather than a standalone component.

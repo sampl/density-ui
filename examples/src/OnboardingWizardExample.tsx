@@ -1,3 +1,4 @@
+import { examplePortraits } from "./examplePortraits";
 import {
   Avatar,
   Button,
@@ -110,6 +111,7 @@ export default function OnboardingWizardExample() {
           role="img"
           aria-label="Mira Chen"
           alt="Mira Chen"
+          src={examplePortraits[0].src}
           fallback="MC"
         />
       </View>

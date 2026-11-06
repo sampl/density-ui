@@ -22,6 +22,7 @@ beforeEach(() => {
 });
 
 test.each([
+  ["employee-directory", "Employee directory"],
   ["company-wiki", "Company wiki"],
   ["agriculture-planting", "Planting console"],
   ["mars-rover", "Mars rover"],
@@ -108,6 +109,7 @@ test("picker groups public and secret examples and shares selection with navigat
       .getAllByRole("option")
       .map((option) => option.textContent),
   ).toEqual([
+    "Employee directory",
     "Audio workstation (DAW)",
     "Video editor",
     "Settings page",
@@ -177,6 +179,7 @@ test("preview controls apply the selected theme, color mode, and Density debug m
   const preview = screen.getByRole("region", { name: "Code editor (IDE)" });
   const controls = screen.getByRole("toolbar", { name: "Example controls" });
   const theme = within(controls).getByRole("combobox", { name: "Theme" });
+  expect(within(controls).getByText("Theme").hidden).toBe(true);
   const darkMode = within(controls).getByRole("checkbox", {
     name: "Dark mode",
   });

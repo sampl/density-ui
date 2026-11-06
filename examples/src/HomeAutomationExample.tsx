@@ -1,3 +1,4 @@
+import { examplePortraits, examplePetPortrait } from "./examplePortraits";
 // cspell:ignore Mbps precip
 import {
   AreaChart,
@@ -37,10 +38,6 @@ import {
 } from "lucide-react";
 
 import albumCover from "./assets/home-automation/afterglow.webp?url";
-import alexPortrait from "./assets/home-automation/alex.webp?url";
-import dogPortrait from "./assets/home-automation/dog.webp?url";
-import julesPortrait from "./assets/home-automation/jules.webp?url";
-import mayaPortrait from "./assets/home-automation/maya.webp?url";
 import "./home-automation.css";
 
 const navigation = [
@@ -181,12 +178,12 @@ const rooms = [
     person: {
       name: "Maya",
       initials: "M",
-      portrait: mayaPortrait,
+      portrait: examplePortraits[0].src,
     },
     pet: {
       name: "Dog",
       initials: "D",
-      portrait: dogPortrait,
+      portrait: examplePetPortrait.src,
     },
   },
   {
@@ -195,7 +192,7 @@ const rooms = [
     person: {
       name: "Alex",
       initials: "A",
-      portrait: alexPortrait,
+      portrait: examplePortraits[1].src,
     },
   },
   {
@@ -204,7 +201,7 @@ const rooms = [
     person: {
       name: "Jules",
       initials: "J",
-      portrait: julesPortrait,
+      portrait: examplePortraits[3].src,
     },
   },
 ];

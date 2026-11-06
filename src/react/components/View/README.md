@@ -12,6 +12,10 @@ Generic flex or grid layout.
 - Use depth for a themed surface and emphasis to set context for interactive descendants.
 - Set `border="border"` for the standard Density outline without changing layout, or `border="none"` to clear it. Omitting border leaves the outline alone. Debug mode highlights the standard outline in red.
 - View provides the surface and layout foundation for Panel and Toolbar.
+- Set `loading` to replace children with a centered Spinner and accessible loading announcement. Customize its label with `loadingLabel`.
+- Set `empty` explicitly to replace children with the shared EmptyState; `emptyState` supplies its title, subtitle, icon, and optional action. View does not infer emptiness from its children.
+- Set `error` to replace all children with the shared ErrorState. Error takes priority over loading, which takes priority over empty.
+- ErrorState and EmptyState are also public standalone components. Both accept a title, subtitle, optional icon above the title, size, and optional caller-owned action with a label, callback, and disabled state. Titles use the shared Text title typography. `description` remains a compatible alias for `subtitle`; an explicit subtitle takes precedence. EmptyState’s `emphasis` controls title and subtitle text, defaulting to `ghost-tertiary`; it supports the same emphasis values as Text. Icons keep their own presentation. Error actions use tertiary destructive styling; empty actions use secondary styling independently of text emphasis. State presentations do not depend on View, so Panel and Toolbar remain safe to compose with it.
 
 ## TODO
 

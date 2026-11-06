@@ -1,3 +1,4 @@
+export { default as EmployeeDirectoryExample } from "./EmployeeDirectoryExample";
 export { default as TransitOperationsExample } from "./TransitOperationsExample";
 export { default as AgriculturePlantingExample } from "./AgriculturePlantingExample";
 export { default as MarsRoverExample } from "./MarsRoverExample";

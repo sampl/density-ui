@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { densityGaps } from "../../../core/index";
 import { View } from "../../index";
 
@@ -101,5 +101,54 @@ describe("View", () => {
         "data-dn-reveal-target",
       ),
     ).toBe("hover");
+  });
+});
+
+describe("View states", () => {
+  it("replaces children with an accessible loading announcement", () => {
+    const { container } = render(
+      <View loading loadingLabel="Loading employees">
+        <button>Hidden action</button>
+      </View>,
+    );
+    expect(screen.getByRole("status").textContent).toContain(
+      "Loading employees",
+    );
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(container.firstElementChild?.getAttribute("aria-busy")).toBe("true");
+    expect(container.firstElementChild?.hasAttribute("loading")).toBe(false);
+  });
+
+  it("requires explicit emptiness and restores children when cleared", () => {
+    const { rerender } = render(
+      <View empty emptyState={{ title: "No employees" }}>
+        Directory
+      </View>,
+    );
+    expect(screen.getByText("No employees")).toBeTruthy();
+    expect(screen.queryByText("Directory")).toBeNull();
+    rerender(<View>Directory</View>);
+    expect(screen.getByText("Directory")).toBeTruthy();
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+
+  it("replaces all children and other states with the shared error", () => {
+    const { container } = render(
+      <View loading empty error={{ title: "Unable to load employees" }}>
+        <button>Hidden action</button>
+      </View>,
+    );
+    expect(screen.getByRole("alert").textContent).toContain(
+      "Unable to load employees",
+    );
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.queryByRole("status")).toBeNull();
+    expect(container.firstElementChild?.hasAttribute("aria-busy")).toBe(false);
+  });
+
+  it("gives loading priority over empty", () => {
+    render(<View loading empty />);
+    expect(screen.getByRole("status").textContent).toBe("Loading");
+    expect(screen.queryByText("No items")).toBeNull();
   });
 });

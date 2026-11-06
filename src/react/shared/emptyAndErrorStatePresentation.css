@@ -1,0 +1,27 @@
+.dn-base-ui-state {
+  align-items: center;
+  box-sizing: border-box;
+  color: var(--dn-color-text);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  font-family: var(--dn-font-family);
+  font-size: var(--dn-size-current-font);
+  gap: var(--dn-size-current-gap);
+  justify-content: center;
+  line-height: var(--dn-size-current-line);
+  min-height: calc(var(--dn-size-current-height) * 4);
+  min-width: 0;
+  padding: calc(var(--dn-size-current-gap) * 2);
+  text-align: center;
+  width: 100%;
+}
+
+.dn-base-ui-state-description {
+  max-width: 48ch;
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-state,
+:where([data-dn-debug-mode]) .dn-base-ui-state-description {
+  color: var(--dn-color-debug);
+}

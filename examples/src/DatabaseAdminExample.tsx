@@ -1,3 +1,4 @@
+import { examplePortraits } from "./examplePortraits";
 import {
   Avatar,
   Button,
@@ -36,7 +37,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
-import profilePhoto from "./assets/sampl.webp?url";
 
 function createTableItem(
   id: string,
@@ -322,7 +322,7 @@ function DatabaseContextBar() {
             aria-label="Sam Pierce Lolla"
             alt="Sam Pierce Lolla"
             fallback="SPL"
-            src={profilePhoto}
+            src={examplePortraits[3].src}
           />
         }
       />
