@@ -7,12 +7,16 @@ import { ChevronsRight } from "../../shared/icons/ChevronsRight";
 import "../../shared/icons/standalone-chevron.css";
 import "./Pagination.css";
 
+export type PaginationStyle = "textLabel" | "numberList" | "dots";
+
+export type PaginationArrowStyle = "prevNext" | "prevNextFirstLast" | "none";
+
 export type PaginationProps = {
   page: number;
   totalPages: number;
   onPageChange: (page: number) => void;
-  showNumbers?: boolean;
-  showFirstLast?: boolean;
+  paginationStyle?: PaginationStyle;
+  arrowStyle?: PaginationArrowStyle;
   size?: DensitySize;
   emphasis?: DensityEmphasis;
 };
@@ -28,22 +32,29 @@ export function Pagination({
   page,
   totalPages,
   onPageChange,
-  showNumbers = false,
-  showFirstLast = false,
+  paginationStyle = "textLabel",
+  arrowStyle = "prevNext",
   size,
   emphasis,
 }: PaginationProps) {
   const canGoPrevious = page > 1;
   const canGoNext = page < totalPages;
   const numberedPages = getNumberedPages(page, totalPages);
+  const firstDotPage = Math.max(1, Math.min(page - 4, totalPages - 9));
+  const dotPages = Array.from(
+    { length: Math.min(10, totalPages) },
+    (_, index) => firstDotPage + index,
+  );
   const navigationButtonProps = {
     emphasis: emphasis ?? "ghost-secondary",
     size,
   };
 
-  const pageButton = (targetPage: number) => (
+  const pageButton = (targetPage: number, dot = false) => (
     <Button
       aria-current={targetPage === page ? "page" : undefined}
+      aria-label={dot ? `Page ${targetPage}` : undefined}
+      className={dot ? "dn-base-ui-pagination__dot-button" : undefined}
       disabled={targetPage === page}
       emphasis={
         emphasis ?? (targetPage === page ? "ghost-primary" : "ghost-secondary")
@@ -52,7 +63,22 @@ export function Pagination({
       selected={targetPage === page}
       size={size}
     >
-      {targetPage}
+      {dot ? (
+        <span
+          aria-hidden="true"
+          className="dn-base-ui-pagination__dot"
+          data-dn-radius="full"
+          data-overflow={
+            (targetPage === firstDotPage && firstDotPage > 1) ||
+            (targetPage === dotPages[dotPages.length - 1] &&
+              targetPage < totalPages)
+              ? ""
+              : undefined
+          }
+        />
+      ) : (
+        targetPage
+      )}
     </Button>
   );
 
@@ -61,8 +87,9 @@ export function Pagination({
       aria-label="Pagination"
       className="dn-base-ui-pagination"
       data-dn-size={size}
+      data-dn-pagination-style={paginationStyle}
     >
-      {showFirstLast && (
+      {arrowStyle === "prevNextFirstLast" && (
         <Button
           aria-label="First page"
           disabled={!canGoPrevious}
@@ -76,19 +103,21 @@ export function Pagination({
           />
         </Button>
       )}
-      <Button
-        aria-label="Previous page"
-        disabled={!canGoPrevious}
-        onClick={() => onPageChange(page - 1)}
-        square
-        {...navigationButtonProps}
-      >
-        <ChevronLeft
-          aria-hidden="true"
-          className="dn-base-ui-standalone-chevron"
-        />
-      </Button>
-      {showNumbers ? (
+      {arrowStyle !== "none" && (
+        <Button
+          aria-label="Previous page"
+          disabled={!canGoPrevious}
+          onClick={() => onPageChange(page - 1)}
+          square
+          {...navigationButtonProps}
+        >
+          <ChevronLeft
+            aria-hidden="true"
+            className="dn-base-ui-standalone-chevron"
+          />
+        </Button>
+      )}
+      {paginationStyle === "numberList" ? (
         numberedPages.map((numberedPage, index) => (
           <span className="dn-base-ui-pagination__page" key={numberedPage}>
             {index > 0 && numberedPage - numberedPages[index - 1] > 1 && (
@@ -97,24 +126,34 @@ export function Pagination({
             {pageButton(numberedPage)}
           </span>
         ))
+      ) : paginationStyle === "dots" ? (
+        <span className="dn-base-ui-pagination__dots">
+          {dotPages.map((dotPage) => (
+            <span className="dn-base-ui-pagination__page" key={dotPage}>
+              {pageButton(dotPage, true)}
+            </span>
+          ))}
+        </span>
       ) : (
         <span className="dn-base-ui-pagination__status">
           Page {page} of {totalPages}
         </span>
       )}
-      <Button
-        aria-label="Next page"
-        disabled={!canGoNext}
-        onClick={() => onPageChange(page + 1)}
-        square
-        {...navigationButtonProps}
-      >
-        <ChevronRight
-          aria-hidden="true"
-          className="dn-base-ui-standalone-chevron"
-        />
-      </Button>
-      {showFirstLast && (
+      {arrowStyle !== "none" && (
+        <Button
+          aria-label="Next page"
+          disabled={!canGoNext}
+          onClick={() => onPageChange(page + 1)}
+          square
+          {...navigationButtonProps}
+        >
+          <ChevronRight
+            aria-hidden="true"
+            className="dn-base-ui-standalone-chevron"
+          />
+        </Button>
+      )}
+      {arrowStyle === "prevNextFirstLast" && (
         <Button
           aria-label="Last page"
           disabled={!canGoNext}

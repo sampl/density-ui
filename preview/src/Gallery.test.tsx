@@ -19,6 +19,22 @@ import {
 import getComponentDefaultProps from "./componentDefaultProps";
 
 describe("Gallery", () => {
+  it("gives slider variants a readable width that fits narrow containers", () => {
+    window.location.hash = "#slider";
+    const { container } = render(<Gallery />);
+    const sliders =
+      container.querySelectorAll<HTMLElement>(".dn-base-ui-slider");
+
+    expect(sliders.length).toBeGreaterThan(0);
+    for (const slider of sliders) {
+      const fixture = slider.closest<HTMLElement>(
+        ".gallery-variant-values > *",
+      );
+      expect(fixture?.style.width).toBe("min(100%, 12rem)");
+      expect(fixture?.style.minWidth).toBe("0");
+    }
+  });
+
   it("shows authored avatar content and the new finite presentation props", () => {
     const content = getComponentPreviewVariantRows("avatar").find(
       (row) => row.label === "Content",

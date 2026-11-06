@@ -61,6 +61,9 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 
 ## Migrating older checkouts
 
+- Replace Table's boolean `cellPadding` with the shared padding scale: `"none"` replaces `false`, and `"md"` replaces `true`. Tree's new `rowPadding` uses the same scale, defaulting to `"md"`; row and cell insets scale with the component size.
+- Replace Pagination's `showNumbers` with `paginationStyle`: use `"numberList"` for numbered buttons, `"textLabel"` for the default page label, or `"dots"` for a window of up to ten page dots. The old prop has been removed.
+- Replace Pagination's `showFirstLast` with `arrowStyle`: use `"prevNext"` for the default previous and next buttons, `"prevNextFirstLast"` to include first and last buttons, or `"none"` to hide arrows. The old prop has been removed.
 - Replace composed Toggle children in ToggleGroup with items containing a value and label. Use an optional accessible label for icon-only items and group emphasis for shared button styling. Selection values remain arrays.
 - Replace card item labels with either a built-in title and optional subtitle, or custom content. These modes are mutually exclusive; custom content owns its layout and typography. Checkbox and radio group item labels remain unchanged.
 - Replace `NumberAnimation` with `Stat` using its `value`, `animate`, and `animationKey` props. Replace `TextAnimation` with `Text`, passing its former `text` as children and keeping `animate` and `animationKey`. The standalone components and prop types have been removed. Animation remains off by default and replays on mount or key changes; content updates alone render immediately.

@@ -1,11 +1,16 @@
 import * as React from "react";
 import { Switch as BaseSwitch } from "@base-ui/react/switch";
-import type { DensityEmphasis, DensitySize } from "../../../core/index";
+import type {
+  DensityEmphasis,
+  DensityRadius,
+  DensitySize,
+} from "../../../core/index";
 import { Field, type FieldOrientation } from "../Field/Field";
 import "./Switch.css";
 
 export type SwitchEmphasis = DensityEmphasis;
 export type SwitchSize = DensitySize;
+export type SwitchRadius = DensityRadius;
 
 export type SwitchProps = React.ComponentPropsWithoutRef<
   typeof BaseSwitch.Root
@@ -16,6 +21,7 @@ export type SwitchProps = React.ComponentPropsWithoutRef<
   fieldOrientation?: FieldOrientation;
   emphasis?: SwitchEmphasis;
   size?: SwitchSize;
+  radius?: SwitchRadius;
 };
 
 export const Switch = React.forwardRef<
@@ -30,6 +36,7 @@ export const Switch = React.forwardRef<
     fieldOrientation,
     emphasis,
     size,
+    radius = "full",
     className,
     ...rootProps
   } = props;
@@ -48,11 +55,17 @@ export const Switch = React.forwardRef<
       <span
         aria-hidden
         className="dn-base-ui-switch-track"
-        data-dn-radius="full"
+        data-dn-radius={radius}
+        style={
+          {
+            "--dn-switch-radius":
+              radius === "none" ? "0px" : `var(--dn-radius-${radius})`,
+          } as React.CSSProperties
+        }
       >
         <BaseSwitch.Thumb
           className="dn-base-ui-switch-thumb"
-          data-dn-radius="full"
+          data-dn-radius={radius}
           data-dn-shadow="2xs"
         />
       </span>

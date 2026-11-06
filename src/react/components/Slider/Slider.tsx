@@ -1,10 +1,11 @@
 import * as React from "react";
 import { Slider as BaseSlider } from "@base-ui/react/slider";
-import type { DensitySize } from "../../../core/index";
+import type { DensityRadius, DensitySize } from "../../../core/index";
 import { Field, type FieldOrientation } from "../Field/Field";
 import "./Slider.css";
 
 export type SliderSize = DensitySize;
+export type SliderRadius = DensityRadius;
 
 export type SliderProps = React.ComponentPropsWithoutRef<
   typeof BaseSlider.Root
@@ -17,6 +18,7 @@ export type SliderProps = React.ComponentPropsWithoutRef<
   showValue?: boolean;
   valueLabel?: React.ReactNode;
   size?: SliderSize;
+  radius?: SliderRadius;
 };
 
 export const Slider = React.forwardRef<
@@ -33,6 +35,7 @@ export const Slider = React.forwardRef<
     showValue = false,
     valueLabel,
     size,
+    radius = "md",
     className,
     ...rootProps
   } = props;
@@ -57,14 +60,20 @@ export const Slider = React.forwardRef<
           <BaseSlider.Control className="dn-base-ui-slider-control">
             <BaseSlider.Track
               className="dn-base-ui-slider-track"
-              data-dn-radius="sm"
+              data-dn-radius={radius}
+              style={
+                {
+                  "--dn-slider-radius":
+                    radius === "none" ? "0px" : `var(--dn-radius-${radius})`,
+                } as React.CSSProperties
+              }
             >
               {showFill ? (
                 <BaseSlider.Indicator className="dn-base-ui-slider-indicator" />
               ) : null}
               <BaseSlider.Thumb
                 className="dn-base-ui-slider-thumb"
-                data-dn-radius="full"
+                data-dn-radius={radius}
                 data-dn-shadow="2xs"
               />
             </BaseSlider.Track>

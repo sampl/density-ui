@@ -288,7 +288,7 @@ export default function SaasLoginExample() {
                 page={1}
                 totalPages={4}
                 onPageChange={() => {}}
-                showNumbers
+                paginationStyle="numberList"
                 size="sm"
               />
             </View>

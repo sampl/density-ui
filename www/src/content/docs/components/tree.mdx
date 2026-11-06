@@ -11,10 +11,14 @@ import TreeExample from "@/components/examples/components/tree/TreeExample";
 import TreeHairlineExample from "@/components/examples/components/tree/TreeHairlineExample";
 import TreeSizeExample from "@/components/examples/components/tree/TreeSizeExample";
 import TreeRowStyleExample from "@/components/examples/components/tree/TreeRowStyleExample";
+import TreeRowPaddingExample from "@/components/examples/components/tree/TreeRowPaddingExample";
+import TreeEmphasisExample from "@/components/examples/components/tree/TreeEmphasisExample";
 import treeExampleCode from "@/components/examples/components/tree/TreeExample.tsx?raw";
 import treeHairlineExampleCode from "@/components/examples/components/tree/TreeHairlineExample.tsx?raw";
 import treeSizeExampleCode from "@/components/examples/components/tree/TreeSizeExample.tsx?raw";
 import treeRowStyleExampleCode from "@/components/examples/components/tree/TreeRowStyleExample.tsx?raw";
+import treeRowPaddingExampleCode from "@/components/examples/components/tree/TreeRowPaddingExample.tsx?raw";
+import treeEmphasisExampleCode from "@/components/examples/components/tree/TreeEmphasisExample.tsx?raw";
 
 import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
@@ -32,6 +36,16 @@ Set `chevronPosition: "none"` on a branch to hide the chevron and remove its spa
 
 <CodeBlock code={treeExampleCode} />
 
+## Emphasis
+
+`emphasis` sets the shared clickable treatment for every row, including nested rows, and defaults to `"ghost-primary"`. Use `"primary"`, `"secondary"`, `"outline"`, `"ghost-primary"`, `"ghost-secondary"`, or `"ghost-tertiary"`. Selected primary rows keep a solid contrasting surface; other emphases retain their translucent highlight.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TreeEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={treeEmphasisExampleCode} />
+
 ## Child hairline
 
 Use `showChildHairline` to display a subtle guide beside each nested row.
@@ -42,7 +56,19 @@ Use `showChildHairline` to display a subtle guide beside each nested row.
 
 <CodeBlock code={treeHairlineExampleCode} />
 
+## Row padding
+
+`rowPadding` controls the inset inside every row and defaults to `"md"`. Choose `"none"`, `"xs"`, `"sm"`, `"md"`, `"lg"`, or `"xl"`. It shares Table's cell-padding scale, independently of outer component padding. Insets scale with the tree's size and the theme's padding factor; nested indentation and child guides follow the chosen inset.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TreeRowPaddingExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={treeRowPaddingExampleCode} />
+
 ## Row style
+
+Use `rowStyle` for custom row styles. A row's item `style` takes precedence over `rowStyle`, and both can override `rowPadding`.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <TreeRowStyleExample client:load />

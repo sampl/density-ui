@@ -53,6 +53,16 @@ export type DensitySize = (typeof densitySizes)[number];
  */
 export type DensityPadding = boolean;
 
+export const densityRowPaddings = [
+  "none",
+  "xs",
+  "sm",
+  "md",
+  "lg",
+  "xl",
+] as const;
+export type DensityRowPadding = (typeof densityRowPaddings)[number];
+
 export const densityGaps = ["none", ...densitySizes] as const;
 export type DensityGap = (typeof densityGaps)[number];
 

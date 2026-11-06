@@ -24,6 +24,9 @@ import sliderShowValueExampleCode from "@/components/examples/components/slider/
 import sliderValueLabelExampleCode from "@/components/examples/components/slider/SliderValueLabelExample.tsx?raw";
 import sliderSizeExampleCode from "@/components/examples/components/slider/SliderSizeExample.tsx?raw";
 
+import SliderRadiusExample from "@/components/examples/components/slider/SliderRadiusExample";
+import sliderRadiusExampleCode from "@/components/examples/components/slider/SliderRadiusExample.tsx?raw";
+
 import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
 # Slider
@@ -85,6 +88,16 @@ Use `orientation="vertical"` to change the slider axis. Give a vertical slider a
   <SliderSizeExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={sliderSizeExampleCode} />
+
+## Radius
+
+Rounding defaults to medium. The thumb uses the selected radius, and the track and fill scale proportionally.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SliderRadiusExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={sliderRadiusExampleCode} />
 
 </Fragment>
 <Fragment slot="api">

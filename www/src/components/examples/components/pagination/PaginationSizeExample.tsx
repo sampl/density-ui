@@ -27,7 +27,7 @@ export default function PaginationSizeExample() {
             }))
           }
           page={pagesBySize[size] ?? 2}
-          showNumbers
+          paginationStyle="numberList"
           size={size}
           totalPages={5}
         />

@@ -15,6 +15,7 @@ import TableHoverExample from "@/components/examples/components/table/TableHover
 import TableBorderExample from "@/components/examples/components/table/TableBorderExample";
 import TableScrollExample from "@/components/examples/components/table/TableScrollExample";
 import TablePaddingExample from "@/components/examples/components/table/TablePaddingExample";
+import TableCellPaddingExample from "@/components/examples/components/table/TableCellPaddingExample";
 import tableExampleCode from "@/components/examples/components/table/TableExample.tsx?raw";
 import tableSizeExampleCode from "@/components/examples/components/table/TableSizeExample.tsx?raw";
 import tableDividersExampleCode from "@/components/examples/components/table/TableDividersExample.tsx?raw";
@@ -23,6 +24,7 @@ import tableHoverExampleCode from "@/components/examples/components/table/TableH
 import tableBorderExampleCode from "@/components/examples/components/table/TableBorderExample.tsx?raw";
 import tableScrollExampleCode from "@/components/examples/components/table/TableScrollExample.tsx?raw";
 import tablePaddingExampleCode from "@/components/examples/components/table/TablePaddingExample.tsx?raw";
+import tableCellPaddingExampleCode from "@/components/examples/components/table/TableCellPaddingExample.tsx?raw";
 
 import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
@@ -42,13 +44,23 @@ Row order follows the `rows` array, and each cell reads `row[column.key]`. Sorti
 
 ## Padding
 
-`padding` adds a size-derived inset around the horizontal scroll area and defaults to `false`. `cellPadding` controls the dense, size-derived header and body cell inset and defaults to `true`. A row cell can instead be `{ content, padding }` to enable or remove that cell’s inset; plain React node cell values remain supported.
+`padding` adds a size-derived inset around the horizontal scroll area and defaults to `false`. A row cell can be `{ content, padding: false }` to remove that cell’s inset; `true` or no override uses the table’s chosen cell padding. Plain React node cell values remain supported.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <TablePaddingExample client:load />
 </InteractiveExampleWrapper>
 
 <CodeBlock code={tablePaddingExampleCode} />
+
+## Cell padding
+
+`cellPadding` controls the header and body cell inset with `"none"`, `"xs"`, `"sm"`, `"md"`, `"lg"`, or `"xl"`, defaulting to `"md"`. It scales with component size and the theme padding factor, using the same inner-padding scale as Tree’s `rowPadding`. It is independent of outer `padding`.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <TableCellPaddingExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={tableCellPaddingExampleCode} />
 
 ## Size
 

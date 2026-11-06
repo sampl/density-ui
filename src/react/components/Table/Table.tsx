@@ -3,12 +3,14 @@ import type {
   DensityBorder,
   DensityEmphasis,
   DensityPadding,
+  DensityRowPadding,
   DensitySize,
 } from "../../../core/index";
 import {
   ScrollArea,
   type ScrollAreaScrollbarVisibility,
 } from "../ScrollArea/ScrollArea";
+import { getRowPaddingStyle } from "../../shared/rowPadding";
 import "./Table.css";
 
 export type TableSize = DensitySize;
@@ -17,6 +19,7 @@ export type TableEmphasis = Extract<
   "ghost-primary" | "ghost-secondary" | "ghost-tertiary"
 >;
 export type TablePadding = DensityPadding;
+export type TableCellPadding = DensityRowPadding;
 export type TableScrollbarVisibility = ScrollAreaScrollbarVisibility;
 
 export type TableColumn = {
@@ -40,7 +43,7 @@ export type TableProps = {
   size?: TableSize;
   emphasis?: TableEmphasis;
   padding?: TablePadding;
-  cellPadding?: TablePadding;
+  cellPadding?: TableCellPadding;
   dividers?: boolean;
   zebra?: boolean;
   hover?: boolean;
@@ -56,7 +59,7 @@ export function Table({
   size,
   emphasis,
   padding = false,
-  cellPadding = true,
+  cellPadding = "md",
   dividers = false,
   zebra = false,
   hover = false,
@@ -89,15 +92,13 @@ export function Table({
           data-dn-dividers={dividers ? "" : undefined}
           data-dn-zebra={zebra ? "" : undefined}
           data-dn-row-hover={hover ? "" : undefined}
+          data-dn-cell-padding={cellPadding}
+          style={getRowPaddingStyle(cellPadding)}
         >
           <thead>
             <tr>
               {columns.map((column) => (
-                <th
-                  key={column.key}
-                  scope="col"
-                  data-dn-padding={cellPadding ? undefined : "false"}
-                >
+                <th key={column.key} scope="col">
                   {column.header}
                 </th>
               ))}
@@ -116,9 +117,7 @@ export function Table({
                     <td
                       key={column.key}
                       data-dn-padding={
-                        cellItem.padding === false || !cellPadding
-                          ? "false"
-                          : undefined
+                        cellItem.padding === false ? "false" : undefined
                       }
                     >
                       {cellItem.content}

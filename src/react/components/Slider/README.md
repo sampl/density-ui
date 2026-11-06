@@ -12,3 +12,4 @@ Choosing a numeric value from a range.
 - Set `orientation="vertical"` to render a tall, narrow control that fills its available height.
 - Give the slider or its containing layout a definite height when using the vertical orientation.
 - Debug mode colors the value and fill red and outlines the track and thumb.
+- Rounding defaults to medium. The thumb uses the selected radius, and the track and fill scale proportionally.

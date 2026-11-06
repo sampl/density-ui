@@ -28,7 +28,7 @@ export default function PaginationEmphasisExample() {
             }))
           }
           page={pagesByEmphasis[emphasis] ?? 2}
-          showNumbers
+          paginationStyle="numberList"
           totalPages={5}
         />
       ))}

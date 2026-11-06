@@ -1,32 +1,38 @@
-import { Tree, View } from "density-ui/react";
+import { Tree, type TreeEmphasis, View } from "density-ui/react";
+import { useState } from "react";
 
-const getTreeItems = (id: string) => [
-  { id, label: id, children: [{ id: `${id}-child`, label: "Child" }] },
-];
+function EmphasizedTree({ emphasis }: { emphasis: TreeEmphasis }) {
+  const [expandedIds, setExpandedIds] = useState(["pages"]);
+  const [selectedId, setSelectedId] = useState<string>("guide");
+
+  return (
+    <Tree
+      aria-label={`${emphasis} tree`}
+      emphasis={emphasis}
+      items={[
+        {
+          id: "pages",
+          label: emphasis,
+          children: [{ id: "guide", label: "Guide" }],
+        },
+      ]}
+      expandedIds={expandedIds}
+      onExpandedIdsChange={setExpandedIds}
+      selectedId={selectedId}
+      onSelectedIdChange={setSelectedId}
+    />
+  );
+}
 
 export default function TreeEmphasisExample() {
   return (
     <View>
-      <Tree
-        aria-label="Primary tree"
-        expandedIds={["primary"]}
-        items={getTreeItems("primary")}
-      />
-      <Tree
-        aria-label="Secondary tree"
-        expandedIds={["secondary"]}
-        items={getTreeItems("secondary")}
-      />
-      <Tree
-        aria-label="Outline tree"
-        expandedIds={["outline"]}
-        items={getTreeItems("outline")}
-      />
-      <Tree
-        aria-label="Ghost tree"
-        expandedIds={["ghost"]}
-        items={getTreeItems("ghost")}
-      />
+      <EmphasizedTree emphasis="primary" />
+      <EmphasizedTree emphasis="secondary" />
+      <EmphasizedTree emphasis="outline" />
+      <EmphasizedTree emphasis="ghost-primary" />
+      <EmphasizedTree emphasis="ghost-secondary" />
+      <EmphasizedTree emphasis="ghost-tertiary" />
     </View>
   );
 }

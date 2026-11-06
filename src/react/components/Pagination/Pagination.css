@@ -20,3 +20,52 @@
 :where([data-dn-debug-mode]) .dn-base-ui-pagination {
   color: var(--dn-color-debug) !important;
 }
+
+.dn-base-ui-pagination__dots {
+  align-items: center;
+  display: inline-flex;
+  gap: 0;
+}
+
+/* Keep the inherited button height and focus outline around compact markers. */
+.dn-base-ui-pagination .dn-base-ui-pagination__dot-button {
+  background: transparent;
+  border-color: transparent;
+  min-width: 16px;
+  padding-inline: 0;
+  width: 16px;
+}
+
+/* Current pages remain disabled controls but retain selected marker contrast. */
+.dn-base-ui-pagination__dot-button[aria-current="page"] {
+  color: var(--dn-clickable-selected-foreground, var(--dn-color-text));
+}
+
+/* Filled emphasis foregrounds assume a filled surface; dots have no button surface. */
+.dn-base-ui-pagination__dot-button:is(
+  [data-dn-emphasis="primary"],
+  [data-dn-emphasis="secondary"]
+) {
+  color: var(--dn-color-text);
+}
+
+.dn-base-ui-pagination__dot {
+  background: currentColor;
+  width: 6px;
+  height: 6px;
+  opacity: 0.45;
+}
+
+.dn-base-ui-pagination__dot-button[aria-current="page"]
+  .dn-base-ui-pagination__dot {
+  opacity: 1;
+}
+
+.dn-base-ui-pagination__dot[data-overflow] {
+  width: 4px;
+  height: 4px;
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-pagination__dot-button {
+  color: var(--dn-color-debug) !important;
+}

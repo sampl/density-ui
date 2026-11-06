@@ -85,7 +85,7 @@ export function ComponentPreview({ id }: { id: string }) {
                 ? "18rem"
                 : id === "window"
                   ? "24rem"
-                  : hasFramedTextInstances
+                  : hasFramedTextInstances || id === "slider"
                     ? "12rem"
                     : undefined;
         const isChoiceCardPreview =

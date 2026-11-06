@@ -43,12 +43,13 @@ export const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
           .filter(Boolean)
           .join(" ")}
         data-dn-size={size}
+        data-dn-emphasis={emphasis}
         orientation={orientation}
         render={
           <View
             orientation={orientation}
             padding={false}
-            style={{ gap: "1px", width: "fit-content" }}
+            style={{ width: "fit-content" }}
           />
         }
         {...groupProps}

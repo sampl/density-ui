@@ -40,10 +40,160 @@ function ControlledTree(props: {
 }
 
 describe("Tree", () => {
+  it.each([
+    "primary",
+    "secondary",
+    "outline",
+    "ghost-primary",
+    "ghost-secondary",
+    "ghost-tertiary",
+  ] as const)("applies %s emphasis to every row", (emphasis) => {
+    render(
+      <Tree
+        aria-label="Emphasized files"
+        emphasis={emphasis}
+        expandedIds={["src"]}
+        items={[
+          {
+            id: "src",
+            label: "src",
+            children: [{ id: "index", label: "index.ts" }],
+          },
+        ]}
+      />,
+    );
+
+    for (const row of screen.getAllByRole("row")) {
+      expect(
+        row
+          .querySelector(".dn-base-ui-tree-row")
+          ?.getAttribute("data-dn-emphasis"),
+      ).toBe(emphasis);
+    }
+    expect(screen.getByRole("treegrid").hasAttribute("emphasis")).toBe(false);
+  });
+
+  it("keeps ghost-primary rows by default inside another emphasis scope", () => {
+    render(
+      <div data-dn-emphasis="secondary">
+        <Tree
+          aria-label="Default files"
+          items={[{ id: "readme", label: "README.md" }]}
+        />
+      </div>,
+    );
+
+    expect(
+      screen
+        .getByRole("row")
+        .querySelector(".dn-base-ui-tree-row")
+        ?.getAttribute("data-dn-emphasis"),
+    ).toBe("ghost-primary");
+  });
+
+  it("defaults every row to medium inner padding", () => {
+    render(
+      <Tree
+        aria-label="Padded files"
+        expandedIds={["src"]}
+        items={[
+          {
+            id: "src",
+            label: "src",
+            children: [{ id: "index", label: "index.ts" }],
+          },
+        ]}
+      />,
+    );
+
+    for (const row of screen.getAllByRole("row")) {
+      const content = row.querySelector<HTMLElement>(".dn-base-ui-tree-row")!;
+      expect(content.getAttribute("data-dn-row-padding")).toBe("md");
+      expect(content.style.getPropertyValue("--dn-row-padding-scale")).toBe(
+        "1",
+      );
+    }
+  });
+
+  it.each([
+    ["none", "0"],
+    ["xs", "0.5"],
+    ["sm", "0.75"],
+    ["md", "1"],
+    ["lg", "1.5"],
+    ["xl", "2"],
+  ] as const)(
+    "applies %s inner padding to nested rows",
+    (rowPadding, scale) => {
+      render(
+        <Tree
+          aria-label="Padded files"
+          rowPadding={rowPadding}
+          expandedIds={["src"]}
+          items={[
+            {
+              id: "src",
+              label: "src",
+              children: [{ id: "index", label: "index.ts" }],
+            },
+          ]}
+        />,
+      );
+
+      for (const row of screen.getAllByRole("row")) {
+        const content = row.querySelector<HTMLElement>(".dn-base-ui-tree-row")!;
+        expect(content.getAttribute("data-dn-row-padding")).toBe(rowPadding);
+        expect(content.style.getPropertyValue("--dn-row-padding-scale")).toBe(
+          scale,
+        );
+      }
+      expect(screen.getByRole("treegrid").hasAttribute("rowPadding")).toBe(
+        false,
+      );
+    },
+  );
+
+  it("sizes row insets and nested guides from the shared padding scale", () => {
+    const styles = readFileSync("./src/react/components/Tree/Tree.css", "utf8");
+    expect(styles).toMatch(
+      /--dn-tree-row-padding-block:\s*calc\([^;]*0\.125[^;]*--dn-row-padding-scale/s,
+    );
+    expect(styles).toMatch(
+      /--dn-tree-row-padding-inline:\s*calc\([^;]*0\.25[^;]*--dn-row-padding-scale/s,
+    );
+    expect(styles).toContain("padding-block: var(--dn-tree-row-padding-block)");
+    expect(styles).toContain(
+      "padding-inline: var(--dn-tree-row-padding-inline)",
+    );
+    expect(styles).toMatch(
+      /padding-inline-start:\s*calc\(var\(--dn-tree-row-padding-inline\) \+ 0\.5rem\)/,
+    );
+    expect(styles).toMatch(
+      /inset-inline-start:\s*calc\([^;]*var\(--dn-tree-row-padding-inline\)/s,
+    );
+  });
+
   it("uses step-down color for standalone slot icons", () => {
     const styles = readFileSync("./src/react/components/Tree/Tree.css", "utf8");
     expect(styles).toMatch(
       /\.dn-base-ui-tree-start > svg,\s*\.dn-base-ui-tree-end > svg\s*\{[^}]*color: var\(--dn-color-text-step-down\);/s,
+    );
+  });
+
+  it("keeps primary chevrons and standalone icons legible on their filled rows", () => {
+    const styles = readFileSync("./src/react/components/Tree/Tree.css", "utf8");
+    expect(styles).toMatch(
+      /\.dn-base-ui-tree-row\[data-dn-emphasis="primary"\]\s+:is\(\s*\.dn-base-ui-tree-chevron-icon,\s*\.dn-base-ui-tree-start > svg,\s*\.dn-base-ui-tree-end > svg\s*\)\s*\{[^}]*color:\s*currentColor;/s,
+    );
+  });
+
+  it("keeps primary selected rows on their contrasting selected surface", () => {
+    const styles = readFileSync("./src/react/components/Tree/Tree.css", "utf8");
+    expect(styles).toMatch(
+      /\.dn-base-ui-tree-item\[data-selected\]\s+\.dn-base-ui-tree-row\[data-dn-emphasis="primary"\]\s*\{[^}]*background:\s*var\(--dn-color-clickable-primary-selected-background\);[^}]*color:\s*var\(--dn-color-clickable-primary-selected-foreground\);/s,
+    );
+    expect(styles).toMatch(
+      /\.dn-base-ui-tree-row\[data-dn-emphasis="primary"\]:active\s*\{[^}]*background:\s*var\(--dn-color-clickable-primary-selected-active-background\);[^}]*color:\s*var\(--dn-color-clickable-primary-selected-active-foreground\);/s,
     );
   });
 
@@ -259,8 +409,15 @@ describe("Tree", () => {
     render(
       <Tree
         aria-label="Styled files"
-        rowStyle={{ paddingBlock: "0.25rem" }}
-        items={[{ id: "readme", label: "README.md" }]}
+        rowPadding="xl"
+        rowStyle={{ paddingBlock: "0.25rem", paddingInline: "0.25rem" }}
+        items={[
+          {
+            id: "readme",
+            label: "README.md",
+            style: { paddingInline: "0.5rem" },
+          },
+        ]}
       />,
     );
 
@@ -278,6 +435,10 @@ describe("Tree", () => {
     expect(
       row.querySelector(".dn-base-ui-tree-row")?.getAttribute("style"),
     ).toContain("padding-block: 0.25rem");
+    expect(
+      row.querySelector<HTMLElement>(".dn-base-ui-tree-row")?.style
+        .paddingInline,
+    ).toBe("0.5rem");
   });
 
   it("indents nested groups and optionally shows their hairline", () => {

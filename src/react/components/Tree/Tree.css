@@ -6,34 +6,44 @@
   width: 100%;
 }
 
+/* Private row geometry consumes the shared padding scale, not theme tokens. */
+/* stylelint-disable density/no-rogue-tokens */
 .dn-base-ui-tree-item[data-level="2"] .dn-base-ui-tree-row {
-  padding-inline-start: 0.75rem;
+  padding-inline-start: calc(var(--dn-tree-row-padding-inline) + 0.5rem);
 }
 .dn-base-ui-tree-item[data-level="3"] .dn-base-ui-tree-row {
-  padding-inline-start: 1.25rem;
+  padding-inline-start: calc(var(--dn-tree-row-padding-inline) + 1rem);
 }
 .dn-base-ui-tree-item[data-level="4"] .dn-base-ui-tree-row {
-  padding-inline-start: 1.75rem;
+  padding-inline-start: calc(var(--dn-tree-row-padding-inline) + 1.5rem);
 }
 .dn-base-ui-tree-item[data-level="5"] .dn-base-ui-tree-row {
-  padding-inline-start: 2.25rem;
+  padding-inline-start: calc(var(--dn-tree-row-padding-inline) + 2rem);
 }
 .dn-base-ui-tree-item[data-level="6"] .dn-base-ui-tree-row {
-  padding-inline-start: 2.75rem;
+  padding-inline-start: calc(var(--dn-tree-row-padding-inline) + 2.5rem);
 }
 .dn-base-ui-tree-item[data-level="7"] .dn-base-ui-tree-row {
-  padding-inline-start: 3.25rem;
+  padding-inline-start: calc(var(--dn-tree-row-padding-inline) + 3rem);
 }
 
 .dn-base-ui-tree-row {
+  --dn-tree-row-padding-block: calc(
+    var(--dn-size-current-height) * 0.125 * var(--dn-row-padding-scale) *
+      var(--dn-padding-factor)
+  );
+  --dn-tree-row-padding-inline: calc(
+    var(--dn-size-current-height) * 0.25 * var(--dn-row-padding-scale) *
+      var(--dn-padding-factor)
+  );
   position: relative;
   display: flex;
   align-items: center;
   gap: var(--dn-size-current-gap);
   width: 100%;
   min-width: 0;
-  padding-block: 0.125rem;
-  padding-inline: 0.25rem;
+  padding-block: var(--dn-tree-row-padding-block);
+  padding-inline: var(--dn-tree-row-padding-inline);
   border-radius: 0;
   cursor: pointer;
 }
@@ -47,10 +57,13 @@
 .dn-base-ui-tree-rail {
   position: absolute;
   inset-block: 0;
-  inset-inline-start: calc((var(--dn-tree-rail-level) - 1) * 0.5rem + 0.25rem);
+  inset-inline-start: calc(
+    (var(--dn-tree-rail-level) - 1) * 0.5rem + var(--dn-tree-row-padding-inline)
+  );
   width: 1px;
   background: var(--dn-color-border-translucent);
 }
+/* stylelint-enable density/no-rogue-tokens */
 
 :where([data-dn-debug-mode]) .dn-base-ui-tree-rail {
   background-color: var(--dn-color-debug);
@@ -88,6 +101,19 @@
 
 .dn-base-ui-tree-item[data-selected] .dn-base-ui-tree-row {
   background: var(--dn-color-surface-selected-translucent);
+}
+
+/* Primary's inverse text needs its solid surface in selected states. */
+.dn-base-ui-tree-item[data-selected]
+  .dn-base-ui-tree-row[data-dn-emphasis="primary"] {
+  background: var(--dn-color-clickable-primary-selected-background);
+  color: var(--dn-color-clickable-primary-selected-foreground);
+}
+
+.dn-base-ui-tree-item[data-selected]
+  .dn-base-ui-tree-row[data-dn-emphasis="primary"]:active {
+  background: var(--dn-color-clickable-primary-selected-active-background);
+  color: var(--dn-color-clickable-primary-selected-active-foreground);
 }
 
 .dn-base-ui-tree-item[data-focus-visible] .dn-base-ui-tree-row {
@@ -165,4 +191,13 @@
 .dn-base-ui-tree-start > svg,
 .dn-base-ui-tree-end > svg {
   color: var(--dn-color-text-step-down);
+}
+
+.dn-base-ui-tree-row[data-dn-emphasis="primary"]
+  :is(
+    .dn-base-ui-tree-chevron-icon,
+    .dn-base-ui-tree-start > svg,
+    .dn-base-ui-tree-end > svg
+  ) {
+  color: currentColor;
 }

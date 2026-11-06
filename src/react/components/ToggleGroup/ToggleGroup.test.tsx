@@ -1,4 +1,5 @@
 import * as React from "react";
+import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
@@ -104,7 +105,7 @@ describe("ToggleGroup", () => {
     ).toBe(true);
   });
 
-  it("uses a padding-free View with a one-pixel gap and shared presentation", () => {
+  it("uses a padding-free View with shared presentation", () => {
     const ref = React.createRef<HTMLDivElement>();
     render(
       <ToggleGroup
@@ -125,10 +126,52 @@ describe("ToggleGroup", () => {
     expect(group.getAttribute("data-dn-orientation")).toBe("vertical");
     expect(group.getAttribute("data-dn-padding")).toBe("false");
     expect(group.getAttribute("data-dn-size")).toBe("xs");
-    expect(group.style.gap).toBe("1px");
+    expect(group.getAttribute("data-dn-emphasis")).toBe("outline");
+    expect(group.style.gap).toBe("");
     for (const button of screen.getAllByRole("button")) {
       expect(button.getAttribute("data-dn-emphasis")).toBe("outline");
       expect(button.hasAttribute("data-dn-size")).toBe(false);
+    }
+  });
+  it("uses inherited emphasis for outline overlap and explicit overrides", () => {
+    const styles = readFileSync(
+      "src/react/components/ToggleGroup/ToggleGroup.css",
+      "utf8",
+    );
+    const style = document.createElement("style");
+    style.textContent = styles;
+    document.head.append(style);
+    try {
+      const { rerender } = render(
+        <div data-dn-emphasis="outline">
+          <ToggleGroup items={items} />
+        </div>,
+      );
+      const group = screen.getByRole("group");
+      expect(group.hasAttribute("data-dn-emphasis")).toBe(false);
+      expect(
+        getComputedStyle(group.parentElement!).getPropertyValue(
+          "--dn-toggle-group-overlap",
+        ),
+      ).toBe("-1px");
+      rerender(
+        <div data-dn-emphasis="outline">
+          <ToggleGroup items={items} emphasis="primary" />
+        </div>,
+      );
+      expect(
+        getComputedStyle(screen.getByRole("group")).getPropertyValue(
+          "--dn-toggle-group-overlap",
+        ),
+      ).toBe("0px");
+      expect(styles).toContain(
+        "margin-inline-start: var(--dn-toggle-group-overlap, 0px)",
+      );
+      expect(styles).toContain(
+        "margin-block-start: var(--dn-toggle-group-overlap, 0px)",
+      );
+    } finally {
+      style.remove();
     }
   });
 });

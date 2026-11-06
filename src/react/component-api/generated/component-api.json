@@ -2737,6 +2737,14 @@
       "name": "Pagination",
       "props": [
         {
+          "name": "arrowStyle",
+          "required": false,
+          "type": "PaginationArrowStyle",
+          "values": ["none", "prevNext", "prevNextFirstLast"],
+          "defaultValue": "\"prevNext\"",
+          "description": "Shows previous/next arrows, adds first/last arrows, or hides arrows; defaults to prevNext."
+        },
+        {
           "name": "emphasis",
           "required": false,
           "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
@@ -2756,18 +2764,12 @@
         },
         { "name": "page", "required": true, "type": "number" },
         {
-          "name": "showFirstLast",
+          "name": "paginationStyle",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "false"
-        },
-        {
-          "name": "showNumbers",
-          "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "false"
+          "type": "PaginationStyle",
+          "values": ["dots", "textLabel", "numberList"],
+          "defaultValue": "\"textLabel\"",
+          "description": "Shows a text label, numbered buttons, or up to ten page dots; defaults to textLabel."
         },
         {
           "name": "size",
@@ -3561,6 +3563,26 @@
         { "name": "hint", "required": false, "type": "React.ReactNode" },
         { "name": "label", "required": false, "type": "React.ReactNode" },
         {
+          "name": "radius",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\" | \"full\"",
+          "values": [
+            "2xs",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xl",
+            "3xl",
+            "none",
+            "full"
+          ],
+          "defaultValue": "\"md\"",
+          "description": "Sets thumb rounding and proportionally scales track rounding; defaults to medium.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
+        },
+        {
           "name": "showFill",
           "required": false,
           "type": "boolean",
@@ -3734,6 +3756,26 @@
         { "name": "hint", "required": false, "type": "React.ReactNode" },
         { "name": "label", "required": false, "type": "React.ReactNode" },
         {
+          "name": "radius",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\" | \"full\"",
+          "values": [
+            "2xs",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xl",
+            "3xl",
+            "none",
+            "full"
+          ],
+          "defaultValue": "\"full\"",
+          "description": "Sets track rounding and proportionally scales thumb rounding; defaults to full.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
+        },
+        {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
@@ -3767,9 +3809,11 @@
         {
           "name": "cellPadding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true"
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\"",
+          "values": ["xs", "sm", "md", "lg", "xl", "none"],
+          "defaultValue": "\"md\"",
+          "description": "Scales header and body-cell insets with the table size; defaults to medium. Individual cells can remain flush.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-cell-padding" }
         },
         { "name": "className", "required": false, "type": "string" },
         { "name": "columns", "required": true, "type": "TableColumn[]" },
@@ -4373,6 +4417,22 @@
       "props": [
         { "name": "className", "required": false, "type": "string" },
         {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "defaultValue": "\"ghost-primary\"",
+          "description": "Sets row emphasis; defaults to ghost-primary.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
           "name": "expandedIds",
           "required": false,
           "type": "string[]",
@@ -4389,6 +4449,15 @@
           "name": "onSelectedIdChange",
           "required": false,
           "type": "(selectedId: string | undefined) => void"
+        },
+        {
+          "name": "rowPadding",
+          "required": false,
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\"",
+          "values": ["xs", "sm", "md", "lg", "xl", "none"],
+          "defaultValue": "\"md\"",
+          "description": "Scales row insets with the tree size; defaults to medium.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-row-padding" }
         },
         {
           "name": "rowStyle",

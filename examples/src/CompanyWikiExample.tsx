@@ -209,6 +209,7 @@ export default function CompanyWikiExample() {
                   items={wikiPages}
                   expandedIds={expandedPages}
                   selectedId={onboardingId}
+                  rowPadding="lg"
                 />
               </View>
             </View>

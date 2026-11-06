@@ -20,6 +20,9 @@ import switchSizeExampleCode from "@/components/examples/components/switch/Switc
 import switchFieldExampleCode from "@/components/examples/components/switch/SwitchFieldExample.tsx?raw";
 import switchFieldOrientationExampleCode from "@/components/examples/components/switch/SwitchFieldOrientationExample.tsx?raw";
 
+import SwitchRadiusExample from "@/components/examples/components/switch/SwitchRadiusExample";
+import switchRadiusExampleCode from "@/components/examples/components/switch/SwitchRadiusExample.tsx?raw";
+
 import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
 # Switch
@@ -65,6 +68,16 @@ Switch composes Base UI's switch root and thumb with Density control attributes 
 </InteractiveExampleWrapper>
 
 <CodeBlock code={switchSizeExampleCode} />
+
+## Radius
+
+Rounding defaults to full. The track uses the selected radius, and the thumb scales proportionally.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SwitchRadiusExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={switchRadiusExampleCode} />
 
 </Fragment>
 <Fragment slot="api">

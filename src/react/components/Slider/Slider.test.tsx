@@ -32,6 +32,7 @@ describe("Slider", () => {
       <Slider
         label="Volume"
         orientation="vertical"
+        radius="none"
         value={55}
         onValueChange={() => {}}
       />,
@@ -104,5 +105,51 @@ it("uses tall, narrow rail geometry for vertical sliders", () => {
   );
   expect(sliderStyles).toMatch(
     /\.dn-base-ui-slider\[data-orientation="vertical"\]\s+\.dn-base-ui-slider-track\s*\{[^}]*width:\s*max\(0\.125rem,\s*calc\(var\(--dn-size-current-height\)\s*\*\s*0\.12\)\);[^}]*height:\s*100%/s,
+  );
+});
+
+describe("Slider radius", () => {
+  it("defaults to md rounding", () => {
+    const { container } = render(<Slider aria-label="Radius" />);
+    for (const part of container.querySelectorAll("[data-dn-radius]")) {
+      expect(part.getAttribute("data-dn-radius")).toBe("md");
+    }
+    expect(container.querySelectorAll("[data-dn-radius]")).toHaveLength(2);
+  });
+
+  it.each([
+    "none",
+    "2xs",
+    "xs",
+    "sm",
+    "md",
+    "lg",
+    "xl",
+    "2xl",
+    "3xl",
+    "full",
+  ] as const)("applies %s rounding to both parts", (radius) => {
+    const { container } = render(
+      <Slider radius={radius} aria-label="Radius" />,
+    );
+    const track = container.querySelector<HTMLElement>(
+      ".dn-base-ui-slider-track",
+    );
+    expect(track?.style.getPropertyValue("--dn-slider-radius")).toBe(
+      radius === "none" ? "0px" : `var(--dn-radius-${radius})`,
+    );
+    for (const part of container.querySelectorAll("[data-dn-radius]")) {
+      expect(part.getAttribute("data-dn-radius")).toBe(radius);
+    }
+  });
+});
+
+it("scales Slider rounding with the smaller anatomy", () => {
+  const styles = readFileSync(
+    "./src/react/components/Slider/Slider.css",
+    "utf8",
+  );
+  expect(styles).toContain(
+    "border-radius: calc(var(--dn-slider-radius) * 0.2142857143)",
   );
 });

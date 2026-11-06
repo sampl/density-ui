@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { Pagination, setDensityDebugMode } from "../../index";
@@ -19,7 +20,7 @@ describe("Pagination", () => {
           <Pagination
             onPageChange={vi.fn()}
             page={5}
-            showNumbers
+            paginationStyle="numberList"
             totalPages={10}
           />
         </>,
@@ -44,6 +45,178 @@ describe("Pagination", () => {
     }
   });
 
+  it("renders clickable dots with an accessible current page and retained arrows", () => {
+    const onPageChange = vi.fn();
+    const { container } = render(
+      <Pagination
+        onPageChange={onPageChange}
+        page={2}
+        totalPages={5}
+        paginationStyle="dots"
+        arrowStyle="prevNextFirstLast"
+      />,
+    );
+    expect(screen.queryByText("Page 2 of 5")).toBeNull();
+    expect(
+      container.querySelectorAll(".dn-base-ui-pagination__dot"),
+    ).toHaveLength(5);
+    const current = screen.getByRole("button", { name: "Page 2" });
+    expect(current.getAttribute("aria-current")).toBe("page");
+    expect(current.hasAttribute("disabled")).toBe(true);
+    expect(current.hasAttribute("data-selected")).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "Page 4" }));
+    expect(onPageChange).toHaveBeenCalledWith(4);
+    for (const name of [
+      "First page",
+      "Previous page",
+      "Next page",
+      "Last page",
+    ]) {
+      expect(screen.getByRole("button", { name })).not.toBeNull();
+    }
+  });
+
+  it("groups dots with sixteen-pixel spacing while preserving arrow gaps", () => {
+    const { container } = render(
+      <Pagination
+        onPageChange={vi.fn()}
+        page={2}
+        totalPages={5}
+        paginationStyle="dots"
+      />,
+    );
+    const dots = container.querySelector(".dn-base-ui-pagination__dots");
+    expect(dots?.querySelectorAll("button")).toHaveLength(5);
+    expect(dots?.parentElement).toBe(screen.getByRole("navigation"));
+    const styles = readFileSync(
+      "src/react/components/Pagination/Pagination.css",
+      "utf8",
+    );
+    expect(styles).toMatch(/\.dn-base-ui-pagination__dots\s*\{[^}]*gap:\s*0;/s);
+    expect(styles).toMatch(
+      /\.dn-base-ui-pagination \.dn-base-ui-pagination__dot-button\s*\{[^}]*min-width:\s*16px;[^}]*padding-inline:\s*0;[^}]*width:\s*16px;/s,
+    );
+    for (const button of dots?.querySelectorAll("button") ?? []) {
+      expect(button.style.width).toBe("");
+    }
+  });
+
+  it("keeps the selected dot contrast instead of disabled foreground", () => {
+    const styles = readFileSync(
+      "src/react/components/Pagination/Pagination.css",
+      "utf8",
+    );
+    expect(styles).toMatch(
+      /\.dn-base-ui-pagination__dot-button\[aria-current="page"\]\s*\{[^}]*color:\s*var\(--dn-clickable-selected-foreground, var\(--dn-color-text\)\);/s,
+    );
+    expect(styles).toMatch(
+      /\.dn-base-ui-pagination__dot-button\[aria-current="page"\]\s+\.dn-base-ui-pagination__dot\s*\{[^}]*opacity:\s*1;/s,
+    );
+  });
+
+  it("activates dots by keyboard and keeps a single page selected", async () => {
+    const onPageChange = vi.fn();
+    const user = userEvent.setup();
+    const { rerender } = render(
+      <Pagination
+        onPageChange={onPageChange}
+        page={1}
+        totalPages={3}
+        paginationStyle="dots"
+      />,
+    );
+    screen.getByRole("button", { name: "Page 3" }).focus();
+    await user.keyboard("{Enter}");
+    expect(onPageChange).toHaveBeenCalledWith(3);
+    rerender(
+      <Pagination
+        onPageChange={onPageChange}
+        page={1}
+        totalPages={1}
+        paginationStyle="dots"
+      />,
+    );
+    expect(screen.getAllByRole("button")).toHaveLength(3);
+    expect(
+      screen
+        .getAllByRole("button")
+        .every((button) => button.hasAttribute("disabled")),
+    ).toBe(true);
+  });
+
+  it.each([
+    [1, 1, 10, false, true],
+    [10, 6, 15, true, true],
+    [20, 11, 20, true, false],
+  ] as const)(
+    "windows dots around page %s",
+    (page, first, last, hiddenBefore, hiddenAfter) => {
+      const { container } = render(
+        <Pagination
+          onPageChange={vi.fn()}
+          page={page}
+          totalPages={20}
+          paginationStyle="dots"
+        />,
+      );
+      const dots = container.querySelectorAll(".dn-base-ui-pagination__dot");
+      expect(dots).toHaveLength(10);
+      expect(
+        screen.getByRole("button", { name: `Page ${first}` }),
+      ).not.toBeNull();
+      expect(
+        screen.getByRole("button", { name: `Page ${last}` }),
+      ).not.toBeNull();
+      expect(dots[0].hasAttribute("data-overflow")).toBe(hiddenBefore);
+      expect(dots[9].hasAttribute("data-overflow")).toBe(hiddenAfter);
+      expect(screen.queryByText("…")).toBeNull();
+    },
+  );
+
+  it.each(["textLabel", "numberList", "dots"] as const)(
+    "hides every arrow for %s while keeping page content",
+    (paginationStyle) => {
+      const { container } = render(
+        <Pagination
+          onPageChange={vi.fn()}
+          page={2}
+          totalPages={5}
+          paginationStyle={paginationStyle}
+          arrowStyle="none"
+        />,
+      );
+      for (const name of [
+        "First page",
+        "Previous page",
+        "Next page",
+        "Last page",
+      ]) {
+        expect(screen.queryByRole("button", { name })).toBeNull();
+      }
+      if (paginationStyle === "textLabel")
+        expect(screen.getByText("Page 2 of 5")).not.toBeNull();
+      else
+        expect(container.querySelector('[aria-current="page"]')).not.toBeNull();
+    },
+  );
+
+  it("shows only previous and next arrows when explicitly requested", () => {
+    render(
+      <Pagination
+        onPageChange={vi.fn()}
+        page={2}
+        totalPages={5}
+        arrowStyle="prevNext"
+      />,
+    );
+    expect(
+      screen.getByRole("button", { name: "Previous page" }),
+    ).not.toBeNull();
+    expect(screen.getByRole("button", { name: "Next page" })).not.toBeNull();
+    expect(screen.queryByRole("button", { name: "First page" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Last page" })).toBeNull();
+  });
+
   it("uses full-width compact pagination without first and last controls by default", () => {
     const onPageChange = vi.fn();
     const { container } = render(
@@ -64,8 +237,8 @@ describe("Pagination", () => {
       <Pagination
         onPageChange={vi.fn()}
         page={5}
-        showFirstLast
-        showNumbers
+        arrowStyle="prevNextFirstLast"
+        paginationStyle="numberList"
         totalPages={10}
       />,
     );
@@ -83,8 +256,8 @@ describe("Pagination", () => {
       <Pagination
         onPageChange={vi.fn()}
         page={1}
-        showFirstLast
-        showNumbers
+        arrowStyle="prevNextFirstLast"
+        paginationStyle="numberList"
         totalPages={3}
       />,
     );
@@ -133,7 +306,7 @@ describe("Pagination", () => {
           emphasis={emphasis}
           onPageChange={vi.fn()}
           page={2}
-          showFirstLast
+          arrowStyle="prevNextFirstLast"
           size="lg"
           totalPages={3}
         />,
@@ -149,8 +322,8 @@ describe("Pagination", () => {
           emphasis={emphasis}
           onPageChange={vi.fn()}
           page={2}
-          showFirstLast
-          showNumbers
+          arrowStyle="prevNextFirstLast"
+          paginationStyle="numberList"
           totalPages={3}
         />,
       );
@@ -170,8 +343,8 @@ describe("Pagination", () => {
       <Pagination
         onPageChange={vi.fn()}
         page={2}
-        showFirstLast
-        showNumbers
+        arrowStyle="prevNextFirstLast"
+        paginationStyle="numberList"
         totalPages={3}
       />,
     );
@@ -192,7 +365,7 @@ describe("Pagination", () => {
         emphasis="primary"
         onPageChange={onPageChange}
         page={page}
-        showFirstLast
+        arrowStyle="prevNextFirstLast"
         totalPages={3}
       />,
     );

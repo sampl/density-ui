@@ -255,7 +255,11 @@ export type {
   PanelSize,
 } from "./components/Panel/Panel";
 export { Pagination } from "./components/Pagination/Pagination";
-export type { PaginationProps } from "./components/Pagination/Pagination";
+export type {
+  PaginationArrowStyle,
+  PaginationProps,
+  PaginationStyle,
+} from "./components/Pagination/Pagination";
 export { View } from "./components/View/View";
 export type {
   ViewAlign,
@@ -345,11 +349,16 @@ export type {
   SelectProps,
 } from "./components/Select/Select";
 export { Slider } from "./components/Slider/Slider";
-export type { SliderProps, SliderSize } from "./components/Slider/Slider";
+export type {
+  SliderProps,
+  SliderRadius,
+  SliderSize,
+} from "./components/Slider/Slider";
 export { Switch } from "./components/Switch/Switch";
 export type {
   SwitchEmphasis,
   SwitchProps,
+  SwitchRadius,
   SwitchSize,
 } from "./components/Switch/Switch";
 export { Heading } from "./components/Heading/Heading";
@@ -397,9 +406,11 @@ export type {
 } from "./components/Tooltip/Tooltip";
 export { Tree } from "./components/Tree/Tree";
 export type {
+  TreeEmphasis,
   TreeItem,
   TreeProps,
   TreeRowDepth,
+  TreeRowPadding,
   TreeRowSize,
 } from "./components/Tree/Tree";
 export { Stat } from "./components/Stat/Stat";
@@ -412,6 +423,7 @@ export type {
 export { Table } from "./components/Table/Table";
 export type {
   TableColumn,
+  TableCellPadding,
   TableEmphasis,
   TableProps,
   TableRow,

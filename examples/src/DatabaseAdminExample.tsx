@@ -654,8 +654,8 @@ export default function DatabaseAdminExample() {
                 page={1}
                 totalPages={Math.ceil(customerTotal / customerRows.length)}
                 onPageChange={() => {}}
-                showNumbers
-                showFirstLast
+                paginationStyle="numberList"
+                arrowStyle="prevNextFirstLast"
                 size="sm"
               />
             </View>

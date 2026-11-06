@@ -19,6 +19,9 @@
 }
 
 .dn-base-ui-slider-track {
+  /* Keep track rounding proportional to the thumb across supported sizes. */
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Private anatomy value selected by the radius prop. */
+  border-radius: calc(var(--dn-slider-radius) * 0.2142857143);
   overflow: visible;
   position: relative;
   width: 100%;

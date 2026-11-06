@@ -27,6 +27,8 @@ const allowedDeclarations = new Set([
   "components/Spinner/Spinner.css:border",
   "components/Spinner/Spinner.css:border-radius",
   "components/Switch/Switch.css:border",
+  // Switch scales thumb rounding to preserve the track's radius proportions.
+  "components/Switch/Switch.css:border-radius",
   // Well rows clear clickable borders so the moving selection shadow owns elevation.
   "components/Tabs/Tabs.css:border",
   "components/Tree/Tree.css:border",

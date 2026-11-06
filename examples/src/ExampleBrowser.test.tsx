@@ -210,6 +210,18 @@ test("design editor opens with at least fifteen layers and hidden chevrons", () 
   render(<DesignEditorExample />);
   const tree = screen.getByRole("treegrid", { name: "Design layers" });
   expect(within(tree).getAllByRole("row").length).toBeGreaterThanOrEqual(15);
+  for (const row of within(tree).getAllByRole("row")) {
+    expect(
+      row
+        .querySelector(".dn-base-ui-tree-row")
+        ?.getAttribute("data-dn-row-padding"),
+    ).toBe("lg");
+    expect(
+      row
+        .querySelector(".dn-base-ui-tree-row")
+        ?.getAttribute("data-dn-emphasis"),
+    ).toBe("secondary");
+  }
   expect(
     within(tree).getAllByRole("button", { name: /^Collapse / }),
   ).toHaveLength(6);

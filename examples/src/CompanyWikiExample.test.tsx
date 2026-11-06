@@ -29,6 +29,18 @@ test("the wiki presents a selected article in its nested page tree", () => {
   expect(sidebar.queryByRole("button", { name: "Chat" })).toBeNull();
   expect(sidebar.getByText("Mira Chen")).toBeTruthy();
   const tree = sidebar.getByRole("treegrid", { name: "Wiki pages" });
+  for (const row of within(tree).getAllByRole("row")) {
+    expect(
+      row
+        .querySelector(".dn-base-ui-tree-row")
+        ?.getAttribute("data-dn-row-padding"),
+    ).toBe("lg");
+    expect(
+      row
+        .querySelector(".dn-base-ui-tree-row")
+        ?.getAttribute("data-dn-emphasis"),
+    ).toBe("secondary");
+  }
   for (const name of ["Company", "People", "Engineering"]) {
     expect(
       within(tree).getByRole("row", { name }).getAttribute("aria-expanded"),

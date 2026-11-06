@@ -1162,6 +1162,10 @@
   },
   "Slider": {
     "props": {
+      "radius": {
+        "description": "Sets thumb rounding and proportionally scales track rounding; defaults to medium.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
+      },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
     },
     "requirements": { "props": { "size": ["renderedAs"] } },
@@ -1239,6 +1243,10 @@
   },
   "Switch": {
     "props": {
+      "radius": {
+        "description": "Sets track rounding and proportionally scales thumb rounding; defaults to full.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
+      },
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
@@ -1260,6 +1268,10 @@
   },
   "Table": {
     "props": {
+      "cellPadding": {
+        "description": "Scales header and body-cell insets with the table size; defaults to medium. Individual cells can remain flush.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-cell-padding" }
+      },
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
@@ -1494,6 +1506,14 @@
   },
   "Tree": {
     "props": {
+      "emphasis": {
+        "description": "Sets row emphasis; defaults to ghost-primary.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "rowPadding": {
+        "description": "Scales row insets with the tree size; defaults to medium.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-row-padding" }
+      },
       "expandedIds": {
         "renderedAs": { "kind": "attribute", "name": "data-expanded" }
       },
@@ -1835,6 +1855,14 @@
     ]
   },
   "Pagination": {
+    "props": {
+      "arrowStyle": {
+        "description": "Shows previous/next arrows, adds first/last arrows, or hides arrows; defaults to prevNext."
+      },
+      "paginationStyle": {
+        "description": "Shows a text label, numbered buttons, or up to ten page dots; defaults to textLabel."
+      }
+    },
     "relatedComponents": [
       {
         "component": "ScrollArea",

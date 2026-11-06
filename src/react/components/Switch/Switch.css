@@ -21,6 +21,9 @@
 }
 
 .dn-base-ui-switch-thumb {
+  /* The thumb is 52/75 of the track height, so its corners scale with it. */
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Private anatomy value selected by the radius prop. */
+  border-radius: calc(var(--dn-switch-radius) * 0.6933333333);
   display: grid;
   place-items: center;
   width: calc(var(--dn-size-current-height) * 0.52);

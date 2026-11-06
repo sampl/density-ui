@@ -11,10 +11,17 @@
   border-spacing: 0;
 }
 .dn-base-ui-table :is(th, td) {
+  /* The shared inner-padding scale is private component geometry. */
+  /* stylelint-disable density/no-rogue-tokens */
   padding: calc(
-      var(--dn-size-current-height) * 0.125 * var(--dn-padding-factor)
+      var(--dn-size-current-height) * 0.125 * var(--dn-padding-factor) *
+        var(--dn-row-padding-scale)
     )
-    calc(var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor));
+    calc(
+      var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor) *
+        var(--dn-row-padding-scale)
+    );
+  /* stylelint-enable density/no-rogue-tokens */
   text-align: left;
   vertical-align: middle;
 }
