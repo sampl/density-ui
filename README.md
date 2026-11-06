@@ -189,6 +189,7 @@ pnpm test:package
 
 Core:
 
+- Revisit shared hover content using the user goals, constraints, and separate agent suggestions in [Hover content exploration](HOVER_CONTENT_NOTES.md).
 - Add a standalone Core CSS catalog with native HTML specimens for every supported style value, theme and color-mode selectors, and representative inheritance, interaction, layout, reveal, and debug cases. Keep specimen geometry separate from Core behavior and document the contract and known gaps.
 
 Form controls:
