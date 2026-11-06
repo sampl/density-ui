@@ -6,6 +6,7 @@
   "scripts": {
     "start": "npm run dev",
     "dev": "pnpm --dir .. build:package && astro dev --mode dev --host",
+    "dev:app": "astro dev --mode dev --host --ignore-lock",
     "build": "pnpm --dir .. build:package && pnpm build:app",
     "preview": "astro preview",
     "lint": "eslint src/components/examples && stylelint --allow-empty-input \"src/components/examples/**/*.css\"",

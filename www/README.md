@@ -6,7 +6,8 @@ It is not the internal component-preview dashboard.
 
 ## Local preview
 
-Run `pnpm start` from this package to preview the site locally. Its dev/build commands prepare the compiled root Density package first; the website consumes public package exports rather than a library source alias.
+- Run `pnpm start` from this package to preview the site at `http://localhost:7210`. Its dev/build commands prepare the compiled root Density package first; restart a standalone preview after library changes. The website consumes public package exports rather than a library source alias.
+- Run `pnpm dev` from the repository root to start the website and all internal module previews together, with automatic shared-package rebuilds. See `../README.md` for URLs and rebuild behavior.
 
 ## Site structure
 

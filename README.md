@@ -97,7 +97,8 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - The repository root owns the one distributable manifest and version. Library implementation lives under `src/core/`, `src/theme/`, and `src/react/`; those modules do not have separate package manifests.
 - Core owns component mechanics, layout, internal aliases, and token-usage lint tooling. Theme owns appearance definitions, public metadata, and non-rendering validation. React owns components, charts, private helpers, component API metadata, and React lint tooling. Keep helpers and tooling beside their owning module; source ownership does not make every file public.
 - Public entrypoints select supported exports, and library modules use relative internal imports so a clean build never depends on a preexisting distribution.
-- Private projects are the [website](www/README.md), [examples](examples/README.md), component gallery at `preview/`, theme preview at `theme-preview/`, and [evaluations](evals/README.md). The gallery and examples are internal development dashboards. The gallery includes flat and grouped Select options, plus paired leading-icon examples for Accordion, Heading, Alert, Toast, and ListItem that retain their trailing content.
+- Private projects are the [website](www/README.md), [examples](examples/README.md), component gallery at `preview/`, theme preview at `theme-preview/`, and [evaluations](evals/README.md). The previews and examples are internal development dashboards. The gallery includes flat and grouped Select options, plus paired leading-icon examples for Accordion, Heading, Alert, Toast, and ListItem that retain their trailing content.
+- Core owns shared attributes, scoped aliases, layout, and interaction styling; Theme supplies appearance values and React supplies component anatomy. Core's exported row-padding values belong to component geometry and are not a shared Core CSS attribute. Combining clickable and typable attributes is currently unsupported: both primitives exclude that combination.
 - The theme preview has a theme picker and light/dark toggle, a searchable inventory of every public theme color in collapsible groups, and one interactive test interface covering the main color families and specialized widgets. It consumes public package exports like the gallery and examples.
 - Theme and example pickers respect supported color modes: selecting Redmond 95 switches to light and disables dark mode. Returning to a theme with both appearances retains light until changed.
 - Its color filter and group headers stay visible, with at most one color list expanded and scrolling at a time. The test interface includes a small Canvas with map indicators.
@@ -143,6 +144,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 
 ```sh
 pnpm install
+pnpm dev
 pnpm build:package
 pnpm build:apps
 pnpm --dir examples dev
@@ -159,7 +161,9 @@ pnpm test:package
 - GitHub Actions validates pull requests to `main` and pushes to `main`, including package installation checks. The intended branch policy requires the `CI` check to pass before merging.
 - Cloudflare publishes the documentation website on merges to `main`; GitHub Actions does not manage that deployment.
 
-Apps consume compiled exports; rebuild the package after source changes. Dev/build wrappers build the library first, and `build:apps` builds the supporting projects in order. Avoid concurrent library builds that clean the shared distribution while another app is checking it. Source aliases must not be the reason an application passes verification.
+- Run `pnpm dev` from the root to build the package once and start all four previews. It prints URLs after they are ready: components at `http://localhost:5173`, examples at `http://localhost:5174`, themes at `http://localhost:5175`, and website at `http://localhost:7210`. Ports are fixed; an occupied port fails instead of selecting another one. Browser tabs open manually.
+- Shared library or build-input edits trigger one serialized package rebuild. The launcher stops its preview servers before cleaning the distribution, then restarts them after a successful build. Failed builds wait for the next edit; refresh open tabs if they do not reconnect. App-only edits use their usual hot reload. Ctrl-C stops the launcher and its child processes.
+- Apps consume compiled exports. Standalone dev/build wrappers build the library first; restart standalone dev commands after library changes. The internal `dev:app` commands skip that build for coordinated startup. `build:apps` builds supporting projects in order. Avoid running another library build while the root launcher is active. Source aliases must not be the reason an application passes verification.
 
 ## Package builds and release verification
 
@@ -183,6 +187,10 @@ Apps consume compiled exports; rebuild the package after source changes. Dev/bui
 
 ### Later
 
+Core:
+
+- Add a standalone Core CSS catalog with native HTML specimens for every supported style value, theme and color-mode selectors, and representative inheritance, interaction, layout, reveal, and debug cases. Keep specimen geometry separate from Core behavior and document the contract and known gaps.
+
 Form controls:
 
 - Add a drag-to-adjust scrub area to NumberInput, such as dragging its unit indicator to change the value.
@@ -192,7 +200,6 @@ Packaging and delivery:
 - Decide registry name availability, accounts, publication, and any separate license change before offering a registry release.
 - Consider reproducible archives, CDN bundles, strict offline installation, and avoiding unused React dependency downloads without weakening the single-package contract.
 - Consider per-component installs or selective component CSS and an optional reset only as explicit API changes.
-- Consider a distribution watch mode for development while keeping clean production and consumer verification independent of source aliases.
 
 Theme:
 

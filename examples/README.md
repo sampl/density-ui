@@ -8,7 +8,8 @@
 
 ## Local preview
 
-- Run `pnpm start` from this package to browse every example on its own dev site. The dev and build commands prepare the compiled root Density package first; rebuild it after library changes rather than adding source aliases.
+- Run `pnpm start` from this package to browse every example at `http://localhost:5174`. The dev and build commands prepare the compiled root Density package first; restart standalone previews after library changes rather than adding source aliases.
+- Run `pnpm dev` from the repository root to start all module previews together, with automatic shared-package rebuilds. See `../README.md` for URLs and rebuild behavior.
 - This internal development dashboard is for checking complete product examples only, not individual component changes or styles.
 - At widths of 1300px and above, choose an example from the sidebar. Below 1300px, use the top-bar example picker. Both controls share the selected example and group examples under the same Public and Secret headings.
 - Link directly with `?example=<example-id>`, such as `?example=agriculture-planting` or `?example=mars-rover`. Both controls update the URL while preserving other query parameters and the fragment; refreshing and browser Back/Forward retain the URL's selection. Missing or unknown IDs show the first example. Secret examples support these internal links and remain excluded from the public website.

@@ -28,6 +28,7 @@ export default defineConfig({
   },
   integrations: [mdx(), react(), sitemap()],
   vite: {
+    server: { strictPort: true },
     envDir: "..",
     resolve: {
       // Prevent linked workspace packages from resolving a second React copy.

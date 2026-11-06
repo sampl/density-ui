@@ -40,6 +40,14 @@ import typableExampleCode from "@/components/examples/styles/TypableExample.tsx?
 
 Density CSS attributes are shared CSS APIs for color, depth, border, radius, shadow, emphasis, size, typography, and interaction. Use them directly on HTML elements to make custom interface pieces feel consistent with Density components.
 
+## Core responsibilities
+
+Core provides the normalize reset, shared attribute mechanics, inherited context, layout, and interaction styling. Theme supplies appearance values; components supply anatomy and geometry such as control height, padding, and icon placement. Core-only pages load `density-ui/core.css` followed by `density-ui/themes.css` or a chosen standalone theme, without React styles.
+
+Core covers sizes, typography, depth, emphasis, semantic colors, borders, radii, shadows, flex/grid layout, orientation, wrapping, alignment, justification, gaps, padding, inheritance, reveal, and debug styles. Row-padding values exported by Core's contract are implemented by components rather than a shared Core CSS attribute.
+
+Known gaps: combining clickable and typable attributes currently matches neither primitive; use one per element. Nested explicit themes and color modes can resolve by stylesheet order rather than the nearest theme scope.
+
 ## Building components
 
 Density is a zero-runtime, namespaced CSS library whose data-attribute DOM API lets any HTML, framework, or headless component share its styling.
@@ -110,7 +118,7 @@ Use `data-dn-border="border"` for standard surface outlines. Do not write custom
 
 ## Depth
 
-Depth creates light surfaces. `data-dn-depth="1"` is pure white, and each higher depth is slightly grayer.
+Depth selects one of seven themed surfaces with `data-dn-depth="1"` through `data-dn-depth="7"`. Their colors depend on the theme and color mode; light and dark surfaces need not follow the same brightness direction.
 
 Depth sets `background` and the default text color. Combine it with `data-dn-border`, `data-dn-radius`, and `data-dn-shadow` to build a complete surface treatment.
 
@@ -128,7 +136,7 @@ The clickable attribute should be used on a semantic `button` or link element.
 
 Use native `disabled` on form controls, `data-disabled` on custom controls, and `data-selected` when the control represents a selected item.
 
-Use `data-dn-emphasis` and `data-dn-color` to choose the control’s visual priority and semantic status. Do not add `data-dn-typable`: elements with both attributes use the typable field treatment.
+Use `data-dn-emphasis` and `data-dn-color` to choose the control’s visual priority and semantic status. Do not add `data-dn-typable`: combining both attributes is unsupported and currently excludes both primitive treatments.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <ClickableExample client:load />
