@@ -6,5 +6,10 @@ Desktop application window previews.
 
 ## Implementation details
 
-- Window uses a native `div` for empty desktop app window previews.
-- Set `dismissable` to add a Close x and handle it with `onDismiss`.
+- Window uses View for its outer surface and inner body. The outer border defaults to the standard outline, and depth defaults to 1. The body inherits the surrounding surface.
+- Padding defaults to enabled and controls the body's inset. Header content owns its own padding and layout.
+- Optional header content fills the space beside operating-system controls. Without header content or controls, no header is rendered.
+- Operating-system controls default to none. Mac controls appear at the left; Windows 11 caption controls appear at the upper right. Callbacks report actions without closing, minimizing, resizing, or changing browser full-screen state.
+- Mac controls support color and gray treatments, preserving 14 CSS pixel circles and 9 CSS pixel gaps across density scopes and root font sizes. They are available only inside Window.
+- Windows controls provide minimize, maximize or restore, and close. Maximized is caller-controlled and changes only the maximize button's icon and label; both actions call the maximize handler.
+- Controls use native buttons with customizable accessible labels. Native div props and the forwarded ref apply to the outer window.

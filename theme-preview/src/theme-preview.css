@@ -145,10 +145,6 @@ body {
   border-radius: var(--dn-radius-lg);
 }
 
-.theme-specimen-toolbar {
-  background: var(--dn-color-depth-2);
-}
-
 .theme-specimen-pane {
   padding: calc(1rem * var(--dn-padding-factor));
   min-width: 0;

@@ -44,6 +44,8 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 
 ## Examples and previews
 
+- Window documentation compares macOS and Windows controls, controlled maximize/restore, header content, body padding, border, and depth. OS controls belong to Window rather than a standalone component.
+
 - Example components live in `src/components/examples`, split into `styles` for raw Density CSS style demos and `components` for `density-ui/react` component docs.
 - Component demos live in a kebab-case folder named for their documented component, while reusable chart data lives in `components/charts`.
 - DropdownMenu documents actions, native links, nested menus, row slots, semantic colors, and placement. Its rows share visual conventions and slot names with ContextMenu and Command.

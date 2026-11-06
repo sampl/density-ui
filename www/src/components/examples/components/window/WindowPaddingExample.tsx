@@ -6,7 +6,7 @@ export default function WindowPaddingExample() {
       style={{
         display: "grid",
         gap: "0.75rem",
-        gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+        gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
         width: "100%",
       }}
     >

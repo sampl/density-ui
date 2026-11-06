@@ -15,8 +15,8 @@ const allowedDeclarations = new Set([
   // Content owns rounded code-block anatomy for arbitrary nested prose markup.
   "components/Content/Content.css:border-radius",
   "components/Field/Field.css:box-shadow",
-  "components/MacTrafficLights/MacTrafficLights.css:border",
-  "components/MacTrafficLights/MacTrafficLights.css:border-radius",
+  "components/Window/Window.css:border",
+  "components/Window/Window.css:border-radius",
   "components/Progress/Progress.css:border-radius",
   "components/RadioGroup/RadioGroup.css:box-shadow",
   "components/Skeleton/Skeleton.css:border-radius",

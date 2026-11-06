@@ -24,7 +24,7 @@
 - All examples use React presentation props instead of authored Density CSS attributes. Native semantic elements and unsupported presentation keep custom styles, including grid layouts on panels and inline text layouts.
 - Use Density components and React props for supported layout, alignment, and spacing. Keep custom styles only where an equivalent is unavailable; the TODO inventory below tracks those remaining instances. The development browser uses Density attributes to scope the preview’s theme and color mode.
 - Rely on Density's reset, component sizing, inherited foregrounds, and layout defaults instead of repeating those styles in examples. Keep the custom dimensions and spacing needed by each application surface.
-- Every example uses a bordered, padding-free parent panel, with nested panels defining its application surfaces and bounded scrolling for navigation areas, lists, and transcripts.
+- Desktop browser and IDE examples use Window-owned macOS controls and header content. Other examples use a bordered, padding-free parent panel, with nested panels defining its application surfaces and bounded scrolling for navigation areas, lists, and transcripts.
 - Status bar icons and labels inherit their parent panel's `ghost-tertiary` color.
 
 - Keep this package focused on full app examples.

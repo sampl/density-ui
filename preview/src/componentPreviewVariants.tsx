@@ -278,6 +278,53 @@ export function getComponentPreviewVariantRows(
   const rows: ComponentPreviewVariantRow[] = [
     { label: "Default", values: [{ label: "Default", props: {} }] },
   ];
+  if (id === "window") {
+    rows.push(
+      {
+        label: "osControls",
+        values: ["none", "mac", "windows"].map((osControls) => ({
+          label: osControls,
+          props: {
+            osControls,
+            header: (
+              <View>
+                <Text>Workspace</Text>
+              </View>
+            ),
+          },
+        })),
+      },
+      {
+        label: "trafficLightsColor",
+        values: ["color", "gray"].map((trafficLightsColor) => ({
+          label: trafficLightsColor,
+          props: { osControls: "mac", trafficLightsColor },
+        })),
+      },
+      {
+        label: "maximized",
+        values: [false, true].map((maximized) => ({
+          label: String(maximized),
+          props: { osControls: "windows", maximized },
+        })),
+      },
+      {
+        label: "Tall header",
+        values: ["mac", "windows"].map((osControls) => ({
+          label: osControls,
+          props: {
+            osControls,
+            header: (
+              <View style={{ minHeight: "5rem" }}>
+                <Text>Workspace</Text>
+                <Text emphasis="secondary">Header content</Text>
+              </View>
+            ),
+          },
+        })),
+      },
+    );
+  }
   const textContentRow = getTextContentRow(id);
   if (textContentRow) rows.push(textContentRow);
   if (id === "avatar") {

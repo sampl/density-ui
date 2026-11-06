@@ -357,6 +357,18 @@ test("web browser example shows fixed window chrome and a new tab page", () => {
   );
   const tabList = window.querySelector('[role="tablist"]');
   const tabStrip = tabList.closest(".web-browser-tab-strip");
+  assert.equal(window.dataset.dnDepth, "2");
+  assert.equal(tabStrip.hasAttribute("data-dn-depth"), false);
+  assert.equal(
+    window
+      .querySelector('[aria-label="Browser navigation"]')
+      .hasAttribute("data-dn-depth"),
+    false,
+  );
+  assert.equal(
+    window.querySelector('[aria-label="New tab page"]').dataset.dnDepth,
+    "1",
+  );
   assert.equal(
     tabList
       .closest(".web-browser-tabs")

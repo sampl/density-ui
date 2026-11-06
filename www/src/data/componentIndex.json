@@ -457,21 +457,6 @@
     }
   },
   {
-    "id": "mac-traffic-lights",
-    "name": "MacTrafficLights",
-    "category": "Native",
-    "status": "built",
-    "densityDocsUrl": "/docs/components/mac-traffic-lights/",
-    "external": {
-      "shadcn": null,
-      "baseUi": null,
-      "radixPrimitives": null,
-      "radixThemes": null,
-      "mui": null,
-      "antDesign": null
-    }
-  },
-  {
     "id": "map-compass",
     "aliases": ["compass", "bearing", "north"],
     "name": "MapCompass",

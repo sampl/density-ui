@@ -14,7 +14,6 @@ const interactiveComponents = new Set([
   "Dialog",
   "Drawer",
   "Input",
-  "MacTrafficLights",
   "MapCompass",
   "Navigation",
   "NumberInput",

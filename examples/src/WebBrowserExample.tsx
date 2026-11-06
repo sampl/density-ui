@@ -5,7 +5,6 @@ import {
   Input,
   Text,
   ListItem,
-  MacTrafficLights,
   Separator,
   Tabs,
   View,
@@ -125,52 +124,53 @@ export default function WebBrowserExample() {
       role="region"
       padding={false}
       className="web-browser"
-    >
-      <View
-        className="document-tab-strip web-browser-tab-strip"
-        orientation="horizontal"
-        align="center"
-        gap="xs"
-        depth="2"
-        padding={false}
-      >
-        <MacTrafficLights className="web-browser-lights" />
-        <Tabs
-          className="document-tabs web-browser-tabs"
-          listProps={{ "aria-label": "Browser tabs" }}
-          value="new"
-          items={tabs}
-          tabStyle="button"
+      depth="2"
+      osControls="mac"
+      header={
+        <View
+          className="document-tab-strip web-browser-tab-strip"
+          orientation="horizontal"
+          align="center"
           gap="xs"
-          size="md"
           padding={false}
-        />
-        <Button
-          aria-label="New tab"
-          emphasis="ghost-secondary"
-          size="md"
-          square
         >
-          <Plus aria-hidden="true" size={16} />
-        </Button>
-        <Button
-          aria-label="Browser profile"
-          className="web-browser-profile"
-          emphasis="ghost-secondary"
-          padding={false}
-          radius="full"
-          size="md"
-          square
-        >
-          <Avatar
-            alt="Sam Pierce Lolla"
-            fallback="SPL"
-            size="sm"
-            src={profilePhoto}
+          <Tabs
+            className="document-tabs web-browser-tabs"
+            listProps={{ "aria-label": "Browser tabs" }}
+            value="new"
+            items={tabs}
+            tabStyle="button"
+            gap="xs"
+            size="md"
+            padding={false}
           />
-        </Button>
-      </View>
-
+          <Button
+            aria-label="New tab"
+            emphasis="ghost-secondary"
+            size="md"
+            square
+          >
+            <Plus aria-hidden="true" size={16} />
+          </Button>
+          <Button
+            aria-label="Browser profile"
+            className="web-browser-profile"
+            emphasis="ghost-secondary"
+            padding={false}
+            radius="full"
+            size="md"
+            square
+          >
+            <Avatar
+              alt="Sam Pierce Lolla"
+              fallback="SPL"
+              size="sm"
+              src={profilePhoto}
+            />
+          </Button>
+        </View>
+      }
+    >
       <View
         className="web-browser-navigation"
         aria-label="Browser navigation"
@@ -179,7 +179,6 @@ export default function WebBrowserExample() {
         orientation="horizontal"
         align="center"
         gap="xs"
-        depth="1"
         size="md"
         padding={false}
       >

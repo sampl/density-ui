@@ -8,7 +8,7 @@ import {
   Input,
   Legend,
   LineChart,
-  MacTrafficLights,
+  Window,
   MapCompass,
   MapLocationDot,
   Panel,
@@ -35,21 +35,13 @@ export function ThemeSpecimen() {
   const [notifications, setNotifications] = useState(true);
 
   return (
-    <Panel
+    <Window
+      osControls="mac"
+      depth="2"
       className="theme-specimen"
       border="border"
       padding={false}
-      gap="none"
     >
-      <View
-        orientation="horizontal"
-        align="center"
-        padding
-        className="theme-specimen-toolbar"
-      >
-        <MacTrafficLights />
-      </View>
-
       <View className="theme-specimen-body" padding={false} gap="none">
         <View className="theme-specimen-pane" padding={false}>
           <div className="theme-depth-strip" aria-label="Depth surfaces">
@@ -240,6 +232,6 @@ export function ThemeSpecimen() {
           </View>
         </div>
       </View>
-    </Panel>
+    </Window>
   );
 }

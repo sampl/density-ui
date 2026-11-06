@@ -366,8 +366,8 @@
         "description": "A general-purpose action control with a custom label and appearance."
       },
       {
-        "component": "MacTrafficLights",
-        "description": "A macOS-style group of window actions instead of a single dismiss button."
+        "component": "Window",
+        "description": "A desktop window shell with optional macOS or Windows controls."
       }
     ]
   },
@@ -749,23 +749,6 @@
       {
         "component": "Tree",
         "description": "Adds nested hierarchy, expansion, and selection to rows."
-      }
-    ]
-  },
-  "MacTrafficLights": {
-    "props": {
-      "variant": {
-        "renderedAs": {
-          "kind": "attribute",
-          "name": "data-dn-mac-traffic-lights-variant"
-        }
-      }
-    },
-    "requirements": { "props": { "variant": ["renderedAs"] } },
-    "relatedComponents": [
-      {
-        "component": "Close",
-        "description": "A single dismiss control without macOS window styling."
       }
     ]
   },
@@ -1608,11 +1591,41 @@
   },
   "Window": {
     "props": {
+      "osControls": {
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-window-os-controls"
+        }
+      },
+      "trafficLightsColor": {
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-mac-traffic-lights-variant"
+        }
+      },
+      "maximized": {
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-window-maximized"
+        }
+      },
+      "border": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
+      },
+      "depth": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+      },
       "padding": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       }
     },
-    "requirements": { "props": { "padding": ["renderedAs"] } },
+    "requirements": {
+      "props": {
+        "padding": ["renderedAs"],
+        "border": ["renderedAs"],
+        "depth": ["renderedAs"]
+      }
+    },
     "relatedComponents": [
       {
         "component": "Panel",

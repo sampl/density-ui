@@ -19,6 +19,24 @@ import {
 import getComponentDefaultProps from "./componentDefaultProps";
 
 describe("Gallery", () => {
+  it("previews Window-owned OS controls and removes standalone traffic lights", () => {
+    expect(registeredComponentIds).not.toContain("mac-traffic-lights");
+    const rows = getComponentPreviewVariantRows("window");
+    expect(
+      rows
+        .find((row) => row.label === "osControls")
+        ?.values.map((value) => value.props.osControls),
+    ).toEqual(["none", "mac", "windows"]);
+    expect(
+      rows
+        .find((row) => row.label === "maximized")
+        ?.values.every((value) => value.props.osControls === "windows"),
+    ).toBe(true);
+    expect(
+      rows.find((row) => row.label === "Tall header")?.values,
+    ).toHaveLength(2);
+  });
+
   it("gives slider variants a readable width that fits narrow containers", () => {
     window.location.hash = "#slider";
     const { container } = render(<Gallery />);

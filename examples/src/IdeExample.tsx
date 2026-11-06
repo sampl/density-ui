@@ -8,7 +8,7 @@ import {
   Input,
   ListItem,
   Text,
-  MacTrafficLights,
+  Window,
   Tabs,
   Panel,
   ResizeRail,
@@ -444,14 +444,10 @@ export default function IdeExample() {
     }
   };
   return (
-    <Panel
-      border="border"
-      gap="none"
-      padding={false}
-      style={styles.shell}
-      aria-label="IDE command example"
-    >
-      <View layout="grid" padding={false} gap="none" style={styles.shellLayout}>
+    <Window
+      osControls="mac"
+      depth="3"
+      header={
         <Toolbar
           aria-label="IDE toolbar"
           depth="3"
@@ -459,7 +455,6 @@ export default function IdeExample() {
           style={styles.windowToolbar}
           childrenStart={
             <>
-              <MacTrafficLights />
               <Button
                 type="button"
                 emphasis="ghost-primary"
@@ -547,6 +542,13 @@ export default function IdeExample() {
             </>
           }
         />
+      }
+      border="border"
+      padding={false}
+      style={styles.shell}
+      aria-label="IDE command example"
+    >
+      <View layout="grid" padding={false} gap="none" style={styles.shellLayout}>
         <View layout="grid" padding={false} gap="none" style={styles.workspace}>
           <Toolbar
             role="navigation"
@@ -1238,7 +1240,7 @@ export default function IdeExample() {
           />
         </Panel>
       </View>
-    </Panel>
+    </Window>
   );
 }
 
@@ -1247,7 +1249,7 @@ const styles = {
     width: "auto",
   },
   shellLayout: {
-    gridTemplateRows: "auto minmax(0, 1fr) auto",
+    gridTemplateRows: "minmax(0, 1fr) auto",
     flex: "1 1 auto",
     minHeight: 0,
   },

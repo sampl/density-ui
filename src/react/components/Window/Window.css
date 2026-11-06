@@ -4,24 +4,126 @@
  */
 
 .dn-base-ui-window {
-  display: flex;
   font-family: var(--dn-font-family);
   min-height: 14rem;
   overflow: hidden;
-  padding: calc(
-    var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor)
-  );
   position: relative;
-  width: 100%;
 }
 
-.dn-base-ui-window[data-dn-padding="false"] {
+.dn-base-ui-window-header {
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: 32px;
+}
+
+.dn-base-ui-window-header-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.dn-base-ui-window-body {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.dn-base-ui-window-controls {
+  flex: 0 0 auto;
+}
+
+.dn-base-ui-window-controls-mac {
+  margin: var(--dn-size-current-gap);
+}
+
+/* macOS traffic-light controls retain their distinct circular anatomy. */
+/* Match macOS 26 geometry in CSS pixels, independent of density or font size. */
+
+.dn-base-ui-window-controls-mac {
+  align-items: center;
+  display: inline-flex;
+  gap: 9px;
+}
+
+.dn-base-ui-mac-traffic-light {
+  appearance: none;
+  border: 1px solid;
+  border-radius: 999px;
+  box-sizing: border-box;
+  cursor: default;
+  display: block;
+  flex: 0 0 auto;
+  height: 14px;
+  min-height: 14px;
+  min-width: 14px;
   padding: 0;
+  width: 14px;
 }
 
-.dn-base-ui-window-dismiss {
-  position: absolute;
-  top: var(--dn-size-current-gap);
-  right: var(--dn-size-current-gap);
-  z-index: 1;
+.dn-base-ui-mac-traffic-light[data-dn-mac-traffic-light="close"] {
+  background: var(--dn-color-mac-traffic-close);
+  border-color: var(--dn-color-mac-traffic-close-border);
+}
+
+.dn-base-ui-mac-traffic-light[data-dn-mac-traffic-light="minimize"] {
+  background: var(--dn-color-mac-traffic-minimize);
+  border-color: var(--dn-color-mac-traffic-minimize-border);
+}
+
+.dn-base-ui-mac-traffic-light[data-dn-mac-traffic-light="zoom"] {
+  background: var(--dn-color-mac-traffic-zoom);
+  border-color: var(--dn-color-mac-traffic-zoom-border);
+}
+
+.dn-base-ui-mac-traffic-light[data-dn-mac-traffic-light-variant="gray"] {
+  background: var(--dn-color-depth-3);
+  border-color: var(--dn-color-border);
+}
+
+.dn-base-ui-window-controls-windows {
+  align-self: flex-start;
+  display: flex;
+}
+
+/* Windows caption controls keep native pixel geometry rather than density sizing. */
+.dn-base-ui-window-caption-button {
+  align-items: center;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  cursor: default;
+  display: flex;
+  flex: 0 0 46px;
+  height: 32px;
+  justify-content: center;
+  padding: 0;
+  width: 46px;
+}
+
+.dn-base-ui-window-caption-button:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.dn-base-ui-window-caption-button:active {
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+/* Native caption close states stay recognizable across Density themes. */
+/* stylelint-disable density/no-rogue-tokens -- Windows caption state colors are independent of the app theme. */
+.dn-base-ui-window-caption-button[data-dn-window-action="close"]:hover {
+  background: #e81123;
+  color: #fff;
+}
+
+.dn-base-ui-window-caption-button[data-dn-window-action="close"]:active {
+  background: #f1707a;
+  color: #000;
+}
+
+/* stylelint-enable density/no-rogue-tokens */
+
+.dn-base-ui-window-controls button:focus-visible {
+  outline: 1px solid var(--dn-color-focus);
+  outline-offset: -1px;
 }

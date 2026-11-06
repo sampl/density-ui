@@ -74,6 +74,8 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 
 ## Migrating older checkouts
 
+- Replace standalone `MacTrafficLights` with Window’s `osControls="mac"`; choose gray lights with `trafficLightsColor="gray"`. Replace Window’s `dismissable`/`onDismiss` with `osControls` and `onClose`. Window owns OS controls, accepts header content, and applies padding only around its body.
+
 - Replace Table's boolean `cellPadding` with the shared padding scale: `"none"` replaces `false`, and `"md"` replaces `true`. Tree's new `rowPadding` uses the same scale, defaulting to `"md"`; row and cell insets scale with the component size.
 - Replace Pagination's `showNumbers` with `paginationStyle`: use `"numberList"` for numbered buttons, `"textLabel"` for the default page label, or `"dots"` for a window of up to ten page dots. The old prop has been removed.
 - Replace Pagination's `showFirstLast` with `arrowStyle`: use `"prevNext"` for the default previous and next buttons, `"prevNextFirstLast"` to include first and last buttons, or `"none"` to hide arrows. The old prop has been removed.

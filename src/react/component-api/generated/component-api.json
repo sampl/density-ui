@@ -1128,8 +1128,8 @@
           "description": "A general-purpose action control with a custom label and appearance."
         },
         {
-          "component": "MacTrafficLights",
-          "description": "A macOS-style group of window actions instead of a single dismiss button."
+          "component": "Window",
+          "description": "A desktop window shell with optional macOS or Windows controls."
         }
       ]
     },
@@ -2128,62 +2128,6 @@
         {
           "component": "Tree",
           "description": "Adds nested hierarchy, expansion, and selection to rows."
-        }
-      ]
-    },
-    {
-      "name": "MacTrafficLights",
-      "props": [
-        {
-          "name": "closeLabel",
-          "required": false,
-          "type": "string",
-          "defaultValue": "\"Close\""
-        },
-        {
-          "name": "minimizeLabel",
-          "required": false,
-          "type": "string",
-          "defaultValue": "\"Minimize\""
-        },
-        {
-          "name": "onClose",
-          "required": false,
-          "type": "React.MouseEventHandler<HTMLButtonElement>"
-        },
-        {
-          "name": "onMinimize",
-          "required": false,
-          "type": "React.MouseEventHandler<HTMLButtonElement>"
-        },
-        {
-          "name": "onZoom",
-          "required": false,
-          "type": "React.MouseEventHandler<HTMLButtonElement>"
-        },
-        {
-          "name": "variant",
-          "required": false,
-          "type": "MacTrafficLightsVariant",
-          "values": ["color", "gray"],
-          "defaultValue": "\"color\"",
-          "renderedAs": {
-            "kind": "attribute",
-            "name": "data-dn-mac-traffic-lights-variant"
-          }
-        },
-        {
-          "name": "zoomLabel",
-          "required": false,
-          "type": "string",
-          "defaultValue": "\"Zoom\""
-        }
-      ],
-      "passthrough": { "sources": ["native"] },
-      "relatedComponents": [
-        {
-          "component": "Close",
-          "description": "A single dismiss control without macOS window styling."
         }
       ]
     },
@@ -4619,13 +4563,82 @@
       "name": "Window",
       "props": [
         {
-          "name": "dismissable",
+          "name": "border",
+          "required": false,
+          "type": "\"none\" | \"border\"",
+          "values": ["none", "border"],
+          "defaultValue": "\"border\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
+        },
+        {
+          "name": "closeLabel",
+          "required": false,
+          "type": "string",
+          "defaultValue": "\"Close\""
+        },
+        {
+          "name": "depth",
+          "required": false,
+          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
+          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "defaultValue": "\"1\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+        },
+        { "name": "header", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "maximized",
           "required": false,
           "type": "boolean",
           "values": ["false", "true"],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "renderedAs": {
+            "kind": "attribute",
+            "name": "data-dn-window-maximized"
+          }
         },
-        { "name": "onDismiss", "required": false, "type": "() => void" },
+        {
+          "name": "maximizeLabel",
+          "required": false,
+          "type": "string",
+          "defaultValue": "\"Maximize\""
+        },
+        {
+          "name": "minimizeLabel",
+          "required": false,
+          "type": "string",
+          "defaultValue": "\"Minimize\""
+        },
+        {
+          "name": "onClose",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement>"
+        },
+        {
+          "name": "onMaximize",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement>"
+        },
+        {
+          "name": "onMinimize",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement>"
+        },
+        {
+          "name": "onZoom",
+          "required": false,
+          "type": "React.MouseEventHandler<HTMLButtonElement>"
+        },
+        {
+          "name": "osControls",
+          "required": false,
+          "type": "WindowOsControls",
+          "values": ["none", "mac", "windows"],
+          "defaultValue": "\"none\"",
+          "renderedAs": {
+            "kind": "attribute",
+            "name": "data-dn-window-os-controls"
+          }
+        },
         {
           "name": "padding",
           "required": false,
@@ -4633,6 +4646,29 @@
           "values": ["false", "true"],
           "defaultValue": "true",
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        {
+          "name": "restoreLabel",
+          "required": false,
+          "type": "string",
+          "defaultValue": "\"Restore\""
+        },
+        {
+          "name": "trafficLightsColor",
+          "required": false,
+          "type": "WindowTrafficLightsColor",
+          "values": ["color", "gray"],
+          "defaultValue": "\"color\"",
+          "renderedAs": {
+            "kind": "attribute",
+            "name": "data-dn-mac-traffic-lights-variant"
+          }
+        },
+        {
+          "name": "zoomLabel",
+          "required": false,
+          "type": "string",
+          "defaultValue": "\"Zoom\""
         }
       ],
       "passthrough": { "sources": ["native"] },
@@ -4789,24 +4825,6 @@
     },
     {
       "code": "function-or-object-prop",
-      "component": "MacTrafficLights",
-      "prop": "onClose",
-      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
-    },
-    {
-      "code": "function-or-object-prop",
-      "component": "MacTrafficLights",
-      "prop": "onMinimize",
-      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
-    },
-    {
-      "code": "function-or-object-prop",
-      "component": "MacTrafficLights",
-      "prop": "onZoom",
-      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
-    },
-    {
-      "code": "function-or-object-prop",
       "component": "MapCompass",
       "prop": "onRotate",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
@@ -4814,7 +4832,25 @@
     {
       "code": "function-or-object-prop",
       "component": "Window",
-      "prop": "onDismiss",
+      "prop": "onClose",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Window",
+      "prop": "onMinimize",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Window",
+      "prop": "onZoom",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Window",
+      "prop": "onMaximize",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     },
     {

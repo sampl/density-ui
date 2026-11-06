@@ -4,9 +4,8 @@
   min-height: 40rem;
 }
 
-.web-browser .web-browser-lights {
-  flex: none;
-  margin-inline: 0.2rem clamp(0.4rem, 1.5cqi, 1.15rem);
+.web-browser .web-browser-tab-strip {
+  background: transparent;
 }
 
 .web-browser-tabs {

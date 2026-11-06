@@ -220,12 +220,6 @@ export type {
   SpinnerProps,
   SpinnerSize,
 } from "./components/Spinner/Spinner";
-export { MacTrafficLights } from "./components/MacTrafficLights/MacTrafficLights";
-export type {
-  MacTrafficLightAction,
-  MacTrafficLightsProps,
-  MacTrafficLightsVariant,
-} from "./components/MacTrafficLights/MacTrafficLights";
 export { MapCompass } from "./components/MapCompass/MapCompass";
 export type { MapCompassProps } from "./components/MapCompass/MapCompass";
 export { MapLocationDot } from "./components/MapLocationDot/MapLocationDot";
@@ -233,7 +227,14 @@ export type { MapLocationDotProps } from "./components/MapLocationDot/MapLocatio
 export { MapScale } from "./components/MapScale/MapScale";
 export type { MapScaleProps } from "./components/MapScale/MapScale";
 export { Window } from "./components/Window/Window";
-export type { WindowPadding, WindowProps } from "./components/Window/Window";
+export type {
+  WindowBorder,
+  WindowDepth,
+  WindowOsControls,
+  WindowPadding,
+  WindowProps,
+  WindowTrafficLightsColor,
+} from "./components/Window/Window";
 export { Tabs } from "./components/Tabs/Tabs";
 export type { TabsItem, TabsProps, TabsTabStyle } from "./components/Tabs/Tabs";
 export { Navigation } from "./components/Navigation/Navigation";
