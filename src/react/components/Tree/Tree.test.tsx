@@ -173,20 +173,6 @@ describe("Tree", () => {
     );
   });
 
-  it("uses step-down color for standalone slot icons", () => {
-    const styles = readFileSync("./src/react/components/Tree/Tree.css", "utf8");
-    expect(styles).toMatch(
-      /\.dn-base-ui-tree-start > svg,\s*\.dn-base-ui-tree-end > svg\s*\{[^}]*color: var\(--dn-color-text-step-down\);/s,
-    );
-  });
-
-  it("keeps primary chevrons and standalone icons legible on their filled rows", () => {
-    const styles = readFileSync("./src/react/components/Tree/Tree.css", "utf8");
-    expect(styles).toMatch(
-      /\.dn-base-ui-tree-row\[data-dn-emphasis="primary"\]\s+:is\(\s*\.dn-base-ui-tree-chevron-icon,\s*\.dn-base-ui-tree-start > svg,\s*\.dn-base-ui-tree-end > svg\s*\)\s*\{[^}]*color:\s*currentColor;/s,
-    );
-  });
-
   it("keeps primary selected rows on their contrasting selected surface", () => {
     const styles = readFileSync("./src/react/components/Tree/Tree.css", "utf8");
     expect(styles).toMatch(
@@ -275,11 +261,9 @@ describe("Tree", () => {
     expect(branch.hasAttribute("data-selected")).toBe(false);
   });
 
-  it("steps down chevron color and retains disabled row opacity", () => {
+  it("retains disabled row opacity", () => {
     const styles = readFileSync("./src/react/components/Tree/Tree.css", "utf8");
-    expect(styles).toMatch(
-      /\.dn-base-ui-tree-chevron-icon\s*\{[^}]*color:\s*var\(--dn-color-text-step-down\);/s,
-    );
+
     expect(styles).toMatch(
       /\.dn-base-ui-tree-item\[data-disabled\]\s+\.dn-base-ui-tree-row\s*\{[^}]*opacity:\s*0\.5;/s,
     );

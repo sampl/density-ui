@@ -242,7 +242,7 @@ describe("ScrollArea", () => {
     await waitFor(() => {
       expect(
         getByRole("button", { name: "Return to bottom" }).querySelector(
-          "svg.dn-base-ui-standalone-chevron",
+          "svg.dn-supporting-icon",
         ),
       ).not.toBeNull();
     });

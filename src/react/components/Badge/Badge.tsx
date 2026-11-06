@@ -5,6 +5,7 @@ import type {
   DensityHoverVisibility,
   DensitySize,
 } from "../../../core/index";
+import "../../shared/icons/supporting-icons.css";
 import "./Badge.css";
 import { Close } from "../Close/Close";
 
@@ -66,11 +67,15 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
         {...badgeProps}
       >
         {hasStart ? (
-          <span className="dn-base-ui-badge-start">{childrenStart}</span>
+          <span className="dn-base-ui-badge-start dn-supporting-icon-slot">
+            {childrenStart}
+          </span>
         ) : null}
         {children}
         {hasEnd ? (
-          <span className="dn-base-ui-badge-end">{childrenEnd}</span>
+          <span className="dn-base-ui-badge-end dn-supporting-icon-slot">
+            {childrenEnd}
+          </span>
         ) : null}
         {dismissable ? (
           <Close

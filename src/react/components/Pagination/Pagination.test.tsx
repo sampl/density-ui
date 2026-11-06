@@ -151,7 +151,7 @@ describe("Pagination", () => {
         <>
           <style>
             {readFileSync(
-              "src/react/shared/icons/standalone-chevron.css",
+              "src/react/shared/icons/supporting-icons.css",
               "utf8",
             )}
           </style>
@@ -299,9 +299,7 @@ describe("Pagination", () => {
       />,
     );
 
-    expect(
-      container.querySelectorAll(".dn-base-ui-standalone-chevron"),
-    ).toHaveLength(4);
+    expect(container.querySelectorAll(".dn-supporting-icon")).toHaveLength(4);
     for (const name of [
       "First page",
       "Previous page",
@@ -311,21 +309,10 @@ describe("Pagination", () => {
       expect(
         screen
           .getByRole("button", { name })
-          .querySelector("svg.dn-base-ui-standalone-chevron")
+          .querySelector("svg.dn-supporting-icon")
           ?.getAttribute("aria-hidden"),
       ).toBe("true");
     }
-
-    const styles = readFileSync(
-      "./src/react/shared/icons/standalone-chevron.css",
-      "utf8",
-    );
-    expect(styles).toMatch(
-      /\.dn-base-ui-standalone-chevron\s*\{[^}]*color:\s*var\(--dn-color-text-step-down\);/s,
-    );
-    expect(styles).toMatch(
-      /:is\(\[data-dn-emphasis="primary"\], :disabled, \[data-disabled\]\)\s*>\s*\.dn-base-ui-standalone-chevron\s*\{[^}]*color:\s*currentColor;/s,
-    );
   });
 
   it.each([

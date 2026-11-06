@@ -1,0 +1,63 @@
+/* Only direct slot SVGs and explicit indicators participate. Nested controls
+   keep their own icon colors, and ordinary Button content keeps its foreground. */
+.dn-supporting-icon,
+.dn-supporting-icon-slot > svg {
+  color: var(--dn-color-text-step-down);
+}
+
+.dn-base-ui-button:is([data-dn-emphasis="primary"], :disabled, [data-disabled])
+  > .dn-supporting-icon,
+.dn-base-ui-select-trigger:is(
+    [data-dn-emphasis="primary"],
+    :disabled,
+    [data-disabled]
+  )
+  > .dn-supporting-icon-slot
+  > .dn-base-ui-select-icon
+  > .dn-supporting-icon,
+.dn-base-ui-navigation-control[aria-disabled="true"]
+  > .dn-supporting-icon-slot
+  > svg,
+.dn-base-ui-tree-row[data-dn-emphasis="primary"]
+  > .dn-supporting-icon-slot
+  > svg,
+.dn-base-ui-tree-row[data-dn-emphasis="primary"]
+  > .dn-base-ui-tree-chevron
+  > .dn-supporting-icon {
+  color: currentColor;
+}
+
+/* Badge's inherited and explicit emphasis follow its foreground cascade. */
+:where([data-dn-emphasis="primary"])
+  .dn-base-ui-badge
+  > .dn-supporting-icon-slot
+  > svg,
+.dn-base-ui-badge[data-dn-emphasis="primary"] > .dn-supporting-icon-slot > svg {
+  color: currentColor;
+}
+
+:where(
+    [data-dn-emphasis="secondary"],
+    [data-dn-emphasis="outline"],
+    [data-dn-emphasis^="ghost"]
+  )
+  .dn-base-ui-badge
+  > .dn-supporting-icon-slot
+  > svg,
+.dn-base-ui-badge:is(
+    [data-dn-emphasis="secondary"],
+    [data-dn-emphasis="outline"],
+    [data-dn-emphasis^="ghost"]
+  )
+  > .dn-supporting-icon-slot
+  > svg {
+  color: var(--dn-color-text-step-down);
+}
+
+/* Small disclosure indicators are separate from color policy. Standalone
+   Pagination and ScrollArea indicators retain ChevronRight's 16px geometry. */
+.dn-indicator-sm {
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+}

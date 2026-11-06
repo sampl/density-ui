@@ -5,6 +5,7 @@ import { Field, type FieldOrientation } from "../Field/Field";
 import { ChevronRight } from "../../shared/icons/ChevronRight";
 import { ListItem } from "../ListItem/ListItem";
 import { Text } from "../Text/Text";
+import "../../shared/icons/supporting-icons.css";
 import "./Select.css";
 import "../../shared/overlayMotion.css";
 
@@ -41,7 +42,9 @@ export type SelectProps = Omit<
   size?: SelectButtonSize;
 };
 
-const defaultSelectIcon = <ChevronRight className="dn-base-ui-select-caret" />;
+const defaultSelectIcon = (
+  <ChevronRight className="dn-base-ui-select-caret dn-supporting-icon dn-indicator-sm" />
+);
 
 export const Select = (props: SelectProps) => {
   const {

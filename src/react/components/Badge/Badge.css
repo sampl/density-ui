@@ -27,7 +27,6 @@
 
 .dn-base-ui-badge-start > svg,
 .dn-base-ui-badge-end > svg {
-  color: currentColor;
   display: block;
   flex: 0 0 auto;
   height: 1em;

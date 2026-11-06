@@ -142,12 +142,8 @@
 }
 
 .dn-base-ui-tree-chevron-icon {
-  color: var(--dn-color-text-step-down);
-  display: block;
-  height: 0.75rem;
   transform: rotate(0deg);
   transition: transform 150ms ease;
-  width: 0.75rem;
 }
 
 .dn-base-ui-tree-row > .dn-base-ui-tree-chevron--hidden {
@@ -186,18 +182,4 @@
 
 .dn-base-ui-tree-end {
   margin-inline-start: auto;
-}
-
-.dn-base-ui-tree-start > svg,
-.dn-base-ui-tree-end > svg {
-  color: var(--dn-color-text-step-down);
-}
-
-.dn-base-ui-tree-row[data-dn-emphasis="primary"]
-  :is(
-    .dn-base-ui-tree-chevron-icon,
-    .dn-base-ui-tree-start > svg,
-    .dn-base-ui-tree-end > svg
-  ) {
-  color: currentColor;
 }

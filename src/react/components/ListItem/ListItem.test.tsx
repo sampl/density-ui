@@ -9,12 +9,6 @@ const listItemStyles = readFileSync(
 );
 
 describe("ListItem", () => {
-  it("steps down standalone icons in both slots", () => {
-    expect(listItemStyles).toMatch(
-      /\.dn-base-ui-list-item-start > svg,\s*\.dn-base-ui-list-item-end > svg\s*\{[^}]*color: var\(--dn-color-text-step-down\);/s,
-    );
-  });
-
   it.each(["disabled", "data-disabled"])(
     "keeps %s subtitle text in the disabled foreground",
     (attribute) => {

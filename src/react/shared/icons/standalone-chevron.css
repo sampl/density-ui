@@ -1,8 +1,0 @@
-.dn-base-ui-standalone-chevron {
-  color: var(--dn-color-text-step-down);
-}
-
-:is([data-dn-emphasis="primary"], :disabled, [data-disabled])
-  > .dn-base-ui-standalone-chevron {
-  color: currentColor;
-}

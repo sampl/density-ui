@@ -5,6 +5,7 @@ import type {
   DensitySize,
 } from "../../../core/index";
 import * as React from "react";
+import "../../shared/icons/supporting-icons.css";
 import "./Navigation.css";
 
 export type NavigationOrientation = "horizontal" | "vertical";
@@ -53,11 +54,15 @@ const getItemControlClassName = (item: NavigationItem) => {
 const renderItemContent = (item: NavigationItem) => (
   <>
     {item.childrenStart != null ? (
-      <span className="dn-base-ui-navigation-start">{item.childrenStart}</span>
+      <span className="dn-base-ui-navigation-start dn-supporting-icon-slot">
+        {item.childrenStart}
+      </span>
     ) : null}
     <span className="dn-base-ui-navigation-label">{item.label}</span>
     {item.childrenEnd != null ? (
-      <span className="dn-base-ui-navigation-end">{item.childrenEnd}</span>
+      <span className="dn-base-ui-navigation-end dn-supporting-icon-slot">
+        {item.childrenEnd}
+      </span>
     ) : null}
   </>
 );

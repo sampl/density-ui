@@ -6,6 +6,7 @@ import type {
   DensityRadius,
   DensitySize,
 } from "../../../core/index";
+import "../../shared/icons/supporting-icons.css";
 import "./ListItem.css";
 
 // ListItem is the shared row anatomy for button-like controls that need more than
@@ -90,7 +91,9 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
         data-dn-reveal=""
       >
         {childrenStart != null ? (
-          <span className="dn-base-ui-list-item-start">{childrenStart}</span>
+          <span className="dn-base-ui-list-item-start dn-supporting-icon-slot">
+            {childrenStart}
+          </span>
         ) : null}
         <span className="dn-base-ui-list-item-content">
           <span className="dn-base-ui-list-item-title">{title}</span>
@@ -99,7 +102,9 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
           ) : null}
         </span>
         {childrenEnd != null ? (
-          <span className="dn-base-ui-list-item-end">{childrenEnd}</span>
+          <span className="dn-base-ui-list-item-end dn-supporting-icon-slot">
+            {childrenEnd}
+          </span>
         ) : null}
       </Component>
     );

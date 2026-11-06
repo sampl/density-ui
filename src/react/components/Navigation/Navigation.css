@@ -117,9 +117,3 @@
   justify-content: center;
   min-width: 0;
 }
-
-.dn-base-ui-navigation-control:not([aria-disabled="true"])
-  > :is(.dn-base-ui-navigation-start, .dn-base-ui-navigation-end)
-  > svg {
-  color: var(--dn-color-text-step-down);
-}

@@ -11,6 +11,7 @@ import type {
   DensityRowPadding,
   DensitySize,
 } from "../../../core/index";
+import "../../shared/icons/supporting-icons.css";
 import "./Tree.css";
 import { ChevronRight } from "../../shared/icons/ChevronRight";
 import { getRowPaddingStyle } from "../../shared/rowPadding";
@@ -160,7 +161,7 @@ function TreeRows(props: {
                 aria-label={expanded ? "Collapse" : "Expand"}
               >
                 {chevronPosition === "none" ? null : (
-                  <ChevronRight className="dn-base-ui-tree-chevron-icon" />
+                  <ChevronRight className="dn-base-ui-tree-chevron-icon dn-supporting-icon dn-indicator-sm" />
                 )}
               </AriaButton>
             ) : chevronPosition !== "none" ? (
@@ -171,7 +172,7 @@ function TreeRows(props: {
             ) : null}
             {item.childrenStart != null ? (
               <span
-                className="dn-base-ui-tree-start"
+                className="dn-base-ui-tree-start dn-supporting-icon-slot"
                 onClick={(event) => event.stopPropagation()}
               >
                 {item.childrenStart}
@@ -180,7 +181,7 @@ function TreeRows(props: {
             <span className="dn-base-ui-tree-label">{item.label}</span>
             {item.childrenEnd != null ? (
               <span
-                className="dn-base-ui-tree-end"
+                className="dn-base-ui-tree-end dn-supporting-icon-slot"
                 onClick={(event) => event.stopPropagation()}
               >
                 {item.childrenEnd}
@@ -192,7 +193,7 @@ function TreeRows(props: {
                 className="dn-base-ui-tree-chevron dn-base-ui-tree-chevron--end"
                 aria-label={expanded ? "Collapse" : "Expand"}
               >
-                <ChevronRight className="dn-base-ui-tree-chevron-icon" />
+                <ChevronRight className="dn-base-ui-tree-chevron-icon dn-supporting-icon dn-indicator-sm" />
               </AriaButton>
             ) : null}
           </div>

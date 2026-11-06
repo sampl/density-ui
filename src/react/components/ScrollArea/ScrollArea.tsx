@@ -5,7 +5,7 @@ import type { DensityDepth } from "../../../core/index";
 import { Button } from "../Button/Button";
 import { Fade } from "../Fade/Fade";
 import { ChevronRight } from "../../shared/icons/ChevronRight";
-import "../../shared/icons/standalone-chevron.css";
+import "../../shared/icons/supporting-icons.css";
 import "./ScrollArea.css";
 
 export type ScrollAreaOrientation = "vertical" | "horizontal" | "both";
@@ -163,7 +163,7 @@ export function ScrollArea({
           radius="full"
           square
         >
-          <ChevronRight className="dn-base-ui-scroll-area-return-to-bottom-icon dn-base-ui-standalone-chevron" />
+          <ChevronRight className="dn-base-ui-scroll-area-return-to-bottom-icon dn-supporting-icon" />
         </Button>
       ) : null}
       {showVerticalScrollbar && (

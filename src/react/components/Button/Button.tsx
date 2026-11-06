@@ -9,6 +9,7 @@ import type {
   DensityPadding,
   DensitySize,
 } from "../../../core/index";
+import "../../shared/icons/supporting-icons.css";
 import "./Button.css";
 import { Spinner } from "../Spinner/Spinner";
 import { ChevronRight } from "../../shared/icons/ChevronRight";
@@ -102,7 +103,7 @@ export const Button = React.forwardRef<
         children
       )}
       {showChevron && !(working && square) && (
-        <ChevronRight className="dn-base-ui-button-chevron" />
+        <ChevronRight className="dn-base-ui-button-chevron dn-supporting-icon dn-indicator-sm" />
       )}
     </BaseButton>
   );
