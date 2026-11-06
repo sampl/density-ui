@@ -44,7 +44,7 @@
 }
 
 .dn-base-ui-combobox-empty-message {
-  color: var(--dn-color-text-secondary);
+  color: var(--dn-color-text-tertiary);
   font-size: var(--dn-size-current-font);
   line-height: var(--dn-size-current-line);
   padding: calc(var(--dn-size-current-gap) * 0.75)

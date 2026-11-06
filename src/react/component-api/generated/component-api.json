@@ -1210,6 +1210,14 @@
       "name": "Command",
       "props": [
         {
+          "name": "backdrop",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true",
+          "description": "Shows the viewport backdrop by default. Disabling it keeps the command palette modal."
+        },
+        {
           "name": "depth",
           "required": false,
           "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
@@ -3590,6 +3598,19 @@
     {
       "name": "Spinner",
       "props": [
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "SpinnerEmphasis",
+          "values": [
+            "primary",
+            "secondary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "description": "Sets neutral spinner and label contrast. Omit to retain the accent indicator.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
         { "name": "label", "required": false, "type": "React.ReactNode" },
         {
           "name": "orientation",
@@ -4308,6 +4329,26 @@
           "values": ["false", "true"],
           "defaultValue": "true",
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        {
+          "name": "radius",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\" | \"full\"",
+          "values": [
+            "2xs",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xl",
+            "3xl",
+            "none",
+            "full"
+          ],
+          "defaultValue": "\"sm\"",
+          "description": "Applies the Density corner radius; defaults to small.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
         },
         {
           "name": "trigger",

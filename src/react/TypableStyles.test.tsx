@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Input, Textarea } from "./index";
+import { Input, NumberInput, Textarea } from "./index";
 
 const darkFilledTreatmentCases = [
   ["primary", "input", "Dark primary input"],
@@ -20,6 +20,38 @@ beforeAll(() => {
 });
 
 describe("typable styles", () => {
+  it("keeps framed text and number inputs to one flush focus outline", () => {
+    render(
+      <>
+        <Input
+          aria-label="Search"
+          value=""
+          onChange={() => {}}
+          childrenStart="Find"
+        />
+        <NumberInput
+          label="Width"
+          value={12}
+          onValueChange={() => {}}
+          childrenEnd="px"
+        />
+      </>,
+    );
+    for (const name of ["Search", "Width"]) {
+      expect(
+        screen
+          .getByRole("textbox", { name })
+          .closest(".dn-base-ui-input-frame"),
+      ).toBeTruthy();
+    }
+    const styles = readFileSync("src/react/shared/InputFrame.css", "utf8");
+    const focus = styles.match(
+      /\.dn-base-ui-input-frame:has\(> input:focus-visible\)\s*\{([^}]+)\}/,
+    )?.[1];
+    expect(focus).toContain("outline: 1px solid var(--dn-color-focus)");
+    expect(focus).toContain("outline-offset: 0");
+    expect(focus).not.toContain("--dn-typable-border:");
+  });
   it("uses primary fallbacks and leaves emphasis aliases inheritable", () => {
     const typableCss = readFileSync("src/core/styles/typable.css", "utf8");
     const typableBaseRule = typableCss.split(

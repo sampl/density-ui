@@ -11,7 +11,7 @@
 - Built-in titles use Text’s title typography. Subtitles wrap below the title and use ListItem’s smaller, lower-contrast styling. The entire text remains clickable.
 - Custom content owns its layout and typography, with no automatic title or subtitle treatment. Accessible names and descriptions can be supplied independently of that content.
 - The entire card is clickable and keyboard focusable. Space toggles it. Indicators are hidden by default and can be shown for the whole group.
-- Size and gap inherit the current Density scope. Depth sets each card's themed surface. Selected cards retain their surface under a translucent highlight, and keyboard focus has a separate perimeter ring.
+- Size and gap inherit the current Density scope. Depth sets each card's themed surface. Selected cards retain their surface under a translucent highlight and a stable two-pixel accent perimeter. Hover subtly strengthens the unselected border without changing the surface; keyboard focus has a separate one-pixel flush perimeter ring.
 - Cards fill equal-width columns and equal-height rows, across then down in item order. Rows defaults to one, with columns calculated from the item count. Invalid row counts use one row.
 - Controlled values, disabled selections, field labels, hints, errors, native form submission, and read-only state follow the checkbox group behavior. Item form settings can override shared defaults. Shared disabled and read-only states apply to every card.
 - Debug mode colors card content, indicators, and outlines red.

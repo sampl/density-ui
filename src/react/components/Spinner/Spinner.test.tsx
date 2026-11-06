@@ -3,6 +3,16 @@ import { render, screen } from "@testing-library/react";
 import { Spinner } from "../../index";
 
 describe("Spinner", () => {
+  it("exposes an explicit emphasis without changing the default", () => {
+    const { container, rerender } = render(<Spinner />);
+    expect(container.firstElementChild?.hasAttribute("data-dn-emphasis")).toBe(
+      false,
+    );
+    rerender(<Spinner emphasis="ghost-tertiary" />);
+    expect(container.firstElementChild?.getAttribute("data-dn-emphasis")).toBe(
+      "ghost-tertiary",
+    );
+  });
   it("is hidden from assistive technology when unlabeled", () => {
     const { container } = render(<Spinner />);
 

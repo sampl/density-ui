@@ -49,6 +49,7 @@ export type CommandProps = {
   size?: CommandItemSize;
   depth?: CommandDepth;
   padding?: CommandPadding;
+  backdrop?: boolean;
 };
 
 const getSearchText = (value: React.ReactNode): string => {
@@ -95,6 +96,7 @@ export const Command = (props: CommandProps) => {
     size,
     depth = "1",
     padding = true,
+    backdrop = true,
   } = props;
   const filteredGroups = items
     .map((group) => ({
@@ -110,7 +112,9 @@ export const Command = (props: CommandProps) => {
     <BaseDialog.Root open={open} onOpenChange={onOpenChange}>
       {trigger != null ? <BaseDialog.Trigger render={trigger} /> : null}
       <BaseDialog.Portal>
-        <BaseDialog.Backdrop className="dn-base-ui-command-backdrop dn-overlay-motion dn-overlay-motion-backdrop" />
+        {backdrop && (
+          <BaseDialog.Backdrop className="dn-base-ui-command-backdrop dn-overlay-motion dn-overlay-motion-backdrop" />
+        )}
         <BaseDialog.Popup
           className="dn-base-ui-dialog-popup dn-base-ui-command-popup dn-overlay-motion dn-overlay-motion-modal"
           data-dn-depth={depth}

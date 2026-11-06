@@ -24,10 +24,34 @@
   animation: dn-base-ui-spinner-spin 720ms linear infinite;
 }
 
+.dn-base-ui-spinner[data-dn-emphasis="primary"] {
+  color: var(--dn-color-text);
+}
+
+.dn-base-ui-spinner:is(
+  [data-dn-emphasis="secondary"],
+  [data-dn-emphasis="ghost-secondary"]
+) {
+  color: var(--dn-color-text-secondary);
+}
+
+.dn-base-ui-spinner[data-dn-emphasis="ghost-tertiary"] {
+  color: var(--dn-color-text-tertiary);
+}
+
+.dn-base-ui-spinner[data-dn-emphasis] .dn-base-ui-spinner-indicator {
+  border-top-color: currentColor;
+}
+
+.dn-base-ui-spinner[data-dn-emphasis] .dn-base-ui-spinner-label {
+  color: inherit;
+}
+
 .dn-base-ui-spinner-label {
   color: var(--dn-color-text-secondary);
 }
 
+:where([data-dn-debug-mode]) .dn-base-ui-spinner[data-dn-emphasis],
 :where([data-dn-debug-mode]) .dn-base-ui-spinner-label {
   color: var(--dn-color-debug);
 }

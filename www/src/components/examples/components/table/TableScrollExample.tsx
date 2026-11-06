@@ -71,7 +71,7 @@ export default function TableScrollExample() {
         <Text as="div" emphasis="secondary" size="sm">
           Default scrollbar (visible on hover)
         </Text>
-        <div style={{ maxWidth: "420px" }}>
+        <div style={{ width: "100%", maxWidth: "420px" }}>
           <Table columns={columns} rows={rows} />
         </div>
       </View>
@@ -79,7 +79,7 @@ export default function TableScrollExample() {
         <Text as="div" emphasis="secondary" size="sm">
           Always-visible scrollbar
         </Text>
-        <div style={{ maxWidth: "420px" }}>
+        <div style={{ width: "100%", maxWidth: "420px" }}>
           <Table scrollbarVisibility="always" columns={columns} rows={rows} />
         </div>
       </View>

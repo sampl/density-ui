@@ -215,6 +215,7 @@ export type {
 } from "./components/ListItem/ListItem";
 export { Spinner } from "./components/Spinner/Spinner";
 export type {
+  SpinnerEmphasis,
   SpinnerOrientation,
   SpinnerProps,
   SpinnerSize,
@@ -391,6 +392,7 @@ export type {
 export { Tooltip } from "./components/Tooltip/Tooltip";
 export type {
   TooltipPadding,
+  TooltipRadius,
   TooltipProps,
 } from "./components/Tooltip/Tooltip";
 export { Tree } from "./components/Tree/Tree";

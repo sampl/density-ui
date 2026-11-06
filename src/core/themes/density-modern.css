@@ -1793,7 +1793,7 @@
 
   /* Diagnostic and focus tokens */
   --dn-color-debug: #d18484;
-  --dn-color-focus: #d1d5db;
+  --dn-color-focus: var(--dn-color-text-tertiary);
   --dn-color-focus-shadow: rgb(209 213 219 / 24%);
 
   /* Depth tokens */

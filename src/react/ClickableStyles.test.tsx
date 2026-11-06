@@ -534,7 +534,7 @@ describe("clickable styles", () => {
       }
       expect(
         winningDeclarations(enabled, ["outline"], "focus-visible"),
-      ).toEqual({ outline: "2px solid var(--dn-color-focus)" });
+      ).toEqual({ outline: "1px solid var(--dn-color-focus)" });
       expect(
         winningDeclarations(
           screen.getByRole("button", { name: "Regular button" }),
@@ -592,8 +592,8 @@ describe("clickable styles", () => {
         "focus-visible",
       ),
     ).toEqual({
-      outline: "2px solid var(--dn-color-focus)",
-      "outline-offset": "2px",
+      outline: "1px solid var(--dn-color-focus)",
+      "outline-offset": "0",
     });
   });
 

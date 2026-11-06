@@ -22,8 +22,8 @@
   color: currentColor;
 }
 :where([data-dn-clickable]:not([data-dn-typable])):focus-visible {
-  outline: 2px solid var(--dn-color-focus);
-  outline-offset: 2px;
+  outline: 1px solid var(--dn-color-focus);
+  outline-offset: 0;
 }
 :where(
   [data-dn-clickable]:not([data-dn-typable]):disabled,

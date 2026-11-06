@@ -401,6 +401,9 @@
   },
   "Command": {
     "props": {
+      "backdrop": {
+        "description": "Shows the viewport backdrop by default. Disabling it keeps the command palette modal."
+      },
       "depth": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
       },
@@ -1175,6 +1178,10 @@
   },
   "Spinner": {
     "props": {
+      "emphasis": {
+        "description": "Sets neutral spinner and label contrast. Omit to retain the accent indicator.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
       "orientation": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
       },
@@ -1465,6 +1472,10 @@
   },
   "Tooltip": {
     "props": {
+      "radius": {
+        "description": "Applies the Density corner radius; defaults to small.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
+      },
       "padding": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       }

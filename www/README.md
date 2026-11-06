@@ -83,6 +83,7 @@ Run `pnpm start` from this package to preview the site locally. Its dev/build co
 - Individual example pages have a primary “Copy code” link beside the title. It currently opens Contact.
 - Individual example pages show comparable product names as plain text below the caption, prefixed with “Compare to:”. The names come from the shared example descriptions and render in the initial HTML; cards omit this line.
 - Docs examples keep their natural size.
+- Preview content can shrink to its mobile container; wide tables scroll within the example instead of widening the page.
 - Shared previews form a boundary for article styling: headings, links, lists, and tables inside a preview keep Density presentation while theme and size contexts still inherit.
 
 ## Component documentation

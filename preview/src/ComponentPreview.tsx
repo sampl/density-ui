@@ -58,7 +58,10 @@ export function ComponentPreview({ id }: { id: string }) {
   const visibleVariants =
     id === "command"
       ? variants.filter(
-          ({ label }) => label === "Default" || label === "Text content",
+          ({ label }) =>
+            label === "Default" ||
+            label === "Text content" ||
+            label === "backdrop",
         )
       : variants;
 
@@ -80,9 +83,11 @@ export function ComponentPreview({ id }: { id: string }) {
               ? "24rem"
               : hasScrollAreaInstances
                 ? "18rem"
-                : hasFramedTextInstances
-                  ? "12rem"
-                  : undefined;
+                : id === "window"
+                  ? "24rem"
+                  : hasFramedTextInstances
+                    ? "12rem"
+                    : undefined;
         const isChoiceCardPreview =
           id === "checkbox-cards" || id === "radio-cards";
 
@@ -340,16 +345,19 @@ function CommandPreviewFixture({
   initialValue = "",
   placeholder,
   triggerLabel = "Open",
+  backdrop,
 }: {
   initialValue?: string;
   placeholder?: string;
   triggerLabel?: string;
+  backdrop?: boolean;
 }) {
   const [open, setOpen] = React.useState(false);
   const [inputValue, setInputValue] = React.useState(initialValue);
 
   return (
     <Command
+      backdrop={backdrop}
       inputValue={inputValue}
       items={[
         {

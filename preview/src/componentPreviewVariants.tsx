@@ -280,6 +280,20 @@ export function getComponentPreviewVariantRows(
   ];
   const textContentRow = getTextContentRow(id);
   if (textContentRow) rows.push(textContentRow);
+  if (id === "avatar") {
+    rows.push({
+      label: "Content",
+      values: [
+        { label: "No initials", props: { fallback: "" } },
+        { label: "One initial", props: { fallback: "S" } },
+        { label: "Many initials", props: { fallback: "SPL" } },
+        {
+          label: "Photo source",
+          props: { fallback: "S", src: "/avatar.webp" },
+        },
+      ],
+    });
+  }
   if (id === "badge") {
     rows.push({
       label: "Icon content",
@@ -954,6 +968,13 @@ export function getComponentPreviewVariantRows(
                 }
               : {}),
             [prop.name]: value,
+            ...(id === "command" && prop.name === "backdrop"
+              ? {
+                  triggerLabel: value
+                    ? "Open with backdrop"
+                    : "Open without backdrop",
+                }
+              : {}),
           },
         })),
       })),

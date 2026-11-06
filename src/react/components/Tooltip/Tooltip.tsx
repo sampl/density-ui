@@ -1,10 +1,11 @@
 import * as React from "react";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
-import type { DensityPadding } from "../../../core/index";
+import type { DensityPadding, DensityRadius } from "../../../core/index";
 import "./Tooltip.css";
 import "../../shared/overlayMotion.css";
 
 export type TooltipPadding = DensityPadding;
+export type TooltipRadius = DensityRadius;
 
 export type TooltipProps = React.ComponentPropsWithoutRef<
   typeof BaseTooltip.Root
@@ -12,10 +13,17 @@ export type TooltipProps = React.ComponentPropsWithoutRef<
   content: React.ReactNode;
   trigger: React.ReactElement;
   padding?: TooltipPadding;
+  radius?: TooltipRadius;
 };
 
 export const Tooltip = (props: TooltipProps) => {
-  const { trigger, content, padding = true, ...rootProps } = props;
+  const {
+    trigger,
+    content,
+    padding = true,
+    radius = "sm",
+    ...rootProps
+  } = props;
 
   return (
     <BaseTooltip.Provider>
@@ -26,7 +34,7 @@ export const Tooltip = (props: TooltipProps) => {
             <BaseTooltip.Popup
               className="dn-base-ui-tooltip-popup dn-overlay-motion dn-overlay-motion-anchored"
               data-dn-padding={padding ? undefined : "false"}
-              data-dn-radius="full"
+              data-dn-radius={radius}
             >
               <BaseTooltip.Arrow className="dn-base-ui-tooltip-arrow" />
               {content}

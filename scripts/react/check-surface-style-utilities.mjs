@@ -36,6 +36,9 @@ const allowedDeclarations = new Set([
   "charts/shared/Chart.css:border-radius",
   // The frame owns the border; its editable input resets the native border.
   "shared/InputFrame.css:border",
+  // Selected cards keep their inner perimeter separate from the keyboard outline.
+  "shared/choiceCard.css:border",
+  "shared/choiceCard.css:border-radius",
 ]);
 
 const findCssFiles = async (directory) => {

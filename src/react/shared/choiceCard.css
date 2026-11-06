@@ -18,6 +18,7 @@
   align-items: start;
   min-width: 0;
   box-sizing: border-box;
+  position: relative;
   padding: calc(var(--dn-size-current-gap) * 1.5 * var(--dn-padding-factor));
   color: var(--dn-color-text);
   font-family: var(--dn-font-family);
@@ -67,27 +68,26 @@
     var(--dn-color-surface-selected-translucent),
     var(--dn-color-surface-selected-translucent)
   );
+  outline-color: transparent;
+}
+
+/* Selection stays inside the card so keyboard focus has its own perimeter. */
+[data-dn-choice-card][data-checked]::after {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--dn-color-accent);
+  border-radius: inherit;
+  pointer-events: none;
+  content: "";
+}
+
+[data-dn-choice-card]:not([data-disabled]):not([data-checked]):hover {
   outline-color: var(--dn-color-border-strong);
-}
-
-[data-dn-choice-card]:not([data-disabled]):hover {
-  background-color: var(--dn-color-surface-hover);
-  outline-color: var(--dn-color-border-strong);
-}
-
-[data-dn-choice-card]:where([data-checked]):not([data-disabled]):hover {
-  background-color: var(--dn-color-surface-active);
-  outline-color: var(--dn-color-accent);
-}
-
-[data-dn-choice-card]:not([data-disabled]):active {
-  background-color: var(--dn-color-surface-active);
-  outline-color: var(--dn-color-accent-active);
 }
 
 [data-dn-choice-card]:focus-visible:not([data-disabled]) {
-  outline: 2px solid var(--dn-color-focus);
-  outline-offset: 2px;
+  outline: 1px solid var(--dn-color-focus);
+  outline-offset: 0;
 }
 
 [data-dn-choice-card][data-disabled] {
@@ -109,6 +109,10 @@
 
 :where([data-dn-debug-mode]) [data-dn-choice-card] {
   outline-color: var(--dn-color-debug) !important;
+}
+
+:where([data-dn-debug-mode]) [data-dn-choice-card][data-checked]::after {
+  border-color: var(--dn-color-debug);
 }
 
 :where([data-dn-debug-mode]) .dn-base-ui-choice-card-content {

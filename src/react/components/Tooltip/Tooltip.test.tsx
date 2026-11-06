@@ -66,14 +66,34 @@ describe("Tooltip", () => {
     ).toBeNull();
   });
 
-  it("uses the pill presentation on the popup by default", async () => {
+  it("uses a small radius by default and accepts shared radius values", async () => {
     const user = userEvent.setup();
 
-    render(
-      <Tooltip content="More information" trigger={<span>Details</span>} />,
+    const { rerender } = render(
+      <Tooltip
+        open
+        content="More information"
+        trigger={<span>Details</span>}
+      />,
     );
 
     await user.hover(screen.getByText("Details"));
+    expect(
+      (await screen.findByText("More information")).getAttribute(
+        "data-dn-radius",
+      ),
+    ).toBe("sm");
+    rerender(
+      <Tooltip
+        open
+        radius="full"
+        content="More information"
+        trigger={<span>Details</span>}
+      />,
+    );
+    expect(
+      screen.getByText("More information").getAttribute("data-dn-radius"),
+    ).toBe("full");
   });
 
   it("owns a fixed theme-aware popup surface without depth", () => {

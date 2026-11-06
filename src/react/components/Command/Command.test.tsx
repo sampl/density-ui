@@ -29,6 +29,26 @@ const commandItems: CommandGroup[] = [
 ];
 
 describe("Command", () => {
+  it("shows a viewport backdrop by default and can hide it", async () => {
+    const props = {
+      items: commandItems,
+      open: true,
+      onOpenChange: () => {},
+      inputValue: "",
+      onInputValueChange: () => {},
+    };
+    const { rerender } = render(<Command {...props} />);
+    await screen.findByRole("dialog");
+    expect(document.querySelector(".dn-base-ui-command-backdrop")).toBeTruthy();
+    rerender(<Command {...props} backdrop={false} />);
+    expect(document.querySelector(".dn-base-ui-command-backdrop")).toBeNull();
+    expect(screen.getByRole("dialog")).toBeTruthy();
+    expect(
+      readFileSync("src/react/components/Command/Command.css", "utf8"),
+    ).toMatch(
+      /\.dn-base-ui-command-backdrop\s*\{[^}]*position: fixed;[^}]*inset: 0;/s,
+    );
+  });
   it("loads its component stylesheet through the public package entrypoint", () => {
     const packageEntrypoint = readFileSync("./src/react/index.ts", "utf8");
     const commandSource = readFileSync(

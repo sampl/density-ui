@@ -19,6 +19,44 @@ import {
 import getComponentDefaultProps from "./componentDefaultProps";
 
 describe("Gallery", () => {
+  it("shows authored avatar content and the new finite presentation props", () => {
+    const content = getComponentPreviewVariantRows("avatar").find(
+      (row) => row.label === "Content",
+    )!;
+    expect(content.values.map(({ props }) => props.fallback)).toEqual([
+      "",
+      "S",
+      "SPL",
+      "S",
+    ]);
+    expect(content.values[3]?.props.src).toBe("/avatar.webp");
+    expect(
+      getComponentPreviewVariantRows("command")
+        .find((row) => row.label === "backdrop")
+        ?.values.map(({ props }) => props.backdrop),
+    ).toEqual([false, true]);
+    expect(
+      getComponentPreviewVariantRows("spinner").some(
+        (row) => row.label === "emphasis",
+      ),
+    ).toBe(true);
+    expect(
+      getComponentPreviewVariantRows("tooltip").some(
+        (row) => row.label === "radius",
+      ),
+    ).toBe(true);
+  });
+
+  it("opens the Command preview without a visible backdrop when requested", async () => {
+    window.location.hash = "#command";
+    render(<Gallery />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Open without backdrop" }),
+    );
+    await screen.findByRole("dialog", { name: "Command palette" });
+    expect(document.querySelector(".dn-base-ui-command-backdrop")).toBeNull();
+  });
+
   beforeEach(() => {
     window.location.hash = "";
     delete document.body.dataset.dnColorMode;
@@ -721,7 +759,7 @@ describe("Gallery", () => {
 
     window.location.hash = "#avatar";
     const avatarGallery = render(<Gallery />);
-    expect(document.querySelectorAll(".dn-base-ui-avatar")).toHaveLength(9);
+    expect(document.querySelectorAll(".dn-base-ui-avatar")).toHaveLength(13);
     avatarGallery.unmount();
 
     window.location.hash = "#fade";

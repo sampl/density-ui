@@ -91,7 +91,7 @@ export const Button = React.forwardRef<
       disabled={disabled || working}
       aria-busy={working ? true : ariaBusy}
     >
-      {working && <Spinner />}
+      {working && <Spinner emphasis="ghost-tertiary" />}
       {working && square ? (
         // Keep the original accessible name while the spinner occupies the square.
         <span className="dn-base-ui-button-working-content">{children}</span>

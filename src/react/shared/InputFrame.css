@@ -40,16 +40,13 @@
     --dn-typable-focus-background,
     var(--dn-color-typable-primary-focus-background)
   );
-  --dn-typable-border: var(
-    --dn-typable-focus-border,
-    var(--dn-color-typable-primary-focus-border)
-  );
   --dn-typable-foreground: var(
     --dn-typable-focus-foreground,
     var(--dn-color-typable-primary-focus-foreground)
   );
 
   outline: 1px solid var(--dn-color-focus);
+  outline-offset: 0;
 }
 
 .dn-base-ui-input-frame > input:focus-visible {

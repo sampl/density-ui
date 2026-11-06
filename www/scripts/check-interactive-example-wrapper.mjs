@@ -99,6 +99,11 @@ expectMatch(
 );
 expectMatch(
   wrapper,
+  /\.component-example-preview > :global\(\*\)\s*\{[^}]*min-width: 0/,
+  "lets preview flex children shrink around horizontally scrollable content",
+);
+expectMatch(
+  wrapper,
   /presentation\?: "default" \| "thumbnail" \| "catalog"/,
   "supports the catalog presentation",
 );

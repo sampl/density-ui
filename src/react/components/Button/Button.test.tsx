@@ -4,6 +4,21 @@ import userEvent from "@testing-library/user-event";
 import { Button } from "../../index";
 
 describe("Button", () => {
+  it("keeps working button emphasis while lowering its spinner emphasis", () => {
+    render(
+      <Button working emphasis="primary">
+        Save
+      </Button>,
+    );
+    const button = screen.getByRole("button", { name: "Save" });
+    expect(button.getAttribute("data-dn-emphasis")).toBe("primary");
+    expect(
+      button
+        .querySelector(".dn-base-ui-spinner")
+        ?.getAttribute("data-dn-emphasis"),
+    ).toBe("ghost-tertiary");
+  });
+
   it("retains content supplied by a custom render element", () => {
     render(<Button nativeButton={false} render={<a href="#docs">Docs</a>} />);
     expect(screen.getByRole("button", { name: "Docs" })).toBeTruthy();

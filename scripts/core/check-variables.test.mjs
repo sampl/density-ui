@@ -473,12 +473,13 @@ test("typables default to primary colors while preserving emphasis overrides", a
   assert.match(clickable, /data-dn-clickable/);
   assert.match(clickable, /--dn-color-clickable-secondary-hover-background/);
   assert.match(clickable, /color: currentColor/);
-  assert.match(clickable, /outline: 2px solid var\(--dn-color-focus\)/);
+  assert.match(clickable, /outline: 1px solid var\(--dn-color-focus\)/);
   assert.doesNotMatch(clickable, /box-shadow/);
   assert.match(typable, /data-dn-typable/);
   assert.match(typable, /--dn-color-typable-secondary-normal-background/);
   for (const state of ["normal", "focus", "disabled"]) {
     for (const channel of ["background", "border", "foreground"]) {
+      if (state === "focus" && channel === "border") continue;
       assert.match(
         typable,
         new RegExp(
