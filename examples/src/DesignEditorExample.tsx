@@ -476,7 +476,6 @@ export default function DesignEditorExample() {
                   "sky",
                 ]}
                 selectedId="desktop"
-                emphasis="secondary"
                 rowPadding="lg"
                 size="sm"
               />

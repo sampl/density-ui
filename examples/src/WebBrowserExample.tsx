@@ -5,7 +5,7 @@ import {
   Heading,
   Input,
   Text,
-  ListItem,
+  // ListItem,
   Separator,
   Tabs,
   View,
@@ -17,7 +17,7 @@ import {
   EllipsisVertical,
   Gauge,
   Globe,
-  History,
+  // History,
   House,
   Pin,
   Plus,
@@ -99,6 +99,8 @@ const favorites = [
   },
 ];
 
+// Recent pages are temporarily hidden; keep their sample data for restoration.
+/*
 const recentPages = [
   {
     title: "Field notes for spring",
@@ -116,6 +118,7 @@ const recentPages = [
     icon: <SiteIcon site="calendar" />,
   },
 ];
+*/
 
 export default function WebBrowserExample() {
   return (
@@ -307,6 +310,7 @@ export default function WebBrowserExample() {
             </View>
           </View>
 
+          {/* Recent pages are temporarily hidden.
           <View aria-label="Recent pages" role="group" padding={false} gap="sm">
             <View
               orientation="horizontal"
@@ -344,6 +348,7 @@ export default function WebBrowserExample() {
               ))}
             </View>
           </View>
+          */}
         </View>
       </View>
     </Window>

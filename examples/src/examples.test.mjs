@@ -415,26 +415,8 @@ test("web browser example shows fixed window chrome and a new tab page", () => {
     window.querySelectorAll('[aria-label="Favorites"] img[alt=""]').length,
     4,
   );
-  assert.equal(
-    window.querySelectorAll('[aria-label="Recent pages"] li').length,
-    3,
-  );
-  assert.equal(
-    window.querySelectorAll('[aria-label="Recent pages"] li svg').length,
-    3,
-  );
-  assert.equal(
-    window.querySelectorAll(
-      '[aria-label="Recent pages"] li .dn-base-ui-list-item-title [data-dn-emphasis="secondary"]',
-    ).length,
-    3,
-  );
-  assert.equal(
-    window.querySelector(
-      '[aria-label="Recent pages"] .dn-base-ui-list-item-subtitle',
-    ),
-    null,
-  );
+  assert.equal(window.querySelector('[aria-label="Recent pages"]'), null);
+  assert.doesNotMatch(window.textContent, /Field notes for spring|History/);
   assert.doesNotMatch(window.textContent, /Fieldwork/);
 });
 
@@ -1190,7 +1172,12 @@ test("design editor groups its controls around a single landscape frame", () => 
       page !== currentPage,
     );
   }
-  assert.ok(layers.querySelector('[aria-label="Design layers"]'));
+  const layerTree = layers.querySelector('[aria-label="Design layers"]');
+  assert.ok(layerTree);
+  for (const row of layerTree.querySelectorAll(".dn-base-ui-tree-row")) {
+    assert.equal(row.getAttribute("data-dn-emphasis"), "ghost-primary");
+    assert.equal(row.hasAttribute("data-dn-depth"), false);
+  }
 
   const frame = document.querySelector(".design-example-frame");
   assert.equal(frame.childElementCount, 1);
