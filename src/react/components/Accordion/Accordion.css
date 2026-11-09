@@ -104,32 +104,8 @@
   --dn-clickable-normal-border: transparent;
 }
 
-.dn-base-ui-accordion-header[data-dn-depth="1"] {
-  --dn-clickable-normal-background: var(--dn-color-depth-1);
-}
-
-.dn-base-ui-accordion-header[data-dn-depth="2"] {
-  --dn-clickable-normal-background: var(--dn-color-depth-2);
-}
-
-.dn-base-ui-accordion-header[data-dn-depth="3"] {
-  --dn-clickable-normal-background: var(--dn-color-depth-3);
-}
-
-.dn-base-ui-accordion-header[data-dn-depth="4"] {
-  --dn-clickable-normal-background: var(--dn-color-depth-4);
-}
-
-.dn-base-ui-accordion-header[data-dn-depth="5"] {
-  --dn-clickable-normal-background: var(--dn-color-depth-5);
-}
-
-.dn-base-ui-accordion-header[data-dn-depth="6"] {
-  --dn-clickable-normal-background: var(--dn-color-depth-6);
-}
-
-.dn-base-ui-accordion-header[data-dn-depth="7"] {
-  --dn-clickable-normal-background: var(--dn-color-depth-7);
+.dn-base-ui-accordion-header[data-dn-depth] {
+  --dn-clickable-normal-background: var(--dn-color-depth-current);
 }
 
 .dn-base-ui-accordion-chevron-icon {

@@ -10,7 +10,7 @@ export const ContextMenuExampleTarget = React.forwardRef<
       as="div"
       {...props}
       ref={ref}
-      data-dn-depth="3"
+      data-dn-depth="-1"
       emphasis="secondary"
       size="sm"
       style={{

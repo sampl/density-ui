@@ -845,13 +845,16 @@
   --dn-color-focus-shadow: rgb(57 255 20 / 18%);
 
   /* Depth tokens */
-  --dn-color-depth-1: #000000;
-  --dn-color-depth-2: #010301;
-  --dn-color-depth-3: #020602;
-  --dn-color-depth-4: #040a04;
-  --dn-color-depth-5: #060e06;
-  --dn-color-depth-6: #081208;
-  --dn-color-depth-7: #0b180b;
+  --dn-color-depth--2: #000000;
+  --dn-color-depth--1: #000000;
+  --dn-color-depth-0: #010301;
+  --dn-color-depth-1: #040a04;
+  --dn-color-depth-2: #0b180b;
+  --dn-color-depth-stripe--2: var(--dn-color-depth-1);
+  --dn-color-depth-stripe--1: var(--dn-color-depth-1);
+  --dn-color-depth-stripe-0: var(--dn-color-depth-1);
+  --dn-color-depth-stripe-1: initial;
+  --dn-color-depth-stripe-2: initial;
 
   /* Platform tokens */
   --dn-color-mac-traffic-close: #ff3b30;
@@ -1811,13 +1814,16 @@
   --dn-color-focus-shadow: rgb(57 255 20 / 24%);
 
   /* Depth tokens */
-  --dn-color-depth-1: #000000;
-  --dn-color-depth-2: #010301;
-  --dn-color-depth-3: #020602;
-  --dn-color-depth-4: #040a04;
-  --dn-color-depth-5: #060e06;
-  --dn-color-depth-6: #081208;
-  --dn-color-depth-7: #0b180b;
+  --dn-color-depth--2: #000000;
+  --dn-color-depth--1: #000000;
+  --dn-color-depth-0: #010301;
+  --dn-color-depth-1: #040a04;
+  --dn-color-depth-2: #0b180b;
+  --dn-color-depth-stripe--2: var(--dn-color-depth-1);
+  --dn-color-depth-stripe--1: var(--dn-color-depth-1);
+  --dn-color-depth-stripe-0: var(--dn-color-depth-1);
+  --dn-color-depth-stripe-1: initial;
+  --dn-color-depth-stripe-2: initial;
 
   /* Platform tokens */
   --dn-color-mac-traffic-close: #ff3b30;

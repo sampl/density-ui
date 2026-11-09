@@ -59,7 +59,7 @@ You can also use Density's color system in your own custom components with the [
 
 ## Depth
 
-Density provides seven depth levels for consistent surfaces across your interface. Each level sets the background and default text color, so panels and nested regions stay readable in light and dark modes.
+Density provides five depth levels for consistent surfaces across your interface. Use 0 for the base, −1 or −2 for inset surfaces, and 1 or 2 for raised surfaces. React props take numbers, such as `depth={-1}`. Each level sets the background and default text color, so panels and nested regions stay readable in light and dark modes.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <DepthsExample client:load />

@@ -94,7 +94,7 @@ export const Command = (props: CommandProps) => {
     placeholder = "Type a command or search…",
     emptyLabel = "No results found.",
     size,
-    depth = "1",
+    depth = 0,
     padding = true,
     backdrop = true,
   } = props;

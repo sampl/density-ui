@@ -20,8 +20,35 @@ export default function CommandDepthExample() {
         onOpenChange={setOpen}
         inputValue={inputValue}
         onInputValueChange={setInputValue}
+        trigger={<Button type="button">-2</Button>}
+        depth={-2}
+      />
+      <Command
+        items={commandGroups}
+        open={open}
+        onOpenChange={setOpen}
+        inputValue={inputValue}
+        onInputValueChange={setInputValue}
+        trigger={<Button type="button">-1</Button>}
+        depth={-1}
+      />
+      <Command
+        items={commandGroups}
+        open={open}
+        onOpenChange={setOpen}
+        inputValue={inputValue}
+        onInputValueChange={setInputValue}
+        trigger={<Button type="button">0</Button>}
+        depth={0}
+      />
+      <Command
+        items={commandGroups}
+        open={open}
+        onOpenChange={setOpen}
+        inputValue={inputValue}
+        onInputValueChange={setInputValue}
         trigger={<Button type="button">1</Button>}
-        depth="1"
+        depth={1}
       />
       <Command
         items={commandGroups}
@@ -30,52 +57,7 @@ export default function CommandDepthExample() {
         inputValue={inputValue}
         onInputValueChange={setInputValue}
         trigger={<Button type="button">2</Button>}
-        depth="2"
-      />
-      <Command
-        items={commandGroups}
-        open={open}
-        onOpenChange={setOpen}
-        inputValue={inputValue}
-        onInputValueChange={setInputValue}
-        trigger={<Button type="button">3</Button>}
-        depth="3"
-      />
-      <Command
-        items={commandGroups}
-        open={open}
-        onOpenChange={setOpen}
-        inputValue={inputValue}
-        onInputValueChange={setInputValue}
-        trigger={<Button type="button">4</Button>}
-        depth="4"
-      />
-      <Command
-        items={commandGroups}
-        open={open}
-        onOpenChange={setOpen}
-        inputValue={inputValue}
-        onInputValueChange={setInputValue}
-        trigger={<Button type="button">5</Button>}
-        depth="5"
-      />
-      <Command
-        items={commandGroups}
-        open={open}
-        onOpenChange={setOpen}
-        inputValue={inputValue}
-        onInputValueChange={setInputValue}
-        trigger={<Button type="button">6</Button>}
-        depth="6"
-      />
-      <Command
-        items={commandGroups}
-        open={open}
-        onOpenChange={setOpen}
-        inputValue={inputValue}
-        onInputValueChange={setInputValue}
-        trigger={<Button type="button">7</Button>}
-        depth="7"
+        depth={2}
       />
     </View>
   );

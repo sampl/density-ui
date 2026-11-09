@@ -86,7 +86,7 @@ export default function ContentDashboardExample() {
       role="region"
       className="example-app-root"
       layout="grid"
-      depth="1"
+      depth={0}
       border="border"
       gap="none"
       padding={false}
@@ -96,7 +96,7 @@ export default function ContentDashboardExample() {
         <Toolbar
           aria-label="Content toolbar"
           role="group"
-          depth="1"
+          depth={0}
           size="sm"
           childrenStart={
             <Navigation
@@ -129,7 +129,7 @@ export default function ContentDashboardExample() {
           style={styles.articleSidebar}
           aria-label="Articles"
           role="complementary"
-          depth="2"
+          depth={-1}
           padding={false}
         >
           <header style={styles.articleSidebarHeader}>
@@ -140,7 +140,7 @@ export default function ContentDashboardExample() {
                 orientation="horizontal"
                 padding={false}
               >
-                <Panel depth="1" padding={false} style={styles.articleSearch}>
+                <Panel depth={0} padding={false} style={styles.articleSearch}>
                   <Input
                     aria-label="Search articles"
                     emphasis="secondary"
@@ -170,7 +170,7 @@ export default function ContentDashboardExample() {
                   type="button"
                   title={article.title}
                   subtitle={`${article.status} · ${article.owner} · Updated ${article.time}`}
-                  depth={index === 0 ? "3" : undefined}
+                  depth={index === 0 ? 1 : undefined}
                 />
               ))}
             </View>
@@ -234,7 +234,7 @@ export default function ContentDashboardExample() {
           style={styles.previewPanel}
           aria-label="Article preview"
           role="complementary"
-          depth="3"
+          depth={1}
           padding={false}
         >
           <header style={styles.previewHeader}>

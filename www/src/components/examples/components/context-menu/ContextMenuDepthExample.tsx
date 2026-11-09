@@ -12,37 +12,27 @@ export default function ContextMenuDepthExample() {
       <ContextMenu
         trigger={<ContextMenuExampleTarget />}
         items={items}
-        depth="1"
+        depth={-2}
       />
       <ContextMenu
         trigger={<ContextMenuExampleTarget />}
         items={items}
-        depth="2"
+        depth={-1}
       />
       <ContextMenu
         trigger={<ContextMenuExampleTarget />}
         items={items}
-        depth="3"
+        depth={0}
       />
       <ContextMenu
         trigger={<ContextMenuExampleTarget />}
         items={items}
-        depth="4"
+        depth={1}
       />
       <ContextMenu
         trigger={<ContextMenuExampleTarget />}
         items={items}
-        depth="5"
-      />
-      <ContextMenu
-        trigger={<ContextMenuExampleTarget />}
-        items={items}
-        depth="6"
-      />
-      <ContextMenu
-        trigger={<ContextMenuExampleTarget />}
-        items={items}
-        depth="7"
+        depth={2}
       />
     </View>
   );

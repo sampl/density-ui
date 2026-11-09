@@ -120,6 +120,7 @@ const customerTotalLabel = customerTotal.toLocaleString("en-US");
 function QueryRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <View
+      depth={1}
       layout="grid"
       align="center"
       gap="md"
@@ -352,7 +353,7 @@ export default function DatabaseAdminExample() {
     <View
       className="example-app-root"
       layout="grid"
-      depth="1"
+      depth={0}
       border="border"
       gap="none"
       padding={false}
@@ -393,7 +394,7 @@ export default function DatabaseAdminExample() {
       <DatabaseContextBar />
       <View layout="grid" padding={false} gap="none" style={styles.workspace}>
         <Panel
-          depth="3"
+          depth={-1}
           padding={false}
           role="complementary"
           style={styles.sidebar}
@@ -811,8 +812,7 @@ const styles = {
   },
   queryBody: { paddingBlock: "0.5rem" },
   queryLine: {
-    background: "var(--dn-color-surface)",
-    border: "1px solid var(--dn-color-border)",
+    border: "1px solid var(--dn-color-border-strong)",
     borderRadius: "0.375rem",
     gridTemplateColumns: "auto 3.25rem minmax(0, 1fr)",
     padding: "0.125rem 0.5rem",

@@ -32,13 +32,11 @@ function FadePreview({
 export default function FadeDepthExample() {
   return (
     <View align="start" gap="md" padding={false}>
-      <FadePreview depth="1" />
-      <FadePreview depth="2" />
-      <FadePreview depth="3" />
-      <FadePreview depth="4" />
-      <FadePreview depth="5" />
-      <FadePreview depth="6" />
-      <FadePreview depth="7" />
+      <FadePreview depth={-2} />
+      <FadePreview depth={-1} />
+      <FadePreview depth={0} />
+      <FadePreview depth={1} />
+      <FadePreview depth={2} />
     </View>
   );
 }

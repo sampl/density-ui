@@ -2,6 +2,7 @@ import {
   densityThemeVariables,
   densityThemeVariableNames,
 } from "../theme/index.mjs";
+import { densityDepthStripeVariableNames } from "../theme/depths.mjs";
 
 const clickableStates = [
   "normal",
@@ -65,6 +66,22 @@ const internalTokenVariables = [
     owner: "src/core/styles/internal.css",
     visibility: "internal",
   }),
+  createVariable({
+    name: "--dn-color-depth-current",
+    category: "Color aliases",
+    description: "Internal alias for the selected depth surface.",
+    owner: "src/core/styles/internal.css",
+    visibility: "internal",
+  }),
+  ...densityDepthStripeVariableNames.map((name) =>
+    createVariable({
+      name,
+      category: "Color aliases",
+      description: "Optional theme override for the stripe on a depth surface.",
+      owner: "src/core/styles/internal.css",
+      visibility: "internal",
+    }),
+  ),
   createVariable({
     name: "--dn-color-depth-adjacent",
     category: "Color aliases",

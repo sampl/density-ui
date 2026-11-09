@@ -12,7 +12,7 @@ import {
   View,
   Text,
 } from "density-ui/react";
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import {
   AudioLines,
   FastForward,
@@ -137,7 +137,7 @@ const timelineRows = [
 // clips do, so they keep cycling through the depth scale rather than taking
 // the raw-style exception (see the timeline row rendering below, which does
 // take that exception for its clip colors — see the core styling contract).
-const SWATCH_DEPTHS = ["2", "3", "4", "5", "6", "7"] as const;
+const SWATCH_DEPTHS = [-2, -1, 0, 1, 2] as const;
 
 function swatchDepth(index: number) {
   return SWATCH_DEPTHS[index % SWATCH_DEPTHS.length];
@@ -156,7 +156,7 @@ export default function VideoEditorExample() {
   return (
     <View
       border="border"
-      depth="1"
+      depth={0}
       gap="md"
       padding={true}
       aria-label="Video editor example"
@@ -190,7 +190,7 @@ export default function VideoEditorExample() {
           <Panel
             aria-label="Media types"
             role="complementary"
-            depth="2"
+            depth={-1}
             padding={false}
           >
             <ToggleGroup
@@ -235,7 +235,7 @@ export default function VideoEditorExample() {
           <Panel
             aria-label="Media browser"
             role="complementary"
-            depth="2"
+            depth={-1}
             padding={true}
             gap="sm"
           >
@@ -247,17 +247,7 @@ export default function VideoEditorExample() {
             </Panel>
             <View orientation="horizontal" gap="sm" padding={false} wrap>
               {mediaItems.map((item, index) => (
-                <Button
-                  key={item.name}
-                  type="button"
-                  // Button has no depth prop; retain the nested depth context while its clickable styles own the surface.
-                  // eslint-disable-next-line examples/no-raw-styles -- Button has no depth prop
-                  style={
-                    {
-                      "--dn-color-depth-adjacent": "var(--dn-color-depth-4)",
-                    } as CSSProperties
-                  }
-                >
+                <Button key={item.name} type="button">
                   <View
                     depth={swatchDepth(index)}
                     padding={true}
@@ -282,13 +272,13 @@ export default function VideoEditorExample() {
             to its padding and content instead of filling the remaining
             column height the way the original grid-row layout did. Left as
             an honest gap rather than reaching for a raw style. */}
-            <View depth="7" justify="center" align="center" padding={true}>
+            <View depth={-1} justify="center" align="center" padding={true}>
               {/* Density has no aspect-ratio prop or data-dn-* token
               (checked View.tsx/Panel.tsx and src/core/styles — padding,
               gap, and depth don't cover intrinsic sizing ratios), so a
               real <video> preview surface needs one set directly. No
               color is set in the style below — the surrounding
-              depth="7" View supplies the surface background, so only
+              depth={-1} View supplies the surface background, so only
               the aspect-ratio sizing needs the raw-style exception (see
               the core styling contract). */}
               <video
@@ -326,7 +316,7 @@ export default function VideoEditorExample() {
           <View
             key={row.name}
             orientation="horizontal"
-            depth="2"
+            depth={-1}
             align="center"
             padding={false}
           >
@@ -340,7 +330,7 @@ export default function VideoEditorExample() {
             (grid-track/flex-basis) element widths, and no arbitrary
             per-element background color outside chart components (checked
             View.tsx/Panel.tsx and src/core/styles — data-dn-depth is a
-            fixed 7-step grayscale, not a hue, and chart series colors only
+            five-level surface scale, and chart series colors only
             apply within .dn-base-ui-chart per Chart.css). A track lane
             needs both to read as real clip segments, so each segment sets
             flex-grow (from its relative duration) and a background color

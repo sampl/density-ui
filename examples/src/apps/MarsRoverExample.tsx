@@ -293,7 +293,7 @@ function ArmControls() {
       role="group"
       aria-label="Robotic arm controls"
       gap="sm"
-      depth="1"
+      depth={0}
       className="mars-control-section"
     >
       <Heading
@@ -508,7 +508,7 @@ export default function MarsRoverExample() {
       role="group"
       aria-label="Mars rover example"
       border="border"
-      depth="1"
+      depth={0}
       padding={false}
       gap="none"
       size="sm"

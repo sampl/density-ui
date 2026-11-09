@@ -36,6 +36,10 @@
   min-height: 0;
 }
 
+.stock-trading .stock-trading-chart-symbol {
+  font-family: var(--dn-font-family-mono);
+}
+
 .stock-trading-widgets,
 .stock-trading-order-fields {
   grid-template-columns: repeat(2, minmax(0, 1fr));

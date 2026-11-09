@@ -46,6 +46,20 @@ it("uses Modern's proportional UI font while retaining Acid's explicit monospace
 });
 
 describe.each(["light", "dark"])("saturated palettes in %s mode", (mode) => {
+  it("gives Acid a near-black green base above its black recessed depths", () => {
+    const color = palette("acid", mode);
+    const black = color("depth--2");
+    const base = color("depth-0");
+    expect(black).toEqual([0, 0, 0, 1]);
+    expect(color("depth--1")).toEqual(black);
+    expect(base[1]).toBeGreaterThan(base[0]);
+    expect(base[1]).toBeGreaterThan(base[2]);
+    expect(contrastRatio(base, black)).toBeGreaterThan(1);
+    expect(contrastRatio(base, black)).toBeLessThan(
+      contrastRatio(color("depth-1"), black),
+    );
+  });
+
   it("keeps Acid supporting text saturated, ordered, and readable on neutral surfaces", () => {
     const tokens = themeTokens("acid", mode);
     const color = palette("acid", mode);
@@ -68,7 +82,7 @@ describe.each(["light", "dark"])("saturated palettes in %s mode", (mode) => {
       "surface",
       "surface-hover",
       "surface-active",
-      ...Array.from({ length: 7 }, (_, index) => `depth-${index + 1}`),
+      ...[-2, -1, 0, 1, 2].map((depth) => `depth-${depth}`),
     ];
     for (const emphasis of ["primary", "secondary", "outline", "ghost"]) {
       for (const state of ["normal", "focus"])

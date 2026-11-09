@@ -75,7 +75,7 @@ describe("Theme preview", () => {
       rows.push(...within(inventory).getAllByRole("listitem"));
     }
 
-    expect(rows).toHaveLength(435);
+    expect(rows).toHaveLength(colors.length);
     expect(
       rows.map((row) => row.getAttribute("data-color-token")).sort(),
     ).toEqual(colors.map((color) => color.name).sort());
@@ -96,7 +96,9 @@ describe("Theme preview", () => {
     render(<ThemePreview />);
     expect(screen.queryByRole("heading", { name: "Colors" })).toBeNull();
     expect(screen.queryByRole("heading", { name: "Color" })).toBeNull();
-    expect(screen.queryByText("435 of 435")).toBeNull();
+    expect(
+      screen.queryByText(`${colors.length} of ${colors.length}`),
+    ).toBeNull();
     expect(screen.queryByText("Workspace overview")).toBeNull();
     expect(screen.queryByText(/Hover, press, and tab/)).toBeNull();
     expect(screen.queryByText("A place for your next idea")).toBeNull();
@@ -254,7 +256,9 @@ describe("Theme preview", () => {
     const specimen = within(
       screen.getByRole("main", { name: "Rendered theme preview" }),
     );
-    expect(specimen.getAllByText(/^Depth [1-7]$/)).toHaveLength(7);
+    expect(
+      specimen.getAllByText(/^Depth -?\d+$/).map((label) => label.textContent),
+    ).toEqual(["Depth -2", "Depth -1", "Depth 0", "Depth 1", "Depth 2"]);
     expect(
       specimen.getByRole("textbox", { name: "Project name" }),
     ).toBeTruthy();

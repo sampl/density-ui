@@ -30,8 +30,8 @@ describe("Tabs", () => {
   );
 
   it("uses depth for the well without adding surfaces to individual tabs", () => {
-    render(<Tabs items={items} tabStyle="well" depth="4" value="overview" />);
-    expect(screen.getByRole("tablist").getAttribute("data-dn-depth")).toBe("4");
+    render(<Tabs items={items} tabStyle="well" depth={2} value="overview" />);
+    expect(screen.getByRole("tablist").getAttribute("data-dn-depth")).toBe("2");
     for (const tab of screen.getAllByRole("tab")) {
       expect(tab.hasAttribute("data-dn-depth")).toBe(false);
     }
@@ -83,8 +83,8 @@ describe("Tabs", () => {
   });
 
   it("keeps an explicitly requested well depth", () => {
-    render(<Tabs items={items} tabStyle="well" depth="1" value="overview" />);
-    expect(screen.getByRole("tablist").getAttribute("data-dn-depth")).toBe("1");
+    render(<Tabs items={items} tabStyle="well" depth={0} value="overview" />);
+    expect(screen.getByRole("tablist").getAttribute("data-dn-depth")).toBe("0");
   });
 
   it("updates the well highlight extent when selection moves to a dismissable tab", () => {
@@ -124,7 +124,7 @@ describe("Tabs", () => {
       />,
     );
     const list = screen.getByRole("tablist");
-    expect(list.getAttribute("data-dn-depth")).toBe("2");
+    expect(list.getAttribute("data-dn-depth")).toBe("-1");
     expect(list.getAttribute("data-dn-orientation")).toBe("vertical");
     expect(list.closest(".dn-base-ui-tabs-scroll-area")).not.toBeNull();
   });
@@ -140,7 +140,7 @@ describe("Tabs", () => {
           items={items}
           orientation={orientation}
           scrollable
-          depth="4"
+          depth={2}
           value="overview"
         />,
       );
@@ -154,7 +154,7 @@ describe("Tabs", () => {
       );
       for (const fade of fades) {
         expect(fade.style.getPropertyValue("--dn-fade-color")).toBe(
-          "var(--dn-color-depth-4)",
+          "var(--dn-color-depth-2)",
         );
         expect(fade.getAttribute("aria-hidden")).toBe("true");
       }
@@ -438,7 +438,7 @@ describe("Tabs", () => {
       screen
         .getByRole("tab", { name: "Overview" })
         .getAttribute("data-dn-depth"),
-    ).toBe("1");
+    ).toBe("0");
     expect(
       screen
         .getByRole("tab", { name: "Activity" })
@@ -448,7 +448,7 @@ describe("Tabs", () => {
     rerender(
       <Tabs
         aria-label="Project sections"
-        depth="4"
+        depth={2}
         items={items}
         tabStyle="block"
         value="overview"
@@ -459,7 +459,7 @@ describe("Tabs", () => {
       screen
         .getByRole("tab", { name: "Overview" })
         .getAttribute("data-dn-depth"),
-    ).toBe("4");
+    ).toBe("2");
     expect(
       screen
         .getByRole("tab", { name: "Activity" })

@@ -102,7 +102,7 @@ describe("Accordion", () => {
     expect(trigger.hasAttribute("data-dn-clickable")).toBe(true);
     expect(trigger.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
     expect(trigger.getAttribute("data-dn-border")).toBe("border");
-    expect(trigger.getAttribute("data-dn-depth")).toBe("1");
+    expect(trigger.getAttribute("data-dn-depth")).toBe("0");
     expect(trigger.getAttribute("data-dn-padding")).toBeNull();
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
     expect(
@@ -120,11 +120,11 @@ describe("Accordion", () => {
       .closest(".dn-base-ui-accordion-panel > *");
     expect(panelWrapper?.getAttribute("data-dn-border")).toBe("border");
     expect(panel).toBeTruthy();
-    expect(panel?.getAttribute("data-dn-depth")).toBe("2");
+    expect(panel?.getAttribute("data-dn-depth")).toBe("-1");
     expect(panel?.getAttribute("data-dn-padding")).toBeNull();
     expect(panel?.getAttribute("data-dn-size")).toBeNull();
     expect(panel?.getAttribute("data-dn-border")).toBe("none");
-    expect(trigger.getAttribute("data-dn-depth")).toBe("1");
+    expect(trigger.getAttribute("data-dn-depth")).toBe("0");
     expect(trigger.hasAttribute("data-panel-open")).toBe(true);
   });
 
@@ -274,9 +274,9 @@ describe("Accordion", () => {
 
     render(
       <Accordion
-        headerDepth="3"
+        headerDepth={0}
         headerPadding
-        panelDepth="4"
+        panelDepth={1}
         panelPadding
         size="lg"
         value={["settings", "advanced"]}
@@ -287,7 +287,7 @@ describe("Accordion", () => {
             label: "Settings",
             childrenStart: <span>Start icon</span>,
             childrenEnd: <span>End action</span>,
-            depth: "5",
+            depth: -2,
             content: "Settings panel",
             panelPadding: false,
           },
@@ -310,7 +310,7 @@ describe("Accordion", () => {
     const settingsTrigger = screen.getByRole("button", {
       name: "Start icon Settings End action",
     });
-    expect(settingsTrigger.getAttribute("data-dn-depth")).toBe("5");
+    expect(settingsTrigger.getAttribute("data-dn-depth")).toBe("-2");
     expect(settingsTrigger.getAttribute("data-dn-padding")).toBeNull();
     expect(settingsTrigger.hasAttribute("data-dn-size")).toBe(false);
     expect(screen.getByText("Start icon")).toBeTruthy();
@@ -319,14 +319,14 @@ describe("Accordion", () => {
     const settingsPanel = screen
       .getByText("Settings panel")
       .closest(".dn-base-ui-accordion-panel > *");
-    expect(settingsPanel?.getAttribute("data-dn-depth")).toBe("4");
+    expect(settingsPanel?.getAttribute("data-dn-depth")).toBe("1");
     expect(settingsPanel?.getAttribute("data-dn-padding")).toBe("false");
     expect(settingsPanel?.hasAttribute("data-dn-size")).toBe(false);
 
     const advancedTrigger = screen.getByRole("button", {
       name: "Advanced start Advanced Advanced end",
     });
-    expect(advancedTrigger.getAttribute("data-dn-depth")).toBe("3");
+    expect(advancedTrigger.getAttribute("data-dn-depth")).toBe("0");
     expect(advancedTrigger.getAttribute("data-dn-padding")).toBeNull();
     expect(screen.getByText("Advanced start")).toBeTruthy();
     expect(screen.getByText("Advanced end")).toBeTruthy();
@@ -334,13 +334,13 @@ describe("Accordion", () => {
     const advancedPanel = screen
       .getByText("Advanced panel")
       .closest(".dn-base-ui-accordion-panel > *");
-    expect(advancedPanel?.getAttribute("data-dn-depth")).toBe("4");
+    expect(advancedPanel?.getAttribute("data-dn-depth")).toBe("1");
     expect(advancedPanel?.getAttribute("data-dn-padding")).toBeNull();
     expect(advancedPanel?.hasAttribute("data-dn-size")).toBe(false);
 
     await user.click(settingsTrigger);
-    expect(settingsTrigger.getAttribute("data-dn-depth")).toBe("5");
-    expect(settingsPanel?.getAttribute("data-dn-depth")).toBe("4");
+    expect(settingsTrigger.getAttribute("data-dn-depth")).toBe("-2");
+    expect(settingsPanel?.getAttribute("data-dn-depth")).toBe("1");
   });
 
   it("defaults to no chevron and places explicit chevrons at either edge", () => {

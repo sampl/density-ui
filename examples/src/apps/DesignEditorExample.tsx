@@ -366,7 +366,7 @@ export default function DesignEditorExample() {
     <View
       aria-label="Design editor example"
       border="border"
-      depth="1"
+      depth={0}
       padding={false}
       gap="none"
       className="example-app-root design-example-shell"
@@ -376,7 +376,7 @@ export default function DesignEditorExample() {
           role="complementary"
           aria-label="Layers sidebar"
           className="design-example-sidebar"
-          depth="1"
+          depth={0}
           gap="none"
           padding={false}
         >
@@ -500,6 +500,7 @@ export default function DesignEditorExample() {
         </Panel>
         <Canvas
           aria-label="Website design canvas"
+          depth={-1}
           background="dots"
           className="design-example-canvas"
           overlays={
@@ -584,7 +585,7 @@ export default function DesignEditorExample() {
               padding={false}
               gap="none"
               border="border"
-              depth="1"
+              depth={1}
             >
               <MountainLandscape />
             </Panel>
@@ -594,7 +595,7 @@ export default function DesignEditorExample() {
           role="complementary"
           aria-label="Properties sidebar"
           className="design-example-sidebar"
-          depth="1"
+          depth={0}
           gap="none"
           padding={false}
         >

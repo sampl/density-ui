@@ -24,7 +24,7 @@ function FadePreview({
         tempor incididunt ut labore et dolore magna aliqua.
       </Text>
       <Fade
-        depth="2"
+        depth={0}
         direction={direction}
         style={{ "--dn-fade-size": "70%" }}
       />

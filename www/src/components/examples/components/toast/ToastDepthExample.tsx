@@ -4,14 +4,31 @@ import "./ToastOptionsExample.css";
 export default function ToastDepthExample() {
   return (
     <div className="toast-options-example">
-      {(["1", "2", "3", "4", "5", "6", "7"] as const).map((depth) => (
-        <Toast
-          depth={depth}
-          key={depth}
-          subtitle="Depth controls surface elevation."
-          title={`Depth: ${depth}`}
-        />
-      ))}
+      <Toast
+        depth={-2}
+        subtitle="Depth sets the surface color."
+        title="Depth -2"
+      />
+      <Toast
+        depth={-1}
+        subtitle="Depth sets the surface color."
+        title="Depth -1"
+      />
+      <Toast
+        depth={0}
+        subtitle="Depth sets the surface color."
+        title="Depth 0"
+      />
+      <Toast
+        depth={1}
+        subtitle="Depth sets the surface color."
+        title="Depth 1"
+      />
+      <Toast
+        depth={2}
+        subtitle="Depth sets the surface color."
+        title="Depth 2"
+      />
     </div>
   );
 }

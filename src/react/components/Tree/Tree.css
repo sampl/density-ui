@@ -74,29 +74,8 @@
 }
 
 .dn-base-ui-tree-row[data-dn-depth] {
+  background: var(--dn-color-depth-current);
   outline: 1px solid var(--dn-color-border-translucent);
-}
-
-.dn-base-ui-tree-row[data-dn-depth="1"] {
-  background: var(--dn-color-depth-1);
-}
-.dn-base-ui-tree-row[data-dn-depth="2"] {
-  background: var(--dn-color-depth-2);
-}
-.dn-base-ui-tree-row[data-dn-depth="3"] {
-  background: var(--dn-color-depth-3);
-}
-.dn-base-ui-tree-row[data-dn-depth="4"] {
-  background: var(--dn-color-depth-4);
-}
-.dn-base-ui-tree-row[data-dn-depth="5"] {
-  background: var(--dn-color-depth-5);
-}
-.dn-base-ui-tree-row[data-dn-depth="6"] {
-  background: var(--dn-color-depth-6);
-}
-.dn-base-ui-tree-row[data-dn-depth="7"] {
-  background: var(--dn-color-depth-7);
 }
 
 .dn-base-ui-tree-item[data-selected] .dn-base-ui-tree-row {

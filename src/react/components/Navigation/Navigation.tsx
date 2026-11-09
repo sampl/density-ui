@@ -74,7 +74,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
       activeId,
       onActiveIdChange,
       orientation = "horizontal",
-      depth: densityDepth = "1",
+      depth: densityDepth = 0,
       size: densitySize,
       padding = true,
       variant = "button",

@@ -117,7 +117,7 @@ describe("CheckboxCards", () => {
         <CheckboxCards
           rows={rows}
           size="xl"
-          depth="3"
+          depth={-1}
           gap="lg"
           items={Array.from({ length: 5 }, (_, index) => ({
             value: String(index),
@@ -135,7 +135,7 @@ describe("CheckboxCards", () => {
       expect(
         screen
           .getAllByRole("checkbox")
-          .every((card) => card.getAttribute("data-dn-depth") === "3"),
+          .every((card) => card.getAttribute("data-dn-depth") === "-1"),
       ).toBe(true);
     },
   );

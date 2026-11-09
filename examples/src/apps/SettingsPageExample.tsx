@@ -114,7 +114,7 @@ export default function SettingsPageExample() {
       aria-label="Settings page example"
       className="example-app-root settings-example"
       layout="grid"
-      depth="1"
+      depth={0}
       border="border"
       gap="none"
       padding={false}
@@ -150,7 +150,7 @@ function SettingsContent() {
     <View
       className="settings-example-content"
       layout="grid"
-      depth="1"
+      depth={0}
       border="border"
       gap="none"
       padding={false}
@@ -158,7 +158,7 @@ function SettingsContent() {
       <Panel
         aria-label="Settings sidebar"
         role="complementary"
-        depth="2"
+        depth={-1}
         gap="xl"
         scroll
       >
@@ -178,14 +178,14 @@ function SettingsContent() {
       <Panel
         role="main"
         aria-label="General settings"
-        depth="1"
+        depth={0}
         gap="xl"
         scroll
         style={styles.main}
       >
         <View padding={false} style={styles.groups}>
           <View
-            depth="2"
+            depth={1}
             gap="xs"
             style={styles.section}
             role="group"
@@ -215,7 +215,7 @@ function SettingsContent() {
             </Field>
           </View>
           <View
-            depth="2"
+            depth={1}
             gap="xs"
             style={styles.section}
             role="group"
@@ -245,7 +245,7 @@ function SettingsContent() {
             </Field>
           </View>
           <View
-            depth="2"
+            depth={1}
             gap="xs"
             style={styles.section}
             role="group"

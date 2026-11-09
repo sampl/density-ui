@@ -27,6 +27,7 @@ test.each([
   const root = document.body.firstElementChild;
   assert.equal(root.getAttribute("aria-label"), label);
   assert.ok(root.classList.contains("example-app-root"));
+  assert.equal(root.dataset.dnDepth, "0");
   assert.equal(root.style.aspectRatio, "");
   assert.equal(root.style.height, "");
   if (layout === "window") {
@@ -371,7 +372,7 @@ test("web browser example shows fixed window chrome and a new tab page", () => {
   );
   const tabList = window.querySelector('[role="tablist"]');
   const tabStrip = tabList.closest(".web-browser-tab-strip");
-  assert.equal(window.dataset.dnDepth, "2");
+  assert.equal(window.dataset.dnDepth, "0");
   assert.equal(tabStrip.hasAttribute("data-dn-depth"), false);
   assert.equal(
     window
@@ -381,7 +382,7 @@ test("web browser example shows fixed window chrome and a new tab page", () => {
   );
   assert.equal(
     window.querySelector('[aria-label="New tab page"]').dataset.dnDepth,
-    "1",
+    "-1",
   );
   assert.equal(
     tabList
@@ -530,7 +531,7 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
     ),
     ["Project", "Type", "Priority", "Assignee"],
   );
-  assert.equal(filters.parentElement.getAttribute("data-dn-depth"), "2");
+  assert.equal(filters.parentElement.getAttribute("data-dn-depth"), "-1");
   assert.equal(
     filters.querySelectorAll('button[data-dn-emphasis="ghost-secondary"]')
       .length,
@@ -559,7 +560,7 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
   const issueIds = new Set();
 
   for (const [index, column] of columns.entries()) {
-    assert.equal(column.getAttribute("data-dn-depth"), "2");
+    assert.equal(column.getAttribute("data-dn-depth"), "-1");
     assert.equal(column.getAttribute("data-dn-padding"), "false");
     assert.equal(column.querySelector(":scope > [role='separator']"), null);
     assert.equal(column.querySelectorAll(".dn-base-ui-indicator").length, 1);
@@ -572,7 +573,7 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
       assert.ok(!issueIds.has(issueId), `Duplicate issue ID: ${issueId}`);
       issueIds.add(issueId);
       assert.equal(card.hasAttribute("tabindex"), false);
-      assert.equal(card.getAttribute("data-dn-depth"), "3");
+      assert.equal(card.getAttribute("data-dn-depth"), "1");
       assert.equal(card.querySelector(".dn-base-ui-indicator"), null);
       assert.equal(card.querySelector('[role="separator"]'), null);
       const type = card.querySelector('[role="img"][data-dn-icon-only]');

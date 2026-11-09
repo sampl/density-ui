@@ -39,7 +39,7 @@ export const Window = React.forwardRef<HTMLDivElement, WindowProps>(
       className,
       children,
       border = "border",
-      depth = "1",
+      depth = 0,
       padding = true,
       header,
       osControls = "none",

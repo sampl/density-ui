@@ -104,14 +104,14 @@ export default function SaasLoginExample() {
       aria-label="SaaS login example"
       className="example-app-root saas-login"
       border="border"
-      depth="1"
+      depth={0}
       padding={false}
       gap="none"
     >
       <View className="saas-login-columns" gap="none" padding={false}>
         <View
           className="saas-login-auth"
-          depth="1"
+          depth={0}
           gap="2xl"
           justify="between"
           padding={false}
@@ -262,7 +262,7 @@ export default function SaasLoginExample() {
           role="region"
           aria-labelledby={overviewHeadingId}
           className="saas-login-preview"
-          depth="2"
+          depth={-1}
           align="center"
           justify="center"
           padding={false}

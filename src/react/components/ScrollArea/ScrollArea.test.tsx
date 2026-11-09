@@ -21,7 +21,7 @@ describe("ScrollArea", () => {
     "renders decorative fades for %s scrolling",
     (orientation, edges) => {
       const { container } = render(
-        <ScrollArea orientation={orientation} showFades fadeDepth="3">
+        <ScrollArea orientation={orientation} showFades fadeDepth={-2}>
           Scrollable content
         </ScrollArea>,
       );
@@ -33,7 +33,7 @@ describe("ScrollArea", () => {
       for (const fade of fades) {
         expect(fade.getAttribute("aria-hidden")).toBe("true");
         expect(fade.style.getPropertyValue("--dn-fade-color")).toBe(
-          "var(--dn-color-depth-3)",
+          "var(--dn-color-depth--2)",
         );
         expect(fade.closest(".dn-base-ui-scroll-area-viewport")).toBeNull();
       }

@@ -185,7 +185,7 @@ test("settings controls illustrate fixed values without changing the preview", a
 test("settings are grouped in three distinct section surfaces", () => {
   render(<SettingsPageExample />);
   const main = screen.getByRole("main", { name: "General settings" });
-  expect(main.getAttribute("data-dn-depth")).toBe("1");
+  expect(main.getAttribute("data-dn-depth")).toBe("0");
   expect(within(main).getAllByRole("separator")).toHaveLength(5);
   for (const [name, rows] of [
     [
@@ -213,7 +213,7 @@ test("settings are grouped in three distinct section surfaces", () => {
     ],
   ] as const) {
     const surface = within(main).getByRole("group", { name });
-    expect(surface?.getAttribute("data-dn-depth")).toBe("2");
+    expect(surface?.getAttribute("data-dn-depth")).toBe("1");
     const controls = rows.map(([role, label]) =>
       within(surface).getByRole(role, { name: label }),
     );

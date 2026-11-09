@@ -510,7 +510,7 @@ export default function TransitOperationsExample() {
     <View
       aria-label="Transit operations example"
       border="border"
-      depth="1"
+      depth={0}
       padding={false}
       gap="none"
       size="sm"
@@ -634,7 +634,7 @@ export default function TransitOperationsExample() {
               {alerts.map((alert) => (
                 <Panel
                   key={alert.id}
-                  depth="2"
+                  depth={1}
                   gap="xs"
                   className="transit-alert"
                 >

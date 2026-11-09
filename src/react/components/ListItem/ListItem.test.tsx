@@ -76,12 +76,12 @@ describe("ListItem", () => {
 
   it("sets explicit presentation props without leaking them to the DOM", () => {
     render(
-      <ListItem title="Scoped row" emphasis="ghost-secondary" depth="4" />,
+      <ListItem title="Scoped row" emphasis="ghost-secondary" depth={0} />,
     );
 
     const item = screen.getByRole("button", { name: "Scoped row" });
     expect(item.getAttribute("data-dn-emphasis")).toBe("ghost-secondary");
-    expect(item.getAttribute("data-dn-depth")).toBe("4");
+    expect(item.getAttribute("data-dn-depth")).toBe("0");
     expect(item.hasAttribute("emphasis")).toBe(false);
     expect(item.hasAttribute("depth")).toBe(false);
   });
@@ -91,13 +91,13 @@ describe("ListItem", () => {
       <ListItem
         title="Legacy row"
         data-dn-emphasis="secondary"
-        data-dn-depth="3"
+        data-dn-depth="-1"
       />,
     );
 
     const item = screen.getByRole("button", { name: "Legacy row" });
     expect(item.getAttribute("data-dn-emphasis")).toBe("secondary");
-    expect(item.getAttribute("data-dn-depth")).toBe("3");
+    expect(item.getAttribute("data-dn-depth")).toBe("-1");
   });
 
   it("prefers explicit presentation props over legacy attributes", () => {
@@ -105,15 +105,15 @@ describe("ListItem", () => {
       <ListItem
         title="Explicit row"
         emphasis="ghost-tertiary"
-        depth="4"
+        depth={0}
         data-dn-emphasis="secondary"
-        data-dn-depth="3"
+        data-dn-depth="-1"
       />,
     );
 
     const item = screen.getByRole("button", { name: "Explicit row" });
     expect(item.getAttribute("data-dn-emphasis")).toBe("ghost-tertiary");
-    expect(item.getAttribute("data-dn-depth")).toBe("4");
+    expect(item.getAttribute("data-dn-depth")).toBe("0");
   });
 
   it("renders a button-like clickable row with the default ghost-primary presentation", () => {

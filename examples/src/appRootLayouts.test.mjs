@@ -22,6 +22,7 @@ test.each([
   const root = document.body.firstElementChild;
   assert.equal(document.body.children.length, 1);
   assert.ok(root.classList.contains("example-app-root"));
+  assert.equal(root.dataset.dnDepth, "0");
   assert.equal(root.getAttribute("data-dn-layout"), layout);
   assert.equal(root.style.aspectRatio, "");
   assert.equal(root.style.height, "");

@@ -57,6 +57,7 @@ Tool consumers install the compatible ESLint/Stylelint peer shown in `package.js
 
 - Built-in theme metadata includes each theme’s supported `colorModes`. Redmond 95 is light-only: select it with `data-dn-theme="density-redmond-95"` and `data-dn-color-mode="light"`. Its neutral gray surfaces, square corners, gray controls and selection with black text, white fields, navy focus and chart accents, and crisp surface shadows recall Windows 95 within the existing token contract; controls retain Density’s anatomy rather than reproducing beveled edges or historical window chrome.
 - Author complete themes in CSS. Each supplied light or dark appearance must provide every registered value; shared definitions apply to each appearance. Scoped application overrides remain supported by CSS, but partial-override validation is not available yet.
+- Depth selects one of five absolute surfaces from `-2` to `2`. Zero paints the base, negative levels are recessed, and positive levels are raised. Themes choose the tones and can reuse colors at the extremes. An unpainted wrapper leaves the surrounding surface visible, and an explicit depth stays the same wherever it is nested. Text emphasis is separate.
 - The dependency-free theme catalog describes names, categories, purposes, value kinds, and known foreground/background relationships. Its exact TypeScript declarations are generated from the same definitions; regenerate them with `pnpm generate:theme-types` after catalog changes.
 - Authors may reference private helper properties outside the reserved `--dn-*` namespace. Unknown Density property names, missing values, invalid references, unsupported scopes, and unresolved checks produce explicit findings.
 - The validator supports Density's existing root/named-theme and explicit color-mode selector patterns. It does not reproduce arbitrary browser cascade, conditional rules, imports, rendering, or component state behavior. Other modules own rendered accessibility checks.
@@ -65,7 +66,7 @@ Tool consumers install the compatible ESLint/Stylelint peer shown in `package.js
 - Color parsing uses the supported capabilities of the declared resolver, including variable references and alpha colors. Other value kinds receive CSS grammar checks without computing layout or relative units. Context-dependent colors, reference cycles, and unknown compositing backgrounds are reported rather than assumed readable; cycles remain unresolved even when an outer fallback could recover. Support gaps remain tracked below.
 - Modern uses saturated reds for destructive actions, negative chart values, and red diagnostic and compass accents. Acid uses fluorescent chart series and positive/negative accents in both color modes, with dark success/destructive backgrounds and black text on primary status actions.
 - Acid uses the same proportional UI typeface as Modern, retaining monospace for code and explicitly requested mono text. Secondary and outline controls, disabled fills, focus indicators, and subtle shadows use its green palette instead of neutral grays. Supporting text keeps the primary green’s saturation while stepping down in brightness; disabled foregrounds follow the matching text tier.
-- The six adapted editor themes retain their existing passing contrast tests. The full audit reports eight Modern contrast failures, which remain deferred without new exceptions; Acid now passes its declared contrast relationships in both color modes. Changed semantic action colors have focused contrast coverage. Catalog consistency checks remain separate from palette policy.
+- The theme test suite audits contrast across every shipped theme and supported color mode. Striped tables use a readable neighboring surface and can skip repeated colors when a theme reuses a depth fill.
 
 ## Agent guidance and updates
 
@@ -107,7 +108,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - Its color filter and group headers stay visible, with at most one color list expanded and scrolling at a time. The test interface includes a small Canvas with map indicators and a selectable, sortable service DataTable beneath it. The right specimen column scrolls when its chart, map, and table exceed the available display height.
 - Specimen panes meet at decorative resize rails and keep padding inside each pane.
 - Sample actions stay fixed; fields and checkboxes keep normal interaction feedback.
-- Tabs gallery examples keep selection interactive so the well highlight can slide between tabs. The well defaults to depth 2; explicit depths are preserved.
+- Tabs gallery examples keep selection interactive so the well highlight can slide between tabs. The well defaults to depth `-1` and honors an explicit depth.
 - Navigation, Tabs, and Tree show leading icons in a dedicated comparison, with the same trailing icon in both examples. Tree also compares wiki rows with visible and hidden chevrons to show how the leading space changes. Other variants use plain items.
 - Badge compares text, leading and trailing icons, and icon-only content. A dedicated icon-only row shows circular badges across the full size scale.
 - Table gallery examples contain three columns and four body rows. DataTable gallery samples add employee department, location, app count, and invitation status. Switch examples omit visible labels except for one comparison with and without text; every switch retains an accessible name.
@@ -139,7 +140,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - React exposes single-component APIs with controlled interactive state, data-driven collection items, and explicit overlay triggers. Keep compound Base UI parts private.
 - MeterLinear shows horizontal or vertical measurements; MeterRadial shows rings and partial arcs with optional static center content. Both use Base UI meter semantics, support continuous or equal-block scalar readings and separate stacked-quantity mode, and keep actual overflow in value text while capping the visual fill. Size controls track thickness; stacked sections have small visual gaps. Radial partial arcs are symmetric over the top with a bottom opening, controlled by their sweep. Values are opt-in; callers supply readable category breakdowns. Use Progress for task completion.
 - Scalar meters can use theme chart colors or keep the surrounding emphasis foreground.
-- Canvas fills a bounded area with a caller-owned scene. It defaults to a dotted depth 2 surface and also supports grid and plain backgrounds.
+- Canvas fills a bounded area with a caller-owned scene. It defaults to a dotted surface at depth `-1` and also supports grid and plain backgrounds.
 - Canvas stacks overlays that share an anchor, keeping each overlay's own surface and padding.
 - CanvasOverlay anchors controls above the scene with a solid, frosted, or transparent surface. Overlays fit flush around their contents by default and can opt into padding.
 - Map widgets work as standalone controls or indicators. The compass takes a heading and reports requested rotations, the location dot shows optional accuracy and a pulse, and the scale legend converts screen distance to metric or imperial distance.
@@ -211,7 +212,6 @@ Packaging and delivery:
 
 Theme:
 
-- Resolve Modern's known contrast failures; consider whether fewer depth levels would simplify readable combinations.
 - Revisit semantic names for depth levels and consider `layer`, `surface`, or `elevation` as alternatives to `depth`.
 - Explore whether elevation should define a surface color together with its shadow, outline, or border.
 

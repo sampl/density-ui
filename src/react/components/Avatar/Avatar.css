@@ -5,7 +5,7 @@
 
 .dn-base-ui-avatar {
   align-items: center;
-  background: var(--dn-color-depth-4);
+  background: var(--dn-color-depth-1);
   box-sizing: border-box;
   color: var(--dn-color-text);
   display: inline-grid;

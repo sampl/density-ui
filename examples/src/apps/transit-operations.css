@@ -51,7 +51,7 @@
   grid-area: 1 / 1;
   background: color-mix(
     in oklch,
-    var(--dn-color-depth-1),
+    var(--dn-color-depth-0),
     var(--dn-color-map-location) 9%
   );
 }
@@ -63,12 +63,12 @@
 .transit-water {
   fill: color-mix(
     in oklch,
-    var(--dn-color-depth-1),
+    var(--dn-color-depth-0),
     var(--dn-color-map-location) 9%
   );
 }
 .transit-land {
-  fill: var(--dn-color-depth-3);
+  fill: var(--dn-color-depth--1);
   stroke: var(--dn-color-border-strong);
   stroke-width: 1;
 }
@@ -80,7 +80,7 @@
 }
 .transit-route-casing {
   fill: none;
-  stroke: var(--dn-color-depth-1);
+  stroke: var(--dn-color-depth-0);
   stroke-width: 8;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -133,7 +133,7 @@
 }
 .transit-route-badge.dn-base-ui-badge {
   background: var(--transit-route-color);
-  color: var(--dn-color-depth-1);
+  color: var(--dn-color-depth-0);
 }
 .transit-route-glyph,
 .transit-vehicle text {
@@ -142,14 +142,14 @@
   font-size: var(--dn-size-xs-font);
 }
 .transit-stations {
-  fill: var(--dn-color-depth-1);
+  fill: var(--dn-color-depth-0);
   stroke: var(--dn-color-text-secondary);
   stroke-width: 1.3;
 }
 .transit-map-labels,
 .transit-station-labels {
   fill: var(--dn-color-text-secondary);
-  stroke: var(--dn-color-depth-3);
+  stroke: var(--dn-color-depth--1);
   stroke-width: 3;
   paint-order: stroke;
   stroke-linejoin: round;
@@ -165,12 +165,12 @@
 }
 .transit-vehicle-marker {
   fill: currentColor;
-  stroke: var(--dn-color-depth-1);
+  stroke: var(--dn-color-depth-0);
   stroke-width: 2;
 }
 .transit-delay-dot {
   fill: var(--dn-color-warning);
-  stroke: var(--dn-color-depth-1);
+  stroke: var(--dn-color-depth-0);
   stroke-width: 1.5;
 }
 .transit-selected-ring {
@@ -187,7 +187,7 @@
   opacity: 0.45;
 }
 .transit-map-callout rect {
-  fill: var(--dn-color-depth-1);
+  fill: var(--dn-color-depth-0);
   stroke: var(--dn-color-warning);
   stroke-width: 1;
 }

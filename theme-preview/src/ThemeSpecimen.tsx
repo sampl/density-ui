@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { densityDepths } from "density-ui/core";
 import {
   Alert,
   Button,
@@ -53,7 +54,7 @@ export function ThemeSpecimen() {
   return (
     <Window
       osControls="mac"
-      depth="2"
+      depth={0}
       className="theme-specimen"
       border="border"
       padding={false}
@@ -61,7 +62,7 @@ export function ThemeSpecimen() {
       <View className="theme-specimen-body" padding={false} gap="none">
         <View className="theme-specimen-pane" padding={false}>
           <div className="theme-depth-strip" aria-label="Depth surfaces">
-            {(["1", "2", "3", "4", "5", "6", "7"] as const).map((depth) => (
+            {densityDepths.map((depth) => (
               <Panel depth={depth} border="border" padding key={depth} gap="xs">
                 <Text title size="xs">
                   Depth {depth}
@@ -86,7 +87,7 @@ export function ThemeSpecimen() {
             role="region"
             aria-label="Project details"
           >
-            <Panel className="theme-specimen-pane" depth="2" gap="lg">
+            <Panel className="theme-specimen-pane" depth={-1} gap="lg">
               <Input
                 label="Project name"
                 fieldOrientation="horizontal"
@@ -171,7 +172,7 @@ export function ThemeSpecimen() {
               className="theme-specimen-rail"
             />
 
-            <Panel className="theme-specimen-pane" depth="3">
+            <Panel className="theme-specimen-pane" depth={1}>
               <View gap="xs" padding={false}>
                 <Text emphasis="secondary" size="xs">
                   New York · Last seen just now
@@ -198,7 +199,7 @@ export function ThemeSpecimen() {
             role="region"
             aria-label="Activity and map"
           >
-            <Panel className="theme-specimen-pane" depth="2" gap="lg">
+            <Panel className="theme-specimen-pane" depth={-1} gap="lg">
               <LineChart
                 aria-label="Requests by day"
                 data={requests}

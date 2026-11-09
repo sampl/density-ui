@@ -96,7 +96,7 @@ Set `scrollable` to use Density's ScrollArea for the tab list. Constrain the ava
 
 ## Tab style
 
-Use `button` for independent controls, `block` for tabs that include block-like seams, and `underline` for document-like navigation. Use `well` for a rounded track that hugs its tabs, with a raised selected tab. The well defaults to depth 2 so it stays visible on a depth 1 surface. Choose a different `depth` from the surrounding surface to keep the track visible; this example uses depth 1 on a depth 2 surface. Set `depth` to color the track; the selected tab uses the same selected fill as button tabs, with a subtle shadow and no border. Its highlight slides and resizes between selections, including dismiss controls. Reduced motion disables the transition. Block and underline tabs keep their structural seams in Tabs' local styles.
+Use `button` for independent controls, `block` for tabs that include block-like seams, and `underline` for document-like navigation. Use `well` for a rounded track that hugs its tabs, with a raised selected tab. The well defaults to depth −1 so it stays visible on a depth 0 surface. Choose a different `depth` from the surrounding surface to keep the track visible. Set `depth` to color the track; the selected tab uses the same selected fill as button tabs, with a subtle shadow and no border. Its highlight slides and resizes between selections, including dismiss controls. Reduced motion disables the transition. Block and underline tabs keep their structural seams in Tabs' local styles.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <TabsTabStyleExample client:load />

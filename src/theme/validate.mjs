@@ -3,6 +3,10 @@ import { convert, utils } from "@asamuzakjp/css-color";
 import { lexer } from "css-tree";
 import { densityThemeVariables, densityThemeContrastPairs } from "./index.mjs";
 import { contrastRatio } from "./contrast.mjs";
+import {
+  densityDepthStripeVariableNames,
+  readDepthColorReference,
+} from "./depths.mjs";
 
 const variables = new Map(
   densityThemeVariables.map((variable) => [variable.name, variable]),
@@ -236,21 +240,37 @@ export const validateTheme = (source, options = {}) => {
   const themes = [];
   for (const id of ids.filter((id) => !options.theme || id === options.theme)) {
     const themeRecords = records.filter((record) => record.theme === id);
-    const seenUnknown = new Set();
+    const seenDeclarations = new Set();
     for (const record of themeRecords) {
       if (
-        record.name.startsWith("--dn-") &&
-        !variables.has(record.name) &&
-        !seenUnknown.has(record.node)
-      ) {
-        seenUnknown.add(record.node);
-        add("unknown-variable", `Unknown theme variable ${record.name}.`, {
-          theme: id,
-          ...(record.appearance ? { appearance: record.appearance } : {}),
-          variables: [record.name],
-          location: locationOf(record.node, options.from),
-        });
-      }
+        !record.name.startsWith("--dn-") ||
+        variables.has(record.name) ||
+        seenDeclarations.has(record.node)
+      )
+        continue;
+      seenDeclarations.add(record.node);
+      const diagnostic = {
+        theme: id,
+        ...(record.appearance ? { appearance: record.appearance } : {}),
+        variables: [record.name],
+        location: locationOf(record.node, options.from),
+      };
+      if (densityDepthStripeVariableNames.includes(record.name)) {
+        if (
+          record.value.trim().toLowerCase() !== "initial" &&
+          !readDepthColorReference(record.value)
+        )
+          add(
+            "invalid-value",
+            `${record.name} must reference a signed depth color or use initial.`,
+            diagnostic,
+          );
+      } else
+        add(
+          "unknown-variable",
+          `Unknown theme variable ${record.name}.`,
+          diagnostic,
+        );
     }
     const inferred = appearances.filter((appearance) =>
       themeRecords.some(

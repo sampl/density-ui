@@ -8,7 +8,7 @@ type AreaChartProps = {
 export function AreaChart({ baselineY, points }: AreaChartProps) {
   return (
     <polyline
-      fill="var(--dn-color-depth-4)"
+      fill="var(--dn-color-depth--1)"
       opacity="0.7"
       points={formatAreaPoints(points, baselineY)}
       stroke="none"

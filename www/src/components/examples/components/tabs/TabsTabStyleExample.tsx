@@ -13,7 +13,7 @@ function StyledTabs({ tabStyle }: { tabStyle: TabsTabStyle }) {
   return (
     <Tabs
       aria-label={`${tabStyle} tabs`}
-      depth={tabStyle === "well" ? "1" : undefined}
+      depth={tabStyle === "well" ? -1 : undefined}
       items={items}
       onValueChange={setValue}
       tabStyle={tabStyle}

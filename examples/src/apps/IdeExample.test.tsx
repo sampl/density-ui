@@ -11,6 +11,43 @@ Object.defineProperty(HTMLElement.prototype, "getAnimations", {
   value: () => [],
 });
 
+test("paints the IDE shell and chrome on the same base surface", () => {
+  render(<IdeExample />);
+
+  for (const label of [
+    "IDE command example",
+    "IDE toolbar",
+    "Project files",
+    "Agent chat",
+  ]) {
+    expect(screen.getByLabelText(label).getAttribute("data-dn-depth")).toBe(
+      "0",
+    );
+  }
+
+  const terminal = screen.getByRole("region", { name: "Terminal" });
+  expect(terminal.getAttribute("data-dn-depth")).toBe("-1");
+  expect(
+    within(terminal)
+      .getByText("Found 0 errors.")
+      .closest("[data-dn-depth]")
+      ?.getAttribute("data-dn-depth"),
+  ).toBe("-2");
+});
+
+test("paints the editor and breadcrumb on the same inset surface", () => {
+  render(<IdeExample />);
+
+  const breadcrumb = screen.getByRole("navigation", { name: "Breadcrumb" });
+  const editor = screen.getByLabelText("Editor");
+  expect(
+    breadcrumb.closest("[data-dn-depth]")?.getAttribute("data-dn-depth"),
+  ).toBe("-2");
+  expect(editor.closest("[data-dn-depth]")?.getAttribute("data-dn-depth")).toBe(
+    "-2",
+  );
+});
+
 test("editor buffers stay open with a breadcrumb for the fixed active file", async () => {
   const user = userEvent.setup();
   render(<IdeExample />);
@@ -57,7 +94,7 @@ test("the IDE reuses file-type icons across the workspace", () => {
   expect(typescriptIcon?.getAttribute("src")).toBeTruthy();
   expect(typescriptIcon?.src).not.toBe(reactIcon?.src);
   expect(folderIcon?.getAttribute("src")).toBeTruthy();
-  expect(trail.parentElement?.getAttribute("data-dn-depth")).toBe("2");
+  expect(trail.parentElement?.getAttribute("data-dn-depth")).toBe("-2");
   expect(breadcrumb.getByRole("list").getAttribute("data-dn-emphasis")).toBe(
     "ghost-tertiary",
   );

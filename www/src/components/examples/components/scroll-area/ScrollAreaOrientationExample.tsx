@@ -6,7 +6,7 @@ export default function ScrollAreaOrientationExample() {
       <ScrollArea
         orientation="vertical"
         showFades
-        fadeDepth="2"
+        fadeDepth={0}
         style={{ height: 72, width: "100%" }}
       >
         <View padding={false} style={{ minWidth: "28rem" }}>
@@ -20,7 +20,7 @@ export default function ScrollAreaOrientationExample() {
       <ScrollArea
         orientation="horizontal"
         showFades
-        fadeDepth="2"
+        fadeDepth={0}
         style={{ width: "100%" }}
       >
         <View padding={false} style={{ minWidth: "28rem" }}>
@@ -34,7 +34,7 @@ export default function ScrollAreaOrientationExample() {
       <ScrollArea
         orientation="both"
         showFades
-        fadeDepth="2"
+        fadeDepth={0}
         style={{ height: 72, width: "100%" }}
       >
         <View padding={false} style={{ minWidth: "28rem" }}>

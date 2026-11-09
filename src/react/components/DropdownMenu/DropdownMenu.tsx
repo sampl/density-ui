@@ -182,7 +182,7 @@ export const DropdownMenu = ({
   trigger,
   items,
   size,
-  depth = "1",
+  depth = 0,
   padding = true,
   side = "bottom",
   align = "start",

@@ -5,7 +5,7 @@ export default function PanelDismissableExample() {
     <Panel
       aria-label="Dismissable project summary"
       border="border"
-      depth="2"
+      depth={1}
       dismissable
       onDismiss={() => undefined}
     >

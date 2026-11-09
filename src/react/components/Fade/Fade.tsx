@@ -21,7 +21,7 @@ export const Fade = React.forwardRef<HTMLDivElement, FadeProps>(function Fade(
     children,
     className,
     direction = "fade-out-bottom",
-    depth: densityDepth = "1",
+    depth: densityDepth = 0,
     style,
     ...fadeProps
   },

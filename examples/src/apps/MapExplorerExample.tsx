@@ -102,7 +102,7 @@ export default function MapExplorerExample() {
     <View
       aria-label="Map explorer example"
       border="border"
-      depth="1"
+      depth={0}
       padding={false}
       gap="none"
       layout="grid"
@@ -111,7 +111,7 @@ export default function MapExplorerExample() {
       <Panel
         role="complementary"
         aria-label="Saved places"
-        depth="1"
+        depth={0}
         gap="xl"
         className="map-example-sidebar"
       >

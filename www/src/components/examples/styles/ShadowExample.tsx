@@ -2,7 +2,7 @@ import { Panel, View } from "density-ui/react";
 
 export default function ShadowExample() {
   return (
-    <Panel depth="7">
+    <Panel depth={-2}>
       <View
         align="start"
         gap="xl"

@@ -184,8 +184,9 @@ export default function StockTradingExample() {
       gap="none"
       className="example-app-root stock-trading"
       aria-label="Trading terminal example"
+      depth={0}
     >
-      <Panel border="border" depth="3" padding={false}>
+      <Panel border="border" depth={0} padding={false}>
         <Marquee
           aria-label="Stock ticker"
           className="stock-trading-ticker"
@@ -210,7 +211,7 @@ export default function StockTradingExample() {
           aria-label="Trading toolbar"
           className="stock-trading-toolbar"
           border="border"
-          depth="3"
+          depth={0}
           size="sm"
           childrenStart={
             <Navigation
@@ -244,7 +245,7 @@ export default function StockTradingExample() {
           aria-label="Watch list"
           border="border"
           className="stock-trading-watch-list"
-          depth="2"
+          depth={1}
           padding={false}
           role="complementary"
           scroll
@@ -261,6 +262,7 @@ export default function StockTradingExample() {
         </Panel>
         <View
           role="main"
+          depth={-1}
           layout="grid"
           padding={false}
           gap="none"
@@ -271,7 +273,7 @@ export default function StockTradingExample() {
             style={styles.chartCard}
             aria-label="Aster Labs price chart"
             border="border"
-            depth="2"
+            depth={-1}
           >
             <View layout="grid" padding={false} style={styles.chartCardContent}>
               <View
@@ -284,10 +286,14 @@ export default function StockTradingExample() {
                 style={styles.chartHeader}
               >
                 <View gap="2xs" padding={false}>
-                  <Text size="sm" title>
+                  <Text size="lg" title>
                     {asterLabs.name}
                   </Text>
-                  <Text emphasis="secondary" size="sm">
+                  <Text
+                    className="stock-trading-chart-symbol"
+                    emphasis="secondary"
+                    size="sm"
+                  >
                     {asterLabs.symbol}
                   </Text>
                 </View>
@@ -342,7 +348,7 @@ export default function StockTradingExample() {
                 </View>
               </View>
             </View>
-            <Fade depth="2" direction="fade-out-bottom" />
+            <Fade depth={-1} direction="fade-out-bottom" />
           </Panel>
           <View
             layout="grid"
@@ -351,7 +357,7 @@ export default function StockTradingExample() {
             className="stock-trading-widgets"
           >
             <form aria-label="Order ticket">
-              <Panel border="border" depth="2" className="stock-trading-widget">
+              <Panel border="border" depth={1} className="stock-trading-widget">
                 <View
                   className="stock-trading-order-fields"
                   layout="grid"
@@ -382,7 +388,7 @@ export default function StockTradingExample() {
             <section aria-label="Breaking">
               <Panel
                 border="border"
-                depth="2"
+                depth={1}
                 className="stock-trading-widget"
                 style={styles.newsCard}
               >
@@ -401,7 +407,7 @@ export default function StockTradingExample() {
                   stronger recurring revenue visibility.
                 </Text>
                 <Fade
-                  depth="2"
+                  depth={1}
                   direction="fade-out-bottom"
                   style={styles.newsFade}
                 >

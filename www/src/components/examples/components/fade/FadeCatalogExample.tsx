@@ -18,7 +18,7 @@ export default function FadeCatalogExample() {
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
         tempor incididunt ut labore et dolore magna aliqua.
       </Text>
-      <Fade depth="2" style={{ "--dn-fade-size": "70%" }} />
+      <Fade depth={0} style={{ "--dn-fade-size": "70%" }} />
     </div>
   );
 }

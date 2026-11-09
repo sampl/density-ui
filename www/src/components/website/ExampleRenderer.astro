@@ -25,7 +25,7 @@ interface Props {
 const { id, hydrate = false } = Astro.props;
 ---
 
-<div class="full-app-example-depth" data-dn-depth="1">
+<div class="full-app-example-depth" data-dn-depth="0">
   <!-- Astro needs direct static component references for client:load, so registry lookup cannot drive hydrated rendering. -->
   {id === "map-explorer" && (hydrate ? <MapExplorerExample client:load /> : <MapExplorerExample />)}
   {id === "design-editor" && (hydrate ? <DesignEditorExample client:load /> : <DesignEditorExample />)}

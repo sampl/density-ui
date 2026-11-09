@@ -33,7 +33,7 @@ export function ScrollArea({
   scrollAnchor = "top",
   showReturnToBottom = false,
   showFades = false,
-  fadeDepth = "1",
+  fadeDepth = 0,
   ...props
 }: ScrollAreaProps) {
   const viewportRef = React.useRef<HTMLDivElement>(null);

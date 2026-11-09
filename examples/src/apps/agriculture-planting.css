@@ -187,7 +187,7 @@
 .planting-camera-soil {
   fill: color-mix(
     in oklch,
-    var(--dn-color-depth-3),
+    var(--dn-color-depth--1),
     var(--dn-color-warning-border) 24%
   );
 }

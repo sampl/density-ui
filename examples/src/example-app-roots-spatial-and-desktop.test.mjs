@@ -25,6 +25,7 @@ test.each([
   const root = container.firstElementChild;
   expect(root.getAttribute("aria-label")).toBe(label);
   expect(root.classList.contains("example-app-root")).toBe(true);
+  expect(root.dataset.dnDepth).toBe("0");
   expect(root.style.aspectRatio).toBe("");
   expect(root.style.height).toBe("");
   if (layout === "window") {

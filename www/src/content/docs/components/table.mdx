@@ -84,7 +84,7 @@ Row order follows the `rows` array, and each cell reads `row[column.key]`. Use [
 
 ## Zebra
 
-`zebra` alternates rows using the depth adjacent to the containing surface to help the eye track across wide rows. At depth 7, it uses depth 6 instead.
+`zebra` alternates the containing surface with a nearby depth color to help the eye track across wide rows. The theme can choose a different depth color for stripes when several levels share a fill.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <TableZebraExample client:load />

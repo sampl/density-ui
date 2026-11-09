@@ -3,7 +3,7 @@ import { Canvas, CanvasOverlay, Text } from "density-ui/react";
 export default function CanvasOverlayPositionExample() {
   return (
     <Canvas
-      style={{ background: "var(--dn-color-depth-3)", blockSize: 224 }}
+      style={{ background: "var(--dn-color-depth--1)", blockSize: 224 }}
       overlays={
         <>
           <CanvasOverlay position="top-left" padding>

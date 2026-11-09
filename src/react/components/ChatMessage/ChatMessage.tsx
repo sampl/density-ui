@@ -35,7 +35,7 @@ const chatMessageAuthorStyles: Record<ChatMessageAuthor, React.CSSProperties> =
   };
 
 const userBubbleStyle: React.CSSProperties = {
-  background: "var(--dn-color-depth-3)",
+  background: "var(--dn-color-depth-1)",
   padding:
     "calc(0.5rem * var(--dn-padding-factor)) calc(0.75rem * var(--dn-padding-factor))",
 };

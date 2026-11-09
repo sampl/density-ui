@@ -40,7 +40,7 @@ describe("Navigation", () => {
     expect(navigation.style.width).toBe("");
     expect(overview.getAttribute("aria-current")).toBe("page");
     expect(overview.getAttribute("data-selected")).toBe("");
-    expect(overview.getAttribute("data-dn-depth")).toBe("1");
+    expect(overview.getAttribute("data-dn-depth")).toBe("0");
     expect(overview.hasAttribute("data-dn-clickable")).toBe(true);
     expect(overview.getAttribute("data-dn-radius")).toBe("sm");
     expect(overview.getAttribute("data-dn-emphasis")).toBe("secondary");
@@ -130,7 +130,7 @@ describe("Navigation", () => {
       <Navigation
         activeId="overview"
         aria-label="Project navigation"
-        depth="4"
+        depth={2}
         variant="physical-tab"
         items={[
           { id: "overview", label: "Overview" },
@@ -141,7 +141,7 @@ describe("Navigation", () => {
 
     const overview = screen.getByRole("button", { name: "Overview" });
     const activity = screen.getByRole("button", { name: "Activity" });
-    expect(overview.getAttribute("data-dn-depth")).toBe("4");
+    expect(overview.getAttribute("data-dn-depth")).toBe("2");
     expect(activity.hasAttribute("data-dn-depth")).toBe(false);
     expect(
       screen.getByRole("list").getAttribute("data-dn-navigation-variant"),

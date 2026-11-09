@@ -210,8 +210,8 @@ export function ThemePreview() {
                   : setOpenCategories;
                 setExpanded(nextValue.slice(0, 1));
               }}
-              headerDepth="2"
-              panelDepth="2"
+              headerDepth={-1}
+              panelDepth={-1}
               panelPadding={false}
               border={false}
             />

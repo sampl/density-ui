@@ -340,7 +340,7 @@ describe("foreground context", () => {
   it("resets an inherited tertiary context when a depth restores primary text", () => {
     render(
       <div data-dn-emphasis="ghost-tertiary">
-        <div data-dn-depth="3">
+        <div data-dn-depth="-2">
           <span>Surface foreground</span>
         </div>
       </div>,
@@ -360,7 +360,7 @@ describe("foreground context", () => {
 
   it("lets explicit emphasis replace the foreground restored by depth on the same element", () => {
     render(
-      <div data-dn-depth="3" data-dn-emphasis="secondary">
+      <div data-dn-depth="-2" data-dn-emphasis="secondary">
         <span>Explicit surface foreground</span>
       </div>,
     );
@@ -723,7 +723,7 @@ describe("clickable styles", () => {
 
     try {
       render(
-        <div data-dn-depth="1">
+        <div data-dn-depth="0">
           <Text>Footer status</Text>
           <svg aria-label="Footer status icon">
             <path stroke="currentColor" />
@@ -759,7 +759,7 @@ describe("clickable styles", () => {
 
     try {
       render(
-        <div data-dn-depth="1">
+        <div data-dn-depth="0">
           <Text emphasis="secondary">Secondary status</Text>
           <Text emphasis="ghost-tertiary">Tertiary status</Text>
         </div>,
@@ -798,7 +798,7 @@ describe("clickable styles", () => {
               Custom link
             </a>
           </div>
-          <div data-dn-depth="1">
+          <div data-dn-depth="0">
             <a href="#depth">Surface link</a>
           </div>
         </>,
@@ -829,7 +829,7 @@ describe("clickable styles", () => {
 
     try {
       render(
-        <div data-dn-depth="1">
+        <div data-dn-depth="0">
           <button data-dn-clickable="" data-dn-emphasis="primary" type="button">
             Button
           </button>

@@ -65,7 +65,7 @@ It is not the internal component-preview dashboard.
 - ScrollArea orientation examples show optional short surface fades at overflowing edges. Each fade disappears at its endpoint, and its depth matches the surrounding preview surface.
 - Canvas opens with a layer selector at the upper left and grouped zoom controls at the lower right of a dotted surface. Its overlay demo shows a button at all nine positions.
 - Examples use `View` directly for left-aligned columns and centered wrapping rows; specialized layouts stay local to the example.
-- Key concepts uses focused examples of visual hierarchy, data visualization, inherited size and emphasis, semantic color, and seven depth levels. It closes with a mixed component group for trying visual debug mode. The shared explanation of button emphasis appears under visual hierarchy.
+- Key concepts uses focused examples of visual hierarchy, data visualization, inherited size and emphasis, semantic color, and five signed depth levels. It closes with a mixed component group for trying visual debug mode. The shared explanation of button emphasis appears under visual hierarchy.
 - What's in the box keeps the component example, mixed component group, and custom CSS composition example, and embeds the responsive Trading terminal with debug and color mode controls.
 - Full app examples live in the sibling `examples` package and are imported by the site.
 - The examples index shows up to two cards per row and stacks them on narrow screens. Set `EXAMPLES_PER_ROW` in `src/pages/examples.astro` to `3` to fit an extra card on wide screens.
@@ -86,7 +86,7 @@ It is not the internal component-preview dashboard.
 - Demos with a minimum content width scale down uniformly below it. Pointer interactions are controlled per preview.
 - Full-app detail pages use a 16:9 frame and scale the complete app to fit on narrow screens, using the same minimum layout width as the homepage and cards. The Trading terminal docs embed grows with its content.
 - Linked, non-interactive previews fade in the same dark overlay in both website modes, with a centered eye-icon Preview link on hover or keyboard focus. Card shadows fade in and out on hover. These changes are instant with reduced motion enabled.
-- Component docs use a full-width, generously padded neutral `data-dn-depth="2"` surface without an extra `Panel` around each component.
+- Component docs use a full-width, generously padded neutral `data-dn-depth="0"` surface without an extra `Panel` around each component.
 - The component catalog uses the same surface in a compact centered layout.
 - Non-doc previews opt out with `showSurface={false}`.
 - The homepage showcase and example cards own their 16:9 frames. Every full-app showcase fills its virtual frame before scaling, so the site can size and clip the display independently.

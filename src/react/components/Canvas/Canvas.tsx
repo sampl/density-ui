@@ -112,7 +112,7 @@ function CanvasPattern({
 }
 
 export const Canvas = forwardRef<HTMLDivElement, CanvasProps>(function Canvas(
-  { background = "dots", children, className, depth = "2", overlays, ...props },
+  { background = "dots", children, className, depth = -1, overlays, ...props },
   ref,
 ) {
   return (

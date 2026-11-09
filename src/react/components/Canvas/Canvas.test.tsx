@@ -34,7 +34,7 @@ describe("Canvas", () => {
     );
   });
 
-  it("defaults to depth 2 with dots and allows a plain surface", () => {
+  it("defaults to depth -1 with dots and allows a plain surface", () => {
     const { rerender } = render(
       <Canvas role="region" aria-label="Workspace">
         Drawing
@@ -43,7 +43,7 @@ describe("Canvas", () => {
 
     const canvas = screen.getByRole("region", { name: "Workspace" });
     const scene = screen.getByText("Drawing");
-    expect(canvas.getAttribute("data-dn-depth")).toBe("2");
+    expect(canvas.getAttribute("data-dn-depth")).toBe("-1");
     expect(canvas.querySelector("pattern circle")).toBeTruthy();
     expect(scene.nextElementSibling).toBeNull();
 
@@ -133,7 +133,7 @@ describe("Canvas", () => {
   it("uses the requested depth and keeps pattern references local to each Canvas", () => {
     render(
       <>
-        <Canvas role="region" aria-label="Dots" background="dots" depth="4" />
+        <Canvas role="region" aria-label="Dots" background="dots" depth={2} />
         <Canvas role="region" aria-label="Grid" background="grid" />
       </>,
     );
@@ -143,7 +143,7 @@ describe("Canvas", () => {
     const dotsPattern = dots.querySelector("pattern");
     const gridPattern = grid.querySelector("pattern");
 
-    expect(dots.getAttribute("data-dn-depth")).toBe("4");
+    expect(dots.getAttribute("data-dn-depth")).toBe("2");
     expect(dotsPattern?.querySelector("circle")).toBeTruthy();
     expect(gridPattern?.querySelector("path")).toBeTruthy();
     expect(dotsPattern?.id).not.toBe(gridPattern?.id);

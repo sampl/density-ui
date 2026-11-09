@@ -61,7 +61,7 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
     const listItemDataProps = listItemProps as {
       "data-dn-emphasis"?: DensityEmphasis;
       "data-dn-radius"?: DensityRadius;
-      "data-dn-depth"?: ListItemDepth;
+      "data-dn-depth"?: ListItemDepth | `${ListItemDepth}`;
     };
     // Keep legacy attributes working while giving explicit React props priority.
     const resolvedEmphasis =

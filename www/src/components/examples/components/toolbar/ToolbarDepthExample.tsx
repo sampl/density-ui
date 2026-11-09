@@ -4,43 +4,31 @@ export default function ToolbarDepthExample() {
   return (
     <View>
       <Toolbar
-        depth="1"
+        depth={-2}
         childrenEnd={<ToolbarSkeletonGroup />}
         childrenMiddle={<ToolbarMiddleSkeleton />}
         childrenStart={<ToolbarSkeletonGroup />}
       />
       <Toolbar
-        depth="2"
+        depth={-1}
         childrenEnd={<ToolbarSkeletonGroup />}
         childrenMiddle={<ToolbarMiddleSkeleton />}
         childrenStart={<ToolbarSkeletonGroup />}
       />
       <Toolbar
-        depth="3"
+        depth={0}
         childrenEnd={<ToolbarSkeletonGroup />}
         childrenMiddle={<ToolbarMiddleSkeleton />}
         childrenStart={<ToolbarSkeletonGroup />}
       />
       <Toolbar
-        depth="4"
+        depth={1}
         childrenEnd={<ToolbarSkeletonGroup />}
         childrenMiddle={<ToolbarMiddleSkeleton />}
         childrenStart={<ToolbarSkeletonGroup />}
       />
       <Toolbar
-        depth="5"
-        childrenEnd={<ToolbarSkeletonGroup />}
-        childrenMiddle={<ToolbarMiddleSkeleton />}
-        childrenStart={<ToolbarSkeletonGroup />}
-      />
-      <Toolbar
-        depth="6"
-        childrenEnd={<ToolbarSkeletonGroup />}
-        childrenMiddle={<ToolbarMiddleSkeleton />}
-        childrenStart={<ToolbarSkeletonGroup />}
-      />
-      <Toolbar
-        depth="7"
+        depth={2}
         childrenEnd={<ToolbarSkeletonGroup />}
         childrenMiddle={<ToolbarMiddleSkeleton />}
         childrenStart={<ToolbarSkeletonGroup />}

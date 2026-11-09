@@ -4,6 +4,8 @@
  * CSS remains the source of each token's value. This registry owns the names
  * and documentation metadata shared by validation tooling and documentation.
  */
+import { densityDepths } from "./depths.mjs";
+
 const clickableEmphases = ["primary", "secondary", "outline", "ghost"];
 const clickableStates = [
   "normal",
@@ -51,13 +53,6 @@ const colorTokenNames = [
   "destructive-background",
   "destructive-border",
   "destructive-foreground",
-  "depth-1",
-  "depth-2",
-  "depth-3",
-  "depth-4",
-  "depth-5",
-  "depth-6",
-  "depth-7",
   "focus",
   "focus-shadow",
   "mac-traffic-close",
@@ -136,6 +131,15 @@ const colorVariables = [
       name: `--dn-color-${name}`,
       category: name.startsWith("chart-") ? "Charts" : "Color",
       description: toDescription(`--dn-color-${name}`, "Configures the"),
+      owner: "src/theme/themes/*.css",
+      visibility: "public",
+    }),
+  ),
+  ...densityDepths.map((depth) =>
+    createVariable({
+      name: `--dn-color-depth-${depth}`,
+      category: "Color",
+      description: `Configures the surface color for depth ${depth}.`,
       owner: "src/theme/themes/*.css",
       visibility: "public",
     }),
@@ -263,25 +267,25 @@ const contrastPair = (foreground, background, minimum, description) =>
   });
 
 export const densityThemeContrastPairs = Object.freeze([
-  ...Array.from({ length: 7 }, (_, index) => {
-    const background = `--dn-color-depth-${index + 1}`;
+  ...densityDepths.flatMap((depth) => {
+    const background = `--dn-color-depth-${depth}`;
     return [
       ...["text", "text-secondary", "text-tertiary"].map((text) =>
         contrastPair(
           `--dn-color-${text}`,
           background,
           4.5,
-          `${text.replaceAll("-", " ")} can appear on depth ${index + 1}.`,
+          `${text.replaceAll("-", " ")} can appear on depth ${depth}.`,
         ),
       ),
       contrastPair(
         "--dn-color-focus",
         background,
         3,
-        `Focus indicators can appear on depth ${index + 1}.`,
+        `Focus indicators can appear on depth ${depth}.`,
       ),
     ];
-  }).flat(),
+  }),
   ...clickableStates
     .filter((state) => state !== "disabled")
     .map((state) =>

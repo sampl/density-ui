@@ -8,7 +8,7 @@ export default function WindowControlsExample() {
     <View padding={false} gap="lg">
       <Window
         osControls="mac"
-        depth="2"
+        depth={1}
         header={<Toolbar childrenStart={<Text>Project workspace</Text>} />}
       >
         <Skeleton style={{ height: "5rem" }} />
@@ -17,7 +17,7 @@ export default function WindowControlsExample() {
         osControls="mac"
         trafficLightsColor="gray"
         border="none"
-        depth="3"
+        depth={2}
         header={
           <View gap="xs" style={{ minHeight: "5rem" }}>
             <Text>Gray controls</Text>
@@ -29,7 +29,7 @@ export default function WindowControlsExample() {
       </Window>
       <Window
         osControls="windows"
-        depth="2"
+        depth={1}
         maximized={maximized}
         onMaximize={() => setMaximized((value) => !value)}
         header={

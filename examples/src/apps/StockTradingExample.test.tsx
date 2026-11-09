@@ -42,6 +42,22 @@ test("watch list changes use semantic text colors", () => {
   }
 });
 
+test("the watch list is raised above the inset chart column", () => {
+  render(<StockTradingExample />);
+  const watchList = screen.getByRole("complementary", { name: "Watch list" });
+  const chartColumn = screen.getByRole("main");
+  const chart = screen.getByLabelText("Aster Labs price chart");
+
+  expect(watchList.getAttribute("data-dn-depth")).toBe("1");
+  expect(chartColumn.getAttribute("data-dn-depth")).toBe("-1");
+  expect(chart.getAttribute("data-dn-depth")).toBe("-1");
+  expect(
+    chart
+      .querySelector<HTMLElement>(".dn-base-ui-fade")
+      ?.style.getPropertyValue("--dn-fade-color"),
+  ).toBe("var(--dn-color-depth--1)");
+});
+
 test("the chart shows the symbol below the company and the price below today's change", () => {
   render(<StockTradingExample />);
   const chart = within(screen.getByLabelText("Aster Labs price chart"));
@@ -50,6 +66,10 @@ test("the chart shows the symbol below the company and the price below today's c
   const today = chart.getByText("Today");
   const price = chart.getByText("$184.20");
 
+  expect(company.getAttribute("data-dn-size")).toBe("lg");
+  expect(company.hasAttribute("data-dn-text-title")).toBe(true);
+  expect(symbol.getAttribute("data-dn-size")).toBe("sm");
+  expect(symbol.classList.contains("stock-trading-chart-symbol")).toBe(true);
   expect(company.nextElementSibling).toBe(symbol);
   expect(today.parentElement?.nextElementSibling?.contains(price)).toBe(true);
   expect(company.parentElement?.nextElementSibling?.contains(today)).toBe(true);

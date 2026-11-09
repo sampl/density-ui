@@ -654,7 +654,7 @@ function BoardFilters() {
   return (
     <View
       className="kanban-filter-surface"
-      depth="2"
+      depth={-1}
       orientation="horizontal"
       align="center"
       gap="sm"
@@ -789,7 +789,7 @@ function IssueCard({ issue }: { issue: Issue }) {
       className="kanban-card"
       role="article"
       aria-labelledby={titleId}
-      depth="3"
+      depth={1}
       gap="lg"
     >
       <View gap="sm" padding={false}>
@@ -876,7 +876,7 @@ function BoardColumn({ column, cards }: { column: Column; cards: Issue[] }) {
       role="region"
       aria-labelledby={titleId}
       className="kanban-column"
-      depth="2"
+      depth={-1}
       gap="none"
       padding={false}
     >
@@ -918,7 +918,7 @@ export default function KanbanBoardExample() {
     <View
       aria-label="Software project Kanban example"
       className="example-app-root kanban-example"
-      depth="1"
+      depth={0}
       border="border"
       gap="none"
       orientation="horizontal"
@@ -930,7 +930,7 @@ export default function KanbanBoardExample() {
         role="region"
         aria-label="Engineering board"
         className="kanban-main"
-        depth="1"
+        depth={0}
         gap="none"
         padding={false}
       >

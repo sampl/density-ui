@@ -128,7 +128,7 @@ export default function WebBrowserExample() {
       role="region"
       padding={false}
       className="example-app-root web-browser"
-      depth="2"
+      depth={0}
       osControls="mac"
       header={
         <View
@@ -266,7 +266,7 @@ export default function WebBrowserExample() {
         role="main"
         align="center"
         justify="center"
-        depth="1"
+        depth={-1}
         padding={false}
       >
         <View className="web-browser-content" padding={false}>
@@ -333,7 +333,7 @@ export default function WebBrowserExample() {
               role="list"
               padding={false}
               gap="xs"
-              depth="2"
+              depth={0}
             >
               {recentPages.map(({ title, visited, icon }) => (
                 <ListItem

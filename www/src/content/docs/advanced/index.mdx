@@ -55,7 +55,7 @@ Density is a zero-runtime, namespaced CSS library whose data-attribute DOM API l
 Use the attributes directly when building your own components:
 
 <CodeBlock
-  code={`<article data-dn-depth="2" data-dn-border="border" data-dn-radius="md">
+  code={`<article data-dn-depth="1" data-dn-border="border" data-dn-radius="md">
   <h2>Trial ending soon</h2>
   <p>Choose a plan to keep your workspace active.</p>
   <button data-dn-clickable data-dn-emphasis="primary">
@@ -118,7 +118,7 @@ Use `data-dn-border="border"` for standard surface outlines. Do not write custom
 
 ## Depth
 
-Depth selects one of seven themed surfaces with `data-dn-depth="1"` through `data-dn-depth="7"`. Their colors depend on the theme and color mode; light and dark surfaces need not follow the same brightness direction.
+Depth selects one of five themed surfaces with `data-dn-depth="-2"` through `data-dn-depth="2"`. Use 0 for the base, negative levels for inset surfaces, and positive levels for raised surfaces. Each level is absolute within the current theme. Nested surfaces choose their own level. Themes can reuse a color at the ends of the scale.
 
 Depth sets `background` and the default text color. Combine it with `data-dn-border`, `data-dn-radius`, and `data-dn-shadow` to build a complete surface treatment.
 

@@ -5,6 +5,11 @@ import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
 import OnboardingWizardExample from "./OnboardingWizardExample";
 
+test("the workspace form is raised above the page", () => {
+  render(<OnboardingWizardExample />);
+  expect(screen.getByRole("form").getAttribute("data-dn-depth")).toBe("1");
+});
+
 test("workspace goals toggle independently with pointer and keyboard", async () => {
   const user = userEvent.setup();
   render(<OnboardingWizardExample />);

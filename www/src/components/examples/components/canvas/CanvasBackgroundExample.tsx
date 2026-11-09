@@ -7,21 +7,21 @@ export default function CanvasBackgroundExample() {
         role="img"
         aria-label="Plain background"
         background={null}
-        depth="3"
+        depth={-1}
         style={{ inlineSize: 144, blockSize: 112 }}
       />
       <Canvas
         role="img"
         aria-label="Dotted background"
         background="dots"
-        depth="3"
+        depth={-1}
         style={{ inlineSize: 144, blockSize: 112 }}
       />
       <Canvas
         role="img"
         aria-label="Grid background"
         background="grid"
-        depth="3"
+        depth={-1}
         style={{ inlineSize: 144, blockSize: 112 }}
       />
     </View>

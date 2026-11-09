@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { densityGaps } from "../../../core/index";
+import { densityDepths, densityGaps } from "../../../core/index";
 import { View } from "../../index";
 
 describe("View", () => {
@@ -12,7 +12,28 @@ describe("View", () => {
     expect(view.getAttribute("data-dn-padding")).toBeNull();
     expect(view.hasAttribute("data-dn-gap")).toBe(false);
     expect(view.hasAttribute("data-dn-border")).toBe(false);
+    expect(view.hasAttribute("data-dn-depth")).toBe(false);
     expect(view.style.width).toBe("100%");
+  });
+
+  it.each(densityDepths)("keeps nested depth %s absolute", (depth) => {
+    render(
+      <View depth={-2} data-testid="outer">
+        <View data-testid="transparent">
+          <View depth={depth} data-testid="inner" />
+        </View>
+      </View>,
+    );
+
+    expect(screen.getByTestId("outer").getAttribute("data-dn-depth")).toBe(
+      "-2",
+    );
+    expect(
+      screen.getByTestId("transparent").hasAttribute("data-dn-depth"),
+    ).toBe(false);
+    expect(screen.getByTestId("inner").getAttribute("data-dn-depth")).toBe(
+      String(depth),
+    );
   });
 
   it.each(["none", "border"] as const)("renders border=%s", (border) => {
@@ -57,7 +78,7 @@ describe("View", () => {
     const { container } = render(
       <View
         align="baseline"
-        depth="2"
+        depth={2}
         emphasis="secondary"
         justify="between"
         orientation="horizontal"

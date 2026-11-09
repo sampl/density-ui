@@ -101,7 +101,7 @@ expectMatch(
 );
 expectMatch(
   wrapper,
-  /data-dn-depth=\{showSurface \? "2" : undefined\}/,
+  /data-dn-depth=\{showSurface \? "0" : undefined\}/,
   "uses the neutral Density depth for component-doc surfaces",
 );
 expectMatch(

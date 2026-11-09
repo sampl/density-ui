@@ -13,3 +13,10 @@ it("exposes exact CSS token names and a complete CSS value map", () => {
   expect(misspelled).not.toBe(token);
   expect(incomplete[token]).toBe("#000");
 });
+
+it("includes signed depth colors in the public theme contract", () => {
+  const depth: DensityThemeVariableName = "--dn-color-depth--2";
+  // @ts-expect-error The signed scale ends at depth 2.
+  const removed: DensityThemeVariableName = "--dn-color-depth-7";
+  expect(depth).not.toBe(removed);
+});

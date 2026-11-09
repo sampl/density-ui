@@ -23,7 +23,7 @@ export const densityTypableAttribute = "data-dn-typable";
 export const densityFontFamilies = ["default", "mono"] as const;
 export type DensityFontFamily = (typeof densityFontFamilies)[number];
 
-export const densityDepths = ["1", "2", "3", "4", "5", "6", "7"] as const;
+export const densityDepths = [-2, -1, 0, 1, 2] as const;
 export type DensityDepth = (typeof densityDepths)[number];
 
 export const densityColorModes = ["light", "dark"] as const;

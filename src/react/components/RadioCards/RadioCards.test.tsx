@@ -84,7 +84,7 @@ describe("RadioCards", () => {
           readOnly
           showIndicator
           size="lg"
-          depth="4"
+          depth={2}
           items={[
             { value: "basic", title: "Basic" },
             { value: "pro", title: "Pro" },
@@ -99,7 +99,7 @@ describe("RadioCards", () => {
     ).toBe("basic");
     const basic = screen.getByRole("radio", { name: "Basic" });
     expect(basic.querySelector(".dn-base-ui-radio-control")).toBeTruthy();
-    expect(basic.getAttribute("data-dn-depth")).toBe("4");
+    expect(basic.getAttribute("data-dn-depth")).toBe("2");
     expect(
       screen.getByRole("radiogroup").getAttribute("aria-describedby"),
     ).toBeTruthy();

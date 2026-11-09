@@ -75,7 +75,7 @@
 }
 
 .dn-base-ui-mac-traffic-light[data-dn-mac-traffic-light-variant="gray"] {
-  background: var(--dn-color-depth-3);
+  background: var(--dn-color-depth-1);
   border-color: var(--dn-color-border);
 }
 

@@ -205,7 +205,7 @@ export default function MetricsDashboardExample() {
       role="region"
       className="example-app-root"
       layout="grid"
-      depth="1"
+      depth={0}
       border="border"
       padding={false}
       gap="none"
@@ -215,7 +215,7 @@ export default function MetricsDashboardExample() {
       <header style={styles.topBar}>
         <Toolbar
           aria-label="Dashboard toolbar"
-          depth="1"
+          depth={0}
           size="sm"
           childrenStart={
             <Navigation
@@ -315,7 +315,7 @@ export default function MetricsDashboardExample() {
           >
             <Panel
               border="border"
-              depth="2"
+              depth={1}
               scroll
               orientation="vertical"
               padding={true}
@@ -392,7 +392,7 @@ export default function MetricsDashboardExample() {
             </Panel>
             <Panel
               border="border"
-              depth="2"
+              depth={1}
               style={styles.resourceMetricsCard}
               aria-label="Network and disk metrics"
             >
@@ -447,7 +447,7 @@ export default function MetricsDashboardExample() {
             </Panel>
             <Panel
               border="border"
-              depth="2"
+              depth={1}
               scroll
               orientation="vertical"
               style={styles.alertTimelineCard}

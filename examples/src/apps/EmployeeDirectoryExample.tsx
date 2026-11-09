@@ -1037,7 +1037,7 @@ export default function EmployeeDirectoryExample() {
       aria-label="Employee directory example"
       className="example-app-root employee-directory"
       layout="grid"
-      depth="3"
+      depth={0}
       padding={false}
       gap="none"
     >
@@ -1150,7 +1150,7 @@ export default function EmployeeDirectoryExample() {
       <View
         className="employee-directory-workspace"
         layout="grid"
-        depth="1"
+        depth={0}
         gap="none"
       >
         <View
@@ -1250,7 +1250,7 @@ export default function EmployeeDirectoryExample() {
           role="complementary"
           aria-label="Employee profile"
           className="employee-directory-profile"
-          depth="2"
+          depth={1}
           padding={false}
           gap="none"
         >

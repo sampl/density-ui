@@ -21,9 +21,9 @@
         {
           "name": "headerDepth",
           "required": false,
-          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
-          "values": ["1", "2", "3", "4", "5", "6", "7"],
-          "defaultValue": "\"1\"",
+          "type": "0 | 2 | -2 | 1 | -1",
+          "values": ["0", "2", "-2", "1", "-1"],
+          "defaultValue": "0",
           "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         {
@@ -37,9 +37,9 @@
         {
           "name": "panelDepth",
           "required": false,
-          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
-          "values": ["1", "2", "3", "4", "5", "6", "7"],
-          "defaultValue": "\"2\"",
+          "type": "0 | 2 | -2 | 1 | -1",
+          "values": ["0", "2", "-2", "1", "-1"],
+          "defaultValue": "-1",
           "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         {
@@ -706,10 +706,10 @@
         {
           "name": "depth",
           "required": false,
-          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
-          "values": ["1", "2", "3", "4", "5", "6", "7"],
-          "defaultValue": "\"2\"",
-          "description": "Sets the Density surface depth. Defaults to depth 2.",
+          "type": "0 | 2 | -2 | 1 | -1",
+          "values": ["0", "2", "-2", "1", "-1"],
+          "defaultValue": "-1",
+          "description": "Sets the Density surface depth. Defaults to recessed depth -1.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         {
@@ -955,8 +955,8 @@
         {
           "name": "depth",
           "required": false,
-          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
-          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "type": "0 | 2 | -2 | 1 | -1",
+          "values": ["0", "2", "-2", "1", "-1"],
           "description": "Sets the base surface depth of every card. Omit to use the current theme surface.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
@@ -1247,9 +1247,9 @@
         {
           "name": "depth",
           "required": false,
-          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
-          "values": ["1", "2", "3", "4", "5", "6", "7"],
-          "defaultValue": "\"1\"",
+          "type": "0 | 2 | -2 | 1 | -1",
+          "values": ["0", "2", "-2", "1", "-1"],
+          "defaultValue": "0",
           "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         {
@@ -1365,9 +1365,9 @@
         {
           "name": "depth",
           "required": false,
-          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
-          "values": ["1", "2", "3", "4", "5", "6", "7"],
-          "defaultValue": "\"1\"",
+          "type": "0 | 2 | -2 | 1 | -1",
+          "values": ["0", "2", "-2", "1", "-1"],
+          "defaultValue": "0",
           "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         { "name": "items", "required": true, "type": "ContextMenuItem[]" },
@@ -1726,9 +1726,9 @@
         {
           "name": "depth",
           "required": false,
-          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
-          "values": ["1", "2", "3", "4", "5", "6", "7"],
-          "defaultValue": "\"1\"",
+          "type": "0 | 2 | -2 | 1 | -1",
+          "values": ["0", "2", "-2", "1", "-1"],
+          "defaultValue": "0",
           "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         { "name": "items", "required": true, "type": "DropdownMenuItem[]" },
@@ -1901,8 +1901,8 @@
         {
           "name": "depth",
           "required": false,
-          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
-          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "type": "0 | 2 | -2 | 1 | -1",
+          "values": ["0", "2", "-2", "1", "-1"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         {
@@ -2398,8 +2398,8 @@
         {
           "name": "depth",
           "required": false,
-          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
-          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "type": "0 | 2 | -2 | 1 | -1",
+          "values": ["0", "2", "-2", "1", "-1"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         {
@@ -2839,8 +2839,8 @@
         {
           "name": "depth",
           "required": false,
-          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
-          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "type": "0 | 2 | -2 | 1 | -1",
+          "values": ["0", "2", "-2", "1", "-1"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         {
@@ -3057,9 +3057,9 @@
         {
           "name": "depth",
           "required": false,
-          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
-          "values": ["1", "2", "3", "4", "5", "6", "7"],
-          "defaultValue": "\"1\"",
+          "type": "0 | 2 | -2 | 1 | -1",
+          "values": ["0", "2", "-2", "1", "-1"],
+          "defaultValue": "0",
           "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         {
@@ -3374,8 +3374,8 @@
         {
           "name": "depth",
           "required": false,
-          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
-          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "type": "0 | 2 | -2 | 1 | -1",
+          "values": ["0", "2", "-2", "1", "-1"],
           "description": "Sets the base surface depth of every card. Omit to use the current theme surface.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
@@ -3621,9 +3621,9 @@
         {
           "name": "fadeDepth",
           "required": false,
-          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
-          "values": ["1", "2", "3", "4", "5", "6", "7"],
-          "defaultValue": "\"1\""
+          "type": "0 | 2 | -2 | 1 | -1",
+          "values": ["0", "2", "-2", "1", "-1"],
+          "defaultValue": "0"
         },
         {
           "name": "orientation",
@@ -4164,8 +4164,8 @@
         {
           "name": "depth",
           "required": false,
-          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
-          "values": ["1", "2", "3", "4", "5", "6", "7"]
+          "type": "0 | 2 | -2 | 1 | -1",
+          "values": ["0", "2", "-2", "1", "-1"]
         },
         {
           "name": "emphasis",
@@ -4427,9 +4427,9 @@
         {
           "name": "depth",
           "required": false,
-          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
-          "values": ["1", "2", "3", "4", "5", "6", "7"],
-          "defaultValue": "\"4\""
+          "type": "0 | 2 | -2 | 1 | -1",
+          "values": ["0", "2", "-2", "1", "-1"],
+          "defaultValue": "1"
         },
         {
           "name": "dismissable",
@@ -4593,8 +4593,8 @@
         {
           "name": "depth",
           "required": false,
-          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
-          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "type": "0 | 2 | -2 | 1 | -1",
+          "values": ["0", "2", "-2", "1", "-1"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         {
@@ -4794,8 +4794,8 @@
         {
           "name": "depth",
           "required": false,
-          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
-          "values": ["1", "2", "3", "4", "5", "6", "7"],
+          "type": "0 | 2 | -2 | 1 | -1",
+          "values": ["0", "2", "-2", "1", "-1"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         {
@@ -4952,9 +4952,9 @@
         {
           "name": "depth",
           "required": false,
-          "type": "\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\"",
-          "values": ["1", "2", "3", "4", "5", "6", "7"],
-          "defaultValue": "\"1\"",
+          "type": "0 | 2 | -2 | 1 | -1",
+          "values": ["0", "2", "-2", "1", "-1"],
+          "defaultValue": "0",
           "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         { "name": "header", "required": false, "type": "React.ReactNode" },

@@ -201,7 +201,7 @@ describe("Gallery", () => {
     const well = tabStyles.querySelector(
       '[role="tablist"][data-dn-tabs-style="well"]',
     );
-    expect(well?.getAttribute("data-dn-depth")).toBe("2");
+    expect(well?.getAttribute("data-dn-depth")).toBe("-1");
     const tabs = within(well as HTMLElement);
     const activity = tabs.getByRole("tab", { name: "Activity" });
     expect(activity.getAttribute("aria-selected")).toBe("false");
@@ -1211,12 +1211,12 @@ describe("Gallery", () => {
     const { container } = render(<Gallery />);
     const sidebar = screen.getByLabelText("Components");
     const preview = screen.getByLabelText("Component preview");
-    expect(sidebar.getAttribute("data-dn-depth")).toBe("2");
+    expect(sidebar.getAttribute("data-dn-depth")).toBe("-1");
     expect(sidebar.style.flex).toBe("");
     expect(sidebar.style.width).toBe("fit-content");
     expect(sidebar.style.height).toBe("100vh");
     expect(sidebar.style.position).toBe("sticky");
-    expect(preview.getAttribute("data-dn-depth")).toBe("1");
+    expect(preview.getAttribute("data-dn-depth")).toBe("0");
     expect(screen.queryByText("Components")).toBeNull();
     expect(screen.getByRole("link", { name: "Accordion" }).className).toContain(
       "dn-base-ui-list-item",

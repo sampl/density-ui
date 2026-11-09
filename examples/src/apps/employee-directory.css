@@ -30,7 +30,7 @@
 }
 
 .employee-directory-table tbody tr:has([aria-current="true"]) > td {
-  background: var(--dn-color-depth-2);
+  background: var(--dn-color-depth-1);
 }
 
 .employee-directory-toast {

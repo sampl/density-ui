@@ -6,7 +6,7 @@ Desktop application window previews.
 
 ## Implementation details
 
-- Window uses View for its outer surface and inner body. The outer border defaults to the standard outline, and depth defaults to 1. The body inherits the surrounding surface.
+- Window uses View for its outer surface and inner body. The outer border defaults to the standard outline, and depth defaults to 0. The body inherits the surrounding surface.
 - Padding defaults to enabled and controls the body's inset. Header content owns its own padding and layout.
 - Optional header content fills the space beside operating-system controls. Without header content or controls, no header is rendered.
 - Operating-system controls default to none. Mac controls appear at the left; Windows 11 caption controls appear at the upper right. Callbacks report actions without closing, minimizing, resizing, or changing browser full-screen state.

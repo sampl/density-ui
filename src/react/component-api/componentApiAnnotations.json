@@ -77,7 +77,7 @@
         "description": "Adds a decorative SVG pattern behind the scene. Defaults to dots. Use null for a plain surface."
       },
       "depth": {
-        "description": "Sets the Density surface depth. Defaults to depth 2.",
+        "description": "Sets the Density surface depth. Defaults to recessed depth -1.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
       },
       "overlays": {

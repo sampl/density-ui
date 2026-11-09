@@ -42,7 +42,7 @@ const wideComponentIds = new Set([
 ]);
 
 const fadePreviewStyle: React.CSSProperties = {
-  background: "var(--dn-color-depth-3)",
+  background: "var(--dn-color-depth--1)",
   minHeight: "8rem",
   minWidth: "16rem",
   overflow: "hidden",
@@ -343,11 +343,11 @@ function ResizeRailPreviewFixture({
       padding={false}
       style={{ height: "10rem", width: "18rem", maxWidth: "100%" }}
     >
-      <Panel depth="2" style={{ flex: "1 1 0", minWidth: 0, minHeight: 0 }}>
+      <Panel depth={-1} style={{ flex: "1 1 0", minWidth: 0, minHeight: 0 }}>
         Panel A
       </Panel>
       {children}
-      <Panel depth="3" style={{ flex: "1 1 0", minWidth: 0, minHeight: 0 }}>
+      <Panel depth={1} style={{ flex: "1 1 0", minWidth: 0, minHeight: 0 }}>
         Panel B
       </Panel>
     </View>

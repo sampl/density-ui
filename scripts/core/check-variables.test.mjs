@@ -285,7 +285,7 @@ test("font-family scopes materialize native inherited font families", async () =
   }
 });
 
-test("depth surfaces provide an adjacent inherited color with a max-depth fallback", async () => {
+test("signed depths paint absolute surfaces and expose a scoped stripe", async () => {
   const source = await readFile(
     new URL("../../src/core/styles/internal.css", import.meta.url),
     "utf8",
@@ -293,35 +293,40 @@ test("depth surfaces provide an adjacent inherited color with a max-depth fallba
 
   assert.match(
     source,
-    /:root,\s*:where\(\[data-dn-color-mode="light"\]\)\s*\{\s*--dn-color-depth-adjacent:\s*var\(--dn-color-depth-2\);/,
-  );
-  assert.match(
-    source,
-    /:where\(\[data-dn-color-mode="dark"\]\)\s*\{\s*--dn-color-depth-adjacent:\s*var\(--dn-color-depth-3\);/,
+    /:where\(:root, \[data-dn-theme\], \[data-dn-color-mode\]\)\s*\{\s*--dn-color-depth-adjacent: var\(\s*--dn-color-depth-stripe-0,\s*var\(--dn-color-depth--1\)/,
   );
 
   for (const [depth, adjacentDepth] of [
-    ["1", "2"],
-    ["2", "3"],
-    ["3", "4"],
-    ["4", "5"],
-    ["5", "6"],
-    ["6", "7"],
-    ["7", "6"],
+    [-2, -1],
+    [-1, 0],
+    [0, -1],
+    [1, 0],
+    [2, 1],
   ]) {
+    assert.ok(source.includes(`--dn-color-depth-stripe-${depth}: initial;`));
     const selector = `:where([data-dn-depth="${depth}"])`;
     const start = source.indexOf(selector);
     const end = source.indexOf("\n}", start);
     const scope = source.slice(start, end);
 
     assert.ok(start >= 0, `defines a depth ${depth} scope`);
+    assert.ok(
+      scope.includes(
+        `--dn-color-depth-current: var(--dn-color-depth-${depth})`,
+      ),
+    );
     assert.match(
       scope,
       new RegExp(
-        `--dn-color-depth-adjacent: var\\(--dn-color-depth-${adjacentDepth}\\)`,
+        `--dn-color-depth-adjacent: var\\(\\s*--dn-color-depth-stripe-${depth},\\s*var\\(--dn-color-depth-${adjacentDepth}\\)`,
       ),
     );
   }
+
+  assert.match(
+    source,
+    /:where\(\[data-dn-depth\]\)\s*\{[^}]*background: var\(--dn-color-depth-current\)/,
+  );
 });
 
 test("size-aware components consume inherited typography, height, and padding", async () => {

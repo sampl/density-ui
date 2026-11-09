@@ -23,7 +23,7 @@ describe("Window", () => {
     expect(ref.current).toBe(root);
     expect(root.className).toContain("custom");
     expect(root.style.width).toBe("320px");
-    expect(root.getAttribute("data-dn-depth")).toBe("1");
+    expect(root.getAttribute("data-dn-depth")).toBe("0");
     expect(root.getAttribute("data-dn-border")).toBe("border");
     expect(root.getAttribute("data-dn-padding")).toBe("false");
     expect(screen.queryByRole("button")).toBeNull();
@@ -32,14 +32,14 @@ describe("Window", () => {
 
   it("applies padding to the body and border and depth only to the outer surface", () => {
     const { rerender } = render(
-      <Window border="none" depth="4">
+      <Window border="none" depth={2}>
         <span>Body</span>
       </Window>,
     );
     const body = screen.getByText("Body").parentElement!;
     const root = body.parentElement!;
     expect(root.getAttribute("data-dn-border")).toBe("none");
-    expect(root.getAttribute("data-dn-depth")).toBe("4");
+    expect(root.getAttribute("data-dn-depth")).toBe("2");
     expect(body.getAttribute("data-dn-layout")).toBe("flex");
     expect(body.getAttribute("data-dn-depth")).toBeNull();
     expect(body.getAttribute("data-dn-border")).toBeNull();

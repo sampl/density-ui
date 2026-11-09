@@ -460,7 +460,7 @@ function FloorPlan() {
         className="home-automation-canvas home-automation-card"
         aria-label="Floor plan room map"
         role="group"
-        depth="1"
+        depth={0}
         background={null}
         overlays={
           <CanvasOverlay position="bottom-right" surface="translucent">
@@ -557,7 +557,7 @@ export default function HomeAutomationExample() {
       role="region"
       className="example-app-root home-automation-shell"
       layout="grid"
-      depth="1"
+      depth={0}
       border="border"
       gap="none"
       padding={false}
@@ -579,7 +579,7 @@ export default function HomeAutomationExample() {
           />
         </Panel>
 
-        <Panel className="home-automation-dashboard" depth="2">
+        <Panel className="home-automation-dashboard" depth={1}>
           <View orientation="vertical" gap="sm" padding={false}>
             <Text as="h2" title>
               Stats

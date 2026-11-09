@@ -34,7 +34,7 @@ describe("Redmond 95", () => {
   });
 
   it("keeps classic gray controls, square corners, and navy focus", () => {
-    expect(css).toContain("--dn-color-depth-1: #c0c0c0;");
+    expect(css).toContain("--dn-color-depth-0: #c0c0c0;");
     expect(css).toContain(
       "--dn-color-clickable-primary-normal-background: #c0c0c0;",
     );

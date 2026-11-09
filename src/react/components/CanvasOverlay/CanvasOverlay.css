@@ -137,7 +137,7 @@
 
 @supports (backdrop-filter: blur(1px)) {
   .dn-base-ui-canvas-overlay[data-surface="translucent"] {
-    background: color-mix(in srgb, var(--dn-color-depth-1) 88%, transparent);
+    background: color-mix(in srgb, var(--dn-color-depth-0) 88%, transparent);
     backdrop-filter: blur(8px);
   }
 }

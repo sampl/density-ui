@@ -94,7 +94,7 @@
 .web-browser .web-browser-site-icon {
   width: 1.125rem;
   height: 1.125rem;
-  color: var(--dn-color-depth-1);
+  color: var(--dn-color-depth-0);
 }
 
 .web-browser-site-notes > rect {
@@ -131,7 +131,7 @@
   border-radius: var(--dn-radius-xl);
   background: color-mix(
     in srgb,
-    var(--dn-color-depth-2),
+    var(--dn-color-depth-1),
     var(--dn-color-accent) 9%
   );
   color: var(--dn-color-text);

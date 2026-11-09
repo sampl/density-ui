@@ -84,7 +84,7 @@ export default function OnboardingWizardExample() {
       role="region"
       aria-label="Onboarding wizard example"
       className="example-app-root onboarding-wizard"
-      depth="2"
+      depth={0}
       border="border"
       padding={false}
       gap="none"
@@ -126,7 +126,7 @@ export default function OnboardingWizardExample() {
       >
         <Panel
           className="onboarding-wizard-panel"
-          depth="1"
+          depth={1}
           border="border"
           padding={false}
           gap="none"

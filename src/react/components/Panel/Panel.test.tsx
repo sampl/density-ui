@@ -19,7 +19,7 @@ describe("Panel", () => {
 
   it("renders Panel Density layout contracts", () => {
     const { container } = render(
-      <Panel border="border" depth="2" orientation="horizontal" size="xl">
+      <Panel border="border" depth={2} orientation="horizontal" size="xl">
         Panel content
       </Panel>,
     );
@@ -44,11 +44,11 @@ describe("Panel", () => {
     expect(panel.getAttribute("data-dn-border")).toBe("none");
   });
 
-  it("defaults to depth 1", () => {
+  it("defaults to base depth 0", () => {
     const { container } = render(<Panel />);
 
     const panel = container.firstElementChild as HTMLElement;
-    expect(panel.getAttribute("data-dn-depth")).toBe("1");
+    expect(panel.getAttribute("data-dn-depth")).toBe("0");
     expect(panel.hasAttribute("data-dn-size")).toBe(false);
     expect(panel.hasAttribute("data-dn-emphasis")).toBe(false);
     expect(panel.getAttribute("data-dn-border")).toBe("none");

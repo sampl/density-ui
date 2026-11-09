@@ -102,7 +102,7 @@ export default function CompanyWikiExample() {
     <View
       aria-label="Company wiki example"
       className="example-app-root company-wiki"
-      depth="1"
+      depth={0}
       border="border"
       gap="none"
       padding={false}
@@ -117,7 +117,7 @@ export default function CompanyWikiExample() {
           role="complementary"
           aria-label="Wiki sidebar"
           className="company-wiki-sidebar"
-          depth="2"
+          depth={-1}
           gap="none"
           padding={false}
         >
@@ -125,7 +125,7 @@ export default function CompanyWikiExample() {
             role="group"
             aria-label="Wiki sidebar header"
             className="company-wiki-sidebar-edge"
-            depth="2"
+            depth={-1}
             gap="lg"
           >
             <View
@@ -174,7 +174,7 @@ export default function CompanyWikiExample() {
           </Panel>
           <Panel
             className="company-wiki-sidebar-pages"
-            depth="2"
+            depth={-1}
             padding={false}
             scroll
           >
@@ -223,7 +223,7 @@ export default function CompanyWikiExample() {
             role="group"
             aria-label="Wiki sidebar footer"
             className="company-wiki-sidebar-edge"
-            depth="2"
+            depth={-1}
             gap="none"
             padding={false}
           >

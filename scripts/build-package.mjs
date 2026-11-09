@@ -88,13 +88,15 @@ for (const [source, target] of [
   );
   await cp(`src/${source}.d.ts`, `dist/${target}.d.ts`);
 }
-await writeFile(
-  "dist/theme/contrast.js",
-  (await readFile("src/theme/contrast.mjs", "utf8")).replaceAll(
-    '.mjs"',
-    '.js"',
-  ),
-);
+for (const helper of ["contrast", "depths"]) {
+  await writeFile(
+    `dist/theme/${helper}.js`,
+    (await readFile(`src/theme/${helper}.mjs`, "utf8")).replaceAll(
+      '.mjs"',
+      '.js"',
+    ),
+  );
+}
 await writeFile(
   "dist/theme/cli.js",
   (await readFile("src/theme/cli.mjs", "utf8")).replaceAll('.mjs"', '.js"'),

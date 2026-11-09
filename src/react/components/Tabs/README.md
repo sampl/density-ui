@@ -8,8 +8,8 @@ Selectable sections and document navigation.
 
 - Tabs is the controlled tab primitive for selectable sections and document navigation.
 - Its items have optional panels, optional `childrenStart` and `childrenEnd` slots around each label, and optional `dismissable` Close x controls that report their id through `onItemDismiss`; dismissable labels inherit their shared clickable color. It accepts horizontal or vertical orientation, typed `depth`, `gap`, `padding`, `size`, emphasis, and `tabStyle`: `button`, `block`, `underline`, or `well`. `padding` controls only the tab-list wrapper, not individual tabs.
-- The selected block tab receives Tabs' depth, which defaults to `1`, so it can join the matching surface without giving inactive tabs a surface.
-- Well tabs share a rounded track at the requested depth, defaulting to depth 2 so the track stays visible on a depth 1 surface. Explicit depth values take priority. The track hugs its tabs rather than filling the available width. The selected tab uses the same selected fill as button tabs, with a subtle shadow and no border. Inactive tabs remain transparent and borderless.
+- The selected block tab receives Tabs' depth, which defaults to `0`, so it can join the matching surface without giving inactive tabs a surface.
+- Well tabs share a rounded track at the requested depth, defaulting to recessed depth -1 so the track stays visible on a base surface. Explicit depth values take priority. The track hugs its tabs rather than filling the available width. The selected tab uses the same selected fill as button tabs, with a subtle shadow and no border. Inactive tabs remain transparent and borderless.
 - The well highlight slides and resizes smoothly between selections, includes dismiss controls, and follows horizontal, vertical, scrolling, and right-to-left layouts. Reduced motion disables the transition.
 - Tab close buttons use secondary ghost emphasis.
 - Tab labels align to the start in every style and follow the writing direction.

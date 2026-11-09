@@ -63,7 +63,6 @@ import markdownIcon from "../assets/ide/markdown.svg?url";
 import reactIcon from "../assets/ide/react.svg?url";
 import typescriptIcon from "../assets/ide/typescript.svg?url";
 import "./example-app-root.css";
-import "./ide.css";
 
 const fileIcons: Partial<Record<string, string>> = {
   astro: astroIcon,
@@ -481,11 +480,11 @@ export default function IdeExample() {
   return (
     <Window
       osControls="mac"
-      depth="3"
+      depth={0}
       header={
         <Toolbar
           aria-label="IDE toolbar"
-          depth="3"
+          depth={0}
           size="sm"
           style={styles.windowToolbar}
           childrenStart={
@@ -640,7 +639,7 @@ export default function IdeExample() {
             style={styles.sidebar}
             aria-label="Project files"
             role="complementary"
-            depth="3"
+            depth={0}
             padding={false}
           >
             <View
@@ -855,7 +854,7 @@ export default function IdeExample() {
                 </Button>
               </View>
             </View>
-            <View className="ide-breadcrumb" size="sm" padding depth="2">
+            <View size="sm" padding depth={-2}>
               <Breadcrumb
                 emphasis="ghost-tertiary"
                 items={[
@@ -867,7 +866,12 @@ export default function IdeExample() {
                 ]}
               />
             </View>
-            <Panel gap="none" padding={false} style={styles.editorScrollPanel}>
+            <Panel
+              depth={-2}
+              gap="none"
+              padding={false}
+              style={styles.editorScrollPanel}
+            >
               <ScrollArea
                 orientation="both"
                 scrollAnchor="bottom"
@@ -930,7 +934,7 @@ export default function IdeExample() {
               gap="none"
               style={styles.terminalPanel}
               aria-label="Terminal"
-              depth="2"
+              depth={-1}
             >
               <View
                 layout="grid"
@@ -1010,6 +1014,7 @@ export default function IdeExample() {
                 </View>
               </View>
               <Panel
+                depth={-2}
                 gap="none"
                 padding={false}
                 style={styles.terminalScrollPanel}
@@ -1060,7 +1065,7 @@ export default function IdeExample() {
             style={styles.agentSidebar}
             aria-label="Agent chat"
             role="complementary"
-            depth="3"
+            depth={0}
             padding={false}
           >
             <View
@@ -1113,7 +1118,7 @@ export default function IdeExample() {
               </View>
               <Panel
                 scroll
-                depth="3"
+                depth={0}
                 padding={false}
                 scrollAnchor="bottom"
                 showReturnToBottom

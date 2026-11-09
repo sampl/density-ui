@@ -121,7 +121,7 @@ export function Gallery() {
     >
       <Panel
         aria-label="Components"
-        depth="2"
+        depth={-1}
         gap="sm"
         padding
         scroll
@@ -153,7 +153,7 @@ export function Gallery() {
         </nav>
       </Panel>
       <Panel
-        depth="1"
+        depth={0}
         aria-label="Component preview"
         padding
         scroll

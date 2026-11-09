@@ -102,7 +102,7 @@ export const Tabs = React.forwardRef<
   ref,
 ) {
   const hasContent = items.some((item) => item.content != null);
-  const resolvedDepth = depth ?? (tabStyle === "well" ? "2" : "1");
+  const resolvedDepth = depth ?? (tabStyle === "well" ? -1 : 0);
 
   const tabList = (
     <BaseTabs.List

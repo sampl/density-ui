@@ -46,7 +46,7 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(
   function Panel(
     {
       border = "none",
-      depth = "1",
+      depth = 0,
       emphasis,
       gap,
       orientation = "vertical",

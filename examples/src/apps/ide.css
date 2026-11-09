@@ -1,7 +1,0 @@
-.ide-breadcrumb {
-  /* In dark mode, depth 1 is already the darkest Density surface. */
-  background-color: light-dark(
-    var(--dn-color-depth-2),
-    color-mix(in srgb, var(--dn-color-depth-1), black 12%)
-  );
-}

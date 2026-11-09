@@ -131,7 +131,7 @@ test("the directory toolbar spans the workspace and list controls sit beside the
   const shell = screen.getByLabelText("Employee directory example");
   const toolbar = screen.getByLabelText("Directory toolbar");
   expect(shell.firstElementChild).toBe(toolbar);
-  expect(shell.getAttribute("data-dn-depth")).toBe("3");
+  expect(shell.getAttribute("data-dn-depth")).toBe("0");
   expect(within(toolbar).queryByRole("combobox")).toBeNull();
   expect(screen.queryByText("Preview state")).toBeNull();
   const controls = screen.getByLabelText("Employee list controls");

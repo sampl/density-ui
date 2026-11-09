@@ -4,7 +4,7 @@ export default function CanvasOverlayExample() {
   return (
     <Canvas
       style={{
-        background: "var(--dn-color-depth-3)",
+        background: "var(--dn-color-depth--1)",
         blockSize: 128,
         maxInlineSize: 240,
       }}

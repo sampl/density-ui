@@ -39,7 +39,7 @@
 }
 .map-example-piers,
 .map-example-land {
-  fill: var(--dn-color-depth-4);
+  fill: var(--dn-color-depth-0);
   stroke: var(--dn-color-border-strong);
   stroke-width: 1.4;
 }
@@ -52,7 +52,7 @@
   stroke: var(--dn-color-success-border);
 }
 .map-example-buildings {
-  fill: var(--dn-color-depth-5);
+  fill: var(--dn-color-depth--1);
 }
 .map-example-roads {
   fill: none;
@@ -64,7 +64,7 @@
   stroke-width: 7;
 }
 .map-example-local-road {
-  stroke: var(--dn-color-depth-2);
+  stroke: var(--dn-color-depth-1);
   stroke-width: 5;
 }
 .map-example-main-road-edge {
@@ -72,7 +72,7 @@
   stroke-width: 12;
 }
 .map-example-main-road {
-  stroke: var(--dn-color-depth-1);
+  stroke: var(--dn-color-depth-2);
   stroke-width: 10;
 }
 .map-example-highway-edge {
@@ -80,7 +80,7 @@
   stroke-width: 18;
 }
 .map-example-highway {
-  stroke: var(--dn-color-depth-1);
+  stroke: var(--dn-color-depth-2);
   stroke-width: 15;
 }
 .map-example-highway-median {
@@ -90,7 +90,7 @@
 .map-example-labels,
 .map-example-places {
   fill: var(--dn-color-text-secondary);
-  stroke: var(--dn-color-depth-4);
+  stroke: var(--dn-color-depth-0);
   stroke-width: 3;
   stroke-linejoin: round;
   paint-order: stroke;

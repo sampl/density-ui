@@ -38,6 +38,28 @@ describe("theme validation", () => {
     expect(report.themes).toEqual([{ id: "test", appearances: ["light"] }]);
   });
 
+  it("accepts optional stripe aliases to signed depth colors", () => {
+    const tokens = values();
+    tokens["--dn-color-depth-stripe--1"] = "var(--dn-color-depth--2)";
+    tokens["--dn-color-depth-stripe-0"] = "initial";
+    expect(validateTheme(theme(tokens)).findings).toEqual([]);
+  });
+
+  it("rejects stripe colors outside the audited depth fills", () => {
+    const tokens = values();
+    tokens["--dn-color-depth-stripe--1"] = "var(--dn-color-surface)";
+    tokens["--dn-color-depth-stripe-0"] = "#ff0000";
+    tokens["--dn-color-depth-stripe-1"] = "var(--dn-color-depth-7)";
+    const report = validateTheme(theme(tokens));
+    expect(
+      report.findings.map(({ code, variables }) => [code, ...variables]),
+    ).toEqual([
+      ["invalid-value", "--dn-color-depth-stripe--1"],
+      ["invalid-value", "--dn-color-depth-stripe-0"],
+      ["invalid-value", "--dn-color-depth-stripe-1"],
+    ]);
+  });
+
   it("merges shared foundations into dark-only colors without inventing light", () => {
     const shared = {};
     const colors = {};

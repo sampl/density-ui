@@ -12,7 +12,7 @@ describe("CanvasOverlay", () => {
     expect(overlay.getAttribute("data-surface")).toBe("solid");
     expect(overlay.getAttribute("data-dn-padding")).toBe("false");
     expect(overlay.getAttribute("data-dn-border")).toBe("border");
-    expect(overlay.getAttribute("data-dn-depth")).toBe("1");
+    expect(overlay.getAttribute("data-dn-depth")).toBe("0");
     expect(overlay.getAttribute("data-dn-shadow")).toBe("sm");
   });
 

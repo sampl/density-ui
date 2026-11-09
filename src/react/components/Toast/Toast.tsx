@@ -34,7 +34,7 @@ export function Toast({
   open = true,
   onOpenChange,
   size,
-  depth = "4",
+  depth = 1,
 }: ToastProps) {
   if (!open) return null;
 

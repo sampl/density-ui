@@ -2,7 +2,7 @@ function ColorModePanel({ mode }: { mode: "light" | "dark" }) {
   return (
     <div
       data-dn-color-mode={mode}
-      data-dn-depth="2"
+      data-dn-depth="1"
       style={{ minWidth: 0, padding: "1rem" }}
     >
       <div style={{ color: "var(--dn-color-text)" }}>

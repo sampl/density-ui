@@ -29,7 +29,7 @@ function OverlaySurface({
     <div className="catalog-overlay" data-placement={placement}>
       <div
         className="catalog-overlay-surface"
-        data-dn-depth="4"
+        data-dn-depth="1"
         data-dn-radius={placement === "tooltip" ? "full" : "sm"}
         data-dn-shadow="md"
         data-dn-size={size}

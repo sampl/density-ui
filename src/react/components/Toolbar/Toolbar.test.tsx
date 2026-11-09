@@ -71,7 +71,7 @@ describe("Toolbar", () => {
     const { container } = render(
       <Toolbar
         border="border"
-        depth="3"
+        depth={-2}
         padding={false}
         ref={toolbarRef}
         size="lg"
@@ -80,7 +80,7 @@ describe("Toolbar", () => {
 
     const toolbar = container.firstElementChild as HTMLElement;
     expect(toolbarRef.current).toBe(toolbar);
-    expect(toolbar.getAttribute("data-dn-depth")).toBe("3");
+    expect(toolbar.getAttribute("data-dn-depth")).toBe("-2");
     expect(toolbar.getAttribute("data-dn-border")).toBe("border");
     expect(toolbar.getAttribute("data-dn-padding")).toBe("false");
     expect(toolbar.getAttribute("data-dn-size")).toBe("lg");

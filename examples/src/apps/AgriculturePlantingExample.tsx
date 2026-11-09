@@ -319,7 +319,7 @@ export default function AgriculturePlantingExample() {
     <View
       aria-label="Planting console example"
       border="border"
-      depth="1"
+      depth={0}
       padding={false}
       gap="none"
       size="lg"
@@ -820,7 +820,7 @@ export default function AgriculturePlantingExample() {
               key={row}
               role="listitem"
               aria-label={`Row ${row}, ${row === 7 ? "blocked" : "planting normally"}`}
-              depth="2"
+              depth={1}
               gap="sm"
               padding={false}
               className={`planting-row ${row === 7 ? "planting-row-blocked" : ""}`}

@@ -6,18 +6,19 @@ export default function AccordionDepthExample() {
   const [depthTwoItems, setDepthTwoItems] = useState(["2"]);
   const [depthThreeItems, setDepthThreeItems] = useState(["3"]);
   const [depthFourItems, setDepthFourItems] = useState(["4"]);
+  const [depthFiveItems, setDepthFiveItems] = useState(["5"]);
 
   return (
     <View align="start" gap="md" padding={false} style={{ maxWidth: "500px" }}>
       <Accordion
         value={depthOneItems}
         onValueChange={setDepthOneItems}
-        headerDepth="1"
-        panelDepth="1"
+        headerDepth={-2}
+        panelDepth={-2}
         items={[
           {
             id: "1",
-            label: "Depth 1",
+            label: "Depth -2",
             content: <Skeleton style={{ width: "70%" }} />,
           },
         ]}
@@ -25,12 +26,12 @@ export default function AccordionDepthExample() {
       <Accordion
         value={depthTwoItems}
         onValueChange={setDepthTwoItems}
-        headerDepth="2"
-        panelDepth="2"
+        headerDepth={-1}
+        panelDepth={-1}
         items={[
           {
             id: "2",
-            label: "Depth 2",
+            label: "Depth -1",
             content: <Skeleton style={{ width: "70%" }} />,
           },
         ]}
@@ -38,12 +39,12 @@ export default function AccordionDepthExample() {
       <Accordion
         value={depthThreeItems}
         onValueChange={setDepthThreeItems}
-        headerDepth="3"
-        panelDepth="3"
+        headerDepth={0}
+        panelDepth={0}
         items={[
           {
             id: "3",
-            label: "Depth 3",
+            label: "Depth 0",
             content: <Skeleton style={{ width: "70%" }} />,
           },
         ]}
@@ -51,12 +52,25 @@ export default function AccordionDepthExample() {
       <Accordion
         value={depthFourItems}
         onValueChange={setDepthFourItems}
-        headerDepth="4"
-        panelDepth="4"
+        headerDepth={1}
+        panelDepth={1}
         items={[
           {
             id: "4",
-            label: "Depth 4",
+            label: "Depth 1",
+            content: <Skeleton style={{ width: "70%" }} />,
+          },
+        ]}
+      />
+      <Accordion
+        value={depthFiveItems}
+        onValueChange={setDepthFiveItems}
+        headerDepth={2}
+        panelDepth={2}
+        items={[
+          {
+            id: "5",
+            label: "Depth 2",
             content: <Skeleton style={{ width: "70%" }} />,
           },
         ]}

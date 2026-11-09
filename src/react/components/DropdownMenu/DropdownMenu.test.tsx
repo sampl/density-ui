@@ -23,15 +23,25 @@ describe("DropdownMenu", () => {
     document.head.append(style);
     try {
       const { container, rerender } = render(
-        <div className={className} data-dn-depth="1" />,
+        <div className={className} data-dn-depth="0" />,
       );
       expect(getComputedStyle(container.firstElementChild!).background).toBe(
-        "var(--dn-color-depth-1)",
+        "var(--dn-color-depth-current)",
       );
-      rerender(<div className={className} data-dn-depth="7" />);
+      expect(
+        getComputedStyle(container.firstElementChild!).getPropertyValue(
+          "--dn-color-depth-current",
+        ),
+      ).toBe("var(--dn-color-depth-0)");
+      rerender(<div className={className} data-dn-depth="-2" />);
       expect(getComputedStyle(container.firstElementChild!).background).toBe(
-        "var(--dn-color-depth-7)",
+        "var(--dn-color-depth-current)",
       );
+      expect(
+        getComputedStyle(container.firstElementChild!).getPropertyValue(
+          "--dn-color-depth-current",
+        ),
+      ).toBe("var(--dn-color-depth--2)");
     } finally {
       style.remove();
     }
@@ -147,7 +157,7 @@ describe("DropdownMenu", () => {
       <DropdownMenu
         trigger={<button type="button">Actions</button>}
         size="lg"
-        depth="3"
+        depth={2}
         padding={false}
         side="top"
         align="end"
@@ -168,7 +178,7 @@ describe("DropdownMenu", () => {
     await user.click(screen.getByRole("button", { name: "Actions" }));
     const menu = await screen.findByRole("menu");
     expect(menu.getAttribute("data-dn-size")).toBe("lg");
-    expect(menu.getAttribute("data-dn-depth")).toBe("3");
+    expect(menu.getAttribute("data-dn-depth")).toBe("2");
     expect(menu.getAttribute("data-dn-padding")).toBe("false");
     expect(menu.getAttribute("data-side")).toBe("top");
     expect(menu.getAttribute("data-align")).toBe("end");
@@ -223,7 +233,7 @@ describe("DropdownMenu", () => {
       <DropdownMenu
         trigger={<button type="button">Actions</button>}
         size="sm"
-        depth="2"
+        depth={-1}
         padding={false}
         items={[
           {
@@ -243,7 +253,7 @@ describe("DropdownMenu", () => {
     const child = await screen.findByRole("menuitem", { name: "Copy link" });
     const submenu = child.closest('[role="menu"]')!;
     expect(submenu.getAttribute("data-dn-size")).toBe("sm");
-    expect(submenu.getAttribute("data-dn-depth")).toBe("2");
+    expect(submenu.getAttribute("data-dn-depth")).toBe("-1");
     expect(submenu.getAttribute("data-dn-padding")).toBe("false");
     expect(screen.getByText("More")).toBeTruthy();
     await user.keyboard("{Enter}");

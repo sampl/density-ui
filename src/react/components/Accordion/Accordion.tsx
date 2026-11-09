@@ -47,9 +47,9 @@ export const Accordion = React.forwardRef<
 >((props, ref) => {
   const {
     items,
-    headerDepth = "1",
+    headerDepth = 0,
     headerPadding = true,
-    panelDepth = "2",
+    panelDepth = -1,
     panelPadding = true,
     border = true,
     fill = false,

@@ -144,7 +144,7 @@ export default function AiChatAppExample() {
     <View
       className="example-app-root"
       layout="grid"
-      depth="1"
+      depth={0}
       border="border"
       gap="none"
       padding={false}
@@ -154,12 +154,12 @@ export default function AiChatAppExample() {
       <aside style={styles.sidebar}>
         <View
           aria-label="Chat navigation"
-          depth="2"
+          depth={-1}
           layout="grid"
           border="border"
           style={styles.sidebarContent}
         >
-          <Panel role="group" aria-label="Chat sidebar header" depth="2">
+          <Panel role="group" aria-label="Chat sidebar header" depth={-1}>
             {actionRows.map((action) => {
               const ActionIcon = action.icon;
 
@@ -189,7 +189,7 @@ export default function AiChatAppExample() {
           </Panel>
           <Panel
             scroll
-            depth="2"
+            depth={-1}
             padding={true}
             style={styles.sidebarNavigation}
           >
@@ -222,7 +222,7 @@ export default function AiChatAppExample() {
           <Panel
             role="group"
             aria-label="Chat sidebar footer"
-            depth="2"
+            depth={-1}
             gap="md"
             padding={false}
           >
@@ -366,7 +366,7 @@ export default function AiChatAppExample() {
             </View>
           </Panel>
           <Fade
-            depth="1"
+            depth={0}
             direction="fade-out-bottom"
             style={styles.composerFade}
           >
@@ -535,7 +535,7 @@ export default function AiChatAppExample() {
         style={styles.notebookSidebar}
       >
         <Panel
-          depth="2"
+          depth={-1}
           orientation="vertical"
           padding={false}
           style={styles.notebookPanel}
@@ -545,7 +545,7 @@ export default function AiChatAppExample() {
             orientation="horizontal"
             align="center"
             gap="xs"
-            depth="2"
+            depth={-1}
             padding={false}
           >
             <Tabs

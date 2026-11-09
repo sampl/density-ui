@@ -109,21 +109,21 @@ describe("Toast", () => {
   });
 
   it("uses the requested size and depth", () => {
-    render(<Toast color="destructive" depth="4" size="lg" title="Title" />);
+    render(<Toast color="destructive" depth={2} size="lg" title="Title" />);
     expect(screen.getByRole("status").getAttribute("data-dn-color")).toBe(
       "destructive",
     );
-    expect(screen.getByRole("status").getAttribute("data-dn-depth")).toBe("4");
+    expect(screen.getByRole("status").getAttribute("data-dn-depth")).toBe("2");
     expect(screen.getByRole("status").getAttribute("data-dn-size")).toBe("lg");
     expect(
       screen.getByRole("status").getAttribute("data-dn-padding"),
     ).toBeNull();
   });
 
-  it("uses depth 4 by default", () => {
+  it("uses raised depth 1 by default", () => {
     render(<Toast title="Title" />);
 
-    expect(screen.getByRole("status").getAttribute("data-dn-depth")).toBe("4");
+    expect(screen.getByRole("status").getAttribute("data-dn-depth")).toBe("1");
   });
 
   it("disables toast motion for reduced-motion users", () => {

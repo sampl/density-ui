@@ -76,7 +76,7 @@ export default function DawExample() {
     <View
       className="example-app-root"
       layout="grid"
-      depth="1"
+      depth={0}
       border="border"
       gap="3xl"
       padding={false}
@@ -129,7 +129,7 @@ export default function DawExample() {
               gap="xl"
               padding={false}
               style={styles.trackRow}
-              depth="2"
+              depth={1}
             >
               <View
                 layout="grid"
@@ -170,7 +170,7 @@ export default function DawExample() {
               padding={false}
               gap="none"
               style={styles.clipLane}
-              depth="2"
+              depth={-1}
             >
               <Text
                 size="xs"
@@ -189,7 +189,7 @@ export default function DawExample() {
               gap="md"
               padding={false}
               style={styles.channel}
-              depth="2"
+              depth={0}
             >
               <Text size="xs">{track.name}</Text>
               <View
@@ -198,7 +198,7 @@ export default function DawExample() {
                 padding={false}
                 gap="none"
                 style={styles.meter}
-                depth="4"
+                depth={-1}
               >
                 <span
                   style={{ ...styles.meterFill, height: `${track.level}%` }}
@@ -213,7 +213,7 @@ export default function DawExample() {
       </View>
       <Panel
         border="border"
-        depth="2"
+        depth={0}
         padding={true}
         gap="xl"
         style={styles.effectsPanel}
@@ -242,7 +242,7 @@ export default function DawExample() {
             <Panel
               key={effect.name}
               border="border"
-              depth="3"
+              depth={1}
               padding={true}
               size="2xs"
               style={styles.effectCard}
