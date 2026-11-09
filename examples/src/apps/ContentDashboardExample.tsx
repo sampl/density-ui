@@ -6,7 +6,6 @@ import {
   Input,
   ListItem,
   Navigation,
-  Panel,
   ScrollArea,
   Textarea,
   Toolbar,
@@ -125,7 +124,8 @@ export default function ContentDashboardExample() {
         />
       </header>
       <View layout="grid" padding={false} gap="none" style={styles.workspace}>
-        <Panel
+        <View
+          border="none"
           style={styles.articleSidebar}
           aria-label="Articles"
           role="complementary"
@@ -141,7 +141,12 @@ export default function ContentDashboardExample() {
                 orientation="horizontal"
                 padding={false}
               >
-                <Panel depth={0} padding={false} style={styles.articleSearch}>
+                <View
+                  border="none"
+                  depth={0}
+                  padding={false}
+                  style={styles.articleSearch}
+                >
                   <Input
                     aria-label="Search articles"
                     emphasis="secondary"
@@ -149,7 +154,7 @@ export default function ContentDashboardExample() {
                     size="md"
                     style={styles.articleSearchInput}
                   />
-                </Panel>
+                </View>
                 <Button
                   type="button"
                   aria-label="Add article"
@@ -162,7 +167,7 @@ export default function ContentDashboardExample() {
               </View>
             </View>
           </header>
-          <Panel scroll style={styles.articleList}>
+          <View border="none" depth={0} scroll style={styles.articleList}>
             <View orientation="vertical" gap="xl" padding={false}>
               {articles.map((article, index) => (
                 <ListItem
@@ -175,8 +180,8 @@ export default function ContentDashboardExample() {
                 />
               ))}
             </View>
-          </Panel>
-        </Panel>
+          </View>
+        </View>
         <main style={styles.main}>
           <header style={styles.editorHeader}>
             <Text as="strong" size="sm">
@@ -196,7 +201,14 @@ export default function ContentDashboardExample() {
           </header>
           <ScrollArea>
             <form style={styles.form}>
-              <Panel orientation="vertical" size="sm" gap="3xl" padding={false}>
+              <View
+                border="none"
+                depth={0}
+                orientation="vertical"
+                size="sm"
+                gap="3xl"
+                padding={false}
+              >
                 {fields.map((field) => (
                   <Input
                     key={field.label}
@@ -227,11 +239,12 @@ export default function ContentDashboardExample() {
                     style={styles.fileInput}
                   />
                 </label>
-              </Panel>
+              </View>
             </form>
           </ScrollArea>
         </main>
-        <Panel
+        <View
+          border="none"
           style={styles.previewPanel}
           aria-label="Article preview"
           role="complementary"
@@ -295,9 +308,9 @@ export default function ContentDashboardExample() {
               </p>
             </Content>
           </ScrollArea>
-        </Panel>
+        </View>
       </View>
-      <Panel padding={false} border="border" emphasis="ghost-tertiary">
+      <View depth={0} padding={false} border="border" emphasis="ghost-tertiary">
         <Toolbar
           aria-label="Content dashboard status"
           size="sm"
@@ -314,7 +327,7 @@ export default function ContentDashboardExample() {
             </>
           }
         />
-      </Panel>
+      </View>
     </View>
   );
 }

@@ -758,7 +758,7 @@ describe("Gallery", () => {
   });
 
   it("uses loading placeholders for gallery-only surface content", () => {
-    for (const componentId of ["panel", "view", "window"]) {
+    for (const componentId of ["view", "window"]) {
       window.location.hash = `#${componentId}`;
       const { unmount } = render(<Gallery />);
 

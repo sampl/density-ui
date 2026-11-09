@@ -5,7 +5,6 @@ import {
   Command,
   getDensityDebugMode,
   ListItem,
-  Panel,
   Select,
   Separator,
   setDensityDebugMode,
@@ -119,7 +118,8 @@ export function Gallery() {
       padding={false}
       style={{ alignItems: "stretch", minHeight: "100vh" }}
     >
-      <Panel
+      <View
+        border="none"
         aria-label="Components"
         depth={-1}
         gap="sm"
@@ -151,8 +151,9 @@ export function Gallery() {
             ))}
           </View>
         </nav>
-      </Panel>
-      <Panel
+      </View>
+      <View
+        border="none"
         depth={0}
         aria-label="Component preview"
         padding
@@ -231,7 +232,7 @@ export function Gallery() {
             <ComponentPreview id={activeComponent.id} />
           </article>
         ) : null}
-      </Panel>
+      </View>
       <Command
         inputValue={commandQuery}
         items={commandItems}

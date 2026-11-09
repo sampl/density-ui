@@ -13,7 +13,6 @@ import {
   Window,
   MapCompass,
   MapLocationDot,
-  Panel,
   ResizeRail,
   Separator,
   Skeleton,
@@ -63,7 +62,7 @@ export function ThemeSpecimen() {
         <View className="theme-specimen-pane" padding={false}>
           <div className="theme-depth-strip" aria-label="Depth surfaces">
             {densityDepths.map((depth) => (
-              <Panel depth={depth} border="border" padding key={depth} gap="xs">
+              <View depth={depth} border="border" padding key={depth} gap="xs">
                 <Text title size="xs">
                   Depth {depth}
                 </Text>
@@ -74,7 +73,7 @@ export function ThemeSpecimen() {
                 <Text size="xs" emphasis="ghost-tertiary">
                   Tertiary
                 </Text>
-              </Panel>
+              </View>
             ))}
           </div>
         </View>
@@ -87,7 +86,12 @@ export function ThemeSpecimen() {
             role="region"
             aria-label="Project details"
           >
-            <Panel className="theme-specimen-pane" depth={-1} gap="lg">
+            <View
+              border="none"
+              className="theme-specimen-pane"
+              depth={-1}
+              gap="lg"
+            >
               <Input
                 label="Project name"
                 fieldOrientation="horizontal"
@@ -156,7 +160,7 @@ export function ThemeSpecimen() {
                   Remove access
                 </Button>
               </View>
-            </Panel>
+            </View>
             <ResizeRail
               orientation="horizontal"
               className="theme-specimen-rail"
@@ -172,7 +176,7 @@ export function ThemeSpecimen() {
               className="theme-specimen-rail"
             />
 
-            <Panel className="theme-specimen-pane" depth={1}>
+            <View border="none" className="theme-specimen-pane" depth={1}>
               <View gap="xs" padding={false}>
                 <Text emphasis="secondary" size="xs">
                   New York · Last seen just now
@@ -183,7 +187,7 @@ export function ThemeSpecimen() {
                 Loading the next update
               </Text>
               <Skeleton size="xs" />
-            </Panel>
+            </View>
           </View>
 
           <ResizeRail className="theme-specimen-column-rail-vertical" />
@@ -199,7 +203,12 @@ export function ThemeSpecimen() {
             role="region"
             aria-label="Activity and map"
           >
-            <Panel className="theme-specimen-pane" depth={-1} gap="lg">
+            <View
+              border="none"
+              className="theme-specimen-pane"
+              depth={-1}
+              gap="lg"
+            >
               <LineChart
                 aria-label="Requests by day"
                 data={requests}
@@ -219,7 +228,7 @@ export function ThemeSpecimen() {
                   { color: "negative", title: "Declining" },
                 ]}
               />
-            </Panel>
+            </View>
             <ResizeRail
               orientation="horizontal"
               className="theme-specimen-rail"

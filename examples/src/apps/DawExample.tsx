@@ -1,12 +1,4 @@
-import {
-  Button,
-  Input,
-  Panel,
-  Stat,
-  Toolbar,
-  View,
-  Text,
-} from "density-ui/react";
+import { Button, Input, Stat, Toolbar, View, Text } from "density-ui/react";
 import {
   Circle,
   Music2,
@@ -83,12 +75,17 @@ export default function DawExample() {
       style={styles.shell}
       aria-label="Audio workstation DAW example"
     >
-      <Panel>
+      <View border="none" depth={0}>
         <Toolbar
           aria-label="DAW toolbar"
           size="lg"
           childrenStart={
-            <Panel aria-label="Transport controls" orientation="horizontal">
+            <View
+              aria-label="Transport controls"
+              border="none"
+              depth={0}
+              orientation="horizontal"
+            >
               {toolbarActions.map((action) => {
                 const ActionIcon = action.icon;
 
@@ -108,7 +105,7 @@ export default function DawExample() {
                   </Button>
                 );
               })}
-            </Panel>
+            </View>
           }
           childrenEnd={
             <Input
@@ -118,7 +115,7 @@ export default function DawExample() {
             />
           }
         />
-      </Panel>
+      </View>
       <View layout="grid" gap="3xl" padding={false} style={styles.grid}>
         <View layout="grid" gap="xl" padding={false} style={styles.trackList}>
           {tracks.map((track) => (
@@ -211,7 +208,7 @@ export default function DawExample() {
           ))}
         </View>
       </View>
-      <Panel
+      <View
         border="border"
         depth={0}
         padding={true}
@@ -239,7 +236,7 @@ export default function DawExample() {
           style={styles.effectsStack}
         >
           {effects.map((effect) => (
-            <Panel
+            <View
               key={effect.name}
               border="border"
               depth={1}
@@ -253,11 +250,11 @@ export default function DawExample() {
               <Text emphasis="secondary" size="2xs">
                 {effect.config}
               </Text>
-            </Panel>
+            </View>
           ))}
         </View>
-      </Panel>
-      <Panel padding={false} border="border" emphasis="ghost-tertiary">
+      </View>
+      <View depth={0} padding={false} border="border" emphasis="ghost-tertiary">
         <Toolbar
           aria-label="DAW status"
           size="sm"
@@ -281,7 +278,7 @@ export default function DawExample() {
           childrenEnd={<Stat size="sm" label="Autosaved" value="10:42" />}
           childrenMiddle={<Stat size="sm" label="CPU" value="18" unit="%" />}
         />
-      </Panel>
+      </View>
     </View>
   );
 }

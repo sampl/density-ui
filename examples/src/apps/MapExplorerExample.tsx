@@ -8,7 +8,6 @@ import {
   MapCompass,
   MapLocationDot,
   MapScale,
-  Panel,
   Select,
   Slider,
   Tabs,
@@ -108,7 +107,8 @@ export default function MapExplorerExample() {
       layout="grid"
       className="example-app-root map-example-shell"
     >
-      <Panel
+      <View
+        border="none"
         role="complementary"
         aria-label="Saved places"
         depth={0}
@@ -156,7 +156,7 @@ export default function MapExplorerExample() {
             ),
           }))}
         />
-      </Panel>
+      </View>
       <Canvas
         aria-label="Harbor district map"
         className="map-example-canvas"

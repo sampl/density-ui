@@ -88,10 +88,6 @@
       {
         "component": "View",
         "description": "A general layout container without a scene background or anchored overlays."
-      },
-      {
-        "component": "Panel",
-        "description": "A contained layout region instead of a scene surface."
       }
     ]
   },
@@ -115,7 +111,7 @@
         "description": "Anchors a popup to a trigger instead of a fixed position within a canvas."
       },
       {
-        "component": "Panel",
+        "component": "View",
         "description": "A content region in the layout instead of an anchored canvas surface."
       }
     ]
@@ -659,7 +655,7 @@
         "description": "Presents modal content in a dialog popup instead of a side or bottom sheet."
       },
       {
-        "component": "Panel",
+        "component": "View",
         "description": "Keeps a content region in the page layout instead of an overlay."
       }
     ]
@@ -818,48 +814,6 @@
       {
         "component": "Slider",
         "description": "Chooses a numeric value along a range instead of typing it."
-      }
-    ]
-  },
-  "Panel": {
-    "props": {
-      "border": {
-        "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
-      },
-      "depth": {
-        "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
-      },
-      "nativeTitle": { "renderedAs": { "kind": "attribute", "name": "title" } },
-      "orientation": {
-        "renderedAs": { "kind": "style", "name": "flex-direction" }
-      },
-      "padding": {
-        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
-      },
-      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
-    },
-    "requirements": {
-      "props": {
-        "border": ["renderedAs"],
-        "depth": ["renderedAs"],
-        "nativeTitle": ["renderedAs"],
-        "orientation": ["renderedAs"],
-        "padding": ["renderedAs"],
-        "size": ["renderedAs"]
-      }
-    },
-    "relatedComponents": [
-      {
-        "component": "View",
-        "description": "A general layout primitive without Panel's optional scrolling and dismissal."
-      },
-      {
-        "component": "Drawer",
-        "description": "Moves content into an edge overlay instead of an in-page region."
-      },
-      {
-        "component": "ScrollArea",
-        "description": "Adds scrolling without Panel's content-region presentation."
       }
     ]
   },
@@ -1605,6 +1559,18 @@
       },
       "error": {
         "description": "Replaces all children and other states with the shared ErrorState and optional destructive action."
+      },
+      "scroll": {
+        "description": "Wraps children in a ScrollArea that follows the View's orientation."
+      },
+      "scrollAnchor": {
+        "description": "Starts at the top by default. Bottom anchoring follows new content while the reader remains at the bottom."
+      },
+      "scrollbarVisibility": {
+        "description": "Shows scrollbars during interaction by default or keeps them visible with always."
+      },
+      "showReturnToBottom": {
+        "description": "Shows a return action after the reader scrolls away from the bottom."
       }
     },
     "requirements": {
@@ -1624,8 +1590,8 @@
     },
     "relatedComponents": [
       {
-        "component": "Panel",
-        "description": "Adds optional scrolling and dismissal to a contained layout region."
+        "component": "ScrollArea",
+        "description": "Provides standalone scrolling with optional edge fades and two-axis scrolling."
       },
       {
         "component": "Toolbar",
@@ -1684,7 +1650,7 @@
     },
     "relatedComponents": [
       {
-        "component": "Panel",
+        "component": "View",
         "description": "A general content region without desktop-window presentation."
       },
       {
@@ -1970,7 +1936,7 @@
   "ScrollArea": {
     "relatedComponents": [
       {
-        "component": "Panel",
+        "component": "View",
         "description": "Adds a contained content region with optional built-in scrolling."
       },
       {

@@ -7,7 +7,6 @@ import {
   Indicator,
   Text,
   ListItem,
-  Panel,
   ScrollArea,
   Select,
   Stat,
@@ -740,7 +739,9 @@ function SidebarItems({
 
 function WorkspaceSidebar() {
   return (
-    <Panel
+    <View
+      border="none"
+      depth={0}
       role="complementary"
       aria-label="Project workspace"
       className="kanban-sidebar"
@@ -774,7 +775,7 @@ function WorkspaceSidebar() {
       <View role="group" aria-label="Sidebar footer" gap="none">
         <SidebarItems items={sidebarFooterItems} emphasis="ghost-tertiary" />
       </View>
-    </Panel>
+    </View>
   );
 }
 
@@ -926,7 +927,8 @@ export default function KanbanBoardExample() {
       size="sm"
     >
       <WorkspaceSidebar />
-      <Panel
+      <View
+        border="none"
         role="region"
         aria-label="Engineering board"
         className="kanban-main"
@@ -992,7 +994,7 @@ export default function KanbanBoardExample() {
             ))}
           </View>
         </ScrollArea>
-      </Panel>
+      </View>
     </View>
   );
 }

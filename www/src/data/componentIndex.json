@@ -520,21 +520,6 @@
     }
   },
   {
-    "id": "panel",
-    "name": "Panel",
-    "category": "Native",
-    "status": "built",
-    "densityDocsUrl": "/docs/components/panel/",
-    "external": {
-      "shadcn": "https://ui.shadcn.com/docs/components/card",
-      "baseUi": null,
-      "radixPrimitives": null,
-      "radixThemes": "https://www.radix-ui.com/themes/docs/components/card",
-      "mui": "https://mui.com/material-ui/react-paper/",
-      "antDesign": "https://ant.design/components/card/"
-    }
-  },
-  {
     "id": "pie-chart",
     "name": "PieChart",
     "category": "Charts",

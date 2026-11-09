@@ -8,7 +8,6 @@ import {
   Marquee,
   Text,
   Navigation,
-  Panel,
   Stat,
   Table,
   Toolbar,
@@ -121,7 +120,7 @@ function MarketNews() {
       gap="none"
       className="stock-trading-widgets"
     >
-      <Panel border="border" depth={1} padding={false} scroll>
+      <View border="border" depth={1} padding={false} scroll>
         <Table
           columns={marketNewsColumns}
           rows={marketNewsRows}
@@ -129,8 +128,8 @@ function MarketNews() {
           dividers
           hover
         />
-      </Panel>
-      <Panel
+      </View>
+      <View
         role="article"
         aria-label="Featured market news article"
         className="stock-trading-article"
@@ -158,7 +157,7 @@ function MarketNews() {
             Read more
           </Button>
         </Fade>
-      </Panel>
+      </View>
     </View>
   );
 }
@@ -206,7 +205,7 @@ export default function StockTradingExample() {
       aria-label="Trading terminal example"
       depth={0}
     >
-      <Panel border="border" depth={0} padding={false}>
+      <View border="border" depth={0} padding={false}>
         <Marquee
           aria-label="Stock ticker"
           className="stock-trading-ticker"
@@ -225,7 +224,7 @@ export default function StockTradingExample() {
             </span>
           ))}
         </Marquee>
-      </Panel>
+      </View>
       <header>
         <Toolbar
           aria-label="Trading toolbar"
@@ -260,7 +259,7 @@ export default function StockTradingExample() {
         gap="none"
         className="stock-trading-workspace"
       >
-        <Panel
+        <View
           aria-label="Watch list"
           border="border"
           className="stock-trading-watch-list"
@@ -278,7 +277,7 @@ export default function StockTradingExample() {
               hover={true}
             />
           </View>
-        </Panel>
+        </View>
         <View
           role="main"
           depth={-1}
@@ -287,7 +286,7 @@ export default function StockTradingExample() {
           gap="none"
           className="stock-trading-main"
         >
-          <Panel
+          <View
             gap="none"
             style={styles.chartCard}
             aria-label="Aster Labs price chart"
@@ -389,11 +388,11 @@ export default function StockTradingExample() {
               </View>
             </View>
             <Fade depth={-1} direction="fade-out-bottom" />
-          </Panel>
+          </View>
           <MarketNews />
         </View>
       </View>
-      <Panel padding={false} border="border" emphasis="ghost-tertiary">
+      <View depth={0} padding={false} border="border" emphasis="ghost-tertiary">
         <Toolbar
           aria-label="Trading status"
           className="stock-trading-toolbar"
@@ -416,7 +415,7 @@ export default function StockTradingExample() {
             </>
           }
         />
-      </Panel>
+      </View>
     </View>
   );
 }

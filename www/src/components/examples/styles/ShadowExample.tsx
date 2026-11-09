@@ -1,8 +1,8 @@
-import { Panel, View } from "density-ui/react";
+import { View } from "density-ui/react";
 
 export default function ShadowExample() {
   return (
-    <Panel depth={-2}>
+    <View border="none" depth={-2}>
       <View
         align="start"
         gap="xl"
@@ -83,6 +83,6 @@ export default function ShadowExample() {
           3xl
         </div>
       </View>
-    </Panel>
+    </View>
   );
 }

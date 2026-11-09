@@ -2,7 +2,6 @@ import {
   Button,
   ButtonGroup,
   Input,
-  Panel,
   ScrollArea,
   Separator,
   Stat,
@@ -131,7 +130,7 @@ const timelineRows = [
 // Density does define a categorical color token set for exactly this case
 // (--dn-color-chart-series-1..6, see src/core/variables.mjs), and PieChart
 // uses it. But it's only wired up via a data-dn-chart-color attribute scoped
-// to .dn-base-ui-chart in Chart.css — plain View/Panel don't respond to it,
+// to .dn-base-ui-chart in Chart.css — plain Views don't respond to it,
 // and applying the CSS variable directly would require a style prop. Media
 // thumbnails don't need to be individually distinguishable the way timeline
 // clips do, so they keep cycling through the depth scale rather than taking
@@ -162,7 +161,7 @@ export default function VideoEditorExample() {
       aria-label="Video editor example"
       className="example-app-root video-editor"
     >
-      <Panel>
+      <View border="none" depth={0}>
         <Toolbar
           aria-label="Video editor toolbar"
           size="lg"
@@ -179,7 +178,7 @@ export default function VideoEditorExample() {
             </Button>
           }
         />
-      </Panel>
+      </View>
       {/* This mimics a desktop editor UI, so narrow viewports should scroll
       the sidebar/preview/properties columns horizontally rather than wrap
       them into a stack. ScrollArea's fit-content content wrapper lets the
@@ -187,7 +186,8 @@ export default function VideoEditorExample() {
       style. */}
       <ScrollArea orientation="horizontal">
         <View orientation="horizontal" gap="sm" padding={false} align="stretch">
-          <Panel
+          <View
+            border="none"
             aria-label="Media types"
             role="complementary"
             depth={-1}
@@ -231,20 +231,21 @@ export default function VideoEditorExample() {
                 { id: "shared", label: "Shared" },
               ]}
             />
-          </Panel>
-          <Panel
+          </View>
+          <View
+            border="none"
             aria-label="Media browser"
             role="complementary"
             depth={-1}
             padding={true}
             gap="sm"
           >
-            <Panel orientation="horizontal">
+            <View border="none" depth={0} orientation="horizontal">
               <Text as="strong" size="xs">
                 Project media
               </Text>
               <Stat size="xs" label="Assets" value="24" />
-            </Panel>
+            </View>
             <View orientation="horizontal" gap="sm" padding={false} wrap>
               {mediaItems.map((item, index) => (
                 <Button key={item.name} type="button">
@@ -265,7 +266,7 @@ export default function VideoEditorExample() {
                 </Button>
               ))}
             </View>
-          </Panel>
+          </View>
           <View orientation="vertical" gap="sm" padding={false}>
             {/* View has no grow/flex-fill prop (confirmed against
             View.tsx/layout.css — no equivalent exists), so this frame sizes
@@ -274,7 +275,7 @@ export default function VideoEditorExample() {
             an honest gap rather than reaching for a raw style. */}
             <View depth={-1} justify="center" align="center" padding={true}>
               {/* Density has no aspect-ratio prop or data-dn-* token
-              (checked View.tsx/Panel.tsx and src/core/styles — padding,
+              (checked View.tsx and src/core/styles — padding,
               gap, and depth don't cover intrinsic sizing ratios), so a
               real <video> preview surface needs one set directly. No
               color is set in the style below — the surrounding
@@ -329,7 +330,7 @@ export default function VideoEditorExample() {
             {/* Density has no prop or data-dn-* attribute for proportional
             (grid-track/flex-basis) element widths, and no arbitrary
             per-element background color outside chart components (checked
-            View.tsx/Panel.tsx and src/core/styles — data-dn-depth is a
+            View.tsx and src/core/styles — data-dn-depth is a
             five-level surface scale, and chart series colors only
             apply within .dn-base-ui-chart per Chart.css). A track lane
             needs both to read as real clip segments, so each segment sets
@@ -344,7 +345,9 @@ export default function VideoEditorExample() {
               align="stretch"
             >
               {row.segments.map((segment) => (
-                <Panel
+                <View
+                  border="none"
+                  depth={0}
                   key={`${row.name}-${segment.label}`}
                   padding={true}
                   // eslint-disable-next-line examples/no-raw-styles -- proportional track-segment width and per-clip color have no Density prop or data-dn-* attribute; see the core styling contract
@@ -354,7 +357,7 @@ export default function VideoEditorExample() {
                   }}
                 >
                   <Text size="xs">{segment.label}</Text>
-                </Panel>
+                </View>
               ))}
             </View>
           </View>

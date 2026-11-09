@@ -17,6 +17,11 @@ import { EmptyState } from "../EmptyState/EmptyState";
 import type { EmptyStateProps } from "../EmptyState/EmptyState";
 import { ErrorState } from "../ErrorState/ErrorState";
 import type { ErrorStateProps } from "../ErrorState/ErrorState";
+import {
+  ScrollArea,
+  type ScrollAreaScrollAnchor,
+  type ScrollAreaScrollbarVisibility,
+} from "../ScrollArea/ScrollArea";
 import { Spinner } from "../Spinner/Spinner";
 import "./View.css";
 
@@ -47,6 +52,10 @@ export type ViewProps = React.HTMLAttributes<HTMLDivElement> & {
   layout?: ViewLayout;
   orientation?: ViewOrientation;
   padding?: ViewPadding;
+  scroll?: boolean;
+  scrollAnchor?: ScrollAreaScrollAnchor;
+  scrollbarVisibility?: ScrollAreaScrollbarVisibility;
+  showReturnToBottom?: boolean;
   size?: ViewSize;
   wrap?: boolean;
   hoverVisibility?: ViewHoverVisibility;
@@ -70,6 +79,10 @@ export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
     layout = "flex",
     orientation = "vertical",
     padding = true,
+    scroll = false,
+    scrollAnchor = "top",
+    scrollbarVisibility = "hover",
+    showReturnToBottom = false,
     size,
     wrap = false,
     hoverVisibility = "always",
@@ -110,6 +123,16 @@ export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
         </div>
       ) : empty ? (
         <EmptyState {...emptyState} />
+      ) : scroll ? (
+        <ScrollArea
+          className="dn-base-ui-view-scroll-area"
+          orientation={orientation}
+          scrollAnchor={scrollAnchor}
+          scrollbarVisibility={scrollbarVisibility}
+          showReturnToBottom={showReturnToBottom}
+        >
+          {children}
+        </ScrollArea>
       ) : (
         children
       )}

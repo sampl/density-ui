@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { densityDepths, densityGaps } from "../../../core/index";
 import { View } from "../../index";
 
@@ -125,6 +125,90 @@ describe("View", () => {
   });
 });
 
+describe("View scrolling", () => {
+  it("keeps children and native scroll handling on the root by default", () => {
+    const onScroll = vi.fn();
+    const { getByTestId, getByText } = render(
+      <View data-testid="view" onScroll={onScroll}>
+        <span>Content</span>
+      </View>,
+    );
+
+    const view = getByTestId("view");
+    expect(getByText("Content").parentElement).toBe(view);
+    fireEvent.scroll(view);
+    expect(onScroll).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    {
+      orientation: undefined,
+      visibility: undefined,
+      axis: "vertical",
+      scrollbar: "hover",
+    },
+    {
+      orientation: "horizontal",
+      visibility: "always",
+      axis: "horizontal",
+      scrollbar: "always",
+    },
+  ] as const)(
+    "uses $axis scrolling with $scrollbar scrollbars",
+    ({ orientation, visibility, axis, scrollbar }) => {
+      const { getByTestId, getByText } = render(
+        <View
+          data-testid="view"
+          orientation={orientation}
+          scroll
+          scrollbarVisibility={visibility}
+          style={{ height: 120 }}
+        >
+          Scrollable content
+        </View>,
+      );
+
+      const view = getByTestId("view");
+      const scrollArea = getByText("Scrollable content").closest(
+        `.dn-base-ui-scroll-area-${axis}.dn-base-ui-scroll-area-scrollbar-${scrollbar}`,
+      );
+      expect(scrollArea?.parentElement).toBe(view);
+      expect(view.hasAttribute("scroll")).toBe(false);
+      expect(view.hasAttribute("scrollbarVisibility")).toBe(false);
+    },
+  );
+
+  it("starts at the bottom and can return there after scrolling away", async () => {
+    const { getByText, queryByRole, findByRole } = render(
+      <View
+        scroll
+        scrollAnchor="bottom"
+        showReturnToBottom
+        style={{ height: 120 }}
+      >
+        Scrollable content
+      </View>,
+    );
+    const viewport = getByText("Scrollable content").closest(
+      ".dn-base-ui-scroll-area-viewport",
+    ) as HTMLDivElement;
+    Object.defineProperties(viewport, {
+      clientHeight: { configurable: true, value: 120 },
+      scrollHeight: { configurable: true, value: 400 },
+    });
+
+    await waitFor(() => expect(viewport.scrollTop).toBe(400));
+    expect(queryByRole("button", { name: "Return to bottom" })).toBeNull();
+
+    viewport.scrollTop = 0;
+    fireEvent.scroll(viewport);
+    fireEvent.click(await findByRole("button", { name: "Return to bottom" }));
+
+    expect(viewport.scrollTop).toBe(400);
+    expect(queryByRole("button", { name: "Return to bottom" })).toBeNull();
+  });
+});
+
 describe("View states", () => {
   it("replaces children with an accessible loading announcement", () => {
     const { container } = render(
@@ -138,6 +222,25 @@ describe("View states", () => {
     expect(screen.queryByRole("button")).toBeNull();
     expect(container.firstElementChild?.getAttribute("aria-busy")).toBe("true");
     expect(container.firstElementChild?.hasAttribute("loading")).toBe(false);
+  });
+
+  it("keeps fallback presentations outside the scroll area", () => {
+    const { container, rerender } = render(
+      <View scroll loading>
+        Scrollable content
+      </View>,
+    );
+
+    expect(screen.getByRole("status").textContent).toBe("Loading");
+    expect(container.querySelector(".dn-base-ui-scroll-area")).toBeNull();
+
+    rerender(<View scroll>Scrollable content</View>);
+
+    expect(
+      screen
+        .getByText("Scrollable content")
+        .closest(".dn-base-ui-scroll-area-viewport"),
+    ).not.toBeNull();
   });
 
   it("requires explicit emptiness and restores children when cleared", () => {

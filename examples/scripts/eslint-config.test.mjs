@@ -33,7 +33,7 @@ test("warns about custom style objects and raw style props", async () => {
   const messages = await lintExampleCode(`
     const styles = { shell: { display: "grid" } };
     export function Example() {
-      return <Panel style={styles.shell} />;
+      return <View style={styles.shell} />;
     }
   `);
   const ruleIds = messages.map((message) => message.ruleId);

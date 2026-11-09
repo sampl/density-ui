@@ -14,7 +14,6 @@ import {
   MapScale,
   MeterLinear,
   NumberInput,
-  Panel,
   Progress,
   ScrollArea,
   Select,
@@ -197,7 +196,9 @@ function TopographicMap() {
           </text>
         </g>
         <foreignObject x="263" y="109" width="36" height="36">
-          <Panel
+          <View
+            border="none"
+            depth={0}
             padding={false}
             aria-label="Rover map position"
             className="mars-map-position"
@@ -207,7 +208,7 @@ function TopographicMap() {
               accuracyRadius={18}
               label="Rover location"
             />
-          </Panel>
+          </View>
         </foreignObject>
       </svg>
     </Canvas>
@@ -251,7 +252,9 @@ function DriveControls() {
         size="xs"
       />
       <View orientation="horizontal" padding gap="sm" align="center">
-        <Panel
+        <View
+          border="none"
+          depth={0}
           padding={false}
           gap="xs"
           size="sm"
@@ -272,7 +275,7 @@ function DriveControls() {
           <Button square aria-label="Drive backward" emphasis="secondary">
             <ArrowDown size={16} />
           </Button>
-        </Panel>
+        </View>
         <View padding={false} gap="sm">
           <Reading label="Ground speed" value="0.042" unit="m/s" />
           <Reading label="Steering" value="+12.4" unit="°" />
@@ -321,7 +324,8 @@ function DriveControls() {
 
 function ArmControls() {
   return (
-    <Panel
+    <View
+      border="none"
       role="group"
       aria-label="Robotic arm controls"
       gap="sm"
@@ -401,20 +405,22 @@ function ArmControls() {
       <Text size="xs" emphasis="ghost-tertiary">
         Arm deployment available when traverse is paused.
       </Text>
-    </Panel>
+    </View>
   );
 }
 
 function RoutePlan() {
   return (
-    <Panel
+    <View
+      border="none"
+      depth={0}
       role="group"
       aria-label="Route and collection plan"
       padding={false}
       gap="none"
       className="mars-route-plan"
     >
-      <Panel gap="sm">
+      <View border="none" depth={0} gap="sm">
         <Heading
           padding={false}
           title="Sol 1,248 plan"
@@ -442,14 +448,14 @@ function RoutePlan() {
             2 science stops
           </Badge>
         </View>
-      </Panel>
+      </View>
       <Separator />
       <ScrollArea
         className="mars-route-list"
         aria-label="Route tasks"
         scrollbarVisibility="always"
       >
-        <Panel gap="sm">
+        <View border="none" depth={0} gap="sm">
           <Text emphasis="secondary" size="xs" className="mars-monospace">
             ROUTE / COLLECTION TASKS
           </Text>
@@ -474,22 +480,30 @@ function RoutePlan() {
               ) : undefined,
             }))}
           />
-        </Panel>
+        </View>
       </ScrollArea>
-    </Panel>
+    </View>
   );
 }
 
 function SciencePayload() {
   return (
-    <Panel
+    <View
+      border="none"
+      depth={0}
       role="region"
       aria-label="Science payload"
       className="mars-science-payload"
       padding={false}
       gap="none"
     >
-      <Panel gap="sm" size="xs" className="mars-payload-content">
+      <View
+        border="none"
+        depth={0}
+        gap="sm"
+        size="xs"
+        className="mars-payload-content"
+      >
         <Heading
           padding={false}
           title="Science payload"
@@ -500,7 +514,7 @@ function SciencePayload() {
           aria-label="Science payload readings"
           scrollbarVisibility="always"
         >
-          <Panel padding={false} gap="sm">
+          <View border="none" depth={0} padding={false} gap="sm">
             <View orientation="horizontal" padding={false} justify="between">
               <Text emphasis="secondary">Samples sealed</Text>
               <Text className="mars-monospace">23 / 43</Text>
@@ -527,10 +541,10 @@ function SciencePayload() {
                 Recording
               </Badge>
             </View>
-          </Panel>
+          </View>
         </ScrollArea>
-      </Panel>
-    </Panel>
+      </View>
+    </View>
   );
 }
 
@@ -580,8 +594,16 @@ export default function MarsRoverExample() {
           </Badge>
         </View>
       </View>
-      <Panel padding={false} gap="none" className="mars-workspace">
-        <Panel
+      <View
+        border="none"
+        depth={0}
+        padding={false}
+        gap="none"
+        className="mars-workspace"
+      >
+        <View
+          border="none"
+          depth={0}
           padding={false}
           gap="none"
           scroll
@@ -689,7 +711,13 @@ export default function MarsRoverExample() {
                 <path d="M644 260v28" />
               </g>
             </svg>
-            <Panel className="mars-science-label" padding={false} gap="none">
+            <View
+              border="none"
+              depth={0}
+              className="mars-science-label"
+              padding={false}
+              gap="none"
+            >
               <Badge
                 emphasis="primary"
                 size="xs"
@@ -700,9 +728,11 @@ export default function MarsRoverExample() {
               <Badge emphasis="secondary" size="xs">
                 42 m / Basalt outcrop
               </Badge>
-            </Panel>
+            </View>
           </Canvas>
-          <Panel
+          <View
+            border="none"
+            depth={0}
             className="mars-camera-strip"
             padding={false}
             gap="none"
@@ -729,7 +759,9 @@ export default function MarsRoverExample() {
                   "WATSON archive still showing the tool-marked Kenmore rock abrasion patch",
               },
             ].map(({ name, source, description }) => (
-              <Panel
+              <View
+                border="none"
+                depth={0}
                 key={name}
                 padding={false}
                 gap="none"
@@ -757,10 +789,16 @@ export default function MarsRoverExample() {
                   size={22}
                   aria-hidden="true"
                 />
-              </Panel>
+              </View>
             ))}
-          </Panel>
-          <Panel className="mars-map-section" padding={false} gap="none">
+          </View>
+          <View
+            border="none"
+            depth={0}
+            className="mars-map-section"
+            padding={false}
+            gap="none"
+          >
             <Toolbar
               size="xs"
               childrenStart={
@@ -793,9 +831,11 @@ export default function MarsRoverExample() {
               }
             />
             <TopographicMap />
-          </Panel>
-        </Panel>
-        <Panel
+          </View>
+        </View>
+        <View
+          border="none"
+          depth={0}
           role="complementary"
           aria-label="Mission plan, rover controls and health"
           size="xs"
@@ -809,7 +849,7 @@ export default function MarsRoverExample() {
           <Separator />
           <SciencePayload />
           <Separator />
-          <Panel gap="sm">
+          <View border="none" depth={0} gap="sm">
             <Heading
               padding={false}
               title="Power & thermal"
@@ -833,10 +873,16 @@ export default function MarsRoverExample() {
               <Text emphasis="secondary">Electronics / ambient</Text>
               <Text className="mars-monospace">+21 / −63 °C</Text>
             </View>
-          </Panel>
-        </Panel>
-      </Panel>
-      <Panel padding={false} emphasis="ghost-tertiary" className="mars-footer">
+          </View>
+        </View>
+      </View>
+      <View
+        border="none"
+        depth={0}
+        padding={false}
+        emphasis="ghost-tertiary"
+        className="mars-footer"
+      >
         <Toolbar
           aria-label="Mars rover status"
           size="xs"
@@ -888,7 +934,7 @@ export default function MarsRoverExample() {
             </View>
           }
         />
-      </Panel>
+      </View>
     </View>
   );
 }

@@ -8,7 +8,7 @@ import type {
 } from "../../../core/index";
 import "./Accordion.css";
 import { ChevronRight } from "../../shared/icons/ChevronRight";
-import { Panel } from "../Panel/Panel";
+import { View } from "../View/View";
 
 export type AccordionHeaderDepth = DensityDepth;
 export type AccordionHeaderPadding = DensityPadding;
@@ -127,14 +127,14 @@ export const Accordion = React.forwardRef<
               className="dn-base-ui-accordion-panel"
               data-dn-border={border ? "border" : "none"}
             >
-              <Panel
+              <View
                 depth={panelDepth}
                 padding={item.panelPadding ?? panelPadding}
                 scroll={item.scroll}
                 border="none"
               >
                 {item.content}
-              </Panel>
+              </View>
             </BaseAccordion.Panel>
           </BaseAccordion.Item>
         );

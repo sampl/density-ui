@@ -10,7 +10,6 @@ import {
   Tabs,
   type TabsProps,
   NumberInput,
-  Panel,
   RadioCards,
   type CheckboxCardsProps,
   type RadioCardsProps,
@@ -338,13 +337,21 @@ function ResizeRailPreviewFixture({
       padding={false}
       style={{ height: "10rem", width: "18rem", maxWidth: "100%" }}
     >
-      <Panel depth={-1} style={{ flex: "1 1 0", minWidth: 0, minHeight: 0 }}>
+      <View
+        border="none"
+        depth={-1}
+        style={{ flex: "1 1 0", minWidth: 0, minHeight: 0 }}
+      >
         Panel A
-      </Panel>
+      </View>
       {children}
-      <Panel depth={1} style={{ flex: "1 1 0", minWidth: 0, minHeight: 0 }}>
+      <View
+        border="none"
+        depth={1}
+        style={{ flex: "1 1 0", minWidth: 0, minHeight: 0 }}
+      >
         Panel B
-      </Panel>
+      </View>
     </View>
   );
 }

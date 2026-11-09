@@ -5,7 +5,6 @@ import {
   Input,
   ListItem,
   Text,
-  Panel,
   Select,
   Separator,
   Switch,
@@ -155,7 +154,8 @@ function SettingsContent() {
       gap="none"
       padding={false}
     >
-      <Panel
+      <View
+        border="none"
         aria-label="Settings sidebar"
         role="complementary"
         className="settings-example-sidebar"
@@ -175,8 +175,9 @@ function SettingsContent() {
           />
           <SettingsCategories />
         </View>
-      </Panel>
-      <Panel
+      </View>
+      <View
+        border="none"
         role="main"
         aria-label="General settings"
         depth={-2}
@@ -306,7 +307,7 @@ function SettingsContent() {
             </Field>
           </View>
         </View>
-      </Panel>
+      </View>
     </View>
   );
 }

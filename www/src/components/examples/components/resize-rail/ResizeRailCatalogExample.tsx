@@ -1,4 +1,4 @@
-import { Panel, ResizeRail, View } from "density-ui/react";
+import { ResizeRail, View } from "density-ui/react";
 
 export default function ResizeRailCatalogExample() {
   return (
@@ -10,9 +10,9 @@ export default function ResizeRailCatalogExample() {
         padding={false}
         style={{ height: "10rem" }}
       >
-        <Panel border="border" style={{ flex: "1 1 0" }} />
+        <View depth={0} border="border" style={{ flex: "1 1 0" }} />
         <ResizeRail />
-        <Panel border="border" style={{ flex: "1 1 0" }} />
+        <View depth={0} border="border" style={{ flex: "1 1 0" }} />
       </View>
     </div>
   );

@@ -12,7 +12,6 @@ import {
   Text,
   ListItem,
   NumberInput,
-  Panel,
   ScrollArea,
   Select,
   Separator,
@@ -373,7 +372,8 @@ export default function DesignEditorExample() {
       className="example-app-root design-example-shell"
     >
       <View className="design-example-workspace" padding={false} gap="none">
-        <Panel
+        <View
+          border="none"
           role="complementary"
           aria-label="Layers sidebar"
           className="design-example-sidebar"
@@ -381,7 +381,7 @@ export default function DesignEditorExample() {
           gap="none"
           padding={false}
         >
-          <Panel>
+          <View border="none" depth={0}>
             <View
               className="design-example-file-header"
               layout="grid"
@@ -404,9 +404,15 @@ export default function DesignEditorExample() {
                 <Ellipsis size={16} />
               </Button>
             </View>
-          </Panel>
+          </View>
           <Separator />
-          <Panel role="group" aria-label="Pages" gap="xs">
+          <View
+            border="none"
+            depth={0}
+            role="group"
+            aria-label="Pages"
+            gap="xs"
+          >
             <SectionHeader title="Pages" addLabel="Add page">
               <Button
                 square
@@ -440,9 +446,11 @@ export default function DesignEditorExample() {
                 );
               })}
             </ScrollArea>
-          </Panel>
+          </View>
           <Separator />
-          <Panel
+          <View
+            border="none"
+            depth={0}
             role="group"
             aria-label="Layers"
             gap="sm"
@@ -474,9 +482,15 @@ export default function DesignEditorExample() {
                 size="sm"
               />
             </ScrollArea>
-          </Panel>
+          </View>
           <Separator />
-          <Panel role="group" aria-label="Assets" gap="xs">
+          <View
+            border="none"
+            depth={0}
+            role="group"
+            aria-label="Assets"
+            gap="xs"
+          >
             <Text title>Assets</Text>
             <ScrollArea className="design-example-assets-scroll">
               {assets.map((asset) => (
@@ -488,8 +502,8 @@ export default function DesignEditorExample() {
                 />
               ))}
             </ScrollArea>
-          </Panel>
-        </Panel>
+          </View>
+        </View>
         <Canvas
           aria-label="Website design canvas"
           depth={-1}
@@ -572,7 +586,7 @@ export default function DesignEditorExample() {
             <Text size="sm" emphasis="ghost-secondary">
               Desktop · 1440 × 1024
             </Text>
-            <Panel
+            <View
               className="design-example-frame"
               padding={false}
               gap="none"
@@ -580,10 +594,11 @@ export default function DesignEditorExample() {
               depth={1}
             >
               <MountainLandscape />
-            </Panel>
+            </View>
           </View>
         </Canvas>
-        <Panel
+        <View
+          border="none"
           role="complementary"
           aria-label="Properties sidebar"
           className="design-example-sidebar"
@@ -591,7 +606,7 @@ export default function DesignEditorExample() {
           gap="none"
           padding={false}
         >
-          <Panel gap="lg">
+          <View border="none" depth={0} gap="lg">
             <View
               orientation="horizontal"
               align="center"
@@ -638,9 +653,9 @@ export default function DesignEditorExample() {
                 Frame
               </Text>
             </View>
-          </Panel>
+          </View>
           <Separator />
-          <Panel role="group" aria-label="Position">
+          <View border="none" depth={0} role="group" aria-label="Position">
             <Text title>Position</Text>
             <View
               className="design-example-numeric-row"
@@ -666,9 +681,9 @@ export default function DesignEditorExample() {
                 />
               </Field>
             </View>
-          </Panel>
+          </View>
           <Separator />
-          <Panel role="group" aria-label="Layout">
+          <View border="none" depth={0} role="group" aria-label="Layout">
             <Text title>Layout</Text>
             <View
               className="design-example-numeric-row"
@@ -716,9 +731,9 @@ export default function DesignEditorExample() {
                 },
               ]}
             />
-          </Panel>
+          </View>
           <Separator />
-          <Panel role="group" aria-label="Appearance">
+          <View border="none" depth={0} role="group" aria-label="Appearance">
             <Text title>Appearance</Text>
             <Field label="Opacity" orientation="horizontal" size="sm">
               <NumberInput
@@ -731,14 +746,14 @@ export default function DesignEditorExample() {
                 childrenEnd="%"
               />
             </Field>
-          </Panel>
+          </View>
           <Separator />
-          <Panel role="group" aria-label="Fill">
+          <View border="none" depth={0} role="group" aria-label="Fill">
             <SectionHeader title="Fill" addLabel="Add fill" />
             <PaintRow kind="Fill" color="#B6C6D3" />
-          </Panel>
+          </View>
           <Separator />
-          <Panel role="group" aria-label="Stroke">
+          <View border="none" depth={0} role="group" aria-label="Stroke">
             <SectionHeader title="Stroke" addLabel="Add stroke" />
             <PaintRow kind="Stroke" color="#293E50">
               <NumberInput
@@ -751,16 +766,16 @@ export default function DesignEditorExample() {
                 childrenEnd="px"
               />
             </PaintRow>
-          </Panel>
+          </View>
           <Separator />
-          <Panel role="group" aria-label="Effects">
+          <View border="none" depth={0} role="group" aria-label="Effects">
             <SectionHeader title="Effects" addLabel="Add effect" />
             <Text emphasis="ghost-tertiary" size="sm">
               No effects
             </Text>
-          </Panel>
+          </View>
           <Separator />
-          <Panel role="group" aria-label="Export">
+          <View border="none" depth={0} role="group" aria-label="Export">
             <Text title>Export</Text>
             {[1, 2].map((scale) => (
               <View
@@ -806,8 +821,8 @@ export default function DesignEditorExample() {
             <Button size="sm" emphasis="secondary">
               Export Desktop
             </Button>
-          </Panel>
-        </Panel>
+          </View>
+        </View>
       </View>
     </View>
   );

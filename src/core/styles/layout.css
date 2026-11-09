@@ -1,4 +1,4 @@
-/* View layout attributes are presentation-neutral so Panel can share them. */
+/* Shared layout attributes are independent of surface styling. */
 :where([data-dn-layout="flex"]) {
   display: flex;
 }

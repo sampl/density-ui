@@ -12,7 +12,6 @@ import {
   MeterLinear,
   MeterRadial,
   Navigation,
-  Panel,
   ScrollArea,
   Separator,
   Stat,
@@ -287,7 +286,7 @@ export default function MetricsDashboardExample() {
           gap="none"
           style={styles.main}
         >
-          <Panel border="border" padding={true}>
+          <View depth={0} border="border" padding={true}>
             <View
               layout="grid"
               padding={false}
@@ -295,7 +294,13 @@ export default function MetricsDashboardExample() {
               style={styles.metricGrid}
             >
               {metricCards.map((metric) => (
-                <Panel key={metric.label} padding={true} gap="xs">
+                <View
+                  border="none"
+                  depth={0}
+                  key={metric.label}
+                  padding={true}
+                  gap="xs"
+                >
                   <Stat
                     label={metric.label}
                     orientation="vertical"
@@ -304,17 +309,17 @@ export default function MetricsDashboardExample() {
                     value={metric.value}
                   />
                   <Stat color={metric.color} size="sm" value={metric.delta} />
-                </Panel>
+                </View>
               ))}
             </View>
-          </Panel>
+          </View>
           <View
             layout="grid"
             padding={false}
             gap="none"
             style={styles.chartGrid}
           >
-            <Panel
+            <View
               border="border"
               depth={1}
               scroll
@@ -390,8 +395,8 @@ export default function MetricsDashboardExample() {
                   rows={serviceRows}
                 />
               </View>
-            </Panel>
-            <Panel
+            </View>
+            <View
               border="border"
               depth={1}
               style={styles.resourceMetricsCard}
@@ -445,8 +450,8 @@ export default function MetricsDashboardExample() {
                   ]}
                 />
               </View>
-            </Panel>
-            <Panel
+            </View>
+            <View
               border="border"
               depth={1}
               scroll
@@ -470,11 +475,11 @@ export default function MetricsDashboardExample() {
                   ),
                 }))}
               />
-            </Panel>
+            </View>
           </View>
         </View>
       </ScrollArea>
-      <Panel padding={false} border="border" emphasis="ghost-tertiary">
+      <View depth={0} padding={false} border="border" emphasis="ghost-tertiary">
         <Toolbar
           aria-label="Metrics dashboard status"
           size="sm"
@@ -515,7 +520,7 @@ export default function MetricsDashboardExample() {
             </View>
           }
         />
-      </Panel>
+      </View>
     </View>
   );
 }

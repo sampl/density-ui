@@ -7,7 +7,6 @@ import {
   DataTable,
   DropdownMenu,
   Input,
-  Panel,
   ScrollArea,
   Separator,
   Table,
@@ -1252,7 +1251,8 @@ export default function EmployeeDirectoryExample() {
             }}
           />
         </View>
-        <Panel
+        <View
+          border="none"
           role="complementary"
           aria-label="Employee profile"
           className="employee-directory-profile"
@@ -1312,10 +1312,15 @@ export default function EmployeeDirectoryExample() {
               />
             </View>
           </ScrollArea>
-        </Panel>
+        </View>
       </View>
       {announcement && (
-        <Panel className="employee-directory-toast" padding={false}>
+        <View
+          border="none"
+          depth={0}
+          className="employee-directory-toast"
+          padding={false}
+        >
           <Toast
             title={announcement}
             subtitle="Changes apply to this demo session only."
@@ -1325,7 +1330,7 @@ export default function EmployeeDirectoryExample() {
               if (!open) setAnnouncement("");
             }}
           />
-        </Panel>
+        </View>
       )}
     </View>
   );

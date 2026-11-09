@@ -39,11 +39,26 @@ import viewEmptyExampleCode from "@/components/examples/components/view/ViewEmpt
 import ViewErrorExample from "@/components/examples/components/view/ViewErrorExample";
 import viewErrorExampleCode from "@/components/examples/components/view/ViewErrorExample.tsx?raw";
 
+import ViewSurfaceExample from "@/components/examples/components/view/ViewSurfaceExample";
+import viewSurfaceExampleCode from "@/components/examples/components/view/ViewSurfaceExample.tsx?raw";
+
+import ViewSizeExample from "@/components/examples/components/view/ViewSizeExample";
+import viewSizeExampleCode from "@/components/examples/components/view/ViewSizeExample.tsx?raw";
+
+import ViewScopeExample from "@/components/examples/components/view/ViewScopeExample";
+import viewScopeExampleCode from "@/components/examples/components/view/ViewScopeExample.tsx?raw";
+
+import ViewScrollExample from "@/components/examples/components/view/ViewScrollExample";
+import viewScrollExampleCode from "@/components/examples/components/view/ViewScrollExample.tsx?raw";
+
+import ViewDismissableExample from "@/components/examples/components/view/ViewDismissableExample";
+import viewDismissableExampleCode from "@/components/examples/components/view/ViewDismissableExample.tsx?raw";
+
 import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
 # View
 
-A View is a React layout and surface primitive. Panel and Toolbar use it for shared styling.
+A View is a React layout and surface primitive.
 
 <DocsTabs>
 <Fragment slot="documentation">
@@ -58,6 +73,16 @@ View defaults to a padded vertical flexbox stack. Use it to choose flexbox or gr
 <CodeBlock code={viewExampleCode} />
 
 `orientation` selects the primary flex direction or grid auto-flow direction. `wrap` applies only when `layout` is `flex`; use local grid styles when a grid needs explicit tracks or placement.
+
+## Surface
+
+Set `depth` to paint a themed background. Use `depth={0}` for the base surface and `border="border"` to draw an outline.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ViewSurfaceExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={viewSurfaceExampleCode} />
 
 ## Layout
 
@@ -81,7 +106,7 @@ Set the primary flex direction or grid auto-flow direction.
 
 ## Padding
 
-View uses size-derived padding by default. Set `padding={false}` to make that View flush without changing descendant padding. A CSS class or inline style can override the padding on View, Panel, or Toolbar.
+View uses size-derived padding by default. Set `padding={false}` to make that View flush without changing descendant padding. A CSS class or inline style can override the padding.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <ViewPaddingExample client:load />
@@ -149,9 +174,19 @@ Set depth when a View needs a themed background and foreground. Omit depth to in
 
 <CodeBlock code={viewDepthExampleCode} />
 
+## Size
+
+Set `size` to change the scale for the View's padding and gaps and for size-aware descendants. Omit it to use the surrounding size.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ViewSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={viewSizeExampleCode} />
+
 ## Emphasis
 
-Set `size` to establish context for size-aware descendants, or `emphasis` to establish context for clickable and typable descendants. A descendant can override the inherited scope by setting its own value.
+Set `emphasis` to establish context for clickable and typable descendants.
 
 Scopes apply within the View's light DOM. React portals and Shadow DOM form scope boundaries, so pass the intended value explicitly to content rendered across a boundary.
 
@@ -160,6 +195,14 @@ Scopes apply within the View's light DOM. React portals and Shadow DOM form scop
 </InteractiveExampleWrapper>
 
 <CodeBlock code={viewEmphasisExampleCode} />
+
+Children can override inherited size and emphasis by setting their own values.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ViewScopeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={viewScopeExampleCode} />
 
 ## Hover visibility
 
@@ -170,6 +213,28 @@ Inside a reveal host such as ListItem, set `hoverVisibility="hover"` to show a V
 </InteractiveExampleWrapper>
 
 <CodeBlock code={viewHoverVisibilityExampleCode} />
+
+## Scrolling
+
+Set `scroll` to wrap content in a [ScrollArea](/docs/components/scroll-area/) along the View's orientation. Give the View a bounded height for vertical scrolling or a bounded width for horizontal scrolling. Use an inner View to arrange and space the scrolled items.
+
+Scrollbars appear during hover, scrolling, and keyboard focus. Set `scrollbarVisibility="always"` to keep them visible. For a transcript, set `scrollAnchor="bottom"` to start at the latest message and follow new messages while at the bottom. Add `showReturnToBottom` to show a return action after the reader scrolls away.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ViewScrollExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={viewScrollExampleCode} />
+
+## Dismiss control
+
+Place a [Close](/docs/components/close/) inside the View when users need to dismiss a surface. Handle its click in the owner to hide the View.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ViewDismissableExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={viewDismissableExampleCode} />
 
 ## Loading
 

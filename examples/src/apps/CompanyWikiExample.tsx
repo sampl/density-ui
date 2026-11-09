@@ -8,7 +8,6 @@ import {
   Input,
   Text,
   ListItem,
-  Panel,
   ScrollArea,
   Separator,
   Toolbar,
@@ -113,7 +112,8 @@ export default function CompanyWikiExample() {
         gap="none"
         padding={false}
       >
-        <Panel
+        <View
+          border="none"
           role="complementary"
           aria-label="Wiki sidebar"
           className="company-wiki-sidebar"
@@ -121,7 +121,8 @@ export default function CompanyWikiExample() {
           gap="none"
           padding={false}
         >
-          <Panel
+          <View
+            border="none"
             role="group"
             aria-label="Wiki sidebar header"
             className="company-wiki-sidebar-edge"
@@ -171,8 +172,9 @@ export default function CompanyWikiExample() {
               value=""
               readOnly
             />
-          </Panel>
-          <Panel
+          </View>
+          <View
+            border="none"
             className="company-wiki-sidebar-pages"
             depth={-1}
             padding={false}
@@ -218,8 +220,9 @@ export default function CompanyWikiExample() {
                 />
               </View>
             </View>
-          </Panel>
-          <Panel
+          </View>
+          <View
+            border="none"
             role="group"
             aria-label="Wiki sidebar footer"
             className="company-wiki-sidebar-edge"
@@ -249,8 +252,8 @@ export default function CompanyWikiExample() {
                 </Button>
               </span>
             </View>
-          </Panel>
-        </Panel>
+          </View>
+        </View>
         <View
           className="company-wiki-main"
           role="main"

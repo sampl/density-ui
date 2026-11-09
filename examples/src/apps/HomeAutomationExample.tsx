@@ -11,7 +11,6 @@ import {
   Indicator,
   Text,
   Navigation,
-  Panel,
   Slider,
   Stat,
   Switch,
@@ -227,7 +226,8 @@ function ClimateCard({
   const current = samples.at(-1)!;
 
   return (
-    <Panel
+    <View
+      depth={0}
       className="home-automation-card"
       role="group"
       aria-label={label}
@@ -252,7 +252,7 @@ function ClimateCard({
         }))}
         spark
       />
-    </Panel>
+    </View>
   );
 }
 
@@ -260,7 +260,8 @@ function EnergyCard() {
   const total = energyUsage.reduce((sum, period) => sum + period.value, 0);
 
   return (
-    <Panel
+    <View
+      depth={0}
       className="home-automation-card"
       role="group"
       aria-label="Energy usage"
@@ -281,13 +282,14 @@ function EnergyCard() {
         data={energyUsage}
         spark
       />
-    </Panel>
+    </View>
   );
 }
 
 function MediaCard() {
   return (
-    <Panel
+    <View
+      depth={0}
       className="home-automation-card home-automation-media"
       role="group"
       aria-label="Now playing"
@@ -363,7 +365,7 @@ function MediaCard() {
           </View>
         </View>
       </View>
-    </Panel>
+    </View>
   );
 }
 
@@ -373,7 +375,8 @@ function Weather() {
       <Text as="h2" title>
         Weather
       </Text>
-      <Panel
+      <View
+        depth={0}
         className="home-automation-card home-automation-weather"
         role="group"
         aria-label="Today’s weather"
@@ -440,7 +443,7 @@ function Weather() {
             ),
           )}
         </View>
-      </Panel>
+      </View>
     </View>
   );
 }
@@ -568,7 +571,12 @@ export default function HomeAutomationExample() {
         padding={false}
         gap="none"
       >
-        <Panel className="home-automation-sidebar" aria-label="Home sidebar">
+        <View
+          border="none"
+          depth={0}
+          className="home-automation-sidebar"
+          aria-label="Home sidebar"
+        >
           <Navigation
             aria-label="Home controls"
             orientation="vertical"
@@ -577,9 +585,9 @@ export default function HomeAutomationExample() {
             size="md"
             gap="xl"
           />
-        </Panel>
+        </View>
 
-        <Panel className="home-automation-dashboard" depth={1}>
+        <View border="none" className="home-automation-dashboard" depth={1}>
           <View orientation="vertical" gap="sm" padding={false}>
             <Text as="h2" title>
               Stats
@@ -610,7 +618,8 @@ export default function HomeAutomationExample() {
             </Text>
             <View className="home-automation-lights" padding={false}>
               {lights.map(({ name, room, on, icon: Icon }) => (
-                <Panel
+                <View
+                  depth={0}
                   className="home-automation-card"
                   key={name}
                   border="border"
@@ -640,14 +649,15 @@ export default function HomeAutomationExample() {
                       {room} · {on ? "On" : "Off"}
                     </Text>
                   </View>
-                </Panel>
+                </View>
               ))}
             </View>
           </View>
-        </Panel>
+        </View>
       </View>
 
-      <Panel
+      <View
+        depth={0}
         className="home-automation-status-bar"
         padding={false}
         border="border"
@@ -705,7 +715,7 @@ export default function HomeAutomationExample() {
             ))}
           </View>
         </View>
-      </Panel>
+      </View>
     </View>
   );
 }

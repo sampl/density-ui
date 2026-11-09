@@ -23,7 +23,7 @@
   min-inline-size: 0;
 }
 .mars-visual-workspace
-  > .dn-base-ui-panel-scroll-area
+  > .dn-base-ui-view-scroll-area
   > .dn-base-ui-scroll-area-viewport
   > .dn-base-ui-scroll-area-content {
   display: grid;

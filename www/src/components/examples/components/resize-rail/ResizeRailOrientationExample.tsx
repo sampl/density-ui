@@ -1,4 +1,4 @@
-import { Panel, ResizeRail, View } from "density-ui/react";
+import { ResizeRail, View } from "density-ui/react";
 
 export default function ResizeRailOrientationExample() {
   return (
@@ -8,13 +8,13 @@ export default function ResizeRailOrientationExample() {
       padding={false}
       style={{ height: "10rem" }}
     >
-      <Panel border="border" style={{ flex: "1 1 0" }}>
+      <View depth={0} border="border" style={{ flex: "1 1 0" }}>
         Header
-      </Panel>
+      </View>
       <ResizeRail orientation="horizontal" />
-      <Panel border="border" style={{ flex: "1 1 0" }}>
+      <View depth={0} border="border" style={{ flex: "1 1 0" }}>
         Content
-      </Panel>
+      </View>
     </View>
   );
 }

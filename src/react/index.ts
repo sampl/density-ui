@@ -243,18 +243,6 @@ export type {
   NavigationOrientation,
   NavigationProps,
 } from "./components/Navigation/Navigation";
-export { Panel } from "./components/Panel/Panel";
-export type {
-  PanelBorder,
-  PanelDepth,
-  PanelGap,
-  PanelOrientation,
-  PanelProps,
-  PanelScroll,
-  PanelScrollAnchor,
-  PanelScrollbarVisibility,
-  PanelSize,
-} from "./components/Panel/Panel";
 export { Pagination } from "./components/Pagination/Pagination";
 export type {
   PaginationArrowStyle,

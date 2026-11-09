@@ -7,7 +7,6 @@ import {
   Indicator,
   Text,
   ListItem,
-  Panel,
   View,
 } from "density-ui/react";
 import {
@@ -124,7 +123,7 @@ export default function OnboardingWizardExample() {
         justify="center"
         padding={false}
       >
-        <Panel
+        <View
           className="onboarding-wizard-panel"
           depth={1}
           border="border"
@@ -244,7 +243,7 @@ export default function OnboardingWizardExample() {
               </Button>
             </View>
           </View>
-        </Panel>
+        </View>
       </View>
 
       <View

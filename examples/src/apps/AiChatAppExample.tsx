@@ -5,7 +5,6 @@ import {
   Content,
   Fade,
   ListItem,
-  Panel,
   Separator,
   Select,
   Tabs,
@@ -158,7 +157,12 @@ export default function AiChatAppExample() {
           border="border"
           style={styles.sidebarContent}
         >
-          <Panel role="group" aria-label="Chat sidebar header" depth={-1}>
+          <View
+            border="none"
+            role="group"
+            aria-label="Chat sidebar header"
+            depth={-1}
+          >
             {actionRows.map((action) => {
               const ActionIcon = action.icon;
 
@@ -179,8 +183,9 @@ export default function AiChatAppExample() {
               );
             })}
             <Separator padding="sm" style={styles.sidebarDivider} />
-          </Panel>
-          <Panel
+          </View>
+          <View
+            border="none"
             scroll
             depth={-1}
             padding={true}
@@ -211,8 +216,9 @@ export default function AiChatAppExample() {
                 </View>
               ))}
             </View>
-          </Panel>
-          <Panel
+          </View>
+          <View
+            border="none"
             role="group"
             aria-label="Chat sidebar footer"
             depth={-1}
@@ -228,7 +234,7 @@ export default function AiChatAppExample() {
                 <Settings aria-hidden="true" size={16} strokeWidth={1.75} />
               }
             />
-          </Panel>
+          </View>
         </View>
       </aside>
       <View
@@ -238,12 +244,12 @@ export default function AiChatAppExample() {
         gap="none"
         style={styles.chatPanel}
       >
-        <Panel padding={false} style={styles.chatHeader}>
+        <View border="none" depth={0} padding={false} style={styles.chatHeader}>
           <Toolbar
             aria-label="Chat header"
             size="sm"
             childrenStart={
-              <Panel orientation="horizontal">
+              <View border="none" depth={0} orientation="horizontal">
                 <Button type="button" emphasis="ghost-primary" size="sm">
                   Launch plan
                 </Button>
@@ -260,10 +266,15 @@ export default function AiChatAppExample() {
                     strokeWidth={1.75}
                   />
                 </Button>
-              </Panel>
+              </View>
             }
             childrenEnd={
-              <Panel aria-label="Chat tools" orientation="horizontal">
+              <View
+                border="none"
+                depth={0}
+                aria-label="Chat tools"
+                orientation="horizontal"
+              >
                 <Button
                   type="button"
                   aria-label="Search"
@@ -299,12 +310,14 @@ export default function AiChatAppExample() {
                     strokeWidth={1.75}
                   />
                 </Button>
-              </Panel>
+              </View>
             }
           />
-        </Panel>
+        </View>
         <div style={styles.chatBody}>
-          <Panel
+          <View
+            border="none"
+            depth={0}
             scroll
             padding={false}
             scrollAnchor="bottom"
@@ -357,7 +370,7 @@ export default function AiChatAppExample() {
                 </ChatMessage>
               ))}
             </View>
-          </Panel>
+          </View>
           <Fade
             depth={0}
             direction="fade-out-bottom"
@@ -527,7 +540,8 @@ export default function AiChatAppExample() {
         role="complementary"
         style={styles.notebookSidebar}
       >
-        <Panel
+        <View
+          border="none"
           depth={-1}
           orientation="vertical"
           padding={false}
@@ -560,7 +574,13 @@ export default function AiChatAppExample() {
               <Plus aria-hidden="true" size={16} />
             </Button>
           </View>
-          <Panel scroll padding={false} style={styles.notebookPreview}>
+          <View
+            border="none"
+            depth={0}
+            scroll
+            padding={false}
+            style={styles.notebookPreview}
+          >
             <Content as="article" size="sm" style={styles.notebookArticle}>
               <View
                 layout="grid"
@@ -634,8 +654,8 @@ export default function AiChatAppExample() {
                 </p>
               </View>
             </Content>
-          </Panel>
-        </Panel>
+          </View>
+        </View>
       </aside>
     </View>
   );

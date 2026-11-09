@@ -540,7 +540,6 @@ export default function getComponentDefaultProps(
       };
     case "avatar":
       return { alt: "Sam", fallback: "S" };
-    case "panel":
     case "view":
     case "window":
       return { children: <Skeleton /> };

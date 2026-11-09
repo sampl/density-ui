@@ -2,12 +2,12 @@ import { examplePortraits } from "../examplePortraits";
 import {
   Avatar,
   Button,
+  Close,
   FormActions,
   Indicator,
   Input,
   Text,
   ListItem,
-  Panel,
   Pagination,
   ResizeRail,
   ScrollArea,
@@ -38,6 +38,7 @@ import {
 } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 import "./example-app-root.css";
+import "./database-admin.css";
 
 function createTableItem(
   id: string,
@@ -393,7 +394,8 @@ export default function DatabaseAdminExample() {
       />
       <DatabaseContextBar />
       <View layout="grid" padding={false} gap="none" style={styles.workspace}>
-        <Panel
+        <View
+          border="none"
           depth={-1}
           padding={false}
           role="complementary"
@@ -412,7 +414,8 @@ export default function DatabaseAdminExample() {
               style={styles.schemaTree}
             />
           </ScrollArea>
-          <Panel
+          <View
+            depth={0}
             aria-label="Saved queries"
             border="border"
             gap="xs"
@@ -440,12 +443,17 @@ export default function DatabaseAdminExample() {
                 type="button"
               />
             ))}
-          </Panel>
-        </Panel>
+          </View>
+        </View>
         <ResizeRail orientation="vertical" />
 
         <main style={styles.mainArea}>
-          <Panel border="border" padding={true} style={styles.queryPanel}>
+          <View
+            depth={0}
+            border="border"
+            padding={true}
+            style={styles.queryPanel}
+          >
             <View
               layout="grid"
               padding={false}
@@ -620,11 +628,16 @@ export default function DatabaseAdminExample() {
                 />
               </View>
             </View>
-          </Panel>
+          </View>
 
           <ResizeRail orientation="horizontal" />
 
-          <Panel border="border" padding={true} style={styles.tablePanel}>
+          <View
+            depth={0}
+            border="border"
+            padding={true}
+            style={styles.tablePanel}
+          >
             <View
               align="center"
               justify="between"
@@ -639,7 +652,9 @@ export default function DatabaseAdminExample() {
                 {customerRows.length} of {customerTotalLabel} rows
               </Text>
             </View>
-            <Panel
+            <View
+              border="none"
+              depth={0}
               gap="none"
               padding={false}
               scroll
@@ -652,7 +667,7 @@ export default function DatabaseAdminExample() {
                 columns={customerColumns}
                 rows={[customer, ...customerRows.slice(1)]}
               />
-            </Panel>
+            </View>
             <View
               aria-label="Results pagination"
               orientation="horizontal"
@@ -669,13 +684,17 @@ export default function DatabaseAdminExample() {
                 size="sm"
               />
             </View>
-          </Panel>
+          </View>
         </main>
 
         <ResizeRail orientation="vertical" />
 
         <aside aria-label="Row details" style={styles.recordInspector}>
-          <Panel dismissable size="sm" style={styles.inspectorPanel}>
+          <View border="none" depth={0} size="sm" style={styles.inspectorPanel}>
+            <Close
+              className="database-admin-inspector-close"
+              emphasis="ghost-primary"
+            />
             <Text as="h2" title style={styles.inspectorHeader}>
               Row
             </Text>
@@ -731,7 +750,7 @@ export default function DatabaseAdminExample() {
                 </Button>
               </FormActions>
             </form>
-          </Panel>
+          </View>
         </aside>
       </View>
     </View>
@@ -849,7 +868,7 @@ const styles = {
     borderBottom: "1px solid var(--dn-color-border)",
     padding: "0.25rem 0.25rem 0.5rem",
   },
-  // Panel's `scroll` prop supplies the vertical ScrollArea itself; minHeight: 0
+  // View's `scroll` prop supplies the vertical ScrollArea itself; minHeight: 0
   // lets it shrink inside the results panel when the workspace is short.
   tableScrollPanel: { minHeight: 0, whiteSpace: "nowrap" },
   pagination: { alignSelf: "center", flexShrink: 0, width: "max-content" },

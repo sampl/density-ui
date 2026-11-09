@@ -117,7 +117,7 @@
 
 - Examples also add warning-only checks that keep these full product surfaces from recreating the design system:
   - Do not define custom style objects or pass raw `style` props.
-  - Use `Panel` instead of layout HTML elements (`div`, `section`, `main`, `header`, `footer`, `article`, `aside`, and `nav`).
+  - Use `View` instead of layout HTML elements (`div`, `section`, `main`, `header`, `footer`, `article`, `aside`, and `nav`).
 - Existing examples are intentionally included so the warnings show where they still need Density component or presentation APIs.
 
 ## TODO
@@ -148,6 +148,6 @@ Retained one-off styles (replace when Density supports the same presentation wit
 - **Metrics dashboard**: Shell rows and clipping; toolbar border; control columns and right padding; scroll bounds; main rows and dimensions; six-column metric layout; chart-grid rows, columns, dimensions, and shrink limits; left-chart placement and bounds, content alignment and shrink limit; resource-metric and alert-card placement and bounds; chart dimensions; alert-indicator foreground colors selected from severity.
 - **SaaS login**. Responsive columns and insets, content widths, form and preview spacing, social sign-in columns, and pagination alignment.
 - **Settings page**: Frame-contained dialog and backdrop positioning, responsive settings columns, content width, card spacing, and token-based section rounding and insets.
-- **Onboarding wizard**: Panel columns and rounding, responsive insets, static step row styling, and checkbox card icon placement.
+- **Onboarding wizard**: Form panel columns and rounding, responsive insets, static step row styling, and checkbox card icon placement.
 - **Stock trading**: Shell sizing, toolbar border, responsive workspace and news grids, watch list scroll bounds and active row styling, sparkline width, and chart sizing and header alignment.
 - **Video editor**: Preview-video width and aspect ratio, plus duration-weighted timeline clip widths and categorical background colors. Comments explain where these require custom styles.

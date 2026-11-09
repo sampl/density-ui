@@ -9,7 +9,6 @@ import {
   MapLocationDot,
   MapScale,
   MeterLinear,
-  Panel,
   ScrollArea,
   Separator,
   Select,
@@ -540,7 +539,13 @@ export default function TransitOperationsExample() {
               </View>
             }
           />
-          <Panel className="transit-summary" padding={false} gap="none">
+          <View
+            border="none"
+            depth={0}
+            className="transit-summary"
+            padding={false}
+            gap="none"
+          >
             {[
               {
                 label: "Total trains",
@@ -568,7 +573,9 @@ export default function TransitOperationsExample() {
                 color: "warning" as const,
               },
             ].map((metric) => (
-              <Panel
+              <View
+                border="none"
+                depth={0}
                 key={metric.label}
                 gap="xs"
                 className="transit-summary-cell"
@@ -596,9 +603,9 @@ export default function TransitOperationsExample() {
                     </Text>
                   )}
                 </View>
-              </Panel>
+              </View>
             ))}
-          </Panel>
+          </View>
         </View>
       </ScrollArea>
       <View
@@ -608,14 +615,16 @@ export default function TransitOperationsExample() {
         gap="none"
       >
         <TransitMap />
-        <Panel
+        <View
+          border="none"
+          depth={0}
           className="transit-sidebar"
           aria-label="Service alerts and train details"
           padding={false}
           gap="none"
         >
           <ScrollArea orientation="both" className="transit-sidebar-scroll">
-            <Panel gap="sm">
+            <View border="none" depth={0} gap="sm">
               <View
                 orientation="horizontal"
                 padding={false}
@@ -632,7 +641,8 @@ export default function TransitOperationsExample() {
                 </Badge>
               </View>
               {alerts.map((alert) => (
-                <Panel
+                <View
+                  border="none"
                   key={alert.id}
                   depth={1}
                   gap="xs"
@@ -671,11 +681,16 @@ export default function TransitOperationsExample() {
                   >
                     {alert.id} · Illustrative
                   </Text>
-                </Panel>
+                </View>
               ))}
-            </Panel>
+            </View>
             <Separator />
-            <Panel gap="sm" aria-label="Selected train details">
+            <View
+              border="none"
+              depth={0}
+              gap="sm"
+              aria-label="Selected train details"
+            >
               <View
                 orientation="horizontal"
                 padding={false}
@@ -726,10 +741,12 @@ export default function TransitOperationsExample() {
               <Text size="xs" emphasis="secondary">
                 Next arrival 14:36 · Last station 14:29
               </Text>
-            </Panel>
+            </View>
           </ScrollArea>
-        </Panel>
-        <Panel
+        </View>
+        <View
+          border="none"
+          depth={0}
           padding={false}
           gap="none"
           scroll
@@ -824,7 +841,7 @@ export default function TransitOperationsExample() {
               ),
             }))}
           />
-        </Panel>
+        </View>
       </View>
       <ScrollArea orientation="horizontal" className="transit-footer">
         <View emphasis="ghost-tertiary" padding={false}>

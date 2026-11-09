@@ -1,7 +1,7 @@
-import { Panel, Skeleton, Switch, View } from "density-ui/react";
+import { Skeleton, Switch, View } from "density-ui/react";
 import { useState } from "react";
 
-export default function PanelScrollExample() {
+export default function ViewScrollExample() {
   const [scroll, setScroll] = useState(false);
 
   return (
@@ -9,7 +9,8 @@ export default function PanelScrollExample() {
       <Switch checked={scroll} onCheckedChange={setScroll}>
         Scroll
       </Switch>
-      <Panel
+      <View
+        depth={0}
         border="border"
         scroll={scroll}
         style={{ height: "10rem", overflow: "hidden" }}
@@ -24,7 +25,7 @@ export default function PanelScrollExample() {
           <Skeleton style={{ width: "85%" }} />
           <Skeleton style={{ width: "65%" }} />
         </View>
-      </Panel>
+      </View>
     </View>
   );
 }

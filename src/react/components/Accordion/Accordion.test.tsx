@@ -444,10 +444,10 @@ describe("Accordion", () => {
         ?.classList.contains("dn-base-ui-accordion-item--scroll"),
     ).toBe(true);
     expect(
-      scrollingPanel?.querySelector(".dn-base-ui-panel-scroll-area"),
+      scrollingPanel?.querySelector(".dn-base-ui-scroll-area-viewport"),
     ).not.toBeNull();
     expect(
-      staticPanel?.querySelector(".dn-base-ui-panel-scroll-area"),
+      staticPanel?.querySelector(".dn-base-ui-scroll-area-viewport"),
     ).toBeNull();
   });
 });

@@ -204,7 +204,7 @@
   border-block-start: 1px solid var(--dn-color-border);
 }
 .transit-vehicle-panel
-  .dn-base-ui-panel-scroll-area
+  .dn-base-ui-view-scroll-area
   > .dn-base-ui-scroll-area-viewport
   > .dn-base-ui-scroll-area-content {
   /* The table already owns horizontal scrolling, so constrain its outer viewport. */

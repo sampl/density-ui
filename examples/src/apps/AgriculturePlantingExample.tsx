@@ -12,7 +12,6 @@ import {
   MapLocationDot,
   MapScale,
   MeterLinear,
-  Panel,
   Progress,
   Stat,
   Table,
@@ -245,7 +244,8 @@ function PlantingMap() {
 
 function CameraPreview({ rear = false, id }: { rear?: boolean; id?: string }) {
   return (
-    <Panel
+    <View
+      depth={0}
       id={id}
       padding={false}
       gap="none"
@@ -332,7 +332,7 @@ function CameraPreview({ rear = false, id }: { rear?: boolean; id?: string }) {
           {rear ? "Rear planter" : "Forward field"}
         </Text>
       </View>
-    </Panel>
+    </View>
   );
 }
 
@@ -358,7 +358,9 @@ export default function AgriculturePlantingExample() {
       className="example-app-root planting-shell"
       style={sizes as CSSProperties}
     >
-      <Panel
+      <View
+        border="none"
+        depth={0}
         role="group"
         aria-label="Field and operator"
         orientation="horizontal"
@@ -412,9 +414,21 @@ export default function AgriculturePlantingExample() {
             <Settings2 size={24} />
           </Button>
         </View>
-      </Panel>
-      <Panel padding={false} gap="none" className="planting-workspace">
-        <Panel padding={false} gap="none" className="planting-map-column">
+      </View>
+      <View
+        border="none"
+        depth={0}
+        padding={false}
+        gap="none"
+        className="planting-workspace"
+      >
+        <View
+          border="none"
+          depth={0}
+          padding={false}
+          gap="none"
+          className="planting-map-column"
+        >
           <Canvas
             background={null}
             aria-label="North field planting map"
@@ -530,7 +544,9 @@ export default function AgriculturePlantingExample() {
             otherMinRem={22}
             onResize={resize("--planting-camera-height", 6, "22rem - 1px")}
           />
-          <Panel
+          <View
+            border="none"
+            depth={0}
             id={`${layoutId}-cameras`}
             padding={false}
             gap="none"
@@ -548,8 +564,8 @@ export default function AgriculturePlantingExample() {
               onResize={resize("--planting-forward-width", 8, "8.5rem")}
             />
             <CameraPreview rear />
-          </Panel>
-        </Panel>
+          </View>
+        </View>
         <PlantingResizeRail
           label="Resize planting readings sidebar"
           controls={`${layoutId}-readings`}
@@ -559,7 +575,9 @@ export default function AgriculturePlantingExample() {
           otherMinRem={40}
           onResize={resize("--planting-readings-width", 22, "40rem - 1px")}
         />
-        <Panel
+        <View
+          border="none"
+          depth={0}
           id={`${layoutId}-readings`}
           role="complementary"
           aria-label="Planting readings and settings"
@@ -570,7 +588,13 @@ export default function AgriculturePlantingExample() {
           className="planting-readings"
         >
           <View padding={false} gap="none">
-            <Panel role="group" aria-label="Planting" border="border" gap="lg">
+            <View
+              depth={0}
+              role="group"
+              aria-label="Planting"
+              border="border"
+              gap="lg"
+            >
               <Heading
                 padding={false}
                 title={<h2>Planting</h2>}
@@ -602,8 +626,9 @@ export default function AgriculturePlantingExample() {
               <Text size="sm" emphasis="secondary">
                 49.6 of 80.0 ac planted
               </Text>
-            </Panel>
-            <Panel
+            </View>
+            <View
+              depth={0}
               role="group"
               aria-label="Spacing consistency"
               border="border"
@@ -631,8 +656,9 @@ export default function AgriculturePlantingExample() {
               <Text size="sm" emphasis="secondary">
                 50 recent samples · Active rows only
               </Text>
-            </Panel>
-            <Panel
+            </View>
+            <View
+              depth={0}
               role="group"
               aria-label="Planting prescription"
               border="border"
@@ -732,8 +758,9 @@ export default function AgriculturePlantingExample() {
               <Text size="sm" emphasis="secondary">
                 Next: Zone C · Lowland
               </Text>
-            </Panel>
-            <Panel
+            </View>
+            <View
+              depth={0}
               role="group"
               aria-label="Placement quality"
               border="border"
@@ -782,8 +809,9 @@ export default function AgriculturePlantingExample() {
                 </Text>
                 <Text size="sm">16 rows · 30 in</Text>
               </View>
-            </Panel>
-            <Panel
+            </View>
+            <View
+              depth={0}
               role="group"
               aria-label="Ground contact"
               border="border"
@@ -830,8 +858,9 @@ export default function AgriculturePlantingExample() {
                   Target margin 75 lb
                 </Text>
               </View>
-            </Panel>
-            <Panel
+            </View>
+            <View
+              depth={0}
               role="group"
               aria-label="Seed system"
               border="border"
@@ -859,10 +888,10 @@ export default function AgriculturePlantingExample() {
               <Text size="sm" emphasis="secondary">
                 Estimated seed coverage 42.0 ac
               </Text>
-            </Panel>
+            </View>
           </View>
-        </Panel>
-      </Panel>
+        </View>
+      </View>
       <PlantingResizeRail
         label="Resize planter row health strip"
         controls={`${layoutId}-row-health`}
@@ -878,7 +907,9 @@ export default function AgriculturePlantingExample() {
           }));
         }}
       />
-      <Panel
+      <View
+        border="none"
+        depth={0}
         id={`${layoutId}-row-health`}
         aria-label="Planter row health"
         gap="lg"
@@ -895,7 +926,8 @@ export default function AgriculturePlantingExample() {
           className="planting-rows"
         >
           {rowUnits.map((row) => (
-            <Panel
+            <View
+              border="none"
               key={row}
               role="listitem"
               aria-label={`Row ${row}, ${row === 7 ? "blocked" : "planting normally"}`}
@@ -924,10 +956,10 @@ export default function AgriculturePlantingExample() {
                 </svg>
               )}
               <Text size="xs">{row === 7 ? "Blocked" : "OK"}</Text>
-            </Panel>
+            </View>
           ))}
         </View>
-      </Panel>
+      </View>
     </View>
   );
 }

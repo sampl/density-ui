@@ -11,7 +11,6 @@ import {
   Text,
   Window,
   Tabs,
-  Panel,
   ResizeRail,
   Select,
   ScrollArea,
@@ -623,7 +622,8 @@ export default function IdeExample() {
               </View>
             }
           />
-          <Panel
+          <View
+            border="none"
             gap="none"
             style={styles.sidebar}
             aria-label="Project files"
@@ -770,7 +770,7 @@ export default function IdeExample() {
                 ]}
               />
             </View>
-          </Panel>
+          </View>
           <ResizeRail orientation="vertical" />
           <View
             layout="grid"
@@ -855,7 +855,8 @@ export default function IdeExample() {
                 ]}
               />
             </View>
-            <Panel
+            <View
+              border="none"
               depth={-2}
               gap="none"
               padding={false}
@@ -914,7 +915,7 @@ export default function IdeExample() {
                   </code>
                 </Text>
               </ScrollArea>
-            </Panel>
+            </View>
             <ResizeRail orientation="horizontal" />
             <View
               role="region"
@@ -1002,7 +1003,8 @@ export default function IdeExample() {
                   </Button>
                 </View>
               </View>
-              <Panel
+              <View
+                border="none"
                 depth={-2}
                 gap="none"
                 padding={false}
@@ -1045,11 +1047,12 @@ export default function IdeExample() {
                     </code>
                   </Text>
                 </ScrollArea>
-              </Panel>
+              </View>
             </View>
           </View>
           <ResizeRail orientation="vertical" />
-          <Panel
+          <View
+            border="none"
             gap="none"
             style={styles.agentSidebar}
             aria-label="Agent chat"
@@ -1105,13 +1108,14 @@ export default function IdeExample() {
                   </Button>
                 </View>
               </View>
-              <Panel
-                scroll
+              <View
+                border="none"
                 depth={0}
                 padding={false}
+                gap="3xl"
+                scroll
                 scrollAnchor="bottom"
                 showReturnToBottom
-                gap="3xl"
                 style={styles.agentTranscript}
               >
                 <View gap="3xl" padding={true}>
@@ -1156,7 +1160,7 @@ export default function IdeExample() {
                     </ChatMessage>
                   ))}
                 </View>
-              </Panel>
+              </View>
               <form
                 style={styles.agentComposer}
                 onSubmit={(event) => {
@@ -1193,9 +1197,14 @@ export default function IdeExample() {
                 />
               </form>
             </View>
-          </Panel>
+          </View>
         </View>
-        <Panel padding={false} border="border" emphasis="ghost-tertiary">
+        <View
+          depth={0}
+          padding={false}
+          border="border"
+          emphasis="ghost-tertiary"
+        >
           <Toolbar
             aria-label="IDE status"
             size="sm"
@@ -1305,7 +1314,7 @@ export default function IdeExample() {
               </View>
             }
           />
-        </Panel>
+        </View>
       </View>
     </Window>
   );

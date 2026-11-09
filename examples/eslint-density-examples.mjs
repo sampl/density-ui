@@ -55,7 +55,7 @@ const noLayoutHtmlElements = {
   meta: {
     type: "suggestion",
     docs: {
-      description: "use Panel for full app example layout surfaces",
+      description: "use View for full app example layout surfaces",
     },
     schema: [],
   },
@@ -71,7 +71,7 @@ const noLayoutHtmlElements = {
         context.report({
           node,
           message:
-            "Examples must use Panel instead of the {{ elementName }} layout element.",
+            "Examples must use View instead of the {{ elementName }} layout element.",
           data: { elementName },
         });
       },
