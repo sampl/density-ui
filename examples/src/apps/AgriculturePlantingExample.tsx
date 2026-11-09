@@ -33,8 +33,8 @@ import {
   Tractor,
 } from "lucide-react";
 import PlantingTractor3D from "./PlantingTractor3D";
-import forwardCameraArchive from "./assets/agriculture/fieldsafe-camera-archive.jpg?url";
-import fieldAerial from "./assets/agriculture/field-naip.jpg?url";
+import forwardCameraArchive from "../assets/agriculture/fieldsafe-camera-archive.jpg?url";
+import fieldAerial from "../assets/agriculture/field-naip.jpg?url";
 import "./agriculture-planting.css";
 import "./example-app-root.css";
 

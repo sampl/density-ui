@@ -1,29 +1,29 @@
 // cspell:ignore Webflow Squarespace Supabase
 import type { ComponentType } from "react";
 
-import TransitOperationsExample from "./TransitOperationsExample";
+import TransitOperationsExample from "./apps/TransitOperationsExample";
 
-import AgriculturePlantingExample from "./AgriculturePlantingExample";
-import AiChatAppExample from "./AiChatAppExample";
-import CompanyWikiExample from "./CompanyWikiExample";
-import ContentDashboardExample from "./ContentDashboardExample";
-import DawExample from "./DawExample";
-import DatabaseAdminExample from "./DatabaseAdminExample";
-import IdeExample from "./IdeExample";
-import EmployeeDirectoryExample from "./EmployeeDirectoryExample";
-import KanbanBoardExample from "./KanbanBoardExample";
-import HomeAutomationExample from "./HomeAutomationExample";
-import MetricsDashboardExample from "./MetricsDashboardExample";
-import MarsRoverExample from "./MarsRoverExample";
-import OnboardingWizardExample from "./OnboardingWizardExample";
-import SaasLoginExample from "./SaasLoginExample";
-import StockTradingExample from "./StockTradingExample";
-import SettingsPageExample from "./SettingsPageExample";
-import VideoEditorExample from "./VideoEditorExample";
+import AgriculturePlantingExample from "./apps/AgriculturePlantingExample";
+import AiChatAppExample from "./apps/AiChatAppExample";
+import CompanyWikiExample from "./apps/CompanyWikiExample";
+import ContentDashboardExample from "./apps/ContentDashboardExample";
+import DawExample from "./apps/DawExample";
+import DatabaseAdminExample from "./apps/DatabaseAdminExample";
+import IdeExample from "./apps/IdeExample";
+import EmployeeDirectoryExample from "./apps/EmployeeDirectoryExample";
+import KanbanBoardExample from "./apps/KanbanBoardExample";
+import HomeAutomationExample from "./apps/HomeAutomationExample";
+import MetricsDashboardExample from "./apps/MetricsDashboardExample";
+import MarsRoverExample from "./apps/MarsRoverExample";
+import OnboardingWizardExample from "./apps/OnboardingWizardExample";
+import SaasLoginExample from "./apps/SaasLoginExample";
+import StockTradingExample from "./apps/StockTradingExample";
+import SettingsPageExample from "./apps/SettingsPageExample";
+import VideoEditorExample from "./apps/VideoEditorExample";
 
-import MapExplorerExample from "./MapExplorerExample";
-import DesignEditorExample from "./DesignEditorExample";
-import WebBrowserExample from "./WebBrowserExample";
+import MapExplorerExample from "./apps/MapExplorerExample";
+import DesignEditorExample from "./apps/DesignEditorExample";
+import WebBrowserExample from "./apps/WebBrowserExample";
 
 export type ExampleId =
   | "employee-directory"

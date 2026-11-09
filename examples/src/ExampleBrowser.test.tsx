@@ -4,7 +4,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test, vi } from "vitest";
 import ExampleBrowser from "./ExampleBrowser";
-import DesignEditorExample from "./DesignEditorExample";
+import DesignEditorExample from "./apps/DesignEditorExample";
 
 vi.mock("./examples", async (importOriginal) => {
   const examples = await importOriginal<typeof import("./examples")>();

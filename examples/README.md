@@ -19,6 +19,7 @@
 
 ## Architecture
 
+- Full app components, their styles, and app-specific helpers and tests live in `src/apps/`. The local preview browser and frame, preview styles, and shared catalog live in `src/`.
 - Build full app examples as static UI showcases. Prioritize visual fidelity and illustrate workflows with realistic sample data and fixed application state. Preview browser controls can manage their own state.
 - Keep normal Density component interaction feedback, including built-in animations. Show controls such as toggles with fixed controlled values. Use local state when the example demonstrates a complete interaction such as saving or canceling a row edit. Keep changes in the current preview session.
 - Examples use public `density-ui/react` components and Density tokens so their data displays, activity streams, rich text previews, and status labels share the same responsive, accessible, theme-aware behavior as the component documentation.

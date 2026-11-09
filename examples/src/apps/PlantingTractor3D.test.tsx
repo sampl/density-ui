@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // cspell:ignore frameloop
-import "../../src/react/test/setup";
+import "../../../src/react/test/setup";
 import { render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import type { CanvasProps } from "@react-three/fiber";

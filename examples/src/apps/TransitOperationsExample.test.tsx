@@ -1,17 +1,17 @@
 // @vitest-environment jsdom
 // cspell:ignore NYCT
-import "../../src/react/test/setup";
+import "../../../src/react/test/setup";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
 import TransitOperationsExample from "./TransitOperationsExample";
 import { readFileSync } from "node:fs";
-import { transitRoutes } from "./data/transitGeometry";
+import { transitRoutes } from "../data/transitGeometry";
 import {
   getExampleById,
   getPublicExampleById,
   publicExamples,
-} from "./examples";
+} from "../examples";
 
 if (!Element.prototype.getAnimations) {
   Element.prototype.getAnimations = () => [];
@@ -182,7 +182,7 @@ test("all map and train route identities use the official MTA color families", (
     { routes: ["N", "Q", "R", "W"], family: "yellow", color: "#F6BC26" },
     { routes: ["SIR"], family: "sir", color: "#08179C" },
   ];
-  const routeStyles = readFileSync("src/transit-operations.css", "utf8");
+  const routeStyles = readFileSync("src/apps/transit-operations.css", "utf8");
   expect(
     transitRoutes.every(({ routes }) =>
       families.some((family) => family.routes.includes(routes[0])),

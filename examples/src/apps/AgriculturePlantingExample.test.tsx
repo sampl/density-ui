@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // cspell:ignore FieldSAFE fieldsafe downforce
-import "../../src/react/test/setup";
+import "../../../src/react/test/setup";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";

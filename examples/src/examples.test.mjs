@@ -9,11 +9,11 @@ import { test } from "vitest";
 import ts from "typescript";
 import * as examplesModule from "./examples";
 import ExampleBrowser from "./ExampleBrowser";
-import StockTradingExample from "./StockTradingExample";
-import MetricsDashboardExample from "./MetricsDashboardExample";
-import ContentDashboardExample from "./ContentDashboardExample";
-import DawExample from "./DawExample";
-import IdeExample from "./IdeExample";
+import StockTradingExample from "./apps/StockTradingExample";
+import MetricsDashboardExample from "./apps/MetricsDashboardExample";
+import ContentDashboardExample from "./apps/ContentDashboardExample";
+import DawExample from "./apps/DawExample";
+import IdeExample from "./apps/IdeExample";
 
 test.each([
   ["code-editor-ide", "IDE command example", "window"],
@@ -331,7 +331,7 @@ test("all examples author Density presentation through React props", () => {
   ]) {
     const source = ts.createSourceFile(
       fileName,
-      readFileSync(new URL(fileName, import.meta.url), "utf8"),
+      readFileSync(new URL(`./apps/${fileName}`, import.meta.url), "utf8"),
       ts.ScriptTarget.Latest,
       true,
       ts.ScriptKind.TSX,
@@ -1524,27 +1524,27 @@ test("all status content inherits ghost-tertiary emphasis", () => {
   for (const { component: Example, examplePath, statusAriaLabel } of [
     {
       component: StockTradingExample,
-      examplePath: "/src/StockTradingExample.tsx",
+      examplePath: "/src/apps/StockTradingExample.tsx",
       statusAriaLabel: "Trading status",
     },
     {
       component: MetricsDashboardExample,
-      examplePath: "/src/MetricsDashboardExample.tsx",
+      examplePath: "/src/apps/MetricsDashboardExample.tsx",
       statusAriaLabel: "Metrics dashboard status",
     },
     {
       component: ContentDashboardExample,
-      examplePath: "/src/ContentDashboardExample.tsx",
+      examplePath: "/src/apps/ContentDashboardExample.tsx",
       statusAriaLabel: "Content dashboard status",
     },
     {
       component: DawExample,
-      examplePath: "/src/DawExample.tsx",
+      examplePath: "/src/apps/DawExample.tsx",
       statusAriaLabel: "DAW status",
     },
     {
       component: IdeExample,
-      examplePath: "/src/IdeExample.tsx",
+      examplePath: "/src/apps/IdeExample.tsx",
       statusAriaLabel: "IDE status",
     },
   ]) {

@@ -1,4 +1,4 @@
-import { examplePortraits } from "./examplePortraits";
+import { examplePortraits } from "../examplePortraits";
 import {
   Avatar,
   Button,
@@ -26,10 +26,10 @@ import {
   Search,
   Star,
 } from "lucide-react";
-import apNewsIcon from "./assets/browser/ap-news.png?url";
-import githubIcon from "./assets/browser/github.ico?url";
-import gmailIcon from "./assets/browser/gmail.ico?url";
-import nyc311Icon from "./assets/browser/nyc-311.ico?url";
+import apNewsIcon from "../assets/browser/ap-news.png?url";
+import githubIcon from "../assets/browser/github.ico?url";
+import gmailIcon from "../assets/browser/gmail.ico?url";
+import nyc311Icon from "../assets/browser/nyc-311.ico?url";
 import "./web-browser.css";
 import "./document-tabs.css";
 import "./example-app-root.css";

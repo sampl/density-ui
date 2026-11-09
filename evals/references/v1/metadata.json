@@ -4,22 +4,22 @@
   "references": [
     {
       "id": "content-dashboard",
-      "source": "examples/src/ContentDashboardExample.tsx",
+      "source": "examples/src/apps/ContentDashboardExample.tsx",
       "purpose": "editorial dashboard hierarchy"
     },
     {
       "id": "metrics-dashboard",
-      "source": "examples/src/MetricsDashboardExample.tsx",
+      "source": "examples/src/apps/MetricsDashboardExample.tsx",
       "purpose": "metric summary and trend composition"
     },
     {
       "id": "database-admin",
-      "source": "examples/src/DatabaseAdminExample.tsx",
+      "source": "examples/src/apps/DatabaseAdminExample.tsx",
       "purpose": "dense data workspace composition"
     },
     {
       "id": "ide",
-      "source": "examples/src/IdeExample.tsx",
+      "source": "examples/src/apps/IdeExample.tsx",
       "purpose": "multi-pane workspace composition"
     }
   ]

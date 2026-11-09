@@ -1,4 +1,4 @@
-import { examplePortraits } from "./examplePortraits";
+import { examplePortraits } from "../examplePortraits";
 import {
   Avatar,
   Badge,

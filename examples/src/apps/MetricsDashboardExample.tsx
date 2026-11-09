@@ -1,4 +1,4 @@
-import { examplePortraits } from "./examplePortraits";
+import { examplePortraits } from "../examplePortraits";
 // cspell:ignore Mbps
 import {
   AreaChart,
@@ -23,8 +23,8 @@ import {
   Text,
 } from "density-ui/react";
 import { useId } from "react";
-import p95LatencySeries from "./data/p95-latency-series.json";
-import requestsSeries from "./data/requests-series.json";
+import p95LatencySeries from "../data/p95-latency-series.json";
+import requestsSeries from "../data/requests-series.json";
 import {
   Bell,
   CircleCheck,

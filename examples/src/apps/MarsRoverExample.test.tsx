@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // cspell:ignore Jezero jezero Hazcam WATSON
-import "../../src/react/test/setup";
+import "../../../src/react/test/setup";
 import { render, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 import MarsRoverExample from "./MarsRoverExample";

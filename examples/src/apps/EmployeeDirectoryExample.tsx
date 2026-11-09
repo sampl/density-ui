@@ -37,7 +37,7 @@ import {
 } from "lucide-react";
 import "./example-app-root.css";
 import "./employee-directory.css";
-import { administratorPortrait, employeePortraits } from "./examplePortraits";
+import { administratorPortrait, employeePortraits } from "../examplePortraits";
 
 type Employee = {
   id: string;

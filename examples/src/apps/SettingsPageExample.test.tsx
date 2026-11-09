@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // cspell:ignore Worktrees
-import "../../src/react/test/setup";
+import "../../../src/react/test/setup";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";

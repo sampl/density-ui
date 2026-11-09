@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
-import "../../src/react/test/setup";
+import "../../../src/react/test/setup";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
 import SaasLoginExample from "./SaasLoginExample";
-import { getExampleById, getPublicExampleById } from "./examples";
+import { getExampleById, getPublicExampleById } from "../examples";
 
 if (!Element.prototype.getAnimations) {
   Element.prototype.getAnimations = () => [];

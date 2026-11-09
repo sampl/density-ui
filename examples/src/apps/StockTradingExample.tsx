@@ -22,9 +22,9 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import asterLabsPriceSeries from "./data/aster-labs-price-series.json";
-import asterLabsVolumeSeries from "./data/aster-labs-volume-series.json";
-import tickerSparklines from "./data/ticker-sparklines.json";
+import asterLabsPriceSeries from "../data/aster-labs-price-series.json";
+import asterLabsVolumeSeries from "../data/aster-labs-volume-series.json";
+import tickerSparklines from "../data/ticker-sparklines.json";
 import "./example-app-root.css";
 import "./stock-trading.css";
 

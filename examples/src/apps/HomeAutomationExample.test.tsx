@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import "../../src/react/test/setup";
+import "../../../src/react/test/setup";
 import { render, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 import HomeAutomationExample from "./HomeAutomationExample";

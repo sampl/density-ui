@@ -36,7 +36,7 @@ import {
   transitRoutes,
   transitStations,
   transitViewBox,
-} from "./data/transitGeometry";
+} from "../data/transitGeometry";
 import "./transit-operations.css";
 import { useId } from "react";
 import "./example-app-root.css";

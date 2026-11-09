@@ -1,4 +1,4 @@
-import { examplePortraits, examplePetPortrait } from "./examplePortraits";
+import { examplePortraits, examplePetPortrait } from "../examplePortraits";
 // cspell:ignore Mbps precip
 import {
   AreaChart,
@@ -38,7 +38,7 @@ import {
 } from "lucide-react";
 import "./example-app-root.css";
 
-import albumCover from "./assets/home-automation/afterglow.webp?url";
+import albumCover from "../assets/home-automation/afterglow.webp?url";
 import "./home-automation.css";
 
 const navigation = [
