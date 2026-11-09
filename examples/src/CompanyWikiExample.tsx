@@ -121,86 +121,86 @@ export default function CompanyWikiExample() {
           gap="none"
           padding={false}
         >
-          <View
-            className="company-wiki-sidebar-inner"
-            gap="none"
-            padding={false}
+          <Panel
+            role="group"
+            aria-label="Wiki sidebar header"
+            className="company-wiki-sidebar-edge"
+            depth="2"
+            gap="lg"
           >
-            <View className="company-wiki-sidebar-pages" gap="lg">
+            <View
+              orientation="horizontal"
+              align="center"
+              justify="between"
+              gap="sm"
+              padding={false}
+            >
+              <Text size="sm" title>
+                Company handbook
+              </Text>
+              <span className="company-wiki-sidebar-actions">
+                <Button
+                  aria-label="Toggle sidebar"
+                  emphasis="ghost-tertiary"
+                  size="sm"
+                  square
+                >
+                  <PanelLeft aria-hidden="true" size={16} strokeWidth={1.75} />
+                </Button>
+                <Button
+                  aria-label="Notifications, unread"
+                  className="company-wiki-notifications"
+                  emphasis="ghost-tertiary"
+                  size="sm"
+                  square
+                >
+                  <Bell aria-hidden="true" size={16} />
+                  <Indicator
+                    className="company-wiki-notification-dot"
+                    color="destructive"
+                    size="2xs"
+                  />
+                </Button>
+              </span>
+            </View>
+            <Input
+              type="search"
+              aria-label="Search wiki"
+              placeholder="Search wiki…"
+              emphasis="secondary"
+              value=""
+              readOnly
+            />
+          </Panel>
+          <Panel
+            className="company-wiki-sidebar-pages"
+            depth="2"
+            padding={false}
+            scroll
+          >
+            <View gap="lg">
               <View
-                orientation="horizontal"
-                align="center"
-                justify="between"
+                role="group"
+                aria-label="Favorites"
                 gap="sm"
                 padding={false}
               >
-                <Text size="sm" title>
-                  Company handbook
+                <Text size="xs" title emphasis="ghost-secondary">
+                  Favorites
                 </Text>
-                <span className="company-wiki-sidebar-actions">
-                  <Button
-                    aria-label="Toggle sidebar"
-                    emphasis="ghost-tertiary"
+                <View gap="none" padding={false}>
+                  <ListItem
+                    as="div"
+                    title="Operating principles"
                     size="sm"
-                    square
-                  >
-                    <PanelLeft
-                      aria-hidden="true"
-                      size={16}
-                      strokeWidth={1.75}
-                    />
-                  </Button>
-                  <Button
-                    aria-label="Notifications, unread"
-                    className="company-wiki-notifications"
-                    emphasis="ghost-tertiary"
+                    childrenStart={wikiIcon(principlesEmoji)}
+                  />
+                  <ListItem
+                    as="div"
+                    title="Team directory"
                     size="sm"
-                    square
-                  >
-                    <Bell aria-hidden="true" size={16} />
-                    <Indicator
-                      className="company-wiki-notification-dot"
-                      color="destructive"
-                      size="2xs"
-                    />
-                  </Button>
-                </span>
-              </View>
-              <View
-                className="company-wiki-search-and-favorites"
-                padding={false}
-              >
-                <Input
-                  type="search"
-                  aria-label="Search wiki"
-                  placeholder="Search wiki…"
-                  emphasis="secondary"
-                  value=""
-                  readOnly
-                />
-                <View
-                  role="group"
-                  aria-label="Favorites"
-                  gap="sm"
-                  padding={false}
-                >
-                  <Text size="xs" title emphasis="ghost-secondary">
-                    Favorites
-                  </Text>
-                  <View gap="none" padding={false}>
-                    <ListItem
-                      as="div"
-                      title="Operating principles"
-                      size="sm"
-                      childrenStart={wikiIcon(principlesEmoji)}
-                    />
-                    <ListItem
-                      as="div"
-                      title="Team directory"
-                      size="sm"
-                      childrenStart={wikiIcon(directoryEmoji)}
-                    />
-                  </View>
+                    childrenStart={wikiIcon(directoryEmoji)}
+                  />
                 </View>
               </View>
               <Separator className="company-wiki-favorites-divider" />
@@ -214,9 +214,19 @@ export default function CompanyWikiExample() {
                   expandedIds={expandedPages}
                   selectedId={onboardingId}
                   rowPadding="lg"
+                  emphasis="ghost-secondary"
                 />
               </View>
             </View>
+          </Panel>
+          <Panel
+            role="group"
+            aria-label="Wiki sidebar footer"
+            className="company-wiki-sidebar-edge"
+            depth="2"
+            gap="none"
+            padding={false}
+          >
             <Separator />
             <View orientation="horizontal" align="center" justify="between">
               <View orientation="horizontal" align="center" padding={false}>
@@ -241,7 +251,7 @@ export default function CompanyWikiExample() {
                 </Button>
               </span>
             </View>
-          </View>
+          </Panel>
         </Panel>
         <View
           className="company-wiki-main"

@@ -21,6 +21,13 @@
   color: inherit;
 }
 
+/* Keep tab strip scrollbars hidden when focus or scrolling would reveal them. */
+.dn-base-ui-tabs-scroll-area.dn-base-ui-scroll-area-scrollbar-hover:not(:hover)
+  > .dn-base-ui-scroll-area-scrollbar {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .dn-base-ui-tabs-vertical > .dn-base-ui-tabs-scroll-area {
   height: 100%;
 }

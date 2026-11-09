@@ -1,7 +1,5 @@
-import { examplePortraits } from "./examplePortraits";
 import {
   AreaChart,
-  Avatar,
   BarChart,
   Button,
   Fade,
@@ -22,6 +20,7 @@ import {
   ChartNoAxesCombined,
   ClipboardList,
 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 import asterLabsPriceSeries from "./data/aster-labs-price-series.json";
 import asterLabsVolumeSeries from "./data/aster-labs-volume-series.json";
@@ -34,8 +33,15 @@ const tickerSparklineData: Record<
   Array<{ label: string; x: number; y: number }>
 > = tickerSparklines;
 
+const asterLabs = {
+  symbol: "ASTER",
+  name: "Aster Labs",
+  price: "$184.20",
+  change: "+1.4%",
+};
+
 const watchList = [
-  { symbol: "ASTER", name: "Aster Labs", price: "$184.20", change: "+1.4%" },
+  asterLabs,
   { symbol: "NORTH", name: "North star", price: "$93.18", change: "-0.6%" },
   { symbol: "HELIO", name: "Helio", price: "$41.77", change: "+2.1%" },
   { symbol: "METRO", name: "Metro grid", price: "$81.00", change: "+0.8%" },
@@ -86,7 +92,9 @@ const watchListRows = watchList.map(({ symbol, name, price, change }) => {
 
   return {
     symbol: (
-      <Text aria-current={symbol === "ASTER" ? true : undefined}>{symbol}</Text>
+      <Text aria-current={symbol === asterLabs.symbol ? true : undefined}>
+        {symbol}
+      </Text>
     ),
     company: <Text>{name}</Text>,
     price: <Stat monospace size="sm" value={price} />,
@@ -102,10 +110,14 @@ const watchListRows = watchList.map(({ symbol, name, price, change }) => {
         />
       </View>
     ),
-    change: {
-      color: isGain ? ("success" as const) : ("destructive" as const),
-      content: <Stat monospace size="sm" value={change} />,
-    },
+    change: (
+      <Stat
+        color={isGain ? "success" : "destructive"}
+        monospace
+        size="sm"
+        value={change}
+      />
+    ),
   };
 });
 
@@ -138,7 +150,32 @@ const terminalTabs = [
   },
 ];
 
+function useChartHeight(fallbackHeight: number) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState(fallbackHeight);
+
+  useEffect(() => {
+    const plot = ref.current;
+    if (!plot || typeof ResizeObserver === "undefined") return;
+
+    // The chart needs a numeric height to lay out its axes and marks.
+    const observer = new ResizeObserver(([entry]) => {
+      const plotHeight = entry?.contentRect.height;
+      if (plotHeight !== undefined && Number.isFinite(plotHeight)) {
+        setHeight(Math.max(1, Math.floor(plotHeight)));
+      }
+    });
+    observer.observe(plot);
+    return () => observer.disconnect();
+  }, []);
+
+  return { ref, height };
+}
+
 export default function StockTradingExample() {
+  const pricePlot = useChartHeight(280);
+  const volumePlot = useChartHeight(80);
+
   return (
     <View
       role="region"
@@ -193,12 +230,6 @@ export default function StockTradingExample() {
               <Button type="button" size="sm" emphasis="primary">
                 New order
               </Button>
-              <Avatar
-                alt="Jordan Lee"
-                fallback="JL"
-                size="sm"
-                src={examplePortraits[3].src}
-              />
             </>
           }
         />
@@ -252,13 +283,14 @@ export default function StockTradingExample() {
                 padding={false}
                 style={styles.chartHeader}
               >
-                <Stat
-                  monospace
-                  label="Aster Labs"
-                  orientation="vertical"
-                  size="3xl"
-                  value="$184.20"
-                />
+                <View gap="2xs" padding={false}>
+                  <Text size="sm" title>
+                    {asterLabs.name}
+                  </Text>
+                  <Text emphasis="secondary" size="sm">
+                    {asterLabs.symbol}
+                  </Text>
+                </View>
                 <View
                   layout="grid"
                   gap="2xs"
@@ -273,6 +305,7 @@ export default function StockTradingExample() {
                     value="+2.56"
                     unit="%"
                   />
+                  <Stat monospace size="3xl" value={asterLabs.price} />
                 </View>
               </View>
               <View
@@ -281,27 +314,32 @@ export default function StockTradingExample() {
                 padding={false}
                 style={styles.chartStack}
               >
-                <AreaChart
-                  aria-label="Aster Labs intraday price"
-                  color="positive"
-                  data={asterLabsPriceSeries}
-                  animate
-                  size="xs"
-                  emphasis="secondary"
-                  height={280}
-                  style={styles.primaryChart}
-                  yDomain="data"
-                />
-                <BarChart
-                  aria-label="Aster Labs intraday volume"
-                  color="chart-2"
-                  data={asterLabsVolumeSeries}
-                  animate
-                  height={80}
-                  showXAxisLabels={false}
-                  size="xs"
-                  emphasis="secondary"
-                />
+                <View ref={pricePlot.ref} padding={false}>
+                  <AreaChart
+                    aria-label="Aster Labs intraday price"
+                    color="positive"
+                    data={asterLabsPriceSeries}
+                    animate
+                    size="xs"
+                    emphasis="secondary"
+                    height={pricePlot.height}
+                    padding={false}
+                    yDomain="data"
+                  />
+                </View>
+                <View ref={volumePlot.ref} padding={false}>
+                  <BarChart
+                    aria-label="Aster Labs intraday volume"
+                    color="chart-2"
+                    data={asterLabsVolumeSeries}
+                    animate
+                    height={volumePlot.height}
+                    padding={false}
+                    showXAxisLabels={false}
+                    size="xs"
+                    emphasis="secondary"
+                  />
+                </View>
               </View>
             </View>
             <Fade depth="2" direction="fade-out-bottom" />
@@ -408,9 +446,8 @@ export default function StockTradingExample() {
 
 const styles = {
   newsCard: {
-    maxHeight: "12rem",
     position: "relative",
-    overflow: "hidden",
+    overflow: "clip",
   },
   newsCopy: {
     margin: 0,
@@ -427,6 +464,7 @@ const styles = {
   },
   chartCard: {
     position: "relative",
+    overflow: "clip",
   },
   chartCardContent: {
     gridTemplateRows: "auto minmax(0, 1fr)",
@@ -441,10 +479,7 @@ const styles = {
     justifyItems: "end",
   },
   chartStack: {
-    gridTemplateRows: "minmax(0, 1fr) auto",
-    minHeight: 0,
-  },
-  primaryChart: {
+    gridTemplateRows: "minmax(0, 1fr) minmax(0, min(80px, 30%))",
     minHeight: 0,
   },
   actions: {

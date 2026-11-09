@@ -56,6 +56,9 @@ export default function ExampleBrowser() {
   const [theme, setTheme] = useState(themeItems[0]?.value);
   const [isDebugMode, setIsDebugMode] = useState(getDensityDebugMode);
   const [isPickerOpen, setIsPickerOpen] = useState(false);
+  const [frameControls, setFrameControls] = useState<HTMLSpanElement | null>(
+    null,
+  );
   const modeHintId = useId();
   const themeLabelId = useId();
   const selectedTheme = densityThemes.find((entry) => entry.id === theme)!;
@@ -170,6 +173,7 @@ export default function ExampleBrowser() {
         <Checkbox checked={isDebugMode} onCheckedChange={setIsDebugMode}>
           Debug mode
         </Checkbox>
+        <span className="example-frame-controls" ref={setFrameControls} />
       </View>
       <div className="example-workspace">
         <aside aria-label="Examples" className="example-sidebar">
@@ -199,7 +203,10 @@ export default function ExampleBrowser() {
           data-dn-color-mode={mode}
           data-dn-theme={theme}
         >
-          <ExamplePreviewFrame key={selectedExample.id}>
+          <ExamplePreviewFrame
+            key={selectedExample.id}
+            controls={frameControls}
+          >
             <SelectedExample />
           </ExamplePreviewFrame>
         </section>

@@ -48,6 +48,7 @@ It is not the internal component-preview dashboard.
 - DataTable documents controlled selection, raw-value sorting, automatic and explicit page sizing, semantic colors, custom row actions, and loading, empty, and error states. View documents explicit loading, empty, and error props; ErrorState and EmptyState are also standalone components with caller-owned actions.
 
 - Button and Select document `showChevron` with visible and hidden examples; their defaults are `false` and `true`, respectively.
+- Breadcrumb documents text emphasis and decorative leading icons.
 
 - Window documentation compares macOS and Windows controls, controlled maximize/restore, header content, body padding, border, and depth. OS controls belong to Window rather than a standalone component.
 
@@ -73,7 +74,7 @@ It is not the internal component-preview dashboard.
 - Accordion, Heading, Alert, Toast, and ListItem slot examples show the same trailing content with and without leading icons, in both the gallery and copyable documentation examples.
 - `examples` and the `density-ui/react` preview are internal development dashboards, not public destinations.
 
-- Full app examples can be marked as secret in the examples registry. Public examples include the design editor, web browser, database administration, content dashboard, home automation, and company wiki.
+- Full app examples can be marked as secret in the examples registry. Public examples include the design editor, web browser, database administration, content dashboard, home automation, company wiki, and employee directory.
 - Secret examples stay out of public navigation, the carousel, the examples index, and generated detail routes and appear in the internal examples browser’s Secret group.
 
 - Full app examples use the public `density-ui/react` chart, timeline, content, badge, and text components so their data displays, activity streams, rich text previews, and status labels share the same responsive, accessible, theme-aware behavior as component documentation.

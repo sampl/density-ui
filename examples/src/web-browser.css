@@ -79,7 +79,7 @@
 
 .web-browser .web-browser-page {
   flex: 1 0 auto;
-  padding: clamp(2rem, 6cqi, 4.5rem) clamp(0.75rem, 4cqi, 2.5rem) 2.5rem;
+  padding: 1rem clamp(0.75rem, 4cqi, 2.5rem);
 }
 
 .web-browser .web-browser-content {

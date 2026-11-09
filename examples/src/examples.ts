@@ -77,7 +77,6 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "employee-directory",
-    secret: true,
     title: "Employee directory",
     summary:
       "A people workspace for employee access, invitations, and profiles.",

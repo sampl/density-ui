@@ -2,19 +2,19 @@
   container: stock-trading / inline-size;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto minmax(0, 1fr) auto;
-  overflow: auto;
+  overflow: clip;
 }
 
 .stock-trading-workspace {
-  grid-template-columns: minmax(22rem, 2fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-rows: minmax(0, 1fr);
   min-height: 0;
-  overflow: auto;
+  overflow: clip;
 }
 
 .stock-trading-watch-list {
   min-width: 0;
   min-height: 0;
-  overflow: hidden;
 }
 
 .stock-trading-watch-list tr:has([aria-current="true"]) {
@@ -31,8 +31,7 @@
 }
 
 .stock-trading-main {
-  /* Let the workspace scroll before the chart and order widgets overlap. */
-  grid-template-rows: minmax(min-content, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) 10rem;
   min-width: 0;
   min-height: 0;
 }
@@ -42,23 +41,27 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.stock-trading-widgets {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.stock-trading-widgets > * {
+  min-width: 0;
+  min-height: 0;
+}
+
 .stock-trading-widget {
   height: 100%;
 }
 
-@container stock-trading (width < 56rem) {
+@container stock-trading (width < 34rem) {
   .stock-trading-workspace {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 3fr);
   }
 
-  .stock-trading-watch-list {
-    max-height: 18rem;
-  }
-}
-
-@container stock-trading (width < 34rem) {
-  .stock-trading-widgets {
-    grid-template-columns: minmax(0, 1fr);
+  .stock-trading-main {
+    grid-template-rows: minmax(0, 1fr) 8rem;
   }
 
   .stock-trading-toolbar {

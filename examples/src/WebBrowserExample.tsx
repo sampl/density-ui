@@ -265,6 +265,7 @@ export default function WebBrowserExample() {
         aria-label="New tab page"
         role="main"
         align="center"
+        justify="center"
         depth="1"
         padding={false}
       >

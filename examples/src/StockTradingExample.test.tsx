@@ -15,21 +15,42 @@ test("the terminal opens with fictional stock prices and signed changes above it
   expect(
     ticker.compareDocumentPosition(toolbar) & Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy();
+  for (const name of ["Export", "Deposit", "New order"]) {
+    expect(within(toolbar).getByRole("button", { name })).toBeTruthy();
+  }
+  expect(within(toolbar).queryByAltText("Jordan Lee")).toBeNull();
 });
 
-test("watch list changes use shared semantic cell backgrounds and text", () => {
+test("watch list changes use semantic text colors", () => {
   render(<StockTradingExample />);
   const table = screen.getByRole("table");
+  expect(table.closest(".dn-base-ui-scroll-area-horizontal")).toBeTruthy();
+  expect(table.closest(".dn-base-ui-scroll-area-vertical")).toBeTruthy();
   expect(
-    within(table)
-      .getByText("+1.4%")
-      .closest("td")
-      ?.getAttribute("data-dn-color"),
-  ).toBe("success");
-  expect(
-    within(table)
-      .getByText("-0.6%")
-      .closest("td")
-      ?.getAttribute("data-dn-color"),
-  ).toBe("destructive");
+    screen.getByRole("main").querySelector(".dn-base-ui-scroll-area"),
+  ).toBe(null);
+  for (const [change, color] of [
+    ["+1.4%", "success"],
+    ["-0.6%", "destructive"],
+  ]) {
+    const value = within(table).getByText(change);
+    const cell = value.closest("td");
+    const colorSource = value.closest("[data-dn-color]");
+    expect(cell?.hasAttribute("data-dn-color")).toBe(false);
+    expect(cell?.contains(colorSource)).toBe(true);
+    expect(colorSource?.getAttribute("data-dn-color")).toBe(color);
+  }
+});
+
+test("the chart shows the symbol below the company and the price below today's change", () => {
+  render(<StockTradingExample />);
+  const chart = within(screen.getByLabelText("Aster Labs price chart"));
+  const company = chart.getByText("Aster Labs");
+  const symbol = chart.getByText("ASTER");
+  const today = chart.getByText("Today");
+  const price = chart.getByText("$184.20");
+
+  expect(company.nextElementSibling).toBe(symbol);
+  expect(today.parentElement?.nextElementSibling?.contains(price)).toBe(true);
+  expect(company.parentElement?.nextElementSibling?.contains(today)).toBe(true);
 });

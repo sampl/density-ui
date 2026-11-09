@@ -1,9 +1,47 @@
 // @vitest-environment jsdom
+// cspell:ignore Worktrees
 import "../../src/react/test/setup";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
 import SettingsPageExample from "./SettingsPageExample";
+
+test("the static settings dialog stays inside its frame and leaves host controls available", async () => {
+  const user = userEvent.setup();
+  render(
+    <>
+      <button type="button">Example picker</button>
+      <SettingsPageExample />
+    </>,
+  );
+
+  const frame = screen.getByLabelText("Settings page example");
+  const dialog = within(frame).getByRole("dialog", { name: "Settings" });
+  expect(
+    within(dialog).getByRole("main", { name: "General settings" }),
+  ).toBeTruthy();
+  const backdrop = frame.querySelector<HTMLElement>(
+    ".settings-example-backdrop",
+  );
+  if (!backdrop) throw new Error("Expected the settings backdrop");
+  await user.click(backdrop);
+  const close = within(dialog).getByRole("button", { name: "Close settings" });
+  expect(close.getAttribute("aria-disabled")).toBe("true");
+  await user.click(close);
+  await user.keyboard("{Escape}");
+  expect(within(frame).getByRole("dialog", { name: "Settings" })).toBe(dialog);
+  expect(within(frame).queryByText("Workspace overview")).toBeNull();
+  expect(within(frame).queryByText("Aster Studio")).toBeNull();
+  expect(
+    within(frame).queryByRole("button", { name: "Open settings" }),
+  ).toBeNull();
+
+  within(dialog).getByRole("searchbox", { name: "Search settings" }).focus();
+  await user.tab({ shift: true });
+  expect(document.activeElement).toBe(
+    screen.getByRole("button", { name: "Example picker" }),
+  );
+});
 
 test("settings preview shows categories and common SaaS settings", () => {
   render(<SettingsPageExample />);
@@ -11,42 +49,63 @@ test("settings preview shows categories and common SaaS settings", () => {
     name: "Settings sidebar",
   });
   expect(
-    within(sidebar).getByRole("heading", { name: "Settings" }),
-  ).toBeTruthy();
-  expect(within(sidebar).getByRole("button", { name: "Back" })).toBeTruthy();
-  expect(
-    within(sidebar).getByRole("searchbox", { name: "Search settings" }),
-  ).toBeTruthy();
+    within(sidebar).queryByRole("heading", { name: "Settings" }),
+  ).toBeNull();
+  expect(within(sidebar).queryByRole("button", { name: "Back" })).toBeNull();
+  const search = within(sidebar).getByRole("searchbox", {
+    name: "Search settings",
+  });
   expect(within(sidebar).queryByRole("separator")).toBeNull();
   expect(within(sidebar).queryByText("Aster Studio")).toBeNull();
   const navigation = screen.getByRole("navigation", {
     name: "Settings categories",
   });
-  expect(
-    within(navigation)
-      .getAllByRole("button")
-      .map((button) => button.textContent),
-  ).toEqual(["General", "Members", "Notifications", "Security", "Billing"]);
-  expect(screen.getByRole("heading", { name: "General" })).toBeTruthy();
-  for (const heading of ["Profile", "Workspace", "Preferences"]) {
+  expect(navigation.parentElement?.contains(search)).toBe(true);
+  expect(navigation.parentElement?.getAttribute("data-dn-gap")).toBe("3xl");
+  const categories = within(navigation);
+  for (const [name, labels] of [
+    ["Preferences", ["General", "Notifications", "Appearance"]],
+    [
+      "Account and access",
+      [
+        "Account",
+        "Members",
+        "Billing and payments",
+        "Usage",
+        "Security",
+        "Parental limits",
+      ],
+    ],
+    [
+      "Tools",
+      ["Plugins", "Computer use", "Cloud", "Worktrees", "Git", "Remote access"],
+    ],
+  ] as const) {
+    const group = within(categories.getByRole("group", { name }));
+    expect(group.getByText(name).getAttribute("data-dn-emphasis")).toBe(
+      "ghost-tertiary",
+    );
+    const rows = group.getAllByRole("button");
+    expect(rows.map((row) => row.textContent)).toEqual(labels);
+    for (const row of rows) {
+      expect(row.getAttribute("data-dn-size")).toBe("md");
+      expect(row.getAttribute("data-dn-emphasis")).toBe("ghost-secondary");
+      expect(row.hasAttribute("data-selected")).toBe(
+        row.textContent === "General",
+      );
+    }
+  }
+  for (const heading of ["General", "Profile", "Workspace", "Preferences"]) {
     expect(screen.queryByRole("heading", { name: heading })).toBeNull();
   }
   for (const description of [
+    "Manage your profile, workspace, and preferences",
     "Your personal details in this workspace.",
     "The details your team sees across the app.",
     "Choose how you work and what you hear from us.",
   ]) {
     expect(screen.queryByText(description)).toBeNull();
   }
-  const subtitle = screen.getByText(
-    "Manage your profile, workspace, and preferences",
-  );
-  expect(subtitle.closest(".dn-base-ui-heading-subtitle")).toBeTruthy();
-  expect(subtitle.closest(".dn-base-ui-heading")).toBe(
-    screen
-      .getByRole("heading", { name: "General" })
-      .closest(".dn-base-ui-heading"),
-  );
   expect(screen.queryByText("Workspace owner")).toBeNull();
   expect(screen.queryByText("Mira Chen")).toBeNull();
   expect(screen.getByLabelText<HTMLInputElement>("Full name").value).toBe(
@@ -91,16 +150,18 @@ test("settings controls illustrate fixed values without changing the preview", a
     screen.getByRole<HTMLInputElement>("searchbox", { name: "Search settings" })
       .value,
   ).toBe("");
-  await user.click(screen.getByRole("button", { name: "Back" }));
-  expect(screen.getByRole("heading", { name: "General" })).toBeTruthy();
+  expect(screen.getByRole("dialog", { name: "Settings" })).toBeTruthy();
   for (const name of ["Language", "Time zone"]) {
     const select = screen.getByRole("combobox", { name });
     const value = select.textContent;
     await user.click(select);
-    await user.keyboard("{ArrowDown}{Enter}{Escape}");
+    await user.keyboard("{ArrowDown}{Enter}");
     expect(select.textContent).toBe(value);
   }
   await user.click(screen.getByRole("button", { name: "Members" }));
+  await user.click(
+    screen.getByRole("button", { name: "Billing and payments" }),
+  );
   expect(
     screen
       .getByRole("button", { name: "General" })
@@ -126,11 +187,6 @@ test("settings are grouped in three distinct section surfaces", () => {
   const main = screen.getByRole("main", { name: "General settings" });
   expect(main.getAttribute("data-dn-depth")).toBe("1");
   expect(within(main).getAllByRole("separator")).toHaveLength(5);
-  expect(
-    within(main)
-      .getByRole("heading", { name: "General" })
-      .closest("[data-dn-depth]"),
-  ).toBe(main);
   for (const [name, rows] of [
     [
       "Profile",

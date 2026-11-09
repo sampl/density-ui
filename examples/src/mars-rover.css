@@ -1,5 +1,5 @@
 .mars-shell {
-  container-type: inline-size;
+  container-type: size;
   overflow: auto;
 }
 /* cspell:ignore topbar */
@@ -13,21 +13,22 @@
   flex: 1 1 auto;
   min-block-size: 0;
 }
-.mars-right-sidebar,
-.mars-visual-workspace {
+.mars-right-sidebar {
   min-block-size: 0;
   overflow: auto;
-}
-.mars-right-sidebar {
   border-inline-start: 1px solid var(--dn-color-border);
 }
 .mars-visual-workspace {
-  display: grid;
-  grid-template-rows: auto minmax(28rem, 1fr) 11rem 15rem;
+  min-block-size: 0;
   min-inline-size: 0;
 }
-.mars-view-toolbar {
-  border-block-end: 1px solid var(--dn-color-border);
+.mars-visual-workspace
+  > .dn-base-ui-panel-scroll-area
+  > .dn-base-ui-scroll-area-viewport
+  > .dn-base-ui-scroll-area-content {
+  display: grid;
+  grid-template-rows: minmax(28rem, 1fr) 11rem 15rem;
+  min-block-size: 100%;
 }
 .mars-rover-viewport {
   min-block-size: 23rem;
@@ -235,6 +236,9 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
     flex: 1 0 auto;
+  }
+  .mars-visual-workspace {
+    block-size: max(16rem, 85cqh);
   }
   .mars-right-sidebar {
     border-inline-start: 0;

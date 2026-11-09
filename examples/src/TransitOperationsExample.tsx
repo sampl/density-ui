@@ -10,11 +10,11 @@ import {
   MapScale,
   MeterLinear,
   Panel,
+  ScrollArea,
   Separator,
   Select,
   Stat,
   Table,
-  Tabs,
   Text,
   Toolbar,
   View,
@@ -28,7 +28,6 @@ import {
   MapPin,
   Minus,
   Plus,
-  Radio,
   TriangleAlert,
 } from "lucide-react";
 import {
@@ -161,6 +160,8 @@ const vehicles = [
     mode: "subway",
   },
 ] as const;
+
+const lineCount = new Set(vehicles.map(({ route }) => route)).size;
 
 function routeFamily(route: string) {
   if (["1", "2", "3"].includes(route)) return "red";
@@ -515,357 +516,346 @@ export default function TransitOperationsExample() {
       size="sm"
       className="example-app-root transit-shell"
     >
-      <Toolbar
-        className="transit-header"
-        childrenStart={
-          <View
-            orientation="horizontal"
-            padding={false}
-            align="center"
-            gap="sm"
-          >
-            <Heading
-              padding={false}
-              title="Transit operations"
-              subtitle="New York / Lower Manhattan sector"
-            />
-            <Badge size="xs" emphasis="secondary">
-              Desk 04
-            </Badge>
-          </View>
-        }
-        childrenEnd={
-          <View
-            orientation="horizontal"
-            padding={false}
-            align="center"
-            gap="sm"
-          >
-            <Badge size="xs" emphasis="secondary">
-              Static showcase
-            </Badge>
-            <Clock3 size={13} />
-            <Text className="transit-mono">14:32:08 EDT</Text>
-            <Button emphasis="secondary">
-              <Radio size={13} />
-              Dispatch log
-            </Button>
-          </View>
-        }
-      />
-      <Panel className="transit-summary" padding={false} gap="none">
-        {[
-          {
-            label: "Trains in view",
-            value: "9",
-            note: "NYCT subway / 7 lines",
-          },
-          {
-            label: "On time",
-            value: "4",
-            note: "Illustrative snapshot",
-            color: "success" as const,
-          },
-          {
-            label: "Delayed",
-            value: "5",
-            note: "2 require attention",
-            color: "warning" as const,
-          },
-          {
-            label: "Mean delay",
-            value: "1.3",
-            note: "min / displayed trains",
-            color: "warning" as const,
-          },
-        ].map((metric) => (
-          <Panel key={metric.label} gap="xs" className="transit-summary-cell">
-            <Text size="xs" emphasis="secondary">
-              {metric.label}
-            </Text>
-            <View
-              orientation="horizontal"
-              padding={false}
-              align="baseline"
-              justify="between"
-              gap="sm"
-            >
-              <Stat
-                value={metric.value}
-                color={metric.color}
-                size="xl"
-                monospace
-              />
-              <Text size="xs" emphasis="secondary">
-                {metric.note}
-              </Text>
-            </View>
-          </Panel>
-        ))}
-      </Panel>
-      <Panel className="transit-workspace" padding={false} gap="none">
-        <Panel className="transit-map-column" padding={false} gap="none">
+      <ScrollArea orientation="both" className="transit-header">
+        <View
+          className="transit-header-row"
+          layout="grid"
+          padding={false}
+          gap="none"
+        >
           <Toolbar
-            size="xs"
+            className="transit-title-toolbar"
             childrenStart={
-              <Tabs
-                aria-label="Operations views"
-                value="network"
-                tabStyle="underline"
-                padding={false}
-                items={[
-                  { id: "network", label: "Network map" },
-                  { id: "headways", label: "Headways" },
-                  { id: "stations", label: "Stations" },
-                ]}
-              />
+              <Heading padding={false} title="NYC transit operations" />
             }
             childrenEnd={
-              <Badge size="xs" emphasis="ghost-secondary">
-                Snapshot / 14:32
-              </Badge>
+              <View
+                orientation="horizontal"
+                padding={false}
+                align="center"
+                gap="sm"
+              >
+                <Clock3 size={13} />
+                <Text className="transit-mono">14:32:08 EDT</Text>
+              </View>
             }
           />
-          <TransitMap />
-        </Panel>
-        <Panel className="transit-sidebar" padding={false} gap="none">
-          <Panel gap="sm">
-            <View
-              orientation="horizontal"
-              padding={false}
-              align="center"
-              justify="between"
-            >
-              <Heading
-                title="Service alerts"
-                padding={false}
-                childrenStart={<TriangleAlert size={15} />}
-              />
-              <Badge color="warning" size="xs" emphasis="secondary">
-                3 open
-              </Badge>
-            </View>
-            {alerts.map((alert) => (
+          <Panel className="transit-summary" padding={false} gap="none">
+            {[
+              {
+                label: "Total trains",
+                value: vehicles.length,
+              },
+              {
+                label: "Total lines",
+                value: lineCount,
+              },
+              {
+                label: "On time",
+                value: "4",
+                note: "Illustrative snapshot",
+                color: "success" as const,
+              },
+              {
+                label: "Delayed",
+                value: "5",
+                note: "2 require attention",
+                color: "warning" as const,
+              },
+              {
+                label: "Mean delay",
+                value: "1.3 min",
+                color: "warning" as const,
+              },
+            ].map((metric) => (
               <Panel
-                key={alert.id}
-                depth="2"
+                key={metric.label}
                 gap="xs"
-                className="transit-alert"
+                className="transit-summary-cell"
+              >
+                <Text size="xs" emphasis="secondary">
+                  {metric.label}
+                </Text>
+                <View
+                  orientation="horizontal"
+                  padding={false}
+                  align="baseline"
+                  justify="between"
+                  gap="sm"
+                  wrap
+                >
+                  <Stat
+                    value={metric.value}
+                    color={metric.color}
+                    size="xl"
+                    monospace
+                  />
+                  {metric.note && (
+                    <Text size="xs" emphasis="secondary">
+                      {metric.note}
+                    </Text>
+                  )}
+                </View>
+              </Panel>
+            ))}
+          </Panel>
+        </View>
+      </ScrollArea>
+      <View
+        className="transit-workspace"
+        layout="grid"
+        padding={false}
+        gap="none"
+      >
+        <TransitMap />
+        <Panel
+          className="transit-sidebar"
+          aria-label="Service alerts and train details"
+          padding={false}
+          gap="none"
+        >
+          <ScrollArea orientation="both" className="transit-sidebar-scroll">
+            <Panel gap="sm">
+              <View
+                orientation="horizontal"
+                padding={false}
+                align="center"
+                justify="between"
+              >
+                <Heading
+                  title="Service alerts"
+                  padding={false}
+                  childrenStart={<TriangleAlert size={15} />}
+                />
+                <Badge color="warning" size="xs" emphasis="secondary">
+                  3 open
+                </Badge>
+              </View>
+              {alerts.map((alert) => (
+                <Panel
+                  key={alert.id}
+                  depth="2"
+                  gap="xs"
+                  className="transit-alert"
+                >
+                  <View
+                    orientation="horizontal"
+                    padding={false}
+                    align="center"
+                    justify="between"
+                  >
+                    <View orientation="horizontal" padding={false} gap="xs">
+                      {alert.routes.map((route) => (
+                        <RouteBadge key={route} route={route} />
+                      ))}
+                    </View>
+                    <Text
+                      size="xs"
+                      emphasis="secondary"
+                      className="transit-mono"
+                    >
+                      {alert.time}
+                    </Text>
+                  </View>
+                  <Text>{alert.title}</Text>
+                  <Text size="xs" emphasis="secondary">
+                    {alert.place}
+                  </Text>
+                  <Text size="xs" emphasis="secondary">
+                    {alert.detail}
+                  </Text>
+                  <Text
+                    size="xs"
+                    emphasis="ghost-tertiary"
+                    className="transit-mono"
+                  >
+                    {alert.id} · Illustrative
+                  </Text>
+                </Panel>
+              ))}
+            </Panel>
+            <Separator />
+            <Panel gap="sm" aria-label="Selected train details">
+              <View
+                orientation="horizontal"
+                padding={false}
+                align="center"
+                justify="between"
               >
                 <View
                   orientation="horizontal"
                   padding={false}
                   align="center"
-                  justify="between"
+                  gap="sm"
                 >
-                  <View orientation="horizontal" padding={false} gap="xs">
-                    {alert.routes.map((route) => (
-                      <RouteBadge key={route} route={route} />
-                    ))}
-                  </View>
-                  <Text size="xs" emphasis="secondary" className="transit-mono">
-                    {alert.time}
+                  <RouteBadge route="A" />
+                  <Heading
+                    title="A-071"
+                    subtitle="NYCT subway · R211 · 10 cars"
+                    padding={false}
+                  />
+                </View>
+                <ArrowUpRight size={16} />
+              </View>
+              <Badge color="warning" emphasis="secondary" size="xs">
+                Signal hold · +4 min
+              </Badge>
+              <Text>Far Rockaway–Mott Av</Text>
+              <Text size="xs" emphasis="secondary">
+                High St → Jay St–MetroTech · Southbound
+              </Text>
+              <View orientation="horizontal" padding={false} justify="between">
+                <Text size="xs" emphasis="secondary">
+                  Headway / scheduled
+                </Text>
+                <Text className="transit-mono" size="xs">
+                  7:20 / 5:00
+                </Text>
+              </View>
+              <View orientation="horizontal" padding={false} justify="between">
+                <Text size="xs" emphasis="secondary">
+                  Estimated load
+                </Text>
+                <Stat size="xs" value="82%" monospace />
+              </View>
+              <MeterLinear
+                aria-label="Selected train load"
+                value={82}
+                size="xs"
+              />
+              <Text size="xs" emphasis="secondary">
+                Next arrival 14:36 · Last station 14:29
+              </Text>
+            </Panel>
+          </ScrollArea>
+        </Panel>
+        <Panel
+          padding={false}
+          gap="none"
+          scroll
+          aria-label="Train status table"
+          className="transit-vehicle-panel"
+        >
+          <Table
+            size="xs"
+            dividers
+            hover
+            getRowColor={(_row, index) =>
+              vehicles[index].delay >= 3 ? "warning" : undefined
+            }
+            columns={[
+              { key: "vehicle", header: "Vehicle" },
+              { key: "line", header: "Line" },
+              { key: "destination", header: "Destination" },
+              { key: "location", header: "Location / next segment" },
+              { key: "status", header: "Status" },
+              { key: "delay", header: "Delay" },
+              { key: "headway", header: "Headway" },
+              { key: "load", header: "Load" },
+            ]}
+            rows={vehicles.map((vehicle) => ({
+              vehicle: (
+                <View
+                  orientation="horizontal"
+                  padding={false}
+                  gap="xs"
+                  align="center"
+                >
+                  <Text
+                    className="transit-mono"
+                    aria-current={vehicle.id === "A-071" ? true : undefined}
+                  >
+                    {vehicle.id}
                   </Text>
                 </View>
-                <Text>{alert.title}</Text>
-                <Text size="xs" emphasis="secondary">
-                  {alert.place}
-                </Text>
-                <Text size="xs" emphasis="secondary">
-                  {alert.detail}
-                </Text>
-                <Text
-                  size="xs"
-                  emphasis="ghost-tertiary"
-                  className="transit-mono"
-                >
-                  {alert.id} · Illustrative
-                </Text>
-              </Panel>
-            ))}
-          </Panel>
-          <Separator />
-          <Panel gap="sm" aria-label="Selected train details">
-            <View
-              orientation="horizontal"
-              padding={false}
-              align="center"
-              justify="between"
-            >
-              <View
-                orientation="horizontal"
-                padding={false}
-                align="center"
-                gap="sm"
-              >
-                <RouteBadge route="A" />
-                <Heading
-                  title="A-071"
-                  subtitle="NYCT subway · R211 · 10 cars"
-                  padding={false}
-                />
-              </View>
-              <ArrowUpRight size={16} />
-            </View>
-            <Badge color="warning" emphasis="secondary" size="xs">
-              Signal hold · +4 min
-            </Badge>
-            <Text>Far Rockaway–Mott Av</Text>
-            <Text size="xs" emphasis="secondary">
-              High St → Jay St–MetroTech · Southbound
-            </Text>
-            <View orientation="horizontal" padding={false} justify="between">
-              <Text size="xs" emphasis="secondary">
-                Headway / scheduled
-              </Text>
-              <Text className="transit-mono" size="xs">
-                7:20 / 5:00
-              </Text>
-            </View>
-            <View orientation="horizontal" padding={false} justify="between">
-              <Text size="xs" emphasis="secondary">
-                Estimated load
-              </Text>
-              <Stat size="xs" value="82%" monospace />
-            </View>
-            <MeterLinear
-              aria-label="Selected train load"
-              value={82}
-              size="xs"
-            />
-            <Text size="xs" emphasis="secondary">
-              Next arrival 14:36 · Last station 14:29
-            </Text>
-          </Panel>
-        </Panel>
-      </Panel>
-      <Panel
-        padding={false}
-        gap="none"
-        aria-label="Train status table"
-        className="transit-vehicle-panel"
-      >
-        <Table
-          size="xs"
-          dividers
-          hover
-          getRowColor={(_row, index) =>
-            vehicles[index].delay >= 3 ? "warning" : undefined
-          }
-          columns={[
-            { key: "vehicle", header: "Vehicle" },
-            { key: "line", header: "Line" },
-            { key: "destination", header: "Destination" },
-            { key: "location", header: "Location / next segment" },
-            { key: "status", header: "Status" },
-            { key: "delay", header: "Delay" },
-            { key: "headway", header: "Headway" },
-            { key: "load", header: "Load" },
-          ]}
-          rows={vehicles.map((vehicle) => ({
-            vehicle: (
-              <View
-                orientation="horizontal"
-                padding={false}
-                gap="xs"
-                align="center"
-              >
-                <Text
-                  className="transit-mono"
-                  aria-current={vehicle.id === "A-071" ? true : undefined}
-                >
-                  {vehicle.id}
-                </Text>
-              </View>
-            ),
-            line: <RouteBadge route={vehicle.route} />,
-            destination: <Text>{vehicle.destination}</Text>,
-            location: <Text emphasis="secondary">{vehicle.location}</Text>,
-            status: (
-              <Badge
-                size="xs"
-                color={
-                  vehicle.delay >= 3
-                    ? "warning"
-                    : vehicle.delay === 0
-                      ? "success"
-                      : undefined
-                }
-                emphasis="ghost-secondary"
-              >
-                {vehicle.status}
-              </Badge>
-            ),
-            delay: {
-              color:
-                vehicle.delay === 0
-                  ? "success"
-                  : vehicle.delay >= 3
-                    ? "warning"
-                    : undefined,
-              content: (
-                <Stat
-                  value={
-                    vehicle.delay === 0 ? "On time" : `+${vehicle.delay} min`
-                  }
-                  size="xs"
-                  monospace
-                />
               ),
-            },
-            headway: <Stat value={vehicle.headway} size="xs" monospace />,
-            load: (
+              line: <RouteBadge route={vehicle.route} />,
+              destination: <Text>{vehicle.destination}</Text>,
+              location: <Text emphasis="secondary">{vehicle.location}</Text>,
+              status: (
+                <Badge
+                  size="xs"
+                  color={
+                    vehicle.delay >= 3
+                      ? "warning"
+                      : vehicle.delay === 0
+                        ? "success"
+                        : undefined
+                  }
+                  emphasis="ghost-secondary"
+                >
+                  {vehicle.status}
+                </Badge>
+              ),
+              delay: {
+                color:
+                  vehicle.delay === 0
+                    ? "success"
+                    : vehicle.delay >= 3
+                      ? "warning"
+                      : undefined,
+                content: (
+                  <Stat
+                    value={
+                      vehicle.delay === 0 ? "On time" : `+${vehicle.delay} min`
+                    }
+                    size="xs"
+                    monospace
+                  />
+                ),
+              },
+              headway: <Stat value={vehicle.headway} size="xs" monospace />,
+              load: (
+                <View
+                  orientation="horizontal"
+                  padding={false}
+                  align="center"
+                  gap="sm"
+                >
+                  <MeterLinear
+                    className="transit-load-meter"
+                    aria-label={`${vehicle.id} estimated occupancy`}
+                    value={vehicle.load}
+                    max={100}
+                    size="xs"
+                  />
+                  <Stat value={`${vehicle.load}%`} size="xs" monospace />
+                </View>
+              ),
+            }))}
+          />
+        </Panel>
+      </View>
+      <ScrollArea orientation="horizontal" className="transit-footer">
+        <View emphasis="ghost-tertiary" padding={false}>
+          <Toolbar
+            size="xs"
+            aria-label="Transit showcase status"
+            childrenStart={
               <View
                 orientation="horizontal"
                 padding={false}
-                align="center"
                 gap="sm"
+                align="center"
               >
-                <MeterLinear
-                  className="transit-load-meter"
-                  aria-label={`${vehicle.id} estimated occupancy`}
-                  value={vehicle.load}
-                  max={100}
-                  size="xs"
-                />
-                <Stat value={`${vehicle.load}%`} size="xs" monospace />
+                <Text>New York City Transit · Subway operations</Text>
+                <ChevronRight size={11} />
+                <Text>Map source · MTA subway network</Text>
               </View>
-            ),
-          }))}
-        />
-      </Panel>
-      <Panel
-        emphasis="ghost-tertiary"
-        padding={false}
-        className="transit-footer"
-      >
-        <Toolbar
-          size="xs"
-          aria-label="Transit showcase status"
-          childrenStart={
-            <View
-              orientation="horizontal"
-              padding={false}
-              gap="sm"
-              align="center"
-            >
-              <Text>Fixed fictional operations · No live connection</Text>
-              <ChevronRight size={11} />
-              <Text>MTA subway geometry / offline</Text>
-            </View>
-          }
-          childrenEnd={
-            <View
-              orientation="horizontal"
-              padding={false}
-              gap="sm"
-              align="center"
-            >
-              <Text>Static sample · Not for service information</Text>
-            </View>
-          }
-        />
-      </Panel>
+            }
+            childrenEnd={
+              <View
+                orientation="horizontal"
+                padding={false}
+                gap="sm"
+                align="center"
+              >
+                <Text>All times Eastern</Text>
+              </View>
+            }
+          />
+        </View>
+      </ScrollArea>
     </View>
   );
 }

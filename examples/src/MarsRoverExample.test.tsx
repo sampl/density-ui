@@ -36,9 +36,33 @@ test("Mars console keeps route, real imagery, drive and arm visible together", (
   const sidebar = console.getByRole("complementary", {
     name: "Mission plan, rover controls and health",
   });
+  const externalView = console.getByLabelText("Rover external view");
+  const visualWorkspace = console.getByLabelText("Rover visual workspace");
+  const viewport = externalView.closest(".dn-base-ui-scroll-area-viewport");
+  expect(viewport).toBeTruthy();
+  expect(visualWorkspace.contains(viewport)).toBe(true);
   expect(
-    within(sidebar).getByRole("group", { name: "Drive controls" }),
+    viewport?.contains(
+      cameras.getByRole("img", { name: /WATSON archive still/ }),
+    ),
+  ).toBe(true);
+  expect(
+    viewport?.contains(console.getByLabelText("Jezero traverse map")),
+  ).toBe(true);
+  expect(within(visualWorkspace).queryByRole("tablist")).toBeNull();
+  expect(within(visualWorkspace).queryByText("Illustrative feed")).toBeNull();
+  const drive = within(externalView).getByRole("group", {
+    name: "Drive controls",
+  });
+  expect(
+    drive.closest(".dn-base-ui-canvas-overlay")?.getAttribute("data-position"),
+  ).toBe("bottom-right");
+  expect(
+    within(drive).getByRole("button", { name: "Drive forward" }),
   ).toBeTruthy();
+  expect(
+    within(sidebar).queryByRole("group", { name: "Drive controls" }),
+  ).toBeNull();
   expect(
     within(sidebar).getByRole("group", { name: "Robotic arm controls" }),
   ).toBeTruthy();

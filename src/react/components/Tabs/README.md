@@ -16,6 +16,7 @@ Selectable sections and document navigation.
 - Standalone SVG icons that follow the text color use one lower neutral contrast step in either slot. Disabled tabs and primary button-style tabs use the control foreground for their icons.
 - Use `value` and `onValueChange`, and omit item content for document navigation.
 - Use `scrollable` to let the tab list scroll in its orientation while keeping panels outside the scroll area. Constrain the available width for horizontal tabs or the height for vertical tabs. Scrollable tab lists show short edge fades where more content is hidden; each fade disappears at its endpoint. Fade color follows the Tabs depth, so set depth to match the surrounding surface for styles without a well.
+- An overflowing tab strip shows its scrollbar only while hovered. Scrolling and keyboard navigation still work when the scrollbar is hidden.
 - Visual debug mode colors the selected underline red.
 
 ## TODO

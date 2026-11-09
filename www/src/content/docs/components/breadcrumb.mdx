@@ -7,9 +7,11 @@ import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro"
 
 import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import BreadcrumbEmphasisExample from "@/components/examples/components/breadcrumb/BreadcrumbEmphasisExample";
 import BreadcrumbExample from "@/components/examples/components/breadcrumb/BreadcrumbExample";
 import BreadcrumbSizeExample from "@/components/examples/components/breadcrumb/BreadcrumbSizeExample";
 import breadcrumbExampleCode from "@/components/examples/components/breadcrumb/BreadcrumbExample.tsx?raw";
+import breadcrumbEmphasisExampleCode from "@/components/examples/components/breadcrumb/BreadcrumbEmphasisExample.tsx?raw";
 import breadcrumbSizeExampleCode from "@/components/examples/components/breadcrumb/BreadcrumbSizeExample.tsx?raw";
 
 import DocsTabs from "../../../components/docs/DocsTabs.astro";
@@ -34,6 +36,20 @@ Use `size` to set the text and spacing scale. Breadcrumb inherits the surroundin
 </InteractiveExampleWrapper>
 
 <CodeBlock code={breadcrumbSizeExampleCode} />
+
+## Emphasis
+
+Use `emphasis` to control the trail’s text contrast. It defaults to `primary`.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <BreadcrumbEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={breadcrumbEmphasisExampleCode} />
+
+## Leading icons
+
+Set `childrenStart` on a breadcrumb item to place a decorative icon before its label. Keep the label descriptive because it supplies the accessible name.
 
 </Fragment>
 <Fragment slot="api">

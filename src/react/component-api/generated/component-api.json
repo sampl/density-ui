@@ -490,7 +490,26 @@
     {
       "name": "Breadcrumb",
       "props": [
-        { "name": "items", "required": true, "type": "BreadcrumbItem[]" },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "TextEmphasis",
+          "values": [
+            "primary",
+            "secondary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "defaultValue": "\"primary\"",
+          "description": "Sets the trail's text emphasis. Leading icons and chevrons use the supporting foreground.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "items",
+          "required": true,
+          "type": "BreadcrumbItem[]",
+          "description": "Ordered labels and optional links. An item can include a decorative icon in childrenStart."
+        },
         {
           "name": "size",
           "required": false,

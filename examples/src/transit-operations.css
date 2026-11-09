@@ -1,35 +1,54 @@
 .transit-shell {
-  overflow: auto;
+  overflow: clip;
 }
 .transit-shell > * {
-  min-inline-size: 75rem;
+  min-inline-size: 0;
 }
 .transit-header,
-.transit-summary,
-.transit-map-column > .dn-base-ui-toolbar {
+.transit-footer {
+  flex: none;
+}
+.transit-header {
   border-block-end: 1px solid var(--dn-color-border);
+  max-block-size: max(3.5rem, 27%);
+}
+.transit-header-row {
+  grid-template-columns: max-content minmax(32rem, 1fr);
+}
+.transit-title-toolbar,
+.transit-footer {
+  white-space: nowrap;
+}
+.transit-footer [data-dn-layout="grid"] {
+  min-inline-size: max-content;
 }
 .transit-summary {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-inline-start: 1px solid var(--dn-color-border);
 }
 .transit-summary-cell + .transit-summary-cell {
   border-inline-start: 1px solid var(--dn-color-border);
 }
 .transit-workspace {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 20rem;
-  flex: 1 0 auto;
+  grid-template-columns: minmax(0, 1fr) min(20rem, 35%);
+  grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
+  flex: 1 1 0;
+  min-block-size: 0;
 }
-.transit-map-column {
+.transit-workspace > * {
+  min-block-size: 0;
   min-inline-size: 0;
 }
 .transit-sidebar {
+  grid-area: 1 / 2;
   border-inline-start: 1px solid var(--dn-color-border);
 }
+.transit-sidebar-scroll {
+  block-size: 100%;
+}
 .transit-map {
-  min-block-size: 24rem;
-  flex: 1;
+  grid-area: 1 / 1;
   background: color-mix(
     in oklch,
     var(--dn-color-depth-1),
@@ -181,7 +200,16 @@
   border-inline-start: 2px solid var(--dn-color-warning);
 }
 .transit-vehicle-panel {
+  grid-area: 2 / 1 / 3 / -1;
   border-block-start: 1px solid var(--dn-color-border);
+}
+.transit-vehicle-panel
+  .dn-base-ui-panel-scroll-area
+  > .dn-base-ui-scroll-area-viewport
+  > .dn-base-ui-scroll-area-content {
+  /* The table already owns horizontal scrolling, so constrain its outer viewport. */
+  inline-size: 100%;
+  min-width: 0 !important;
 }
 .transit-mono {
   font-family: var(--dn-font-family-mono);

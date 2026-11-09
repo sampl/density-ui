@@ -8,6 +8,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 
 type Dimensions = { width: number; height: number };
 type Edge = keyof Dimensions | "corner";
@@ -27,7 +28,13 @@ function clampSize(size: number) {
   return Math.min(maximumSize, Math.max(1, Math.round(size)));
 }
 
-export function ExamplePreviewFrame({ children }: { children: ReactNode }) {
+export function ExamplePreviewFrame({
+  children,
+  controls,
+}: {
+  children: ReactNode;
+  controls: HTMLElement | null;
+}) {
   const contentId = useId();
   const frameRef = useRef<HTMLDivElement>(null);
   const scaleRef = useRef<HTMLSelectElement>(null);
@@ -113,34 +120,36 @@ export function ExamplePreviewFrame({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <div className="example-frame-controls">
-        <label>
-          Scale{" "}
-          <select
-            ref={scaleRef}
-            value={scale}
-            onChange={(event) => setScale(Number(event.target.value))}
-          >
-            {scales.map((option) => (
-              <option key={option} value={option}>
-                {option}%
-              </option>
-            ))}
-          </select>
-        </label>
-        {size && (
-          <button
-            type="button"
-            onClick={() => {
-              setSize(undefined);
-              setScale(defaultScale);
-              scaleRef.current?.focus();
-            }}
-          >
-            Reset
-          </button>
+      {controls &&
+        createPortal(
+          <>
+            <select
+              aria-label="Scale"
+              ref={scaleRef}
+              value={scale}
+              onChange={(event) => setScale(Number(event.target.value))}
+            >
+              {scales.map((option) => (
+                <option key={option} value={option}>
+                  {option}%
+                </option>
+              ))}
+            </select>
+            {size && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSize(undefined);
+                  setScale(defaultScale);
+                  scaleRef.current?.focus();
+                }}
+              >
+                Reset
+              </button>
+            )}
+          </>,
+          controls,
         )}
-      </div>
       <div
         className="example-frame"
         data-testid="example-frame"

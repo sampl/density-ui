@@ -6,7 +6,6 @@ import {
   Button,
   DataTable,
   DropdownMenu,
-  EmptyState,
   Input,
   Panel,
   ScrollArea,
@@ -29,7 +28,6 @@ import {
   Clock,
   KeyRound,
   Mail,
-  X,
   Pencil,
   Ellipsis,
   Search,
@@ -891,17 +889,9 @@ function statusColor(status: Employee["status"]) {
 
 export default function EmployeeDirectoryExample() {
   const employees = initialEmployees;
+  const profile = employees[0];
   const [query, setQuery] = useState("");
   const [selectedRowIds, setSelectedRowIds] = useState<string[]>([]);
-  const [profile, setProfile] = useState<Employee | null>(null);
-  useEffect(() => {
-    if (!profile) return;
-    const dismissOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setProfile(null);
-    };
-    window.addEventListener("keydown", dismissOnEscape);
-    return () => window.removeEventListener("keydown", dismissOnEscape);
-  }, [profile]);
   const [announcement, setAnnouncement] = useState("");
   const [feedbackColor, setFeedbackColor] = useState<"success" | "destructive">(
     "success",
@@ -933,7 +923,13 @@ export default function EmployeeDirectoryExample() {
       header: "Employee",
       accessor: (employee) => employee.name,
       cell: (employee) => (
-        <View orientation="horizontal" padding={false} gap="sm" align="center">
+        <View
+          orientation="horizontal"
+          padding={false}
+          gap="sm"
+          align="center"
+          aria-current={employee.id === profile.id ? "true" : undefined}
+        >
           <Avatar
             alt={employee.name}
             src={portraitsByEmployeeId.get(employee.id)?.src}
@@ -989,14 +985,7 @@ export default function EmployeeDirectoryExample() {
       header: <Text className="employee-directory-sr-only">Actions</Text>,
       sortable: false,
       cell: (employee) => (
-        // Stop React portal events here as well as trigger clicks, keeping row viewing separate.
-        <View
-          orientation="horizontal"
-          padding={false}
-          gap="sm"
-          justify="end"
-          onClick={(event) => event.stopPropagation()}
-        >
+        <View orientation="horizontal" padding={false} gap="sm" justify="end">
           {employee.status === "Invited" && (
             <Button
               size="sm"
@@ -1021,11 +1010,6 @@ export default function EmployeeDirectoryExample() {
               </Button>
             }
             items={[
-              {
-                id: "profile",
-                label: "View profile",
-                onClick: () => setProfile(employee),
-              },
               {
                 id: "remove",
                 label: "Remove employee",
@@ -1053,6 +1037,7 @@ export default function EmployeeDirectoryExample() {
       aria-label="Employee directory example"
       className="example-app-root employee-directory"
       layout="grid"
+      depth="3"
       padding={false}
       gap="none"
     >
@@ -1162,8 +1147,18 @@ export default function EmployeeDirectoryExample() {
           </Button>
         }
       />
-      <Panel className="employee-directory-main" padding={false} gap="none">
-        <Panel gap="lg" className="employee-directory-content">
+      <View
+        className="employee-directory-workspace"
+        layout="grid"
+        depth="1"
+        gap="none"
+      >
+        <View
+          className="employee-directory-list"
+          layout="grid"
+          padding={false}
+          gap="lg"
+        >
           <Toolbar
             className="employee-directory-list-toolbar"
             aria-label="Employee list controls"
@@ -1231,133 +1226,88 @@ export default function EmployeeDirectoryExample() {
               />
             }
           />
-          <Panel
-            padding={false}
-            gap="none"
-            className="employee-directory-workspace"
-            data-profile-open={profile ? "" : undefined}
-          >
-            <DataTable
-              rows={rows}
-              columns={columns}
-              cellPadding="lg"
-              getRowId={(employee) => employee.id}
-              selectedRowIds={selectedRowIds}
-              onSelectedRowIdsChange={setSelectedRowIds}
-
-              onRowClick={setProfile}
-              hover
-              dividers
-              className="employee-directory-table"
-              emptyState={{
-                title: "No employees found",
-                subtitle: "Try a different name, role, or department.",
-                action: {
-                  label: "Clear search",
-                  onClick: () => setQuery(""),
-                },
-              }}
-            />
-            {profile && (
-              <Button
-                className="employee-directory-profile-backdrop"
-                aria-label="Return to employee list"
-                onClick={() => setProfile(null)}
-              />
-            )}
-            <Panel
-              role="complementary"
-              aria-label="Employee profile"
-              className="employee-directory-profile"
-              data-profile-selected={profile ? "" : undefined}
-              depth="2"
+          <DataTable
+            rows={rows}
+            columns={columns}
+            cellPadding="sm"
+            getRowId={(employee) => employee.id}
+            selectedRowIds={selectedRowIds}
+            onSelectedRowIdsChange={setSelectedRowIds}
+            hover
+            dividers
+            className="employee-directory-table"
+            emptyState={{
+              title: "No employees found",
+              subtitle: "Try a different name, role, or department.",
+              action: {
+                label: "Clear search",
+                onClick: () => setQuery(""),
+              },
+            }}
+          />
+        </View>
+        <Panel
+          role="complementary"
+          aria-label="Employee profile"
+          className="employee-directory-profile"
+          depth="2"
+          padding={false}
+          gap="none"
+        >
+          <ScrollArea className="employee-directory-profile-scroll">
+            <View
+              className="employee-directory-profile-content"
               padding={false}
-              gap="none"
+              gap="3xl"
             >
-              {profile && (
-                <Button
-                  className="employee-directory-profile-close"
-                  aria-label="Close profile"
-                  size="sm"
-                  emphasis="ghost-tertiary"
-                  square
-                  onClick={() => setProfile(null)}
-                >
-                  <X aria-hidden="true" size={16} />
-                </Button>
-              )}
-              {profile ? (
-                <ScrollArea className="employee-directory-profile-scroll">
-                  <View
-                    className="employee-directory-profile-content"
-                    padding={false}
-                    gap="3xl"
+              <View
+                className="employee-directory-profile-identity"
+                padding={false}
+                orientation="horizontal"
+                align="center"
+                gap="3xl"
+              >
+                <Avatar
+                  className="employee-directory-profile-avatar"
+                  alt={profile.name}
+                  src={portraitsByEmployeeId.get(profile.id)?.profileSrc}
+                  fallback={initials(profile.name)}
+                  size="xl"
+                />
+                <View padding={false} gap="xs" align="start">
+                  <Text as="h2" title size="lg">
+                    {profile.name}
+                  </Text>
+                  <Text emphasis="ghost-secondary">{profile.title}</Text>
+                  <Badge
+                    color={statusColor(profile.status)}
+                    emphasis={
+                      profile.status === "Active" ? "outline" : undefined
+                    }
                   >
-                    <View
-                      className="employee-directory-profile-identity"
-                      padding={false}
-                      orientation="horizontal"
-                      align="center"
-                      gap="3xl"
-                    >
-                      <Avatar
-                        className="employee-directory-profile-avatar"
-                        alt={profile.name}
-                        src={portraitsByEmployeeId.get(profile.id)?.profileSrc}
-                        fallback={initials(profile.name)}
-                        size="xl"
-                      />
-                      <View padding={false} gap="xs" align="start">
-                        <Text as="h2" title size="lg">
-                          {profile.name}
-                        </Text>
-                        <Text emphasis="ghost-secondary">{profile.title}</Text>
-                        <Badge
-                          color={statusColor(profile.status)}
-                          emphasis={
-                            profile.status === "Active" ? "outline" : undefined
-                          }
-                        >
-                          {profile.status}
-                        </Badge>
-                        {profile.status === "Invited" && (
-                          <Button
-                            emphasis="secondary"
-                            onClick={() => resend(profile)}
-                          >
-                            Resend invite
-                          </Button>
-                        )}
-                      </View>
-                    </View>
-                    <Separator />
-                    <ProfileAttributes
-                      key={profile.id}
-                      employee={profile}
-                      onCopyError={(label) =>
-                        notify(
-                          `Unable to copy ${label.toLowerCase()}`,
-                          "destructive",
-                        )
-                      }
-                    />
-                    <Separator />
-                    <Text title>Employee history</Text>
-                    <Timeline
-                      aria-label="Employee history"
-                      size="sm"
-                      showHairline
-                      items={employeeHistory(profile)}
-                    />
-                  </View>
-                </ScrollArea>
-              ) : (
-                <EmptyState title="Select an employee to view details" />
-              )}
-            </Panel>
-          </Panel>
+                    {profile.status}
+                  </Badge>
+                </View>
+              </View>
+              <Separator />
+              <ProfileAttributes
+                employee={profile}
+                onCopyError={(label) =>
+                  notify(`Unable to copy ${label.toLowerCase()}`, "destructive")
+                }
+              />
+              <Separator />
+              <Text title>Employee history</Text>
+              <Timeline
+                aria-label="Employee history"
+                size="sm"
+                showHairline
+                items={employeeHistory(profile)}
+              />
+            </View>
+          </ScrollArea>
         </Panel>
-      </Panel>
+      </View>
       {announcement && (
         <Panel className="employee-directory-toast" padding={false}>
           <Toast

@@ -1,0 +1,84 @@
+// @vitest-environment jsdom
+import "../../src/react/test/setup";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { expect, test } from "vitest";
+import IdeExample from "./IdeExample";
+
+// jsdom has no Web Animations API; ScrollArea queries active animations.
+Object.defineProperty(HTMLElement.prototype, "getAnimations", {
+  configurable: true,
+  value: () => [],
+});
+
+test("editor buffers stay open with a breadcrumb for the fixed active file", async () => {
+  const user = userEvent.setup();
+  render(<IdeExample />);
+
+  const buffers = within(screen.getByRole("tablist", { name: "Open buffers" }));
+  const active = buffers.getByRole("tab", { name: "IdeExample.tsx" });
+  const other = buffers.getByRole("tab", { name: "examples.ts" });
+  const breadcrumb = screen.getByRole("navigation", { name: "Breadcrumb" });
+
+  expect(
+    within(breadcrumb)
+      .getAllByRole("listitem")
+      .map((item) => item.textContent),
+  ).toEqual(["src", "components", "full-apps", "IdeExample.tsx"]);
+  expect(buffers.queryByRole("button", { name: "Close" })).toBeNull();
+  await user.click(other);
+  await user.keyboard("{Enter}");
+  expect(active.getAttribute("aria-selected")).toBe("true");
+  expect(other.getAttribute("aria-selected")).toBe("false");
+  expect(
+    within(breadcrumb).getByText("IdeExample.tsx").getAttribute("aria-current"),
+  ).toBe("page");
+});
+
+test("the IDE reuses file-type icons across the workspace", () => {
+  render(<IdeExample />);
+
+  const buffers = within(screen.getByRole("tablist", { name: "Open buffers" }));
+  const files = within(screen.getByRole("treegrid", { name: "Files" }));
+  const trail = screen.getByRole("navigation", { name: "Breadcrumb" });
+  const breadcrumb = within(trail);
+  const reactIcon = buffers
+    .getByRole("tab", { name: "IdeExample.tsx" })
+    .querySelector("img");
+  const typescriptIcon = buffers
+    .getByRole("tab", { name: "examples.ts" })
+    .querySelector("img");
+  const folderIcon = files
+    .getByRole("row", { name: "src" })
+    .querySelector("img");
+
+  expect(reactIcon?.getAttribute("src")).toBeTruthy();
+  expect(reactIcon?.alt).toBe("");
+  expect(typescriptIcon?.getAttribute("src")).toBeTruthy();
+  expect(typescriptIcon?.src).not.toBe(reactIcon?.src);
+  expect(folderIcon?.getAttribute("src")).toBeTruthy();
+  expect(trail.parentElement?.getAttribute("data-dn-depth")).toBe("2");
+  expect(breadcrumb.getByRole("list").getAttribute("data-dn-emphasis")).toBe(
+    "ghost-tertiary",
+  );
+  expect(breadcrumb.getByText("src").querySelector("img")?.src).toBe(
+    folderIcon?.src,
+  );
+  expect(breadcrumb.getByText("IdeExample.tsx").querySelector("img")?.src).toBe(
+    reactIcon?.src,
+  );
+  expect(
+    files.getByRole("row", { name: "IdeExample.tsx" }).querySelector("img")
+      ?.src,
+  ).toBe(reactIcon?.src);
+  const changes = screen.getByRole("button", { name: "Changes" });
+  const changesPanel = document.getElementById(
+    changes.getAttribute("aria-controls") ?? "",
+  );
+  expect(
+    within(changesPanel!)
+      .getByText("IdeExample.tsx")
+      .closest(".dn-base-ui-list-item")
+      ?.querySelector("img")?.src,
+  ).toBe(reactIcon?.src);
+});

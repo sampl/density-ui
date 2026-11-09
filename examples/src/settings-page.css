@@ -1,0 +1,53 @@
+.settings-example {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.settings-example-backdrop {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: color-mix(in srgb, var(--dn-color-text) 22%, transparent);
+}
+
+.settings-example-dialog {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  grid-template-rows: minmax(0, 1fr);
+  max-inline-size: min(58rem, calc(100% - 2rem));
+  block-size: min(42rem, calc(100% - 2rem));
+  container: settings-dialog / inline-size;
+  border-radius: var(--dn-radius-sm);
+  box-shadow: var(--dn-shadow-md);
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+}
+
+.settings-example-dialog:dir(rtl) {
+  transform: translate(50%, -50%);
+}
+
+.settings-example-dialog-close {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--dn-size-current-gap);
+  inset-inline-end: var(--dn-size-current-gap);
+}
+
+.settings-example-content {
+  grid-template-columns: 13rem minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-block-size: 0;
+}
+
+@container settings-dialog (width < 37rem) {
+  .settings-example-content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: start;
+    overflow-y: auto;
+  }
+}

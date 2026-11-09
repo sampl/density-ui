@@ -305,6 +305,45 @@ describe("Tabs", () => {
     },
   );
 
+  it("keeps the scrollbar hidden when a tab has focus without hover", async () => {
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "./src/react/components/ScrollArea/ScrollArea.css",
+      "utf8",
+    );
+    document.head.append(style);
+
+    try {
+      render(<Tabs items={items} scrollable value="overview" />);
+      const viewport = screen
+        .getByRole("tablist")
+        .closest(".dn-base-ui-scroll-area-viewport")!;
+      Object.defineProperties(viewport, {
+        clientHeight: { configurable: true, value: 100 },
+        clientWidth: { configurable: true, value: 100 },
+        scrollHeight: { configurable: true, value: 100 },
+        scrollWidth: { configurable: true, value: 200 },
+        getAnimations: { configurable: true, value: () => [] },
+      });
+      fireEvent.scroll(viewport);
+      const scrollbar = await waitFor(() => {
+        const track = viewport.parentElement?.querySelector(
+          ".dn-base-ui-scroll-area-scrollbar",
+        );
+        expect(track).toBeTruthy();
+        return track!;
+      });
+
+      screen.getByRole("tab", { name: "Overview" }).focus();
+      expect(getComputedStyle(scrollbar).opacity).toBe("1");
+      style.textContent += tabsStyles;
+      expect(getComputedStyle(scrollbar).opacity).toBe("0");
+      expect(getComputedStyle(scrollbar).pointerEvents).toBe("none");
+    } finally {
+      style.remove();
+    }
+  });
+
   it("renders tab start content, labels, and end content in order", () => {
     render(
       <Tabs

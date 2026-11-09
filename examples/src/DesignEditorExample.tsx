@@ -620,6 +620,11 @@ export default function DesignEditorExample() {
                 gap="xs"
                 size="sm"
               >
+                <Button emphasis="secondary">Share</Button>
+                <Button emphasis="primary">
+                  <Globe aria-hidden="true" size={14} />
+                  Publish
+                </Button>
                 <Avatar
                   role="img"
                   aria-label="Sam Pierce Lolla"
@@ -628,11 +633,6 @@ export default function DesignEditorExample() {
                   size="sm"
                   src={examplePortraits[3].src}
                 />
-                <Button emphasis="secondary">Share</Button>
-                <Button emphasis="primary">
-                  <Globe aria-hidden="true" size={14} />
-                  Publish
-                </Button>
               </View>
             </View>
             <View orientation="horizontal" padding={false}>

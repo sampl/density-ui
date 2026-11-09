@@ -10,10 +10,17 @@ test("the wiki presents a selected article in its nested page tree", () => {
   const sidebar = within(
     screen.getByRole("complementary", { name: "Wiki sidebar" }),
   );
-  const favorites = within(sidebar.getByRole("group", { name: "Favorites" }));
+  const scrollViewport = ".dn-base-ui-scroll-area-viewport";
+  const header = sidebar.getByRole("group", { name: "Wiki sidebar header" });
+  expect(within(header).getByText("Company handbook")).toBeTruthy();
+  expect(
+    within(header).getByRole("searchbox", { name: "Search wiki" }),
+  ).toBeTruthy();
+  expect(header.closest(scrollViewport)).toBeNull();
+  const favoritesGroup = sidebar.getByRole("group", { name: "Favorites" });
+  const favorites = within(favoritesGroup);
   expect(favorites.getByText("Operating principles")).toBeTruthy();
   expect(favorites.getByText("Team directory")).toBeTruthy();
-  expect(sidebar.getByText("Company handbook")).toBeTruthy();
   const calendar = sidebar.getByRole("button", { name: "Calendar" });
   const help = sidebar.getByRole("button", { name: "Help" });
   const sidebarToggle = sidebar.getByRole("button", { name: "Toggle sidebar" });
@@ -27,8 +34,14 @@ test("the wiki presents a selected article in its nested page tree", () => {
   }
   expect(sidebar.getByRole("button", { name: "Settings" })).toBeTruthy();
   expect(sidebar.queryByRole("button", { name: "Chat" })).toBeNull();
-  expect(sidebar.getByText("Mira Chen")).toBeTruthy();
+  const footer = sidebar.getByRole("group", { name: "Wiki sidebar footer" });
+  expect(within(footer).getByText("Mira Chen")).toBeTruthy();
+  expect(footer.contains(calendar)).toBe(true);
+  expect(footer.closest(scrollViewport)).toBeNull();
   const tree = sidebar.getByRole("treegrid", { name: "Wiki pages" });
+  const body = tree.closest(scrollViewport);
+  expect(body).toBeTruthy();
+  expect(favoritesGroup.closest(scrollViewport)).toBe(body);
   for (const row of within(tree).getAllByRole("row")) {
     expect(
       row
@@ -39,7 +52,7 @@ test("the wiki presents a selected article in its nested page tree", () => {
       row
         .querySelector(".dn-base-ui-tree-row")
         ?.getAttribute("data-dn-emphasis"),
-    ).toBe("ghost-primary");
+    ).toBe("ghost-secondary");
   }
   for (const name of ["Company", "People", "Engineering"]) {
     expect(

@@ -4,13 +4,16 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import ExampleBrowser from "./ExampleBrowser";
-import { ExamplePreviewFrame } from "./ExamplePreviewFrame";
 
 vi.mock("./examples", () => ({
   allExamples: [
     { id: "code-editor-ide", title: "Code editor" },
     { id: "stock-trading-tool", title: "Trading terminal" },
-    { id: "employee-directory", title: "Employee directory", secret: true },
+    {
+      id: "digital-audio-workstation",
+      title: "Audio workstation",
+      secret: true,
+    },
     { id: "company-wiki", title: "Company wiki" },
   ].map((example) => ({
     ...example,
@@ -19,11 +22,8 @@ vi.mock("./examples", () => ({
 }));
 
 function renderPreview() {
-  render(
-    <ExamplePreviewFrame>
-      <p>Example content</p>
-    </ExamplePreviewFrame>,
-  );
+  window.history.replaceState(null, "", "/");
+  render(<ExampleBrowser />);
   const frame = screen.getByTestId("example-frame");
   vi.spyOn(frame, "getBoundingClientRect").mockReturnValue(
     new DOMRect(0, 0, 800, 450),
@@ -54,14 +54,18 @@ test.each([
 test("zoom changes the virtual canvas and reset stays hidden until an actual resize", async () => {
   const user = userEvent.setup();
   const frame = renderPreview();
-  const scale = screen.getByRole<HTMLSelectElement>("combobox", {
+  const toolbar = within(
+    screen.getByRole("toolbar", { name: "Example controls" }),
+  );
+  const scale = toolbar.getByRole<HTMLSelectElement>("combobox", {
     name: "Scale",
   });
   const resetName = { name: "Reset" };
   const handle = screen.getByTestId("preview-resize-width");
-  const content = screen.getByText("Example content").parentElement;
+  const content = screen.getByText("Code editor content").parentElement;
 
   expect(scale).toBeInstanceOf(HTMLSelectElement);
+  expect(screen.queryByText("Scale")).toBeNull();
   expect(
     within(scale)
       .getAllByRole("option")
@@ -97,7 +101,7 @@ test("zoom changes the virtual canvas and reset stays hidden until an actual res
 
   handle.focus();
   await user.keyboard("{ArrowRight}");
-  const reset = screen.getByRole("button", resetName);
+  const reset = toolbar.getByRole("button", resetName);
   expect(reset).toBeInstanceOf(HTMLButtonElement);
   expect(reset.parentElement?.contains(scale)).toBe(true);
   expect(frame.style.width).toBe("816px");
@@ -136,13 +140,16 @@ test("keyboard resizing is independent and reset restores the fitted frame", asy
   await user.click(screen.getByRole("button", { name: "Reset" }));
   expect(frame.style.width).toBe("");
   expect(frame.style.height).toBe("");
-  expect(screen.getByText("Example content")).toBeTruthy();
+  expect(screen.getByText("Code editor content")).toBeTruthy();
 });
 
 test("public and secret examples all get a fitted frame and reset on selection", async () => {
   const user = userEvent.setup();
   window.history.replaceState(null, "", "/");
   render(<ExampleBrowser />);
+  const toolbar = within(
+    screen.getByRole("toolbar", { name: "Example controls" }),
+  );
   const sidebar = within(
     screen.getByRole("complementary", { name: "Examples" }),
   );
@@ -150,7 +157,7 @@ test("public and secret examples all get a fitted frame and reset on selection",
   for (const title of [
     "Code editor",
     "Trading terminal",
-    "Employee directory",
+    "Audio workstation",
     "Company wiki",
   ]) {
     await user.click(sidebar.getByRole("button", { name: title }));
@@ -160,9 +167,9 @@ test("public and secret examples all get a fitted frame and reset on selection",
     expect(frame.style.width).toBe("");
     expect(frame.style.height).toBe("");
     expect(
-      preview.getByRole<HTMLSelectElement>("combobox", { name: "Scale" }).value,
+      toolbar.getByRole<HTMLSelectElement>("combobox", { name: "Scale" }).value,
     ).toBe("100");
-    expect(preview.queryByRole("button", { name: "Reset" })).toBeNull();
+    expect(toolbar.queryByRole("button", { name: "Reset" })).toBeNull();
     preview.getByRole("separator", { name: "Resize preview width" }).focus();
     await user.keyboard("{ArrowRight}");
     expect(frame.style.width).toBe("16px");

@@ -11,8 +11,12 @@ Object.defineProperty(HTMLElement.prototype, "getAnimations", {
   value: () => [],
 });
 
+function employeeTable() {
+  return screen.getAllByRole("table")[0];
+}
+
 function employeeRow(name: string) {
-  return within(screen.getAllByRole("table")[0]).getByRole("row", {
+  return within(employeeTable()).getByRole("row", {
     name: new RegExp(name),
   });
 }
@@ -23,10 +27,9 @@ function getToast() {
     .find((element) => element.classList.contains("dn-base-ui-toast"))!;
 }
 
-test("employee profiles open separately from checkbox selection", async () => {
+test("Maya is the current profile independently of checkbox selection", async () => {
   const user = userEvent.setup();
   render(<EmployeeDirectoryExample />);
-  await user.click(employeeRow("Maya Chen"));
   const profile = screen.getByRole("complementary", {
     name: "Employee profile",
   });
@@ -40,6 +43,7 @@ test("employee profiles open separately from checkbox selection", async () => {
   ).toBeTruthy();
   expect(screen.queryByText("1 selected")).toBeNull();
   const row = employeeRow("Maya Chen").closest("tr")!;
+  expect(row.querySelector('[aria-current="true"]')).toBeTruthy();
   await user.click(within(row).getByRole("checkbox"));
   expect(screen.getByText("1 selected")).toBeTruthy();
   expect(screen.getByRole("complementary", { name: "Employee profile" })).toBe(
@@ -55,7 +59,6 @@ test("the destructive remove affordance dismisses its menu without changing empl
   render(<EmployeeDirectoryExample />);
   const row = employeeRow("Maya Chen");
   await user.click(within(row).getByRole("checkbox"));
-  await user.click(row);
   const profile = screen.getByRole("complementary", {
     name: "Employee profile",
   });
@@ -123,14 +126,22 @@ test("bulk invitations count and resend only eligible pending employees", async 
   ).toBeTruthy();
 });
 
-test("workspace controls sit above the rail and search shares the heading", () => {
+test("the directory toolbar spans the workspace and list controls sit beside the profile", () => {
   render(<EmployeeDirectoryExample />);
   const shell = screen.getByLabelText("Employee directory example");
   const toolbar = screen.getByLabelText("Directory toolbar");
   expect(shell.firstElementChild).toBe(toolbar);
+  expect(shell.getAttribute("data-dn-depth")).toBe("3");
   expect(within(toolbar).queryByRole("combobox")).toBeNull();
   expect(screen.queryByText("Preview state")).toBeNull();
   const controls = screen.getByLabelText("Employee list controls");
+  const list = controls.parentElement!;
+  const profile = screen.getByRole("complementary", {
+    name: "Employee profile",
+  });
+  expect(list.firstElementChild).toBe(controls);
+  expect(list.contains(employeeTable())).toBe(true);
+  expect(list.nextElementSibling).toBe(profile);
   expect(
     within(controls).getByRole("searchbox", { name: "Search employees" }),
   ).toBeTruthy();
@@ -139,7 +150,6 @@ test("workspace controls sit above the rail and search shares the heading", () =
   expect(
     screen.queryByText("All changes in this example stay in this session."),
   ).toBeNull();
-  expect(screen.getByText("Select an employee to view details")).toBeTruthy();
 });
 
 test("active employees use neutral outline badges without row or cell semantic colors", () => {
@@ -175,11 +185,11 @@ test("one status column distinguishes invitations from HR setup without offering
 test("50 employees paginate, retain all-row selection, and sort raw start dates", async () => {
   const user = userEvent.setup();
   render(<EmployeeDirectoryExample />);
-  expect(screen.getByRole("table").getAttribute("data-dn-cell-padding")).toBe(
-    "lg",
-  );
+  expect(employeeTable().getAttribute("data-dn-cell-padding")).toBe("sm");
   expect(screen.getByText("Page 1 of 2")).toBeTruthy();
-  expect(screen.getByRole("columnheader", { name: "Manager" })).toBeTruthy();
+  expect(
+    within(employeeTable()).getByRole("columnheader", { name: "Manager" }),
+  ).toBeTruthy();
   await user.click(screen.getByRole("checkbox", { name: "Select all rows" }));
   expect(screen.getByText("50 selected")).toBeTruthy();
   await user.click(screen.getByRole("button", { name: "Next page" }));
@@ -192,9 +202,7 @@ test("50 employees paginate, retain all-row selection, and sort raw start dates"
   ).toBe("true");
   await user.click(screen.getByRole("button", { name: "Start date" }));
   expect(screen.getByText("Page 1 of 2")).toBeTruthy();
-  const firstEmployee = within(screen.getByRole("table")).getAllByRole(
-    "row",
-  )[1];
+  const firstEmployee = within(employeeTable()).getAllByRole("row")[1];
   expect(within(firstEmployee).getByText("Alice Green")).toBeTruthy();
   expect(screen.getByText("50 selected")).toBeTruthy();
 });
@@ -203,7 +211,6 @@ test("profile attributes use the simple table with working copies and illustrati
   const user = userEvent.setup();
   const copy = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue();
   render(<EmployeeDirectoryExample />);
-  await user.click(employeeRow("Maya Chen"));
   const profile = screen.getByRole("complementary", {
     name: "Employee profile",
   });
@@ -240,7 +247,7 @@ test("selection replaces the count inside the persistent list toolbar", async ()
   const search = within(controls).getByRole("searchbox", {
     name: "Search employees",
   });
-  const table = screen.getByRole("table");
+  const table = employeeTable();
   expect(
     within(controls).getByText("50 employees").getAttribute("data-dn-emphasis"),
   ).toBe("secondary");
@@ -255,90 +262,37 @@ test("selection replaces the count inside the persistent list toolbar", async ()
   expect(
     within(controls).getByRole("searchbox", { name: "Search employees" }),
   ).toBe(search);
-  expect(screen.getByRole("table")).toBe(table);
+  expect(employeeTable()).toBe(table);
   await user.click(
     within(controls).getByRole("button", { name: "Clear selection" }),
   );
   expect(within(controls).getByText("50 employees")).toBeTruthy();
-  expect(screen.getByRole("table")).toBe(table);
+  expect(employeeTable()).toBe(table);
 });
 
-test("the profile reserves an empty sidebar and shows history with a close action", async () => {
+test("clicking another employee and pressing Escape keep Maya’s profile visible", async () => {
   const user = userEvent.setup();
   render(<EmployeeDirectoryExample />);
   const sidebar = screen.getByRole("complementary", {
     name: "Employee profile",
   });
+  const otherRow = employeeRow("Leo Martin");
+  expect(otherRow.tabIndex).toBe(-1);
+  await user.click(otherRow);
+  await user.keyboard("{Escape}");
   expect(
-    within(sidebar)
-      .getByText("Select an employee to view details")
-      .getAttribute("data-dn-emphasis"),
-  ).toBe("ghost-tertiary");
-  await user.click(employeeRow("Maya Chen"));
-  expect(screen.getByRole("complementary", { name: "Employee profile" })).toBe(
-    sidebar,
-  );
+    within(sidebar).getByRole("heading", { name: "Maya Chen" }),
+  ).toBeTruthy();
+  expect(
+    within(sidebar).queryByRole("heading", { name: "Leo Martin" }),
+  ).toBeNull();
+  expect(
+    within(sidebar).queryByRole("button", { name: "Close profile" }),
+  ).toBeNull();
   const history = within(sidebar).getByRole("list", {
     name: "Employee history",
   });
   expect(within(history).getAllByRole("listitem")).toHaveLength(8);
-  expect(
-    within(sidebar).getByRole("button", { name: "Close profile" }),
-  ).toBeTruthy();
-  await user.keyboard("{Escape}");
-  expect(
-    within(sidebar).getByText("Select an employee to view details"),
-  ).toBeTruthy();
-});
-
-test("invited profiles place resend below status and retain an unaccepted history", async () => {
-  const user = userEvent.setup();
-  render(<EmployeeDirectoryExample />);
-  await user.click(employeeRow("Leo Martin"));
-  const sidebar = screen.getByRole("complementary", {
-    name: "Employee profile",
-  });
-  const invite = within(sidebar).getByRole("button", { name: "Resend invite" });
-  expect(invite.parentElement).toBe(
-    within(sidebar).getByText("Invited").parentElement,
-  );
-  const history = within(sidebar).getByRole("list", {
-    name: "Employee history",
-  });
-  expect(within(history).getByText("Invitation sent")).toBeTruthy();
-  expect(
-    within(history).queryByText("Workspace invitation accepted"),
-  ).toBeNull();
-  await user.click(invite);
-  expect(getToast().textContent).toContain("Demo invite resent to Leo Martin");
-});
-
-test("whole employee rows open by keyboard while checkbox selection remains separate", async () => {
-  const user = userEvent.setup();
-  render(<EmployeeDirectoryExample />);
-  const row = employeeRow("Maya Chen");
-  expect(
-    within(row).queryByRole("button", { name: "View profile for Maya Chen" }),
-  ).toBeNull();
-  expect(row.tabIndex).toBe(0);
-  row.focus();
-  await user.keyboard("{Enter}");
-  const sidebar = screen.getByRole("complementary", {
-    name: "Employee profile",
-  });
-  expect(
-    within(sidebar).getByRole("heading", { name: "Maya Chen" }),
-  ).toBeTruthy();
-  expect(screen.getByText("50 employees")).toBeTruthy();
-  await user.keyboard("{Escape}");
-  row.focus();
-  await user.keyboard(" ");
-  expect(
-    within(sidebar).getByRole("heading", { name: "Maya Chen" }),
-  ).toBeTruthy();
-  const history = within(sidebar).getByRole("list", {
-    name: "Employee history",
-  });
   expect(
     within(history)
       .getByText("Workspace access reviewed")
@@ -376,37 +330,10 @@ test("the employee directory brand and navigation retain only the requested rail
   ).toBeNull();
 });
 
-test("closing the viewed profile preserves the reserved sidebar and checkbox selection", async () => {
-  const user = userEvent.setup();
-  render(<EmployeeDirectoryExample />);
-  const row = employeeRow("Maya Chen");
-  const checkbox = within(row).getByRole("checkbox");
-  await user.click(checkbox);
-  await user.click(row);
-  const sidebar = screen.getByRole("complementary", {
-    name: "Employee profile",
-  });
-  await user.click(
-    within(sidebar).getByRole("button", { name: "Close profile" }),
-  );
-  expect(screen.getByRole("complementary", { name: "Employee profile" })).toBe(
-    sidebar,
-  );
-  expect(
-    within(sidebar).getByText("Select an employee to view details"),
-  ).toBeTruthy();
-  expect(screen.getByText("1 selected")).toBeTruthy();
-  expect(checkbox.getAttribute("aria-checked")).toBe("true");
-  expect(
-    within(sidebar).queryByRole("button", { name: "Close profile" }),
-  ).toBeNull();
-});
-
 test("copied feedback is per field and repeats restart its two-second duration", async () => {
-  const user = userEvent.setup();
+  userEvent.setup();
   const copy = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue();
   render(<EmployeeDirectoryExample />);
-  await user.click(employeeRow("Maya Chen"));
   vi.useFakeTimers();
   try {
     await act(async () => {
@@ -438,28 +365,6 @@ test("copied feedback is per field and repeats restart its two-second duration",
   }
 });
 
-test("late clipboard completion from a prior employee never changes the new profile", async () => {
-  const user = userEvent.setup();
-  let finishCopy!: () => void;
-  const copy = vi.spyOn(navigator.clipboard, "writeText").mockImplementation(
-    () =>
-      new Promise<void>((resolve) => {
-        finishCopy = resolve;
-      }),
-  );
-  render(<EmployeeDirectoryExample />);
-  await user.click(employeeRow("Maya Chen"));
-  await user.click(screen.getByRole("button", { name: "Copy email" }));
-  await user.click(employeeRow("Leo Martin"));
-  await act(async () => {
-    finishCopy();
-  });
-  expect(screen.getByRole("button", { name: "Copy email" })).toBeTruthy();
-  expect(screen.queryByRole("button", { name: "Email copied" })).toBeNull();
-  expect(getToast()).toBeUndefined();
-  copy.mockRestore();
-});
-
 test("a failed repeat copy clears prior success and keeps the existing failure feedback", async () => {
   const user = userEvent.setup();
   const copy = vi
@@ -467,7 +372,6 @@ test("a failed repeat copy clears prior success and keeps the existing failure f
     .mockResolvedValueOnce()
     .mockRejectedValueOnce(new Error("Clipboard unavailable"));
   render(<EmployeeDirectoryExample />);
-  await user.click(employeeRow("Maya Chen"));
   await user.click(screen.getByRole("button", { name: "Copy email" }));
   await user.click(screen.getByRole("button", { name: "Email copied" }));
   expect(screen.getByRole("button", { name: "Copy email" })).toBeTruthy();

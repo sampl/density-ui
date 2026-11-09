@@ -17,7 +17,6 @@ import {
   Separator,
   Slider,
   Stat,
-  Tabs,
   Text,
   Timeline,
   ToggleGroup,
@@ -35,7 +34,6 @@ import {
   ChevronRight,
   Crosshair,
   FlaskConical,
-  Maximize,
   Pause,
   Radio,
   RotateCcw,
@@ -214,12 +212,12 @@ function TopographicMap() {
 
 function DriveControls() {
   return (
-    <Panel
+    <View
       role="group"
       aria-label="Drive controls"
       gap="sm"
-      depth="1"
-      className="mars-control-section"
+      padding={false}
+      size="xs"
     >
       <Heading
         padding={false}
@@ -285,7 +283,7 @@ function DriveControls() {
         <Pause size={13} />
         Pause traverse
       </Button>
-    </Panel>
+    </View>
   );
 }
 
@@ -559,45 +557,11 @@ export default function MarsRoverExample() {
         <Panel
           padding={false}
           gap="none"
+          scroll
+          scrollbarVisibility="always"
           className="mars-visual-workspace"
           aria-label="Rover visual workspace"
         >
-          <Toolbar
-            size="xs"
-            className="mars-view-toolbar"
-            childrenStart={
-              <Tabs
-                aria-label="Main viewport"
-                value="external"
-                padding={false}
-                tabStyle="underline"
-                items={[
-                  { id: "external", label: "External view" },
-                  { id: "navigation", label: "Navigation" },
-                  { id: "terrain", label: "Terrain" },
-                ]}
-              />
-            }
-            childrenEnd={
-              <View
-                orientation="horizontal"
-                padding={false}
-                gap="xs"
-                align="center"
-              >
-                <Badge size="xs" emphasis="ghost-secondary">
-                  Illustrative feed
-                </Badge>
-                <Button
-                  square
-                  emphasis="ghost-secondary"
-                  aria-label="Expand rover view"
-                >
-                  <Maximize size={13} />
-                </Button>
-              </View>
-            }
-          />
           <Canvas
             aria-label="Rover external view"
             background={null}
@@ -668,6 +632,13 @@ export default function MarsRoverExample() {
                 </CanvasOverlay>
                 <CanvasOverlay position="bottom-right" surface="transparent">
                   <MapCompass angle={72} size="sm" label="Rover heading" />
+                </CanvasOverlay>
+                <CanvasOverlay
+                  position="bottom-right"
+                  surface="translucent"
+                  padding
+                >
+                  <DriveControls />
                 </CanvasOverlay>
               </>
             }
@@ -806,8 +777,6 @@ export default function MarsRoverExample() {
           className="mars-right-sidebar"
         >
           <RoutePlan />
-          <Separator />
-          <DriveControls />
           <Separator />
           <ArmControls />
           <Separator />

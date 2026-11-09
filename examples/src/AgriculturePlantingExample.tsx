@@ -1,21 +1,18 @@
-import { examplePortraits } from "./examplePortraits";
 // cspell:ignore Singulation Downforce naip FieldSAFE fieldsafe
 import { useId } from "react";
 import {
-  Alert,
-  Avatar,
   Badge,
   BarChart,
   Button,
   Canvas,
   CanvasOverlay,
+  Heading,
   MapCompass,
   MapLocationDot,
   MapScale,
   MeterLinear,
   Panel,
   Progress,
-  Separator,
   Stat,
   Table,
   Text,
@@ -24,7 +21,6 @@ import {
 import {
   ArrowLeft,
   ArrowUp,
-  CircleAlert,
   Crosshair,
   ExternalLink,
   Layers,
@@ -375,14 +371,6 @@ export default function AgriculturePlantingExample() {
           <Text size="lg">
             <time dateTime="10:42">10:42 AM</time>
           </Text>
-          <Avatar
-            alt="Illustrative farmer portrait"
-            src={examplePortraits[11].src}
-            fallback=""
-            size="xl"
-            role="img"
-            aria-label="Illustrative farmer portrait"
-          />
           <Button
             square
             size="xl"
@@ -514,54 +502,85 @@ export default function AgriculturePlantingExample() {
           scrollbarVisibility="always"
           className="planting-readings"
         >
-          <View gap="lg">
-            <View
-              orientation="horizontal"
-              align="center"
-              justify="between"
-              padding={false}
+          <View padding={false} gap="none">
+            <Panel role="group" aria-label="Planting" border="border" gap="lg">
+              <Heading
+                padding={false}
+                title={<h2>Planting</h2>}
+                childrenEnd={
+                  <Badge
+                    emphasis="secondary"
+                    size="md"
+                    childrenStart={<Sprout />}
+                  >
+                    Corn
+                  </Badge>
+                }
+              />
+              <View
+                padding={false}
+                orientation="horizontal"
+                align="center"
+                justify="between"
+              >
+                <Text title>Field progress</Text>
+                <Stat value="62" unit="%" size="xl" monospace color="success" />
+              </View>
+              <Progress
+                aria-label="Field planting progress"
+                value={62}
+                size="lg"
+                className="planting-field-progress"
+              />
+              <View padding={false} gap="xs">
+                <Text size="sm" emphasis="secondary">
+                  49.6 of 80.0 ac planted
+                </Text>
+                <Text size="sm" emphasis="secondary">
+                  Speed target 5.0–5.5 mph
+                </Text>
+              </View>
+            </Panel>
+            <Panel
+              role="group"
+              aria-label="Spacing consistency"
+              border="border"
+              gap="lg"
             >
-              <Text as="h2" size="lg" title>
-                Planting
-              </Text>
-              <Badge emphasis="secondary" size="md" childrenStart={<Sprout />}>
-                Corn
-              </Badge>
-            </View>
-            <View
-              padding={false}
-              orientation="horizontal"
-              align="center"
-              justify="between"
-            >
-              <Text title>Field progress</Text>
-              <Stat value="62" unit="%" size="xl" monospace color="success" />
-            </View>
-            <Progress
-              aria-label="Field planting progress"
-              value={62}
-              size="lg"
-              className="planting-field-progress"
-            />
-            <View padding={false} gap="xs">
+              <Heading padding={false} title={<h3>Spacing consistency</h3>} />
+              <Stat
+                label="Mean seed spacing"
+                value="6.5"
+                unit="in"
+                size="lg"
+                orientation="vertical"
+                monospace
+              />
+              <BarChart
+                aria-label="Recent seed spacing samples in inches"
+                data={recentSpacingSamples}
+                height={105}
+                showXAxisLabels={false}
+                color="positive"
+                className="planting-spacing-chart"
+                size="xs"
+                padding={false}
+              />
               <Text size="sm" emphasis="secondary">
-                49.6 of 80.0 ac planted
+                50 recent samples · Active rows only
               </Text>
-              <Text size="sm" emphasis="secondary">
-                Speed target 5.0–5.5 mph
-              </Text>
-            </View>
-            <Separator padding="none" />
-            <View
+            </Panel>
+            <Panel
               role="group"
               aria-label="Planting prescription"
-              padding={false}
+              border="border"
               gap="lg"
             >
               <View padding={false} gap="sm">
-                <Text as="h3" size="lg" title>
-                  Planting prescription
-                </Text>
+                <Heading
+                  padding={false}
+                  title={<h3>Planting prescription</h3>}
+                />
                 <View padding={false} orientation="horizontal">
                   <Button
                     size="sm"
@@ -651,17 +670,14 @@ export default function AgriculturePlantingExample() {
               <Text size="sm" emphasis="secondary">
                 Next: Zone C · Lowland
               </Text>
-            </View>
-            <Separator padding="none" />
-            <View
+            </Panel>
+            <Panel
               role="group"
               aria-label="Placement quality"
-              padding={false}
+              border="border"
               gap="lg"
             >
-              <Text as="h3" size="lg" title>
-                Placement quality
-              </Text>
+              <Heading padding={false} title={<h3>Placement quality</h3>} />
               <View
                 padding={false}
                 gap="sm"
@@ -692,35 +708,6 @@ export default function AgriculturePlantingExample() {
                   monospace
                 />
               </View>
-              <View
-                padding={false}
-                orientation="horizontal"
-                align="center"
-                justify="between"
-              >
-                <Text title>Spacing consistency</Text>
-                <Stat
-                  label="Mean seed spacing"
-                  value="6.5"
-                  unit="in"
-                  size="lg"
-                  orientation="vertical"
-                  monospace
-                />
-              </View>
-              <BarChart
-                aria-label="Recent seed spacing samples in inches"
-                data={recentSpacingSamples}
-                height={105}
-                showXAxisLabels={false}
-                color="positive"
-                className="planting-spacing-chart"
-                size="xs"
-                padding={false}
-              />
-              <Text size="sm" emphasis="secondary">
-                50 recent samples · Active rows only
-              </Text>
               <View padding={false} orientation="horizontal" justify="between">
                 <Text size="sm" emphasis="secondary">
                   Planting depth
@@ -733,17 +720,14 @@ export default function AgriculturePlantingExample() {
                 </Text>
                 <Text size="sm">16 rows · 30 in</Text>
               </View>
-            </View>
-            <Separator padding="none" />
-            <View
+            </Panel>
+            <Panel
               role="group"
               aria-label="Ground contact"
-              padding={false}
+              border="border"
               gap="lg"
             >
-              <Text as="h3" size="lg" title>
-                Ground contact
-              </Text>
+              <Heading padding={false} title={<h3>Ground contact</h3>} />
               <View padding={false} className="planting-metrics" gap="sm">
                 <Stat
                   label="Applied downforce"
@@ -784,17 +768,14 @@ export default function AgriculturePlantingExample() {
                   Target margin 75 lb
                 </Text>
               </View>
-            </View>
-            <Separator padding="none" />
-            <View
+            </Panel>
+            <Panel
               role="group"
               aria-label="Seed system"
-              padding={false}
+              border="border"
               gap="lg"
             >
-              <Text as="h3" size="lg" title>
-                Seed system
-              </Text>
+              <Heading padding={false} title={<h3>Seed system</h3>} />
               <View padding={false} className="planting-metrics" gap="sm">
                 <Stat
                   label="Vacuum"
@@ -816,17 +797,7 @@ export default function AgriculturePlantingExample() {
               <Text size="sm" emphasis="secondary">
                 Estimated seed coverage 42.0 ac
               </Text>
-              <Alert
-                color="destructive"
-                emphasis="secondary"
-                size="lg"
-                childrenStart={<CircleAlert size={24} />}
-              >
-                <Text title>Row 7 blocked</Text>
-                <br />
-                <Text size="sm">Seed flow stopped. Inspect seed tube.</Text>
-              </Alert>
-            </View>
+            </Panel>
           </View>
         </Panel>
       </Panel>

@@ -7,6 +7,7 @@ import {
   ContentDashboardExample,
   DawExample,
   DatabaseAdminExample,
+  EmployeeDirectoryExample,
   IdeExample,
   HomeAutomationExample,
   MetricsDashboardExample,
@@ -30,6 +31,8 @@ const { id, hydrate = false } = Astro.props;
   {id === "design-editor" && (hydrate ? <DesignEditorExample client:load /> : <DesignEditorExample />)}
   {id === "code-editor-ide" &&
     (hydrate ? <IdeExample client:load /> : <IdeExample />)}
+  {id === "employee-directory" &&
+    (hydrate ? <EmployeeDirectoryExample client:load /> : <EmployeeDirectoryExample />)}
   {id === "company-wiki" &&
     (hydrate ? <CompanyWikiExample client:load /> : <CompanyWikiExample />)}
   {id === "digital-audio-workstation" &&

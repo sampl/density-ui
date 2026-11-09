@@ -4,7 +4,7 @@
 
 .dn-base-ui-breadcrumb {
   align-items: center;
-  color: var(--dn-color-text);
+  color: var(--dn-color-text-current);
   display: flex;
   font-family: var(--dn-font-family);
   font-size: var(--dn-size-current-font);
@@ -31,6 +31,14 @@
   text-decoration: inherit;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.dn-base-ui-breadcrumb-start {
+  align-items: center;
+  color: var(--dn-color-text-step-down);
+  display: inline-flex;
+  margin-inline-end: calc(var(--dn-size-current-gap) / 2);
+  vertical-align: middle;
 }
 
 .dn-base-ui-breadcrumb__separator {

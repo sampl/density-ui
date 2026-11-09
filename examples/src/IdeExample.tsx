@@ -1,5 +1,6 @@
 import {
   Accordion,
+  Breadcrumb,
   Button,
   ButtonGroup,
   ChatInput,
@@ -32,7 +33,6 @@ import {
   Columns2,
   Database,
   Ellipsis,
-  File,
   Files,
   GitBranch,
   GitPullRequest,
@@ -50,7 +50,49 @@ import {
   TriangleAlert,
   UserRound,
 } from "lucide-react";
+import iconLicense from "./assets/ide/LICENSE?url&no-inline";
+import astroIcon from "./assets/ide/astro.svg?url";
+import cssIcon from "./assets/ide/css.svg?url";
+import documentIcon from "./assets/ide/document.svg?url";
+import folderIcon from "./assets/ide/folder-base.svg?url";
+import componentsFolderIcon from "./assets/ide/folder-components.svg?url";
+import sourceFolderIcon from "./assets/ide/folder-src.svg?url";
+import javascriptIcon from "./assets/ide/javascript.svg?url";
+import jsonIcon from "./assets/ide/json.svg?url";
+import markdownIcon from "./assets/ide/markdown.svg?url";
+import reactIcon from "./assets/ide/react.svg?url";
+import typescriptIcon from "./assets/ide/typescript.svg?url";
 import "./example-app-root.css";
+import "./ide.css";
+
+const fileIcons: Partial<Record<string, string>> = {
+  astro: astroIcon,
+  css: cssIcon,
+  json: jsonIcon,
+  md: markdownIcon,
+  mjs: javascriptIcon,
+  ts: typescriptIcon,
+  tsx: reactIcon,
+};
+
+const folderIcons: Partial<Record<string, string>> = {
+  components: componentsFolderIcon,
+  src: sourceFolderIcon,
+};
+
+function FileIcon({
+  name,
+  folder = false,
+}: {
+  name: string;
+  folder?: boolean;
+}) {
+  const source = folder
+    ? (folderIcons[name] ?? folderIcon)
+    : (fileIcons[name.split(".").pop() ?? ""] ?? documentIcon);
+
+  return <img src={source} alt="" width={14} height={14} />;
+}
 
 const fileTreeItems = [
   {
@@ -98,12 +140,17 @@ const fileTreeItems = [
   { id: "astro-config", label: "astro.config.mjs" },
 ];
 
-function withFileTreeIcons(items: TreeItem[]): TreeItem[] {
+type FileTreeItem = Omit<TreeItem, "label" | "children"> & {
+  label: string;
+  children?: FileTreeItem[];
+};
+
+function withFileTreeIcons(items: FileTreeItem[]): TreeItem[] {
   return items.map((item) => {
     return {
       ...item,
-      childrenStart: item.children?.length ? undefined : (
-        <File aria-hidden="true" size={14} strokeWidth={1.75} />
+      childrenStart: (
+        <FileIcon name={item.label} folder={Boolean(item.children?.length)} />
       ),
       children: item.children ? withFileTreeIcons(item.children) : undefined,
     };
@@ -380,12 +427,17 @@ const codeAttributes = new Set([
   "title",
 ]);
 
-const initialEditorTabs = [
-  { id: "ide-example", label: "IdeExample.tsx", dismissable: true },
-  { id: "examples", label: "examples.ts", dismissable: true },
-  { id: "site-layout", label: "SiteLayout.astro", dismissable: true },
-  { id: "global-css", label: "global.css", dismissable: true },
-];
+const editorTabs = [
+  { id: "ide-example", label: "IdeExample.tsx" },
+  { id: "examples", label: "examples.ts" },
+  { id: "site-layout", label: "SiteLayout.astro" },
+  { id: "global-css", label: "global.css" },
+].map((tab) => ({ ...tab, childrenStart: <FileIcon name={tab.label} /> }));
+
+const editorBreadcrumb = ["src", "components", "full-apps"].map((folder) => ({
+  label: folder,
+  childrenStart: <FileIcon name={folder} folder />,
+}));
 
 function renderEditorLine(line: string) {
   return line
@@ -424,26 +476,8 @@ export default function IdeExample() {
     "ide-example",
   );
   const [searchValue, setSearchValue] = useState("");
-  const [editorTabs, setEditorTabs] = useState(initialEditorTabs);
-  const [selectedEditorTab, setSelectedEditorTab] = useState(
-    initialEditorTabs[0].id,
-  );
   const [selectedTerminalTab, setSelectedTerminalTab] = useState("terminal");
 
-  const dismissEditorTab = (dismissedTabId: string) => {
-    const dismissedTabIndex = editorTabs.findIndex(
-      (tab) => tab.id === dismissedTabId,
-    );
-    const remainingTabs = editorTabs.filter((tab) => tab.id !== dismissedTabId);
-
-    setEditorTabs(remainingTabs);
-
-    if (dismissedTabId === selectedEditorTab && remainingTabs.length > 0) {
-      setSelectedEditorTab(
-        remainingTabs[Math.max(0, dismissedTabIndex - 1)].id,
-      );
-    }
-  };
   return (
     <Window
       osControls="mac"
@@ -548,6 +582,7 @@ export default function IdeExample() {
       padding={false}
       className="example-app-root"
       aria-label="IDE command example"
+      data-file-icon-license={iconLicense}
     >
       <View layout="grid" padding={false} gap="none" style={styles.shellLayout}>
         <View layout="grid" padding={false} gap="none" style={styles.workspace}>
@@ -689,6 +724,7 @@ export default function IdeExample() {
                               as="div"
                               size="sm"
                               title={change.file}
+                              childrenStart={<FileIcon name={change.file} />}
                               childrenEnd={
                                 <Checkbox
                                   aria-label={`Stage ${change.file}`}
@@ -711,6 +747,7 @@ export default function IdeExample() {
                               as="div"
                               size="sm"
                               title={change.file}
+                              childrenStart={<FileIcon name={change.file} />}
                               childrenEnd={
                                 <Checkbox
                                   aria-label={`Stage ${change.file}`}
@@ -765,9 +802,7 @@ export default function IdeExample() {
                 aria-label="Open buffers"
                 padding={false}
                 scrollable
-                value={selectedEditorTab}
-                onValueChange={setSelectedEditorTab}
-                onItemDismiss={dismissEditorTab}
+                value={editorTabs[0].id}
                 items={editorTabs}
               />
               <View
@@ -819,6 +854,18 @@ export default function IdeExample() {
                   <Maximize2 aria-hidden="true" size={14} strokeWidth={1.75} />
                 </Button>
               </View>
+            </View>
+            <View className="ide-breadcrumb" size="sm" padding depth="2">
+              <Breadcrumb
+                emphasis="ghost-tertiary"
+                items={[
+                  ...editorBreadcrumb,
+                  {
+                    label: editorTabs[0].label,
+                    childrenStart: editorTabs[0].childrenStart,
+                  },
+                ]}
+              />
             </View>
             <Panel gap="none" padding={false} style={styles.editorScrollPanel}>
               <ScrollArea
@@ -1288,7 +1335,7 @@ const styles = {
     textAlign: "left",
   },
   editorPanel: {
-    gridTemplateRows: "auto minmax(0, 1fr) auto 9rem",
+    gridTemplateRows: "auto auto minmax(0, 1fr) auto 9rem",
     minWidth: "26rem",
     minHeight: 0,
   },

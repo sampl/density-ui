@@ -209,13 +209,24 @@
   },
   "Breadcrumb": {
     "props": {
+      "emphasis": {
+        "description": "Sets the trail's text emphasis. Leading icons and chevrons use the supporting foreground.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "items": {
+        "description": "Ordered labels and optional links. An item can include a decorative icon in childrenStart."
+      },
       "size": {
         "description": "Sets the breadcrumb text and spacing size; inherits the surrounding size when omitted.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
       }
     },
     "requirements": {
-      "props": { "size": ["description", "renderedAs"] }
+      "props": {
+        "emphasis": ["description", "renderedAs"],
+        "items": ["description"],
+        "size": ["description", "renderedAs"]
+      }
     },
     "relatedComponents": [
       {

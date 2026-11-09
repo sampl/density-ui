@@ -10,6 +10,32 @@ if (!Element.prototype.getAnimations) {
   Element.prototype.getAnimations = () => [];
 }
 
+test("chat search and settings stay outside the scrolling chat groups", () => {
+  render(<AiChatAppExample />);
+  const sidebar = within(screen.getByLabelText("Chat navigation"));
+  const scrollViewport = ".dn-base-ui-scroll-area-viewport";
+  const header = within(
+    sidebar.getByRole("group", { name: "Chat sidebar header" }),
+  );
+  const search = header.getByRole("textbox", { name: "Search chats" });
+  expect(header.getByRole("button", { name: "New chat" })).toBeTruthy();
+  expect(search.closest(scrollViewport)).toBeNull();
+
+  const work = sidebar.getByRole("button", { name: "Work" });
+  const personal = sidebar.getByRole("button", { name: "Personal" });
+  const body = work.closest(scrollViewport);
+  expect(body).toBeTruthy();
+  expect(personal.closest(scrollViewport)).toBe(body);
+
+  const footer = within(
+    sidebar.getByRole("group", { name: "Chat sidebar footer" }),
+  );
+  const settings = footer.getByRole("button", { name: "Karl Lagerfeld" });
+  expect(settings.closest(scrollViewport)).toBeNull();
+  expect(settings.querySelector(".lucide-settings")).toBeTruthy();
+  expect(sidebar.queryByText("Pro workspace")).toBeNull();
+});
+
 test("composer starts locally and orders attachment before environment, branch, and model", () => {
   render(<AiChatAppExample />);
   const composer = screen

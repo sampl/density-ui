@@ -32,10 +32,6 @@ test("transit operations stays private and shows multiple trains with matching s
   expect(selected.getByText("A-071")).toBeTruthy();
   expect(selected.getByText("Signal hold · +4 min")).toBeTruthy();
   expect(selected.getByText("NYCT subway · R211 · 10 cars")).toBeTruthy();
-  expect(screen.getByText("Static showcase")).toBeTruthy();
-  expect(
-    screen.getByText("Fixed fictional operations · No live connection"),
-  ).toBeTruthy();
   const positions = screen.getByLabelText("9 illustrative train positions");
   expect(positions.children).toHaveLength(9);
   expect(screen.queryByText("Train monitor")).toBeNull();
@@ -48,6 +44,23 @@ test("transit operations stays private and shows multiple trains with matching s
     expect(badge.classList.contains("transit-line-blue")).toBe(true);
     expect(badge.querySelector("svg text")?.textContent).toBe("A");
   }
+});
+
+test("transit shows operational footer copy without the map tabs or header badges", () => {
+  render(<TransitOperationsExample />);
+
+  expect(
+    screen.queryByRole("tablist", { name: "Operations views" }),
+  ).toBeNull();
+  expect(screen.queryByText("Snapshot / 14:32")).toBeNull();
+  expect(screen.queryByText("Desk 04")).toBeNull();
+  expect(screen.queryByText("Static showcase")).toBeNull();
+  const status = within(screen.getByLabelText("Transit showcase status"));
+  expect(
+    status.getByText("New York City Transit · Subway operations"),
+  ).toBeTruthy();
+  expect(status.getByText("Map source · MTA subway network")).toBeTruthy();
+  expect(status.getByText("All times Eastern")).toBeTruthy();
 });
 
 test("map controls preserve fixed geography, train locations, and subway layer", async () => {
@@ -66,6 +79,52 @@ test("map controls preserve fixed geography, train locations, and subway layer",
   expect(
     screen.getByLabelText("Actual MTA subway route geometry").children.length,
   ).toBeGreaterThan(15);
+});
+
+test("the map, sidebar, and full-width train table share a bounded workspace", () => {
+  render(<TransitOperationsExample />);
+  const shell = screen.getByLabelText("Transit operations example");
+  const map = screen.getByLabelText(
+    "Lower Manhattan and Brooklyn operations map",
+  );
+  const table = screen.getByLabelText("Train status table");
+  const sidebar = screen.getByLabelText("Service alerts and train details");
+  const workspace = map.parentElement;
+
+  expect(table.parentElement).toBe(workspace);
+  expect(sidebar.parentElement).toBe(workspace);
+  expect(workspace?.parentElement).toBe(shell);
+  expect(table.querySelector(".dn-base-ui-scroll-area-vertical")).toBeTruthy();
+  expect(
+    table.querySelector(".dn-base-ui-scroll-area-horizontal"),
+  ).toBeTruthy();
+  expect(sidebar.querySelector(".dn-base-ui-scroll-area-both")).toBeTruthy();
+});
+
+test("the title toolbar and train metrics share one scrollable header row", () => {
+  render(<TransitOperationsExample />);
+  const title = screen.getByText("NYC transit operations");
+  const summary = screen.getByText("Total trains");
+  const toolbar = title.closest(".transit-title-toolbar");
+  const metrics = summary.closest<HTMLDivElement>(".transit-summary");
+  const header = title.closest(".transit-header");
+
+  expect(header?.classList.contains("dn-base-ui-scroll-area-both")).toBe(true);
+  expect(toolbar?.nextElementSibling).toBe(metrics);
+  expect(screen.queryByText("New York / Lower Manhattan sector")).toBeNull();
+  expect(screen.queryByRole("button", { name: "Dispatch log" })).toBeNull();
+  expect(metrics?.textContent).not.toMatch(/NYCT subway|displayed trains/);
+  expect(summary.closest(".transit-summary-cell")?.textContent).toBe(
+    "Total trains9",
+  );
+  expect(
+    within(metrics!).getByText("Total lines").closest(".transit-summary-cell")
+      ?.textContent,
+  ).toBe("Total lines7");
+  expect(
+    within(metrics!).getByText("Mean delay").closest(".transit-summary-cell")
+      ?.textContent,
+  ).toBe("Mean delay1.3 min");
 });
 
 test("water and waves cover wide and narrow canvas panes beyond the focused view", () => {

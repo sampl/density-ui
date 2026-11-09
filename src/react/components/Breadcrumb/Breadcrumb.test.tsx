@@ -70,6 +70,38 @@ describe("Breadcrumb", () => {
     });
   });
 
+  it("places optional decorative icons inside links and the current label", () => {
+    render(
+      <Breadcrumb
+        items={[
+          {
+            href: "/",
+            label: "Home",
+            childrenStart: <svg aria-label="House" />,
+          },
+          { label: "Folder" },
+          { label: "Current", childrenStart: <svg aria-label="File" /> },
+        ]}
+      />,
+    );
+
+    const home = screen.getByRole("link", { name: "Home" });
+    const current = screen.getByText("Current");
+    expect(home.querySelector('[aria-hidden="true"] > svg')).not.toBeNull();
+    expect(current.getAttribute("aria-current")).toBe("page");
+    expect(current.querySelector('[aria-hidden="true"] > svg')).not.toBeNull();
+    expect(screen.getByText("Folder").childElementCount).toBe(0);
+  });
+
+  it("sets the requested text emphasis on the trail", () => {
+    render(
+      <Breadcrumb items={[{ label: "Current" }]} emphasis="ghost-tertiary" />,
+    );
+    expect(screen.getByRole("list").getAttribute("data-dn-emphasis")).toBe(
+      "ghost-tertiary",
+    );
+  });
+
   it("sets Density typography and foreground before links inherit it", () => {
     const breadcrumbStyles = readFileSync(
       "./src/react/components/Breadcrumb/Breadcrumb.css",
@@ -77,7 +109,7 @@ describe("Breadcrumb", () => {
     );
 
     expect(breadcrumbStyles).toMatch(
-      /\.dn-base-ui-breadcrumb\s*\{[^}]*color:\s*var\(--dn-color-text\);[^}]*font-family:\s*var\(--dn-font-family\);[^}]*font-size:\s*var\(--dn-size-current-font\);[^}]*line-height:\s*var\(--dn-size-current-line\);/s,
+      /\.dn-base-ui-breadcrumb\s*\{[^}]*color:\s*var\(--dn-color-text-current\);[^}]*font-family:\s*var\(--dn-font-family\);[^}]*font-size:\s*var\(--dn-size-current-font\);[^}]*line-height:\s*var\(--dn-size-current-line\);/s,
     );
     expect(breadcrumbStyles).toMatch(
       /\.dn-base-ui-breadcrumb\s+\.dn-base-ui-breadcrumb-label\s*\{[^}]*color:\s*inherit;/s,
@@ -153,7 +185,7 @@ describe("Breadcrumb", () => {
       const stepDownColor = "--dn-color-text-step-down";
       const debugColor = "var(--dn-color-debug)";
 
-      expect(getComputedStyle(list).color).toBe("var(--dn-color-text)");
+      expect(getComputedStyle(list).color).toBe("var(--dn-color-text-current)");
       setDensityDebugMode(true);
       expect(getComputedStyle(list).color).toBe(debugColor);
       for (const label of labels) {

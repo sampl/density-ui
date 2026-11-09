@@ -1,6 +1,4 @@
-import { examplePortraits } from "./examplePortraits";
 import {
-  Avatar,
   Button,
   ChatInput,
   ChatMessage,
@@ -32,6 +30,7 @@ import {
   Plug,
   Plus,
   Search,
+  Settings,
   RefreshCw,
   Share2,
   Sparkles,
@@ -153,19 +152,14 @@ export default function AiChatAppExample() {
       aria-label="AI chat example"
     >
       <aside style={styles.sidebar}>
-        <Panel
+        <View
           aria-label="Chat navigation"
           depth="2"
-          orientation="vertical"
+          layout="grid"
           border="border"
           style={styles.sidebarContent}
         >
-          <Panel
-            scroll
-            depth="2"
-            padding={true}
-            style={styles.sidebarNavigation}
-          >
+          <Panel role="group" aria-label="Chat sidebar header" depth="2">
             {actionRows.map((action) => {
               const ActionIcon = action.icon;
 
@@ -186,61 +180,63 @@ export default function AiChatAppExample() {
               );
             })}
             <Separator padding="sm" style={styles.sidebarDivider} />
+            <Input
+              aria-label="Search chats"
+              emphasis="secondary"
+              placeholder="Search"
+              size="sm"
+            />
+          </Panel>
+          <Panel
+            scroll
+            depth="2"
+            padding={true}
+            style={styles.sidebarNavigation}
+          >
             <View gap="xl" padding={false}>
-              <Input
-                aria-label="Search chats"
-                emphasis="secondary"
-                placeholder="Search"
-                size="sm"
-              />
-              <View gap="xl" padding={false}>
-                {chatFolders.map((folder) => (
-                  <View key={folder.title} gap="none" padding={false}>
+              {chatFolders.map((folder) => (
+                <View key={folder.title} gap="none" padding={false}>
+                  <ListItem
+                    as="button"
+                    type="button"
+                    title={folder.title}
+                    emphasis="ghost-secondary"
+                    size="xs"
+                    childrenStart={
+                      <Folder aria-hidden="true" size={14} strokeWidth={1.75} />
+                    }
+                  />
+                  {folder.chats.map((chat) => (
                     <ListItem
+                      key={chat}
                       as="button"
                       type="button"
-                      title={folder.title}
-                      emphasis="ghost-secondary"
-                      size="xs"
-                      childrenStart={
-                        <Folder
-                          aria-hidden="true"
-                          size={14}
-                          strokeWidth={1.75}
-                        />
-                      }
+                      title={chat}
+                      childrenStart={<div style={styles.chatItemIndent} />}
                     />
-                    {folder.chats.map((chat) => (
-                      <ListItem
-                        key={chat}
-                        as="button"
-                        type="button"
-                        title={chat}
-                        childrenStart={<div style={styles.chatItemIndent} />}
-                      />
-                    ))}
-                  </View>
-                ))}
-              </View>
+                  ))}
+                </View>
+              ))}
             </View>
           </Panel>
-          <View gap="md" padding={false}>
+          <Panel
+            role="group"
+            aria-label="Chat sidebar footer"
+            depth="2"
+            gap="md"
+            padding={false}
+          >
             <Separator />
             <ListItem
-              as="div"
+              as="button"
+              type="button"
               title="Karl Lagerfeld"
-              subtitle="Pro workspace"
               childrenStart={
-                <Avatar
-                  alt="Karl Lagerfeld"
-                  fallback="KL"
-                  size="lg"
-                  src={examplePortraits[7].src}
-                />
+                <Settings aria-hidden="true" size={16} strokeWidth={1.75} />
               }
             />
-          </View>
-        </Panel>
+          </Panel>
+        </View>
       </aside>
       <View
         role="main"
@@ -664,11 +660,11 @@ const styles = {
     minHeight: 0,
   },
   sidebarContent: {
+    gridTemplateRows: "auto minmax(0, 1fr) auto",
     height: "100%",
     minHeight: 0,
   },
   sidebarNavigation: {
-    flex: "1 1 auto",
     minHeight: 0,
   },
   sidebarDivider: {

@@ -94,6 +94,7 @@ test("picker groups public and secret examples and shares selection with navigat
       .map((option) => option.textContent),
   ).toEqual([
     "Code editor (IDE)",
+    "Employee directory",
     "Company wiki",
     "Trading terminal",
     "AI chat",
@@ -109,7 +110,6 @@ test("picker groups public and secret examples and shares selection with navigat
       .getAllByRole("option")
       .map((option) => option.textContent),
   ).toEqual([
-    "Employee directory",
     "Audio workstation (DAW)",
     "Video editor",
     "Settings page",

@@ -2,6 +2,7 @@ import { examplePortraits } from "./examplePortraits";
 import {
   Avatar,
   Badge,
+  Breadcrumb,
   Button,
   Indicator,
   Text,
@@ -12,6 +13,7 @@ import {
   Stat,
   View,
   type IndicatorColor,
+  type ListItemEmphasis,
 } from "density-ui/react";
 import {
   Activity,
@@ -35,6 +37,7 @@ import {
   Share2,
   Smartphone,
   SquareCheck,
+  TriangleAlert,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -645,9 +648,20 @@ const filters = [
 ];
 
 function BoardFilters() {
+  const completed = issues.filter((issue) => issue.status === "Done").length;
+  const blocked = issues.filter((issue) => issue.blocked).length;
+
   return (
-    <View className="kanban-filter-surface" depth="2">
+    <View
+      className="kanban-filter-surface"
+      depth="2"
+      orientation="horizontal"
+      align="center"
+      gap="sm"
+      wrap
+    >
       <View
+        className="kanban-filter-controls"
         role="toolbar"
         aria-label="Board filters"
         orientation="horizontal"
@@ -668,11 +682,40 @@ function BoardFilters() {
           />
         ))}
       </View>
+      <View
+        className="kanban-board-summary"
+        role="group"
+        aria-label="Board summary"
+        orientation="horizontal"
+        align="center"
+        justify="end"
+        wrap
+        gap="xs"
+        padding={false}
+      >
+        <Badge emphasis="secondary">
+          <CalendarDays aria-hidden="true" />
+          Cycle 18 · Nov 2–13
+        </Badge>
+        <Badge emphasis="secondary">{issues.length} issues</Badge>
+        <Badge color="success" emphasis="secondary">
+          {completed} done
+        </Badge>
+        <Badge color="destructive" emphasis="secondary">
+          {blocked} blocked
+        </Badge>
+      </View>
     </View>
   );
 }
 
-function SidebarItems({ items }: { items: SidebarItem[] }) {
+function SidebarItems({
+  items,
+  emphasis = "ghost-secondary",
+}: {
+  items: SidebarItem[];
+  emphasis?: ListItemEmphasis;
+}) {
   return items.map(({ name, icon: ItemIcon, active, count }) => (
     <ListItem
       as="div"
@@ -682,6 +725,7 @@ function SidebarItems({ items }: { items: SidebarItem[] }) {
       className="kanban-sidebar-item"
       title={name}
       size="sm"
+      emphasis={emphasis}
       childrenStart={<ItemIcon aria-hidden="true" />}
       childrenEnd={
         count !== undefined && (
@@ -728,7 +772,7 @@ function WorkspaceSidebar() {
         </View>
       </ScrollArea>
       <View role="group" aria-label="Sidebar footer" gap="none">
-        <SidebarItems items={sidebarFooterItems} />
+        <SidebarItems items={sidebarFooterItems} emphasis="ghost-tertiary" />
       </View>
     </Panel>
   );
@@ -755,11 +799,28 @@ function IssueCard({ issue }: { issue: Issue }) {
           justify="between"
           padding={false}
         >
-          <Stat size="xs" emphasis="secondary" value={issueId} monospace />
-          <Badge size="xs" emphasis="secondary">
-            <TypeIcon aria-hidden="true" />
-            {issue.type}
-          </Badge>
+          <View
+            orientation="horizontal"
+            align="center"
+            gap="2xs"
+            padding={false}
+          >
+            <Stat size="xs" emphasis="secondary" value={issueId} monospace />
+            {issue.priority === "High" && (
+              <TriangleAlert
+                className="kanban-priority-icon"
+                role="img"
+                aria-label="High priority"
+              />
+            )}
+          </View>
+          <Badge
+            size="xs"
+            emphasis="secondary"
+            role="img"
+            aria-label={issue.type}
+            childrenStart={<TypeIcon aria-hidden="true" />}
+          />
         </View>
         <Text as="h3" title id={titleId}>
           {issue.title}
@@ -768,17 +829,10 @@ function IssueCard({ issue }: { issue: Issue }) {
       <View
         orientation="horizontal"
         align="center"
-        justify="between"
+        justify="end"
         gap="2xs"
         padding={false}
       >
-        <Badge
-          size="xs"
-          emphasis="ghost-secondary"
-          color={issue.priority === "High" ? "warning" : undefined}
-        >
-          {issue.priority}
-        </Badge>
         <View
           className="kanban-card-meta"
           orientation="horizontal"
@@ -786,13 +840,13 @@ function IssueCard({ issue }: { issue: Issue }) {
           gap="2xs"
           padding={false}
         >
-          <Text size="xs" emphasis="ghost-secondary">
+          <Text size="xs" emphasis="ghost-tertiary">
             {issue.points} pts
           </Text>
           {issue.comments !== undefined && (
             <Badge
               size="xs"
-              emphasis="ghost-secondary"
+              emphasis="ghost-tertiary"
               aria-label={`${issue.comments} comments`}
             >
               <MessageSquare aria-hidden="true" />
@@ -800,7 +854,7 @@ function IssueCard({ issue }: { issue: Issue }) {
             </Badge>
           )}
           <Avatar
-            size="xs"
+            size="2xs"
             role="img"
             aria-label={assignee}
             title={assignee}
@@ -860,9 +914,6 @@ function BoardColumn({ column, cards }: { column: Column; cards: Issue[] }) {
 }
 
 export default function KanbanBoardExample() {
-  const completed = issues.filter((issue) => issue.status === "Done").length;
-  const blocked = issues.filter((issue) => issue.blocked).length;
-
   return (
     <View
       aria-label="Software project Kanban example"
@@ -884,61 +935,42 @@ export default function KanbanBoardExample() {
         padding={false}
       >
         <View className="kanban-intro" gap="3xl">
-          <View gap="sm" padding={false}>
-            <Text emphasis="ghost-secondary">Engineering / Issue tracking</Text>
-            <View
-              orientation="horizontal"
-              align="center"
-              justify="between"
-              wrap
-              padding={false}
-            >
-              <Text as="h1" size="2xl" title>
-                Engineering board
-              </Text>
-              <View
-                role="group"
-                aria-label="Board actions"
-                className="kanban-board-actions"
-                orientation="horizontal"
-                align="center"
-                gap="xs"
-                wrap
-                padding={false}
-              >
-                <Button emphasis="secondary">
-                  <Share2 aria-hidden="true" />
-                  Share
-                </Button>
-                <Button emphasis="secondary">
-                  <Download aria-hidden="true" />
-                  Export
-                </Button>
-                <Button aria-label="More actions" emphasis="secondary" square>
-                  <Ellipsis aria-hidden="true" />
-                </Button>
-              </View>
-            </View>
+          <View
+            orientation="horizontal"
+            align="center"
+            justify="between"
+            wrap
+            padding={false}
+          >
+            <Breadcrumb
+              size="lg"
+              items={[
+                { label: "Engineering" },
+                { label: "Issue tracking" },
+                { label: "Engineering board" },
+              ]}
+            />
             <View
               role="group"
-              aria-label="Board summary"
+              aria-label="Board actions"
+              className="kanban-board-actions"
               orientation="horizontal"
               align="center"
-              wrap
               gap="xs"
+              wrap
               padding={false}
             >
-              <Badge emphasis="secondary">
-                <CalendarDays aria-hidden="true" />
-                Cycle 18 · Nov 2–13
-              </Badge>
-              <Badge emphasis="secondary">{issues.length} issues</Badge>
-              <Badge color="success" emphasis="secondary">
-                {completed} done
-              </Badge>
-              <Badge color="destructive" emphasis="secondary">
-                {blocked} blocked
-              </Badge>
+              <Button emphasis="secondary">
+                <Share2 aria-hidden="true" />
+                Share
+              </Button>
+              <Button emphasis="secondary">
+                <Download aria-hidden="true" />
+                Export
+              </Button>
+              <Button aria-label="More actions" emphasis="secondary" square>
+                <Ellipsis aria-hidden="true" />
+              </Button>
             </View>
           </View>
           <BoardFilters />

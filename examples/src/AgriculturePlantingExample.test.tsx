@@ -5,7 +5,6 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import AgriculturePlantingExample from "./AgriculturePlantingExample";
-import { examplePortraits } from "./examplePortraits";
 
 if (!Element.prototype.getAnimations) {
   Element.prototype.getAnimations = () => [];
@@ -24,7 +23,7 @@ test("planting console shows fixed readings, camera stills, and a single blocked
   expect(
     rows.getAllByRole("listitem", { name: /planting normally/ }),
   ).toHaveLength(15);
-  expect(screen.getByRole("status").textContent).toContain("Row 7 blocked");
+  expect(screen.queryByText("Row 7 blocked")).toBeNull();
   expect(
     screen.getByRole("img", {
       name: "FieldSAFE tractor-camera archive, mowing safety test",
@@ -57,9 +56,7 @@ test("map fills its canvas while identity and row status stay uncluttered", () =
   ).toBe("xMidYMid slice");
   const header = screen.getByRole("group", { name: "Field and operator" });
   expect(within(header).getByText("10:42 AM")).toBeTruthy();
-  expect(
-    within(header).getByRole("img", { name: "Illustrative farmer portrait" }),
-  ).toBeTruthy();
+  expect(within(header).queryByRole("img")).toBeNull();
   expect(header.textContent).toContain("Cedar Creek Farm");
   expect(container.textContent).not.toMatch(
     /Operator Alex|Offline sample|Planned|Planted/,
@@ -90,27 +87,6 @@ test("planter row indicators match the compact health strip without repeated hea
     planter.getAllByRole("img", { name: /planting normally/ }),
   ).toHaveLength(15);
   expect(screen.getByLabelText("Planter row health")).toBeTruthy();
-});
-
-test("illustrative farmer portrait loads the shared fixed thumbnail", () => {
-  const imageLoader = vi.spyOn(window, "Image").mockImplementation(function () {
-    const image = document.createElement("img");
-    Object.defineProperties(image, {
-      complete: { value: true },
-      naturalWidth: { value: 267 },
-    });
-    return image;
-  });
-  try {
-    render(<AgriculturePlantingExample />);
-    const portrait = screen.getByAltText("Illustrative farmer portrait");
-    expect(portrait.getAttribute("src")).toBe(examplePortraits[11].src);
-    expect(new URL(portrait.getAttribute("src")!).searchParams.get("w")).toBe(
-      "96",
-    );
-  } finally {
-    imageLoader.mockRestore();
-  }
 });
 
 test("the 3D tractor shares map alignment with the independent planter", () => {
@@ -175,10 +151,6 @@ test("quality, contact, and seed groups add distinct fixed readings without repe
   expect(quality.getByText("99.4")).toBeTruthy();
   expect(quality.getByText("0.4")).toBeTruthy();
   expect(quality.getByText("0.2")).toBeTruthy();
-  expect(quality.getByText("Spacing consistency")).toBeTruthy();
-  expect(
-    quality.getByRole("img", { name: "Recent seed spacing samples in inches" }),
-  ).toBeTruthy();
   const contact = within(screen.getByRole("group", { name: "Ground contact" }));
   expect(contact.getByText("Applied downforce")).toBeTruthy();
   expect(contact.getByText("Measured margin")).toBeTruthy();
@@ -192,12 +164,46 @@ test("quality, contact, and seed groups add distinct fixed readings without repe
   expect(seed.getByText("Vacuum")).toBeTruthy();
   expect(seed.getByText("16.5")).toBeTruthy();
   expect(seed.getByText("68")).toBeTruthy();
-  expect(seed.getByRole("status").textContent).toContain("Row 7 blocked");
   expect(screen.getAllByText("Seed remaining")).toHaveLength(1);
   expect(
     screen.getAllByRole("progressbar", { name: "Field planting progress" }),
   ).toHaveLength(1);
   expect(screen.getAllByRole("listitem")).toHaveLength(16);
+});
+
+test("planting readings stack bordered panels flush with spacing consistency second", () => {
+  render(<AgriculturePlantingExample />);
+  const sidebar = within(
+    screen.getByRole("complementary", {
+      name: "Planting readings and settings",
+    }),
+  );
+  const titles = sidebar.getAllByRole("heading");
+  expect(titles.map((title) => title.textContent)).toEqual([
+    "Planting",
+    "Spacing consistency",
+    "Planting prescription",
+    "Placement quality",
+    "Ground contact",
+    "Seed system",
+  ]);
+  const stack = sidebar.getByRole("group", { name: "Planting" }).parentElement;
+  expect(stack?.getAttribute("data-dn-padding")).toBe("false");
+  expect(stack?.getAttribute("data-dn-gap")).toBe("none");
+  for (const title of titles) {
+    const panel = sidebar.getByRole("group", { name: title.textContent! });
+    expect(panel.contains(title)).toBe(true);
+    expect(panel.parentElement).toBe(stack);
+    expect(panel.getAttribute("data-dn-border")).toBe("border");
+    expect(panel.getAttribute("data-dn-padding")).not.toBe("false");
+  }
+  const spacing = within(
+    sidebar.getByRole("group", { name: "Spacing consistency" }),
+  );
+  expect(spacing.getByText("Mean seed spacing")).toBeTruthy();
+  expect(
+    spacing.getByRole("img", { name: "Recent seed spacing samples in inches" }),
+  ).toBeTruthy();
 });
 
 test("large speed HUD lives on the map while field progress stays in the sidebar", () => {

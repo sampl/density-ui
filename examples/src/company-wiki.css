@@ -11,21 +11,17 @@
 }
 
 .company-wiki-sidebar {
+  min-height: 0;
   border-inline-end: 1px solid var(--dn-color-border-translucent);
 }
 
-.company-wiki-sidebar-inner {
-  height: 100%;
+.company-wiki-sidebar-edge {
+  flex: none;
 }
 
 .company-wiki-sidebar-pages {
   flex: 1 1 auto;
   min-height: 0;
-  overflow: auto;
-}
-
-.company-wiki-search-and-favorites {
-  gap: calc(var(--dn-size-current-gap) * 2);
 }
 
 .company-wiki-favorites-divider {

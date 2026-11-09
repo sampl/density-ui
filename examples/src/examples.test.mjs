@@ -53,6 +53,7 @@ test("public examples expose their comparable products in editorial order", () =
         "Sublime Text",
         "Zed",
       ],
+      "employee-directory": ["Rippling", "BambooHR", "Okta"],
       "company-wiki": ["Notion", "Confluence"],
       "stock-trading-tool": ["TradingView", "Bloomberg Terminal"],
       "ai-chat-app": ["ChatGPT", "Claude", "Grok", "T3 Code", "OpenCode"],
@@ -98,7 +99,7 @@ test("catalog includes the intended public and secret examples", () => {
     })),
     [
       { id: "code-editor-ide", secret: false },
-      { id: "employee-directory", secret: true },
+      { id: "employee-directory", secret: false },
       { id: "digital-audio-workstation", secret: true },
       { id: "company-wiki", secret: false },
       { id: "video-editor", secret: true },
@@ -124,6 +125,7 @@ test("catalog includes the intended public and secret examples", () => {
     examplesModule.publicExamples.map(({ id }) => id),
     [
       "code-editor-ide",
+      "employee-directory",
       "company-wiki",
       "stock-trading-tool",
       "ai-chat-app",
@@ -400,6 +402,10 @@ test("web browser example shows fixed window chrome and a new tab page", () => {
     window.querySelector("h1").textContent,
     "What are you looking for today?",
   );
+  assert.equal(
+    window.querySelector('[aria-label="New tab page"]').dataset.dnJustify,
+    "center",
+  );
   const navigation = window.querySelector('[aria-label="Browser navigation"]');
   assert.equal(navigation.dataset.dnSize, "md");
   assert.equal(navigation.dataset.dnLayout, "grid");
@@ -481,6 +487,28 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
     Array.from(footerItems, (item) => item.textContent),
     ["Help center", "Settings"],
   );
+  for (const item of workspace.querySelectorAll(".kanban-sidebar-item")) {
+    assert.equal(
+      item.getAttribute("data-dn-emphasis"),
+      item.closest('[aria-label="Sidebar footer"]')
+        ? "ghost-tertiary"
+        : "ghost-secondary",
+    );
+  }
+  assert.equal(
+    workspace.querySelector('[aria-current="page"][data-selected]').textContent,
+    "Board",
+  );
+  const breadcrumb = document.querySelector('nav[aria-label="Breadcrumb"]');
+  assert.equal(breadcrumb.getAttribute("data-dn-size"), "lg");
+  assert.deepEqual(
+    Array.from(breadcrumb.querySelectorAll("li"), (item) => item.textContent),
+    ["Engineering", "Issue tracking", "Engineering board"],
+  );
+  assert.equal(
+    breadcrumb.querySelector('[aria-current="page"]').textContent,
+    "Engineering board",
+  );
   const actions = document.querySelector(
     '[role="group"][aria-label="Board actions"]',
   );
@@ -538,9 +566,8 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
     const cards = Array.from(column.querySelectorAll('[role="article"]'));
     assert.equal(cards.length, expectedCounts[index]);
     for (const card of cards) {
-      const issueId = card.querySelector(
-        '[data-dn-font-family="mono"]',
-      ).textContent;
+      const ticket = card.querySelector('[data-dn-font-family="mono"]');
+      const issueId = ticket.textContent;
       assert.match(issueId, /^(API|MOB|WEB|INF)-\d+$/);
       assert.ok(!issueIds.has(issueId), `Duplicate issue ID: ${issueId}`);
       issueIds.add(issueId);
@@ -548,6 +575,36 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
       assert.equal(card.getAttribute("data-dn-depth"), "3");
       assert.equal(card.querySelector(".dn-base-ui-indicator"), null);
       assert.equal(card.querySelector('[role="separator"]'), null);
+      const type = card.querySelector('[role="img"][data-dn-icon-only]');
+      assert.match(type.getAttribute("aria-label"), /^(Bug|Feature|Task)$/);
+      assert.equal(type.textContent, "");
+      assert.ok(type.querySelector('svg[aria-hidden="true"]'));
+      const priority = card.querySelector('[aria-label="High priority"]');
+      if (priority) {
+        assert.equal(priority.getAttribute("role"), "img");
+        assert.ok(priority.previousElementSibling.contains(ticket));
+      }
+      if (issueId === "API-184") assert.ok(priority);
+      if (issueId === "MOB-92" || issueId === "INF-63") {
+        assert.equal(priority, null);
+      }
+      assert.ok(
+        Array.from(card.querySelectorAll(".dn-base-ui-badge")).every(
+          (badge) => !["High", "Normal", "Low"].includes(badge.textContent),
+        ),
+      );
+      const metadata = card.querySelector(".kanban-card-meta");
+      assert.equal(
+        metadata
+          .querySelector(".dn-base-ui-avatar")
+          .getAttribute("data-dn-size"),
+        "2xs",
+      );
+      for (const item of metadata.querySelectorAll(
+        ".dn-base-ui-text, .dn-base-ui-badge",
+      )) {
+        assert.equal(item.getAttribute("data-dn-emphasis"), "ghost-tertiary");
+      }
       assert.ok(
         !card.textContent.includes(column.querySelector("h2").textContent),
       );
@@ -571,10 +628,12 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
   );
   assert.doesNotMatch(board.textContent, /WIP \d+\/\d+/);
   const summary = document.querySelector('[aria-label="Board summary"]');
-  const headingRow = summary.previousElementSibling;
+  const headingRow = breadcrumb.parentElement;
   assert.equal(headingRow.getAttribute("data-dn-justify"), "between");
-  assert.equal(headingRow.firstElementChild.tagName, "H1");
+  assert.equal(headingRow.firstElementChild, breadcrumb);
   assert.equal(headingRow.lastElementChild, actions);
+  assert.equal(filters.nextElementSibling, summary);
+  assert.equal(summary.getAttribute("data-dn-justify"), "end");
   assert.deepEqual(
     Array.from(
       summary.querySelectorAll(".dn-base-ui-badge"),
@@ -1218,10 +1277,11 @@ test("design editor groups its controls around a single landscape frame", () => 
   const avatar = inspector.querySelector(".dn-base-ui-avatar");
   assert.equal(avatar?.getAttribute("data-dn-size"), "sm");
   assert.equal(avatar.getAttribute("aria-label"), "Sam Pierce Lolla");
-  const share = avatar.nextElementSibling;
-  assert.equal(share.textContent, "Share");
-  const publish = share.nextElementSibling;
+  assert.equal(avatar.nextElementSibling, null);
+  const publish = avatar.previousElementSibling;
   assert.equal(publish.textContent, "Publish");
+  const share = publish.previousElementSibling;
+  assert.equal(share.textContent, "Share");
   assert.equal(publish.getAttribute("data-dn-emphasis"), "primary");
   assert.ok(publish.querySelector("svg"));
   const sections = Array.from(
@@ -1553,10 +1613,9 @@ test("planting console keeps its field, readings, and blocked row private and st
     15,
   );
   assert.ok(rows.querySelector('[aria-label="Row 7, blocked"]'));
-  assert.match(
-    console.querySelector('[aria-label="Seed system"] [role="status"]')
-      .textContent,
-    /Row 7 blocked/,
+  assert.equal(
+    console.querySelector('[aria-label="Seed system"] [role="status"]'),
+    null,
   );
   assert.equal(console.querySelectorAll("video, iframe").length, 0);
   assert.equal(console.querySelectorAll("img").length, 1);
@@ -1574,15 +1633,12 @@ test("planting console keeps its field, readings, and blocked row private and st
   );
 });
 
-test("employee directory remains a secret example with direct internal lookup", () => {
+test("employee directory is available through public and internal lookups", () => {
   const employeeDirectory = examplesModule.getExampleById("employee-directory");
-  assert.equal(employeeDirectory.secret, true);
+  assert.equal(employeeDirectory.title, "Employee directory");
   assert.equal(
     examplesModule.getPublicExampleById("employee-directory"),
-    undefined,
+    employeeDirectory,
   );
-  assert.equal(
-    examplesModule.publicExamples.includes(employeeDirectory),
-    false,
-  );
+  assert.equal(examplesModule.publicExamples.includes(employeeDirectory), true);
 });
