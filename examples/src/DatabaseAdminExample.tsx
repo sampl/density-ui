@@ -37,6 +37,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
+import "./example-app-root.css";
 
 function createTableItem(
   id: string,
@@ -348,7 +349,15 @@ export default function DatabaseAdminExample() {
   }
 
   return (
-    <Panel border="border" gap="none" padding={false} style={styles.shell}>
+    <View
+      className="example-app-root"
+      layout="grid"
+      depth="1"
+      border="border"
+      gap="none"
+      padding={false}
+      style={styles.shell}
+    >
       <Toolbar
         aria-label="Database views"
         orientation="vertical"
@@ -724,16 +733,13 @@ export default function DatabaseAdminExample() {
           </Panel>
         </aside>
       </View>
-    </Panel>
+    </View>
   );
 }
 
 // Keep native main/aside landmarks and form semantics alongside layout components.
 const styles = {
   shell: {
-    display: "grid",
-    aspectRatio: "16 / 9",
-    minHeight: "35rem",
     gridTemplateAreas: '"rail header" "rail workspace"',
     gridTemplateColumns: "3rem minmax(0, 1fr)",
     gridTemplateRows: "auto minmax(0, 1fr)",
@@ -773,6 +779,7 @@ const styles = {
   globalNavigation: {
     borderRight: "1px solid var(--dn-color-border)",
     gridArea: "rail",
+    overflow: "auto",
   },
   sidebar: {
     display: "grid",

@@ -44,6 +44,7 @@ import {
 } from "lucide-react";
 import { useId, type ReactNode } from "react";
 import "./spatial-examples.css";
+import "./example-app-root.css";
 
 function LayerLock({ layer }: { layer: string }) {
   return (
@@ -362,12 +363,13 @@ export default function DesignEditorExample() {
   const exportLabelId = useId();
 
   return (
-    <Panel
+    <View
       aria-label="Design editor example"
       border="border"
+      depth="1"
       padding={false}
       gap="none"
-      className="design-example-shell"
+      className="example-app-root design-example-shell"
     >
       <View className="design-example-workspace" padding={false} gap="none">
         <Panel
@@ -814,6 +816,6 @@ export default function DesignEditorExample() {
           </Panel>
         </Panel>
       </View>
-    </Panel>
+    </View>
   );
 }

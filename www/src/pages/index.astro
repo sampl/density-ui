@@ -65,6 +65,7 @@ import geminiLogoUrl from "@/components/website/logos/Gemini.svg?url";
         disableInteractions
         previewHref="/examples/stock-trading-tool/"
         colorMode="dark"
+        frame="fixed"
       >
         <ExampleRenderer id="stock-trading-tool" hydrate />
       </InteractiveExampleWrapper>
@@ -166,7 +167,8 @@ import geminiLogoUrl from "@/components/website/logos/Gemini.svg?url";
 
   .homepage-example {
     margin-top: clamp(32px, 5vw, 56px);
-    aspect-ratio: 16 / 9;
+    --www-example-aspect-ratio: 16 / 9;
+    aspect-ratio: var(--www-example-aspect-ratio);
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 8px;

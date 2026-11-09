@@ -32,6 +32,7 @@ import gmailIcon from "./assets/browser/gmail.ico?url";
 import nyc311Icon from "./assets/browser/nyc-311.ico?url";
 import "./web-browser.css";
 import "./document-tabs.css";
+import "./example-app-root.css";
 
 const siteArtwork = {
   notes: <path d="M5 5h10v2H7v2h6v2H7v4H5z" />,
@@ -126,7 +127,7 @@ export default function WebBrowserExample() {
       aria-label="Web browser example"
       role="region"
       padding={false}
-      className="web-browser"
+      className="example-app-root web-browser"
       depth="2"
       osControls="mac"
       header={

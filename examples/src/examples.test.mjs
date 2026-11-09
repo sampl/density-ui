@@ -15,6 +15,28 @@ import ContentDashboardExample from "./ContentDashboardExample";
 import DawExample from "./DawExample";
 import IdeExample from "./IdeExample";
 
+test.each([
+  ["code-editor-ide", "IDE command example", "window"],
+  ["stock-trading-tool", "Trading terminal example", "grid"],
+  ["employee-directory", "Employee directory example", "grid"],
+])("%s renders one app root ready for host sizing", (id, label, layout) => {
+  const { component: Example } = examplesModule.getExampleById(id);
+  const dom = new JSDOM(renderToStaticMarkup(createElement(Example)));
+  const { document } = dom.window;
+  assert.equal(document.body.children.length, 1);
+  const root = document.body.firstElementChild;
+  assert.equal(root.getAttribute("aria-label"), label);
+  assert.ok(root.classList.contains("example-app-root"));
+  assert.equal(root.style.aspectRatio, "");
+  assert.equal(root.style.height, "");
+  if (layout === "window") {
+    assert.ok(root.classList.contains("dn-base-ui-window"));
+  } else {
+    assert.equal(root.getAttribute("data-dn-layout"), layout);
+  }
+  dom.window.close();
+});
+
 test("public examples expose their comparable products in editorial order", () => {
   assert.deepEqual(
     Object.fromEntries(
@@ -137,7 +159,7 @@ test("home automation shows climate, fixed light states, and simulated room pres
   const homeStatus = document.querySelector(
     '[role="group"][aria-label="Home status"]',
   );
-  assert.equal(shell.firstElementChild, sidebar);
+  assert.equal(shell.firstElementChild.firstElementChild, sidebar);
   assert.equal(homeStatus.parentElement, shell.lastElementChild);
   const [statusStart, statusEnd] = homeStatus.children;
   assert.equal(homeStatus.children.length, 2);
@@ -1055,7 +1077,7 @@ test("examples retain named controls and semantic content", () => {
   const content = markupFor("content-dashboard-cms");
   assert.match(
     content,
-    /<section[^>]*aria-label="Content dashboard CMS example"/,
+    /<div[^>]*aria-label="Content dashboard CMS example"[^>]*role="region"/,
   );
   assert.match(content, /aria-label="Search articles"/);
   assert.match(content, /<main[ >]/);

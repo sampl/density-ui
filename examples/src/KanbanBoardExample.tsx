@@ -39,6 +39,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useId } from "react";
+import "./example-app-root.css";
 
 const projects = {
   API: { name: "API gateway", icon: Server },
@@ -863,9 +864,10 @@ export default function KanbanBoardExample() {
   const blocked = issues.filter((issue) => issue.blocked).length;
 
   return (
-    <Panel
+    <View
       aria-label="Software project Kanban example"
-      className="kanban-example"
+      className="example-app-root kanban-example"
+      depth="1"
       border="border"
       gap="none"
       orientation="horizontal"
@@ -959,6 +961,6 @@ export default function KanbanBoardExample() {
           </View>
         </ScrollArea>
       </Panel>
-    </Panel>
+    </View>
   );
 }

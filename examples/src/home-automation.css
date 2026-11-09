@@ -1,9 +1,11 @@
 .home-automation-shell {
-  display: grid;
-  grid-template-columns: 13rem minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
-  aspect-ratio: 16 / 9;
+  grid-template-rows: minmax(0, 1fr) auto;
   container: home-automation / inline-size;
+}
+
+.home-automation-workspace {
+  grid-template-columns: 13rem minmax(0, 1fr);
+  overflow: auto;
 }
 
 .home-automation-status-bar {
@@ -235,11 +237,9 @@
   }
 }
 
-@media (max-width: 620px) {
-  .home-automation-shell {
+@container home-automation (width <= 620px) {
+  .home-automation-workspace {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto;
-    aspect-ratio: auto;
   }
 
   .home-automation-sidebar {

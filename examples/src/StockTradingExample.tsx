@@ -26,6 +26,7 @@ import {
 import asterLabsPriceSeries from "./data/aster-labs-price-series.json";
 import asterLabsVolumeSeries from "./data/aster-labs-volume-series.json";
 import tickerSparklines from "./data/ticker-sparklines.json";
+import "./example-app-root.css";
 import "./stock-trading.css";
 
 const tickerSparklineData: Record<
@@ -139,290 +140,269 @@ const terminalTabs = [
 
 export default function StockTradingExample() {
   return (
-    <Panel border="border" className="stock-trading" gap="none" padding={false}>
+    <View
+      role="region"
+      layout="grid"
+      padding={false}
+      gap="none"
+      className="example-app-root stock-trading"
+      aria-label="Trading terminal example"
+    >
+      <Panel border="border" depth="3" padding={false}>
+        <Marquee
+          aria-label="Stock ticker"
+          className="stock-trading-ticker"
+          speed={40}
+        >
+          {watchList.map(({ symbol, price, change }) => (
+            <span key={symbol} className="stock-trading-ticker-item">
+              <Text size="sm">{symbol}</Text>
+              <Stat size="sm" monospace value={price} />
+              <Stat
+                size="sm"
+                monospace
+                color={change.startsWith("+") ? "success" : "destructive"}
+                value={change}
+              />
+            </span>
+          ))}
+        </Marquee>
+      </Panel>
+      <header>
+        <Toolbar
+          aria-label="Trading toolbar"
+          className="stock-trading-toolbar"
+          border="border"
+          depth="3"
+          size="sm"
+          childrenStart={
+            <Navigation
+              aria-label="Terminal navigation"
+              activeId="overview"
+              items={terminalTabs}
+            />
+          }
+          childrenEnd={
+            <>
+              <Button type="button" size="sm" emphasis="ghost-primary">
+                Export
+              </Button>
+              <Button type="button" size="sm" emphasis="ghost-primary">
+                Deposit
+              </Button>
+              <Button type="button" size="sm" emphasis="primary">
+                New order
+              </Button>
+              <Avatar
+                alt="Jordan Lee"
+                fallback="JL"
+                size="sm"
+                src={examplePortraits[3].src}
+              />
+            </>
+          }
+        />
+      </header>
       <View
-        role="region"
         layout="grid"
         padding={false}
         gap="none"
-        className="stock-trading-shell"
-        aria-label="Trading terminal example"
+        className="stock-trading-workspace"
       >
-        <Panel border="border" depth="3" padding={false}>
-          <Marquee
-            aria-label="Stock ticker"
-            className="stock-trading-ticker"
-            speed={40}
-          >
-            {watchList.map(({ symbol, price, change }) => (
-              <span key={symbol} className="stock-trading-ticker-item">
-                <Text size="sm">{symbol}</Text>
-                <Stat size="sm" monospace value={price} />
-                <Stat
-                  size="sm"
-                  monospace
-                  color={change.startsWith("+") ? "success" : "destructive"}
-                  value={change}
-                />
-              </span>
-            ))}
-          </Marquee>
+        <Panel
+          aria-label="Watch list"
+          border="border"
+          className="stock-trading-watch-list"
+          depth="2"
+          padding={false}
+          role="complementary"
+          scroll
+        >
+          <View className="stock-trading-watch-list-content" padding>
+            <Table
+              columns={watchListColumns}
+              rows={watchListRows}
+              size="sm"
+              dividers
+              hover={true}
+            />
+          </View>
         </Panel>
-        <header>
-          <Toolbar
-            aria-label="Trading toolbar"
-            className="stock-trading-toolbar"
-            border="border"
-            depth="3"
-            size="sm"
-            childrenStart={
-              <Navigation
-                aria-label="Terminal navigation"
-                activeId="overview"
-                items={terminalTabs}
-              />
-            }
-            childrenEnd={
-              <>
-                <Button type="button" size="sm" emphasis="ghost-primary">
-                  Export
-                </Button>
-                <Button type="button" size="sm" emphasis="ghost-primary">
-                  Deposit
-                </Button>
-                <Button type="button" size="sm" emphasis="primary">
-                  New order
-                </Button>
-                <Avatar
-                  alt="Jordan Lee"
-                  fallback="JL"
-                  size="sm"
-                  src={examplePortraits[3].src}
-                />
-              </>
-            }
-          />
-        </header>
         <View
+          role="main"
           layout="grid"
           padding={false}
           gap="none"
-          className="stock-trading-workspace"
+          className="stock-trading-main"
         >
           <Panel
-            aria-label="Watch list"
+            gap="none"
+            style={styles.chartCard}
+            aria-label="Aster Labs price chart"
             border="border"
-            className="stock-trading-watch-list"
             depth="2"
-            padding={false}
-            role="complementary"
-            scroll
           >
-            <View className="stock-trading-watch-list-content" padding>
-              <Table
-                columns={watchListColumns}
-                rows={watchListRows}
-                size="sm"
-                dividers
-                hover={true}
-              />
+            <View layout="grid" padding={false} style={styles.chartCardContent}>
+              <View
+                layout="flex"
+                orientation="horizontal"
+                align="start"
+                justify="between"
+                gap="3xl"
+                padding={false}
+                style={styles.chartHeader}
+              >
+                <Stat
+                  monospace
+                  label="Aster Labs"
+                  orientation="vertical"
+                  size="3xl"
+                  value="$184.20"
+                />
+                <View
+                  layout="grid"
+                  gap="2xs"
+                  padding={false}
+                  style={styles.chartMeta}
+                >
+                  <Stat
+                    color="success"
+                    monospace
+                    size="sm"
+                    label="Today"
+                    value="+2.56"
+                    unit="%"
+                  />
+                </View>
+              </View>
+              <View
+                layout="grid"
+                gap="xl"
+                padding={false}
+                style={styles.chartStack}
+              >
+                <AreaChart
+                  aria-label="Aster Labs intraday price"
+                  color="positive"
+                  data={asterLabsPriceSeries}
+                  animate
+                  size="xs"
+                  emphasis="secondary"
+                  height={280}
+                  style={styles.primaryChart}
+                  yDomain="data"
+                />
+                <BarChart
+                  aria-label="Aster Labs intraday volume"
+                  color="chart-2"
+                  data={asterLabsVolumeSeries}
+                  animate
+                  height={80}
+                  showXAxisLabels={false}
+                  size="xs"
+                  emphasis="secondary"
+                />
+              </View>
             </View>
+            <Fade depth="2" direction="fade-out-bottom" />
           </Panel>
           <View
-            role="main"
             layout="grid"
             padding={false}
             gap="none"
-            className="stock-trading-main"
+            className="stock-trading-widgets"
           >
-            <Panel
-              gap="none"
-              style={styles.chartCard}
-              aria-label="Aster Labs price chart"
-              border="border"
-              depth="2"
-            >
-              <View
-                layout="grid"
-                padding={false}
-                style={styles.chartCardContent}
-              >
+            <form aria-label="Order ticket">
+              <Panel border="border" depth="2" className="stock-trading-widget">
                 <View
-                  layout="flex"
-                  orientation="horizontal"
-                  align="start"
-                  justify="between"
-                  gap="3xl"
+                  className="stock-trading-order-fields"
+                  layout="grid"
                   padding={false}
-                  style={styles.chartHeader}
                 >
-                  <Stat
-                    monospace
-                    label="Aster Labs"
-                    orientation="vertical"
-                    size="3xl"
-                    value="$184.20"
+                  <Input aria-label="Date" label="Date" type="date" />
+                  <Input
+                    aria-label="Quantity"
+                    defaultValue="25"
+                    label="Quantity"
                   />
-                  <View
-                    layout="grid"
-                    gap="2xs"
-                    padding={false}
-                    style={styles.chartMeta}
-                  >
-                    <Stat
-                      color="success"
-                      monospace
-                      size="sm"
-                      label="Today"
-                      value="+2.56"
-                      unit="%"
-                    />
-                  </View>
                 </View>
                 <View
                   layout="grid"
                   gap="xl"
                   padding={false}
-                  style={styles.chartStack}
+                  style={styles.actions}
                 >
-                  <AreaChart
-                    aria-label="Aster Labs intraday price"
-                    color="positive"
-                    data={asterLabsPriceSeries}
-                    animate
-                    size="xs"
-                    emphasis="secondary"
-                    height={280}
-                    style={styles.primaryChart}
-                    yDomain="data"
-                  />
-                  <BarChart
-                    aria-label="Aster Labs intraday volume"
-                    color="chart-2"
-                    data={asterLabsVolumeSeries}
-                    animate
-                    height={80}
-                    showXAxisLabels={false}
-                    size="xs"
-                    emphasis="secondary"
-                  />
+                  <Button type="button" emphasis="secondary">
+                    Buy
+                  </Button>
+                  <Button type="button" emphasis="secondary">
+                    Sell
+                  </Button>
                 </View>
-              </View>
-              <Fade depth="2" direction="fade-out-bottom" />
-            </Panel>
-            <View
-              layout="grid"
-              padding={false}
-              gap="none"
-              className="stock-trading-widgets"
-            >
-              <form aria-label="Order ticket">
-                <Panel
-                  border="border"
-                  depth="2"
-                  className="stock-trading-widget"
+              </Panel>
+            </form>
+            <section aria-label="Breaking">
+              <Panel
+                border="border"
+                depth="2"
+                className="stock-trading-widget"
+                style={styles.newsCard}
+              >
+                <Text as="strong" size="sm">
+                  Aster expands data center routing deal
+                </Text>
+                <Text
+                  as="p"
+                  emphasis="secondary"
+                  size="sm"
+                  style={styles.newsCopy}
                 >
-                  <View
-                    className="stock-trading-order-fields"
-                    layout="grid"
-                    padding={false}
-                  >
-                    <Input aria-label="Date" label="Date" type="date" />
-                    <Input
-                      aria-label="Quantity"
-                      defaultValue="25"
-                      label="Quantity"
-                    />
-                  </View>
-                  <View
-                    layout="grid"
-                    gap="xl"
-                    padding={false}
-                    style={styles.actions}
-                  >
-                    <Button type="button" emphasis="secondary">
-                      Buy
-                    </Button>
-                    <Button type="button" emphasis="secondary">
-                      Sell
-                    </Button>
-                  </View>
-                </Panel>
-              </form>
-              <section aria-label="Breaking">
-                <Panel
-                  border="border"
+                  Aster Labs shares moved higher in early trading after
+                  announcing a three-year routing contract with a major cloud
+                  infrastructure buyer. Analysts cited improving margins and
+                  stronger recurring revenue visibility.
+                </Text>
+                <Fade
                   depth="2"
-                  className="stock-trading-widget"
-                  style={styles.newsCard}
+                  direction="fade-out-bottom"
+                  style={styles.newsFade}
                 >
-                  <Text as="strong" size="sm">
-                    Aster expands data center routing deal
-                  </Text>
-                  <Text
-                    as="p"
-                    emphasis="secondary"
-                    size="sm"
-                    style={styles.newsCopy}
-                  >
-                    Aster Labs shares moved higher in early trading after
-                    announcing a three-year routing contract with a major cloud
-                    infrastructure buyer. Analysts cited improving margins and
-                    stronger recurring revenue visibility.
-                  </Text>
-                  <Fade
-                    depth="2"
-                    direction="fade-out-bottom"
-                    style={styles.newsFade}
-                  >
-                    <div style={styles.newsFadeContent}>
-                      <Button type="button" emphasis="secondary" size="sm">
-                        Read more
-                      </Button>
-                    </div>
-                  </Fade>
-                </Panel>
-              </section>
-            </View>
+                  <div style={styles.newsFadeContent}>
+                    <Button type="button" emphasis="secondary" size="sm">
+                      Read more
+                    </Button>
+                  </div>
+                </Fade>
+              </Panel>
+            </section>
           </View>
         </View>
-        <Panel padding={false} border="border" emphasis="ghost-tertiary">
-          <Toolbar
-            aria-label="Trading status"
-            className="stock-trading-toolbar"
-            size="sm"
-            padding={true}
-            childrenStart={<Text size="xs">Connected</Text>}
-            childrenEnd={
+      </View>
+      <Panel padding={false} border="border" emphasis="ghost-tertiary">
+        <Toolbar
+          aria-label="Trading status"
+          className="stock-trading-toolbar"
+          size="sm"
+          padding={true}
+          childrenStart={<Text size="xs">Connected</Text>}
+          childrenEnd={
+            <Stat monospace size="sm" label="Risk usage" value="31" unit="%" />
+          }
+          childrenMiddle={
+            <>
               <Stat
                 monospace
                 size="sm"
-                label="Risk usage"
-                value="31"
-                unit="%"
+                label="NYSE delayed"
+                value="15"
+                unit="ms"
               />
-            }
-            childrenMiddle={
-              <>
-                <Stat
-                  monospace
-                  size="sm"
-                  label="NYSE delayed"
-                  value="15"
-                  unit="ms"
-                />
-                <Stat
-                  monospace
-                  size="sm"
-                  label="Buying power"
-                  value="$48,120"
-                />
-              </>
-            }
-          />
-        </Panel>
-      </View>
-    </Panel>
+              <Stat monospace size="sm" label="Buying power" value="$48,120" />
+            </>
+          }
+        />
+      </Panel>
+    </View>
   );
 }
 
@@ -446,7 +426,6 @@ const styles = {
     paddingBottom: "0.75rem",
   },
   chartCard: {
-    minHeight: 0,
     position: "relative",
   },
   chartCardContent: {

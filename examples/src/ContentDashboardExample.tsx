@@ -14,6 +14,7 @@ import {
   Text,
 } from "density-ui/react";
 import { Download, Globe, Plus } from "lucide-react";
+import "./example-app-root.css";
 
 const articles = [
   { title: "Homepage refresh", status: "Review", owner: "Mira", time: "10:24" },
@@ -80,247 +81,247 @@ const contentTabs = [
 
 export default function ContentDashboardExample() {
   return (
-    <Panel border="border" gap="none" padding={false}>
-      <section style={styles.shell} aria-label="Content dashboard CMS example">
-        <header style={styles.topBar}>
-          <Toolbar
-            aria-label="Content toolbar"
-            role="group"
-            depth="1"
-            size="sm"
-            childrenStart={
-              <Navigation
-                aria-label="Content sections"
-                activeId="articles"
-                items={contentTabs}
-              />
-            }
-            childrenEnd={
+    <View
+      aria-label="Content dashboard CMS example"
+      role="region"
+      className="example-app-root"
+      layout="grid"
+      depth="1"
+      border="border"
+      gap="none"
+      padding={false}
+      style={styles.shell}
+    >
+      <header style={styles.topBar}>
+        <Toolbar
+          aria-label="Content toolbar"
+          role="group"
+          depth="1"
+          size="sm"
+          childrenStart={
+            <Navigation
+              aria-label="Content sections"
+              activeId="articles"
+              items={contentTabs}
+            />
+          }
+          childrenEnd={
+            <View
+              align="center"
+              gap="sm"
+              orientation="horizontal"
+              padding={false}
+            >
+              <Button type="button" size="sm" emphasis="secondary">
+                <Download aria-hidden="true" size={14} strokeWidth={1.75} />
+                Export
+              </Button>
+              <Button type="button" size="sm" emphasis="primary">
+                <Globe aria-hidden="true" size={14} strokeWidth={1.75} />
+                Publish
+              </Button>
+            </View>
+          }
+        />
+      </header>
+      <View layout="grid" padding={false} gap="none" style={styles.workspace}>
+        <Panel
+          style={styles.articleSidebar}
+          aria-label="Articles"
+          role="complementary"
+          depth="2"
+          padding={false}
+        >
+          <header style={styles.articleSidebarHeader}>
+            <View layout="grid" gap="xl" padding={false}>
               <View
                 align="center"
                 gap="sm"
                 orientation="horizontal"
                 padding={false}
               >
-                <Button type="button" size="sm" emphasis="secondary">
-                  <Download aria-hidden="true" size={14} strokeWidth={1.75} />
-                  Export
-                </Button>
-                <Button type="button" size="sm" emphasis="primary">
-                  <Globe aria-hidden="true" size={14} strokeWidth={1.75} />
-                  Publish
-                </Button>
-              </View>
-            }
-          />
-        </header>
-        <View layout="grid" padding={false} gap="none" style={styles.workspace}>
-          <Panel
-            style={styles.articleSidebar}
-            aria-label="Articles"
-            role="complementary"
-            depth="2"
-            padding={false}
-          >
-            <header style={styles.articleSidebarHeader}>
-              <View layout="grid" gap="xl" padding={false}>
-                <View
-                  align="center"
-                  gap="sm"
-                  orientation="horizontal"
-                  padding={false}
-                >
-                  <Panel depth="1" padding={false} style={styles.articleSearch}>
-                    <Input
-                      aria-label="Search articles"
-                      emphasis="secondary"
-                      placeholder="Search..."
-                      size="md"
-                      style={styles.articleSearchInput}
-                    />
-                  </Panel>
-                  <Button
-                    type="button"
-                    aria-label="Add article"
-                    emphasis="ghost-primary"
+                <Panel depth="1" padding={false} style={styles.articleSearch}>
+                  <Input
+                    aria-label="Search articles"
+                    emphasis="secondary"
+                    placeholder="Search..."
                     size="md"
-                    square
-                  >
-                    <Plus aria-hidden="true" size={14} strokeWidth={1.75} />
-                  </Button>
-                </View>
+                    style={styles.articleSearchInput}
+                  />
+                </Panel>
+                <Button
+                  type="button"
+                  aria-label="Add article"
+                  emphasis="ghost-primary"
+                  size="md"
+                  square
+                >
+                  <Plus aria-hidden="true" size={14} strokeWidth={1.75} />
+                </Button>
               </View>
-            </header>
-            <Panel scroll style={styles.articleList}>
-              <View orientation="vertical" gap="xl" padding={false}>
-                {articles.map((article, index) => (
-                  <ListItem
-                    key={article.title}
-                    as="button"
-                    type="button"
-                    title={article.title}
-                    subtitle={`${article.status} · ${article.owner} · Updated ${article.time}`}
-                    depth={index === 0 ? "3" : undefined}
+            </View>
+          </header>
+          <Panel scroll style={styles.articleList}>
+            <View orientation="vertical" gap="xl" padding={false}>
+              {articles.map((article, index) => (
+                <ListItem
+                  key={article.title}
+                  as="button"
+                  type="button"
+                  title={article.title}
+                  subtitle={`${article.status} · ${article.owner} · Updated ${article.time}`}
+                  depth={index === 0 ? "3" : undefined}
+                />
+              ))}
+            </View>
+          </Panel>
+        </Panel>
+        <main style={styles.main}>
+          <header style={styles.editorHeader}>
+            <Text as="strong" size="sm">
+              Edit article
+            </Text>
+            <View
+              layout="grid"
+              gap="xl"
+              padding={false}
+              style={styles.headerActions}
+            >
+              <Button type="button">Cancel</Button>
+              <Button type="button" emphasis="primary">
+                Save
+              </Button>
+            </View>
+          </header>
+          <ScrollArea>
+            <form style={styles.form}>
+              <Panel orientation="vertical" size="sm" gap="3xl" padding={false}>
+                {fields.map((field) => (
+                  <Input
+                    key={field.label}
+                    label={field.label}
+                    defaultValue={field.value}
+                    size="md"
                   />
                 ))}
-              </View>
-            </Panel>
-          </Panel>
-          <main style={styles.main}>
-            <header style={styles.editorHeader}>
-              <Text as="strong" size="sm">
-                Edit article
-              </Text>
-              <View
-                layout="grid"
-                gap="xl"
-                padding={false}
-                style={styles.headerActions}
-              >
-                <Button type="button">Cancel</Button>
-                <Button type="button" emphasis="primary">
-                  Save
-                </Button>
-              </View>
-            </header>
-            <ScrollArea>
-              <form style={styles.form}>
-                <Panel
-                  orientation="vertical"
-                  size="sm"
-                  gap="3xl"
-                  padding={false}
-                >
-                  {fields.map((field) => (
-                    <Input
-                      key={field.label}
-                      label={field.label}
-                      defaultValue={field.value}
-                      size="md"
-                    />
-                  ))}
-                  <Textarea
-                    label="Subtitle"
-                    size="md"
-                    defaultValue="A compact refresh to help teams publish sharper launch content without leaving the CMS."
-                    style={styles.shortTextArea}
-                  />
-                  <Textarea
-                    label="Body"
-                    size="md"
-                    defaultValue={`The homepage refresh tightens the story around dense, professional tools for product teams.\n\nThis draft updates the lead section, reorganizes proof points, and adds a clearer path from examples into documentation.`}
-                    style={styles.bodyTextArea}
-                  />
-                  <label style={styles.thumbnailField}>
-                    <Text emphasis="secondary" size="xs">
-                      Thumbnail
-                    </Text>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      style={styles.fileInput}
-                    />
-                  </label>
-                </Panel>
-              </form>
-            </ScrollArea>
-          </main>
-          <Panel
-            style={styles.previewPanel}
-            aria-label="Article preview"
-            role="complementary"
-            depth="3"
-            padding={false}
-          >
-            <header style={styles.previewHeader}>
-              <Text as="strong" size="sm">
-                Preview
-              </Text>
-            </header>
-            <ScrollArea>
-              <Content as="article" size="sm" style={styles.previewArticle}>
-                <h2>Homepage refresh</h2>
-                <p>
-                  A compact refresh to help teams publish sharper launch content
-                  without leaving the CMS.
-                </p>
-                <View
-                  align="center"
-                  gap="sm"
-                  orientation="horizontal"
-                  padding={false}
-                >
-                  <Avatar
-                    alt="Mira Chen"
-                    fallback="MC"
-                    size="sm"
-                    src={examplePortraits[4].src}
-                  />
-                  <span>
-                    <strong>Mira Chen</strong>
-                    <br />
-                    <Text emphasis="secondary">Content strategist</Text>
-                  </span>
-                </View>
-                <img
-                  src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80"
-                  alt=""
-                  style={styles.previewImage}
+                <Textarea
+                  label="Subtitle"
+                  size="md"
+                  defaultValue="A compact refresh to help teams publish sharper launch content without leaving the CMS."
+                  style={styles.shortTextArea}
                 />
-                <p>
-                  The homepage refresh tightens the story around dense,
-                  professional tools for product teams.
-                </p>
-                <p>
-                  This draft updates the lead section, reorganizes proof points,
-                  and adds a clearer path from examples into documentation.
-                </p>
-                <h3>What is changing</h3>
-                <p>
-                  The new structure leads with the product promise, follows with
-                  practical examples, and gives visitors a faster route to the
-                  documentation they need.
-                </p>
-                <h3>Why it matters</h3>
-                <p>
-                  Clearer hierarchy helps product teams understand the value of
-                  the system before they choose a component or start an
-                  implementation.
-                </p>
-              </Content>
-            </ScrollArea>
-          </Panel>
-        </View>
-        <Panel padding={false} border="border" emphasis="ghost-tertiary">
-          <Toolbar
-            aria-label="Content dashboard status"
-            size="sm"
-            padding={true}
-            childrenStart={<Text size="xs">Connected</Text>}
-            childrenEnd={<Text size="xs">Production preview ready</Text>}
-            childrenMiddle={
-              <>
-                <Text size="xs">4 unpublished edits</Text>
-                <Text aria-hidden="true" size="xs">
-                  ·
-                </Text>
-                <Text size="xs">Last sync 10:24 AM</Text>
-              </>
-            }
-          />
+                <Textarea
+                  label="Body"
+                  size="md"
+                  defaultValue={`The homepage refresh tightens the story around dense, professional tools for product teams.\n\nThis draft updates the lead section, reorganizes proof points, and adds a clearer path from examples into documentation.`}
+                  style={styles.bodyTextArea}
+                />
+                <label style={styles.thumbnailField}>
+                  <Text emphasis="secondary" size="xs">
+                    Thumbnail
+                  </Text>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    style={styles.fileInput}
+                  />
+                </label>
+              </Panel>
+            </form>
+          </ScrollArea>
+        </main>
+        <Panel
+          style={styles.previewPanel}
+          aria-label="Article preview"
+          role="complementary"
+          depth="3"
+          padding={false}
+        >
+          <header style={styles.previewHeader}>
+            <Text as="strong" size="sm">
+              Preview
+            </Text>
+          </header>
+          <ScrollArea>
+            <Content as="article" size="sm" style={styles.previewArticle}>
+              <h2>Homepage refresh</h2>
+              <p>
+                A compact refresh to help teams publish sharper launch content
+                without leaving the CMS.
+              </p>
+              <View
+                align="center"
+                gap="sm"
+                orientation="horizontal"
+                padding={false}
+              >
+                <Avatar
+                  alt="Mira Chen"
+                  fallback="MC"
+                  size="sm"
+                  src={examplePortraits[4].src}
+                />
+                <span>
+                  <strong>Mira Chen</strong>
+                  <br />
+                  <Text emphasis="secondary">Content strategist</Text>
+                </span>
+              </View>
+              <img
+                src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80"
+                alt=""
+                style={styles.previewImage}
+              />
+              <p>
+                The homepage refresh tightens the story around dense,
+                professional tools for product teams.
+              </p>
+              <p>
+                This draft updates the lead section, reorganizes proof points,
+                and adds a clearer path from examples into documentation.
+              </p>
+              <h3>What is changing</h3>
+              <p>
+                The new structure leads with the product promise, follows with
+                practical examples, and gives visitors a faster route to the
+                documentation they need.
+              </p>
+              <h3>Why it matters</h3>
+              <p>
+                Clearer hierarchy helps product teams understand the value of
+                the system before they choose a component or start an
+                implementation.
+              </p>
+            </Content>
+          </ScrollArea>
         </Panel>
-      </section>
-    </Panel>
+      </View>
+      <Panel padding={false} border="border" emphasis="ghost-tertiary">
+        <Toolbar
+          aria-label="Content dashboard status"
+          size="sm"
+          padding={true}
+          childrenStart={<Text size="xs">Connected</Text>}
+          childrenEnd={<Text size="xs">Production preview ready</Text>}
+          childrenMiddle={
+            <>
+              <Text size="xs">4 unpublished edits</Text>
+              <Text aria-hidden="true" size="xs">
+                ·
+              </Text>
+              <Text size="xs">Last sync 10:24 AM</Text>
+            </>
+          }
+        />
+      </Panel>
+    </View>
   );
 }
 
 // Native landmarks and the file label keep their semantic tags; layout components render div elements.
 const styles = {
   shell: {
-    display: "grid",
-    gridTemplateRows: "auto 1fr auto",
-    aspectRatio: "16 / 9",
-    width: "100%",
+    gridTemplateRows: "auto minmax(0, 1fr) auto",
     overflowX: "auto",
   },
   topBar: {

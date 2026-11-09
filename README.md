@@ -212,6 +212,8 @@ Packaging and delivery:
 Theme:
 
 - Resolve Modern's known contrast failures; consider whether fewer depth levels would simplify readable combinations.
+- Revisit semantic names for depth levels and consider `layer`, `surface`, or `elevation` as alternatives to `depth`.
+- Explore whether elevation should define a surface color together with its shadow, outline, or border.
 
 - Consider making each theme definition represent only one appearance instead of combining light and dark.
 - Add validation of partial overrides against a complete base theme.

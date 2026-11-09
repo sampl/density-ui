@@ -1,11 +1,12 @@
 .saas-login {
   container-type: inline-size;
+  overflow: auto;
 }
 
 .saas-login .saas-login-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  min-height: 42rem;
+  flex: 1 0 auto;
 }
 
 .saas-login .saas-login-auth,

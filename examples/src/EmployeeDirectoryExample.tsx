@@ -37,6 +37,7 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
+import "./example-app-root.css";
 import "./employee-directory.css";
 import { administratorPortrait, employeePortraits } from "./examplePortraits";
 
@@ -1047,340 +1048,329 @@ export default function EmployeeDirectoryExample() {
   ];
 
   return (
-    <Panel className="employee-directory-preview" padding={false} gap="md">
-      <Panel
-        aria-label="Employee directory example"
-        className="employee-directory"
-        border="border"
-        padding={false}
-        gap="none"
-      >
-        <Toolbar
-          className="employee-directory-top-bar"
-          aria-label="Directory toolbar"
-          childrenStart={<Text title>Employee directory</Text>}
-          childrenEnd={
-            <>
-              <Button
-                aria-label="Notifications"
-                square
-                emphasis="ghost-tertiary"
-              >
-                <Bell size={16} aria-hidden="true" />
-              </Button>
-              <Avatar
-                alt="Workspace administrator"
-                src={administratorPortrait.src}
-                fallback="JD"
-                size="sm"
-              />
-            </>
-          }
-        />
-        <Toolbar
-          className="employee-directory-rail"
-          role="navigation"
-          aria-label="Workspace navigation"
-          orientation="vertical"
-          size="sm"
-          childrenStart={
-            <>
-              <Separator />
-              <Button
-                aria-label="Employees"
-                title="Employees"
-                aria-current="page"
-                selected
-                size="xl"
-                square
-                emphasis="ghost-primary"
-              >
-                <Users size={20} aria-hidden="true" />
-              </Button>
-              <Button
-                aria-label="Organization"
-                title="Organization"
-                size="xl"
-                square
-                emphasis="ghost-primary"
-              >
-                <Building2 size={20} aria-hidden="true" />
-              </Button>
-              <Button
-                aria-label="Applications"
-                title="Applications"
-                size="xl"
-                square
-                emphasis="ghost-primary"
-              >
-                <AppWindow size={20} aria-hidden="true" />
-              </Button>
-              <Button
-                aria-label="Access"
-                title="Access"
-                size="xl"
-                square
-                emphasis="ghost-primary"
-              >
-                <KeyRound size={20} aria-hidden="true" />
-              </Button>
-              <Button
-                aria-label="Security"
-                title="Security"
-                size="xl"
-                square
-                emphasis="ghost-primary"
-              >
-                <ShieldCheck size={20} aria-hidden="true" />
-              </Button>
-              <Button
-                aria-label="Invitations"
-                title="Invitations"
-                size="xl"
-                square
-                emphasis="ghost-primary"
-              >
-                <Mail size={20} aria-hidden="true" />
-              </Button>
-              <Button
-                aria-label="Activity"
-                title="Activity"
-                size="xl"
-                square
-                emphasis="ghost-primary"
-              >
-                <Clock size={20} aria-hidden="true" />
-              </Button>
-            </>
-          }
-          childrenEnd={
+    <View
+      role="region"
+      aria-label="Employee directory example"
+      className="example-app-root employee-directory"
+      layout="grid"
+      padding={false}
+      gap="none"
+    >
+      <Toolbar
+        className="employee-directory-top-bar"
+        aria-label="Directory toolbar"
+        childrenStart={<Text title>Employee directory</Text>}
+        childrenEnd={
+          <>
+            <Button aria-label="Notifications" square emphasis="ghost-tertiary">
+              <Bell size={16} aria-hidden="true" />
+            </Button>
+            <Avatar
+              alt="Workspace administrator"
+              src={administratorPortrait.src}
+              fallback="JD"
+              size="sm"
+            />
+          </>
+        }
+      />
+      <Toolbar
+        className="employee-directory-rail"
+        role="navigation"
+        aria-label="Workspace navigation"
+        orientation="vertical"
+        size="sm"
+        childrenStart={
+          <>
+            <Separator />
             <Button
-              aria-label="Settings"
-              title="Settings"
+              aria-label="Employees"
+              title="Employees"
+              aria-current="page"
+              selected
               size="xl"
               square
               emphasis="ghost-primary"
             >
-              <Settings size={20} aria-hidden="true" />
+              <Users size={20} aria-hidden="true" />
             </Button>
-          }
-        />
-        <Panel className="employee-directory-main" padding={false} gap="none">
-          <Panel gap="lg" className="employee-directory-content">
-            <Toolbar
-              className="employee-directory-list-toolbar"
-              aria-label="Employee list controls"
-              padding={false}
-              childrenStart={
-                <ScrollArea
-                  orientation="horizontal"
-                  className="employee-directory-selection-scroll"
-                >
-                  {selectedRowIds.length === 0 ? (
+            <Button
+              aria-label="Organization"
+              title="Organization"
+              size="xl"
+              square
+              emphasis="ghost-primary"
+            >
+              <Building2 size={20} aria-hidden="true" />
+            </Button>
+            <Button
+              aria-label="Applications"
+              title="Applications"
+              size="xl"
+              square
+              emphasis="ghost-primary"
+            >
+              <AppWindow size={20} aria-hidden="true" />
+            </Button>
+            <Button
+              aria-label="Access"
+              title="Access"
+              size="xl"
+              square
+              emphasis="ghost-primary"
+            >
+              <KeyRound size={20} aria-hidden="true" />
+            </Button>
+            <Button
+              aria-label="Security"
+              title="Security"
+              size="xl"
+              square
+              emphasis="ghost-primary"
+            >
+              <ShieldCheck size={20} aria-hidden="true" />
+            </Button>
+            <Button
+              aria-label="Invitations"
+              title="Invitations"
+              size="xl"
+              square
+              emphasis="ghost-primary"
+            >
+              <Mail size={20} aria-hidden="true" />
+            </Button>
+            <Button
+              aria-label="Activity"
+              title="Activity"
+              size="xl"
+              square
+              emphasis="ghost-primary"
+            >
+              <Clock size={20} aria-hidden="true" />
+            </Button>
+          </>
+        }
+        childrenEnd={
+          <Button
+            aria-label="Settings"
+            title="Settings"
+            size="xl"
+            square
+            emphasis="ghost-primary"
+          >
+            <Settings size={20} aria-hidden="true" />
+          </Button>
+        }
+      />
+      <Panel className="employee-directory-main" padding={false} gap="none">
+        <Panel gap="lg" className="employee-directory-content">
+          <Toolbar
+            className="employee-directory-list-toolbar"
+            aria-label="Employee list controls"
+            padding={false}
+            childrenStart={
+              <ScrollArea
+                orientation="horizontal"
+                className="employee-directory-selection-scroll"
+              >
+                {selectedRowIds.length === 0 ? (
+                  <Text
+                    className="employee-directory-count"
+                    emphasis="secondary"
+                  >
+                    {employees.length} employees
+                  </Text>
+                ) : (
+                  <View
+                    className="employee-directory-bulk"
+                    orientation="horizontal"
+                    padding={false}
+                    gap="sm"
+                    align="center"
+                    aria-label="Selected employees"
+                  >
                     <Text
                       className="employee-directory-count"
-                      emphasis="secondary"
+                      emphasis="primary"
                     >
-                      {employees.length} employees
+                      {selectedRowIds.length} selected
                     </Text>
-                  ) : (
-                    <View
-                      className="employee-directory-bulk"
-                      orientation="horizontal"
-                      padding={false}
-                      gap="sm"
-                      align="center"
-                      aria-label="Selected employees"
+                    <Button
+                      emphasis="secondary"
+                      size="sm"
+                      onClick={() => setSelectedRowIds([])}
                     >
-                      <Text
-                        className="employee-directory-count"
-                        emphasis="primary"
-                      >
-                        {selectedRowIds.length} selected
-                      </Text>
-                      <Button
-                        emphasis="secondary"
-                        size="sm"
-                        onClick={() => setSelectedRowIds([])}
-                      >
-                        Clear selection
-                      </Button>
-                      <Button
-                        emphasis="secondary"
-                        size="sm"
-                        disabled={pendingSelection.length === 0}
-                        aria-label={`Resend invites (${pendingSelection.length})`}
-                        onClick={() => {
-                          pendingSelection.forEach(resend);
-                          notify(
-                            `Demo invites resent to ${pendingSelection.length} pending employees`,
-                          );
-                        }}
-                      >
-                        Resend invites <Badge>{pendingSelection.length}</Badge>
-                      </Button>
-                    </View>
-                  )}
-                </ScrollArea>
-              }
-              childrenEnd={
-                <Input
-                  type="search"
-                  aria-label="Search employees"
-                  placeholder="Search employees…"
-                  value={query}
-                  onValueChange={setQuery}
-                  childrenStart={<Search aria-hidden="true" size={16} />}
-                />
-              }
+                      Clear selection
+                    </Button>
+                    <Button
+                      emphasis="secondary"
+                      size="sm"
+                      disabled={pendingSelection.length === 0}
+                      aria-label={`Resend invites (${pendingSelection.length})`}
+                      onClick={() => {
+                        pendingSelection.forEach(resend);
+                        notify(
+                          `Demo invites resent to ${pendingSelection.length} pending employees`,
+                        );
+                      }}
+                    >
+                      Resend invites <Badge>{pendingSelection.length}</Badge>
+                    </Button>
+                  </View>
+                )}
+              </ScrollArea>
+            }
+            childrenEnd={
+              <Input
+                type="search"
+                aria-label="Search employees"
+                placeholder="Search employees…"
+                value={query}
+                onValueChange={setQuery}
+                childrenStart={<Search aria-hidden="true" size={16} />}
+              />
+            }
+          />
+          <Panel
+            padding={false}
+            gap="none"
+            className="employee-directory-workspace"
+            data-profile-open={profile ? "" : undefined}
+          >
+            <DataTable
+              rows={rows}
+              columns={columns}
+              cellPadding="lg"
+              getRowId={(employee) => employee.id}
+              selectedRowIds={selectedRowIds}
+              onSelectedRowIdsChange={setSelectedRowIds}
+
+              onRowClick={setProfile}
+              hover
+              dividers
+              className="employee-directory-table"
+              emptyState={{
+                title: "No employees found",
+                subtitle: "Try a different name, role, or department.",
+                action: {
+                  label: "Clear search",
+                  onClick: () => setQuery(""),
+                },
+              }}
             />
+            {profile && (
+              <Button
+                className="employee-directory-profile-backdrop"
+                aria-label="Return to employee list"
+                onClick={() => setProfile(null)}
+              />
+            )}
             <Panel
+              role="complementary"
+              aria-label="Employee profile"
+              className="employee-directory-profile"
+              data-profile-selected={profile ? "" : undefined}
+              depth="2"
               padding={false}
               gap="none"
-              className="employee-directory-workspace"
-              data-profile-open={profile ? "" : undefined}
             >
-              <DataTable
-                rows={rows}
-                columns={columns}
-                cellPadding="lg"
-                getRowId={(employee) => employee.id}
-                selectedRowIds={selectedRowIds}
-                onSelectedRowIdsChange={setSelectedRowIds}
-
-                onRowClick={setProfile}
-                hover
-                dividers
-                className="employee-directory-table"
-                emptyState={{
-                  title: "No employees found",
-                  subtitle: "Try a different name, role, or department.",
-                  action: {
-                    label: "Clear search",
-                    onClick: () => setQuery(""),
-                  },
-                }}
-              />
               {profile && (
                 <Button
-                  className="employee-directory-profile-backdrop"
-                  aria-label="Return to employee list"
+                  className="employee-directory-profile-close"
+                  aria-label="Close profile"
+                  size="sm"
+                  emphasis="ghost-tertiary"
+                  square
                   onClick={() => setProfile(null)}
-                />
+                >
+                  <X aria-hidden="true" size={16} />
+                </Button>
               )}
-              <Panel
-                role="complementary"
-                aria-label="Employee profile"
-                className="employee-directory-profile"
-                data-profile-selected={profile ? "" : undefined}
-                depth="2"
-                padding={false}
-                gap="none"
-              >
-                {profile && (
-                  <Button
-                    className="employee-directory-profile-close"
-                    aria-label="Close profile"
-                    size="sm"
-                    emphasis="ghost-tertiary"
-                    square
-                    onClick={() => setProfile(null)}
+              {profile ? (
+                <ScrollArea className="employee-directory-profile-scroll">
+                  <View
+                    className="employee-directory-profile-content"
+                    padding={false}
+                    gap="3xl"
                   >
-                    <X aria-hidden="true" size={16} />
-                  </Button>
-                )}
-                {profile ? (
-                  <ScrollArea className="employee-directory-profile-scroll">
                     <View
-                      className="employee-directory-profile-content"
+                      className="employee-directory-profile-identity"
                       padding={false}
+                      orientation="horizontal"
+                      align="center"
                       gap="3xl"
                     >
-                      <View
-                        className="employee-directory-profile-identity"
-                        padding={false}
-                        orientation="horizontal"
-                        align="center"
-                        gap="3xl"
-                      >
-                        <Avatar
-                          className="employee-directory-profile-avatar"
-                          alt={profile.name}
-                          src={
-                            portraitsByEmployeeId.get(profile.id)?.profileSrc
+                      <Avatar
+                        className="employee-directory-profile-avatar"
+                        alt={profile.name}
+                        src={portraitsByEmployeeId.get(profile.id)?.profileSrc}
+                        fallback={initials(profile.name)}
+                        size="xl"
+                      />
+                      <View padding={false} gap="xs" align="start">
+                        <Text as="h2" title size="lg">
+                          {profile.name}
+                        </Text>
+                        <Text emphasis="ghost-secondary">{profile.title}</Text>
+                        <Badge
+                          color={statusColor(profile.status)}
+                          emphasis={
+                            profile.status === "Active" ? "outline" : undefined
                           }
-                          fallback={initials(profile.name)}
-                          size="xl"
-                        />
-                        <View padding={false} gap="xs" align="start">
-                          <Text as="h2" title size="lg">
-                            {profile.name}
-                          </Text>
-                          <Text emphasis="ghost-secondary">
-                            {profile.title}
-                          </Text>
-                          <Badge
-                            color={statusColor(profile.status)}
-                            emphasis={
-                              profile.status === "Active"
-                                ? "outline"
-                                : undefined
-                            }
+                        >
+                          {profile.status}
+                        </Badge>
+                        {profile.status === "Invited" && (
+                          <Button
+                            emphasis="secondary"
+                            onClick={() => resend(profile)}
                           >
-                            {profile.status}
-                          </Badge>
-                          {profile.status === "Invited" && (
-                            <Button
-                              emphasis="secondary"
-                              onClick={() => resend(profile)}
-                            >
-                              Resend invite
-                            </Button>
-                          )}
-                        </View>
+                            Resend invite
+                          </Button>
+                        )}
                       </View>
-                      <Separator />
-                      <ProfileAttributes
-                        key={profile.id}
-                        employee={profile}
-                        onCopyError={(label) =>
-                          notify(
-                            `Unable to copy ${label.toLowerCase()}`,
-                            "destructive",
-                          )
-                        }
-                      />
-                      <Separator />
-                      <Text title>Employee history</Text>
-                      <Timeline
-                        aria-label="Employee history"
-                        size="sm"
-                        showHairline
-                        items={employeeHistory(profile)}
-                      />
                     </View>
-                  </ScrollArea>
-                ) : (
-                  <EmptyState title="Select an employee to view details" />
-                )}
-              </Panel>
+                    <Separator />
+                    <ProfileAttributes
+                      key={profile.id}
+                      employee={profile}
+                      onCopyError={(label) =>
+                        notify(
+                          `Unable to copy ${label.toLowerCase()}`,
+                          "destructive",
+                        )
+                      }
+                    />
+                    <Separator />
+                    <Text title>Employee history</Text>
+                    <Timeline
+                      aria-label="Employee history"
+                      size="sm"
+                      showHairline
+                      items={employeeHistory(profile)}
+                    />
+                  </View>
+                </ScrollArea>
+              ) : (
+                <EmptyState title="Select an employee to view details" />
+              )}
             </Panel>
           </Panel>
         </Panel>
-        {announcement && (
-          <Panel className="employee-directory-toast" padding={false}>
-            <Toast
-              title={announcement}
-              subtitle="Changes apply to this demo session only."
-              color={feedbackColor}
-              dismissable
-              onOpenChange={(open) => {
-                if (!open) setAnnouncement("");
-              }}
-            />
-          </Panel>
-        )}
       </Panel>
-    </Panel>
+      {announcement && (
+        <Panel className="employee-directory-toast" padding={false}>
+          <Toast
+            title={announcement}
+            subtitle="Changes apply to this demo session only."
+            color={feedbackColor}
+            dismissable
+            onOpenChange={(open) => {
+              if (!open) setAnnouncement("");
+            }}
+          />
+        </Panel>
+      )}
+    </View>
   );
 }

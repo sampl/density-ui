@@ -1,13 +1,13 @@
-.company-wiki-preview {
-  container-type: inline-size;
+.company-wiki {
+  container: company-wiki / inline-size;
 }
 
-.company-wiki {
-  display: grid;
+.company-wiki-workspace {
+  flex: 1 1 auto;
+  min-block-size: 0;
   grid-template-columns: 15rem minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
+  overflow: auto;
 }
 
 .company-wiki-sidebar {
@@ -98,11 +98,10 @@
   margin-block-start: var(--dn-size-current-gap);
 }
 
-@container (width < 40rem) {
-  .company-wiki {
+@container company-wiki (width < 40rem) {
+  .company-wiki-workspace {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 18rem clamp(22rem, 55dvh, 34rem);
-    aspect-ratio: auto;
+    grid-template-rows: 18rem minmax(22rem, 1fr);
   }
 
   .company-wiki-sidebar {

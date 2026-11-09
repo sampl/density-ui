@@ -27,6 +27,7 @@ import {
   Star,
 } from "lucide-react";
 import "./company-wiki.css";
+import "./example-app-root.css";
 
 const onboardingTitle = "New hire onboarding";
 const onboardingId = "new-hire-onboarding";
@@ -98,11 +99,17 @@ const wikiPages: TreeItem[] = [
 
 export default function CompanyWikiExample() {
   return (
-    <View className="company-wiki-preview" padding={false}>
-      <Panel
-        aria-label="Company wiki example"
-        border="border"
-        className="company-wiki"
+    <View
+      aria-label="Company wiki example"
+      className="example-app-root company-wiki"
+      depth="1"
+      border="border"
+      gap="none"
+      padding={false}
+    >
+      <View
+        className="company-wiki-workspace"
+        layout="grid"
         gap="none"
         padding={false}
       >
@@ -398,7 +405,7 @@ export default function CompanyWikiExample() {
             </Content>
           </ScrollArea>
         </View>
-      </Panel>
+      </View>
     </View>
   );
 }

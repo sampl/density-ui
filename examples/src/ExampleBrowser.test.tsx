@@ -223,7 +223,7 @@ test("design editor opens with at least fifteen layers and hidden chevrons", () 
       row
         .querySelector(".dn-base-ui-tree-row")
         ?.getAttribute("data-dn-emphasis"),
-    ).toBe("secondary");
+    ).toBe("ghost-primary");
   }
   expect(
     within(tree).getAllByRole("button", { name: /^Collapse / }),

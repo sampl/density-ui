@@ -40,6 +40,7 @@ import {
 } from "./data/transitGeometry";
 import "./transit-operations.css";
 import { useId } from "react";
+import "./example-app-root.css";
 
 const vehicles = [
   {
@@ -505,13 +506,14 @@ function TransitMap() {
 
 export default function TransitOperationsExample() {
   return (
-    <Panel
+    <View
       aria-label="Transit operations example"
       border="border"
+      depth="1"
       padding={false}
       gap="none"
       size="sm"
-      className="transit-shell"
+      className="example-app-root transit-shell"
     >
       <Toolbar
         className="transit-header"
@@ -864,6 +866,6 @@ export default function TransitOperationsExample() {
           }
         />
       </Panel>
-    </Panel>
+    </View>
   );
 }

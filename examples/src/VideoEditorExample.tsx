@@ -24,6 +24,8 @@ import {
   Video,
   type LucideIcon,
 } from "lucide-react";
+import "./example-app-root.css";
+import "./video-editor.css";
 
 const mediaTabs: Array<{ label: string; icon: LucideIcon }> = [
   { label: "Video", icon: Video },
@@ -152,11 +154,13 @@ export default function VideoEditorExample() {
   const [selectedMediaFolderId, setSelectedMediaFolderId] = useState<string>();
 
   return (
-    <Panel
+    <View
       border="border"
+      depth="1"
       gap="md"
       padding={true}
       aria-label="Video editor example"
+      className="example-app-root video-editor"
     >
       <Panel>
         <Toolbar
@@ -366,6 +370,6 @@ export default function VideoEditorExample() {
           </View>
         ))}
       </View>
-    </Panel>
+    </View>
   );
 }

@@ -19,6 +19,7 @@ import {
   Shield,
   Users,
 } from "lucide-react";
+import "./example-app-root.css";
 
 const categories = [
   { id: "general", label: "General", icon: Settings },
@@ -33,194 +34,196 @@ const categories = [
 
 export default function SettingsPageExample() {
   return (
-    <Panel
+    <View
       aria-label="Settings page example"
+      className="example-app-root"
+      layout="grid"
+      depth="1"
       border="border"
       gap="none"
       padding={false}
+      style={styles.shell}
     >
-      <View layout="grid" padding={false} gap="none" style={styles.shell}>
-        <Panel
-          aria-label="Settings sidebar"
-          role="complementary"
-          depth="2"
-          gap="xl"
-        >
-          <View orientation="horizontal" align="center" padding={false}>
-            <Button aria-label="Back" emphasis="ghost-primary" square>
-              <ArrowLeft aria-hidden="true" size={16} strokeWidth={1.75} />
-            </Button>
-            <Heading
-              padding={false}
-              title={
-                <Text as="h2" title>
-                  Settings
-                </Text>
-              }
-            />
-          </View>
-          <Input
-            aria-label="Search settings"
-            type="search"
-            size="lg"
-            emphasis="secondary"
-            placeholder="Search settings..."
-            value=""
-            readOnly
+      <Panel
+        aria-label="Settings sidebar"
+        role="complementary"
+        depth="2"
+        gap="xl"
+      >
+        <View orientation="horizontal" align="center" padding={false}>
+          <Button aria-label="Back" emphasis="ghost-primary" square>
+            <ArrowLeft aria-hidden="true" size={16} strokeWidth={1.75} />
+          </Button>
+          <Heading
+            padding={false}
+            title={
+              <Text as="h2" title>
+                Settings
+              </Text>
+            }
           />
-          <Navigation
-            aria-label="Settings categories"
-            size="lg"
-            orientation="vertical"
-            activeId="general"
-            items={categories}
+        </View>
+        <Input
+          aria-label="Search settings"
+          type="search"
+          size="lg"
+          emphasis="secondary"
+          placeholder="Search settings..."
+          value=""
+          readOnly
+        />
+        <Navigation
+          aria-label="Settings categories"
+          size="lg"
+          orientation="vertical"
+          activeId="general"
+          items={categories}
+        />
+      </Panel>
+      <View
+        role="main"
+        aria-label="General settings"
+        depth="1"
+        align="center"
+        gap="xl"
+        style={styles.main}
+      >
+        <View gap="xl" padding={false} style={styles.content}>
+          <Heading
+            padding={false}
+            size="xl"
+            title={
+              <Text as="h1" title>
+                General
+              </Text>
+            }
+            subtitle="Manage your profile, workspace, and preferences"
           />
-        </Panel>
-        <View
-          role="main"
-          aria-label="General settings"
-          depth="1"
-          align="center"
-          gap="xl"
-          style={styles.main}
-        >
-          <View gap="xl" padding={false} style={styles.content}>
-            <Heading
-              padding={false}
-              size="xl"
-              title={
-                <Text as="h1" title>
-                  General
-                </Text>
-              }
-              subtitle="Manage your profile, workspace, and preferences"
-            />
-            <View padding={false} style={styles.groups}>
-              <View
-                depth="2"
-                gap="xs"
-                style={styles.section}
-                role="group"
-                aria-label="Profile"
+          <View padding={false} style={styles.groups}>
+            <View
+              depth="2"
+              gap="xs"
+              style={styles.section}
+              role="group"
+              aria-label="Profile"
+            >
+              <Field
+                orientation="horizontal"
+                hintPlacement="label"
+                controlAlign="end"
+                label="Full name"
               >
-                <Field
-                  orientation="horizontal"
-                  hintPlacement="label"
-                  controlAlign="end"
-                  label="Full name"
-                >
-                  <Input emphasis="secondary" value="Mira Chen" readOnly />
-                </Field>
-                <Separator padding="sm" />
-                <Field
-                  orientation="horizontal"
-                  hintPlacement="label"
-                  controlAlign="end"
-                  label="Email address"
-                >
-                  <Input
-                    emphasis="secondary"
-                    type="email"
-                    value="mira@aster.design"
-                    readOnly
-                  />
-                </Field>
-              </View>
-              <View
-                depth="2"
-                gap="xs"
-                style={styles.section}
-                role="group"
-                aria-label="Workspace"
+                <Input emphasis="secondary" value="Mira Chen" readOnly />
+              </Field>
+              <Separator padding="sm" />
+              <Field
+                orientation="horizontal"
+                hintPlacement="label"
+                controlAlign="end"
+                label="Email address"
               >
-                <Field
-                  orientation="horizontal"
-                  hintPlacement="label"
-                  controlAlign="end"
-                  label="Workspace name"
-                >
-                  <Input emphasis="secondary" value="Aster Studio" readOnly />
-                </Field>
-                <Separator padding="sm" />
-                <Field
-                  orientation="horizontal"
-                  hintPlacement="label"
-                  controlAlign="end"
-                  label="Website"
-                >
-                  <Input
-                    emphasis="secondary"
-                    type="url"
-                    value="https://aster.design"
-                    readOnly
-                  />
-                </Field>
-              </View>
-              <View
-                depth="2"
-                gap="xs"
-                style={styles.section}
-                role="group"
-                aria-label="Preferences"
+                <Input
+                  emphasis="secondary"
+                  type="email"
+                  value="mira@aster.design"
+                  readOnly
+                />
+              </Field>
+            </View>
+            <View
+              depth="2"
+              gap="xs"
+              style={styles.section}
+              role="group"
+              aria-label="Workspace"
+            >
+              <Field
+                orientation="horizontal"
+                hintPlacement="label"
+                controlAlign="end"
+                label="Workspace name"
               >
-                <Field
-                  orientation="horizontal"
-                  hintPlacement="label"
-                  controlAlign="end"
-                  label="Language"
-                >
-                  <Select
-                    emphasis="secondary"
-                    value="en"
-                    readOnly
-                    items={[{ value: "en", label: "English (United States)" }]}
-                  />
-                </Field>
-                <Separator padding="sm" />
-                <Field
-                  orientation="horizontal"
-                  hintPlacement="label"
-                  controlAlign="end"
-                  label="Time zone"
-                >
-                  <Select
-                    emphasis="secondary"
-                    value="america-new-york"
-                    readOnly
-                    items={[
-                      {
-                        value: "america-new-york",
-                        label: "New York (Eastern Time)",
-                      },
-                    ]}
-                  />
-                </Field>
-                <Separator padding="sm" />
-                <Field
-                  orientation="horizontal"
-                  hintPlacement="label"
-                  controlAlign="end"
-                  label="Email notifications"
-                  hint="Get account activity and important workspace notifications"
-                >
-                  <Switch checked readOnly />
-                </Field>
-                <Separator padding="sm" />
-                <Field
-                  orientation="horizontal"
-                  hintPlacement="label"
-                  controlAlign="end"
-                  label="Product updates"
-                  hint="Hear about new features and improvements"
-                >
-                  <Switch checked={false} readOnly />
-                </Field>
-              </View>
+                <Input emphasis="secondary" value="Aster Studio" readOnly />
+              </Field>
+              <Separator padding="sm" />
+              <Field
+                orientation="horizontal"
+                hintPlacement="label"
+                controlAlign="end"
+                label="Website"
+              >
+                <Input
+                  emphasis="secondary"
+                  type="url"
+                  value="https://aster.design"
+                  readOnly
+                />
+              </Field>
+            </View>
+            <View
+              depth="2"
+              gap="xs"
+              style={styles.section}
+              role="group"
+              aria-label="Preferences"
+            >
+              <Field
+                orientation="horizontal"
+                hintPlacement="label"
+                controlAlign="end"
+                label="Language"
+              >
+                <Select
+                  emphasis="secondary"
+                  value="en"
+                  readOnly
+                  items={[{ value: "en", label: "English (United States)" }]}
+                />
+              </Field>
+              <Separator padding="sm" />
+              <Field
+                orientation="horizontal"
+                hintPlacement="label"
+                controlAlign="end"
+                label="Time zone"
+              >
+                <Select
+                  emphasis="secondary"
+                  value="america-new-york"
+                  readOnly
+                  items={[
+                    {
+                      value: "america-new-york",
+                      label: "New York (Eastern Time)",
+                    },
+                  ]}
+                />
+              </Field>
+              <Separator padding="sm" />
+              <Field
+                orientation="horizontal"
+                hintPlacement="label"
+                controlAlign="end"
+                label="Email notifications"
+                hint="Get account activity and important workspace notifications"
+              >
+                <Switch checked readOnly />
+              </Field>
+              <Separator padding="sm" />
+              <Field
+                orientation="horizontal"
+                hintPlacement="label"
+                controlAlign="end"
+                label="Product updates"
+                hint="Hear about new features and improvements"
+              >
+                <Switch checked={false} readOnly />
+              </Field>
             </View>
           </View>
         </View>
       </View>
-    </Panel>
+    </View>
   );
 }
 
@@ -228,8 +231,7 @@ export default function SettingsPageExample() {
 const styles = {
   shell: {
     gridTemplateColumns: "13rem minmax(28rem, 1fr)",
-    minHeight: "44rem",
-    overflowX: "auto",
+    overflow: "auto",
   },
   main: {
     paddingBlock:

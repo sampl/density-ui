@@ -55,6 +55,7 @@ if (!cardHref || !cardTitle) {
               previewHref={cardHref}
               colorMode="dark"
               presentation="thumbnail"
+              frame="fixed"
             >
               {/* These full-app examples render density-react charts,
                   which need client JS to measure their frame before they
@@ -135,7 +136,8 @@ if (!cardHref || !cardTitle) {
   .example-card-media {
     position: relative;
     z-index: 1;
-    aspect-ratio: 16 / 9;
+    --www-example-aspect-ratio: 16 / 9;
+    aspect-ratio: var(--www-example-aspect-ratio);
     overflow: hidden;
     background: var(--surface-muted);
     border-bottom: 1px solid var(--border);

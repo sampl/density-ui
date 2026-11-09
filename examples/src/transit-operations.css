@@ -1,6 +1,8 @@
 .transit-shell {
+  overflow: auto;
+}
+.transit-shell > * {
   min-inline-size: 75rem;
-  overflow: hidden;
 }
 .transit-header,
 .transit-summary,
@@ -17,6 +19,7 @@
 .transit-workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 20rem;
+  flex: 1 0 auto;
 }
 .transit-map-column {
   min-inline-size: 0;
@@ -25,7 +28,7 @@
   border-inline-start: 1px solid var(--dn-color-border);
 }
 .transit-map {
-  min-block-size: 41rem;
+  min-block-size: 24rem;
   flex: 1;
   background: color-mix(
     in oklch,

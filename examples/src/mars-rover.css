@@ -1,6 +1,6 @@
 .mars-shell {
   container-type: inline-size;
-  overflow: hidden;
+  overflow: auto;
 }
 /* cspell:ignore topbar */
 .mars-topbar {
@@ -9,7 +9,14 @@
 .mars-workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 22rem;
-  min-block-size: 60rem;
+  grid-template-rows: minmax(0, 1fr);
+  flex: 1 1 auto;
+  min-block-size: 0;
+}
+.mars-right-sidebar,
+.mars-visual-workspace {
+  min-block-size: 0;
+  overflow: auto;
 }
 .mars-right-sidebar {
   border-inline-start: 1px solid var(--dn-color-border);
@@ -217,6 +224,7 @@
 }
 .mars-topbar,
 .mars-footer {
+  flex: none;
   overflow-x: auto;
 }
 .mars-footer > * {
@@ -225,6 +233,8 @@
 @container (max-width: 56rem) {
   .mars-workspace {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    flex: 1 0 auto;
   }
   .mars-right-sidebar {
     border-inline-start: 0;

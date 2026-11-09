@@ -53,6 +53,7 @@ import navigationStill from "./assets/mars/navcam-tracks.jpg?url";
 import hazardStill from "./assets/mars/hazcam-first-drive.jpg?url";
 import rockStill from "./assets/mars/watson-abrasion.jpg?url";
 import "./mars-rover.css";
+import "./example-app-root.css";
 
 const routeStops = [
   {
@@ -505,14 +506,15 @@ function SciencePayload() {
 
 export default function MarsRoverExample() {
   return (
-    <Panel
+    <View
       role="group"
       aria-label="Mars rover example"
       border="border"
+      depth="1"
       padding={false}
       gap="none"
       size="sm"
-      className="mars-shell"
+      className="example-app-root mars-shell"
     >
       <View
         orientation="horizontal"
@@ -891,6 +893,6 @@ export default function MarsRoverExample() {
           }
         />
       </Panel>
-    </Panel>
+    </View>
   );
 }

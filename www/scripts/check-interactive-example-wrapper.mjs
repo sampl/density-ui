@@ -30,6 +30,7 @@ const consumers = await Promise.all(
     "src/components/website/CardLink.astro",
     "src/pages/index.astro",
     "src/pages/examples/[id].astro",
+    "src/content/docs/introduction/whats-in-the-box.mdx",
   ].map(readPackageFile),
 );
 
@@ -124,20 +125,58 @@ expectMatch(
   "offers an accessible eye-icon Preview link for linked inert previews",
 );
 
-const [cardLink, homepage, detailPage] = consumers;
+const [cardLink, homepage, detailPage, introduction] = consumers;
 
-for (const consumer of [cardLink, homepage]) {
+for (const consumer of [cardLink, homepage, detailPage]) {
   expectMatch(
     consumer,
     /minimumContentWidth=\{1200\}/,
-    "uses the shared virtual content minimum for linked previews",
+    "uses the shared virtual content minimum for full-app showcases",
   );
 }
 
+const fullAppPreview =
+  /<InteractiveExampleWrapper\b[^>]*>\s*<ExampleRenderer\b/;
 expectMatch(
   detailPage,
-  /minimumContentWidth=\{\s*example\.id === "stock-trading-tool" \? undefined : 1200\s*\}/,
-  "lets the stock trading detail stack while preserving scaling for other details",
+  /<InteractiveExampleWrapper\b[^>]*\bframe="fixed"[^>]*>\s*<ExampleRenderer\b/,
+  "uses a fixed frame for every full-app detail page",
+);
+expectMatch(
+  detailPage,
+  /class="example-detail-page" style="--www-example-aspect-ratio: 16 \/ 9;"[\s\S]*\.example-detail-page[^{}]*\.component-example-preview-fixed[^{}]*\{[^}]*aspect-ratio: var\(--www-example-aspect-ratio\);/,
+  "sets the same site-owned ratio on the detail frame and its virtual canvas",
+);
+expectMatch(introduction, fullAppPreview, "includes the full-app docs embed");
+expectNoMatch(
+  introduction.match(fullAppPreview)?.[0] ?? "",
+  /\b(?:minimumContentWidth|frame)=/,
+  "lets the full-app docs embed use available width and content height",
+);
+expectMatch(
+  homepage,
+  /frame="fixed"[\s\S]*\.homepage-example\s*\{[^}]*aspect-ratio:/,
+  "sets the hero frame ratio in site CSS",
+);
+expectMatch(
+  cardLink,
+  /frame="fixed"[\s\S]*\.example-card-media\s*\{[^}]*aspect-ratio:/,
+  "sets the thumbnail ratio in the card host for all full-app cards",
+);
+expectNoMatch(
+  wrapper,
+  /\.component-example-preview-thumbnail\s*\{[^}]*aspect-ratio:/,
+  "leaves ownership of the thumbnail frame ratio to the card",
+);
+expectMatch(
+  wrapper,
+  /\.component-example-preview-fixed \.component-example-scaler\s*\{[^}]*aspect-ratio: var\(--www-example-aspect-ratio\)/,
+  "sizes scaled apps to the aspect ratio inherited from the host",
+);
+expectNoMatch(
+  wrapper,
+  /responsiveFrame|@container example-frame/,
+  "leaves full-app reflow breakpoints to the examples",
 );
 
 expectNoMatch(

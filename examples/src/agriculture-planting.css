@@ -15,15 +15,17 @@
   display: grid;
   grid-template-columns: minmax(40rem, 2.2fr) minmax(22rem, 1fr);
   min-width: 68rem;
-  height: 50rem;
+  flex: 1 0 0;
+  min-block-size: 32rem;
+  grid-template-rows: minmax(0, 1fr);
 }
 .planting-map-column {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(22rem, 1fr) auto;
   min-height: 0;
 }
 .planting-canvas {
-  min-height: 0;
+  min-block-size: 22rem;
 }
 .planting-camera-row {
   display: grid;

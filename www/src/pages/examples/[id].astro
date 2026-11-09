@@ -29,7 +29,7 @@ const otherExamples = examples.filter(
 
 <SiteLayout title={example.title} description={example.summary}>
   <Section as="main" width="wide">
-    <div class="example-detail-page">
+    <div class="example-detail-page" style="--www-example-aspect-ratio: 16 / 9;">
       <Breadcrumb
         items={[
           { href: "/examples/", label: "Examples" },
@@ -46,9 +46,8 @@ const otherExamples = examples.filter(
       </div>
 
       <InteractiveExampleWrapper
-        minimumContentWidth={
-          example.id === "stock-trading-tool" ? undefined : 1200
-        }
+        minimumContentWidth={1200}
+        frame="fixed"
         showSurface={false}
         allowToggleDebugMode
         allowToggleColorMode
@@ -88,6 +87,13 @@ const otherExamples = examples.filter(
 </SiteLayout>
 
 <style>
+  .example-detail-page > :global(.component-example-shell) > :global(.component-example-preview-fixed) {
+    height: auto;
+    min-block-size: 0;
+    aspect-ratio: var(--www-example-aspect-ratio);
+    overflow: hidden;
+  }
+
   .example-header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

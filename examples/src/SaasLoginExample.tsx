@@ -5,13 +5,13 @@ import {
   Input,
   Text,
   Pagination,
-  Panel,
   Separator,
   View,
 } from "density-ui/react";
 import { Compass } from "lucide-react";
 import { useId } from "react";
 import "./saas-login.css";
+import "./example-app-root.css";
 
 // Facebook and GitHub paths come from Simple Icons (CC0).
 // https://github.com/simple-icons/simple-icons/tree/develop/icons
@@ -99,13 +99,14 @@ export default function SaasLoginExample() {
   const overviewHeadingId = useId();
 
   return (
-    <Panel
+    <View
       role="region"
       aria-label="SaaS login example"
-      className="saas-login"
+      className="example-app-root saas-login"
       border="border"
       depth="1"
       padding={false}
+      gap="none"
     >
       <View className="saas-login-columns" gap="none" padding={false}>
         <View
@@ -295,6 +296,6 @@ export default function SaasLoginExample() {
           </View>
         </View>
       </View>
-    </Panel>
+    </View>
   );
 }

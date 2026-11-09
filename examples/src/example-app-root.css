@@ -1,0 +1,6 @@
+.example-app-root,
+.dn-base-ui-window.example-app-root {
+  block-size: 100%;
+  min-block-size: 0;
+  min-inline-size: 0;
+}

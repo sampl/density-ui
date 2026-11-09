@@ -50,6 +50,7 @@ import {
   TriangleAlert,
   UserRound,
 } from "lucide-react";
+import "./example-app-root.css";
 
 const fileTreeItems = [
   {
@@ -545,7 +546,7 @@ export default function IdeExample() {
       }
       border="border"
       padding={false}
-      style={styles.shell}
+      className="example-app-root"
       aria-label="IDE command example"
     >
       <View layout="grid" padding={false} gap="none" style={styles.shellLayout}>
@@ -1252,10 +1253,6 @@ const styles = {
     gridTemplateRows: "minmax(0, 1fr) auto",
     flex: "1 1 auto",
     minHeight: 0,
-  },
-  shell: {
-    aspectRatio: "16 / 9",
-    overflow: "hidden",
   },
   windowToolbar: {
     borderBottom: "1px solid var(--dn-color-border)",

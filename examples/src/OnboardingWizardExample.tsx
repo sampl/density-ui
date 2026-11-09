@@ -23,6 +23,8 @@ import {
   Zap,
 } from "lucide-react";
 import { useId, useState } from "react";
+import "./example-app-root.css";
+import "./onboarding-wizard.css";
 
 const steps = [
   { title: "Your account", status: "complete" },
@@ -78,10 +80,10 @@ export default function OnboardingWizardExample() {
   ]);
 
   return (
-    <Panel
+    <View
       role="region"
       aria-label="Onboarding wizard example"
-      className="onboarding-wizard"
+      className="example-app-root onboarding-wizard"
       depth="2"
       border="border"
       padding={false}
@@ -255,6 +257,6 @@ export default function OnboardingWizardExample() {
           © 2026 Aster
         </Text>
       </View>
-    </Panel>
+    </View>
   );
 }

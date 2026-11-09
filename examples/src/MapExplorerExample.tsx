@@ -26,6 +26,7 @@ import {
 import { useId } from "react";
 import { MapExplorerMap } from "./MapExplorerMap";
 import "./spatial-examples.css";
+import "./example-app-root.css";
 
 const savedPlaces = [
   [
@@ -98,12 +99,14 @@ export default function MapExplorerExample() {
   const zoomLabelId = useId();
 
   return (
-    <Panel
+    <View
       aria-label="Map explorer example"
       border="border"
+      depth="1"
       padding={false}
       gap="none"
-      className="map-example-shell"
+      layout="grid"
+      className="example-app-root map-example-shell"
     >
       <Panel
         role="complementary"
@@ -286,6 +289,6 @@ export default function MapExplorerExample() {
       >
         <MapExplorerMap />
       </Canvas>
-    </Panel>
+    </View>
   );
 }

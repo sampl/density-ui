@@ -36,6 +36,7 @@ import {
   Volume2,
   Zap,
 } from "lucide-react";
+import "./example-app-root.css";
 
 import albumCover from "./assets/home-automation/afterglow.webp?url";
 import "./home-automation.css";
@@ -551,91 +552,100 @@ function FloorPlan() {
 
 export default function HomeAutomationExample() {
   return (
-    <Panel
+    <View
       aria-label="Home automation example"
       role="region"
-      className="home-automation-shell"
+      className="example-app-root home-automation-shell"
+      layout="grid"
+      depth="1"
       border="border"
       gap="none"
       padding={false}
     >
-      <Panel className="home-automation-sidebar" aria-label="Home sidebar">
-        <Navigation
-          aria-label="Home controls"
-          orientation="vertical"
-          activeId="overview"
-          items={navigation}
-          size="md"
-          gap="xl"
-        />
-      </Panel>
+      <View
+        className="home-automation-workspace"
+        layout="grid"
+        padding={false}
+        gap="none"
+      >
+        <Panel className="home-automation-sidebar" aria-label="Home sidebar">
+          <Navigation
+            aria-label="Home controls"
+            orientation="vertical"
+            activeId="overview"
+            items={navigation}
+            size="md"
+            gap="xl"
+          />
+        </Panel>
 
-      <Panel className="home-automation-dashboard" depth="2">
-        <View orientation="vertical" gap="sm" padding={false}>
-          <Text as="h2" title>
-            Stats
-          </Text>
-          <View className="home-automation-monitoring" padding={false}>
-            {climate.map((reading) => (
-              <ClimateCard key={reading.label} reading={reading} />
-            ))}
-            <ClimateCard reading={outdoorTemperature} />
-            <EnergyCard />
-          </View>
-        </View>
-
-        <View className="home-automation-overview" padding={false}>
-          <FloorPlan />
+        <Panel className="home-automation-dashboard" depth="2">
           <View orientation="vertical" gap="sm" padding={false}>
             <Text as="h2" title>
-              Now playing
+              Stats
             </Text>
-            <MediaCard />
+            <View className="home-automation-monitoring" padding={false}>
+              {climate.map((reading) => (
+                <ClimateCard key={reading.label} reading={reading} />
+              ))}
+              <ClimateCard reading={outdoorTemperature} />
+              <EnergyCard />
+            </View>
           </View>
-          <Weather />
-        </View>
 
-        <View orientation="vertical" gap="sm" padding={false}>
-          <Text as="h2" title>
-            Lights
-          </Text>
-          <View className="home-automation-lights" padding={false}>
-            {lights.map(({ name, room, on, icon: Icon }) => (
-              <Panel
-                className="home-automation-card"
-                key={name}
-                border="border"
-                gap="sm"
-              >
-                <View
-                  orientation="horizontal"
-                  align="center"
-                  justify="between"
-                  padding={false}
-                >
-                  <Icon
-                    aria-hidden
-                    className={on ? "home-automation-light-on" : undefined}
-                    size={20}
-                  />
-                  <Switch
-                    aria-label={`${room} ${name.toLowerCase()}`}
-                    size="md"
-                    checked={on}
-                    readOnly
-                  />
-                </View>
-                <View orientation="vertical" gap="none" padding={false}>
-                  <Text title>{name}</Text>
-                  <Text size="xs" emphasis="secondary">
-                    {room} · {on ? "On" : "Off"}
-                  </Text>
-                </View>
-              </Panel>
-            ))}
+          <View className="home-automation-overview" padding={false}>
+            <FloorPlan />
+            <View orientation="vertical" gap="sm" padding={false}>
+              <Text as="h2" title>
+                Now playing
+              </Text>
+              <MediaCard />
+            </View>
+            <Weather />
           </View>
-        </View>
-      </Panel>
+
+          <View orientation="vertical" gap="sm" padding={false}>
+            <Text as="h2" title>
+              Lights
+            </Text>
+            <View className="home-automation-lights" padding={false}>
+              {lights.map(({ name, room, on, icon: Icon }) => (
+                <Panel
+                  className="home-automation-card"
+                  key={name}
+                  border="border"
+                  gap="sm"
+                >
+                  <View
+                    orientation="horizontal"
+                    align="center"
+                    justify="between"
+                    padding={false}
+                  >
+                    <Icon
+                      aria-hidden
+                      className={on ? "home-automation-light-on" : undefined}
+                      size={20}
+                    />
+                    <Switch
+                      aria-label={`${room} ${name.toLowerCase()}`}
+                      size="md"
+                      checked={on}
+                      readOnly
+                    />
+                  </View>
+                  <View orientation="vertical" gap="none" padding={false}>
+                    <Text title>{name}</Text>
+                    <Text size="xs" emphasis="secondary">
+                      {room} · {on ? "On" : "Off"}
+                    </Text>
+                  </View>
+                </Panel>
+              ))}
+            </View>
+          </View>
+        </Panel>
+      </View>
 
       <Panel
         className="home-automation-status-bar"
@@ -696,6 +706,6 @@ export default function HomeAutomationExample() {
           </View>
         </View>
       </Panel>
-    </Panel>
+    </View>
   );
 }

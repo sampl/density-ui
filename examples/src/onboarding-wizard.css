@@ -1,6 +1,6 @@
 .onboarding-wizard {
-  min-height: 38rem;
   container-type: inline-size;
+  overflow: auto;
 }
 
 .onboarding-wizard .onboarding-wizard-top {
@@ -12,7 +12,7 @@
 }
 
 .onboarding-wizard .onboarding-wizard-stage {
-  flex: 1;
+  flex: 1 0 auto;
   padding: clamp(1rem, 4cqi, 2rem);
 }
 

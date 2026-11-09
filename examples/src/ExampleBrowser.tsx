@@ -11,6 +11,7 @@ import {
 } from "density-ui/react";
 import { densityThemes } from "density-ui/theme";
 import { allExamples } from "./examples";
+import { ExamplePreviewFrame } from "./ExamplePreviewFrame";
 
 const themeItems = densityThemes.map(({ id, name }) => ({
   value: id,
@@ -198,7 +199,9 @@ export default function ExampleBrowser() {
           data-dn-color-mode={mode}
           data-dn-theme={theme}
         >
-          <SelectedExample />
+          <ExamplePreviewFrame key={selectedExample.id}>
+            <SelectedExample />
+          </ExamplePreviewFrame>
         </section>
       </div>
     </main>

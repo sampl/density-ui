@@ -34,6 +34,7 @@ import {
   UsersRound,
   Settings,
 } from "lucide-react";
+import "./example-app-root.css";
 
 const dashboardTabs = [
   { id: "overview", label: "Overview" },
@@ -200,333 +201,328 @@ const serviceLatencyData = serviceRows.map(({ service, latency }) => ({
 export default function MetricsDashboardExample() {
   const diskBreakdownId = useId();
   return (
-    <Panel border="border" gap="none" padding={false}>
-      <View
-        role="region"
-        layout="grid"
-        padding={false}
-        gap="none"
-        style={styles.shell}
-        aria-label="Metrics dashboard example"
-      >
-        <header style={styles.topBar}>
-          <Toolbar
-            aria-label="Dashboard toolbar"
-            depth="1"
-            size="sm"
-            childrenStart={
-              <Navigation
-                aria-label="Dashboard navigation"
-                activeId="overview"
-                items={dashboardTabs}
-              />
-            }
-            childrenEnd={
-              <View
-                layout="grid"
-                align="center"
-                gap="md"
-                padding={false}
-                style={styles.controls}
+    <View
+      role="region"
+      className="example-app-root"
+      layout="grid"
+      depth="1"
+      border="border"
+      padding={false}
+      gap="none"
+      style={styles.shell}
+      aria-label="Metrics dashboard example"
+    >
+      <header style={styles.topBar}>
+        <Toolbar
+          aria-label="Dashboard toolbar"
+          depth="1"
+          size="sm"
+          childrenStart={
+            <Navigation
+              aria-label="Dashboard navigation"
+              activeId="overview"
+              items={dashboardTabs}
+            />
+          }
+          childrenEnd={
+            <View
+              layout="grid"
+              align="center"
+              gap="md"
+              padding={false}
+              style={styles.controls}
+            >
+              <Input aria-label="Query" placeholder="Search" size="sm" />
+              <Button type="button" size="sm" emphasis="ghost-primary">
+                <RefreshCw aria-hidden="true" size={14} strokeWidth={1.75} />
+                Refresh
+              </Button>
+              <Button
+                aria-label="Dashboard settings"
+                type="button"
+                size="sm"
+                emphasis="ghost-primary"
+                square
               >
-                <Input aria-label="Query" placeholder="Search" size="sm" />
-                <Button type="button" size="sm" emphasis="ghost-primary">
-                  <RefreshCw aria-hidden="true" size={14} strokeWidth={1.75} />
-                  Refresh
-                </Button>
-                <Button
-                  aria-label="Dashboard settings"
-                  type="button"
-                  size="sm"
-                  emphasis="ghost-primary"
-                  square
-                >
-                  <Settings aria-hidden="true" size={16} strokeWidth={1.75} />
-                </Button>
-                <Button
-                  aria-label="Notifications"
-                  type="button"
-                  size="sm"
-                  emphasis="ghost-primary"
-                  square
-                >
-                  <Bell aria-hidden="true" size={16} strokeWidth={1.75} />
-                </Button>
-                <Button
-                  aria-label="Errors"
-                  type="button"
-                  size="sm"
-                  emphasis="ghost-primary"
-                  square
-                >
-                  <TriangleAlert
-                    aria-hidden="true"
-                    size={16}
-                    strokeWidth={1.75}
-                  />
-                </Button>
-                <Avatar
-                  alt="Maya Chen"
-                  fallback="MC"
-                  size="sm"
-                  src={examplePortraits[0].src}
+                <Settings aria-hidden="true" size={16} strokeWidth={1.75} />
+              </Button>
+              <Button
+                aria-label="Notifications"
+                type="button"
+                size="sm"
+                emphasis="ghost-primary"
+                square
+              >
+                <Bell aria-hidden="true" size={16} strokeWidth={1.75} />
+              </Button>
+              <Button
+                aria-label="Errors"
+                type="button"
+                size="sm"
+                emphasis="ghost-primary"
+                square
+              >
+                <TriangleAlert
+                  aria-hidden="true"
+                  size={16}
+                  strokeWidth={1.75}
                 />
-              </View>
-            }
-          />
-        </header>
-        <div style={styles.workspace}>
-          <View
-            role="main"
-            layout="grid"
-            padding={false}
-            gap="none"
-            style={styles.main}
-          >
-            <Panel border="border" padding={true}>
-              <View
-                layout="grid"
-                padding={false}
-                gap="none"
-                style={styles.metricGrid}
-              >
-                {metricCards.map((metric) => (
-                  <Panel key={metric.label} padding={true} gap="xs">
-                    <Stat
-                      label={metric.label}
-                      orientation="vertical"
-                      size="3xl"
-                      unit={metric.unit}
-                      value={metric.value}
-                    />
-                    <Stat color={metric.color} size="sm" value={metric.delta} />
-                  </Panel>
-                ))}
-              </View>
-            </Panel>
+              </Button>
+              <Avatar
+                alt="Maya Chen"
+                fallback="MC"
+                size="sm"
+                src={examplePortraits[0].src}
+              />
+            </View>
+          }
+        />
+      </header>
+      <div style={styles.workspace}>
+        <View
+          role="main"
+          layout="grid"
+          padding={false}
+          gap="none"
+          style={styles.main}
+        >
+          <Panel border="border" padding={true}>
             <View
               layout="grid"
               padding={false}
               gap="none"
-              style={styles.chartGrid}
+              style={styles.metricGrid}
             >
-              <Panel
-                border="border"
-                depth="2"
-                scroll
-                orientation="vertical"
-                padding={true}
-                style={styles.leftColumnPanel}
-                aria-label="Metrics charts and service health"
-              >
-                <View
-                  layout="grid"
-                  padding={false}
-                  style={styles.leftColumnContent}
-                >
-                  <AreaChart
-                    aria-label="Requests over the last four hours"
-                    title="Requests"
-                    color="chart-2"
-                    data={requestsSeries}
-                    animate
-                    size="xs"
-                    emphasis="secondary"
-                    height={100}
-                    style={styles.chart}
-                    yDomain="data"
-                    childrenEnd={
-                      <ToggleGroup
-                        aria-label="Requests time range"
-                        defaultValue={["5h"]}
-                        size="xs"
-                        items={chartDurations.map((duration) => ({
-                          value: duration,
-                          label: duration,
-                        }))}
-                      />
-                    }
+              {metricCards.map((metric) => (
+                <Panel key={metric.label} padding={true} gap="xs">
+                  <Stat
+                    label={metric.label}
+                    orientation="vertical"
+                    size="3xl"
+                    unit={metric.unit}
+                    value={metric.value}
                   />
-                  <Histogram
-                    aria-label="P95 latency distribution over the last four hours"
-                    title="P95 latency"
-                    color="negative"
-                    data={p95LatencySamples}
-                    animate
-                    size="xs"
-                    emphasis="secondary"
-                    height={75}
-                    style={styles.chart}
-                    childrenEnd={
-                      <ToggleGroup
-                        aria-label="P95 latency time range"
-                        defaultValue={["5h"]}
-                        size="xs"
-                        items={chartDurations.map((duration) => ({
-                          value: duration,
-                          label: duration,
-                        }))}
-                      />
-                    }
-                  />
-                  <BarChart
-                    aria-label="P95 latency by service in milliseconds"
-                    title="P95 latency by service"
-                    color="chart-2"
-                    data={serviceLatencyData}
-                    animate
-                    size="xs"
-                    emphasis="secondary"
-                    height={100}
-                  />
-                  <Table
-                    size="sm"
-                    zebra
-                    columns={serviceColumns}
-                    rows={serviceRows}
-                  />
-                </View>
-              </Panel>
-              <Panel
-                border="border"
-                depth="2"
-                style={styles.resourceMetricsCard}
-                aria-label="Network and disk metrics"
-              >
-                <View align="center" gap="xs" padding={false}>
-                  <MeterRadial
-                    aria-label="Network utilization"
-                    value={620}
-                    max={1000}
-                    sweepAngle={240}
-                    segments={10}
-                    size="xl"
-                    style={{ width: 180, maxWidth: "100%" }}
-                    valueText="620 Mbps of 1,000 Mbps capacity (62%)"
-                  >
-                    <Stat value={620} unit="Mbps" size="lg" />
-                  </MeterRadial>
-                </View>
-                <Separator />
-                <View gap="xs" padding={false}>
-                  <MeterLinear
-                    label="Disk storage"
-                    items={[
-                      { label: "Data", value: 480, color: "chart-1" },
-                      { label: "Backups", value: 160, color: "chart-2" },
-                      { label: "Logs", value: 12, color: "chart-3" },
-                    ]}
-                    max={1000}
-                    size="sm"
-                    showValue
-                    valueText="760 GB / 1 TB"
-                    aria-describedby={diskBreakdownId}
-                  />
-                  <Legend
-                    id={diskBreakdownId}
-                    aria-label="Disk storage breakdown"
-                    size="sm"
-                    items={[
-                      {
-                        color: "chart-1",
-                        title: "Data",
-                        subtitle: "480 GB",
-                      },
-                      {
-                        color: "chart-2",
-                        title: "Backups",
-                        subtitle: "160 GB",
-                      },
-                      { color: "chart-3", title: "Logs", subtitle: "12 GB" },
-                    ]}
-                  />
-                </View>
-              </Panel>
-              <Panel
-                border="border"
-                depth="2"
-                scroll
-                orientation="vertical"
-                style={styles.alertTimelineCard}
-                aria-label="Alerts"
-              >
-                <Timeline
-                  aria-label="Alert stream"
-                  showHairline
-                  items={alertRows.map((alert) => ({
-                    ...alert,
-                    childrenStart: (
-                      <Indicator
-                        style={{
-                          color: alert.detail.startsWith("Critical")
-                            ? "var(--dn-color-primary)"
-                            : "var(--dn-color-accent)",
-                        }}
-                      />
-                    ),
-                  }))}
-                />
-              </Panel>
+                  <Stat color={metric.color} size="sm" value={metric.delta} />
+                </Panel>
+              ))}
             </View>
-          </View>
-        </div>
-        <Panel padding={false} border="border" emphasis="ghost-tertiary">
-          <Toolbar
-            aria-label="Metrics dashboard status"
-            size="sm"
-            padding={true}
-            childrenStart={
+          </Panel>
+          <View
+            layout="grid"
+            padding={false}
+            gap="none"
+            style={styles.chartGrid}
+          >
+            <Panel
+              border="border"
+              depth="2"
+              scroll
+              orientation="vertical"
+              padding={true}
+              style={styles.leftColumnPanel}
+              aria-label="Metrics charts and service health"
+            >
               <View
-                align="center"
-                gap="xs"
-                orientation="horizontal"
+                layout="grid"
                 padding={false}
+                style={styles.leftColumnContent}
               >
-                <CircleCheck aria-hidden="true" size={14} strokeWidth={1.75} />
-                <Text size="xs">Live</Text>
-                <Database aria-hidden="true" size={14} strokeWidth={1.75} />
-                <Text size="xs">18 panels loaded</Text>
-              </View>
-            }
-            childrenEnd={
-              <View
-                align="center"
-                gap="xs"
-                orientation="horizontal"
-                padding={false}
-              >
-                <TriangleAlert
-                  aria-hidden="true"
-                  size={14}
-                  strokeWidth={1.75}
-                />
-                <Text size="xs">2 incidents watched</Text>
-                <UsersRound aria-hidden="true" size={14} strokeWidth={1.75} />
-                <Text size="xs">4 responders online</Text>
-                <Button
-                  aria-label="Notifications"
-                  emphasis="ghost-primary"
+                <AreaChart
+                  aria-label="Requests over the last four hours"
+                  title="Requests"
+                  color="chart-2"
+                  data={requestsSeries}
+                  animate
                   size="xs"
-                  square
-                  type="button"
-                >
-                  <Bell aria-hidden="true" size={14} strokeWidth={1.75} />
-                </Button>
+                  emphasis="secondary"
+                  height={100}
+                  style={styles.chart}
+                  yDomain="data"
+                  childrenEnd={
+                    <ToggleGroup
+                      aria-label="Requests time range"
+                      defaultValue={["5h"]}
+                      size="xs"
+                      items={chartDurations.map((duration) => ({
+                        value: duration,
+                        label: duration,
+                      }))}
+                    />
+                  }
+                />
+                <Histogram
+                  aria-label="P95 latency distribution over the last four hours"
+                  title="P95 latency"
+                  color="negative"
+                  data={p95LatencySamples}
+                  animate
+                  size="xs"
+                  emphasis="secondary"
+                  height={75}
+                  style={styles.chart}
+                  childrenEnd={
+                    <ToggleGroup
+                      aria-label="P95 latency time range"
+                      defaultValue={["5h"]}
+                      size="xs"
+                      items={chartDurations.map((duration) => ({
+                        value: duration,
+                        label: duration,
+                      }))}
+                    />
+                  }
+                />
+                <BarChart
+                  aria-label="P95 latency by service in milliseconds"
+                  title="P95 latency by service"
+                  color="chart-2"
+                  data={serviceLatencyData}
+                  animate
+                  size="xs"
+                  emphasis="secondary"
+                  height={100}
+                />
+                <Table
+                  size="sm"
+                  zebra
+                  columns={serviceColumns}
+                  rows={serviceRows}
+                />
               </View>
-            }
-          />
-        </Panel>
-      </View>
-    </Panel>
+            </Panel>
+            <Panel
+              border="border"
+              depth="2"
+              style={styles.resourceMetricsCard}
+              aria-label="Network and disk metrics"
+            >
+              <View align="center" gap="xs" padding={false}>
+                <MeterRadial
+                  aria-label="Network utilization"
+                  value={620}
+                  max={1000}
+                  sweepAngle={240}
+                  segments={10}
+                  size="xl"
+                  style={{ width: 180, maxWidth: "100%" }}
+                  valueText="620 Mbps of 1,000 Mbps capacity (62%)"
+                >
+                  <Stat value={620} unit="Mbps" size="lg" />
+                </MeterRadial>
+              </View>
+              <Separator />
+              <View gap="xs" padding={false}>
+                <MeterLinear
+                  label="Disk storage"
+                  items={[
+                    { label: "Data", value: 480, color: "chart-1" },
+                    { label: "Backups", value: 160, color: "chart-2" },
+                    { label: "Logs", value: 12, color: "chart-3" },
+                  ]}
+                  max={1000}
+                  size="sm"
+                  showValue
+                  valueText="760 GB / 1 TB"
+                  aria-describedby={diskBreakdownId}
+                />
+                <Legend
+                  id={diskBreakdownId}
+                  aria-label="Disk storage breakdown"
+                  size="sm"
+                  items={[
+                    {
+                      color: "chart-1",
+                      title: "Data",
+                      subtitle: "480 GB",
+                    },
+                    {
+                      color: "chart-2",
+                      title: "Backups",
+                      subtitle: "160 GB",
+                    },
+                    { color: "chart-3", title: "Logs", subtitle: "12 GB" },
+                  ]}
+                />
+              </View>
+            </Panel>
+            <Panel
+              border="border"
+              depth="2"
+              scroll
+              orientation="vertical"
+              style={styles.alertTimelineCard}
+              aria-label="Alerts"
+            >
+              <Timeline
+                aria-label="Alert stream"
+                showHairline
+                items={alertRows.map((alert) => ({
+                  ...alert,
+                  childrenStart: (
+                    <Indicator
+                      style={{
+                        color: alert.detail.startsWith("Critical")
+                          ? "var(--dn-color-primary)"
+                          : "var(--dn-color-accent)",
+                      }}
+                    />
+                  ),
+                }))}
+              />
+            </Panel>
+          </View>
+        </View>
+      </div>
+      <Panel padding={false} border="border" emphasis="ghost-tertiary">
+        <Toolbar
+          aria-label="Metrics dashboard status"
+          size="sm"
+          padding={true}
+          childrenStart={
+            <View
+              align="center"
+              gap="xs"
+              orientation="horizontal"
+              padding={false}
+            >
+              <CircleCheck aria-hidden="true" size={14} strokeWidth={1.75} />
+              <Text size="xs">Live</Text>
+              <Database aria-hidden="true" size={14} strokeWidth={1.75} />
+              <Text size="xs">18 panels loaded</Text>
+            </View>
+          }
+          childrenEnd={
+            <View
+              align="center"
+              gap="xs"
+              orientation="horizontal"
+              padding={false}
+            >
+              <TriangleAlert aria-hidden="true" size={14} strokeWidth={1.75} />
+              <Text size="xs">2 incidents watched</Text>
+              <UsersRound aria-hidden="true" size={14} strokeWidth={1.75} />
+              <Text size="xs">4 responders online</Text>
+              <Button
+                aria-label="Notifications"
+                emphasis="ghost-primary"
+                size="xs"
+                square
+                type="button"
+              >
+                <Bell aria-hidden="true" size={14} strokeWidth={1.75} />
+              </Button>
+            </View>
+          }
+        />
+      </Panel>
+    </View>
   );
 }
 
 const styles = {
   shell: {
     gridTemplateRows: "auto minmax(0, 1fr) auto",
-    aspectRatio: "16 / 9",
-    minHeight: 0,
-    overflow: "hidden",
+    overflow: "auto",
   },
   topBar: {
     borderBottom: "1px solid var(--dn-color-border)",

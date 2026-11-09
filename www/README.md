@@ -80,16 +80,17 @@ It is not the internal component-preview dashboard.
 - Use `Text` for app UI text, `Stat` for numeric values, and `Content` for long-form copy. Text and Stat offer opt-in animation with replay controls in their component docs; standalone animation components are not part of the catalog. Animation replay buttons fit their labels, with a large gap separating them from the animated content.
 
 - Shared example previews can optionally set a minimum content width.
-- Demos use the available width at or above that minimum and uniformly scale down below it, with pointer interactions controlled per preview. The interactive stock trading detail uses its available width so the terminal can stack on narrow screens.
+- Demos with a minimum content width scale down uniformly below it. Pointer interactions are controlled per preview.
+- Full-app detail pages use a 16:9 frame and scale the complete app to fit on narrow screens, using the same minimum layout width as the homepage and cards. The Trading terminal docs embed grows with its content.
 - Linked, non-interactive previews fade in a dimming overlay and centered eye-icon Preview link on hover or keyboard focus. Card shadows fade in and out on hover. These changes are instant with reduced motion enabled.
 - Component docs use a full-width, generously padded neutral `data-dn-depth="2"` surface without an extra `Panel` around each component.
 - The component catalog uses the same surface in a compact centered layout.
 - Non-doc previews opt out with `showSurface={false}`.
-- The wrapper owns thumbnail clipping; example index cards show the full scaled demo.
+- The homepage showcase and example cards own their 16:9 frames. Every full-app showcase fills its virtual frame before scaling, so the site can size and clip the display independently.
 - Docs examples and individual example pages include debug and light/dark toggles; the debug control turns Density CSS diagnostics on for the page, while the color control affects only its preview.
 - Individual example pages have a primary “Copy code” link beside the title. It currently opens Contact.
 - Individual example pages show comparable product names as plain text below the caption, prefixed with “Compare to:”. The names come from the shared example descriptions and render in the initial HTML; cards omit this line.
-- Docs examples keep their natural size.
+- Component docs examples keep their natural size.
 - Preview content can shrink to its mobile container; wide tables scroll within the example instead of widening the page.
 - Shared previews form a boundary for article styling: headings, links, lists, and tables inside a preview keep Density presentation while theme and size contexts still inherit.
 

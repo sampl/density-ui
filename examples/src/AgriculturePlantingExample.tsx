@@ -40,6 +40,7 @@ import PlantingTractor3D from "./PlantingTractor3D";
 import forwardCameraArchive from "./assets/agriculture/fieldsafe-camera-archive.jpg?url";
 import fieldAerial from "./assets/agriculture/field-naip.jpg?url";
 import "./agriculture-planting.css";
+import "./example-app-root.css";
 
 const rowUnits = Array.from({ length: 16 }, (_, index) => index + 1);
 const fieldBoundary =
@@ -319,13 +320,14 @@ function CameraPreview({ rear = false }: { rear?: boolean }) {
 
 export default function AgriculturePlantingExample() {
   return (
-    <Panel
+    <View
       aria-label="Planting console example"
       border="border"
+      depth="1"
       padding={false}
       gap="none"
       size="lg"
-      className="planting-shell"
+      className="example-app-root planting-shell"
     >
       <Panel
         role="group"
@@ -871,6 +873,6 @@ export default function AgriculturePlantingExample() {
           ))}
         </View>
       </Panel>
-    </Panel>
+    </View>
   );
 }

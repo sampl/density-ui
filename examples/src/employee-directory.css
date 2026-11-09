@@ -1,13 +1,9 @@
-.employee-directory-preview {
-  container-type: inline-size;
-}
 .employee-directory {
-  display: grid;
+  container: employee-directory / inline-size;
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
-  height: 48rem;
   position: relative;
-  overflow: hidden;
+  overflow: auto;
 }
 .employee-directory-top-bar {
   grid-column: 1 / -1;
@@ -76,7 +72,7 @@
 .employee-directory-profile-backdrop {
   display: none;
 }
-@container (max-width: 850px) {
+@container employee-directory (max-width: 850px) {
   .employee-directory-workspace {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -122,7 +118,7 @@
 .employee-directory-count {
   white-space: nowrap;
 }
-@container (max-width: 650px) {
+@container employee-directory (max-width: 650px) {
   .employee-directory-list-toolbar {
     /* Toolbar owns inline slot positions; reserve two fixed rows at narrow widths. */
     grid-template-columns: minmax(0, 1fr) !important;

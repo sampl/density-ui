@@ -1,6 +1,5 @@
 .kanban-example {
-  height: 48rem;
-  overflow: hidden;
+  overflow: auto;
 }
 
 .kanban-example .kanban-sidebar {

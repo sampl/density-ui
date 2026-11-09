@@ -12,6 +12,7 @@ interface Props {
   allowThemePicker?: boolean;
   colorMode?: "light" | "dark";
   presentation?: "default" | "thumbnail" | "catalog";
+  frame?: "fixed";
 }
 
 const {
@@ -24,6 +25,7 @@ const {
   allowThemePicker = false,
   colorMode,
   presentation = "default",
+  frame,
 } = Astro.props;
 const hasMinimumContentWidth = typeof minimumContentWidth === "number";
 const isThumbnail = presentation === "thumbnail";
@@ -109,6 +111,7 @@ const isCatalog = presentation === "catalog";
       hasMinimumContentWidth && "component-example-preview-scaled",
       isThumbnail && "component-example-preview-thumbnail",
       isCatalog && "component-example-preview-catalog",
+      frame && `component-example-preview-${frame}`,
       !showSurface && "component-example-preview-bare",
       disableInteractions && "component-example-preview-disabled-interactions",
     ]}
@@ -119,6 +122,7 @@ const isCatalog = presentation === "catalog";
       ? minimumContentWidth
       : undefined}
     data-example-presentation={presentation}
+    data-example-frame={frame}
     data-prose-exclude
     data-disable-interactions={disableInteractions ? "true" : undefined}
     data-dn-color-mode-preview
@@ -209,6 +213,7 @@ const isCatalog = presentation === "catalog";
 
   for (const wrapper of scaledExampleWrappers) {
     const scaler = wrapper.querySelector<HTMLElement>("[data-example-scaler]");
+    const usesFixedFrame = wrapper.dataset.exampleFrame === "fixed";
     const minimumContentWidth = Number(
       wrapper.dataset.exampleMinimumContentWidth,
     );
@@ -226,31 +231,30 @@ const isCatalog = presentation === "catalog";
       const horizontalPadding =
         Number.parseFloat(wrapperStyle.paddingLeft) +
         Number.parseFloat(wrapperStyle.paddingRight);
-      const verticalPadding =
-        Number.parseFloat(wrapperStyle.paddingTop) +
-        Number.parseFloat(wrapperStyle.paddingBottom);
-      const verticalBorder =
-        Number.parseFloat(wrapperStyle.borderTopWidth) +
-        Number.parseFloat(wrapperStyle.borderBottomWidth);
       const availableWidth = Math.max(
         0,
         wrapper.clientWidth - horizontalPadding,
       );
       const scale = Math.min(1, availableWidth / minimumContentWidth);
-      const contentHeight = scaler.offsetHeight * scale;
-      const scaledHeight = contentHeight + verticalPadding + verticalBorder;
-
       wrapper.style.setProperty("--example-scale", String(scale));
-      wrapper.style.setProperty(
-        "--example-scaled-height",
-        `${Math.max(MIN_EXAMPLE_HEIGHT, scaledHeight)}px`,
-      );
+      if (!usesFixedFrame) {
+        const scaledHeight =
+          scaler.offsetHeight * scale +
+          Number.parseFloat(wrapperStyle.paddingTop) +
+          Number.parseFloat(wrapperStyle.paddingBottom) +
+          Number.parseFloat(wrapperStyle.borderTopWidth) +
+          Number.parseFloat(wrapperStyle.borderBottomWidth);
+        wrapper.style.setProperty(
+          "--example-scaled-height",
+          `${Math.max(MIN_EXAMPLE_HEIGHT, scaledHeight)}px`,
+        );
+      }
       wrapper.dataset.exampleScaledReady = "true";
     };
 
     const resizeObserver = new ResizeObserver(updateScaledExample);
     resizeObserver.observe(wrapper);
-    resizeObserver.observe(scaler);
+    if (!usesFixedFrame) resizeObserver.observe(scaler);
     updateScaledExample();
     window.addEventListener("load", updateScaledExample, { once: true });
   }
@@ -426,7 +430,6 @@ const isCatalog = presentation === "catalog";
   .component-example-preview-thumbnail {
     width: 100%;
     max-width: 100%;
-    aspect-ratio: 16 / 9;
     background: var(--surface-muted);
   }
 
@@ -448,6 +451,15 @@ const isCatalog = presentation === "catalog";
     max-width: none;
     transform: scale(var(--example-scale, 1));
     transform-origin: top left;
+  }
+
+  .component-example-preview-fixed {
+    height: 100%;
+  }
+
+  .component-example-preview-fixed .component-example-scaler {
+    aspect-ratio: var(--www-example-aspect-ratio);
+    min-block-size: 0;
   }
 
   .component-example-preview-disabled-interactions > :global(*) {

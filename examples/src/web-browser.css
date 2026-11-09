@@ -1,7 +1,10 @@
 .dn-base-ui-window.web-browser {
   container-type: inline-size;
   flex-direction: column;
-  min-height: 40rem;
+}
+
+.web-browser .dn-base-ui-window-body {
+  overflow: auto;
 }
 
 .web-browser .web-browser-tab-strip {
@@ -75,7 +78,7 @@
 }
 
 .web-browser .web-browser-page {
-  flex: 1;
+  flex: 1 0 auto;
   padding: clamp(2rem, 6cqi, 4.5rem) clamp(0.75rem, 4cqi, 2.5rem) 2.5rem;
 }
 

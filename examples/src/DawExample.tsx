@@ -15,6 +15,7 @@ import {
   Rewind,
   type LucideIcon,
 } from "lucide-react";
+import "./example-app-root.css";
 
 const tracks = [
   {
@@ -72,7 +73,10 @@ const effects = [
 
 export default function DawExample() {
   return (
-    <Panel
+    <View
+      className="example-app-root"
+      layout="grid"
+      depth="1"
       border="border"
       gap="3xl"
       padding={false}
@@ -278,15 +282,14 @@ export default function DawExample() {
           childrenMiddle={<Stat size="sm" label="CPU" value="18" unit="%" />}
         />
       </Panel>
-    </Panel>
+    </View>
   );
 }
 
 const styles = {
   shell: {
-    display: "grid",
     gridTemplateRows: "auto minmax(0, 1fr) auto auto",
-    aspectRatio: "16 / 9",
+    overflow: "auto",
   },
   grid: {
     gridTemplateColumns: "12rem minmax(16rem, 1fr) 11rem",
