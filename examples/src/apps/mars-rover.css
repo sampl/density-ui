@@ -176,6 +176,8 @@
   display: grid;
   grid-template-columns: repeat(3, auto);
   flex: none;
+  max-inline-size: max-content;
+  place-items: center;
 }
 .mars-direction-pad > :first-child {
   grid-column: 2;
@@ -185,6 +187,14 @@
 }
 .mars-direction-pad > :last-child {
   grid-column: 2;
+}
+.mars-avoidance-enabled {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dn-size-current-gap);
+}
+.mars-drive-controls .dn-base-ui-input-frame {
+  inline-size: 5rem;
 }
 .mars-three-readings {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -214,7 +224,12 @@
   font-variant-numeric: tabular-nums;
 }
 
-.mars-topbar > *,
+.mars-topbar > * {
+  flex: 0 0 max-content;
+}
+.mars-topbar-status {
+  margin-inline-start: auto;
+}
 .mars-status-item {
   inline-size: auto;
   flex: 0 0 auto;

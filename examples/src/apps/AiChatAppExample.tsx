@@ -4,7 +4,6 @@ import {
   ChatMessage,
   Content,
   Fade,
-  Input,
   ListItem,
   Panel,
   Separator,
@@ -180,12 +179,6 @@ export default function AiChatAppExample() {
               );
             })}
             <Separator padding="sm" style={styles.sidebarDivider} />
-            <Input
-              aria-label="Search chats"
-              emphasis="secondary"
-              placeholder="Search"
-              size="sm"
-            />
           </Panel>
           <Panel
             scroll

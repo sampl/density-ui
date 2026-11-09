@@ -137,16 +137,16 @@
   color: var(--dn-color-text);
 }
 
-.web-browser-shortcut-icon:has(img) {
-  /* Keep the dark GitHub mark legible in both preview color modes. */
-  color-scheme: light;
-  background-color: Canvas;
-  box-shadow: inset 0 0 0 1px var(--dn-color-border);
-}
-
-.web-browser-shortcut-icon > img {
+.web-browser-shortcut-icon > img,
+.web-browser-shortcut-github {
   width: 1.375rem;
   height: 1.375rem;
+}
+
+.web-browser-shortcut-github {
+  /* The official favicon's silhouette follows the tile foreground in both modes. */
+  background-color: currentColor;
+  mask: url("../assets/browser/github.ico") center / contain no-repeat;
 }
 
 .web-browser .web-browser-recent-pages {

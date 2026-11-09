@@ -15,7 +15,7 @@
 }
 
 .saas-login .saas-login-auth {
-  padding: clamp(0.75rem, 2.5cqi, 2.25rem);
+  padding: clamp(0.625rem, 2cqi, 1.75rem);
 }
 
 .saas-login .saas-login-form {
@@ -57,10 +57,6 @@
 
 .saas-login .saas-login-providers {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.saas-login .saas-login-signup {
-  max-width: max-content;
 }
 
 .saas-login .saas-login-footer {

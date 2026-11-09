@@ -12,6 +12,12 @@ import {
 } from "three";
 import { Text, View } from "density-ui/react";
 
+const unavailableTractor = (
+  <Text className="planting-tractor-fallback" size="xs">
+    3D view unavailable
+  </Text>
+);
+
 export function createTractorModel() {
   const scene = new Group();
   const tractor = new Group();
@@ -128,11 +134,7 @@ class TractorRenderBoundary extends Component<
   }
 
   render() {
-    return this.state.failed ? (
-      <Text size="xs">3D view unavailable</Text>
-    ) : (
-      this.props.children
-    );
+    return this.state.failed ? unavailableTractor : this.props.children;
   }
 }
 
@@ -162,6 +164,8 @@ export default function PlantingTractor3D() {
       <TractorRenderBoundary>
         <Canvas
           orthographic
+          // The SVG and preview already scale the canvas after layout.
+          resize={{ offsetSize: true }}
           camera={{
             position: [0, 16, 0],
             up: [0, 0, -1],
@@ -176,7 +180,7 @@ export default function PlantingTractor3D() {
           shadows="percentage"
           dpr={[1, 2]}
           gl={{ alpha: true, antialias: true }}
-          fallback={<Text size="xs">3D view unavailable</Text>}
+          fallback={unavailableTractor}
         >
           <ambientLight intensity={1.2} />
           <directionalLight

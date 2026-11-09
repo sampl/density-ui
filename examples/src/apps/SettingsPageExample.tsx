@@ -158,7 +158,8 @@ function SettingsContent() {
       <Panel
         aria-label="Settings sidebar"
         role="complementary"
-        depth={-1}
+        className="settings-example-sidebar"
+        depth={0}
         gap="xl"
         scroll
       >
@@ -178,7 +179,7 @@ function SettingsContent() {
       <Panel
         role="main"
         aria-label="General settings"
-        depth={0}
+        depth={-2}
         gap="xl"
         scroll
         style={styles.main}

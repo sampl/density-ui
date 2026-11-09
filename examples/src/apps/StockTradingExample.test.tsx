@@ -18,16 +18,27 @@ test("the terminal opens with fictional stock prices and signed changes above it
   for (const name of ["Export", "Deposit", "New order"]) {
     expect(within(toolbar).getByRole("button", { name })).toBeTruthy();
   }
+  const navigation = within(toolbar).getByRole("navigation", {
+    name: "Terminal navigation",
+  });
+  for (const name of ["Overview", "Orders", "Portfolio", "Alerts"]) {
+    expect(within(navigation).getByText(name)).toBeTruthy();
+  }
+  expect(navigation.querySelector("svg")).toBeNull();
   expect(within(toolbar).queryByAltText("Jordan Lee")).toBeNull();
 });
 
 test("watch list changes use semantic text colors", () => {
   render(<StockTradingExample />);
-  const table = screen.getByRole("table");
+  const table = within(
+    screen.getByRole("complementary", { name: "Watch list" }),
+  ).getByRole("table");
   expect(table.closest(".dn-base-ui-scroll-area-horizontal")).toBeTruthy();
   expect(table.closest(".dn-base-ui-scroll-area-vertical")).toBeTruthy();
   expect(
-    screen.getByRole("main").querySelector(".dn-base-ui-scroll-area"),
+    screen
+      .getByLabelText("Aster Labs price chart")
+      .querySelector(".dn-base-ui-scroll-area"),
   ).toBe(null);
   for (const [change, color] of [
     ["+1.4%", "success"],
@@ -72,5 +83,58 @@ test("the chart shows the symbol below the company and the price below today's c
   expect(symbol.classList.contains("stock-trading-chart-symbol")).toBe(true);
   expect(company.nextElementSibling).toBe(symbol);
   expect(today.parentElement?.nextElementSibling?.contains(price)).toBe(true);
-  expect(company.parentElement?.nextElementSibling?.contains(today)).toBe(true);
+  const orderActions = chart.getByRole("group", { name: "Aster Labs orders" });
+  expect(company.parentElement?.nextElementSibling).toBe(orderActions);
+  expect(orderActions.parentElement?.nextElementSibling?.contains(today)).toBe(
+    true,
+  );
+  expect(
+    within(orderActions).getByRole("button", { name: "Buy" }),
+  ).toBeTruthy();
+  expect(
+    within(orderActions).getByRole("button", { name: "Sell" }),
+  ).toBeTruthy();
+  expect(screen.queryByRole("form", { name: "Order ticket" })).toBeNull();
+});
+
+test("market news shows recent headlines without controls and a fixed featured article", () => {
+  render(<StockTradingExample />);
+
+  const news = within(screen.getByRole("region", { name: "Market news" }));
+  const table = news.getByRole("table");
+  expect(table.hasAttribute("data-dn-row-hover")).toBe(true);
+  expect(table.closest(".dn-base-ui-scroll-area-vertical")).toBeTruthy();
+  expect(within(table).queryByRole("button")).toBeNull();
+  expect(
+    table.querySelector("tbody [tabindex], tbody [aria-current]"),
+  ).toBeNull();
+
+  const rows = within(table).getAllByRole("row").slice(1);
+  const ages = rows.map((row) => within(row).getAllByRole("cell")[1]);
+  expect(ages.map((age) => age.textContent)).toEqual([
+    "1m ago",
+    "12m ago",
+    "28m ago",
+    "55m ago",
+    "1h ago",
+    "2h ago",
+    "4h ago",
+    "7h ago",
+  ]);
+  expect(
+    ages.map((age) => age.querySelector('[data-dn-color="success"]') !== null),
+  ).toEqual([true, true, true, true, false, false, false, false]);
+
+  const article = within(news.getByRole("article"));
+  const heading = article.getByRole("heading", {
+    name: "Aster expands data center routing deal",
+  });
+  expect(heading.nextElementSibling?.textContent).toBe("Market desk · 1m ago");
+  expect(article.getByText(/Aster Labs shares moved higher/)).toBeTruthy();
+  const readMore = article.getByRole("button", { name: "Read more" });
+  expect(
+    readMore.closest('[data-dn-fade-direction="fade-out-bottom"]'),
+  ).toBeTruthy();
+  expect(readMore.closest(".dn-base-ui-scroll-area-viewport")).toBeNull();
+  expect(heading.closest(".dn-base-ui-scroll-area-viewport")).toBeNull();
 });

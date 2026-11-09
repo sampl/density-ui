@@ -27,7 +27,6 @@ import {
   Star,
 } from "lucide-react";
 import apNewsIcon from "../assets/browser/ap-news.png?url";
-import githubIcon from "../assets/browser/github.ico?url";
 import gmailIcon from "../assets/browser/gmail.ico?url";
 import nyc311Icon from "../assets/browser/nyc-311.ico?url";
 import "./web-browser.css";
@@ -80,7 +79,7 @@ const tabs = [
 const favorites = [
   {
     title: "GitHub",
-    icon: <img alt="" src={githubIcon} />,
+    icon: <span className="web-browser-shortcut-github" aria-hidden="true" />,
   },
   {
     title: "Gmail",
@@ -294,22 +293,23 @@ export default function WebBrowserExample() {
             </View>
           </View>
 
-          <View aria-label="Favorites" role="group" padding={false} gap="sm">
-            <Text as="h2" title>
-              Favorites
-            </Text>
-            <View className="web-browser-favorites" padding={false} gap="sm">
-              {favorites.map(({ title, icon }) => (
-                <Button
-                  key={title}
-                  className="web-browser-shortcut"
-                  emphasis="ghost-secondary"
-                >
-                  <span className="web-browser-shortcut-icon">{icon}</span>
-                  <Text size="sm">{title}</Text>
-                </Button>
-              ))}
-            </View>
+          <View
+            aria-label="Favorites"
+            role="group"
+            className="web-browser-favorites"
+            padding={false}
+            gap="sm"
+          >
+            {favorites.map(({ title, icon }) => (
+              <Button
+                key={title}
+                className="web-browser-shortcut"
+                emphasis="ghost-secondary"
+              >
+                <span className="web-browser-shortcut-icon">{icon}</span>
+                <Text size="sm">{title}</Text>
+              </Button>
+            ))}
           </View>
 
           {/* Recent pages are temporarily hidden.

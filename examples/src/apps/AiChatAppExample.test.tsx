@@ -10,16 +10,16 @@ if (!Element.prototype.getAnimations) {
   Element.prototype.getAnimations = () => [];
 }
 
-test("chat search and settings stay outside the scrolling chat groups", () => {
+test("sidebar actions and settings stay outside the scrolling chat groups", () => {
   render(<AiChatAppExample />);
   const sidebar = within(screen.getByLabelText("Chat navigation"));
   const scrollViewport = ".dn-base-ui-scroll-area-viewport";
   const header = within(
     sidebar.getByRole("group", { name: "Chat sidebar header" }),
   );
-  const search = header.getByRole("textbox", { name: "Search chats" });
-  expect(header.getByRole("button", { name: "New chat" })).toBeTruthy();
-  expect(search.closest(scrollViewport)).toBeNull();
+  expect(sidebar.queryByRole("textbox", { name: "Search chats" })).toBeNull();
+  const newChat = header.getByRole("button", { name: "New chat" });
+  expect(newChat.closest(scrollViewport)).toBeNull();
 
   const work = sidebar.getByRole("button", { name: "Work" });
   const personal = sidebar.getByRole("button", { name: "Personal" });

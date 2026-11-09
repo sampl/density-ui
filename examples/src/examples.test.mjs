@@ -433,17 +433,25 @@ test("web browser example shows fixed window chrome and a new tab page", () => {
     navigation.querySelector('input[aria-label="Address bar"]').dataset.dnSize,
     "md",
   );
-  const favoriteButtons = window.querySelectorAll(
-    '[aria-label="Favorites"] button',
+  const favorites = window.querySelector(
+    '[role="group"][aria-label="Favorites"]',
   );
+  assert.ok(favorites);
+  assert.equal(favorites.querySelector("h2"), null);
+  const favoriteButtons = favorites.querySelectorAll("button");
   assert.deepEqual(
     Array.from(favoriteButtons, (button) => button.textContent),
     ["GitHub", "Gmail", "AP News", "NYC 311", "Add shortcut"],
   );
-  assert.equal(
-    window.querySelectorAll('[aria-label="Favorites"] img[alt=""]').length,
-    4,
+  assert.equal(favorites.querySelectorAll('img[alt=""]').length, 3);
+  assert.ok(
+    favoriteButtons[0].querySelector(
+      '.web-browser-shortcut-icon > .web-browser-shortcut-github[aria-hidden="true"]',
+    ),
   );
+  for (const favorite of favoriteButtons) {
+    assert.ok(favorite.firstElementChild.matches(".web-browser-shortcut-icon"));
+  }
   assert.equal(window.querySelector('[aria-label="Recent pages"]'), null);
   assert.doesNotMatch(window.textContent, /Field notes for spring|History/);
   assert.doesNotMatch(window.textContent, /Fieldwork/);
@@ -767,6 +775,30 @@ test("IDE editor tabs scroll independently of their actions", () => {
   assert.ok(scrollArea);
   assert.ok(actions);
   assert.equal(scrollArea.contains(actions), false);
+});
+
+test("metrics scrolls its body independently of its toolbar and status", () => {
+  const Example =
+    examplesModule.getPublicExampleById("metrics-dashboard").component;
+  const { document } = new JSDOM(renderToStaticMarkup(createElement(Example)))
+    .window;
+  const body = document.querySelector('[role="main"]');
+  const viewport = body.closest(".dn-base-ui-scroll-area-viewport");
+  const scrollArea = viewport?.closest(".dn-base-ui-scroll-area-both");
+  assert.ok(scrollArea);
+  assert.equal(scrollArea.parentElement.getAttribute("data-dn-layout"), "grid");
+  assert.equal(
+    scrollArea.contains(
+      document.querySelector('[aria-label="Dashboard toolbar"]'),
+    ),
+    false,
+  );
+  assert.equal(
+    scrollArea.contains(
+      document.querySelector('[aria-label="Metrics dashboard status"]'),
+    ),
+    false,
+  );
 });
 
 test("metrics shows a compact requests chart and compares latency by service", () => {
@@ -1385,7 +1417,7 @@ test("trading combines watch list data in a single table", () => {
   const { document } = new JSDOM(markup).window;
   const watchList = document.querySelector('[aria-label="Watch list"]');
 
-  assert.equal(document.querySelectorAll("table").length, 1);
+  assert.equal(watchList.querySelectorAll("table").length, 1);
   const tableContent = watchList.querySelector(
     ".stock-trading-watch-list-content",
   );
@@ -1401,7 +1433,15 @@ test("trading combines watch list data in a single table", () => {
   );
   const rows = [...watchList.querySelectorAll("tbody tr")];
   const symbols = rows.map((row) => row.cells[0].textContent);
-  assert.equal(symbols.length, 26);
+  assert.equal(symbols.length, 52);
+  assert.deepEqual(symbols.slice(26, 29), ["APEX", "DUNE", "VELA"]);
+  for (const [index, row] of rows.entries()) {
+    assert.ok(
+      row.cells[3].querySelector(
+        `[aria-label="${symbols[index]} intraday trend"]`,
+      ),
+    );
+  }
   assert.equal(new Set(symbols).size, symbols.length);
 
   const [aster, north] = rows;
@@ -1434,39 +1474,24 @@ test("trading combines watch list data in a single table", () => {
   );
 });
 
-test("trading places the order ticket and news together below the charts", () => {
+test("trading places the news table and featured article together below the charts", () => {
   const Example =
     examplesModule.getPublicExampleById("stock-trading-tool").component;
   const markup = renderToStaticMarkup(createElement(Example));
   const { document } = new JSDOM(markup).window;
   const main = document.querySelector('[role="main"]');
   const chart = main.querySelector('[aria-label="Aster Labs price chart"]');
-  const order = main.querySelector('form[aria-label="Order ticket"]');
-  const news = main.querySelector('[aria-label="Breaking"]');
+  const news = main.querySelector('[aria-label="Market news"]');
+  const list = news.firstElementChild;
+  const article = news.querySelector('[role="article"]');
+  const headline = list.querySelector("tbody tr td");
 
-  assert.equal(order.parentElement, news.parentElement);
-  assert.equal(chart.nextElementSibling, order.parentElement);
-  assert.deepEqual(
-    Array.from(
-      order.querySelectorAll("button"),
-      (button) => button.textContent,
-    ),
-    ["Buy", "Sell"],
-  );
-  assert.equal(
-    order.firstElementChild.getAttribute("data-dn-border"),
-    "border",
-  );
-  assert.equal(news.firstElementChild.getAttribute("data-dn-border"), "border");
-  const fields = order.querySelector(".stock-trading-order-fields");
-  assert.ok(fields.querySelector('input[aria-label="Date"]'));
-  assert.equal(
-    fields.querySelector('input[aria-label="Quantity"]').value,
-    "25",
-  );
-  assert.ok(
-    news.textContent.includes("Aster expands data center routing deal"),
-  );
+  assert.equal(chart.nextElementSibling, news);
+  assert.equal(list.nextElementSibling, article);
+  assert.equal(list.getAttribute("data-dn-border"), "border");
+  assert.equal(article.getAttribute("data-dn-border"), "border");
+  assert.equal(list.querySelectorAll("tbody tr").length, 8);
+  assert.equal(article.querySelector("h2").textContent, headline.textContent);
   assert.equal(document.querySelector('[aria-label="Positions"]'), null);
   assert.equal(document.querySelectorAll('[role="complementary"]').length, 1);
 });

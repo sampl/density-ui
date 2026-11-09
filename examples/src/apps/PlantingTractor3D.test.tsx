@@ -25,6 +25,7 @@ test("fixed 3D marker uses a transparent, shadowed orthographic render without a
     screen.getByRole("img", { name: "3D tractor, top-down view" }),
   ).toBeTruthy();
   expect(capture.settings.orthographic).toBe(true);
+  expect(capture.settings.resize).toEqual({ offsetSize: true });
   expect(capture.settings.frameloop).toBe("demand");
   expect(capture.settings.shadows).toBe("percentage");
   expect(capture.settings.gl).toEqual({ alpha: true, antialias: true });

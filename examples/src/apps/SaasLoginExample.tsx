@@ -8,8 +8,8 @@ import {
   Separator,
   View,
 } from "density-ui/react";
-import { Compass } from "lucide-react";
 import { useId } from "react";
+import { StudioMark } from "./StudioMark";
 import "./saas-login.css";
 import "./example-app-root.css";
 
@@ -116,7 +116,7 @@ export default function SaasLoginExample() {
           justify="between"
           padding={false}
         >
-          <Compass role="img" aria-label="Northstar" size={24} />
+          <StudioMark label="Northstar" />
 
           <View
             role="form"
@@ -130,30 +130,31 @@ export default function SaasLoginExample() {
                   Welcome back
                 </Text>
               }
-              subtitle="Log into your Northstar account"
               size="3xl"
               padding={false}
             />
 
             <View className="saas-login-credentials" gap="md" padding={false}>
-              <Input
-                label="Email"
-                type="email"
-                autoComplete="username"
-                placeholder="you@example.com"
-                size="lg"
-                value=""
-                readOnly
-              />
-              <Input
-                label="Password"
-                type="password"
-                autoComplete="current-password"
-                placeholder="Enter your password"
-                size="lg"
-                value=""
-                readOnly
-              />
+              <View gap="xl" padding={false}>
+                <Input
+                  label="Email"
+                  type="email"
+                  autoComplete="username"
+                  placeholder="you@example.com"
+                  size="lg"
+                  value=""
+                  readOnly
+                />
+                <Input
+                  label="Password"
+                  type="password"
+                  autoComplete="current-password"
+                  placeholder="Enter your password"
+                  size="lg"
+                  value=""
+                  readOnly
+                />
+              </View>
               <Button
                 className="saas-login-submit"
                 type="button"
@@ -220,19 +221,7 @@ export default function SaasLoginExample() {
               wrap
               padding={false}
             >
-              <View
-                className="saas-login-signup"
-                orientation="horizontal"
-                align="center"
-                gap="xs"
-                wrap
-                padding={false}
-              >
-                <Text size="sm" emphasis="ghost-secondary">
-                  New around here?
-                </Text>
-                <PreviewLink>Sign up</PreviewLink>
-              </View>
+              <PreviewLink>Create account</PreviewLink>
               <PreviewLink>Forgot password?</PreviewLink>
             </View>
           </View>

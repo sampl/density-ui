@@ -51,12 +51,13 @@
   min-height: 0;
 }
 .employee-directory-profile-avatar {
-  width: 4rem;
-  height: 4rem;
+  /* Keep the profile portrait larger while following Density size steps. */
+  width: calc(var(--dn-size-current-height) + 1.75rem);
+  height: calc(var(--dn-size-current-height) + 1.75rem);
   flex: none;
 }
 .employee-directory-profile-avatar .dn-base-ui-avatar-fallback {
-  font-size: var(--dn-size-xl-font);
+  font-size: var(--dn-size-current-font);
 }
 .employee-directory-sr-only {
   position: absolute;
@@ -65,6 +66,11 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+@container employee-directory (width > 850px) {
+  .employee-directory-workspace {
+    padding-block-start: 0;
+  }
 }
 @container employee-directory (max-width: 850px) {
   .employee-directory-workspace {
@@ -81,8 +87,17 @@
   overflow-wrap: anywhere;
 }
 
+.employee-directory-profile-attributes thead tr {
+  border-block-end: 0;
+}
+
+.employee-directory-profile-attributes thead th {
+  padding-block: 0;
+}
+
 .employee-directory-list-toolbar {
   height: calc(var(--dn-size-current-height) + var(--dn-size-current-gap) * 2);
+  padding-inline-end: var(--dn-size-current-gap);
   flex: none;
 }
 .employee-directory-list-toolbar > :first-child,

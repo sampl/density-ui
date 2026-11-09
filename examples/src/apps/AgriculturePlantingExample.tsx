@@ -1,5 +1,5 @@
 // cspell:ignore Singulation Downforce naip FieldSAFE fieldsafe
-import { useId } from "react";
+import { useId, useState, type CSSProperties } from "react";
 import {
   Badge,
   BarChart,
@@ -7,6 +7,7 @@ import {
   Canvas,
   CanvasOverlay,
   Heading,
+  Indicator,
   MapCompass,
   MapLocationDot,
   MapScale,
@@ -30,8 +31,9 @@ import {
   Satellite,
   Settings2,
   Sprout,
-  Tractor,
+  TriangleAlert,
 } from "lucide-react";
+import { PlantingResizeRail } from "./PlantingResizeRail";
 import PlantingTractor3D from "./PlantingTractor3D";
 import forwardCameraArchive from "../assets/agriculture/fieldsafe-camera-archive.jpg?url";
 import fieldAerial from "../assets/agriculture/field-naip.jpg?url";
@@ -39,6 +41,11 @@ import "./agriculture-planting.css";
 import "./example-app-root.css";
 
 const rowUnits = Array.from({ length: 16 }, (_, index) => index + 1);
+const passHeading = 2;
+const activePassX = 538;
+const tractorCenterY = 345;
+const planterRowTop = 45;
+const planterBarY = planterRowTop + 8;
 const fieldBoundary =
   "M285 289 941 281 948 676 467 676 445 627 393 580 285 553Z";
 
@@ -146,8 +153,11 @@ function PlantingMap() {
             <path key={x} d={`M${x} 75V720`} />
           ))}
         </g>
-        <path className="planting-active-coverage" d="M516 393H560V720H516Z" />
-        <path className="planting-active-line" d="M538 80V720" />
+        <path
+          className="planting-active-coverage"
+          d={`M${activePassX - 22} ${tractorCenterY + planterBarY}h44V720h-44Z`}
+        />
+        <path className="planting-active-line" d={`M${activePassX} 80V720`} />
         <path
           className="planting-headland"
           d="M303 307 923 300 930 658 480 658 459 613 405 565 303 539Z"
@@ -184,21 +194,26 @@ function PlantingMap() {
         </text>
       </g>
       <g
-        transform="translate(538 366)"
+        transform={`translate(${activePassX} ${tractorCenterY})`}
         role="img"
         aria-label="Tractor and 16-row planter"
       >
-        <path className="planting-heading-cone" d="M0 -22 -47 -108H47Z" />
-        <foreignObject x="-54" y="-87" width="108" height="132">
-          <PlantingTractor3D />
-        </foreignObject>
-        <path className="planting-implement" d="M0 26V45M-65 46H65" />
+        <g transform={`rotate(${passHeading})`}>
+          <path className="planting-heading-cone" d="M0 -1 -47 -87H47Z" />
+          <foreignObject x="-54" y="-66" width="108" height="132">
+            <PlantingTractor3D />
+          </foreignObject>
+        </g>
+        <path
+          className="planting-implement"
+          d={`M0 37V${planterBarY}M-65 ${planterBarY}H65`}
+        />
         <g role="group" aria-label="Physical planter row indicators">
           {rowUnits.map((row) => (
             <rect
               key={row}
               x={-63 + (row - 1) * 8}
-              y="42"
+              y={planterRowTop}
               width="6"
               height="16"
               rx="2"
@@ -211,7 +226,13 @@ function PlantingMap() {
           ))}
         </g>
       </g>
-      <foreignObject x="525" y="352" width="26" height="26" overflow="visible">
+      <foreignObject
+        x={activePassX - 13}
+        y="352"
+        width="26"
+        height="26"
+        overflow="visible"
+      >
         <MapLocationDot
           size="xs"
           className="planting-location"
@@ -222,9 +243,10 @@ function PlantingMap() {
   );
 }
 
-function CameraPreview({ rear = false }: { rear?: boolean }) {
+function CameraPreview({ rear = false, id }: { rear?: boolean; id?: string }) {
   return (
     <Panel
+      id={id}
       padding={false}
       gap="none"
       className="planting-camera"
@@ -315,6 +337,16 @@ function CameraPreview({ rear = false }: { rear?: boolean }) {
 }
 
 export default function AgriculturePlantingExample() {
+  const layoutId = useId();
+  const [sizes, setSizes] = useState<Record<string, string>>({});
+  const resize =
+    (track: string, minRem: number, otherMin: string) => (size: number) => {
+      setSizes((previous) => ({
+        ...previous,
+        [track]: `clamp(${minRem}rem, ${size}px, calc(100% - ${otherMin}))`,
+      }));
+    };
+
   return (
     <View
       aria-label="Planting console example"
@@ -324,6 +356,7 @@ export default function AgriculturePlantingExample() {
       gap="none"
       size="lg"
       className="example-app-root planting-shell"
+      style={sizes as CSSProperties}
     >
       <Panel
         role="group"
@@ -365,11 +398,10 @@ export default function AgriculturePlantingExample() {
           >
             RTK fixed
           </Badge>
-          <Badge size="lg" emphasis="secondary" childrenStart={<Tractor />}>
-            Tractor 03
-          </Badge>
           <Text size="lg">
-            <time dateTime="10:42">10:42 AM</time>
+            <time dateTime="10:42" className="planting-clock">
+              10:42 AM
+            </time>
           </Text>
           <Button
             square
@@ -402,13 +434,14 @@ export default function AgriculturePlantingExample() {
                         Pass 09 / 16
                       </Text>
                       <Text size="sm" emphasis="secondary">
-                        A–B straight · Heading 000°
+                        A–B straight · Heading{" "}
+                        {String(passHeading).padStart(3, "0")}°
                       </Text>
                     </View>
                   </View>
                 </CanvasOverlay>
                 <CanvasOverlay position="top-right" surface="transparent">
-                  <MapCompass angle={0} size="xl" />
+                  <MapCompass angle={passHeading} size="xl" />
                 </CanvasOverlay>
                 <CanvasOverlay position="bottom-left" padding>
                   <Stat
@@ -466,7 +499,12 @@ export default function AgriculturePlantingExample() {
                     gap="lg"
                     align="center"
                   >
-                    <Badge color="success" emphasis="secondary" size="lg">
+                    <Badge
+                      color="success"
+                      emphasis="secondary"
+                      size="lg"
+                      childrenStart={<Indicator color="success" size="sm" />}
+                    >
                       Guidance engaged
                     </Badge>
                     <Stat
@@ -483,17 +521,46 @@ export default function AgriculturePlantingExample() {
           >
             <PlantingMap />
           </Canvas>
+          <PlantingResizeRail
+            label="Resize map and camera previews"
+            controls={`${layoutId}-cameras`}
+            orientation="horizontal"
+            controlledSide="after"
+            minRem={6}
+            otherMinRem={22}
+            onResize={resize("--planting-camera-height", 6, "22rem - 1px")}
+          />
           <Panel
+            id={`${layoutId}-cameras`}
             padding={false}
-            gap="sm"
+            gap="none"
             className="planting-camera-row"
             aria-label="Camera previews"
           >
-            <CameraPreview />
+            <CameraPreview id={`${layoutId}-forward-camera`} />
+            <PlantingResizeRail
+              label="Resize forward and rear cameras"
+              controls={`${layoutId}-forward-camera`}
+              orientation="vertical"
+              controlledSide="before"
+              minRem={8}
+              otherMinRem={8}
+              onResize={resize("--planting-forward-width", 8, "8.5rem")}
+            />
             <CameraPreview rear />
           </Panel>
         </Panel>
+        <PlantingResizeRail
+          label="Resize planting readings sidebar"
+          controls={`${layoutId}-readings`}
+          orientation="vertical"
+          controlledSide="after"
+          minRem={22}
+          otherMinRem={40}
+          onResize={resize("--planting-readings-width", 22, "40rem - 1px")}
+        />
         <Panel
+          id={`${layoutId}-readings`}
           role="complementary"
           aria-label="Planting readings and settings"
           size="lg"
@@ -532,14 +599,9 @@ export default function AgriculturePlantingExample() {
                 size="lg"
                 className="planting-field-progress"
               />
-              <View padding={false} gap="xs">
-                <Text size="sm" emphasis="secondary">
-                  49.6 of 80.0 ac planted
-                </Text>
-                <Text size="sm" emphasis="secondary">
-                  Speed target 5.0–5.5 mph
-                </Text>
-              </View>
+              <Text size="sm" emphasis="secondary">
+                49.6 of 80.0 ac planted
+              </Text>
             </Panel>
             <Panel
               role="group"
@@ -801,11 +863,28 @@ export default function AgriculturePlantingExample() {
           </View>
         </Panel>
       </Panel>
+      <PlantingResizeRail
+        label="Resize planter row health strip"
+        controls={`${layoutId}-row-health`}
+        orientation="horizontal"
+        controlledSide="after"
+        minRem={6}
+        otherMinRem={28}
+        onResize={(size, total) => {
+          setSizes((previous) => ({
+            ...previous,
+            "--planting-row-strip-height": `${size}px`,
+            "--planting-workspace-min-height": `${total - size}px`,
+          }));
+        }}
+      />
       <Panel
+        id={`${layoutId}-row-health`}
         aria-label="Planter row health"
         gap="lg"
         size="lg"
         className="planting-row-strip"
+        scroll
       >
         <View
           role="list"
@@ -826,19 +905,24 @@ export default function AgriculturePlantingExample() {
               className={`planting-row ${row === 7 ? "planting-row-blocked" : ""}`}
             >
               <Text size="md">{String(row).padStart(2, "0")}</Text>
-              <svg
-                width="24"
-                height="36"
-                viewBox="0 0 24 36"
-                aria-hidden="true"
-                className="planting-row-indicator"
-              >
-                {row === 7 ? (
-                  <path d="M12 9V20M12 25V27" />
-                ) : (
+              {row === 7 ? (
+                <TriangleAlert
+                  width={24}
+                  height={36}
+                  aria-hidden="true"
+                  className="planting-row-indicator"
+                />
+              ) : (
+                <svg
+                  width="24"
+                  height="36"
+                  viewBox="0 0 24 36"
+                  aria-hidden="true"
+                  className="planting-row-indicator"
+                >
                   <path d="m8 18 3 3 6-7" />
-                )}
-              </svg>
+                </svg>
+              )}
               <Text size="xs">{row === 7 ? "Blocked" : "OK"}</Text>
             </Panel>
           ))}

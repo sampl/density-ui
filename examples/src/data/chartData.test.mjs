@@ -13,34 +13,6 @@ const primaryFiles = [
   "requests-series.json",
   "p95-latency-series.json",
 ];
-const watchListSymbols = [
-  "ASTER",
-  "NORTH",
-  "HELIO",
-  "METRO",
-  "VTR",
-  "ORBIT",
-  "CIVIC",
-  "VALE",
-  "QUARTZ",
-  "TIDE",
-  "KERNEL",
-  "EMBER",
-  "BOLT",
-  "PRISM",
-  "FORGE",
-  "RIDGE",
-  "LUMEN",
-  "AXIS",
-  "NOVA",
-  "FIELD",
-  "CROWN",
-  "MESA",
-  "SPARK",
-  "HARBOR",
-  "ATLAS",
-  "PULSE",
-];
 
 async function readJson(fileName) {
   return JSON.parse(await readFile(dataPath(fileName), "utf8"));
@@ -66,14 +38,18 @@ test("primary example charts commit at least 200 deterministic data points", asy
 });
 
 test("every watch list ticker has valid sparkline data", async () => {
-  const tickerSparklines = await readJson("ticker-sparklines.json");
+  const [watchList, tickerSparklines] = await Promise.all([
+    readJson("stock-watch-list.json"),
+    readJson("ticker-sparklines.json"),
+  ]);
+  const watchListSymbols = watchList.map(({ symbol }) => symbol);
   assert.deepEqual(
     Object.keys(tickerSparklines).sort(),
     [...watchListSymbols].sort(),
   );
   for (const symbol of watchListSymbols) {
     const data = tickerSparklines[symbol];
-    assert.ok(data.length > 1);
+    assert.equal(data.length, 24);
     assert.ok(
       data.every(({ x, y }) => Number.isFinite(x) && Number.isFinite(y)),
     );

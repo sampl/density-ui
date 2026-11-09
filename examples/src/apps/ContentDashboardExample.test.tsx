@@ -7,13 +7,15 @@ import ContentDashboardExample from "./ContentDashboardExample";
 test("the article sidebar matches control sizes and spaces the rows inside the scroll area", () => {
   render(<ContentDashboardExample />);
 
-  const sidebar = within(
-    screen.getByRole("complementary", { name: "Articles" }),
-  );
+  const articleSidebar = screen.getByRole("complementary", {
+    name: "Articles",
+  });
+  const sidebar = within(articleSidebar);
   const search = sidebar.getByRole("textbox", { name: "Search articles" });
   const add = sidebar.getByRole("button", { name: "Add article" });
   expect(search.getAttribute("data-dn-size")).toBe("md");
   expect(add.getAttribute("data-dn-size")).toBe("md");
+  expect(articleSidebar.getAttribute("data-dn-gap")).toBe("none");
 
   const first = sidebar.getByRole("button", { name: /^Homepage refresh/ });
   const second = sidebar.getByRole("button", { name: /^Release notes/ });

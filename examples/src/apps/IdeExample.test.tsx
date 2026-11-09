@@ -26,6 +26,11 @@ test("paints the IDE shell and chrome on the same base surface", () => {
   }
 
   const terminal = screen.getByRole("region", { name: "Terminal" });
+  expect(
+    within(screen.getByLabelText("IDE toolbar")).queryByRole("button", {
+      name: "Run preview",
+    }),
+  ).toBeNull();
   expect(terminal.getAttribute("data-dn-depth")).toBe("-1");
   expect(
     within(terminal)
@@ -48,6 +53,30 @@ test("paints the editor and breadcrumb on the same inset surface", () => {
   );
 });
 
+test("spaces status items farther apart than their icons and labels", () => {
+  render(<IdeExample />);
+
+  const status = within(screen.getByLabelText("IDE status"));
+  for (const label of [
+    "main",
+    "Formatting",
+    "0",
+    "5",
+    "Live collab",
+    "Connect",
+  ]) {
+    const pair = status.getByText(label).parentElement!;
+    expect(pair.getAttribute("data-dn-gap")).toBe("md");
+    expect(pair.parentElement?.getAttribute("data-dn-gap")).toBe("xl");
+    expect(pair.querySelectorAll("svg")).toHaveLength(1);
+  }
+  expect(
+    status
+      .getByLabelText("Notifications")
+      .parentElement?.getAttribute("data-dn-gap"),
+  ).toBe("xl");
+});
+
 test("editor buffers stay open with a breadcrumb for the fixed active file", async () => {
   const user = userEvent.setup();
   render(<IdeExample />);
@@ -57,6 +86,7 @@ test("editor buffers stay open with a breadcrumb for the fixed active file", asy
   const other = buffers.getByRole("tab", { name: "examples.ts" });
   const breadcrumb = screen.getByRole("navigation", { name: "Breadcrumb" });
 
+  expect(buffers.getAllByRole("tab")).toHaveLength(8);
   expect(
     within(breadcrumb)
       .getAllByRole("listitem")

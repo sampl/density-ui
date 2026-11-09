@@ -416,6 +416,7 @@ export function DataTable<T>({
             <div className="dn-base-ui-data-table-pagination" ref={footerRef}>
               <Pagination
                 size={size}
+                emphasis="ghost-tertiary"
                 page={currentPage}
                 totalPages={totalPages}
                 onPageChange={setPage}

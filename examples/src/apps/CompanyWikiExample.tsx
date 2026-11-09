@@ -229,16 +229,14 @@ export default function CompanyWikiExample() {
           >
             <Separator />
             <View orientation="horizontal" align="center" justify="between">
-              <View orientation="horizontal" align="center" padding={false}>
-                <Avatar
-                  aria-hidden="true"
-                  alt=""
-                  fallback="MC"
-                  size="sm"
-                  src={examplePortraits[0].src}
-                />
-                <Text>Mira Chen</Text>
-              </View>
+              <Avatar
+                role="img"
+                aria-label="Mira Chen"
+                alt=""
+                fallback="MC"
+                size="sm"
+                src={examplePortraits[0].src}
+              />
               <span className="company-wiki-sidebar-actions">
                 <Button aria-label="Calendar" emphasis="ghost-tertiary" square>
                   <Calendar aria-hidden="true" size={16} />
@@ -333,7 +331,6 @@ export default function CompanyWikiExample() {
                   Updated <time dateTime="2026-10-28">Oct 28, 2026</time>
                 </Text>
               </View>
-              <hr />
               <p>
                 Welcome to Aster! Use this guide to get set up, meet your team,
                 and find the people who can help during your first week.

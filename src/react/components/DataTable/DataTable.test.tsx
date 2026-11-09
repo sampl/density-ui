@@ -103,6 +103,11 @@ describe("DataTable", () => {
       />,
     );
     expect(screen.getByText("Page 1 of 2")).toBeTruthy();
+    expect(
+      screen
+        .getByRole("button", { name: "Next page" })
+        .getAttribute("data-dn-emphasis"),
+    ).toBe("ghost-tertiary");
     expect(screen.getAllByRole("row")).toHaveLength(3);
   });
 

@@ -56,7 +56,6 @@
 
 .company-wiki-toolbar {
   flex: none;
-  border-block-end: 1px solid var(--dn-color-border-translucent);
 }
 
 .company-wiki-toolbar .dn-base-ui-breadcrumb {

@@ -43,6 +43,12 @@
   min-block-size: 0;
 }
 
+.settings-example-sidebar {
+  padding: calc(
+    var(--dn-size-current-height) * 0.375 * var(--dn-padding-factor)
+  );
+}
+
 @container settings-dialog (width < 37rem) {
   .settings-example-content {
     grid-template-columns: minmax(0, 1fr);

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // cspell:ignore FieldSAFE fieldsafe downforce
 import "../../../src/react/test/setup";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import AgriculturePlantingExample from "./AgriculturePlantingExample";
@@ -19,7 +19,11 @@ test("planting console shows fixed readings, camera stills, and a single blocked
   render(<AgriculturePlantingExample />);
   const rows = within(screen.getByRole("list", { name: "16 planter rows" }));
   expect(rows.getAllByRole("listitem")).toHaveLength(16);
-  expect(rows.getByRole("listitem", { name: "Row 7, blocked" })).toBeTruthy();
+  expect(
+    rows
+      .getByRole("listitem", { name: "Row 7, blocked" })
+      .querySelector(".lucide-triangle-alert"),
+  ).toBeTruthy();
   expect(
     rows.getAllByRole("listitem", { name: /planting normally/ }),
   ).toHaveLength(15);
@@ -37,7 +41,9 @@ test("planting console shows fixed readings, camera stills, and a single blocked
   });
   expect(progress.getAttribute("aria-valuenow")).toBe("62");
   const map = screen.getByLabelText("North field planting map");
-  expect(within(map).getByRole("img", { name: "Compass, 0°" })).toBeTruthy();
+  expect(within(map).getByRole("img", { name: "Compass, 2°" })).toBeTruthy();
+  expect(within(map).getByText(/Heading 002°/)).toBeTruthy();
+  expect(screen.queryByText(/Speed target/)).toBeNull();
   const fixedScene = map.innerHTML;
   await user.click(screen.getByRole("button", { name: "Zoom in" }));
   await user.click(screen.getByRole("button", { name: "Center on tractor" }));
@@ -55,7 +61,10 @@ test("map fills its canvas while identity and row status stay uncluttered", () =
     scene.querySelector("image")?.getAttribute("preserveAspectRatio"),
   ).toBe("xMidYMid slice");
   const header = screen.getByRole("group", { name: "Field and operator" });
-  expect(within(header).getByText("10:42 AM")).toBeTruthy();
+  expect(
+    within(header).getByText("10:42 AM").classList.contains("planting-clock"),
+  ).toBe(true);
+  expect(within(header).queryByText("Tractor 03")).toBeNull();
   expect(within(header).queryByRole("img")).toBeNull();
   expect(header.textContent).toContain("Cedar Creek Farm");
   expect(container.textContent).not.toMatch(
@@ -99,10 +108,18 @@ test("the 3D tractor shares map alignment with the independent planter", () => {
     name: "Tractor and 16-row planter",
   });
   expect(equipment.contains(tractor)).toBe(true);
+  expect(equipment.getAttribute("transform")).toBe("translate(538 345)");
+  expect(tractor.closest("foreignObject")?.getAttribute("y")).toBe("-66");
+  expect(tractor.closest("foreignObject")?.getAttribute("x")).toBe("-54");
   expect(equipment.querySelector(".planting-implement")).toBeTruthy();
   expect(
     equipment.querySelectorAll('[aria-label^="Planter row "]'),
   ).toHaveLength(16);
+  expect(
+    equipment
+      .querySelector('[aria-label="Planter row 7, blocked"]')
+      ?.getAttribute("y"),
+  ).toBe("45");
   const cameras = screen.getByLabelText("Camera previews");
   expect(cameras.closest(".dn-base-ui-canvas-overlay")).toBeNull();
   const map = screen.getByLabelText("North field planting map");
@@ -118,6 +135,108 @@ test("the 3D tractor shares map alignment with the independent planter", () => {
       .closest(".dn-base-ui-canvas-overlay")
       ?.getAttribute("data-position"),
   ).toBe("top");
+  expect(
+    screen
+      .getByText("Guidance engaged")
+      .closest(".dn-base-ui-badge")
+      ?.querySelector('.dn-base-ui-indicator[data-dn-color="success"]'),
+  ).toBeTruthy();
+});
+
+test("all four splitters resize the intended adjacent panel and respect bounds", () => {
+  render(<AgriculturePlantingExample />);
+  const shell = screen.getByLabelText("Planting console example");
+  for (const [name, orientation, before, after, key, property, value] of [
+    [
+      "Resize planting readings sidebar",
+      "vertical",
+      800,
+      400,
+      "ArrowLeft",
+      "--planting-readings-width",
+      "416px",
+    ],
+    [
+      "Resize map and camera previews",
+      "horizontal",
+      400,
+      160,
+      "ArrowUp",
+      "--planting-camera-height",
+      "176px",
+    ],
+    [
+      "Resize forward and rear cameras",
+      "vertical",
+      300,
+      300,
+      "ArrowRight",
+      "--planting-forward-width",
+      "316px",
+    ],
+    [
+      "Resize planter row health strip",
+      "horizontal",
+      560,
+      112,
+      "ArrowUp",
+      "--planting-row-strip-height",
+      "128px",
+    ],
+  ] as const) {
+    const rail = screen.getByRole("separator", { name });
+    const dimension =
+      orientation === "vertical" ? "offsetWidth" : "offsetHeight";
+    expect(rail.getAttribute("aria-orientation")).toBe(orientation);
+    expect(rail.tabIndex).toBe(0);
+    expect(
+      document.getElementById(rail.getAttribute("aria-controls")!),
+    ).toBeTruthy();
+    Object.defineProperty(rail.previousElementSibling, dimension, {
+      value: before,
+    });
+    Object.defineProperty(rail.nextElementSibling, dimension, { value: after });
+    fireEvent.keyDown(rail, { key });
+    expect(shell.style.getPropertyValue(property)).toContain(value);
+  }
+
+  const sidebar = screen.getByRole("separator", {
+    name: "Resize planting readings sidebar",
+  });
+  fireEvent.keyDown(sidebar, { key: "Home" });
+  expect(shell.style.getPropertyValue("--planting-readings-width")).toContain(
+    "352px",
+  );
+  fireEvent.keyDown(sidebar, { key: "End" });
+  expect(shell.style.getPropertyValue("--planting-readings-width")).toContain(
+    "560px",
+  );
+});
+
+test("dragging a splitter accounts for the example preview scale", () => {
+  render(<AgriculturePlantingExample />);
+  const shell = screen.getByLabelText("Planting console example");
+  const rail = screen.getByRole("separator", {
+    name: "Resize forward and rear cameras",
+  });
+  Object.defineProperty(rail.parentElement, "offsetWidth", { value: 608 });
+  Object.defineProperty(rail.previousElementSibling, "offsetWidth", {
+    value: 300,
+  });
+  Object.defineProperty(rail.nextElementSibling, "offsetWidth", { value: 300 });
+  vi.spyOn(rail.parentElement!, "getBoundingClientRect").mockReturnValue(
+    new DOMRect(0, 0, 456, 100),
+  );
+  fireEvent.pointerDown(rail, { pointerId: 1, button: 0, clientX: 100 });
+  fireEvent.pointerMove(rail, { pointerId: 1, clientX: 130 });
+  expect(shell.style.getPropertyValue("--planting-forward-width")).toContain(
+    "340px",
+  );
+  fireEvent.pointerCancel(rail, { pointerId: 1 });
+  fireEvent.pointerMove(rail, { pointerId: 1, clientX: 200 });
+  expect(shell.style.getPropertyValue("--planting-forward-width")).toContain(
+    "340px",
+  );
 });
 
 test("prescription keeps fictional product, active zone, target, and actual population together", () => {

@@ -130,6 +130,7 @@ export default function ContentDashboardExample() {
           aria-label="Articles"
           role="complementary"
           depth={-1}
+          gap="none"
           padding={false}
         >
           <header style={styles.articleSidebarHeader}>
@@ -353,6 +354,7 @@ const styles = {
     display: "grid",
     alignContent: "start",
     minHeight: 0,
+    paddingBlockStart: 0,
   },
   main: {
     display: "grid",

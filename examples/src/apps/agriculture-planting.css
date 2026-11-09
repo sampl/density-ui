@@ -11,17 +11,26 @@
 .planting-header-status {
   width: auto;
 }
+.planting-clock {
+  font-family: var(--dn-font-family-mono);
+}
 .planting-workspace {
   display: grid;
-  grid-template-columns: minmax(40rem, 2.2fr) minmax(22rem, 1fr);
+  grid-template-columns: minmax(40rem, 2.2fr) 1px var(
+      --planting-readings-width,
+      minmax(22rem, 1fr)
+    );
   min-width: 68rem;
   flex: 1 0 0;
-  min-block-size: 32rem;
+  min-block-size: var(--planting-workspace-min-height, 32rem);
   grid-template-rows: minmax(0, 1fr);
 }
 .planting-map-column {
   display: grid;
-  grid-template-rows: minmax(22rem, 1fr) auto;
+  grid-template-rows: minmax(22rem, 1fr) 1px var(
+      --planting-camera-height,
+      minmax(6rem, auto)
+    );
   min-height: 0;
 }
 .planting-canvas {
@@ -29,15 +38,36 @@
 }
 .planting-camera-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--dn-color-border);
+  grid-template-columns:
+    var(--planting-forward-width, minmax(0, 1fr))
+    0.5rem minmax(0, 1fr);
+  min-height: 0;
+}
+.planting-camera-row > .planting-resize-rail {
+  justify-self: center;
+}
+.planting-shell .planting-resize-rail {
+  touch-action: none;
+  z-index: 1;
+}
+.planting-shell
+  .planting-resize-rail[data-dn-resize-rail-orientation="horizontal"] {
+  height: 1px;
+  min-height: 1px;
+}
+.planting-shell > .planting-resize-rail {
+  min-width: 68rem;
+}
+.planting-shell .planting-resize-rail:focus-visible {
+  outline: 2px solid var(--dn-color-accent);
+  z-index: 2;
 }
 .planting-field-progress .dn-base-ui-progress-indicator {
   background: var(--dn-color-success);
 }
 .planting-readings {
+  min-width: 0;
   min-height: 0;
-  border-left: 1px solid var(--dn-color-border);
 }
 .planting-metrics {
   display: grid;
@@ -130,7 +160,8 @@
 }
 .planting-row-strip {
   min-width: 68rem;
-  border-top: 1px solid var(--dn-color-border);
+  block-size: var(--planting-row-strip-height, auto);
+  flex: none;
 }
 .planting-rows {
   grid-template-columns: repeat(16, minmax(0, 1fr));
@@ -162,6 +193,12 @@
   height: 100%;
   pointer-events: none;
 }
+.planting-tractor-fallback {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  text-align: center;
+}
 .planting-camera {
   width: 100%;
   min-width: 0;
@@ -169,7 +206,9 @@
   border-radius: var(--dn-radius-sm);
 }
 .planting-camera-image {
+  flex: 1 1 auto;
   height: 8rem;
+  min-height: 0;
 }
 .planting-camera-visual {
   display: block;

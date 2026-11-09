@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
-// cspell:ignore Jezero jezero Hazcam WATSON
+// cspell:ignore Jezero jezero Hazcam WATSON topbar LMST
 import "../../../src/react/test/setup";
 import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
 import MarsRoverExample from "./MarsRoverExample";
 
@@ -60,6 +61,20 @@ test("Mars console keeps route, real imagery, drive and arm visible together", (
   expect(
     within(drive).getByRole("button", { name: "Drive forward" }),
   ).toBeTruthy();
+  expect(within(drive).queryByText("Drive", { exact: true })).toBeNull();
+  expect(within(drive).queryByText("Traversing")).toBeNull();
+  for (const name of [
+    "Drive forward",
+    "Drive backward",
+    "Steer left",
+    "Steer right",
+    "Hold position",
+  ]) {
+    const pad = within(drive)
+      .getByRole("button", { name })
+      .closest(".mars-direction-pad");
+    expect(pad?.getAttribute("data-dn-size")).toBe("sm");
+  }
   expect(
     within(sidebar).queryByRole("group", { name: "Drive controls" }),
   ).toBeNull();
@@ -83,6 +98,14 @@ test("Mars console keeps route, real imagery, drive and arm visible together", (
   expect(
     console.getByRole("img", { name: "NASA" }).getAttribute("src"),
   ).toContain("nasa-logo.svg");
+  const header = console.getByText("PERSEVERANCE").closest(".mars-topbar");
+  const status = header?.lastElementChild;
+  expect(status?.textContent).toContain("SOL 1,248 · 10:42:18 LMST");
+  expect(status?.textContent).toContain("UHF linked");
+  expect(console.queryByText("ROVER 01")).toBeNull();
+  expect(
+    console.queryByRole("button", { name: "Console settings" }),
+  ).toBeNull();
   const arm = within(
     console.getByRole("group", { name: "Robotic arm controls" }),
   );
@@ -111,4 +134,27 @@ test("Mars console keeps route, real imagery, drive and arm visible together", (
     "jezero-orbital.jpg",
   );
   expect(within(map).getByRole("img", { name: "Rover location" })).toBeTruthy();
+});
+
+test("obstacle avoidance and wheel slip can be edited locally", async () => {
+  const user = userEvent.setup();
+  render(<MarsRoverExample />);
+  const drive = within(screen.getByRole("group", { name: "Drive controls" }));
+  const avoidance = drive.getByRole("combobox", { name: "Obstacle avoidance" });
+  expect(avoidance.textContent).toContain("Enabled");
+  expect(
+    avoidance.querySelector('.dn-base-ui-indicator[data-dn-color="success"]'),
+  ).toBeTruthy();
+  await user.click(avoidance);
+  await user.click(await screen.findByRole("option", { name: "Disabled" }));
+  expect(avoidance.textContent).toContain("Disabled");
+
+  const slip = drive.getByRole<HTMLInputElement>("textbox", {
+    name: "Wheel slip",
+  });
+  expect(slip.value).toBe("3.2");
+  expect(slip.nextElementSibling?.textContent).toBe("%");
+  await user.click(slip);
+  await user.keyboard("{ArrowUp}");
+  expect(slip.value).toBe("3.3");
 });

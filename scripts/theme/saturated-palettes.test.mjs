@@ -33,6 +33,16 @@ const palette = (theme, mode) => {
   return color;
 };
 
+it("keeps Modern dark reds distinct on the highest raised surface", () => {
+  const color = palette("modern", "dark");
+  expect(
+    contrastRatio(color("chart-negative"), color("depth-2")),
+  ).toBeGreaterThan(3.7);
+  expect(
+    contrastRatio(color("destructive-foreground"), color("depth-2")),
+  ).toBeGreaterThan(3.8);
+});
+
 it("uses Modern's proportional UI font while retaining Acid's explicit monospace font", () => {
   const acid = themeTokens("acid", "light");
   const modern = themeTokens("modern", "light");

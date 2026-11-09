@@ -27,6 +27,26 @@ function getToast() {
     .find((element) => element.classList.contains("dn-base-ui-toast"))!;
 }
 
+test("employee avatars use compact sizes while the profile stays larger", () => {
+  render(<EmployeeDirectoryExample />);
+
+  const toolbar = screen.getByLabelText("Directory toolbar");
+  const profile = screen.getByRole("complementary", {
+    name: "Employee profile",
+  });
+  expect(
+    toolbar.querySelector(".dn-base-ui-avatar")?.getAttribute("data-dn-size"),
+  ).toBe("xs");
+  expect(
+    profile.querySelector(".dn-base-ui-avatar")?.getAttribute("data-dn-size"),
+  ).toBe("lg");
+  const rowAvatars = employeeTable().querySelectorAll(".dn-base-ui-avatar");
+  expect(rowAvatars.length).toBeGreaterThan(0);
+  for (const avatar of rowAvatars) {
+    expect(avatar.getAttribute("data-dn-size")).toBe("sm");
+  }
+});
+
 test("Maya is the current profile independently of checkbox selection", async () => {
   const user = userEvent.setup();
   render(<EmployeeDirectoryExample />);
@@ -216,11 +236,11 @@ test("profile attributes use the simple table with working copies and illustrati
   });
   const attributes = within(profile).getByRole("table");
   expect(profile.querySelector(".dn-base-ui-data-table")).toBeNull();
-  expect(
-    within(attributes)
-      .getAllByRole("columnheader")
-      .map((header) => header.textContent),
-  ).toEqual(["Attribute", "Value", "Actions"]);
+  for (const name of ["Attribute", "Value", "Actions"]) {
+    const header = within(attributes).getByRole("columnheader", { name });
+    expect(header.getAttribute("scope")).toBe("col");
+    expect(header.querySelector(".employee-directory-sr-only")).toBeTruthy();
+  }
   expect(within(attributes).getByText("Start date")).toBeTruthy();
   expect(within(attributes).getByText("Emma Thomas")).toBeTruthy();
   const edit = within(attributes).getByRole("button", { name: "Edit email" });
@@ -311,6 +331,7 @@ test("the employee directory brand and navigation retain only the requested rail
   const navigation = screen.getByRole("navigation", {
     name: "Workspace navigation",
   });
+  expect(within(navigation).queryByRole("separator")).toBeNull();
   expect(
     within(navigation)
       .getAllByRole("button")

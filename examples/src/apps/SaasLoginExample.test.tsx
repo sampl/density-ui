@@ -19,13 +19,16 @@ test("shows login methods, account links, and a fixed workspace preview", async 
   const user = userEvent.setup();
   render(<SaasLoginExample />);
 
-  expect(screen.getByRole("img", { name: "Northstar" })).toBeTruthy();
+  const logo = screen.getByRole("img", { name: "Northstar" });
+  expect(logo.querySelector("path")?.getAttribute("d")).toBe(
+    "M2 12 12 2h10L12 12H2Zm0 10 10-10h10L12 22H2Z",
+  );
   expect(screen.queryByText("Northstar")).toBeNull();
 
   const login = screen.getByRole("form", { name: "Welcome back" });
   expect(
-    within(login).getByText("Log into your Northstar account"),
-  ).toBeTruthy();
+    within(login).queryByText("Log into your Northstar account"),
+  ).toBeNull();
   const email = within(login).getByRole("textbox", { name: "Email" });
   const password = within(login).getByLabelText("Password");
   expect(email.getAttribute("type")).toBe("email");
@@ -46,11 +49,11 @@ test("shows login methods, account links, and a fixed workspace preview", async 
   const sso = within(login).getByRole("button", { name: "Log in with SSO" });
   expect(sso.querySelector("svg")).toBeNull();
 
-  for (const name of ["Forgot password?", "Sign up"]) {
+  for (const name of ["Forgot password?", "Create account"]) {
     expect(within(login).getByRole("link", { name })).toBeTruthy();
   }
 
-  expect(within(login).getByText("New around here?")).toBeTruthy();
+  expect(within(login).queryByText("New around here?")).toBeNull();
   const footer = screen.getByRole("contentinfo");
   for (const name of ["Privacy", "Terms"]) {
     expect(within(footer).getByRole("link", { name })).toBeTruthy();

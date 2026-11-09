@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 import {
@@ -12,34 +12,12 @@ import {
 const dataDirectory = fileURLToPath(new URL("../src/data", import.meta.url));
 const PRIMARY_POINT_COUNT = 240;
 
-const tickerChanges = {
-  ASTER: 1.4,
-  NORTH: -0.6,
-  HELIO: 2.1,
-  METRO: 0.8,
-  VTR: -1.1,
-  ORBIT: 0.3,
-  CIVIC: -0.4,
-  VALE: 1,
-  QUARTZ: 3.8,
-  TIDE: -2.7,
-  KERNEL: 0.9,
-  EMBER: -1.8,
-  BOLT: 4.2,
-  PRISM: -0.9,
-  FORGE: 1.7,
-  RIDGE: -0.3,
-  LUMEN: 2.6,
-  AXIS: -1.4,
-  NOVA: 0.5,
-  FIELD: -0.8,
-  CROWN: 3.1,
-  MESA: -2.2,
-  SPARK: 5.4,
-  HARBOR: 0.2,
-  ATLAS: -0.5,
-  PULSE: 1.9,
-};
+const watchList = JSON.parse(
+  await readFile(
+    new URL("../src/data/stock-watch-list.json", import.meta.url),
+    "utf8",
+  ),
+);
 
 const priceSeries = toCartesianSeries(
   generateTrendSeries({
@@ -93,9 +71,9 @@ const latencySeries = toCartesianSeries(
 );
 
 const tickerSparklines = Object.fromEntries(
-  Object.entries(tickerChanges).map(([symbol, change]) => {
+  watchList.map(({ symbol, change }) => {
     const endValue = 100;
-    const startValue = endValue / (1 + change / 100);
+    const startValue = endValue / (1 + Number.parseFloat(change) / 100);
     return [
       symbol,
       toCartesianSeries(

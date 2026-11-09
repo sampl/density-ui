@@ -131,11 +131,18 @@ function ProfileAttributes({
 }) {
   return (
     <Table
+      className="employee-directory-profile-attributes"
       size="sm"
       dividers
       columns={[
-        { key: "attribute", header: "Attribute" },
-        { key: "value", header: "Value" },
+        {
+          key: "attribute",
+          header: <Text className="employee-directory-sr-only">Attribute</Text>,
+        },
+        {
+          key: "value",
+          header: <Text className="employee-directory-sr-only">Value</Text>,
+        },
         {
           key: "actions",
           header: <Text className="employee-directory-sr-only">Actions</Text>,
@@ -934,7 +941,7 @@ export default function EmployeeDirectoryExample() {
             alt={employee.name}
             src={portraitsByEmployeeId.get(employee.id)?.src}
             fallback={initials(employee.name)}
-            size="md"
+            size="sm"
           />
           <View padding={false} gap="none">
             <Text size="sm">{employee.name}</Text>
@@ -1054,7 +1061,7 @@ export default function EmployeeDirectoryExample() {
               alt="Workspace administrator"
               src={administratorPortrait.src}
               fallback="JD"
-              size="sm"
+              size="xs"
             />
           </>
         }
@@ -1067,7 +1074,6 @@ export default function EmployeeDirectoryExample() {
         size="sm"
         childrenStart={
           <>
-            <Separator />
             <Button
               aria-label="Employees"
               title="Employees"
@@ -1272,7 +1278,7 @@ export default function EmployeeDirectoryExample() {
                   alt={profile.name}
                   src={portraitsByEmployeeId.get(profile.id)?.profileSrc}
                   fallback={initials(profile.name)}
-                  size="xl"
+                  size="lg"
                 />
                 <View padding={false} gap="xs" align="start">
                   <Text as="h2" title size="lg">

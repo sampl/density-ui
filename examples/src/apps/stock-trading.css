@@ -12,6 +12,10 @@
   overflow: clip;
 }
 
+.stock-trading > header .stock-trading-toolbar {
+  border: 1px solid var(--dn-color-border);
+}
+
 .stock-trading-watch-list {
   min-width: 0;
   min-height: 0;
@@ -40,12 +44,16 @@
   font-family: var(--dn-font-family-mono);
 }
 
-.stock-trading-widgets,
-.stock-trading-order-fields {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.stock-trading-company-actions {
+  column-gap: calc(2 * var(--dn-size-current-gap));
+}
+
+.stock-trading-company-identity {
+  flex-basis: max-content;
 }
 
 .stock-trading-widgets {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: minmax(0, 1fr);
 }
 
@@ -54,8 +62,18 @@
   min-height: 0;
 }
 
-.stock-trading-widget {
-  height: 100%;
+.stock-trading-article {
+  position: relative;
+  overflow: clip;
+}
+
+.stock-trading-article-fade.dn-base-ui-fade {
+  --dn-fade-size: 7rem;
+}
+
+.stock-trading-article-fade button {
+  place-self: end center;
+  margin-block-end: 0.75rem;
 }
 
 @container stock-trading (width < 34rem) {

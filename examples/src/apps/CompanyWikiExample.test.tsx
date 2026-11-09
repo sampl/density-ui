@@ -35,7 +35,8 @@ test("the wiki presents a selected article in its nested page tree", () => {
   expect(sidebar.getByRole("button", { name: "Settings" })).toBeTruthy();
   expect(sidebar.queryByRole("button", { name: "Chat" })).toBeNull();
   const footer = sidebar.getByRole("group", { name: "Wiki sidebar footer" });
-  expect(within(footer).getByText("Mira Chen")).toBeTruthy();
+  expect(within(footer).getByRole("img", { name: "Mira Chen" })).toBeTruthy();
+  expect(within(footer).queryByText("Mira Chen")).toBeNull();
   expect(footer.contains(calendar)).toBe(true);
   expect(footer.closest(scrollViewport)).toBeNull();
   const tree = sidebar.getByRole("treegrid", { name: "Wiki pages" });
@@ -69,6 +70,8 @@ test("the wiki presents a selected article in its nested page tree", () => {
   expect(
     within(article).getByText("Jordan Lee · People Operations"),
   ).toBeTruthy();
+  const intro = within(article).getByText(/^Welcome to Aster!/);
+  expect(intro.previousElementSibling?.textContent).toContain("Jordan Lee");
   expect(
     within(article).getByRole("heading", {
       name: "New hire onboarding",

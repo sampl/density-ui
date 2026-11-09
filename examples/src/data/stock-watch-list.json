@@ -1,0 +1,314 @@
+[
+  {
+    "symbol": "ASTER",
+    "name": "Aster Labs",
+    "price": "$184.20",
+    "change": "+1.4%"
+  },
+  {
+    "symbol": "NORTH",
+    "name": "North star",
+    "price": "$93.18",
+    "change": "-0.6%"
+  },
+  {
+    "symbol": "HELIO",
+    "name": "Helio",
+    "price": "$41.77",
+    "change": "+2.1%"
+  },
+  {
+    "symbol": "METRO",
+    "name": "Metro grid",
+    "price": "$81.00",
+    "change": "+0.8%"
+  },
+  {
+    "symbol": "VTR",
+    "name": "Venture",
+    "price": "$22.64",
+    "change": "-1.1%"
+  },
+  {
+    "symbol": "ORBIT",
+    "name": "Orbit systems",
+    "price": "$58.09",
+    "change": "+0.3%"
+  },
+  {
+    "symbol": "CIVIC",
+    "name": "Civic energy",
+    "price": "$37.46",
+    "change": "-0.4%"
+  },
+  {
+    "symbol": "VALE",
+    "name": "Vale freight",
+    "price": "$116.72",
+    "change": "+1.0%"
+  },
+  {
+    "symbol": "QUARTZ",
+    "name": "Quartz compute",
+    "price": "$72.34",
+    "change": "+3.8%"
+  },
+  {
+    "symbol": "TIDE",
+    "name": "Tide finance",
+    "price": "$28.91",
+    "change": "-2.7%"
+  },
+  {
+    "symbol": "KERNEL",
+    "name": "Kernel cloud",
+    "price": "$149.08",
+    "change": "+0.9%"
+  },
+  {
+    "symbol": "EMBER",
+    "name": "Ember grid",
+    "price": "$52.66",
+    "change": "-1.8%"
+  },
+  {
+    "symbol": "BOLT",
+    "name": "Bolt robotics",
+    "price": "$19.42",
+    "change": "+4.2%"
+  },
+  {
+    "symbol": "PRISM",
+    "name": "Prism media",
+    "price": "$104.55",
+    "change": "-0.9%"
+  },
+  {
+    "symbol": "FORGE",
+    "name": "Forge metals",
+    "price": "$66.17",
+    "change": "+1.7%"
+  },
+  {
+    "symbol": "RIDGE",
+    "name": "Ridge logistics",
+    "price": "$88.03",
+    "change": "-0.3%"
+  },
+  {
+    "symbol": "LUMEN",
+    "name": "Lumen transit",
+    "price": "$31.84",
+    "change": "+2.6%"
+  },
+  {
+    "symbol": "AXIS",
+    "name": "Axis health",
+    "price": "$121.39",
+    "change": "-1.4%"
+  },
+  {
+    "symbol": "NOVA",
+    "name": "Nova security",
+    "price": "$73.92",
+    "change": "+0.5%"
+  },
+  {
+    "symbol": "FIELD",
+    "name": "Field foods",
+    "price": "$44.08",
+    "change": "-0.8%"
+  },
+  {
+    "symbol": "CROWN",
+    "name": "Crown compute",
+    "price": "$211.63",
+    "change": "+3.1%"
+  },
+  {
+    "symbol": "MESA",
+    "name": "Mesa housing",
+    "price": "$56.74",
+    "change": "-2.2%"
+  },
+  {
+    "symbol": "SPARK",
+    "name": "Spark motors",
+    "price": "$18.66",
+    "change": "+5.4%"
+  },
+  {
+    "symbol": "HARBOR",
+    "name": "Harbor bank",
+    "price": "$97.25",
+    "change": "+0.2%"
+  },
+  {
+    "symbol": "ATLAS",
+    "name": "Atlas network",
+    "price": "$138.47",
+    "change": "-0.5%"
+  },
+  {
+    "symbol": "PULSE",
+    "name": "Pulse devices",
+    "price": "$64.13",
+    "change": "+1.9%"
+  },
+  {
+    "symbol": "APEX",
+    "name": "Apex materials",
+    "price": "$82.46",
+    "change": "+1.2%"
+  },
+  {
+    "symbol": "DUNE",
+    "name": "Dune logistics",
+    "price": "$47.18",
+    "change": "-0.7%"
+  },
+  {
+    "symbol": "VELA",
+    "name": "Vela systems",
+    "price": "$128.35",
+    "change": "+2.4%"
+  },
+  {
+    "symbol": "ALDER",
+    "name": "Alder appliances",
+    "price": "$38.20",
+    "change": "-1.3%"
+  },
+  {
+    "symbol": "BROOK",
+    "name": "Brook forge systems",
+    "price": "$123.18",
+    "change": "+2.3%"
+  },
+  {
+    "symbol": "COVE",
+    "name": "Cove packaging",
+    "price": "$53.06",
+    "change": "+0.8%"
+  },
+  {
+    "symbol": "DRIFT",
+    "name": "Drift shipping",
+    "price": "$76.81",
+    "change": "-2.1%"
+  },
+  {
+    "symbol": "ECHO",
+    "name": "Echo sensors",
+    "price": "$44.59",
+    "change": "+3.1%"
+  },
+  {
+    "symbol": "FLINT",
+    "name": "Flint ceramics",
+    "price": "$32.74",
+    "change": "-0.5%"
+  },
+  {
+    "symbol": "GLASS",
+    "name": "Glass field materials",
+    "price": "$91.42",
+    "change": "+0.4%"
+  },
+  {
+    "symbol": "HILL",
+    "name": "Hill power",
+    "price": "$67.58",
+    "change": "-1.7%"
+  },
+  {
+    "symbol": "IRIS",
+    "name": "Iris optics",
+    "price": "$114.20",
+    "change": "+2.8%"
+  },
+  {
+    "symbol": "JNPR",
+    "name": "Juniper storage",
+    "price": "$146.72",
+    "change": "+1.1%"
+  },
+  {
+    "symbol": "KEEL",
+    "name": "Keel marine",
+    "price": "$58.99",
+    "change": "-0.9%"
+  },
+  {
+    "symbol": "LARK",
+    "name": "Lark diagnostics",
+    "price": "$103.25",
+    "change": "+1.9%"
+  },
+  {
+    "symbol": "MANTLE",
+    "name": "Mantle machinery",
+    "price": "$136.48",
+    "change": "-2.4%"
+  },
+  {
+    "symbol": "NIMBUS",
+    "name": "Nimbus cooling",
+    "price": "$72.06",
+    "change": "+0.6%"
+  },
+  {
+    "symbol": "OPAL",
+    "name": "Opal imaging",
+    "price": "$87.13",
+    "change": "-1.1%"
+  },
+  {
+    "symbol": "PLOVER",
+    "name": "Plover aviation",
+    "price": "$62.34",
+    "change": "+2.5%"
+  },
+  {
+    "symbol": "QUAY",
+    "name": "Quay terminals",
+    "price": "$29.60",
+    "change": "-0.2%"
+  },
+  {
+    "symbol": "REED",
+    "name": "Reed agriculture",
+    "price": "$51.44",
+    "change": "+0.9%"
+  },
+  {
+    "symbol": "SUN",
+    "name": "Sunbreak energy",
+    "price": "$47.32",
+    "change": "+1.6%"
+  },
+  {
+    "symbol": "TERR",
+    "name": "Terrace water",
+    "price": "$35.79",
+    "change": "-1.6%"
+  },
+  {
+    "symbol": "UMBRA",
+    "name": "Umbra security",
+    "price": "$92.63",
+    "change": "+3.4%"
+  },
+  {
+    "symbol": "WREN",
+    "name": "Wren instruments",
+    "price": "$27.21",
+    "change": "-0.8%"
+  },
+  {
+    "symbol": "ZEPHYR",
+    "name": "Zephyr turbines",
+    "price": "$108.14",
+    "change": "+2.2%"
+  }
+]

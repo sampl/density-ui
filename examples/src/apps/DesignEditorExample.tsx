@@ -1,4 +1,5 @@
 import { examplePortraits } from "../examplePortraits";
+import { StudioMark } from "./StudioMark";
 import {
   Avatar,
   Button,
@@ -388,16 +389,7 @@ export default function DesignEditorExample() {
               gap="sm"
               padding={false}
             >
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                role="img"
-                aria-label="Studio"
-              >
-                <path d="M2 12 12 2h10L12 12H2Zm0 10 10-10h10L12 22H2Z" />
-              </svg>
+              <StudioMark label="Studio" />
               <View padding={false} align="start" gap="xs">
                 <Text title>Website illustrations</Text>
                 <Text emphasis="ghost-secondary" size="sm">

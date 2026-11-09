@@ -13,6 +13,7 @@ import {
   MeterRadial,
   Navigation,
   Panel,
+  ScrollArea,
   Separator,
   Stat,
   Table,
@@ -278,7 +279,7 @@ export default function MetricsDashboardExample() {
           }
         />
       </header>
-      <div style={styles.workspace}>
+      <ScrollArea orientation="both" style={styles.workspace}>
         <View
           role="main"
           layout="grid"
@@ -472,7 +473,7 @@ export default function MetricsDashboardExample() {
             </Panel>
           </View>
         </View>
-      </div>
+      </ScrollArea>
       <Panel padding={false} border="border" emphasis="ghost-tertiary">
         <Toolbar
           aria-label="Metrics dashboard status"
@@ -521,8 +522,9 @@ export default function MetricsDashboardExample() {
 
 const styles = {
   shell: {
+    gridTemplateColumns: "minmax(0, 1fr)",
     gridTemplateRows: "auto minmax(0, 1fr) auto",
-    overflow: "auto",
+    overflow: "clip",
   },
   topBar: {
     borderBottom: "1px solid var(--dn-color-border)",
@@ -534,7 +536,7 @@ const styles = {
   },
   workspace: {
     minHeight: 0,
-    overflowX: "auto",
+    minWidth: 0,
   },
   main: {
     gridTemplateRows: "auto minmax(0, 1fr) auto",

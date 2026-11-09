@@ -1,15 +1,19 @@
 // cspell:ignore Jezero Mastcam Navcam Hazcam Sol MMRTG Mbps multispectral Unstow topbar LMST MSSS WATSON watson
+import { useState } from "react";
 import {
   Badge,
   Button,
   ButtonGroup,
   Canvas,
   CanvasOverlay,
+  Field,
   Heading,
+  Indicator,
   MapCompass,
   MapLocationDot,
   MapScale,
   MeterLinear,
+  NumberInput,
   Panel,
   Progress,
   ScrollArea,
@@ -210,7 +214,23 @@ function TopographicMap() {
   );
 }
 
+const obstacleAvoidanceOptions = [
+  {
+    value: "enabled",
+    label: (
+      <span className="mars-avoidance-enabled">
+        <Indicator color="success" size="2xs" />
+        Enabled
+      </span>
+    ),
+  },
+  { value: "disabled", label: "Disabled" },
+];
+
 function DriveControls() {
+  const [avoidance, setAvoidance] = useState("enabled");
+  const [wheelSlip, setWheelSlip] = useState<number | null>(3.2);
+
   return (
     <View
       role="group"
@@ -218,17 +238,8 @@ function DriveControls() {
       gap="sm"
       padding={false}
       size="xs"
+      className="mars-drive-controls"
     >
-      <Heading
-        padding={false}
-        title="Drive"
-        childrenStart={<Route size={15} />}
-        childrenEnd={
-          <Badge color="success" emphasis="secondary" size="xs">
-            Traversing
-          </Badge>
-        }
-      />
       <ToggleGroup
         aria-label="Drive mode"
         value={["manual"]}
@@ -239,8 +250,13 @@ function DriveControls() {
         ]}
         size="xs"
       />
-      <View orientation="horizontal" padding={false} gap="sm" align="center">
-        <Panel padding={false} gap="xs" className="mars-direction-pad">
+      <View orientation="horizontal" padding gap="sm" align="center">
+        <Panel
+          padding={false}
+          gap="xs"
+          size="sm"
+          className="mars-direction-pad"
+        >
           <Button square aria-label="Drive forward" emphasis="secondary">
             <ArrowUp size={16} />
           </Button>
@@ -269,16 +285,32 @@ function DriveControls() {
         </View>
         <Slider aria-label="Drive speed limit" value={60} />
       </View>
-      <View orientation="horizontal" padding={false} justify="between">
-        <Text emphasis="secondary">Obstacle avoidance</Text>
-        <Badge size="xs" color="success" emphasis="ghost-secondary">
-          Enabled
-        </Badge>
-      </View>
-      <View orientation="horizontal" padding={false} justify="between">
-        <Text emphasis="secondary">Wheel slip</Text>
-        <Text className="mars-monospace">3.2%</Text>
-      </View>
+      <Field
+        label="Obstacle avoidance"
+        orientation="horizontal"
+        controlAlign="end"
+      >
+        <Select
+          size="xs"
+          emphasis="secondary"
+          items={obstacleAvoidanceOptions}
+          value={avoidance}
+          onValueChange={(value) => {
+            if (value === "enabled" || value === "disabled")
+              setAvoidance(value);
+          }}
+        />
+      </Field>
+      <Field label="Wheel slip" orientation="horizontal" controlAlign="end">
+        <NumberInput
+          size="xs"
+          emphasis="secondary"
+          value={wheelSlip}
+          onValueChange={setWheelSlip}
+          step={0.1}
+          childrenEnd="%"
+        />
+      </Field>
       <Button emphasis="secondary">
         <Pause size={13} />
         Pause traverse
@@ -528,12 +560,14 @@ export default function MarsRoverExample() {
             title="PERSEVERANCE"
             subtitle="Surface operations / Jezero crater"
           />
-          <Badge emphasis="secondary" size="xs">
-            ROVER 01
-          </Badge>
         </View>
 
-        <View orientation="horizontal" align="center" padding={false}>
+        <View
+          orientation="horizontal"
+          align="center"
+          padding={false}
+          className="mars-topbar-status"
+        >
           <Text className="mars-monospace" size="xs">
             SOL 1,248 · 10:42:18 LMST
           </Text>
@@ -544,13 +578,6 @@ export default function MarsRoverExample() {
           >
             UHF linked
           </Badge>
-          <Button
-            square
-            emphasis="ghost-secondary"
-            aria-label="Console settings"
-          >
-            <Settings2 size={16} />
-          </Button>
         </View>
       </View>
       <Panel padding={false} gap="none" className="mars-workspace">

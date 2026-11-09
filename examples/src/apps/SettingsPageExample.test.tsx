@@ -185,7 +185,11 @@ test("settings controls illustrate fixed values without changing the preview", a
 test("settings are grouped in three distinct section surfaces", () => {
   render(<SettingsPageExample />);
   const main = screen.getByRole("main", { name: "General settings" });
-  expect(main.getAttribute("data-dn-depth")).toBe("0");
+  expect(main.getAttribute("data-dn-depth")).toBe("-2");
+  const sidebar = screen.getByRole("complementary", {
+    name: "Settings sidebar",
+  });
+  expect(sidebar.getAttribute("data-dn-depth")).toBe("0");
   expect(within(main).getAllByRole("separator")).toHaveLength(5);
   for (const [name, rows] of [
     [

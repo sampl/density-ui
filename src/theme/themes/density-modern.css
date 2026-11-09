@@ -1115,7 +1115,7 @@
   --dn-color-chart-axis: var(--dn-color-border-strong);
   --dn-color-chart-grid: var(--dn-color-border);
   --dn-color-chart-label: var(--dn-color-text-secondary);
-  --dn-color-chart-negative: #ff4040;
+  --dn-color-chart-negative: #ff5050;
   --dn-color-chart-positive: #72c893;
   --dn-color-chart-series-1: #60a5fa;
   --dn-color-chart-series-2: #c084fc;
@@ -1129,7 +1129,7 @@
   --dn-color-primary-hover: #e5e7eb;
   --dn-color-primary-active: #d1d5db;
   /* Semantic clickable color and emphasis tokens. */
-  --dn-color-destructive: #ff4040;
+  --dn-color-destructive: #ff5050;
   --dn-color-clickable-destructive-primary-normal-background: var(
     --dn-color-destructive
   );
@@ -1786,7 +1786,7 @@
   );
   --dn-color-destructive-background: #2b0808;
   --dn-color-destructive-border: #a30000;
-  --dn-color-destructive-foreground: #ff4d4d;
+  --dn-color-destructive-foreground: #ff5555;
   --dn-color-success-background: #18231b;
   --dn-color-success-border: #1c4a2a;
   --dn-color-success-foreground: #86efac;

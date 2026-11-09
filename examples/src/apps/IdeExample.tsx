@@ -39,7 +39,6 @@ import {
   Maximize2,
   MessageSquare,
   PanelLeft,
-  Play,
   Plus,
   RefreshCw,
   Search,
@@ -431,6 +430,10 @@ const editorTabs = [
   { id: "examples", label: "examples.ts" },
   { id: "site-layout", label: "SiteLayout.astro" },
   { id: "global-css", label: "global.css" },
+  { id: "code-block", label: "CodeBlock.astro" },
+  { id: "metrics-dashboard", label: "MetricsDashboard.tsx" },
+  { id: "package", label: "package.json" },
+  { id: "astro-config", label: "astro.config.mjs" },
 ].map((tab) => ({ ...tab, childrenStart: <FileIcon name={tab.label} /> }));
 
 const editorBreadcrumb = ["src", "components", "full-apps"].map((folder) => ({
@@ -537,20 +540,6 @@ export default function IdeExample() {
           }
           childrenEnd={
             <>
-              <Button
-                type="button"
-                aria-label="Run preview"
-                size="sm"
-                emphasis="ghost-primary"
-                square
-              >
-                <Play
-                  aria-hidden="true"
-                  size={14}
-                  strokeWidth={1.75}
-                  fill="currentColor"
-                />
-              </Button>
               <Button
                 type="button"
                 aria-label="Toggle sidebar"
@@ -1217,7 +1206,7 @@ export default function IdeExample() {
                 style={styles.inlineLayout}
                 orientation="horizontal"
                 align="center"
-                gap="xs"
+                gap="xl"
                 padding={false}
               >
                 <View
@@ -1225,7 +1214,7 @@ export default function IdeExample() {
                   style={styles.inlineLayout}
                   orientation="horizontal"
                   align="center"
-                  gap="xs"
+                  gap="md"
                   padding={false}
                 >
                   <GitBranch aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -1236,7 +1225,7 @@ export default function IdeExample() {
                   style={styles.inlineLayout}
                   orientation="horizontal"
                   align="center"
-                  gap="xs"
+                  gap="md"
                   padding={false}
                 >
                   <Check aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -1250,27 +1239,52 @@ export default function IdeExample() {
                 style={styles.inlineLayout}
                 orientation="horizontal"
                 align="center"
-                gap="xs"
+                gap="xl"
                 padding={false}
               >
-                <CircleX aria-hidden="true" size={14} strokeWidth={1.75} />
-                <Text size="xs">0</Text>
-                <TriangleAlert
-                  aria-hidden="true"
-                  size={14}
-                  strokeWidth={1.75}
-                />
-                <Text size="xs">5</Text>
-              </View>
-            }
-            childrenEnd={
-              <>
                 <View
                   layout="flex"
                   style={styles.inlineLayout}
                   orientation="horizontal"
                   align="center"
-                  gap="xs"
+                  gap="md"
+                  padding={false}
+                >
+                  <CircleX aria-hidden="true" size={14} strokeWidth={1.75} />
+                  <Text size="xs">0</Text>
+                </View>
+                <View
+                  layout="flex"
+                  style={styles.inlineLayout}
+                  orientation="horizontal"
+                  align="center"
+                  gap="md"
+                  padding={false}
+                >
+                  <TriangleAlert
+                    aria-hidden="true"
+                    size={14}
+                    strokeWidth={1.75}
+                  />
+                  <Text size="xs">5</Text>
+                </View>
+              </View>
+            }
+            childrenEnd={
+              <View
+                layout="flex"
+                style={styles.inlineLayout}
+                orientation="horizontal"
+                align="center"
+                gap="xl"
+                padding={false}
+              >
+                <View
+                  layout="flex"
+                  style={styles.inlineLayout}
+                  orientation="horizontal"
+                  align="center"
+                  gap="md"
                   padding={false}
                 >
                   <UserRound aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -1281,14 +1295,14 @@ export default function IdeExample() {
                   style={styles.inlineLayout}
                   orientation="horizontal"
                   align="center"
-                  gap="xs"
+                  gap="md"
                   padding={false}
                 >
                   <Database aria-hidden="true" size={14} strokeWidth={1.75} />
                   <Text size="xs">Connect</Text>
                 </View>
                 <Bell aria-label="Notifications" size={14} strokeWidth={1.75} />
-              </>
+              </View>
             }
           />
         </Panel>

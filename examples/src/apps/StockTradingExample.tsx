@@ -2,8 +2,8 @@ import {
   AreaChart,
   BarChart,
   Button,
+  ButtonGroup,
   Fade,
-  Input,
   LineChart,
   Marquee,
   Text,
@@ -14,16 +14,11 @@ import {
   Toolbar,
   View,
 } from "density-ui/react";
-import {
-  Bell,
-  BriefcaseBusiness,
-  ChartNoAxesCombined,
-  ClipboardList,
-} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import asterLabsPriceSeries from "../data/aster-labs-price-series.json";
 import asterLabsVolumeSeries from "../data/aster-labs-volume-series.json";
+import watchList from "../data/stock-watch-list.json";
 import tickerSparklines from "../data/ticker-sparklines.json";
 import "./example-app-root.css";
 import "./stock-trading.css";
@@ -33,51 +28,7 @@ const tickerSparklineData: Record<
   Array<{ label: string; x: number; y: number }>
 > = tickerSparklines;
 
-const asterLabs = {
-  symbol: "ASTER",
-  name: "Aster Labs",
-  price: "$184.20",
-  change: "+1.4%",
-};
-
-const watchList = [
-  asterLabs,
-  { symbol: "NORTH", name: "North star", price: "$93.18", change: "-0.6%" },
-  { symbol: "HELIO", name: "Helio", price: "$41.77", change: "+2.1%" },
-  { symbol: "METRO", name: "Metro grid", price: "$81.00", change: "+0.8%" },
-  { symbol: "VTR", name: "Venture", price: "$22.64", change: "-1.1%" },
-  { symbol: "ORBIT", name: "Orbit systems", price: "$58.09", change: "+0.3%" },
-  { symbol: "CIVIC", name: "Civic energy", price: "$37.46", change: "-0.4%" },
-  { symbol: "VALE", name: "Vale freight", price: "$116.72", change: "+1.0%" },
-  {
-    symbol: "QUARTZ",
-    name: "Quartz compute",
-    price: "$72.34",
-    change: "+3.8%",
-  },
-  { symbol: "TIDE", name: "Tide finance", price: "$28.91", change: "-2.7%" },
-  { symbol: "KERNEL", name: "Kernel cloud", price: "$149.08", change: "+0.9%" },
-  { symbol: "EMBER", name: "Ember grid", price: "$52.66", change: "-1.8%" },
-  { symbol: "BOLT", name: "Bolt robotics", price: "$19.42", change: "+4.2%" },
-  { symbol: "PRISM", name: "Prism media", price: "$104.55", change: "-0.9%" },
-  { symbol: "FORGE", name: "Forge metals", price: "$66.17", change: "+1.7%" },
-  {
-    symbol: "RIDGE",
-    name: "Ridge logistics",
-    price: "$88.03",
-    change: "-0.3%",
-  },
-  { symbol: "LUMEN", name: "Lumen transit", price: "$31.84", change: "+2.6%" },
-  { symbol: "AXIS", name: "Axis health", price: "$121.39", change: "-1.4%" },
-  { symbol: "NOVA", name: "Nova security", price: "$73.92", change: "+0.5%" },
-  { symbol: "FIELD", name: "Field foods", price: "$44.08", change: "-0.8%" },
-  { symbol: "CROWN", name: "Crown compute", price: "$211.63", change: "+3.1%" },
-  { symbol: "MESA", name: "Mesa housing", price: "$56.74", change: "-2.2%" },
-  { symbol: "SPARK", name: "Spark motors", price: "$18.66", change: "+5.4%" },
-  { symbol: "HARBOR", name: "Harbor bank", price: "$97.25", change: "+0.2%" },
-  { symbol: "ATLAS", name: "Atlas network", price: "$138.47", change: "-0.5%" },
-  { symbol: "PULSE", name: "Pulse devices", price: "$64.13", change: "+1.9%" },
-];
+const [asterLabs] = watchList;
 
 const watchListColumns = [
   { key: "symbol", header: "Symbol" },
@@ -121,33 +72,102 @@ const watchListRows = watchList.map(({ symbol, name, price, change }) => {
   };
 });
 
+const featuredArticle = {
+  headline: "Aster expands data center routing deal",
+  minutesAgo: 1,
+  source: "Market desk",
+  body: "Aster Labs shares moved higher in early trading after announcing a three-year routing contract with a major cloud infrastructure buyer. Analysts cited improving margins and stronger recurring revenue visibility.",
+};
+
+const marketNews = [
+  featuredArticle,
+  { headline: "Quartz lifts its annual outlook", minutesAgo: 12 },
+  { headline: "Vale Freight opens a new rail hub", minutesAgo: 28 },
+  { headline: "Harbor Bank reports higher deposits", minutesAgo: 55 },
+  { headline: "Helio wins a utility storage contract", minutesAgo: 60 },
+  { headline: "Bolt Robotics expands its service network", minutesAgo: 120 },
+  { headline: "Metro Grid starts its transmission upgrade", minutesAgo: 240 },
+  { headline: "Atlas Network adds a regional fiber route", minutesAgo: 420 },
+];
+
+const marketNewsColumns = [
+  { key: "headline", header: "Headline" },
+  { key: "time", header: "Time" },
+];
+
+function formatNewsAge(minutesAgo: number) {
+  return minutesAgo < 60
+    ? `${minutesAgo}m ago`
+    : `${Math.floor(minutesAgo / 60)}h ago`;
+}
+
+const marketNewsRows = marketNews.map(({ headline, minutesAgo }) => ({
+  headline,
+  time: (
+    <Stat
+      color={minutesAgo < 60 ? "success" : undefined}
+      value={formatNewsAge(minutesAgo)}
+    />
+  ),
+}));
+
+function MarketNews() {
+  return (
+    <View
+      role="region"
+      aria-label="Market news"
+      layout="grid"
+      padding={false}
+      gap="none"
+      className="stock-trading-widgets"
+    >
+      <Panel border="border" depth={1} padding={false} scroll>
+        <Table
+          columns={marketNewsColumns}
+          rows={marketNewsRows}
+          size="sm"
+          dividers
+          hover
+        />
+      </Panel>
+      <Panel
+        role="article"
+        aria-label="Featured market news article"
+        className="stock-trading-article"
+        border="border"
+        depth={1}
+      >
+        <View padding={false} gap="xs" size="sm">
+          <Text as="h2" title>
+            {featuredArticle.headline}
+          </Text>
+          <Text emphasis="ghost-tertiary">
+            {featuredArticle.source} ·{" "}
+            {formatNewsAge(featuredArticle.minutesAgo)}
+          </Text>
+          <Text as="p" emphasis="secondary">
+            {featuredArticle.body}
+          </Text>
+        </View>
+        <Fade
+          depth={1}
+          direction="fade-out-bottom"
+          className="stock-trading-article-fade"
+        >
+          <Button type="button" emphasis="secondary" size="sm">
+            Read more
+          </Button>
+        </Fade>
+      </Panel>
+    </View>
+  );
+}
+
 const terminalTabs = [
-  {
-    id: "overview",
-    label: "Overview",
-    childrenStart: (
-      <ChartNoAxesCombined aria-hidden="true" size={14} strokeWidth={1.75} />
-    ),
-  },
-  {
-    id: "orders",
-    label: "Orders",
-    childrenStart: (
-      <ClipboardList aria-hidden="true" size={14} strokeWidth={1.75} />
-    ),
-  },
-  {
-    id: "portfolio",
-    label: "Portfolio",
-    childrenStart: (
-      <BriefcaseBusiness aria-hidden="true" size={14} strokeWidth={1.75} />
-    ),
-  },
-  {
-    id: "alerts",
-    label: "Alerts",
-    childrenStart: <Bell aria-hidden="true" size={14} strokeWidth={1.75} />,
-  },
+  { id: "overview", label: "Overview" },
+  { id: "orders", label: "Orders" },
+  { id: "portfolio", label: "Portfolio" },
+  { id: "alerts", label: "Alerts" },
 ];
 
 function useChartHeight(fallbackHeight: number) {
@@ -210,7 +230,6 @@ export default function StockTradingExample() {
         <Toolbar
           aria-label="Trading toolbar"
           className="stock-trading-toolbar"
-          border="border"
           depth={0}
           size="sm"
           childrenStart={
@@ -285,17 +304,38 @@ export default function StockTradingExample() {
                 padding={false}
                 style={styles.chartHeader}
               >
-                <View gap="2xs" padding={false}>
-                  <Text size="lg" title>
-                    {asterLabs.name}
-                  </Text>
-                  <Text
-                    className="stock-trading-chart-symbol"
-                    emphasis="secondary"
-                    size="sm"
+                <View
+                  className="stock-trading-company-actions"
+                  orientation="horizontal"
+                  align="center"
+                  gap="md"
+                  padding={false}
+                  wrap
+                >
+                  <View
+                    className="stock-trading-company-identity"
+                    gap="2xs"
+                    padding={false}
                   >
-                    {asterLabs.symbol}
-                  </Text>
+                    <Text size="lg" title>
+                      {asterLabs.name}
+                    </Text>
+                    <Text
+                      className="stock-trading-chart-symbol"
+                      emphasis="secondary"
+                      size="sm"
+                    >
+                      {asterLabs.symbol}
+                    </Text>
+                  </View>
+                  <ButtonGroup aria-label="Aster Labs orders" size="sm">
+                    <Button type="button" emphasis="outline">
+                      Buy
+                    </Button>
+                    <Button type="button" emphasis="outline">
+                      Sell
+                    </Button>
+                  </ButtonGroup>
                 </View>
                 <View
                   layout="grid"
@@ -350,76 +390,7 @@ export default function StockTradingExample() {
             </View>
             <Fade depth={-1} direction="fade-out-bottom" />
           </Panel>
-          <View
-            layout="grid"
-            padding={false}
-            gap="none"
-            className="stock-trading-widgets"
-          >
-            <form aria-label="Order ticket">
-              <Panel border="border" depth={1} className="stock-trading-widget">
-                <View
-                  className="stock-trading-order-fields"
-                  layout="grid"
-                  padding={false}
-                >
-                  <Input aria-label="Date" label="Date" type="date" />
-                  <Input
-                    aria-label="Quantity"
-                    defaultValue="25"
-                    label="Quantity"
-                  />
-                </View>
-                <View
-                  layout="grid"
-                  gap="xl"
-                  padding={false}
-                  style={styles.actions}
-                >
-                  <Button type="button" emphasis="secondary">
-                    Buy
-                  </Button>
-                  <Button type="button" emphasis="secondary">
-                    Sell
-                  </Button>
-                </View>
-              </Panel>
-            </form>
-            <section aria-label="Breaking">
-              <Panel
-                border="border"
-                depth={1}
-                className="stock-trading-widget"
-                style={styles.newsCard}
-              >
-                <Text as="strong" size="sm">
-                  Aster expands data center routing deal
-                </Text>
-                <Text
-                  as="p"
-                  emphasis="secondary"
-                  size="sm"
-                  style={styles.newsCopy}
-                >
-                  Aster Labs shares moved higher in early trading after
-                  announcing a three-year routing contract with a major cloud
-                  infrastructure buyer. Analysts cited improving margins and
-                  stronger recurring revenue visibility.
-                </Text>
-                <Fade
-                  depth={1}
-                  direction="fade-out-bottom"
-                  style={styles.newsFade}
-                >
-                  <div style={styles.newsFadeContent}>
-                    <Button type="button" emphasis="secondary" size="sm">
-                      Read more
-                    </Button>
-                  </div>
-                </Fade>
-              </Panel>
-            </section>
-          </View>
+          <MarketNews />
         </View>
       </View>
       <Panel padding={false} border="border" emphasis="ghost-tertiary">
@@ -451,23 +422,6 @@ export default function StockTradingExample() {
 }
 
 const styles = {
-  newsCard: {
-    position: "relative",
-    overflow: "clip",
-  },
-  newsCopy: {
-    margin: 0,
-    color: "color-mix(in srgb, var(--dn-color-text) 64%, transparent)",
-    lineHeight: 1.4,
-  },
-  newsFade: {
-    "--dn-fade-size": "7rem",
-  },
-  newsFadeContent: {
-    alignSelf: "end",
-    justifySelf: "center",
-    paddingBottom: "0.75rem",
-  },
   chartCard: {
     position: "relative",
     overflow: "clip",
@@ -487,8 +441,5 @@ const styles = {
   chartStack: {
     gridTemplateRows: "minmax(0, 1fr) minmax(0, min(80px, 30%))",
     minHeight: 0,
-  },
-  actions: {
-    gridTemplateColumns: "1fr 1fr",
   },
 } as const;
