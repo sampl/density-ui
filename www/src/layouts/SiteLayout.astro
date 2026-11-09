@@ -6,6 +6,7 @@ import "@/styles/global.css";
 import { DotPattern } from "@/components/website/DotPattern";
 import SiteFooter from "@/components/website/SiteFooter.astro";
 import SiteNav from "@/components/website/SiteNav.astro";
+import siteThemeBootstrap from "@/utils/site-theme-bootstrap.mjs?raw";
 
 interface Props {
   title: string;
@@ -22,11 +23,17 @@ const pageTitle = title === "Density" ? title : `${title} | Density`;
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline set:html={siteThemeBootstrap} />
     <link rel="icon" href="https://fav.farm/⚫️" />
     <title>{pageTitle}</title>
   </head>
   <body>
     <div class="site-shell">
+      <script is:inline>
+        // Keep body-level Density defaults for portalled examples.
+        const shell = document.currentScript?.parentElement;
+        if (shell) window.densitySiteTheme?.applyToShell(shell);
+      </script>
       <div class="site-page-dot-pattern" aria-hidden="true"><DotPattern /></div>
       <SiteNav />
       <div class="dots-background"><div class="dots-background-content"><slot /></div></div>

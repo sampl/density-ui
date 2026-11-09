@@ -46,6 +46,11 @@
   overflow: hidden;
   border-radius: 8px;
   background: var(--surface);
+  color: var(--text);
+}
+
+html[data-site-color-mode="dark"] .docs-search-palette__popup {
+  color-scheme: dark;
 }
 
 .docs-search-palette__title {

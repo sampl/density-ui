@@ -22,6 +22,8 @@ It is not the internal component-preview dashboard.
 
 - The mobile site header stays at the top while scrolling, with documentation search next to the hamburger menu. The menu uses large, left-aligned primary website links and generous tap targets.
 
+- The footer uses monitor, moon, and sun icons to switch between System, Dark, and Light. System follows changes to the device appearance. The browser remembers the choice across pages and reloads.
+
 - This package overrides the repo root `@/*` alias so Astro, TypeScript, and IDEs resolve imports from `www/src`.
 
 ## Pages
@@ -83,12 +85,13 @@ It is not the internal component-preview dashboard.
 - Shared example previews can optionally set a minimum content width.
 - Demos with a minimum content width scale down uniformly below it. Pointer interactions are controlled per preview.
 - Full-app detail pages use a 16:9 frame and scale the complete app to fit on narrow screens, using the same minimum layout width as the homepage and cards. The Trading terminal docs embed grows with its content.
-- Linked, non-interactive previews fade in a dimming overlay and centered eye-icon Preview link on hover or keyboard focus. Card shadows fade in and out on hover. These changes are instant with reduced motion enabled.
+- Linked, non-interactive previews fade in the same dark overlay in both website modes, with a centered eye-icon Preview link on hover or keyboard focus. Card shadows fade in and out on hover. These changes are instant with reduced motion enabled.
 - Component docs use a full-width, generously padded neutral `data-dn-depth="2"` surface without an extra `Panel` around each component.
 - The component catalog uses the same surface in a compact centered layout.
 - Non-doc previews opt out with `showSurface={false}`.
 - The homepage showcase and example cards own their 16:9 frames. Every full-app showcase fills its virtual frame before scaling, so the site can size and clip the display independently.
 - Docs examples and individual example pages include debug and light/dark toggles; the debug control turns Density CSS diagnostics on for the page, while the color control affects only its preview.
+- The website appearance setting leaves examples in their own color mode. Example appearance controls continue to work independently.
 - Individual example pages have a primary “Copy code” link beside the title. It currently opens Contact.
 - Individual example pages show comparable product names as plain text below the caption, prefixed with “Compare to:”. The names come from the shared example descriptions and render in the initial HTML; cards omit this line.
 - Component docs examples keep their natural size.

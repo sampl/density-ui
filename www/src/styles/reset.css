@@ -12,12 +12,17 @@ html {
     "Segoe UI",
     sans-serif;
   background: var(--background);
-  color: var(--text);
+  /* Example popups can render outside the site shell and keep the document default. */
+  color: var(--site-default-text);
 }
 
 body {
   margin: 0;
   min-width: 320px;
+}
+
+.site-shell {
+  color: var(--text);
 }
 
 a {

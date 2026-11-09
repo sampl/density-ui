@@ -6,7 +6,8 @@
   --border-color: #eeeeee;
   --border: var(--border-color);
   --border-hover: #dddddd;
-  --text: #171717;
+  --site-default-text: #171717;
+  --text: var(--site-default-text);
   --muted: #555555;
   --accent: #444444;
   --accent-strong: #171717;
@@ -21,4 +22,16 @@
   --text-size-heading-lg: clamp(24px, 3vw, 32px);
   --text-size-hero-heading: clamp(40px, 7vw, 72px);
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+html[data-site-color-mode="dark"] {
+  --background: #141414;
+  --surface: #1c1c1c;
+  --surface-muted: #262626;
+  --border-color: #343434;
+  --border-hover: #494949;
+  --text: #f2f2f2;
+  --muted: #b3b3b3;
+  --accent: #cccccc;
+  --accent-strong: #f2f2f2;
 }

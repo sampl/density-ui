@@ -66,6 +66,11 @@ expectMatch(
 );
 expectMatch(
   wrapper,
+  /data-dn-color-mode=\{colorMode\s*\?\?\s*\(allowToggleColorMode \? "dark" : "light"\)\}/,
+  "gives every preview an explicit mode independent of the site",
+);
+expectMatch(
+  wrapper,
   /initializePreviewAppearance\(shell\)/,
   "initializes scoped appearance controls",
 );
@@ -123,6 +128,11 @@ expectMatch(
   wrapper,
   /previewHref\?: string[\s\S]*<Eye[\s\S]*<span>Preview<\/span>/,
   "offers an accessible eye-icon Preview link for linked inert previews",
+);
+expectMatch(
+  wrapper,
+  /\.component-example-preview-link\s*\{[^}]*background: color-mix\(in srgb, var\(--site-default-text\) 80%, transparent\);/,
+  "keeps the preview overlay dark in either site mode",
 );
 
 const [cardLink, homepage, detailPage, introduction] = consumers;

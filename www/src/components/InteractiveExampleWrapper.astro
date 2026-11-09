@@ -128,8 +128,7 @@ const isCatalog = presentation === "catalog";
     data-dn-color-mode-preview
     data-dn-theme-preview
     data-dn-theme={allowThemePicker ? densityThemes[0]?.id : undefined}
-    data-dn-color-mode={colorMode ??
-      (allowToggleColorMode ? "dark" : undefined)}
+    data-dn-color-mode={colorMode ?? (allowToggleColorMode ? "dark" : "light")}
     data-dn-depth={showSurface ? "2" : undefined}
     inert={disableInteractions ? true : undefined}
   >
@@ -276,7 +275,7 @@ const isCatalog = presentation === "catalog";
     display: flex;
     align-items: center;
     justify-content: center;
-    background: color-mix(in srgb, var(--text) 80%, transparent);
+    background: color-mix(in srgb, var(--site-default-text) 80%, transparent);
     color: white;
     opacity: 0;
     text-decoration: none;
@@ -424,13 +423,14 @@ const isCatalog = presentation === "catalog";
     border: 0;
     border-radius: 0;
     background: transparent;
+    color: var(--dn-color-text);
     padding: 0;
   }
 
   .component-example-preview-thumbnail {
     width: 100%;
     max-width: 100%;
-    background: var(--surface-muted);
+    background: #eeeeee;
   }
 
   .component-example-preview-catalog {

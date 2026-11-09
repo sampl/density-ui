@@ -1,6 +1,7 @@
 ---
 import Logo from "@/components/website/Logo.astro";
 import Section from "@/components/website/Section.astro";
+import SiteThemeToggle from "@/components/website/SiteThemeToggle";
 import { examples } from "@/examples";
 
 const currentYear = new Date().getFullYear();
@@ -12,6 +13,7 @@ const currentYear = new Date().getFullYear();
       <Logo className="footer-mark" tone="text" /><p class="footer-subheading">
         The modern design toolkit for data-heavy professional tools
       </p>
+      <SiteThemeToggle client:load />
     </div>
     <div class="footer-link-columns">
       {
@@ -78,7 +80,7 @@ const currentYear = new Date().getFullYear();
   }
   .footer-link-columns {
     display: grid;
-    grid-template-columns: repeat(3, minmax(150px, max-content));
+    grid-template-columns: repeat(3, minmax(clamp(96px, 12vw, 150px), max-content));
     gap: clamp(36px, 7vw, 96px);
     justify-content: end;
   }
@@ -103,7 +105,7 @@ const currentYear = new Date().getFullYear();
     text-align: center;
   }
   .site-footer :global(.site-basement) p {
-    color: #a3a3a3;
+    color: var(--muted);
     font-size: var(--text-size-xs);
     line-height: 1.5;
     margin: 0;

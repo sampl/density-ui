@@ -27,7 +27,11 @@ const trimmedCode = code.trim();
     <Copy className="copy-icon" size={14} aria-hidden="true" />
     <Check className="check-icon" size={14} aria-hidden="true" />
   </button>
-  <Code code={trimmedCode} lang={lang} theme="github-light" />
+  <Code
+    code={trimmedCode}
+    lang={lang}
+    themes={{ light: "github-light", dark: "github-dark" }}
+  />
   <div class="code-block-fade" aria-hidden="true"></div>
   <button class="code-block-show-all-button" type="button">
     Show all
@@ -82,7 +86,7 @@ const trimmedCode = code.trim();
 
 <style>
   .code-block {
-    --code-block-background: #ffffff;
+    --code-block-background: var(--surface);
 
     position: relative;
     border: 1px solid var(--border);
@@ -155,6 +159,12 @@ const trimmedCode = code.trim();
     font-family: var(--font-mono);
     font-size: var(--text-size-md);
     line-height: 1.6;
+  }
+
+  /* cspell:ignore shiki */
+  :global(html[data-site-color-mode="dark"]) .code-block :global(.astro-code),
+  :global(html[data-site-color-mode="dark"]) .code-block :global(.astro-code span) {
+    color: var(--shiki-dark) !important;
   }
 
   .code-block :global(code) {
