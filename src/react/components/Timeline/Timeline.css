@@ -27,11 +27,27 @@
   position: absolute;
   z-index: 0;
   inset-inline-start: calc((var(--dn-size-current-gap) * 0.5) - 0.5px);
-  inset-block-start: calc(var(--dn-size-current-gap) * 1.6);
-  inset-block-end: calc(var(--dn-size-current-gap) * -1.6);
+  inset-block-start: calc(var(--dn-size-current-line) * 0.5);
+  inset-block-end: calc(
+    -1 * (var(--dn-size-current-gap) + var(--dn-size-current-line) * 0.5)
+  );
   width: 1px;
   background: var(--dn-color-border-translucent);
   content: "";
+}
+
+.dn-base-ui-timeline--show-hairline
+  .dn-base-ui-timeline-item[data-dn-color]:not(:last-child)::before {
+  inset-block-start: calc(
+    (var(--dn-size-current-gap) + var(--dn-size-current-line)) * 0.5
+  );
+}
+
+.dn-base-ui-timeline--show-hairline
+  .dn-base-ui-timeline-item:has(+ [data-dn-color])::before {
+  inset-block-end: calc(
+    -1 * (var(--dn-size-current-gap) * 1.5 + var(--dn-size-current-line) * 0.5)
+  );
 }
 
 .dn-base-ui-timeline--show-hairline .dn-base-ui-timeline-marker,
@@ -41,13 +57,12 @@
 }
 
 .dn-base-ui-timeline-marker {
-  align-items: start;
+  align-self: start;
+  block-size: var(--dn-size-current-line);
   color: var(--dn-color-text-secondary);
   display: inline-grid;
-  justify-content: center;
-  min-height: var(--dn-size-current-line);
   min-width: var(--dn-size-current-gap);
-  padding-block-start: calc(var(--dn-size-current-gap) * 1.2);
+  place-content: center;
 }
 
 .dn-base-ui-timeline-item:not([data-dn-color])
@@ -57,6 +72,7 @@
 }
 
 .dn-base-ui-timeline-content {
+  align-content: start;
   display: grid;
   gap: calc(var(--dn-size-current-gap) * 0.25);
   min-width: 0;

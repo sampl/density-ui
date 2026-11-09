@@ -10,6 +10,7 @@ import {
   type TreeProps,
 } from "density-ui/react";
 import { componentApiMetadata } from "density-ui/react/component-api";
+import { densityDepths } from "density-ui/core";
 import getComponentDefaultProps, {
   selectionItems,
 } from "./componentDefaultProps";
@@ -17,7 +18,7 @@ import { builtComponents } from "./componentIndex";
 
 type DocumentedProp = {
   name: string;
-  values: Array<boolean | string>;
+  values: Array<boolean | number | string>;
   declaredDefault?: string;
 };
 
@@ -183,7 +184,12 @@ export const finitePreviewPropsByComponent = Object.fromEntries(
       componentId(component.name),
       component.props.map((prop): DocumentedProp => ({
         name: prop.name,
-        values: getFinitePropValues(prop.values),
+        values:
+          prop.name === "depth"
+            ? densityDepths.filter((depth) =>
+                prop.values?.includes(String(depth)),
+              )
+            : getFinitePropValues(prop.values),
         declaredDefault: prop.defaultValue,
       })),
     ]),
@@ -283,20 +289,31 @@ export function getComponentPreviewVariantRows(
     { label: "Default", values: [{ label: "Default", props: {} }] },
   ];
   if (id === "empty-state" || id === "error-state")
-    rows.push({
-      label: "Action",
-      values: [
-        {
-          label: "With action",
-          props: {
-            action: {
-              label: id === "error-state" ? "Try again" : "Invite employee",
-              onClick: () => {},
+    rows.push(
+      {
+        label: "Icon",
+        values: [
+          {
+            label: "With icon",
+            props: { icon: id === "error-state" ? activityIcon : folderIcon },
+          },
+        ],
+      },
+      {
+        label: "Action",
+        values: [
+          {
+            label: "With action",
+            props: {
+              action: {
+                label: id === "error-state" ? "Try again" : "Invite employee",
+                onClick: () => {},
+              },
             },
           },
-        },
-      ],
-    });
+        ],
+      },
+    );
   if (id === "data-table") {
     const defaults = getComponentDefaultProps(id);
     const columns = defaults.columns as Array<Record<string, unknown>>;
@@ -962,7 +979,7 @@ export function getComponentPreviewVariantRows(
           )?.values ?? []
         ).map((size) => ({
           label: String(size),
-          props: { working: true, size },
+          props: { working: true, size, children: "Working" },
         })),
       },
       {

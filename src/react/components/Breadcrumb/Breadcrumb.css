@@ -33,11 +33,19 @@
   white-space: nowrap;
 }
 
+.dn-base-ui-breadcrumb .dn-base-ui-breadcrumb-label:not([aria-current="page"]) {
+  color: var(--dn-color-text-step-down);
+}
+
+.dn-base-ui-breadcrumb a.dn-base-ui-breadcrumb-label[href]:hover {
+  text-decoration: underline;
+}
+
 .dn-base-ui-breadcrumb-start {
   align-items: center;
   color: var(--dn-color-text-step-down);
   display: inline-flex;
-  margin-inline-end: calc(var(--dn-size-current-gap) / 2);
+  margin-inline-end: var(--dn-size-current-gap);
   vertical-align: middle;
 }
 

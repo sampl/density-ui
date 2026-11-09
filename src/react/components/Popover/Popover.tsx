@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import type {
+  DensityDepth,
   DensityEmphasis,
   DensityPadding,
   DensitySize,
@@ -26,6 +27,7 @@ export type PopoverProps = React.ComponentPropsWithoutRef<
   dismissable?: boolean;
   size?: PopoverButtonSize;
   padding?: PopoverPadding;
+  depth?: DensityDepth;
 };
 
 export const Popover = (props: PopoverProps) => {
@@ -38,6 +40,7 @@ export const Popover = (props: PopoverProps) => {
     dismissable = false,
     size,
     padding = true,
+    depth,
     ...rootProps
   } = props;
 
@@ -51,6 +54,7 @@ export const Popover = (props: PopoverProps) => {
         <BasePopover.Positioner className="dn-base-ui-popover-positioner">
           <BasePopover.Popup
             className="dn-base-ui-popover-popup dn-overlay-motion dn-overlay-motion-anchored"
+            data-dn-depth={depth}
             data-dn-padding={padding ? undefined : "false"}
             data-dn-radius="sm"
             data-dn-shadow="md"

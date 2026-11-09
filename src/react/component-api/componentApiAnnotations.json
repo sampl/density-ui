@@ -879,13 +879,20 @@
   },
   "Popover": {
     "props": {
+      "depth": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+      },
       "padding": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
     },
     "requirements": {
-      "props": { "padding": ["renderedAs"], "size": ["renderedAs"] }
+      "props": {
+        "depth": ["renderedAs"],
+        "padding": ["renderedAs"],
+        "size": ["renderedAs"]
+      }
     },
     "relatedComponents": [
       {
@@ -904,11 +911,16 @@
   },
   "PreviewCard": {
     "props": {
+      "depth": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+      },
       "padding": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       }
     },
-    "requirements": { "props": { "padding": ["renderedAs"] } },
+    "requirements": {
+      "props": { "depth": ["renderedAs"], "padding": ["renderedAs"] }
+    },
     "relatedComponents": [
       {
         "component": "Tooltip",
@@ -2073,10 +2085,10 @@
         "description": "Overrides automatic fixed-height row fitting. Without a measurable bounded container, auto-fit falls back to 25 rows. Explicit larger pages scroll below sticky headers and above fixed pagination."
       },
       "pagination": {
-        "description": "Enables built-in client-side pagination over the supplied rows."
+        "description": "Auto shows pagination when rows need more than one page. Always also shows controls for a single nonempty page. Never shows all rows in the scroll area."
       },
       "loading": {
-        "description": "Keeps table headers and row structure while rendering Skeleton cells and announcing loading. Error takes priority."
+        "description": "Keeps table headers and row structure while rendering Skeleton cells, hiding row dividers, and announcing loading. Error takes priority."
       },
       "error": {
         "description": "Replaces the entire table, including headers and pagination, with the shared ErrorState."

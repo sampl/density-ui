@@ -1478,7 +1478,7 @@
           "type": "boolean",
           "values": ["false", "true"],
           "defaultValue": "false",
-          "description": "Keeps table headers and row structure while rendering Skeleton cells and announcing loading. Error takes priority."
+          "description": "Keeps table headers and row structure while rendering Skeleton cells, hiding row dividers, and announcing loading. Error takes priority."
         },
         {
           "name": "loadingLabel",
@@ -1514,10 +1514,10 @@
         {
           "name": "pagination",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true",
-          "description": "Enables built-in client-side pagination over the supplied rows."
+          "type": "\"always\" | \"auto\" | \"never\"",
+          "values": ["always", "auto", "never"],
+          "defaultValue": "\"auto\"",
+          "description": "Auto shows pagination when rows need more than one page. Always also shows controls for a single nonempty page. Never shows all rows in the scroll area."
         },
         { "name": "rows", "required": true, "type": "T[]" },
         {
@@ -3229,6 +3229,13 @@
         },
         { "name": "closeLabel", "required": false, "type": "React.ReactNode" },
         {
+          "name": "depth",
+          "required": false,
+          "type": "0 | 2 | -2 | 1 | -1",
+          "values": ["0", "2", "-2", "1", "-1"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+        },
+        {
           "name": "dismissable",
           "required": false,
           "type": "boolean",
@@ -3282,6 +3289,13 @@
           "required": false,
           "type": "(React.ReactNode | import(\"@base-ui/react/utils/popups/popupStoreUtils\").PayloadChildRenderFunction<unknown>) & React.ReactNode",
           "description": "The content of the preview card.\nThis can be a regular React node or a render function that receives the `payload` of the active trigger."
+        },
+        {
+          "name": "depth",
+          "required": false,
+          "type": "0 | 2 | -2 | 1 | -1",
+          "values": ["0", "2", "-2", "1", "-1"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
         {
           "name": "dismissable",

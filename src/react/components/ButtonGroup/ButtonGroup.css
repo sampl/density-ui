@@ -1,4 +1,17 @@
+:where([data-dn-emphasis]) {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Private spacing follows the nearest emphasis scope. */
+  --dn-button-group-spacing: 1px;
+}
+
+:where([data-dn-emphasis="outline"]) {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Private spacing follows the nearest emphasis scope. */
+  --dn-button-group-spacing: -1px;
+}
+
 .dn-base-ui-button-group {
+  /* Capture the group's inherited emphasis before individual buttons override it. */
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Private inherited spacing. */
+  --dn-button-group-inherited-spacing: var(--dn-button-group-spacing, 1px);
   align-items: stretch;
   display: inline-flex;
 }
@@ -30,6 +43,25 @@
 }
 
 .dn-base-ui-button-group > [data-dn-clickable] + [data-dn-clickable] {
+  margin-inline-start: 1px;
+}
+
+.dn-base-ui-button-group
+  > [data-dn-clickable]:is(
+    [data-dn-emphasis="outline"],
+    :not([data-dn-emphasis])
+  )
+  + [data-dn-clickable]:is(
+    [data-dn-emphasis="outline"],
+    :not([data-dn-emphasis])
+  ) {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Private inherited spacing. */
+  margin-inline-start: var(--dn-button-group-inherited-spacing);
+}
+
+.dn-base-ui-button-group
+  > [data-dn-clickable][data-dn-emphasis="outline"]
+  + [data-dn-clickable][data-dn-emphasis="outline"] {
   margin-inline-start: -1px;
 }
 

@@ -82,6 +82,54 @@ describe("DataTable", () => {
     ).toBe("true");
   });
 
+  it("shows pagination automatically only when there is more than one page", () => {
+    const { rerender } = render(
+      <DataTable
+        rows={rows}
+        columns={columns}
+        getRowId={getRowId}
+        pageSize={3}
+      />,
+    );
+    expect(screen.queryByRole("navigation", { name: "Pagination" })).toBeNull();
+    expect(screen.getAllByRole("row")).toHaveLength(4);
+
+    rerender(
+      <DataTable
+        rows={rows}
+        columns={columns}
+        getRowId={getRowId}
+        pageSize={2}
+      />,
+    );
+    expect(screen.getByText("Page 1 of 2")).toBeTruthy();
+    expect(screen.getAllByRole("row")).toHaveLength(3);
+  });
+
+  it("supports an always-visible single page and a scroll-only mode", () => {
+    const { rerender } = render(
+      <DataTable
+        rows={rows}
+        columns={columns}
+        getRowId={getRowId}
+        pagination="always"
+      />,
+    );
+    expect(screen.getByText("Page 1 of 1")).toBeTruthy();
+
+    rerender(
+      <DataTable
+        rows={rows}
+        columns={columns}
+        getRowId={getRowId}
+        pagination="never"
+        pageSize={1}
+      />,
+    );
+    expect(screen.queryByRole("navigation", { name: "Pagination" })).toBeNull();
+    expect(screen.getAllByRole("row")).toHaveLength(4);
+  });
+
   it("separates row opening from selection and nested actions", () => {
     const open = vi.fn();
     const select = vi.fn();
@@ -194,6 +242,26 @@ it("shows DataTable dividers by default with an explicit opt-out while simple Ta
   expect(screen.getByRole("table").hasAttribute("data-dn-dividers")).toBe(
     false,
   );
+});
+
+it("restores enabled row dividers when loading finishes", () => {
+  const { rerender } = render(
+    <DataTable
+      rows={rows}
+      columns={columns}
+      getRowId={getRowId}
+      dividers
+      loading
+    />,
+  );
+  expect(screen.getByRole("table").hasAttribute("data-dn-dividers")).toBe(
+    false,
+  );
+
+  rerender(
+    <DataTable rows={rows} columns={columns} getRowId={getRowId} dividers />,
+  );
+  expect(screen.getByRole("table").hasAttribute("data-dn-dividers")).toBe(true);
 });
 
 it("announces an empty dataset with retained headers, an actionable empty state, and no pagination", () => {

@@ -19,6 +19,18 @@ import {
 import getComponentDefaultProps from "./componentDefaultProps";
 
 describe("Gallery", () => {
+  it("labels each working-size button Working", () => {
+    window.location.hash = "#button";
+    render(<Gallery />);
+
+    const row = within(screen.getByLabelText("Working size"));
+    const buttons = row.getAllByRole("button", { name: "Working" });
+    expect(buttons).toHaveLength(row.getAllByRole("button").length);
+    for (const button of buttons) {
+      expect(button.getAttribute("aria-busy")).toBe("true");
+    }
+  });
+
   it("gives every table example three columns and four body rows", () => {
     window.location.hash = "#table";
     render(<Gallery />);
@@ -69,7 +81,7 @@ describe("Gallery", () => {
     expect(
       within(screen.getByLabelText("cellPadding")).getByText("md*"),
     ).toBeTruthy();
-    expect(screen.getByText("* Default value where available.")).toBeTruthy();
+    expect(screen.queryByText("* Default value where available.")).toBeNull();
   });
 
   it("previews form action emphasis, colors, states, and wrapping", () => {
@@ -187,6 +199,31 @@ describe("Gallery", () => {
     );
     await screen.findByRole("dialog", { name: "Command palette" });
     expect(document.querySelector(".dn-base-ui-command-backdrop")).toBeNull();
+  });
+
+  it.each(["command", "popover", "preview-card"])(
+    "shows every surface depth for %s",
+    (id) => {
+      const depth = getComponentPreviewVariantRows(id).find(
+        (row) => row.label === "depth",
+      );
+      expect(depth?.values.map((value) => value.props.depth)).toEqual([
+        -2, -1, 0, 1, 2,
+      ]);
+    },
+  );
+
+  it("opens the Command preview at the selected depth", async () => {
+    window.location.hash = "#command";
+    render(<Gallery />);
+    const depthExamples = within(screen.getByLabelText("depth"));
+    fireEvent.click(
+      depthExamples.getByRole("button", { name: "Open at depth -2" }),
+    );
+    const palette = await screen.findByRole("dialog", {
+      name: "Command palette",
+    });
+    expect(palette.getAttribute("data-dn-depth")).toBe("-2");
   });
 
   beforeEach(() => {
@@ -1349,7 +1386,7 @@ it("previews DataTable selection, semantic colors, and shared states", () => {
 });
 
 it.each(["empty-state", "error-state"])(
-  "previews standalone %s and caller actions",
+  "previews standalone %s with optional icons and actions",
   (id) => {
     window.location.hash = `#${id}`;
     render(<Gallery />);
@@ -1357,6 +1394,12 @@ it.each(["empty-state", "error-state"])(
     expect(
       within(screen.getByLabelText("Action")).getByRole("button"),
     ).toBeTruthy();
+    expect(
+      screen.getByLabelText("Icon").querySelector(".dn-base-ui-state-icon svg"),
+    ).toBeTruthy();
+    expect(
+      screen.getByLabelText("Default").querySelector(".dn-base-ui-state-icon"),
+    ).toBeNull();
   },
 );
 

@@ -39,7 +39,7 @@ export type DataTableProps<T> = Omit<
   selectedRowIds?: string[];
   onSelectedRowIdsChange?: (ids: string[]) => void;
   onRowClick?: (row: T) => void;
-  pagination?: boolean;
+  pagination?: "auto" | "always" | "never";
   pageSize?: number;
   loading?: boolean;
   loadingLabel?: string;
@@ -55,7 +55,7 @@ export function DataTable<T>({
   selectedRowIds = [],
   onSelectedRowIdsChange,
   onRowClick,
-  pagination = true,
+  pagination = "auto",
   pageSize,
   loading = false,
   loadingLabel = "Loading table",
@@ -75,9 +75,13 @@ export function DataTable<T>({
 }: DataTableProps<T>) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [page, setPage] = React.useState(1);
-  const [capacity, setCapacity] = React.useState<number>();
+  const [capacity, setCapacity] = React.useState<{
+    withFooter: number;
+    withoutFooter: number;
+  }>();
   const bodyRef = React.useRef<HTMLDivElement>(null);
   const tableRef = React.useRef<HTMLTableElement>(null);
+  const footerRef = React.useRef<HTMLDivElement>(null);
   const definitions = React.useMemo<ColumnDef<T>[]>(
     () =>
       columns.map((column) => ({
@@ -101,13 +105,18 @@ export function DataTable<T>({
     pageSize === undefined
       ? undefined
       : Math.max(1, Math.floor(Number.isFinite(pageSize) ? pageSize : 1));
-  const effectivePageSize = validPageSize ?? capacity ?? 25;
-  const totalPages = pagination
+  const showPagination =
+    rows.length > 0 &&
+    (pagination === "always" ||
+      (pagination === "auto" &&
+        rows.length > (validPageSize ?? capacity?.withoutFooter ?? 25)));
+  const effectivePageSize = validPageSize ?? capacity?.withFooter ?? 25;
+  const totalPages = showPagination
     ? Math.max(1, Math.ceil(rows.length / effectivePageSize))
     : 1;
   const currentPage = Math.min(page, totalPages);
   const sortedRows = table.getRowModel().rows;
-  const visibleRows = pagination
+  const visibleRows = showPagination
     ? sortedRows.slice(
         (currentPage - 1) * effectivePageSize,
         currentPage * effectivePageSize,
@@ -143,10 +152,24 @@ export function DataTable<T>({
       const headerHeight = element.tHead?.getBoundingClientRect().height ?? 0;
       const rowHeight =
         element.tBodies[0]?.rows[0]?.getBoundingClientRect().height ?? 0;
-      if (height > 0 && rowHeight > 0)
-        setCapacity(
-          Math.max(1, Math.floor((height - headerHeight) / rowHeight)),
-        );
+      if (height <= 0 || rowHeight <= 0) return;
+      const footerHeight =
+        footerRef.current?.getBoundingClientRect().height ?? 0;
+      const withFooter = Math.max(
+        1,
+        Math.floor((height - headerHeight) / rowHeight),
+      );
+      // Check whether all rows fit using the space before pagination takes a share.
+      const withoutFooter = Math.max(
+        1,
+        Math.floor((height + footerHeight - headerHeight) / rowHeight),
+      );
+      setCapacity((previous) =>
+        previous?.withFooter === withFooter &&
+        previous.withoutFooter === withoutFooter
+          ? previous
+          : { withFooter, withoutFooter },
+      );
     };
     measure();
     const observer =
@@ -155,8 +178,9 @@ export function DataTable<T>({
         : new ResizeObserver(measure);
     observer?.observe(body);
     observer?.observe(element);
+    if (footerRef.current) observer?.observe(footerRef.current);
     return () => observer?.disconnect();
-  }, [rows.length, columns, size, cellPadding, loading, error]);
+  }, [rows.length, columns, size, cellPadding, loading, error, showPagination]);
 
   return (
     <div
@@ -195,7 +219,7 @@ export function DataTable<T>({
                 aria-busy={loading || undefined}
                 data-dn-size={size}
                 data-dn-emphasis={emphasis}
-                data-dn-dividers={dividers ? "" : undefined}
+                data-dn-dividers={dividers && !loading ? "" : undefined}
                 data-dn-zebra={zebra ? "" : undefined}
                 data-dn-row-hover={hover || onRowClick ? "" : undefined}
                 data-dn-cell-padding={cellPadding}
@@ -388,8 +412,8 @@ export function DataTable<T>({
               {!loading && !rows.length && <EmptyState {...emptyState} />}
             </ScrollArea>
           </div>
-          {pagination && rows.length > 0 && (
-            <div className="dn-base-ui-data-table-pagination">
+          {showPagination && (
+            <div className="dn-base-ui-data-table-pagination" ref={footerRef}>
               <Pagination
                 size={size}
                 page={currentPage}

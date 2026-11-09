@@ -4,6 +4,41 @@ import { readFileSync } from "node:fs";
 import { setDensityDebugMode, Timeline } from "../../index";
 
 describe("Timeline", () => {
+  it("centers each marker in the first title line even with event details", () => {
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "src/react/components/Timeline/Timeline.css",
+      "utf8",
+    );
+    document.head.append(style);
+
+    try {
+      const { container } = render(
+        <Timeline
+          items={[
+            { id: "build", title: "Build", detail: "Queued" },
+            { id: "deploy", title: "Deploy", childrenStart: <svg /> },
+          ]}
+        />,
+      );
+      const title = screen.getByText("Build");
+      const titleLineHeight = getComputedStyle(title).lineHeight;
+      expect(titleLineHeight).toBe("var(--dn-size-current-line)");
+
+      for (const marker of container.querySelectorAll(
+        ".dn-base-ui-timeline-marker",
+      )) {
+        const markerStyle = getComputedStyle(marker);
+        expect(markerStyle.alignSelf).toBe("start");
+        expect(markerStyle.blockSize).toBe(titleLineHeight);
+        expect(markerStyle.placeContent).toBe("center");
+        expect(markerStyle.paddingBlockStart).toBe("");
+      }
+    } finally {
+      style.remove();
+    }
+  });
+
   it("colors timeline titles, markers, and the optional hairline in debug mode", () => {
     const style = document.createElement("style");
     style.textContent = readFileSync(

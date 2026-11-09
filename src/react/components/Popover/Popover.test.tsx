@@ -8,6 +8,37 @@ describe("Popover", () => {
   it.each([
     { Overlay: Popover, name: "Popover", className: "popover" },
     { Overlay: PreviewCard, name: "PreviewCard", className: "preview-card" },
+  ])("applies depth to the $name popup only", ({ Overlay, className }) => {
+    const { rerender } = render(
+      <Overlay open trigger={<button type="button">Open details</button>}>
+        Project details
+      </Overlay>,
+    );
+    const popup = screen
+      .getByText("Project details")
+      .closest(`.dn-base-ui-${className}-popup`)!;
+    expect(popup.hasAttribute("data-dn-depth")).toBe(false);
+
+    rerender(
+      <Overlay
+        open
+        depth={-2}
+        trigger={<button type="button">Open details</button>}
+      >
+        Project details
+      </Overlay>,
+    );
+    expect(popup.getAttribute("data-dn-depth")).toBe("-2");
+    expect(
+      screen
+        .getByRole("button", { name: "Open details" })
+        .hasAttribute("data-dn-depth"),
+    ).toBe(false);
+  });
+
+  it.each([
+    { Overlay: Popover, name: "Popover", className: "popover" },
+    { Overlay: PreviewCard, name: "PreviewCard", className: "preview-card" },
   ])(
     "colors the $name popup text and outline in debug mode",
     ({ Overlay, name, className }) => {

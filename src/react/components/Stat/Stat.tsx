@@ -55,7 +55,7 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
           gap:
             orientation === "vertical"
               ? "calc(var(--dn-size-current-gap) * 0.25)"
-              : "calc(var(--dn-size-current-gap) * 0.5)",
+              : "calc(var(--dn-size-current-gap) * 0.75)",
           ...style,
         }}
         {...statProps}

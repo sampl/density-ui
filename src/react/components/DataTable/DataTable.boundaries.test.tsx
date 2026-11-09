@@ -76,20 +76,25 @@ describe("DataTable boundaries", () => {
 
   it("fits rows to measured available height and updates when resized", () => {
     let height = 200;
+    const footerHeight = 48;
     const resizeCallbacks: Array<() => void> = [];
     vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockImplementation(
       function (this: HTMLElement) {
-        return this.classList.contains("dn-base-ui-data-table-body")
-          ? height
-          : 0;
+        if (!this.classList.contains("dn-base-ui-data-table-body")) return 0;
+        return height - (this.nextElementSibling ? footerHeight : 0);
       },
     );
     vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(
       function (this: HTMLElement) {
         return {
           width: 480,
-          height:
-            this.tagName === "THEAD" ? 32 : this.tagName === "TR" ? 48 : 0,
+          height: this.classList.contains("dn-base-ui-data-table-pagination")
+            ? footerHeight
+            : this.tagName === "THEAD"
+              ? 32
+              : this.tagName === "TR"
+                ? 48
+                : 0,
           top: 0,
           left: 0,
           bottom: 0,
@@ -114,10 +119,21 @@ describe("DataTable boundaries", () => {
     vi.stubGlobal("ResizeObserver", MeasurementObserver);
     try {
       render(<DataTable rows={rows} columns={columns} getRowId={getRowId} />);
-      expect(screen.getAllByRole("row")).toHaveLength(4);
+      expect(screen.getAllByRole("row")).toHaveLength(3);
+      expect(screen.getByText("Page 1 of 4")).toBeTruthy();
       height = 300;
       act(() => resizeCallbacks.forEach((resize) => resize()));
-      expect(screen.getAllByRole("row")).toHaveLength(6);
+      expect(screen.getAllByRole("row")).toHaveLength(5);
+      expect(screen.getByText("Page 1 of 2")).toBeTruthy();
+      height = 32 + rows.length * 48;
+      act(() => resizeCallbacks.forEach((resize) => resize()));
+      expect(screen.getAllByRole("row")).toHaveLength(9);
+      expect(
+        screen.queryByRole("navigation", { name: "Pagination" }),
+      ).toBeNull();
+      height -= 1;
+      act(() => resizeCallbacks.forEach((resize) => resize()));
+      expect(screen.getByText("Page 1 of 2")).toBeTruthy();
     } finally {
       vi.stubGlobal("ResizeObserver", originalObserver);
     }

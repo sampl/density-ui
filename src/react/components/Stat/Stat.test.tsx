@@ -76,6 +76,22 @@ describe("Stat", () => {
     expect(valueGroup?.style.whiteSpace).toBe("nowrap");
   });
 
+  it("gives the horizontal label more space than the value and unit", () => {
+    render(<Stat label="Latency" unit="ms" value="15" />);
+
+    const stat = screen
+      .getByText("Latency")
+      .closest<HTMLElement>("[data-dn-orientation]");
+    const valueGroup = screen
+      .getByText("15")
+      .closest<HTMLElement>("[data-dn-stat-value-group]");
+
+    expect(stat?.style.gap).toBe("calc(var(--dn-size-current-gap) * 0.75)");
+    expect(valueGroup?.style.gap).toBe(
+      "calc(var(--dn-size-current-gap) * 0.5)",
+    );
+  });
+
   it("keeps vertical labels small when the stat value is large", () => {
     render(
       <Stat label="Revenue" orientation="vertical" size="3xl" value="$42k" />,

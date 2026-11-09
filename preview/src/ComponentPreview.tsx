@@ -4,6 +4,7 @@ import {
   Canvas,
   CheckboxCards,
   Command,
+  type CommandDepth,
   Input,
   Text,
   Tabs,
@@ -64,19 +65,13 @@ export function ComponentPreview({ id }: { id: string }) {
           ({ label }) =>
             label === "Default" ||
             label === "Text content" ||
-            label === "backdrop",
+            label === "backdrop" ||
+            label === "depth",
         )
       : variants;
 
   return (
     <View gap="lg" padding={false}>
-      {visibleVariants.some((variant) =>
-        variant.values.some((value) => value.isDefault),
-      ) ? (
-        <Text size="xs" emphasis="ghost-tertiary">
-          * Default value where available.
-        </Text>
-      ) : null}
       {visibleVariants.map((variant, index) => {
         const isButtonColorMatrix =
           id === "button" && variant.label === "color";
@@ -357,13 +352,15 @@ function ResizeRailPreviewFixture({
 function CommandPreviewFixture({
   initialValue = "",
   placeholder,
-  triggerLabel = "Open",
+  depth,
+  triggerLabel = depth === undefined ? "Open" : `Open at depth ${depth}`,
   backdrop,
 }: {
   initialValue?: string;
   placeholder?: string;
   triggerLabel?: string;
   backdrop?: boolean;
+  depth?: CommandDepth;
 }) {
   const [open, setOpen] = React.useState(false);
   const [inputValue, setInputValue] = React.useState(initialValue);
@@ -371,6 +368,7 @@ function CommandPreviewFixture({
   return (
     <Command
       backdrop={backdrop}
+      depth={depth}
       inputValue={inputValue}
       items={[
         {

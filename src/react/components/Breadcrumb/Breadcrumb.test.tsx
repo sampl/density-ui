@@ -5,6 +5,36 @@ import { Breadcrumb, setDensityDebugMode } from "../../index";
 import { densitySizes } from "../../../core/index";
 
 describe("Breadcrumb", () => {
+  it("underlines hovered links and uses the size gap for leading icons", () => {
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "src/react/components/Breadcrumb/Breadcrumb.css",
+      "utf8",
+    );
+    document.head.append(style);
+    try {
+      const rules = Array.from(style.sheet!.cssRules).filter(
+        (rule): rule is CSSStyleRule => rule instanceof CSSStyleRule,
+      );
+      const icon = rules.find(
+        (rule) => rule.selectorText === ".dn-base-ui-breadcrumb-start",
+      );
+      const hover = rules.find(
+        (rule) =>
+          rule.selectorText ===
+          ".dn-base-ui-breadcrumb a.dn-base-ui-breadcrumb-label[href]:hover",
+      );
+      expect(icon?.style.getPropertyValue("margin-inline-end")).toBe(
+        "var(--dn-size-current-gap)",
+      );
+      expect(hover?.style.getPropertyValue("text-decoration")).toBe(
+        "underline",
+      );
+    } finally {
+      style.remove();
+    }
+  });
+
   it("inherits the surrounding size when size is omitted", () => {
     render(
       <div data-dn-size="lg">
@@ -102,7 +132,7 @@ describe("Breadcrumb", () => {
     );
   });
 
-  it("sets Density typography and foreground before links inherit it", () => {
+  it("sets Density typography and the inherited label foreground", () => {
     const breadcrumbStyles = readFileSync(
       "./src/react/components/Breadcrumb/Breadcrumb.css",
       "utf8",
@@ -145,17 +175,17 @@ describe("Breadcrumb", () => {
       (rule): rule is CSSStyleRule =>
         rule instanceof CSSStyleRule &&
         rule.selectorText ===
-          ".dn-base-ui-breadcrumb .dn-base-ui-breadcrumb-label",
+          '.dn-base-ui-breadcrumb .dn-base-ui-breadcrumb-label:not([aria-current="page"])',
     );
 
-    expect(matchingRule?.style.color).toBe("inherit");
+    expect(matchingRule?.style.color).toBe("var(--dn-color-text-step-down)");
     expect(container.querySelector("a")).toBe(link);
 
     componentStyle.remove();
     competingStyle.remove();
   });
 
-  it("uses the debug foreground for links, labels, and separators", () => {
+  it("steps down earlier items and keeps all foregrounds visible in debug mode", () => {
     const style = document.createElement("style");
     style.textContent = [
       "src/react/components/Breadcrumb/Breadcrumb.css",
@@ -171,32 +201,37 @@ describe("Breadcrumb", () => {
           items={[
             { href: "/", label: "Home" },
             { label: "Library" },
-            { label: "Current" },
+            { href: "/current", label: "Current" },
           ]}
         />,
       );
       const list = screen.getByRole("list");
-      const labels = [
+      const currentLabel = screen.getByText("Current");
+      const steppedElements = [
         screen.getByRole("link", { name: "Home" }),
         screen.getByText("Library"),
-        screen.getByText("Current"),
+        ...container.querySelectorAll("svg"),
       ];
-      const separators = container.querySelectorAll("svg");
       const stepDownColor = "--dn-color-text-step-down";
       const debugColor = "var(--dn-color-debug)";
 
       expect(getComputedStyle(list).color).toBe("var(--dn-color-text-current)");
+      expect(getComputedStyle(currentLabel).color).toBe("inherit");
+      for (const element of steppedElements) {
+        expect(getComputedStyle(element).color).toBe(`var(${stepDownColor})`);
+      }
+
       setDensityDebugMode(true);
       expect(getComputedStyle(list).color).toBe(debugColor);
-      for (const label of labels) {
-        expect(getComputedStyle(label).color).toBe("inherit");
-        expect(getComputedStyle(label.parentElement!).color).toBe(debugColor);
-      }
-      for (const separator of separators) {
-        expect(getComputedStyle(separator).color).toBe(`var(${stepDownColor})`);
-        expect(
-          getComputedStyle(separator).getPropertyValue(stepDownColor),
-        ).toBe(debugColor);
+      expect(getComputedStyle(currentLabel).color).toBe("inherit");
+      expect(getComputedStyle(currentLabel.parentElement!).color).toBe(
+        debugColor,
+      );
+      for (const element of steppedElements) {
+        expect(getComputedStyle(element).color).toBe(`var(${stepDownColor})`);
+        expect(getComputedStyle(element).getPropertyValue(stepDownColor)).toBe(
+          debugColor,
+        );
       }
     } finally {
       setDensityDebugMode(false);

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { Button, ButtonGroup } from "../../index";
@@ -29,5 +30,33 @@ describe("ButtonGroup", () => {
         .getByRole("button", { name: "Delete" })
         .hasAttribute("data-dn-color"),
     ).toBe(false);
+  });
+
+  it("spaces adjacent buttons and joins explicit outline pairs", () => {
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "src/react/components/ButtonGroup/ButtonGroup.css",
+      "utf8",
+    );
+    document.head.append(style);
+    try {
+      render(
+        <ButtonGroup>
+          <Button emphasis="primary">First</Button>
+          <Button emphasis="primary">Second</Button>
+          <Button emphasis="outline">Third</Button>
+          <Button emphasis="outline">Fourth</Button>
+        </ButtonGroup>,
+      );
+
+      const marginBefore = (name: string) =>
+        getComputedStyle(screen.getByRole("button", { name }))
+          .marginInlineStart;
+      expect(marginBefore("Second")).toBe("1px");
+      expect(marginBefore("Third")).toBe("1px");
+      expect(marginBefore("Fourth")).toBe("-1px");
+    } finally {
+      style.remove();
+    }
   });
 });

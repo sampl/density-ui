@@ -1,6 +1,7 @@
 import * as React from "react";
 import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
 import type {
+  DensityDepth,
   DensityEmphasis,
   DensityPadding,
   DensitySize,
@@ -24,6 +25,7 @@ export type PreviewCardProps = React.ComponentPropsWithoutRef<
   dismissable?: boolean;
   onDismiss?: () => void;
   padding?: PreviewCardPadding;
+  depth?: DensityDepth;
 };
 
 export const PreviewCard = (props: PreviewCardProps) => {
@@ -35,6 +37,7 @@ export const PreviewCard = (props: PreviewCardProps) => {
     dismissable = false,
     onDismiss,
     padding = true,
+    depth,
     ...rootProps
   } = props;
 
@@ -45,6 +48,7 @@ export const PreviewCard = (props: PreviewCardProps) => {
         <BasePreviewCard.Positioner>
           <BasePreviewCard.Popup
             className="dn-base-ui-preview-card-popup dn-overlay-motion dn-overlay-motion-anchored"
+            data-dn-depth={depth}
             data-dn-padding={padding ? undefined : "false"}
             data-dn-radius="sm"
             data-dn-shadow="md"
