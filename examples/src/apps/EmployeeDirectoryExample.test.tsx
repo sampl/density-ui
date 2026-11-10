@@ -161,7 +161,11 @@ test("the directory toolbar spans the workspace and list controls sit beside the
   });
   expect(list.firstElementChild).toBe(controls);
   expect(list.contains(employeeTable())).toBe(true);
-  expect(list.nextElementSibling).toBe(profile);
+  const profileRail = screen.getByRole("separator", {
+    name: "Resize employee profile",
+  });
+  expect(list.nextElementSibling).toBe(profileRail);
+  expect(profileRail.nextElementSibling).toBe(profile);
   expect(
     within(controls).getByRole("searchbox", { name: "Search employees" }),
   ).toBeTruthy();

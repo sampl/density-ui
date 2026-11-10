@@ -1,4 +1,4 @@
-// cspell:ignore NYCT WTC DUMBO Flatbush R160 Delancey Lafayette CORTLANDT Inwood Woodlawn
+// cspell:ignore NYCT WTC DUMBO Flatbush R160 Delancey Lafayette CORTLANDT Inwood Woodlawn Hoyt Schermerhorn DeKalb Lefferts
 import {
   Badge,
   Button,
@@ -37,7 +37,9 @@ import {
   transitViewBox,
 } from "../data/transitGeometry";
 import "./transit-operations.css";
-import { useId } from "react";
+import { useId, type CSSProperties } from "react";
+import { ExampleResizeRail } from "./ExampleResizeRail";
+import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import "./example-app-root.css";
 
 const vehicles = [
@@ -158,9 +160,94 @@ const vehicles = [
     lat: 40.7137,
     mode: "subway",
   },
+  {
+    id: "A-075",
+    route: "A",
+    destination: "Lefferts Blvd",
+    location: "Jay St–MetroTech → Hoyt–Schermerhorn Sts",
+    delay: 0,
+    headway: "6:25",
+    load: 74,
+    status: "Moving",
+    lon: -73.98584,
+    lat: 40.68883,
+    mode: "subway",
+  },
+  {
+    id: "C-047",
+    route: "C",
+    destination: "Euclid Av",
+    location: "Spring St → Canal St",
+    delay: 2,
+    headway: "8:40",
+    load: 60,
+    status: "Moving",
+    lon: -74.00489,
+    lat: 40.72347,
+    mode: "subway",
+  },
+  {
+    id: "F-115",
+    route: "F",
+    destination: "Coney Island",
+    location: "Delancey St–Essex St → East Broadway",
+    delay: 0,
+    headway: "5:20",
+    load: 66,
+    status: "Moving",
+    lon: -73.98936,
+    lat: 40.71614,
+    mode: "subway",
+  },
+  {
+    id: "2-041",
+    route: "2",
+    destination: "Flatbush Av",
+    location: "Chambers St → Park Place",
+    delay: 1,
+    headway: "4:35",
+    load: 79,
+    status: "Moving",
+    lon: -74.01017,
+    lat: 40.71427,
+    mode: "subway",
+  },
+  {
+    id: "R-055",
+    route: "R",
+    destination: "Bay Ridge–95 St",
+    location: "DeKalb Av → Atlantic Av–Barclays Ctr",
+    delay: 3,
+    headway: "8:55",
+    load: 69,
+    status: "Slow approach",
+    lon: -73.97946,
+    lat: 40.68832,
+    mode: "subway",
+  },
+  {
+    id: "J-029",
+    route: "J",
+    destination: "Broad St",
+    location: "Bowery → Canal St",
+    delay: 0,
+    headway: "7:05",
+    load: 47,
+    status: "Moving",
+    lon: -73.99869,
+    lat: 40.71955,
+    mode: "subway",
+  },
 ] as const;
 
+const attentionDelayMinutes = 3;
 const lineCount = new Set(vehicles.map(({ route }) => route)).size;
+const onTimeCount = vehicles.filter(({ delay }) => delay === 0).length;
+const attentionCount = vehicles.filter(
+  ({ delay }) => delay >= attentionDelayMinutes,
+).length;
+const meanDelay =
+  vehicles.reduce((total, { delay }) => total + delay, 0) / vehicles.length;
 
 function routeFamily(route: string) {
   if (["1", "2", "3"].includes(route)) return "red";
@@ -440,7 +527,7 @@ function TransitMap() {
               </text>
             ))}
         </g>
-        <g aria-label="9 illustrative train positions">
+        <g aria-label={`${vehicles.length} illustrative train positions`}>
           {vehicles.map((vehicle) => {
             const [x, y] = projectTransit(vehicle.lon, vehicle.lat);
             return (
@@ -456,7 +543,7 @@ function TransitMap() {
                 <text x="0" y="4" textAnchor="middle" fill="white">
                   {vehicle.route}
                 </text>
-                {vehicle.delay >= 3 && (
+                {vehicle.delay >= attentionDelayMinutes && (
                   <circle cx="14" cy="-9" r="4" className="transit-delay-dot" />
                 )}
               </g>
@@ -505,6 +592,11 @@ function TransitMap() {
 }
 
 export default function TransitOperationsExample() {
+  const alertsId = useId();
+  const trainsId = useId();
+  const [paneSizes, setPaneSize] = useExamplePaneSizes("transit-operations");
+  const alertsWidth = paneSizes.alerts;
+  const trainsHeight = paneSizes.trains;
   return (
     <View
       aria-label="Transit operations example"
@@ -557,19 +649,19 @@ export default function TransitOperationsExample() {
               },
               {
                 label: "On time",
-                value: "4",
+                value: onTimeCount,
                 note: "Illustrative snapshot",
                 color: "success" as const,
               },
               {
                 label: "Delayed",
-                value: "5",
-                note: "2 require attention",
+                value: vehicles.length - onTimeCount,
+                note: `${attentionCount} require attention`,
                 color: "warning" as const,
               },
               {
                 label: "Mean delay",
-                value: "1.3 min",
+                value: `${meanDelay.toFixed(1)} min`,
                 color: "warning" as const,
               },
             ].map((metric) => (
@@ -610,141 +702,186 @@ export default function TransitOperationsExample() {
       </ScrollArea>
       <View
         className="transit-workspace"
+        style={
+          {
+            "--transit-alerts-width":
+              alertsWidth === undefined ? undefined : `${alertsWidth}px`,
+            "--transit-trains-track":
+              trainsHeight === undefined
+                ? undefined
+                : `clamp(min(8rem, calc(50% - 1px)), ${trainsHeight}px, max(calc(50% - 1px), calc(100% - 8rem - 1px)))`,
+          } as CSSProperties
+        }
         layout="grid"
         padding={false}
         gap="none"
       >
-        <TransitMap />
         <View
-          border="none"
-          depth={0}
-          className="transit-sidebar"
-          aria-label="Service alerts and train details"
+          className="transit-map-band"
+          layout="grid"
           padding={false}
           gap="none"
         >
-          <ScrollArea orientation="both" className="transit-sidebar-scroll">
-            <View border="none" depth={0} gap="sm">
-              <View
-                orientation="horizontal"
-                padding={false}
-                align="center"
-                justify="between"
-              >
-                <Heading
-                  title="Service alerts"
-                  padding={false}
-                  childrenStart={<TriangleAlert size={15} />}
-                />
-                <Badge color="warning" size="xs" emphasis="secondary">
-                  3 open
-                </Badge>
-              </View>
-              {alerts.map((alert) => (
+          <TransitMap />
+          <ExampleResizeRail
+            label="Resize service alerts"
+            controls={alertsId}
+            orientation="vertical"
+            controlledSide="after"
+            minRem={10}
+            otherMinRem={18}
+            onResize={(size) => setPaneSize("alerts", size)}
+          />
+          <View
+            id={alertsId}
+            border="none"
+            depth={0}
+            className="transit-sidebar"
+            aria-label="Service alerts and train details"
+            padding={false}
+            gap="none"
+          >
+            <ScrollArea orientation="both" className="transit-sidebar-scroll">
+              <View border="none" depth={0} gap="sm">
                 <View
-                  border="none"
-                  key={alert.id}
-                  depth={1}
-                  gap="xs"
-                  className="transit-alert"
+                  orientation="horizontal"
+                  padding={false}
+                  align="center"
+                  justify="between"
                 >
-                  <View
-                    orientation="horizontal"
+                  <Heading
+                    title="Service alerts"
                     padding={false}
-                    align="center"
-                    justify="between"
+                    childrenStart={<TriangleAlert size={15} />}
+                  />
+                  <Badge color="warning" size="xs" emphasis="secondary">
+                    3 open
+                  </Badge>
+                </View>
+                {alerts.map((alert) => (
+                  <View
+                    border="none"
+                    key={alert.id}
+                    depth={1}
+                    gap="xs"
+                    className="transit-alert"
                   >
-                    <View orientation="horizontal" padding={false} gap="xs">
-                      {alert.routes.map((route) => (
-                        <RouteBadge key={route} route={route} />
-                      ))}
+                    <View
+                      orientation="horizontal"
+                      padding={false}
+                      align="center"
+                      justify="between"
+                    >
+                      <View orientation="horizontal" padding={false} gap="xs">
+                        {alert.routes.map((route) => (
+                          <RouteBadge key={route} route={route} />
+                        ))}
+                      </View>
+                      <Text
+                        size="xs"
+                        emphasis="secondary"
+                        className="transit-mono"
+                      >
+                        {alert.time}
+                      </Text>
                     </View>
+                    <Text>{alert.title}</Text>
+                    <Text size="xs" emphasis="secondary">
+                      {alert.place}
+                    </Text>
+                    <Text size="xs" emphasis="secondary">
+                      {alert.detail}
+                    </Text>
                     <Text
                       size="xs"
-                      emphasis="secondary"
+                      emphasis="ghost-tertiary"
                       className="transit-mono"
                     >
-                      {alert.time}
+                      {alert.id} · Illustrative
                     </Text>
                   </View>
-                  <Text>{alert.title}</Text>
-                  <Text size="xs" emphasis="secondary">
-                    {alert.place}
-                  </Text>
-                  <Text size="xs" emphasis="secondary">
-                    {alert.detail}
-                  </Text>
-                  <Text
-                    size="xs"
-                    emphasis="ghost-tertiary"
-                    className="transit-mono"
-                  >
-                    {alert.id} · Illustrative
-                  </Text>
-                </View>
-              ))}
-            </View>
-            <Separator />
-            <View
-              border="none"
-              depth={0}
-              gap="sm"
-              aria-label="Selected train details"
-            >
+                ))}
+              </View>
+              <Separator />
               <View
-                orientation="horizontal"
-                padding={false}
-                align="center"
-                justify="between"
+                border="none"
+                depth={0}
+                gap="sm"
+                aria-label="Selected train details"
               >
                 <View
                   orientation="horizontal"
                   padding={false}
                   align="center"
-                  gap="sm"
+                  justify="between"
                 >
-                  <RouteBadge route="A" />
-                  <Heading
-                    title="A-071"
-                    subtitle="NYCT subway · R211 · 10 cars"
+                  <View
+                    orientation="horizontal"
                     padding={false}
-                  />
+                    align="center"
+                    gap="sm"
+                  >
+                    <RouteBadge route="A" />
+                    <Heading
+                      title="A-071"
+                      subtitle="NYCT subway · R211 · 10 cars"
+                      padding={false}
+                    />
+                  </View>
+                  <ArrowUpRight size={16} />
                 </View>
-                <ArrowUpRight size={16} />
-              </View>
-              <Badge color="warning" emphasis="secondary" size="xs">
-                Signal hold · +4 min
-              </Badge>
-              <Text>Far Rockaway–Mott Av</Text>
-              <Text size="xs" emphasis="secondary">
-                High St → Jay St–MetroTech · Southbound
-              </Text>
-              <View orientation="horizontal" padding={false} justify="between">
+                <Badge color="warning" emphasis="secondary" size="xs">
+                  Signal hold · +4 min
+                </Badge>
+                <Text>Far Rockaway–Mott Av</Text>
                 <Text size="xs" emphasis="secondary">
-                  Headway / scheduled
+                  High St → Jay St–MetroTech · Southbound
                 </Text>
-                <Text className="transit-mono" size="xs">
-                  7:20 / 5:00
-                </Text>
-              </View>
-              <View orientation="horizontal" padding={false} justify="between">
+                <View
+                  orientation="horizontal"
+                  padding={false}
+                  justify="between"
+                >
+                  <Text size="xs" emphasis="secondary">
+                    Headway / scheduled
+                  </Text>
+                  <Text className="transit-mono" size="xs">
+                    7:20 / 5:00
+                  </Text>
+                </View>
+                <View
+                  orientation="horizontal"
+                  padding={false}
+                  justify="between"
+                >
+                  <Text size="xs" emphasis="secondary">
+                    Estimated load
+                  </Text>
+                  <Stat size="xs" value="82%" monospace />
+                </View>
+                <MeterLinear
+                  aria-label="Selected train load"
+                  value={82}
+                  size="xs"
+                />
                 <Text size="xs" emphasis="secondary">
-                  Estimated load
+                  Next arrival 14:36 · Last station 14:29
                 </Text>
-                <Stat size="xs" value="82%" monospace />
               </View>
-              <MeterLinear
-                aria-label="Selected train load"
-                value={82}
-                size="xs"
-              />
-              <Text size="xs" emphasis="secondary">
-                Next arrival 14:36 · Last station 14:29
-              </Text>
-            </View>
-          </ScrollArea>
+            </ScrollArea>
+          </View>
         </View>
+        <ExampleResizeRail
+          label="Resize train status table"
+          controls={trainsId}
+          orientation="horizontal"
+          controlledSide="after"
+          minRem={8}
+          otherMinRem={8}
+          onResize={(size) => setPaneSize("trains", size)}
+        />
         <View
+          id={trainsId}
           border="none"
           depth={0}
           padding={false}
@@ -758,7 +895,9 @@ export default function TransitOperationsExample() {
             dividers
             hover
             getRowColor={(_row, index) =>
-              vehicles[index].delay >= 3 ? "warning" : undefined
+              vehicles[index].delay >= attentionDelayMinutes
+                ? "warning"
+                : undefined
             }
             columns={[
               { key: "vehicle", header: "Vehicle" },

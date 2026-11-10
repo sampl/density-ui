@@ -40,7 +40,9 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { useId } from "react";
+import { useId, type CSSProperties } from "react";
+import { ExampleResizeRail } from "./ExampleResizeRail";
+import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import "./example-app-root.css";
 
 const projects = {
@@ -737,12 +739,13 @@ function SidebarItems({
   ));
 }
 
-function WorkspaceSidebar() {
+function WorkspaceSidebar({ id }: { id: string }) {
   return (
     <View
       border="none"
       depth={0}
       role="complementary"
+      id={id}
       aria-label="Project workspace"
       className="kanban-sidebar"
       gap="sm"
@@ -915,10 +918,21 @@ function BoardColumn({ column, cards }: { column: Column; cards: Issue[] }) {
 }
 
 export default function KanbanBoardExample() {
+  const sidebarId = useId();
+  const [paneSizes, setPaneSize] = useExamplePaneSizes("kanban-board");
+  const sidebarWidth = paneSizes.sidebar;
   return (
     <View
       aria-label="Software project Kanban example"
       className="example-app-root kanban-example"
+      style={
+        {
+          "--kanban-sidebar-track":
+            sidebarWidth === undefined
+              ? undefined
+              : `clamp(9rem, ${sidebarWidth}px, calc(100% - 20rem - 1px))`,
+        } as CSSProperties
+      }
       depth={0}
       border="border"
       gap="none"
@@ -926,7 +940,16 @@ export default function KanbanBoardExample() {
       padding={false}
       size="sm"
     >
-      <WorkspaceSidebar />
+      <WorkspaceSidebar id={sidebarId} />
+      <ExampleResizeRail
+        label="Resize project sidebar"
+        controls={sidebarId}
+        orientation="vertical"
+        controlledSide="before"
+        minRem={9}
+        otherMinRem={20}
+        onResize={(size) => setPaneSize("sidebar", size)}
+      />
       <View
         border="none"
         role="region"

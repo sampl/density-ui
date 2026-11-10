@@ -1,3 +1,11 @@
 .video-editor {
   overflow: auto;
 }
+.video-editor-workspace {
+  --video-media-track: minmax(14rem, 1fr);
+
+  grid-template-columns:
+    12rem var(--video-media-track) 1px
+    minmax(18rem, 1fr);
+  min-inline-size: calc(44.9375rem + 1px);
+}

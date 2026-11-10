@@ -13,6 +13,9 @@ import {
   Text,
 } from "density-ui/react";
 import { Download, Globe, Plus } from "lucide-react";
+import { ExampleResizeRail } from "./ExampleResizeRail";
+import { useExamplePaneSizes } from "./useExamplePaneSizes";
+import { useId } from "react";
 import "./example-app-root.css";
 
 const articles = [
@@ -79,6 +82,10 @@ const contentTabs = [
 ];
 
 export default function ContentDashboardExample() {
+  const articlesId = useId();
+  const previewId = useId();
+  const [{ articles: articlesWidth, preview }, setPaneSize] =
+    useExamplePaneSizes("content-dashboard-cms");
   return (
     <View
       aria-label="Content dashboard CMS example"
@@ -123,10 +130,19 @@ export default function ContentDashboardExample() {
           }
         />
       </header>
-      <View layout="grid" padding={false} gap="none" style={styles.workspace}>
+      <View
+        layout="grid"
+        padding={false}
+        gap="none"
+        style={{
+          ...styles.workspace,
+          gridTemplateColumns: workspaceColumns(articlesWidth, preview),
+        }}
+      >
         <View
           border="none"
           style={styles.articleSidebar}
+          id={articlesId}
           aria-label="Articles"
           role="complementary"
           depth={-1}
@@ -182,6 +198,15 @@ export default function ContentDashboardExample() {
             </View>
           </View>
         </View>
+        <ExampleResizeRail
+          label="Resize article list"
+          controls={articlesId}
+          orientation="vertical"
+          controlledSide="before"
+          minRem={12}
+          otherMinRem={20}
+          onResize={(width) => setPaneSize("articles", width)}
+        />
         <main style={styles.main}>
           <header style={styles.editorHeader}>
             <Text as="strong" size="sm">
@@ -243,9 +268,19 @@ export default function ContentDashboardExample() {
             </form>
           </ScrollArea>
         </main>
+        <ExampleResizeRail
+          label="Resize article preview"
+          controls={previewId}
+          orientation="vertical"
+          controlledSide="after"
+          minRem={23}
+          otherMinRem={20}
+          onResize={(width) => setPaneSize("preview", width)}
+        />
         <View
           border="none"
           style={styles.previewPanel}
+          id={previewId}
           aria-label="Article preview"
           role="complementary"
           depth={1}
@@ -332,6 +367,23 @@ export default function ContentDashboardExample() {
   );
 }
 
+function workspaceColumns(articlesWidth?: number, previewWidth?: number) {
+  // The default preview uses its original 1.15 share of the 2fr workspace.
+  // Base it on the default article-list width so moving the left rail affects
+  // only the editor and article list until the preview itself is adjusted.
+  const defaultPreview = "max(28rem, calc((100% - 16rem - 2px) * 0.575))";
+  const sideBudget = "max(44rem, calc(100% - 20rem - 2px))";
+  const articlesTrack =
+    articlesWidth === undefined
+      ? "16rem"
+      : `clamp(12rem, ${articlesWidth}px, calc(${sideBudget} - ${previewWidth === undefined ? defaultPreview : "23rem"}))`;
+  const previewTrack =
+    previewWidth === undefined
+      ? defaultPreview
+      : `clamp(23rem, ${previewWidth}px, calc(${sideBudget} - ${articlesTrack}))`;
+  return `${articlesTrack} 1px minmax(20rem, 1fr) 1px ${previewTrack}`;
+}
+
 // Native landmarks and the file label keep their semantic tags; layout components render div elements.
 const styles = {
   shell: {
@@ -342,15 +394,13 @@ const styles = {
     borderBottom: "1px solid var(--dn-color-border)",
   },
   workspace: {
-    gridTemplateColumns: "16rem minmax(20rem, 0.85fr) minmax(28rem, 1.15fr)",
     minHeight: 0,
   },
   articleSidebar: {
     display: "grid",
     gridTemplateRows: "auto 1fr",
-    minWidth: "16rem",
+    minWidth: "12rem",
     minHeight: 0,
-    borderRight: "1px solid var(--dn-color-border)",
   },
   articleSidebarHeader: {
     padding: "0.625rem",
@@ -410,9 +460,8 @@ const styles = {
   previewPanel: {
     display: "grid",
     gridTemplateRows: "auto minmax(0, 1fr)",
-    minWidth: "28rem",
+    minWidth: "23rem",
     minHeight: 0,
-    borderLeft: "1px solid var(--dn-color-border)",
   },
   previewHeader: {
     padding: "0.75rem",

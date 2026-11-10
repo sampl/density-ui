@@ -19,7 +19,13 @@
   min-height: 0;
 }
 .employee-directory-workspace {
-  grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  grid-template-columns:
+    minmax(0, 1fr) auto
+    clamp(
+      16rem,
+      var(--employee-profile-width, calc((100% - 1px) / 3)),
+      calc(100% - 26rem - 1px)
+    );
 }
 .employee-directory-list {
   grid-template-rows: auto minmax(0, 1fr);
@@ -43,7 +49,6 @@
 .employee-directory-profile {
   position: relative;
   display: flex;
-  border-inline-start: 1px solid var(--dn-color-border);
   overflow: hidden;
 }
 .employee-directory-profile-scroll {
@@ -78,8 +83,10 @@
     grid-template-rows: minmax(16rem, 1fr) auto;
   }
   .employee-directory-profile {
-    border-inline-start: 0;
     border-block-start: 1px solid var(--dn-color-border);
+  }
+  .employee-directory-workspace > .example-resize-rail {
+    display: none;
   }
 }
 

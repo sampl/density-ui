@@ -11,7 +11,6 @@ import {
   Text,
   Window,
   Tabs,
-  ResizeRail,
   Select,
   ScrollArea,
   Timeline,
@@ -21,7 +20,7 @@ import {
   type ChatMessageAuthor,
   type TreeItem,
 } from "density-ui/react";
-import { useState } from "react";
+import { useId, useState } from "react";
 import {
   Blocks,
   Bell,
@@ -60,7 +59,17 @@ import jsonIcon from "../assets/ide/json.svg?url";
 import markdownIcon from "../assets/ide/markdown.svg?url";
 import reactIcon from "../assets/ide/react.svg?url";
 import typescriptIcon from "../assets/ide/typescript.svg?url";
+import { ExampleResizeRail } from "./ExampleResizeRail";
+import { exampleWorkspaceColumns } from "./exampleWorkspaceColumns";
+import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import "./example-app-root.css";
+
+const navigationWidthRem = 3;
+const filesMinWidthRem = 12;
+const editorMinWidthRem = 26;
+const agentMinWidthRem = 14;
+const editorMinHeightRem = 8;
+const terminalMinHeightRem = 6;
 
 const fileIcons: Partial<Record<string, string>> = {
   astro: astroIcon,
@@ -466,6 +475,11 @@ function renderEditorLine(line: string) {
 }
 
 export default function IdeExample() {
+  const filesId = useId();
+  const terminalId = useId();
+  const agentId = useId();
+  const [paneSizes, setPaneSize] = useExamplePaneSizes("code-editor-ide");
+  const terminalHeight = paneSizes.terminal;
   const [expandedFileIds, setExpandedFileIds] = useState([
     "src",
     "components",
@@ -572,7 +586,28 @@ export default function IdeExample() {
       data-file-icon-license={iconLicense}
     >
       <View layout="grid" padding={false} gap="none" style={styles.shellLayout}>
-        <View layout="grid" padding={false} gap="none" style={styles.workspace}>
+        <View
+          layout="grid"
+          padding={false}
+          gap="none"
+          style={{
+            ...styles.workspace,
+            gridTemplateColumns: exampleWorkspaceColumns(
+              {
+                minRem: filesMinWidthRem,
+                defaultRem: 15,
+                width: paneSizes.files,
+              },
+              editorMinWidthRem,
+              {
+                minRem: agentMinWidthRem,
+                defaultRem: 17,
+                width: paneSizes.agent,
+              },
+              navigationWidthRem,
+            ),
+          }}
+        >
           <Toolbar
             role="navigation"
             aria-label="Workspace views"
@@ -623,6 +658,7 @@ export default function IdeExample() {
             }
           />
           <View
+            id={filesId}
             border="none"
             gap="none"
             style={styles.sidebar}
@@ -771,153 +807,189 @@ export default function IdeExample() {
               />
             </View>
           </View>
-          <ResizeRail orientation="vertical" />
+          <ExampleResizeRail
+            label="Resize project files"
+            controls={filesId}
+            orientation="vertical"
+            controlledSide="before"
+            minRem={filesMinWidthRem}
+            otherMinRem={editorMinWidthRem}
+            onResize={(width) => setPaneSize("files", width)}
+          />
           <View
             layout="grid"
             padding={false}
             gap="none"
-            style={styles.editorPanel}
+            style={
+              terminalHeight === undefined
+                ? styles.editorPanel
+                : {
+                    ...styles.editorPanel,
+                    gridTemplateRows: `minmax(${editorMinHeightRem}rem, 1fr) 1px clamp(${terminalMinHeightRem}rem, ${terminalHeight}px, calc(100% - ${editorMinHeightRem}rem - 1px))`,
+                    overflowY: "auto",
+                  }
+            }
           >
             <View
               layout="grid"
-              align="center"
               padding={false}
               gap="none"
-              style={styles.editorTabsBar}
+              style={styles.editorPane}
             >
-              <Tabs
-                tabStyle="block"
-                aria-label="Open buffers"
-                padding={false}
-                scrollable
-                value={editorTabs[0].id}
-                items={editorTabs}
-              />
               <View
+                layout="grid"
                 align="center"
-                gap="2xs"
-                orientation="horizontal"
                 padding={false}
-                style={styles.tabActions}
-                aria-label="Editor actions"
+                gap="none"
+                style={styles.editorTabsBar}
               >
-                <Button
-                  type="button"
-                  aria-label="New editor tab"
-                  size="sm"
-                  emphasis="ghost-primary"
-                  square
+                <Tabs
+                  tabStyle="block"
+                  aria-label="Open buffers"
+                  padding={false}
+                  scrollable
+                  value={editorTabs[0].id}
+                  items={editorTabs}
+                />
+                <View
+                  align="center"
+                  gap="2xs"
+                  orientation="horizontal"
+                  padding={false}
+                  style={styles.tabActions}
+                  aria-label="Editor actions"
                 >
-                  <Plus aria-hidden="true" size={14} strokeWidth={1.75} />
-                </Button>
-                <Button
-                  type="button"
-                  aria-label="More editor actions"
-                  size="sm"
-                  emphasis="ghost-primary"
-                  square
+                  <Button
+                    type="button"
+                    aria-label="New editor tab"
+                    size="sm"
+                    emphasis="ghost-primary"
+                    square
+                  >
+                    <Plus aria-hidden="true" size={14} strokeWidth={1.75} />
+                  </Button>
+                  <Button
+                    type="button"
+                    aria-label="More editor actions"
+                    size="sm"
+                    emphasis="ghost-primary"
+                    square
+                  >
+                    <Ellipsis aria-hidden="true" size={14} strokeWidth={1.75} />
+                  </Button>
+                  <Button
+                    type="button"
+                    aria-label="Split editor"
+                    size="sm"
+                    emphasis="ghost-primary"
+                    square
+                  >
+                    <SplitSquareHorizontal
+                      aria-hidden="true"
+                      size={14}
+                      strokeWidth={1.75}
+                    />
+                  </Button>
+                  <Button
+                    type="button"
+                    aria-label="Maximize editor"
+                    size="sm"
+                    emphasis="ghost-primary"
+                    square
+                  >
+                    <Maximize2
+                      aria-hidden="true"
+                      size={14}
+                      strokeWidth={1.75}
+                    />
+                  </Button>
+                </View>
+              </View>
+              <View size="sm" padding depth={-2}>
+                <Breadcrumb
+                  emphasis="ghost-tertiary"
+                  items={[
+                    ...editorBreadcrumb,
+                    {
+                      label: editorTabs[0].label,
+                      childrenStart: editorTabs[0].childrenStart,
+                    },
+                  ]}
+                />
+              </View>
+              <View
+                border="none"
+                depth={-2}
+                gap="none"
+                padding={false}
+                style={styles.editorScrollPanel}
+              >
+                <ScrollArea
+                  orientation="both"
+                  scrollAnchor="bottom"
+                  style={styles.scrollArea}
                 >
-                  <Ellipsis aria-hidden="true" size={14} strokeWidth={1.75} />
-                </Button>
-                <Button
-                  type="button"
-                  aria-label="Split editor"
-                  size="sm"
-                  emphasis="ghost-primary"
-                  square
-                >
-                  <SplitSquareHorizontal
-                    aria-hidden="true"
-                    size={14}
-                    strokeWidth={1.75}
-                  />
-                </Button>
-                <Button
-                  type="button"
-                  aria-label="Maximize editor"
-                  size="sm"
-                  emphasis="ghost-primary"
-                  square
-                >
-                  <Maximize2 aria-hidden="true" size={14} strokeWidth={1.75} />
-                </Button>
+                  <Text
+                    as="pre"
+                    size="xs"
+                    style={styles.editor}
+                    aria-label="Editor"
+                  >
+                    <code>
+                      {[
+                        'import { AccordionSidebar, AgentSidebar, EditorPanel } from "./panels";',
+                        'import { WorkspaceShell } from "./WorkspaceShell";',
+                        "",
+                        'const activeFile = "IdeExample.tsx";',
+                        "",
+                        "export default function IdeExample() {",
+                        "  const checks = usePackageChecks();",
+                        '  const agentMode = "review";',
+                        "",
+                        "  return (",
+                        "    <WorkspaceShell",
+                        '      title="Density examples"',
+                        "      activeFile={activeFile}",
+                        "      status={checks.status}",
+                        "    >",
+                        "      <AccordionSidebar",
+                        "        activeFile={activeFile}",
+                        "        showChanges",
+                        "      />",
+                        "      <EditorPanel",
+                        "        file={activeFile}",
+                        "        checks={checks}",
+                        "        minimap={false}",
+                        "      />",
+                        "      <AgentSidebar",
+                        "        mode={agentMode}",
+                        '        context="examples"',
+                        "      />",
+                        "    </WorkspaceShell>",
+                        "  );",
+                        "}",
+                      ].map((line, index) => (
+                        <span key={`${index}-${line}`} style={styles.codeLine}>
+                          <span style={styles.lineNumber}>{index + 1}</span>
+                          <span>{line ? renderEditorLine(line) : " "}</span>
+                        </span>
+                      ))}
+                    </code>
+                  </Text>
+                </ScrollArea>
               </View>
             </View>
-            <View size="sm" padding depth={-2}>
-              <Breadcrumb
-                emphasis="ghost-tertiary"
-                items={[
-                  ...editorBreadcrumb,
-                  {
-                    label: editorTabs[0].label,
-                    childrenStart: editorTabs[0].childrenStart,
-                  },
-                ]}
-              />
-            </View>
+            <ExampleResizeRail
+              label="Resize terminal"
+              controls={terminalId}
+              orientation="horizontal"
+              controlledSide="after"
+              minRem={terminalMinHeightRem}
+              otherMinRem={editorMinHeightRem}
+              onResize={(height) => setPaneSize("terminal", height)}
+            />
             <View
-              border="none"
-              depth={-2}
-              gap="none"
-              padding={false}
-              style={styles.editorScrollPanel}
-            >
-              <ScrollArea
-                orientation="both"
-                scrollAnchor="bottom"
-                style={styles.scrollArea}
-              >
-                <Text
-                  as="pre"
-                  size="xs"
-                  style={styles.editor}
-                  aria-label="Editor"
-                >
-                  <code>
-                    {[
-                      'import { AccordionSidebar, AgentSidebar, EditorPanel } from "./panels";',
-                      'import { WorkspaceShell } from "./WorkspaceShell";',
-                      "",
-                      'const activeFile = "IdeExample.tsx";',
-                      "",
-                      "export default function IdeExample() {",
-                      "  const checks = usePackageChecks();",
-                      '  const agentMode = "review";',
-                      "",
-                      "  return (",
-                      "    <WorkspaceShell",
-                      '      title="Density examples"',
-                      "      activeFile={activeFile}",
-                      "      status={checks.status}",
-                      "    >",
-                      "      <AccordionSidebar",
-                      "        activeFile={activeFile}",
-                      "        showChanges",
-                      "      />",
-                      "      <EditorPanel",
-                      "        file={activeFile}",
-                      "        checks={checks}",
-                      "        minimap={false}",
-                      "      />",
-                      "      <AgentSidebar",
-                      "        mode={agentMode}",
-                      '        context="examples"',
-                      "      />",
-                      "    </WorkspaceShell>",
-                      "  );",
-                      "}",
-                    ].map((line, index) => (
-                      <span key={`${index}-${line}`} style={styles.codeLine}>
-                        <span style={styles.lineNumber}>{index + 1}</span>
-                        <span>{line ? renderEditorLine(line) : " "}</span>
-                      </span>
-                    ))}
-                  </code>
-                </Text>
-              </ScrollArea>
-            </View>
-            <ResizeRail orientation="horizontal" />
-            <View
+              id={terminalId}
               role="region"
               layout="grid"
               padding={false}
@@ -1050,8 +1122,17 @@ export default function IdeExample() {
               </View>
             </View>
           </View>
-          <ResizeRail orientation="vertical" />
+          <ExampleResizeRail
+            label="Resize agent chat"
+            controls={agentId}
+            orientation="vertical"
+            controlledSide="after"
+            minRem={agentMinWidthRem}
+            otherMinRem={editorMinWidthRem}
+            onResize={(width) => setPaneSize("agent", width)}
+          />
           <View
+            id={agentId}
             border="none"
             gap="none"
             style={styles.agentSidebar}
@@ -1339,7 +1420,6 @@ const styles = {
     width: "min(26rem, 100%)",
   },
   workspace: {
-    gridTemplateColumns: "3rem 15rem auto minmax(26rem, 1fr) auto 17rem",
     minHeight: 0,
     overflowX: "auto",
   },
@@ -1349,7 +1429,7 @@ const styles = {
     minHeight: 0,
   },
   sidebar: {
-    minWidth: "15rem",
+    minWidth: `${filesMinWidthRem}rem`,
     minHeight: 0,
     overflow: "hidden",
   },
@@ -1363,8 +1443,12 @@ const styles = {
     textAlign: "left",
   },
   editorPanel: {
-    gridTemplateRows: "auto auto minmax(0, 1fr) auto 9rem",
-    minWidth: "26rem",
+    gridTemplateRows: "minmax(0, 1fr) 1px 9rem",
+    minWidth: `${editorMinWidthRem}rem`,
+    minHeight: 0,
+  },
+  editorPane: {
+    gridTemplateRows: "auto auto minmax(0, 1fr)",
     minHeight: 0,
   },
   editorTabsBar: {
@@ -1458,7 +1542,7 @@ const styles = {
     minHeight: 0,
   },
   agentSidebar: {
-    minWidth: "17rem",
+    minWidth: `${agentMinWidthRem}rem`,
     minHeight: 0,
   },
   agentHeader: {

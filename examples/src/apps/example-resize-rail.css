@@ -1,0 +1,14 @@
+.example-resize-rail {
+  touch-action: none;
+  z-index: 1;
+}
+
+.dn-base-ui-resize-rail.example-resize-rail[data-dn-resize-rail-orientation="horizontal"] {
+  height: 1px;
+  min-height: 1px;
+}
+
+.example-resize-rail:focus-visible {
+  outline: 2px solid var(--dn-color-accent);
+  z-index: 2;
+}

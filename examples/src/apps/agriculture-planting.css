@@ -16,21 +16,17 @@
 }
 .planting-workspace {
   display: grid;
-  grid-template-columns: minmax(40rem, 2.2fr) 1px var(
-      --planting-readings-width,
-      minmax(22rem, 1fr)
-    );
+  grid-template-columns: minmax(40rem, 2.2fr) minmax(22rem, 1fr);
+  column-gap: 1px;
   min-width: 68rem;
   flex: 1 0 0;
-  min-block-size: var(--planting-workspace-min-height, 32rem);
+  min-block-size: 32rem;
   grid-template-rows: minmax(0, 1fr);
 }
 .planting-map-column {
   display: grid;
-  grid-template-rows: minmax(22rem, 1fr) 1px var(
-      --planting-camera-height,
-      minmax(6rem, auto)
-    );
+  grid-template-rows: minmax(22rem, 1fr) minmax(6rem, auto);
+  row-gap: 1px;
   min-height: 0;
 }
 .planting-canvas {
@@ -38,29 +34,9 @@
 }
 .planting-camera-row {
   display: grid;
-  grid-template-columns:
-    var(--planting-forward-width, minmax(0, 1fr))
-    0.5rem minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0.5rem;
   min-height: 0;
-}
-.planting-camera-row > .planting-resize-rail {
-  justify-self: center;
-}
-.planting-shell .planting-resize-rail {
-  touch-action: none;
-  z-index: 1;
-}
-.planting-shell
-  .planting-resize-rail[data-dn-resize-rail-orientation="horizontal"] {
-  height: 1px;
-  min-height: 1px;
-}
-.planting-shell > .planting-resize-rail {
-  min-width: 68rem;
-}
-.planting-shell .planting-resize-rail:focus-visible {
-  outline: 2px solid var(--dn-color-accent);
-  z-index: 2;
 }
 .planting-field-progress .dn-base-ui-progress-indicator {
   background: var(--dn-color-success);
@@ -158,7 +134,7 @@
 }
 .planting-row-strip {
   min-width: 68rem;
-  block-size: var(--planting-row-strip-height, auto);
+  margin-block-start: 1px;
   flex: none;
 }
 .planting-rows {

@@ -5,14 +5,15 @@
 .company-wiki-workspace {
   flex: 1 1 auto;
   min-block-size: 0;
-  grid-template-columns: 15rem minmax(0, 1fr);
+  grid-template-columns:
+    clamp(12rem, var(--wiki-sidebar-width, 15rem), calc(100% - 23rem - 1px))
+    auto minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   overflow: auto;
 }
 
 .company-wiki-sidebar {
   min-height: 0;
-  border-inline-end: 1px solid var(--dn-color-border-translucent);
 }
 
 .company-wiki-sidebar-edge {
@@ -99,8 +100,11 @@
     grid-template-rows: 18rem minmax(22rem, 1fr);
   }
 
+  .company-wiki-workspace > .example-resize-rail {
+    display: none;
+  }
+
   .company-wiki-sidebar {
-    border-inline-end: 0;
     border-block-end: 1px solid var(--dn-color-border-translucent);
   }
 }

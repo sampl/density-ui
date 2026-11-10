@@ -1,5 +1,5 @@
 // cspell:ignore Singulation Downforce naip FieldSAFE fieldsafe
-import { useId, useState, type CSSProperties } from "react";
+import { useId, useState } from "react";
 import {
   Badge,
   BarChart,
@@ -34,7 +34,6 @@ import {
   Sprout,
   TriangleAlert,
 } from "lucide-react";
-import { PlantingResizeRail } from "./PlantingResizeRail";
 import PlantingTractor3D from "./PlantingTractor3D";
 import forwardCameraArchive from "../assets/agriculture/fieldsafe-camera-archive.jpg?url";
 import rearPlanterCamera from "../assets/agriculture/rear-planter-camera.jpg?url";
@@ -550,14 +549,13 @@ function PlantingPrescription() {
   );
 }
 
-function PlantingSidebar({ id }: { id: string }) {
+function PlantingSidebar() {
   const [activeTab, setActiveTab] = useState("planting");
 
   return (
     <View
       border="none"
       depth={0}
-      id={id}
       role="complementary"
       aria-label="Planting readings and settings"
       size="lg"
@@ -610,16 +608,6 @@ function PlantingSidebar({ id }: { id: string }) {
 }
 
 export default function AgriculturePlantingExample() {
-  const layoutId = useId();
-  const [sizes, setSizes] = useState<Record<string, string>>({});
-  const resize =
-    (track: string, minRem: number, otherMin: string) => (size: number) => {
-      setSizes((previous) => ({
-        ...previous,
-        [track]: `clamp(${minRem}rem, ${size}px, calc(100% - ${otherMin}))`,
-      }));
-    };
-
   return (
     <View
       aria-label="Planting console example"
@@ -629,7 +617,6 @@ export default function AgriculturePlantingExample() {
       gap="none"
       size="lg"
       className="example-app-root planting-shell"
-      style={sizes as CSSProperties}
     >
       <View
         border="none"
@@ -814,26 +801,15 @@ export default function AgriculturePlantingExample() {
           >
             <PlantingMap />
           </Canvas>
-          <PlantingResizeRail
-            label="Resize map and camera previews"
-            controls={`${layoutId}-cameras`}
-            orientation="horizontal"
-            controlledSide="after"
-            minRem={6}
-            otherMinRem={22}
-            onResize={resize("--planting-camera-height", 6, "22rem - 1px")}
-          />
           <View
             border="none"
             depth={0}
-            id={`${layoutId}-cameras`}
             padding={false}
             gap="none"
             className="planting-camera-row"
             aria-label="Camera previews"
           >
             <CameraPreview
-              id={`${layoutId}-forward-camera`}
               image={
                 <img
                   src={forwardCameraArchive}
@@ -843,15 +819,6 @@ export default function AgriculturePlantingExample() {
               title="Forward field"
               zoomOnHover
               childrenEnd={<CameraExpandButton label="Expand forward field" />}
-            />
-            <PlantingResizeRail
-              label="Resize forward and rear cameras"
-              controls={`${layoutId}-forward-camera`}
-              orientation="vertical"
-              controlledSide="before"
-              minRem={8}
-              otherMinRem={8}
-              onResize={resize("--planting-forward-width", 8, "8.5rem")}
             />
             <CameraPreview
               image={
@@ -866,36 +833,11 @@ export default function AgriculturePlantingExample() {
             />
           </View>
         </View>
-        <PlantingResizeRail
-          label="Resize planting readings sidebar"
-          controls={`${layoutId}-readings`}
-          orientation="vertical"
-          controlledSide="after"
-          minRem={22}
-          otherMinRem={40}
-          onResize={resize("--planting-readings-width", 22, "40rem - 1px")}
-        />
-        <PlantingSidebar id={`${layoutId}-readings`} />
+        <PlantingSidebar />
       </View>
-      <PlantingResizeRail
-        label="Resize planter row health strip"
-        controls={`${layoutId}-row-health`}
-        orientation="horizontal"
-        controlledSide="after"
-        minRem={6}
-        otherMinRem={28}
-        onResize={(size, total) => {
-          setSizes((previous) => ({
-            ...previous,
-            "--planting-row-strip-height": `${size}px`,
-            "--planting-workspace-min-height": `${total - size}px`,
-          }));
-        }}
-      />
       <View
         border="none"
         depth={0}
-        id={`${layoutId}-row-health`}
         aria-label="Planter row health"
         gap="lg"
         size="lg"

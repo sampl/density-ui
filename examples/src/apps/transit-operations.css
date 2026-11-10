@@ -1,4 +1,5 @@
 .transit-shell {
+  container-type: inline-size;
   overflow: clip;
 }
 .transit-shell > * {
@@ -31,24 +32,43 @@
   border-inline-start: 1px solid var(--dn-color-border);
 }
 .transit-workspace {
-  grid-template-columns: minmax(0, 1fr) min(20rem, 35%);
-  grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-rows: minmax(0, 3fr) 1px var(
+      --transit-trains-track,
+      minmax(0, 2fr)
+    );
   flex: 1 1 0;
   min-block-size: 0;
 }
-.transit-workspace > * {
+.transit-map-band {
+  grid-template-columns:
+    minmax(0, 1fr) 1px
+    clamp(
+      10rem,
+      var(--transit-alerts-width, min(20rem, 35%)),
+      calc(100% - 18rem - 1px)
+    );
+  grid-template-rows: minmax(0, 1fr);
+}
+.transit-workspace > *,
+.transit-map-band > * {
   min-block-size: 0;
   min-inline-size: 0;
 }
-.transit-sidebar {
-  grid-area: 1 / 2;
-  border-inline-start: 1px solid var(--dn-color-border);
+@container (max-width: 32rem) {
+  .transit-map-band {
+    grid-template-columns: minmax(0, 1fr) min(20rem, 35%);
+  }
+  .transit-map-band > .example-resize-rail {
+    display: none;
+  }
+  .transit-sidebar {
+    border-inline-start: 1px solid var(--dn-color-border);
+  }
 }
 .transit-sidebar-scroll {
   block-size: 100%;
 }
 .transit-map {
-  grid-area: 1 / 1;
   background: color-mix(
     in oklch,
     var(--dn-color-depth-0),
@@ -198,10 +218,6 @@
 }
 .transit-alert {
   border-inline-start: 2px solid var(--dn-color-warning);
-}
-.transit-vehicle-panel {
-  grid-area: 2 / 1 / 3 / -1;
-  border-block-start: 1px solid var(--dn-color-border);
 }
 .transit-vehicle-panel
   .dn-base-ui-view-scroll-area

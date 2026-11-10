@@ -1,5 +1,5 @@
 // cspell:ignore Amira Isla
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import {
   Avatar,
   Badge,
@@ -35,6 +35,8 @@ import {
   Users,
 } from "lucide-react";
 import "./example-app-root.css";
+import { ExampleResizeRail } from "./ExampleResizeRail";
+import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import "./employee-directory.css";
 import { administratorPortrait, employeePortraits } from "../examplePortraits";
 
@@ -894,6 +896,9 @@ function statusColor(status: Employee["status"]) {
 }
 
 export default function EmployeeDirectoryExample() {
+  const profileId = useId();
+  const [{ profile: profileWidth }, setPaneSize] =
+    useExamplePaneSizes("employee-directory");
   const employees = initialEmployees;
   const profile = employees[0];
   const [query, setQuery] = useState("");
@@ -1153,6 +1158,12 @@ export default function EmployeeDirectoryExample() {
         }
       />
       <View
+        style={
+          {
+            "--employee-profile-width":
+              profileWidth === undefined ? undefined : `${profileWidth}px`,
+          } as CSSProperties
+        }
         className="employee-directory-workspace"
         layout="grid"
         depth={0}
@@ -1251,9 +1262,19 @@ export default function EmployeeDirectoryExample() {
             }}
           />
         </View>
+        <ExampleResizeRail
+          label="Resize employee profile"
+          controls={profileId}
+          orientation="vertical"
+          controlledSide="after"
+          minRem={16}
+          otherMinRem={26}
+          onResize={(width) => setPaneSize("profile", width)}
+        />
         <View
           border="none"
           role="complementary"
+          id={profileId}
           aria-label="Employee profile"
           className="employee-directory-profile"
           depth={1}

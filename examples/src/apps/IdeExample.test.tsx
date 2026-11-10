@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import "../../../src/react/test/setup";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { expect, test } from "vitest";
+import { afterEach, expect, test } from "vitest";
 import IdeExample from "./IdeExample";
 
 // jsdom has no Web Animations API; ScrollArea queries active animations.
@@ -10,6 +10,10 @@ Object.defineProperty(HTMLElement.prototype, "getAnimations", {
   configurable: true,
   value: () => [],
 });
+
+afterEach(() =>
+  localStorage.removeItem("density-ui:example-pane-sizes:v1:code-editor-ide"),
+);
 
 test("paints the IDE shell and chrome on the same base surface", () => {
   render(<IdeExample />);
@@ -51,6 +55,61 @@ test("paints the editor and breadcrumb on the same inset surface", () => {
   expect(editor.closest("[data-dn-depth]")?.getAttribute("data-dn-depth")).toBe(
     "-2",
   );
+});
+
+test("resizes the project files pane and restores its width on remount", () => {
+  const { unmount } = render(<IdeExample />);
+  const rail = screen.getByRole("separator", { name: "Resize project files" });
+  const sidebar = screen.getByRole("complementary", { name: "Project files" });
+  expect(document.getElementById(rail.getAttribute("aria-controls")!)).toBe(
+    sidebar,
+  );
+  Object.defineProperty(sidebar, "offsetWidth", { value: 240 });
+  Object.defineProperty(rail.nextElementSibling, "offsetWidth", { value: 560 });
+
+  const workspace = rail.parentElement!;
+  fireEvent.keyDown(rail, { key: "ArrowRight" });
+  expect(workspace.style.gridTemplateColumns).toContain("256px");
+  fireEvent.keyDown(rail, { key: "Home" });
+  expect(workspace.style.gridTemplateColumns).toContain("192px");
+  fireEvent.keyDown(rail, { key: "End" });
+  expect(workspace.style.gridTemplateColumns).toContain("384px");
+
+  unmount();
+  render(<IdeExample />);
+  expect(
+    screen.getByRole("separator", { name: "Resize project files" })
+      .parentElement?.style.gridTemplateColumns,
+  ).toContain("384px");
+});
+
+test("the terminal and agent chat rails restore independent sizes", () => {
+  const { unmount } = render(<IdeExample />);
+  for (const [label, dimension, before, after, key, expected] of [
+    ["Resize terminal", "offsetHeight", 320, 144, "ArrowUp", "160px"],
+    ["Resize agent chat", "offsetWidth", 650, 272, "ArrowLeft", "288px"],
+  ] as const) {
+    const rail = screen.getByRole("separator", { name: label });
+    expect(rail.getAttribute("aria-controls")).toBe(
+      rail.nextElementSibling?.id,
+    );
+    Object.defineProperty(rail.previousElementSibling, dimension, {
+      value: before,
+    });
+    Object.defineProperty(rail.nextElementSibling, dimension, { value: after });
+    fireEvent.keyDown(rail, { key });
+    expect(rail.parentElement?.getAttribute("style")).toContain(expected);
+  }
+  unmount();
+  render(<IdeExample />);
+  expect(
+    screen.getByRole("separator", { name: "Resize terminal" }).parentElement
+      ?.style.gridTemplateRows,
+  ).toContain("160px");
+  expect(
+    screen.getByRole("separator", { name: "Resize agent chat" }).parentElement
+      ?.style.gridTemplateColumns,
+  ).toContain("288px");
 });
 
 test("spaces status items farther apart than their icons and labels", () => {

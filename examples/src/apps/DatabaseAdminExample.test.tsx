@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "../../../src/react/test/setup";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
 import DatabaseAdminExample from "./DatabaseAdminExample";
@@ -63,6 +63,73 @@ test("query clauses use raised surfaces with stronger outlines", () => {
     const row = clause.parentElement;
     expect(row?.getAttribute("data-dn-depth")).toBe("1");
     expect(row?.style.border).toBe("1px solid var(--dn-color-border-strong)");
+  }
+});
+
+test("the results divider resizes its panel and restores the saved size on remount", async () => {
+  const storageKey = "density-ui:example-pane-sizes:v1:database-administration";
+  const user = userEvent.setup();
+  const { unmount } = render(<DatabaseAdminExample />);
+  const rail = screen.getByRole("separator", { name: "Resize query results" });
+  const results = rail.nextElementSibling as HTMLElement;
+  const query = rail.previousElementSibling as HTMLElement;
+  const workspace = screen.getByRole("main");
+  expect(rail.getAttribute("aria-controls")).toBe(results.id);
+  expect(rail.getAttribute("aria-orientation")).toBe("horizontal");
+  Object.defineProperty(query, "offsetHeight", { value: 320 });
+  Object.defineProperty(results, "offsetHeight", { value: 224 });
+
+  try {
+    rail.focus();
+    await user.keyboard("{ArrowUp}");
+    expect(workspace.style.gridTemplateRows).toContain("240px");
+    expect(rail.getAttribute("aria-valuenow")).toBe("40");
+
+    unmount();
+    render(<DatabaseAdminExample />);
+    expect(screen.getByRole("main").style.gridTemplateRows).toContain("240px");
+  } finally {
+    localStorage.removeItem(storageKey);
+  }
+});
+
+test("the schema and row details rails restore independent widths", () => {
+  const storageKey = "density-ui:example-pane-sizes:v1:database-administration";
+  const { unmount } = render(<DatabaseAdminExample />);
+  const schema = screen.getByRole("separator", {
+    name: "Resize database schema",
+  });
+  const details = screen.getByRole("separator", { name: "Resize row details" });
+  try {
+    for (const [rail, controlled, before, after, key, expected] of [
+      [schema, schema.previousElementSibling, 240, 600, "ArrowRight", "256px"],
+      [details, details.nextElementSibling, 600, 272, "ArrowLeft", "288px"],
+    ] as const) {
+      expect(rail.getAttribute("aria-controls")).toBe(controlled?.id);
+      Object.defineProperty(rail.previousElementSibling, "offsetWidth", {
+        value: before,
+        configurable: true,
+      });
+      Object.defineProperty(rail.nextElementSibling, "offsetWidth", {
+        value: after,
+        configurable: true,
+      });
+      fireEvent.keyDown(rail, { key });
+      expect(rail.parentElement?.style.gridTemplateColumns).toContain(expected);
+    }
+    unmount();
+    render(<DatabaseAdminExample />);
+    const restored = screen.getByRole("separator", {
+      name: "Resize database schema",
+    });
+    expect(restored.parentElement?.style.gridTemplateColumns).toContain(
+      "256px",
+    );
+    expect(restored.parentElement?.style.gridTemplateColumns).toContain(
+      "288px",
+    );
+  } finally {
+    localStorage.removeItem(storageKey);
   }
 });
 

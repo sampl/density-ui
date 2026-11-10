@@ -7,6 +7,9 @@ import {
   Rewind,
   type LucideIcon,
 } from "lucide-react";
+import { useId } from "react";
+import { ExampleResizeRail } from "./ExampleResizeRail";
+import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import "./example-app-root.css";
 
 const tracks = [
@@ -64,6 +67,17 @@ const effects = [
 ];
 
 export default function DawExample() {
+  const trackListId = useId();
+  const mixerId = useId();
+  const [paneSizes, setPaneSize] = useExamplePaneSizes(
+    "digital-audio-workstation",
+  );
+  const trackWidth =
+    paneSizes.tracks === undefined ? "12rem" : `${paneSizes.tracks}px`;
+  const mixerWidth =
+    paneSizes.mixer === undefined ? "11rem" : `${paneSizes.mixer}px`;
+  const boundedTracks = `clamp(9rem, ${trackWidth}, calc(100% - 26rem - 1.125rem - 2px))`;
+  const boundedMixer = `clamp(10rem, ${mixerWidth}, calc(100% - 16rem - 1.125rem - 2px - ${boundedTracks}))`;
   return (
     <View
       className="example-app-root"
@@ -116,8 +130,22 @@ export default function DawExample() {
           }
         />
       </View>
-      <View layout="grid" gap="3xl" padding={false} style={styles.grid}>
-        <View layout="grid" gap="xl" padding={false} style={styles.trackList}>
+      <View
+        layout="grid"
+        gap="none"
+        padding={false}
+        style={{
+          ...styles.grid,
+          gridTemplateColumns: `${boundedTracks} 1px minmax(16rem, 1fr) 1px ${boundedMixer}`,
+        }}
+      >
+        <View
+          id={trackListId}
+          layout="grid"
+          gap="xl"
+          padding={false}
+          style={styles.trackList}
+        >
           {tracks.map((track) => (
             <View
               key={track.name}
@@ -160,6 +188,15 @@ export default function DawExample() {
             </View>
           ))}
         </View>
+        <ExampleResizeRail
+          label="Resize track list"
+          controls={trackListId}
+          orientation="vertical"
+          controlledSide="before"
+          minRem={9}
+          otherMinRem={16}
+          onResize={(size) => setPaneSize("tracks", size)}
+        />
         <View layout="grid" gap="xl" padding={false} style={styles.timeline}>
           {tracks.map((track, index) => (
             <View
@@ -178,7 +215,22 @@ export default function DawExample() {
             </View>
           ))}
         </View>
-        <View layout="grid" gap="xl" padding={false} style={styles.mixer}>
+        <ExampleResizeRail
+          label="Resize mixer"
+          controls={mixerId}
+          orientation="vertical"
+          controlledSide="after"
+          minRem={10}
+          otherMinRem={16}
+          onResize={(size) => setPaneSize("mixer", size)}
+        />
+        <View
+          id={mixerId}
+          layout="grid"
+          gap="xl"
+          padding={false}
+          style={styles.mixer}
+        >
           {tracks.map((track) => (
             <View
               key={track.name}
@@ -289,7 +341,7 @@ const styles = {
     overflow: "auto",
   },
   grid: {
-    gridTemplateColumns: "12rem minmax(16rem, 1fr) 11rem",
+    columnGap: "0.28125rem",
     minHeight: 0,
     overflow: "auto",
   },

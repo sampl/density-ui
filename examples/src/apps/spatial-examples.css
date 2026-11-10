@@ -1,5 +1,8 @@
 .map-example-shell {
-  grid-template-columns: 15rem minmax(40rem, 1fr);
+  grid-template-columns: var(--map-saved-places-track, 15rem) 1px minmax(
+      40rem,
+      1fr
+    );
   grid-template-rows: minmax(24rem, 1fr);
   overflow: auto;
 }
@@ -130,8 +133,20 @@
   overflow: auto;
 }
 .design-example-workspace {
+  --design-properties-track: clamp(
+    14rem,
+    var(--design-properties-width, 16rem),
+    calc(100% - 36rem - 2px)
+  );
+
   display: grid;
-  grid-template-columns: 14rem minmax(0, 1fr) 16rem;
+  grid-template-columns:
+    clamp(
+      12rem,
+      var(--design-layers-width, 14rem),
+      calc(100% - 24rem - var(--design-properties-track) - 2px)
+    )
+    auto minmax(0, 1fr) auto var(--design-properties-track);
   grid-template-rows: minmax(24rem, 1fr);
   flex: 1;
   min-block-size: 24rem;
@@ -197,6 +212,10 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
     flex: 1 0 auto;
+  }
+
+  .design-example-workspace > .example-resize-rail {
+    display: none;
   }
 
   .design-example-layer-scroll {

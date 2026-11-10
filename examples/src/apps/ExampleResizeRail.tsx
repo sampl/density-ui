@@ -6,6 +6,7 @@ import {
   type PointerEvent,
 } from "react";
 import { ResizeRail } from "density-ui/react";
+import "./example-resize-rail.css";
 
 type ResizeRange = {
   start: number;
@@ -15,7 +16,8 @@ type ResizeRange = {
   scale: number;
 };
 
-type PlantingResizeRailProps = {
+type ExampleResizeRailProps = {
+  className?: string;
   label: string;
   controls: string;
   orientation: "horizontal" | "vertical";
@@ -29,7 +31,8 @@ function percentOfRange(size: number, { min, max }: ResizeRange) {
   return Math.round(((size - min) / (max - min || 1)) * 100);
 }
 
-export function PlantingResizeRail({
+export function ExampleResizeRail({
+  className = "example-resize-rail",
   label,
   controls,
   orientation,
@@ -37,7 +40,7 @@ export function PlantingResizeRail({
   minRem,
   otherMinRem,
   onResize,
-}: PlantingResizeRailProps) {
+}: ExampleResizeRailProps) {
   const [percent, setPercent] = useState<number>();
   const railRef = useRef<HTMLDivElement>(null);
   const drag = useRef<(ResizeRange & { id: number; position: number }) | null>(
@@ -101,7 +104,7 @@ export function PlantingResizeRail({
   return (
     <ResizeRail
       ref={railRef}
-      className="planting-resize-rail"
+      className={className}
       orientation={orientation}
       role="separator"
       aria-hidden={false}

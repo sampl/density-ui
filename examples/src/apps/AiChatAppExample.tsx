@@ -34,6 +34,9 @@ import {
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
+import { ExampleResizeRail } from "./ExampleResizeRail";
+import { exampleWorkspaceColumns } from "./exampleWorkspaceColumns";
+import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import "./document-tabs.css";
 import "./example-app-root.css";
 
@@ -135,6 +138,10 @@ const messages: Array<{
 ];
 
 export default function AiChatAppExample() {
+  const sidebarId = useId();
+  const notebookId = useId();
+  const [{ sidebar, notebook }, setPaneSize] =
+    useExamplePaneSizes("ai-chat-app");
   const controlsId = useId();
   const [environment, setEnvironment] = useState("local");
 
@@ -146,10 +153,17 @@ export default function AiChatAppExample() {
       border="border"
       gap="none"
       padding={false}
-      style={styles.shell}
+      style={{
+        ...styles.shell,
+        gridTemplateColumns: exampleWorkspaceColumns(
+          { minRem: 12, defaultRem: 15, width: sidebar },
+          20,
+          { minRem: 16, defaultRem: 20, width: notebook },
+        ),
+      }}
       aria-label="AI chat example"
     >
-      <aside style={styles.sidebar}>
+      <aside id={sidebarId} aria-label="Chat sidebar" style={styles.sidebar}>
         <View
           aria-label="Chat navigation"
           depth={-1}
@@ -237,6 +251,15 @@ export default function AiChatAppExample() {
           </View>
         </View>
       </aside>
+      <ExampleResizeRail
+        label="Resize chat sidebar"
+        controls={sidebarId}
+        orientation="vertical"
+        controlledSide="before"
+        minRem={12}
+        otherMinRem={20}
+        onResize={(width) => setPaneSize("sidebar", width)}
+      />
       <View
         role="main"
         layout="grid"
@@ -535,7 +558,17 @@ export default function AiChatAppExample() {
           </Fade>
         </div>
       </View>
+      <ExampleResizeRail
+        label="Resize notebook preview"
+        controls={notebookId}
+        orientation="vertical"
+        controlledSide="after"
+        minRem={16}
+        otherMinRem={20}
+        onResize={(width) => setPaneSize("notebook", width)}
+      />
       <aside
+        id={notebookId}
         aria-label="Notebook preview"
         role="complementary"
         style={styles.notebookSidebar}
@@ -663,13 +696,12 @@ export default function AiChatAppExample() {
 
 const styles = {
   shell: {
-    gridTemplateColumns: "15rem minmax(20rem, 1fr) 20rem",
     gridTemplateRows: "minmax(0, 1fr)",
     overflowX: "auto",
   },
   sidebar: {
     position: "relative",
-    minWidth: "15rem",
+    minWidth: "12rem",
     minHeight: 0,
   },
   sidebarContent: {
@@ -692,9 +724,8 @@ const styles = {
     minHeight: 0,
   },
   notebookSidebar: {
-    minWidth: "20rem",
+    minWidth: "16rem",
     minHeight: 0,
-    borderLeft: "1px solid var(--dn-color-border)",
   },
   notebookPanel: {
     height: "100%",

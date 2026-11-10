@@ -11,7 +11,9 @@ import {
   View,
   Text,
 } from "density-ui/react";
-import { useState } from "react";
+import { useId, useState, type CSSProperties } from "react";
+import { ExampleResizeRail } from "./ExampleResizeRail";
+import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import {
   AudioLines,
   FastForward,
@@ -143,6 +145,9 @@ function swatchDepth(index: number) {
 }
 
 export default function VideoEditorExample() {
+  const mediaId = useId();
+  const [paneSizes, setPaneSize] = useExamplePaneSizes("video-editor");
+  const mediaWidth = paneSizes.media;
   const [projectName, setProjectName] = useState("Launch cut v2");
   const [selectedMediaTabs, setSelectedMediaTabs] = useState<string[]>([
     "Video",
@@ -185,7 +190,21 @@ export default function VideoEditorExample() {
       unwrapped row overflow instead of squishing, without a raw overflow-x
       style. */}
       <ScrollArea orientation="horizontal">
-        <View orientation="horizontal" gap="sm" padding={false} align="stretch">
+        <View
+          className="video-editor-workspace"
+          layout="grid"
+          gap="sm"
+          padding={false}
+          align="stretch"
+          style={
+            {
+              "--video-media-track":
+                mediaWidth === undefined
+                  ? undefined
+                  : `clamp(14rem, ${mediaWidth}px, calc(100% - 30.9375rem - 1px))`,
+            } as CSSProperties
+          }
+        >
           <View
             border="none"
             aria-label="Media types"
@@ -234,6 +253,7 @@ export default function VideoEditorExample() {
           </View>
           <View
             border="none"
+            id={mediaId}
             aria-label="Media browser"
             role="complementary"
             depth={-1}
@@ -267,6 +287,15 @@ export default function VideoEditorExample() {
               ))}
             </View>
           </View>
+          <ExampleResizeRail
+            label="Resize media browser"
+            controls={mediaId}
+            orientation="vertical"
+            controlledSide="before"
+            minRem={14}
+            otherMinRem={18}
+            onResize={(size) => setPaneSize("media", size)}
+          />
           <View orientation="vertical" gap="sm" padding={false}>
             {/* View has no grow/flex-fill prop (confirmed against
             View.tsx/layout.css — no equivalent exists), so this frame sizes

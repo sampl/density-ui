@@ -26,14 +26,28 @@ test("transit operations stays private and shows multiple trains with matching s
   );
   render(<TransitOperationsExample />);
   const monitor = within(screen.getByLabelText("Train status table"));
-  expect(monitor.getAllByRole("row")).toHaveLength(10);
+  const rows = monitor.getAllByRole("row");
+  expect(rows).toHaveLength(16);
+  const addedTrains = ["A-075", "C-047", "F-115", "2-041", "R-055", "J-029"];
+  expect(
+    rows
+      .slice(-addedTrains.length)
+      .map((row) => row.firstElementChild?.textContent),
+  ).toEqual(addedTrains);
   expect(monitor.getByText("A-071").getAttribute("aria-current")).toBe("true");
   const selected = within(screen.getByLabelText("Selected train details"));
   expect(selected.getByText("A-071")).toBeTruthy();
   expect(selected.getByText("Signal hold · +4 min")).toBeTruthy();
   expect(selected.getByText("NYCT subway · R211 · 10 cars")).toBeTruthy();
-  const positions = screen.getByLabelText("9 illustrative train positions");
-  expect(positions.children).toHaveLength(9);
+  const positions = screen.getByLabelText("15 illustrative train positions");
+  expect(positions.children).toHaveLength(15);
+  expect(
+    Array.from(positions.children)
+      .slice(-addedTrains.length)
+      .map(
+        (marker) => marker.querySelector("title")?.textContent?.split(" · ")[0],
+      ),
+  ).toEqual(addedTrains);
   expect(screen.queryByText("Train monitor")).toBeNull();
   expect(screen.queryByText("Sorted by operational priority")).toBeNull();
   expect(document.querySelector(".transit-map-legend")).toBeNull();
@@ -89,10 +103,11 @@ test("the map, sidebar, and full-width train table share a bounded workspace", (
   );
   const table = screen.getByLabelText("Train status table");
   const sidebar = screen.getByLabelText("Service alerts and train details");
-  const workspace = map.parentElement;
+  const mapBand = map.parentElement;
+  const workspace = mapBand?.parentElement;
 
   expect(table.parentElement).toBe(workspace);
-  expect(sidebar.parentElement).toBe(workspace);
+  expect(sidebar.parentElement).toBe(mapBand);
   expect(workspace?.parentElement).toBe(shell);
   expect(table.querySelector(".dn-base-ui-scroll-area-vertical")).toBeTruthy();
   expect(
@@ -115,16 +130,24 @@ test("the title toolbar and train metrics share one scrollable header row", () =
   expect(screen.queryByRole("button", { name: "Dispatch log" })).toBeNull();
   expect(metrics?.textContent).not.toMatch(/NYCT subway|displayed trains/);
   expect(summary.closest(".transit-summary-cell")?.textContent).toBe(
-    "Total trains9",
+    "Total trains15",
   );
   expect(
     within(metrics!).getByText("Total lines").closest(".transit-summary-cell")
       ?.textContent,
   ).toBe("Total lines7");
   expect(
+    within(metrics!).getByText("On time").closest(".transit-summary-cell")
+      ?.textContent,
+  ).toBe("On time7Illustrative snapshot");
+  expect(
+    within(metrics!).getByText("Delayed").closest(".transit-summary-cell")
+      ?.textContent,
+  ).toBe("Delayed83 require attention");
+  expect(
     within(metrics!).getByText("Mean delay").closest(".transit-summary-cell")
       ?.textContent,
-  ).toBe("Mean delay1.3 min");
+  ).toBe("Mean delay1.2 min");
 });
 
 test("water and waves cover wide and narrow canvas panes beyond the focused view", () => {
@@ -229,7 +252,7 @@ test("train table shows measured occupancy without vehicle icons", () => {
   });
   expect(occupancy.getAttribute("aria-valuenow")).toBe("82");
   expect(occupancy.getAttribute("aria-valuemax")).toBe("100");
-  expect(table.getAllByRole("meter")).toHaveLength(9);
+  expect(table.getAllByRole("meter")).toHaveLength(15);
   expect(table.getByText("82%")).toBeTruthy();
   expect(
     table.getByText("A-071").closest("td")?.querySelector("svg"),

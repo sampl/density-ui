@@ -1,5 +1,7 @@
 // cspell:ignore Jezero Mastcam Navcam Hazcam Sol MMRTG Mbps multispectral Unstow topbar LMST MSSS WATSON watson
-import { useState } from "react";
+import { useId, useState, type CSSProperties } from "react";
+import { ExampleResizeRail } from "./ExampleResizeRail";
+import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import {
   Badge,
   Button,
@@ -583,6 +585,9 @@ function SciencePayload() {
 }
 
 export default function MarsRoverExample() {
+  const sidebarId = useId();
+  const [paneSizes, setPaneSize] = useExamplePaneSizes("mars-rover");
+  const sidebarWidth = paneSizes.mission;
   return (
     <View
       role="group"
@@ -634,6 +639,12 @@ export default function MarsRoverExample() {
         padding={false}
         gap="none"
         className="mars-workspace"
+        style={
+          {
+            "--mars-sidebar-width":
+              sidebarWidth === undefined ? undefined : `${sidebarWidth}px`,
+          } as CSSProperties
+        }
       >
         <View
           border="none"
@@ -814,10 +825,20 @@ export default function MarsRoverExample() {
           </View>
           <TopographicMap />
         </View>
+        <ExampleResizeRail
+          label="Resize mission sidebar"
+          controls={sidebarId}
+          orientation="vertical"
+          controlledSide="after"
+          minRem={16}
+          otherMinRem={24}
+          onResize={(size) => setPaneSize("mission", size)}
+        />
         <View
           border="none"
           depth={0}
           role="complementary"
+          id={sidebarId}
           aria-label="Mission plan, rover controls and health"
           size="xs"
           padding={false}

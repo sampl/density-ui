@@ -22,7 +22,9 @@ import {
   Plus,
   Search,
 } from "lucide-react";
-import { useId } from "react";
+import { useId, type CSSProperties } from "react";
+import { ExampleResizeRail } from "./ExampleResizeRail";
+import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import { MapExplorerMap } from "./MapExplorerMap";
 import "./spatial-examples.css";
 import "./example-app-root.css";
@@ -94,6 +96,9 @@ const savedPlaces = [
 ] as const;
 
 export default function MapExplorerExample() {
+  const sidebarId = useId();
+  const [paneSizes, setPaneSize] = useExamplePaneSizes("map-explorer");
+  const sidebarWidth = paneSizes["saved-places"];
   const mapTypeLabelId = useId();
   const zoomLabelId = useId();
 
@@ -106,10 +111,19 @@ export default function MapExplorerExample() {
       gap="none"
       layout="grid"
       className="example-app-root map-example-shell"
+      style={
+        {
+          "--map-saved-places-track":
+            sidebarWidth === undefined
+              ? undefined
+              : `clamp(12rem, ${sidebarWidth}px, max(15rem, calc(100% - 40rem - 1px)))`,
+        } as CSSProperties
+      }
     >
       <View
         border="none"
         role="complementary"
+        id={sidebarId}
         aria-label="Saved places"
         depth={0}
         gap="xl"
@@ -157,6 +171,15 @@ export default function MapExplorerExample() {
           }))}
         />
       </View>
+      <ExampleResizeRail
+        label="Resize saved places"
+        controls={sidebarId}
+        orientation="vertical"
+        controlledSide="before"
+        minRem={12}
+        otherMinRem={40}
+        onResize={(size) => setPaneSize("saved-places", size)}
+      />
       <Canvas
         aria-label="Harbor district map"
         className="map-example-canvas"

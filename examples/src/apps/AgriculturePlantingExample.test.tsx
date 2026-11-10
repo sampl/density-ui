@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // cspell:ignore FieldSAFE fieldsafe downforce
 import "../../../src/react/test/setup";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import AgriculturePlantingExample from "./AgriculturePlantingExample";
@@ -175,100 +175,20 @@ test("field map layer tabs keep the planting view selected", async () => {
   }
 });
 
-test("all four splitters resize the intended adjacent panel and respect bounds", () => {
+test("the console keeps its pane layout without resize rails", () => {
   render(<AgriculturePlantingExample />);
   const shell = screen.getByLabelText("Planting console example");
-  for (const [name, orientation, before, after, key, property, value] of [
-    [
-      "Resize planting readings sidebar",
-      "vertical",
-      800,
-      400,
-      "ArrowLeft",
-      "--planting-readings-width",
-      "416px",
-    ],
-    [
-      "Resize map and camera previews",
-      "horizontal",
-      400,
-      160,
-      "ArrowUp",
-      "--planting-camera-height",
-      "176px",
-    ],
-    [
-      "Resize forward and rear cameras",
-      "vertical",
-      300,
-      300,
-      "ArrowRight",
-      "--planting-forward-width",
-      "316px",
-    ],
-    [
-      "Resize planter row health strip",
-      "horizontal",
-      560,
-      112,
-      "ArrowUp",
-      "--planting-row-strip-height",
-      "128px",
-    ],
-  ] as const) {
-    const rail = screen.getByRole("separator", { name });
-    const dimension =
-      orientation === "vertical" ? "offsetWidth" : "offsetHeight";
-    expect(rail.getAttribute("aria-orientation")).toBe(orientation);
-    expect(rail.tabIndex).toBe(0);
-    expect(
-      document.getElementById(rail.getAttribute("aria-controls")!),
-    ).toBeTruthy();
-    Object.defineProperty(rail.previousElementSibling, dimension, {
-      value: before,
-    });
-    Object.defineProperty(rail.nextElementSibling, dimension, { value: after });
-    fireEvent.keyDown(rail, { key });
-    expect(shell.style.getPropertyValue(property)).toContain(value);
-  }
+  const map = within(shell).getByLabelText("North field planting map");
+  const cameras = within(shell).getByLabelText("Camera previews");
+  const readings = within(shell).getByRole("complementary", {
+    name: "Planting readings and settings",
+  });
+  const strip = within(shell).getByLabelText("Planter row health");
 
-  const sidebar = screen.getByRole("separator", {
-    name: "Resize planting readings sidebar",
-  });
-  fireEvent.keyDown(sidebar, { key: "Home" });
-  expect(shell.style.getPropertyValue("--planting-readings-width")).toContain(
-    "352px",
-  );
-  fireEvent.keyDown(sidebar, { key: "End" });
-  expect(shell.style.getPropertyValue("--planting-readings-width")).toContain(
-    "560px",
-  );
-});
-
-test("dragging a splitter accounts for the example preview scale", () => {
-  render(<AgriculturePlantingExample />);
-  const shell = screen.getByLabelText("Planting console example");
-  const rail = screen.getByRole("separator", {
-    name: "Resize forward and rear cameras",
-  });
-  Object.defineProperty(rail.parentElement, "offsetWidth", { value: 608 });
-  Object.defineProperty(rail.previousElementSibling, "offsetWidth", {
-    value: 300,
-  });
-  Object.defineProperty(rail.nextElementSibling, "offsetWidth", { value: 300 });
-  vi.spyOn(rail.parentElement!, "getBoundingClientRect").mockReturnValue(
-    new DOMRect(0, 0, 456, 100),
-  );
-  fireEvent.pointerDown(rail, { pointerId: 1, button: 0, clientX: 100 });
-  fireEvent.pointerMove(rail, { pointerId: 1, clientX: 130 });
-  expect(shell.style.getPropertyValue("--planting-forward-width")).toContain(
-    "340px",
-  );
-  fireEvent.pointerCancel(rail, { pointerId: 1 });
-  fireEvent.pointerMove(rail, { pointerId: 1, clientX: 200 });
-  expect(shell.style.getPropertyValue("--planting-forward-width")).toContain(
-    "340px",
-  );
+  expect(shell.querySelector("[data-dn-resize-rail-orientation]")).toBeNull();
+  expect(map.nextElementSibling).toBe(cameras);
+  expect(map.parentElement?.nextElementSibling).toBe(readings);
+  expect(readings.parentElement?.nextElementSibling).toBe(strip);
 });
 
 test("Rx opens the prescription panel and keeps the product, zone, and rates together", async () => {

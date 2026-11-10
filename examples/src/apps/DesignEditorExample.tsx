@@ -42,7 +42,9 @@ import {
   Square,
   Type,
 } from "lucide-react";
-import { useId, type ReactNode } from "react";
+import { useId, type CSSProperties, type ReactNode } from "react";
+import { ExampleResizeRail } from "./ExampleResizeRail";
+import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import "./spatial-examples.css";
 import "./example-app-root.css";
 
@@ -360,6 +362,10 @@ function PaintRow({
 }
 
 export default function DesignEditorExample() {
+  const layersId = useId();
+  const propertiesId = useId();
+  const [{ layers: layersWidth, properties }, setPaneSize] =
+    useExamplePaneSizes("design-editor");
   const exportLabelId = useId();
 
   return (
@@ -371,10 +377,23 @@ export default function DesignEditorExample() {
       gap="none"
       className="example-app-root design-example-shell"
     >
-      <View className="design-example-workspace" padding={false} gap="none">
+      <View
+        className="design-example-workspace"
+        padding={false}
+        gap="none"
+        style={
+          {
+            "--design-layers-width":
+              layersWidth === undefined ? undefined : `${layersWidth}px`,
+            "--design-properties-width":
+              properties === undefined ? undefined : `${properties}px`,
+          } as CSSProperties
+        }
+      >
         <View
           border="none"
           role="complementary"
+          id={layersId}
           aria-label="Layers sidebar"
           className="design-example-sidebar"
           depth={0}
@@ -504,6 +523,15 @@ export default function DesignEditorExample() {
             </ScrollArea>
           </View>
         </View>
+        <ExampleResizeRail
+          label="Resize layers sidebar"
+          controls={layersId}
+          orientation="vertical"
+          controlledSide="before"
+          minRem={12}
+          otherMinRem={24}
+          onResize={(width) => setPaneSize("layers", width)}
+        />
         <Canvas
           aria-label="Website design canvas"
           depth={-1}
@@ -597,9 +625,19 @@ export default function DesignEditorExample() {
             </View>
           </View>
         </Canvas>
+        <ExampleResizeRail
+          label="Resize properties sidebar"
+          controls={propertiesId}
+          orientation="vertical"
+          controlledSide="after"
+          minRem={14}
+          otherMinRem={24}
+          onResize={(width) => setPaneSize("properties", width)}
+        />
         <View
           border="none"
           role="complementary"
+          id={propertiesId}
           aria-label="Properties sidebar"
           className="design-example-sidebar"
           depth={0}

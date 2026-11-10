@@ -13,13 +13,15 @@ import {
   Toolbar,
   View,
 } from "density-ui/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 
 import asterLabsPriceSeries from "../data/aster-labs-price-series.json";
 import asterLabsVolumeSeries from "../data/aster-labs-volume-series.json";
 import watchList from "../data/stock-watch-list.json";
 import tickerSparklines from "../data/ticker-sparklines.json";
 import "./example-app-root.css";
+import { ExampleResizeRail } from "./ExampleResizeRail";
+import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import "./stock-trading.css";
 
 const tickerSparklineData: Record<
@@ -192,6 +194,9 @@ function useChartHeight(fallbackHeight: number) {
 }
 
 export default function StockTradingExample() {
+  const watchListId = useId();
+  const [{ "watch-list": watchListWidth }, setPaneSize] =
+    useExamplePaneSizes("stock-trading-tool");
   const pricePlot = useChartHeight(280);
   const volumePlot = useChartHeight(80);
 
@@ -257,9 +262,16 @@ export default function StockTradingExample() {
         layout="grid"
         padding={false}
         gap="none"
+        style={
+          {
+            "--stock-watch-list-width":
+              watchListWidth === undefined ? undefined : `${watchListWidth}px`,
+          } as CSSProperties
+        }
         className="stock-trading-workspace"
       >
         <View
+          id={watchListId}
           aria-label="Watch list"
           border="border"
           className="stock-trading-watch-list"
@@ -278,6 +290,15 @@ export default function StockTradingExample() {
             />
           </View>
         </View>
+        <ExampleResizeRail
+          label="Resize watch list"
+          controls={watchListId}
+          orientation="vertical"
+          controlledSide="before"
+          minRem={12}
+          otherMinRem={20}
+          onResize={(width) => setPaneSize("watch-list", width)}
+        />
         <View
           role="main"
           depth={-1}

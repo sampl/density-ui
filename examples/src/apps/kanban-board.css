@@ -3,8 +3,7 @@
 }
 
 .kanban-example .kanban-sidebar {
-  flex: 0 0 clamp(10rem, 17%, 13rem);
-  border-inline-end: 1px solid var(--dn-color-border);
+  flex: 0 0 var(--kanban-sidebar-track, clamp(10rem, 17%, 13rem));
 }
 
 .kanban-example .kanban-sidebar-scroll,

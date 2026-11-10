@@ -9,7 +9,6 @@ import {
   Text,
   ListItem,
   Pagination,
-  ResizeRail,
   ScrollArea,
   Tabs,
   Select,
@@ -37,6 +36,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
+import { ExampleResizeRail } from "./ExampleResizeRail";
+import { exampleWorkspaceColumns } from "./exampleWorkspaceColumns";
+import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import "./example-app-root.css";
 import "./database-admin.css";
 
@@ -333,8 +335,22 @@ function DatabaseContextBar() {
   );
 }
 
+const queryMinRem = 7;
+const resultsMinRem = 7;
+const resultsBoundary = "query-results";
+const schemaMinWidthRem = 12;
+const mainMinWidthRem = 26;
+const inspectorMinWidthRem = 14;
+
 export default function DatabaseAdminExample() {
   const recentActivityId = useId();
+  const resultsId = useId();
+  const schemaId = useId();
+  const inspectorId = useId();
+  const [paneSizes, setPaneSize] = useExamplePaneSizes(
+    "database-administration",
+  );
+  const resultsHeight = paneSizes[resultsBoundary];
   const [expandedIds, setExpandedIds] = useState<string[]>([
     "public",
     "customers",
@@ -393,8 +409,29 @@ export default function DatabaseAdminExample() {
         }
       />
       <DatabaseContextBar />
-      <View layout="grid" padding={false} gap="none" style={styles.workspace}>
+      <View
+        layout="grid"
+        padding={false}
+        gap="none"
+        style={{
+          ...styles.workspace,
+          gridTemplateColumns: exampleWorkspaceColumns(
+            {
+              minRem: schemaMinWidthRem,
+              defaultRem: 15,
+              width: paneSizes.schema,
+            },
+            mainMinWidthRem,
+            {
+              minRem: inspectorMinWidthRem,
+              defaultRem: 17,
+              width: paneSizes.inspector,
+            },
+          ),
+        }}
+      >
         <View
+          id={schemaId}
           border="none"
           depth={-1}
           padding={false}
@@ -445,9 +482,26 @@ export default function DatabaseAdminExample() {
             ))}
           </View>
         </View>
-        <ResizeRail orientation="vertical" />
+        <ExampleResizeRail
+          label="Resize database schema"
+          controls={schemaId}
+          orientation="vertical"
+          controlledSide="before"
+          minRem={schemaMinWidthRem}
+          otherMinRem={mainMinWidthRem}
+          onResize={(width) => setPaneSize("schema", width)}
+        />
 
-        <main style={styles.mainArea}>
+        <main
+          style={
+            resultsHeight === undefined
+              ? styles.mainArea
+              : {
+                  ...styles.mainArea,
+                  gridTemplateRows: `minmax(${queryMinRem}rem, 1fr) 1px clamp(${resultsMinRem}rem, ${resultsHeight}px, calc(100% - ${queryMinRem}rem - 1px))`,
+                }
+          }
+        >
           <View
             depth={0}
             border="border"
@@ -630,9 +684,18 @@ export default function DatabaseAdminExample() {
             </View>
           </View>
 
-          <ResizeRail orientation="horizontal" />
+          <ExampleResizeRail
+            label="Resize query results"
+            controls={resultsId}
+            orientation="horizontal"
+            controlledSide="after"
+            minRem={resultsMinRem}
+            otherMinRem={queryMinRem}
+            onResize={(size) => setPaneSize(resultsBoundary, size)}
+          />
 
           <View
+            id={resultsId}
             depth={0}
             border="border"
             padding={true}
@@ -687,9 +750,21 @@ export default function DatabaseAdminExample() {
           </View>
         </main>
 
-        <ResizeRail orientation="vertical" />
+        <ExampleResizeRail
+          label="Resize row details"
+          controls={inspectorId}
+          orientation="vertical"
+          controlledSide="after"
+          minRem={inspectorMinWidthRem}
+          otherMinRem={mainMinWidthRem}
+          onResize={(width) => setPaneSize("inspector", width)}
+        />
 
-        <aside aria-label="Row details" style={styles.recordInspector}>
+        <aside
+          id={inspectorId}
+          aria-label="Row details"
+          style={styles.recordInspector}
+        >
           <View border="none" depth={0} size="sm" style={styles.inspectorPanel}>
             <Close
               className="database-admin-inspector-close"
@@ -792,7 +867,6 @@ const styles = {
   },
   workspace: {
     gridArea: "workspace",
-    gridTemplateColumns: "15rem auto minmax(26rem, 1fr) auto 17rem",
     minHeight: 0,
     overflowX: "auto",
   },
@@ -805,7 +879,7 @@ const styles = {
     display: "grid",
     gridTemplateRows: "minmax(0, 1fr) auto",
     minHeight: 0,
-    minWidth: "15rem",
+    minWidth: `${schemaMinWidthRem}rem`,
     overflow: "hidden",
   },
   schemaTree: { padding: "0.5rem" },
@@ -816,13 +890,14 @@ const styles = {
   mainArea: {
     display: "grid",
     background: "var(--dn-color-surface-raised)",
-    gridTemplateRows: "minmax(min-content, 1fr) auto auto",
+    gridTemplateRows: "minmax(min-content, 1fr) 1px auto",
     minHeight: 0,
     overflowY: "auto",
   },
   queryPanel: {
     minHeight: 0,
-    overflow: "hidden",
+    overflowX: "hidden",
+    overflowY: "auto",
     paddingBlock: 0,
   },
   queryBuilder: {
@@ -858,7 +933,6 @@ const styles = {
     borderBlockStart: "1px solid var(--dn-color-border-strong)",
   },
   tablePanel: {
-    alignSelf: "start",
     maxHeight: "100%",
     minHeight: 0,
     overflow: "hidden",
@@ -874,7 +948,7 @@ const styles = {
   pagination: { alignSelf: "center", flexShrink: 0, width: "max-content" },
   recordInspector: {
     minHeight: 0,
-    minWidth: "17rem",
+    minWidth: `${inspectorMinWidthRem}rem`,
     overflow: "hidden",
   },
   inspectorPanel: {

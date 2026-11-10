@@ -25,7 +25,10 @@ import {
   Share2,
   Star,
 } from "lucide-react";
+import { ExampleResizeRail } from "./ExampleResizeRail";
+import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import "./company-wiki.css";
+import { useId, type CSSProperties } from "react";
 import "./example-app-root.css";
 
 const onboardingTitle = "New hire onboarding";
@@ -97,6 +100,8 @@ const wikiPages: TreeItem[] = [
 ];
 
 export default function CompanyWikiExample() {
+  const sidebarId = useId();
+  const [{ sidebar }, setPaneSize] = useExamplePaneSizes("company-wiki");
   return (
     <View
       aria-label="Company wiki example"
@@ -107,6 +112,12 @@ export default function CompanyWikiExample() {
       padding={false}
     >
       <View
+        style={
+          {
+            "--wiki-sidebar-width":
+              sidebar === undefined ? undefined : `${sidebar}px`,
+          } as CSSProperties
+        }
         className="company-wiki-workspace"
         layout="grid"
         gap="none"
@@ -115,6 +126,7 @@ export default function CompanyWikiExample() {
         <View
           border="none"
           role="complementary"
+          id={sidebarId}
           aria-label="Wiki sidebar"
           className="company-wiki-sidebar"
           depth={-1}
@@ -254,6 +266,15 @@ export default function CompanyWikiExample() {
             </View>
           </View>
         </View>
+        <ExampleResizeRail
+          label="Resize wiki sidebar"
+          controls={sidebarId}
+          orientation="vertical"
+          controlledSide="before"
+          minRem={12}
+          otherMinRem={23}
+          onResize={(width) => setPaneSize("sidebar", width)}
+        />
         <View
           className="company-wiki-main"
           role="main"
