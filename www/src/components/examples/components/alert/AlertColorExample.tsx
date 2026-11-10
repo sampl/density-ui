@@ -1,14 +1,7 @@
 import { Alert, View } from "density-ui/react";
 
 const colors = ["destructive", "warning", "success"] as const;
-const emphases = [
-  "primary",
-  "secondary",
-  "outline",
-  "ghost-primary",
-  "ghost-secondary",
-  "ghost-tertiary",
-] as const;
+const emphases = ["primary", "secondary", "tertiary"] as const;
 
 export default function AlertColorExample() {
   return (
@@ -17,7 +10,7 @@ export default function AlertColorExample() {
         align="center"
         gap="md"
         layout="grid"
-        style={{ gridTemplateColumns: "7rem repeat(6, minmax(0, 1fr))" }}
+        style={{ gridTemplateColumns: "7rem repeat(3, minmax(0, 1fr))" }}
       >
         <span />
         {emphases.map((emphasis) => (
@@ -32,7 +25,10 @@ export default function AlertColorExample() {
           align="center"
           gap="md"
           layout="grid"
-          style={{ gridTemplateColumns: "7rem repeat(6, minmax(0, 1fr))" }}
+          style={{
+            gridTemplateColumns: "7rem repeat(3, minmax(0, 1fr))",
+            justifyItems: "start",
+          }}
         >
           <span data-dn-size="xs">{color}</span>
           {emphases.map((emphasis) => (

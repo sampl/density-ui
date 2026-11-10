@@ -4,7 +4,8 @@ export default function ViewDismissableExample() {
   return (
     <View aria-label="Dismissable project summary" border="border" depth={1}>
       <Close
-        emphasis="ghost-primary"
+        appearance="ghost"
+        emphasis="primary"
         onClick={() => undefined}
         style={{ alignSelf: "flex-end", flex: "0 0 auto" }}
       />

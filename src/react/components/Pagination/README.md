@@ -6,6 +6,8 @@ Pagination inherits the nearest size scope for its status typography, spacing, a
 
 ## Implementation details
 
+- Choose appearance separately from emphasis.
+
 - `paginationStyle` accepts `textLabel` (the default), `numberList`, and `dots`. The former `showNumbers` prop is removed.
 - Dots show up to ten consecutive pages, with four before and five after the current page where possible, clamped at the ends. Smaller outer dots indicate more pages beyond the visible range. Every visible dot is a button with an accessible page label. Dot centers stay 16px apart while button height follows the current size; navigation arrows retain their normal spacing.
 - `arrowStyle` accepts `prevNext` (the default), `prevNextFirstLast`, and `none`, independently of the page presentation. The former `showFirstLast` prop is removed.

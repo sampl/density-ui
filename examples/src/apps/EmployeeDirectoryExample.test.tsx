@@ -180,7 +180,7 @@ test("active employees use neutral outline badges without row or cell semantic c
   render(<EmployeeDirectoryExample />);
   const row = employeeRow("Maya Chen").closest("tr")!;
   const badge = within(row).getByText("Active");
-  expect(badge.getAttribute("data-dn-emphasis")).toBe("outline");
+  expect(badge.getAttribute("data-dn-appearance")).toBe("outline");
   expect(badge.hasAttribute("data-dn-color")).toBe(false);
   expect(row.hasAttribute("data-dn-color")).toBe(false);
   expect(row.querySelector("td[data-dn-color]")).toBeNull();
@@ -248,7 +248,7 @@ test("profile attributes use the simple table with working copies and illustrati
   expect(within(attributes).getByText("Start date")).toBeTruthy();
   expect(within(attributes).getByText("Emma Thomas")).toBeTruthy();
   const edit = within(attributes).getByRole("button", { name: "Edit email" });
-  expect(edit.getAttribute("data-dn-emphasis")).toBe("ghost-secondary");
+  expect(edit.getAttribute("data-dn-emphasis")).toBe("secondary");
   await user.click(edit);
   expect(screen.queryByRole("dialog")).toBeNull();
   await user.click(
@@ -259,7 +259,7 @@ test("profile attributes use the simple table with working copies and illustrati
     within(attributes)
       .getByRole("button", { name: "Email copied" })
       .getAttribute("data-dn-emphasis"),
-  ).toBe("ghost-secondary");
+  ).toBe("secondary");
   expect(getToast()).toBeUndefined();
   copy.mockRestore();
 });
@@ -326,7 +326,7 @@ test("clicking another employee and pressing Escape keep Maya’s profile visibl
     within(history)
       .getAllByText("Nov 6, 2026")[0]
       .getAttribute("data-dn-emphasis"),
-  ).toBe("ghost-tertiary");
+  ).toBe("tertiary");
 });
 
 test("the employee directory brand and navigation retain only the requested rail controls", () => {

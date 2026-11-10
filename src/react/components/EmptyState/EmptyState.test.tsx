@@ -44,7 +44,7 @@ describe("EmptyState", () => {
     expect(screen.getByText("State subtitle")).toBeTruthy();
     expect(screen.queryByText("Legacy description")).toBeNull();
   });
-  it("defaults both text lines to ghost-tertiary without changing the action", () => {
+  it("defaults both text lines to tertiary without changing the action", () => {
     render(
       <EmptyState
         title="No employees"
@@ -54,10 +54,10 @@ describe("EmptyState", () => {
     );
     expect(
       screen.getByText("No employees").getAttribute("data-dn-emphasis"),
-    ).toBe("ghost-tertiary");
+    ).toBe("tertiary");
     expect(
       screen.getByText("Try another search.").getAttribute("data-dn-emphasis"),
-    ).toBe("ghost-tertiary");
+    ).toBe("tertiary");
     expect(
       screen
         .getByRole("button", { name: "Clear search" })
@@ -65,12 +65,7 @@ describe("EmptyState", () => {
     ).toBe("secondary");
   });
 
-  it.each([
-    "primary",
-    "secondary",
-    "ghost-secondary",
-    "ghost-tertiary",
-  ] as const)(
+  it.each(["primary", "secondary", "secondary", "tertiary"] as const)(
     "overrides both text lines with %s while retaining title typography and the independent action",
     (emphasis) => {
       render(

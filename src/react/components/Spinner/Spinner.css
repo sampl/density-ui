@@ -28,14 +28,11 @@
   color: var(--dn-color-text);
 }
 
-.dn-base-ui-spinner:is(
-  [data-dn-emphasis="secondary"],
-  [data-dn-emphasis="ghost-secondary"]
-) {
+.dn-base-ui-spinner[data-dn-emphasis="secondary"] {
   color: var(--dn-color-text-secondary);
 }
 
-.dn-base-ui-spinner[data-dn-emphasis="ghost-tertiary"] {
+.dn-base-ui-spinner[data-dn-emphasis="tertiary"] {
   color: var(--dn-color-text-tertiary);
 }
 

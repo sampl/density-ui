@@ -37,28 +37,32 @@ export default function ComboboxEmphasisExample() {
         value={selectedItems.outline ?? items[0]}
         onValueChange={(item) => updateSelectedItem("outline", item)}
         items={items}
-        emphasis="outline"
+        appearance="outline"
+        emphasis="primary"
         placeholder="Search"
       />
       <Combobox
         value={selectedItems.ghostPrimary ?? items[0]}
         onValueChange={(item) => updateSelectedItem("ghostPrimary", item)}
         items={items}
-        emphasis="ghost-primary"
+        appearance="ghost"
+        emphasis="primary"
         placeholder="Search"
       />
       <Combobox
         value={selectedItems.ghostSecondary ?? items[0]}
         onValueChange={(item) => updateSelectedItem("ghostSecondary", item)}
         items={items}
-        emphasis="ghost-secondary"
+        appearance="ghost"
+        emphasis="secondary"
         placeholder="Search"
       />
       <Combobox
         value={selectedItems.ghostTertiary ?? items[0]}
         onValueChange={(item) => updateSelectedItem("ghostTertiary", item)}
         items={items}
-        emphasis="ghost-tertiary"
+        appearance="ghost"
+        emphasis="tertiary"
         placeholder="Search"
       />
     </View>

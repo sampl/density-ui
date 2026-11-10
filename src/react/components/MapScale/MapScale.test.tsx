@@ -41,14 +41,14 @@ describe("MapScale", () => {
   it("accepts local size and emphasis while leaving omitted scopes to the parent", () => {
     render(
       <>
-        <MapScale metersPerPixel={2} size="lg" emphasis="ghost-secondary" />
+        <MapScale metersPerPixel={2} size="lg" emphasis="secondary" />
         <MapScale metersPerPixel={1} />
       </>,
     );
 
     const explicit = screen.getByRole("img", { name: "Map scale, 200 m" });
     expect(explicit.getAttribute("data-dn-size")).toBe("lg");
-    expect(explicit.getAttribute("data-dn-emphasis")).toBe("ghost-secondary");
+    expect(explicit.getAttribute("data-dn-emphasis")).toBe("secondary");
 
     const inherited = screen.getByRole("img", { name: "Map scale, 100 m" });
     expect(inherited.hasAttribute("data-dn-size")).toBe(false);

@@ -125,6 +125,7 @@ function TreeRows(props: {
           <div
             className="dn-base-ui-tree-row"
             data-dn-clickable=""
+            data-dn-appearance="ghost"
             data-dn-emphasis={emphasis}
             data-dn-size={size}
             data-dn-depth={item.depth}
@@ -226,7 +227,7 @@ export const Tree = React.forwardRef<HTMLDivElement, TreeProps>(
       onExpandedIdsChange,
       rowStyle,
       rowPadding = "md",
-      emphasis = "ghost-primary",
+      emphasis = "primary",
       showChildHairline,
       size,
       className,

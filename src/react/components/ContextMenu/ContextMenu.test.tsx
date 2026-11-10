@@ -62,7 +62,7 @@ describe("ContextMenu", () => {
       true,
     );
     expect(rename.hasAttribute("data-dn-clickable")).toBe(true);
-    expect(rename.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
+    expect(rename.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(rename.hasAttribute("data-dn-color")).toBe(false);
     expect(
       menu.querySelector(".dn-base-ui-context-menu-separator"),
@@ -81,7 +81,7 @@ describe("ContextMenu", () => {
       screen
         .getByRole("menuitem", { name: "Delete" })
         .getAttribute("data-dn-emphasis"),
-    ).toBe("ghost-primary");
+    ).toBe("primary");
   });
 
   it("renders start and end slots at the parent size and highlights keyboard navigation", async () => {

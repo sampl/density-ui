@@ -142,7 +142,7 @@ function MarketNews() {
           <Text as="h2" title>
             {featuredArticle.headline}
           </Text>
-          <Text emphasis="ghost-tertiary">
+          <Text emphasis="tertiary">
             {featuredArticle.source} ·{" "}
             {formatNewsAge(featuredArticle.minutesAgo)}
           </Text>
@@ -254,10 +254,20 @@ export default function StockTradingExample() {
             gap="md"
             padding={false}
           >
-            <Button type="button" size="sm" emphasis="ghost-primary">
+            <Button
+              type="button"
+              size="sm"
+              appearance="ghost"
+              emphasis="primary"
+            >
               Export
             </Button>
-            <Button type="button" size="sm" emphasis="ghost-primary">
+            <Button
+              type="button"
+              size="sm"
+              appearance="ghost"
+              emphasis="primary"
+            >
               Deposit
             </Button>
             <Button type="button" size="sm" emphasis="primary">
@@ -357,10 +367,18 @@ export default function StockTradingExample() {
                     </Text>
                   </View>
                   <ButtonGroup aria-label="Aster Labs orders" size="sm">
-                    <Button type="button" emphasis="outline">
+                    <Button
+                      type="button"
+                      appearance="outline"
+                      emphasis="primary"
+                    >
                       Buy
                     </Button>
-                    <Button type="button" emphasis="outline">
+                    <Button
+                      type="button"
+                      appearance="outline"
+                      emphasis="primary"
+                    >
                       Sell
                     </Button>
                   </ButtonGroup>
@@ -421,7 +439,7 @@ export default function StockTradingExample() {
           <MarketNews />
         </View>
       </View>
-      <View depth={0} padding={false} border="border" emphasis="ghost-tertiary">
+      <View depth={0} padding={false} border="border" emphasis="tertiary">
         <Toolbar
           aria-label="Trading status"
           className="stock-trading-toolbar"

@@ -1,13 +1,10 @@
 import { Button, View } from "density-ui/react";
 
 const colors = ["destructive", "warning", "success"] as const;
-const emphases = [
-  "primary",
-  "secondary",
-  "outline",
-  "ghost-primary",
-  "ghost-secondary",
-  "ghost-tertiary",
+const treatments = [
+  { appearance: "filled", emphasis: "primary" },
+  { appearance: "filled", emphasis: "secondary" },
+  { appearance: "outline", emphasis: "primary" },
 ] as const;
 
 export default function ButtonColorExample() {
@@ -17,12 +14,12 @@ export default function ButtonColorExample() {
         align="center"
         gap="md"
         layout="grid"
-        style={{ gridTemplateColumns: "7rem repeat(6, minmax(0, 1fr))" }}
+        style={{ gridTemplateColumns: "7rem repeat(3, minmax(0, 1fr))" }}
       >
         <span />
-        {emphases.map((emphasis) => (
-          <span key={emphasis} data-dn-size="xs">
-            {emphasis}
+        {treatments.map(({ appearance, emphasis }) => (
+          <span key={`${appearance}-${emphasis}`} data-dn-size="xs">
+            {emphasis} {appearance}
           </span>
         ))}
       </View>
@@ -32,14 +29,15 @@ export default function ButtonColorExample() {
           align="center"
           gap="md"
           layout="grid"
-          style={{ gridTemplateColumns: "7rem repeat(6, minmax(0, 1fr))" }}
+          style={{ gridTemplateColumns: "7rem repeat(3, minmax(0, 1fr))" }}
         >
           <span data-dn-size="xs">{color}</span>
-          {emphases.map((emphasis) => (
+          {treatments.map(({ appearance, emphasis }) => (
             <Button
+              appearance={appearance}
               color={color}
               emphasis={emphasis}
-              key={emphasis}
+              key={`${appearance}-${emphasis}`}
               type="button"
             >
               Action

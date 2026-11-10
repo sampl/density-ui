@@ -25,13 +25,14 @@ describe("ChatInput", () => {
     ).toBe("0.5rem");
   });
 
-  it("passes emphasis to the composer wrapper", () => {
+  it("passes appearance and emphasis to the composer wrapper", () => {
     const { container } = render(
-      <ChatInput aria-label="Message" emphasis="ghost-primary" />,
+      <ChatInput aria-label="Message" appearance="ghost" emphasis="primary" />,
     );
 
     const composer = container.firstElementChild as HTMLElement;
-    expect(composer.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
+    expect(composer.getAttribute("data-dn-emphasis")).toBe("primary");
+    expect(composer.dataset.dnAppearance).toBe("ghost");
     expect(composer.hasAttribute("data-dn-typable")).toBe(true);
     expect(composer.getAttribute("data-dn-padding")).toBeNull();
   });
@@ -70,8 +71,18 @@ describe("ChatInput", () => {
     );
   });
 
-  it("passes submit emphasis to the send button", () => {
-    render(<ChatInput aria-label="Message" submitEmphasis="secondary" />);
+  it("passes submit appearance and emphasis to the send button", () => {
+    render(
+      <ChatInput
+        aria-label="Message"
+        appearance="outline"
+        submitAppearance="ghost"
+        submitEmphasis="secondary"
+      />,
+    );
+    expect(
+      screen.getByRole("button", { name: "Send message" }).dataset.dnAppearance,
+    ).toBe("ghost");
 
     expect(
       screen

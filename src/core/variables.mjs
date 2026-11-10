@@ -49,6 +49,15 @@ const internalSizeVariables = internalSizeTokenNames.map((name) =>
 );
 
 const internalTokenVariables = [
+  ...["primary-strength", "muted-foreground"].map((name) =>
+    createVariable({
+      name: `--dn-emphasis-${name}`,
+      category: "Emphasis aliases",
+      description: `Internal inherited emphasis alias for ${name.replaceAll("-", " ")}.`,
+      owner: "src/core/styles/emphasis.css",
+      visibility: "internal",
+    }),
+  ),
   ...["current", "step-down"].map((context) =>
     createVariable({
       name: `--dn-color-text-${context}`,
@@ -145,6 +154,14 @@ const clickableAliases = clickableAliasStates.flatMap((state) =>
   ),
 );
 
+const clickableGhostForeground = createVariable({
+  name: "--dn-clickable-ghost-tier-foreground",
+  category: "Button aliases",
+  description: "Internal foreground alias for the current ghost emphasis.",
+  owner: "src/core/styles/clickable.css",
+  visibility: "internal",
+});
+
 const typableAliases = ["", "normal-", "focus-", "disabled-"].flatMap((state) =>
   ["background", "border", "foreground"].map((channel) =>
     createVariable({
@@ -162,6 +179,7 @@ export const densityVariables = Object.freeze([
   ...internalSizeVariables,
   ...internalTokenVariables,
   ...clickableAliases,
+  clickableGhostForeground,
   ...typableAliases,
 ]);
 

@@ -42,10 +42,7 @@
 }
 
 /* Filled emphasis foregrounds assume a filled surface; dots have no button surface. */
-.dn-base-ui-pagination__dot-button:is(
-  [data-dn-emphasis="primary"],
-  [data-dn-emphasis="secondary"]
-) {
+.dn-base-ui-pagination__dot-button[data-dn-appearance="filled"] {
   color: var(--dn-color-text);
 }
 

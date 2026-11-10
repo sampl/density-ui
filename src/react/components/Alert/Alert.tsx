@@ -36,6 +36,7 @@ export function Alert({
     <div
       className="dn-base-ui-alert"
       data-dn-color={color}
+      data-dn-semantic-surface=""
       data-dn-emphasis={emphasis}
       data-dn-size={size}
       role="status"
@@ -50,7 +51,8 @@ export function Alert({
       {dismissable && (
         <Close
           className="dn-base-ui-alert__dismiss"
-          emphasis="ghost-primary"
+          appearance="ghost"
+          emphasis="primary"
           onClick={() => onOpenChange?.(false)}
         />
       )}

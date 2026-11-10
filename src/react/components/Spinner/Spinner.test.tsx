@@ -8,9 +8,9 @@ describe("Spinner", () => {
     expect(container.firstElementChild?.hasAttribute("data-dn-emphasis")).toBe(
       false,
     );
-    rerender(<Spinner emphasis="ghost-tertiary" />);
+    rerender(<Spinner emphasis="tertiary" />);
     expect(container.firstElementChild?.getAttribute("data-dn-emphasis")).toBe(
-      "ghost-tertiary",
+      "tertiary",
     );
   });
   it("is hidden from assistive technology when unlabeled", () => {

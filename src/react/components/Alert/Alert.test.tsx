@@ -164,19 +164,17 @@ describe("Alert", () => {
     expect(screen.getByRole("status").getAttribute("data-dn-size")).toBe("lg");
   });
 
-  it("renders a semantic status color", () => {
+  it("renders a semantic status color and emphasis", () => {
     render(
-      <Alert color="success" emphasis="outline">
+      <Alert color="success" emphasis="primary">
         Saved
       </Alert>,
     );
 
-    expect(screen.getByRole("status").getAttribute("data-dn-color")).toBe(
-      "success",
-    );
-    expect(screen.getByRole("status").getAttribute("data-dn-emphasis")).toBe(
-      "outline",
-    );
+    const alert = screen.getByRole("status");
+    expect(alert.getAttribute("data-dn-color")).toBe("success");
+    expect(alert.getAttribute("data-dn-emphasis")).toBe("primary");
+    expect(alert.hasAttribute("data-dn-appearance")).toBe(false);
   });
 
   it("uses shared semantic surface aliases for colored emphasis treatments", () => {
@@ -192,7 +190,7 @@ describe("Alert", () => {
 
   it("inherits emphasis unless an alert sets it explicitly", () => {
     const { rerender } = render(
-      <div data-dn-emphasis="ghost-primary">
+      <div data-dn-emphasis="primary">
         <Alert>Message</Alert>
       </div>,
     );
@@ -202,7 +200,7 @@ describe("Alert", () => {
     );
 
     rerender(
-      <div data-dn-emphasis="ghost-primary">
+      <div data-dn-emphasis="primary">
         <Alert emphasis="secondary">Message</Alert>
       </div>,
     );

@@ -169,11 +169,9 @@ describe("Breadcrumb", () => {
   });
 
   it("sets the requested text emphasis on the trail", () => {
-    render(
-      <Breadcrumb items={[{ label: "Current" }]} emphasis="ghost-tertiary" />,
-    );
+    render(<Breadcrumb items={[{ label: "Current" }]} emphasis="tertiary" />);
     expect(screen.getByRole("list").getAttribute("data-dn-emphasis")).toBe(
-      "ghost-tertiary",
+      "tertiary",
     );
   });
 

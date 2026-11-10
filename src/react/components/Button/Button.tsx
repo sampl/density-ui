@@ -2,6 +2,7 @@ import * as React from "react";
 import { Button as BaseButton } from "@base-ui/react/button";
 import type { ButtonProps as BaseButtonProps } from "@base-ui/react/button";
 import type {
+  DensityAppearance,
   DensityColor,
   DensityEmphasis,
   DensityHoverVisibility,
@@ -14,6 +15,7 @@ import "./Button.css";
 import { Spinner } from "../Spinner/Spinner";
 import { ChevronRight } from "../../shared/icons/ChevronRight";
 
+export type ButtonAppearance = DensityAppearance;
 export type ButtonEmphasis = DensityEmphasis;
 export type ButtonColor = DensityColor;
 export type ButtonRadius = DensityRadius;
@@ -22,6 +24,7 @@ export type ButtonHoverVisibility = DensityHoverVisibility;
 export type ButtonPadding = DensityPadding;
 
 export type ButtonProps = BaseButtonProps & {
+  appearance?: ButtonAppearance;
   color?: ButtonColor;
   emphasis?: ButtonEmphasis;
   size?: ButtonSize;
@@ -39,6 +42,7 @@ export const Button = React.forwardRef<
   ButtonProps
 >((props, ref) => {
   const {
+    appearance,
     color,
     emphasis,
     size,
@@ -78,6 +82,7 @@ export const Button = React.forwardRef<
     <BaseButton
       ref={ref}
       className={["dn-base-ui-button", className].filter(Boolean).join(" ")}
+      data-dn-appearance={appearance}
       data-dn-color={color}
       data-dn-emphasis={emphasis}
       data-dn-clickable=""
@@ -95,7 +100,7 @@ export const Button = React.forwardRef<
       disabled={disabled || working}
       aria-busy={working ? true : ariaBusy}
     >
-      {working && <Spinner emphasis="ghost-tertiary" />}
+      {working && <Spinner emphasis="tertiary" />}
       {working && square ? (
         // Keep the original accessible name while the spinner occupies the square.
         <span className="dn-base-ui-button-working-content">{children}</span>

@@ -5,13 +5,14 @@ import { Badge, Content, Timeline } from "./index";
 describe("Density primitives", () => {
   it("renders Badge presentation attributes", () => {
     render(
-      <Badge emphasis="outline" size="xs">
+      <Badge appearance="outline" emphasis="primary" size="xs">
         Review
       </Badge>,
     );
 
     const badge = screen.getByText("Review");
-    expect(badge.getAttribute("data-dn-emphasis")).toBe("outline");
+    expect(badge.getAttribute("data-dn-appearance")).toBe("outline");
+    expect(badge.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(badge.getAttribute("data-dn-size")).toBe("xs");
   });
 

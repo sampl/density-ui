@@ -672,7 +672,8 @@ function BoardFilters() {
               { value: "all", label },
               ...options.map((option) => ({ value: option, label: option })),
             ]}
-            emphasis="ghost-tertiary"
+            appearance="ghost"
+            emphasis="tertiary"
           />
         ))}
       </View>
@@ -705,7 +706,7 @@ function BoardFilters() {
 
 function SidebarItems({
   items,
-  emphasis = "ghost-secondary",
+  emphasis = "secondary",
 }: {
   items: SidebarItem[];
   emphasis?: ListItemEmphasis;
@@ -758,7 +759,7 @@ function WorkspaceSidebar({ id }: { id: string }) {
               role="group"
               aria-label={name}
             >
-              <Text size="xs" title emphasis="ghost-tertiary">
+              <Text size="xs" title emphasis="tertiary">
                 {name}
               </Text>
               <View gap="none" padding={false}>
@@ -769,7 +770,7 @@ function WorkspaceSidebar({ id }: { id: string }) {
         </View>
       </ScrollArea>
       <View role="group" aria-label="Sidebar footer" gap="none">
-        <SidebarItems items={sidebarFooterItems} emphasis="ghost-tertiary" />
+        <SidebarItems items={sidebarFooterItems} emphasis="tertiary" />
       </View>
     </View>
   );
@@ -837,13 +838,14 @@ function IssueCard({ issue }: { issue: Issue }) {
           gap="2xs"
           padding={false}
         >
-          <Text size="xs" emphasis="ghost-tertiary">
+          <Text size="xs" emphasis="tertiary">
             {issue.points} pts
           </Text>
           {issue.comments !== undefined && (
             <Badge
               size="xs"
-              emphasis="ghost-tertiary"
+              appearance="ghost"
+              emphasis="tertiary"
               aria-label={`${issue.comments} comments`}
             >
               <MessageSquare aria-hidden="true" />
@@ -899,10 +901,10 @@ function BoardColumn({ column, cards }: { column: Column; cards: Issue[] }) {
         orientation="horizontal"
         justify="between"
       >
-        <Text size="xs" emphasis="ghost-tertiary">
+        <Text size="xs" emphasis="tertiary">
           {cards.length} issues
         </Text>
-        <Text size="xs" emphasis="ghost-tertiary">
+        <Text size="xs" emphasis="tertiary">
           {points} points
         </Text>
       </View>

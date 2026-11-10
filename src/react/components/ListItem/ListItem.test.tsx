@@ -68,19 +68,20 @@ describe("ListItem", () => {
     },
   );
 
-  it("limits typed emphasis props to ghost treatments", () => {
+  it("supports the three shared emphasis tiers", () => {
     expectTypeOf<ListItemProps["emphasis"]>().toEqualTypeOf<
-      "ghost-primary" | "ghost-secondary" | "ghost-tertiary" | undefined
+      "primary" | "secondary" | "tertiary" | undefined
     >();
+    expectTypeOf<
+      "appearance" extends keyof ListItemProps ? true : false
+    >().toEqualTypeOf<false>();
   });
 
   it("sets explicit presentation props without leaking them to the DOM", () => {
-    render(
-      <ListItem title="Scoped row" emphasis="ghost-secondary" depth={0} />,
-    );
+    render(<ListItem title="Scoped row" emphasis="secondary" depth={0} />);
 
     const item = screen.getByRole("button", { name: "Scoped row" });
-    expect(item.getAttribute("data-dn-emphasis")).toBe("ghost-secondary");
+    expect(item.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(item.getAttribute("data-dn-depth")).toBe("0");
     expect(item.hasAttribute("emphasis")).toBe(false);
     expect(item.hasAttribute("depth")).toBe(false);
@@ -104,7 +105,7 @@ describe("ListItem", () => {
     render(
       <ListItem
         title="Explicit row"
-        emphasis="ghost-tertiary"
+        emphasis="tertiary"
         depth={0}
         data-dn-emphasis="secondary"
         data-dn-depth="-1"
@@ -112,18 +113,19 @@ describe("ListItem", () => {
     );
 
     const item = screen.getByRole("button", { name: "Explicit row" });
-    expect(item.getAttribute("data-dn-emphasis")).toBe("ghost-tertiary");
+    expect(item.getAttribute("data-dn-emphasis")).toBe("tertiary");
     expect(item.getAttribute("data-dn-depth")).toBe("0");
   });
 
-  it("renders a button-like clickable row with the default ghost-primary presentation", () => {
+  it("renders a button-like clickable row with the default primary presentation", () => {
     render(<ListItem title="Default row" />);
 
     const item = screen.getByRole("button", { name: "Default row" });
 
     expect(item.tagName).toBe("BUTTON");
     expect(item.getAttribute("data-dn-clickable")).toBe("");
-    expect(item.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
+    expect(item.getAttribute("data-dn-appearance")).toBe("ghost");
+    expect(item.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(item.getAttribute("data-dn-radius")).toBe("sm");
     expect(item.hasAttribute("data-dn-depth")).toBe(false);
   });
@@ -145,7 +147,7 @@ describe("ListItem", () => {
     });
     expect(item.hasAttribute("data-dn-clickable")).toBe(true);
     expect(item.getAttribute("data-dn-radius")).toBe("sm");
-    expect(item.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
+    expect(item.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(item.getAttribute("data-dn-active")).toBe("");
     expect(item.getAttribute("data-dn-size")).toBe("lg");
     expect(item.classList.contains("dn-base-ui-list-item-has-subtitle")).toBe(
@@ -229,7 +231,7 @@ describe("ListItem", () => {
     expect(subtitle.hasAttribute("data-dn-size")).toBe(false);
   });
 
-  it("lets explicit ListItem emphasis override the ghost-primary default", () => {
+  it("lets explicit ListItem emphasis override the primary default", () => {
     render(<ListItem title="Explicit" data-dn-emphasis="secondary" />);
 
     expect(

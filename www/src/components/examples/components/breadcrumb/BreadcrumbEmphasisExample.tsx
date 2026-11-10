@@ -11,8 +11,8 @@ export default function BreadcrumbEmphasisExample() {
     <View align="start" gap="md" padding={false}>
       <Breadcrumb items={items} emphasis="primary" />
       <Breadcrumb items={items} emphasis="secondary" />
-      <Breadcrumb items={items} emphasis="ghost-secondary" />
-      <Breadcrumb items={items} emphasis="ghost-tertiary" />
+      <Breadcrumb items={items} emphasis="secondary" />
+      <Breadcrumb items={items} emphasis="tertiary" />
     </View>
   );
 }

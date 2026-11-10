@@ -161,7 +161,7 @@ describe("Popover", () => {
     );
     expect(closeButton.classList.contains("dn-base-ui-button")).toBe(true);
     expect(closeButton.getAttribute("data-dn-clickable")).toBe("");
-    expect(closeButton.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
+    expect(closeButton.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(closeButton.getAttribute("data-dn-radius")).toBe("sm");
 
     await user.click(closeButton);

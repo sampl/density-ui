@@ -10,7 +10,7 @@ export function ExampleContextMeter({ percent }: { percent: number }) {
         <MeterRadial
           aria-label="Context window usage"
           className="example-context-meter"
-          emphasis="ghost-tertiary"
+          emphasis="tertiary"
           size="2xs"
           tabIndex={0}
           value={percent}

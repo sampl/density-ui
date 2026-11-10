@@ -4,7 +4,7 @@ export default function DrawerTriggerExample() {
   return (
     <Drawer
       trigger={
-        <Button type="button" emphasis="outline">
+        <Button type="button" appearance="outline" emphasis="primary">
           Show filters
         </Button>
       }

@@ -43,7 +43,8 @@ export default function SiteThemeToggle() {
   return (
     <ToggleGroup
       aria-label="Site appearance"
-      emphasis="outline"
+      appearance="outline"
+      emphasis="primary"
       items={items}
       value={[preference]}
       onValueChange={([next]) => {

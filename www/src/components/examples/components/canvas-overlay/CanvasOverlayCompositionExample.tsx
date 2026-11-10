@@ -34,7 +34,8 @@ export default function CanvasOverlayCompositionExample() {
                 }}
               />
               <Button
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
                 onClick={() => setLayer("streets")}
               >
                 Reset

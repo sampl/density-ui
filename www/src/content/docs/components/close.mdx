@@ -7,6 +7,8 @@ import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro"
 
 import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import CloseAppearanceExample from "@/components/examples/components/close/CloseAppearanceExample";
+import closeAppearanceExampleCode from "@/components/examples/components/close/CloseAppearanceExample.tsx?raw";
 import CloseExample from "@/components/examples/components/close/CloseExample";
 import CloseShapeExample from "@/components/examples/components/close/CloseShapeExample";
 import CloseSizeExample from "@/components/examples/components/close/CloseSizeExample";
@@ -49,6 +51,16 @@ Close is round by default. Set `radius="none"` for square corners.
 </InteractiveExampleWrapper>
 
 <CodeBlock code={closeShapeExampleCode} />
+
+## Appearance and emphasis
+
+Close uses the same appearance and emphasis as [Button](/docs/components/button/#appearance-and-emphasis).
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CloseAppearanceExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={closeAppearanceExampleCode} />
 
 </Fragment>
 <Fragment slot="api">

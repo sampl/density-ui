@@ -195,7 +195,8 @@ export function Gallery() {
                   trigger={
                     <Button
                       aria-label="Jump to a component"
-                      emphasis="ghost-primary"
+                      appearance="ghost"
+                      emphasis="primary"
                       onClick={() => setIsCommandOpen(true)}
                       size="sm"
                       square

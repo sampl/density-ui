@@ -1,6 +1,10 @@
 import * as React from "react";
 import { NumberField } from "@base-ui/react/number-field";
-import type { DensityEmphasis, DensitySize } from "../../../core/index";
+import type {
+  DensityAppearance,
+  DensityEmphasis,
+  DensitySize,
+} from "../../../core/index";
 import { InputFrame } from "../../shared/InputFrame";
 import { Field, type FieldOrientation } from "../Field/Field";
 
@@ -22,6 +26,7 @@ export type NumberInputProps = React.AriaAttributes & {
   hint?: React.ReactNode;
   errorMessage?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
+  appearance?: DensityAppearance;
   emphasis?: DensityEmphasis;
   size?: DensitySize;
   childrenStart?: React.ReactNode;
@@ -49,6 +54,7 @@ const NumberInputControl = React.forwardRef<
     name,
     form,
     id,
+    appearance,
     emphasis,
     size,
     childrenStart,
@@ -73,6 +79,7 @@ const NumberInputControl = React.forwardRef<
       <InputFrame
         childrenStart={childrenStart}
         childrenEnd={childrenEnd}
+        appearance={appearance}
         emphasis={emphasis}
         size={size}
       >

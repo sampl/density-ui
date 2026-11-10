@@ -52,7 +52,8 @@ export function EmptyAndErrorStatePresentation({
       )}
       {action && (
         <Button
-          emphasis={error ? "ghost-tertiary" : "secondary"}
+          appearance={error ? "outline" : "filled"}
+          emphasis={error ? "tertiary" : "secondary"}
           color={error ? "destructive" : undefined}
           disabled={action.disabled}
           onClick={action.onClick}

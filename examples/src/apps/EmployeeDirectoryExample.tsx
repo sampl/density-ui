@@ -105,7 +105,8 @@ function ProfileCopyButton({
   return (
     <Button
       size="sm"
-      emphasis="ghost-secondary"
+      appearance="ghost"
+      emphasis="secondary"
       square
       aria-label={copied ? `${label} copied` : `Copy ${label.toLowerCase()}`}
       onClick={copy}
@@ -149,7 +150,7 @@ function ProfileAttributes({
         },
       ]}
       rows={profileFields.map(({ key, label }) => ({
-        attribute: <Text emphasis="ghost-secondary">{label}</Text>,
+        attribute: <Text emphasis="secondary">{label}</Text>,
         value: (
           <Text className="employee-directory-profile-value">
             {key === "apps"
@@ -174,7 +175,8 @@ function ProfileAttributes({
             />
             <Button
               size="sm"
-              emphasis="ghost-secondary"
+              appearance="ghost"
+              emphasis="secondary"
               square
               aria-label={`Edit ${label.toLowerCase()}`}
             >
@@ -872,11 +874,9 @@ function employeeHistory(employee: Employee): TimelineItem[] {
     ...item,
     title: <Text emphasis="secondary">{item.title}</Text>,
     detail: item.detail ? (
-      <Text emphasis="ghost-tertiary">{item.detail}</Text>
+      <Text emphasis="tertiary">{item.detail}</Text>
     ) : undefined,
-    meta: item.meta ? (
-      <Text emphasis="ghost-tertiary">{item.meta}</Text>
-    ) : undefined,
+    meta: item.meta ? <Text emphasis="tertiary">{item.meta}</Text> : undefined,
   }));
 }
 
@@ -948,7 +948,7 @@ export default function EmployeeDirectoryExample() {
           />
           <View padding={false} gap="none">
             <Text size="sm">{employee.name}</Text>
-            <Text emphasis="ghost-secondary" size="sm">
+            <Text emphasis="secondary" size="sm">
               {employee.title}
             </Text>
           </View>
@@ -984,7 +984,8 @@ export default function EmployeeDirectoryExample() {
       cell: (employee) => (
         <Badge
           color={statusColor(employee.status)}
-          emphasis={employee.status === "Active" ? "outline" : undefined}
+          appearance={employee.status === "Active" ? "outline" : undefined}
+          emphasis={employee.status === "Active" ? "primary" : undefined}
         >
           {employee.status}
         </Badge>
@@ -1013,7 +1014,8 @@ export default function EmployeeDirectoryExample() {
             trigger={
               <Button
                 aria-label={`Actions for ${employee.name}`}
-                emphasis="ghost-tertiary"
+                appearance="ghost"
+                emphasis="tertiary"
                 square
               >
                 <Ellipsis size={16} aria-hidden="true" />
@@ -1068,7 +1070,12 @@ export default function EmployeeDirectoryExample() {
           gap="md"
           padding={false}
         >
-          <Button aria-label="Notifications" square emphasis="ghost-tertiary">
+          <Button
+            aria-label="Notifications"
+            square
+            appearance="ghost"
+            emphasis="tertiary"
+          >
             <Bell size={16} aria-hidden="true" />
           </Button>
           <Avatar
@@ -1098,7 +1105,8 @@ export default function EmployeeDirectoryExample() {
             selected
             size="xl"
             square
-            emphasis="ghost-primary"
+            appearance="ghost"
+            emphasis="primary"
           >
             <Users size={20} aria-hidden="true" />
           </Button>
@@ -1107,7 +1115,8 @@ export default function EmployeeDirectoryExample() {
             title="Organization"
             size="xl"
             square
-            emphasis="ghost-primary"
+            appearance="ghost"
+            emphasis="primary"
           >
             <Building2 size={20} aria-hidden="true" />
           </Button>
@@ -1116,7 +1125,8 @@ export default function EmployeeDirectoryExample() {
             title="Applications"
             size="xl"
             square
-            emphasis="ghost-primary"
+            appearance="ghost"
+            emphasis="primary"
           >
             <AppWindow size={20} aria-hidden="true" />
           </Button>
@@ -1125,7 +1135,8 @@ export default function EmployeeDirectoryExample() {
             title="Access"
             size="xl"
             square
-            emphasis="ghost-primary"
+            appearance="ghost"
+            emphasis="primary"
           >
             <KeyRound size={20} aria-hidden="true" />
           </Button>
@@ -1134,7 +1145,8 @@ export default function EmployeeDirectoryExample() {
             title="Security"
             size="xl"
             square
-            emphasis="ghost-primary"
+            appearance="ghost"
+            emphasis="primary"
           >
             <ShieldCheck size={20} aria-hidden="true" />
           </Button>
@@ -1143,7 +1155,8 @@ export default function EmployeeDirectoryExample() {
             title="Invitations"
             size="xl"
             square
-            emphasis="ghost-primary"
+            appearance="ghost"
+            emphasis="primary"
           >
             <Mail size={20} aria-hidden="true" />
           </Button>
@@ -1152,7 +1165,8 @@ export default function EmployeeDirectoryExample() {
             title="Activity"
             size="xl"
             square
-            emphasis="ghost-primary"
+            appearance="ghost"
+            emphasis="primary"
           >
             <Clock size={20} aria-hidden="true" />
           </Button>
@@ -1162,7 +1176,8 @@ export default function EmployeeDirectoryExample() {
           title="Settings"
           size="xl"
           square
-          emphasis="ghost-primary"
+          appearance="ghost"
+          emphasis="primary"
         >
           <Settings size={20} aria-hidden="true" />
         </Button>
@@ -1311,11 +1326,14 @@ export default function EmployeeDirectoryExample() {
                   <Text as="h2" title size="lg">
                     {profile.name}
                   </Text>
-                  <Text emphasis="ghost-secondary">{profile.title}</Text>
+                  <Text emphasis="secondary">{profile.title}</Text>
                   <Badge
                     color={statusColor(profile.status)}
-                    emphasis={
+                    appearance={
                       profile.status === "Active" ? "outline" : undefined
+                    }
+                    emphasis={
+                      profile.status === "Active" ? "primary" : undefined
                     }
                   >
                     {profile.status}

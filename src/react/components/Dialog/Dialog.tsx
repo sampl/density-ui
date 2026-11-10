@@ -73,7 +73,8 @@ export const Dialog = (props: DialogProps) => {
               render={
                 <Close
                   className="dn-base-ui-dialog-dismiss"
-                  emphasis="ghost-primary"
+                  appearance="ghost"
+                  emphasis="primary"
                   size={size}
                 />
               }
@@ -105,7 +106,11 @@ export const Dialog = (props: DialogProps) => {
                   render={
                     <Button
                       color={action.color}
-                      emphasis={action["emphasis"] ?? "ghost-primary"}
+                      appearance={
+                        action.appearance ??
+                        (action.color || action.emphasis ? "filled" : "ghost")
+                      }
+                      emphasis={action.emphasis ?? "primary"}
                       size={size}
                     />
                   }
@@ -115,7 +120,9 @@ export const Dialog = (props: DialogProps) => {
               ))
             ) : (
               <BaseDialog.Close
-                render={<Button emphasis="ghost-primary" size={size} />}
+                render={
+                  <Button appearance="ghost" emphasis="primary" size={size} />
+                }
               >
                 {closeLabel}
               </BaseDialog.Close>

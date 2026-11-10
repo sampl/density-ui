@@ -31,7 +31,7 @@ export default function CanvasExample() {
             />
           </CanvasOverlay>
           <CanvasOverlay position="bottom-right">
-            <Zoom emphasis="ghost-primary" />
+            <Zoom appearance="ghost" emphasis="primary" />
           </CanvasOverlay>
         </>
       }

@@ -14,13 +14,8 @@ export default function EmptyStateEmphasisExample() {
         subtitle="No matching employees."
       />
       <EmptyState
-        emphasis="ghost-secondary"
-        title="Ghost secondary"
-        subtitle="No matching employees."
-      />
-      <EmptyState
-        emphasis="ghost-tertiary"
-        title="Ghost tertiary"
+        emphasis="tertiary"
+        title="Tertiary"
         subtitle="No matching employees."
       />
     </View>

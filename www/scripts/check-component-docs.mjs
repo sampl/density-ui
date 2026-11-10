@@ -171,6 +171,7 @@ const representativeApiContracts = [
     id: "button",
     name: "Button",
     props: [
+      "appearance",
       "color",
       "emphasis",
       "hoverVisibility",

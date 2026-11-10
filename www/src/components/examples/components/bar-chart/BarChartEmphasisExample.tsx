@@ -27,18 +27,11 @@ export default function BarChartEmphasisExample() {
         title="Secondary"
       />
       <BarChart
-        aria-label="Outline"
+        aria-label="Tertiary"
         data={data}
-        emphasis="outline"
+        emphasis="tertiary"
         height={120}
-        title="Outline"
-      />
-      <BarChart
-        aria-label="Ghost"
-        data={data}
-        emphasis="ghost-primary"
-        height={120}
-        title="Ghost"
+        title="Tertiary"
       />
     </View>
   );

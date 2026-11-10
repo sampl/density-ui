@@ -91,15 +91,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ]
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"]
         },
         {
           "name": "onOpenChange",
@@ -163,15 +156,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ]
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"]
         },
         {
           "name": "padding",
@@ -252,8 +238,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "import(\"density-ui/react\").ChartEmphasis",
-          "values": ["primary", "secondary", "outline", "ghost-primary"],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "description": "Controls the Density label color used by visible chart annotations."
         },
         { "name": "height", "required": false, "type": "number" },
@@ -354,6 +340,13 @@
     {
       "name": "Badge",
       "props": [
+        {
+          "name": "appearance",
+          "required": false,
+          "type": "\"filled\" | \"outline\" | \"ghost\"",
+          "values": ["filled", "outline", "ghost"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+        },
         { "name": "childrenEnd", "required": false, "type": "React.ReactNode" },
         {
           "name": "childrenStart",
@@ -377,15 +370,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
@@ -457,8 +443,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "import(\"density-ui/react\").ChartEmphasis",
-          "values": ["primary", "secondary", "outline", "ghost-primary"],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "description": "Controls the Density label color used by visible chart annotations."
         },
         { "name": "height", "required": false, "type": "number" },
@@ -515,13 +501,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "TextEmphasis",
-          "values": [
-            "primary",
-            "secondary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "defaultValue": "\"primary\"",
           "description": "Sets the trail's text emphasis. Leading icons use the supporting foreground.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
@@ -564,26 +545,27 @@
       "name": "Button",
       "props": [
         {
+          "name": "appearance",
+          "required": false,
+          "type": "\"filled\" | \"outline\" | \"ghost\"",
+          "values": ["filled", "outline", "ghost"],
+          "description": "Chooses filled, outline, or ghost styling independently of emphasis and color.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+        },
+        {
           "name": "color",
           "required": false,
           "type": "\"destructive\" | \"warning\" | \"success\"",
           "values": ["destructive", "warning", "success"],
-          "description": "Applies a Density status color.",
+          "description": "Applies a Density status color to filled or outline buttons. Ghost appearance uses neutral colors.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
         },
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
-          "description": "Applies the Density emphasis scope.",
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
+          "description": "Chooses primary, secondary, or tertiary emphasis. Uses the surrounding emphasis when omitted.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
@@ -896,6 +878,13 @@
       "name": "ChatInput",
       "props": [
         {
+          "name": "appearance",
+          "required": false,
+          "type": "\"filled\" | \"outline\" | \"ghost\"",
+          "values": ["filled", "outline", "ghost"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+        },
+        {
           "name": "border",
           "required": false,
           "type": "boolean",
@@ -911,15 +900,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
@@ -935,17 +917,17 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
         {
+          "name": "submitAppearance",
+          "required": false,
+          "type": "\"filled\" | \"outline\" | \"ghost\"",
+          "values": ["filled", "outline", "ghost"],
+          "defaultValue": "appearance"
+        },
+        {
           "name": "submitEmphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "defaultValue": "emphasis ?? \"primary\""
         }
       ],
@@ -1010,15 +992,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
@@ -1200,6 +1175,13 @@
       "name": "Close",
       "props": [
         {
+          "name": "appearance",
+          "required": false,
+          "type": "\"filled\" | \"outline\" | \"ghost\"",
+          "values": ["filled", "outline", "ghost"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+        },
+        {
           "name": "color",
           "required": false,
           "type": "\"destructive\" | \"warning\" | \"success\"",
@@ -1208,15 +1190,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
@@ -1274,17 +1249,17 @@
       "name": "Combobox",
       "props": [
         {
+          "name": "appearance",
+          "required": false,
+          "type": "\"filled\" | \"outline\" | \"ghost\"",
+          "values": ["filled", "outline", "ghost"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+        },
+        {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
@@ -1548,8 +1523,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "import(\"density-ui/react\").TableEmphasis",
-          "values": ["ghost-primary", "ghost-secondary", "ghost-tertiary"]
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"]
         },
         {
           "name": "emptyState",
@@ -1706,15 +1681,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ]
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"]
         },
         {
           "name": "padding",
@@ -1785,15 +1753,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ]
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"]
         },
         {
           "name": "padding",
@@ -1897,15 +1858,10 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "TextEmphasis",
-          "values": [
-            "primary",
-            "secondary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
-          "defaultValue": "\"ghost-tertiary\"",
-          "description": "Controls both title and subtitle text using Text emphasis values. Defaults to ghost-tertiary; icons retain their own presentation and the action remains secondary.",
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
+          "defaultValue": "\"tertiary\"",
+          "description": "Controls both title and subtitle text using Text emphasis values. Defaults to tertiary; icons retain their own presentation and the action remains secondary.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
@@ -2120,15 +2076,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ]
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"]
         },
         {
           "name": "padding",
@@ -2191,8 +2140,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "import(\"density-ui/react\").ChartEmphasis",
-          "values": ["primary", "secondary", "outline", "ghost-primary"],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "description": "Controls the Density label color used by visible chart annotations."
         },
         { "name": "height", "required": false, "type": "number" },
@@ -2282,8 +2231,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "import(\"density-ui/react\").ChartEmphasis",
-          "values": ["primary", "secondary", "outline", "ghost-primary"],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "description": "Controls the Density label color used by visible chart annotations."
         },
         { "name": "height", "required": false, "type": "number" },
@@ -2366,6 +2315,13 @@
     {
       "name": "Input",
       "props": [
+        {
+          "name": "appearance",
+          "required": false,
+          "type": "\"filled\" | \"outline\" | \"ghost\"",
+          "values": ["filled", "outline", "ghost"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+        },
         { "name": "childrenEnd", "required": false, "type": "React.ReactNode" },
         {
           "name": "childrenStart",
@@ -2375,15 +2331,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
@@ -2514,8 +2463,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "import(\"density-ui/react\").ChartEmphasis",
-          "values": ["primary", "secondary", "outline", "ghost-primary"],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "description": "Controls the Density label color used by visible chart annotations."
         },
         { "name": "height", "required": false, "type": "number" },
@@ -2619,9 +2568,9 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "ListItemEmphasis",
-          "values": ["ghost-primary", "ghost-secondary", "ghost-tertiary"],
-          "defaultValue": "ghost-primary",
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
+          "defaultValue": "primary",
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
@@ -2734,15 +2683,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "description": "Sets the label and bar foreground. Inherits the surrounding Density emphasis when omitted.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
@@ -2815,15 +2757,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "description": "Applies the Density emphasis to the scalar fill.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
@@ -2946,15 +2881,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "description": "Applies the Density emphasis to the scalar fill.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
@@ -3119,6 +3047,13 @@
     {
       "name": "NumberInput",
       "props": [
+        {
+          "name": "appearance",
+          "required": false,
+          "type": "\"filled\" | \"outline\" | \"ghost\"",
+          "values": ["filled", "outline", "ghost"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+        },
         { "name": "childrenEnd", "required": false, "type": "React.ReactNode" },
         {
           "name": "childrenStart",
@@ -3135,15 +3070,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
@@ -3208,6 +3136,14 @@
       "name": "Pagination",
       "props": [
         {
+          "name": "appearance",
+          "required": false,
+          "type": "\"filled\" | \"outline\" | \"ghost\"",
+          "values": ["filled", "outline", "ghost"],
+          "defaultValue": "\"ghost\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+        },
+        {
           "name": "arrowStyle",
           "required": false,
           "type": "PaginationArrowStyle",
@@ -3218,15 +3154,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ]
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"]
         },
         {
           "name": "onPageChange",
@@ -3274,8 +3203,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "import(\"density-ui/react\").ChartEmphasis",
-          "values": ["primary", "secondary", "outline", "ghost-primary"],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "description": "Controls the Density label color used by visible chart annotations."
         },
         { "name": "height", "required": false, "type": "number" },
@@ -3436,15 +3365,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         { "name": "label", "required": false, "type": "React.ReactNode" },
@@ -3562,15 +3484,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ]
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"]
         },
         {
           "name": "errorMessage",
@@ -3670,8 +3585,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "import(\"density-ui/react\").ChartEmphasis",
-          "values": ["primary", "secondary", "outline", "ghost-primary"],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "description": "Controls the Density label color used by visible chart annotations."
         },
         { "name": "height", "required": false, "type": "number" },
@@ -3788,6 +3703,14 @@
       "name": "Select",
       "props": [
         {
+          "name": "appearance",
+          "required": false,
+          "type": "\"filled\" | \"outline\" | \"ghost\"",
+          "values": ["filled", "outline", "ghost"],
+          "defaultValue": "ghost",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+        },
+        {
           "name": "childrenStart",
           "required": false,
           "type": "React.ReactNode",
@@ -3796,15 +3719,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
@@ -4005,13 +3921,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "SpinnerEmphasis",
-          "values": [
-            "primary",
-            "secondary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "description": "Sets neutral spinner and label contrast. Omit to retain the accent indicator.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
@@ -4111,17 +4022,17 @@
       "name": "Switch",
       "props": [
         {
+          "name": "appearance",
+          "required": false,
+          "type": "\"filled\" | \"outline\" | \"ghost\"",
+          "values": ["filled", "outline", "ghost"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+        },
+        {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
@@ -4210,8 +4121,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "TableEmphasis",
-          "values": ["ghost-primary", "ghost-secondary", "ghost-tertiary"],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
@@ -4279,6 +4190,14 @@
       "name": "Tabs",
       "props": [
         {
+          "name": "appearance",
+          "required": false,
+          "type": "\"filled\" | \"outline\" | \"ghost\"",
+          "values": ["filled", "outline", "ghost"],
+          "defaultValue": "\"ghost\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+        },
+        {
           "name": "depth",
           "required": false,
           "type": "0 | 2 | -2 | 1 | -1",
@@ -4287,15 +4206,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
@@ -4400,13 +4312,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "TextEmphasis",
-          "values": [
-            "primary",
-            "secondary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
@@ -4453,17 +4360,17 @@
       "name": "Textarea",
       "props": [
         {
+          "name": "appearance",
+          "required": false,
+          "type": "\"filled\" | \"outline\" | \"ghost\"",
+          "values": ["filled", "outline", "ghost"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+        },
+        {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
@@ -4591,17 +4498,18 @@
       "name": "Toggle",
       "props": [
         {
+          "name": "appearance",
+          "required": false,
+          "type": "\"filled\" | \"outline\" | \"ghost\"",
+          "values": ["filled", "outline", "ghost"],
+          "description": "Chooses filled, outline, or ghost styling independently of emphasis.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+        },
+        {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
@@ -4639,17 +4547,17 @@
       "name": "ToggleGroup",
       "props": [
         {
+          "name": "appearance",
+          "required": false,
+          "type": "\"filled\" | \"outline\" | \"ghost\"",
+          "values": ["filled", "outline", "ghost"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+        },
+        {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
@@ -4810,17 +4718,10 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
-          "defaultValue": "\"ghost-primary\"",
-          "description": "Sets row emphasis; defaults to ghost-primary.",
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
+          "defaultValue": "\"primary\"",
+          "description": "Sets row emphasis; defaults to primary.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
@@ -4918,15 +4819,8 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
@@ -5209,17 +5103,17 @@
       "name": "Zoom",
       "props": [
         {
+          "name": "appearance",
+          "required": false,
+          "type": "\"filled\" | \"outline\" | \"ghost\"",
+          "values": ["filled", "outline", "ghost"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+        },
+        {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
-          "values": [
-            "primary",
-            "secondary",
-            "outline",
-            "ghost-primary",
-            "ghost-secondary",
-            "ghost-tertiary"
-          ],
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
           "description": "Sets the emphasis of both buttons.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },

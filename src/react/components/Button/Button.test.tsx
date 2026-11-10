@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Button } from "../../index";
@@ -54,7 +54,7 @@ describe("Button", () => {
       button
         .querySelector(".dn-base-ui-spinner")
         ?.getAttribute("data-dn-emphasis"),
-    ).toBe("ghost-tertiary");
+    ).toBe("tertiary");
   });
 
   it("retains content supplied by a custom render element", () => {
@@ -219,10 +219,14 @@ describe("Button", () => {
     ).toBe("full");
   });
 
-  it.each(["ghost-primary", "ghost-secondary", "ghost-tertiary"] as const)(
-    "accepts the %s ghost emphasis",
+  it.each(["primary", "secondary", "tertiary"] as const)(
+    "accepts %s emphasis with ghost appearance",
     (emphasis) => {
-      render(<Button emphasis={emphasis}>More actions</Button>);
+      render(
+        <Button appearance="ghost" emphasis={emphasis}>
+          More actions
+        </Button>,
+      );
 
       expect(
         screen
@@ -232,11 +236,15 @@ describe("Button", () => {
     },
   );
 
-  it.each(["primary", "secondary", "outline", "ghost-primary"] as const)(
-    "renders semantic color independently from %s emphasis",
-    (emphasis) => {
+  it.each([
+    ["filled", "primary"],
+    ["filled", "secondary"],
+    ["outline", "primary"],
+  ] as const)(
+    "renders semantic color with %s appearance and %s emphasis",
+    (appearance, emphasis) => {
       render(
-        <Button color="destructive" emphasis={emphasis}>
+        <Button color="destructive" appearance={appearance} emphasis={emphasis}>
           Delete
         </Button>,
       );
@@ -263,14 +271,10 @@ describe("Button", () => {
     ).toBe("success");
   });
 
-  it("rejects the removed ghost emphasis", () => {
-    type GhostIsSupported =
-      "ghost" extends import("../../../core/index.ts").DensityEmphasis
-        ? true
-        : false;
-    const ghostIsSupported: GhostIsSupported = false;
-
-    expect(ghostIsSupported).toBe(false);
+  it("supports the shared emphasis tiers", () => {
+    expectTypeOf<import("./Button").ButtonEmphasis>().toEqualTypeOf<
+      "primary" | "secondary" | "tertiary"
+    >();
   });
 
   it("marks a button as a hover reveal target only when configured", () => {

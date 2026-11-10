@@ -65,7 +65,7 @@ test("shows agent context window usage on keyboard focus", async () => {
   expect(meter.getAttribute("aria-valuenow")).toBe("42");
   expect(meter.getAttribute("aria-valuetext")).toBe("42%");
   expect(
-    meter.closest('[data-dn-size="2xs"][data-dn-emphasis="ghost-tertiary"]'),
+    meter.closest('[data-dn-size="2xs"][data-dn-emphasis="tertiary"]'),
   ).toBeTruthy();
 
   const model = within(meter.closest("form")!).getByRole("combobox");
@@ -203,7 +203,7 @@ test("the IDE reuses file-type icons across the workspace", () => {
   expect(folderIcon?.getAttribute("src")).toBeTruthy();
   expect(trail.parentElement?.getAttribute("data-dn-depth")).toBe("-2");
   expect(breadcrumb.getByRole("list").getAttribute("data-dn-emphasis")).toBe(
-    "ghost-tertiary",
+    "tertiary",
   );
   expect(breadcrumb.getByText("src").querySelector("img")?.src).toBe(
     folderIcon?.src,

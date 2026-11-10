@@ -7,10 +7,7 @@ import * as React from "react";
 import { useAnimatedTextContent } from "./useAnimatedTextContent";
 import "./Text.css";
 
-export type TextEmphasis = Extract<
-  DensityEmphasis,
-  "primary" | "secondary" | "ghost-secondary" | "ghost-tertiary"
->;
+export type TextEmphasis = DensityEmphasis;
 export type TextHoverVisibility = DensityHoverVisibility;
 
 export type TextProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & {

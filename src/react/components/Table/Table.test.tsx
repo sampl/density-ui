@@ -91,13 +91,13 @@ describe("Table", () => {
     );
   });
 
-  it("limits typed emphasis props to ghost treatments", () => {
+  it("supports the three shared emphasis tiers", () => {
     expectTypeOf<TableProps["emphasis"]>().toEqualTypeOf<
-      "ghost-primary" | "ghost-secondary" | "ghost-tertiary" | undefined
+      "primary" | "secondary" | "tertiary" | undefined
     >();
   });
 
-  it.each(["ghost-primary", "ghost-secondary", "ghost-tertiary"] as const)(
+  it.each(["primary", "secondary", "tertiary"] as const)(
     "sets %s emphasis on the native table",
     (emphasis) => {
       render(<Table columns={columns} rows={rows} emphasis={emphasis} />);

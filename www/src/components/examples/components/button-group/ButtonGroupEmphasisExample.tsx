@@ -14,24 +14,48 @@ export default function ButtonGroupEmphasisExample() {
         <Button emphasis="secondary">Right</Button>
       </ButtonGroup>
       <ButtonGroup aria-label="Outline text alignment">
-        <Button emphasis="outline">Left</Button>
-        <Button emphasis="outline">Center</Button>
-        <Button emphasis="outline">Right</Button>
+        <Button appearance="outline" emphasis="primary">
+          Left
+        </Button>
+        <Button appearance="outline" emphasis="primary">
+          Center
+        </Button>
+        <Button appearance="outline" emphasis="primary">
+          Right
+        </Button>
       </ButtonGroup>
       <ButtonGroup aria-label="Ghost text alignment">
-        <Button emphasis="ghost-primary">Left</Button>
-        <Button emphasis="ghost-primary">Center</Button>
-        <Button emphasis="ghost-primary">Right</Button>
+        <Button appearance="ghost" emphasis="primary">
+          Left
+        </Button>
+        <Button appearance="ghost" emphasis="primary">
+          Center
+        </Button>
+        <Button appearance="ghost" emphasis="primary">
+          Right
+        </Button>
       </ButtonGroup>
       <ButtonGroup aria-label="Ghost secondary text alignment">
-        <Button emphasis="ghost-secondary">Left</Button>
-        <Button emphasis="ghost-secondary">Center</Button>
-        <Button emphasis="ghost-secondary">Right</Button>
+        <Button appearance="ghost" emphasis="secondary">
+          Left
+        </Button>
+        <Button appearance="ghost" emphasis="secondary">
+          Center
+        </Button>
+        <Button appearance="ghost" emphasis="secondary">
+          Right
+        </Button>
       </ButtonGroup>
       <ButtonGroup aria-label="Ghost tertiary text alignment">
-        <Button emphasis="ghost-tertiary">Left</Button>
-        <Button emphasis="ghost-tertiary">Center</Button>
-        <Button emphasis="ghost-tertiary">Right</Button>
+        <Button appearance="ghost" emphasis="tertiary">
+          Left
+        </Button>
+        <Button appearance="ghost" emphasis="tertiary">
+          Center
+        </Button>
+        <Button appearance="ghost" emphasis="tertiary">
+          Right
+        </Button>
       </ButtonGroup>
     </View>
   );

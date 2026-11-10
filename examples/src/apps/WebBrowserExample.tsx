@@ -149,7 +149,8 @@ export default function WebBrowserExample() {
           />
           <Button
             aria-label="New tab"
-            emphasis="ghost-secondary"
+            appearance="ghost"
+            emphasis="secondary"
             size="md"
             square
           >
@@ -158,7 +159,8 @@ export default function WebBrowserExample() {
           <Button
             aria-label="Browser profile"
             className="web-browser-profile"
-            emphasis="ghost-secondary"
+            appearance="ghost"
+            emphasis="secondary"
             padding={false}
             radius="full"
             size="md"
@@ -192,21 +194,38 @@ export default function WebBrowserExample() {
           gap="xs"
           padding={false}
         >
-          <Button aria-label="Back" emphasis="ghost-secondary" square disabled>
+          <Button
+            aria-label="Back"
+            appearance="ghost"
+            emphasis="secondary"
+            square
+            disabled
+          >
             <ArrowLeft aria-hidden="true" size={16} />
           </Button>
           <Button
             aria-label="Forward"
-            emphasis="ghost-secondary"
+            appearance="ghost"
+            emphasis="secondary"
             square
             disabled
           >
             <ArrowRight aria-hidden="true" size={16} />
           </Button>
-          <Button aria-label="Reload" emphasis="ghost-secondary" square>
+          <Button
+            aria-label="Reload"
+            appearance="ghost"
+            emphasis="secondary"
+            square
+          >
             <RotateCw aria-hidden="true" size={16} />
           </Button>
-          <Button aria-label="Home" emphasis="ghost-secondary" square>
+          <Button
+            aria-label="Home"
+            appearance="ghost"
+            emphasis="secondary"
+            square
+          >
             <House aria-hidden="true" size={16} />
           </Button>
         </View>
@@ -228,7 +247,8 @@ export default function WebBrowserExample() {
           />
           <Button
             aria-label="Bookmark this page"
-            emphasis="ghost-secondary"
+            appearance="ghost"
+            emphasis="secondary"
             radius="full"
             square
           >
@@ -243,16 +263,36 @@ export default function WebBrowserExample() {
           gap="xs"
           padding={false}
         >
-          <Button aria-label="Pin" emphasis="ghost-secondary" square>
+          <Button
+            aria-label="Pin"
+            appearance="ghost"
+            emphasis="secondary"
+            square
+          >
             <Pin aria-hidden="true" size={16} />
           </Button>
-          <Button aria-label="Plugins" emphasis="ghost-secondary" square>
+          <Button
+            aria-label="Plugins"
+            appearance="ghost"
+            emphasis="secondary"
+            square
+          >
             <Puzzle aria-hidden="true" size={16} />
           </Button>
-          <Button aria-label="Meter" emphasis="ghost-secondary" square>
+          <Button
+            aria-label="Meter"
+            appearance="ghost"
+            emphasis="secondary"
+            square
+          >
             <Gauge aria-hidden="true" size={16} />
           </Button>
-          <Button aria-label="Browser menu" emphasis="ghost-secondary" square>
+          <Button
+            aria-label="Browser menu"
+            appearance="ghost"
+            emphasis="secondary"
+            square
+          >
             <EllipsisVertical aria-hidden="true" size={16} />
           </Button>
         </View>
@@ -304,7 +344,8 @@ export default function WebBrowserExample() {
               <Button
                 key={title}
                 className="web-browser-shortcut"
-                emphasis="ghost-secondary"
+                appearance="ghost"
+                emphasis="secondary"
               >
                 <span className="web-browser-shortcut-icon">{icon}</span>
                 <Text size="sm">{title}</Text>
@@ -323,7 +364,7 @@ export default function WebBrowserExample() {
               <Text as="h2" title>
                 Recent pages
               </Text>
-              <Button emphasis="ghost-tertiary" size="sm">
+              <Button appearance="ghost" emphasis="tertiary" size="sm">
                 <History aria-hidden="true" size={14} />
                 History
               </Button>
@@ -342,7 +383,7 @@ export default function WebBrowserExample() {
                   title={<Text emphasis="secondary">{title}</Text>}
                   childrenStart={icon}
                   childrenEnd={
-                    <Text size="sm" emphasis="ghost-tertiary">
+                    <Text size="sm" emphasis="tertiary">
                       {visited}
                     </Text>
                   }

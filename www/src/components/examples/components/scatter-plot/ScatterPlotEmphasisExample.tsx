@@ -24,17 +24,10 @@ export default function ScatterPlotEmphasisExample() {
         yDomain="data"
       />
       <ScatterPlot
-        aria-label="Outline"
-        emphasis="outline"
+        aria-label="Tertiary"
+        emphasis="tertiary"
         data={data}
-        title="Outline"
-        yDomain="data"
-      />
-      <ScatterPlot
-        aria-label="Ghost"
-        emphasis="ghost-primary"
-        data={data}
-        title="Ghost"
+        title="Tertiary"
         yDomain="data"
       />
     </div>

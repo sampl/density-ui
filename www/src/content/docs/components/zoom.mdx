@@ -7,6 +7,8 @@ import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro"
 import DocsTabs from "../../../components/docs/DocsTabs.astro";
 import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ZoomAppearanceExample from "@/components/examples/components/zoom/ZoomAppearanceExample";
+import zoomAppearanceExampleCode from "@/components/examples/components/zoom/ZoomAppearanceExample.tsx?raw";
 import ZoomExample from "@/components/examples/components/zoom/ZoomExample";
 import zoomExampleCode from "@/components/examples/components/zoom/ZoomExample.tsx?raw";
 
@@ -30,6 +32,16 @@ Set `slider` to add a vertical slider between the buttons. Pass its range and cu
 </InteractiveExampleWrapper>
 
 <CodeBlock code={zoomExampleCode} />
+
+## Appearance and emphasis
+
+Set `appearance` and `emphasis` to style both zoom buttons.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ZoomAppearanceExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={zoomAppearanceExampleCode} />
 
 </Fragment>
 <Fragment slot="api">

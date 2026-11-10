@@ -156,6 +156,7 @@ describe("Pagination", () => {
             )}
           </style>
           <Pagination
+            appearance="filled"
             emphasis={emphasis}
             onPageChange={vi.fn()}
             page={1}
@@ -316,17 +317,18 @@ describe("Pagination", () => {
   });
 
   it.each([
-    "primary",
-    "secondary",
-    "outline",
-    "ghost-primary",
-    "ghost-secondary",
-    "ghost-tertiary",
+    ["filled", "primary"],
+    ["filled", "secondary"],
+    ["outline", "primary"],
+    ["ghost", "primary"],
+    ["ghost", "secondary"],
+    ["ghost", "tertiary"],
   ] as const)(
-    "applies explicit %s emphasis to every pagination button",
-    (emphasis) => {
+    "applies %s appearance and %s emphasis to every button",
+    (appearance, emphasis) => {
       const { rerender } = render(
         <Pagination
+          appearance={appearance}
           emphasis={emphasis}
           onPageChange={vi.fn()}
           page={2}
@@ -338,11 +340,13 @@ describe("Pagination", () => {
 
       for (const button of screen.getAllByRole("button")) {
         expect(button.getAttribute("data-dn-emphasis")).toBe(emphasis);
+        expect(button.dataset.dnAppearance).toBe(appearance);
         expect(button.getAttribute("data-dn-size")).toBe("lg");
       }
 
       rerender(
         <Pagination
+          appearance={appearance}
           emphasis={emphasis}
           onPageChange={vi.fn()}
           page={2}
@@ -354,6 +358,7 @@ describe("Pagination", () => {
 
       for (const button of screen.getAllByRole("button")) {
         expect(button.getAttribute("data-dn-emphasis")).toBe(emphasis);
+        expect(button.dataset.dnAppearance).toBe(appearance);
       }
       const currentPage = screen.getByRole("button", { name: "2" });
       expect(currentPage.getAttribute("aria-current")).toBe("page");
@@ -376,8 +381,8 @@ describe("Pagination", () => {
     for (const button of screen.getAllByRole("button")) {
       expect(button.getAttribute("data-dn-emphasis")).toBe(
         button.getAttribute("aria-current") === "page"
-          ? "ghost-primary"
-          : "ghost-secondary",
+          ? "primary"
+          : "secondary",
       );
     }
   });

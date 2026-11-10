@@ -58,7 +58,8 @@ function ChatModelPicker() {
       </span>
       <Select
         aria-labelledby={labelId}
-        emphasis="ghost-tertiary"
+        appearance="ghost"
+        emphasis="tertiary"
         items={chatModels}
         value={value}
         onValueChange={setValue}

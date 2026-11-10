@@ -68,7 +68,8 @@ test("composer starts locally and orders attachment before environment, branch, 
     branch.compareDocumentPosition(model) & Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy();
   for (const picker of [environment, branch, model]) {
-    expect(picker.getAttribute("data-dn-emphasis")).toBe("ghost-tertiary");
+    expect(picker.getAttribute("data-dn-emphasis")).toBe("tertiary");
+    expect(picker.getAttribute("data-dn-appearance")).toBe("ghost");
   }
 });
 
@@ -102,7 +103,7 @@ test("shows context window usage on hover beside the send action", async () => {
   expect(meter.getAttribute("aria-valuenow")).toBe("68");
   expect(meter.getAttribute("aria-valuetext")).toBe("68%");
   expect(
-    meter.closest('[data-dn-size="2xs"][data-dn-emphasis="ghost-tertiary"]'),
+    meter.closest('[data-dn-size="2xs"][data-dn-emphasis="tertiary"]'),
   ).toBeTruthy();
   expect(
     meter.compareDocumentPosition(send) & Node.DOCUMENT_POSITION_FOLLOWING,

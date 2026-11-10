@@ -235,7 +235,12 @@ export default function MetricsDashboardExample() {
             style={styles.controls}
           >
             <Input aria-label="Query" placeholder="Search" size="sm" />
-            <Button type="button" size="sm" emphasis="ghost-primary">
+            <Button
+              type="button"
+              size="sm"
+              appearance="ghost"
+              emphasis="primary"
+            >
               <RefreshCw aria-hidden="true" size={14} strokeWidth={1.75} />
               Refresh
             </Button>
@@ -243,7 +248,8 @@ export default function MetricsDashboardExample() {
               aria-label="Dashboard settings"
               type="button"
               size="sm"
-              emphasis="ghost-primary"
+              appearance="ghost"
+              emphasis="primary"
               square
             >
               <Settings aria-hidden="true" size={16} strokeWidth={1.75} />
@@ -252,7 +258,8 @@ export default function MetricsDashboardExample() {
               aria-label="Notifications"
               type="button"
               size="sm"
-              emphasis="ghost-primary"
+              appearance="ghost"
+              emphasis="primary"
               square
             >
               <Bell aria-hidden="true" size={16} strokeWidth={1.75} />
@@ -261,7 +268,8 @@ export default function MetricsDashboardExample() {
               aria-label="Errors"
               type="button"
               size="sm"
-              emphasis="ghost-primary"
+              appearance="ghost"
+              emphasis="primary"
               square
             >
               <TriangleAlert aria-hidden="true" size={16} strokeWidth={1.75} />
@@ -476,7 +484,7 @@ export default function MetricsDashboardExample() {
           </View>
         </View>
       </ScrollArea>
-      <View depth={0} padding={false} border="border" emphasis="ghost-tertiary">
+      <View depth={0} padding={false} border="border" emphasis="tertiary">
         <View
           aria-label="Metrics dashboard status"
           size="sm"
@@ -512,7 +520,8 @@ export default function MetricsDashboardExample() {
             <Text size="xs">4 responders online</Text>
             <Button
               aria-label="Notifications"
-              emphasis="ghost-primary"
+              appearance="ghost"
+              emphasis="primary"
               size="xs"
               square
               type="button"

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
-import { Progress } from "../../index";
+import { describe, expect, expectTypeOf, it } from "vitest";
+import { Progress, type ProgressProps } from "../../index";
 
 describe("Progress", () => {
   it("renders Density emphasis and size attributes on the root", () => {
@@ -12,6 +12,15 @@ describe("Progress", () => {
     const progress = screen.getByRole("progressbar");
     expect(progress.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(progress.getAttribute("data-dn-size")).toBe("lg");
+  });
+
+  it("supports the shared emphasis tiers", () => {
+    expectTypeOf<ProgressProps["emphasis"]>().toEqualTypeOf<
+      "primary" | "secondary" | "tertiary" | undefined
+    >();
+    expectTypeOf<
+      "appearance" extends keyof ProgressProps ? true : false
+    >().toEqualTypeOf<false>();
   });
 });
 
@@ -32,16 +41,13 @@ it("uses a narrow track at smaller sizes", () => {
   );
 });
 
-it("keeps secondary's neutral track while outline draws a transparent rail", () => {
+it("keeps the same track for all emphasis tiers", () => {
   const progressStyles = readFileSync(
     "./src/react/components/Progress/Progress.css",
     "utf8",
   );
 
-  expect(progressStyles).toMatch(
-    /\.dn-base-ui-progress\[data-dn-emphasis="outline"\][\s\S]*?\.dn-base-ui-progress-track\s*\{[\s\S]*?background:\s*transparent;[\s\S]*?outline:\s*1px solid var\(--dn-color-border-strong\);/,
-  );
   expect(progressStyles).not.toMatch(
-    /\.dn-base-ui-progress\[data-dn-emphasis="secondary"\]\s+\.dn-base-ui-progress-track\s*\{/,
+    /\.dn-base-ui-progress\[data-dn-emphasis=[^\]]+\]\s+\.dn-base-ui-progress-track\s*\{/,
   );
 });

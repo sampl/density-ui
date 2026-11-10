@@ -54,6 +54,7 @@ export type {
 } from "./components/Badge/Badge";
 export { Button } from "./components/Button/Button";
 export type {
+  ButtonAppearance,
   ButtonEmphasis,
   ButtonHoverVisibility,
   ButtonProps,
@@ -375,6 +376,7 @@ export type {
 } from "./components/Timeline/Timeline";
 export { Toggle } from "./components/Toggle/Toggle";
 export type {
+  ToggleAppearance,
   ToggleEmphasis,
   ToggleProps,
   ToggleSize,
@@ -383,6 +385,7 @@ export { ToggleGroup } from "./components/ToggleGroup/ToggleGroup";
 export type {
   ToggleGroupProps,
   ToggleGroupItem,
+  ToggleGroupAppearance,
   ToggleGroupEmphasis,
   ToggleGroupSize,
 } from "./components/ToggleGroup/ToggleGroup";

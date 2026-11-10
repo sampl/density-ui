@@ -73,7 +73,7 @@ describe("Tabs", () => {
       const indicator = screen.getByRole("presentation", { hidden: true });
       expect(indicator.hasAttribute("data-dn-border")).toBe(false);
       expect(indicator.getAttribute("data-dn-shadow")).toBe("xs");
-      expect(indicator.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
+      expect(indicator.getAttribute("data-dn-emphasis")).toBe("primary");
       expect(getComputedStyle(indicator).background).toBe(
         "var(--dn-clickable-selected-background)",
       );
@@ -192,7 +192,7 @@ describe("Tabs", () => {
       /\.dn-base-ui-tabs-start > svg,\s*\.dn-base-ui-tabs-end > svg\s*\{[^}]*color: var\(--dn-color-text-step-down\);/s,
     );
     expect(tabsStyles).toMatch(
-      /\.dn-base-ui-tabs-tab:is\(:disabled, \[data-disabled\]\),\s*\.dn-base-ui-tabs-tab\[data-dn-emphasis="primary"\]\[data-dn-tabs-style="button"\],\s*\.dn-base-ui-tabs-item\[data-dn-emphasis="primary"\]\[data-dn-tabs-style="button"\]\s*> \.dn-base-ui-tabs-tab\s*\)\s*> :is\(\.dn-base-ui-tabs-start, \.dn-base-ui-tabs-end\)\s*> svg\s*\{[^}]*color: currentColor;/s,
+      /\.dn-base-ui-tabs-tab:is\(:disabled, \[data-disabled\]\),\s*\.dn-base-ui-tabs-tab\[data-dn-appearance="filled"\]\[data-dn-emphasis="primary"\]\[data-dn-tabs-style="button"\],\s*\.dn-base-ui-tabs-item\[data-dn-appearance="filled"\]\[data-dn-emphasis="primary"\]\[data-dn-tabs-style="button"\]\s*> \.dn-base-ui-tabs-tab\s*\)\s*> :is\(\.dn-base-ui-tabs-start, \.dn-base-ui-tabs-end\)\s*> svg\s*\{[^}]*color: currentColor;/s,
     );
   });
 

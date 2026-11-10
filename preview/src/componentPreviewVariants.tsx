@@ -17,6 +17,9 @@ import getComponentDefaultProps, {
   selectionItems,
 } from "./componentDefaultProps";
 import { builtComponents } from "./componentIndex";
+import ButtonEmphasisExample from "../../www/src/components/examples/components/button/ButtonEmphasisExample";
+import ToggleEmphasisExample from "../../www/src/components/examples/components/toggle/ToggleEmphasisExample";
+import InheritedEmphasisScopeExample from "../../www/src/components/examples/styles/InheritedEmphasisScopeExample";
 import { coloredActivityCells } from "../../www/src/components/examples/components/heatmap/HeatmapExample";
 
 type DocumentedProp = {
@@ -26,13 +29,14 @@ type DocumentedProp = {
 };
 
 const buttonColors = ["destructive", "warning", "success"] as const;
-const buttonEmphases = [
-  "primary",
-  "secondary",
-  "outline",
-  "ghost-primary",
-  "ghost-secondary",
-  "ghost-tertiary",
+const buttonTreatments = [
+  { appearance: "filled", emphasis: "primary" },
+  { appearance: "filled", emphasis: "secondary" },
+  { appearance: "outline", emphasis: "primary" },
+  { appearance: "outline", emphasis: "secondary" },
+  { appearance: "ghost", emphasis: "primary" },
+  { appearance: "ghost", emphasis: "secondary" },
+  { appearance: "ghost", emphasis: "tertiary" },
 ] as const;
 
 const leadingIcon = (
@@ -221,6 +225,7 @@ export type ComponentPreviewVariant = {
 export type ComponentPreviewVariantRow = {
   label: string;
   values: ComponentPreviewVariant[];
+  content?: React.ReactNode;
 };
 
 const textContentSamples: Record<
@@ -292,6 +297,36 @@ export function getComponentPreviewVariantRows(
   const rows: ComponentPreviewVariantRow[] = [
     { label: "Default", values: [{ label: "Default", props: {} }] },
   ];
+  if (id === "button")
+    rows.push(
+      {
+        label: "Appearance and emphasis",
+        values: [],
+        content: <ButtonEmphasisExample showFallbackNote={false} />,
+      },
+      {
+        label: "Disabled appearance and emphasis",
+        values: [],
+        content: <ButtonEmphasisExample disabled showFallbackNote={false} />,
+      },
+      {
+        label: "Selected appearance and emphasis",
+        values: [],
+        content: <ButtonEmphasisExample selected showFallbackNote={false} />,
+      },
+    );
+  if (id === "toggle")
+    rows.push({
+      label: "Appearance and emphasis",
+      values: [],
+      content: <ToggleEmphasisExample />,
+    });
+  if (id === "button" || id === "view")
+    rows.push({
+      label: "Property inheritance",
+      values: [],
+      content: <InheritedEmphasisScopeExample />,
+    });
   if (id === "zoom")
     rows.push({
       label: "slider",
@@ -403,13 +438,15 @@ export function getComponentPreviewVariantRows(
     rows.push(
       {
         label: "Action emphasis",
-        values: buttonEmphases.map((emphasis) => ({
-          label: emphasis,
+        values: buttonTreatments.map(({ appearance, emphasis }) => ({
+          label: `${emphasis} ${appearance}`,
           props: {
             children: (
               <>
                 <Button emphasis="secondary">Cancel</Button>
-                <Button emphasis={emphasis}>Save</Button>
+                <Button appearance={appearance} emphasis={emphasis}>
+                  Save
+                </Button>
               </>
             ),
           },
@@ -947,7 +984,8 @@ export function getComponentPreviewVariantRows(
                     <Button
                       square
                       size="2xs"
-                      emphasis="ghost-primary"
+                      appearance="ghost"
+                      emphasis="primary"
                       aria-label="Camera options"
                     >
                       <svg
@@ -1123,10 +1161,12 @@ export function getComponentPreviewVariantRows(
     rows.push({
       label: "color",
       values: buttonColors.flatMap((color) =>
-        buttonEmphases.map((emphasis) => ({
-          label: `${color} ${emphasis}`,
-          props: { color, emphasis },
-        })),
+        buttonTreatments
+          .filter(({ appearance }) => appearance !== "ghost")
+          .map(({ appearance, emphasis }) => ({
+            label: `${color} ${emphasis} ${appearance}`,
+            props: { color, appearance, emphasis },
+          })),
       ),
     });
   if (id === "button")
@@ -1295,6 +1335,13 @@ export function getComponentPreviewVariantRows(
     ...(finitePreviewPropsByComponent[id] ?? [])
       .filter((prop) => prop.values.length > 0)
       .filter((prop) => !(id === "button" && prop.name === "color"))
+      .filter(
+        (prop) =>
+          !(
+            (id === "button" || id === "toggle") &&
+            (prop.name === "emphasis" || prop.name === "appearance")
+          ),
+      )
       .filter(
         (prop) =>
           !rows.some(

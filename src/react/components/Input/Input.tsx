@@ -1,7 +1,11 @@
 import * as React from "react";
 import { Input as BaseInput } from "@base-ui/react/input";
 import type { InputProps as BaseInputProps } from "@base-ui/react/input";
-import type { DensityEmphasis, DensitySize } from "../../../core/index";
+import type {
+  DensityAppearance,
+  DensityEmphasis,
+  DensitySize,
+} from "../../../core/index";
 import { Field, type FieldOrientation } from "../Field/Field";
 import { InputFrame } from "../../shared/InputFrame";
 import "./Input.css";
@@ -14,6 +18,7 @@ export type InputProps = Omit<BaseInputProps, "size"> & {
   hint?: React.ReactNode;
   errorMessage?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
+  appearance?: DensityAppearance;
   emphasis?: InputEmphasis;
   size?: InputSize;
   childrenStart?: React.ReactNode;
@@ -32,6 +37,7 @@ const InputControl = React.forwardRef<
   const {
     childrenStart,
     childrenEnd,
+    appearance,
     emphasis,
     size,
     className,
@@ -44,6 +50,7 @@ const InputControl = React.forwardRef<
     <BaseInput
       ref={ref}
       className={["dn-base-ui-input", className].filter(Boolean).join(" ")}
+      data-dn-appearance={usesFrame ? undefined : appearance}
       data-dn-emphasis={usesFrame ? undefined : emphasis}
       data-dn-typable={usesFrame ? undefined : ""}
       data-dn-radius={usesFrame ? undefined : "sm"}
@@ -60,6 +67,7 @@ const InputControl = React.forwardRef<
     <InputFrame
       childrenStart={childrenStart}
       childrenEnd={childrenEnd}
+      appearance={appearance}
       emphasis={emphasis}
       size={size}
     >

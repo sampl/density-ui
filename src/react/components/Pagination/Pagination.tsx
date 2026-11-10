@@ -1,4 +1,8 @@
-import type { DensityEmphasis, DensitySize } from "../../../core/index";
+import type {
+  DensityAppearance,
+  DensityEmphasis,
+  DensitySize,
+} from "../../../core/index";
 import { Button } from "../Button/Button";
 import { ChevronLeft } from "../../shared/icons/ChevronLeft";
 import { ChevronRight } from "../../shared/icons/ChevronRight";
@@ -18,6 +22,7 @@ export type PaginationProps = {
   paginationStyle?: PaginationStyle;
   arrowStyle?: PaginationArrowStyle;
   size?: DensitySize;
+  appearance?: DensityAppearance;
   emphasis?: DensityEmphasis;
 };
 
@@ -35,6 +40,7 @@ export function Pagination({
   paginationStyle = "textLabel",
   arrowStyle = "prevNext",
   size,
+  appearance = "ghost",
   emphasis,
 }: PaginationProps) {
   const canGoPrevious = page > 1;
@@ -46,7 +52,8 @@ export function Pagination({
     (_, index) => firstDotPage + index,
   );
   const navigationButtonProps = {
-    emphasis: emphasis ?? "ghost-secondary",
+    appearance,
+    emphasis: emphasis ?? "secondary",
     size,
   };
 
@@ -56,9 +63,8 @@ export function Pagination({
       aria-label={dot ? `Page ${targetPage}` : undefined}
       className={dot ? "dn-base-ui-pagination__dot-button" : undefined}
       disabled={targetPage === page}
-      emphasis={
-        emphasis ?? (targetPage === page ? "ghost-primary" : "ghost-secondary")
-      }
+      appearance={appearance}
+      emphasis={emphasis ?? (targetPage === page ? "primary" : "secondary")}
       onClick={() => onPageChange(targetPage)}
       selected={targetPage === page}
       size={size}

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { Button, Close, Text, Toggle, ToggleGroup } from "./index";
+import { Button, Close, Text, Toggle, ToggleGroup, View } from "./index";
 
 const densitySizes = [
   "2xs",
@@ -40,6 +40,7 @@ beforeAll(() => {
   style.textContent = [
     densityThemeCss,
     densityInternalCss,
+    densityEmphasisCss,
     readFileSync("src/core/styles/clickable.css", "utf8"),
     readFileSync("src/react/components/Close/Close.css", "utf8"),
     readFileSync("node_modules/modern-normalize/modern-normalize.css", "utf8"),
@@ -314,11 +315,8 @@ describe("foreground context", () => {
 
   it.each([
     ["primary", "text", "text-secondary"],
-    ["outline", "text", "text-secondary"],
-    ["ghost-primary", "text", "text-secondary"],
     ["secondary", "text-secondary", "text-tertiary"],
-    ["ghost-secondary", "text-secondary", "text-tertiary"],
-    ["ghost-tertiary", "text-tertiary", "text-tertiary"],
+    ["tertiary", "text-tertiary", "text-tertiary"],
   ])(
     "inherits %s foreground and clamps its supporting shade",
     (emphasis, current, supporting) => {
@@ -339,7 +337,7 @@ describe("foreground context", () => {
 
   it("resets an inherited tertiary context when a depth restores primary text", () => {
     render(
-      <div data-dn-emphasis="ghost-tertiary">
+      <div data-dn-emphasis="tertiary">
         <div data-dn-depth="-2">
           <span>Surface foreground</span>
         </div>
@@ -381,7 +379,7 @@ describe("foreground context", () => {
     "preserves inherited foreground across a nested %s palette until explicitly overridden",
     (mode) => {
       render(
-        <div data-dn-emphasis="ghost-tertiary">
+        <div data-dn-emphasis="tertiary">
           <div data-dn-theme="density-acid" data-dn-color-mode={mode}>
             <span>Inherited palette foreground</span>
             <span data-dn-emphasis="secondary">Local palette foreground</span>
@@ -415,6 +413,108 @@ describe("foreground context", () => {
 });
 
 describe("clickable styles", () => {
+  it("keeps the appearance local while resolving the nearest emphasis scope", () => {
+    render(
+      <View emphasis="primary">
+        <Button appearance="filled">Strong fill</Button>
+        <View emphasis="tertiary">
+          <Toggle appearance="filled">Quiet fill</Toggle>
+          <Toggle appearance="outline" emphasis="primary">
+            Strong outline
+          </Toggle>
+          <Text>Quiet text</Text>
+        </View>
+      </View>,
+    );
+
+    const strongFill = screen.getByRole("button", { name: "Strong fill" });
+    const quietFill = screen.getByRole("button", { name: "Quiet fill" });
+    const outline = screen.getByRole("button", { name: "Strong outline" });
+    const strength = "--dn-emphasis-primary-strength";
+    const background = "--dn-clickable-normal-background";
+    expect(strongFill.getAttribute("data-dn-appearance")).toBe("filled");
+    expect(strongFill.getAttribute("data-dn-emphasis")).toBeNull();
+    expect(quietFill.getAttribute("data-dn-emphasis")).toBeNull();
+    expect(outline.getAttribute("data-dn-appearance")).toBe("outline");
+    expect(outline.getAttribute("data-dn-emphasis")).toBe("primary");
+    expect(
+      screen.getByText("Quiet text").getAttribute("data-dn-emphasis"),
+    ).toBeNull();
+    expect(inheritedNativeDeclarations(strongFill, [strength])[strength]).toBe(
+      "100%",
+    );
+    expect(inheritedNativeDeclarations(quietFill, [strength])[strength]).toBe(
+      "0%",
+    );
+    expect(inheritedNativeDeclarations(outline, [strength])[strength]).toBe(
+      "100%",
+    );
+    expect(winningDeclarations(outline, [background])[background]).toContain(
+      "--dn-color-clickable-outline-normal-background",
+    );
+  });
+
+  it("keeps ghost controls neutral and preserves semantic ghost rows", () => {
+    render(
+      <div data-dn-color="success">
+        <Button
+          appearance="ghost"
+          emphasis="tertiary"
+          color="destructive"
+          disabled
+        >
+          Quiet destructive
+        </Button>
+        <Toggle appearance="ghost" emphasis="primary">
+          Neutral toggle
+        </Toggle>
+        <div
+          data-dn-clickable="semantic-ghost"
+          data-dn-appearance="ghost"
+          data-dn-color="destructive"
+        >
+          Semantic row
+        </div>
+      </div>,
+    );
+
+    const ghost = screen.getByRole("button", { name: "Quiet destructive" });
+    const toggle = screen.getByRole("button", { name: "Neutral toggle" });
+    const semanticRow = screen.getByText("Semantic row");
+    const disabledBackground = "--dn-clickable-disabled-background";
+    const hoverBackground = "--dn-clickable-hover-background";
+    expect(
+      winningDeclarations(ghost, [disabledBackground])[disabledBackground],
+    ).toContain("--dn-color-clickable-ghost-disabled-background");
+    expect(
+      winningDeclarations(toggle, [hoverBackground])[hoverBackground],
+    ).toContain("--dn-color-clickable-ghost-hover-background");
+    expect(
+      winningDeclarations(semanticRow, [hoverBackground])[hoverBackground],
+    ).toContain("--dn-color-current-clickable-ghost-hover-background");
+  });
+
+  it("uses the default fill for bare tertiary and allows an explicit ghost", () => {
+    render(
+      <>
+        <Button emphasis="tertiary">Quiet default</Button>
+        <Button appearance="ghost" emphasis="tertiary">
+          Quiet ghost
+        </Button>
+      </>,
+    );
+
+    const quiet = screen.getByRole("button", { name: "Quiet default" });
+    const ghost = screen.getByRole("button", { name: "Quiet ghost" });
+    const background = "--dn-clickable-normal-background";
+    expect(winningDeclarations(quiet, [background])[background]).toContain(
+      "--dn-color-clickable-secondary-normal-background",
+    );
+    expect(winningDeclarations(ghost, [background])[background]).toContain(
+      "--dn-color-clickable-ghost-normal-background",
+    );
+  });
+
   it("ignores all nested :where arguments when calculating specificity", () => {
     expect(
       selectorSpecificity(
@@ -429,36 +529,50 @@ describe("clickable styles", () => {
   });
 
   it.each([
-    "primary",
-    "secondary",
-    "outline",
-    "ghost-primary",
-    "ghost-secondary",
-    "ghost-tertiary",
+    ["filled", "primary"],
+    ["filled", "secondary"],
+    ["outline", "primary"],
+    ["ghost", "primary"],
+    ["ghost", "secondary"],
+    ["ghost", "tertiary"],
   ] as const)(
-    "keeps disabled %s controls unchanged through interactive states",
-    (emphasis) => {
+    "keeps disabled %s %s controls unchanged through interactive states",
+    (appearance, emphasis) => {
       render(
         <>
-          <Button disabled emphasis={emphasis}>
+          <Button disabled appearance={appearance} emphasis={emphasis}>
             Disabled native
           </Button>
           <Button
             disabled
             nativeButton={false}
             render={<a href="#docs" />}
+            appearance={appearance}
             emphasis={emphasis}
           >
             Disabled link
           </Button>
-          <Button disabled selected color="destructive" emphasis={emphasis}>
+          <Button
+            disabled
+            selected
+            color="destructive"
+            appearance={appearance}
+            emphasis={emphasis}
+          >
             Disabled selected
           </Button>
-          <Button disabled data-pressed="" emphasis={emphasis}>
+          <Button
+            disabled
+            data-pressed=""
+            appearance={appearance}
+            emphasis={emphasis}
+          >
             Disabled pressed
           </Button>
-          <Button emphasis={emphasis}>Enabled control</Button>
-          <Button selected emphasis={emphasis}>
+          <Button appearance={appearance} emphasis={emphasis}>
+            Enabled control
+          </Button>
+          <Button selected appearance={appearance} emphasis={emphasis}>
             Enabled selected
           </Button>
         </>,
@@ -503,14 +617,25 @@ describe("clickable styles", () => {
     },
   );
 
-  it.each(["ghost-secondary", "ghost-tertiary"] as const)(
+  it.each(["secondary", "tertiary"] as const)(
     "keeps %s close actions transparent and brightens only enabled interactions",
     (emphasis) => {
       render(
         <>
-          <Close aria-label="Enabled close" emphasis={emphasis} />
-          <Close aria-label="Disabled close" disabled emphasis={emphasis} />
-          <Button emphasis={emphasis}>Regular button</Button>
+          <Close
+            aria-label="Enabled close"
+            appearance="ghost"
+            emphasis={emphasis}
+          />
+          <Close
+            aria-label="Disabled close"
+            disabled
+            appearance="ghost"
+            emphasis={emphasis}
+          />
+          <Button appearance="ghost" emphasis={emphasis}>
+            Regular button
+          </Button>
         </>,
       );
       const enabled = screen.getByRole("button", { name: "Enabled close" });
@@ -761,7 +886,7 @@ describe("clickable styles", () => {
       render(
         <div data-dn-depth="0">
           <Text emphasis="secondary">Secondary status</Text>
-          <Text emphasis="ghost-tertiary">Tertiary status</Text>
+          <Text emphasis="tertiary">Tertiary status</Text>
         </div>,
       );
 

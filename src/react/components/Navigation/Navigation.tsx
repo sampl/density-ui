@@ -101,7 +101,8 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
             "data-selected": active ? "" : undefined,
             "data-dn-depth":
               variant === "physical-tab" && !active ? undefined : densityDepth,
-            "data-dn-emphasis": active ? "secondary" : "ghost-primary",
+            "data-dn-appearance": active ? "filled" : "ghost",
+            "data-dn-emphasis": active ? "secondary" : "primary",
             "data-dn-clickable": "",
             "data-dn-navigation-variant": variant,
             "data-dn-radius": "sm",

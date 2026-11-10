@@ -508,7 +508,8 @@ export default function IdeExample() {
             <>
               <Button
                 type="button"
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
                 size="sm"
                 style={styles.projectButton}
               >
@@ -529,7 +530,8 @@ export default function IdeExample() {
                 <Button
                   type="button"
                   aria-label="Previous search result"
-                  emphasis="ghost-tertiary"
+                  appearance="ghost"
+                  emphasis="tertiary"
                   square
                 >
                   ←
@@ -537,7 +539,8 @@ export default function IdeExample() {
                 <Button
                   type="button"
                   aria-label="Next search result"
-                  emphasis="ghost-tertiary"
+                  appearance="ghost"
+                  emphasis="tertiary"
                   square
                 >
                   →
@@ -558,7 +561,8 @@ export default function IdeExample() {
                 type="button"
                 aria-label="Toggle sidebar"
                 size="sm"
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
                 square
               >
                 <PanelLeft aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -567,7 +571,8 @@ export default function IdeExample() {
                 type="button"
                 aria-label="Open chat"
                 size="sm"
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
                 square
               >
                 <MessageSquare
@@ -637,7 +642,8 @@ export default function IdeExample() {
                     aria-current={isActive ? "page" : undefined}
                     aria-label={item.label}
                     title={item.label}
-                    emphasis="ghost-primary"
+                    appearance="ghost"
+                    emphasis="primary"
                     size="xl"
                     square
                     selected={isActive}
@@ -657,7 +663,8 @@ export default function IdeExample() {
                 type="button"
                 aria-label="Settings"
                 size="xl"
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
                 square
               >
                 <Settings aria-hidden="true" size={16} strokeWidth={1.75} />
@@ -693,7 +700,8 @@ export default function IdeExample() {
                       <Button
                         type="button"
                         aria-label="New file"
-                        emphasis="ghost-primary"
+                        appearance="ghost"
+                        emphasis="primary"
                         size="xs"
                         square
                       >
@@ -725,7 +733,8 @@ export default function IdeExample() {
                       <Button
                         type="button"
                         aria-label="Refresh changes"
-                        emphasis="ghost-primary"
+                        appearance="ghost"
+                        emphasis="primary"
                         size="xs"
                         square
                       >
@@ -870,7 +879,8 @@ export default function IdeExample() {
                     type="button"
                     aria-label="New editor tab"
                     size="sm"
-                    emphasis="ghost-primary"
+                    appearance="ghost"
+                    emphasis="primary"
                     square
                   >
                     <Plus aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -879,7 +889,8 @@ export default function IdeExample() {
                     type="button"
                     aria-label="More editor actions"
                     size="sm"
-                    emphasis="ghost-primary"
+                    appearance="ghost"
+                    emphasis="primary"
                     square
                   >
                     <Ellipsis aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -888,7 +899,8 @@ export default function IdeExample() {
                     type="button"
                     aria-label="Split editor"
                     size="sm"
-                    emphasis="ghost-primary"
+                    appearance="ghost"
+                    emphasis="primary"
                     square
                   >
                     <SplitSquareHorizontal
@@ -901,7 +913,8 @@ export default function IdeExample() {
                     type="button"
                     aria-label="Maximize editor"
                     size="sm"
-                    emphasis="ghost-primary"
+                    appearance="ghost"
+                    emphasis="primary"
                     square
                   >
                     <Maximize2
@@ -914,7 +927,7 @@ export default function IdeExample() {
               </View>
               <View size="sm" padding depth={-2}>
                 <Breadcrumb
-                  emphasis="ghost-tertiary"
+                  emphasis="tertiary"
                   items={[
                     ...editorBreadcrumb,
                     {
@@ -1035,7 +1048,8 @@ export default function IdeExample() {
                     type="button"
                     aria-label="New terminal"
                     size="sm"
-                    emphasis="ghost-secondary"
+                    appearance="ghost"
+                    emphasis="secondary"
                     square
                   >
                     <Plus aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -1044,7 +1058,8 @@ export default function IdeExample() {
                     type="button"
                     aria-label="Split terminal"
                     size="sm"
-                    emphasis="ghost-secondary"
+                    appearance="ghost"
+                    emphasis="secondary"
                     square
                   >
                     <SplitSquareHorizontal
@@ -1057,7 +1072,8 @@ export default function IdeExample() {
                     type="button"
                     aria-label="Kill terminal"
                     size="sm"
-                    emphasis="ghost-secondary"
+                    appearance="ghost"
+                    emphasis="secondary"
                     square
                   >
                     <Trash2 aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -1066,7 +1082,8 @@ export default function IdeExample() {
                     type="button"
                     aria-label="Terminal layout"
                     size="sm"
-                    emphasis="ghost-secondary"
+                    appearance="ghost"
+                    emphasis="secondary"
                     square
                   >
                     <Columns2 aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -1075,7 +1092,8 @@ export default function IdeExample() {
                     type="button"
                     aria-label="More terminal actions"
                     size="sm"
-                    emphasis="ghost-secondary"
+                    appearance="ghost"
+                    emphasis="secondary"
                     square
                   >
                     <Ellipsis aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -1176,7 +1194,8 @@ export default function IdeExample() {
                     type="button"
                     aria-label="Open pull request"
                     size="sm"
-                    emphasis="ghost-primary"
+                    appearance="ghost"
+                    emphasis="primary"
                     square
                   >
                     <GitPullRequest
@@ -1189,7 +1208,8 @@ export default function IdeExample() {
                     type="button"
                     aria-label="More agent actions"
                     size="sm"
-                    emphasis="ghost-primary"
+                    appearance="ghost"
+                    emphasis="primary"
                     square
                   >
                     <Ellipsis aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -1218,7 +1238,8 @@ export default function IdeExample() {
                           <>
                             <Button
                               aria-label="Copy response"
-                              emphasis="ghost-primary"
+                              appearance="ghost"
+                              emphasis="primary"
                               size="xs"
                               square
                             >
@@ -1230,7 +1251,8 @@ export default function IdeExample() {
                             </Button>
                             <Button
                               aria-label="Refresh response"
-                              emphasis="ghost-primary"
+                              appearance="ghost"
+                              emphasis="primary"
                               size="xs"
                               square
                             >
@@ -1258,7 +1280,8 @@ export default function IdeExample() {
                 <ChatInput
                   aria-label="Ask agent"
                   defaultValue="Turn this into a launch checklist"
-                  emphasis="ghost-primary"
+                  appearance="ghost"
+                  emphasis="primary"
                   size="sm"
                   submitEmphasis="primary"
                   childrenEnd={<ExampleContextMeter percent={42} />}
@@ -1273,7 +1296,8 @@ export default function IdeExample() {
                       <Select
                         aria-label="Model"
                         defaultValue="sonnet"
-                        emphasis="ghost-tertiary"
+                        appearance="ghost"
+                        emphasis="tertiary"
                         size="sm"
                         items={[
                           { value: "sonnet", label: "Sonnet" },
@@ -1288,12 +1312,7 @@ export default function IdeExample() {
             </View>
           </View>
         </View>
-        <View
-          depth={0}
-          padding={false}
-          border="border"
-          emphasis="ghost-tertiary"
-        >
+        <View depth={0} padding={false} border="border" emphasis="tertiary">
           <Toolbar
             aria-label="IDE status"
             size="sm"

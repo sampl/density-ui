@@ -1,9 +1,14 @@
 import * as React from "react";
-import type { DensityColor, DensityEmphasis } from "../../../core/index";
+import type {
+  DensityAppearance,
+  DensityColor,
+  DensityEmphasis,
+} from "../../../core/index";
 import "./FormActions.css";
 
 export type FormAction = {
   label: React.ReactNode;
+  appearance?: DensityAppearance;
   color?: DensityColor;
   emphasis?: DensityEmphasis;
 };

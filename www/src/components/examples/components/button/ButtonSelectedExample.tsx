@@ -1,26 +1,71 @@
-import { Button, View } from "density-ui/react";
+import { useState } from "react";
+import { Table, ToggleGroup, type ToggleGroupProps } from "density-ui/react";
+
+function SelectedToggleGroup({
+  appearance,
+  emphasis,
+}: Pick<ToggleGroupProps, "appearance" | "emphasis">) {
+  const [value, setValue] = useState(["yes"]);
+
+  return (
+    <ToggleGroup
+      appearance={appearance}
+      emphasis={emphasis}
+      aria-label={`${emphasis} ${appearance} selection comparison`}
+      items={[
+        { value: "yes", label: "Yes" },
+        { value: "no", label: "No" },
+      ]}
+      onValueChange={setValue}
+      value={value}
+    />
+  );
+}
 
 export default function ButtonSelectedExample() {
   return (
-    <View orientation="horizontal" padding={false} wrap>
-      <Button type="button" emphasis="primary" selected>
-        Primary
-      </Button>
-      <Button type="button" emphasis="secondary" selected>
-        Secondary
-      </Button>
-      <Button type="button" emphasis="outline" selected>
-        Outline
-      </Button>
-      <Button type="button" emphasis="ghost-primary" selected>
-        Ghost primary
-      </Button>
-      <Button type="button" emphasis="ghost-secondary" selected>
-        Ghost secondary
-      </Button>
-      <Button type="button" emphasis="ghost-tertiary" selected>
-        Ghost tertiary
-      </Button>
-    </View>
+    <Table
+      dividers
+      columns={[
+        { key: "emphasis", header: "Emphasis" },
+        { key: "filled", header: "Filled" },
+        { key: "outline", header: "Outline" },
+        { key: "ghost", header: "Ghost" },
+      ]}
+      rows={[
+        {
+          emphasis: "Primary",
+          filled: (
+            <SelectedToggleGroup appearance="filled" emphasis="primary" />
+          ),
+          outline: (
+            <SelectedToggleGroup appearance="outline" emphasis="primary" />
+          ),
+          ghost: <SelectedToggleGroup appearance="ghost" emphasis="primary" />,
+        },
+        {
+          emphasis: "Secondary",
+          filled: (
+            <SelectedToggleGroup appearance="filled" emphasis="secondary" />
+          ),
+          outline: (
+            <SelectedToggleGroup appearance="outline" emphasis="secondary" />
+          ),
+          ghost: (
+            <SelectedToggleGroup appearance="ghost" emphasis="secondary" />
+          ),
+        },
+        {
+          emphasis: "Tertiary",
+          filled: (
+            <SelectedToggleGroup appearance="filled" emphasis="tertiary" />
+          ),
+          outline: (
+            <SelectedToggleGroup appearance="outline" emphasis="tertiary" />
+          ),
+          ghost: <SelectedToggleGroup appearance="ghost" emphasis="tertiary" />,
+        },
+      ]}
+    />
   );
 }

@@ -77,7 +77,11 @@ When using a custom `render` element, leave that element empty and provide the l
 
 <CodeBlock code={buttonChevronExampleCode} />
 
-## Emphasis
+## Appearance and emphasis
+
+Use `appearance` to choose a filled, outline, or ghost button. Use `emphasis` to set its priority within that appearance. Buttons can [inherit emphasis](/docs/introduction/key-concepts/#property-inheritance) from their surrounding View.
+
+Secondary outline uses a subtler border and the same label color as primary outline. Ghost has a distinct style for each tier.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <ButtonEmphasisExample client:load />
@@ -87,7 +91,7 @@ When using a custom `render` element, leave that element empty and provide the l
 
 ## Color
 
-Set `color` to `destructive`, `warning`, or `success` for semantic action color. It is independent of `emphasis`, so choose the emphasis that fits the action's hierarchy while keeping its status meaning clear. This grid shows every color and emphasis combination.
+Set `color` to `destructive`, `warning`, or `success` to apply a semantic color to a filled or outline button. Buttons with `appearance="ghost"` keep their neutral colors.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <ButtonColorExample client:load />
@@ -97,7 +101,7 @@ Set `color` to `destructive`, `warning`, or `success` for semantic action color.
 
 ## Selected
 
-Use `selected` for persistent choices. It is separate from pointer active and keyboard focus states, and works with every emphasis.
+Use `selected` for a persistent choice on a Button. The table uses [ToggleGroup](/docs/components/toggle-group/) to show the selected and unselected states side by side. Click another option to compare the states.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <ButtonSelectedExample client:load />

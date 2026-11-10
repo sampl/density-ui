@@ -110,7 +110,7 @@ function ElectoralCount({
               <Text as="h2" className="election-editorial" size="3xl">
                 {candidates[party].fullName}
               </Text>
-              <Text size="xs" emphasis="ghost-secondary">
+              <Text size="xs" emphasis="secondary">
                 {candidates[party].party}
               </Text>
             </View>
@@ -128,7 +128,7 @@ function ElectoralCount({
           padding={false}
           gap="none"
         >
-          <Text size="xs" emphasis="ghost-secondary">
+          <Text size="xs" emphasis="secondary">
             Electoral votes
           </Text>
           <Text size="sm">
@@ -172,13 +172,13 @@ function ElectoralCount({
         padding={false}
         gap="none"
       >
-        <Text size="2xs" emphasis="ghost-tertiary">
+        <Text size="2xs" emphasis="tertiary">
           Called for Ward
         </Text>
         <Text size="2xs">
           <strong>270 to win</strong>
         </Text>
-        <Text size="2xs" emphasis="ghost-tertiary">
+        <Text size="2xs" emphasis="tertiary">
           Called for Mercer
         </Text>
       </View>
@@ -267,7 +267,7 @@ function StateCard({
         <Text as="h3" className="election-editorial" size="2xl">
           {state.name}
         </Text>
-        <Text emphasis="ghost-secondary" size="xs">
+        <Text emphasis="secondary" size="xs">
           {state.electoral} EV
         </Text>
       </View>
@@ -284,7 +284,7 @@ function StateCard({
           ...rows,
           {
             candidate: (
-              <Text size="xs" emphasis="ghost-secondary">
+              <Text size="xs" emphasis="secondary">
                 Other
               </Text>
             ),
@@ -293,13 +293,13 @@ function StateCard({
           },
         ]}
       />
-      <Text size="2xs" emphasis="ghost-secondary">
+      <Text size="2xs" emphasis="secondary">
         {formatVotes.format(state.precinctsReporting)} of{" "}
         {formatVotes.format(state.precincts)} precincts reporting (
         {state.reporting}%)
       </Text>
       {state.called && (state.code === "ME" || state.code === "NE") && (
-        <Text size="2xs" emphasis="ghost-secondary">
+        <Text size="2xs" emphasis="secondary">
           {state.code === "ME"
             ? "Ward 3 EV · Mercer 1 EV"
             : "Mercer 4 EV · Ward 1 EV"}
@@ -489,15 +489,11 @@ function ResultsMap({ states }: { states: StateResult[] }) {
           <Text as="h2" className="election-editorial" size="3xl">
             The electoral map
           </Text>
-          <Text size="xs" emphasis="ghost-secondary">
+          <Text size="xs" emphasis="secondary">
             Statewide presidential returns
           </Text>
         </View>
-        <Text
-          className="election-map-hint"
-          size="2xs"
-          emphasis="ghost-secondary"
-        >
+        <Text className="election-map-hint" size="2xs" emphasis="secondary">
           Select a state for details
         </Text>
       </View>
@@ -535,7 +531,8 @@ function ResultsMap({ states }: { states: StateResult[] }) {
                     ? "Exit fullscreen"
                     : "Expand map to fullscreen"
                 }
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
                 size="sm"
                 square
                 onClick={() => void toggleFullscreen()}
@@ -803,7 +800,7 @@ function BattlegroundPanel({ states }: { states: StateResult[] }) {
                     <Text
                       className="election-elector-label"
                       size="2xs"
-                      emphasis="ghost-tertiary"
+                      emphasis="tertiary"
                     >
                       {state.electoral} EV
                     </Text>
@@ -818,7 +815,7 @@ function BattlegroundPanel({ states }: { states: StateResult[] }) {
                 </td>
                 <td>
                   {showPolls ? (
-                    <Text size="xs" emphasis="ghost-secondary">
+                    <Text size="xs" emphasis="secondary">
                       {state.electoral}
                     </Text>
                   ) : (
@@ -837,7 +834,7 @@ function BattlegroundPanel({ states }: { states: StateResult[] }) {
                         value={state.reporting}
                         aria-label={`${state.name} precincts reporting`}
                       />
-                      <Text size="xs" emphasis="ghost-secondary">
+                      <Text size="xs" emphasis="secondary">
                         {state.reporting}%
                       </Text>
                     </View>
@@ -848,11 +845,7 @@ function BattlegroundPanel({ states }: { states: StateResult[] }) {
           })}
         </tbody>
       </table>
-      <Text
-        className="election-panel-foot"
-        size="2xs"
-        emphasis="ghost-secondary"
-      >
+      <Text className="election-panel-foot" size="2xs" emphasis="secondary">
         {showPolls
           ? "Final pre-election averages · margin in percentage points"
           : "Uncalled races · reporting reflects precincts"}
@@ -884,7 +877,7 @@ function Forecast({ snapshot }: { snapshot: Snapshot }) {
         <Text as="h2" className="election-editorial" size="2xl">
           Chance of winning
         </Text>
-        <Text size="2xs" className="election-kicker" emphasis="ghost-secondary">
+        <Text size="2xs" className="election-kicker" emphasis="secondary">
           Forecast
         </Text>
       </View>
@@ -911,7 +904,7 @@ function Forecast({ snapshot }: { snapshot: Snapshot }) {
           <rect className="election-meter-rep" width="100" height="7" />
           <rect className="election-meter-dem" width={chance} height="7" />
         </svg>
-        <Text size="2xs" emphasis="ghost-secondary">
+        <Text size="2xs" emphasis="secondary">
           Model estimate based on returns and pre-election polls.
         </Text>
       </View>
@@ -944,7 +937,7 @@ function PopularVote({
         <Text as="h2" className="election-editorial" size="2xl">
           Popular vote
         </Text>
-        <Text size="2xs" emphasis="ghost-secondary">
+        <Text size="2xs" emphasis="secondary">
           {formatVotes.format(totals.votes)} counted
         </Text>
       </View>
@@ -960,7 +953,7 @@ function PopularVote({
             <View className={party} key={party} padding={false} gap="none">
               <Text size="xs">{candidates[party].surname}</Text>
               <Stat value={votePercent(votes, totals.votes)} size="3xl" />
-              <Text size="2xs" emphasis="ghost-secondary">
+              <Text size="2xs" emphasis="secondary">
                 {formatVotes.format(votes)} votes
               </Text>
             </View>
@@ -1003,18 +996,14 @@ function News({ snapshot }: { snapshot: Snapshot }) {
             layout="grid"
             gap="md"
           >
-            <Text
-              className="election-kicker"
-              size="2xs"
-              emphasis="ghost-secondary"
-            >
+            <Text className="election-kicker" size="2xs" emphasis="secondary">
               {item.time}
             </Text>
             <View padding={false} gap="none">
               <Text as="h3" size="sm" title>
                 {item.title}
               </Text>
-              <Text size="xs" emphasis="ghost-secondary">
+              <Text size="xs" emphasis="secondary">
                 {item.description}
               </Text>
             </View>
@@ -1099,7 +1088,7 @@ function NewsSectionPreviews() {
           {label}
         </Text>
         <Text size="sm">{headline}</Text>
-        <Text size="xs" emphasis="ghost-secondary">
+        <Text size="xs" emphasis="secondary">
           Fictional headline from The Daily Ledger.
         </Text>
         <Text size="sm">
@@ -1142,7 +1131,7 @@ function ElectionMasthead({
             {newsCategories
               .filter(({ overflow }) => !overflow)
               .map(({ id, label }) => (
-                <Text key={id} size="sm" emphasis="ghost-secondary">
+                <Text key={id} size="sm" emphasis="secondary">
                   <a href={`#${id}`}>{label}</a>
                 </Text>
               ))}
@@ -1157,7 +1146,12 @@ function ElectionMasthead({
                   href: `#${id}`,
                 }))}
               trigger={
-                <Button size="sm" emphasis="ghost-secondary" padding={false}>
+                <Button
+                  size="sm"
+                  appearance="ghost"
+                  emphasis="secondary"
+                  padding={false}
+                >
                   More <ChevronDown size={13} aria-hidden="true" />
                 </Button>
               }
@@ -1172,7 +1166,8 @@ function ElectionMasthead({
               trigger={
                 <Button
                   size="sm"
-                  emphasis="ghost-secondary"
+                  appearance="ghost"
+                  emphasis="secondary"
                   nativeButton={false}
                   render={<span />}
                 >
@@ -1286,10 +1281,10 @@ export default function ElectionNightExample() {
           <Text size="xs">
             <strong>No winner called</strong>
           </Text>
-          <Text size="xs" emphasis="ghost-secondary">
+          <Text size="xs" emphasis="secondary">
             {totals.called} of 51 races called
           </Text>
-          <Text size="xs" emphasis="ghost-secondary">
+          <Text size="xs" emphasis="secondary">
             7 battlegrounds to watch
           </Text>
         </View>

@@ -1,23 +1,11 @@
-/* Private spacing follows the nearest emphasis scope, including explicit overrides. */
-:where([data-dn-emphasis]) {
-  /* stylelint-disable-next-line density/no-rogue-tokens -- Private spacing follows the nearest emphasis scope. */
-  --dn-toggle-group-gap: 1px;
-  /* stylelint-disable-next-line density/no-rogue-tokens -- Private spacing follows the nearest emphasis scope. */
-  --dn-toggle-group-overlap: 0px;
-}
-
-:where([data-dn-emphasis="outline"]) {
-  /* stylelint-disable-next-line density/no-rogue-tokens -- Private spacing follows the nearest emphasis scope. */
-  --dn-toggle-group-gap: 0px;
-  /* stylelint-disable-next-line density/no-rogue-tokens -- Private spacing follows the nearest emphasis scope. */
-  --dn-toggle-group-overlap: -1px;
-}
-
 .dn-base-ui-toggle-group {
   align-items: stretch;
   display: inline-flex;
-  /* stylelint-disable-next-line density/no-rogue-tokens -- Private inherited spacing. */
-  gap: var(--dn-toggle-group-gap, 1px);
+  gap: 1px;
+}
+
+.dn-base-ui-toggle-group[data-dn-appearance="outline"] {
+  gap: 0;
 }
 
 .dn-base-ui-toggle-group > .dn-base-ui-toggle {
@@ -45,16 +33,16 @@
   z-index: 1;
 }
 
-.dn-base-ui-toggle-group:not([data-dn-orientation="vertical"])
+.dn-base-ui-toggle-group[data-dn-appearance="outline"]:not(
+    [data-dn-orientation="vertical"]
+  )
   > .dn-base-ui-toggle
   + .dn-base-ui-toggle {
-  /* stylelint-disable-next-line density/no-rogue-tokens -- Private inherited overlap. */
-  margin-inline-start: var(--dn-toggle-group-overlap, 0px);
+  margin-inline-start: -1px;
 }
 
-.dn-base-ui-toggle-group[data-dn-orientation="vertical"]
+.dn-base-ui-toggle-group[data-dn-appearance="outline"][data-dn-orientation="vertical"]
   > .dn-base-ui-toggle
   + .dn-base-ui-toggle {
-  /* stylelint-disable-next-line density/no-rogue-tokens -- Private inherited overlap. */
-  margin-block-start: var(--dn-toggle-group-overlap, 0px);
+  margin-block-start: -1px;
 }

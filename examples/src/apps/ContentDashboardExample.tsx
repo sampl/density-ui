@@ -177,7 +177,8 @@ export default function ContentDashboardExample() {
                 <Button
                   type="button"
                   aria-label="Add article"
-                  emphasis="ghost-primary"
+                  appearance="ghost"
+                  emphasis="primary"
                   size="md"
                   square
                 >
@@ -348,7 +349,7 @@ export default function ContentDashboardExample() {
           </ScrollArea>
         </View>
       </View>
-      <View depth={0} padding={false} border="border" emphasis="ghost-tertiary">
+      <View depth={0} padding={false} border="border" emphasis="tertiary">
         <Toolbar
           aria-label="Content dashboard status"
           size="sm"

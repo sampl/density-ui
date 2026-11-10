@@ -1,11 +1,15 @@
-import { Button, Skeleton, View } from "density-ui/react";
+import { Button, Heading, Skeleton, View } from "density-ui/react";
 
 export default function ViewScopeExample() {
   return (
-    <View border="none" depth={0} emphasis="primary" size="lg">
-      <Button type="button">Inherited primary button</Button>
-      <Button type="button" emphasis="ghost-primary" size="xs">
-        Explicit xs ghost-primary override
+    <View border="border" depth={0} emphasis="primary" size="lg">
+      <Heading
+        padding={false}
+        title={<code>emphasis="primary", size="lg"</code>}
+      />
+      <Button type="button">Inherited lg primary button</Button>
+      <Button type="button" appearance="ghost" emphasis="secondary" size="xs">
+        Explicit xs secondary ghost override
       </Button>
       <Skeleton style={{ width: "100%" }} />
     </View>

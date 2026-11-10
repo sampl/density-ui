@@ -4,23 +4,24 @@ description: Understand Density's visual hierarchy, data visualization, styling 
 order: 2
 ---
 
+import { SquareCheck, X } from "lucide-react";
+import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
 import ComponentLibraryDepthExample from "@/components/examples/components/ComponentLibraryDepthExample";
 import DataVisualizationExample from "@/components/examples/components/DataVisualizationExample";
 import DepthsExample from "@/components/examples/styles/DepthsExample";
 import InheritedEmphasisScopeExample from "@/components/examples/styles/InheritedEmphasisScopeExample";
+import inheritedEmphasisScopeExampleCode from "@/components/examples/styles/InheritedEmphasisScopeExample.tsx?raw";
 import InheritedSizeScopeExample from "@/components/examples/styles/InheritedSizeScopeExample";
 import SemanticColorComparisonExample from "@/components/examples/styles/SemanticColorComparisonExample";
 
 # Key concepts
 
-Density gives dense interfaces a clear visual hierarchy. Six levels of button emphasis, for example, help the most important actions stand out while keeping secondary actions nearby.
+Density gives dense interfaces a clear visual hierarchy. Primary, secondary, and tertiary emphasis help the most important actions stand out while keeping supporting actions nearby.
 
 ## Emphasis
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
-  <InheritedEmphasisScopeExample client:load />
-</InteractiveExampleWrapper>
+Emphasis sets the relative weight of a control or its text. Many controls also take an appearance that sets their treatment. See the [Button appearance and emphasis table](/docs/components/button/#appearance-and-emphasis) for the available combinations.
 
 You can also use Density's emphasis system in your own custom components with the [advanced DOM API](/docs/advanced/#emphasis).
 
@@ -77,3 +78,24 @@ Click the binoculars on the example below to see it in action:
 </InteractiveExampleWrapper>
 
 See [Visual debug mode](/docs/tools/debugger/) to enable it in your own application.
+
+## Property inheritance
+
+For inherited properties, a value set on an element takes precedence. Otherwise, the element uses the nearest DOM ancestor that sets the property, or its default if no ancestor sets it. Portalled content follows its rendered DOM location.
+
+| Property   | Inherited?                                                                                                      |
+| ---------- | --------------------------------------------------------------------------------------------------------------- |
+| Emphasis   | <SquareCheck aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "-0.125em" }} /> Yes |
+| Color      | <SquareCheck aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "-0.125em" }} /> Yes |
+| Size       | <SquareCheck aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "-0.125em" }} /> Yes |
+| Appearance | <X aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "-0.125em" }} /> No            |
+
+An inherited semantic color applies when the appearance uses it. For example, a filled button takes on the inherited color and a ghost button keeps its neutral styling.
+
+Each View sets a different emphasis. Text, Button, and Toggle inherit that tier. The Button and Toggle use the same ghost appearance in every View, so you can see what changes with emphasis alone.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <InheritedEmphasisScopeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={inheritedEmphasisScopeExampleCode} />

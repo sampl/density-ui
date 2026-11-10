@@ -79,7 +79,7 @@ function SettingsCategories() {
           gap="sm"
           padding={false}
         >
-          <Text size="xs" title emphasis="ghost-tertiary">
+          <Text size="xs" title emphasis="tertiary">
             {name}
           </Text>
           <View gap="none" padding={false}>
@@ -93,7 +93,7 @@ function SettingsCategories() {
                   data-selected={selected ? "" : undefined}
                   title={itemName}
                   size="md"
-                  emphasis="ghost-secondary"
+                  emphasis="secondary"
                   childrenStart={
                     <Icon aria-hidden="true" size={16} strokeWidth={1.75} />
                   }
@@ -135,7 +135,8 @@ export default function SettingsPageExample() {
           className="settings-example-dialog-close"
           aria-label="Close settings"
           aria-disabled="true"
-          emphasis="ghost-primary"
+          appearance="ghost"
+          emphasis="primary"
           tabIndex={-1}
         />
         <SettingsContent />
@@ -260,6 +261,7 @@ function SettingsContent() {
               label="Language"
             >
               <Select
+                appearance="filled"
                 emphasis="secondary"
                 value="en"
                 readOnly
@@ -274,6 +276,7 @@ function SettingsContent() {
               label="Time zone"
             >
               <Select
+                appearance="filled"
                 emphasis="secondary"
                 value="america-new-york"
                 readOnly

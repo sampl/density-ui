@@ -131,6 +131,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - Keyboard focus uses a one-pixel outline with no offset across shared clickable controls, fields, and selectable cards. Fields preserve their resting border under focus and fade their focus outline in from transparent. Modern dark mode uses its tertiary neutral for a subtler focus color; applications can override the theme focus color token.
 - Avatar gallery examples compare no initials, one initial, several initials, and a local photo source. Window examples have a useful width that shrinks to their container. The gallery exposes Command backdrop, Spinner emphasis, and Tooltip radius options.
 - Text-entry controls use primary emphasis when no emphasis scope is present; ancestor emphasis still applies unless the control overrides it.
+- Emphasis scopes set primary, secondary, or tertiary prominence. Clickable and text-entry controls choose their appearance locally. Both default to filled, with secondary emphasis for clickables and primary emphasis for text entry when no scope supplies a tier.
 - In dark mode, primary and secondary text-entry controls share a filled surface without a visible border. In light mode, primary has a light surface and border; secondary has a subtle fill without a visible border. Keyboard focus retains a visible indicator.
 - Core owns the shared attribute contract and internal aliases and stays framework-independent and icon-free. Theme owns the configurable appearance contract. Component anatomy CSS stays local until multiple consumers justify a durable shared attribute.
 - Supporting text uses one lower neutral contrast step than its main text: primary to secondary, secondary to tertiary, and tertiary stays tertiary. Heading subtitles inherit their emphasis context; ChatMessage footers, ListItem subtitles, checkbox and radio subtitles (including cards), Toast subtitles, and Field hints use the same relationship while preserving each component’s main-text color. Disabled ListItem text shares the disabled foreground, status Toast text shares the status foreground, and Field errors retain destructive color.
@@ -203,6 +204,8 @@ pnpm test:package
 
 Core:
 
+- Explore a brand treatment for buttons and consider whether a brand or accent color option should work across appearances.
+- Consider selecting clickable colors directly from theme tokens for each appearance, emphasis, and state instead of using color mixes to switch recipes. Keep the tertiary fallback to secondary for filled and outline, and consider a dedicated secondary outline border token.
 - Revisit shared hover content using the user goals, constraints, and separate agent suggestions in [Hover content exploration](HOVER_CONTENT_NOTES.md).
 - Add a standalone Core CSS catalog with native HTML specimens for every supported style value, theme and color-mode selectors, and representative inheritance, interaction, layout, reveal, and debug cases. Keep specimen geometry separate from Core behavior and document the contract and known gaps.
 

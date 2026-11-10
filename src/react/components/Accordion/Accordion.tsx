@@ -100,7 +100,8 @@ export const Accordion = React.forwardRef<
                 data-dn-depth={item.depth ?? headerDepth}
                 data-dn-border={border ? "border" : "none"}
                 data-dn-clickable=""
-                data-dn-emphasis="ghost-primary"
+                data-dn-appearance="ghost"
+                data-dn-emphasis="primary"
                 data-dn-padding={headerPadding ? undefined : "false"}
                 data-dn-radius="none"
               >

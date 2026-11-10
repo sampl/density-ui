@@ -16,7 +16,12 @@ export default function IntroductionVisualHierarchyExample() {
         childrenStart={<Text>Project Atlas</Text>}
         childrenEnd={
           <View gap="sm" orientation="horizontal" padding={false}>
-            <Button emphasis="ghost-secondary" size="sm" type="button">
+            <Button
+              appearance="ghost"
+              emphasis="secondary"
+              size="sm"
+              type="button"
+            >
               Preview
             </Button>
             <Button color="success" emphasis="primary" size="sm" type="button">
@@ -27,13 +32,18 @@ export default function IntroductionVisualHierarchyExample() {
       />
       <View align="center" gap="sm" orientation="horizontal">
         <Indicator color="warning" />
-        <Badge color="warning" emphasis="outline" size="xs">
+        <Badge
+          color="warning"
+          appearance="outline"
+          emphasis="primary"
+          size="xs"
+        >
           Review needed
         </Badge>
         <Text size="xs">3 changes need approval</Text>
       </View>
       <View align="center" gap="sm" orientation="horizontal" padding={false}>
-        <Button emphasis="ghost-tertiary" size="xs" type="button">
+        <Button appearance="ghost" emphasis="tertiary" size="xs" type="button">
           Dismiss
         </Button>
         <Button emphasis="secondary" size="md" type="button">

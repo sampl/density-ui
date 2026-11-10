@@ -70,7 +70,7 @@ export function ThemeSpecimen() {
                 <Text size="xs" emphasis="secondary">
                   Secondary
                 </Text>
-                <Text size="xs" emphasis="ghost-tertiary">
+                <Text size="xs" emphasis="tertiary">
                   Tertiary
                 </Text>
               </View>
@@ -113,14 +113,16 @@ export function ThemeSpecimen() {
                 value={email}
                 onValueChange={setEmail}
                 errorMessage="Enter a complete email address."
-                emphasis="outline"
+                appearance="outline"
+                emphasis="primary"
               />
               <Input
                 label="Workspace ID"
                 fieldOrientation="horizontal"
                 value="northstar-042"
                 readOnly
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
               />
               <Input
                 label="Archived project"
@@ -140,10 +142,17 @@ export function ThemeSpecimen() {
               <View orientation="horizontal" gap="sm" wrap padding={false}>
                 <Button emphasis="primary">Save changes</Button>
                 <Button emphasis="secondary">Cancel</Button>
-                <Button emphasis="outline" selected aria-pressed="true">
+                <Button
+                  appearance="outline"
+                  emphasis="primary"
+                  selected
+                  aria-pressed="true"
+                >
                   Pin project
                 </Button>
-                <Button emphasis="ghost-primary">New project</Button>
+                <Button appearance="ghost" emphasis="primary">
+                  New project
+                </Button>
                 <Button disabled>Unavailable</Button>
               </View>
               <View orientation="horizontal" gap="sm" wrap padding={false}>
@@ -153,10 +162,18 @@ export function ThemeSpecimen() {
                 <Button color="warning" emphasis="secondary">
                   Review
                 </Button>
-                <Button color="destructive" emphasis="outline">
+                <Button
+                  color="destructive"
+                  appearance="outline"
+                  emphasis="primary"
+                >
                   Delete
                 </Button>
-                <Button color="destructive" emphasis="ghost-primary">
+                <Button
+                  color="destructive"
+                  appearance="ghost"
+                  emphasis="primary"
+                >
                   Remove access
                 </Button>
               </View>
@@ -183,7 +200,7 @@ export function ThemeSpecimen() {
                 </Text>
               </View>
               <Separator />
-              <Text size="xs" emphasis="ghost-tertiary">
+              <Text size="xs" emphasis="tertiary">
                 Loading the next update
               </Text>
               <Skeleton size="xs" />

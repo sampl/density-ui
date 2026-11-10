@@ -7,10 +7,9 @@ const items = [
 ];
 
 function EmphasisSelect({
+  appearance,
   emphasis,
-}: {
-  emphasis: ComponentProps<typeof Select>["emphasis"];
-}) {
+}: Pick<ComponentProps<typeof Select>, "appearance" | "emphasis">) {
   const [value, setValue] = useState("weekly");
   const updateValue = (nextValue: unknown) => {
     if (typeof nextValue === "string") {
@@ -20,6 +19,7 @@ function EmphasisSelect({
 
   return (
     <Select
+      appearance={appearance}
       emphasis={emphasis}
       items={items}
       onValueChange={updateValue}
@@ -30,13 +30,13 @@ function EmphasisSelect({
 
 export default function SelectEmphasisExample() {
   return (
-    <View orientation="horizontal" padding={false}>
-      <EmphasisSelect emphasis="primary" />
-      <EmphasisSelect emphasis="secondary" />
-      <EmphasisSelect emphasis="outline" />
-      <EmphasisSelect emphasis="ghost-primary" />
-      <EmphasisSelect emphasis="ghost-secondary" />
-      <EmphasisSelect emphasis="ghost-tertiary" />
+    <View orientation="horizontal" padding={false} wrap>
+      <EmphasisSelect appearance="filled" emphasis="primary" />
+      <EmphasisSelect appearance="filled" emphasis="secondary" />
+      <EmphasisSelect appearance="outline" emphasis="primary" />
+      <EmphasisSelect appearance="ghost" emphasis="primary" />
+      <EmphasisSelect appearance="ghost" emphasis="secondary" />
+      <EmphasisSelect appearance="ghost" emphasis="tertiary" />
     </View>
   );
 }

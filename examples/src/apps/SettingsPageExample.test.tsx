@@ -83,13 +83,13 @@ test("settings preview shows categories and common SaaS settings", () => {
   ] as const) {
     const group = within(categories.getByRole("group", { name }));
     expect(group.getByText(name).getAttribute("data-dn-emphasis")).toBe(
-      "ghost-tertiary",
+      "tertiary",
     );
     const rows = group.getAllByRole("button");
     expect(rows.map((row) => row.textContent)).toEqual(labels);
     for (const row of rows) {
       expect(row.getAttribute("data-dn-size")).toBe("md");
-      expect(row.getAttribute("data-dn-emphasis")).toBe("ghost-secondary");
+      expect(row.getAttribute("data-dn-emphasis")).toBe("secondary");
       expect(row.hasAttribute("data-selected")).toBe(
         row.textContent === "General",
       );

@@ -18,14 +18,8 @@ export default function RadioEmphasisExample() {
         value="on"
       />
       <RadioGroup
-        aria-label="Outline radio"
-        emphasis="outline"
-        items={items}
-        value="on"
-      />
-      <RadioGroup
-        aria-label="Ghost radio"
-        emphasis="ghost-primary"
+        aria-label="Tertiary radio"
+        emphasis="tertiary"
         items={items}
         value="on"
       />

@@ -44,8 +44,12 @@ describe("ButtonGroup", () => {
         <ButtonGroup>
           <Button emphasis="primary">First</Button>
           <Button emphasis="primary">Second</Button>
-          <Button emphasis="outline">Third</Button>
-          <Button emphasis="outline">Fourth</Button>
+          <Button appearance="outline" emphasis="primary">
+            Third
+          </Button>
+          <Button appearance="outline" emphasis="primary">
+            Fourth
+          </Button>
         </ButtonGroup>,
       );
 

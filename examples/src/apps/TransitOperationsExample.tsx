@@ -409,8 +409,13 @@ function TransitMap() {
           </CanvasOverlay>
           <CanvasOverlay position="bottom-right" surface="translucent">
             <View padding={false} gap="none">
-              <Zoom emphasis="ghost-secondary" />
-              <Button square aria-label="Center map" emphasis="ghost-secondary">
+              <Zoom appearance="ghost" emphasis="secondary" />
+              <Button
+                square
+                aria-label="Center map"
+                appearance="ghost"
+                emphasis="secondary"
+              >
                 <LocateFixed size={15} />
               </Button>
             </View>
@@ -792,7 +797,7 @@ export default function TransitOperationsExample() {
                     </Text>
                     <Text
                       size="xs"
-                      emphasis="ghost-tertiary"
+                      emphasis="tertiary"
                       className="transit-mono"
                     >
                       {alert.id} · Illustrative
@@ -936,7 +941,8 @@ export default function TransitOperationsExample() {
                         ? "success"
                         : undefined
                   }
-                  emphasis="ghost-secondary"
+                  appearance="ghost"
+                  emphasis="secondary"
                 >
                   {vehicle.status}
                 </Badge>
@@ -981,7 +987,7 @@ export default function TransitOperationsExample() {
         </View>
       </View>
       <ScrollArea orientation="horizontal" className="transit-footer">
-        <View emphasis="ghost-tertiary" padding={false}>
+        <View emphasis="tertiary" padding={false}>
           <View
             size="xs"
             aria-label="Transit showcase status"

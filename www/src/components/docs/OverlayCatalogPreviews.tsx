@@ -50,7 +50,9 @@ export function AlertDialogCatalogPreview() {
     <OverlaySurface size="md">
       <Heading padding={false} title="Delete report?" />
       <FormActions>
-        <Button emphasis="ghost-primary">Cancel</Button>
+        <Button appearance="ghost" emphasis="primary">
+          Cancel
+        </Button>
         <Button color="destructive" emphasis="primary">
           Delete
         </Button>
@@ -66,7 +68,9 @@ export function DialogCatalogPreview() {
       <Skeleton className="catalog-overlay-skeleton" />
       <Skeleton className="catalog-overlay-skeleton" />
       <FormActions>
-        <Button emphasis="ghost-primary">Cancel</Button>
+        <Button appearance="ghost" emphasis="primary">
+          Cancel
+        </Button>
         <Button emphasis="primary">Save</Button>
       </FormActions>
     </OverlaySurface>
@@ -81,7 +85,7 @@ export function DrawerCatalogPreview() {
         padding={false}
         title="Filters"
         subtitle="Narrow down results."
-        childrenEnd={<Close emphasis="ghost-primary" />}
+        childrenEnd={<Close appearance="ghost" emphasis="primary" />}
       />
       <Skeleton className="catalog-overlay-skeleton" />
       <Skeleton className="catalog-overlay-skeleton" />

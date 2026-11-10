@@ -61,7 +61,7 @@ export default function SemanticColorComparisonExample() {
           />
         ),
         badge: (
-          <Badge color={color} emphasis="outline">
+          <Badge color={color} appearance="outline" emphasis="primary">
             Status
           </Badge>
         ),

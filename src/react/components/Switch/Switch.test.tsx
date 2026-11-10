@@ -39,10 +39,12 @@ describe("Switch", () => {
   });
 
   it("forwards emphasis and size to the root", () => {
-    render(<Switch checked emphasis="outline" size="xl" />);
+    render(
+      <Switch checked appearance="outline" emphasis="primary" size="xl" />,
+    );
 
     const switchControl = screen.getByRole("switch");
-    expect(switchControl.getAttribute("data-dn-emphasis")).toBe("outline");
+    expect(switchControl.getAttribute("data-dn-appearance")).toBe("outline");
     expect(switchControl.getAttribute("data-dn-size")).toBe("xl");
   });
 });

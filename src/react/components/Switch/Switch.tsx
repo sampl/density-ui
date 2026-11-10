@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Switch as BaseSwitch } from "@base-ui/react/switch";
 import type {
+  DensityAppearance,
   DensityEmphasis,
   DensityRadius,
   DensitySize,
@@ -19,6 +20,7 @@ export type SwitchProps = React.ComponentPropsWithoutRef<
   hint?: React.ReactNode;
   errorMessage?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
+  appearance?: DensityAppearance;
   emphasis?: SwitchEmphasis;
   size?: SwitchSize;
   radius?: SwitchRadius;
@@ -34,6 +36,7 @@ export const Switch = React.forwardRef<
     hint,
     errorMessage,
     fieldOrientation,
+    appearance,
     emphasis,
     size,
     radius = "full",
@@ -48,6 +51,7 @@ export const Switch = React.forwardRef<
     <BaseSwitch.Root
       ref={ref}
       className={rootClassName}
+      data-dn-appearance={appearance}
       data-dn-emphasis={emphasis}
       data-dn-size={size}
       {...rootProps}

@@ -148,10 +148,10 @@ export default function OnboardingWizardExample() {
                   padding={false}
                   emphasis={
                     status === "upcoming"
-                      ? "ghost-tertiary"
+                      ? "tertiary"
                       : status === "complete"
-                        ? "ghost-secondary"
-                        : "ghost-primary"
+                        ? "secondary"
+                        : "primary"
                   }
                   title={<Text title={status === "current"}>{title}</Text>}
                   childrenStart={
@@ -173,7 +173,7 @@ export default function OnboardingWizardExample() {
               padding={false}
             >
               <View gap="sm" padding={false}>
-                <Text size="sm" emphasis="ghost-secondary">
+                <Text size="sm" emphasis="secondary">
                   Step 3 of 5
                 </Text>
                 <Heading
@@ -213,7 +213,7 @@ export default function OnboardingWizardExample() {
                           <Text
                             id={`${titleId}-choice-${index}`}
                             className="onboarding-wizard-choice-description"
-                            emphasis="ghost-secondary"
+                            emphasis="secondary"
                             size="sm"
                           >
                             {description}
@@ -252,7 +252,7 @@ export default function OnboardingWizardExample() {
         align="center"
         padding={false}
       >
-        <Text size="sm" emphasis="ghost-tertiary">
+        <Text size="sm" emphasis="tertiary">
           © 2026 Aster
         </Text>
       </View>

@@ -20,7 +20,8 @@ export default function AdvancedColorExample() {
       <button
         data-dn-clickable
         data-dn-color="destructive"
-        data-dn-emphasis="outline"
+        data-dn-appearance="outline"
+        data-dn-emphasis="primary"
         type="button"
       >
         Destructive

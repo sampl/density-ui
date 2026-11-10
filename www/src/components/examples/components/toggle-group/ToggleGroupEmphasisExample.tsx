@@ -2,13 +2,15 @@ import { useState, type ComponentProps } from "react";
 import { ToggleGroup, View } from "density-ui/react";
 
 function EmphasisToggleGroup({
+  appearance,
   emphasis,
-}: Pick<ComponentProps<typeof ToggleGroup>, "emphasis">) {
+}: Pick<ComponentProps<typeof ToggleGroup>, "appearance" | "emphasis">) {
   const [value, setValue] = useState(["day"]);
 
   return (
     <ToggleGroup
-      aria-label={`${emphasis} range`}
+      aria-label={`${emphasis} ${appearance} range`}
+      appearance={appearance}
       emphasis={emphasis}
       value={value}
       onValueChange={setValue}
@@ -23,12 +25,12 @@ function EmphasisToggleGroup({
 export default function ToggleGroupEmphasisExample() {
   return (
     <View>
-      <EmphasisToggleGroup emphasis="primary" />
-      <EmphasisToggleGroup emphasis="secondary" />
-      <EmphasisToggleGroup emphasis="outline" />
-      <EmphasisToggleGroup emphasis="ghost-primary" />
-      <EmphasisToggleGroup emphasis="ghost-secondary" />
-      <EmphasisToggleGroup emphasis="ghost-tertiary" />
+      <EmphasisToggleGroup appearance="filled" emphasis="primary" />
+      <EmphasisToggleGroup appearance="filled" emphasis="secondary" />
+      <EmphasisToggleGroup appearance="outline" emphasis="primary" />
+      <EmphasisToggleGroup appearance="ghost" emphasis="primary" />
+      <EmphasisToggleGroup appearance="ghost" emphasis="secondary" />
+      <EmphasisToggleGroup appearance="ghost" emphasis="tertiary" />
     </View>
   );
 }

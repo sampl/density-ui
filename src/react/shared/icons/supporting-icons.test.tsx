@@ -126,6 +126,7 @@ function declaration(element: Element, property: string) {
 const iconColor = (element: Element) => declaration(element, "color");
 const stepped = "var(--dn-color-text-step-down)";
 const supporting = stepped;
+const inheritedStep = "currentColor var(--dn-emphasis-primary-strength, 0%)";
 
 function slots() {
   return {
@@ -172,25 +173,33 @@ describe("supporting icon slots", () => {
           );
           break;
       }
-      expect(iconColor(screen.getByTestId("start"))).toBe(supporting);
-      expect(iconColor(screen.getByTestId("end"))).toBe(supporting);
+      for (const slot of ["start", "end"]) {
+        const color = iconColor(screen.getByTestId(slot));
+        if (component === "Badge") {
+          expect(color).toContain(inheritedStep);
+        } else {
+          expect(color).toBe(supporting);
+        }
+      }
       expect(iconColor(screen.getByTestId("nested"))).toBe("currentColor");
       expect(screen.getByTestId("start").parentElement?.tagName).toBe("SPAN");
     },
   );
 
   it.each([
-    undefined,
-    "secondary",
-    "outline",
-    "ghost-primary",
-    "ghost-secondary",
-    "ghost-tertiary",
+    ["outline", "primary"],
+    ["ghost", "primary"],
+    ["ghost", "secondary"],
+    ["ghost", "tertiary"],
   ] as const)(
-    "steps down Badge icons at %s emphasis and preserves text-relative geometry",
-    (emphasis) => {
+    "steps down Badge icons with %s appearance and %s emphasis",
+    (appearance, emphasis) => {
       render(
-        <Badge emphasis={emphasis} childrenStart={<svg data-testid="icon" />}>
+        <Badge
+          appearance={appearance}
+          emphasis={emphasis}
+          childrenStart={<svg data-testid="icon" />}
+        >
           Label
         </Badge>,
       );
@@ -201,35 +210,16 @@ describe("supporting icon slots", () => {
     },
   );
 
-  it("preserves primary Badge foreground, including inherited emphasis and explicit overrides", () => {
-    const { rerender } = render(
+  it("lets filled Badge icons follow inherited emphasis", () => {
+    render(
       <div data-dn-emphasis="primary">
         <Badge childrenStart={<svg />}>Label</Badge>
       </div>,
     );
-    expect(iconColor(screen.getByText("Label").querySelector("svg")!)).toBe(
-      "currentColor",
-    );
-    rerender(
-      <div data-dn-emphasis="primary">
-        <Badge emphasis="secondary" childrenStart={<svg />}>
-          Label
-        </Badge>
-      </div>,
-    );
-    expect(iconColor(screen.getByText("Label").querySelector("svg")!)).toBe(
-      stepped,
-    );
-    rerender(
-      <div data-dn-emphasis="secondary">
-        <Badge emphasis="primary" childrenStart={<svg />}>
-          Label
-        </Badge>
-      </div>,
-    );
-    expect(iconColor(screen.getByText("Label").querySelector("svg")!)).toBe(
-      "currentColor",
-    );
+
+    expect(
+      iconColor(screen.getByText("Label").querySelector("svg")!),
+    ).toContain("currentColor var(--dn-emphasis-primary-strength, 0%)");
   });
 
   it("retains Navigation disabled foreground and Tree disabled opacity", () => {
@@ -274,7 +264,7 @@ describe("supporting icon slots", () => {
   });
 });
 
-it("preserves primary Tree icon foreground and its independent expansion geometry", () => {
+it("keeps Tree slot icons stepped down with independent expansion geometry", () => {
   render(
     <Tree
       aria-label="Files"
@@ -292,8 +282,8 @@ it("preserves primary Tree icon foreground and its independent expansion geometr
   const icon = screen.getByTestId("tree-slot");
   const row = icon.closest(".dn-base-ui-tree-row")!;
   const chevron = row.querySelector(".dn-base-ui-tree-chevron-icon")!;
-  expect(iconColor(icon)).toBe("currentColor");
-  expect(iconColor(chevron)).toBe("currentColor");
+  expect(iconColor(icon)).toBe(stepped);
+  expect(iconColor(chevron)).toBe(stepped);
   expect(declaration(chevron, "width")).toBe("0.75rem");
   expect(declaration(chevron.parentElement!, "width")).toBe("1rem");
 });
@@ -337,9 +327,11 @@ describe("built-in supporting indicators", () => {
       const button = screen.getByRole("button", { name: "Actions" });
       const chevron = button.querySelector(".dn-base-ui-button-chevron")!;
       expect(iconColor(screen.getByTestId("content"))).toBe("currentColor");
-      expect(iconColor(chevron)).toBe(
-        props.emphasis || props.disabled ? "currentColor" : stepped,
-      );
+      if (props.emphasis || props.disabled) {
+        expect(iconColor(chevron)).toBe("currentColor");
+      } else {
+        expect(iconColor(chevron)).toContain(inheritedStep);
+      }
 
       expect(declaration(chevron, "width")).toBe("0.75rem");
       expect(declaration(chevron, "height")).toBe("0.75rem");
@@ -347,7 +339,11 @@ describe("built-in supporting indicators", () => {
     },
   );
 
-  it.each([{}, { emphasis: "primary" as const }, { disabled: true }])(
+  it.each([
+    {},
+    { appearance: "filled" as const, emphasis: "primary" as const },
+    { disabled: true },
+  ])(
     "applies the compact Select indicator policy only to the built-in icon: %j",
     (props) => {
       const { rerender } = render(
@@ -395,6 +391,7 @@ describe("built-in supporting indicators", () => {
     expect(icon.getAttribute("height")).toBe("16");
     rerender(
       <Pagination
+        appearance="filled"
         emphasis="primary"
         page={2}
         totalPages={3}

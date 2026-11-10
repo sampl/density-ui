@@ -203,7 +203,7 @@ it("highlights ordinary text and titles inside scroll surfaces only in debug mod
         <ScrollArea>
           <Text title>History</Text>
           <Text>Profile updated</Text>
-          <Text emphasis="ghost-secondary">Supporting detail</Text>
+          <Text emphasis="secondary">Supporting detail</Text>
           <span data-dn-text-title="">Native title</span>
         </ScrollArea>
       </div>,

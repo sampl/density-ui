@@ -86,8 +86,9 @@ export const ContextMenu = (props: ContextMenuProps) => {
                   onClick={item.onClick}
                   size={size}
                   data-dn-color={item.color}
+                  data-dn-clickable="semantic-ghost"
                   // Menu-item emphasis stays fixed until the public menu API needs hierarchy choices.
-                  data-dn-emphasis="ghost-primary"
+                  data-dn-emphasis="primary"
                 />
               );
             })}

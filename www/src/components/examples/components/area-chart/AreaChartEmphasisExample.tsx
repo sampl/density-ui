@@ -29,19 +29,11 @@ export default function AreaChartEmphasisExample() {
         yDomain="data"
       />
       <AreaChart
-        aria-label="Outline"
+        aria-label="Tertiary"
         data={data}
-        emphasis="outline"
+        emphasis="tertiary"
         height={120}
-        title="Outline"
-        yDomain="data"
-      />
-      <AreaChart
-        aria-label="Ghost"
-        data={data}
-        emphasis="ghost-primary"
-        height={120}
-        title="Ghost"
+        title="Tertiary"
         yDomain="data"
       />
     </View>

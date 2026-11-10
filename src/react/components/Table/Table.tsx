@@ -15,10 +15,7 @@ import { getRowPaddingStyle } from "../../shared/rowPadding";
 import "./Table.css";
 
 export type TableSize = DensitySize;
-export type TableEmphasis = Extract<
-  DensityEmphasis,
-  "ghost-primary" | "ghost-secondary" | "ghost-tertiary"
->;
+export type TableEmphasis = DensityEmphasis;
 export type TablePadding = DensityPadding;
 export type TableCellPadding = DensityRowPadding;
 export type TableScrollbarVisibility = ScrollAreaScrollbarVisibility;

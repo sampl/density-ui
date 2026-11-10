@@ -289,7 +289,8 @@ export function DataTable<T>({
                         >
                           {instance.getCanSort() ? (
                             <Button
-                              emphasis="ghost-secondary"
+                              appearance="ghost"
+                              emphasis="secondary"
                               radius="none"
                               className="dn-base-ui-data-table-sort"
                               disabled={loading}
@@ -416,7 +417,8 @@ export function DataTable<T>({
             <div className="dn-base-ui-data-table-pagination" ref={footerRef}>
               <Pagination
                 size={size}
-                emphasis="ghost-tertiary"
+                appearance="ghost"
+                emphasis="tertiary"
                 page={currentPage}
                 totalPages={totalPages}
                 onPageChange={setPage}

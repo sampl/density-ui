@@ -1,14 +1,23 @@
 import { useState, type ComponentProps } from "react";
 import { Toggle, View } from "density-ui/react";
 
-function EmphasisToggle({
+function ExampleToggle({
+  appearance,
   emphasis,
   children,
-}: Pick<ComponentProps<typeof Toggle>, "emphasis" | "children">) {
-  const [pressed, setPressed] = useState(true);
+}: Pick<
+  ComponentProps<typeof Toggle>,
+  "appearance" | "emphasis" | "children"
+>) {
+  const [pressed, setPressed] = useState(false);
 
   return (
-    <Toggle emphasis={emphasis} onPressedChange={setPressed} pressed={pressed}>
+    <Toggle
+      appearance={appearance}
+      emphasis={emphasis}
+      onPressedChange={setPressed}
+      pressed={pressed}
+    >
       {children}
     </Toggle>
   );
@@ -16,15 +25,19 @@ function EmphasisToggle({
 
 export default function ToggleEmphasisExample() {
   return (
-    <View orientation="horizontal" padding={false} wrap>
-      <EmphasisToggle emphasis="primary">Primary</EmphasisToggle>
-      <EmphasisToggle emphasis="secondary">Secondary</EmphasisToggle>
-      <EmphasisToggle emphasis="outline">Outline</EmphasisToggle>
-      <EmphasisToggle emphasis="ghost-primary">Ghost primary</EmphasisToggle>
-      <EmphasisToggle emphasis="ghost-secondary">
-        Ghost secondary
-      </EmphasisToggle>
-      <EmphasisToggle emphasis="ghost-tertiary">Ghost tertiary</EmphasisToggle>
+    <View gap="sm" orientation="horizontal" padding={false} wrap>
+      <ExampleToggle appearance="filled" emphasis="primary">
+        Primary filled
+      </ExampleToggle>
+      <ExampleToggle appearance="outline" emphasis="primary">
+        Primary outline
+      </ExampleToggle>
+      <ExampleToggle appearance="outline" emphasis="secondary">
+        Secondary outline
+      </ExampleToggle>
+      <ExampleToggle appearance="ghost" emphasis="tertiary">
+        Tertiary ghost
+      </ExampleToggle>
     </View>
   );
 }

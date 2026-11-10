@@ -70,12 +70,6 @@
   background: var(--dn-color-surface-active);
 }
 
-.dn-base-ui-meter[data-dn-emphasis="outline"] .dn-base-ui-meter-block {
-  background: transparent;
-  outline: 1px solid var(--dn-color-text-secondary);
-  outline-offset: -1px;
-}
-
 .dn-base-ui-meter[data-dn-meter-orientation="vertical"] {
   inline-size: fit-content;
   block-size: 100%;

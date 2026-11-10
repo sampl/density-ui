@@ -173,7 +173,7 @@ export default function SaasLoginExample() {
               padding={false}
             >
               <Separator />
-              <Text size="sm" emphasis="ghost-tertiary">
+              <Text size="sm" emphasis="tertiary">
                 Or continue with
               </Text>
               <Separator />
@@ -191,7 +191,8 @@ export default function SaasLoginExample() {
                     key={name}
                     type="button"
                     size="xl"
-                    emphasis="outline"
+                    appearance="outline"
+                    emphasis="primary"
                     aria-label={`Continue with ${name}`}
                   >
                     <svg
@@ -208,7 +209,12 @@ export default function SaasLoginExample() {
                   </Button>
                 ))}
               </View>
-              <Button type="button" size="xl" emphasis="outline">
+              <Button
+                type="button"
+                size="xl"
+                appearance="outline"
+                emphasis="primary"
+              >
                 Log in with SSO
               </Button>
             </View>
@@ -229,7 +235,7 @@ export default function SaasLoginExample() {
           <View
             role="contentinfo"
             className="saas-login-footer"
-            emphasis="ghost-tertiary"
+            emphasis="tertiary"
             align="center"
             gap="sm"
             padding={false}

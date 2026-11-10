@@ -293,7 +293,15 @@ test("records Close and RadioGroup Density props as local public props", () => {
     metadata.components
       .find((component) => component.name === "Close")
       ?.props.map((prop) => prop.name),
-    ["color", "emphasis", "hoverVisibility", "radius", "selected", "size"],
+    [
+      "appearance",
+      "color",
+      "emphasis",
+      "hoverVisibility",
+      "radius",
+      "selected",
+      "size",
+    ],
   );
   assert.deepEqual(
     metadata.components

@@ -8,10 +8,17 @@ describe("Close", () => {
     const onClick = vi.fn();
     const user = userEvent.setup();
 
-    render(<Close emphasis="outline" size="sm" onClick={onClick} />);
+    render(
+      <Close
+        appearance="outline"
+        emphasis="primary"
+        size="sm"
+        onClick={onClick}
+      />,
+    );
 
     const close = screen.getByRole("button", { name: "Close" });
-    expect(close.getAttribute("data-dn-emphasis")).toBe("outline");
+    expect(close.getAttribute("data-dn-appearance")).toBe("outline");
     expect(close.getAttribute("data-dn-size")).toBe("sm");
     expect(close.style.aspectRatio).toBe("1 / 1");
     expect(close.style.width).toBe("var(--dn-size-current-height)");

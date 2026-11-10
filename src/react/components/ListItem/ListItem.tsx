@@ -1,6 +1,7 @@
 import * as React from "react";
 import type {
   DensityDepth,
+  DensityAppearance,
   DensityEmphasis,
   DensityPadding,
   DensityRadius,
@@ -15,10 +16,7 @@ import "./ListItem.css";
 // Consumers can swap the root with `as` so Base UI primitives keep their
 // accessibility behavior and state wiring.
 export type ListItemSize = DensitySize;
-export type ListItemEmphasis = Extract<
-  DensityEmphasis,
-  "ghost-primary" | "ghost-secondary" | "ghost-tertiary"
->;
+export type ListItemEmphasis = DensityEmphasis;
 export type ListItemDepth = DensityDepth;
 
 type ListItemOwnProps = {
@@ -59,13 +57,17 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
     } = props;
     const Component = (as ?? "button") as React.ElementType;
     const listItemDataProps = listItemProps as {
+      "data-dn-clickable"?: "semantic-ghost";
+      "data-dn-appearance"?: DensityAppearance;
       "data-dn-emphasis"?: DensityEmphasis;
       "data-dn-radius"?: DensityRadius;
       "data-dn-depth"?: ListItemDepth | `${ListItemDepth}`;
     };
     // Keep legacy attributes working while giving explicit React props priority.
+    const resolvedAppearance =
+      listItemDataProps["data-dn-appearance"] ?? "ghost";
     const resolvedEmphasis =
-      emphasis ?? listItemDataProps["data-dn-emphasis"] ?? "ghost-primary";
+      emphasis ?? listItemDataProps["data-dn-emphasis"] ?? "primary";
     const resolvedDepth = depth ?? listItemDataProps["data-dn-depth"];
     const listItemClassNames = ["dn-base-ui-list-item"];
     if (subtitle != null) {
@@ -81,9 +83,10 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
         ref={ref}
         className={listItemClassName}
         {...listItemProps}
+        data-dn-appearance={resolvedAppearance}
         data-dn-emphasis={resolvedEmphasis}
         data-dn-depth={resolvedDepth}
-        data-dn-clickable=""
+        data-dn-clickable={listItemDataProps["data-dn-clickable"] ?? ""}
         data-dn-radius={listItemDataProps["data-dn-radius"] ?? "sm"}
         data-dn-padding={padding ? undefined : "false"}
         data-dn-size={size}

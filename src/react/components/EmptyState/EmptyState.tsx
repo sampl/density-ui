@@ -9,7 +9,7 @@ export type EmptyStateProps = EmptyAndErrorStatePresentationProps & {
 
 export function EmptyState({
   title = "No items",
-  emphasis = "ghost-tertiary",
+  emphasis = "tertiary",
   ...props
 }: EmptyStateProps) {
   return (

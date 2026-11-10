@@ -33,7 +33,8 @@ test("the wiki presents a selected article in its nested page tree", () => {
   expect(calendar.nextElementSibling).toBe(help);
   expect(sidebarToggle.nextElementSibling).toBe(notifications);
   for (const button of [calendar, help, sidebarToggle, notifications]) {
-    expect(button.getAttribute("data-dn-emphasis")).toBe("ghost-tertiary");
+    expect(button.getAttribute("data-dn-emphasis")).toBe("tertiary");
+    expect(button.getAttribute("data-dn-appearance")).toBe("ghost");
   }
   expect(sidebar.getByRole("button", { name: "Settings" })).toBeTruthy();
   expect(sidebar.queryByRole("button", { name: "Chat" })).toBeNull();
@@ -56,7 +57,7 @@ test("the wiki presents a selected article in its nested page tree", () => {
       row
         .querySelector(".dn-base-ui-tree-row")
         ?.getAttribute("data-dn-emphasis"),
-    ).toBe("ghost-secondary");
+    ).toBe("secondary");
   }
   for (const name of ["Company", "People", "Engineering"]) {
     expect(

@@ -96,7 +96,8 @@ const DropdownMenuRow = ({
       }
       size={size}
       data-dn-color={item.color}
-      emphasis="ghost-primary"
+      data-dn-clickable="semantic-ghost"
+      emphasis="primary"
     />
   );
 

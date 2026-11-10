@@ -136,7 +136,7 @@ The clickable attribute should be used on a semantic `button` or link element.
 
 Use native `disabled` on form controls, `data-disabled` on custom controls, and `data-selected` when the control represents a selected item.
 
-Use `data-dn-emphasis` and `data-dn-color` to choose the control’s visual priority and semantic status. Do not add `data-dn-typable`: combining both attributes is unsupported and currently excludes both primitive treatments.
+Use `data-dn-appearance`, `data-dn-emphasis`, and `data-dn-color` to choose the treatment, visual priority, and semantic status. Do not add `data-dn-typable`: combining both attributes is unsupported and currently excludes both primitive treatments.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <ClickableExample client:load />
@@ -144,9 +144,11 @@ Use `data-dn-emphasis` and `data-dn-color` to choose the control’s visual prio
 
 <CodeBlock code={clickableExampleCode} />
 
-## Emphasis
+## Appearance and emphasis
 
-Emphasis is set with `data-dn-emphasis`. Clickable controls support `primary`, `secondary`, `outline`, `ghost-primary`, `ghost-secondary`, and `ghost-tertiary`; typable controls use their input-specific emphasis tokens. Put it on an HTML ancestor to create a scope for clickable and typable descendants in its light DOM. An explicit descendant attribute overrides the scope.
+<a id="emphasis"></a>
+
+Set `data-dn-emphasis` to `primary`, `secondary`, or `tertiary`. Put it on an HTML ancestor to scope that tier to its light DOM descendants. A descendant can override the tier on its own element. Set `data-dn-appearance` on each clickable or typable control to choose `filled`, `outline`, or `ghost`. Appearance is local to that element.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <AdvancedEmphasisExample client:load />
@@ -154,7 +156,7 @@ Emphasis is set with `data-dn-emphasis`. Clickable controls support `primary`, `
 
 <CodeBlock code={advancedEmphasisExampleCode} />
 
-Emphasis is inherited by clickable and typable descendants in the light DOM. The example below shows an emphasis scope with an explicit descendant override.
+Emphasis is inherited by clickable and typable descendants in the light DOM. The example below shows an emphasis scope with an explicit descendant override. See [Property inheritance](/docs/introduction/key-concepts/#property-inheritance) for the shared rule and how it applies to appearance.
 
 Emphasis scopes do not cross React portals or Shadow DOM. Give portal content its own explicit emphasis, or use an overlay component that forwards the context into its portal.
 

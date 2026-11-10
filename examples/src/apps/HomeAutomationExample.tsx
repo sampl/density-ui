@@ -339,7 +339,8 @@ function MediaCard() {
                 aria-label="Previous track"
                 size="xl"
                 square
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
               >
                 <SkipBack aria-hidden size={20} fill="currentColor" />
               </Button>
@@ -350,7 +351,8 @@ function MediaCard() {
                 aria-label="Next track"
                 size="xl"
                 square
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
               >
                 <SkipForward aria-hidden size={20} fill="currentColor" />
               </Button>
@@ -468,7 +470,8 @@ function FloorPlan() {
           <CanvasOverlay position="bottom-right" surface="translucent">
             <Zoom
               size="sm"
-              emphasis="ghost-primary"
+              appearance="ghost"
+              emphasis="primary"
               zoomInLabel="Zoom into floor plan"
               zoomOutLabel="Zoom out of floor plan"
               zoomInDisabled
@@ -643,7 +646,7 @@ export default function HomeAutomationExample() {
         className="home-automation-status-bar"
         padding={false}
         border="border"
-        emphasis="ghost-tertiary"
+        emphasis="tertiary"
       >
         <View
           className="home-automation-status-layout"

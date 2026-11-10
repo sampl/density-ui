@@ -13,8 +13,7 @@ export default function TextTypographyExample() {
           layout="grid"
           padding={false}
           style={{
-            gridTemplateColumns:
-              "3rem minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)",
+            gridTemplateColumns: "3rem repeat(3, minmax(0, 1fr))",
           }}
         >
           <span data-dn-size="xs">{size}</span>
@@ -33,18 +32,11 @@ export default function TextTypographyExample() {
             Secondary text
           </span>
           <span
-            data-dn-emphasis="ghost-secondary"
+            data-dn-emphasis="tertiary"
 
             data-dn-size={size}
           >
-            Ghost secondary text
-          </span>
-          <span
-            data-dn-emphasis="ghost-tertiary"
-
-            data-dn-size={size}
-          >
-            Ghost tertiary text
+            Tertiary text
           </span>
         </View>
       ))}

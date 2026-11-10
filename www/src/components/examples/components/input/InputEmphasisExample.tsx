@@ -27,7 +27,8 @@ export default function InputEmphasisExample() {
       <Input
         value={inputValues.outline ?? ""}
         onChange={(event) => updateInputValue("outline", event.target.value)}
-        emphasis="outline"
+        appearance="outline"
+        emphasis="primary"
         placeholder="Outline input"
       />
       <Input
@@ -35,7 +36,8 @@ export default function InputEmphasisExample() {
         onChange={(event) =>
           updateInputValue("ghostPrimary", event.target.value)
         }
-        emphasis="ghost-primary"
+        appearance="ghost"
+        emphasis="primary"
         placeholder="Ghost primary input"
       />
       <Input
@@ -43,7 +45,8 @@ export default function InputEmphasisExample() {
         onChange={(event) =>
           updateInputValue("ghostSecondary", event.target.value)
         }
-        emphasis="ghost-secondary"
+        appearance="ghost"
+        emphasis="secondary"
         placeholder="Ghost secondary input"
       />
       <Input
@@ -51,7 +54,8 @@ export default function InputEmphasisExample() {
         onChange={(event) =>
           updateInputValue("ghostTertiary", event.target.value)
         }
-        emphasis="ghost-tertiary"
+        appearance="ghost"
+        emphasis="tertiary"
         placeholder="Ghost tertiary input"
       />
     </View>

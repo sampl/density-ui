@@ -128,11 +128,14 @@ export function ComponentPreview({ id }: { id: string }) {
               padding={false}
               style={
                 isButtonColorMatrix
-                  ? { gridTemplateColumns: "repeat(6, minmax(0, 1fr))" }
+                  ? { gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }
                   : undefined
               }
               wrap={!isButtonColorMatrix}
             >
+              {variant.content && (
+                <div style={{ minWidth: 0 }}>{variant.content}</div>
+              )}
               {variant.values.map((value) => (
                 <View
                   gap="xs"
@@ -152,7 +155,7 @@ export function ComponentPreview({ id }: { id: string }) {
                 >
                   <Text
                     size="xs"
-                    emphasis="ghost-tertiary"
+                    emphasis="tertiary"
                     style={{ fontFamily: "var(--dn-font-family-mono)" }}
                   >
                     {value.label}

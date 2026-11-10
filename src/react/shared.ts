@@ -1,5 +1,6 @@
 import * as React from "react";
 import type {
+  DensityAppearance,
   DensityColor,
   DensityEmphasis,
   DensityDepth,
@@ -13,6 +14,7 @@ export type DensityComponentProps = {
 };
 
 export type DensityButtonProps = {
+  appearance?: DensityAppearance;
   color?: DensityColor;
   emphasis?: DensityEmphasis;
   size?: DensitySize;
@@ -28,6 +30,7 @@ export type DensityCardProps = {
 };
 
 export type DensityInputProps = {
+  appearance?: DensityAppearance;
   emphasis?: DensityEmphasis;
   size?: DensitySize;
 };
@@ -49,6 +52,7 @@ export function getDensityButtonAttributes(
 ) {
   return {
     "data-dn-color": props["color"] ?? defaults?.["color"],
+    "data-dn-appearance": props["appearance"] ?? defaults?.["appearance"],
     "data-dn-emphasis": props["emphasis"] ?? defaults?.["emphasis"],
     "data-dn-clickable": "",
     "data-dn-size": props["size"] ?? defaults?.["size"],
@@ -60,6 +64,7 @@ export function getDensityInputAttributes(
   defaults?: DensityInputProps,
 ) {
   return {
+    "data-dn-appearance": props["appearance"] ?? defaults?.["appearance"],
     "data-dn-emphasis": props["emphasis"] ?? defaults?.["emphasis"],
     "data-dn-typable": "",
     "data-dn-size": props["size"] ?? defaults?.["size"],

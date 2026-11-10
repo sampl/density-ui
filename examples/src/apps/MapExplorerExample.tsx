@@ -187,7 +187,8 @@ export default function MapExplorerExample() {
                 <Button
                   size="lg"
                   square
-                  emphasis="ghost-primary"
+                  appearance="ghost"
+                  emphasis="primary"
                   aria-label="Search map"
                 >
                   <Search size={17} />
@@ -197,7 +198,8 @@ export default function MapExplorerExample() {
                   aria-label="Search places"
                   value="Harbor district"
                   readOnly
-                  emphasis="ghost-primary"
+                  appearance="ghost"
+                  emphasis="primary"
                 />
               </View>
             </CanvasOverlay>
@@ -222,15 +224,26 @@ export default function MapExplorerExample() {
               <ButtonGroup aria-label="Map tools" size="xl">
                 <Button
                   square
-                  emphasis="ghost-primary"
+                  appearance="ghost"
+                  emphasis="primary"
                   aria-label="Pointer tool"
                 >
                   <MousePointer2 size={20} />
                 </Button>
-                <Button square emphasis="ghost-primary" aria-label="Grab tool">
+                <Button
+                  square
+                  appearance="ghost"
+                  emphasis="primary"
+                  aria-label="Grab tool"
+                >
                   <Hand size={20} />
                 </Button>
-                <Button square emphasis="ghost-primary" aria-label="Pen tool">
+                <Button
+                  square
+                  appearance="ghost"
+                  emphasis="primary"
+                  aria-label="Pen tool"
+                >
                   <PenTool size={20} />
                 </Button>
               </ButtonGroup>
@@ -242,7 +255,8 @@ export default function MapExplorerExample() {
               <Button
                 square
                 size="lg"
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
                 aria-label="Current location"
               >
                 <span aria-hidden="true">
@@ -253,7 +267,8 @@ export default function MapExplorerExample() {
             <CanvasOverlay position="bottom-right" surface="translucent">
               <Zoom
                 size="lg"
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
                 slider
                 sliderProps={{ showFill: false, value: 50 }}
               />
@@ -264,7 +279,8 @@ export default function MapExplorerExample() {
               padding={false}
             >
               <Button
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
                 aria-label="3D view off"
                 aria-pressed={false}
               >

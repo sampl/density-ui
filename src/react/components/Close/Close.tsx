@@ -2,6 +2,7 @@ import * as React from "react";
 import type { ButtonProps as BaseButtonProps } from "@base-ui/react/button";
 import type {
   DensityColor,
+  DensityAppearance,
   DensityEmphasis,
   DensityHoverVisibility,
   DensityRadius,
@@ -19,6 +20,7 @@ export type CloseSize = DensitySize;
 
 export type CloseProps = Omit<BaseButtonProps, "children"> & {
   color?: CloseColor;
+  appearance?: DensityAppearance;
   emphasis?: CloseEmphasis;
   hoverVisibility?: CloseHoverVisibility;
   radius?: CloseRadius;

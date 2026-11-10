@@ -257,9 +257,10 @@ describe("Select", () => {
     ).toMatch(/\.dn-base-ui-select-icon\s*\{[^}]*color:\s*currentColor;/s);
   });
 
-  it("forwards emphasis to the intrinsically sized trigger", () => {
+  it("forwards appearance and emphasis to the intrinsically sized trigger", () => {
     render(
       <Select
+        appearance="outline"
         emphasis="primary"
         items={densityItems}
         value="compact"
@@ -270,6 +271,7 @@ describe("Select", () => {
     const trigger = screen.getByRole("combobox");
     expect(trigger.className).toContain("dn-base-ui-select-trigger");
     expect(trigger.getAttribute("data-dn-emphasis")).toBe("primary");
+    expect(trigger.dataset.dnAppearance).toBe("outline");
   });
 
   it("gives each dropdown item its full ListItem content column", async () => {

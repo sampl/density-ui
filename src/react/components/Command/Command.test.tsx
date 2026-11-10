@@ -117,7 +117,7 @@ describe("Command", () => {
       screen
         .getByRole("option", { name: "Create project ⌘N" })
         .getAttribute("data-dn-clickable"),
-    ).toBe("");
+    ).toBe("semantic-ghost");
   });
 
   it("supports start/end slots while preserving aliases and explicit null overrides", async () => {

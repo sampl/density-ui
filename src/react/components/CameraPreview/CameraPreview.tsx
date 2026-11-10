@@ -122,7 +122,8 @@ export function CameraPreview({
               <ButtonGroup size="xs" aria-label="Media controls">
                 <Button
                   square
-                  emphasis="ghost-primary"
+                  appearance="ghost"
+                  emphasis="primary"
                   aria-label="Rewind"
                   onClick={onRewind}
                   disabled={!onRewind}
@@ -131,7 +132,8 @@ export function CameraPreview({
                 </Button>
                 <Button
                   square
-                  emphasis="ghost-primary"
+                  appearance="ghost"
+                  emphasis="primary"
                   aria-label={playing ? "Pause" : "Play"}
                   onClick={() => onPlayingChange?.(!playing)}
                   disabled={!onPlayingChange}
@@ -144,7 +146,8 @@ export function CameraPreview({
                 </Button>
                 <Button
                   square
-                  emphasis="ghost-primary"
+                  appearance="ghost"
+                  emphasis="primary"
                   aria-label="Fast forward"
                   onClick={onFastForward}
                   disabled={!onFastForward}

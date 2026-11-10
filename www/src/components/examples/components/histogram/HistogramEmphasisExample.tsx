@@ -26,18 +26,11 @@ export default function HistogramEmphasisExample() {
         title="Secondary"
       />
       <Histogram
-        aria-label="Outline"
+        aria-label="Tertiary"
         data={data}
-        emphasis="outline"
+        emphasis="tertiary"
         height={120}
-        title="Outline"
-      />
-      <Histogram
-        aria-label="Ghost"
-        data={data}
-        emphasis="ghost-primary"
-        height={120}
-        title="Ghost"
+        title="Tertiary"
       />
     </View>
   );

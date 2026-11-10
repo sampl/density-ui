@@ -18,12 +18,12 @@ function EmphasisTabs(
 export default function TabsEmphasisExample() {
   return (
     <View align="stretch" gap="md" padding={false}>
-      <EmphasisTabs emphasis="primary" items={items} />
-      <EmphasisTabs emphasis="secondary" items={items} />
-      <EmphasisTabs emphasis="outline" items={items} />
-      <EmphasisTabs emphasis="ghost-primary" items={items} />
-      <EmphasisTabs emphasis="ghost-secondary" items={items} />
-      <EmphasisTabs emphasis="ghost-tertiary" items={items} />
+      <EmphasisTabs appearance="filled" emphasis="primary" items={items} />
+      <EmphasisTabs appearance="filled" emphasis="secondary" items={items} />
+      <EmphasisTabs appearance="outline" emphasis="primary" items={items} />
+      <EmphasisTabs appearance="ghost" emphasis="primary" items={items} />
+      <EmphasisTabs appearance="ghost" emphasis="secondary" items={items} />
+      <EmphasisTabs appearance="ghost" emphasis="tertiary" items={items} />
     </View>
   );
 }

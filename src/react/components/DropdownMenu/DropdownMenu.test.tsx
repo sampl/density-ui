@@ -185,7 +185,9 @@ describe("DropdownMenu", () => {
     const row = screen.getByRole("menuitem", { name: "Delete Backspace" });
     expect(row.getAttribute("data-dn-size")).toBe("lg");
     expect(row.getAttribute("data-dn-color")).toBe("destructive");
-    expect(row.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
+    expect(row.getAttribute("data-dn-emphasis")).toBe("primary");
+    expect(row.dataset.dnAppearance).toBe("ghost");
+    expect(row.dataset.dnClickable).toBe("semantic-ghost");
     expect(row.getAttribute("aria-disabled")).toBe("true");
     expect(
       screen.getByTestId("leading-icon").closest(".dn-base-ui-list-item-start"),

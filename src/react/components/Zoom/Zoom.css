@@ -31,7 +31,7 @@
 }
 
 .dn-base-ui-button-group.dn-base-ui-zoom
-  > [data-dn-clickable][data-dn-emphasis="outline"]
-  + [data-dn-clickable][data-dn-emphasis="outline"] {
+  > [data-dn-clickable][data-dn-appearance="outline"]
+  + [data-dn-clickable][data-dn-appearance="outline"] {
   margin-block-start: -1px;
 }

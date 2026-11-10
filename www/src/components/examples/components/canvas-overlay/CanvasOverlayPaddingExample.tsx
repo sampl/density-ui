@@ -8,14 +8,22 @@ export default function CanvasOverlayPaddingExample() {
         <>
           <CanvasOverlay position="top-left" padding>
             <ButtonGroup>
-              <Button emphasis="ghost-primary">Select</Button>
-              <Button emphasis="ghost-primary">Pan</Button>
+              <Button appearance="ghost" emphasis="primary">
+                Select
+              </Button>
+              <Button appearance="ghost" emphasis="primary">
+                Pan
+              </Button>
             </ButtonGroup>
           </CanvasOverlay>
           <CanvasOverlay position="bottom-left" padding={false}>
             <ButtonGroup>
-              <Button emphasis="ghost-primary">Select</Button>
-              <Button emphasis="ghost-primary">Pan</Button>
+              <Button appearance="ghost" emphasis="primary">
+                Select
+              </Button>
+              <Button appearance="ghost" emphasis="primary">
+                Pan
+              </Button>
             </ButtonGroup>
           </CanvasOverlay>
         </>

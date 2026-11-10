@@ -340,7 +340,7 @@ test("debug mode highlights switch labels, tracks, and thumbs", () => {
         <Switch checked={false} readOnly>
           Notifications
         </Switch>
-        <Switch checked disabled emphasis="outline">
+        <Switch checked disabled appearance="outline" emphasis="primary">
           Disabled notifications
         </Switch>
         <Switch
@@ -469,7 +469,7 @@ test("debug mode highlights progress anatomy and both resize rail orientations",
     const { container } = render(
       <>
         <Progress
-          emphasis="outline"
+          emphasis="primary"
           label="Upload progress"
           showValue
           value={40}

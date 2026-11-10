@@ -1,7 +1,7 @@
-import { Tree, type TreeEmphasis, View } from "density-ui/react";
+import { Tree, type TreeProps, View } from "density-ui/react";
 import { useState } from "react";
 
-function EmphasizedTree({ emphasis }: { emphasis: TreeEmphasis }) {
+function EmphasizedTree({ emphasis }: Pick<TreeProps, "emphasis">) {
   const [expandedIds, setExpandedIds] = useState(["pages"]);
   const [selectedId, setSelectedId] = useState<string | undefined>("guide");
 
@@ -12,7 +12,7 @@ function EmphasizedTree({ emphasis }: { emphasis: TreeEmphasis }) {
       items={[
         {
           id: "pages",
-          label: emphasis,
+          label: `${emphasis}`,
           children: [{ id: "guide", label: "Guide" }],
         },
       ]}
@@ -29,10 +29,7 @@ export default function TreeEmphasisExample() {
     <View>
       <EmphasizedTree emphasis="primary" />
       <EmphasizedTree emphasis="secondary" />
-      <EmphasizedTree emphasis="outline" />
-      <EmphasizedTree emphasis="ghost-primary" />
-      <EmphasizedTree emphasis="ghost-secondary" />
-      <EmphasizedTree emphasis="ghost-tertiary" />
+      <EmphasizedTree emphasis="tertiary" />
     </View>
   );
 }

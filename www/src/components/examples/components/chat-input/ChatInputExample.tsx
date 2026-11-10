@@ -60,6 +60,7 @@ export default function ChatInputExample() {
             <Select
               aria-label="Branch"
               defaultValue="main"
+              appearance="filled"
               emphasis="secondary"
               items={branchItems}
               size="sm"
@@ -76,7 +77,8 @@ export default function ChatInputExample() {
             />
             <Button
               aria-label="Add attachment"
-              emphasis="ghost-primary"
+              appearance="ghost"
+              emphasis="primary"
               size="sm"
               square
               type="button"
@@ -88,7 +90,8 @@ export default function ChatInputExample() {
         childrenEnd={
           <Button
             aria-label="Start voice input"
-            emphasis="ghost-primary"
+            appearance="ghost"
+            emphasis="primary"
             size="sm"
             square
             type="button"

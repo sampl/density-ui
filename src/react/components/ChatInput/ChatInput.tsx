@@ -1,5 +1,9 @@
 import * as React from "react";
-import type { DensityEmphasis, DensitySize } from "../../../core/index";
+import type {
+  DensityAppearance,
+  DensityEmphasis,
+  DensitySize,
+} from "../../../core/index";
 import { Button } from "../Button/Button";
 import "./ChatInput.css";
 
@@ -8,9 +12,11 @@ export type ChatInputProps =
     border?: boolean;
     childrenStart?: React.ReactNode;
     childrenEnd?: React.ReactNode;
+    appearance?: DensityAppearance;
     emphasis?: DensityEmphasis;
     size?: DensitySize;
     optionsContent?: React.ReactNode;
+    submitAppearance?: DensityAppearance;
     submitEmphasis?: DensityEmphasis;
   };
 
@@ -70,12 +76,14 @@ const sendIconStyle: React.CSSProperties = {
 export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
   (props, ref) => {
     const {
+      appearance,
       emphasis,
       size,
       border = true,
       childrenStart,
       childrenEnd,
       optionsContent,
+      submitAppearance = appearance,
       submitEmphasis = emphasis ?? "primary",
       rows = 1,
       className,
@@ -84,6 +92,7 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
     } = props;
     const borderedDataProps = border
       ? {
+          "data-dn-appearance": appearance,
           "data-dn-emphasis": emphasis,
           "data-dn-radius": "md",
           "data-dn-typable": "",
@@ -129,6 +138,7 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
           ) : null}
           <Button
             aria-label="Send message"
+            appearance={submitAppearance}
             emphasis={submitEmphasis}
             size={size}
             radius="full"

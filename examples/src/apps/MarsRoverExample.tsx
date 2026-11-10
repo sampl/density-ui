@@ -150,7 +150,8 @@ function TopographicMap() {
             <Button
               square
               size="xs"
-              emphasis="ghost-secondary"
+              appearance="ghost"
+              emphasis="secondary"
               aria-label="Center map on rover"
             >
               <Crosshair size={13} aria-hidden="true" />
@@ -331,6 +332,7 @@ function DriveControls() {
       >
         <Select
           size="xs"
+          appearance="filled"
           emphasis="secondary"
           items={obstacleAvoidanceOptions}
           value={avoidance}
@@ -438,7 +440,7 @@ function ArmControls() {
           Collect sample
         </Button>
       </ButtonGroup>
-      <Text size="xs" emphasis="ghost-tertiary">
+      <Text size="xs" emphasis="tertiary">
         Arm deployment available when traverse is paused.
       </Text>
     </View>
@@ -464,7 +466,8 @@ function RoutePlan() {
           childrenEnd={
             <Button
               square
-              emphasis="ghost-secondary"
+              appearance="ghost"
+              emphasis="secondary"
               aria-label="Route options"
             >
               <Route size={15} />
@@ -562,18 +565,28 @@ function SciencePayload() {
               segments={22}
               size="xs"
             />
-            <Text size="xs" emphasis="ghost-tertiary">
+            <Text size="xs" emphasis="tertiary">
               Next: sedimentary rock core at site alpha.
             </Text>
             <View orientation="horizontal" padding={false} justify="between">
               <Text emphasis="secondary">Mastcam-Z</Text>
-              <Badge color="success" emphasis="ghost-secondary" size="xs">
+              <Badge
+                color="success"
+                appearance="ghost"
+                emphasis="secondary"
+                size="xs"
+              >
                 Ready
               </Badge>
             </View>
             <View orientation="horizontal" padding={false} justify="between">
               <Text emphasis="secondary">Ground radar</Text>
-              <Badge color="success" emphasis="ghost-secondary" size="xs">
+              <Badge
+                color="success"
+                appearance="ghost"
+                emphasis="secondary"
+                size="xs"
+              >
                 Recording
               </Badge>
             </View>
@@ -814,7 +827,8 @@ export default function MarsRoverExample() {
                   <Button
                     square
                     size="2xs"
-                    emphasis="ghost-primary"
+                    appearance="ghost"
+                    emphasis="primary"
                     aria-label={`${name} camera options`}
                   >
                     <Ellipsis size={14} aria-hidden="true" />
@@ -882,7 +896,7 @@ export default function MarsRoverExample() {
         border="none"
         depth={0}
         padding={false}
-        emphasis="ghost-tertiary"
+        emphasis="tertiary"
         className="mars-footer"
       >
         <View

@@ -1,12 +1,12 @@
-export const densityEmphases = [
-  "primary",
-  "secondary",
-  "outline",
-  "ghost-primary",
-  "ghost-secondary",
-  "ghost-tertiary",
-] as const;
+export const densityEmphases = ["primary", "secondary", "tertiary"] as const;
 export type DensityEmphasis = (typeof densityEmphases)[number];
+
+export const densityEmphasisTiers = densityEmphases;
+export type DensityEmphasisTier = DensityEmphasis;
+
+export const densityAppearances = ["filled", "outline", "ghost"] as const;
+export type DensityAppearance = (typeof densityAppearances)[number];
+export const densityAppearanceAttribute = "data-dn-appearance";
 
 export const densityColors = ["destructive", "warning", "success"] as const;
 export type DensityColor = (typeof densityColors)[number];

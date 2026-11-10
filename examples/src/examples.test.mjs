@@ -170,7 +170,7 @@ test("home automation shows climate, fixed light states, and simulated room pres
   assert.equal(homeStatus.children.length, 2);
   assert.equal(
     homeStatus.parentElement.getAttribute("data-dn-emphasis"),
-    "ghost-tertiary",
+    "tertiary",
   );
   const onlineBadge = statusStart.querySelector(
     '[data-dn-color="success"][data-dn-emphasis="secondary"]',
@@ -474,7 +474,7 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
   assert.deepEqual(
     Array.from(
       workspace.querySelectorAll(
-        '.dn-base-ui-text[data-dn-emphasis="ghost-tertiary"]',
+        '.dn-base-ui-text[data-dn-emphasis="tertiary"]',
       ),
       (label) => label.textContent,
     ),
@@ -501,9 +501,7 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
   for (const item of workspace.querySelectorAll(".kanban-sidebar-item")) {
     assert.equal(
       item.getAttribute("data-dn-emphasis"),
-      item.closest('[aria-label="Sidebar footer"]')
-        ? "ghost-tertiary"
-        : "ghost-secondary",
+      item.closest('[aria-label="Sidebar footer"]') ? "tertiary" : "secondary",
     );
   }
   assert.equal(
@@ -551,7 +549,7 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
   assert.equal(filters.parentElement.hasAttribute("data-dn-depth"), false);
   assert.equal(
     filters.querySelectorAll(
-      'button[role="combobox"][data-dn-emphasis="ghost-tertiary"]',
+      'button[role="combobox"][data-dn-emphasis="tertiary"]',
     ).length,
     4,
   );
@@ -622,7 +620,7 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
       for (const item of metadata.querySelectorAll(
         ".dn-base-ui-text, .dn-base-ui-badge",
       )) {
-        assert.equal(item.getAttribute("data-dn-emphasis"), "ghost-tertiary");
+        assert.equal(item.getAttribute("data-dn-emphasis"), "tertiary");
       }
       assert.ok(
         !card.textContent.includes(column.querySelector("h2").textContent),
@@ -695,7 +693,7 @@ test("onboarding wizard shows the third step and workspace choices", () => {
   assert.equal(topBar.querySelector("button, a"), null);
   const copyright = document.querySelector(".onboarding-wizard-footer > span");
   assert.match(copyright.textContent, /© 2026 Aster/);
-  assert.equal(copyright.dataset.dnEmphasis, "ghost-tertiary");
+  assert.equal(copyright.dataset.dnEmphasis, "tertiary");
 
   const goals = document.querySelector(
     '[role="group"][aria-label="Workspace goals"]',
@@ -908,7 +906,7 @@ test("IDE aligns collaboration status right and softens terminal actions", () =>
     ],
   );
   assert.ok(
-    actions.every((button) => button.dataset.dnEmphasis === "ghost-secondary"),
+    actions.every((button) => button.dataset.dnEmphasis === "secondary"),
   );
 });
 
@@ -921,7 +919,7 @@ test("IDE chat emphasizes sending over model selection", () => {
   const modelPicker = composer.querySelector('button[role="combobox"]');
   const sendButton = composer.querySelector('[aria-label="Send message"]');
 
-  assert.equal(modelPicker.dataset.dnEmphasis, "ghost-tertiary");
+  assert.equal(modelPicker.dataset.dnEmphasis, "tertiary");
   assert.equal(sendButton.dataset.dnEmphasis, "primary");
 });
 
@@ -1299,7 +1297,7 @@ test("design editor groups its controls around a single landscape frame", () => 
   const layerTree = layers.querySelector('[aria-label="Design layers"]');
   assert.ok(layerTree);
   for (const row of layerTree.querySelectorAll(".dn-base-ui-tree-row")) {
-    assert.equal(row.getAttribute("data-dn-emphasis"), "ghost-primary");
+    assert.equal(row.getAttribute("data-dn-emphasis"), "primary");
     assert.equal(row.hasAttribute("data-dn-depth"), false);
   }
 
@@ -1556,7 +1554,7 @@ test("preview sidebar includes every example and marks the selected example", ()
   }
 });
 
-test("all status content inherits ghost-tertiary emphasis", () => {
+test("all status content inherits tertiary emphasis", () => {
   for (const { component: Example, examplePath, statusAriaLabel } of [
     {
       component: StockTradingExample,
@@ -1595,8 +1593,8 @@ test("all status content inherits ghost-tertiary emphasis", () => {
       status.parentElement
         .closest("[data-dn-emphasis]")
         ?.getAttribute("data-dn-emphasis"),
-      "ghost-tertiary",
-      `${examplePath} puts its status toolbar inside ghost-tertiary emphasis`,
+      "tertiary",
+      `${examplePath} puts its status toolbar inside tertiary emphasis`,
     );
     assert.equal(
       status.hasAttribute("data-dn-emphasis"),
@@ -1604,9 +1602,9 @@ test("all status content inherits ghost-tertiary emphasis", () => {
       `${examplePath} status toolbar inherits its parent emphasis`,
     );
     assert.equal(
-      status.querySelectorAll('[data-dn-emphasis="ghost-tertiary"]').length,
+      status.querySelectorAll('[data-dn-emphasis="tertiary"]').length,
       0,
-      `${examplePath} only sets ghost-tertiary emphasis on its status bar parent`,
+      `${examplePath} only sets tertiary emphasis on its status bar parent`,
     );
     assert.equal(
       status.hasAttribute("data-dn-depth"),

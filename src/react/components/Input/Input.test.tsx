@@ -196,6 +196,7 @@ describe("Input", () => {
     rerender(
       <Input
         aria-label="Primary input"
+        appearance="outline"
         emphasis="primary"
         value=""
         onChange={() => {}}
@@ -207,5 +208,16 @@ describe("Input", () => {
         .getByRole("textbox", { name: "Primary input" })
         .getAttribute("data-dn-emphasis"),
     ).toBe("primary");
+    expect(screen.getByRole("textbox").dataset.dnAppearance).toBe("outline");
+  });
+
+  it("places local appearance on the typable frame when the input has an add-on", () => {
+    render(<Input aria-label="Price" appearance="ghost" childrenStart="$" />);
+
+    const input = screen.getByRole("textbox", { name: "Price" });
+    expect(input.dataset.dnAppearance).toBeUndefined();
+    expect(
+      input.closest("[data-dn-typable]")?.getAttribute("data-dn-appearance"),
+    ).toBe("ghost");
   });
 });

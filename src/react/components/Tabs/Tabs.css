@@ -161,8 +161,8 @@
 
 :is(
     .dn-base-ui-tabs-tab:is(:disabled, [data-disabled]),
-    .dn-base-ui-tabs-tab[data-dn-emphasis="primary"][data-dn-tabs-style="button"],
-    .dn-base-ui-tabs-item[data-dn-emphasis="primary"][data-dn-tabs-style="button"]
+    .dn-base-ui-tabs-tab[data-dn-appearance="filled"][data-dn-emphasis="primary"][data-dn-tabs-style="button"],
+    .dn-base-ui-tabs-item[data-dn-appearance="filled"][data-dn-emphasis="primary"][data-dn-tabs-style="button"]
       > .dn-base-ui-tabs-tab
   )
   > :is(.dn-base-ui-tabs-start, .dn-base-ui-tabs-end)
@@ -285,6 +285,7 @@
   width: var(--active-tab-width);
   height: var(--active-tab-height);
   background: var(--dn-clickable-selected-background);
+  border: 0;
   transition:
     left 180ms ease-out,
     top 180ms ease-out,

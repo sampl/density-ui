@@ -1,33 +1,34 @@
 import { useState } from "react";
 import { Pagination, View } from "density-ui/react";
 
-const paginationEmphases = [
-  "primary",
-  "secondary",
-  "outline",
-  "ghost-primary",
-  "ghost-secondary",
-  "ghost-tertiary",
+const treatments = [
+  { appearance: "filled", emphasis: "primary" },
+  { appearance: "filled", emphasis: "secondary" },
+  { appearance: "outline", emphasis: "primary" },
+  { appearance: "ghost", emphasis: "primary" },
+  { appearance: "ghost", emphasis: "secondary" },
+  { appearance: "ghost", emphasis: "tertiary" },
 ] as const;
 
 export default function PaginationEmphasisExample() {
-  const [pagesByEmphasis, setPagesByEmphasis] = useState<
+  const [pagesByTreatment, setPagesByTreatment] = useState<
     Record<string, number>
   >({});
 
   return (
     <View>
-      {paginationEmphases.map((emphasis) => (
+      {treatments.map(({ appearance, emphasis }) => (
         <Pagination
-          key={emphasis}
+          key={`${emphasis} ${appearance}`}
+          appearance={appearance}
           emphasis={emphasis}
           onPageChange={(page) =>
-            setPagesByEmphasis((currentPages) => ({
+            setPagesByTreatment((currentPages) => ({
               ...currentPages,
-              [emphasis]: page,
+              [`${emphasis} ${appearance}`]: page,
             }))
           }
-          page={pagesByEmphasis[emphasis] ?? 2}
+          page={pagesByTreatment[`${emphasis} ${appearance}`] ?? 2}
           paginationStyle="numberList"
           totalPages={5}
         />

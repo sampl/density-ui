@@ -6,7 +6,15 @@ export default function AlertDialogActionsExample() {
       trigger={<Button type="button">Open alert</Button>}
       title="Delete project?"
       subtitle="This action cannot be undone."
-      actions={[{ label: "Keep" }, { label: "Delete", color: "destructive" }]}
+      actions={[
+        { label: "Keep", appearance: "outline", emphasis: "secondary" },
+        {
+          label: "Delete",
+          appearance: "filled",
+          emphasis: "primary",
+          color: "destructive",
+        },
+      ]}
     />
   );
 }

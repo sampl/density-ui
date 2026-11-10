@@ -163,27 +163,31 @@ describe("Badge", () => {
   });
 
   it.each([
-    "primary",
-    "secondary",
-    "outline",
-    "ghost-primary",
-    "ghost-secondary",
-    "ghost-tertiary",
-  ] as const)("keeps %s emphasis with a semantic color", (emphasis) => {
-    render(
-      <Badge color="warning" emphasis={emphasis}>
-        Needs review
-      </Badge>,
-    );
+    ["filled", "primary"],
+    ["filled", "secondary"],
+    ["outline", "primary"],
+    ["ghost", "primary"],
+    ["ghost", "secondary"],
+    ["ghost", "tertiary"],
+  ] as const)(
+    "keeps %s appearance and %s emphasis with semantic color",
+    (appearance, emphasis) => {
+      render(
+        <Badge color="warning" appearance={appearance} emphasis={emphasis}>
+          Needs review
+        </Badge>,
+      );
 
-    const badge = screen.getByText("Needs review");
-    expect(badge.getAttribute("data-dn-color")).toBe("warning");
-    expect(badge.getAttribute("data-dn-emphasis")).toBe(emphasis);
-  });
+      const badge = screen.getByText("Needs review");
+      expect(badge.getAttribute("data-dn-color")).toBe("warning");
+      expect(badge.getAttribute("data-dn-emphasis")).toBe(emphasis);
+      expect(badge.dataset.dnAppearance).toBe(appearance);
+    },
+  );
 
   it("inherits emphasis unless a badge sets it explicitly", () => {
     const { rerender } = render(
-      <div data-dn-emphasis="ghost-primary">
+      <div data-dn-emphasis="primary">
         <Badge color="warning">Needs review</Badge>
       </div>,
     );
@@ -193,16 +197,17 @@ describe("Badge", () => {
     ).toBe(false);
 
     rerender(
-      <div data-dn-emphasis="ghost-primary">
-        <Badge color="warning" emphasis="outline">
+      <div data-dn-emphasis="primary">
+        <Badge color="warning" appearance="outline" emphasis="primary">
           Needs review
         </Badge>
       </div>,
     );
 
     expect(
-      screen.getByText("Needs review").getAttribute("data-dn-emphasis"),
+      screen.getByText("Needs review").getAttribute("data-dn-appearance"),
     ).toBe("outline");
+    expect(screen.getByText("Needs review").dataset.dnEmphasis).toBe("primary");
   });
 
   it("uses shared semantic surface aliases for colored badges", () => {

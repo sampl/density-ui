@@ -5,6 +5,7 @@ export default function SelectCatalogExample() {
     <Select
       aria-label="Report cadence"
       defaultValue="weekly"
+      appearance="filled"
       emphasis="secondary"
       items={[
         { value: "daily", label: "Daily" },

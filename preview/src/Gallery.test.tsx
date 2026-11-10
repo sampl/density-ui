@@ -141,7 +141,7 @@ describe("Gallery", () => {
     expect(defaultValues("table", "cellPadding")).toEqual(["md"]);
     expect(defaultValues("window", "osControls")).toEqual(["none"]);
     expect(defaultValues("map-scale", "maxWidth")).toEqual(["120 px"]);
-    expect(defaultValues("list-item", "emphasis")).toEqual(["ghost-primary"]);
+    expect(defaultValues("list-item", "emphasis")).toEqual(["primary"]);
     expect(defaultValues("chat-input", "submitEmphasis")).toEqual([]);
     expect(defaultValues("switch", "size")).toEqual([]);
 
@@ -172,14 +172,18 @@ describe("Gallery", () => {
       screen.getByLabelText("Action emphasis"),
     ).getAllByRole("button", { name: "Save" });
     expect(
-      emphases.map((button) => button.getAttribute("data-dn-emphasis")),
+      emphases.map((button) => [
+        button.getAttribute("data-dn-appearance"),
+        button.getAttribute("data-dn-emphasis"),
+      ]),
     ).toEqual([
-      "primary",
-      "secondary",
-      "outline",
-      "ghost-primary",
-      "ghost-secondary",
-      "ghost-tertiary",
+      ["filled", "primary"],
+      ["filled", "secondary"],
+      ["outline", "primary"],
+      ["outline", "secondary"],
+      ["ghost", "primary"],
+      ["ghost", "secondary"],
+      ["ghost", "tertiary"],
     ]);
     expect(
       within(screen.getByLabelText("Action colors"))
@@ -664,6 +668,14 @@ describe("Gallery", () => {
       );
       finitePreviewPropsByComponent[component.id]
         .filter((prop) => prop.values.length > 0)
+        // The shared appearance and emphasis examples render these axes together.
+        .filter(
+          (prop) =>
+            !(
+              (component.id === "button" || component.id === "toggle") &&
+              (prop.name === "appearance" || prop.name === "emphasis")
+            ),
+        )
         .forEach((prop) => {
           const row = rowsByPropName.get(prop.name.toLocaleLowerCase());
           expect(row).toBeTruthy();
@@ -931,18 +943,103 @@ describe("Gallery", () => {
     timelineGallery.unmount();
   });
 
-  it("pairs every Button color with every emphasis in the gallery", () => {
+  it("shows every Button appearance and emphasis pair for normal, disabled, and selected states", () => {
+    window.location.hash = "#button";
+    render(<Gallery />);
+
+    const expectedPairs = [
+      ["filled", "primary"],
+      ["outline", "primary"],
+      ["ghost", "primary"],
+      ["filled", "secondary"],
+      ["outline", "secondary"],
+      ["ghost", "secondary"],
+      ["filled", "tertiary"],
+      ["outline", "tertiary"],
+      ["ghost", "tertiary"],
+    ];
+    const states = [
+      { label: "Appearance and emphasis", disabled: false, selected: false },
+      {
+        label: "Disabled appearance and emphasis",
+        disabled: true,
+        selected: false,
+      },
+      {
+        label: "Selected appearance and emphasis",
+        disabled: false,
+        selected: true,
+      },
+    ];
+
+    for (const { label, disabled, selected } of states) {
+      const example = within(screen.getByLabelText(label));
+      const table = within(example.getByRole("table"));
+      const buttons = table.getAllByRole("button");
+      expect(
+        buttons.map((button) => [
+          button.getAttribute("data-dn-appearance"),
+          button.getAttribute("data-dn-emphasis"),
+        ]),
+      ).toEqual(expectedPairs);
+      for (const button of buttons) {
+        expect(button.hasAttribute("disabled")).toBe(disabled);
+        expect(button.hasAttribute("data-selected")).toBe(selected);
+      }
+      expect(table.queryByText("*")).toBeNull();
+      expect(
+        example.queryByText(/^NOTE: Tertiary filled and outline/),
+      ).toBeNull();
+    }
+  });
+
+  it("compares the same controls in three emphasis scopes", () => {
+    window.location.hash = "#button";
+    render(<Gallery />);
+
+    const example = screen.getByLabelText("Property inheritance");
+    const scopes = example.querySelectorAll<HTMLElement>(
+      '[data-dn-border="border"]',
+    );
+    expect(
+      Array.from(scopes, (scope) => scope.getAttribute("data-dn-emphasis")),
+    ).toEqual(["primary", "secondary", "tertiary"]);
+    for (const scope of scopes) {
+      const controls = within(scope);
+      expect(controls.getByText("Text").hasAttribute("data-dn-emphasis")).toBe(
+        false,
+      );
+      for (const name of ["Button", "Toggle"]) {
+        const control = controls.getByRole("button", { name });
+        expect(control.hasAttribute("data-dn-emphasis")).toBe(false);
+        expect(control.getAttribute("data-dn-appearance")).toBe("ghost");
+      }
+      expect(
+        controls.getByRole("button", { name: "Toggle", pressed: false }),
+      ).toBeTruthy();
+    }
+  });
+
+  it("pairs every Button color with filled and outline treatments in the gallery", () => {
     const buttonRows = getComponentPreviewVariantRows("button");
     const colorRow = buttonRows.find((row) => row.label === "color");
 
-    expect(colorRow?.values).toHaveLength(18);
+    expect(colorRow?.values).toHaveLength(12);
     expect(colorRow?.values).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          props: { color: "destructive", emphasis: "primary" },
+          props: {
+            color: "destructive",
+            appearance: "filled",
+            emphasis: "primary",
+          },
         }),
         expect.objectContaining({
-          props: { color: "success", emphasis: "ghost-tertiary" },
+          props: {
+            color: "success",
+            appearance: "outline",
+            emphasis: "secondary",
+          },
         }),
       ]),
     );
@@ -999,7 +1096,7 @@ describe("Gallery", () => {
     expect(empty?.getAttribute("placeholder")).toBeFalsy();
   });
 
-  it("provides an independent ghost-tertiary model picker in each ChatInput footer", async () => {
+  it("provides an independent tertiary ghost model picker in each ChatInput footer", async () => {
     const user = userEvent.setup();
     window.location.hash = "#chat-input";
     render(<Gallery />);
@@ -1010,7 +1107,8 @@ describe("Gallery", () => {
     );
     expect(pickers.length).toBeGreaterThan(1);
     for (const picker of pickers) {
-      expect(picker.getAttribute("data-dn-emphasis")).toBe("ghost-tertiary");
+      expect(picker.getAttribute("data-dn-emphasis")).toBe("tertiary");
+      expect(picker.getAttribute("data-dn-appearance")).toBe("ghost");
       expect(picker.textContent).toBe("Fast");
     }
 

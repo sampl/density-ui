@@ -245,7 +245,13 @@ function PlantingMap() {
 
 function CameraExpandButton({ label }: { label: string }) {
   return (
-    <Button square size="2xs" emphasis="ghost-primary" aria-label={label}>
+    <Button
+      square
+      size="2xs"
+      appearance="ghost"
+      emphasis="primary"
+      aria-label={label}
+    >
       <Maximize2 size={14} aria-hidden="true" />
     </Button>
   );

@@ -1,6 +1,10 @@
 import * as React from "react";
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
-import type { DensityEmphasis, DensitySize } from "../../../core/index";
+import type {
+  DensityAppearance,
+  DensityEmphasis,
+  DensitySize,
+} from "../../../core/index";
 import { Field, type FieldOrientation } from "../Field/Field";
 import { ListItem } from "../ListItem/ListItem";
 import "./Combobox.css";
@@ -21,6 +25,7 @@ type ComboboxInputGroupProps = {
   "aria-invalid"?: React.AriaAttributes["aria-invalid"];
   "aria-labelledby"?: string;
   placeholder?: string;
+  appearance?: DensityAppearance;
   emphasis?: ComboboxInputEmphasis;
   size?: ComboboxInputSize;
 };
@@ -32,7 +37,8 @@ const ComboboxInputGroup = (props: ComboboxInputGroupProps) => {
     "aria-invalid": ariaInvalid,
     "aria-labelledby": ariaLabelledBy,
     placeholder,
-    emphasis: emphasis,
+    appearance,
+    emphasis,
     size: size,
   } = props;
 
@@ -45,6 +51,7 @@ const ComboboxInputGroup = (props: ComboboxInputGroupProps) => {
         aria-invalid={ariaInvalid}
         aria-labelledby={ariaLabelledBy}
         placeholder={placeholder}
+        data-dn-appearance={appearance}
         data-dn-emphasis={emphasis}
         data-dn-typable=""
         data-dn-radius="sm"
@@ -67,6 +74,7 @@ export type ComboboxProps = React.ComponentPropsWithoutRef<
   fieldOrientation?: FieldOrientation;
   placeholder?: string;
   emptyLabel?: React.ReactNode;
+  appearance?: DensityAppearance;
   emphasis?: ComboboxInputEmphasis;
   size?: ComboboxInputSize;
 };
@@ -80,6 +88,7 @@ export const Combobox = (props: ComboboxProps) => {
     fieldOrientation,
     placeholder,
     emptyLabel = "No results",
+    appearance,
     emphasis,
     size,
     id,
@@ -94,6 +103,7 @@ export const Combobox = (props: ComboboxProps) => {
       aria-describedby={ariaDescribedBy}
       aria-labelledby={ariaLabelledBy}
       placeholder={placeholder}
+      appearance={appearance}
       emphasis={emphasis}
       size={size}
     />

@@ -53,7 +53,8 @@ function LayerLock({ layer }: { layer: string }) {
     <Button
       square
       size="xs"
-      emphasis="ghost-tertiary"
+      appearance="ghost"
+      emphasis="tertiary"
       aria-label={`Lock ${layer}`}
     >
       <Lock aria-hidden="true" size={12} />
@@ -316,7 +317,12 @@ function SectionHeader({
       <Text title>{title}</Text>
       <ButtonGroup aria-label={`${title} actions`} size="sm">
         {children}
-        <Button square emphasis="ghost-secondary" aria-label={addLabel}>
+        <Button
+          square
+          appearance="ghost"
+          emphasis="secondary"
+          aria-label={addLabel}
+        >
           <Plus size={14} />
         </Button>
       </ButtonGroup>
@@ -342,7 +348,12 @@ function PaintRow({
       padding={false}
       size="sm"
     >
-      <Button square emphasis="ghost-secondary" aria-label={`Hide ${name}`}>
+      <Button
+        square
+        appearance="ghost"
+        emphasis="secondary"
+        aria-label={`Hide ${name}`}
+      >
         <Eye aria-hidden="true" size={14} />
       </Button>
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
@@ -356,7 +367,11 @@ function PaintRow({
         readOnly
       />
       {children}
-      <Close emphasis="ghost-secondary" aria-label={`Remove ${name}`} />
+      <Close
+        appearance="ghost"
+        emphasis="secondary"
+        aria-label={`Remove ${name}`}
+      />
     </View>
   );
 }
@@ -411,13 +426,14 @@ export default function DesignEditorExample() {
               <StudioMark label="Studio" />
               <View padding={false} align="start" gap="xs">
                 <Text title>Website illustrations</Text>
-                <Text emphasis="ghost-secondary" size="sm">
+                <Text emphasis="secondary" size="sm">
                   Design team · Draft
                 </Text>
               </View>
               <Button
                 square
-                emphasis="ghost-secondary"
+                appearance="ghost"
+                emphasis="secondary"
                 aria-label="File options"
               >
                 <Ellipsis size={16} />
@@ -435,7 +451,8 @@ export default function DesignEditorExample() {
             <SectionHeader title="Pages" addLabel="Add page">
               <Button
                 square
-                emphasis="ghost-secondary"
+                appearance="ghost"
+                emphasis="secondary"
                 aria-label="Search pages"
               >
                 <Search size={14} />
@@ -478,7 +495,8 @@ export default function DesignEditorExample() {
             <SectionHeader title="Layers" addLabel="Add layer">
               <Button
                 square
-                emphasis="ghost-secondary"
+                appearance="ghost"
+                emphasis="secondary"
                 aria-label="Collapse all layers"
               >
                 <ChevronsDownUp size={14} />
@@ -557,38 +575,48 @@ export default function DesignEditorExample() {
                   <Button
                     square
                     aria-label="Hand tool"
-                    emphasis="ghost-primary"
+                    appearance="ghost"
+                    emphasis="primary"
                   >
                     <Hand size={20} />
                   </Button>
                   <Button
                     square
                     aria-label="Frame tool"
-                    emphasis="ghost-primary"
+                    appearance="ghost"
+                    emphasis="primary"
                   >
                     <Frame size={20} />
                   </Button>
                   <Button
                     square
                     aria-label="Rectangle tool"
-                    emphasis="ghost-primary"
+                    appearance="ghost"
+                    emphasis="primary"
                   >
                     <Square size={20} />
                   </Button>
-                  <Button square aria-label="Pen tool" emphasis="ghost-primary">
+                  <Button
+                    square
+                    aria-label="Pen tool"
+                    appearance="ghost"
+                    emphasis="primary"
+                  >
                     <PenTool size={20} />
                   </Button>
                   <Button
                     square
                     aria-label="Text tool"
-                    emphasis="ghost-primary"
+                    appearance="ghost"
+                    emphasis="primary"
                   >
                     <Type size={20} />
                   </Button>
                   <Button
                     square
                     aria-label="Comment tool"
-                    emphasis="ghost-primary"
+                    appearance="ghost"
+                    emphasis="primary"
                   >
                     <Circle size={20} />
                   </Button>
@@ -599,7 +627,8 @@ export default function DesignEditorExample() {
                   aria-label="Canvas zoom"
                   value="75"
                   readOnly
-                  emphasis="ghost-primary"
+                  appearance="ghost"
+                  emphasis="primary"
                   items={[
                     { value: "75", label: "75%" },
                     { value: "100", label: "100%" },
@@ -611,7 +640,7 @@ export default function DesignEditorExample() {
           }
         >
           <View className="design-example-frame-wrap" padding={false} gap="sm">
-            <Text size="sm" emphasis="ghost-secondary">
+            <Text size="sm" emphasis="secondary">
               Desktop · 1440 × 1024
             </Text>
             <View
@@ -653,7 +682,8 @@ export default function DesignEditorExample() {
             >
               <Button
                 square
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
                 aria-label="Present design"
               >
                 <Play aria-hidden="true" size={15} fill="currentColor" />
@@ -683,11 +713,13 @@ export default function DesignEditorExample() {
             </View>
             <View orientation="horizontal" padding={false}>
               <Button emphasis="secondary">Design</Button>
-              <Button emphasis="ghost-secondary">Prototype</Button>
+              <Button appearance="ghost" emphasis="secondary">
+                Prototype
+              </Button>
             </View>
             <View padding={false} gap="sm">
               <Text title>Desktop</Text>
-              <Text emphasis="ghost-secondary" size="sm">
+              <Text emphasis="secondary" size="sm">
                 Frame
               </Text>
             </View>
@@ -808,7 +840,7 @@ export default function DesignEditorExample() {
           <Separator />
           <View border="none" depth={0} role="group" aria-label="Effects">
             <SectionHeader title="Effects" addLabel="Add effect" />
-            <Text emphasis="ghost-tertiary" size="sm">
+            <Text emphasis="tertiary" size="sm">
               No effects
             </Text>
           </View>
@@ -851,7 +883,8 @@ export default function DesignEditorExample() {
                   ]}
                 />
                 <Close
-                  emphasis="ghost-secondary"
+                  appearance="ghost"
+                  emphasis="secondary"
                   aria-label={`Remove export ${scale}`}
                 />
               </View>

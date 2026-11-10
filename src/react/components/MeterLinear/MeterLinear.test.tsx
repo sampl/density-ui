@@ -1,6 +1,6 @@
 import * as React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { MeterLinear } from "./MeterLinear";
 import { MeterRadial } from "../MeterRadial/MeterRadial";
 
@@ -8,6 +8,16 @@ describe.each([
   ["MeterLinear", MeterLinear],
   ["MeterRadial", MeterRadial],
 ] as const)("%s", (_name, Component) => {
+  it("uses the shared emphasis tiers without a separate appearance", () => {
+    type Props = React.ComponentProps<typeof Component>;
+    expectTypeOf<Props["emphasis"]>().toEqualTypeOf<
+      "primary" | "secondary" | "tertiary" | undefined
+    >();
+    expectTypeOf<
+      "appearance" extends keyof Props ? true : false
+    >().toEqualTypeOf<false>();
+  });
+
   it.each([
     ["chart-1", "--dn-color-chart-series-1"],
     ["chart-2", "--dn-color-chart-series-2"],

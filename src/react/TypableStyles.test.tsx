@@ -65,16 +65,15 @@ describe("typable styles", () => {
     expect(focus).toContain("outline-offset: 0");
     expect(focus).not.toContain("--dn-typable-border:");
   });
-  it("uses primary fallbacks and leaves emphasis aliases inheritable", () => {
+  it("uses the inherited tier with a primary fallback for the local filled recipe", () => {
     const typableCss = readFileSync("src/core/styles/typable.css", "utf8");
-    const typableBaseRule = typableCss.split(
-      ':where([data-dn-emphasis="primary"])',
-    )[0];
 
     expect(typableCss).toMatch(
       /--dn-typable-background:\s*var\(\s*--dn-typable-normal-background,\s*var\(--dn-color-typable-primary-normal-background\)\s*\)/,
     );
-    expect(typableBaseRule).not.toContain("--dn-typable-normal-background:");
+    expect(typableCss).toMatch(
+      /--dn-typable-normal-background:\s*color-mix\(\s*in srgb,\s*var\(--dn-color-typable-primary-normal-background\)\s*var\(--dn-emphasis-primary-strength, 100%\),\s*var\(--dn-color-typable-secondary-normal-background\)/,
+    );
   });
 
   it("resolves focus and disabled channels without self-referential aliases", () => {
@@ -111,6 +110,26 @@ describe("typable styles", () => {
 
     expect(input.getAttribute("data-dn-emphasis")).toBeNull();
     expect(input.hasAttribute("data-dn-typable")).toBe(true);
+  });
+
+  it("sets appearance on the framed field and leaves tier inheritance intact", () => {
+    render(
+      <div data-dn-emphasis="secondary">
+        <Input
+          appearance="ghost"
+          aria-label="Ghost field"
+          value=""
+          onChange={() => {}}
+          childrenStart="Find"
+        />
+      </div>,
+    );
+
+    const input = screen.getByRole("textbox", { name: "Ghost field" });
+    const frame = input.closest("[data-dn-typable]");
+    expect(input.getAttribute("data-dn-appearance")).toBeNull();
+    expect(frame?.getAttribute("data-dn-appearance")).toBe("ghost");
+    expect(frame?.getAttribute("data-dn-emphasis")).toBeNull();
   });
 
   it("uses a transparent border for dark primary inputs", () => {

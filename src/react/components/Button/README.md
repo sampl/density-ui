@@ -13,6 +13,8 @@ Actions, commands, and selectable controls.
 - Set `working` while an action is running to disable the button and show a spinner before its content. The spinner inherits the button size and uses tertiary emphasis; the button keeps its configured appearance. Square and circular icon buttons show only the spinner while retaining their shape and accessible name.
 - For custom elements with `working` or `showChevron`, supply an empty `render` element and put the label in Button children.
 - Its controlled `selected` prop applies each emphasis's persistent selected state, separately from pointer active and keyboard focus states.
-- Set `color` to `destructive`, `warning`, or `success` for semantic action color.
+- Set `color` to `destructive`, `warning`, or `success` for semantic action color on filled and outline buttons. Explicit ghost appearance uses the theme's neutral treatment even within a color scope.
+- Set `appearance` to `filled`, `outline`, or `ghost` and choose primary, secondary, or tertiary emphasis. The nearest emphasis scope applies when the button omits emphasis. Without a scope, explicit appearances use secondary emphasis.
+- Secondary outline softens the resting border while keeping the primary outline foreground. Tertiary uses the secondary recipe for filled and outline buttons.
 - `radius` defaults to `"sm"`; use `"full"` for pill and circular controls.
-- `ghost-secondary` and `ghost-tertiary` provide less prominent resting actions while retaining `ghost-primary` interaction treatment.
+- Ghost appearance offers all three emphasis tiers, from primary to tertiary.

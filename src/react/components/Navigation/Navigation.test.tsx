@@ -46,7 +46,7 @@ describe("Navigation", () => {
     expect(overview.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(activity.hasAttribute("data-selected")).toBe(false);
     expect(activity.hasAttribute("data-dn-clickable")).toBe(true);
-    expect(activity.getAttribute("data-dn-emphasis")).toBe("ghost-primary");
+    expect(activity.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(locked.hasAttribute("disabled")).toBe(true);
     expect(locked.getAttribute("aria-disabled")).toBe("true");
 

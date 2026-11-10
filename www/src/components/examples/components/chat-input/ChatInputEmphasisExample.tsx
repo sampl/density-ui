@@ -15,23 +15,29 @@ export default function ChatInputEmphasisExample() {
       />
       <ChatInput
         aria-label="Outline composer"
-        emphasis="outline"
+        appearance="outline"
+        emphasis="primary"
         placeholder="Outline"
       />
       <ChatInput
         aria-label="Ghost composer"
-        emphasis="ghost-primary"
+        appearance="ghost"
+        emphasis="primary"
         placeholder="Ghost"
       />
       <ChatInput
         aria-label="Ghost secondary composer"
-        emphasis="ghost-secondary"
+        appearance="ghost"
+        emphasis="secondary"
         placeholder="Ghost secondary"
       />
       <ChatInput
         aria-label="Ghost tertiary composer"
-        emphasis="ghost-tertiary"
-        placeholder="Ghost tertiary"
+        appearance="ghost"
+        emphasis="tertiary"
+        placeholder="Ghost tertiary with a primary filled send button"
+        submitAppearance="filled"
+        submitEmphasis="primary"
       />
     </View>
   );

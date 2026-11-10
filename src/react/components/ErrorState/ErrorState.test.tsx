@@ -17,7 +17,7 @@ describe("ErrorState", () => {
     expect(screen.getByText("Employee data is unavailable.")).toBeTruthy();
     const action = screen.getByRole("button", { name: "Try again" });
     expect(action.getAttribute("data-dn-color")).toBe("destructive");
-    expect(action.getAttribute("data-dn-emphasis")).toBe("ghost-tertiary");
+    expect(action.getAttribute("data-dn-emphasis")).toBe("tertiary");
     fireEvent.click(action);
     expect(onClick).toHaveBeenCalledTimes(1);
   });

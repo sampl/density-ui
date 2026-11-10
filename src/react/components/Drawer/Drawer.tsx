@@ -79,7 +79,8 @@ export const Drawer = (props: DrawerProps) => {
                 render={
                   <Close
                     className="dn-base-ui-drawer-dismiss"
-                    emphasis="ghost-primary"
+                    appearance="ghost"
+                    emphasis="primary"
                     size={size}
                   />
                 }
@@ -115,7 +116,13 @@ export const Drawer = (props: DrawerProps) => {
                       render={
                         <Button
                           color={action.color}
-                          emphasis={action["emphasis"] ?? "ghost-primary"}
+                          appearance={
+                            action.appearance ??
+                            (action.color || action.emphasis
+                              ? "filled"
+                              : "ghost")
+                          }
+                          emphasis={action.emphasis ?? "primary"}
                           size={size}
                         />
                       }
@@ -125,7 +132,13 @@ export const Drawer = (props: DrawerProps) => {
                   ))
                 ) : (
                   <BaseDrawer.Close
-                    render={<Button emphasis="ghost-primary" size={size} />}
+                    render={
+                      <Button
+                        appearance="ghost"
+                        emphasis="primary"
+                        size={size}
+                      />
+                    }
                   >
                     {closeLabel}
                   </BaseDrawer.Close>

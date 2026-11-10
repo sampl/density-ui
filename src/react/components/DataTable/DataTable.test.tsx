@@ -107,7 +107,7 @@ describe("DataTable", () => {
       screen
         .getByRole("button", { name: "Next page" })
         .getAttribute("data-dn-emphasis"),
-    ).toBe("ghost-tertiary");
+    ).toBe("tertiary");
     expect(screen.getAllByRole("row")).toHaveLength(3);
   });
 

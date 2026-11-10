@@ -40,7 +40,7 @@ Badge renders short status text with its component-local badge styling.
 
 ## Color
 
-Set `color` to `destructive`, `warning`, or `success` for semantic status labels. Combine it with any `emphasis` value to choose the treatment; the grid shows every combination.
+Set `color` to `destructive`, `warning`, or `success` for semantic status labels. Choose the treatment with `appearance` and its weight with `emphasis`. The grid compares several combinations for each color.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <BadgeColorExample client:load />
@@ -88,7 +88,9 @@ Set `dismissable` to show a Close control. Handle `onDismiss` to remove the badg
 
 <CodeBlock code={badgeDismissableExampleCode} />
 
-## Emphasis
+## Appearance and emphasis
+
+Choose a filled, outline, or ghost appearance and set emphasis to control the badge’s weight.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <BadgeEmphasisExample client:load />

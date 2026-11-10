@@ -73,7 +73,8 @@ export const AlertDialog = (props: AlertDialogProps) => {
               render={
                 <Close
                   className="dn-base-ui-alert-dialog-dismiss"
-                  emphasis="ghost-primary"
+                  appearance="ghost"
+                  emphasis="primary"
                   size={size}
                 />
               }
@@ -107,7 +108,11 @@ export const AlertDialog = (props: AlertDialogProps) => {
                   render={
                     <Button
                       color={action.color}
-                      emphasis={action["emphasis"] ?? "ghost-primary"}
+                      appearance={
+                        action.appearance ??
+                        (action.color || action.emphasis ? "filled" : "ghost")
+                      }
+                      emphasis={action.emphasis ?? "primary"}
                       size={size}
                     />
                   }
@@ -117,7 +122,9 @@ export const AlertDialog = (props: AlertDialogProps) => {
               ))
             ) : (
               <BaseAlertDialog.Close
-                render={<Button emphasis="ghost-primary" size={size} />}
+                render={
+                  <Button appearance="ghost" emphasis="primary" size={size} />
+                }
               >
                 {closeLabel}
               </BaseAlertDialog.Close>

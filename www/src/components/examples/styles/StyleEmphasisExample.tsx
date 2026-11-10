@@ -1,20 +1,20 @@
 import { Button, Input, View } from "density-ui/react";
 
-const emphasisValues = [
-  "primary",
-  "secondary",
-  "outline",
-  "ghost-primary",
-  "ghost-secondary",
-  "ghost-tertiary",
+const treatments = [
+  { appearance: "filled", emphasis: "primary" },
+  { appearance: "filled", emphasis: "secondary" },
+  { appearance: "outline", emphasis: "primary" },
+  { appearance: "ghost", emphasis: "primary" },
+  { appearance: "ghost", emphasis: "secondary" },
+  { appearance: "ghost", emphasis: "tertiary" },
 ] as const;
 
 export default function StyleEmphasisExample() {
   return (
     <View align="stretch" gap="md" padding={false}>
-      {emphasisValues.map((emphasis) => (
+      {treatments.map(({ appearance, emphasis }) => (
         <View
-          key={emphasis}
+          key={`${emphasis} ${appearance}`}
           align="center"
           gap="md"
           layout="grid"
@@ -23,13 +23,21 @@ export default function StyleEmphasisExample() {
             gridTemplateColumns: "7rem minmax(0, 1fr) auto",
           }}
         >
-          <span data-dn-size="xs">{emphasis}</span>
+          <span data-dn-size="xs">
+            {emphasis} {appearance}
+          </span>
           <Input
+            appearance={appearance}
             emphasis={emphasis}
-            placeholder={`${emphasis} input`}
+            placeholder={`${emphasis} ${appearance} input`}
             size="md"
           />
-          <Button emphasis={emphasis} size="md" type="button">
+          <Button
+            appearance={appearance}
+            emphasis={emphasis}
+            size="md"
+            type="button"
+          >
             Button
           </Button>
         </View>

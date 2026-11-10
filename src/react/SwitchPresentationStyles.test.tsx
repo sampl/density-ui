@@ -97,7 +97,14 @@ describe("Switch presentation styles", () => {
   });
 
   it("keeps the checked outline track bordered", () => {
-    render(<Switch checked aria-label="Outline Switch" emphasis="outline" />);
+    render(
+      <Switch
+        checked
+        aria-label="Outline Switch"
+        appearance="outline"
+        emphasis="primary"
+      />,
+    );
 
     const switchTrack = screen
       .getByRole("switch", { name: "Outline Switch" })

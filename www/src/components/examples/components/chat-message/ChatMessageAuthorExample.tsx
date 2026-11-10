@@ -9,14 +9,16 @@ export default function ChatMessageAuthorExample() {
           <>
             <Button
               aria-label="Copy response"
-              emphasis="ghost-primary"
+              appearance="ghost"
+              emphasis="primary"
               size="xs"
             >
               <Copy aria-hidden="true" size={14} />
             </Button>
             <Button
               aria-label="Refresh response"
-              emphasis="ghost-primary"
+              appearance="ghost"
+              emphasis="primary"
               size="xs"
             >
               <RefreshCw aria-hidden="true" size={14} />

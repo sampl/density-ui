@@ -227,7 +227,7 @@ test("design editor opens with at least fifteen layers and hidden chevrons", () 
       row
         .querySelector(".dn-base-ui-tree-row")
         ?.getAttribute("data-dn-emphasis"),
-    ).toBe("ghost-primary");
+    ).toBe("primary");
   }
   expect(
     within(tree).getAllByRole("button", { name: /^Collapse / }),
@@ -242,7 +242,7 @@ test("design editor shows trailing lock actions on sample layers", () => {
     const row = within(tree).getByRole("row", { name });
     const lock = within(row).getByRole("button", { name: `Lock ${name}` });
     expect(lock.closest(".dn-base-ui-tree-end")).toBeTruthy();
-    expect(lock.getAttribute("data-dn-emphasis")).toBe("ghost-tertiary");
+    expect(lock.getAttribute("data-dn-emphasis")).toBe("tertiary");
     expect(lock.querySelector("svg")).toBeTruthy();
   }
 

@@ -1,6 +1,7 @@
 import * as React from "react";
 import type {
   DensityColor,
+  DensityAppearance,
   DensityEmphasis,
   DensityHoverVisibility,
   DensitySize,
@@ -18,6 +19,7 @@ export type BadgeProps = React.HTMLAttributes<HTMLSpanElement> & {
   childrenStart?: React.ReactNode;
   childrenEnd?: React.ReactNode;
   color?: BadgeColor;
+  appearance?: DensityAppearance;
   emphasis?: BadgeEmphasis;
   size?: BadgeSize;
   hoverVisibility?: BadgeHoverVisibility;
@@ -37,6 +39,7 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
       childrenStart,
       childrenEnd,
       color,
+      appearance,
       emphasis,
       size,
       hoverVisibility = "always",
@@ -57,6 +60,8 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
         ref={ref}
         className={["dn-base-ui-badge", className].filter(Boolean).join(" ")}
         data-dn-color={color}
+        data-dn-semantic-surface=""
+        data-dn-appearance={appearance}
         data-dn-emphasis={emphasis}
         data-dn-radius="full"
         data-dn-size={size}
@@ -80,7 +85,8 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
         {dismissable ? (
           <Close
             className="dn-base-ui-badge-dismiss"
-            emphasis="ghost-primary"
+            appearance="ghost"
+            emphasis="primary"
             onClick={onDismiss}
             size="xs"
           />

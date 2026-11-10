@@ -41,59 +41,81 @@
   opacity: 0.7;
 }
 
-:where([data-dn-emphasis="primary"]) {
-  --dn-typable-normal-background: var(
-    --dn-color-typable-primary-normal-background
+:where(
+  [data-dn-typable]:not(
+    [data-dn-clickable],
+    [data-dn-appearance="outline"],
+    [data-dn-appearance="ghost"]
+  )
+) {
+  --dn-typable-normal-background: color-mix(
+    in srgb,
+    var(--dn-color-typable-primary-normal-background)
+      var(--dn-emphasis-primary-strength, 100%),
+    var(--dn-color-typable-secondary-normal-background)
   );
-  --dn-typable-normal-border: var(--dn-color-typable-primary-normal-border);
-  --dn-typable-normal-foreground: var(
-    --dn-color-typable-primary-normal-foreground
+  --dn-typable-normal-border: color-mix(
+    in srgb,
+    var(--dn-color-typable-primary-normal-border)
+      var(--dn-emphasis-primary-strength, 100%),
+    var(--dn-color-typable-secondary-normal-border)
   );
-  --dn-typable-focus-background: var(
-    --dn-color-typable-primary-focus-background
+  --dn-typable-normal-foreground: color-mix(
+    in srgb,
+    var(--dn-color-typable-primary-normal-foreground)
+      var(--dn-emphasis-primary-strength, 100%),
+    var(--dn-color-typable-secondary-normal-foreground)
   );
-  --dn-typable-focus-border: var(--dn-color-typable-primary-focus-border);
-  --dn-typable-focus-foreground: var(
-    --dn-color-typable-primary-focus-foreground
+  --dn-typable-focus-background: color-mix(
+    in srgb,
+    var(--dn-color-typable-primary-focus-background)
+      var(--dn-emphasis-primary-strength, 100%),
+    var(--dn-color-typable-secondary-focus-background)
   );
-  --dn-typable-disabled-background: var(
-    --dn-color-typable-primary-disabled-background
+  --dn-typable-focus-border: color-mix(
+    in srgb,
+    var(--dn-color-typable-primary-focus-border)
+      var(--dn-emphasis-primary-strength, 100%),
+    var(--dn-color-typable-secondary-focus-border)
   );
-  --dn-typable-disabled-border: var(--dn-color-typable-primary-disabled-border);
-  --dn-typable-disabled-foreground: var(
-    --dn-color-typable-primary-disabled-foreground
+  --dn-typable-focus-foreground: color-mix(
+    in srgb,
+    var(--dn-color-typable-primary-focus-foreground)
+      var(--dn-emphasis-primary-strength, 100%),
+    var(--dn-color-typable-secondary-focus-foreground)
+  );
+  --dn-typable-disabled-background: color-mix(
+    in srgb,
+    var(--dn-color-typable-primary-disabled-background)
+      var(--dn-emphasis-primary-strength, 100%),
+    var(--dn-color-typable-secondary-disabled-background)
+  );
+  --dn-typable-disabled-border: color-mix(
+    in srgb,
+    var(--dn-color-typable-primary-disabled-border)
+      var(--dn-emphasis-primary-strength, 100%),
+    var(--dn-color-typable-secondary-disabled-border)
+  );
+  --dn-typable-disabled-foreground: color-mix(
+    in srgb,
+    var(--dn-color-typable-primary-disabled-foreground)
+      var(--dn-emphasis-primary-strength, 100%),
+    var(--dn-color-typable-secondary-disabled-foreground)
   );
 }
-:where([data-dn-emphasis="secondary"]) {
-  --dn-typable-normal-background: var(
-    --dn-color-typable-secondary-normal-background
-  );
-  --dn-typable-normal-border: var(--dn-color-typable-secondary-normal-border);
-  --dn-typable-normal-foreground: var(
-    --dn-color-typable-secondary-normal-foreground
-  );
-  --dn-typable-focus-background: var(
-    --dn-color-typable-secondary-focus-background
-  );
-  --dn-typable-focus-border: var(--dn-color-typable-secondary-focus-border);
-  --dn-typable-focus-foreground: var(
-    --dn-color-typable-secondary-focus-foreground
-  );
-  --dn-typable-disabled-background: var(
-    --dn-color-typable-secondary-disabled-background
-  );
-  --dn-typable-disabled-border: var(
-    --dn-color-typable-secondary-disabled-border
-  );
-  --dn-typable-disabled-foreground: var(
-    --dn-color-typable-secondary-disabled-foreground
-  );
-}
-:where([data-dn-emphasis="outline"]) {
+
+:where(
+  [data-dn-typable][data-dn-appearance="outline"]:not([data-dn-clickable])
+) {
   --dn-typable-normal-background: var(
     --dn-color-typable-outline-normal-background
   );
-  --dn-typable-normal-border: var(--dn-color-typable-outline-normal-border);
+  --dn-typable-normal-border: color-mix(
+    in srgb,
+    var(--dn-color-typable-outline-normal-border)
+      calc(60% + var(--dn-emphasis-primary-strength, 100%) * 0.4),
+    transparent
+  );
   --dn-typable-normal-foreground: var(
     --dn-color-typable-outline-normal-foreground
   );
@@ -112,34 +134,30 @@
     --dn-color-typable-outline-disabled-foreground
   );
 }
-:where([data-dn-emphasis^="ghost"]) {
+
+:where([data-dn-typable][data-dn-appearance="ghost"]:not([data-dn-clickable])) {
   --dn-typable-normal-background: var(
     --dn-color-typable-ghost-normal-background
   );
   --dn-typable-normal-border: var(--dn-color-typable-ghost-normal-border);
   --dn-typable-normal-foreground: var(
-    --dn-color-typable-ghost-normal-foreground
+    --dn-emphasis-muted-foreground,
+    var(--dn-color-typable-ghost-normal-foreground)
   );
   --dn-typable-focus-background: var(--dn-color-typable-ghost-focus-background);
   --dn-typable-focus-border: var(--dn-color-typable-ghost-focus-border);
-  --dn-typable-focus-foreground: var(--dn-color-typable-ghost-focus-foreground);
+  --dn-typable-focus-foreground: var(
+    --dn-emphasis-muted-foreground,
+    var(--dn-color-typable-ghost-focus-foreground)
+  );
   --dn-typable-disabled-background: var(
     --dn-color-typable-ghost-disabled-background
   );
   --dn-typable-disabled-border: var(--dn-color-typable-ghost-disabled-border);
   --dn-typable-disabled-foreground: var(
-    --dn-color-typable-ghost-disabled-foreground
+    --dn-emphasis-muted-foreground,
+    var(--dn-color-typable-ghost-disabled-foreground)
   );
-}
-:where([data-dn-emphasis="ghost-secondary"]) {
-  --dn-typable-normal-foreground: var(--dn-color-text-secondary);
-  --dn-typable-focus-foreground: var(--dn-color-text-secondary);
-  --dn-typable-disabled-foreground: var(--dn-color-text-secondary);
-}
-:where([data-dn-emphasis="ghost-tertiary"]) {
-  --dn-typable-normal-foreground: var(--dn-color-text-tertiary);
-  --dn-typable-focus-foreground: var(--dn-color-text-tertiary);
-  --dn-typable-disabled-foreground: var(--dn-color-text-tertiary);
 }
 
 :where([data-dn-typable]:not([data-dn-clickable])):focus-visible {

@@ -33,7 +33,8 @@ export default function TextareaEmphasisExample() {
       <Textarea
         value={textareaValues.outline ?? ""}
         onChange={(event) => updateTextareaValue("outline", event.target.value)}
-        emphasis="outline"
+        appearance="outline"
+        emphasis="primary"
         placeholder="Outline textarea"
         rows={2}
       />
@@ -42,7 +43,8 @@ export default function TextareaEmphasisExample() {
         onChange={(event) =>
           updateTextareaValue("ghostPrimary", event.target.value)
         }
-        emphasis="ghost-primary"
+        appearance="ghost"
+        emphasis="primary"
         placeholder="Ghost primary textarea"
         rows={2}
       />
@@ -51,7 +53,8 @@ export default function TextareaEmphasisExample() {
         onChange={(event) =>
           updateTextareaValue("ghostSecondary", event.target.value)
         }
-        emphasis="ghost-secondary"
+        appearance="ghost"
+        emphasis="secondary"
         placeholder="Ghost secondary textarea"
         rows={2}
       />
@@ -60,7 +63,8 @@ export default function TextareaEmphasisExample() {
         onChange={(event) =>
           updateTextareaValue("ghostTertiary", event.target.value)
         }
-        emphasis="ghost-tertiary"
+        appearance="ghost"
+        emphasis="tertiary"
         placeholder="Ghost tertiary textarea"
         rows={2}
       />

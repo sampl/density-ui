@@ -1,13 +1,18 @@
 import * as React from "react";
 import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
 import type { ToggleGroupProps as BaseToggleGroupProps } from "@base-ui/react/toggle-group";
-import type { DensityEmphasis, DensitySize } from "../../../core/index";
-import { Toggle } from "../Toggle/Toggle";
+import type { DensitySize } from "../../../core/index";
+import {
+  Toggle,
+  type ToggleAppearance,
+  type ToggleEmphasis,
+} from "../Toggle/Toggle";
 import { View } from "../View/View";
 import "./ToggleGroup.css";
 
 export type ToggleGroupSize = DensitySize;
-export type ToggleGroupEmphasis = DensityEmphasis;
+export type ToggleGroupAppearance = ToggleAppearance;
+export type ToggleGroupEmphasis = ToggleEmphasis;
 
 export type ToggleGroupItem<Value extends string = string> = {
   value: Value;
@@ -21,6 +26,7 @@ export type ToggleGroupProps<Value extends string = string> = Omit<
   "children"
 > & {
   items: ToggleGroupItem<Value>[];
+  appearance?: ToggleGroupAppearance;
   emphasis?: ToggleGroupEmphasis;
   size?: ToggleGroupSize;
 };
@@ -29,6 +35,7 @@ export const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
   (props, ref) => {
     const {
       items,
+      appearance,
       emphasis,
       size,
       orientation = "horizontal",
@@ -42,6 +49,7 @@ export const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
         className={["dn-base-ui-toggle-group", className]
           .filter(Boolean)
           .join(" ")}
+        data-dn-appearance={appearance}
         data-dn-size={size}
         data-dn-emphasis={emphasis}
         orientation={orientation}
@@ -60,6 +68,7 @@ export const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
             value={item.value}
             disabled={item.disabled}
             aria-label={item["aria-label"]}
+            appearance={appearance}
             emphasis={emphasis}
           >
             {item.label}

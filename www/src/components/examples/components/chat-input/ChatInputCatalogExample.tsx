@@ -9,7 +9,8 @@ export default function ChatInputCatalogExample() {
       childrenStart={
         <Button
           aria-label="Add attachment"
-          emphasis="ghost-primary"
+          appearance="ghost"
+          emphasis="primary"
           size="sm"
           square
           type="button"
@@ -20,7 +21,8 @@ export default function ChatInputCatalogExample() {
       childrenEnd={
         <Button
           aria-label="Start voice input"
-          emphasis="ghost-primary"
+          appearance="ghost"
+          emphasis="primary"
           size="sm"
           square
           type="button"

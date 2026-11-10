@@ -1,15 +1,19 @@
 {
   "Button": {
     "props": {
+      "appearance": {
+        "description": "Chooses filled, outline, or ghost styling independently of emphasis and color.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+      },
       "showChevron": {
         "description": "Shows a decorative downward chevron after the content, except on working square buttons. Defaults to false."
       },
       "color": {
-        "description": "Applies a Density status color.",
+        "description": "Applies a Density status color to filled or outline buttons. Ghost appearance uses neutral colors.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
       },
       "emphasis": {
-        "description": "Applies the Density emphasis scope.",
+        "description": "Chooses primary, secondary, or tertiary emphasis. Uses the surrounding emphasis when omitted.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
       "hoverVisibility": {
@@ -220,6 +224,9 @@
   },
   "Badge": {
     "props": {
+      "appearance": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+      },
       "color": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
       },
@@ -288,6 +295,9 @@
   },
   "Zoom": {
     "props": {
+      "appearance": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+      },
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" },
         "description": "Sets the emphasis of both buttons."
@@ -359,6 +369,9 @@
   },
   "ChatInput": {
     "props": {
+      "appearance": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+      },
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
@@ -452,6 +465,9 @@
   },
   "Close": {
     "props": {
+      "appearance": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+      },
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
@@ -480,6 +496,9 @@
   },
   "Combobox": {
     "props": {
+      "appearance": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+      },
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
@@ -767,6 +786,9 @@
   },
   "Input": {
     "props": {
+      "appearance": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+      },
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
@@ -829,7 +851,7 @@
   "ListItem": {
     "props": {
       "emphasis": {
-        "defaultValue": "ghost-primary",
+        "defaultValue": "primary",
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
       "depth": {
@@ -895,6 +917,9 @@
   },
   "NumberInput": {
     "props": {
+      "appearance": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+      },
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
@@ -1156,6 +1181,10 @@
   },
   "Select": {
     "props": {
+      "appearance": {
+        "defaultValue": "ghost",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+      },
       "childrenStart": {
         "description": "Optional leading content before the selected value in the trigger."
       },
@@ -1309,6 +1338,9 @@
   },
   "Switch": {
     "props": {
+      "appearance": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+      },
       "radius": {
         "description": "Sets track rounding and proportionally scales thumb rounding; defaults to full.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
@@ -1386,6 +1418,9 @@
   },
   "Tabs": {
     "props": {
+      "appearance": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+      },
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
@@ -1427,6 +1462,9 @@
   },
   "Textarea": {
     "props": {
+      "appearance": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+      },
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
@@ -1464,6 +1502,9 @@
   },
   "ToggleGroup": {
     "props": {
+      "appearance": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+      },
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
@@ -1493,6 +1534,10 @@
   },
   "Toggle": {
     "props": {
+      "appearance": {
+        "description": "Chooses filled, outline, or ghost styling independently of emphasis.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+      },
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
@@ -1577,7 +1622,7 @@
   "Tree": {
     "props": {
       "emphasis": {
-        "description": "Sets row emphasis; defaults to ghost-primary.",
+        "description": "Sets row emphasis; defaults to primary.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
       "rowPadding": {
@@ -2032,6 +2077,9 @@
   },
   "Pagination": {
     "props": {
+      "appearance": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+      },
       "arrowStyle": {
         "description": "Shows previous/next arrows, adds first/last arrows, or hides arrows; defaults to prevNext."
       },
@@ -2134,7 +2182,7 @@
   "EmptyState": {
     "props": {
       "emphasis": {
-        "description": "Controls both title and subtitle text using Text emphasis values. Defaults to ghost-tertiary; icons retain their own presentation and the action remains secondary.",
+        "description": "Controls both title and subtitle text using Text emphasis values. Defaults to tertiary; icons retain their own presentation and the action remains secondary.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
       "subtitle": {

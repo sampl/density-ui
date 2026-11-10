@@ -7,6 +7,8 @@ import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro"
 
 import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ListItemEmphasisExample from "@/components/examples/components/list-item/ListItemEmphasisExample";
+import listItemEmphasisExampleCode from "@/components/examples/components/list-item/ListItemEmphasisExample.tsx?raw";
 import ListItemExample from "@/components/examples/components/list-item/ListItemExample";
 import ListItemSizeExample from "@/components/examples/components/list-item/ListItemSizeExample";
 import ListItemEndContentExample from "@/components/examples/components/list-item/ListItemEndContentExample";
@@ -87,6 +89,16 @@ ListItem is a reveal host. Give a descendant in either slot `hoverVisibility="ho
 </InteractiveExampleWrapper>
 
 <CodeBlock code={listItemSizeExampleCode} />
+
+## Emphasis
+
+ListItem keeps a ghost appearance. Use `emphasis` to set each row’s visual weight.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ListItemEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={listItemEmphasisExampleCode} />
 
 </Fragment>
 <Fragment slot="api">

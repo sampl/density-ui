@@ -4,10 +4,7 @@ import * as React from "react";
 import "./Spinner.css";
 
 export type SpinnerSize = DensitySize;
-export type SpinnerEmphasis = Extract<
-  DensityEmphasis,
-  "primary" | "secondary" | "ghost-secondary" | "ghost-tertiary"
->;
+export type SpinnerEmphasis = DensityEmphasis;
 export type SpinnerOrientation = "horizontal" | "vertical";
 
 export type SpinnerProps = React.HTMLAttributes<HTMLSpanElement> & {

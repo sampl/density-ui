@@ -3,6 +3,7 @@ import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import type { TabsRootProps as BaseTabsRootProps } from "@base-ui/react/tabs";
 import type {
   DensityDepth,
+  DensityAppearance,
   DensityEmphasis,
   DensityGap,
   DensityOrientation,
@@ -37,6 +38,7 @@ export type TabsProps = Omit<
       NonNullable<BaseTabsRootProps["onValueChange"]>
     >[1],
   ) => void;
+  appearance?: DensityAppearance;
   emphasis?: DensityEmphasis;
   depth?: DensityDepth;
   gap?: DensityGap;
@@ -84,6 +86,7 @@ export const Tabs = React.forwardRef<
     items,
     value,
     onValueChange,
+    appearance = "ghost",
     emphasis,
     depth,
     gap,
@@ -120,6 +123,8 @@ export const Tabs = React.forwardRef<
     >
       {items.map((item) => {
         const selected = item.id === value;
+        const tabAppearance = selected ? appearance : "ghost";
+        const tabEmphasis = selected ? (emphasis ?? "primary") : "secondary";
 
         return (
           <div
@@ -130,13 +135,8 @@ export const Tabs = React.forwardRef<
                 ? resolvedDepth
                 : undefined
             }
-            data-dn-emphasis={
-              item.dismissable
-                ? selected
-                  ? (emphasis ?? "ghost-primary")
-                  : "ghost-secondary"
-                : undefined
-            }
+            data-dn-appearance={item.dismissable ? tabAppearance : undefined}
+            data-dn-emphasis={item.dismissable ? tabEmphasis : undefined}
             data-dn-radius={
               tabStyle === "well" || (item.dismissable && tabStyle === "button")
                 ? "sm"
@@ -150,13 +150,8 @@ export const Tabs = React.forwardRef<
               value={item.id}
               disabled={item.disabled}
               className={getTabClassName(item)}
-              data-dn-emphasis={
-                item.dismissable
-                  ? undefined
-                  : selected
-                    ? (emphasis ?? "ghost-primary")
-                    : "ghost-secondary"
-              }
+              data-dn-appearance={item.dismissable ? undefined : tabAppearance}
+              data-dn-emphasis={item.dismissable ? undefined : tabEmphasis}
               data-dn-depth={
                 item.dismissable
                   ? undefined
@@ -204,7 +199,8 @@ export const Tabs = React.forwardRef<
             {item.dismissable ? (
               <Close
                 className="dn-base-ui-tabs-dismiss"
-                emphasis="ghost-secondary"
+                appearance="ghost"
+                emphasis="secondary"
                 size={size}
                 onClick={(event) => {
                   event.preventDefault();
@@ -217,10 +213,12 @@ export const Tabs = React.forwardRef<
         );
       })}
       <BaseTabs.Indicator
+        data-dn-clickable={tabStyle === "well" ? "" : undefined}
+        data-dn-appearance={tabStyle === "well" ? appearance : undefined}
         data-dn-radius={tabStyle === "well" ? "sm" : undefined}
         data-dn-shadow={tabStyle === "well" ? "xs" : undefined}
         data-dn-emphasis={
-          tabStyle === "well" ? (emphasis ?? "ghost-primary") : undefined
+          tabStyle === "well" ? (emphasis ?? "primary") : undefined
         }
         className={
           tabStyle === "well" ? "dn-base-ui-tabs-well-indicator" : undefined

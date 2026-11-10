@@ -81,19 +81,9 @@ test("themes expose semantic status colors and clickables scope their use", asyn
       );
     }
 
-    for (const [emphasis, tokenEmphasis] of [
-      ["primary", "primary"],
-      ["secondary", "secondary"],
-      ["outline", "outline"],
-      ["ghost-primary", "ghost"],
-      ["ghost-secondary", "ghost"],
-      ["ghost-tertiary", "ghost"],
-    ]) {
-      const surfaceSelector = emphasis.startsWith("ghost")
-        ? 'data-dn-emphasis\\^="ghost"'
-        : `data-dn-emphasis="${emphasis}"`;
+    for (const recipe of ["primary", "secondary", "outline", "ghost"]) {
       for (const channel of ["background", "border", "foreground"]) {
-        const token = `--dn-color-clickable-${color}-${tokenEmphasis}-normal-${channel}`;
+        const token = `--dn-color-clickable-${color}-${recipe}-normal-${channel}`;
         assert.match(
           theme,
           new RegExp(`${token}:`),
@@ -102,7 +92,7 @@ test("themes expose semantic status colors and clickables scope their use", asyn
         assert.match(
           internal,
           new RegExp(
-            `${surfaceSelector}[^]*?--dn-color-current-surface-${channel}:\\s*var\\(\\s*--dn-color-current-clickable-${tokenEmphasis}-normal-${channel}\\s*\\)`,
+            `data-dn-semantic-surface[^{}]*\\{[^}]*--dn-color-current-surface-${channel}:[^;]*var\\(\\s*--dn-color-current-clickable-${recipe}-normal-${channel}\\s*\\)`,
           ),
         );
       }
@@ -136,7 +126,7 @@ test("themes expose semantic status colors and clickables scope their use", asyn
           assert.match(
             clickable,
             new RegExp(
-              `--dn-clickable-${state}-${channel}:\\s*var\\(\\s*--dn-color-current-clickable-${emphasis}-${state}-${channel}\\s*\\)`,
+              `--dn-clickable-${state}-${channel}:[^;]*var\\(\\s*--dn-color-current-clickable-${emphasis}-${state}-${channel}\\s*[,)]`,
             ),
           );
         }
@@ -456,7 +446,7 @@ test("typables default to primary colors while preserving emphasis overrides", a
   }
   assert.match(
     typable,
-    /\[data-dn-emphasis="primary"\].*--dn-color-typable-primary-normal-background/s,
+    /--dn-typable-normal-background:[^;]*--dn-color-typable-primary-normal-background[^;]*var\(--dn-emphasis-primary-strength, 100%\)[^;]*--dn-color-typable-secondary-normal-background/,
   );
   assert.match(theme, /--dn-color-surface: #24282d;/);
   assert.match(theme, /--dn-color-border: #3a4047;/);

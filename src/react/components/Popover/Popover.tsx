@@ -65,7 +65,8 @@ export const Popover = (props: PopoverProps) => {
                 render={
                   <Close
                     className="dn-base-ui-popover-dismiss"
-                    emphasis="ghost-primary"
+                    appearance="ghost"
+                    emphasis="primary"
                     size={size}
                   />
                 }
@@ -91,7 +92,8 @@ export const Popover = (props: PopoverProps) => {
                 render={
                   <Button
                     className="dn-base-ui-popover-close"
-                    emphasis="ghost-primary"
+                    appearance="ghost"
+                    emphasis="primary"
                     size={size}
                   />
                 }

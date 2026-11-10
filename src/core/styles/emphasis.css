@@ -1,23 +1,26 @@
 /* Emphasis is an inherited foreground context for text and icons. Interaction
    primitives import after this file and replace the foreground on their own
    elements with their state-specific channels. */
-:where(
-  [data-dn-emphasis="primary"],
-  [data-dn-emphasis="outline"],
-  [data-dn-emphasis="ghost-primary"]
-) {
+/* Filled recipes can use their own default when no scope supplies a tier. */
+:where([data-dn-emphasis="primary"]) {
+  --dn-emphasis-primary-strength: 100%;
+  --dn-emphasis-muted-foreground: initial;
   --dn-color-text-current: var(--dn-color-text);
   --dn-color-text-step-down: var(--dn-color-text-secondary);
   color: var(--dn-color-text);
 }
 
-:where([data-dn-emphasis="secondary"], [data-dn-emphasis="ghost-secondary"]) {
+:where([data-dn-emphasis="secondary"]) {
+  --dn-emphasis-primary-strength: 0%;
+  --dn-emphasis-muted-foreground: var(--dn-color-text-secondary);
   --dn-color-text-current: var(--dn-color-text-secondary);
   --dn-color-text-step-down: var(--dn-color-text-tertiary);
   color: var(--dn-color-text-secondary);
 }
 
-:where([data-dn-emphasis="ghost-tertiary"]) {
+:where([data-dn-emphasis="tertiary"]) {
+  --dn-emphasis-primary-strength: 0%;
+  --dn-emphasis-muted-foreground: var(--dn-color-text-tertiary);
   --dn-color-text-current: var(--dn-color-text-tertiary);
   --dn-color-text-step-down: var(--dn-color-text-tertiary);
   color: var(--dn-color-text-tertiary);

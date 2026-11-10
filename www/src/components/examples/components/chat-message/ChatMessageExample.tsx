@@ -6,12 +6,18 @@ export default function ChatMessageExample() {
     <ChatMessage
       actions={
         <>
-          <Button aria-label="Copy response" emphasis="ghost-primary" size="xs">
+          <Button
+            aria-label="Copy response"
+            appearance="ghost"
+            emphasis="primary"
+            size="xs"
+          >
             <Copy aria-hidden="true" size={14} />
           </Button>
           <Button
             aria-label="Refresh response"
-            emphasis="ghost-primary"
+            appearance="ghost"
+            emphasis="primary"
             size="xs"
           >
             <RefreshCw aria-hidden="true" size={14} />

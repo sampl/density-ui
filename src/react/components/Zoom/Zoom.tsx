@@ -1,3 +1,4 @@
+import type { DensityAppearance } from "../../../core/index";
 import { forwardRef, useId, type HTMLAttributes } from "react";
 import { Button, type ButtonEmphasis, type ButtonSize } from "../Button/Button";
 import { ButtonGroup } from "../ButtonGroup/ButtonGroup";
@@ -8,6 +9,7 @@ export type ZoomProps = Omit<
   HTMLAttributes<HTMLDivElement>,
   "children" | "color"
 > & {
+  appearance?: DensityAppearance;
   emphasis?: ButtonEmphasis;
   size?: ButtonSize;
   slider?: boolean;
@@ -42,6 +44,7 @@ function ZoomIcon({ plus = false }: { plus?: boolean }) {
 export const Zoom = forwardRef<HTMLDivElement, ZoomProps>(function Zoom(
   {
     "aria-label": label = "Zoom controls",
+    appearance,
     emphasis,
     size,
     slider = false,
@@ -74,6 +77,7 @@ export const Zoom = forwardRef<HTMLDivElement, ZoomProps>(function Zoom(
         aria-label={zoomInLabel}
         title={zoomInLabel}
         size={size}
+        appearance={appearance}
         emphasis={emphasis}
         disabled={zoomInDisabled}
         onClick={onZoomIn}
@@ -92,6 +96,7 @@ export const Zoom = forwardRef<HTMLDivElement, ZoomProps>(function Zoom(
         aria-label={zoomOutLabel}
         title={zoomOutLabel}
         size={size}
+        appearance={appearance}
         emphasis={emphasis}
         disabled={zoomOutDisabled}
         onClick={onZoomOut}

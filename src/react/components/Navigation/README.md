@@ -9,7 +9,7 @@ App and page navigation menus.
 - Navigation uses a native `nav` landmark and a list of native anchors or buttons for app and page menus.
 - It owns horizontal and vertical layout, controlled active state, disabled items, and leading or trailing item content.
 - Horizontal items hug their contents, while vertical items fill the navigation width.
-- Active items use Button's secondary emphasis; inactive items use `ghost-primary`.
+- Active items use filled appearance and secondary emphasis. Inactive items use ghost appearance and primary emphasis.
 - Standalone SVG icons that follow the text color use one lower neutral contrast step in either slot. Disabled icons share the control foreground.
 - Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons.
 - Its `tabStyle` defaults to `button` and accepts the shared `physical-tab` and `underline-tabs` presentations.

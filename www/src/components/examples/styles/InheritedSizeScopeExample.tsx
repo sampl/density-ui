@@ -54,7 +54,8 @@ export default function InheritedSizeScopeExample() {
               <Button
                 type="button"
                 aria-label="More options"
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
                 square
               >
                 <MoreHorizontal

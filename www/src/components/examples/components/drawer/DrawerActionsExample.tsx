@@ -5,7 +5,7 @@ export default function DrawerActionsExample() {
     <Drawer
       trigger={<Button type="button">Open drawer</Button>}
       actions={[
-        { label: "Later" },
+        { label: "Later", appearance: "outline", emphasis: "secondary" },
         { label: "Delete project", color: "destructive", emphasis: "primary" },
       ]}
     >

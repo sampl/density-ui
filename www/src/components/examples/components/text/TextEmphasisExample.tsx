@@ -5,8 +5,7 @@ export default function TextEmphasisExample() {
     <View align="start" gap="md" padding={false}>
       <Text emphasis="primary">Primary text</Text>
       <Text emphasis="secondary">Secondary text</Text>
-      <Text emphasis="ghost-secondary">Ghost secondary text</Text>
-      <Text emphasis="ghost-tertiary">Ghost tertiary text</Text>
+      <Text emphasis="tertiary">Tertiary text</Text>
     </View>
   );
 }

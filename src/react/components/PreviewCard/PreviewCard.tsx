@@ -57,7 +57,8 @@ export const PreviewCard = (props: PreviewCardProps) => {
             {dismissable ? (
               <Close
                 className="dn-base-ui-preview-card-dismiss"
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
                 onClick={onDismiss}
               />
             ) : null}

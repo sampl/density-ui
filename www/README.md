@@ -35,7 +35,7 @@ It is not the internal component-preview dashboard.
 - **Documentation** (`/docs/`) has Introduction, Tools, Components, and Advanced navigation, including a mobile current-page drawer with text filtering and a Cmd/Ctrl-K title-and-summary search palette from the shared header. Docs pages use link cards with optional embedded media, subtitles, body text, and icons for component previews and introduction links; previous/next navigation uses compact chevron links.
 - **Introduction** (`/docs/`) is a short documentation landing page with links to What's in the box, Key concepts, Installation, and Configuration, in that order.
 - **What's in the box** (`/docs/introduction/whats-in-the-box/`) explains the component library, AI tooling, advanced Density core, and full app examples, with a link to the examples gallery and an embedded Trading terminal.
-- **Key concepts** (`/docs/introduction/key-concepts/`) introduces visual hierarchy, then shows emphasis, depth, size, color, data visualization, and visual debug mode in that order.
+- **Key concepts** (`/docs/introduction/key-concepts/`) introduces visual hierarchy, then shows emphasis, depth, size, color, data visualization, visual debug mode, and property inheritance in that order.
 - **Blog** (`/blog/`) contains draft and published long-form posts about dense user-interface design.
 - **Installation** (`/docs/introduction/installation/`) walks users through downloading a verified GitHub Actions artifact, installing it, and checking their setup.
 - **Configuration** (`/docs/introduction/configuration/`) explains scoped Density CSS property customization, links to the complete theme reference, and covers explicit built-in theme loading and complete-theme validation.
@@ -50,6 +50,7 @@ It is not the internal component-preview dashboard.
 - The Key concepts color demo compares the default and semantic colors in a single table, with the same component samples in each row.
 - DataTable documents controlled selection, raw-value sorting, automatic and explicit page sizing, semantic colors, custom row actions, and loading, empty, and error states. View documents explicit loading, empty, and error props; ErrorState and EmptyState are also standalone components with caller-owned actions.
 
+- Button compares all nine appearance and emphasis combinations and explains when tertiary uses secondary styling. The internal Button preview also repeats the table for disabled and selected buttons. The Button docs also compare selected and unselected states in each combination using ToggleGroup. Toggle compares the shared appearances and emphasis tiers.
 - Button and Select document `showChevron` with visible and hidden examples; their defaults are `false` and `true`, respectively.
 - Breadcrumb documents text emphasis and decorative leading icons.
 
@@ -69,7 +70,7 @@ It is not the internal component-preview dashboard.
 - Canvas opens with a layer selector at the upper left and grouped zoom controls at the lower right of a dotted surface. Its overlay demo shows a button at all nine positions.
 - CameraPreview documents inline captions, opt-in hover zoom, and caption slots for caller-owned status or actions. It appears in the component catalog and the internal preview.
 - Examples use `View` for layout and surfaces. View docs show themed surfaces, scrolling, and a composed Close control.
-- Key concepts uses focused examples of visual hierarchy, data visualization, inherited size and emphasis, semantic color, and five signed depth levels. It closes with a mixed component group for trying visual debug mode. The shared explanation of button emphasis appears under visual hierarchy.
+- Key concepts uses focused examples of visual hierarchy, data visualization, inherited size and emphasis, semantic color, and five signed depth levels. The visual debug mode example uses a mixed component group. The final property inheritance section compares the same Text, Button, and Toggle in three labeled emphasis scopes.
 - What's in the box keeps the component example, mixed component group, and custom CSS composition example, and embeds the responsive Trading terminal with debug and color mode controls.
 - Full app examples live in the sibling `examples` package and are imported by the site.
 - The examples index shows up to two cards per row and stacks them on narrow screens. Set `EXAMPLES_PER_ROW` in `src/pages/examples.astro` to `3` to fit an extra card on wide screens.
@@ -141,7 +142,7 @@ Indicators provide decorative dot or swatch markers for compact status UI. Legen
 - Heatmap documentation uses a seven-row study grid for the default, color, and size examples and one row for the spark example. Both use fourteen columns.
 
 - Style and View docs describe Density size and emphasis scopes: ancestor `data-dn-size` and `data-dn-emphasis` values apply to size-aware components and clickable or typable descendants in the same light DOM, while explicit child attributes override the scope.
-- Ghost-secondary and ghost-tertiary keep ghost-primary clickable treatment while using secondary and tertiary foreground colors.
+- Ghost controls use a local appearance and inherit emphasis unless they set their own tier.
 - Docs must call out that React portals and Shadow DOM form scope boundaries and show explicit override examples.
 
 - Documentation code samples import raw example sources into the Astro `CodeBlock` component; do not use raw Markdown fenced code blocks.

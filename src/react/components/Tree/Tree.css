@@ -82,19 +82,6 @@
   background: var(--dn-color-surface-selected-translucent);
 }
 
-/* Primary's inverse text needs its solid surface in selected states. */
-.dn-base-ui-tree-item[data-selected]
-  .dn-base-ui-tree-row[data-dn-emphasis="primary"] {
-  background: var(--dn-color-clickable-primary-selected-background);
-  color: var(--dn-color-clickable-primary-selected-foreground);
-}
-
-.dn-base-ui-tree-item[data-selected]
-  .dn-base-ui-tree-row[data-dn-emphasis="primary"]:active {
-  background: var(--dn-color-clickable-primary-selected-active-background);
-  color: var(--dn-color-clickable-primary-selected-active-foreground);
-}
-
 .dn-base-ui-tree-item[data-focus-visible] .dn-base-ui-tree-row {
   outline: 2px solid var(--dn-color-focus);
   outline-offset: -2px;

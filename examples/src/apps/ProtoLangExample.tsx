@@ -260,16 +260,16 @@ function StudyHistory() {
         justify="between"
         padding={false}
       >
-        <Text size="2xs" emphasis="ghost-tertiary">
+        <Text size="2xs" emphasis="tertiary">
           Aug
         </Text>
-        <Text size="2xs" emphasis="ghost-tertiary">
+        <Text size="2xs" emphasis="tertiary">
           Sep
         </Text>
-        <Text size="2xs" emphasis="ghost-tertiary">
+        <Text size="2xs" emphasis="tertiary">
           Oct
         </Text>
-        <Text size="2xs" emphasis="ghost-tertiary">
+        <Text size="2xs" emphasis="tertiary">
           Nov
         </Text>
       </View>
@@ -293,7 +293,7 @@ function VocabularyPanel({
       <PanelTitle
         title="Recent vocabulary"
         detail={
-          <Text size="2xs" emphasis="ghost-tertiary">
+          <Text size="2xs" emphasis="tertiary">
             Last 7 days
           </Text>
         }
@@ -311,7 +311,7 @@ function VocabularyPanel({
                 "Practice",
               ].map((column) => (
                 <th key={column} scope="col">
-                  <Text size="2xs" emphasis="ghost-tertiary">
+                  <Text size="2xs" emphasis="tertiary">
                     {column}
                   </Text>
                 </th>
@@ -471,7 +471,7 @@ function QuickReview({
       <PanelTitle
         title="Quick review"
         detail={
-          <Badge size="2xs" emphasis="outline">
+          <Badge size="2xs" appearance="outline" emphasis="primary">
             {queue.length} due
           </Badge>
         }
@@ -484,7 +484,7 @@ function QuickReview({
         gap="xs"
         aria-live="polite"
       >
-        <Text size="2xs" emphasis="ghost-tertiary" className="protolang-kicker">
+        <Text size="2xs" emphasis="tertiary" className="protolang-kicker">
           {word ? "Italian → English" : "Flashcards"}
         </Text>
         {word ? (
@@ -512,7 +512,8 @@ function QuickReview({
           >
             <Button
               size="sm"
-              emphasis="outline"
+              appearance="outline"
+              emphasis="primary"
               onClick={() => onReview(false)}
             >
               Again
@@ -527,7 +528,12 @@ function QuickReview({
           </Button>
         )
       ) : (
-        <Button size="sm" emphasis="outline" onClick={onReset}>
+        <Button
+          size="sm"
+          appearance="outline"
+          emphasis="primary"
+          onClick={onReset}
+        >
           Review again
         </Button>
       )}
@@ -641,7 +647,8 @@ function QuickChat() {
               </Text>
               <Select
                 aria-labelledby={languageLabelId}
-                emphasis="ghost-tertiary"
+                appearance="ghost"
+                emphasis="tertiary"
                 size="sm"
                 value={language}
                 items={[
@@ -661,7 +668,8 @@ function QuickChat() {
                 aria-label="Preview voice chat"
                 aria-pressed={voicePreview}
                 selected={voicePreview}
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
                 radius="full"
                 size="sm"
                 square
@@ -672,7 +680,8 @@ function QuickChat() {
               <Button
                 type="button"
                 aria-label="Try voice input"
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
                 radius="full"
                 size="sm"
                 square
@@ -711,7 +720,7 @@ function ResourceLink({
           <Text size="xs" title>
             {resource.label}
           </Text>
-          <Text size="2xs" emphasis="ghost-tertiary">
+          <Text size="2xs" emphasis="tertiary">
             {resource.detail}
           </Text>
         </View>
@@ -798,12 +807,17 @@ function ActivityPanel({
       <PanelTitle
         title={entry.title}
         detail={
-          <Button size="2xs" emphasis="ghost-secondary" onClick={onBack}>
+          <Button
+            size="2xs"
+            appearance="ghost"
+            emphasis="secondary"
+            onClick={onBack}
+          >
             Back
           </Button>
         }
       />
-      <Badge size="2xs" emphasis="outline">
+      <Badge size="2xs" appearance="outline" emphasis="primary">
         {entry.tag}
       </Badge>
       <Text
@@ -829,7 +843,8 @@ function ActivityPanel({
       ) : (
         <Button
           size="sm"
-          emphasis="outline"
+          appearance="outline"
+          emphasis="primary"
           onClick={() => setShowSample(true)}
         >
           Show example
@@ -905,7 +920,12 @@ export default function ProtoLangExample() {
               <Stat value="12" unit="day streak" size="xs" monospace />
             </View>
             <Stat label="Elo" value={languageRating} size="xs" monospace />
-            <Badge size="xs" emphasis="outline" title="Current CEFR level">
+            <Badge
+              size="xs"
+              appearance="outline"
+              emphasis="primary"
+              title="Current CEFR level"
+            >
               {courseLevel}
             </Badge>
             <View
@@ -965,7 +985,8 @@ export default function ProtoLangExample() {
             <Button
               key={id}
               size="sm"
-              emphasis={id === "overview" ? "secondary" : "ghost-secondary"}
+              appearance={id === "overview" ? "filled" : "ghost"}
+              emphasis="secondary"
               selected={id === "overview"}
               aria-current={id === "overview" ? "page" : undefined}
               className="protolang-nav-button"
@@ -975,7 +996,7 @@ export default function ProtoLangExample() {
               {id === "flashcards" && (
                 <Text
                   size="2xs"
-                  emphasis="ghost-tertiary"
+                  emphasis="tertiary"
                   className="protolang-nav-meta"
                   aria-hidden="true"
                 >
@@ -985,11 +1006,7 @@ export default function ProtoLangExample() {
             </Button>
           ))}
           <View className="protolang-sidebar-footer" padding={false} gap="xs">
-            <Text
-              size="2xs"
-              emphasis="ghost-tertiary"
-              className="protolang-kicker"
-            >
+            <Text size="2xs" emphasis="tertiary" className="protolang-kicker">
               Weekly goal
             </Text>
             <MeterLinear
@@ -1067,7 +1084,11 @@ export default function ProtoLangExample() {
                     <PanelTitle
                       title="Language progress"
                       detail={
-                        <Badge size="2xs" emphasis="outline">
+                        <Badge
+                          size="2xs"
+                          appearance="outline"
+                          emphasis="primary"
+                        >
                           {courseLevel}
                         </Badge>
                       }
@@ -1158,7 +1179,8 @@ export default function ProtoLangExample() {
                   <Button
                     className="protolang-practice-button"
                     size="sm"
-                    emphasis="ghost-secondary"
+                    appearance="ghost"
+                    emphasis="secondary"
                     onClick={() => setActivity("mistakes")}
                   >
                     <RotateCcw
@@ -1171,7 +1193,8 @@ export default function ProtoLangExample() {
                   <Button
                     className="protolang-practice-button"
                     size="sm"
-                    emphasis="ghost-secondary"
+                    appearance="ghost"
+                    emphasis="secondary"
                     onClick={() => setActivity("voice")}
                   >
                     <Sparkles aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -1180,7 +1203,8 @@ export default function ProtoLangExample() {
                   <Button
                     className="protolang-practice-button"
                     size="sm"
-                    emphasis="ghost-secondary"
+                    appearance="ghost"
+                    emphasis="secondary"
                     onClick={() => setActivity("meetups")}
                   >
                     <Clock3 aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -1222,10 +1246,10 @@ export default function ProtoLangExample() {
         padding={false}
         gap="md"
       >
-        <Text size="2xs" emphasis="ghost-tertiary">
+        <Text size="2xs" emphasis="tertiary">
           <Radio aria-hidden="true" /> Local study workspace
         </Text>
-        <Text size="2xs" emphasis="ghost-tertiary">
+        <Text size="2xs" emphasis="tertiary">
           Italian (Italy) · {courseLevel}
         </Text>
       </View>

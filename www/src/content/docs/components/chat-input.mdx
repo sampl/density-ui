@@ -18,7 +18,7 @@ import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
 # ChatInput
 
-ChatInput wraps a textarea in Density input styling and includes a same-size send button that inherits the composer emphasis unless `submitEmphasis` overrides it.
+ChatInput wraps a textarea in Density input styling and includes a same-size send button that inherits the composer emphasis unless `submitEmphasis` overrides it. Set `submitAppearance` to choose the send button’s appearance.
 
 <DocsTabs>
 <Fragment slot="documentation">
@@ -32,7 +32,9 @@ ChatInput wraps a textarea in Density input styling and includes a same-size sen
 
 Use `optionsContent` for model selectors, attachment controls, or mode buttons that sit to the left of the send button.
 
-## Emphasis
+## Appearance and emphasis
+
+Choose a local appearance for the composer. The send button has its own appearance and can inherit the composer’s emphasis.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <ChatInputEmphasisExample client:load />

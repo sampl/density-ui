@@ -312,7 +312,8 @@ function DatabaseContextBar() {
                   </Text>
                   <Select
                     aria-labelledby={labelId}
-                    emphasis="ghost-secondary"
+                    appearance="ghost"
+                    emphasis="secondary"
                     items={items}
                     showChevron={false}
                     size="sm"
@@ -392,7 +393,8 @@ export default function DatabaseAdminExample() {
           {databaseViews.map(({ label, icon: Icon, selected }) => (
             <Button
               aria-label={label}
-              emphasis="ghost-primary"
+              appearance="ghost"
+              emphasis="primary"
               key={label}
               selected={selected}
               size="xl"
@@ -405,7 +407,8 @@ export default function DatabaseAdminExample() {
         </View>
         <Button
           aria-label="Settings"
-          emphasis="ghost-primary"
+          appearance="ghost"
+          emphasis="primary"
           size="xl"
           square
           type="button"
@@ -550,6 +553,7 @@ export default function DatabaseAdminExample() {
                             <Select
                               aria-label="Source table"
                               defaultValue="customers"
+                              appearance="filled"
                               emphasis="secondary"
                               items={[
                                 {
@@ -572,6 +576,7 @@ export default function DatabaseAdminExample() {
                               <Select
                                 aria-label="Filter column"
                                 defaultValue="status"
+                                appearance="filled"
                                 emphasis="secondary"
                                 items={[
                                   { value: "status", label: "status" },
@@ -581,7 +586,8 @@ export default function DatabaseAdminExample() {
                                 size="sm"
                               />
                               <Button
-                                emphasis="ghost-primary"
+                                appearance="ghost"
+                                emphasis="primary"
                                 size="sm"
                                 type="button"
                               >
@@ -590,6 +596,7 @@ export default function DatabaseAdminExample() {
                               <Select
                                 aria-label="Filter value"
                                 defaultValue="active"
+                                appearance="filled"
                                 emphasis="secondary"
                                 items={[
                                   { value: "active", label: "active" },
@@ -654,10 +661,15 @@ export default function DatabaseAdminExample() {
                                         {field}
                                       </Button>
                                       <Button
+                                        appearance={
+                                          operator === "is set"
+                                            ? "filled"
+                                            : "ghost"
+                                        }
                                         emphasis={
                                           operator === "is set"
                                             ? "secondary"
-                                            : "ghost-primary"
+                                            : "primary"
                                         }
                                         size="sm"
                                         type="button"
@@ -773,7 +785,8 @@ export default function DatabaseAdminExample() {
           <View border="none" depth={0} size="sm" style={styles.inspectorPanel}>
             <Close
               className="database-admin-inspector-close"
-              emphasis="ghost-primary"
+              appearance="ghost"
+              emphasis="primary"
             />
             <Text as="h2" title style={styles.inspectorHeader}>
               Row
@@ -793,6 +806,7 @@ export default function DatabaseAdminExample() {
                       <Select
                         key={key}
                         label={label}
+                        appearance="filled"
                         emphasis="secondary"
                         items={customerSelectOptions[key]}
                         value={draft[key]}

@@ -179,6 +179,7 @@ export const Command = (props: CommandProps) => {
                         disabled={item.disabled}
                         size={size}
                         data-dn-color={item.color}
+                        data-dn-clickable="semantic-ghost"
                         onClick={() => {
                           if (item.disabled) {
                             return;

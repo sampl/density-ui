@@ -6,6 +6,8 @@ Responsive side or bottom-sheet panels.
 
 ## Implementation details
 
+- Each action accepts appearance separately from emphasis.
+
 - The drawer slides from its screen edge with a matching backdrop fade: 200ms on entry and 150ms on exit. Dragging follows the pointer directly; reduced motion is instant.
 - The theme controls the backdrop color. Modern dark uses a 55% black overlay.
 - Drawer uses `Heading` for its accessible title, subtitle, and optional header slots without adding padding inside the popup.

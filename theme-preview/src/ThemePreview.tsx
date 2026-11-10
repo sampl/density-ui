@@ -148,6 +148,7 @@ export function ThemePreview() {
           </span>
           <Select
             aria-labelledby={themeLabelId}
+            appearance="filled"
             emphasis="secondary"
             items={themeItems}
             value={theme}

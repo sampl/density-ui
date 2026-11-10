@@ -59,15 +59,6 @@
   --dn-color-current-background: var(--dn-color-destructive-background);
   --dn-color-current-border: var(--dn-color-destructive-border);
   --dn-color-current-foreground: var(--dn-color-destructive-foreground);
-  --dn-color-current-surface-background: var(
-    --dn-color-clickable-destructive-primary-normal-background
-  );
-  --dn-color-current-surface-border: var(
-    --dn-color-clickable-destructive-primary-normal-border
-  );
-  --dn-color-current-surface-foreground: var(
-    --dn-color-clickable-destructive-primary-normal-foreground
-  );
   --dn-color-current-clickable-primary-normal-background: var(
     --dn-color-clickable-destructive-primary-normal-background
   );
@@ -326,15 +317,6 @@
   --dn-color-current-background: var(--dn-color-success-background);
   --dn-color-current-border: var(--dn-color-success-border);
   --dn-color-current-foreground: var(--dn-color-success-foreground);
-  --dn-color-current-surface-background: var(
-    --dn-color-clickable-success-primary-normal-background
-  );
-  --dn-color-current-surface-border: var(
-    --dn-color-clickable-success-primary-normal-border
-  );
-  --dn-color-current-surface-foreground: var(
-    --dn-color-clickable-success-primary-normal-foreground
-  );
   --dn-color-current-clickable-primary-normal-background: var(
     --dn-color-clickable-success-primary-normal-background
   );
@@ -593,15 +575,6 @@
   --dn-color-current-background: var(--dn-color-warning-background);
   --dn-color-current-border: var(--dn-color-warning-border);
   --dn-color-current-foreground: var(--dn-color-warning-foreground);
-  --dn-color-current-surface-background: var(
-    --dn-color-clickable-warning-primary-normal-background
-  );
-  --dn-color-current-surface-border: var(
-    --dn-color-clickable-warning-primary-normal-border
-  );
-  --dn-color-current-surface-foreground: var(
-    --dn-color-clickable-warning-primary-normal-foreground
-  );
   --dn-color-current-clickable-primary-normal-background: var(
     --dn-color-clickable-warning-primary-normal-background
   );
@@ -857,37 +830,33 @@
 }
 
 /* Colored surfaces default to primary and follow a local or inherited emphasis. */
-:where([data-dn-color]) :where([data-dn-emphasis="primary"]),
-:where([data-dn-emphasis="primary"]) :where([data-dn-color]),
-:where([data-dn-color][data-dn-emphasis="primary"]) {
-  --dn-color-current-surface-background: var(
-    --dn-color-current-clickable-primary-normal-background
+:where(
+  [data-dn-semantic-surface]:not(
+    [data-dn-appearance="outline"],
+    [data-dn-appearance="ghost"]
+  )
+) {
+  --dn-color-current-surface-background: color-mix(
+    in srgb,
+    var(--dn-color-current-clickable-primary-normal-background)
+      var(--dn-emphasis-primary-strength, 100%),
+    var(--dn-color-current-clickable-secondary-normal-background)
   );
-  --dn-color-current-surface-border: var(
-    --dn-color-current-clickable-primary-normal-border
+  --dn-color-current-surface-border: color-mix(
+    in srgb,
+    var(--dn-color-current-clickable-primary-normal-border)
+      var(--dn-emphasis-primary-strength, 100%),
+    var(--dn-color-current-clickable-secondary-normal-border)
   );
-  --dn-color-current-surface-foreground: var(
-    --dn-color-current-clickable-primary-normal-foreground
-  );
-}
-
-:where([data-dn-color]) :where([data-dn-emphasis="secondary"]),
-:where([data-dn-emphasis="secondary"]) :where([data-dn-color]),
-:where([data-dn-color][data-dn-emphasis="secondary"]) {
-  --dn-color-current-surface-background: var(
-    --dn-color-current-clickable-secondary-normal-background
-  );
-  --dn-color-current-surface-border: var(
-    --dn-color-current-clickable-secondary-normal-border
-  );
-  --dn-color-current-surface-foreground: var(
-    --dn-color-current-clickable-secondary-normal-foreground
+  --dn-color-current-surface-foreground: color-mix(
+    in srgb,
+    var(--dn-color-current-clickable-primary-normal-foreground)
+      var(--dn-emphasis-primary-strength, 100%),
+    var(--dn-color-current-clickable-secondary-normal-foreground)
   );
 }
 
-:where([data-dn-color]) :where([data-dn-emphasis="outline"]),
-:where([data-dn-emphasis="outline"]) :where([data-dn-color]),
-:where([data-dn-color][data-dn-emphasis="outline"]) {
+:where([data-dn-semantic-surface][data-dn-appearance="outline"]) {
   --dn-color-current-surface-background: var(
     --dn-color-current-clickable-outline-normal-background
   );
@@ -899,9 +868,7 @@
   );
 }
 
-:where([data-dn-color]) :where([data-dn-emphasis^="ghost"]),
-:where([data-dn-emphasis^="ghost"]) :where([data-dn-color]),
-:where([data-dn-color][data-dn-emphasis^="ghost"]) {
+:where([data-dn-semantic-surface][data-dn-appearance="ghost"]) {
   --dn-color-current-surface-background: var(
     --dn-color-current-clickable-ghost-normal-background
   );

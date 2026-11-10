@@ -40,40 +40,41 @@ function ControlledTree(props: {
 }
 
 describe("Tree", () => {
-  it.each([
-    "primary",
-    "secondary",
-    "outline",
-    "ghost-primary",
-    "ghost-secondary",
-    "ghost-tertiary",
-  ] as const)("applies %s emphasis to every row", (emphasis) => {
-    render(
-      <Tree
-        aria-label="Emphasized files"
-        emphasis={emphasis}
-        expandedIds={["src"]}
-        items={[
-          {
-            id: "src",
-            label: "src",
-            children: [{ id: "index", label: "index.ts" }],
-          },
-        ]}
-      />,
-    );
+  it.each(["primary", "secondary", "tertiary"] as const)(
+    "applies %s emphasis to every row while keeping the shared row treatment",
+    (emphasis) => {
+      render(
+        <Tree
+          aria-label="Emphasized files"
+          emphasis={emphasis}
+          expandedIds={["src"]}
+          items={[
+            {
+              id: "src",
+              label: "src",
+              children: [{ id: "index", label: "index.ts" }],
+            },
+          ]}
+        />,
+      );
 
-    for (const row of screen.getAllByRole("row")) {
-      expect(
-        row
-          .querySelector(".dn-base-ui-tree-row")
-          ?.getAttribute("data-dn-emphasis"),
-      ).toBe(emphasis);
-    }
-    expect(screen.getByRole("treegrid").hasAttribute("emphasis")).toBe(false);
-  });
+      for (const row of screen.getAllByRole("row")) {
+        expect(
+          row
+            .querySelector(".dn-base-ui-tree-row")
+            ?.getAttribute("data-dn-emphasis"),
+        ).toBe(emphasis);
+        expect(
+          row
+            .querySelector(".dn-base-ui-tree-row")
+            ?.getAttribute("data-dn-appearance"),
+        ).toBe("ghost");
+      }
+      expect(screen.getByRole("treegrid").hasAttribute("emphasis")).toBe(false);
+    },
+  );
 
-  it("keeps ghost-primary rows by default inside another emphasis scope", () => {
+  it("keeps primary rows by default inside another emphasis scope", () => {
     render(
       <div data-dn-emphasis="secondary">
         <Tree
@@ -88,7 +89,7 @@ describe("Tree", () => {
         .getByRole("row")
         .querySelector(".dn-base-ui-tree-row")
         ?.getAttribute("data-dn-emphasis"),
-    ).toBe("ghost-primary");
+    ).toBe("primary");
   });
 
   it("defaults every row to medium inner padding", () => {
@@ -173,13 +174,10 @@ describe("Tree", () => {
     );
   });
 
-  it("keeps primary selected rows on their contrasting selected surface", () => {
+  it("keeps the translucent selected surface across emphasis tiers", () => {
     const styles = readFileSync("./src/react/components/Tree/Tree.css", "utf8");
     expect(styles).toMatch(
-      /\.dn-base-ui-tree-item\[data-selected\]\s+\.dn-base-ui-tree-row\[data-dn-emphasis="primary"\]\s*\{[^}]*background:\s*var\(--dn-color-clickable-primary-selected-background\);[^}]*color:\s*var\(--dn-color-clickable-primary-selected-foreground\);/s,
-    );
-    expect(styles).toMatch(
-      /\.dn-base-ui-tree-row\[data-dn-emphasis="primary"\]:active\s*\{[^}]*background:\s*var\(--dn-color-clickable-primary-selected-active-background\);[^}]*color:\s*var\(--dn-color-clickable-primary-selected-active-foreground\);/s,
+      /\.dn-base-ui-tree-item\[data-selected\]\s+\.dn-base-ui-tree-row\s*\{[^}]*background:\s*var\(--dn-color-surface-selected-translucent\);/s,
     );
   });
 
@@ -415,7 +413,7 @@ describe("Tree", () => {
       row
         .querySelector(".dn-base-ui-tree-row")
         ?.getAttribute("data-dn-emphasis"),
-    ).toBe("ghost-primary");
+    ).toBe("primary");
     expect(
       row.querySelector(".dn-base-ui-tree-row")?.getAttribute("style"),
     ).toContain("padding-block: 0.25rem");

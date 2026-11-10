@@ -311,7 +311,7 @@ export default function DawExample() {
           ))}
         </View>
       </View>
-      <View depth={0} padding={false} border="border" emphasis="ghost-tertiary">
+      <View depth={0} padding={false} border="border" emphasis="tertiary">
         <Toolbar
           aria-label="DAW status"
           size="sm"

@@ -157,7 +157,8 @@ export default function CompanyWikiExample() {
               <Select
                 aria-labelledby={workspaceLabelId}
                 childrenStart={<StudioMark />}
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
                 items={handbookOptions}
                 size="sm"
                 value="company"
@@ -165,7 +166,8 @@ export default function CompanyWikiExample() {
               <span className="company-wiki-sidebar-actions">
                 <Button
                   aria-label="Toggle sidebar"
-                  emphasis="ghost-tertiary"
+                  appearance="ghost"
+                  emphasis="tertiary"
                   size="sm"
                   square
                 >
@@ -174,7 +176,8 @@ export default function CompanyWikiExample() {
                 <Button
                   aria-label="Notifications, unread"
                   className="company-wiki-notifications"
-                  emphasis="ghost-tertiary"
+                  appearance="ghost"
+                  emphasis="tertiary"
                   size="sm"
                   square
                 >
@@ -210,7 +213,7 @@ export default function CompanyWikiExample() {
                 gap="sm"
                 padding={false}
               >
-                <Text size="xs" title emphasis="ghost-secondary">
+                <Text size="xs" title emphasis="secondary">
                   Favorites
                 </Text>
                 <View gap="none" padding={false}>
@@ -230,7 +233,7 @@ export default function CompanyWikiExample() {
               </View>
               <Separator className="company-wiki-favorites-divider" />
               <View gap="sm" padding={false}>
-                <Text size="xs" title emphasis="ghost-secondary">
+                <Text size="xs" title emphasis="secondary">
                   Pages
                 </Text>
                 <Tree
@@ -239,7 +242,7 @@ export default function CompanyWikiExample() {
                   expandedIds={expandedPages}
                   selectedId={onboardingId}
                   rowPadding="lg"
-                  emphasis="ghost-secondary"
+                  emphasis="secondary"
                 />
               </View>
             </View>
@@ -264,13 +267,28 @@ export default function CompanyWikiExample() {
                 src={examplePortraits[0].src}
               />
               <span className="company-wiki-sidebar-actions">
-                <Button aria-label="Calendar" emphasis="ghost-tertiary" square>
+                <Button
+                  aria-label="Calendar"
+                  appearance="ghost"
+                  emphasis="tertiary"
+                  square
+                >
                   <Calendar aria-hidden="true" size={16} />
                 </Button>
-                <Button aria-label="Help" emphasis="ghost-tertiary" square>
+                <Button
+                  aria-label="Help"
+                  appearance="ghost"
+                  emphasis="tertiary"
+                  square
+                >
                   <CircleHelp aria-hidden="true" size={16} />
                 </Button>
-                <Button aria-label="Settings" emphasis="ghost-tertiary" square>
+                <Button
+                  aria-label="Settings"
+                  appearance="ghost"
+                  emphasis="tertiary"
+                  square
+                >
                   <Settings aria-hidden="true" size={16} />
                 </Button>
               </span>
@@ -317,27 +335,28 @@ export default function CompanyWikiExample() {
               gap="md"
               padding={false}
             >
-              <Text
-                className="company-wiki-edit-status"
-                emphasis="ghost-tertiary"
-              >
+              <Text className="company-wiki-edit-status" emphasis="tertiary">
                 Edited 1h ago
               </Text>
-              <Button emphasis="ghost-secondary">Edit</Button>
+              <Button appearance="ghost" emphasis="secondary">
+                Edit
+              </Button>
               <Button emphasis="secondary">
                 <Share2 aria-hidden="true" size={14} />
                 Share
               </Button>
               <Button
                 aria-label="Add to favorites"
-                emphasis="ghost-secondary"
+                appearance="ghost"
+                emphasis="secondary"
                 square
               >
                 <Star aria-hidden="true" size={14} />
               </Button>
               <Button
                 aria-label="More page actions"
-                emphasis="ghost-secondary"
+                appearance="ghost"
+                emphasis="secondary"
                 square
               >
                 <Ellipsis aria-hidden="true" size={16} />
@@ -370,7 +389,7 @@ export default function CompanyWikiExample() {
                 <Text size="sm" emphasis="secondary">
                   Jordan Lee · People Operations
                 </Text>
-                <Text size="sm" emphasis="ghost-tertiary">
+                <Text size="sm" emphasis="tertiary">
                   Updated <time dateTime="2026-10-28">Oct 28, 2026</time>
                 </Text>
               </View>

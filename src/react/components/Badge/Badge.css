@@ -44,34 +44,31 @@
   flex: 0 0 auto;
 }
 
-:where([data-dn-emphasis="primary"]) .dn-base-ui-badge,
-.dn-base-ui-badge[data-dn-emphasis="primary"] {
-  background: var(--dn-color-primary);
-  color: var(--dn-color-clickable-primary-normal-foreground);
+.dn-base-ui-badge:not(
+  :where([data-dn-appearance="outline"], [data-dn-appearance="ghost"])
+) {
+  background: color-mix(
+    in srgb,
+    var(--dn-color-primary) var(--dn-emphasis-primary-strength, 0%),
+    var(--dn-color-surface-hover)
+  );
+  color: color-mix(
+    in srgb,
+    var(--dn-color-clickable-primary-normal-foreground)
+      var(--dn-emphasis-primary-strength, 0%),
+    var(--dn-emphasis-muted-foreground, var(--dn-color-text-secondary))
+  );
 }
 
-:where([data-dn-emphasis="secondary"]) .dn-base-ui-badge,
-.dn-base-ui-badge[data-dn-emphasis="secondary"] {
-  background: var(--dn-color-surface-hover);
-  color: var(--dn-color-text-secondary);
-}
-
-:where([data-dn-emphasis="outline"]) .dn-base-ui-badge,
-.dn-base-ui-badge[data-dn-emphasis="outline"] {
+.dn-base-ui-badge:where([data-dn-appearance="outline"]) {
   background: transparent;
   border-color: var(--dn-color-border);
   color: var(--dn-color-text);
 }
 
-:where([data-dn-emphasis^="ghost"]) .dn-base-ui-badge,
-.dn-base-ui-badge[data-dn-emphasis^="ghost"] {
+.dn-base-ui-badge:where([data-dn-appearance="ghost"]) {
   background: transparent;
-  color: var(--dn-color-text-secondary);
-}
-
-:where([data-dn-emphasis="ghost-tertiary"]) .dn-base-ui-badge,
-.dn-base-ui-badge[data-dn-emphasis="ghost-tertiary"] {
-  color: var(--dn-color-text-tertiary);
+  color: var(--dn-emphasis-muted-foreground, var(--dn-color-text-secondary));
 }
 
 /* Semantic badges retain their emphasis through shared semantic surface aliases. */

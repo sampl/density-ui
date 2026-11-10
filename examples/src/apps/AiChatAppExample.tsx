@@ -226,7 +226,7 @@ export default function AiChatAppExample() {
                     as="button"
                     type="button"
                     title={folder.title}
-                    emphasis="ghost-secondary"
+                    emphasis="secondary"
                     size="xs"
                     childrenStart={
                       <Folder aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -297,13 +297,19 @@ export default function AiChatAppExample() {
               depth={0}
               orientation="horizontal"
             >
-              <Button type="button" emphasis="ghost-primary" size="sm">
+              <Button
+                type="button"
+                appearance="ghost"
+                emphasis="primary"
+                size="sm"
+              >
                 Launch plan
               </Button>
               <Button
                 type="button"
                 aria-label="Launch plan options"
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
                 size="sm"
                 square
               >
@@ -324,14 +330,16 @@ export default function AiChatAppExample() {
               <Button
                 type="button"
                 aria-label="Search"
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
               >
                 <Search aria-hidden="true" size={16} strokeWidth={1.75} />
               </Button>
               <Button
                 type="button"
                 aria-label="Toggle notebook"
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
                 square
               >
                 <PanelRight aria-hidden="true" size={16} strokeWidth={1.75} />
@@ -339,7 +347,8 @@ export default function AiChatAppExample() {
               <Button
                 type="button"
                 aria-label="Share"
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
                 square
               >
                 <Share2 aria-hidden="true" size={16} strokeWidth={1.75} />
@@ -347,7 +356,8 @@ export default function AiChatAppExample() {
               <Button
                 type="button"
                 aria-label="Chat options"
-                emphasis="ghost-primary"
+                appearance="ghost"
+                emphasis="primary"
                 square
               >
                 <MoreHorizontal
@@ -386,7 +396,8 @@ export default function AiChatAppExample() {
                       <>
                         <Button
                           aria-label="Copy response"
-                          emphasis="ghost-primary"
+                          appearance="ghost"
+                          emphasis="primary"
                           size="xs"
                         >
                           <Copy
@@ -397,7 +408,8 @@ export default function AiChatAppExample() {
                         </Button>
                         <Button
                           aria-label="Refresh response"
-                          emphasis="ghost-primary"
+                          appearance="ghost"
+                          emphasis="primary"
                           size="xs"
                         >
                           <RefreshCw
@@ -444,7 +456,8 @@ export default function AiChatAppExample() {
                     <Button
                       type="button"
                       aria-label="Add attachment"
-                      emphasis="ghost-primary"
+                      appearance="ghost"
+                      emphasis="primary"
                       size="sm"
                       square
                     >
@@ -459,7 +472,8 @@ export default function AiChatAppExample() {
                       onValueChange={(value) => {
                         if (typeof value === "string") setEnvironment(value);
                       }}
-                      emphasis="ghost-tertiary"
+                      appearance="ghost"
+                      emphasis="tertiary"
                       size="sm"
                       items={[
                         {
@@ -496,7 +510,8 @@ export default function AiChatAppExample() {
                     <Select
                       aria-labelledby={`${controlsId}-branch`}
                       defaultValue="main"
-                      emphasis="ghost-tertiary"
+                      appearance="ghost"
+                      emphasis="tertiary"
                       size="sm"
                       items={[
                         {
@@ -546,7 +561,8 @@ export default function AiChatAppExample() {
                     <Select
                       aria-labelledby={`${controlsId}-model`}
                       defaultValue="claude-sonnet-5-5"
-                      emphasis="ghost-tertiary"
+                      appearance="ghost"
+                      emphasis="tertiary"
                       size="sm"
                       items={[
                         {
@@ -574,7 +590,8 @@ export default function AiChatAppExample() {
                     <Button
                       type="button"
                       aria-label="Start voice input"
-                      emphasis="ghost-primary"
+                      appearance="ghost"
+                      emphasis="primary"
                       size="sm"
                       square
                     >
@@ -630,7 +647,8 @@ export default function AiChatAppExample() {
             />
             <Button
               aria-label="New tab"
-              emphasis="ghost-secondary"
+              appearance="ghost"
+              emphasis="secondary"
               size="md"
               square
             >

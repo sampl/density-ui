@@ -1,6 +1,10 @@
 import * as React from "react";
 import { Select as BaseSelect } from "@base-ui/react/select";
-import type { DensityEmphasis, DensitySize } from "../../../core/index";
+import type {
+  DensityAppearance,
+  DensityEmphasis,
+  DensitySize,
+} from "../../../core/index";
 import { Field, type FieldOrientation } from "../Field/Field";
 import { ChevronRight } from "../../shared/icons/ChevronRight";
 import { ListItem } from "../ListItem/ListItem";
@@ -39,6 +43,7 @@ export type SelectProps = Omit<
   childrenStart?: React.ReactNode;
   icon?: React.ReactNode;
   showChevron?: boolean;
+  appearance?: DensityAppearance;
   emphasis?: SelectButtonEmphasis;
   size?: SelectButtonSize;
 };
@@ -58,6 +63,7 @@ export const Select = (props: SelectProps) => {
     childrenStart,
     icon = defaultSelectIcon,
     showChevron = true,
+    appearance,
     emphasis,
     size,
     id,
@@ -107,7 +113,8 @@ export const Select = (props: SelectProps) => {
         ) : null
       }
       className="dn-base-ui-select-trigger"
-      data-dn-emphasis={emphasis}
+      data-dn-appearance={appearance}
+      emphasis={emphasis}
       data-dn-radius="sm"
       size={size}
     />

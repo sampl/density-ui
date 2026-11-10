@@ -105,7 +105,7 @@ describe("Toolbar", () => {
 
   it("does not introduce a depth scope inside an emphasis scope", () => {
     render(
-      <div data-dn-emphasis="ghost-tertiary">
+      <div data-dn-emphasis="tertiary">
         <Toolbar aria-label="Status bar" childrenMiddle="Status content" />
       </div>,
     );
@@ -113,9 +113,7 @@ describe("Toolbar", () => {
     const toolbar = screen.getByLabelText("Status bar");
     const emphasisScope = toolbar.closest("[data-dn-emphasis]");
 
-    expect(emphasisScope?.getAttribute("data-dn-emphasis")).toBe(
-      "ghost-tertiary",
-    );
+    expect(emphasisScope?.getAttribute("data-dn-emphasis")).toBe("tertiary");
     expect(toolbar.hasAttribute("data-dn-depth")).toBe(false);
   });
 });

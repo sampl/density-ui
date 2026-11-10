@@ -9,7 +9,7 @@ export default function DialogActionsExample() {
         </Button>
       }
       actions={[
-        { label: "Later" },
+        { label: "Later", appearance: "outline", emphasis: "secondary" },
         { label: "Delete project", color: "destructive", emphasis: "primary" },
       ]}
     >
