@@ -231,32 +231,40 @@ export default function StockTradingExample() {
         </Marquee>
       </View>
       <header>
-        <Toolbar
+        <View
           aria-label="Trading toolbar"
           className="stock-trading-toolbar"
           depth={0}
           size="sm"
-          childrenStart={
-            <Navigation
-              aria-label="Terminal navigation"
-              activeId="overview"
-              items={terminalTabs}
-            />
-          }
-          childrenEnd={
-            <>
-              <Button type="button" size="sm" emphasis="ghost-primary">
-                Export
-              </Button>
-              <Button type="button" size="sm" emphasis="ghost-primary">
-                Deposit
-              </Button>
-              <Button type="button" size="sm" emphasis="primary">
-                New order
-              </Button>
-            </>
-          }
-        />
+          orientation="horizontal"
+          align="center"
+          justify="between"
+          border="none"
+          gap="xl"
+        >
+          <Navigation
+            aria-label="Terminal navigation"
+            activeId="overview"
+            items={terminalTabs}
+          />
+          <View
+            className="example-bar-group"
+            orientation="horizontal"
+            align="center"
+            gap="md"
+            padding={false}
+          >
+            <Button type="button" size="sm" emphasis="ghost-primary">
+              Export
+            </Button>
+            <Button type="button" size="sm" emphasis="ghost-primary">
+              Deposit
+            </Button>
+            <Button type="button" size="sm" emphasis="primary">
+              New order
+            </Button>
+          </View>
+        </View>
       </header>
       <View
         layout="grid"

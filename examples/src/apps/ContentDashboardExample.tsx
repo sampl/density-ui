@@ -99,36 +99,39 @@ export default function ContentDashboardExample() {
       style={styles.shell}
     >
       <header style={styles.topBar}>
-        <Toolbar
+        <View
           aria-label="Content toolbar"
           role="group"
           depth={0}
           size="sm"
-          childrenStart={
-            <Navigation
-              aria-label="Content sections"
-              activeId="articles"
-              items={contentTabs}
-            />
-          }
-          childrenEnd={
-            <View
-              align="center"
-              gap="sm"
-              orientation="horizontal"
-              padding={false}
-            >
-              <Button type="button" size="sm" emphasis="secondary">
-                <Download aria-hidden="true" size={14} strokeWidth={1.75} />
-                Export
-              </Button>
-              <Button type="button" size="sm" emphasis="primary">
-                <Globe aria-hidden="true" size={14} strokeWidth={1.75} />
-                Publish
-              </Button>
-            </View>
-          }
-        />
+          orientation="horizontal"
+          align="center"
+          justify="between"
+          border="none"
+          gap="xl"
+        >
+          <Navigation
+            aria-label="Content sections"
+            activeId="articles"
+            items={contentTabs}
+          />
+          <View
+            className="example-bar-group"
+            align="center"
+            gap="sm"
+            orientation="horizontal"
+            padding={false}
+          >
+            <Button type="button" size="sm" emphasis="secondary">
+              <Download aria-hidden="true" size={14} strokeWidth={1.75} />
+              Export
+            </Button>
+            <Button type="button" size="sm" emphasis="primary">
+              <Globe aria-hidden="true" size={14} strokeWidth={1.75} />
+              Publish
+            </Button>
+          </View>
+        </View>
       </header>
       <View
         layout="grid"

@@ -20,7 +20,7 @@
 .transit-footer {
   white-space: nowrap;
 }
-.transit-footer [data-dn-layout="grid"] {
+.transit-status-bar {
   min-inline-size: max-content;
 }
 .transit-summary {

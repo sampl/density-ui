@@ -9,7 +9,8 @@
 }
 
 .protolang-toolbar-status {
-  max-inline-size: 100%;
+  max-inline-size: max-content;
+  min-inline-size: 0;
 }
 
 .protolang-toolbar-pair {

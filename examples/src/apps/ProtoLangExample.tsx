@@ -12,7 +12,6 @@ import {
   type MeterItem,
   Stat,
   Text,
-  Toolbar,
   View,
   Window,
 } from "density-ui/react";
@@ -873,78 +872,78 @@ export default function ProtoLangExample() {
       depth={0}
       padding={false}
       header={
-        <Toolbar
+        <View
           role="banner"
           aria-label="ProtoLang header"
           className="protolang-titlebar"
-          childrenStart={<Text title>ProtoLang</Text>}
-          childrenEnd={
+          orientation="horizontal"
+          align="center"
+          justify="between"
+          border="none"
+          gap="xl"
+        >
+          <Text title>ProtoLang</Text>
+          <View
+            className="protolang-toolbar-status"
+            orientation="horizontal"
+            align="center"
+            justify="end"
+            padding={false}
+            gap="sm"
+            wrap
+          >
             <View
-              className="protolang-toolbar-status"
+              className="protolang-toolbar-pair"
               orientation="horizontal"
               align="center"
-              justify="end"
               padding={false}
-              gap="sm"
-              wrap
+              gap="xs"
             >
-              <View
-                className="protolang-toolbar-pair"
-                orientation="horizontal"
-                align="center"
-                padding={false}
-                gap="xs"
-              >
-                <Flame
-                  className="protolang-flame"
-                  aria-hidden="true"
-                  size={14}
-                />
-                <Stat value="12" unit="day streak" size="xs" monospace />
-              </View>
-              <Stat label="Elo" value={languageRating} size="xs" monospace />
-              <Badge size="xs" emphasis="outline" title="Current CEFR level">
-                {courseLevel}
-              </Badge>
-              <View
-                className="protolang-toolbar-pair"
-                orientation="horizontal"
-                align="center"
-                padding={false}
-                gap="xs"
-              >
-                <Button
-                  aria-label="Italian"
-                  size="xs"
-                  emphasis="secondary"
-                  square
-                >
-                  <svg
-                    className="protolang-flag"
-                    viewBox="0 0 24 16"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill="var(--dn-color-chart-positive)"
-                      d="M0 0h8v16H0z"
-                    />
-                    <path fill="#fff" d="M8 0h8v16H8z" />
-                    <path
-                      fill="var(--dn-color-chart-negative)"
-                      d="M16 0h8v16h-8z"
-                    />
-                  </svg>
-                </Button>
-                <Avatar
-                  alt="Alex Morgan"
-                  fallback="AM"
-                  src={examplePortraits[12].src}
-                  size="xs"
-                />
-              </View>
+              <Flame className="protolang-flame" aria-hidden="true" size={14} />
+              <Stat value="12" unit="day streak" size="xs" monospace />
             </View>
-          }
-        />
+            <Stat label="Elo" value={languageRating} size="xs" monospace />
+            <Badge size="xs" emphasis="outline" title="Current CEFR level">
+              {courseLevel}
+            </Badge>
+            <View
+              className="protolang-toolbar-pair"
+              orientation="horizontal"
+              align="center"
+              padding={false}
+              gap="xs"
+            >
+              <Button
+                aria-label="Italian"
+                size="xs"
+                emphasis="secondary"
+                square
+              >
+                <svg
+                  className="protolang-flag"
+                  viewBox="0 0 24 16"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="var(--dn-color-chart-positive)"
+                    d="M0 0h8v16H0z"
+                  />
+                  <path fill="#fff" d="M8 0h8v16H8z" />
+                  <path
+                    fill="var(--dn-color-chart-negative)"
+                    d="M16 0h8v16h-8z"
+                  />
+                </svg>
+              </Button>
+              <Avatar
+                alt="Alex Morgan"
+                fallback="AM"
+                src={examplePortraits[12].src}
+                size="xs"
+              />
+            </View>
+          </View>
+        </View>
       }
     >
       <View

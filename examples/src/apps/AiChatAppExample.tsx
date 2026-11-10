@@ -8,7 +8,6 @@ import {
   Separator,
   Select,
   Tabs,
-  Toolbar,
   View,
   type ChatMessageAuthor,
   Text,
@@ -268,74 +267,82 @@ export default function AiChatAppExample() {
         style={styles.chatPanel}
       >
         <View border="none" depth={0} padding={false} style={styles.chatHeader}>
-          <Toolbar
+          <View
             aria-label="Chat header"
             size="sm"
-            childrenStart={
-              <View border="none" depth={0} orientation="horizontal">
-                <Button type="button" emphasis="ghost-primary" size="sm">
-                  Launch plan
-                </Button>
-                <Button
-                  type="button"
-                  aria-label="Launch plan options"
-                  emphasis="ghost-primary"
-                  size="sm"
-                  square
-                >
-                  <MoreHorizontal
-                    aria-hidden="true"
-                    size={16}
-                    strokeWidth={1.75}
-                  />
-                </Button>
-              </View>
-            }
-            childrenEnd={
-              <View
-                border="none"
-                depth={0}
-                aria-label="Chat tools"
-                orientation="horizontal"
+            orientation="horizontal"
+            align="center"
+            justify="between"
+            border="none"
+            gap="xl"
+          >
+            <View
+              className="example-bar-group"
+              border="none"
+              depth={0}
+              orientation="horizontal"
+            >
+              <Button type="button" emphasis="ghost-primary" size="sm">
+                Launch plan
+              </Button>
+              <Button
+                type="button"
+                aria-label="Launch plan options"
+                emphasis="ghost-primary"
+                size="sm"
+                square
               >
-                <Button
-                  type="button"
-                  aria-label="Search"
-                  emphasis="ghost-primary"
-                >
-                  <Search aria-hidden="true" size={16} strokeWidth={1.75} />
-                </Button>
-                <Button
-                  type="button"
-                  aria-label="Toggle notebook"
-                  emphasis="ghost-primary"
-                  square
-                >
-                  <PanelRight aria-hidden="true" size={16} strokeWidth={1.75} />
-                </Button>
-                <Button
-                  type="button"
-                  aria-label="Share"
-                  emphasis="ghost-primary"
-                  square
-                >
-                  <Share2 aria-hidden="true" size={16} strokeWidth={1.75} />
-                </Button>
-                <Button
-                  type="button"
-                  aria-label="Chat options"
-                  emphasis="ghost-primary"
-                  square
-                >
-                  <MoreHorizontal
-                    aria-hidden="true"
-                    size={16}
-                    strokeWidth={1.75}
-                  />
-                </Button>
-              </View>
-            }
-          />
+                <MoreHorizontal
+                  aria-hidden="true"
+                  size={16}
+                  strokeWidth={1.75}
+                />
+              </Button>
+            </View>
+            <View
+              className="example-bar-group"
+              border="none"
+              depth={0}
+              aria-label="Chat tools"
+              orientation="horizontal"
+            >
+              <Button
+                type="button"
+                aria-label="Search"
+                emphasis="ghost-primary"
+              >
+                <Search aria-hidden="true" size={16} strokeWidth={1.75} />
+              </Button>
+              <Button
+                type="button"
+                aria-label="Toggle notebook"
+                emphasis="ghost-primary"
+                square
+              >
+                <PanelRight aria-hidden="true" size={16} strokeWidth={1.75} />
+              </Button>
+              <Button
+                type="button"
+                aria-label="Share"
+                emphasis="ghost-primary"
+                square
+              >
+                <Share2 aria-hidden="true" size={16} strokeWidth={1.75} />
+              </Button>
+              <Button
+                type="button"
+                aria-label="Chat options"
+                emphasis="ghost-primary"
+                square
+              >
+                <MoreHorizontal
+                  aria-hidden="true"
+                  size={16}
+                  strokeWidth={1.75}
+                />
+              </Button>
+            </View>
+          </View>
         </View>
         <div style={styles.chatBody}>
           <View

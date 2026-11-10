@@ -15,7 +15,6 @@ import {
   Stat,
   Table,
   Text,
-  Toolbar,
   View,
 } from "density-ui/react";
 import {
@@ -614,23 +613,28 @@ export default function TransitOperationsExample() {
           padding={false}
           gap="none"
         >
-          <Toolbar
+          <View
             className="transit-title-toolbar"
-            childrenStart={
+            orientation="horizontal"
+            align="center"
+            justify="between"
+            border="none"
+            gap="xl"
+          >
+            <View className="example-bar-group" padding={false}>
               <Heading padding={false} title="NYC transit operations" />
-            }
-            childrenEnd={
-              <View
-                orientation="horizontal"
-                padding={false}
-                align="center"
-                gap="sm"
-              >
-                <Clock3 size={13} />
-                <Text className="transit-mono">14:32:08 EDT</Text>
-              </View>
-            }
-          />
+            </View>
+            <View
+              className="example-bar-group"
+              orientation="horizontal"
+              padding={false}
+              align="center"
+              gap="sm"
+            >
+              <Clock3 size={13} />
+              <Text className="transit-mono">14:32:08 EDT</Text>
+            </View>
+          </View>
           <View
             border="none"
             depth={0}
@@ -984,32 +988,37 @@ export default function TransitOperationsExample() {
       </View>
       <ScrollArea orientation="horizontal" className="transit-footer">
         <View emphasis="ghost-tertiary" padding={false}>
-          <Toolbar
+          <View
             size="xs"
             aria-label="Transit showcase status"
-            childrenStart={
-              <View
-                orientation="horizontal"
-                padding={false}
-                gap="sm"
-                align="center"
-              >
-                <Text>New York City Transit · Subway operations</Text>
-                <ChevronRight size={11} />
-                <Text>Map source · MTA subway network</Text>
-              </View>
-            }
-            childrenEnd={
-              <View
-                orientation="horizontal"
-                padding={false}
-                gap="sm"
-                align="center"
-              >
-                <Text>All times Eastern</Text>
-              </View>
-            }
-          />
+            className="transit-status-bar"
+            orientation="horizontal"
+            align="center"
+            justify="between"
+            border="none"
+            gap="xl"
+          >
+            <View
+              className="example-bar-group"
+              orientation="horizontal"
+              padding={false}
+              gap="sm"
+              align="center"
+            >
+              <Text>New York City Transit · Subway operations</Text>
+              <ChevronRight size={11} />
+              <Text>Map source · MTA subway network</Text>
+            </View>
+            <View
+              className="example-bar-group"
+              orientation="horizontal"
+              padding={false}
+              gap="sm"
+              align="center"
+            >
+              <Text>All times Eastern</Text>
+            </View>
+          </View>
         </View>
       </ScrollArea>
     </View>

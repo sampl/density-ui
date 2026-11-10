@@ -608,55 +608,61 @@ export default function IdeExample() {
             ),
           }}
         >
-          <Toolbar
+          <View
             role="navigation"
             aria-label="Workspace views"
-            orientation="vertical"
             padding={true}
             size="sm"
             style={styles.globalNavigation}
-            childrenStart={
-              <>
-                {activityItems.map((item) => {
-                  const isActive = item.id === "files";
+            orientation="vertical"
+            align="center"
+            justify="between"
+            border="none"
+            gap="xl"
+          >
+            <View
+              orientation="vertical"
+              align="center"
+              gap="none"
+              padding={false}
+            >
+              {activityItems.map((item) => {
+                const isActive = item.id === "files";
 
-                  return (
-                    <Button
-                      key={item.id}
-                      type="button"
-                      aria-current={isActive ? "page" : undefined}
-                      aria-label={item.label}
-                      title={item.label}
-                      emphasis="ghost-primary"
-                      size="xl"
-                      square
-                      selected={isActive}
-                    >
-                      {item.icon}
-                    </Button>
-                  );
-                })}
-              </>
-            }
-            childrenEnd={
-              <View
-                layout="grid"
-                gap="md"
-                padding={false}
-                style={styles.globalNavFooter}
+                return (
+                  <Button
+                    key={item.id}
+                    type="button"
+                    aria-current={isActive ? "page" : undefined}
+                    aria-label={item.label}
+                    title={item.label}
+                    emphasis="ghost-primary"
+                    size="xl"
+                    square
+                    selected={isActive}
+                  >
+                    {item.icon}
+                  </Button>
+                );
+              })}
+            </View>
+            <View
+              layout="grid"
+              gap="md"
+              padding={false}
+              style={styles.globalNavFooter}
+            >
+              <Button
+                type="button"
+                aria-label="Settings"
+                size="xl"
+                emphasis="ghost-primary"
+                square
               >
-                <Button
-                  type="button"
-                  aria-label="Settings"
-                  size="xl"
-                  emphasis="ghost-primary"
-                  square
-                >
-                  <Settings aria-hidden="true" size={16} strokeWidth={1.75} />
-                </Button>
-              </View>
-            }
-          />
+                <Settings aria-hidden="true" size={16} strokeWidth={1.75} />
+              </Button>
+            </View>
+          </View>
           <View
             id={filesId}
             border="none"

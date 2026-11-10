@@ -29,6 +29,7 @@
 - Use `Text` for app UI text, `Stat` for numeric presentation, and `Content` for long-form copy.
 - All examples use React presentation props instead of authored Density CSS attributes. Native semantic elements and unsupported presentation keep custom styles, including grid layouts on panels and inline text layouts.
 - Use Density components and React props for supported layout, alignment, and spacing. Keep custom styles only where an equivalent is unavailable; the TODO inventory below tracks those remaining instances. The development browser uses Density attributes to scope the preview’s theme and color mode.
+- Use View for bars with content at the edges. Use Toolbar when a separate center group needs its own grid track.
 - Rely on Density's reset, component sizing, inherited foregrounds, and layout defaults instead of repeating those styles in examples. Keep the custom dimensions and spacing needed by each application surface.
 - Use one app root. Use Window when the example includes window chrome, as in the desktop browser and IDE, and View for an in-browser app, as in Stock Trading and Employee Directory. Keep inner layout, surface, and scroll containers where the app needs them.
 - Paint each app root at depth 0. Use negative depths for inset surfaces and positive depths for raised surfaces within the example.

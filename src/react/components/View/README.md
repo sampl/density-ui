@@ -25,3 +25,4 @@ Generic flex or grid layout.
 
 - Support filling available space, shrinking within bounded layouts, and sizing to content without custom minimum dimensions, flex rules, or width overrides.
 - Support common grid arrangements and explicit alignment of grid content.
+- Fold Toolbar into View once View supports start, middle, and end groups with a dedicated center track. Migrate the remaining centered bars to that layout.

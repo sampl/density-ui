@@ -6,7 +6,6 @@ import {
   Separator,
   Stat,
   ToggleGroup,
-  Toolbar,
   Tree,
   View,
   Text,
@@ -167,22 +166,26 @@ export default function VideoEditorExample() {
       className="example-app-root video-editor"
     >
       <View border="none" depth={0}>
-        <Toolbar
+        <View
           aria-label="Video editor toolbar"
           size="lg"
-          childrenStart={
+          orientation="horizontal"
+          align="center"
+          justify="between"
+          border="none"
+          gap="xl"
+        >
+          <View className="example-bar-group" padding={false}>
             <Input
               aria-label="Project name"
               value={projectName}
               onChange={(event) => setProjectName(event.target.value)}
             />
-          }
-          childrenEnd={
-            <Button type="button" size="lg">
-              Export
-            </Button>
-          }
-        />
+          </View>
+          <Button type="button" size="lg">
+            Export
+          </Button>
+        </View>
       </View>
       {/* This mimics a desktop editor UI, so narrow viewports should scroll
       the sidebar/preview/properties columns horizontally rather than wrap

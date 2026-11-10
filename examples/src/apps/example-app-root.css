@@ -4,3 +4,8 @@
   min-block-size: 0;
   min-inline-size: 0;
 }
+
+.example-bar-group {
+  max-inline-size: max-content;
+  min-inline-size: 0;
+}

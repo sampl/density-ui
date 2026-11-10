@@ -11,7 +11,6 @@ import {
   Separator,
   Table,
   Text,
-  Toolbar,
   Toast,
   Timeline,
   View,
@@ -1052,111 +1051,122 @@ export default function EmployeeDirectoryExample() {
       padding={false}
       gap="none"
     >
-      <Toolbar
+      <View
         className="employee-directory-top-bar"
         aria-label="Directory toolbar"
-        childrenStart={<Text title>Employee directory</Text>}
-        childrenEnd={
-          <>
-            <Button aria-label="Notifications" square emphasis="ghost-tertiary">
-              <Bell size={16} aria-hidden="true" />
-            </Button>
-            <Avatar
-              alt="Workspace administrator"
-              src={administratorPortrait.src}
-              fallback="JD"
-              size="xs"
-            />
-          </>
-        }
-      />
-      <Toolbar
+        orientation="horizontal"
+        align="center"
+        justify="between"
+        border="none"
+        gap="xl"
+      >
+        <Text title>Employee directory</Text>
+        <View
+          className="employee-directory-top-actions"
+          orientation="horizontal"
+          align="center"
+          gap="md"
+          padding={false}
+        >
+          <Button aria-label="Notifications" square emphasis="ghost-tertiary">
+            <Bell size={16} aria-hidden="true" />
+          </Button>
+          <Avatar
+            alt="Workspace administrator"
+            src={administratorPortrait.src}
+            fallback="JD"
+            size="xs"
+          />
+        </View>
+      </View>
+      <View
         className="employee-directory-rail"
         role="navigation"
         aria-label="Workspace navigation"
-        orientation="vertical"
         size="sm"
-        childrenStart={
-          <>
-            <Button
-              aria-label="Employees"
-              title="Employees"
-              aria-current="page"
-              selected
-              size="xl"
-              square
-              emphasis="ghost-primary"
-            >
-              <Users size={20} aria-hidden="true" />
-            </Button>
-            <Button
-              aria-label="Organization"
-              title="Organization"
-              size="xl"
-              square
-              emphasis="ghost-primary"
-            >
-              <Building2 size={20} aria-hidden="true" />
-            </Button>
-            <Button
-              aria-label="Applications"
-              title="Applications"
-              size="xl"
-              square
-              emphasis="ghost-primary"
-            >
-              <AppWindow size={20} aria-hidden="true" />
-            </Button>
-            <Button
-              aria-label="Access"
-              title="Access"
-              size="xl"
-              square
-              emphasis="ghost-primary"
-            >
-              <KeyRound size={20} aria-hidden="true" />
-            </Button>
-            <Button
-              aria-label="Security"
-              title="Security"
-              size="xl"
-              square
-              emphasis="ghost-primary"
-            >
-              <ShieldCheck size={20} aria-hidden="true" />
-            </Button>
-            <Button
-              aria-label="Invitations"
-              title="Invitations"
-              size="xl"
-              square
-              emphasis="ghost-primary"
-            >
-              <Mail size={20} aria-hidden="true" />
-            </Button>
-            <Button
-              aria-label="Activity"
-              title="Activity"
-              size="xl"
-              square
-              emphasis="ghost-primary"
-            >
-              <Clock size={20} aria-hidden="true" />
-            </Button>
-          </>
-        }
-        childrenEnd={
+        orientation="vertical"
+        align="center"
+        justify="between"
+        border="none"
+        gap="xl"
+      >
+        <View orientation="vertical" align="center" gap="none" padding={false}>
           <Button
-            aria-label="Settings"
-            title="Settings"
+            aria-label="Employees"
+            title="Employees"
+            aria-current="page"
+            selected
             size="xl"
             square
             emphasis="ghost-primary"
           >
-            <Settings size={20} aria-hidden="true" />
+            <Users size={20} aria-hidden="true" />
           </Button>
-        }
-      />
+          <Button
+            aria-label="Organization"
+            title="Organization"
+            size="xl"
+            square
+            emphasis="ghost-primary"
+          >
+            <Building2 size={20} aria-hidden="true" />
+          </Button>
+          <Button
+            aria-label="Applications"
+            title="Applications"
+            size="xl"
+            square
+            emphasis="ghost-primary"
+          >
+            <AppWindow size={20} aria-hidden="true" />
+          </Button>
+          <Button
+            aria-label="Access"
+            title="Access"
+            size="xl"
+            square
+            emphasis="ghost-primary"
+          >
+            <KeyRound size={20} aria-hidden="true" />
+          </Button>
+          <Button
+            aria-label="Security"
+            title="Security"
+            size="xl"
+            square
+            emphasis="ghost-primary"
+          >
+            <ShieldCheck size={20} aria-hidden="true" />
+          </Button>
+          <Button
+            aria-label="Invitations"
+            title="Invitations"
+            size="xl"
+            square
+            emphasis="ghost-primary"
+          >
+            <Mail size={20} aria-hidden="true" />
+          </Button>
+          <Button
+            aria-label="Activity"
+            title="Activity"
+            size="xl"
+            square
+            emphasis="ghost-primary"
+          >
+            <Clock size={20} aria-hidden="true" />
+          </Button>
+        </View>
+        <Button
+          aria-label="Settings"
+          title="Settings"
+          size="xl"
+          square
+          emphasis="ghost-primary"
+        >
+          <Settings size={20} aria-hidden="true" />
+        </Button>
+      </View>
       <View
         style={
           {
@@ -1175,73 +1185,69 @@ export default function EmployeeDirectoryExample() {
           padding={false}
           gap="lg"
         >
-          <Toolbar
+          <View
             className="employee-directory-list-toolbar"
             aria-label="Employee list controls"
             padding={false}
-            childrenStart={
-              <ScrollArea
-                orientation="horizontal"
-                className="employee-directory-selection-scroll"
-              >
-                {selectedRowIds.length === 0 ? (
-                  <Text
-                    className="employee-directory-count"
-                    emphasis="secondary"
-                  >
-                    {employees.length} employees
+            layout="grid"
+            orientation="horizontal"
+            align="center"
+            border="none"
+            gap="xl"
+          >
+            <ScrollArea
+              orientation="horizontal"
+              className="employee-directory-selection-scroll"
+            >
+              {selectedRowIds.length === 0 ? (
+                <Text className="employee-directory-count" emphasis="secondary">
+                  {employees.length} employees
+                </Text>
+              ) : (
+                <View
+                  className="employee-directory-bulk"
+                  orientation="horizontal"
+                  padding={false}
+                  gap="sm"
+                  align="center"
+                  aria-label="Selected employees"
+                >
+                  <Text className="employee-directory-count" emphasis="primary">
+                    {selectedRowIds.length} selected
                   </Text>
-                ) : (
-                  <View
-                    className="employee-directory-bulk"
-                    orientation="horizontal"
-                    padding={false}
-                    gap="sm"
-                    align="center"
-                    aria-label="Selected employees"
+                  <Button
+                    emphasis="secondary"
+                    size="sm"
+                    onClick={() => setSelectedRowIds([])}
                   >
-                    <Text
-                      className="employee-directory-count"
-                      emphasis="primary"
-                    >
-                      {selectedRowIds.length} selected
-                    </Text>
-                    <Button
-                      emphasis="secondary"
-                      size="sm"
-                      onClick={() => setSelectedRowIds([])}
-                    >
-                      Clear selection
-                    </Button>
-                    <Button
-                      emphasis="secondary"
-                      size="sm"
-                      disabled={pendingSelection.length === 0}
-                      aria-label={`Resend invites (${pendingSelection.length})`}
-                      onClick={() => {
-                        pendingSelection.forEach(resend);
-                        notify(
-                          `Demo invites resent to ${pendingSelection.length} pending employees`,
-                        );
-                      }}
-                    >
-                      Resend invites <Badge>{pendingSelection.length}</Badge>
-                    </Button>
-                  </View>
-                )}
-              </ScrollArea>
-            }
-            childrenEnd={
-              <Input
-                type="search"
-                aria-label="Search employees"
-                placeholder="Search employees…"
-                value={query}
-                onValueChange={setQuery}
-                childrenStart={<Search aria-hidden="true" size={16} />}
-              />
-            }
-          />
+                    Clear selection
+                  </Button>
+                  <Button
+                    emphasis="secondary"
+                    size="sm"
+                    disabled={pendingSelection.length === 0}
+                    aria-label={`Resend invites (${pendingSelection.length})`}
+                    onClick={() => {
+                      pendingSelection.forEach(resend);
+                      notify(
+                        `Demo invites resent to ${pendingSelection.length} pending employees`,
+                      );
+                    }}
+                  >
+                    Resend invites <Badge>{pendingSelection.length}</Badge>
+                  </Button>
+                </View>
+              )}
+            </ScrollArea>
+            <Input
+              type="search"
+              aria-label="Search employees"
+              placeholder="Search employees…"
+              value={query}
+              onValueChange={setQuery}
+              childrenStart={<Search aria-hidden="true" size={16} />}
+            />
+          </View>
           <DataTable
             rows={rows}
             columns={columns}

@@ -13,7 +13,6 @@ import {
   Tabs,
   Select,
   Table,
-  Toolbar,
   Tree,
   View,
   type TreeItem,
@@ -291,46 +290,48 @@ function DatabaseContextBar() {
 
   return (
     <header style={styles.topBar}>
-      <Toolbar
+      <View
+        orientation="horizontal"
+        align="center"
+        justify="between"
+        border="none"
+        gap="xl"
         size="sm"
-        childrenStart={
-          <nav aria-label="Database context">
-            <ol style={styles.contextTrail}>
-              {context.map(({ name, value, items }, index) => {
-                const labelId = `${contextId}-${name.toLowerCase()}`;
-                return (
-                  <li key={name} style={styles.contextCrumb}>
-                    {index > 0 && (
-                      <Text aria-hidden="true" emphasis="ghost-tertiary">
-                        /
-                      </Text>
-                    )}
-                    <Text hidden id={labelId}>
-                      {name}
+      >
+        <nav aria-label="Database context">
+          <ol style={styles.contextTrail}>
+            {context.map(({ name, value, items }, index) => {
+              const labelId = `${contextId}-${name.toLowerCase()}`;
+              return (
+                <li key={name} style={styles.contextCrumb}>
+                  {index > 0 && (
+                    <Text aria-hidden="true" emphasis="ghost-tertiary">
+                      /
                     </Text>
-                    <Select
-                      aria-labelledby={labelId}
-                      emphasis="ghost-secondary"
-                      items={items}
-                      size="sm"
-                      value={value}
-                    />
-                  </li>
-                );
-              })}
-            </ol>
-          </nav>
-        }
-        childrenEnd={
-          <Avatar
-            role="img"
-            aria-label="Sam Pierce Lolla"
-            alt="Sam Pierce Lolla"
-            fallback="SPL"
-            src={examplePortraits[3].src}
-          />
-        }
-      />
+                  )}
+                  <Text hidden id={labelId}>
+                    {name}
+                  </Text>
+                  <Select
+                    aria-labelledby={labelId}
+                    emphasis="ghost-secondary"
+                    items={items}
+                    size="sm"
+                    value={value}
+                  />
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+        <Avatar
+          role="img"
+          aria-label="Sam Pierce Lolla"
+          alt="Sam Pierce Lolla"
+          fallback="SPL"
+          src={examplePortraits[3].src}
+        />
+      </View>
     </header>
   );
 }
@@ -376,38 +377,43 @@ export default function DatabaseAdminExample() {
       padding={false}
       style={styles.shell}
     >
-      <Toolbar
+      <View
         aria-label="Database views"
-        orientation="vertical"
         padding={true}
         role="navigation"
         size="sm"
         style={styles.globalNavigation}
-        childrenStart={databaseViews.map(({ label, icon: Icon, selected }) => (
-          <Button
-            aria-label={label}
-            emphasis="ghost-primary"
-            key={label}
-            selected={selected}
-            size="xl"
-            square
-            type="button"
-          >
-            <Icon aria-hidden="true" size={18} strokeWidth={1.75} />
-          </Button>
-        ))}
-        childrenEnd={
-          <Button
-            aria-label="Settings"
-            emphasis="ghost-primary"
-            size="xl"
-            square
-            type="button"
-          >
-            <Settings aria-hidden="true" size={18} strokeWidth={1.75} />
-          </Button>
-        }
-      />
+        orientation="vertical"
+        align="center"
+        justify="between"
+        border="none"
+        gap="xl"
+      >
+        <View orientation="vertical" align="center" gap="none" padding={false}>
+          {databaseViews.map(({ label, icon: Icon, selected }) => (
+            <Button
+              aria-label={label}
+              emphasis="ghost-primary"
+              key={label}
+              selected={selected}
+              size="xl"
+              square
+              type="button"
+            >
+              <Icon aria-hidden="true" size={18} strokeWidth={1.75} />
+            </Button>
+          ))}
+        </View>
+        <Button
+          aria-label="Settings"
+          emphasis="ghost-primary"
+          size="xl"
+          square
+          type="button"
+        >
+          <Settings aria-hidden="true" size={18} strokeWidth={1.75} />
+        </Button>
+      </View>
       <DatabaseContextBar />
       <View
         layout="grid"

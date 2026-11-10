@@ -90,45 +90,50 @@ export default function DawExample() {
       aria-label="Audio workstation DAW example"
     >
       <View border="none" depth={0}>
-        <Toolbar
+        <View
           aria-label="DAW toolbar"
           size="lg"
-          childrenStart={
-            <View
-              aria-label="Transport controls"
-              border="none"
-              depth={0}
-              orientation="horizontal"
-            >
-              {toolbarActions.map((action) => {
-                const ActionIcon = action.icon;
+          orientation="horizontal"
+          align="center"
+          justify="between"
+          border="none"
+          gap="xl"
+        >
+          <View
+            className="example-bar-group"
+            aria-label="Transport controls"
+            border="none"
+            depth={0}
+            orientation="horizontal"
+          >
+            {toolbarActions.map((action) => {
+              const ActionIcon = action.icon;
 
-                return (
-                  <Button
-                    key={action.label}
-                    type="button"
-                    aria-label={action.label}
-                    size="lg"
-                  >
-                    <ActionIcon
-                      aria-hidden="true"
-                      size={16}
-                      strokeWidth={1.75}
-                      fill={action.fill ?? "none"}
-                    />
-                  </Button>
-                );
-              })}
-            </View>
-          }
-          childrenEnd={
+              return (
+                <Button
+                  key={action.label}
+                  type="button"
+                  aria-label={action.label}
+                  size="lg"
+                >
+                  <ActionIcon
+                    aria-hidden="true"
+                    size={16}
+                    strokeWidth={1.75}
+                    fill={action.fill ?? "none"}
+                  />
+                </Button>
+              );
+            })}
+          </View>
+          <View className="example-bar-group" padding={false}>
             <Input
               aria-label="Tempo"
               defaultValue="124 bpm"
               placeholder="124 bpm"
             />
-          }
-        />
+          </View>
+        </View>
       </View>
       <View
         layout="grid"

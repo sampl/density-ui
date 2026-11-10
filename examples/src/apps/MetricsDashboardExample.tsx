@@ -18,7 +18,6 @@ import {
   Table,
   Timeline,
   ToggleGroup,
-  Toolbar,
   View,
   Text,
 } from "density-ui/react";
@@ -213,70 +212,68 @@ export default function MetricsDashboardExample() {
       aria-label="Metrics dashboard example"
     >
       <header style={styles.topBar}>
-        <Toolbar
+        <View
           aria-label="Dashboard toolbar"
           depth={0}
           size="sm"
-          childrenStart={
-            <Navigation
-              aria-label="Dashboard navigation"
-              activeId="overview"
-              items={dashboardTabs}
-            />
-          }
-          childrenEnd={
-            <View
-              layout="grid"
-              align="center"
-              gap="md"
-              padding={false}
-              style={styles.controls}
+          orientation="horizontal"
+          align="center"
+          justify="between"
+          border="none"
+          gap="xl"
+        >
+          <Navigation
+            aria-label="Dashboard navigation"
+            activeId="overview"
+            items={dashboardTabs}
+          />
+          <View
+            layout="grid"
+            align="center"
+            gap="md"
+            padding={false}
+            style={styles.controls}
+          >
+            <Input aria-label="Query" placeholder="Search" size="sm" />
+            <Button type="button" size="sm" emphasis="ghost-primary">
+              <RefreshCw aria-hidden="true" size={14} strokeWidth={1.75} />
+              Refresh
+            </Button>
+            <Button
+              aria-label="Dashboard settings"
+              type="button"
+              size="sm"
+              emphasis="ghost-primary"
+              square
             >
-              <Input aria-label="Query" placeholder="Search" size="sm" />
-              <Button type="button" size="sm" emphasis="ghost-primary">
-                <RefreshCw aria-hidden="true" size={14} strokeWidth={1.75} />
-                Refresh
-              </Button>
-              <Button
-                aria-label="Dashboard settings"
-                type="button"
-                size="sm"
-                emphasis="ghost-primary"
-                square
-              >
-                <Settings aria-hidden="true" size={16} strokeWidth={1.75} />
-              </Button>
-              <Button
-                aria-label="Notifications"
-                type="button"
-                size="sm"
-                emphasis="ghost-primary"
-                square
-              >
-                <Bell aria-hidden="true" size={16} strokeWidth={1.75} />
-              </Button>
-              <Button
-                aria-label="Errors"
-                type="button"
-                size="sm"
-                emphasis="ghost-primary"
-                square
-              >
-                <TriangleAlert
-                  aria-hidden="true"
-                  size={16}
-                  strokeWidth={1.75}
-                />
-              </Button>
-              <Avatar
-                alt="Maya Chen"
-                fallback="MC"
-                size="sm"
-                src={examplePortraits[0].src}
-              />
-            </View>
-          }
-        />
+              <Settings aria-hidden="true" size={16} strokeWidth={1.75} />
+            </Button>
+            <Button
+              aria-label="Notifications"
+              type="button"
+              size="sm"
+              emphasis="ghost-primary"
+              square
+            >
+              <Bell aria-hidden="true" size={16} strokeWidth={1.75} />
+            </Button>
+            <Button
+              aria-label="Errors"
+              type="button"
+              size="sm"
+              emphasis="ghost-primary"
+              square
+            >
+              <TriangleAlert aria-hidden="true" size={16} strokeWidth={1.75} />
+            </Button>
+            <Avatar
+              alt="Maya Chen"
+              fallback="MC"
+              size="sm"
+              src={examplePortraits[0].src}
+            />
+          </View>
+        </View>
       </header>
       <ScrollArea orientation="both" style={styles.workspace}>
         <View
@@ -480,46 +477,50 @@ export default function MetricsDashboardExample() {
         </View>
       </ScrollArea>
       <View depth={0} padding={false} border="border" emphasis="ghost-tertiary">
-        <Toolbar
+        <View
           aria-label="Metrics dashboard status"
           size="sm"
           padding={true}
-          childrenStart={
-            <View
-              align="center"
-              gap="xs"
-              orientation="horizontal"
-              padding={false}
+          orientation="horizontal"
+          align="center"
+          justify="between"
+          border="none"
+          gap="xl"
+        >
+          <View
+            className="example-bar-group"
+            align="center"
+            gap="xs"
+            orientation="horizontal"
+            padding={false}
+          >
+            <CircleCheck aria-hidden="true" size={14} strokeWidth={1.75} />
+            <Text size="xs">Live</Text>
+            <Database aria-hidden="true" size={14} strokeWidth={1.75} />
+            <Text size="xs">18 panels loaded</Text>
+          </View>
+          <View
+            className="example-bar-group"
+            align="center"
+            gap="xs"
+            orientation="horizontal"
+            padding={false}
+          >
+            <TriangleAlert aria-hidden="true" size={14} strokeWidth={1.75} />
+            <Text size="xs">2 incidents watched</Text>
+            <UsersRound aria-hidden="true" size={14} strokeWidth={1.75} />
+            <Text size="xs">4 responders online</Text>
+            <Button
+              aria-label="Notifications"
+              emphasis="ghost-primary"
+              size="xs"
+              square
+              type="button"
             >
-              <CircleCheck aria-hidden="true" size={14} strokeWidth={1.75} />
-              <Text size="xs">Live</Text>
-              <Database aria-hidden="true" size={14} strokeWidth={1.75} />
-              <Text size="xs">18 panels loaded</Text>
-            </View>
-          }
-          childrenEnd={
-            <View
-              align="center"
-              gap="xs"
-              orientation="horizontal"
-              padding={false}
-            >
-              <TriangleAlert aria-hidden="true" size={14} strokeWidth={1.75} />
-              <Text size="xs">2 incidents watched</Text>
-              <UsersRound aria-hidden="true" size={14} strokeWidth={1.75} />
-              <Text size="xs">4 responders online</Text>
-              <Button
-                aria-label="Notifications"
-                emphasis="ghost-primary"
-                size="xs"
-                square
-                type="button"
-              >
-                <Bell aria-hidden="true" size={14} strokeWidth={1.75} />
-              </Button>
-            </View>
-          }
-        />
+              <Bell aria-hidden="true" size={14} strokeWidth={1.75} />
+            </Button>
+          </View>
+        </View>
       </View>
     </View>
   );

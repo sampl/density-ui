@@ -10,7 +10,6 @@ import {
   ListItem,
   ScrollArea,
   Separator,
-  Toolbar,
   Tree,
   View,
   type TreeItem,
@@ -281,50 +280,58 @@ export default function CompanyWikiExample() {
           gap="none"
           padding={false}
         >
-          <Toolbar
+          <View
             role="group"
             aria-label="Page toolbar"
             className="company-wiki-toolbar"
             size="sm"
-            childrenStart={
-              <Breadcrumb
-                items={[
-                  { label: "People" },
-                  { label: "Getting started" },
-                  { label: onboardingTitle },
-                ]}
-              />
-            }
-            childrenEnd={
-              <>
-                <Text
-                  className="company-wiki-edit-status"
-                  emphasis="ghost-tertiary"
-                >
-                  Edited 1h ago
-                </Text>
-                <Button emphasis="ghost-secondary">Edit</Button>
-                <Button emphasis="secondary">
-                  <Share2 aria-hidden="true" size={14} />
-                  Share
-                </Button>
-                <Button
-                  aria-label="Add to favorites"
-                  emphasis="ghost-secondary"
-                  square
-                >
-                  <Star aria-hidden="true" size={14} />
-                </Button>
-                <Button
-                  aria-label="More page actions"
-                  emphasis="ghost-secondary"
-                  square
-                >
-                  <Ellipsis aria-hidden="true" size={16} />
-                </Button>
-              </>
-            }
-          />
+            orientation="horizontal"
+            align="center"
+            justify="between"
+            border="none"
+            gap="xl"
+          >
+            <Breadcrumb
+              items={[
+                { label: "People" },
+                { label: "Getting started" },
+                { label: onboardingTitle },
+              ]}
+            />
+            <View
+              className="example-bar-group"
+              orientation="horizontal"
+              align="center"
+              gap="md"
+              padding={false}
+            >
+              <Text
+                className="company-wiki-edit-status"
+                emphasis="ghost-tertiary"
+              >
+                Edited 1h ago
+              </Text>
+              <Button emphasis="ghost-secondary">Edit</Button>
+              <Button emphasis="secondary">
+                <Share2 aria-hidden="true" size={14} />
+                Share
+              </Button>
+              <Button
+                aria-label="Add to favorites"
+                emphasis="ghost-secondary"
+                square
+              >
+                <Star aria-hidden="true" size={14} />
+              </Button>
+              <Button
+                aria-label="More page actions"
+                emphasis="ghost-secondary"
+                square
+              >
+                <Ellipsis aria-hidden="true" size={16} />
+              </Button>
+            </View>
+          </View>
           <ScrollArea className="company-wiki-article-scroll">
             <Content
               aria-label={onboardingTitle}
