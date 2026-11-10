@@ -28,7 +28,7 @@ It is not the internal component-preview dashboard.
 
 ## Pages
 
-- **Homepage** (`/`) has a non-interactive stock trading example that links to its detail page. The homepage uses large application demos without debug or light/dark toggles.
+- **Homepage** (`/`) points to the interactive Trading terminal showcase with a reusable arrow and label. The Trading terminal also appears as a regular card in the example grid. The showcase omits debug and light/dark toggles.
 - **Contact** (`/contact/`) is the contact page.
 - **Pricing** (`/pricing/`) has Open source, Startup, and Enterprise tiers kept in sync with the Density presentations, plus an FAQ section built with `FaqAccordion` (`src/components/website/FaqAccordion.tsx`), a marketing-styled accordion built directly on `@base-ui/react` rather than the `density-ui/react` package's dense-UI `Accordion`.
 - **Examples** (`/examples/`) lists compact IDE, trading terminal, AI chat, and metrics dashboard patterns. The index uses large application demos without debug or light/dark toggles.
@@ -39,7 +39,7 @@ It is not the internal component-preview dashboard.
 - **Blog** (`/blog/`) contains draft and published long-form posts about dense user-interface design.
 - **Installation** (`/docs/introduction/installation/`) walks users through downloading a verified GitHub Actions artifact, installing it, and checking their setup.
 - **Configuration** (`/docs/introduction/configuration/`) explains scoped Density CSS property customization, links to the complete theme reference, and covers explicit built-in theme loading and complete-theme validation.
-- Interactive documentation examples let readers compare Modern, Acid, One Dark, Solarized, Gruvbox, Dracula, Catppuccin, and Nord in light and dark modes, plus Redmond 95 in light mode only. Selecting Redmond 95 switches that preview to light and disables its dark-mode toggle; switching back retains light and enables the toggle. Each preview keeps independent appearance settings.
+- Interactive documentation examples let readers compare Density Modern, Acid, One Dark, Solarized, Gruvbox, Dracula, Catppuccin, and Nord in light and dark modes, plus Redmond 95 in light mode only. Selecting Redmond 95 switches that preview to light and disables its dark-mode toggle; switching back retains light and enables the toggle. Each preview keeps independent appearance settings.
 - **Advanced** (`/docs/advanced/`, Beta) shows how to build custom components with the attribute API and documents Density CSS attributes for color, depth, border, radius, shadow, emphasis, size, typography, clickable and typable field states, and contextual reveal behavior.
 - **Components** (`/docs/components/`) lists built components alphabetically by display name, with compact, non-interactive previews that fit on mobile. The component index supplies membership, names, categories, aliases, and routes for the public catalog, as well as membership and names for the internal preview. Component docs provide card descriptions. The catalog uses the table-of-contents space for three cards per row on wide desktop screens.
 - **Tools** (`/docs/tools/`) lists [Agents.md](/docs/tools/agents/), [Code review](/docs/tools/code-review/), [Coverage](/docs/tools/coverage/), [Linting](/docs/tools/code-checks/), [llms.txt](/docs/tools/llms-txt/), [MCP server](/docs/tools/mcp-server/), [Skills](/docs/tools/agent-skills/), [Tests](/docs/tools/tests/), and [Visual debug mode](/docs/tools/debugger/) in alphabetical order. Agents.md, Code review, Coverage, llms.txt, MCP server, and Tests titles and navigation entries carry a coming soon badge.
@@ -97,7 +97,7 @@ It is not the internal component-preview dashboard.
 - The homepage showcase and example cards own their 16:9 frames. Every full-app showcase fills its virtual frame before scaling, so the site can size and clip the display independently.
 - Docs examples and individual example pages include debug and light/dark toggles; the debug control turns Density CSS diagnostics on for the page, while the color control affects only its preview.
 - The website appearance setting leaves examples in their own color mode. Example appearance controls continue to work independently.
-- Individual example pages have a primary “Copy code” link beside the title. It currently opens Contact.
+- Preview toolbar controls share a consistent height, with space before the demo. Debug and color mode form a joined pair. The native theme picker shows a palette icon and an inset chevron. Individual example pages have a primary “Copy code” link with a copy icon in the toolbar. It currently opens Contact.
 - Individual example pages show comparable product names as plain text below the caption, prefixed with “Compare to:”. The names come from the shared example descriptions and render in the initial HTML; cards omit this line.
 - Component docs examples keep their natural size.
 - Preview content can shrink to its mobile container; wide tables scroll within the example instead of widening the page.

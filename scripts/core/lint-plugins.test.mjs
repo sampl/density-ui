@@ -31,7 +31,7 @@ test("publishes lint plugins and theme metadata through supported exports", () =
   assert.deepEqual(
     densityThemes,
     [
-      { id: "density-modern", name: "Modern" },
+      { id: "density-modern", name: "Density Modern" },
       { id: "density-acid", name: "Acid" },
       { id: "density-one-dark", name: "One Dark" },
       { id: "density-solarized", name: "Solarized" },

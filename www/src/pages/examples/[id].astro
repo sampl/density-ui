@@ -1,5 +1,4 @@
 ---
-import { Copy } from "lucide-react";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
 import Breadcrumb from "@/components/website/Breadcrumb.astro";
 import CardLink from "@/components/website/CardLink.astro";
@@ -37,13 +36,7 @@ const otherExamples = examples.filter(
         ]}
       />
 
-      <div class="example-header">
-        <h1 class="www-heading-1">{example.title}</h1>
-        <a class="www-button www-button-large example-copy-link" href="/contact/">
-          <Copy size={16} aria-hidden="true" />
-          <span>Copy code</span>
-        </a>
-      </div>
+      <h1 class="www-heading-1 example-title">{example.title}</h1>
 
       <InteractiveExampleWrapper
         minimumContentWidth={1200}
@@ -52,6 +45,7 @@ const otherExamples = examples.filter(
         allowToggleDebugMode
         allowToggleColorMode
         allowThemePicker
+        copyCodeHref="/contact/"
       >
         <ExampleRenderer id={example.id} hydrate />
       </InteractiveExampleWrapper>
@@ -94,27 +88,8 @@ const otherExamples = examples.filter(
     overflow: hidden;
   }
 
-  .example-header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 12px 16px;
+  .example-title {
     margin-bottom: 16px;
-  }
-
-  .example-header h1 {
-    margin-bottom: 0;
-  }
-
-  .example-copy-link {
-    gap: 8px;
-    justify-self: end;
-  }
-
-  @media (max-width: 480px) {
-    .example-header {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
 
   .example-explanation {

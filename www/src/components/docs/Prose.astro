@@ -1,4 +1,12 @@
-<div class="prose">
+---
+interface Props {
+  variant?: "docs";
+}
+
+const { variant } = Astro.props;
+---
+
+<div class="prose" data-prose-variant={variant}>
   <slot />
 </div>
 
@@ -42,6 +50,16 @@
       font-size: var(--text-size-heading-sm);
       font-weight: 500;
       line-height: 1.25;
+    }
+
+    :scope[data-prose-variant="docs"] h2 {
+      margin-top: 56px;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    :scope[data-prose-variant="docs"] h3 {
+      font-weight: 600;
     }
 
     /* Density Text paragraphs use the component's typography and emphasis. */

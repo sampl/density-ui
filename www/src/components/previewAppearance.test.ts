@@ -8,7 +8,7 @@ function previewFixture() {
     <button data-dn-color-mode-toggle><span data-dn-color-mode-toggle-label></span></button>
     <span data-dn-color-mode-hint hidden></span>
     <select data-dn-theme-picker>
-      <option value="density-modern">Modern</option>
+      <option value="density-modern">Density Modern</option>
       <option value="density-redmond-95">Redmond 95</option>
     </select>
     <div data-dn-theme-preview data-dn-theme="density-modern" data-dn-color-mode="dark"></div>`;

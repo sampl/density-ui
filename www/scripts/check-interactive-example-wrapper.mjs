@@ -168,6 +168,22 @@ expectMatch(
   /frame="fixed"[\s\S]*\.homepage-example\s*\{[^}]*aspect-ratio:/,
   "sets the hero frame ratio in site CSS",
 );
+expectMatch(homepage, fullAppPreview, "includes the homepage full-app demo");
+expectNoMatch(
+  homepage.match(fullAppPreview)?.[0] ?? "",
+  /\b(?:disableInteractions|previewHref)\b/,
+  "keeps the homepage demo interactive and clear of the preview overlay",
+);
+expectMatch(
+  homepage,
+  /<TryMeArrow label="see it in action" \/>\s*<div class="homepage-example">/,
+  "places the lowercase callout above the homepage demo",
+);
+expectMatch(
+  homepage,
+  /const showcaseId = "stock-trading-tool";[\s\S]*examples\.filter\(\s*\(example, index\) => index < 3 \|\| example\.id === showcaseId[\s\S]*homepageExamples\.map\(\(example\) => \(\s*<CardLink example=\{example\} \/>/,
+  "includes the trading showcase in the regular homepage card grid",
+);
 expectMatch(
   cardLink,
   /frame="fixed"[\s\S]*\.example-card-media\s*\{[^}]*aspect-ratio:/,

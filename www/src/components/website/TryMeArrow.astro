@@ -1,0 +1,45 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label = "Try Me" } = Astro.props;
+---
+
+<div class="try-me-arrow">
+  <span>{label}</span>
+  <svg
+    aria-hidden="true"
+    width="19.2"
+    height="15.6"
+    viewBox="0 0 32 26"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M8 3c10 1 16 8 17 19m-6-5 6 5 5-6" />
+  </svg>
+</div>
+
+<style>
+  .try-me-arrow {
+    display: grid;
+    justify-items: center;
+    gap: 7.2px;
+    width: fit-content;
+    margin-inline: auto;
+    color: var(--muted);
+    font-size: calc(var(--text-size-body) * 0.6);
+    font-weight: 500;
+  }
+
+  .try-me-arrow span {
+    transform: rotate(5deg);
+  }
+
+  .try-me-arrow svg {
+    transform: rotate(45deg);
+  }
+</style>

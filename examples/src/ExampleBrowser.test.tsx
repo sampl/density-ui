@@ -267,7 +267,9 @@ test("light-only themes normalize the local preview without recoloring the body"
   await user.click(darkMode);
   expect(preview.dataset.dnColorMode).toBe("light");
   await user.click(theme);
-  await user.click(await screen.findByRole("option", { name: "Modern" }));
+  await user.click(
+    await screen.findByRole("option", { name: "Density Modern" }),
+  );
   expect(darkMode.getAttribute("aria-disabled")).not.toBe("true");
   expect(preview.dataset.dnColorMode).toBe("light");
   await user.click(darkMode);

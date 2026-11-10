@@ -4,12 +4,18 @@ import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.as
 import ExampleRenderer from "@/components/website/ExampleRenderer.astro";
 import Section from "@/components/website/Section.astro";
 import CardLink from "@/components/website/CardLink.astro";
+import TryMeArrow from "@/components/website/TryMeArrow.astro";
 import { examples } from "@/examples";
 import chatGptLogoUrl from "@/components/website/logos/ChatGpt.svg?url";
 import claudeLogoUrl from "@/components/website/logos/Claude.svg?url";
 import claudeCodeLogoUrl from "@/components/website/logos/ClaudeCode.svg?url";
 import cursorLogoUrl from "@/components/website/logos/Cursor.svg?url";
 import geminiLogoUrl from "@/components/website/logos/Gemini.svg?url";
+
+const showcaseId = "stock-trading-tool";
+const homepageExamples = examples.filter(
+  (example, index) => index < 3 || example.id === showcaseId,
+);
 ---
 
 <SiteLayout
@@ -20,7 +26,7 @@ import geminiLogoUrl from "@/components/website/logos/Gemini.svg?url";
     <div class="hero-header">
       <div class="hero-text">
         <h1 class="www-heading-1 hero-title">
-          The design system for data-heavy UI
+          The agentic design system for data-heavy UI
         </h1>
         <!-- <h1 class="www-heading-1 hero-title">The only modern design system built for data-dense UI</h1> -->
         <p class="www-intro">
@@ -58,22 +64,23 @@ import geminiLogoUrl from "@/components/website/logos/Gemini.svg?url";
         </div>
       </div>
     </div>
-    <div class="homepage-example">
-      <InteractiveExampleWrapper
-        minimumContentWidth={1200}
-        showSurface={false}
-        disableInteractions
-        previewHref="/examples/stock-trading-tool/"
-        colorMode="dark"
-        frame="fixed"
-      >
-        <ExampleRenderer id="stock-trading-tool" hydrate />
-      </InteractiveExampleWrapper>
+    <div class="homepage-showcase">
+      <TryMeArrow label="see it in action" />
+      <div class="homepage-example">
+        <InteractiveExampleWrapper
+          minimumContentWidth={1200}
+          showSurface={false}
+          colorMode="dark"
+          frame="fixed"
+        >
+          <ExampleRenderer id={showcaseId} hydrate />
+        </InteractiveExampleWrapper>
+      </div>
     </div>
     {
       <div class="homepage-examples">
           <div class="examples-grid">
-            {examples.slice(0, 3).map((example) => (
+            {homepageExamples.map((example) => (
               <CardLink example={example} />
             ))}
           </div>
@@ -165,8 +172,18 @@ import geminiLogoUrl from "@/components/website/logos/Gemini.svg?url";
     filter: invert(40%);
   }
 
-  .homepage-example {
+  .homepage-showcase {
+    display: grid;
+    gap: 12px;
     margin-top: clamp(32px, 5vw, 56px);
+  }
+
+  .homepage-showcase > :global(.try-me-arrow) {
+    justify-self: end;
+    margin-inline: 0 clamp(12px, 5vw, 64px);
+  }
+
+  .homepage-example {
     --www-example-aspect-ratio: 16 / 9;
     aspect-ratio: var(--www-example-aspect-ratio);
     overflow: hidden;
@@ -201,6 +218,22 @@ import geminiLogoUrl from "@/components/website/logos/Gemini.svg?url";
   }
 
   @media (min-width: 760px) {
+    .hero-actions,
+    .works-with {
+      align-items: flex-end;
+    }
+
+    .hero-actions {
+      flex-direction: row;
+      width: auto;
+    }
+
+    .hero-actions .www-button {
+      width: auto;
+    }
+  }
+
+  @media (min-width: 1100px) {
     .hero-header {
       flex-direction: row;
       align-items: center;
@@ -214,20 +247,6 @@ import geminiLogoUrl from "@/components/website/logos/Gemini.svg?url";
 
     .hero-actions-column {
       flex: 0 0 auto;
-    }
-
-    .hero-actions,
-    .works-with {
-      align-items: flex-end;
-    }
-
-    .hero-actions {
-      flex-direction: row;
-      width: auto;
-    }
-
-    .hero-actions .www-button {
-      width: auto;
     }
   }
 </style>
