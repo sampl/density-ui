@@ -7,7 +7,10 @@
 .dn-base-ui-drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: color-mix(in srgb, var(--dn-color-text) 22%, transparent);
+  background: var(
+    --dn-color-modal-backdrop,
+    color-mix(in srgb, var(--dn-color-text) 22%, transparent)
+  );
 }
 
 .dn-base-ui-drawer-viewport {

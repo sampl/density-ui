@@ -253,11 +253,14 @@
   "Breadcrumb": {
     "props": {
       "emphasis": {
-        "description": "Sets the trail's text emphasis. Leading icons and chevrons use the supporting foreground.",
+        "description": "Sets the trail's text emphasis. Leading icons use the supporting foreground.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
       "items": {
-        "description": "Ordered labels and optional links. An item can include a decorative icon in childrenStart."
+        "description": "Ordered labels and optional links, or custom item content such as a select. Label items can include a decorative icon in childrenStart."
+      },
+      "separator": {
+        "description": "Chooses the decorative separator between items."
       },
       "size": {
         "description": "Sets the breadcrumb text and spacing size; inherits the surrounding size when omitted.",
@@ -268,6 +271,7 @@
       "props": {
         "emphasis": ["description", "renderedAs"],
         "items": ["description"],
+        "separator": ["description"],
         "size": ["description", "renderedAs"]
       }
     },
@@ -1152,6 +1156,9 @@
   },
   "Select": {
     "props": {
+      "childrenStart": {
+        "description": "Optional leading content before the selected value in the trigger."
+      },
       "showChevron": {
         "description": "Shows the trailing disclosure indicator, including a custom icon. Defaults to true; false removes its space."
       },
@@ -1660,7 +1667,7 @@
         "description": "Starts at the top by default. Bottom anchoring follows new content while the reader remains at the bottom."
       },
       "scrollbarVisibility": {
-        "description": "Shows scrollbars during interaction by default or keeps them visible with always."
+        "description": "Shows scrollbars during interaction by default. Set always to keep them visible or none to omit them while preserving scrolling."
       },
       "showReturnToBottom": {
         "description": "Shows a return action after the reader scrolls away from the bottom."

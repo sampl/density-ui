@@ -4,26 +4,49 @@ import { ChevronRight } from "../../shared/icons/ChevronRight";
 import type { TextEmphasis } from "../Text/Text";
 import "./Breadcrumb.css";
 
-export type BreadcrumbItem = {
-  label: string;
-  href?: string;
-  childrenStart?: ReactNode;
-};
+export type BreadcrumbItem =
+  | {
+      label: string;
+      href?: string;
+      childrenStart?: ReactNode;
+      content?: never;
+    }
+  | {
+      content: ReactNode;
+      label?: string;
+      href?: never;
+      childrenStart?: never;
+    };
 
 export type BreadcrumbProps = {
+  "aria-label"?: string;
   items: BreadcrumbItem[];
   size?: DensitySize;
   emphasis?: TextEmphasis;
+  separator?: "chevron" | "slash";
 };
 
 export function Breadcrumb({
+  "aria-label": ariaLabel = "Breadcrumb",
   items,
   size,
   emphasis = "primary",
+  separator = "chevron",
 }: BreadcrumbProps) {
+  const separatorElement =
+    separator === "slash" ? (
+      <span aria-hidden="true" className="dn-base-ui-breadcrumb__separator">
+        /
+      </span>
+    ) : (
+      <ChevronRight
+        aria-hidden="true"
+        className="dn-base-ui-breadcrumb__separator"
+      />
+    );
   return (
     <nav
-      aria-label="Breadcrumb"
+      aria-label={ariaLabel}
       className="dn-base-ui-breadcrumb-nav"
       data-dn-size={size}
     >
@@ -46,26 +69,22 @@ export function Breadcrumb({
           return (
             <li
               className="dn-base-ui-breadcrumb__item"
-              key={`${item.label}-${index}`}
+              key={`${item.label ?? ""}-${index}`}
             >
-              {index > 0 && (
-                <ChevronRight
-                  aria-hidden="true"
-                  className="dn-base-ui-breadcrumb__separator"
-                />
-              )}
-              {item.href && !isCurrent ? (
-                <a className="dn-base-ui-breadcrumb-label" href={item.href}>
-                  {label}
-                </a>
-              ) : (
-                <span
-                  aria-current={isCurrent ? "page" : undefined}
-                  className="dn-base-ui-breadcrumb-label"
-                >
-                  {label}
-                </span>
-              )}
+              {index > 0 && separatorElement}
+              {item.content ??
+                (item.href && !isCurrent ? (
+                  <a className="dn-base-ui-breadcrumb-label" href={item.href}>
+                    {label}
+                  </a>
+                ) : (
+                  <span
+                    aria-current={isCurrent ? "page" : undefined}
+                    className="dn-base-ui-breadcrumb-label"
+                  >
+                    {label}
+                  </span>
+                ))}
             </li>
           );
         })}

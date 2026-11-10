@@ -59,6 +59,7 @@ import jsonIcon from "../assets/ide/json.svg?url";
 import markdownIcon from "../assets/ide/markdown.svg?url";
 import reactIcon from "../assets/ide/react.svg?url";
 import typescriptIcon from "../assets/ide/typescript.svg?url";
+import { ExampleContextMeter } from "./ExampleContextMeter";
 import { ExampleResizeRail } from "./ExampleResizeRail";
 import { exampleWorkspaceColumns } from "./exampleWorkspaceColumns";
 import { useExamplePaneSizes } from "./useExamplePaneSizes";
@@ -1260,6 +1261,7 @@ export default function IdeExample() {
                   emphasis="ghost-primary"
                   size="sm"
                   submitEmphasis="primary"
+                  childrenEnd={<ExampleContextMeter percent={42} />}
                   optionsContent={
                     <View
                       align="center"

@@ -51,7 +51,7 @@ test.each([
   },
 );
 
-test("zoom changes the virtual canvas and reset stays hidden until an actual resize", async () => {
+test("changing zoom or size shows Reset and resetting restores both defaults", async () => {
   const user = userEvent.setup();
   const frame = renderPreview();
   const toolbar = within(
@@ -84,8 +84,8 @@ test("zoom changes the virtual canvas and reset stays hidden until an actual res
     "175%",
     "200%",
   ]);
-  expect(scale.value).toBe("100");
-  expect(content?.style.getPropertyValue("--preview-scale")).toBe("1");
+  expect(scale.value).toBe("66");
+  expect(content?.style.getPropertyValue("--preview-scale")).toBe("0.66");
   expect(screen.queryByRole("button", resetName)).toBeNull();
 
   fireEvent.pointerDown(handle, { button: 0, clientX: 100, clientY: 100 });
@@ -97,7 +97,15 @@ test("zoom changes the virtual canvas and reset stays hidden until an actual res
   expect(content?.style.getPropertyValue("--preview-scale")).toBe("0.5");
   expect(frame.style.width).toBe("");
   expect(frame.style.height).toBe("");
+  await user.click(toolbar.getByRole("button", resetName));
+  expect(scale.value).toBe("66");
+  expect(content?.style.getPropertyValue("--preview-scale")).toBe("0.66");
   expect(screen.queryByRole("button", resetName)).toBeNull();
+
+  await user.selectOptions(scale, "50");
+  await user.selectOptions(scale, "66");
+  expect(screen.queryByRole("button", resetName)).toBeNull();
+  await user.selectOptions(scale, "50");
 
   handle.focus();
   await user.keyboard("{ArrowRight}");
@@ -110,8 +118,8 @@ test("zoom changes the virtual canvas and reset stays hidden until an actual res
   await user.click(reset);
   expect(screen.queryByRole("button", resetName)).toBeNull();
   expect(document.activeElement).toBe(scale);
-  expect(scale.value).toBe("100");
-  expect(content?.style.getPropertyValue("--preview-scale")).toBe("1");
+  expect(scale.value).toBe("66");
+  expect(content?.style.getPropertyValue("--preview-scale")).toBe("0.66");
   expect(frame.style.width).toBe("");
   expect(frame.style.height).toBe("");
 });

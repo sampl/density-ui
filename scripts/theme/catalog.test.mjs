@@ -26,7 +26,7 @@ test("theme catalog owns only unique public appearance values with editor metada
     new Set(densityThemeVariableNames).size,
     densityThemeVariables.length,
   );
-  assert.equal(densityThemeVariables.length, 470);
+  assert.equal(densityThemeVariables.length, 471);
   assert.ok(Object.isFrozen(densityThemeVariables));
   for (const variable of densityThemeVariables) {
     assert.equal(variable.visibility, "public");

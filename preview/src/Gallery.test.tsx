@@ -852,8 +852,23 @@ describe("Gallery", () => {
       unmount();
     }
 
-    const dialogProps = getComponentDefaultProps("dialog");
-    expect((dialogProps.children as { type: unknown }).type).toBe(Skeleton);
+    for (const componentId of ["dialog", "alert-dialog", "drawer"]) {
+      const { children } = getComponentDefaultProps(componentId);
+      expect((children as { type: unknown }).type).toBe(Skeleton);
+    }
+  });
+
+  it("shows both separator styles in the Breadcrumb gallery", () => {
+    window.location.hash = "#breadcrumb";
+    render(<Gallery />);
+
+    const examples = within(screen.getByLabelText("separator"));
+    const trails = examples.getAllByRole("navigation", { name: "Breadcrumb" });
+    expect(trails).toHaveLength(2);
+    expect(trails.filter((trail) => trail.querySelector("svg"))).toHaveLength(
+      1,
+    );
+    expect(examples.getAllByText("/")).toHaveLength(1);
   });
 
   it("places Separator gallery examples between loading placeholders", () => {
@@ -982,6 +997,27 @@ describe("Gallery", () => {
     expect(placeholder?.getAttribute("placeholder")).toBeTruthy();
     expect(empty?.value).toBe("");
     expect(empty?.getAttribute("placeholder")).toBeFalsy();
+  });
+
+  it("provides an independent ghost-tertiary model picker in each ChatInput footer", async () => {
+    const user = userEvent.setup();
+    window.location.hash = "#chat-input";
+    render(<Gallery />);
+
+    const inputs = screen.getAllByRole("textbox", { name: "Message" });
+    const pickers = inputs.map((input) =>
+      within(input.parentElement!).getByRole("combobox", { name: "Model" }),
+    );
+    expect(pickers.length).toBeGreaterThan(1);
+    for (const picker of pickers) {
+      expect(picker.getAttribute("data-dn-emphasis")).toBe("ghost-tertiary");
+      expect(picker.textContent).toBe("Fast");
+    }
+
+    await user.click(pickers[0]);
+    await user.click(await screen.findByRole("option", { name: "Balanced" }));
+    expect(pickers[0].textContent).toBe("Balanced");
+    expect(pickers[1].textContent).toBe("Fast");
   });
 
   it("uses complete fixtures for Pagination, Combobox, Fade, and Avatar", () => {
@@ -1200,6 +1236,24 @@ describe("Gallery", () => {
         .getAllByRole("option")
         .map((option) => option.textContent),
     ).toEqual(["Carrot", "Broccoli"]);
+  });
+
+  it("compares Select triggers with and without a leading icon", () => {
+    window.location.hash = "#select";
+    render(<Gallery />);
+
+    const examples = within(screen.getByLabelText("Leading icon"));
+    const [plain, withIcon] = examples.getAllByRole("combobox");
+    expect(plain.querySelector(".dn-base-ui-list-item-start")).toBeNull();
+    expect(
+      withIcon.querySelector(
+        '.dn-base-ui-list-item-start svg[aria-hidden="true"]',
+      ),
+    ).toBeTruthy();
+    for (const trigger of [plain, withIcon]) {
+      expect(trigger.textContent).toContain("First");
+      expect(trigger.querySelector(".dn-base-ui-select-caret")).toBeTruthy();
+    }
   });
 
   it("renders the BarChart gallery without an invalid-data state", () => {

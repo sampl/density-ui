@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Breadcrumb, setDensityDebugMode } from "../../index";
@@ -123,6 +123,51 @@ describe("Breadcrumb", () => {
     expect(screen.getByText("Folder").childElementCount).toBe(0);
   });
 
+  it("renders slash separators only between items and hides them from assistive technology", () => {
+    const { container } = render(
+      <Breadcrumb
+        separator="slash"
+        items={[
+          { href: "/", label: "Home" },
+          { label: "Projects" },
+          { label: "Current" },
+        ]}
+      />,
+    );
+
+    const items = screen.getAllByRole("listitem");
+    expect(within(items[0]).queryByText("/")).toBeNull();
+    for (const item of items.slice(1)) {
+      expect(within(item).getByText("/").getAttribute("aria-hidden")).toBe(
+        "true",
+      );
+    }
+    expect(container.querySelector("svg")).toBeNull();
+  });
+
+  it("renders custom content directly inside an item under a named landmark", () => {
+    render(
+      <Breadcrumb
+        aria-label="Database context"
+        items={[
+          { href: "/", label: "Home" },
+          { content: <button type="button">Select database</button> },
+        ]}
+      />,
+    );
+
+    const trail = within(
+      screen.getByRole("navigation", { name: "Database context" }),
+    );
+    const items = trail.getAllByRole("listitem");
+    expect(
+      trail.getByRole("button", { name: "Select database" }).parentElement,
+    ).toBe(items[1]);
+    expect(trail.getAllByRole("link")).toEqual([
+      trail.getByRole("link", { name: "Home" }),
+    ]);
+  });
+
   it("sets the requested text emphasis on the trail", () => {
     render(
       <Breadcrumb items={[{ label: "Current" }]} emphasis="ghost-tertiary" />,
@@ -145,7 +190,7 @@ describe("Breadcrumb", () => {
       /\.dn-base-ui-breadcrumb\s+\.dn-base-ui-breadcrumb-label\s*\{[^}]*color:\s*inherit;/s,
     );
     expect(breadcrumbStyles).toMatch(
-      /\.dn-base-ui-breadcrumb__separator\s*\{[^}]*color:\s*var\(--dn-color-text-step-down\);/s,
+      /\.dn-base-ui-breadcrumb__separator\s*\{[^}]*color:\s*var\(--dn-color-text-tertiary\);/s,
     );
   });
 
@@ -185,57 +230,74 @@ describe("Breadcrumb", () => {
     competingStyle.remove();
   });
 
-  it("steps down earlier items and keeps all foregrounds visible in debug mode", () => {
-    const style = document.createElement("style");
-    style.textContent = [
-      "src/react/components/Breadcrumb/Breadcrumb.css",
-      "src/core/styles/debug.css",
-    ]
-      .map((file) => readFileSync(file, "utf8"))
-      .join("\n");
-    document.head.append(style);
+  it.each(["chevron", "slash"] as const)(
+    "steps down earlier items and dims %s separators while keeping all foregrounds visible in debug mode",
+    (separator) => {
+      const style = document.createElement("style");
+      style.textContent = [
+        "src/react/components/Breadcrumb/Breadcrumb.css",
+        "src/core/styles/debug.css",
+      ]
+        .map((file) => readFileSync(file, "utf8"))
+        .join("\n");
+      document.head.append(style);
 
-    try {
-      const { container } = render(
-        <Breadcrumb
-          items={[
-            { href: "/", label: "Home" },
-            { label: "Library" },
-            { href: "/current", label: "Current" },
-          ]}
-        />,
-      );
-      const list = screen.getByRole("list");
-      const currentLabel = screen.getByText("Current");
-      const steppedElements = [
-        screen.getByRole("link", { name: "Home" }),
-        screen.getByText("Library"),
-        ...container.querySelectorAll("svg"),
-      ];
-      const stepDownColor = "--dn-color-text-step-down";
-      const debugColor = "var(--dn-color-debug)";
+      try {
+        const { container } = render(
+          <Breadcrumb
+            separator={separator}
+            items={[
+              { href: "/", label: "Home" },
+              { label: "Library" },
+              { href: "/current", label: "Current" },
+            ]}
+          />,
+        );
+        const list = screen.getByRole("list");
+        const currentLabel = screen.getByText("Current");
+        const steppedElements = [
+          screen.getByRole("link", { name: "Home" }),
+          screen.getByText("Library"),
+        ];
+        const separators = container.querySelectorAll(
+          ".dn-base-ui-breadcrumb__separator",
+        );
+        expect(separators).toHaveLength(2);
+        const stepDownColor = "--dn-color-text-step-down";
+        const debugColor = "var(--dn-color-debug)";
 
-      expect(getComputedStyle(list).color).toBe("var(--dn-color-text-current)");
-      expect(getComputedStyle(currentLabel).color).toBe("inherit");
-      for (const element of steppedElements) {
-        expect(getComputedStyle(element).color).toBe(`var(${stepDownColor})`);
-      }
+        expect(getComputedStyle(list).color).toBe(
+          "var(--dn-color-text-current)",
+        );
+        expect(getComputedStyle(currentLabel).color).toBe("inherit");
+        for (const element of steppedElements) {
+          expect(getComputedStyle(element).color).toBe(`var(${stepDownColor})`);
+        }
+        for (const element of separators) {
+          expect(getComputedStyle(element).color).toBe(
+            "var(--dn-color-text-tertiary)",
+          );
+        }
 
-      setDensityDebugMode(true);
-      expect(getComputedStyle(list).color).toBe(debugColor);
-      expect(getComputedStyle(currentLabel).color).toBe("inherit");
-      expect(getComputedStyle(currentLabel.parentElement!).color).toBe(
-        debugColor,
-      );
-      for (const element of steppedElements) {
-        expect(getComputedStyle(element).color).toBe(`var(${stepDownColor})`);
-        expect(getComputedStyle(element).getPropertyValue(stepDownColor)).toBe(
+        setDensityDebugMode(true);
+        expect(getComputedStyle(list).color).toBe(debugColor);
+        expect(getComputedStyle(currentLabel).color).toBe("inherit");
+        expect(getComputedStyle(currentLabel.parentElement!).color).toBe(
           debugColor,
         );
+        for (const element of steppedElements) {
+          expect(getComputedStyle(element).color).toBe(`var(${stepDownColor})`);
+          expect(
+            getComputedStyle(element).getPropertyValue(stepDownColor),
+          ).toBe(debugColor);
+        }
+        for (const element of separators) {
+          expect(getComputedStyle(element).color).toBe(debugColor);
+        }
+      } finally {
+        setDensityDebugMode(false);
+        style.remove();
       }
-    } finally {
-      setDensityDebugMode(false);
-      style.remove();
-    }
-  });
+    },
+  );
 });

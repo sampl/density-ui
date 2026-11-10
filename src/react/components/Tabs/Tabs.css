@@ -21,13 +21,6 @@
   color: inherit;
 }
 
-/* Keep tab strip scrollbars hidden when focus or scrolling would reveal them. */
-.dn-base-ui-tabs-scroll-area.dn-base-ui-scroll-area-scrollbar-hover:not(:hover)
-  > .dn-base-ui-scroll-area-scrollbar {
-  opacity: 0;
-  pointer-events: none;
-}
-
 .dn-base-ui-tabs-vertical > .dn-base-ui-tabs-scroll-area {
   height: 100%;
 }
@@ -147,6 +140,10 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.dn-base-ui-tabs-label[data-dn-tabs-label-title] {
+  font-weight: var(--dn-size-current-title-font-weight);
 }
 
 .dn-base-ui-tabs-start,

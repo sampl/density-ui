@@ -7,6 +7,30 @@ import { Select } from "../../index";
 import { densityItems } from "../../test/componentFixtures";
 
 describe("Select", () => {
+  it("renders optional leading content in the trigger before the value", async () => {
+    const user = userEvent.setup();
+    render(
+      <Select
+        label="Density"
+        childrenStart={<span aria-hidden="true">Workspace mark</span>}
+        items={densityItems}
+        value="compact"
+      />,
+    );
+
+    const trigger = screen.getByRole("combobox", { name: "Density" });
+    const mark = within(trigger).getByText("Workspace mark");
+    const value = within(trigger).getByText("Compact");
+    expect(
+      mark.compareDocumentPosition(value) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(trigger.querySelector(".dn-base-ui-select-caret")).toBeTruthy();
+
+    await user.click(trigger);
+    const listbox = await screen.findByRole("listbox");
+    expect(within(listbox).queryByText("Workspace mark")).toBeNull();
+  });
+
   it("hides the complete indicator slot without changing selection behavior", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();

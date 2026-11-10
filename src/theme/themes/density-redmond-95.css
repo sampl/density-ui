@@ -749,6 +749,11 @@
   --dn-color-text-secondary: #303030;
   --dn-color-text-tertiary: #404040;
   --dn-color-text-inverted: #ffffff;
+  --dn-color-modal-backdrop: color-mix(
+    in srgb,
+    var(--dn-color-text) 22%,
+    transparent
+  );
 }
 
 :where([data-dn-theme="density-redmond-95"]),

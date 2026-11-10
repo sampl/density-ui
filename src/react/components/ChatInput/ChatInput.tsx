@@ -32,7 +32,6 @@ const textareaStyle: React.CSSProperties = {
   overflowY: "auto",
   border: 0,
   outline: 0,
-  padding: 0,
   background: "transparent",
   color: "inherit",
   fontFamily: "var(--dn-font-family)",
@@ -86,7 +85,7 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
     const borderedDataProps = border
       ? {
           "data-dn-emphasis": emphasis,
-          "data-dn-radius": "sm",
+          "data-dn-radius": "md",
           "data-dn-typable": "",
           "data-dn-size": size,
         }
@@ -108,7 +107,14 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
             .filter(Boolean)
             .join(" ")}
           rows={rows}
-          style={{ ...textareaStyle, ...style }}
+          style={{
+            ...textareaStyle,
+            boxSizing: border ? "border-box" : undefined,
+            padding: border
+              ? "calc(var(--dn-size-current-height) * 0.125 * var(--dn-padding-factor))"
+              : 0,
+            ...style,
+          }}
           {...textareaProps}
         />
         <div style={controlsRowStyle}>

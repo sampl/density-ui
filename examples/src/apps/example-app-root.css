@@ -9,3 +9,13 @@
   max-inline-size: max-content;
   min-inline-size: 0;
 }
+
+.example-context-meter.dn-base-ui-radial-meter {
+  inline-size: var(--dn-size-current-height);
+}
+
+.example-context-meter
+  :is(.dn-base-ui-meter-ring-track, .dn-base-ui-meter-ring-fill) {
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}

@@ -119,6 +119,7 @@ function leadingIconProps(
     };
   const childrenEnd = <Text size="xs">Details</Text>;
   const childrenStart = withIcon ? leadingIcon : undefined;
+  if (id === "select") return { childrenStart };
   if (id === "accordion")
     return {
       items: [
@@ -733,6 +734,7 @@ export function getComponentPreviewVariantRows(
       "alert",
       "toast",
       "list-item",
+      "select",
       "navigation",
       "tabs",
       "tree",

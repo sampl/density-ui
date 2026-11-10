@@ -868,6 +868,11 @@
   --dn-color-text-secondary: #4b5563;
   --dn-color-text-tertiary: #6b7280;
   --dn-color-text-inverted: #ffffff;
+  --dn-color-modal-backdrop: color-mix(
+    in srgb,
+    var(--dn-color-text) 22%,
+    transparent
+  );
 }
 
 :root,
@@ -1831,6 +1836,7 @@
   --dn-color-text-secondary: #d1d5db;
   --dn-color-text-tertiary: #9ca3af;
   --dn-color-text-inverted: #17191c;
+  --dn-color-modal-backdrop: rgb(0 0 0 / 55%);
 
   /* Typable tokens must resolve inside this scope instead of inheriting the
      light-mode values that :root has already computed. */

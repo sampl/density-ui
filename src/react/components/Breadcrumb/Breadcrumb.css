@@ -50,9 +50,18 @@
 }
 
 .dn-base-ui-breadcrumb__separator {
-  color: var(--dn-color-text-step-down);
+  color: var(--dn-color-text-tertiary);
   display: block;
   flex: 0 0 auto;
   height: 0.75rem;
   width: 0.75rem;
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-breadcrumb__separator {
+  color: var(--dn-color-debug);
+}
+
+span.dn-base-ui-breadcrumb__separator {
+  height: auto;
+  text-align: center;
 }

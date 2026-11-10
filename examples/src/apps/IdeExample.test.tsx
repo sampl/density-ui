@@ -57,6 +57,24 @@ test("paints the editor and breadcrumb on the same inset surface", () => {
   );
 });
 
+test("shows agent context window usage on keyboard focus", async () => {
+  const user = userEvent.setup();
+  render(<IdeExample />);
+
+  const meter = screen.getByRole("meter", { name: "Context window usage" });
+  expect(meter.getAttribute("aria-valuenow")).toBe("42");
+  expect(meter.getAttribute("aria-valuetext")).toBe("42%");
+  expect(
+    meter.closest('[data-dn-size="2xs"][data-dn-emphasis="ghost-tertiary"]'),
+  ).toBeTruthy();
+
+  const model = within(meter.closest("form")!).getByRole("combobox");
+  model.focus();
+  await user.tab();
+  expect(document.activeElement).toBe(meter);
+  expect(await screen.findByText("42% of context window used")).toBeTruthy();
+});
+
 test("resizes the project files pane and restores its width on remount", () => {
   const { unmount } = render(<IdeExample />);
   const rail = screen.getByRole("separator", { name: "Resize project files" });

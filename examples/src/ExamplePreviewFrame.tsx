@@ -14,7 +14,7 @@ type Dimensions = { width: number; height: number };
 type Edge = keyof Dimensions | "corner";
 
 const maximumSize = 16384;
-const defaultScale = 100;
+const defaultScale = 66;
 const scales = [25, 33, 50, 66, 75, 90, 100, 110, 125, 150, 175, 200];
 const edges = ["width", "height", "corner"] as const;
 const arrowOffsets: Record<string, Partial<Dimensions>> = {
@@ -135,7 +135,7 @@ export function ExamplePreviewFrame({
                 </option>
               ))}
             </select>
-            {size && (
+            {(size || scale !== defaultScale) && (
               <button
                 type="button"
                 onClick={() => {

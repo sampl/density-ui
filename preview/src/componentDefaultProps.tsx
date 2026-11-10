@@ -1,4 +1,12 @@
-import { Button, CanvasOverlay, Input, Skeleton, View } from "density-ui/react";
+import {
+  Button,
+  CanvasOverlay,
+  Input,
+  Select,
+  Skeleton,
+  View,
+} from "density-ui/react";
+import { useId, useState } from "react";
 import cameraStill from "../../www/src/components/examples/components/camera-preview/camera-still.svg";
 import {
   activityCells,
@@ -32,6 +40,32 @@ const scrollAreaActivity = [
   "Shared assets updated",
   "Sprint planning starts Monday",
 ];
+
+const chatModels = [
+  { value: "balanced", label: "Balanced" },
+  { value: "fast", label: "Fast" },
+  { value: "reasoning", label: "Reasoning" },
+];
+
+function ChatModelPicker() {
+  const labelId = useId();
+  const [value, setValue] = useState<unknown>("fast");
+
+  return (
+    <>
+      <span hidden id={labelId}>
+        Model
+      </span>
+      <Select
+        aria-labelledby={labelId}
+        emphasis="ghost-tertiary"
+        items={chatModels}
+        value={value}
+        onValueChange={setValue}
+      />
+    </>
+  );
+}
 
 /** Representative props required to render a component. */
 export default function getComponentDefaultProps(
@@ -77,13 +111,6 @@ export default function getComponentDefaultProps(
       };
     case "alert-dialog":
     case "drawer":
-      return {
-        trigger: button,
-        title: "Dialog title",
-        subtitle: "Representative overlay",
-        actions: [{ label: "Save" }],
-        children: "Dialog content",
-      };
     case "dialog":
       return {
         trigger: button,
@@ -180,7 +207,11 @@ export default function getComponentDefaultProps(
     case "button":
       return { children: "Button" };
     case "chat-input":
-      return { "aria-label": "Message", placeholder: "Write a message" };
+      return {
+        "aria-label": "Message",
+        placeholder: "Write a message",
+        childrenStart: <ChatModelPicker />,
+      };
     case "chat-message":
       return {
         author: "agent",

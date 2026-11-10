@@ -653,14 +653,7 @@ function BoardFilters() {
   const blocked = issues.filter((issue) => issue.blocked).length;
 
   return (
-    <View
-      className="kanban-filter-surface"
-      depth={-1}
-      orientation="horizontal"
-      align="center"
-      gap="sm"
-      wrap
-    >
+    <View orientation="horizontal" align="center" gap="sm" wrap padding={false}>
       <View
         className="kanban-filter-controls"
         role="toolbar"
@@ -679,7 +672,7 @@ function BoardFilters() {
               { value: "all", label },
               ...options.map((option) => ({ value: option, label: option })),
             ]}
-            emphasis="ghost-secondary"
+            emphasis="ghost-tertiary"
           />
         ))}
       </View>
@@ -959,7 +952,7 @@ export default function KanbanBoardExample() {
         gap="none"
         padding={false}
       >
-        <View className="kanban-intro" gap="3xl">
+        <View className="kanban-intro" border="none" gap="lg">
           <View
             orientation="horizontal"
             align="center"

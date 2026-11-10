@@ -523,14 +523,22 @@
             "ghost-tertiary"
           ],
           "defaultValue": "\"primary\"",
-          "description": "Sets the trail's text emphasis. Leading icons and chevrons use the supporting foreground.",
+          "description": "Sets the trail's text emphasis. Leading icons use the supporting foreground.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
           "name": "items",
           "required": true,
           "type": "BreadcrumbItem[]",
-          "description": "Ordered labels and optional links. An item can include a decorative icon in childrenStart."
+          "description": "Ordered labels and optional links, or custom item content such as a select. Label items can include a decorative icon in childrenStart."
+        },
+        {
+          "name": "separator",
+          "required": false,
+          "type": "\"chevron\" | \"slash\"",
+          "values": ["chevron", "slash"],
+          "defaultValue": "\"chevron\"",
+          "description": "Chooses the decorative separator between items."
         },
         {
           "name": "size",
@@ -1626,7 +1634,7 @@
           "name": "scrollbarVisibility",
           "required": false,
           "type": "import(\"density-ui/react\").ScrollAreaScrollbarVisibility",
-          "values": ["always", "hover"],
+          "values": ["none", "always", "hover"],
           "defaultValue": "\"hover\""
         },
         {
@@ -3746,7 +3754,7 @@
           "name": "scrollbarVisibility",
           "required": false,
           "type": "ScrollAreaScrollbarVisibility",
-          "values": ["always", "hover"],
+          "values": ["none", "always", "hover"],
           "defaultValue": "\"hover\""
         },
         {
@@ -3779,6 +3787,12 @@
     {
       "name": "Select",
       "props": [
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "React.ReactNode",
+          "description": "Optional leading content before the selected value in the trigger."
+        },
         {
           "name": "emphasis",
           "required": false,
@@ -4226,7 +4240,7 @@
           "name": "scrollbarVisibility",
           "required": false,
           "type": "ScrollAreaScrollbarVisibility",
-          "values": ["always", "hover"],
+          "values": ["none", "always", "hover"],
           "defaultValue": "\"hover\""
         },
         {
@@ -5016,9 +5030,9 @@
           "name": "scrollbarVisibility",
           "required": false,
           "type": "ScrollAreaScrollbarVisibility",
-          "values": ["always", "hover"],
+          "values": ["none", "always", "hover"],
           "defaultValue": "\"hover\"",
-          "description": "Shows scrollbars during interaction by default or keeps them visible with always."
+          "description": "Shows scrollbars during interaction by default. Set always to keep them visible or none to omit them while preserving scrolling."
         },
         {
           "name": "showReturnToBottom",

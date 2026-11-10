@@ -40,58 +40,73 @@ describe("ScrollArea", () => {
     },
   );
 
-  it("reveals fades only at edges with hidden content", async () => {
-    const style = document.createElement("style");
-    style.textContent = readFileSync(
-      "src/react/components/ScrollArea/ScrollArea.css",
-      "utf8",
-    );
-    document.head.append(style);
-
-    try {
-      const { container, getByText } = render(
-        <ScrollArea orientation="both" showFades>
-          <div>Scrollable content</div>
-        </ScrollArea>,
+  it.each(["hover", "none"] as const)(
+    "reveals fades only at edges with hidden content in %s mode",
+    async (scrollbarVisibility) => {
+      const style = document.createElement("style");
+      style.textContent = readFileSync(
+        "src/react/components/ScrollArea/ScrollArea.css",
+        "utf8",
       );
-      const viewport = getByText("Scrollable content").closest(
-        ".dn-base-ui-scroll-area-viewport",
-      ) as HTMLDivElement;
-      Object.defineProperties(viewport, {
-        clientHeight: { configurable: true, value: 100 },
-        clientWidth: { configurable: true, value: 100 },
-        getAnimations: { configurable: true, value: () => [] },
-        scrollHeight: { configurable: true, value: 400 },
-        scrollWidth: { configurable: true, value: 400 },
-      });
-      const fades = [...container.querySelectorAll(".dn-base-ui-fade")];
-      const opacities = () =>
-        fades.map((fade) => getComputedStyle(fade).opacity);
-      fireEvent.scroll(viewport);
-      await waitFor(() => expect(opacities()).toEqual(["0", "1", "0", "1"]));
+      document.head.append(style);
 
-      viewport.scrollTop = 150;
-      viewport.scrollLeft = 150;
-      fireEvent.scroll(viewport);
-      await waitFor(() => expect(opacities()).toEqual(["1", "1", "1", "1"]));
+      try {
+        const { container, getByText } = render(
+          <ScrollArea
+            orientation="both"
+            scrollbarVisibility={scrollbarVisibility}
+            showFades
+          >
+            <div>Scrollable content</div>
+          </ScrollArea>,
+        );
+        const viewport = getByText("Scrollable content").closest(
+          ".dn-base-ui-scroll-area-viewport",
+        ) as HTMLDivElement;
+        Object.defineProperties(viewport, {
+          clientHeight: { configurable: true, value: 100 },
+          clientWidth: { configurable: true, value: 100 },
+          getAnimations: { configurable: true, value: () => [] },
+          scrollHeight: { configurable: true, value: 400 },
+          scrollWidth: { configurable: true, value: 400 },
+        });
+        const fades = [...container.querySelectorAll(".dn-base-ui-fade")];
+        const opacities = () =>
+          fades.map((fade) => getComputedStyle(fade).opacity);
+        fireEvent.scroll(viewport);
+        await waitFor(() => expect(opacities()).toEqual(["0", "1", "0", "1"]));
+        expect(viewport.tabIndex).toBe(0);
+        if (scrollbarVisibility === "none") {
+          expect(
+            container.querySelector(
+              ".dn-base-ui-scroll-area-scrollbar, .dn-base-ui-scroll-area-corner",
+            ),
+          ).toBeNull();
+        }
 
-      viewport.scrollTop = 300;
-      viewport.scrollLeft = 300;
-      fireEvent.scroll(viewport);
-      await waitFor(() => expect(opacities()).toEqual(["1", "0", "1", "0"]));
+        viewport.scrollTop = 150;
+        viewport.scrollLeft = 150;
+        fireEvent.scroll(viewport);
+        await waitFor(() => expect(opacities()).toEqual(["1", "1", "1", "1"]));
 
-      Object.defineProperties(viewport, {
-        scrollHeight: { configurable: true, value: 100 },
-        scrollWidth: { configurable: true, value: 100 },
-      });
-      viewport.scrollTop = 0;
-      viewport.scrollLeft = 0;
-      fireEvent.scroll(viewport);
-      await waitFor(() => expect(opacities()).toEqual(["0", "0", "0", "0"]));
-    } finally {
-      style.remove();
-    }
-  });
+        viewport.scrollTop = 300;
+        viewport.scrollLeft = 300;
+        fireEvent.scroll(viewport);
+        await waitFor(() => expect(opacities()).toEqual(["1", "0", "1", "0"]));
+
+        Object.defineProperties(viewport, {
+          scrollHeight: { configurable: true, value: 100 },
+          scrollWidth: { configurable: true, value: 100 },
+        });
+        viewport.scrollTop = 0;
+        viewport.scrollLeft = 0;
+        fireEvent.scroll(viewport);
+        await waitFor(() => expect(opacities()).toEqual(["0", "0", "0", "0"]));
+      } finally {
+        style.remove();
+      }
+    },
+  );
 
   it("reverses horizontal fade gradients in right-to-left layouts", () => {
     const style = document.createElement("style");

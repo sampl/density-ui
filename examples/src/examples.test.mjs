@@ -541,10 +541,18 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
     ),
     ["Project", "Type", "Priority", "Assignee"],
   );
-  assert.equal(filters.parentElement.getAttribute("data-dn-depth"), "-1");
+  const header = filters.closest(".kanban-intro");
+  assert.ok(header.contains(breadcrumb));
+  assert.ok(header.contains(actions));
+  assert.ok(
+    header.contains(document.querySelector('[aria-label="Board summary"]')),
+  );
+  assert.equal(header.contains(board), false);
+  assert.equal(filters.parentElement.hasAttribute("data-dn-depth"), false);
   assert.equal(
-    filters.querySelectorAll('button[data-dn-emphasis="ghost-secondary"]')
-      .length,
+    filters.querySelectorAll(
+      'button[role="combobox"][data-dn-emphasis="ghost-tertiary"]',
+    ).length,
     4,
   );
   assert.match(workspace.textContent, /API gateway/);

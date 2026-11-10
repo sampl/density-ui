@@ -186,7 +186,17 @@ export const Tabs = React.forwardRef<
                   {item.childrenStart}
                 </span>
               ) : null}
-              <span className="dn-base-ui-tabs-label">{item.label}</span>
+              <span
+                className="dn-base-ui-tabs-label"
+                data-dn-tabs-label-title={
+                  typeof item.label === "string" ||
+                  typeof item.label === "number"
+                    ? ""
+                    : undefined
+                }
+              >
+                {item.label}
+              </span>
               {item.childrenEnd != null ? (
                 <span className="dn-base-ui-tabs-end">{item.childrenEnd}</span>
               ) : null}
@@ -244,6 +254,7 @@ export const Tabs = React.forwardRef<
         <ScrollArea
           className="dn-base-ui-tabs-scroll-area"
           orientation={orientation}
+          scrollbarVisibility="none"
           showFades
           fadeDepth={resolvedDepth}
         >

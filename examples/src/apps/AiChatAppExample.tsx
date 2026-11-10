@@ -33,6 +33,7 @@ import {
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
+import { ExampleContextMeter } from "./ExampleContextMeter";
 import { ExampleResizeRail } from "./ExampleResizeRail";
 import { exampleWorkspaceColumns } from "./exampleWorkspaceColumns";
 import { useExamplePaneSizes } from "./useExamplePaneSizes";
@@ -57,15 +58,29 @@ const actionRows: Array<{ label: string; icon: LucideIcon }> = [
 const chatFolders = [
   {
     title: "Work",
-    chats: ["Launch plan", "Customer notes", "Bug triage"],
+    chats: [
+      "Launch plan",
+      "Customer notes",
+      "Bug triage",
+      "Release notes",
+      "Support handoff",
+      "Roadmap review",
+    ],
   },
   {
     title: "Research",
-    chats: ["Research brief", "Pricing notes", "Docs cleanup"],
+    chats: [
+      "Research brief",
+      "Pricing notes",
+      "Docs cleanup",
+      "Interview themes",
+      "Search patterns",
+      "Accessibility audit",
+    ],
   },
   {
     title: "Personal",
-    chats: ["Reading list", "Weekly review"],
+    chats: ["Reading list", "Weekly review", "Meal ideas", "Travel packing"],
   },
 ];
 
@@ -550,15 +565,23 @@ export default function AiChatAppExample() {
                   </View>
                 }
                 childrenEnd={
-                  <Button
-                    type="button"
-                    aria-label="Start voice input"
-                    emphasis="ghost-primary"
-                    size="sm"
-                    square
+                  <View
+                    align="center"
+                    gap="xs"
+                    orientation="horizontal"
+                    padding={false}
                   >
-                    <Mic aria-hidden="true" size={16} strokeWidth={1.75} />
-                  </Button>
+                    <Button
+                      type="button"
+                      aria-label="Start voice input"
+                      emphasis="ghost-primary"
+                      size="sm"
+                      square
+                    >
+                      <Mic aria-hidden="true" size={16} strokeWidth={1.75} />
+                    </Button>
+                    <ExampleContextMeter percent={68} />
+                  </View>
                 }
               />
             </form>

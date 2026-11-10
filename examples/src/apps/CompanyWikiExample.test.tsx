@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import "../../../src/react/test/setup";
 import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
 import CompanyWikiExample from "./CompanyWikiExample";
 
@@ -12,7 +13,9 @@ test("the wiki presents a selected article in its nested page tree", () => {
   );
   const scrollViewport = ".dn-base-ui-scroll-area-viewport";
   const header = sidebar.getByRole("group", { name: "Wiki sidebar header" });
-  expect(within(header).getByText("Company handbook")).toBeTruthy();
+  expect(
+    within(header).getByRole("combobox", { name: "Wiki workspace" }),
+  ).toBeTruthy();
   expect(
     within(header).getByRole("searchbox", { name: "Search wiki" }),
   ).toBeTruthy();
@@ -81,6 +84,23 @@ test("the wiki presents a selected article in its nested page tree", () => {
   expect(
     within(article).getByRole("heading", { name: "Your first day", level: 2 }),
   ).toBeTruthy();
+});
+
+test("the sidebar shows the shared mark and the selected company", async () => {
+  const user = userEvent.setup();
+  render(<CompanyWikiExample />);
+
+  const picker = screen.getByRole("combobox", { name: "Wiki workspace" });
+  expect(within(picker).getByText("Acme")).toBeTruthy();
+  expect(picker.querySelector('svg[aria-hidden="true"] path')).toBeTruthy();
+  await user.click(picker);
+
+  const options = within(await screen.findByRole("listbox")).getAllByRole(
+    "option",
+  );
+  expect(options).toHaveLength(1);
+  expect(options[0].textContent).toBe("Acme");
+  expect(options[0].getAttribute("aria-selected")).toBe("true");
 });
 
 test("the page toolbar pairs the breadcrumb with page actions", () => {

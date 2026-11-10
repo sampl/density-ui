@@ -12,19 +12,30 @@ if (!Element.prototype.getAnimations) {
 test("the context breadcrumb shows rich selectors with fixed sample values", async () => {
   const user = userEvent.setup();
   render(<DatabaseAdminExample />);
-  const breadcrumb = within(
-    screen.getByRole("navigation", { name: "Database context" }),
-  );
+  const trail = screen.getByRole("navigation", { name: "Database context" });
+  const breadcrumb = within(trail);
+  const selectors = breadcrumb.getAllByRole("combobox");
+  expect(selectors.map((selector) => selector.textContent)).toEqual([
+    "Northstar",
+    "northstar_prod",
+    "Production",
+  ]);
+  expect(breadcrumb.getAllByRole("listitem")).toHaveLength(3);
   expect(
-    breadcrumb.getAllByRole("combobox").map((selector) => selector.textContent),
-  ).toEqual(["Northstar", "northstar_prod", "Production"]);
+    trail.querySelectorAll("svg.dn-base-ui-breadcrumb__separator"),
+  ).toHaveLength(2);
+  expect(breadcrumb.queryByText("/")).toBeNull();
+  for (const selector of selectors) {
+    expect(selector.querySelector(".dn-base-ui-select-icon")).toBeNull();
+  }
   const header = screen.getByRole("banner");
   expect(
     within(header).getByRole("img", { name: "Sam Pierce Lolla" }),
   ).toBeTruthy();
 
   const environment = breadcrumb.getByRole("combobox", { name: "Environment" });
-  await user.click(environment);
+  environment.focus();
+  await user.keyboard("{Enter}");
   expect(
     await screen.findByRole("option", { name: "Production" }),
   ).toBeTruthy();

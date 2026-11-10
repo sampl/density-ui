@@ -36,6 +36,7 @@ export type SelectProps = Omit<
   errorMessage?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
   placeholder?: React.ReactNode;
+  childrenStart?: React.ReactNode;
   icon?: React.ReactNode;
   showChevron?: boolean;
   emphasis?: SelectButtonEmphasis;
@@ -54,6 +55,7 @@ export const Select = (props: SelectProps) => {
     errorMessage,
     fieldOrientation,
     placeholder,
+    childrenStart,
     icon = defaultSelectIcon,
     showChevron = true,
     emphasis,
@@ -96,6 +98,7 @@ export const Select = (props: SelectProps) => {
       aria-describedby={ariaDescribedBy}
       aria-labelledby={ariaLabelledBy}
       title={<BaseSelect.Value placeholder={placeholder} />}
+      childrenStart={childrenStart}
       childrenEnd={
         showChevron ? (
           <BaseSelect.Icon className="dn-base-ui-select-icon">

@@ -46,25 +46,18 @@ describe("field labels and hints", () => {
     }
   });
 
-  it("keeps hints below its primary label and errors destructive", () => {
+  it("uses lower contrast for labels and hints and preserves destructive errors", () => {
     expect(fieldStyles).toMatch(
       /\.dn-base-ui-field\s*\{[^}]*--dn-color-text-current: var\(--dn-color-text\);[^}]*--dn-color-text-step-down: var\(--dn-color-text-secondary\);/s,
     );
     expect(fieldStyles).toMatch(
+      /\.dn-base-ui-field-label\s*\{[^}]*color: var\(--dn-color-text-step-down\);/s,
+    );
+    expect(fieldStyles).toMatch(
+      /\.dn-base-ui-field-hint\s*\{[^}]*color: var\(--dn-color-text-tertiary\);/s,
+    );
+    expect(fieldStyles).toMatch(
       /\.dn-base-ui-field-hint\[role="alert"\]\s*\{[^}]*color: var\(--dn-color-destructive-foreground\);/s,
-    );
-  });
-
-  it("uses contextual lower-contrast supporting text without a nested emphasis scope", () => {
-    const styles = readFileSync(
-      "./src/react/components/Field/Field.css",
-      "utf8",
-    );
-    expect(styles).not.toMatch(
-      /\.dn-base-ui-field-label,\s*\.dn-base-ui-field-hint\s*\{[^}]*color:/s,
-    );
-    expect(styles).toMatch(
-      /\.dn-base-ui-field-hint\s*\{[^}]*color: var\(--dn-color-text-step-down\);/s,
     );
   });
 

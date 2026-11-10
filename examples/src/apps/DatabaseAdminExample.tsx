@@ -1,6 +1,7 @@
 import { examplePortraits } from "../examplePortraits";
 import {
   Avatar,
+  Breadcrumb,
   Button,
   Close,
   FormActions,
@@ -298,17 +299,14 @@ function DatabaseContextBar() {
         gap="xl"
         size="sm"
       >
-        <nav aria-label="Database context">
-          <ol style={styles.contextTrail}>
-            {context.map(({ name, value, items }, index) => {
-              const labelId = `${contextId}-${name.toLowerCase()}`;
-              return (
-                <li key={name} style={styles.contextCrumb}>
-                  {index > 0 && (
-                    <Text aria-hidden="true" emphasis="ghost-tertiary">
-                      /
-                    </Text>
-                  )}
+        <Breadcrumb
+          aria-label="Database context"
+          items={context.map(({ name, value, items }) => {
+            const labelId = `${contextId}-${name.toLowerCase()}`;
+            return {
+              label: name,
+              content: (
+                <>
                   <Text hidden id={labelId}>
                     {name}
                   </Text>
@@ -316,14 +314,15 @@ function DatabaseContextBar() {
                     aria-labelledby={labelId}
                     emphasis="ghost-secondary"
                     items={items}
+                    showChevron={false}
                     size="sm"
                     value={value}
                   />
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
+                </>
+              ),
+            };
+          })}
+        />
         <Avatar
           role="img"
           aria-label="Sam Pierce Lolla"
@@ -850,20 +849,6 @@ const styles = {
     borderBottom: "1px solid var(--dn-color-border)",
     gridArea: "header",
     overflowX: "auto",
-  },
-  contextTrail: {
-    alignItems: "center",
-    display: "flex",
-    gap: "0.25rem",
-    listStyle: "none",
-    margin: 0,
-    padding: 0,
-    width: "max-content",
-  },
-  contextCrumb: {
-    alignItems: "center",
-    display: "flex",
-    gap: "0.25rem",
   },
   // A Select label appears inside the trigger and the popup's option text.
   contextOption: {

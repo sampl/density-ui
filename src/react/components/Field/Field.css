@@ -64,10 +64,15 @@
 }
 
 .dn-base-ui-field-hint {
-  color: var(--dn-color-text-step-down);
+  color: var(--dn-color-text-tertiary);
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-field-hint:not([role="alert"]) {
+  color: var(--dn-color-debug);
 }
 
 .dn-base-ui-field-label {
+  color: var(--dn-color-text-step-down);
   font-weight: 500;
   width: fit-content;
 }

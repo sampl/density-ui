@@ -63,6 +63,7 @@ const colorTokenNames = [
   "mac-traffic-zoom-border",
   "map-compass-north",
   "map-location",
+  "modal-backdrop",
   "surface",
   "surface-active",
   "surface-hover",

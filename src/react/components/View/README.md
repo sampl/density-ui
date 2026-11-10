@@ -13,7 +13,7 @@ Generic flex or grid layout.
 - Set `border="border"` for the standard Density outline without changing layout, or `border="none"` to clear it. Omitting border leaves the outline alone. Debug mode highlights the standard outline in red.
 - Toolbar uses View for its surface and layout.
 - Set `scroll` to wrap content in a ScrollArea along the View's orientation. Constrain the View's height for vertical scrolling or its width for horizontal scrolling. Use an inner View to apply layout and spacing to the scrolled items.
-- Scrollbars appear on interaction by default. Set `scrollbarVisibility="always"` to keep them visible. Set `scrollAnchor="bottom"` to start at the latest content and follow updates while at the bottom. Set `showReturnToBottom` to show a return action when the reader scrolls away.
+- Scrollbars appear on interaction by default. Set `scrollbarVisibility="always"` to keep them visible or `"none"` to hide them while preserving scrolling. Set `scrollAnchor="bottom"` to start at the latest content and follow updates while at the bottom. Set `showReturnToBottom` to show a return action when the reader scrolls away.
 - Set `loading` to replace children with a centered Spinner and accessible loading announcement. Customize its label with `loadingLabel`.
 - Set `empty` explicitly to replace children with the shared EmptyState; `emptyState` supplies its title, subtitle, icon, and optional action. View does not infer emptiness from its children.
 - Set `error` to replace all children with the shared ErrorState. Error takes priority over loading, which takes priority over empty.

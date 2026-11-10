@@ -26,6 +26,7 @@ test("sidebar actions and settings stay outside the scrolling chat groups", () =
   const body = work.closest(scrollViewport);
   expect(body).toBeTruthy();
   expect(personal.closest(scrollViewport)).toBe(body);
+  expect(within(body as HTMLElement).getAllByRole("button")).toHaveLength(19);
 
   const footer = within(
     sidebar.getByRole("group", { name: "Chat sidebar footer" }),
@@ -89,6 +90,26 @@ test("environment selection updates the composer label and icon", async () => {
   expect(environment.textContent).toContain("Local");
   expect(environment.querySelector(".lucide-laptop")).toBeTruthy();
   expect(environment.querySelector(".lucide-cloud")).toBeNull();
+});
+
+test("shows context window usage on hover beside the send action", async () => {
+  const user = userEvent.setup();
+  render(<AiChatAppExample />);
+
+  const meter = screen.getByRole("meter", { name: "Context window usage" });
+  const composer = meter.closest("form")!;
+  const send = within(composer).getByRole("button", { name: "Send message" });
+  expect(meter.getAttribute("aria-valuenow")).toBe("68");
+  expect(meter.getAttribute("aria-valuetext")).toBe("68%");
+  expect(
+    meter.closest('[data-dn-size="2xs"][data-dn-emphasis="ghost-tertiary"]'),
+  ).toBeTruthy();
+  expect(
+    meter.compareDocumentPosition(send) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
+
+  await user.hover(meter);
+  expect(await screen.findByText("68% of context window used")).toBeTruthy();
 });
 
 test("the chat header shares the conversation and the preview shows a document tab", () => {

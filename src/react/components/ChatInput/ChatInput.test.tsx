@@ -3,16 +3,21 @@ import { render, screen } from "@testing-library/react";
 import { ChatInput } from "../../index";
 
 describe("ChatInput", () => {
-  it("uses local padding by default", () => {
+  it("adds inset to the text area without moving the composer controls", () => {
     const { container } = render(<ChatInput aria-label="Message" />);
 
     const composer = container.firstElementChild as HTMLElement;
     expect(composer.hasAttribute("data-dn-typable")).toBe(true);
     expect(composer.getAttribute("data-dn-padding")).toBeNull();
-    expect(composer.getAttribute("data-dn-radius")).toBe("sm");
+    expect(composer.getAttribute("data-dn-radius")).toBe("md");
     expect(composer.style.padding).toBe(
       "calc(var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor))",
     );
+    const textarea = screen.getByRole("textbox", { name: "Message" });
+    expect(textarea.style.padding).toBe(
+      "calc(var(--dn-size-current-height) * 0.125 * var(--dn-padding-factor))",
+    );
+    expect(textarea.style.boxSizing).toBe("border-box");
     expect(composer.style.gap).toBe("0");
     expect(
       screen.getByRole("button", { name: "Send message" }).parentElement?.style
@@ -52,6 +57,17 @@ describe("ChatInput", () => {
     expect(composer.getAttribute("data-dn-padding")).toBeNull();
     expect(composer.getAttribute("data-dn-radius")).toBeNull();
     expect(composer.style.padding).toBe("");
+    expect(screen.getByRole("textbox", { name: "Message" }).style.padding).toBe(
+      "0px",
+    );
+  });
+
+  it("lets callers override the text area inset", () => {
+    render(<ChatInput aria-label="Message" style={{ padding: 12 }} />);
+
+    expect(screen.getByRole("textbox", { name: "Message" }).style.padding).toBe(
+      "12px",
+    );
   });
 
   it("passes submit emphasis to the send button", () => {

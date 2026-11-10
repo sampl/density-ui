@@ -285,12 +285,15 @@ describe("Tabs", () => {
         },
       });
       fireEvent.scroll(viewport);
+      const axis = orientation === "horizontal" ? "x" : "y";
       await waitFor(() => {
-        const scrollbar = scrollArea?.querySelector(
-          ".dn-base-ui-scroll-area-scrollbar",
+        expect(scrollArea?.hasAttribute(`data-overflow-${axis}-end`)).toBe(
+          true,
         );
-        expect(scrollbar?.getAttribute("data-orientation")).toBe(orientation);
       });
+      expect(
+        scrollArea?.querySelector(".dn-base-ui-scroll-area-scrollbar"),
+      ).toBeNull();
 
       const overview = screen.getByRole("tab", { name: "Overview" });
       overview.focus();
@@ -305,43 +308,33 @@ describe("Tabs", () => {
     },
   );
 
-  it("keeps the scrollbar hidden when a tab has focus without hover", async () => {
-    const style = document.createElement("style");
-    style.textContent = readFileSync(
-      "./src/react/components/ScrollArea/ScrollArea.css",
-      "utf8",
+  it("uses title weight for plain labels and preserves custom content", () => {
+    render(
+      <>
+        <style>{tabsStyles}</style>
+        <Tabs
+          items={[
+            { id: "overview", label: "Overview" },
+            {
+              id: "activity",
+              label: <span style={{ fontWeight: 300 }}>Activity</span>,
+              childrenEnd: <span>Badge</span>,
+            },
+          ]}
+          value="overview"
+        />
+      </>,
     );
-    document.head.append(style);
 
-    try {
-      render(<Tabs items={items} scrollable value="overview" />);
-      const viewport = screen
-        .getByRole("tablist")
-        .closest(".dn-base-ui-scroll-area-viewport")!;
-      Object.defineProperties(viewport, {
-        clientHeight: { configurable: true, value: 100 },
-        clientWidth: { configurable: true, value: 100 },
-        scrollHeight: { configurable: true, value: 100 },
-        scrollWidth: { configurable: true, value: 200 },
-        getAnimations: { configurable: true, value: () => [] },
-      });
-      fireEvent.scroll(viewport);
-      const scrollbar = await waitFor(() => {
-        const track = viewport.parentElement?.querySelector(
-          ".dn-base-ui-scroll-area-scrollbar",
-        );
-        expect(track).toBeTruthy();
-        return track!;
-      });
-
-      screen.getByRole("tab", { name: "Overview" }).focus();
-      expect(getComputedStyle(scrollbar).opacity).toBe("1");
-      style.textContent += tabsStyles;
-      expect(getComputedStyle(scrollbar).opacity).toBe("0");
-      expect(getComputedStyle(scrollbar).pointerEvents).toBe("none");
-    } finally {
-      style.remove();
-    }
+    expect(getComputedStyle(screen.getByText("Overview")).fontWeight).toBe(
+      "var(--dn-size-current-title-font-weight)",
+    );
+    expect(getComputedStyle(screen.getByText("Activity")).fontWeight).toBe(
+      "300",
+    );
+    expect(
+      getComputedStyle(screen.getByText("Badge").parentElement!).fontWeight,
+    ).not.toBe("var(--dn-size-current-title-font-weight)");
   });
 
   it("renders tab start content, labels, and end content in order", () => {

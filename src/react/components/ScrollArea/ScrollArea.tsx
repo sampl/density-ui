@@ -9,7 +9,7 @@ import "../../shared/icons/supporting-icons.css";
 import "./ScrollArea.css";
 
 export type ScrollAreaOrientation = "vertical" | "horizontal" | "both";
-export type ScrollAreaScrollbarVisibility = "hover" | "always";
+export type ScrollAreaScrollbarVisibility = "hover" | "always" | "none";
 export type ScrollAreaScrollAnchor = "top" | "bottom";
 
 export type ScrollAreaProps = Omit<
@@ -40,10 +40,11 @@ export function ScrollArea({
   const contentRef = React.useRef<HTMLDivElement>(null);
   const shouldStickToBottomRef = React.useRef(scrollAnchor === "bottom");
   const [isAwayFromBottom, setIsAwayFromBottom] = React.useState(false);
-  const showVerticalScrollbar =
+  const hasVerticalScroll =
     orientation === "vertical" || orientation === "both";
-  const showHorizontalScrollbar =
+  const hasHorizontalScroll =
     orientation === "horizontal" || orientation === "both";
+  const showScrollbars = scrollbarVisibility !== "none";
 
   React.useEffect(() => {
     const viewport = viewportRef.current;
@@ -139,10 +140,10 @@ export function ScrollArea({
       </BaseScrollArea.Viewport>
       {showFades &&
         [
-          ...(showVerticalScrollbar
+          ...(hasVerticalScroll
             ? (["fade-out-top", "fade-out-bottom"] as const)
             : []),
-          ...(showHorizontalScrollbar
+          ...(hasHorizontalScroll
             ? (["fade-out-left", "fade-out-right"] as const)
             : []),
         ].map((direction) => (
@@ -166,7 +167,7 @@ export function ScrollArea({
           <ChevronRight className="dn-base-ui-scroll-area-return-to-bottom-icon dn-supporting-icon" />
         </Button>
       ) : null}
-      {showVerticalScrollbar && (
+      {showScrollbars && hasVerticalScroll && (
         <BaseScrollArea.Scrollbar
           className="dn-base-ui-scroll-area-scrollbar"
           orientation="vertical"
@@ -177,7 +178,7 @@ export function ScrollArea({
           />
         </BaseScrollArea.Scrollbar>
       )}
-      {showHorizontalScrollbar && (
+      {showScrollbars && hasHorizontalScroll && (
         <BaseScrollArea.Scrollbar
           className="dn-base-ui-scroll-area-scrollbar"
           orientation="horizontal"
@@ -188,7 +189,7 @@ export function ScrollArea({
           />
         </BaseScrollArea.Scrollbar>
       )}
-      {orientation === "both" && (
+      {showScrollbars && orientation === "both" && (
         <BaseScrollArea.Corner className="dn-base-ui-scroll-area-corner" />
       )}
     </BaseScrollArea.Root>

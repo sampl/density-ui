@@ -38,6 +38,7 @@ export type DensityThemeVariableName =
   | "--dn-color-mac-traffic-zoom-border"
   | "--dn-color-map-compass-north"
   | "--dn-color-map-location"
+  | "--dn-color-modal-backdrop"
   | "--dn-color-surface"
   | "--dn-color-surface-active"
   | "--dn-color-surface-hover"

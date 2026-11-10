@@ -869,6 +869,11 @@
   --dn-color-text-secondary: #45495d;
   --dn-color-text-tertiary: #4c4f69;
   --dn-color-text-inverted: #ffffff;
+  --dn-color-modal-backdrop: color-mix(
+    in srgb,
+    var(--dn-color-text) 22%,
+    transparent
+  );
 }
 
 :where([data-dn-theme="density-catppuccin"]),
@@ -1832,6 +1837,11 @@
   --dn-color-text-secondary: #bac2de;
   --dn-color-text-tertiary: #b2bcd8;
   --dn-color-text-inverted: #1e1e2e;
+  --dn-color-modal-backdrop: color-mix(
+    in srgb,
+    var(--dn-color-text) 22%,
+    transparent
+  );
 
   /* Typable tokens must resolve inside this scope instead of inheriting the
      light-mode values that :root has already computed. */

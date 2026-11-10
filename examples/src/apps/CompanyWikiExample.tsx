@@ -9,6 +9,7 @@ import {
   Text,
   ListItem,
   ScrollArea,
+  Select,
   Separator,
   Tree,
   View,
@@ -25,6 +26,7 @@ import {
   Star,
 } from "lucide-react";
 import { ExampleResizeRail } from "./ExampleResizeRail";
+import { StudioMark } from "./StudioMark";
 import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import "./company-wiki.css";
 import { useId, type CSSProperties } from "react";
@@ -35,6 +37,7 @@ const onboardingId = "new-hire-onboarding";
 const expandedPages = ["company", "people", "getting-started", "engineering"];
 const principlesEmoji = "🧭";
 const directoryEmoji = "📇";
+const handbookOptions = [{ value: "company", label: "Acme" }];
 
 function wikiIcon(emoji: string) {
   return (
@@ -100,6 +103,7 @@ const wikiPages: TreeItem[] = [
 
 export default function CompanyWikiExample() {
   const sidebarId = useId();
+  const workspaceLabelId = useId();
   const [{ sidebar }, setPaneSize] = useExamplePaneSizes("company-wiki");
   return (
     <View
@@ -147,9 +151,17 @@ export default function CompanyWikiExample() {
               gap="sm"
               padding={false}
             >
-              <Text size="sm" title>
-                Company handbook
-              </Text>
+              <span id={workspaceLabelId} hidden>
+                Wiki workspace
+              </span>
+              <Select
+                aria-labelledby={workspaceLabelId}
+                childrenStart={<StudioMark />}
+                emphasis="ghost-primary"
+                items={handbookOptions}
+                size="sm"
+                value="company"
+              />
               <span className="company-wiki-sidebar-actions">
                 <Button
                   aria-label="Toggle sidebar"

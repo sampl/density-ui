@@ -256,12 +256,14 @@ test("debug mode overrides stepped foregrounds inside component scopes", () => {
 
     expect(steppedColor(trigger)).toBe("var(--dn-color-text-tertiary)");
     expect(steppedColor(field)).toBe("var(--dn-color-text-secondary)");
+    expect(getComputedStyle(hint).color).toBe("var(--dn-color-text-tertiary)");
 
     setDensityDebugMode(true);
 
     for (const element of [trigger, caret, field, hint]) {
       expect(steppedColor(element)).toBe("var(--dn-color-debug)");
     }
+    expect(getComputedStyle(hint).color).toBe("var(--dn-color-debug)");
 
     setDensityDebugMode(false);
 
