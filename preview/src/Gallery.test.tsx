@@ -8,7 +8,7 @@ import {
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { Skeleton } from "density-ui/react";
+import { Skeleton, type HeatmapDatum } from "density-ui/react";
 import { Gallery } from "./Gallery";
 import { alphabetizedBuiltComponents, builtComponents } from "./componentIndex";
 import { registeredComponentIds } from "./componentPreviewRegistry";
@@ -243,6 +243,20 @@ describe("Gallery", () => {
       "S",
     ]);
     expect(content.values[3]?.props.src).toBe("/avatar.webp");
+    expect(
+      getComponentPreviewVariantRows("avatar")
+        .find((row) => row.label === "Custom border color")
+        ?.values.map(({ props }) => props.size),
+    ).toEqual(["md", "lg"]);
+    expect(
+      getComponentPreviewVariantRows("avatar")
+        .find((row) => row.label === "Semantic border color")
+        ?.values.map(({ label, props }) => [label, props.color]),
+    ).toEqual([
+      ["Destructive", "destructive"],
+      ["Warning", "warning"],
+      ["Success", "success"],
+    ]);
     expect(
       getComponentPreviewVariantRows("command")
         .find((row) => row.label === "backdrop")
@@ -997,7 +1011,7 @@ describe("Gallery", () => {
 
     window.location.hash = "#avatar";
     const avatarGallery = render(<Gallery />);
-    expect(document.querySelectorAll(".dn-base-ui-avatar")).toHaveLength(13);
+    expect(document.querySelectorAll(".dn-base-ui-avatar")).toHaveLength(18);
     avatarGallery.unmount();
 
     window.location.hash = "#fade";
@@ -1202,6 +1216,7 @@ describe("Gallery", () => {
     for (const componentId of [
       "area-chart",
       "bar-chart",
+      "heatmap",
       "histogram",
       "line-chart",
       "pie-chart",
@@ -1217,6 +1232,53 @@ describe("Gallery", () => {
           (row) => row.label === "data",
         ),
       ).toBe(false);
+    }
+  });
+
+  it("compares the default, chart-wide, and per-cell Heatmap colors", () => {
+    window.location.hash = "#heatmap";
+    render(<Gallery />);
+    const colors = within(screen.getByLabelText("Color modes"));
+
+    expect(colors.getByText("Default color")).toBeTruthy();
+    expect(colors.getByText("Chart-wide color")).toBeTruthy();
+    expect(colors.getByText("Individual cell colors")).toBeTruthy();
+    expect(
+      Array.from(
+        colors.getAllByLabelText("Study activity over fourteen weeks"),
+        (chart) => chart.getAttribute("data-dn-chart-color"),
+      ).filter(Boolean),
+    ).toEqual(["chart-1", "chart-3", "chart-1"]);
+  });
+
+  it("uses one row for spark Heatmaps and seven for regular previews", () => {
+    for (const row of getComponentPreviewVariantRows("heatmap")) {
+      for (const variant of row.values) {
+        const data = (variant.props.data ??
+          getComponentDefaultProps("heatmap", variant.props)
+            .data) as HeatmapDatum[];
+        const rowCount = variant.props.spark === true ? 1 : 7;
+        expect(data).toHaveLength(14 * rowCount);
+        expect(new Set(data.map((cell) => cell.row)).size).toBe(rowCount);
+        expect(new Set(data.map((cell) => cell.column)).size).toBe(14);
+        if (variant.label === "Individual cell colors") {
+          expect(
+            data.filter((cell) => cell.color === "positive").length,
+          ).toBeGreaterThan(49);
+          for (const color of ["warning", "negative"]) {
+            const accents = data.filter((cell) => cell.color === color);
+            expect(accents.every((cell) => cell.value > 0)).toBe(true);
+            expect(
+              new Set(accents.map((cell) => cell.row)).size,
+            ).toBeGreaterThan(1);
+            expect(
+              new Set(accents.map((cell) => cell.column)).size,
+            ).toBeGreaterThan(1);
+          }
+        } else {
+          expect(data.every((cell) => cell.color == null)).toBe(true);
+        }
+      }
     }
   });
 

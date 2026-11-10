@@ -37,6 +37,7 @@ const wideComponentIds = new Set([
   "radio-cards",
   "area-chart",
   "bar-chart",
+  "heatmap",
   "histogram",
   "line-chart",
   "pie-chart",

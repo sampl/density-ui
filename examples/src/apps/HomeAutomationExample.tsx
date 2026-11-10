@@ -15,6 +15,7 @@ import {
   Stat,
   Switch,
   View,
+  Zoom,
 } from "density-ui/react";
 import {
   CloudSun,
@@ -22,9 +23,7 @@ import {
   Lamp,
   LayoutDashboard,
   Lightbulb,
-  Minus,
   Pause,
-  Plus,
   Settings,
   ShieldCheck,
   SkipBack,
@@ -467,31 +466,14 @@ function FloorPlan() {
         background={null}
         overlays={
           <CanvasOverlay position="bottom-right" surface="translucent">
-            <View
-              orientation="horizontal"
-              align="center"
-              gap="xs"
-              padding={false}
-            >
-              <Button
-                aria-label="Zoom out of floor plan"
-                size="sm"
-                emphasis="ghost-primary"
-                square
-                disabled
-              >
-                <Minus aria-hidden size={14} />
-              </Button>
-              <Button
-                aria-label="Zoom into floor plan"
-                size="sm"
-                emphasis="ghost-primary"
-                square
-                disabled
-              >
-                <Plus aria-hidden size={14} />
-              </Button>
-            </View>
+            <Zoom
+              size="sm"
+              emphasis="ghost-primary"
+              zoomInLabel="Zoom into floor plan"
+              zoomOutLabel="Zoom out of floor plan"
+              zoomInDisabled
+              zoomOutDisabled
+            />
           </CanvasOverlay>
         }
       >

@@ -5,33 +5,34 @@ order: 2
 ---
 
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
-import DataVisualizationExample from "@/components/examples/components/DataVisualizationExample";
-import IntroductionVisualHierarchyExample from "@/components/examples/components/IntroductionVisualHierarchyExample";
 import ComponentLibraryDepthExample from "@/components/examples/components/ComponentLibraryDepthExample";
+import DataVisualizationExample from "@/components/examples/components/DataVisualizationExample";
 import DepthsExample from "@/components/examples/styles/DepthsExample";
-import InheritedSizeScopeExample from "@/components/examples/styles/InheritedSizeScopeExample";
-import SemanticColorPickerExample from "@/components/examples/styles/SemanticColorPickerExample";
 import InheritedEmphasisScopeExample from "@/components/examples/styles/InheritedEmphasisScopeExample";
+import InheritedSizeScopeExample from "@/components/examples/styles/InheritedSizeScopeExample";
+import SemanticColorComparisonExample from "@/components/examples/styles/SemanticColorComparisonExample";
 
 # Key concepts
 
-## Visual hierarchy
+Density gives dense interfaces a clear visual hierarchy. Six levels of button emphasis, for example, help the most important actions stand out while keeping secondary actions nearby.
 
-Density supports six different layers of button emphasis, for example, compared to just `primary` and `secondary` options in many design systems.
-
-This means designers have a lot more room to draw attention to the critical parts of the UI--and add plenty more data--without confusing users.
+## Emphasis
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
-  <IntroductionVisualHierarchyExample client:load />
+  <InheritedEmphasisScopeExample client:load />
 </InteractiveExampleWrapper>
 
-## Data visualization
+You can also use Density's emphasis system in your own custom components with the [advanced DOM API](/docs/advanced/#emphasis).
 
-Density is designed specifically to visualize large amounts of complex data.
+## Depth
+
+Density provides five depth levels for consistent surfaces across your interface. Use 0 for the base, −1 or −2 for inset surfaces, and 1 or 2 for raised surfaces. React props take numbers, such as `depth={-1}`. Each level sets the background and default text color, so panels and nested regions stay readable in light and dark modes.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
-  <DataVisualizationExample client:load />
+  <DepthsExample client:load />
 </InteractiveExampleWrapper>
+
+You can also use Density's depth system in your own custom components with the [advanced DOM API](/docs/advanced/#depth).
 
 ## Size
 
@@ -52,28 +53,18 @@ Density provides a unified semantic color layer for consistent, legible color ac
 Colors support various warning levels, categorical chart data, and linear scales in [perceptually even color spaces](https://bottosson.github.io/posts/oklab/). Setting a color variable in [Density config](/docs/introduction/configuration/) can apply this color to badges, charts, legends, table cells, and more.
 
 <InteractiveExampleWrapper allowToggleColorMode>
-  <SemanticColorPickerExample client:load />
+  <SemanticColorComparisonExample client:load />
 </InteractiveExampleWrapper>
 
 You can also use Density's color system in your own custom components with the [advanced DOM API](/docs/advanced/#color).
 
-## Depth
+## Data visualization
 
-Density provides five depth levels for consistent surfaces across your interface. Use 0 for the base, −1 or −2 for inset surfaces, and 1 or 2 for raised surfaces. React props take numbers, such as `depth={-1}`. Each level sets the background and default text color, so panels and nested regions stay readable in light and dark modes.
-
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
-  <DepthsExample client:load />
-</InteractiveExampleWrapper>
-
-You can also use Density's depth system in your own custom components with the [advanced DOM API](/docs/advanced/#depth).
-
-## Emphasis
+Density is designed to visualize large amounts of complex data. An area chart shows how values change over time, and a heatmap shows patterns across weeks.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
-  <InheritedEmphasisScopeExample client:load />
+  <DataVisualizationExample client:load />
 </InteractiveExampleWrapper>
-
-You can also use Density's emphasis system in your own custom components with the [advanced DOM API](/docs/advanced/#emphasis).
 
 ## Visual debug mode
 

@@ -21,6 +21,7 @@ import {
 import CardLink from "@/components/website/CardLink.astro";
 import AreaChartSparkExample from "@/components/examples/components/area-chart/AreaChartSparkExample";
 import BarChartSparkExample from "@/components/examples/components/bar-chart/BarChartSparkExample";
+import HeatmapExample from "@/components/examples/components/heatmap/HeatmapExample";
 import HistogramSparkExample from "@/components/examples/components/histogram/HistogramSparkExample";
 import LineChartSparkExample from "@/components/examples/components/line-chart/LineChartSparkExample";
 import PieChartSparkExample from "@/components/examples/components/pie-chart/PieChartSparkExample";
@@ -204,6 +205,8 @@ const componentCategoryOptions = [
               <AreaChartSparkExample client:visible />
             ) : doc.id === "components/bar-chart" ? (
               <BarChartSparkExample client:visible />
+            ) : doc.id === "components/heatmap" ? (
+              <HeatmapExample client:visible />
             ) : doc.id === "components/histogram" ? (
               <HistogramSparkExample client:visible />
             ) : doc.id === "components/line-chart" ? (

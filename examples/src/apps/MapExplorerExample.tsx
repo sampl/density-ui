@@ -9,19 +9,12 @@ import {
   MapLocationDot,
   MapScale,
   Select,
-  Slider,
   Tabs,
   Timeline,
   View,
+  Zoom,
 } from "density-ui/react";
-import {
-  Hand,
-  Minus,
-  MousePointer2,
-  PenTool,
-  Plus,
-  Search,
-} from "lucide-react";
+import { Hand, MousePointer2, PenTool, Plus, Search } from "lucide-react";
 import { useId, type CSSProperties } from "react";
 import { ExampleResizeRail } from "./ExampleResizeRail";
 import { useExamplePaneSizes } from "./useExamplePaneSizes";
@@ -100,7 +93,6 @@ export default function MapExplorerExample() {
   const [paneSizes, setPaneSize] = useExamplePaneSizes("map-explorer");
   const sidebarWidth = paneSizes["saved-places"];
   const mapTypeLabelId = useId();
-  const zoomLabelId = useId();
 
   return (
     <View
@@ -259,40 +251,12 @@ export default function MapExplorerExample() {
               </Button>
             </CanvasOverlay>
             <CanvasOverlay position="bottom-right" surface="translucent">
-              <span id={zoomLabelId} hidden>
-                Zoom
-              </span>
-              <View
-                className="map-example-zoom"
-                orientation="vertical"
-                align="center"
-                gap="xs"
-                padding={false}
-              >
-                <Button
-                  square
-                  size="lg"
-                  emphasis="ghost-primary"
-                  aria-label="Zoom in"
-                >
-                  <Plus size={17} />
-                </Button>
-                <Slider
-                  aria-labelledby={zoomLabelId}
-                  className="map-example-zoom-slider"
-                  orientation="vertical"
-                  showFill={false}
-                  value={50}
-                />
-                <Button
-                  square
-                  size="lg"
-                  emphasis="ghost-primary"
-                  aria-label="Zoom out"
-                >
-                  <Minus size={17} />
-                </Button>
-              </View>
+              <Zoom
+                size="lg"
+                emphasis="ghost-primary"
+                slider
+                sliderProps={{ showFill: false, value: 50 }}
+              />
             </CanvasOverlay>
             <CanvasOverlay
               position="bottom-right"

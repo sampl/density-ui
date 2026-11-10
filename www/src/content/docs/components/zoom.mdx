@@ -1,0 +1,38 @@
+---
+title: Zoom
+description: Adjust zoom on a map, canvas, or other scene.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ZoomExample from "@/components/examples/components/zoom/ZoomExample";
+import zoomExampleCode from "@/components/examples/components/zoom/ZoomExample.tsx?raw";
+
+# Zoom
+
+Zoom places a plus button above a minus button. Use it on its own or place it in a [CanvasOverlay](/docs/components/canvas-overlay/) to anchor it to a scene.
+
+<DocsTabs>
+<Fragment slot="documentation">
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ZoomExample client:load />
+</InteractiveExampleWrapper>
+
+## Slider
+
+Set `slider` to add a vertical slider between the buttons. Pass its range and current value through `sliderProps`. Handle `onZoomIn`, `onZoomOut`, and slider changes in the same state. Set `zoomInDisabled` at maximum zoom and `zoomOutDisabled` at minimum zoom.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ZoomExample slider client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={zoomExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Zoom" />
+</Fragment>
+</DocsTabs>

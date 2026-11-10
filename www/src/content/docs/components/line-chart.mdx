@@ -9,6 +9,7 @@ import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
 import LineChartAnimateExample from "@/components/examples/components/line-chart/LineChartAnimateExample";
 import LineChartExample from "@/components/examples/components/line-chart/LineChartExample";
+import LineChartScrubberExample from "@/components/examples/components/line-chart/LineChartScrubberExample";
 import LineChartSparkExample from "@/components/examples/components/line-chart/LineChartSparkExample";
 import LineChartColorExample from "@/components/examples/components/line-chart/LineChartColorExample";
 import LineChartEmphasisExample from "@/components/examples/components/line-chart/LineChartEmphasisExample";
@@ -16,16 +17,19 @@ import LineChartHeightExample from "@/components/examples/components/line-chart/
 import LineChartPaddingExample from "@/components/examples/components/line-chart/LineChartPaddingExample";
 import LineChartSizeExample from "@/components/examples/components/line-chart/LineChartSizeExample";
 import LineChartTitleExample from "@/components/examples/components/line-chart/LineChartTitleExample";
+import LineChartTooltipExample from "@/components/examples/components/line-chart/LineChartTooltipExample";
 import LineChartYDomainExample from "@/components/examples/components/line-chart/LineChartYDomainExample";
 import lineChartExampleCode from "@/components/examples/components/line-chart/LineChartExample.tsx?raw";
 import lineChartAnimateExampleCode from "@/components/examples/components/line-chart/LineChartAnimateExample.tsx?raw";
 import lineChartSparkExampleCode from "@/components/examples/components/line-chart/LineChartSparkExample.tsx?raw";
+import lineChartScrubberExampleCode from "@/components/examples/components/line-chart/LineChartScrubberExample.tsx?raw";
 import lineChartColorExampleCode from "@/components/examples/components/line-chart/LineChartColorExample.tsx?raw";
 import lineChartEmphasisExampleCode from "@/components/examples/components/line-chart/LineChartEmphasisExample.tsx?raw";
 import lineChartHeightExampleCode from "@/components/examples/components/line-chart/LineChartHeightExample.tsx?raw";
 import lineChartPaddingExampleCode from "@/components/examples/components/line-chart/LineChartPaddingExample.tsx?raw";
 import lineChartSizeExampleCode from "@/components/examples/components/line-chart/LineChartSizeExample.tsx?raw";
 import lineChartTitleExampleCode from "@/components/examples/components/line-chart/LineChartTitleExample.tsx?raw";
+import lineChartTooltipExampleCode from "@/components/examples/components/line-chart/LineChartTooltipExample.tsx?raw";
 import lineChartYDomainExampleCode from "@/components/examples/components/line-chart/LineChartYDomainExample.tsx?raw";
 
 import DocsTabs from "../../../components/docs/DocsTabs.astro";
@@ -46,13 +50,33 @@ LineChart renders one ordered series. Its x scale is inferred from numeric, date
 
 ## Animate
 
-Set `animate` to progressively draw the line from start to end when it mounts. It defaults to `false` and respects reduced-motion preferences.
+Set `animate` to progressively draw the line from start to end when it mounts. The scrubber follows the tip as it draws. Animation defaults to `false` and respects reduced-motion preferences.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <LineChartAnimateExample client:load />
 </InteractiveExampleWrapper>
 
 <CodeBlock code={lineChartAnimateExampleCode} />
+
+## Scrubber
+
+The scrubber dot snaps to the data point nearest the pointer horizontally and returns to the last point when the pointer leaves the plot. The dot scales with the chart. Set `scrubber` to override the default, which is on for full charts and off for sparklines.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <LineChartScrubberExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={lineChartScrubberExampleCode} />
+
+## Tooltip
+
+Tooltips show the data point nearest the pointer horizontally anywhere in the plot, or the currently focused point when navigating with the keyboard. They work with either scrubber setting. Set `tooltip={false}` to hide them.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <LineChartTooltipExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={lineChartTooltipExampleCode} />
 
 ## Spark
 

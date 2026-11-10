@@ -7,9 +7,11 @@ import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro"
 
 import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import AvatarColorExample from "@/components/examples/components/avatar/AvatarColorExample";
 import AvatarExample from "@/components/examples/components/avatar/AvatarExample";
 import AvatarSizeExample from "@/components/examples/components/avatar/AvatarSizeExample";
 import AvatarFallbackExample from "@/components/examples/components/avatar/AvatarFallbackExample";
+import avatarColorExampleCode from "@/components/examples/components/avatar/AvatarColorExample.tsx?raw";
 import avatarExampleCode from "@/components/examples/components/avatar/AvatarExample.tsx?raw";
 import avatarSizeExampleCode from "@/components/examples/components/avatar/AvatarSizeExample.tsx?raw";
 import avatarFallbackExampleCode from "@/components/examples/components/avatar/AvatarFallbackExample.tsx?raw";
@@ -37,6 +39,16 @@ The avatar wraps Base UI's avatar root, image, and fallback parts in one Density
 </InteractiveExampleWrapper>
 
 <CodeBlock code={avatarSizeExampleCode} />
+
+## Color
+
+Set `color` to a Density status color or any CSS color to draw a ring around the avatar. Sizes `lg` and up leave a 1 px gap between the avatar and the ring.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AvatarColorExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={avatarColorExampleCode} />
 
 ## Image and fallback
 

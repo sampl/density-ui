@@ -1,0 +1,67 @@
+---
+title: Heatmap
+description: Show activity and intensity in a grid of square cells.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import HeatmapColorExample from "@/components/examples/components/heatmap/HeatmapColorExample";
+import HeatmapExample from "@/components/examples/components/heatmap/HeatmapExample";
+import HeatmapSizeExample from "@/components/examples/components/heatmap/HeatmapSizeExample";
+import HeatmapSparkExample from "@/components/examples/components/heatmap/HeatmapSparkExample";
+import heatmapColorExampleCode from "@/components/examples/components/heatmap/HeatmapColorExample.tsx?raw";
+import heatmapExampleCode from "@/components/examples/components/heatmap/HeatmapExample.tsx?raw";
+import heatmapSizeExampleCode from "@/components/examples/components/heatmap/HeatmapSizeExample.tsx?raw";
+import heatmapSparkExampleCode from "@/components/examples/components/heatmap/HeatmapSparkExample.tsx?raw";
+
+# Heatmap
+
+<DocsTabs>
+<Fragment slot="documentation">
+Use Heatmap to show activity over time or compare values across two dimensions. Each datum occupies a square at its zero-based row and column. Hover or focus a square to read its label and value.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <HeatmapExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={heatmapExampleCode} />
+
+Pass a concise `aria-label` and give each datum a `label` when the row and column numbers alone are insufficient. Provide a datum with value zero to render a muted square. An omitted position leaves a gap.
+
+## Color and intensity
+
+The heatmap uses the first theme chart color by default. Set `color` on the chart to change the color of all squares, or on individual data items to override their color. Individual squares can also use the theme's `warning` color. Zero shows the muted background and the largest value uses full opacity by default. Set `maxValue` to a positive number to compare multiple charts on the same scale. Values at or above the maximum use full opacity.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <HeatmapColorExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={heatmapColorExampleCode} />
+
+## Size
+
+Set `size` to scale the entire grid. Squares and the gaps between them grow or shrink together, and the grid fits the space available.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <HeatmapSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={heatmapSizeExampleCode} />
+
+## Spark
+
+Set `spark` for a compact 48-pixel plot with the heading hidden. This example shows one row of fourteen squares. Hover or focus a square to read its value.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <HeatmapSparkExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={heatmapSparkExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Heatmap" />
+</Fragment>
+</DocsTabs>

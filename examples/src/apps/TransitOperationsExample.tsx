@@ -16,6 +16,7 @@ import {
   Table,
   Text,
   View,
+  Zoom,
 } from "density-ui/react";
 import {
   ArrowUpRight,
@@ -24,8 +25,6 @@ import {
   Layers,
   LocateFixed,
   MapPin,
-  Minus,
-  Plus,
   TriangleAlert,
 } from "lucide-react";
 import {
@@ -410,12 +409,7 @@ function TransitMap() {
           </CanvasOverlay>
           <CanvasOverlay position="bottom-right" surface="translucent">
             <View padding={false} gap="none">
-              <Button square aria-label="Zoom in" emphasis="ghost-secondary">
-                <Plus size={15} />
-              </Button>
-              <Button square aria-label="Zoom out" emphasis="ghost-secondary">
-                <Minus size={15} />
-              </Button>
+              <Zoom emphasis="ghost-secondary" />
               <Button square aria-label="Center map" emphasis="ghost-secondary">
                 <LocateFixed size={15} />
               </Button>

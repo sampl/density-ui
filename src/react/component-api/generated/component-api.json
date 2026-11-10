@@ -265,6 +265,13 @@
           "description": "Outer spacing around the frame; does not affect plotted mark geometry."
         },
         {
+          "name": "scrubber",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Shows a dot that snaps to the data point nearest the pointer's x-position and rests on the latest point. Defaults on for full charts and off for sparklines."
+        },
+        {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
@@ -286,6 +293,14 @@
           "name": "title",
           "required": false,
           "type": "import(\"@types/react/index\").ReactNode"
+        },
+        {
+          "name": "tooltip",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Shows the nearest point on plot hover or the focused point on keyboard focus, independently of the scrubber.",
+          "defaultValue": "true"
         },
         {
           "name": "yDomain",
@@ -311,6 +326,13 @@
       "name": "Avatar",
       "props": [
         { "name": "alt", "required": true, "type": "string" },
+        {
+          "name": "color",
+          "required": false,
+          "type": "string",
+          "description": "Density status color (destructive, warning, or success) or CSS color for the ring around the image or fallback initials.",
+          "renderedAs": { "kind": "style", "name": "border-color" }
+        },
         {
           "name": "delay",
           "required": false,
@@ -2128,6 +2150,95 @@
       ]
     },
     {
+      "name": "Heatmap",
+      "props": [
+        {
+          "name": "childrenEnd",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode"
+        },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode"
+        },
+        {
+          "name": "color",
+          "required": false,
+          "type": "ChartColor",
+          "values": [
+            "chart-1",
+            "chart-2",
+            "chart-3",
+            "chart-4",
+            "chart-5",
+            "chart-6",
+            "positive",
+            "negative",
+            "neutral"
+          ],
+          "description": "Sets the default cell color. Uses the first chart color in the active theme when omitted. A data item can override its own color."
+        },
+        { "name": "data", "required": true, "type": "readonly HeatmapDatum[]" },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "import(\"density-ui/react\").ChartEmphasis",
+          "values": ["primary", "secondary", "outline", "ghost-primary"],
+          "description": "Controls the Density label color used by visible chart annotations."
+        },
+        { "name": "height", "required": false, "type": "number" },
+        {
+          "name": "maxValue",
+          "required": false,
+          "type": "number",
+          "description": "Value rendered at full opacity. Defaults to the largest value in data."
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Outer spacing around the frame; does not affect plotted mark geometry."
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "description": "Sets label size and scales the plotted grid, including the squares and the gaps between them."
+        },
+        {
+          "name": "spark",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Uses a compact 48-pixel chart body and hides the heading."
+        },
+        {
+          "name": "subtitle",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "import(\"@types/react/index\").ReactNode"
+        }
+      ],
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "BarChart",
+          "description": "Compares values across one set of categories with bars."
+        },
+        {
+          "component": "ScatterPlot",
+          "description": "Positions points on numeric axes instead of coloring cells in a grid."
+        }
+      ]
+    },
+    {
       "name": "Histogram",
       "props": [
         {
@@ -2408,6 +2519,13 @@
           "description": "Outer spacing around the frame; does not affect plotted mark geometry."
         },
         {
+          "name": "scrubber",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Shows a dot that snaps to the data point nearest the pointer's x-position and rests on the latest point. Defaults on for full charts and off for sparklines."
+        },
+        {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
@@ -2429,6 +2547,14 @@
           "name": "title",
           "required": false,
           "type": "import(\"@types/react/index\").ReactNode"
+        },
+        {
+          "name": "tooltip",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Shows the nearest point on plot hover or the focused point on keyboard focus, independently of the scrubber.",
+          "defaultValue": "true"
         },
         {
           "name": "yDomain",
@@ -5064,6 +5190,101 @@
           "description": "A functional modal overlay instead of a desktop window preview."
         }
       ]
+    },
+    {
+      "name": "Zoom",
+      "props": [
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost-primary\" | \"ghost-secondary\" | \"ghost-tertiary\"",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost-primary",
+            "ghost-secondary",
+            "ghost-tertiary"
+          ],
+          "description": "Sets the emphasis of both buttons.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "onZoomIn",
+          "required": false,
+          "type": "() => void",
+          "description": "Requests a step toward a closer view."
+        },
+        {
+          "name": "onZoomOut",
+          "required": false,
+          "type": "() => void",
+          "description": "Requests a step toward a wider view."
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "description": "Sets the size of both buttons.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "slider",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "description": "Shows a vertical slider between the zoom buttons."
+        },
+        {
+          "name": "sliderProps",
+          "required": false,
+          "type": "Omit<SliderProps, \"children\" | \"label\" | \"orientation\" | \"hint\" | \"errorMessage\">",
+          "description": "Configures the slider range, value, and changes when the slider is shown."
+        },
+        {
+          "name": "zoomInDisabled",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "description": "Disables the plus button at the maximum zoom level."
+        },
+        {
+          "name": "zoomInLabel",
+          "required": false,
+          "type": "string",
+          "defaultValue": "\"Zoom in\"",
+          "description": "Names the plus button."
+        },
+        {
+          "name": "zoomOutDisabled",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "description": "Disables the minus button at the minimum zoom level."
+        },
+        {
+          "name": "zoomOutLabel",
+          "required": false,
+          "type": "string",
+          "defaultValue": "\"Zoom out\"",
+          "description": "Names the minus button."
+        }
+      ],
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "CanvasOverlay",
+          "description": "Anchors zoom controls above a map or other scene."
+        },
+        {
+          "component": "Slider",
+          "description": "Provides the standalone numeric control used by the optional zoom slider."
+        }
+      ]
     }
   ],
   "diagnostics": [
@@ -5076,6 +5297,12 @@
     {
       "code": "function-or-object-prop",
       "component": "BarChart",
+      "prop": "data",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Heatmap",
       "prop": "data",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     },
@@ -5425,6 +5652,18 @@
       "code": "function-or-object-prop",
       "component": "DataTable",
       "prop": "onRowClick",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Zoom",
+      "prop": "onZoomIn",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Zoom",
+      "prop": "onZoomOut",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     }
   ]

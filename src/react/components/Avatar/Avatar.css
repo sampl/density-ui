@@ -3,6 +3,26 @@
  * values still come from Density core tokens.
  */
 
+:where(
+  [data-dn-size="2xs"],
+  [data-dn-size="xs"],
+  [data-dn-size="sm"],
+  [data-dn-size="md"]
+) {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Private spacing follows the nearest size scope. */
+  --dn-avatar-ring-gap: 0px;
+}
+
+:where(
+  [data-dn-size="lg"],
+  [data-dn-size="xl"],
+  [data-dn-size="2xl"],
+  [data-dn-size="3xl"]
+) {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Private spacing follows the nearest size scope. */
+  --dn-avatar-ring-gap: 1px;
+}
+
 .dn-base-ui-avatar {
   align-items: center;
   background: var(--dn-color-depth-1);
@@ -22,11 +42,22 @@
   width: var(--dn-size-current-height);
 }
 
+.dn-base-ui-avatar[data-dn-avatar-ring] {
+  background-clip: content-box;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Private inherited spacing. */
+  padding: var(--dn-avatar-ring-gap, 0px);
+}
+
 .dn-base-ui-avatar-image {
   display: block;
   height: 100%;
   object-fit: cover;
   width: 100%;
+}
+
+.dn-base-ui-avatar[data-dn-avatar-ring] .dn-base-ui-avatar-image {
+  border-radius: 50%;
 }
 
 .dn-base-ui-avatar-fallback {

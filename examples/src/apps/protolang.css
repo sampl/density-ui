@@ -117,41 +117,10 @@
   white-space: nowrap;
 }
 
-.protolang-calendar {
-  inline-size: 100%;
-  block-size: 3.4rem;
-}
-
-.protolang-calendar rect {
-  fill: var(--dn-color-depth-2);
-}
-
-.protolang-calendar [data-level="1"] {
-  fill: color-mix(
-    in srgb,
-    var(--dn-color-chart-series-3) 28%,
-    var(--dn-color-depth-2)
-  );
-}
-
-.protolang-calendar [data-level="2"] {
-  fill: color-mix(
-    in srgb,
-    var(--dn-color-chart-series-3) 48%,
-    var(--dn-color-depth-2)
-  );
-}
-
-.protolang-calendar [data-level="3"] {
-  fill: color-mix(
-    in srgb,
-    var(--dn-color-chart-series-3) 70%,
-    var(--dn-color-depth-2)
-  );
-}
-
-.protolang-calendar [data-level="4"] {
-  fill: var(--dn-color-chart-series-3);
+.protolang-study-months {
+  /* Align with the small, 120px-tall study heatmap's thirteen columns. */
+  inline-size: min(73.1%, 163px);
+  margin-inline: auto;
 }
 
 .protolang-flame {

@@ -16,9 +16,10 @@ import {
   ToggleGroup,
   Toolbar,
   View,
+  Zoom,
   type LegendItem,
 } from "density-ui/react";
-import { ChevronDown, Maximize, Minimize, Minus, Plus } from "lucide-react";
+import { ChevronDown, Maximize, Minimize } from "lucide-react";
 import {
   useEffect,
   useId,
@@ -62,6 +63,7 @@ function CandidateAvatar({ party }: { party: Party }) {
     <Avatar
       alt=""
       className={`election-portrait ${party}`}
+      color="currentColor"
       fallback={candidate.initials}
       size="3xl"
       src={portrait.profileSrc}
@@ -511,30 +513,15 @@ function ResultsMap({ states }: { states: StateResult[] }) {
         overlays={
           <>
             <CanvasOverlay position="bottom-right" padding={false}>
-              <View role="group" aria-label="Map zoom" padding={false} gap="xs">
-                <Button
-                  aria-label="Zoom in"
-                  title="Zoom in"
-                  emphasis="secondary"
-                  size="sm"
-                  square
-                  disabled={zoomLevel === mapZoomLevels.length - 1}
-                  onClick={() => adjustZoom(1)}
-                >
-                  <Plus size={15} aria-hidden="true" />
-                </Button>
-                <Button
-                  aria-label="Zoom out"
-                  title="Zoom out"
-                  emphasis="secondary"
-                  size="sm"
-                  square
-                  disabled={zoomLevel === 0}
-                  onClick={() => adjustZoom(-1)}
-                >
-                  <Minus size={15} aria-hidden="true" />
-                </Button>
-              </View>
+              <Zoom
+                aria-label="Map zoom"
+                emphasis="secondary"
+                size="sm"
+                zoomInDisabled={zoomLevel === mapZoomLevels.length - 1}
+                zoomOutDisabled={zoomLevel === 0}
+                onZoomIn={() => adjustZoom(1)}
+                onZoomOut={() => adjustZoom(-1)}
+              />
             </CanvasOverlay>
             <CanvasOverlay position="top-right" padding={false}>
               <Button

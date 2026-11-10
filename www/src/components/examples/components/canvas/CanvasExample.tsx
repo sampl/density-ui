@@ -1,5 +1,4 @@
-import { Button, Canvas, CanvasOverlay, Select } from "density-ui/react";
-import { Minus, Plus } from "lucide-react";
+import { Canvas, CanvasOverlay, Select, Zoom } from "density-ui/react";
 import { useId, useState } from "react";
 
 const layers = [
@@ -31,17 +30,8 @@ export default function CanvasExample() {
               onValueChange={updateLayer}
             />
           </CanvasOverlay>
-          <CanvasOverlay
-            position="bottom-right"
-            role="group"
-            aria-label="Zoom controls"
-          >
-            <Button square emphasis="ghost-primary" aria-label="Zoom in">
-              <Plus aria-hidden="true" size={16} />
-            </Button>
-            <Button square emphasis="ghost-primary" aria-label="Zoom out">
-              <Minus aria-hidden="true" size={16} />
-            </Button>
+          <CanvasOverlay position="bottom-right">
+            <Zoom emphasis="ghost-primary" />
           </CanvasOverlay>
         </>
       }

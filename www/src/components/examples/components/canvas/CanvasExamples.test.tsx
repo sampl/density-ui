@@ -10,13 +10,14 @@ describe("Canvas documentation examples", () => {
     expect(html).toMatch(
       /data-position="top-left".*?role="combobox".*?Base layer/,
     );
-    const zoomGroup = html.match(
-      /<div[^>]*aria-label="Zoom controls"[^>]*>.*?<\/div>/,
+    const zoomOverlay = html.match(
+      /<div[^>]*data-position="bottom-right"[^>]*>.*?<\/div>/,
     )?.[0];
 
-    expect(zoomGroup).toContain('data-position="bottom-right"');
-    expect(zoomGroup).toContain('data-dn-orientation="vertical"');
-    expect(zoomGroup).toMatch(/aria-label="Zoom in".*?aria-label="Zoom out"/);
+    expect(zoomOverlay).toContain("dn-base-ui-zoom");
+    expect(zoomOverlay).toMatch(
+      /aria-label="Zoom controls".*?data-dn-orientation="vertical".*?aria-label="Zoom in".*?aria-label="Zoom out"/,
+    );
     expect(html).not.toContain("dn-base-ui-map-compass");
   });
 

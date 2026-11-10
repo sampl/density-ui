@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { densitySizes } from "../../../core/index";
 import * as densityBaseUi from "../../index";
@@ -101,6 +101,195 @@ describe("charts", () => {
     expect(line).toBeTruthy();
     expect(line?.getAttribute("pathLength")).toBe("1");
   });
+
+  it.each([LineChart, AreaChart])(
+    "keeps the scrubber on the animated stroke tip until the entrance ends",
+    (Chart) => {
+      let offset = "1px";
+      let nextFrame: FrameRequestCallback | undefined;
+      const getComputedStyle = window.getComputedStyle;
+      const styleMock = vi
+        .spyOn(window, "getComputedStyle")
+        .mockImplementation((element, pseudoElement) => {
+          const style = getComputedStyle(element, pseudoElement);
+          if (element.classList.contains("dn-base-ui-chart-line-drawing")) {
+            const path = element as SVGPathElement;
+            path.getTotalLength = () => 500;
+            path.getPointAtLength = (length) =>
+              ({
+                x: (length / 500) * 434,
+                y: 102 - (length / 500) * 102,
+              }) as DOMPoint;
+            style.strokeDashoffset = offset;
+          }
+          return style;
+        });
+      const frameMock = vi
+        .spyOn(window, "requestAnimationFrame")
+        .mockImplementation((callback) => {
+          nextFrame = callback;
+          return 1;
+        });
+
+      try {
+        const { container, unmount } = render(
+          <Chart aria-label="Trend" animate data={cartesianData} />,
+        );
+        const dot = container.querySelector(".dn-base-ui-chart-scrubber")!;
+        expect(dot.getAttribute("cx")).toBe("0");
+        expect(dot.getAttribute("cy")).toBe("102");
+
+        fireEvent.mouseMove(dot.parentElement!, { clientX: 50 });
+        expect(dot.getAttribute("cx")).toBe("0");
+        expect(screen.queryByRole("status")).toBeNull();
+
+        offset = "0.5px";
+        act(() => nextFrame?.(16));
+        expect(dot.getAttribute("cx")).toBe("217");
+        expect(dot.getAttribute("cy")).toBe("51");
+
+        offset = "0px";
+        act(() => nextFrame?.(32));
+        expect(dot.getAttribute("cx")).toBe("0");
+        expect(screen.getByRole("status").textContent).toContain("2");
+
+        fireEvent.mouseLeave(dot.parentElement!);
+        expect(dot.getAttribute("cx")).toBe("434");
+        expect(dot.getAttribute("cy")).toBe("0");
+        expect(screen.queryByRole("status")).toBeNull();
+
+        unmount();
+      } finally {
+        styleMock.mockRestore();
+        frameMock.mockRestore();
+      }
+    },
+  );
+
+  it("rests on the latest point when CSS skips the entrance animation", () => {
+    const { container } = render(
+      <LineChart aria-label="Trend" animate data={cartesianData} />,
+    );
+    const dot = container.querySelector(".dn-base-ui-chart-scrubber")!;
+    expect(dot.getAttribute("cx")).toBe("434");
+    expect(dot.getAttribute("cy")).toBe("0");
+  });
+
+  it.each([LineChart, AreaChart])(
+    "defaults the scrubber on for full charts and off for sparklines",
+    (Chart) => {
+      const { container, rerender } = render(
+        <Chart aria-label="Trend" data={cartesianData} />,
+      );
+      const dot = () => container.querySelector(".dn-base-ui-chart-scrubber");
+      const latestMark = container.querySelectorAll("[data-dn-chart-mark]")[1];
+      expect(dot()?.getAttribute("cx")).toBe(latestMark?.getAttribute("cx"));
+      expect(dot()?.getAttribute("cy")).toBe(latestMark?.getAttribute("cy"));
+      const fillDiameter = () =>
+        2 * Number(dot()?.getAttribute("r")) -
+        Number(dot()?.getAttribute("stroke-width"));
+      expect(fillDiameter()).toBeGreaterThanOrEqual(8);
+      expect(fillDiameter()).toBeLessThanOrEqual(10);
+
+      rerender(
+        <Chart aria-label="Trend" data={cartesianData} scrubber={false} />,
+      );
+      expect(dot()).toBeNull();
+
+      rerender(<Chart aria-label="Trend" data={cartesianData} spark />);
+      expect(dot()).toBeNull();
+
+      rerender(
+        <Chart aria-label="Trend" data={cartesianData} scrubber spark />,
+      );
+      expect(fillDiameter()).toBeGreaterThan(0);
+      expect(fillDiameter()).toBeLessThan(8);
+    },
+  );
+
+  it.each([LineChart, AreaChart])(
+    "snaps the scrubber and tooltip to the nearest x anywhere in the plot",
+    (Chart) => {
+      const { container } = render(
+        <Chart
+          aria-label="Trend"
+          data={[
+            { label: "Earlier", x: 1, y: 2 },
+            { label: "Latest", x: 2, y: 4 },
+          ]}
+        />,
+      );
+      const dot = container.querySelector(".dn-base-ui-chart-scrubber")!;
+      const surface = dot.parentElement!.querySelector(":scope > rect")!;
+      expect(screen.queryByRole("status")).toBeNull();
+
+      fireEvent.mouseMove(surface, { clientX: 216, clientY: 200 });
+      expect(dot.getAttribute("cx")).toBe("0");
+      expect(dot.getAttribute("cy")).toBe("102");
+      expect(screen.getByRole("status").textContent).toContain("Earlier");
+      expect(screen.getByRole("status").style.left).toBe("38px");
+
+      fireEvent.mouseMove(surface, { clientX: 218, clientY: 200 });
+      expect(dot.getAttribute("cx")).toBe("434");
+      expect(dot.getAttribute("cy")).toBe("0");
+      expect(screen.getByRole("status").textContent).toContain("Latest");
+      expect(screen.getByRole("status").style.left).toBe("472px");
+
+      fireEvent.mouseLeave(surface);
+      expect(dot.getAttribute("cx")).toBe("434");
+      expect(dot.getAttribute("cy")).toBe("0");
+      expect(screen.queryByRole("status")).toBeNull();
+    },
+  );
+
+  it("uses pointer height to choose between observations at the same x", () => {
+    const { container } = render(
+      <LineChart
+        aria-label="Trend"
+        data={[
+          { x: 1, y: 2 },
+          { x: 1, y: 4 },
+        ]}
+      />,
+    );
+    const dot = container.querySelector(".dn-base-ui-chart-scrubber")!;
+    fireEvent.mouseMove(dot.parentElement!, { clientX: 215, clientY: 60 });
+    expect(dot.getAttribute("cx")).toBe("217");
+    expect(dot.getAttribute("cy")).toBe("102");
+  });
+
+  it.each([LineChart, AreaChart])(
+    "keeps plot-wide tooltips available with the scrubber disabled",
+    (Chart) => {
+      const { container } = render(
+        <Chart aria-label="Trend" data={cartesianData} scrubber={false} />,
+      );
+      const surface = container.querySelector("svg g > rect")!;
+      expect(container.querySelector(".dn-base-ui-chart-scrubber")).toBeNull();
+
+      fireEvent.mouseMove(surface, { clientX: 50, clientY: 200 });
+      expect(screen.getByRole("status").textContent).toContain("2");
+      fireEvent.mouseLeave(surface);
+      expect(screen.queryByRole("status")).toBeNull();
+    },
+  );
+
+  it.each([LineChart, AreaChart])(
+    "can disable pointer and keyboard tooltips without disabling the scrubber",
+    (Chart) => {
+      const { container } = render(
+        <Chart aria-label="Trend" data={cartesianData} tooltip={false} />,
+      );
+      const dot = container.querySelector(".dn-base-ui-chart-scrubber")!;
+      fireEvent.mouseMove(dot.parentElement!, { clientX: 50, clientY: 200 });
+      expect(dot.getAttribute("cx")).toBe("0");
+      expect(screen.queryByRole("status")).toBeNull();
+
+      fireEvent.mouseLeave(dot.parentElement!);
+      fireEvent.focus(screen.getByLabelText("1: 2"));
+      expect(screen.queryByRole("status")).toBeNull();
+    },
+  );
 
   it.each([
     ["bar", <BarChart aria-label="Bar" animate data={valueData} />],
@@ -283,6 +472,17 @@ describe("charts", () => {
     );
   });
 
+  it("outlines the scrubber in the surrounding Density surface color", () => {
+    const chartCss = readFileSync(
+      "./src/react/charts/shared/Chart.css",
+      "utf8",
+    );
+
+    expect(chartCss).toMatch(
+      /\.dn-base-ui-chart-scrubber\s*\{[^}]*stroke: var\(--dn-color-depth-current, var\(--dn-color-depth-0\)\);/s,
+    );
+  });
+
   it("uses reduced-motion-safe chart animation timings", () => {
     const chartCss = readFileSync(
       "./src/react/charts/shared/Chart.css",
@@ -334,7 +534,7 @@ describe("charts", () => {
     expect(value?.closest("[data-dn-stat-value-group]")).toBeTruthy();
   });
 
-  it("keeps line chart data available through keyboard tooltips without visible dots", () => {
+  it("keeps line chart data available through keyboard tooltips", () => {
     render(<LineChart aria-label="Line" data={cartesianData} />);
     fireEvent.focus(screen.getByLabelText("1: 2"));
     expect(screen.getByRole("status").textContent).toContain("2");

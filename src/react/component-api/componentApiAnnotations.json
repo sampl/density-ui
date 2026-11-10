@@ -210,6 +210,10 @@
   },
   "Avatar": {
     "props": {
+      "color": {
+        "description": "Density status color (destructive, warning, or success) or CSS color for the ring around the image or fallback initials.",
+        "renderedAs": { "kind": "style", "name": "border-color" }
+      },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
     },
     "requirements": { "props": { "size": ["renderedAs"] } }
@@ -275,6 +279,52 @@
       {
         "component": "Tree",
         "description": "Shows a navigable hierarchy instead of a single path through it."
+      }
+    ]
+  },
+  "Zoom": {
+    "props": {
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" },
+        "description": "Sets the emphasis of both buttons."
+      },
+      "size": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-size" },
+        "description": "Sets the size of both buttons."
+      },
+      "slider": {
+        "description": "Shows a vertical slider between the zoom buttons."
+      },
+      "sliderProps": {
+        "description": "Configures the slider range, value, and changes when the slider is shown."
+      },
+      "onZoomIn": {
+        "description": "Requests a step toward a closer view."
+      },
+      "onZoomOut": {
+        "description": "Requests a step toward a wider view."
+      },
+      "zoomInDisabled": {
+        "description": "Disables the plus button at the maximum zoom level."
+      },
+      "zoomOutDisabled": {
+        "description": "Disables the minus button at the minimum zoom level."
+      },
+      "zoomInLabel": {
+        "description": "Names the plus button."
+      },
+      "zoomOutLabel": {
+        "description": "Names the minus button."
+      }
+    },
+    "relatedComponents": [
+      {
+        "component": "CanvasOverlay",
+        "description": "Anchors zoom controls above a map or other scene."
+      },
+      {
+        "component": "Slider",
+        "description": "Provides the standalone numeric control used by the optional zoom slider."
       }
     ]
   },
@@ -1837,6 +1887,15 @@
     ]
   },
   "AreaChart": {
+    "props": {
+      "scrubber": {
+        "description": "Shows a dot that snaps to the data point nearest the pointer's x-position and rests on the latest point. Defaults on for full charts and off for sparklines."
+      },
+      "tooltip": {
+        "defaultValue": "true",
+        "description": "Shows the nearest point on plot hover or the focused point on keyboard focus, independently of the scrubber."
+      }
+    },
     "relatedComponents": [
       {
         "component": "LineChart",
@@ -1904,6 +1963,29 @@
       }
     ]
   },
+  "Heatmap": {
+    "props": {
+      "color": {
+        "description": "Sets the default cell color. Uses the first chart color in the active theme when omitted. A data item can override its own color."
+      },
+      "size": {
+        "description": "Sets label size and scales the plotted grid, including the squares and the gaps between them."
+      },
+      "spark": {
+        "description": "Uses a compact 48-pixel chart body and hides the heading."
+      }
+    },
+    "relatedComponents": [
+      {
+        "component": "BarChart",
+        "description": "Compares values across one set of categories with bars."
+      },
+      {
+        "component": "ScatterPlot",
+        "description": "Positions points on numeric axes instead of coloring cells in a grid."
+      }
+    ]
+  },
   "Histogram": {
     "relatedComponents": [
       {
@@ -1917,6 +1999,15 @@
     ]
   },
   "LineChart": {
+    "props": {
+      "scrubber": {
+        "description": "Shows a dot that snaps to the data point nearest the pointer's x-position and rests on the latest point. Defaults on for full charts and off for sparklines."
+      },
+      "tooltip": {
+        "defaultValue": "true",
+        "description": "Shows the nearest point on plot hover or the focused point on keyboard focus, independently of the scrubber."
+      }
+    },
     "relatedComponents": [
       {
         "component": "AreaChart",

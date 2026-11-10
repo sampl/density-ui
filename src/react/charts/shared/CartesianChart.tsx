@@ -2,9 +2,10 @@ import * as React from "react";
 import { area, line } from "d3";
 import { ChartAxes } from "./ChartAxes";
 import { CHART_WIDTH, ChartFrame, SPARK_HEIGHT } from "./ChartFrame";
+import { ChartPlot } from "./ChartPlot";
 import { ChartTooltip, useChartTooltip } from "./ChartTooltip";
 import { getCartesianXScale, getYScale } from "./chartScales";
-import type { CartesianChartProps, ChartAnimationProps } from "./chartTypes";
+import type { TrendChartProps } from "./chartTypes";
 
 const MARGIN = { bottom: 28, left: 38, right: 8, top: 8 };
 type CartesianKind = "area" | "line" | "scatter";
@@ -13,11 +14,18 @@ export function CartesianChart({
   data,
   animate: shouldAnimate = false,
   kind,
+  scrubber,
+  tooltip: shouldShowTooltip = true,
   yDomain: yDomainProp,
   ...props
-}: CartesianChartProps & ChartAnimationProps & { kind: CartesianKind }) {
+}: TrendChartProps & { kind: CartesianKind }) {
   const areaGradientId = React.useId().replace(/:/g, "");
+  const lineRef = React.useRef<SVGPathElement>(null);
+  const [hoveredPoint, setHoveredPoint] = React.useState<number>();
+  const [focusedPoint, setFocusedPoint] = React.useState<number>();
   const spark = props.spark ?? false;
+  const isTrendChart = kind !== "scatter";
+  const showScrubber = isTrendChart && (scrubber ?? !spark);
   const densitySize = props["size"];
   const emphasis = props.emphasis;
   // Spark charts are tiny trend indicators; a zero baseline flattens most of
@@ -65,6 +73,7 @@ export function CartesianChart({
           plotHeight,
           yDomain,
         )!;
+        const plotLeft = spark ? 0 : MARGIN.left;
         const plotTop = spark ? 0 : MARGIN.top;
         const x = (datum: (typeof data)[number]) => {
           const value = xScale(datum.x as never);
@@ -79,7 +88,18 @@ export function CartesianChart({
           .x(x)
           .y0(yScale(yDomain === "data" ? yScale.domain()[0] : 0))
           .y1((datum) => yScale(datum.y))(data);
-        return (
+        const activeIndex = hoveredPoint ?? focusedPoint;
+        const activeDatum =
+          activeIndex === undefined ? undefined : data[activeIndex];
+        const trendTooltip =
+          shouldShowTooltip && activeDatum
+            ? {
+                ...getTooltipValue(activeDatum),
+                x: plotLeft + x(activeDatum),
+                y: plotTop + yScale(activeDatum.y),
+              }
+            : null;
+        const svg = (
           <svg
             aria-label={props["aria-label"]}
             className="dn-base-ui-chart-svg"
@@ -110,8 +130,21 @@ export function CartesianChart({
                 </linearGradient>
               </defs>
             ) : null}
-            <g
-              transform={`translate(${spark ? 0 : MARGIN.left}, ${spark ? 0 : MARGIN.top})`}
+            <ChartPlot
+              drawingLineRef={
+                showScrubber && shouldAnimate ? lineRef : undefined
+              }
+              height={plotHeight}
+              left={plotLeft}
+              onHoveredPointChange={isTrendChart ? setHoveredPoint : undefined}
+              points={
+                isTrendChart && (showScrubber || shouldShowTooltip)
+                  ? data.map((datum) => [x(datum), yScale(datum.y)])
+                  : undefined
+              }
+              showScrubber={showScrubber}
+              top={plotTop}
+              width={plotWidth}
             >
               {!spark ? (
                 <ChartAxes
@@ -133,6 +166,7 @@ export function CartesianChart({
                     />
                   ) : null}
                   <path
+                    ref={lineRef}
                     className={
                       shouldAnimate
                         ? "dn-base-ui-chart-line dn-base-ui-chart-line-drawing"
@@ -154,18 +188,38 @@ export function CartesianChart({
                   r={kind === "scatter" ? 4 : 8}
                   role="img"
                   tabIndex={0}
-                  onBlur={hideTooltip}
+                  onBlur={
+                    isTrendChart
+                      ? () => setFocusedPoint(undefined)
+                      : hideTooltip
+                  }
                   onFocus={(event) =>
-                    showTooltip(getTooltipValue(datum), event)
+                    isTrendChart
+                      ? setFocusedPoint(index)
+                      : showTooltip(getTooltipValue(datum), event)
                   }
-                  onMouseEnter={(event) =>
-                    showTooltip(getTooltipValue(datum), event)
+                  onMouseEnter={
+                    isTrendChart
+                      ? undefined
+                      : (event) => showTooltip(getTooltipValue(datum), event)
                   }
-                  onMouseLeave={hideTooltip}
+                  onMouseLeave={isTrendChart ? undefined : hideTooltip}
                 />
               ))}
-            </g>
+            </ChartPlot>
           </svg>
+        );
+        return isTrendChart ? (
+          <div className="dn-base-ui-chart-trend-plot">
+            {svg}
+            <ChartTooltip
+              densitySize={densitySize}
+              emphasis={emphasis}
+              tooltip={trendTooltip}
+            />
+          </div>
+        ) : (
+          svg
         );
       }}
     >

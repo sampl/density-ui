@@ -69,4 +69,6 @@ export type CartesianChartProps = ChartProps & {
   /** Whether the y-axis includes zero or zooms to the padded data range. */
   yDomain?: CartesianChartYDomain;
 };
+export type TrendChartProps = CartesianChartProps &
+  ChartAnimationProps & { scrubber?: boolean; tooltip?: boolean };
 export type ValueChartProps = ChartProps & { data: ValueChartDatum[] };

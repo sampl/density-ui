@@ -203,11 +203,8 @@ export default function ExampleBrowser() {
           data-dn-color-mode={mode}
           data-dn-theme={theme}
         >
-          <ExamplePreviewFrame
-            key={selectedExample.id}
-            controls={frameControls}
-          >
-            <SelectedExample />
+          <ExamplePreviewFrame controls={frameControls}>
+            <SelectedExample key={selectedExample.id} />
           </ExamplePreviewFrame>
         </section>
       </div>

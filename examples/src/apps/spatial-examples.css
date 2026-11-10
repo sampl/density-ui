@@ -13,9 +13,6 @@
 .map-example-sidebar .dn-base-ui-timeline-detail {
   white-space: normal;
 }
-.map-example-zoom .map-example-zoom-slider {
-  height: 5rem;
-}
 .map-example-scene {
   position: absolute;
   width: 100%;

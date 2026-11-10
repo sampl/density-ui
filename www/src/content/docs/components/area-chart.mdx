@@ -11,9 +11,11 @@ import AreaChartEmphasisExample from "@/components/examples/components/area-char
 import AreaChartExample from "@/components/examples/components/area-chart/AreaChartExample";
 import AreaChartHeightExample from "@/components/examples/components/area-chart/AreaChartHeightExample";
 import AreaChartPaddingExample from "@/components/examples/components/area-chart/AreaChartPaddingExample";
+import AreaChartScrubberExample from "@/components/examples/components/area-chart/AreaChartScrubberExample";
 import AreaChartSizeExample from "@/components/examples/components/area-chart/AreaChartSizeExample";
 import AreaChartSparkExample from "@/components/examples/components/area-chart/AreaChartSparkExample";
 import AreaChartTitleExample from "@/components/examples/components/area-chart/AreaChartTitleExample";
+import AreaChartTooltipExample from "@/components/examples/components/area-chart/AreaChartTooltipExample";
 import AreaChartYDomainExample from "@/components/examples/components/area-chart/AreaChartYDomainExample";
 import areaChartColorExampleCode from "@/components/examples/components/area-chart/AreaChartColorExample.tsx?raw";
 import areaChartAnimateExampleCode from "@/components/examples/components/area-chart/AreaChartAnimateExample.tsx?raw";
@@ -21,9 +23,11 @@ import areaChartEmphasisExampleCode from "@/components/examples/components/area-
 import areaChartExampleCode from "@/components/examples/components/area-chart/AreaChartExample.tsx?raw";
 import areaChartHeightExampleCode from "@/components/examples/components/area-chart/AreaChartHeightExample.tsx?raw";
 import areaChartPaddingExampleCode from "@/components/examples/components/area-chart/AreaChartPaddingExample.tsx?raw";
+import areaChartScrubberExampleCode from "@/components/examples/components/area-chart/AreaChartScrubberExample.tsx?raw";
 import areaChartSizeExampleCode from "@/components/examples/components/area-chart/AreaChartSizeExample.tsx?raw";
 import areaChartSparkExampleCode from "@/components/examples/components/area-chart/AreaChartSparkExample.tsx?raw";
 import areaChartTitleExampleCode from "@/components/examples/components/area-chart/AreaChartTitleExample.tsx?raw";
+import areaChartTooltipExampleCode from "@/components/examples/components/area-chart/AreaChartTooltipExample.tsx?raw";
 import areaChartYDomainExampleCode from "@/components/examples/components/area-chart/AreaChartYDomainExample.tsx?raw";
 
 import DocsTabs from "../../../components/docs/DocsTabs.astro";
@@ -45,13 +49,33 @@ AreaChart fills the area between an ordered series and its baseline, fading from
 
 ## Animate
 
-Set `animate` to progressively draw the area chart's trend line from start to end when it mounts. It defaults to `false` and respects reduced-motion preferences.
+Set `animate` to progressively draw the area chart's trend line from start to end when it mounts. The scrubber follows the tip as it draws. Animation defaults to `false` and respects reduced-motion preferences.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <AreaChartAnimateExample client:load />
 </InteractiveExampleWrapper>
 
 <CodeBlock code={areaChartAnimateExampleCode} />
+
+## Scrubber
+
+The scrubber dot snaps to the data point nearest the pointer horizontally and returns to the last point when the pointer leaves the plot. The dot scales with the chart. Set `scrubber` to override the default, which is on for full charts and off for sparklines.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AreaChartScrubberExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={areaChartScrubberExampleCode} />
+
+## Tooltip
+
+Tooltips show the data point nearest the pointer horizontally anywhere in the plot, or the currently focused point when navigating with the keyboard. They work with either scrubber setting. Set `tooltip={false}` to hide them.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <AreaChartTooltipExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={areaChartTooltipExampleCode} />
 
 ## Y-axis domain
 

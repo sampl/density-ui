@@ -396,6 +396,21 @@
     }
   },
   {
+    "id": "heatmap",
+    "name": "Heatmap",
+    "category": "Charts",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/heatmap/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
     "id": "histogram",
     "name": "Histogram",
     "category": "Charts",
@@ -510,6 +525,22 @@
     "category": "Maps",
     "status": "built",
     "densityDocsUrl": "/docs/components/map-scale/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "zoom",
+    "aliases": ["magnification", "map controls"],
+    "name": "Zoom",
+    "category": "Maps",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/zoom/",
     "external": {
       "shadcn": null,
       "baseUi": null,

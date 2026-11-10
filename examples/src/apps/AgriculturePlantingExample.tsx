@@ -19,6 +19,7 @@ import {
   Tabs,
   Text,
   View,
+  Zoom,
 } from "density-ui/react";
 import {
   ArrowLeft,
@@ -27,8 +28,6 @@ import {
   ExternalLink,
   Layers,
   Maximize2,
-  Minus,
-  Plus,
   Satellite,
   Settings2,
   Sprout,
@@ -762,22 +761,7 @@ export default function AgriculturePlantingExample() {
                 </CanvasOverlay>
                 <CanvasOverlay position="bottom-right" padding>
                   <View padding={false} gap="sm">
-                    <Button
-                      square
-                      size="xl"
-                      emphasis="secondary"
-                      aria-label="Zoom in"
-                    >
-                      <Plus size={24} />
-                    </Button>
-                    <Button
-                      square
-                      size="xl"
-                      emphasis="secondary"
-                      aria-label="Zoom out"
-                    >
-                      <Minus size={24} />
-                    </Button>
+                    <Zoom size="xl" emphasis="secondary" />
                     <Button
                       square
                       size="xl"

@@ -262,9 +262,21 @@ test("keeps Resume lesson in the greeting and separates the skill meter from stu
     ),
   ).toBeTruthy();
   const history = within(screen.getByRole("region", { name: "Study history" }));
+  const heatmap = history.getByRole("img", {
+    name: "Study frequency over 90 days",
+  });
+  const studyDays = heatmap.querySelectorAll('[data-dn-chart-mark="heatmap"]');
+  expect(studyDays).toHaveLength(90);
   expect(
-    history.getByRole("img", { name: "Study frequency over 90 days" }),
-  ).toBeTruthy();
+    new Set(Array.from(studyDays, (day) => day.getAttribute("x"))).size,
+  ).toBe(13);
+  expect(
+    new Set(Array.from(studyDays, (day) => day.getAttribute("y"))).size,
+  ).toBe(7);
+  const heatmapFrame = heatmap.closest("[data-dn-chart-color]");
+  expect(heatmapFrame?.getAttribute("data-dn-chart-color")).toBe("chart-1");
+  expect(heatmapFrame?.getAttribute("data-dn-size")).toBe("sm");
+  expect(heatmap.querySelector("[data-dn-chart-color]")).toBeNull();
   expect(history.queryByText("12")).toBeNull();
 
   const skills = within(screen.getByRole("region", { name: "Skill balance" }));

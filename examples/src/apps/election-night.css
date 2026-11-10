@@ -133,7 +133,6 @@
   inline-size: 51px;
   block-size: 51px;
   flex: 0 0 auto;
-  border: 2px solid currentColor;
 }
 
 .election-app .democratic {

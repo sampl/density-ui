@@ -16,6 +16,7 @@ type ChartFrameProps = Omit<ChartProps, "children"> & {
   children?: React.ReactNode;
   emptyMessage?: string;
   renderChart?: (dimensions: ChartDimensions) => React.ReactNode;
+  sparkHeight?: number;
 };
 
 const useIsomorphicLayoutEffect =
@@ -59,6 +60,7 @@ export function ChartFrame({
   padding = true,
   renderChart,
   spark = false,
+  sparkHeight = SPARK_HEIGHT,
   style,
   title,
   subtitle,
@@ -66,7 +68,7 @@ export function ChartFrame({
   childrenEnd,
   ...props
 }: ChartFrameProps) {
-  const chartHeight = spark ? SPARK_HEIGHT : height;
+  const chartHeight = spark ? sparkHeight : height;
   const { dimensions, frameRef, hasMeasured } = useChartDimensions(chartHeight);
   return (
     <div

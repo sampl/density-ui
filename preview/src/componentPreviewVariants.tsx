@@ -12,11 +12,12 @@ import {
   type TreeProps,
 } from "density-ui/react";
 import { componentApiMetadata } from "density-ui/react/component-api";
-import { densityDepths } from "density-ui/core";
+import { densityColors, densityDepths } from "density-ui/core";
 import getComponentDefaultProps, {
   selectionItems,
 } from "./componentDefaultProps";
 import { builtComponents } from "./componentIndex";
+import { coloredActivityCells } from "../../www/src/components/examples/components/heatmap/HeatmapExample";
 
 type DocumentedProp = {
   name: string;
@@ -290,6 +291,17 @@ export function getComponentPreviewVariantRows(
   const rows: ComponentPreviewVariantRow[] = [
     { label: "Default", values: [{ label: "Default", props: {} }] },
   ];
+  if (id === "zoom")
+    rows.push({
+      label: "slider",
+      values: [
+        { label: "Buttons only", props: { slider: false } },
+        {
+          label: "With slider",
+          props: { slider: true, sliderProps: { defaultValue: 50 } },
+        },
+      ],
+    });
   if (id === "empty-state" || id === "error-state")
     rows.push(
       {
@@ -518,18 +530,39 @@ export function getComponentPreviewVariantRows(
   const textContentRow = getTextContentRow(id);
   if (textContentRow) rows.push(textContentRow);
   if (id === "avatar") {
-    rows.push({
-      label: "Content",
-      values: [
-        { label: "No initials", props: { fallback: "" } },
-        { label: "One initial", props: { fallback: "S" } },
-        { label: "Many initials", props: { fallback: "SPL" } },
-        {
-          label: "Photo source",
-          props: { fallback: "S", src: "/avatar.webp" },
-        },
-      ],
-    });
+    rows.push(
+      {
+        label: "Content",
+        values: [
+          { label: "No initials", props: { fallback: "" } },
+          { label: "One initial", props: { fallback: "S" } },
+          { label: "Many initials", props: { fallback: "SPL" } },
+          {
+            label: "Photo source",
+            props: { fallback: "S", src: "/avatar.webp" },
+          },
+        ],
+      },
+      {
+        label: "Custom border color",
+        values: (["md", "lg"] as const).map((size) => ({
+          label:
+            size === "md" ? "Medium, flush ring" : "Large, ring with a gap",
+          props: {
+            size,
+            src: "/avatar.webp",
+            color: "var(--dn-color-chart-series-1)",
+          },
+        })),
+      },
+      {
+        label: "Semantic border color",
+        values: densityColors.map((color) => ({
+          label: color[0].toUpperCase() + color.slice(1),
+          props: { color },
+        })),
+      },
+    );
   }
   if (id === "badge") {
     rows.push({
@@ -985,6 +1018,7 @@ export function getComponentPreviewVariantRows(
     [
       "area-chart",
       "bar-chart",
+      "heatmap",
       "histogram",
       "line-chart",
       "pie-chart",
@@ -994,6 +1028,29 @@ export function getComponentPreviewVariantRows(
     rows.push({
       label: "Chart presentation",
       values: [{ label: "Compact", props: { size: "sm", spark: true } }],
+    });
+  if (id === "area-chart" || id === "line-chart")
+    rows.push({
+      label: "scrubber",
+      values: [
+        { label: "Full chart without a dot", props: { scrubber: false } },
+        {
+          label: "Sparkline with a dot",
+          props: { scrubber: true, spark: true },
+        },
+      ],
+    });
+  if (id === "heatmap")
+    rows.push({
+      label: "Color modes",
+      values: [
+        { label: "Default color", props: {} },
+        { label: "Chart-wide color", props: { color: "chart-3" } },
+        {
+          label: "Individual cell colors",
+          props: { data: coloredActivityCells },
+        },
+      ],
     });
   if (
     [

@@ -38,9 +38,15 @@
 .dn-base-ui-chart-axis {
   stroke: var(--dn-color-chart-axis);
 }
+.dn-base-ui-chart-mark,
+.dn-base-ui-chart-scrubber {
+  fill: var(--dn-chart-color, var(--dn-color-chart-series-1));
+}
+.dn-base-ui-chart-trend-plot {
+  position: relative;
+}
 .dn-base-ui-chart-mark {
   cursor: default;
-  fill: var(--dn-chart-color, var(--dn-color-chart-series-1));
   outline: none;
   stroke: none;
 }
@@ -61,6 +67,10 @@
   fill: none;
   stroke: var(--dn-chart-color, var(--dn-color-chart-series-1));
   stroke-width: 1.5;
+}
+.dn-base-ui-chart-scrubber {
+  pointer-events: none;
+  stroke: var(--dn-color-depth-current, var(--dn-color-depth-0));
 }
 .dn-base-ui-chart-area {
   stroke: none;
@@ -110,30 +120,57 @@
   transform: translate(-50%, calc(-100% - 6px));
   white-space: nowrap;
 }
-.dn-base-ui-chart[data-dn-chart-color="chart-1"] {
+:is(
+  .dn-base-ui-chart,
+  .dn-base-ui-heatmap-cell
+)[data-dn-chart-color="chart-1"] {
   --dn-chart-color: var(--dn-color-chart-series-1);
 }
-.dn-base-ui-chart[data-dn-chart-color="chart-2"] {
+:is(
+  .dn-base-ui-chart,
+  .dn-base-ui-heatmap-cell
+)[data-dn-chart-color="chart-2"] {
   --dn-chart-color: var(--dn-color-chart-series-2);
 }
-.dn-base-ui-chart[data-dn-chart-color="chart-3"] {
+:is(
+  .dn-base-ui-chart,
+  .dn-base-ui-heatmap-cell
+)[data-dn-chart-color="chart-3"] {
   --dn-chart-color: var(--dn-color-chart-series-3);
 }
-.dn-base-ui-chart[data-dn-chart-color="chart-4"] {
+:is(
+  .dn-base-ui-chart,
+  .dn-base-ui-heatmap-cell
+)[data-dn-chart-color="chart-4"] {
   --dn-chart-color: var(--dn-color-chart-series-4);
 }
-.dn-base-ui-chart[data-dn-chart-color="chart-5"] {
+:is(
+  .dn-base-ui-chart,
+  .dn-base-ui-heatmap-cell
+)[data-dn-chart-color="chart-5"] {
   --dn-chart-color: var(--dn-color-chart-series-5);
 }
-.dn-base-ui-chart[data-dn-chart-color="chart-6"] {
+:is(
+  .dn-base-ui-chart,
+  .dn-base-ui-heatmap-cell
+)[data-dn-chart-color="chart-6"] {
   --dn-chart-color: var(--dn-color-chart-series-6);
 }
-.dn-base-ui-chart[data-dn-chart-color="positive"] {
+:is(
+  .dn-base-ui-chart,
+  .dn-base-ui-heatmap-cell
+)[data-dn-chart-color="positive"] {
   --dn-chart-color: var(--dn-color-chart-positive);
 }
-.dn-base-ui-chart[data-dn-chart-color="negative"] {
+:is(
+  .dn-base-ui-chart,
+  .dn-base-ui-heatmap-cell
+)[data-dn-chart-color="negative"] {
   --dn-chart-color: var(--dn-color-chart-negative);
 }
-.dn-base-ui-chart[data-dn-chart-color="neutral"] {
+:is(
+  .dn-base-ui-chart,
+  .dn-base-ui-heatmap-cell
+)[data-dn-chart-color="neutral"] {
   --dn-chart-color: var(--dn-color-chart-label);
 }

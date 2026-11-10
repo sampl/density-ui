@@ -34,6 +34,7 @@ import {
   Field,
   FormActions,
   Heading,
+  Heatmap,
   Histogram,
   Input,
   Indicator,
@@ -78,6 +79,7 @@ import {
   Tree,
   View,
   Window,
+  Zoom,
 } from "density-ui/react";
 
 /** Maps every gallery route to the public component it previews. */
@@ -116,6 +118,7 @@ export const componentPreviewRegistry: Record<string, React.ElementType> = {
   field: Field,
   "form-actions": FormActions,
   heading: Heading,
+  heatmap: Heatmap,
   histogram: Histogram,
   input: Input,
   text: Text,
@@ -159,6 +162,7 @@ export const componentPreviewRegistry: Record<string, React.ElementType> = {
   tree: Tree,
   view: View,
   window: Window,
+  zoom: Zoom,
 };
 
 export const registeredComponentIds = Object.keys(componentPreviewRegistry);

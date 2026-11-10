@@ -35,7 +35,7 @@ It is not the internal component-preview dashboard.
 - **Documentation** (`/docs/`) has Introduction, Tools, Components, and Advanced navigation, including a mobile current-page drawer with text filtering and a Cmd/Ctrl-K title-and-summary search palette from the shared header. Docs pages use link cards with optional embedded media, subtitles, body text, and icons for component previews and introduction links; previous/next navigation uses compact chevron links.
 - **Introduction** (`/docs/`) is a short documentation landing page with links to What's in the box, Key concepts, Installation, and Configuration, in that order.
 - **What's in the box** (`/docs/introduction/whats-in-the-box/`) explains the component library, AI tooling, advanced Density core, and full app examples, with a link to the examples gallery and an embedded Trading terminal.
-- **Key concepts** (`/docs/introduction/key-concepts/`) introduces visual hierarchy, data visualization, size, color, depth, and emphasis, then closes with a visual debug mode example and a link to the full debugger guide.
+- **Key concepts** (`/docs/introduction/key-concepts/`) introduces visual hierarchy, then shows emphasis, depth, size, color, data visualization, and visual debug mode in that order.
 - **Blog** (`/blog/`) contains draft and published long-form posts about dense user-interface design.
 - **Installation** (`/docs/introduction/installation/`) walks users through downloading a verified GitHub Actions artifact, installing it, and checking their setup.
 - **Configuration** (`/docs/introduction/configuration/`) explains scoped Density CSS property customization, links to the complete theme reference, and covers explicit built-in theme loading and complete-theme validation.
@@ -47,6 +47,7 @@ It is not the internal component-preview dashboard.
 
 ## Examples and previews
 
+- The Key concepts color demo compares the default and semantic colors in a single table, with the same component samples in each row.
 - DataTable documents controlled selection, raw-value sorting, automatic and explicit page sizing, semantic colors, custom row actions, and loading, empty, and error states. View documents explicit loading, empty, and error props; ErrorState and EmptyState are also standalone components with caller-owned actions.
 
 - Button and Select document `showChevron` with visible and hidden examples; their defaults are `false` and `true`, respectively.
@@ -58,11 +59,13 @@ It is not the internal component-preview dashboard.
 - Component demos live in a kebab-case folder named for their documented component, while reusable chart data lives in `components/charts`.
 - DropdownMenu documents actions, native links, nested menus, row slots, semantic colors, and placement. Its rows share visual conventions and slot names with ContextMenu and Command.
 - Badge docs compare leading, trailing, both, and no icons in one example, with a separate accessible icon-only example. The internal preview also shows these patterns. Slot icons scale with the badge; a single slot without main content becomes circular unless dismissal is enabled.
+- Avatar docs compare the three semantic ring colors at a size that shows the gap between the avatar and the ring.
 - Checkbox, CheckboxGroup, RadioGroup, CheckboxCards, and RadioCards document wrapping subtitles below the main option text with smaller, lower-contrast styling.
 - CheckboxCards and RadioCards document built-in titles and subtitles, custom content, optional indicators, row counts, gap, depth, size, and field wrappers. Their default indicators are hidden; the standard CheckboxGroup and RadioGroup pages link to these separate card components.
 - Card examples use mutually exclusive built-in title/subtitle and custom content modes. Custom content includes icons and supplies its own layout and text styling so it is visibly distinct from the built-in treatment. CheckboxCards custom content places large icons above the text.
 - Marquee documents continuous horizontal motion, speed in pixels per second, hover and focus pausing, and stationary horizontal scrolling for reduced motion. The internal preview compares slow, fast, and stopped speeds.
 - ScrollArea orientation examples show optional short surface fades at overflowing edges. Each fade disappears at its endpoint, and its depth matches the surrounding preview surface.
+- Zoom documents the joined button pair, an optional vertical slider, and independently disabled buttons at the zoom limits.
 - Canvas opens with a layer selector at the upper left and grouped zoom controls at the lower right of a dotted surface. Its overlay demo shows a button at all nine positions.
 - CameraPreview documents inline captions, opt-in hover zoom, and caption slots for caller-owned status or actions. It appears in the component catalog and the internal preview.
 - Examples use `View` for layout and surfaces. View docs show themed surfaces, scrolling, and a composed Close control.
@@ -135,6 +138,7 @@ Indicators provide decorative dot or swatch markers for compact status UI. Legen
 - Progress demos use partial determinate values with a single indeterminate example; depth surfaces provide both background and readable default text color.
 - MeterLinear and MeterRadial document measurements separately from task Progress. Examples cover horizontal and vertical bars, equal blocks, rings and partial arcs, optional value text, and overflow. Radial examples use Stat for custom numeric center content and a vertical Legend for stacked quantities. Scalar color examples use the theme’s chart palette. Stacked sections have small visual gaps. Partial arcs use a sweep angle and a symmetric bottom opening. Callers connect legends as accessible descriptions; neither meter generates a legend.
 - Chart demos use deterministic generated data, with generators kept beside their examples so the data remains reproducible.
+- Heatmap documentation uses a seven-row study grid for the default, color, and size examples and one row for the spark example. Both use fourteen columns.
 
 - Style and View docs describe Density size and emphasis scopes: ancestor `data-dn-size` and `data-dn-emphasis` values apply to size-aware components and clickable or typable descendants in the same light DOM, while explicit child attributes override the scope.
 - Ghost-secondary and ghost-tertiary keep ghost-primary clickable treatment while using secondary and tertiary foreground colors.

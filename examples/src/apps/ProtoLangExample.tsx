@@ -4,6 +4,7 @@ import {
   Badge,
   Button,
   ChatInput,
+  Heatmap,
   Input,
   Legend,
   LineChart,
@@ -128,6 +129,15 @@ const studyWeeks = [
   [2, 4, 1, 3, 2, 4],
 ];
 
+const studyHistory = studyWeeks.flatMap((week, column) =>
+  week.map((value, row) => ({
+    row,
+    column,
+    value,
+    label: `Week ${column + 1}, day ${row + 1}`,
+  })),
+);
+
 const skills = [
   { label: "Reading", value: 78, color: "chart-1" },
   { label: "Listening", value: 69, color: "chart-2" },
@@ -236,28 +246,20 @@ function StudyHistory() {
       gap="sm"
     >
       <PanelTitle title="Study history" />
-      <svg
-        className="protolang-calendar"
-        viewBox="0 0 253 52"
-        preserveAspectRatio="xMidYMid meet"
-        role="img"
+      <Heatmap
         aria-label="Study frequency over 90 days"
+        data={studyHistory}
+        height={120}
+        maxValue={4}
+        padding={false}
+        size="sm"
+      />
+      <View
+        className="protolang-study-months"
+        orientation="horizontal"
+        justify="between"
+        padding={false}
       >
-        {studyWeeks.flatMap((week, weekIndex) =>
-          week.map((level, dayIndex) => (
-            <rect
-              key={weekIndex * 7 + dayIndex}
-              x={weekIndex * 19.5}
-              y={dayIndex * 7.5}
-              width="15"
-              height="5.5"
-              rx="1"
-              data-level={level}
-            />
-          )),
-        )}
-      </svg>
-      <View orientation="horizontal" justify="between" padding={false}>
         <Text size="2xs" emphasis="ghost-tertiary">
           Aug
         </Text>

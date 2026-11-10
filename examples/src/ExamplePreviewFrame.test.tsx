@@ -143,35 +143,46 @@ test("keyboard resizing is independent and reset restores the fitted frame", asy
   expect(screen.getByText("Code editor content")).toBeTruthy();
 });
 
-test("public and secret examples all get a fitted frame and reset on selection", async () => {
+test("switching examples keeps the preview dimensions and zoom", async () => {
   const user = userEvent.setup();
-  window.history.replaceState(null, "", "/");
-  render(<ExampleBrowser />);
+  renderPreview();
   const toolbar = within(
     screen.getByRole("toolbar", { name: "Example controls" }),
   );
   const sidebar = within(
     screen.getByRole("complementary", { name: "Examples" }),
   );
+  const scale = toolbar.getByRole<HTMLSelectElement>("combobox", {
+    name: "Scale",
+  });
+  const corner = screen.getByTestId("preview-resize-corner");
 
-  for (const title of [
-    "Code editor",
-    "Trading terminal",
-    "Audio workstation",
-    "Company wiki",
-  ]) {
-    await user.click(sidebar.getByRole("button", { name: title }));
+  await user.selectOptions(scale, "75");
+  fireEvent.pointerDown(corner, { button: 0, clientX: 100, clientY: 100 });
+  fireEvent.pointerMove(corner, { clientX: 190, clientY: 160 });
+  fireEvent.pointerUp(corner);
+
+  const expectPreview = (title: string) => {
     const preview = within(screen.getByRole("region", { name: title }));
-    const frame = preview.getByTestId("example-frame");
-    expect(within(frame).getByText(`${title} content`)).toBeTruthy();
-    expect(frame.style.width).toBe("");
-    expect(frame.style.height).toBe("");
+    const nextFrame = preview.getByTestId("example-frame");
+    const content = within(nextFrame).getByText(`${title} content`);
+    expect(nextFrame.style.width).toBe("890px");
+    expect(nextFrame.style.height).toBe("510px");
     expect(
       toolbar.getByRole<HTMLSelectElement>("combobox", { name: "Scale" }).value,
-    ).toBe("100");
-    expect(toolbar.queryByRole("button", { name: "Reset" })).toBeNull();
-    preview.getByRole("separator", { name: "Resize preview width" }).focus();
-    await user.keyboard("{ArrowRight}");
-    expect(frame.style.width).toBe("16px");
-  }
+    ).toBe("75");
+    expect(
+      content.parentElement?.style.getPropertyValue("--preview-scale"),
+    ).toBe("0.75");
+    expect(toolbar.getByRole("button", { name: "Reset" })).toBeTruthy();
+  };
+
+  await user.click(toolbar.getByRole("combobox", { name: "Example" }));
+  await user.click(
+    await screen.findByRole("option", { name: "Audio workstation" }),
+  );
+  expectPreview("Audio workstation");
+
+  await user.click(sidebar.getByRole("button", { name: "Trading terminal" }));
+  expectPreview("Trading terminal");
 });

@@ -13,6 +13,8 @@ export type {
   ChartSize,
   ValueChartDatum,
 } from "./charts/shared/chartTypes";
+export { Heatmap } from "./components/Heatmap/Heatmap";
+export type { HeatmapDatum, HeatmapProps } from "./components/Heatmap/Heatmap";
 export { Histogram } from "./components/Histogram/Histogram";
 export type { HistogramProps } from "./components/Histogram/Histogram";
 export { LineChart } from "./components/LineChart/LineChart";
@@ -439,3 +441,6 @@ export type {
   DataTableProps,
   DataTableColumn,
 } from "./components/DataTable/DataTable";
+
+export { Zoom } from "./components/Zoom/Zoom";
+export type { ZoomProps } from "./components/Zoom/Zoom";

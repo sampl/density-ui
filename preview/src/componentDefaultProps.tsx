@@ -1,5 +1,9 @@
 import { Button, CanvasOverlay, Input, Skeleton, View } from "density-ui/react";
 import cameraStill from "../../www/src/components/examples/components/camera-preview/camera-still.svg";
+import {
+  activityCells,
+  sparkActivityCells,
+} from "../../www/src/components/examples/components/heatmap/HeatmapExample";
 
 export const cameraPreviewDefaultProps = {
   image: <img src={cameraStill} alt="Mountains beside a lake" />,
@@ -111,6 +115,13 @@ export default function getComponentDefaultProps(
         ],
         height: 160,
         title: "Activity",
+      };
+    case "heatmap":
+      return {
+        "aria-label": "Study activity over fourteen weeks",
+        data: variantProps.spark === true ? sparkActivityCells : activityCells,
+        height: 144,
+        title: "Study activity",
       };
     case "histogram":
       return {
