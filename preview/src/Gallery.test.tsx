@@ -19,6 +19,75 @@ import {
 import getComponentDefaultProps from "./componentDefaultProps";
 
 describe("Gallery", () => {
+  it("lists and renders CameraPreview with its image and caption", () => {
+    window.location.hash = "#camera-preview";
+    render(<Gallery />);
+
+    const navigation = within(
+      screen.getByRole("navigation", { name: "All components" }),
+    );
+    expect(
+      navigation
+        .getByRole("link", { name: "CameraPreview" })
+        .getAttribute("href"),
+    ).toBe("#camera-preview");
+
+    const preview = within(screen.getByLabelText("Default"));
+    expect(
+      preview.getByRole("img", { name: "Mountains beside a lake" }),
+    ).toBeTruthy();
+    expect(preview.getByText("Trail camera")).toBeTruthy();
+    expect(preview.getByText("Archive still")).toBeTruthy();
+    expect(
+      preview.queryByRole("button", { name: "Expand camera preview" }),
+    ).toBeNull();
+  });
+
+  it("lets the CameraPreview media controls switch between play and pause", async () => {
+    window.location.hash = "#camera-preview";
+    const user = userEvent.setup();
+    render(<Gallery />);
+
+    expect(
+      within(screen.getByLabelText("Default")).queryByRole("group", {
+        name: "Media controls",
+      }),
+    ).toBeNull();
+
+    const controls = within(
+      within(screen.getByLabelText("showMediaControls")).getByRole("group", {
+        name: "Media controls",
+      }),
+    );
+    await user.click(controls.getByRole("button", { name: "Play" }));
+    await user.click(controls.getByRole("button", { name: "Pause" }));
+    expect(controls.getByRole("button", { name: "Play" })).toBeTruthy();
+    expect(
+      controls.getByRole("button", { name: "Rewind" }).hasAttribute("disabled"),
+    ).toBe(true);
+    expect(
+      controls
+        .getByRole("button", { name: "Fast forward" })
+        .hasAttribute("disabled"),
+    ).toBe(true);
+  });
+
+  it("shows a leading indicator and opens the trailing CameraPreview menu", async () => {
+    window.location.hash = "#camera-preview";
+    const user = userEvent.setup();
+    render(<Gallery />);
+
+    const start = screen.getByLabelText("childrenStart");
+    expect(
+      start.querySelector('.dn-base-ui-indicator[data-dn-color="success"]'),
+    ).toBeTruthy();
+
+    const end = within(screen.getByLabelText("childrenEnd"));
+    await user.click(end.getByRole("button", { name: "Camera options" }));
+    const menu = within(await screen.findByRole("menu"));
+    expect(menu.getByRole("menuitem", { name: "Camera details" })).toBeTruthy();
+  });
+
   it("labels each working-size button Working", () => {
     window.location.hash = "#button";
     render(<Gallery />);

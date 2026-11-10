@@ -123,6 +123,21 @@
     }
   },
   {
+    "id": "camera-preview",
+    "name": "CameraPreview",
+    "category": "Layout",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/camera-preview/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
     "id": "canvas",
     "aliases": ["viewport", "scene", "workspace"],
     "name": "Canvas",

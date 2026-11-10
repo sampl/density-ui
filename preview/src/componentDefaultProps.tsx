@@ -1,4 +1,12 @@
 import { Button, CanvasOverlay, Input, Skeleton, View } from "density-ui/react";
+import cameraStill from "../../www/src/components/examples/components/camera-preview/camera-still.svg";
+
+export const cameraPreviewDefaultProps = {
+  image: <img src={cameraStill} alt="Mountains beside a lake" />,
+  title: "Trail camera",
+  subtitle: "Archive still",
+  style: { width: 240, maxWidth: "100%" },
+};
 
 export const selectionItems = [
   { value: "first", label: "First" },
@@ -35,6 +43,8 @@ export default function getComponentDefaultProps(
         style: { width: 280, maxWidth: "100%" },
         "aria-label": "Sample stock ticker",
       };
+    case "camera-preview":
+      return cameraPreviewDefaultProps;
     case "canvas":
       return {
         overlays: (

@@ -64,6 +64,7 @@ It is not the internal component-preview dashboard.
 - Marquee documents continuous horizontal motion, speed in pixels per second, hover and focus pausing, and stationary horizontal scrolling for reduced motion. The internal preview compares slow, fast, and stopped speeds.
 - ScrollArea orientation examples show optional short surface fades at overflowing edges. Each fade disappears at its endpoint, and its depth matches the surrounding preview surface.
 - Canvas opens with a layer selector at the upper left and grouped zoom controls at the lower right of a dotted surface. Its overlay demo shows a button at all nine positions.
+- CameraPreview documents inline captions, opt-in hover zoom, and caption slots for caller-owned status or actions. It appears in the component catalog and the internal preview.
 - Examples use `View` for layout and surfaces. View docs show themed surfaces, scrolling, and a composed Close control.
 - Key concepts uses focused examples of visual hierarchy, data visualization, inherited size and emphasis, semantic color, and five signed depth levels. It closes with a mixed component group for trying visual debug mode. The shared explanation of button emphasis appears under visual hierarchy.
 - What's in the box keeps the component example, mixed component group, and custom CSS composition example, and embeds the responsive Trading terminal with debug and color mode controls.

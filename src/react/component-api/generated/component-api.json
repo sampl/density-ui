@@ -693,6 +693,90 @@
       ]
     },
     {
+      "name": "CameraPreview",
+      "props": [
+        {
+          "name": "childrenEnd",
+          "required": false,
+          "type": "ReactNode",
+          "description": "Optional trailing content or actions in the caption."
+        },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "ReactNode",
+          "description": "Optional content before the caption title."
+        },
+        {
+          "name": "image",
+          "required": true,
+          "type": "ReactElement<unknown, string | import(\"@types/react/index\").JSXElementConstructor<any>>",
+          "description": "Image or SVG rendered behind the caption. Supply accessible text on the element."
+        },
+        {
+          "name": "onFastForward",
+          "required": false,
+          "type": "() => void",
+          "description": "Called when the fast-forward button is activated. The caller chooses the seek amount."
+        },
+        {
+          "name": "onPlayingChange",
+          "required": false,
+          "type": "(playing: boolean) => void",
+          "description": "Requests the next playing state when the play or pause button is activated."
+        },
+        {
+          "name": "onRewind",
+          "required": false,
+          "type": "() => void",
+          "description": "Called when the rewind button is activated. The caller chooses the seek amount."
+        },
+        {
+          "name": "playing",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "description": "Controlled playing state. The media controls show Pause while playing and Play otherwise."
+        },
+        {
+          "name": "showMediaControls",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "description": "Shows rewind, play or pause, and fast-forward controls at the bottom center. Each control needs its action handler to be enabled."
+        },
+        {
+          "name": "subtitle",
+          "required": false,
+          "type": "ReactNode",
+          "description": "Optional secondary text next to the title."
+        },
+        {
+          "name": "title",
+          "required": true,
+          "type": "ReactNode",
+          "description": "Title in the caption at the top of the image."
+        },
+        {
+          "name": "zoomOnHover",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "description": "Enables pointer-driven zoom and pan unless reduced motion is preferred."
+        }
+      ],
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Canvas",
+          "description": "A general-purpose viewport for custom scenes and anchored controls."
+        }
+      ]
+    },
+    {
       "name": "Canvas",
       "props": [
         {
@@ -5041,6 +5125,24 @@
       "code": "function-or-object-prop",
       "component": "Badge",
       "prop": "onDismiss",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "CameraPreview",
+      "prop": "onPlayingChange",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "CameraPreview",
+      "prop": "onRewind",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "CameraPreview",
+      "prop": "onFastForward",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     },
     {

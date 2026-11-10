@@ -71,6 +71,49 @@
       }
     ]
   },
+  "CameraPreview": {
+    "props": {
+      "childrenEnd": {
+        "description": "Optional trailing content or actions in the caption."
+      },
+      "childrenStart": {
+        "description": "Optional content before the caption title."
+      },
+      "image": {
+        "description": "Image or SVG rendered behind the caption. Supply accessible text on the element."
+      },
+      "onFastForward": {
+        "description": "Called when the fast-forward button is activated. The caller chooses the seek amount."
+      },
+      "onPlayingChange": {
+        "description": "Requests the next playing state when the play or pause button is activated."
+      },
+      "onRewind": {
+        "description": "Called when the rewind button is activated. The caller chooses the seek amount."
+      },
+      "playing": {
+        "description": "Controlled playing state. The media controls show Pause while playing and Play otherwise."
+      },
+      "showMediaControls": {
+        "description": "Shows rewind, play or pause, and fast-forward controls at the bottom center. Each control needs its action handler to be enabled."
+      },
+      "subtitle": {
+        "description": "Optional secondary text next to the title."
+      },
+      "title": {
+        "description": "Title in the caption at the top of the image."
+      },
+      "zoomOnHover": {
+        "description": "Enables pointer-driven zoom and pan unless reduced motion is preferred."
+      }
+    },
+    "relatedComponents": [
+      {
+        "component": "Canvas",
+        "description": "A general-purpose viewport for custom scenes and anchored controls."
+      }
+    ]
+  },
   "Canvas": {
     "props": {
       "background": {

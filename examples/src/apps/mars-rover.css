@@ -67,40 +67,8 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border-block: 1px solid var(--dn-color-border);
 }
-.mars-camera {
-  position: relative;
-  min-inline-size: 0;
-  overflow: hidden;
-}
 .mars-camera + .mars-camera {
   border-inline-start: 1px solid var(--dn-color-border);
-}
-.mars-camera-image {
-  position: absolute;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-}
-.mars-camera-caption {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: 0;
-  padding: var(--dn-size-current-gap);
-  background: color-mix(in oklch, var(--dn-color-depth-0) 85%, transparent);
-}
-.mars-camera-crosshair {
-  position: absolute;
-  inset-inline-start: calc(50% - 11px);
-  inset-block-start: calc(50% - 11px);
-  color: var(--dn-color-text-primary);
-  opacity: 0.6;
-}
-.mars-map-section {
-  min-block-size: 0;
-}
-.mars-map {
-  flex: 1;
-  min-block-size: 0;
 }
 .mars-topography {
   position: absolute;
@@ -243,8 +211,12 @@
   flex: none;
   overflow-x: auto;
 }
-.mars-footer > * {
+.mars-status-row {
   min-inline-size: max-content;
+}
+.mars-status-group {
+  flex: none;
+  inline-size: max-content;
 }
 @container (max-width: 56rem) {
   .mars-workspace {

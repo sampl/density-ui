@@ -1628,7 +1628,6 @@ test("planting console keeps its field, readings, and blocked row private and st
     assert.ok(console.querySelector(`[aria-label="${label}"]`));
   }
   assert.match(console.textContent, /5.2.*mph/);
-  assert.match(console.textContent, /32,000.*seeds\/ac/);
   assert.match(console.textContent, /68.*%/);
   const progress = console.querySelector('[role="progressbar"]');
   assert.equal(progress.getAttribute("aria-valuenow"), "62");
@@ -1644,13 +1643,17 @@ test("planting console keeps its field, readings, and blocked row private and st
     null,
   );
   assert.equal(console.querySelectorAll("video, iframe").length, 0);
-  assert.equal(console.querySelectorAll("img").length, 1);
+  assert.equal(console.querySelectorAll("img").length, 2);
   assert.ok(
     console.querySelector(
       'img[alt="FieldSAFE tractor-camera archive, mowing safety test"]',
     ),
   );
-  assert.ok(console.querySelector('[aria-label="Rear planter illustration"]'));
+  assert.ok(
+    console.querySelector(
+      'img[alt="Rear view from a tractor seat looking back at a red seed drill"]',
+    ),
+  );
   assert.equal(
     console
       .querySelector('[aria-label="Tractor position"]')

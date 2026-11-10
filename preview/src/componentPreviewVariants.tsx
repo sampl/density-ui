@@ -1,6 +1,8 @@
 import * as React from "react";
 import {
   Button,
+  DropdownMenu,
+  Indicator,
   Input,
   Text,
   Switch,
@@ -882,6 +884,57 @@ export function getComponentPreviewVariantRows(
           : [{ label: "Supporting text", props }],
     });
   }
+  if (id === "camera-preview")
+    rows.push(
+      {
+        label: "childrenStart",
+        values: [
+          {
+            label: "Status indicator",
+            props: { childrenStart: <Indicator color="success" /> },
+          },
+        ],
+      },
+      {
+        label: "childrenEnd",
+        values: [
+          {
+            label: "Options menu",
+            props: {
+              childrenEnd: (
+                <DropdownMenu
+                  align="end"
+                  items={[
+                    { id: "details", label: "Camera details" },
+                    { id: "archive", label: "View archive" },
+                  ]}
+                  trigger={
+                    <Button
+                      square
+                      size="2xs"
+                      emphasis="ghost-primary"
+                      aria-label="Camera options"
+                    >
+                      <svg
+                        viewBox="0 0 16 16"
+                        width="14"
+                        height="14"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <circle cx="3" cy="8" r="1.25" />
+                        <circle cx="8" cy="8" r="1.25" />
+                        <circle cx="13" cy="8" r="1.25" />
+                      </svg>
+                    </Button>
+                  }
+                />
+              ),
+            },
+          },
+        ],
+      },
+    );
   if (id === "canvas")
     rows.push({
       label: "Plain background",
@@ -1203,6 +1256,9 @@ export function getComponentPreviewVariantRows(
                 }
               : {}),
             [prop.name]: value,
+            ...(id === "camera-preview" && prop.name === "playing"
+              ? { showMediaControls: true }
+              : {}),
             ...(id === "command" && prop.name === "backdrop"
               ? {
                   triggerLabel: value

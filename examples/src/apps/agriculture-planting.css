@@ -69,6 +69,14 @@
   min-width: 0;
   min-height: 0;
 }
+.planting-readings-tabs {
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.planting-readings-panel {
+  height: 100%;
+}
 .planting-metrics {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -127,16 +135,6 @@
 }
 .planting-heading-cone {
   fill: color-mix(in oklch, var(--dn-color-map-location), transparent 85%);
-}
-.planting-tires {
-  fill: var(--dn-color-text);
-  stroke: var(--dn-color-surface);
-  stroke-width: 1;
-}
-.planting-tractor {
-  fill: var(--dn-color-warning-border);
-  stroke: var(--dn-color-text);
-  stroke-width: 2;
 }
 .planting-implement {
   fill: none;
@@ -199,47 +197,6 @@
   place-items: center;
   text-align: center;
 }
-.planting-camera {
-  width: 100%;
-  min-width: 0;
-  overflow: hidden;
-  border-radius: var(--dn-radius-sm);
-}
-.planting-camera-image {
-  flex: 1 1 auto;
-  height: 8rem;
-  min-height: 0;
-}
-.planting-camera-visual {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.planting-camera-sky {
-  fill: color-mix(
-    in oklch,
-    var(--dn-color-surface),
-    var(--dn-color-map-location) 20%
-  );
-}
-.planting-camera-soil {
-  fill: color-mix(
-    in oklch,
-    var(--dn-color-depth--1),
-    var(--dn-color-warning-border) 24%
-  );
-}
-.planting-camera-furrows {
-  stroke: var(--dn-color-border-strong);
-  stroke-width: 3;
-}
-.planting-camera-frame {
-  fill: none;
-  stroke: var(--dn-color-success-border);
-  stroke-width: 7;
-}
-
 /* BarChart has one public series color; fixed sample categories need local mark colors. */
 .planting-spacing-chart .dn-base-ui-chart-mark {
   fill: var(--dn-color-success);

@@ -4,6 +4,7 @@ import {
   Badge,
   BarChart,
   Button,
+  CameraPreview,
   Canvas,
   CanvasOverlay,
   Heading,
@@ -15,6 +16,7 @@ import {
   Progress,
   Stat,
   Table,
+  Tabs,
   Text,
   View,
 } from "density-ui/react";
@@ -35,6 +37,7 @@ import {
 import { PlantingResizeRail } from "./PlantingResizeRail";
 import PlantingTractor3D from "./PlantingTractor3D";
 import forwardCameraArchive from "../assets/agriculture/fieldsafe-camera-archive.jpg?url";
+import rearPlanterCamera from "../assets/agriculture/rear-planter-camera.jpg?url";
 import fieldAerial from "../assets/agriculture/field-naip.jpg?url";
 import "./agriculture-planting.css";
 import "./example-app-root.css";
@@ -242,96 +245,366 @@ function PlantingMap() {
   );
 }
 
-function CameraPreview({ rear = false, id }: { rear?: boolean; id?: string }) {
+function CameraExpandButton({ label }: { label: string }) {
+  return (
+    <Button square size="2xs" emphasis="ghost-primary" aria-label={label}>
+      <Maximize2 size={14} aria-hidden="true" />
+    </Button>
+  );
+}
+
+function PlantingReadings() {
+  return (
+    <View padding={false} gap="none">
+      <View
+        depth={0}
+        role="group"
+        aria-label="Planting"
+        border="border"
+        gap="lg"
+      >
+        <Heading
+          padding={false}
+          title={<h2>Planting</h2>}
+          childrenEnd={
+            <Badge emphasis="secondary" size="md" childrenStart={<Sprout />}>
+              Corn
+            </Badge>
+          }
+        />
+        <View
+          padding={false}
+          orientation="horizontal"
+          align="center"
+          justify="between"
+        >
+          <Text title>Field progress</Text>
+          <Stat value="62" unit="%" size="xl" monospace color="success" />
+        </View>
+        <Progress
+          aria-label="Field planting progress"
+          value={62}
+          size="lg"
+          className="planting-field-progress"
+        />
+        <Text size="sm" emphasis="secondary">
+          49.6 of 80.0 ac planted
+        </Text>
+      </View>
+      <View
+        depth={0}
+        role="group"
+        aria-label="Spacing consistency"
+        border="border"
+        gap="lg"
+      >
+        <Heading padding={false} title={<h3>Spacing consistency</h3>} />
+        <Stat
+          label="Mean seed spacing"
+          value="6.5"
+          unit="in"
+          size="lg"
+          orientation="vertical"
+          monospace
+        />
+        <BarChart
+          aria-label="Recent seed spacing samples in inches"
+          data={recentSpacingSamples}
+          height={105}
+          showXAxisLabels={false}
+          color="positive"
+          className="planting-spacing-chart"
+          size="xs"
+          padding={false}
+        />
+        <Text size="sm" emphasis="secondary">
+          50 recent samples · Active rows only
+        </Text>
+      </View>
+      <View
+        depth={0}
+        role="group"
+        aria-label="Placement quality"
+        border="border"
+        gap="lg"
+      >
+        <Heading padding={false} title={<h3>Placement quality</h3>} />
+        <View padding={false} gap="sm" className="planting-quality-metrics">
+          <Stat
+            label="Singulation"
+            value="99.4"
+            unit="%"
+            size="lg"
+            orientation="vertical"
+            monospace
+          />
+          <Stat
+            label="Skips"
+            value="0.4"
+            unit="%"
+            size="lg"
+            orientation="vertical"
+            monospace
+          />
+          <Stat
+            label="Multiples"
+            value="0.2"
+            unit="%"
+            size="lg"
+            orientation="vertical"
+            monospace
+          />
+        </View>
+        <View padding={false} orientation="horizontal" justify="between">
+          <Text size="sm" emphasis="secondary">
+            Planting depth
+          </Text>
+          <Text size="sm">2.0 in</Text>
+        </View>
+        <View padding={false} orientation="horizontal" justify="between">
+          <Text size="sm" emphasis="secondary">
+            Row spacing
+          </Text>
+          <Text size="sm">16 rows · 30 in</Text>
+        </View>
+      </View>
+      <View
+        depth={0}
+        role="group"
+        aria-label="Ground contact"
+        border="border"
+        gap="lg"
+      >
+        <Heading padding={false} title={<h3>Ground contact</h3>} />
+        <View padding={false} className="planting-metrics" gap="sm">
+          <Stat
+            label="Applied downforce"
+            value="120"
+            unit="lb"
+            size="lg"
+            orientation="vertical"
+            monospace
+          />
+          <Stat
+            label="Measured margin"
+            value="80"
+            unit="lb"
+            size="lg"
+            orientation="vertical"
+            monospace
+          />
+        </View>
+        <View padding={false} gap="sm">
+          <View padding={false} orientation="horizontal" justify="between">
+            <Text size="sm" emphasis="secondary">
+              Gauge-wheel contact
+            </Text>
+            <Stat value="99.1" unit="%" size="lg" monospace />
+          </View>
+          <MeterLinear
+            aria-label="Gauge-wheel ground contact"
+            value={99.1}
+            max={100}
+            size="lg"
+            color="chart-2"
+          />
+          <Text size="sm" emphasis="secondary">
+            Target margin 75 lb
+          </Text>
+        </View>
+      </View>
+      <View
+        depth={0}
+        role="group"
+        aria-label="Seed system"
+        border="border"
+        gap="lg"
+      >
+        <Heading padding={false} title={<h3>Seed system</h3>} />
+        <View padding={false} className="planting-metrics" gap="sm">
+          <Stat
+            label="Vacuum"
+            value="16.5"
+            unit="in H₂O"
+            size="lg"
+            orientation="vertical"
+            monospace
+          />
+          <Stat
+            label="Seed remaining"
+            value="68"
+            unit="%"
+            size="lg"
+            orientation="vertical"
+            monospace
+          />
+        </View>
+        <Text size="sm" emphasis="secondary">
+          Estimated seed coverage 42.0 ac
+        </Text>
+      </View>
+    </View>
+  );
+}
+
+function PlantingPrescription() {
   return (
     <View
       depth={0}
-      id={id}
-      padding={false}
-      gap="none"
-      className="planting-camera"
+      role="group"
+      aria-label="Planting prescription"
       border="border"
+      gap="lg"
     >
-      <Canvas
-        background={null}
-        className="planting-camera-image"
-        overlays={
-          <CanvasOverlay position="top-right" surface="translucent">
-            <Button
-              square
-              size="lg"
-              emphasis="ghost-primary"
-              aria-label={rear ? "Expand rear planter" : "Expand forward field"}
-            >
-              <Maximize2 size={20} aria-hidden="true" />
-            </Button>
-          </CanvasOverlay>
-        }
-      >
-        {rear ? (
-          <svg
-            viewBox="0 0 240 118"
-            role="img"
-            aria-label="Rear planter illustration"
-            className="planting-camera-visual"
+      <View padding={false} gap="sm">
+        <Heading padding={false} title={<h2>Planting prescription</h2>} />
+        <View padding={false} orientation="horizontal">
+          <Button
+            size="sm"
+            emphasis="secondary"
+            radius="full"
+            aria-label="Open prescription"
           >
-            <rect width="240" height="118" className="planting-camera-sky" />
-            <path
-              d="M0 40 45 35 100 40 168 34 240 39V118H0Z"
-              className="planting-camera-soil"
-            />
-            <g className="planting-camera-furrows">
-              {[-140, -70, 0, 70, 140, 210, 280, 350].map((x) => (
-                <path key={x} d={`M${120 + (x - 120) * 0.16} 40 ${x} 118`} />
-              ))}
-            </g>
-            {rear ? (
-              <g>
-                <path
-                  d="M14 69H226M120 70V118"
-                  className="planting-camera-frame"
-                />
-                {Array.from({ length: 8 }, (_, i) => (
-                  <g key={i}>
-                    <rect
-                      x={18 + i * 27}
-                      y="65"
-                      width="14"
-                      height="15"
-                      rx="3"
-                      className="planting-tractor"
-                    />
-                    <rect
-                      x={20 + i * 27}
-                      y="79"
-                      width="10"
-                      height="20"
-                      rx="4"
-                      className="planting-tires"
-                    />
-                  </g>
-                ))}
-              </g>
-            ) : (
-              <path
-                d="M60 118 78 103H163L181 118Z"
-                className="planting-tractor"
-              />
-            )}
-          </svg>
-        ) : (
-          <img
-            src={forwardCameraArchive}
-            alt="FieldSAFE tractor-camera archive, mowing safety test"
-            className="planting-camera-visual"
-          />
-        )}
-      </Canvas>
-      <View orientation="horizontal" justify="between" padding gap="sm">
-        <Text size="xs" title>
-          {rear ? "Rear planter" : "Forward field"}
+            Open prescription <ExternalLink size={16} aria-hidden="true" />
+          </Button>
+        </View>
+      </View>
+      <View padding={false} gap="xs">
+        <View
+          padding={false}
+          orientation="horizontal"
+          align="center"
+          justify="between"
+        >
+          <Text title>Cedar CX-114</Text>
+          <Badge size="sm" emphasis="secondary">
+            Corn
+          </Badge>
+        </View>
+        <Text size="sm" emphasis="secondary">
+          Fictional sample hybrid
         </Text>
       </View>
+      <View
+        padding={false}
+        orientation="horizontal"
+        justify="between"
+        align="center"
+      >
+        <Text title>Zone B · Loam</Text>
+        <Badge size="sm" color="success" emphasis="secondary">
+          Active
+        </Badge>
+      </View>
+      <View padding={false} gap="sm">
+        <View padding={false} className="planting-metrics">
+          <Stat
+            label="Prescribed"
+            value="32,000"
+            size="lg"
+            orientation="vertical"
+            monospace
+          />
+          <Stat
+            label="Actual"
+            value="30,000"
+            size="lg"
+            orientation="vertical"
+            monospace
+          />
+        </View>
+        <Text size="sm" emphasis="secondary">
+          seeds/ac · Actual across all 16 rows
+        </Text>
+      </View>
+      <View role="group" aria-label="Zone population rates" padding={false}>
+        <Table
+          size="sm"
+          dividers
+          columns={[
+            { key: "zone", header: "Zone" },
+            { key: "rate", header: "seeds/ac" },
+          ]}
+          rows={[
+            { zone: "A · Ridge", rate: "30,000" },
+            {
+              zone: (
+                <>
+                  <span>B · Loam</span>
+                  {" · "}
+                  <Badge emphasis="secondary" size="xs">
+                    Active
+                  </Badge>
+                </>
+              ),
+              rate: "32,000",
+            },
+            { zone: "C · Lowland", rate: "34,000" },
+          ]}
+        />
+      </View>
+      <Text size="sm" emphasis="secondary">
+        Next: Zone C · Lowland
+      </Text>
+    </View>
+  );
+}
+
+function PlantingSidebar({ id }: { id: string }) {
+  const [activeTab, setActiveTab] = useState("planting");
+
+  return (
+    <View
+      border="none"
+      depth={0}
+      id={id}
+      role="complementary"
+      aria-label="Planting readings and settings"
+      size="lg"
+      padding={false}
+      gap="none"
+      className="planting-readings"
+    >
+      <Tabs
+        aria-label="Planting sidebar"
+        value={activeTab}
+        onValueChange={setActiveTab}
+        tabStyle="underline"
+        size="xl"
+        padding={false}
+        gap="none"
+        className="planting-readings-tabs"
+        items={[
+          {
+            id: "planting",
+            label: "Planting",
+            content: (
+              <View
+                padding={false}
+                scroll
+                scrollbarVisibility="always"
+                className="planting-readings-panel"
+              >
+                <PlantingReadings />
+              </View>
+            ),
+          },
+          {
+            id: "rx",
+            label: "Rx",
+            content: (
+              <View
+                padding={false}
+                scroll
+                scrollbarVisibility="always"
+                className="planting-readings-panel"
+              >
+                <PlantingPrescription />
+              </View>
+            ),
+          },
+        ]}
+      />
     </View>
   );
 }
@@ -451,8 +724,30 @@ export default function AgriculturePlantingExample() {
                         A–B straight · Heading{" "}
                         {String(passHeading).padStart(3, "0")}°
                       </Text>
+                      <Stat
+                        value="0.8"
+                        unit="in"
+                        label="Right of line"
+                        size="lg"
+                        monospace
+                      />
                     </View>
                   </View>
+                </CanvasOverlay>
+                <CanvasOverlay position="top-right" padding>
+                  <Tabs
+                    aria-label="Field map layers"
+                    value="planting"
+                    tabStyle="button"
+                    size="lg"
+                    padding={false}
+                    items={[
+                      { id: "planting", label: "Planting" },
+                      { id: "texture", label: "Texture" },
+                      { id: "elevation", label: "Elevation" },
+                      { id: "yield", label: "Yield" },
+                    ]}
+                  />
                 </CanvasOverlay>
                 <CanvasOverlay position="top-right" surface="transparent">
                   <MapCompass angle={passHeading} size="xl" />
@@ -466,6 +761,14 @@ export default function AgriculturePlantingExample() {
                     orientation="vertical"
                     monospace
                   />
+                  <Badge
+                    color="success"
+                    emphasis="secondary"
+                    size="lg"
+                    childrenStart={<Indicator color="success" size="sm" />}
+                  >
+                    Guidance engaged
+                  </Badge>
                 </CanvasOverlay>
                 <CanvasOverlay position="bottom-left" surface="transparent">
                   <MapScale metersPerPixel={0.65} units="imperial" size="lg" />
@@ -506,30 +809,6 @@ export default function AgriculturePlantingExample() {
                     </Button>
                   </View>
                 </CanvasOverlay>
-                <CanvasOverlay position="top" padding>
-                  <View
-                    orientation="horizontal"
-                    padding={false}
-                    gap="lg"
-                    align="center"
-                  >
-                    <Badge
-                      color="success"
-                      emphasis="secondary"
-                      size="lg"
-                      childrenStart={<Indicator color="success" size="sm" />}
-                    >
-                      Guidance engaged
-                    </Badge>
-                    <Stat
-                      value="0.8"
-                      unit="in"
-                      label="Right of line"
-                      size="lg"
-                      monospace
-                    />
-                  </View>
-                </CanvasOverlay>
               </>
             }
           >
@@ -553,7 +832,18 @@ export default function AgriculturePlantingExample() {
             className="planting-camera-row"
             aria-label="Camera previews"
           >
-            <CameraPreview id={`${layoutId}-forward-camera`} />
+            <CameraPreview
+              id={`${layoutId}-forward-camera`}
+              image={
+                <img
+                  src={forwardCameraArchive}
+                  alt="FieldSAFE tractor-camera archive, mowing safety test"
+                />
+              }
+              title="Forward field"
+              zoomOnHover
+              childrenEnd={<CameraExpandButton label="Expand forward field" />}
+            />
             <PlantingResizeRail
               label="Resize forward and rear cameras"
               controls={`${layoutId}-forward-camera`}
@@ -563,7 +853,17 @@ export default function AgriculturePlantingExample() {
               otherMinRem={8}
               onResize={resize("--planting-forward-width", 8, "8.5rem")}
             />
-            <CameraPreview rear />
+            <CameraPreview
+              image={
+                <img
+                  src={rearPlanterCamera}
+                  alt="Rear view from a tractor seat looking back at a red seed drill"
+                />
+              }
+              title="Rear planter"
+              zoomOnHover
+              childrenEnd={<CameraExpandButton label="Expand rear planter" />}
+            />
           </View>
         </View>
         <PlantingResizeRail
@@ -575,322 +875,7 @@ export default function AgriculturePlantingExample() {
           otherMinRem={40}
           onResize={resize("--planting-readings-width", 22, "40rem - 1px")}
         />
-        <View
-          border="none"
-          depth={0}
-          id={`${layoutId}-readings`}
-          role="complementary"
-          aria-label="Planting readings and settings"
-          size="lg"
-          padding={false}
-          scroll
-          scrollbarVisibility="always"
-          className="planting-readings"
-        >
-          <View padding={false} gap="none">
-            <View
-              depth={0}
-              role="group"
-              aria-label="Planting"
-              border="border"
-              gap="lg"
-            >
-              <Heading
-                padding={false}
-                title={<h2>Planting</h2>}
-                childrenEnd={
-                  <Badge
-                    emphasis="secondary"
-                    size="md"
-                    childrenStart={<Sprout />}
-                  >
-                    Corn
-                  </Badge>
-                }
-              />
-              <View
-                padding={false}
-                orientation="horizontal"
-                align="center"
-                justify="between"
-              >
-                <Text title>Field progress</Text>
-                <Stat value="62" unit="%" size="xl" monospace color="success" />
-              </View>
-              <Progress
-                aria-label="Field planting progress"
-                value={62}
-                size="lg"
-                className="planting-field-progress"
-              />
-              <Text size="sm" emphasis="secondary">
-                49.6 of 80.0 ac planted
-              </Text>
-            </View>
-            <View
-              depth={0}
-              role="group"
-              aria-label="Spacing consistency"
-              border="border"
-              gap="lg"
-            >
-              <Heading padding={false} title={<h3>Spacing consistency</h3>} />
-              <Stat
-                label="Mean seed spacing"
-                value="6.5"
-                unit="in"
-                size="lg"
-                orientation="vertical"
-                monospace
-              />
-              <BarChart
-                aria-label="Recent seed spacing samples in inches"
-                data={recentSpacingSamples}
-                height={105}
-                showXAxisLabels={false}
-                color="positive"
-                className="planting-spacing-chart"
-                size="xs"
-                padding={false}
-              />
-              <Text size="sm" emphasis="secondary">
-                50 recent samples · Active rows only
-              </Text>
-            </View>
-            <View
-              depth={0}
-              role="group"
-              aria-label="Planting prescription"
-              border="border"
-              gap="lg"
-            >
-              <View padding={false} gap="sm">
-                <Heading
-                  padding={false}
-                  title={<h3>Planting prescription</h3>}
-                />
-                <View padding={false} orientation="horizontal">
-                  <Button
-                    size="sm"
-                    emphasis="secondary"
-                    radius="full"
-                    aria-label="Open prescription"
-                  >
-                    Open prescription{" "}
-                    <ExternalLink size={16} aria-hidden="true" />
-                  </Button>
-                </View>
-              </View>
-              <View padding={false} gap="xs">
-                <View
-                  padding={false}
-                  orientation="horizontal"
-                  align="center"
-                  justify="between"
-                >
-                  <Text title>Cedar CX-114</Text>
-                  <Badge size="sm" emphasis="secondary">
-                    Corn
-                  </Badge>
-                </View>
-                <Text size="sm" emphasis="secondary">
-                  Fictional sample hybrid
-                </Text>
-              </View>
-              <View
-                padding={false}
-                orientation="horizontal"
-                justify="between"
-                align="center"
-              >
-                <Text title>Zone B · Loam</Text>
-                <Badge size="sm" color="success" emphasis="secondary">
-                  Active
-                </Badge>
-              </View>
-              <View padding={false} gap="sm">
-                <View padding={false} className="planting-metrics">
-                  <Stat
-                    label="Prescribed"
-                    value="32,000"
-                    size="lg"
-                    orientation="vertical"
-                    monospace
-                  />
-                  <Stat
-                    label="Actual"
-                    value="30,000"
-                    size="lg"
-                    orientation="vertical"
-                    monospace
-                  />
-                </View>
-                <Text size="sm" emphasis="secondary">
-                  seeds/ac · Actual across all 16 rows
-                </Text>
-              </View>
-              <View
-                role="group"
-                aria-label="Zone population rates"
-                padding={false}
-              >
-                <Table
-                  size="sm"
-                  dividers
-                  columns={[
-                    { key: "zone", header: "Zone" },
-                    { key: "rate", header: "seeds/ac" },
-                  ]}
-                  rows={[
-                    { zone: "A · Ridge", rate: "30,000" },
-                    {
-                      zone: (
-                        <Badge emphasis="secondary" size="xs">
-                          B · Loam · Active
-                        </Badge>
-                      ),
-                      rate: "32,000",
-                    },
-                    { zone: "C · Lowland", rate: "34,000" },
-                  ]}
-                />
-              </View>
-              <Text size="sm" emphasis="secondary">
-                Next: Zone C · Lowland
-              </Text>
-            </View>
-            <View
-              depth={0}
-              role="group"
-              aria-label="Placement quality"
-              border="border"
-              gap="lg"
-            >
-              <Heading padding={false} title={<h3>Placement quality</h3>} />
-              <View
-                padding={false}
-                gap="sm"
-                className="planting-quality-metrics"
-              >
-                <Stat
-                  label="Singulation"
-                  value="99.4"
-                  unit="%"
-                  size="lg"
-                  orientation="vertical"
-                  monospace
-                />
-                <Stat
-                  label="Skips"
-                  value="0.4"
-                  unit="%"
-                  size="lg"
-                  orientation="vertical"
-                  monospace
-                />
-                <Stat
-                  label="Multiples"
-                  value="0.2"
-                  unit="%"
-                  size="lg"
-                  orientation="vertical"
-                  monospace
-                />
-              </View>
-              <View padding={false} orientation="horizontal" justify="between">
-                <Text size="sm" emphasis="secondary">
-                  Planting depth
-                </Text>
-                <Text size="sm">2.0 in</Text>
-              </View>
-              <View padding={false} orientation="horizontal" justify="between">
-                <Text size="sm" emphasis="secondary">
-                  Row spacing
-                </Text>
-                <Text size="sm">16 rows · 30 in</Text>
-              </View>
-            </View>
-            <View
-              depth={0}
-              role="group"
-              aria-label="Ground contact"
-              border="border"
-              gap="lg"
-            >
-              <Heading padding={false} title={<h3>Ground contact</h3>} />
-              <View padding={false} className="planting-metrics" gap="sm">
-                <Stat
-                  label="Applied downforce"
-                  value="120"
-                  unit="lb"
-                  size="lg"
-                  orientation="vertical"
-                  monospace
-                />
-                <Stat
-                  label="Measured margin"
-                  value="80"
-                  unit="lb"
-                  size="lg"
-                  orientation="vertical"
-                  monospace
-                />
-              </View>
-              <View padding={false} gap="sm">
-                <View
-                  padding={false}
-                  orientation="horizontal"
-                  justify="between"
-                >
-                  <Text size="sm" emphasis="secondary">
-                    Gauge-wheel contact
-                  </Text>
-                  <Stat value="99.1" unit="%" size="lg" monospace />
-                </View>
-                <MeterLinear
-                  aria-label="Gauge-wheel ground contact"
-                  value={99.1}
-                  max={100}
-                  size="lg"
-                  color="chart-2"
-                />
-                <Text size="sm" emphasis="secondary">
-                  Target margin 75 lb
-                </Text>
-              </View>
-            </View>
-            <View
-              depth={0}
-              role="group"
-              aria-label="Seed system"
-              border="border"
-              gap="lg"
-            >
-              <Heading padding={false} title={<h3>Seed system</h3>} />
-              <View padding={false} className="planting-metrics" gap="sm">
-                <Stat
-                  label="Vacuum"
-                  value="16.5"
-                  unit="in H₂O"
-                  size="lg"
-                  orientation="vertical"
-                  monospace
-                />
-                <Stat
-                  label="Seed remaining"
-                  value="68"
-                  unit="%"
-                  size="lg"
-                  orientation="vertical"
-                  monospace
-                />
-              </View>
-              <Text size="sm" emphasis="secondary">
-                Estimated seed coverage 42.0 ac
-              </Text>
-            </View>
-          </View>
-        </View>
+        <PlantingSidebar id={`${layoutId}-readings`} />
       </View>
       <PlantingResizeRail
         label="Resize planter row health strip"

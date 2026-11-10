@@ -4,6 +4,7 @@ import {
   Badge,
   Button,
   ButtonGroup,
+  CameraPreview,
   Canvas,
   CanvasOverlay,
   Field,
@@ -23,7 +24,6 @@ import {
   Text,
   Timeline,
   ToggleGroup,
-  Toolbar,
   View,
 } from "density-ui/react";
 import {
@@ -36,6 +36,7 @@ import {
   Check,
   ChevronRight,
   Crosshair,
+  Ellipsis,
   FlaskConical,
   Pause,
   Radio,
@@ -108,7 +109,6 @@ function TopographicMap() {
     <Canvas
       aria-label="Jezero traverse map"
       background={null}
-      className="mars-map"
       overlays={
         <>
           <CanvasOverlay position="top-left" surface="translucent" padding>
@@ -116,8 +116,43 @@ function TopographicMap() {
               LOCAL TRAVERSE / 1:2,500
             </Text>
           </CanvasOverlay>
+          <CanvasOverlay
+            position="top-left"
+            surface="translucent"
+            padding
+            role="group"
+            aria-label="Route legend"
+          >
+            {[
+              { label: "Completed", className: "mars-map-tracks" },
+              { label: "Planned", className: "mars-map-planned" },
+            ].map(({ label, className }) => (
+              <View
+                key={label}
+                orientation="horizontal"
+                align="center"
+                gap="xs"
+                padding={false}
+              >
+                <svg width="28" height="8" aria-hidden="true">
+                  <path d="M0 4H28" className={className} />
+                </svg>
+                <Text size="xs">{label}</Text>
+              </View>
+            ))}
+          </CanvasOverlay>
           <CanvasOverlay position="top-right" surface="transparent">
             <MapCompass angle={72} size="sm" label="Traverse map compass" />
+          </CanvasOverlay>
+          <CanvasOverlay position="top-right" surface="translucent">
+            <Button
+              square
+              size="xs"
+              emphasis="ghost-secondary"
+              aria-label="Center map on rover"
+            >
+              <Crosshair size={13} aria-hidden="true" />
+            </Button>
           </CanvasOverlay>
           <CanvasOverlay position="bottom-left" surface="translucent" padding>
             <MapScale metersPerPixel={0.5} maxWidth={80} size="xs" />
@@ -254,7 +289,6 @@ function DriveControls() {
       <View orientation="horizontal" padding gap="sm" align="center">
         <View
           border="none"
-          depth={0}
           padding={false}
           gap="xs"
           size="sm"
@@ -649,7 +683,7 @@ export default function MarsRoverExample() {
                   </View>
                 </CanvasOverlay>
                 <CanvasOverlay
-                  position="bottom-left"
+                  position="bottom-right"
                   surface="translucent"
                   padding
                 >
@@ -679,11 +713,8 @@ export default function MarsRoverExample() {
                     />
                   </View>
                 </CanvasOverlay>
-                <CanvasOverlay position="bottom-right" surface="transparent">
-                  <MapCompass angle={72} size="sm" label="Rover heading" />
-                </CanvasOverlay>
                 <CanvasOverlay
-                  position="bottom-right"
+                  position="bottom-left"
                   surface="translucent"
                   padding
                 >
@@ -741,97 +772,47 @@ export default function MarsRoverExample() {
           >
             {[
               {
-                name: "Navcam · Tracks",
+                name: "Navcam",
+                caption: "Tracks",
                 source: navigationStill,
                 description:
                   "Navigation camera archive still showing rover deck and winding tracks toward the crater rim",
               },
               {
-                name: "Hazcam · First drive",
+                name: "Hazcam",
+                caption: "First drive",
                 source: hazardStill,
                 description:
                   "Hazard camera archive still showing a close wheel, rocks and tracks from the first drive",
               },
               {
-                name: "WATSON · Rock detail",
+                name: "WATSON",
+                caption: "Rock detail",
                 source: rockStill,
                 description:
                   "WATSON archive still showing the tool-marked Kenmore rock abrasion patch",
               },
-            ].map(({ name, source, description }) => (
-              <View
-                border="none"
-                depth={0}
+            ].map(({ name, caption, source, description }) => (
+              <CameraPreview
                 key={name}
-                padding={false}
-                gap="none"
                 className="mars-camera"
-              >
-                <img
-                  src={source}
-                  alt={description}
-                  className="mars-camera-image"
-                />
-                <View
-                  className="mars-camera-caption"
-                  orientation="horizontal"
-                  padding={false}
-                  justify="between"
-                  align="center"
-                >
-                  <Text size="xs" className="mars-monospace">
-                    {name}
-                  </Text>
-                  <Text size="xs">Archive still</Text>
-                </View>
-                <Crosshair
-                  className="mars-camera-crosshair"
-                  size={22}
-                  aria-hidden="true"
-                />
-              </View>
-            ))}
-          </View>
-          <View
-            border="none"
-            depth={0}
-            className="mars-map-section"
-            padding={false}
-            gap="none"
-          >
-            <Toolbar
-              size="xs"
-              childrenStart={
-                <View
-                  orientation="horizontal"
-                  padding={false}
-                  gap="xs"
-                  align="center"
-                >
-                  <Route size={13} />
-                  <Text>Traverse map</Text>
-                </View>
-              }
-              childrenEnd={
-                <View orientation="horizontal" padding={false} gap="sm">
-                  <Text size="xs" emphasis="secondary">
-                    Solid: completed
-                  </Text>
-                  <Text size="xs" emphasis="secondary">
-                    Dashed: planned
-                  </Text>
+                image={<img src={source} alt={description} />}
+                title={name}
+                subtitle={caption}
+                childrenEnd={
                   <Button
                     square
-                    emphasis="ghost-secondary"
-                    aria-label="Center map on rover"
+                    size="2xs"
+                    emphasis="ghost-primary"
+                    aria-label={`${name} camera options`}
                   >
-                    <Crosshair size={13} />
+                    <Ellipsis size={14} aria-hidden="true" />
                   </Button>
-                </View>
-              }
-            />
-            <TopographicMap />
+                }
+              />
+            ))}
           </View>
+          <TopographicMap />
         </View>
         <View
           border="none"
@@ -883,57 +864,66 @@ export default function MarsRoverExample() {
         emphasis="ghost-tertiary"
         className="mars-footer"
       >
-        <Toolbar
+        <View
+          role="group"
           aria-label="Mars rover status"
           size="xs"
-          childrenStart={
-            <>
-              <View
-                orientation="horizontal"
-                align="center"
-                padding={false}
-                gap="xs"
-                className="mars-status-item"
-              >
-                <ShieldCheck size={12} />
-                <Text>All subsystems nominal</Text>
-              </View>
-              <View
-                orientation="horizontal"
-                align="center"
-                padding={false}
-                gap="xs"
-                className="mars-status-item"
-              >
-                <Satellite size={12} />
-                <Text>Orbiter relay · 2.1 Mbps</Text>
-              </View>
-              <View
-                orientation="horizontal"
-                align="center"
-                padding={false}
-                gap="xs"
-                className="mars-status-item"
-              >
-                <Radio size={12} />
-                <Text>Earth delay 12m 24s</Text>
-              </View>
-            </>
-          }
-          childrenEnd={
+          orientation="horizontal"
+          align="center"
+          justify="between"
+          gap="md"
+          className="mars-status-row"
+        >
+          <View
+            orientation="horizontal"
+            align="center"
+            padding={false}
+            gap="sm"
+            className="mars-status-group"
+          >
             <View
               orientation="horizontal"
+              align="center"
               padding={false}
               gap="xs"
-              align="center"
               className="mars-status-item"
             >
-              <Text>Static mission showcase · NASA/JPL-Caltech/MSSS</Text>
-              <ChevronRight size={12} />
-              <Text className="mars-monospace">SEQ 01248.07</Text>
+              <ShieldCheck size={12} />
+              <Text>All subsystems nominal</Text>
             </View>
-          }
-        />
+            <View
+              orientation="horizontal"
+              align="center"
+              padding={false}
+              gap="xs"
+              className="mars-status-item"
+            >
+              <Satellite size={12} />
+              <Text>Orbiter relay · 2.1 Mbps</Text>
+            </View>
+            <View
+              orientation="horizontal"
+              align="center"
+              padding={false}
+              gap="xs"
+              className="mars-status-item"
+            >
+              <Radio size={12} />
+              <Text>Earth delay 12m 24s</Text>
+            </View>
+          </View>
+          <View
+            orientation="horizontal"
+            align="center"
+            padding={false}
+            gap="xs"
+            className="mars-status-group"
+          >
+            <Text>Static mission showcase · NASA/JPL-Caltech/MSSS</Text>
+            <ChevronRight size={12} />
+            <Text className="mars-monospace">SEQ 01248.07</Text>
+          </View>
+        </View>
       </View>
     </View>
   );

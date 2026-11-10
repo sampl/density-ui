@@ -1,0 +1,41 @@
+---
+title: CameraPreview
+description: Show a camera still with a caption and optional controls.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import CameraPreviewExample from "@/components/examples/components/camera-preview/CameraPreviewExample";
+import cameraPreviewExampleCode from "@/components/examples/components/camera-preview/CameraPreviewExample.tsx?raw";
+
+# CameraPreview
+
+CameraPreview overlays a still image with an inline title and optional subtitle in a translucent top bar. Pass an image element with descriptive alternative text. Use `childrenStart` to place an icon or other content before the title.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <CameraPreviewExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={cameraPreviewExampleCode} />
+
+## Hover zoom
+
+Set `zoomOnHover` to zoom into the still and pan with the pointer. The image returns to its original framing when the pointer leaves. Hover zoom is off by default and respects reduced motion preferences.
+
+## Media controls
+
+Set `showMediaControls` to show Rewind, Play or Pause, and Fast forward at the bottom center. Pass `playing` and `onPlayingChange` to control playback. Use `onRewind` and `onFastForward` to choose how far to seek. Each button is disabled until its handler is supplied.
+
+## Caption slots
+
+Use `childrenEnd` to place a status or action at the end of the caption. For an expand action, supply a compact ghost button with a camera-specific accessible name and an action handler.
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="CameraPreview" />
+</Fragment>
+</DocsTabs>

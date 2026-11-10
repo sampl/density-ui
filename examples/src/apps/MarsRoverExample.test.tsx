@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// cspell:ignore Jezero jezero Hazcam WATSON topbar LMST
+// cspell:ignore Jezero jezero Navcam Hazcam WATSON topbar LMST Mbps MSSS
 import "../../../src/react/test/setup";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -24,7 +24,21 @@ test("Mars console keeps route, real imagery, drive and arm visible together", (
   expect(
     new Set(cameraImages.map((image) => image.getAttribute("src"))).size,
   ).toBe(3);
-  expect(cameras.getAllByText("Archive still")).toHaveLength(3);
+  for (const [title, subtitle] of [
+    ["Navcam", "Tracks"],
+    ["Hazcam", "First drive"],
+    ["WATSON", "Rock detail"],
+  ]) {
+    expect(cameras.getByText(title)).toBeTruthy();
+    expect(cameras.getByText(subtitle)).toBeTruthy();
+    expect(
+      cameras
+        .getByRole("button", { name: `${title} camera options` })
+        .closest(".dn-base-ui-camera-preview-caption"),
+    ).toBeTruthy();
+  }
+  expect(cameras.queryByText("Archive still")).toBeNull();
+  expect(cameras.queryByRole("button", { name: /Expand/ })).toBeNull();
   expect(
     cameras.getByRole("img", { name: /Navigation camera archive still/ }),
   ).toBeTruthy();
@@ -47,9 +61,22 @@ test("Mars console keeps route, real imagery, drive and arm visible together", (
       cameras.getByRole("img", { name: /WATSON archive still/ }),
     ),
   ).toBe(true);
+  const map = console.getByLabelText("Jezero traverse map");
+  expect(viewport?.contains(map)).toBe(true);
   expect(
-    viewport?.contains(console.getByLabelText("Jezero traverse map")),
-  ).toBe(true);
+    within(map).getByRole("img", { name: /Traverse map compass/ }),
+  ).toBeTruthy();
+  expect(
+    within(externalView).queryByRole("img", { name: /Rover heading/ }),
+  ).toBeNull();
+  const legend = within(map).getByRole("group", { name: "Route legend" });
+  expect(legend.closest(".dn-base-ui-canvas-overlay")).toBeTruthy();
+  expect(within(legend).getByText("Completed")).toBeTruthy();
+  expect(within(legend).getByText("Planned")).toBeTruthy();
+  expect(
+    within(map).getByRole("button", { name: "Center map on rover" }),
+  ).toBeTruthy();
+  expect(console.queryByText("Traverse map", { exact: true })).toBeNull();
   expect(within(visualWorkspace).queryByRole("tablist")).toBeNull();
   expect(within(visualWorkspace).queryByText("Illustrative feed")).toBeNull();
   const drive = within(externalView).getByRole("group", {
@@ -57,6 +84,12 @@ test("Mars console keeps route, real imagery, drive and arm visible together", (
   });
   expect(
     drive.closest(".dn-base-ui-canvas-overlay")?.getAttribute("data-position"),
+  ).toBe("bottom-left");
+  expect(
+    within(externalView)
+      .getByText("Speed")
+      .closest(".dn-base-ui-canvas-overlay")
+      ?.getAttribute("data-position"),
   ).toBe("bottom-right");
   expect(
     within(drive).getByRole("button", { name: "Drive forward" }),
@@ -74,6 +107,7 @@ test("Mars console keeps route, real imagery, drive and arm visible together", (
       .getByRole("button", { name })
       .closest(".mars-direction-pad");
     expect(pad?.getAttribute("data-dn-size")).toBe("sm");
+    expect(pad?.hasAttribute("data-dn-depth")).toBe(false);
   }
   expect(
     within(sidebar).queryByRole("group", { name: "Drive controls" }),
@@ -102,6 +136,16 @@ test("Mars console keeps route, real imagery, drive and arm visible together", (
   const status = header?.lastElementChild;
   expect(status?.textContent).toContain("SOL 1,248 · 10:42:18 LMST");
   expect(status?.textContent).toContain("UHF linked");
+  const statusRow = console.getByRole("group", { name: "Mars rover status" });
+  expect(statusRow.hasAttribute("data-dn-wrap")).toBe(false);
+  const footer = within(statusRow);
+  expect(footer.getByText("All subsystems nominal")).toBeTruthy();
+  expect(footer.getByText("Orbiter relay · 2.1 Mbps")).toBeTruthy();
+  expect(footer.getByText("Earth delay 12m 24s")).toBeTruthy();
+  expect(
+    footer.getByText("Static mission showcase · NASA/JPL-Caltech/MSSS"),
+  ).toBeTruthy();
+  expect(footer.getByText("SEQ 01248.07")).toBeTruthy();
   expect(console.queryByText("ROVER 01")).toBeNull();
   expect(
     console.queryByRole("button", { name: "Console settings" }),
@@ -129,7 +173,6 @@ test("Mars console keeps route, real imagery, drive and arm visible together", (
       image.getAttribute("src") ?? image.getAttribute("href") ?? "";
     expect(source).not.toMatch(/^https?:/);
   }
-  const map = console.getByLabelText("Jezero traverse map");
   expect(map.querySelector("image")?.getAttribute("href")).toContain(
     "jezero-orbital.jpg",
   );

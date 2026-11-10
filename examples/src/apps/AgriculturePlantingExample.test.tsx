@@ -34,7 +34,9 @@ test("planting console shows fixed readings, camera stills, and a single blocked
     }),
   ).toBeTruthy();
   expect(
-    screen.getByRole("img", { name: "Rear planter illustration" }),
+    screen.getByRole("img", {
+      name: "Rear view from a tractor seat looking back at a red seed drill",
+    }),
   ).toBeTruthy();
   const progress = screen.getByRole("progressbar", {
     name: "Field planting progress",
@@ -129,18 +131,48 @@ test("the 3D tractor shares map alignment with the independent planter", () => {
   expect(
     scale.closest(".dn-base-ui-canvas-overlay")?.getAttribute("data-surface"),
   ).toBe("transparent");
+  const guidance = within(map).getByText("Guidance engaged");
+  const speed = within(map).getByText("mph");
+  const heading = within(map).getByText(/Heading 002°/);
+  const offset = within(map).getByText("Right of line");
+  const overlaySelector = ".dn-base-ui-canvas-overlay";
+  expect(guidance.closest(overlaySelector)).toBe(
+    speed.closest(overlaySelector),
+  );
+  expect(speed.compareDocumentPosition(guidance)).toBe(
+    Node.DOCUMENT_POSITION_FOLLOWING,
+  );
+  expect(offset.closest(overlaySelector)).toBe(
+    heading.closest(overlaySelector),
+  );
+  expect(heading.compareDocumentPosition(offset)).toBe(
+    Node.DOCUMENT_POSITION_FOLLOWING,
+  );
   expect(
-    screen
-      .getByText("Guidance engaged")
-      .closest(".dn-base-ui-canvas-overlay")
-      ?.getAttribute("data-position"),
-  ).toBe("top");
-  expect(
-    screen
-      .getByText("Guidance engaged")
+    guidance
       .closest(".dn-base-ui-badge")
       ?.querySelector('.dn-base-ui-indicator[data-dn-color="success"]'),
   ).toBeTruthy();
+});
+
+test("field map layer tabs keep the planting view selected", async () => {
+  const user = userEvent.setup();
+  render(<AgriculturePlantingExample />);
+  const map = screen.getByLabelText("North field planting map");
+  const tabs = within(map).getByRole("tablist", { name: "Field map layers" });
+  expect(
+    tabs.closest(".dn-base-ui-canvas-overlay")?.getAttribute("data-position"),
+  ).toBe("top-right");
+  expect(tabs.getAttribute("data-dn-tabs-style")).toBe("button");
+  expect(tabs.getAttribute("data-dn-size")).toBe("lg");
+  const planting = within(tabs).getByRole("tab", { name: "Planting" });
+  expect(planting.getAttribute("aria-selected")).toBe("true");
+  for (const name of ["Texture", "Elevation", "Yield"]) {
+    const tab = within(tabs).getByRole("tab", { name });
+    await user.click(tab);
+    expect(tab.getAttribute("aria-selected")).toBe("false");
+    expect(planting.getAttribute("aria-selected")).toBe("true");
+  }
 });
 
 test("all four splitters resize the intended adjacent panel and respect bounds", () => {
@@ -239,10 +271,28 @@ test("dragging a splitter accounts for the example preview scale", () => {
   );
 });
 
-test("prescription keeps fictional product, active zone, target, and actual population together", () => {
+test("Rx opens the prescription panel and keeps the product, zone, and rates together", async () => {
+  const user = userEvent.setup();
   render(<AgriculturePlantingExample />);
+  const tabs = within(
+    screen.getByRole("tablist", { name: "Planting sidebar" }),
+  );
+  const planting = tabs.getByRole("tab", { name: "Planting" });
+  const rx = tabs.getByRole("tab", { name: "Rx" });
+  expect(planting.getAttribute("data-dn-size")).toBe("xl");
+  expect(rx.getAttribute("data-dn-size")).toBe("xl");
+  expect(planting.getAttribute("aria-selected")).toBe("true");
+  expect(rx.getAttribute("aria-selected")).toBe("false");
+  expect(
+    screen.queryByRole("group", { name: "Planting prescription" }),
+  ).toBeNull();
+  await user.click(rx);
+  expect(rx.getAttribute("aria-selected")).toBe("true");
+  expect(screen.queryByRole("heading", { name: "Planting" })).toBeNull();
   const prescription = within(
-    screen.getByRole("group", { name: "Planting prescription" }),
+    within(screen.getByRole("tabpanel", { name: "Rx" })).getByRole("group", {
+      name: "Planting prescription",
+    }),
   );
   expect(prescription.getByText("Cedar CX-114")).toBeTruthy();
   expect(prescription.getByText("Fictional sample hybrid")).toBeTruthy();
@@ -255,11 +305,25 @@ test("prescription keeps fictional product, active zone, target, and actual popu
   expect(prescription.getAllByText("32,000")[0]).toBeTruthy();
   expect(prescription.getAllByText("30,000")[0]).toBeTruthy();
   expect(prescription.getByText("Next: Zone C · Lowland")).toBeTruthy();
+  const rates = within(
+    prescription.getByRole("group", { name: "Zone population rates" }),
+  ).getByRole("table");
+  expect(rates.querySelectorAll("tbody tr")).toHaveLength(3);
+  const loam = within(rates).getByRole("cell", { name: "B · Loam · Active" });
+  const activeBadge = within(loam)
+    .getByText("Active")
+    .closest(".dn-base-ui-badge");
+  expect(activeBadge?.textContent).toBe("Active");
   expect(
-    within(prescription.getByRole("group", { name: "Zone population rates" }))
-      .getByRole("table")
-      .querySelectorAll("tbody tr"),
-  ).toHaveLength(3);
+    within(loam).getByText("B · Loam").closest(".dn-base-ui-badge"),
+  ).toBeNull();
+  const originalLocation = window.location.href;
+  await user.click(
+    prescription.getByRole("button", { name: "Open prescription" }),
+  );
+  expect(window.location.href).toBe(originalLocation);
+  await user.click(planting);
+  expect(screen.getByRole("tabpanel", { name: "Planting" })).toBeTruthy();
 });
 
 test("quality, contact, and seed groups add distinct fixed readings without repeating row tiles", () => {
@@ -301,12 +365,17 @@ test("planting readings stack bordered panels flush with spacing consistency sec
   expect(titles.map((title) => title.textContent)).toEqual([
     "Planting",
     "Spacing consistency",
-    "Planting prescription",
     "Placement quality",
     "Ground contact",
     "Seed system",
   ]);
   const stack = sidebar.getByRole("group", { name: "Planting" }).parentElement;
+  expect(stack?.closest(".dn-base-ui-scroll-area")).toBeTruthy();
+  expect(
+    sidebar
+      .getByRole("tablist", { name: "Planting sidebar" })
+      .closest(".dn-base-ui-scroll-area"),
+  ).toBeNull();
   expect(stack?.getAttribute("data-dn-padding")).toBe("false");
   expect(stack?.getAttribute("data-dn-gap")).toBe("none");
   for (const title of titles) {
@@ -344,7 +413,7 @@ test("large speed HUD lives on the map while field progress stays in the sidebar
   ).toBe("62");
 });
 
-test("camera row distinguishes the real research archive from the planter illustration", () => {
+test("camera row shows two locally bundled tractor views", () => {
   render(<AgriculturePlantingExample />);
   const cameraRow = screen.getByLabelText("Camera previews");
   const archive = within(cameraRow).getByRole("img", {
@@ -354,13 +423,17 @@ test("camera row distinguishes the real research archive from the planter illust
     /assets\/agriculture\/fieldsafe-camera-archive/,
   );
   expect(archive.getAttribute("src")).not.toMatch(/^https?:/);
+  expect(within(cameraRow).getByText("Forward field")).toBeTruthy();
+  expect(within(cameraRow).getByText("Rear planter")).toBeTruthy();
   expect(within(cameraRow).queryByText("Research archive")).toBeNull();
   expect(within(cameraRow).queryByText("Illustration")).toBeNull();
-  expect(
-    within(cameraRow)
-      .getByRole("img", { name: "Rear planter illustration" })
-      .tagName.toLowerCase(),
-  ).toBe("svg");
+  const rear = within(cameraRow).getByRole("img", {
+    name: "Rear view from a tractor seat looking back at a red seed drill",
+  });
+  expect(rear.getAttribute("src")).toMatch(
+    /assets\/agriculture\/rear-planter-camera/,
+  );
+  expect(rear.getAttribute("src")).not.toMatch(/^https?:/);
 });
 
 test("spacing chart has 50 varied deterministic samples with mostly green authored categories", () => {
@@ -399,15 +472,9 @@ test("each camera has a static expand affordance without changing its view", asy
     "FieldSAFE tractor-camera archive, mowing safety test",
   );
   const imageSource = archive.getAttribute("src");
-  for (const name of [
-    "Expand forward field",
-    "Expand rear planter",
-    "Open prescription",
-  ]) {
+  for (const name of ["Expand forward field", "Expand rear planter"]) {
     const button = screen.getByRole("button", { name });
-    if (name.startsWith("Expand")) {
-      expect(button.closest(".dn-base-ui-canvas-overlay")).toBeTruthy();
-    }
+    expect(button.closest(".dn-base-ui-camera-preview-caption")).toBeTruthy();
     await user.click(button);
   }
   expect(archive.getAttribute("src")).toBe(imageSource);

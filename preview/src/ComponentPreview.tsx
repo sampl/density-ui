@@ -1,6 +1,8 @@
 import * as React from "react";
 import {
   Button,
+  CameraPreview,
+  type CameraPreviewProps,
   Canvas,
   CheckboxCards,
   Command,
@@ -19,6 +21,7 @@ import {
   type NumberInputProps,
 } from "density-ui/react";
 import getComponentDefaultProps, {
+  cameraPreviewDefaultProps,
   selectionItems,
 } from "./componentDefaultProps";
 import { componentPreviewRegistry } from "./componentPreviewRegistry";
@@ -156,6 +159,8 @@ export function ComponentPreview({ id }: { id: string }) {
                   </Text>
                   {id === "command" ? (
                     <CommandPreviewFixture {...value.props} />
+                  ) : id === "camera-preview" ? (
+                    <CameraPreviewFixture {...value.props} />
                   ) : id === "tabs" ? (
                     <TabsPreview {...value.props} />
                   ) : id === "number-input" ? (
@@ -210,6 +215,22 @@ export function ComponentPreview({ id }: { id: string }) {
         );
       })}
     </View>
+  );
+}
+
+function CameraPreviewFixture({
+  playing: initiallyPlaying = false,
+  ...props
+}: Partial<CameraPreviewProps>) {
+  const [playing, setPlaying] = React.useState(initiallyPlaying);
+
+  return (
+    <CameraPreview
+      {...cameraPreviewDefaultProps}
+      {...props}
+      playing={playing}
+      onPlayingChange={setPlaying}
+    />
   );
 }
 

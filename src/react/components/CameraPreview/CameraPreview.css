@@ -1,0 +1,60 @@
+.dn-base-ui-camera-preview {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.dn-base-ui-camera-preview-caption {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline: 0;
+  background-color: color-mix(
+    in srgb,
+    var(--dn-color-depth-0) 88%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.dn-base-ui-camera-preview-caption > .dn-base-ui-heading {
+  pointer-events: auto;
+}
+
+.dn-base-ui-camera-preview-caption .dn-base-ui-heading-content {
+  display: flex;
+  align-items: baseline;
+  column-gap: var(--dn-size-current-gap);
+  overflow-wrap: anywhere;
+}
+
+.dn-base-ui-camera-preview-viewport {
+  flex: 1 1 8rem;
+}
+
+.dn-base-ui-camera-preview-image {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.dn-base-ui-camera-preview-image > * {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dn-base-ui-camera-preview[data-zoom-on-hover]
+    .dn-base-ui-camera-preview-image {
+    transition:
+      transform 200ms ease-out,
+      transform-origin 100ms ease-out;
+  }
+
+  .dn-base-ui-camera-preview[data-zoom-on-hover]
+    .dn-base-ui-camera-preview-image[data-zoomed] {
+    transform: scale(2.4);
+  }
+}

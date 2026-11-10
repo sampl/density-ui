@@ -62,6 +62,8 @@ export type {
   ButtonGroupProps,
   ButtonGroupSize,
 } from "./components/ButtonGroup/ButtonGroup";
+export { CameraPreview } from "./components/CameraPreview/CameraPreview";
+export type { CameraPreviewProps } from "./components/CameraPreview/CameraPreview";
 export { Canvas } from "./components/Canvas/Canvas";
 export type { CanvasBackground, CanvasProps } from "./components/Canvas/Canvas";
 export { CanvasOverlay } from "./components/CanvasOverlay/CanvasOverlay";
