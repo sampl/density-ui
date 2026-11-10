@@ -1,0 +1,540 @@
+/* cspell:ignore UnifrakturCook */
+@font-face {
+  font-family: UnifrakturCook;
+  src: url("../assets/election/unifraktur-cook-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+.election-app {
+  container-type: inline-size;
+}
+
+.election-layout {
+  max-inline-size: 1160px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.election-app :is(h1, h2, h3) {
+  margin: 0;
+}
+
+.election-app .election-editorial {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.election-app .election-kicker {
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.election-masthead {
+  min-block-size: 38px;
+  border-block-end: 1px solid var(--dn-color-border);
+}
+
+.election-masthead :is(.election-wordmark, .election-kicker, button) {
+  white-space: nowrap;
+}
+
+.election-news-toolbar {
+  margin-block-start: 1rem;
+}
+
+.election-app .election-wordmark {
+  font-family: UnifrakturCook, Georgia, serif;
+  font-size: calc(var(--dn-size-3xl-font) * 1.25);
+  font-weight: 700;
+}
+
+.election-news-categories a {
+  text-decoration: none;
+}
+
+.election-news-categories a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+.election-news-categories {
+  align-items: center;
+}
+
+.election-desk-tabs {
+  min-inline-size: 0;
+}
+
+.election-race-toolbar {
+  grid-template-columns: auto minmax(0, 1fr) auto !important;
+}
+
+.election-race-toolbar > :nth-child(2) {
+  justify-self: stretch !important;
+}
+
+.election-replay-slider {
+  min-inline-size: 72px;
+  margin-inline: 4px;
+}
+
+.election-app .election-title {
+  margin-block: 19px 9px;
+  font-size: calc(var(--dn-size-3xl-font) * 1.8);
+  line-height: calc(var(--dn-size-3xl-line) * 1.45);
+}
+
+.election-clock {
+  text-align: end;
+  white-space: nowrap;
+  font-family: var(--dn-font-family-mono);
+}
+
+.election-count {
+  padding-block-start: 9px;
+}
+
+.election-count-header,
+.election-count-labels {
+  column-gap: 12px;
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+  align-items: center;
+}
+
+.election-ticket {
+  min-inline-size: 0;
+}
+
+.election-ticket.republican {
+  grid-column: 3;
+  grid-row: 1;
+  flex-direction: row-reverse;
+  text-align: end;
+}
+
+.election-candidate-name {
+  min-inline-size: 0;
+  max-inline-size: max-content;
+}
+
+.election-candidate-name h2 {
+  color: var(--dn-color-text);
+}
+
+.election-uncalled {
+  grid-column: 2;
+  grid-row: 1;
+  text-align: center;
+}
+
+.election-app .election-portrait {
+  inline-size: 51px;
+  block-size: 51px;
+  flex: 0 0 auto;
+  border: 2px solid currentColor;
+}
+
+.election-app .democratic {
+  color: var(--dn-color-chart-series-1);
+}
+
+.election-app .republican {
+  color: var(--dn-color-chart-negative);
+}
+
+.election-app .election-called-stat,
+.election-popular-grid .dn-base-ui-stat {
+  color: inherit;
+}
+
+.election-meter,
+.election-odds {
+  display: block;
+  inline-size: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.election-meter {
+  block-size: 11px;
+}
+
+.election-meter-base {
+  fill: var(--dn-color-border);
+}
+
+.election-meter-dem {
+  fill: var(--dn-color-chart-series-1);
+}
+
+.election-meter-rep {
+  fill: var(--dn-color-chart-negative);
+}
+
+.election-meter-target {
+  stroke: var(--dn-color-text);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.election-count-labels > :last-child {
+  text-align: end;
+}
+
+.election-summary {
+  padding-block: 5px 9px;
+}
+
+.election-summary > :not(:first-child)::before {
+  content: "·";
+  margin-inline-end: 6px;
+}
+
+.election-workspace {
+  grid-template-columns: minmax(0, 1.85fr) minmax(234px, 1fr);
+  align-items: start;
+}
+
+.election-main-column,
+.election-side-column {
+  min-inline-size: 0;
+}
+
+.election-panel,
+.election-map-panel {
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.election-panel-heading {
+  min-block-size: 36px;
+  padding: 6px 10px;
+  border-block-end: 1px solid var(--dn-color-border);
+}
+
+.election-panel-heading > :first-child {
+  min-inline-size: 0;
+}
+
+.election-panel-heading > :last-child:not(:first-child) {
+  flex: 0 0 auto;
+}
+
+.election-map-plot {
+  block-size: clamp(200px, 60cqi, 302px);
+}
+
+.election-map-plot:fullscreen,
+.election-map-expanded {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.election-map-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
+.election-map {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.election-state {
+  cursor: pointer;
+  outline: none;
+}
+
+.election-state > path,
+.election-state > circle {
+  fill: color-mix(in srgb, var(--dn-color-text) 27%, var(--dn-color-border));
+  stroke: var(--dn-color-depth-adjacent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.election-state.called > :is(path, circle) {
+  fill: currentColor;
+}
+
+.election-state.leading > :is(path, circle) {
+  fill: color-mix(in srgb, currentColor 37%, var(--dn-color-border));
+}
+
+.election-state-outline > :is(path, circle) {
+  fill: none;
+  stroke: var(--dn-color-text);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.election-state > text {
+  fill: var(--dn-color-text);
+  stroke: var(--dn-color-depth-adjacent);
+  stroke-width: 3.5px;
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+  font-family: var(--dn-font-family-mono);
+  font-size: var(--dn-size-3xl-font);
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.election-legend {
+  justify-content: center;
+  padding: 7px 8px;
+  border-block-start: 1px solid var(--dn-color-border);
+}
+
+.election-legend .dn-base-ui-legend-indicator[data-dn-legend-color="neutral"] {
+  color: color-mix(in srgb, var(--dn-color-text) 27%, var(--dn-color-border));
+}
+
+.election-legend
+  .dn-base-ui-legend-item:nth-child(even)
+  .dn-base-ui-legend-indicator {
+  background: color-mix(in srgb, currentColor 37%, var(--dn-color-border));
+}
+
+.election-state-card {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  left: 8px;
+  max-inline-size: min(275px, calc(100% - 16px));
+  padding: 12px;
+  border-radius: 4px;
+  box-shadow: var(--dn-shadow-lg);
+  pointer-events: none;
+}
+
+.election-state-table :is(th, td):not(:first-child) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.election-battleground-panel {
+  position: relative;
+  overflow: visible;
+}
+
+.election-battleground-panel .election-state-card {
+  max-inline-size: min(275px, calc(100cqi - 32px));
+  z-index: 2;
+}
+
+.election-battleground-table tbody tr:hover,
+.election-battleground-table tbody tr:focus-visible {
+  background: var(--dn-color-surface-active);
+}
+
+.election-battleground-table tbody tr:focus-visible {
+  outline: 1px solid var(--dn-color-focus);
+  outline-offset: -1px;
+}
+
+.election-share-cell,
+.election-reporting {
+  display: inline-flex;
+  align-items: center;
+  justify-content: end;
+  gap: 6px;
+}
+
+.election-share-cell > :last-child,
+.election-reporting > :last-child {
+  min-inline-size: 4ch;
+  text-align: end;
+}
+
+.election-share-bar {
+  inline-size: 36px;
+  block-size: 5px;
+  border-radius: 2px;
+}
+
+.election-share-fill {
+  fill: currentColor;
+}
+
+.election-reporting-bar {
+  inline-size: 36px;
+}
+
+.election-forecast-body {
+  padding: 7px 10px 8px;
+}
+
+.election-odds {
+  block-size: 6px;
+  margin-block: 2px;
+}
+
+.election-battleground-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.election-battleground-table :is(th, td) {
+  padding: 3px 6px;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.election-battleground-table :is(th, td):first-child {
+  padding-inline-start: 10px;
+}
+
+.election-battleground-table :is(th, td):last-child {
+  padding-inline-end: 10px;
+  text-align: end;
+}
+
+.election-battleground-table tr {
+  border-block-end: 1px solid var(--dn-color-border);
+}
+
+.election-battleground-table tbody th {
+  font-weight: 550;
+}
+
+.election-battleground-table thead {
+  color: var(--dn-color-text-secondary);
+  font-size: var(--dn-size-2xs-font);
+}
+
+.election-battleground-table td .dn-base-ui-text {
+  color: inherit;
+}
+
+.election-elector-label {
+  margin-inline-start: 5px;
+}
+
+.election-panel-foot {
+  padding: 6px 10px;
+}
+
+.election-popular-grid {
+  grid-template-columns: 1fr 1fr;
+  padding: 8px 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.election-popular-grid > :last-child {
+  text-align: end;
+  align-items: end;
+}
+
+.election-news-item {
+  grid-template-columns: 62px minmax(0, 1fr);
+  padding: 7px 10px;
+}
+
+.election-news-item + .election-news-item {
+  border-block-start: 1px solid var(--dn-color-border);
+}
+
+.election-section-preview:not(:target) {
+  display: none;
+}
+
+.election-section-preview {
+  margin-block-end: 12px;
+}
+
+@container (max-width: 610px) {
+  .election-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .election-main-column,
+  .election-side-column {
+    display: contents;
+  }
+
+  .election-main-column > :last-child {
+    grid-row: 5;
+  }
+
+  .election-app .election-portrait {
+    inline-size: 34px;
+    block-size: 34px;
+  }
+
+  .election-app .election-called-stat {
+    font-size: var(--dn-size-3xl-font);
+  }
+
+  .election-candidate-name h2 {
+    font-size: var(--dn-size-2xl-font);
+    line-height: var(--dn-size-2xl-line);
+  }
+}
+
+@container (max-width: 760px) {
+  .election-news-toolbar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto) !important;
+    padding-block-start: 5px;
+  }
+
+  .election-news-toolbar > :nth-child(2) {
+    grid-area: 2 / 1 / 3 / -1 !important;
+    justify-self: stretch !important;
+  }
+
+  .election-news-toolbar > :nth-child(3) {
+    grid-column: 2 !important;
+  }
+
+  .election-news-categories {
+    flex-wrap: wrap;
+    padding-block-end: 5px;
+  }
+}
+
+@container (max-width: 585px) {
+  .election-race-toolbar {
+    grid-template-columns: auto minmax(0, 1fr) !important;
+  }
+
+  .election-race-toolbar > :last-child {
+    grid-area: 2 / 1 / 3 / -1 !important;
+  }
+}
+
+@container (max-width: 385px) {
+  .election-app .election-title {
+    font-size: calc(var(--dn-size-3xl-font) * 1.4);
+    line-height: calc(var(--dn-size-3xl-line) * 1.2);
+  }
+
+  .election-app .election-wordmark {
+    font-size: var(--dn-size-xl-font);
+  }
+
+  .election-map-hint {
+    display: none;
+  }
+
+  .election-uncalled > :first-child {
+    display: none;
+  }
+
+  .election-app .election-portrait {
+    inline-size: 23px;
+    block-size: 23px;
+  }
+
+  .election-ticket {
+    column-gap: 4px;
+  }
+}

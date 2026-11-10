@@ -1,4 +1,4 @@
-// cspell:ignore Webflow Squarespace Supabase
+// cspell:ignore Webflow Squarespace Supabase ProtoLang
 import type { ComponentType } from "react";
 
 import TransitOperationsExample from "./apps/TransitOperationsExample";
@@ -9,6 +9,7 @@ import CompanyWikiExample from "./apps/CompanyWikiExample";
 import ContentDashboardExample from "./apps/ContentDashboardExample";
 import DawExample from "./apps/DawExample";
 import DatabaseAdminExample from "./apps/DatabaseAdminExample";
+import ElectionNightExample from "./apps/ElectionNightExample";
 import IdeExample from "./apps/IdeExample";
 import EmployeeDirectoryExample from "./apps/EmployeeDirectoryExample";
 import KanbanBoardExample from "./apps/KanbanBoardExample";
@@ -16,6 +17,7 @@ import HomeAutomationExample from "./apps/HomeAutomationExample";
 import MetricsDashboardExample from "./apps/MetricsDashboardExample";
 import MarsRoverExample from "./apps/MarsRoverExample";
 import OnboardingWizardExample from "./apps/OnboardingWizardExample";
+import ProtoLangExample from "./apps/ProtoLangExample";
 import SaasLoginExample from "./apps/SaasLoginExample";
 import StockTradingExample from "./apps/StockTradingExample";
 import SettingsPageExample from "./apps/SettingsPageExample";
@@ -46,7 +48,9 @@ export type ExampleId =
   | "onboarding-wizard"
   | "saas-login"
   | "kanban-board"
-  | "web-browser";
+  | "web-browser"
+  | "election-night"
+  | "protolang";
 
 export type Example = {
   id: ExampleId;
@@ -277,6 +281,26 @@ export const allExamples: readonly Example[] = [
       "Microsoft Edge",
     ],
     component: WebBrowserExample,
+  },
+  {
+    id: "election-night",
+    secret: true,
+    title: "Election night",
+    summary:
+      "A fictional presidential election dashboard with state results and a path to 270 electoral votes.",
+    explanation:
+      "An election-night snapshot keeps forecast odds, reported vote leads, and called electoral votes distinct, with a state map, polls, and recent election news.",
+    component: ElectionNightExample,
+  },
+  {
+    id: "protolang",
+    secret: true,
+    title: "Language learning",
+    summary:
+      "A compact workspace for learning Italian, with progress tracking and quick practice.",
+    explanation:
+      "An IDE-like language dashboard pairs a study streak and skill and vocabulary progress with review for selected words, conversation practice, reference, and media.",
+    component: ProtoLangExample,
   },
 ];
 

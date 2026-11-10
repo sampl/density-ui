@@ -12,6 +12,7 @@ words:
   - Arakis
   - Astra
   - Barle
+  - Bostock
   - Catppuccin
   - Combobox
   - Greptile
@@ -29,8 +30,10 @@ words:
   - Schoonover
   - Segoe
   - Theo
+  - Unifraktur
   - Unstar
   - Vite
+  - Wiegel
   - Winamp
   - autosize
   - borderless
@@ -87,6 +90,7 @@ words:
   - viewport
   - waitlist
   - wordmark
+  - wust
 ignorePaths:
   - pnpm-lock.yaml
   - src/react/component-api/generated/component-api.json

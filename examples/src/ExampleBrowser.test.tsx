@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+// cspell:ignore ProtoLang
 import "../../src/react/test/setup";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -26,6 +27,7 @@ test.each([
   ["company-wiki", "Company wiki"],
   ["agriculture-planting", "Planting console"],
   ["mars-rover", "Mars rover"],
+  ["protolang", "Language learning"],
   ["unknown-example", "Code editor (IDE)"],
   ["", "Code editor (IDE)"],
 ])("opening example=%s selects %s", (id, title) => {
@@ -120,6 +122,8 @@ test("picker groups public and secret examples and shares selection with navigat
     "Planting console",
     "Mars rover",
     "Transit operations",
+    "Election night",
+    "Language learning",
   ]);
 
   await user.click(

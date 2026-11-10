@@ -1,5 +1,5 @@
 // cspell:ignore Mbps precip valuenow valuetext
-// cspell:ignore Webflow Squarespace Supabase
+// cspell:ignore Webflow Squarespace Supabase ProtoLang
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
@@ -120,6 +120,8 @@ test("catalog includes the intended public and secret examples", () => {
       { id: "transit-operations", secret: true },
       { id: "design-editor", secret: false },
       { id: "web-browser", secret: false },
+      { id: "election-night", secret: true },
+      { id: "protolang", secret: true },
     ],
   );
   assert.deepEqual(
