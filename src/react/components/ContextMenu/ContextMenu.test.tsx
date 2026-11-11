@@ -31,7 +31,7 @@ describe("ContextMenu", () => {
     expect(await screen.findByRole("menu")).toBeTruthy();
   });
 
-  it("uses ListItem rows inside an overlay popup by default", async () => {
+  it("uses the shared row layout inside an overlay popup by default", async () => {
     render(
       <ContextMenu
         trigger={<button type="button">Open context menu</button>}

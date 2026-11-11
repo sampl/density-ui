@@ -8,7 +8,7 @@
 ## Behavior
 
 - Each item uses either a built-in title with an optional subtitle, or custom non-interactive content. The modes are mutually exclusive; item labels from earlier versions are no longer supported.
-- Built-in titles use Text’s title typography. Subtitles wrap below the title and use ListItem’s smaller, lower-contrast styling. The entire text remains clickable.
+- Built-in titles use Text’s title typography. Subtitles wrap below the title and use the same smaller, lower-contrast styling as List subtitles. The entire text remains clickable.
 - Custom content owns its layout and typography, with no automatic title or subtitle treatment. Accessible names and descriptions can be supplied independently of that content.
 - The entire card is clickable and keyboard focusable. Space toggles it. Indicators are hidden by default and can be shown for the whole group.
 - Size and gap inherit the current Density scope. Depth sets each card's themed surface. Selected cards retain their surface under a translucent highlight and a stable two-pixel accent perimeter. Hover subtly strengthens the unselected border without changing the surface; keyboard focus has a separate one-pixel flush perimeter ring.

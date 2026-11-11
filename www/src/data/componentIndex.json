@@ -457,11 +457,12 @@
     }
   },
   {
-    "id": "list-item",
-    "name": "ListItem",
-    "category": "Buttons",
+    "id": "list",
+    "name": "List",
+    "category": "Data display",
     "status": "built",
-    "densityDocsUrl": "/docs/components/list-item/",
+    "densityDocsUrl": "/docs/components/list/",
+    "aliases": ["list item"],
     "external": {
       "shadcn": "https://ui.shadcn.com/docs/components/item",
       "baseUi": null,
@@ -1475,21 +1476,6 @@
       "radixThemes": "https://www.radix-ui.com/themes/docs/components/link",
       "mui": "https://mui.com/material-ui/react-link/",
       "antDesign": "https://ant.design/components/typography/"
-    }
-  },
-  {
-    "id": "list",
-    "name": "List",
-    "category": "Data display",
-    "status": "planned",
-    "densityDocsUrl": null,
-    "external": {
-      "shadcn": null,
-      "baseUi": null,
-      "radixPrimitives": null,
-      "radixThemes": null,
-      "mui": "https://mui.com/material-ui/react-list/",
-      "antDesign": "https://ant.design/components/list/"
     }
   },
   {

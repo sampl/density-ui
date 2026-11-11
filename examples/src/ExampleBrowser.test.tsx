@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // cspell:ignore ProtoLang
 import "../../src/react/test/setup";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test, vi } from "vitest";
 import ExampleBrowser from "./ExampleBrowser";
@@ -17,6 +17,21 @@ vi.mock("./examples", async (importOriginal) => {
     })),
   };
 });
+
+async function chooseOption(
+  user: ReturnType<typeof userEvent.setup>,
+  trigger: HTMLElement,
+  name: string,
+) {
+  await user.click(trigger);
+  await user.click(await screen.findByRole("option", { name }));
+}
+
+function getPreviewAppearance(title: string) {
+  return screen
+    .getByText(`${title} preview`, { exact: true })
+    .closest<HTMLElement>("[data-dn-theme]")!;
+}
 
 beforeEach(() => {
   window.history.replaceState(null, "", "/");
@@ -35,9 +50,10 @@ test.each([
   render(<ExampleBrowser />);
 
   expect(screen.getByRole("region", { name: title })).toBeTruthy();
-  expect(screen.getByRole("combobox", { name: "Example" }).textContent).toBe(
-    title,
-  );
+  const picker = screen.getByRole<HTMLButtonElement>("combobox", {
+    name: "Example",
+  });
+  expect(picker.textContent).toBe(title);
 });
 
 test("sidebar and picker preserve the URL and selection across reloads and history", async () => {
@@ -53,8 +69,11 @@ test("sidebar and picker preserve the URL and selection across reloads and histo
   expect(window.location.hash).toBe("#preview");
   expect(window.history.state).toEqual({ preview: true });
 
-  await user.click(screen.getByRole("combobox", { name: "Example" }));
-  await user.click(await screen.findByRole("option", { name: "Mars rover" }));
+  await chooseOption(
+    user,
+    screen.getByRole("combobox", { name: "Example" }),
+    "Mars rover",
+  );
   expect(window.location.search).toBe("?review=active&example=mars-rover");
 
   unmount();
@@ -85,9 +104,11 @@ test("picker groups public and secret examples and shares selection with navigat
   const user = userEvent.setup();
   render(<ExampleBrowser />);
 
-  const picker = screen.getByRole("combobox", { name: "Example" });
-  await user.click(picker);
+  const picker = screen.getByRole<HTMLButtonElement>("combobox", {
+    name: "Example",
+  });
 
+  await user.click(picker);
   const publicGroup = await screen.findByRole("group", { name: "Public" });
   const secretGroup = screen.getByRole("group", { name: "Secret" });
   expect(
@@ -126,21 +147,17 @@ test("picker groups public and secret examples and shares selection with navigat
     "Language learning",
   ]);
 
-  await user.click(
-    within(secretGroup).getByRole("option", { name: "Video editor" }),
-  );
-  expect(picker.textContent).toContain("Video editor");
-  expect(picker.textContent).not.toContain("Secret");
-  expect(
-    screen.getByRole("region", { name: "Video editor" }).textContent,
-  ).toContain("Video editor preview");
-
-  const sidebar = screen.getByRole("complementary", { name: "Examples" });
+  const sidebar = screen.getByRole("complementary", {
+    name: "Examples",
+    hidden: true,
+  });
   const publicNavigation = within(sidebar).getByRole("navigation", {
     name: "Public",
+    hidden: true,
   });
   const secretNavigation = within(sidebar).getByRole("navigation", {
     name: "Secret",
+    hidden: true,
   });
   for (const [navigation, group] of [
     [publicNavigation, publicGroup],
@@ -148,7 +165,7 @@ test("picker groups public and secret examples and shares selection with navigat
   ]) {
     expect(
       within(navigation)
-        .getAllByRole("button")
+        .getAllByRole("button", { hidden: true })
         .map((button) => button.textContent),
     ).toEqual(
       within(group)
@@ -156,6 +173,13 @@ test("picker groups public and secret examples and shares selection with navigat
         .map((option) => option.textContent),
     );
   }
+  await user.click(
+    within(secretGroup).getByRole("option", { name: "Video editor" }),
+  );
+  expect(picker.textContent).toBe("Video editor");
+  expect(
+    screen.getByRole("region", { name: "Video editor" }).textContent,
+  ).toContain("Video editor preview");
   expect(
     within(secretNavigation)
       .getByRole("button", { name: "Video editor" })
@@ -169,40 +193,42 @@ test("picker groups public and secret examples and shares selection with navigat
       .getByRole("button", { name: "Video editor" })
       .hasAttribute("aria-current"),
   ).toBe(false);
-  expect(picker.textContent).toContain("AI chat");
+  expect(picker.textContent).toBe("AI chat");
   expect(
-    screen
-      .getByRole("region", { name: "AI chat" })
-      .getAttribute("data-dn-color-mode"),
+    getPreviewAppearance("AI chat").getAttribute("data-dn-color-mode"),
   ).toBe("dark");
 });
 
 test("preview controls apply the selected theme, color mode, and Density debug mode", async () => {
   const user = userEvent.setup();
   const { unmount } = render(<ExampleBrowser />);
-  const preview = screen.getByRole("region", { name: "Code editor (IDE)" });
+  const preview = getPreviewAppearance("Code editor (IDE)");
   const controls = screen.getByRole("toolbar", { name: "Example controls" });
   const theme = within(controls).getByRole("combobox", { name: "Theme" });
-  expect(within(controls).getByText("Theme").hidden).toBe(true);
-  const darkMode = within(controls).getByRole("checkbox", {
-    name: "Dark mode",
+  const colorMode = within(controls).getByRole("combobox", {
+    name: "Color mode",
   });
   const debugMode = within(controls).getByRole("checkbox", {
-    name: "Debug mode",
+    name: "Debug",
   });
 
   expect(preview.getAttribute("data-dn-theme")).toBe("density-modern");
   expect(preview.getAttribute("data-dn-color-mode")).toBe("dark");
   expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(false);
 
-  await user.click(theme);
-  await user.click(await screen.findByRole("option", { name: "Acid" }));
-  await user.click(darkMode);
+  await chooseOption(user, theme, "Acid");
+  await chooseOption(user, colorMode, "Light");
   await user.click(debugMode);
 
   expect(preview.getAttribute("data-dn-theme")).toBe("density-acid");
   expect(preview.getAttribute("data-dn-color-mode")).toBe("light");
-  expect(document.body.hasAttribute("data-dn-theme")).toBe(false);
+  expect(document.body.getAttribute("data-dn-theme")).toBe("density-modern");
+  expect(document.body.getAttribute("data-dn-color-mode")).toBe("light");
+  expect(
+    screen
+      .getByRole("separator", { name: "Resize preview width" })
+      .closest("[data-dn-theme]"),
+  ).toBe(document.body);
   expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(true);
 
   await user.click(debugMode);
@@ -210,7 +236,54 @@ test("preview controls apply the selected theme, color mode, and Density debug m
 
   await user.click(debugMode);
   unmount();
+  expect(document.body.hasAttribute("data-dn-theme")).toBe(false);
+  expect(document.body.hasAttribute("data-dn-color-mode")).toBe(false);
   expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(false);
+});
+
+test("the shell always follows the OS and the preview follows when System is selected", async () => {
+  const user = userEvent.setup();
+  const systemPreference = Object.assign(new EventTarget(), {
+    matches: false,
+  });
+  vi.stubGlobal("matchMedia", vi.fn().mockReturnValue(systemPreference));
+  try {
+    const { unmount } = render(<ExampleBrowser />);
+    const preview = getPreviewAppearance("Code editor (IDE)");
+    const colorMode = screen.getByRole("combobox", { name: "Color mode" });
+    const removeChangeListener = vi.spyOn(
+      systemPreference,
+      "removeEventListener",
+    );
+
+    expect(document.body.dataset.dnColorMode).toBe("light");
+    expect(preview.dataset.dnColorMode).toBe("dark");
+    act(() => {
+      systemPreference.matches = true;
+      systemPreference.dispatchEvent(new Event("change"));
+    });
+    expect(document.body.dataset.dnColorMode).toBe("dark");
+    await chooseOption(user, colorMode, "Light");
+    expect(preview.dataset.dnColorMode).toBe("light");
+    expect(document.body.dataset.dnColorMode).toBe("dark");
+
+    await chooseOption(user, colorMode, "System");
+    expect(preview.dataset.dnColorMode).toBe("dark");
+    act(() => {
+      systemPreference.matches = false;
+      systemPreference.dispatchEvent(new Event("change"));
+    });
+    expect(document.body.dataset.dnColorMode).toBe("light");
+    expect(preview.dataset.dnColorMode).toBe("light");
+    unmount();
+    expect(removeChangeListener).toHaveBeenCalledWith(
+      "change",
+      expect.any(Function),
+    );
+  } finally {
+    // cspell:ignore unstub
+    vi.unstubAllGlobals();
+  }
 });
 
 test("design editor opens with at least fifteen layers and hidden chevrons", () => {
@@ -253,25 +326,22 @@ test("design editor shows trailing lock actions on sample layers", () => {
 test("light-only themes normalize the local preview without recoloring the body", async () => {
   const user = userEvent.setup();
   render(<ExampleBrowser />);
-  const preview = screen.getByRole("region", { name: "Code editor (IDE)" });
+  const preview = getPreviewAppearance("Code editor (IDE)");
   const theme = screen.getByRole("combobox", { name: "Theme" });
-  const darkMode = screen.getByRole("checkbox", { name: "Dark mode" });
-  await user.click(theme);
-  await user.click(await screen.findByRole("option", { name: "Redmond 95" }));
+  const colorMode = screen.getByRole<HTMLButtonElement>("combobox", {
+    name: "Color mode",
+  });
+  await chooseOption(user, theme, "Redmond 95");
   expect(preview.dataset.dnTheme).toBe("density-redmond-95");
   expect(preview.dataset.dnColorMode).toBe("light");
-  expect(darkMode.getAttribute("aria-checked")).toBe("false");
-  expect(darkMode.getAttribute("aria-disabled")).toBe("true");
+  expect(colorMode.textContent).toBe("Light");
+  expect(colorMode.disabled).toBe(true);
   expect(screen.getByText("Redmond 95 supports light mode only.")).toBeTruthy();
-  expect(document.body.hasAttribute("data-dn-theme")).toBe(false);
-  await user.click(darkMode);
+  expect(document.body.dataset.dnTheme).toBe("density-modern");
+  await chooseOption(user, theme, "Density Modern");
+  expect(colorMode.disabled).toBe(false);
+  expect(colorMode.textContent).toBe("Light");
   expect(preview.dataset.dnColorMode).toBe("light");
-  await user.click(theme);
-  await user.click(
-    await screen.findByRole("option", { name: "Density Modern" }),
-  );
-  expect(darkMode.getAttribute("aria-disabled")).not.toBe("true");
-  expect(preview.dataset.dnColorMode).toBe("light");
-  await user.click(darkMode);
+  await chooseOption(user, colorMode, "Dark");
   expect(preview.dataset.dnColorMode).toBe("dark");
 });

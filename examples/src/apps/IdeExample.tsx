@@ -7,7 +7,7 @@ import {
   ChatMessage,
   Checkbox,
   Input,
-  ListItem,
+  List,
   Text,
   Window,
   Tabs,
@@ -20,7 +20,7 @@ import {
   type ChatMessageAuthor,
   type TreeItem,
 } from "density-ui/react";
-import { useId, useState } from "react";
+import { Fragment, useId, useState } from "react";
 import {
   Blocks,
   Bell,
@@ -750,53 +750,47 @@ export default function IdeExample() {
                     content: (
                       <div style={styles.accordionPanel}>
                         <View layout="grid" gap="xs" padding={false}>
-                          <Text
-                            emphasis="secondary"
-                            size="xs"
-                            style={{ paddingTop: "0.25rem" }}
-                            title
-                          >
-                            Staged
-                          </Text>
-                          {stagedChanges.map((change) => (
-                            <ListItem
-                              key={change.file}
-                              as="div"
-                              size="sm"
-                              title={change.file}
-                              childrenStart={<FileIcon name={change.file} />}
-                              childrenEnd={
-                                <Checkbox
-                                  aria-label={`Unstage ${change.file}`}
-                                  checked
-                                  size="sm"
-                                />
-                              }
-                            />
-                          ))}
-                          <Text
-                            emphasis="secondary"
-                            size="xs"
-                            style={{ paddingTop: "0.25rem" }}
-                            title
-                          >
-                            Unstaged
-                          </Text>
-                          {unstagedChanges.map((change) => (
-                            <ListItem
-                              key={change.file}
-                              as="div"
-                              size="sm"
-                              title={change.file}
-                              childrenStart={<FileIcon name={change.file} />}
-                              childrenEnd={
-                                <Checkbox
-                                  aria-label={`Stage ${change.file}`}
-                                  checked={false}
-                                  size="sm"
-                                />
-                              }
-                            />
+                          {[
+                            {
+                              label: "Staged",
+                              changes: stagedChanges,
+                              action: "Unstage",
+                              checked: true,
+                            },
+                            {
+                              label: "Unstaged",
+                              changes: unstagedChanges,
+                              action: "Stage",
+                              checked: false,
+                            },
+                          ].map(({ label, changes, action, checked }) => (
+                            <Fragment key={label}>
+                              <Text
+                                emphasis="secondary"
+                                size="xs"
+                                style={{ paddingTop: "0.25rem" }}
+                                title
+                              >
+                                {label}
+                              </Text>
+                              <List
+                                aria-label={`${label} changes`}
+                                gap="xs"
+                                size="sm"
+                                items={changes.map(({ file }) => ({
+                                  id: file,
+                                  label: file,
+                                  childrenStart: <FileIcon name={file} />,
+                                  childrenEnd: (
+                                    <Checkbox
+                                      aria-label={`${action} ${file}`}
+                                      checked={checked}
+                                      size="sm"
+                                    />
+                                  ),
+                                }))}
+                              />
+                            </Fragment>
                           ))}
                         </View>
                       </div>

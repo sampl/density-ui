@@ -14,6 +14,7 @@ const PUBLIC_SITE_URL = "https://densityui.com";
 export default defineConfig({
   site: PUBLIC_SITE_URL,
   redirects: {
+    "/docs/components/list-item/": "/docs/components/list/",
     "/docs/foundations/": "/docs/introduction/key-concepts/",
     "/docs/foundations/size/": "/docs/introduction/key-concepts/#size",
     "/docs/foundations/color/": "/docs/introduction/key-concepts/#color",

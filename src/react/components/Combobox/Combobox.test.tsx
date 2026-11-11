@@ -149,7 +149,7 @@ describe("Combobox", () => {
     ).toBeNull();
   });
 
-  it("marks the selected option as an active ListItem", async () => {
+  it("marks the selected option as an active row", async () => {
     const user = userEvent.setup();
 
     render(

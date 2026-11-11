@@ -1,0 +1,115 @@
+---
+title: List
+description: Display content, actions, and links in a keyboard-navigable list.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ListEmphasisExample from "@/components/examples/components/list/ListEmphasisExample";
+import listEmphasisExampleCode from "@/components/examples/components/list/ListEmphasisExample.tsx?raw";
+import ListExample from "@/components/examples/components/list/ListExample";
+import ListSizeExample from "@/components/examples/components/list/ListSizeExample";
+import ListEndContentExample from "@/components/examples/components/list/ListEndContentExample";
+import ListSubtitleExample from "@/components/examples/components/list/ListSubtitleExample";
+import ListStartContentExample from "@/components/examples/components/list/ListStartContentExample";
+import ListKitchenSinkExample from "@/components/examples/components/list/ListKitchenSinkExample";
+import ListHoverVisibilityExample from "@/components/examples/components/list/ListHoverVisibilityExample";
+import listExampleCode from "@/components/examples/components/list/ListExample.tsx?raw";
+import listSizeExampleCode from "@/components/examples/components/list/ListSizeExample.tsx?raw";
+import listEndContentExampleCode from "@/components/examples/components/list/ListEndContentExample.tsx?raw";
+import listSubtitleExampleCode from "@/components/examples/components/list/ListSubtitleExample.tsx?raw";
+import listStartContentExampleCode from "@/components/examples/components/list/ListStartContentExample.tsx?raw";
+import listKitchenSinkExampleCode from "@/components/examples/components/list/ListKitchenSinkExample.tsx?raw";
+import listHoverVisibilityExampleCode from "@/components/examples/components/list/ListHoverVisibilityExample.tsx?raw";
+
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+
+# List
+
+Pass an `items` array with a stable `id` and a `label` for each row. Use `kind: "link"` with an `href` for native links, `kind: "action"` with an `onClick` for buttons, and omit `kind` for static content. Set `ordered` when item order is meaningful.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ListExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={listExampleCode} />
+
+## Keyboard navigation
+
+Tab enters the enabled links and action buttons at a single stop. Use Up and Down to move between them, and Home and End to jump to the first or last. Enter follows a link or activates an action. Space also activates an action. Moving focus leaves caller-owned `active` and `aria-current` state alone.
+
+Static content and disabled rows are skipped by arrow keys. Separate controls stay in the Tab order. Place them in a static row's slots or in `auxiliaryContent` beside an actionable row.
+
+## Row content
+
+#### Icons on the right
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ListEndContentExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={listEndContentExampleCode} />
+
+#### Hover visibility
+
+Each List row is a reveal host. Give a descendant in either slot `hoverVisibility="hover"` to show it while the row is hovered or contains keyboard focus, or `hoverVisibility="not-hover"` to hide it then. A hover-only button in a static row can receive Tab focus and becomes visible on focus. On touch-first devices, both variants remain visible.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ListHoverVisibilityExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={listHoverVisibilityExampleCode} />
+
+#### Text below
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ListSubtitleExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={listSubtitleExampleCode} />
+
+#### Icons on the left
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ListStartContentExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={listStartContentExampleCode} />
+
+#### Combined content
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ListKitchenSinkExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={listKitchenSinkExampleCode} />
+
+## Size
+
+Set `size` on the list for a shared size or on individual items for overrides. Subtitles render one size smaller than their row, clamped at `2xs`.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ListSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={listSizeExampleCode} />
+
+## Emphasis
+
+List rows use a ghost appearance. Use `emphasis` to set each row’s visual weight.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ListEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={listEmphasisExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="List" />
+</Fragment>
+</DocsTabs>

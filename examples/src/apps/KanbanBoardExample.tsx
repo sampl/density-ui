@@ -6,13 +6,13 @@ import {
   Button,
   Indicator,
   Text,
-  ListItem,
+  List,
   ScrollArea,
   Select,
   Stat,
   View,
   type IndicatorColor,
-  type ListItemEmphasis,
+  type ListEntry,
 } from "density-ui/react";
 import {
   Activity,
@@ -709,28 +709,27 @@ function SidebarItems({
   emphasis = "secondary",
 }: {
   items: SidebarItem[];
-  emphasis?: ListItemEmphasis;
+  emphasis?: ListEntry["emphasis"];
 }) {
-  return items.map(({ name, icon: ItemIcon, active, count }) => (
-    <ListItem
-      as="div"
-      key={name}
-      aria-current={active ? "page" : undefined}
-      data-selected={active ? "" : undefined}
-      className="kanban-sidebar-item"
-      title={name}
+  return (
+    <List
       size="sm"
-      emphasis={emphasis}
-      childrenStart={<ItemIcon aria-hidden="true" />}
-      childrenEnd={
-        count !== undefined && (
+      items={items.map(({ name, icon: ItemIcon, active, count }) => ({
+        id: name,
+        label: name,
+        "aria-current": active ? "page" : undefined,
+        "data-selected": active ? "" : undefined,
+        className: "kanban-sidebar-item",
+        emphasis,
+        childrenStart: <ItemIcon aria-hidden="true" />,
+        childrenEnd: count !== undefined && (
           <Badge size="xs" emphasis="secondary">
             {count}
           </Badge>
-        )
-      }
+        ),
+      }))}
     />
-  ));
+  );
 }
 
 function WorkspaceSidebar({ id }: { id: string }) {
@@ -762,9 +761,7 @@ function WorkspaceSidebar({ id }: { id: string }) {
               <Text size="xs" title emphasis="tertiary">
                 {name}
               </Text>
-              <View gap="none" padding={false}>
-                <SidebarItems items={items} />
-              </View>
+              <SidebarItems items={items} />
             </View>
           ))}
         </View>

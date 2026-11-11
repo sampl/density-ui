@@ -10,7 +10,8 @@ Searchable command palettes for quick actions.
 - The viewport backdrop uses the theme’s modal backdrop color. Set `backdrop={false}` to hide it while keeping modal behavior. Empty search results use tertiary text.
 - Command is a controlled dialog overlay that accepts an optional consumer-owned trigger, so it also supports application-level keyboard shortcuts without generated trigger markup.
 - The popup stays anchored near the upper viewport while its result list scrolls within a bottom-aware height limit.
-- It filters grouped action items by label and keywords, uses `ListItem` anatomy with Base UI combobox semantics, and closes before running an enabled action.
+- The search input uses filled primary styling with a `3xl` gap before the results.
+- It filters grouped action items by label and keywords, uses the shared list row layout with Base UI combobox semantics, and closes before running an enabled action.
 - Group labels and shortcuts are display-only; command actions remain one keyboard-navigable control per row.
 - Debug mode highlights group labels, group dividers, and the empty results message in red.
 - Items support leading and trailing presentation content and inherit the palette size. Keep slots display-only so each action remains one keyboard-navigable control.

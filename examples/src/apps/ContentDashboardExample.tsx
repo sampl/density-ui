@@ -4,7 +4,7 @@ import {
   Button,
   Content,
   Input,
-  ListItem,
+  List,
   Navigation,
   ScrollArea,
   Textarea,
@@ -188,18 +188,17 @@ export default function ContentDashboardExample() {
             </View>
           </header>
           <View border="none" depth={0} scroll style={styles.articleList}>
-            <View orientation="vertical" gap="xl" padding={false}>
-              {articles.map((article, index) => (
-                <ListItem
-                  key={article.title}
-                  as="button"
-                  type="button"
-                  title={article.title}
-                  subtitle={`${article.status} · ${article.owner} · Updated ${article.time}`}
-                  depth={index === 0 ? 1 : undefined}
-                />
-              ))}
-            </View>
+            <List
+              aria-label="Article list"
+              gap="xl"
+              items={articles.map((article, index) => ({
+                id: article.title,
+                kind: "action",
+                label: article.title,
+                subtitle: `${article.status} · ${article.owner} · Updated ${article.time}`,
+                depth: index === 0 ? 1 : undefined,
+              }))}
+            />
           </View>
         </View>
         <ExampleResizeRail

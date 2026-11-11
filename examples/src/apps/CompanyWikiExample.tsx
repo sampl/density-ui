@@ -7,7 +7,7 @@ import {
   Indicator,
   Input,
   Text,
-  ListItem,
+  List,
   ScrollArea,
   Select,
   Separator,
@@ -216,20 +216,21 @@ export default function CompanyWikiExample() {
                 <Text size="xs" title emphasis="secondary">
                   Favorites
                 </Text>
-                <View gap="none" padding={false}>
-                  <ListItem
-                    as="div"
-                    title="Operating principles"
-                    size="sm"
-                    childrenStart={wikiIcon(principlesEmoji)}
-                  />
-                  <ListItem
-                    as="div"
-                    title="Team directory"
-                    size="sm"
-                    childrenStart={wikiIcon(directoryEmoji)}
-                  />
-                </View>
+                <List
+                  size="sm"
+                  items={[
+                    {
+                      id: "principles",
+                      label: "Operating principles",
+                      childrenStart: wikiIcon(principlesEmoji),
+                    },
+                    {
+                      id: "directory",
+                      label: "Team directory",
+                      childrenStart: wikiIcon(directoryEmoji),
+                    },
+                  ]}
+                />
               </View>
               <Separator className="company-wiki-favorites-divider" />
               <View gap="sm" padding={false}>

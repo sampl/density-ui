@@ -214,13 +214,8 @@ export type {
   TextHoverVisibility,
   TextProps,
 } from "./components/Text/Text";
-export { ListItem } from "./components/ListItem/ListItem";
-export type {
-  ListItemDepth,
-  ListItemEmphasis,
-  ListItemProps,
-  ListItemSize,
-} from "./components/ListItem/ListItem";
+export { List } from "./components/List/List";
+export type { ListEntry, ListProps } from "./components/List/List";
 export { Spinner } from "./components/Spinner/Spinner";
 export type {
   SpinnerEmphasis,

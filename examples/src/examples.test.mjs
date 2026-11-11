@@ -1,4 +1,4 @@
-// cspell:ignore Mbps precip valuenow valuetext
+// cspell:ignore Mbps precip valuenow valuetext labelledby
 // cspell:ignore Webflow Squarespace Supabase ProtoLang
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -1240,6 +1240,10 @@ test("database saved queries keep both activity states selectable", () => {
     ["Active customers", "Monthly revenue", "Recent orders"],
   );
   assert.ok(buttons.every((button) => !button.disabled));
+  assert.deepEqual(
+    buttons.map((button) => button.tabIndex),
+    [0, -1, -1],
+  );
   assert.ok(
     buttons.every((button) =>
       button.querySelector('[data-dn-indicator-style="dot"]'),
@@ -1521,27 +1525,35 @@ test("trading places the news table and featured article together below the char
   assert.equal(document.querySelectorAll('[role="complementary"]').length, 1);
 });
 
-test("preview browser exposes example selection and dark mode together above the selected example", () => {
-  const markup = renderToStaticMarkup(createElement(ExampleBrowser));
-  const controlsStart = markup.indexOf('aria-label="Example controls"');
-  const previewStart = markup.indexOf('class="example-preview"');
-  const controls = markup.slice(controlsStart, previewStart);
-
-  assert.ok(controlsStart >= 0, "preview has a named top control bar");
-  assert.ok(previewStart > controlsStart, "example follows its controls");
-  assert.match(controls, /role="combobox"/);
-  // cspell:ignore labelledby
-  assert.match(controls, /aria-labelledby="example-picker-label"/);
-  assert.match(
-    controls,
-    /<span id="example-picker-label" hidden="">Example<\/span>/,
+test("preview browser exposes Density appearance and example controls above the selected example", () => {
+  const dom = new JSDOM(renderToStaticMarkup(createElement(ExampleBrowser)));
+  const { document } = dom.window;
+  const toolbar = document.querySelector(
+    '[role="toolbar"][aria-label="Example controls"]',
   );
-  assert.match(controls, /Code editor \(IDE\)/);
-  assert.match(controls, /Dark mode/);
-  assert.match(controls, /aria-checked="true"/);
-  assert.match(markup.slice(previewStart), /data-dn-color-mode="dark"/);
-  assert.match(markup.slice(previewStart), /aria-label="IDE command example"/);
-  assert.doesNotMatch(markup, /example-list/);
+  const preview = document.querySelector(".example-preview");
+  assert.ok(toolbar, "preview has a named top control bar");
+  assert.ok(preview, "preview renders");
+  assert.ok(
+    toolbar.compareDocumentPosition(preview) &
+      dom.window.Node.DOCUMENT_POSITION_FOLLOWING,
+  );
+  assert.equal(toolbar.querySelector("h1").textContent, "Example preview");
+  const pickers = [...toolbar.querySelectorAll('button[role="combobox"]')];
+  assert.deepEqual(
+    pickers.map((picker) => picker.getAttribute("aria-label")),
+    ["Example", "Theme", "Color mode"],
+  );
+  assert.equal(pickers[0].textContent, "Code editor (IDE)");
+  assert.equal(pickers[2].textContent, "Dark");
+  const example = preview.querySelector('[aria-label="IDE command example"]');
+  assert.ok(example);
+  assert.equal(
+    example.closest("[data-dn-color-mode]").getAttribute("data-dn-color-mode"),
+    "dark",
+  );
+  assert.equal(document.querySelector(".example-list"), null);
+  dom.window.close();
 });
 
 test("preview sidebar includes every example and marks the selected example", () => {

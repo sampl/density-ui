@@ -3,7 +3,7 @@ import {
   Close,
   Field,
   Input,
-  ListItem,
+  List,
   Text,
   Select,
   Separator,
@@ -82,25 +82,23 @@ function SettingsCategories() {
           <Text size="xs" title emphasis="tertiary">
             {name}
           </Text>
-          <View gap="none" padding={false}>
-            {items.map(({ name: itemName, icon: Icon }) => {
+          <List
+            size="md"
+            items={items.map(({ name: itemName, icon: Icon }) => {
               const selected = itemName === "General";
-              return (
-                <ListItem
-                  key={itemName}
-                  type="button"
-                  aria-current={selected ? "page" : undefined}
-                  data-selected={selected ? "" : undefined}
-                  title={itemName}
-                  size="md"
-                  emphasis="secondary"
-                  childrenStart={
-                    <Icon aria-hidden="true" size={16} strokeWidth={1.75} />
-                  }
-                />
-              );
+              return {
+                id: itemName,
+                kind: "action",
+                label: itemName,
+                "aria-current": selected ? "page" : undefined,
+                "data-selected": selected ? "" : undefined,
+                emphasis: "secondary",
+                childrenStart: (
+                  <Icon aria-hidden="true" size={16} strokeWidth={1.75} />
+                ),
+              };
             })}
-          </View>
+          />
         </View>
       ))}
     </View>

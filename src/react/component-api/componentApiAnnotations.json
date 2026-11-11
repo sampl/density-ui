@@ -17,7 +17,7 @@
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
       "hoverVisibility": {
-        "description": "Controls whether the button is visible inside a ListItem reveal host.",
+        "description": "Controls whether the button is visible inside a reveal host such as a List row.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-reveal-target" }
       },
       "radius": {
@@ -70,8 +70,8 @@
         "description": "A button specialized for dismissing content."
       },
       {
-        "component": "ListItem",
-        "description": "A full-width action row with a title, subtitle, and optional content on either side."
+        "component": "List",
+        "description": "Groups full-width actions, links, and static content into a list."
       }
     ]
   },
@@ -882,36 +882,36 @@
       }
     ]
   },
-  "ListItem": {
+  "List": {
     "props": {
-      "emphasis": {
-        "defaultValue": "primary",
-        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      "items": {
+        "description": "Rows with stable IDs. Rows can display content, run an action, or link to another location."
       },
-      "depth": {
-        "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+      "ordered": {
+        "defaultValue": "false",
+        "description": "Renders an ordered list to convey that item order is meaningful."
       },
+      "gap": { "renderedAs": { "kind": "attribute", "name": "data-dn-gap" } },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
     },
     "requirements": {
       "props": {
-        "emphasis": ["renderedAs"],
-        "depth": ["renderedAs"],
+        "gap": ["renderedAs"],
         "size": ["renderedAs"]
       }
     },
     "relatedComponents": [
       {
-        "component": "Button",
-        "description": "A compact action control instead of a full-width row."
+        "component": "Select",
+        "description": "Lets users choose a value from a list of options."
       },
       {
         "component": "Navigation",
-        "description": "Adds a navigation landmark and active-item state to a collection of items."
+        "description": "Groups navigation links and tracks the current destination."
       },
       {
         "component": "Tree",
-        "description": "Adds nested hierarchy, expansion, and selection to rows."
+        "description": "Adds expandable levels for hierarchical rows."
       }
     ]
   },
@@ -1450,8 +1450,8 @@
     },
     "relatedComponents": [
       {
-        "component": "ListItem",
-        "description": "A flexible row without aligned columns or table semantics."
+        "component": "List",
+        "description": "Groups rows of content, links, or actions without aligned columns."
       },
       {
         "component": "Tree",
@@ -1545,8 +1545,8 @@
     "requirements": { "props": { "size": ["renderedAs"] } },
     "relatedComponents": [
       {
-        "component": "ListItem",
-        "description": "A general row without event markers or connecting lines."
+        "component": "List",
+        "description": "Groups general content without event markers or connecting lines."
       },
       {
         "component": "Table",

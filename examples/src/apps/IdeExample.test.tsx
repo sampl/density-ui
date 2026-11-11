@@ -205,12 +205,18 @@ test("shows checked staging controls for staged files only", () => {
   const changesPanel = within(
     document.getElementById(changes.getAttribute("aria-controls")!)!,
   );
+  const staged = within(
+    changesPanel.getByRole("list", { name: "Staged changes" }),
+  );
+  const unstaged = within(
+    changesPanel.getByRole("list", { name: "Unstaged changes" }),
+  );
 
   expect(
-    changesPanel.getAllByRole("checkbox", { checked: true, name: /^Unstage / }),
+    staged.getAllByRole("checkbox", { checked: true, name: /^Unstage / }),
   ).toHaveLength(8);
   expect(
-    changesPanel.getAllByRole("checkbox", { checked: false, name: /^Stage / }),
+    unstaged.getAllByRole("checkbox", { checked: false, name: /^Stage / }),
   ).toHaveLength(7);
   expect(changesPanel.getAllByRole("checkbox")).toHaveLength(15);
 });

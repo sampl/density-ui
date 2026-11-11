@@ -6,7 +6,7 @@ import {
   Heading,
   Indicator,
   Text,
-  ListItem,
+  List,
   View,
 } from "density-ui/react";
 import {
@@ -133,37 +133,32 @@ export default function OnboardingWizardExample() {
           role="form"
         >
           <View className="onboarding-wizard-sidebar" padding={false}>
-            <ol
-              role="list"
+            <List
+              ordered
               aria-label="Onboarding steps"
               className="onboarding-wizard-steps"
-            >
-              {steps.map(({ title, status }) => (
-                <ListItem
-                  as="li"
-                  key={title}
-                  aria-current={status === "current" ? "step" : undefined}
-                  aria-label={`${title}, ${status}`}
-                  className="onboarding-wizard-step"
-                  padding={false}
-                  emphasis={
-                    status === "upcoming"
-                      ? "tertiary"
-                      : status === "complete"
-                        ? "secondary"
-                        : "primary"
-                  }
-                  title={<Text title={status === "current"}>{title}</Text>}
-                  childrenStart={
-                    <Indicator
-                      className={`onboarding-wizard-dot-${status}`}
-                      color={status === "complete" ? "success" : undefined}
-                      size="md"
-                    />
-                  }
-                />
-              ))}
-            </ol>
+              items={steps.map(({ title, status }) => ({
+                id: title,
+                "aria-current": status === "current" ? "step" : undefined,
+                "aria-label": `${title}, ${status}`,
+                className: "onboarding-wizard-step",
+                padding: false,
+                emphasis:
+                  status === "upcoming"
+                    ? "tertiary"
+                    : status === "complete"
+                      ? "secondary"
+                      : "primary",
+                label: <Text title={status === "current"}>{title}</Text>,
+                childrenStart: (
+                  <Indicator
+                    className={`onboarding-wizard-dot-${status}`}
+                    color={status === "complete" ? "success" : undefined}
+                    size="md"
+                  />
+                ),
+              }))}
+            />
           </View>
 
           <View gap="none" padding={false}>

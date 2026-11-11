@@ -8,7 +8,7 @@ import {
   Indicator,
   Input,
   Text,
-  ListItem,
+  List,
   Pagination,
   ScrollArea,
   Tabs,
@@ -472,22 +472,23 @@ export default function DatabaseAdminExample() {
             <span hidden id={recentActivityId}>
               Recent activity
             </span>
-            {savedQueries.map(({ title, recent }) => (
-              <ListItem
-                aria-describedby={recent ? recentActivityId : undefined}
-                childrenStart={
+            <List
+              size="sm"
+              gap="xs"
+              items={savedQueries.map(({ title, recent }) => ({
+                id: title,
+                kind: "action",
+                label: title,
+                "aria-describedby": recent ? recentActivityId : undefined,
+                childrenStart: (
                   <Indicator
                     style={
                       recent ? styles.recentQueryDot : styles.quietQueryDot
                     }
                   />
-                }
-                key={title}
-                size="sm"
-                title={title}
-                type="button"
-              />
-            ))}
+                ),
+              }))}
+            />
           </View>
         </View>
         <ExampleResizeRail

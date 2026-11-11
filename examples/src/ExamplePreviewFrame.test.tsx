@@ -21,6 +21,15 @@ vi.mock("./examples", () => ({
   })),
 }));
 
+async function chooseOption(
+  user: ReturnType<typeof userEvent.setup>,
+  trigger: HTMLElement,
+  name: string,
+) {
+  await user.click(trigger);
+  await user.click(await screen.findByRole("option", { name }));
+}
+
 function renderPreview() {
   window.history.replaceState(null, "", "/");
   render(<ExampleBrowser />);
@@ -57,19 +66,18 @@ test("changing zoom or size shows Reset and resetting restores both defaults", a
   const toolbar = within(
     screen.getByRole("toolbar", { name: "Example controls" }),
   );
-  const scale = toolbar.getByRole<HTMLSelectElement>("combobox", {
+  const scale = toolbar.getByRole<HTMLButtonElement>("combobox", {
     name: "Scale",
   });
   const resetName = { name: "Reset" };
   const handle = screen.getByTestId("preview-resize-width");
   const content = screen.getByText("Code editor content").parentElement;
 
-  expect(scale).toBeInstanceOf(HTMLSelectElement);
+  expect(scale).toBeInstanceOf(HTMLButtonElement);
   expect(screen.queryByText("Scale")).toBeNull();
+  await user.click(scale);
   expect(
-    within(scale)
-      .getAllByRole("option")
-      .map((option) => option.textContent),
+    (await screen.findAllByRole("option")).map((option) => option.textContent),
   ).toEqual([
     "25%",
     "33%",
@@ -84,7 +92,8 @@ test("changing zoom or size shows Reset and resetting restores both defaults", a
     "175%",
     "200%",
   ]);
-  expect(scale.value).toBe("66");
+  await user.keyboard("{Escape}");
+  expect(scale.textContent).toBe("66%");
   expect(content?.style.getPropertyValue("--preview-scale")).toBe("0.66");
   expect(screen.queryByRole("button", resetName)).toBeNull();
 
@@ -93,19 +102,19 @@ test("changing zoom or size shows Reset and resetting restores both defaults", a
   fireEvent.pointerUp(handle);
   expect(screen.queryByRole("button", resetName)).toBeNull();
 
-  await user.selectOptions(scale, "50");
+  await chooseOption(user, scale, "50%");
   expect(content?.style.getPropertyValue("--preview-scale")).toBe("0.5");
   expect(frame.style.width).toBe("");
   expect(frame.style.height).toBe("");
   await user.click(toolbar.getByRole("button", resetName));
-  expect(scale.value).toBe("66");
+  expect(scale.textContent).toBe("66%");
   expect(content?.style.getPropertyValue("--preview-scale")).toBe("0.66");
   expect(screen.queryByRole("button", resetName)).toBeNull();
 
-  await user.selectOptions(scale, "50");
-  await user.selectOptions(scale, "66");
+  await chooseOption(user, scale, "50%");
+  await chooseOption(user, scale, "66%");
   expect(screen.queryByRole("button", resetName)).toBeNull();
-  await user.selectOptions(scale, "50");
+  await chooseOption(user, scale, "50%");
 
   handle.focus();
   await user.keyboard("{ArrowRight}");
@@ -118,7 +127,7 @@ test("changing zoom or size shows Reset and resetting restores both defaults", a
   await user.click(reset);
   expect(screen.queryByRole("button", resetName)).toBeNull();
   expect(document.activeElement).toBe(scale);
-  expect(scale.value).toBe("66");
+  expect(scale.textContent).toBe("66%");
   expect(content?.style.getPropertyValue("--preview-scale")).toBe("0.66");
   expect(frame.style.width).toBe("");
   expect(frame.style.height).toBe("");
@@ -160,12 +169,12 @@ test("switching examples keeps the preview dimensions and zoom", async () => {
   const sidebar = within(
     screen.getByRole("complementary", { name: "Examples" }),
   );
-  const scale = toolbar.getByRole<HTMLSelectElement>("combobox", {
+  const scale = toolbar.getByRole<HTMLButtonElement>("combobox", {
     name: "Scale",
   });
   const corner = screen.getByTestId("preview-resize-corner");
 
-  await user.selectOptions(scale, "75");
+  await chooseOption(user, scale, "75%");
   fireEvent.pointerDown(corner, { button: 0, clientX: 100, clientY: 100 });
   fireEvent.pointerMove(corner, { clientX: 190, clientY: 160 });
   fireEvent.pointerUp(corner);
@@ -176,18 +185,19 @@ test("switching examples keeps the preview dimensions and zoom", async () => {
     const content = within(nextFrame).getByText(`${title} content`);
     expect(nextFrame.style.width).toBe("890px");
     expect(nextFrame.style.height).toBe("510px");
-    expect(
-      toolbar.getByRole<HTMLSelectElement>("combobox", { name: "Scale" }).value,
-    ).toBe("75");
+    expect(toolbar.getByRole("combobox", { name: "Scale" }).textContent).toBe(
+      "75%",
+    );
     expect(
       content.parentElement?.style.getPropertyValue("--preview-scale"),
     ).toBe("0.75");
     expect(toolbar.getByRole("button", { name: "Reset" })).toBeTruthy();
   };
 
-  await user.click(toolbar.getByRole("combobox", { name: "Example" }));
-  await user.click(
-    await screen.findByRole("option", { name: "Audio workstation" }),
+  await chooseOption(
+    user,
+    toolbar.getByRole("combobox", { name: "Example" }),
+    "Audio workstation",
   );
   expectPreview("Audio workstation");
 

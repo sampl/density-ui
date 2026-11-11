@@ -43,7 +43,6 @@ const [
   coverage,
   siteNav,
   siteFooter,
-  tests,
   advancedIndex,
 ] = await Promise.all([
   readPackageFile("src/components/CodeBlock.astro"),
@@ -71,7 +70,6 @@ const [
   readPackageFile("src/content/docs/tools/coverage.mdx"),
   readPackageFile("src/components/website/SiteNav.astro"),
   readPackageFile("src/components/website/SiteFooter.astro"),
-  readPackageFile("src/content/docs/tools/tests.mdx"),
   readPackageFile("src/content/docs/advanced/index.mdx"),
 ]);
 
@@ -279,17 +277,39 @@ expectMatch(
 );
 
 for (const [title, source] of [
-  ["Agents.md", agents],
-  ["Code review", codeReview],
   ["Coverage", coverage],
   ["MCP server", mcpServer],
-  ["Tests", tests],
 ]) {
   expectMatch(
     source,
     new RegExp(`title: ${title.replace(".", "\\.")}[\\s\\S]*comingSoon: true`),
     `${title} is a coming-soon tools page`,
   );
+}
+
+for (const [title, source, prompt] of [
+  [
+    "Agents.md",
+    agents,
+    "This repo uses density-ui. Ensure the density-ui skill is installed and use it when editing any UI.",
+  ],
+  [
+    "Code review",
+    codeReview,
+    "Use the density-ui skill’s QA flow to verify that the UI changes use Density correctly.",
+  ],
+]) {
+  expectNoMatch(source, /^comingSoon: true$/m, `${title} is available`);
+  if (!source.includes(`\n# ${title}\n`)) {
+    throw new Error(
+      `Website interaction contract failed: ${title} has a heading`,
+    );
+  }
+  if (!source.includes(`<CodeBlock\n  lang="plaintext"\n  code="${prompt}"`)) {
+    throw new Error(
+      `Website interaction contract failed: ${title} provides a copyable prompt`,
+    );
+  }
 }
 
 expectNoMatch(
@@ -324,11 +344,24 @@ for (const route of [
   "/docs/tools/code-review/",
   "/docs/tools/coverage/",
   "/docs/tools/mcp-server/",
-  "/docs/tools/tests/",
 ]) {
   expectMatch(
     toolsIndex,
     new RegExp(`href="${route}"`),
     `tools index links to ${route}`,
+  );
+}
+
+expectNoMatch(
+  toolsIndex,
+  /\/docs\/tools\/tests\//,
+  "Tools omits the Tests link",
+);
+const toolDocFileNames = await readdir(
+  new URL("src/content/docs/tools/", packageDirectoryUrl),
+);
+if (toolDocFileNames.includes("tests.mdx")) {
+  throw new Error(
+    "Website interaction contract failed: Tools omits the Tests page",
   );
 }

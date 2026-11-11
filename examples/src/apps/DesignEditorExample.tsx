@@ -10,7 +10,7 @@ import {
   Field,
   Indicator,
   Text,
-  ListItem,
+  List,
   NumberInput,
   ScrollArea,
   Select,
@@ -459,16 +459,16 @@ export default function DesignEditorExample() {
               </Button>
             </SectionHeader>
             <ScrollArea className="design-example-pages-scroll">
-              {pages.map((page) => {
-                const current = page === "Website";
-                return (
-                  <ListItem
-                    key={page}
-                    type="button"
-                    title={page}
-                    active={current}
-                    aria-current={current ? "page" : undefined}
-                    childrenStart={
+              <List
+                items={pages.map((page) => {
+                  const current = page === "Website";
+                  return {
+                    id: page,
+                    kind: "action",
+                    label: page,
+                    active: current,
+                    "aria-current": current ? "page" : undefined,
+                    childrenStart: (
                       <Indicator
                         size="sm"
                         className={
@@ -477,10 +477,10 @@ export default function DesignEditorExample() {
                             : "design-example-page-indicator-inactive"
                         }
                       />
-                    }
-                  />
-                );
-              })}
+                    ),
+                  };
+                })}
+              />
             </ScrollArea>
           </View>
           <Separator />
@@ -530,14 +530,13 @@ export default function DesignEditorExample() {
           >
             <Text title>Assets</Text>
             <ScrollArea className="design-example-assets-scroll">
-              {assets.map((asset) => (
-                <ListItem
-                  key={asset}
-                  as="div"
-                  title={asset}
-                  childrenStart={<Image size={14} aria-hidden="true" />}
-                />
-              ))}
+              <List
+                items={assets.map((asset) => ({
+                  id: asset,
+                  label: asset,
+                  childrenStart: <Image size={14} aria-hidden="true" />,
+                }))}
+              />
             </ScrollArea>
           </View>
         </View>

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -11,57 +11,193 @@ const colors = densityThemeVariables.filter(
   (variable) => variable.valueType === "color",
 );
 
+async function chooseOption(
+  user: ReturnType<typeof userEvent.setup>,
+  trigger: HTMLElement,
+  name: string,
+) {
+  await user.click(trigger);
+  await user.click(await screen.findByRole("option", { name }));
+}
+
+function specimen() {
+  return screen
+    .getByRole("main", { name: "Rendered theme preview" })
+    .querySelector<HTMLElement>(".theme-specimen")!;
+}
+
 describe("Theme preview", () => {
-  it("names the theme picker without an extra visible label and switches appearance with pointer and keyboard", async () => {
-    const user = userEvent.setup();
+  it("resizes the color sidebar by keyboard and pointer within its bounds", () => {
     render(<ThemePreview />);
-    const header = within(screen.getByRole("banner"));
-    expect(header.getByRole("combobox", { name: "Theme" })).toBeTruthy();
-    expect(header.queryByText("Theme", { selector: "label" })).toBeNull();
-    const darkMode = header.getByRole("switch", { name: "Dark mode" });
-    expect(darkMode.getAttribute("aria-checked")).toBe("true");
+    const sidebar = screen.getByRole("complementary", { name: "Theme colors" });
+    const rail = screen.getByRole("separator", {
+      name: "Resize color sidebar",
+    });
+    const workspace = sidebar.parentElement!;
+    const capturePointer = vi.fn();
+    Object.defineProperty(rail, "setPointerCapture", { value: capturePointer });
+    function dispatchPointer(type: string, clientX: number) {
+      const event = new MouseEvent(type, { bubbles: true, clientX });
+      Object.defineProperty(event, "pointerId", { value: 1 });
+      fireEvent(rail, event);
+    }
+    vi.spyOn(workspace, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(0, 0, 900, 600),
+    );
+    vi.spyOn(sidebar, "getBoundingClientRect").mockImplementation(() => {
+      const width = Number(
+        workspace.style.gridTemplateColumns.match(/min\((\d+)px/)?.[1],
+      );
+      return new DOMRect(0, 0, width || 320, 600);
+    });
 
-    await user.click(darkMode);
-    expect(darkMode.getAttribute("aria-checked")).toBe("false");
-    expect(
-      screen.getByLabelText("Theme preview").getAttribute("data-dn-color-mode"),
-    ).toBe("light");
+    expect(rail.getAttribute("aria-controls")).toBe(sidebar.id);
+    fireEvent.keyDown(rail, { key: "ArrowRight" });
+    expect(rail.getAttribute("aria-valuenow")).toBe("336");
+    fireEvent.keyDown(rail, { key: "Home" });
+    expect(rail.getAttribute("aria-valuenow")).toBe("160");
 
-    darkMode.focus();
-    await user.keyboard(" ");
-    expect(darkMode.getAttribute("aria-checked")).toBe("true");
-    expect(
-      screen.getByLabelText("Theme preview").getAttribute("data-dn-color-mode"),
-    ).toBe("dark");
+    dispatchPointer("pointerdown", 160);
+    expect(capturePointer).toHaveBeenCalledWith(1);
+    dispatchPointer("pointermove", 210);
+    expect(rail.getAttribute("aria-valuenow")).toBe("210");
+    dispatchPointer("pointermove", 800);
+    expect(rail.getAttribute("aria-valuenow")).toBe("540");
+    dispatchPointer("pointerup", 800);
+    dispatchPointer("pointermove", 280);
+    expect(workspace.style.gridTemplateColumns).toContain("540px");
   });
 
-  it("keeps a light-only theme and its portal scope in light mode", async () => {
+  it("puts the accessible theme controls and color filter in the named toolbar", async () => {
     const user = userEvent.setup();
     render(<ThemePreview />);
-    const darkMode = screen.getByRole("switch", { name: "Dark mode" });
-    await user.click(screen.getByRole("combobox", { name: "Theme" }));
-    await user.click(await screen.findByRole("option", { name: "Redmond 95" }));
-    expect(screen.getByLabelText("Theme preview").dataset.dnColorMode).toBe(
-      "light",
+    const toolbar = within(
+      screen.getByRole("toolbar", { name: "Theme preview controls" }),
     );
-    expect(document.body.dataset.dnTheme).toBe("density-redmond-95");
-    expect(document.body.dataset.dnColorMode).toBe("light");
-    expect(darkMode.getAttribute("aria-checked")).toBe("false");
-    expect(darkMode.getAttribute("aria-disabled")).toBe("true");
+    const theme = toolbar.getByRole("combobox", { name: "Theme" });
+    const colorMode = toolbar.getByRole("combobox", { name: "Color mode" });
+    const filter = toolbar.getByRole("textbox", { name: "Filter colors" });
+    expect(
+      toolbar.getByRole("heading", { name: "Theme preview" }),
+    ).toBeTruthy();
+    expect(toolbar.queryByText("Theme", { exact: true })).toBeNull();
+    expect(toolbar.queryByText("Color mode", { exact: true })).toBeNull();
+    expect(colorMode.textContent).toBe("Dark");
+
+    await user.tab();
+    expect(document.activeElement).toBe(filter);
+    await user.tab();
+    expect(document.activeElement).toBe(theme);
+    await user.tab();
+    expect(document.activeElement).toBe(colorMode);
+
+    await user.click(colorMode);
+    const options = within(await screen.findByRole("listbox")).getAllByRole(
+      "option",
+    );
+    expect(options.map((option) => option.textContent)).toEqual([
+      "Light",
+      "Dark",
+      "System",
+    ]);
+    await user.click(options[0]);
+    expect(specimen().dataset.dnColorMode).toBe("light");
+
+    await chooseOption(user, colorMode, "Dark");
+    expect(specimen().dataset.dnColorMode).toBe("dark");
+  });
+
+  it("toggles Debug on the specimen window without changing the preview shell", async () => {
+    const user = userEvent.setup();
+    render(<ThemePreview />);
+    const debug = within(
+      screen.getByRole("toolbar", { name: "Theme preview controls" }),
+    ).getByRole("checkbox", { name: "Debug" });
+    const shell = screen.getByLabelText("Theme preview");
+
+    expect(debug.getAttribute("aria-checked")).toBe("false");
+    expect(specimen().hasAttribute("data-dn-debug-mode")).toBe(false);
+    await user.click(debug);
+    expect(debug.getAttribute("aria-checked")).toBe("true");
+    expect(specimen().hasAttribute("data-dn-debug-mode")).toBe(true);
+    expect(shell.closest("[data-dn-debug-mode]")).toBeNull();
+    await user.click(debug);
+    expect(debug.getAttribute("aria-checked")).toBe("false");
+    expect(specimen().hasAttribute("data-dn-debug-mode")).toBe(false);
+  });
+
+  it("follows live system changes in the shell and respects explicit modes in the specimen", async () => {
+    const user = userEvent.setup();
+    const mediaQuery = Object.assign(new EventTarget(), { matches: false });
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn(() => mediaQuery),
+    );
+
+    try {
+      const { unmount } = render(<ThemePreview />);
+      const shell = screen.getByLabelText("Theme preview");
+      const colorMode = screen.getByRole("combobox", { name: "Color mode" });
+      const removeListener = vi.spyOn(mediaQuery, "removeEventListener");
+      expect(shell.dataset.dnColorMode).toBe("light");
+      expect(specimen().dataset.dnColorMode).toBe("dark");
+
+      await chooseOption(user, colorMode, "System");
+      expect(specimen().dataset.dnColorMode).toBe("light");
+
+      act(() => {
+        mediaQuery.matches = true;
+        mediaQuery.dispatchEvent(new Event("change"));
+      });
+      expect(shell.dataset.dnColorMode).toBe("dark");
+      expect(specimen().dataset.dnColorMode).toBe("dark");
+      expect(document.body.dataset.dnColorMode).toBe("dark");
+
+      await chooseOption(user, colorMode, "Light");
+      expect(specimen().dataset.dnColorMode).toBe("light");
+      expect(shell.dataset.dnColorMode).toBe("dark");
+      expect(document.body.dataset.dnColorMode).toBe("dark");
+
+      unmount();
+      expect(removeListener).toHaveBeenCalledWith(
+        "change",
+        expect.any(Function),
+      );
+    } finally {
+      // cspell:ignore unstub
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("locks a light-only specimen to light mode without changing the shell theme", async () => {
+    const user = userEvent.setup();
+    render(<ThemePreview />);
+    const theme = screen.getByRole("combobox", { name: "Theme" });
+    const colorMode = screen.getByRole<HTMLButtonElement>("combobox", {
+      name: "Color mode",
+    });
+    await chooseOption(user, theme, "Redmond 95");
+    expect(specimen().dataset.dnTheme).toBe("density-redmond-95");
+    expect(specimen().dataset.dnColorMode).toBe("light");
+    expect(screen.getByLabelText("Theme preview").dataset.dnTheme).toBe(
+      "density-modern",
+    );
+    expect(document.body.dataset.dnTheme).toBe("density-modern");
+    expect(colorMode.textContent).toBe("Light");
+    expect(colorMode.disabled).toBe(true);
     expect(
       screen.getByText("Redmond 95 supports light mode only."),
     ).toBeTruthy();
-    await user.click(darkMode);
-    expect(document.body.dataset.dnColorMode).toBe("light");
-    await user.click(screen.getByRole("combobox", { name: "Theme" }));
-    await user.click(await screen.findByRole("option", { name: "Nord" }));
-    expect(darkMode.getAttribute("aria-disabled")).not.toBe("true");
-    expect(darkMode.getAttribute("aria-checked")).toBe("false");
-    await user.click(darkMode);
-    expect(document.body.dataset.dnColorMode).toBe("dark");
+    await user.click(colorMode);
+    expect(screen.queryByRole("listbox")).toBeNull();
+    await chooseOption(user, theme, "Nord");
+    expect(colorMode.disabled).toBe(false);
+    expect(colorMode.textContent).toBe("Light");
+    await chooseOption(user, colorMode, "Dark");
+    expect(specimen().dataset.dnColorMode).toBe("dark");
   });
 
-  it("lists every public theme color with its own live swatch in expandable groups", async () => {
+  it("lists every public theme color with a swatch in expandable groups", async () => {
     const user = userEvent.setup();
     render(<ThemePreview />);
     const inventory = screen.getByRole("complementary", {
@@ -86,10 +222,7 @@ describe("Theme preview", () => {
         (candidate) => candidate.getAttribute("data-color-token") === name,
       )!;
       expect(within(row).getByText(name)).toBeTruthy();
-      expect(
-        row.querySelector<HTMLElement>(".theme-color-swatch-fill")?.style
-          .backgroundColor,
-      ).toBe(`var(${name})`);
+      expect(row.querySelector(".theme-color-swatch-fill")).toBeTruthy();
     }
   });
 
@@ -173,21 +306,26 @@ describe("Theme preview", () => {
   it("switches the selected theme for both colors and the single specimen", async () => {
     const user = userEvent.setup();
     render(<ThemePreview />);
-    await user.click(screen.getByRole("combobox", { name: "Theme" }));
-    await user.click(await screen.findByRole("option", { name: "Nord" }));
+    await chooseOption(
+      user,
+      screen.getByRole("combobox", { name: "Theme" }),
+      "Nord",
+    );
 
     const root = screen.getByLabelText("Theme preview");
-    expect(root.getAttribute("data-dn-theme")).toBe("density-nord");
+    expect(root.dataset.dnTheme).toBe("density-modern");
+    expect(specimen().dataset.dnTheme).toBe("density-nord");
     expect(
       root.contains(
         screen.getByRole("complementary", { name: "Theme colors" }),
       ),
     ).toBe(true);
     expect(within(root).getAllByRole("main")).toHaveLength(1);
-    expect(document.body.dataset.dnTheme).toBe("density-nord");
+    expect(document.body.dataset.dnTheme).toBe("density-modern");
   });
 
-  it("refreshes displayed CSS values on theme and mode changes and restores portal scope", () => {
+  it("refreshes swatches and CSS values from the specimen and restores the shell portal scope", async () => {
+    const user = userEvent.setup();
     const originalTheme = document.body.dataset.dnTheme;
     const originalMode = document.body.dataset.dnColorMode;
     document.body.dataset.dnTheme = "existing-theme";
@@ -196,7 +334,7 @@ describe("Theme preview", () => {
     const computedStyle = vi
       .spyOn(window, "getComputedStyle")
       .mockImplementation((element, pseudo) => {
-        if (element.getAttribute("aria-label") !== "Theme preview") {
+        if (!element.classList.contains("theme-specimen")) {
           return nativeGetComputedStyle(element, pseudo);
         }
         return {
@@ -213,13 +351,17 @@ describe("Theme preview", () => {
         .getByRole("complementary", { name: "Theme colors" })
         .querySelector("li");
       expect(first?.textContent).toContain("#101010");
-      fireEvent.click(screen.getByRole("switch", { name: "Dark mode" }));
-      expect(
-        screen
-          .getByLabelText("Theme preview")
-          .getAttribute("data-dn-color-mode"),
-      ).toBe("light");
+      await chooseOption(
+        user,
+        screen.getByRole("combobox", { name: "Color mode" }),
+        "Light",
+      );
+      expect(specimen().dataset.dnColorMode).toBe("light");
       expect(first?.textContent).toContain("#fafafa");
+      expect(
+        first?.querySelector<HTMLElement>(".theme-color-swatch-fill")?.style
+          .backgroundColor,
+      ).toBe("rgb(250, 250, 250)");
       expect(document.body.dataset.dnColorMode).toBe("light");
       unmount();
       expect(document.body.dataset.dnTheme).toBe("existing-theme");
@@ -246,10 +388,6 @@ describe("Theme preview", () => {
     expect(rows.map((row) => row.getAttribute("data-color-token"))).toEqual(
       [1, 2, 3, 4, 5].map((slot) => `--dn-color-chart-series-${slot}`),
     );
-    expect(
-      rows[0].querySelector<HTMLElement>(".theme-color-swatch-fill")?.style
-        .backgroundColor,
-    ).toBe("var(--dn-color-chart-series-1)");
     fireEvent.change(filter, { target: { value: "red-foreground" } });
     expect(
       within(inventory).getByText("--dn-color-red-foreground"),

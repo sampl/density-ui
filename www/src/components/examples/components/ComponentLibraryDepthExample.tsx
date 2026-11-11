@@ -6,7 +6,7 @@ import {
   ButtonGroup,
   CheckboxGroup,
   Input,
-  ListItem,
+  List,
   Pagination,
   RadioGroup,
   Select,
@@ -69,11 +69,15 @@ export default function ComponentLibraryDepthExample() {
         <Input aria-label="input" placeholder="input" />
         <Textarea aria-label="textarea" placeholder="textarea" rows={1} />
       </View>
-      <ListItem
-        as="div"
-        childrenStart={<FileText aria-hidden="true" size={16} />}
-        subtitle="subtitle"
-        title="list item"
+      <List
+        items={[
+          {
+            id: "example",
+            label: "list item",
+            subtitle: "subtitle",
+            childrenStart: <FileText aria-hidden="true" size={16} />,
+          },
+        ]}
         style={{ flex: "1 1 16rem", width: "auto" }}
       />
       <Pagination onPageChange={() => undefined} page={2} totalPages={5} />

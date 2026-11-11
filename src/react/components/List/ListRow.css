@@ -1,4 +1,4 @@
-/* ListItem composes button interaction styling with label typography.
+/* ListRow composes button interaction styling with label typography.
    It overrides the shared button's fixed height so two-line rows expand,
    while bounded, flexible content keeps title/subtitle truncation stable. */
 .dn-base-ui-list-item {

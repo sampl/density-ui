@@ -14,6 +14,7 @@ import {
 import { componentApiMetadata } from "density-ui/react/component-api";
 import { densityColors, densityDepths } from "density-ui/core";
 import getComponentDefaultProps, {
+  getOverlayPreviewTrigger,
   selectionItems,
 } from "./componentDefaultProps";
 import { builtComponents } from "./componentIndex";
@@ -123,6 +124,12 @@ function leadingIconProps(
   const childrenEnd = <Text size="xs">Details</Text>;
   const childrenStart = withIcon ? leadingIcon : undefined;
   if (id === "select") return { childrenStart };
+  if (id === "list")
+    return {
+      items: [
+        { id: "one", label: "Section details", childrenStart, childrenEnd },
+      ],
+    };
   if (id === "accordion")
     return {
       items: [
@@ -819,13 +826,41 @@ export function getComponentPreviewVariantRows(
         { label: "Empty", props: { initialValue: null, placeholder: "0" } },
       ],
     });
+  if (id === "list")
+    rows.push({
+      label: "Hover actions",
+      values: [
+        {
+          label: "Static row with a separate action",
+          props: {
+            "aria-label": "Archived files",
+            items: [
+              {
+                id: "notes",
+                label: "Archived notes",
+                childrenEnd: (
+                  <Button
+                    appearance="ghost"
+                    hoverVisibility="hover"
+                    size="sm"
+                    type="button"
+                  >
+                    View notes
+                  </Button>
+                ),
+              },
+            ],
+          },
+        },
+      ],
+    });
   if (
     [
       "accordion",
       "heading",
       "alert",
       "toast",
-      "list-item",
+      "list",
       "select",
       "navigation",
       "tabs",
@@ -1165,11 +1200,7 @@ export function getComponentPreviewVariantRows(
         {
           label: "Disabled trigger",
           props: {
-            trigger: (
-              <button disabled type="button">
-                Open
-              </button>
-            ),
+            trigger: getOverlayPreviewTrigger(id, true),
           },
         },
       ],

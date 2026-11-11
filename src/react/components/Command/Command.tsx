@@ -8,7 +8,7 @@ import type {
   DensitySize,
 } from "../../../core/index";
 import "../Dialog/Dialog.css";
-import { ListItem } from "../ListItem/ListItem";
+import { ListRow } from "../List/ListRow";
 import "./Command.css";
 import "../../shared/overlayMotion.css";
 
@@ -118,6 +118,7 @@ export const Command = (props: CommandProps) => {
         <BaseDialog.Popup
           className="dn-base-ui-dialog-popup dn-base-ui-command-popup dn-overlay-motion dn-overlay-motion-modal"
           data-dn-depth={depth}
+          data-dn-gap="3xl"
           data-dn-padding={padding ? undefined : "false"}
           data-dn-radius="sm"
           data-dn-shadow="3xl"
@@ -140,6 +141,8 @@ export const Command = (props: CommandProps) => {
               className="dn-base-ui-command-input"
               placeholder={placeholder}
               data-dn-typable=""
+              data-dn-appearance="filled"
+              data-dn-emphasis="primary"
               data-dn-radius="sm"
               data-dn-size={size}
             />
@@ -160,7 +163,7 @@ export const Command = (props: CommandProps) => {
                       </BaseCombobox.GroupLabel>
                     ) : null}
                     {group.items.map((item) => (
-                      <ListItem
+                      <ListRow
                         as={BaseCombobox.Item}
                         key={item.id}
                         className="dn-base-ui-command-item"

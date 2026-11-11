@@ -42,7 +42,8 @@ It is not the internal component-preview dashboard.
 - Interactive documentation examples let readers compare Density Modern, Acid, One Dark, Solarized, Gruvbox, Dracula, Catppuccin, and Nord in light and dark modes, plus Redmond 95 in light mode only. Selecting Redmond 95 switches that preview to light and disables its dark-mode toggle; switching back retains light and enables the toggle. Each preview keeps independent appearance settings.
 - **Advanced** (`/docs/advanced/`, Beta) shows how to build custom components with the attribute API and documents Density CSS attributes for color, depth, border, radius, shadow, emphasis, size, typography, clickable and typable field states, and contextual reveal behavior.
 - **Components** (`/docs/components/`) lists built components alphabetically by display name, with compact, non-interactive previews that fit on mobile. The component index supplies membership, names, categories, aliases, and routes for the public catalog, as well as membership and names for the internal preview. Component docs provide card descriptions. The catalog uses the table-of-contents space for three cards per row on wide desktop screens.
-- **Tools** (`/docs/tools/`) lists [Agents.md](/docs/tools/agents/), [Code review](/docs/tools/code-review/), [Coverage](/docs/tools/coverage/), [Linting](/docs/tools/code-checks/), [llms.txt](/docs/tools/llms-txt/), [MCP server](/docs/tools/mcp-server/), [Skills](/docs/tools/agent-skills/), [Tests](/docs/tools/tests/), and [Visual debug mode](/docs/tools/debugger/) in alphabetical order. Agents.md, Code review, Coverage, llms.txt, MCP server, and Tests titles and navigation entries carry a coming soon badge.
+- **Tools** (`/docs/tools/`) lists [Agents.md](/docs/tools/agents/), [Code review](/docs/tools/code-review/), [Coverage](/docs/tools/coverage/), [Linting](/docs/tools/code-checks/), [llms.txt](/docs/tools/llms-txt/), [MCP server](/docs/tools/mcp-server/), [Skills](/docs/tools/agent-skills/), and [Visual debug mode](/docs/tools/debugger/) in alphabetical order. Coverage, llms.txt, and MCP server titles and navigation entries carry a coming soon badge.
+- **Agents.md** and **Code review** provide copyable instructions for using the Density skill during UI edits and running its QA flow during review.
 - **Skills** (`/docs/tools/agent-skills/`) documents direct installation from GitHub and the bundled copy. Installation and Skills show a shared neutral private-beta alert below the page title, with a link to Contact.
 
 ## Examples and previews
@@ -59,6 +60,7 @@ It is not the internal component-preview dashboard.
 - Example components live in `src/components/examples`, split into `styles` for raw Density CSS style demos and `components` for `density-ui/react` component docs.
 - Component demos live in a kebab-case folder named for their documented component, while reusable chart data lives in `components/charts`.
 - DropdownMenu documents actions, native links, nested menus, row slots, semantic colors, and placement. Its rows share visual conventions and slot names with ContextMenu and Command.
+- List documents static rows, actions, links, keyboard navigation, and separate controls that can reveal on focus. The former ListItem docs URL redirects to List.
 - Badge docs compare leading, trailing, both, and no icons in one example, with a separate accessible icon-only example. The internal preview also shows these patterns. Slot icons scale with the badge; a single slot without main content becomes circular unless dismissal is enabled.
 - Avatar docs compare shared Density ring colors at a size that shows the gap between the avatar and the ring.
 - Checkbox, CheckboxGroup, RadioGroup, CheckboxCards, and RadioCards document wrapping subtitles below the main option text with smaller, lower-contrast styling.
@@ -78,7 +80,7 @@ It is not the internal component-preview dashboard.
 - `www` is the public documentation surface.
 - For an internal, exhaustive preview while changing `density-ui/react`, run `pnpm --dir preview dev` from the root; its Vite source is isolated in `preview/`.
 - It provides a dedicated page for every built component, lists them alphabetically, and shows their representative finite variations. Open the Command palette from the preview header search button or with Cmd/Ctrl-K to jump between components.
-- Accordion, Heading, Alert, Toast, and ListItem slot examples show the same trailing content with and without leading icons, in both the gallery and copyable documentation examples.
+- Accordion, Heading, Alert, Toast, and List slot examples show the same trailing content with and without leading icons, in both the gallery and copyable documentation examples.
 - `examples` and the `density-ui/react` preview are internal development dashboards, not public destinations.
 
 - Full app examples can be marked as secret in the examples registry. Public examples include the design editor, web browser, database administration, content dashboard, home automation, company wiki, and employee directory.

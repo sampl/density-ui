@@ -68,12 +68,27 @@ function ChatModelPicker() {
   );
 }
 
+export function getOverlayPreviewTrigger(id: string, disabled = false) {
+  if (
+    ["dialog", "dropdown-menu", "popover", "preview-card", "tooltip"].includes(
+      id,
+    )
+  ) {
+    return <Button disabled={disabled}>Open</Button>;
+  }
+
+  return (
+    <button disabled={disabled} type="button">
+      Open
+    </button>
+  );
+}
+
 /** Representative props required to render a component. */
 export default function getComponentDefaultProps(
   id: string,
   variantProps: Record<string, unknown> = {},
 ): Record<string, unknown> {
-  const button = <button type="button">Open</button>;
   const onChange = () => {};
   switch (id) {
     case "marquee":
@@ -116,7 +131,7 @@ export default function getComponentDefaultProps(
     case "drawer":
     case "dialog":
       return {
-        trigger: button,
+        trigger: getOverlayPreviewTrigger(id),
         title: "Dialog title",
         subtitle: "Representative overlay",
         actions: [{ label: "Save" }],
@@ -272,7 +287,7 @@ export default function getComponentDefaultProps(
       };
     case "dropdown-menu":
       return {
-        trigger: button,
+        trigger: getOverlayPreviewTrigger(id),
         items: [
           { id: "rename", label: "Rename" },
           {
@@ -294,7 +309,10 @@ export default function getComponentDefaultProps(
         ],
       };
     case "context-menu":
-      return { trigger: button, items: [{ id: "rename", label: "Rename" }] };
+      return {
+        trigger: getOverlayPreviewTrigger(id),
+        items: [{ id: "rename", label: "Rename" }],
+      };
     case "field":
       return {
         label: "Field label",
@@ -329,8 +347,25 @@ export default function getComponentDefaultProps(
           ? { label: "Width in pixels" }
           : { "aria-label": "Width in pixels" }),
       };
-    case "list-item":
-      return { title: "List item", subtitle: "Supporting text" };
+    case "list":
+      return {
+        "aria-label": "Project files",
+        items: [
+          { id: "brief", kind: "action", label: "Project brief" },
+          {
+            id: "archive",
+            kind: "action",
+            label: "Archived notes",
+            disabled: true,
+          },
+          {
+            id: "spec",
+            kind: "action",
+            label: "Design specification",
+            subtitle: "Last edited today",
+          },
+        ],
+      };
     case "navigation":
       return {
         items: [
@@ -345,7 +380,7 @@ export default function getComponentDefaultProps(
     case "popover":
     case "preview-card":
       return {
-        trigger: button,
+        trigger: getOverlayPreviewTrigger(id),
         title: "Preview",
         children: "Representative overlay content",
       };
@@ -564,7 +599,10 @@ export default function getComponentDefaultProps(
         ),
       };
     case "tooltip":
-      return { trigger: button, content: "Helpful tooltip" };
+      return {
+        trigger: getOverlayPreviewTrigger(id),
+        content: "Helpful tooltip",
+      };
     case "tree":
       return {
         "aria-label": "Files",

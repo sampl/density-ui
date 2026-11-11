@@ -4,7 +4,7 @@ import {
   ChatMessage,
   Content,
   Fade,
-  ListItem,
+  List,
   Separator,
   Select,
   Tabs,
@@ -191,25 +191,17 @@ export default function AiChatAppExample() {
             aria-label="Chat sidebar header"
             depth={-1}
           >
-            {actionRows.map((action) => {
-              const ActionIcon = action.icon;
-
-              return (
-                <ListItem
-                  key={action.label}
-                  as="button"
-                  type="button"
-                  title={action.label}
-                  childrenStart={
-                    <ActionIcon
-                      aria-hidden="true"
-                      size={16}
-                      strokeWidth={1.75}
-                    />
-                  }
-                />
-              );
-            })}
+            <List
+              gap="md"
+              items={actionRows.map(({ label, icon: ActionIcon }) => ({
+                id: label,
+                kind: "action",
+                label,
+                childrenStart: (
+                  <ActionIcon aria-hidden="true" size={16} strokeWidth={1.75} />
+                ),
+              }))}
+            />
             <Separator padding="sm" style={styles.sidebarDivider} />
           </View>
           <View
@@ -221,27 +213,32 @@ export default function AiChatAppExample() {
           >
             <View gap="xl" padding={false}>
               {chatFolders.map((folder) => (
-                <View key={folder.title} gap="none" padding={false}>
-                  <ListItem
-                    as="button"
-                    type="button"
-                    title={folder.title}
-                    emphasis="secondary"
-                    size="xs"
-                    childrenStart={
-                      <Folder aria-hidden="true" size={14} strokeWidth={1.75} />
-                    }
-                  />
-                  {folder.chats.map((chat) => (
-                    <ListItem
-                      key={chat}
-                      as="button"
-                      type="button"
-                      title={chat}
-                      childrenStart={<div style={styles.chatItemIndent} />}
-                    />
-                  ))}
-                </View>
+                <List
+                  key={folder.title}
+                  aria-label={folder.title}
+                  items={[
+                    {
+                      id: `folder-${folder.title}`,
+                      kind: "action",
+                      label: folder.title,
+                      emphasis: "secondary",
+                      size: "xs",
+                      childrenStart: (
+                        <Folder
+                          aria-hidden="true"
+                          size={14}
+                          strokeWidth={1.75}
+                        />
+                      ),
+                    },
+                    ...folder.chats.map((chat) => ({
+                      id: chat,
+                      kind: "action" as const,
+                      label: chat,
+                      childrenStart: <div style={styles.chatItemIndent} />,
+                    })),
+                  ]}
+                />
               ))}
             </View>
           </View>
@@ -254,13 +251,17 @@ export default function AiChatAppExample() {
             padding={false}
           >
             <Separator />
-            <ListItem
-              as="button"
-              type="button"
-              title="Karl Lagerfeld"
-              childrenStart={
-                <Settings aria-hidden="true" size={16} strokeWidth={1.75} />
-              }
+            <List
+              items={[
+                {
+                  id: "profile",
+                  kind: "action",
+                  label: "Karl Lagerfeld",
+                  childrenStart: (
+                    <Settings aria-hidden="true" size={16} strokeWidth={1.75} />
+                  ),
+                },
+              ]}
             />
           </View>
         </View>

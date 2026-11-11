@@ -1,10 +1,37 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Popover, PreviewCard, setDensityDebugMode } from "../../index";
+import { Button, Popover, PreviewCard, setDensityDebugMode } from "../../index";
 
 describe("Popover", () => {
+  it("opens with keyboard activation on a Density Button trigger", async () => {
+    const user = userEvent.setup();
+    const consoleError = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
+
+    try {
+      render(
+        <Popover trigger={<Button>Open details</Button>}>
+          Project details
+        </Popover>,
+      );
+
+      await user.tab();
+      expect(document.activeElement).toBe(
+        screen.getByRole("button", { name: "Open details" }),
+      );
+      await user.keyboard("[Space]");
+      expect(await screen.findByText("Project details")).toBeTruthy();
+      expect(consoleError).not.toHaveBeenCalledWith(
+        expect.stringContaining("nativeButton` prop is false"),
+      );
+    } finally {
+      consoleError.mockRestore();
+    }
+  });
+
   it.each([
     { Overlay: Popover, name: "Popover", className: "popover" },
     { Overlay: PreviewCard, name: "PreviewCard", className: "preview-card" },

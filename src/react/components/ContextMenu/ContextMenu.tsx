@@ -6,7 +6,7 @@ import type {
   DensityPadding,
   DensitySize,
 } from "../../../core/index";
-import { ListItem } from "../ListItem/ListItem";
+import { ListRow } from "../List/ListRow";
 import "./ContextMenu.css";
 import "../../shared/overlayMotion.css";
 
@@ -75,7 +75,7 @@ export const ContextMenu = (props: ContextMenuProps) => {
               }
 
               return (
-                <ListItem
+                <ListRow
                   as={BaseContextMenu.Item}
                   key={item.id}
                   className="dn-base-ui-context-menu-item"

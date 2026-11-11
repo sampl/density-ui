@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type ComponentPropsWithRef, useState } from "react";
 import { densityDepths } from "density-ui/core";
 import {
   Alert,
@@ -42,7 +42,13 @@ const services = [
   { id: "events", name: "Event processor", requests: 690, status: "Healthy" },
 ];
 
-export function ThemeSpecimen() {
+export function ThemeSpecimen(
+  props: Pick<ComponentPropsWithRef<typeof Window>, "ref"> & {
+    "data-dn-theme"?: string;
+    "data-dn-color-mode"?: "light" | "dark";
+    "data-dn-debug-mode"?: string;
+  },
+) {
   // Preserve native field and checkbox feedback without adding product workflows.
   const [project, setProject] = useState("Northstar workspace");
   const [owner, setOwner] = useState("Sam Pierce Lolla");
@@ -52,6 +58,7 @@ export function ThemeSpecimen() {
 
   return (
     <Window
+      {...props}
       osControls="mac"
       depth={0}
       className="theme-specimen"

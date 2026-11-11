@@ -18,25 +18,30 @@ body {
 }
 
 .theme-preview-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 1.5rem;
+  flex: none;
   border-bottom: 1px solid var(--dn-color-border);
-  background: var(--dn-color-depth-1);
-  flex: none;
+}
+
+.theme-preview-toolbar {
+  /* Let the toolbar slots wrap to separate rows when they no longer fit side by side. */
+  display: flex !important;
   flex-wrap: wrap;
+  row-gap: 0.375rem;
 }
 
-.theme-preview-header h1 {
-  margin: 0;
-  flex: none;
-  white-space: nowrap;
+.theme-preview-toolbar > div {
+  flex-wrap: wrap;
+  row-gap: 0.375rem;
+  max-width: 100%;
 }
 
-.theme-preview-controls {
-  flex: none;
+.theme-preview-toolbar > :last-child {
+  justify-content: flex-end;
+  margin-inline-start: auto;
+}
+
+.theme-preview-filter {
+  width: 13rem;
   max-width: 100%;
 }
 
@@ -44,24 +49,30 @@ body {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(19rem, 27rem) minmax(0, 1fr);
+  grid-template-columns: min(27rem, 60%) 1px minmax(0, 1fr);
 }
 
 .theme-color-inventory {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  border-right: 1px solid var(--dn-color-border);
   background: var(--dn-color-depth--1);
 }
 
-.theme-color-inventory-header {
-  padding: calc(0.5rem * var(--dn-padding-factor));
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  flex: none;
-  border-bottom: 1px solid var(--dn-color-border);
+.theme-sidebar-rail {
+  touch-action: none;
+  z-index: 1;
+}
+
+.theme-sidebar-rail::before {
+  /* Keep the divider one pixel wide while making it easier to grab. */
+  content: "";
+  position: absolute;
+  inset: 0 -4px;
+}
+
+.theme-sidebar-rail:focus-visible {
+  outline: 2px solid var(--dn-color-accent);
 }
 
 .theme-color-groups {
@@ -212,7 +223,7 @@ body {
 
 @media (max-width: 1200px) {
   .theme-preview-workspace {
-    grid-template-columns: 20rem minmax(0, 1fr);
+    grid-template-columns: min(20rem, 60%) 1px minmax(0, 1fr);
   }
 
   .theme-specimen-columns {
@@ -248,8 +259,6 @@ body {
     position: sticky;
     top: 0;
     z-index: 1;
-    flex-wrap: wrap;
-    padding: 1rem;
   }
 
   .theme-preview-workspace {
@@ -258,10 +267,13 @@ body {
   }
 
   .theme-color-inventory {
-    border-right: 0;
     border-bottom: 1px solid var(--dn-color-border);
     height: min(26rem, 65dvh);
     flex: none;
+  }
+
+  .theme-sidebar-rail {
+    display: none;
   }
 
   .theme-depth-strip {

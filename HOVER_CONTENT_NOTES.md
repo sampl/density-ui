@@ -41,7 +41,7 @@ Handoff from November 6, 2026. The user requested a rollback of this exploration
 - [Core contract](src/core/index.ts) already exports reveal host/target attribute names and the `always`, `hover`, and `not-hover` visibility values.
 - [Reveal CSS](src/core/styles/reveal.css) is CSS-only. On hover-capable devices it hides targets with `display: none`; focus within the host counts as active and hides `not-hover` content. This differs from the provisional proposal to show both variants on focus.
 - On devices without hover, the hiding rules do not apply, so both variants remain visible. Targets without a host also remain visible.
-- [ListItem](src/react/components/ListItem/ListItem.tsx) automatically marks its root as a reveal host. Text, Button, Badge, View, and Close expose the existing `hoverVisibility` target prop.
+- The shared [row renderer](src/react/components/List/ListRow.tsx) automatically establishes a reveal host. Text, Button, Badge, View, and Close expose the existing `hoverVisibility` target prop. Standalone [List](src/react/components/List/List.tsx) also keeps hover-only controls tabbable.
 - [View](src/react/components/View/View.tsx) forwards native attributes, so arbitrary containers can already use `data-dn-reveal`. There is no restored `reveal` prop, `hoverLayout` prop, or public active-state override.
 - Tree rows, Table rows, Accordion headers, ChatMessage, and Timeline items do not automatically establish reveal hosts. [Table hover styling](src/react/components/Table/Table.css) only changes the row background.
 - The current descendant selectors do not enforce the nearest host. An outer host can affect targets inside a nested host.
@@ -49,7 +49,7 @@ Handoff from November 6, 2026. The user requested a rollback of this exploration
 - [Accordion](src/react/components/Accordion/Accordion.tsx) puts its start/end slots inside the disclosure trigger. [Tree](src/react/components/Tree/Tree.tsx) separates its visual row from the React Aria TreeItem that receives focus. These anatomy differences matter when adding regions or actions.
 - [ChatMessage](src/react/components/ChatMessage/ChatMessage.tsx) already has time and actions in a shared footer outside the bubble. [DropdownMenu](src/react/components/DropdownMenu/DropdownMenu.tsx) renders its popup through a portal, so pointer/focus in the popup is outside the original row's DOM region.
 - The [design editor](examples/src/apps/DesignEditorExample.tsx) has illustrative lock buttons on sample layers, fixed selection/expansion inputs, and no layer-editing behavior. Adding real lock/visibility mutations or menu commands would require business decisions; do not infer them from icons.
-- Existing website references are the [Text hover example](www/src/components/examples/components/text/TextHoverVisibilityExample.tsx), [ListItem swap example](www/src/components/examples/components/list-item/ListItemHoverVisibilityExample.tsx), and [Advanced reveal section](www/src/content/docs/advanced/index.mdx).
+- Existing website references are the [Text hover example](www/src/components/examples/components/text/TextHoverVisibilityExample.tsx), [List swap example](www/src/components/examples/components/list/ListHoverVisibilityExample.tsx), and [Advanced reveal section](www/src/content/docs/advanced/index.mdx).
 
 ## Agent suggestions and prototype lessons
 

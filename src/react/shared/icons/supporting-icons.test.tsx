@@ -4,19 +4,20 @@ import { render, screen } from "@testing-library/react";
 import {
   Badge,
   Button,
-  ListItem,
   Navigation,
   Pagination,
   Select,
   Tree,
 } from "../../index";
+import { ListRow } from "../../components/List/ListRow";
 
 const style = document.createElement("style");
 beforeAll(() => {
   style.textContent = [
     "src/core/styles/clickable.css",
     "src/react/shared/icons/supporting-icons.css",
-    ...["Badge", "Button", "ListItem", "Navigation", "Select", "Tree"].map(
+    "src/react/components/List/ListRow.css",
+    ...["Badge", "Button", "Navigation", "Select", "Tree"].map(
       (name) => `src/react/components/${name}/${name}.css`,
     ),
   ]
@@ -143,7 +144,7 @@ function slots() {
 }
 
 describe("supporting icon slots", () => {
-  it.each(["Badge", "ListItem", "Navigation", "Tree"])(
+  it.each(["Badge", "ListRow", "Navigation", "Tree"])(
     "styles direct SVGs in %s without changing nested control icons",
     (component) => {
       const content = slots();
@@ -151,8 +152,8 @@ describe("supporting icon slots", () => {
         case "Badge":
           render(<Badge {...content}>Label</Badge>);
           break;
-        case "ListItem":
-          render(<ListItem as="div" title="Label" {...content} />);
+        case "ListRow":
+          render(<ListRow as="div" title="Label" {...content} />);
           break;
         case "Navigation":
           render(
@@ -288,9 +289,9 @@ it("keeps Tree slot icons stepped down with independent expansion geometry", () 
   expect(declaration(chevron.parentElement!, "width")).toBe("1rem");
 });
 
-it("preserves ListItem's legacy primary slot policy and disabled supporting text alias", () => {
+it("preserves ListRow's legacy primary slot policy and disabled supporting text alias", () => {
   const { rerender } = render(
-    <ListItem
+    <ListRow
       title="Label"
       data-dn-emphasis="primary"
       childrenStart={<svg data-testid="list-slot" />}
@@ -298,7 +299,7 @@ it("preserves ListItem's legacy primary slot policy and disabled supporting text
   );
   expect(iconColor(screen.getByTestId("list-slot"))).toBe(stepped);
   rerender(
-    <ListItem
+    <ListRow
       disabled
       title="Label"
       childrenStart={<svg data-testid="list-slot" />}

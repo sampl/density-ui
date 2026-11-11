@@ -7,7 +7,7 @@ import type {
   DensitySize,
 } from "../../../core/index";
 import { ChevronRight } from "../../shared/icons/ChevronRight";
-import { ListItem } from "../ListItem/ListItem";
+import { ListRow } from "../List/ListRow";
 import "./DropdownMenu.css";
 import "../../shared/overlayMotion.css";
 
@@ -65,7 +65,7 @@ export type DropdownMenuProps = Omit<
     items: DropdownMenuItem[];
   };
 
-// Item behavior stays with Base UI; ListItem supplies only the shared row anatomy.
+// Item behavior stays with Base UI; ListRow supplies only the shared row anatomy.
 const DropdownMenuRow = ({
   item,
   size,
@@ -79,7 +79,7 @@ const DropdownMenuRow = ({
   }
 
   const row = (
-    <ListItem
+    <ListRow
       as={item.type === "link" ? "a" : "div"}
       className="dn-base-ui-dropdown-menu-item"
       title={item.label}

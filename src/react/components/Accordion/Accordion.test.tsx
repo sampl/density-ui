@@ -128,7 +128,7 @@ describe("Accordion", () => {
     expect(trigger.hasAttribute("data-panel-open")).toBe(true);
   });
 
-  it("uses an accordion heading and native trigger without ListItem anatomy", async () => {
+  it("uses an accordion heading and its own native trigger anatomy", async () => {
     const user = userEvent.setup();
 
     render(

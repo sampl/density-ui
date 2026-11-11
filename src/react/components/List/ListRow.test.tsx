@@ -1,19 +1,19 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { ListItem, type ListItemProps } from "../../index";
+import { ListRow, type ListRowProps } from "./ListRow";
 
 const listItemStyles = readFileSync(
-  "./src/react/components/ListItem/ListItem.css",
+  "./src/react/components/List/ListRow.css",
   "utf8",
 );
 
-describe("ListItem", () => {
+describe("ListRow", () => {
   it.each(["disabled", "data-disabled"])(
     "keeps %s subtitle text in the disabled foreground",
     (attribute) => {
       render(
-        <ListItem
+        <ListRow
           title="Unavailable"
           subtitle="Try again later"
           {...(attribute === "disabled"
@@ -31,7 +31,7 @@ describe("ListItem", () => {
 
   it("uses contextual lower-contrast supporting text without a nested emphasis scope", () => {
     const styles = readFileSync(
-      "./src/react/components/ListItem/ListItem.css",
+      "./src/react/components/List/ListRow.css",
       "utf8",
     );
     expect(styles).not.toMatch(
@@ -47,7 +47,7 @@ describe("ListItem", () => {
     (leading) => {
       const onClick = vi.fn();
       render(
-        <ListItem
+        <ListRow
           childrenStart={
             leading ? <span aria-hidden="true">!</span> : undefined
           }
@@ -69,16 +69,16 @@ describe("ListItem", () => {
   );
 
   it("supports the three shared emphasis tiers", () => {
-    expectTypeOf<ListItemProps["emphasis"]>().toEqualTypeOf<
+    expectTypeOf<ListRowProps["emphasis"]>().toEqualTypeOf<
       "primary" | "secondary" | "tertiary" | undefined
     >();
     expectTypeOf<
-      "appearance" extends keyof ListItemProps ? true : false
+      "appearance" extends keyof ListRowProps ? true : false
     >().toEqualTypeOf<false>();
   });
 
   it("sets explicit presentation props without leaking them to the DOM", () => {
-    render(<ListItem title="Scoped row" emphasis="secondary" depth={0} />);
+    render(<ListRow title="Scoped row" emphasis="secondary" depth={0} />);
 
     const item = screen.getByRole("button", { name: "Scoped row" });
     expect(item.getAttribute("data-dn-emphasis")).toBe("secondary");
@@ -89,7 +89,7 @@ describe("ListItem", () => {
 
   it("preserves legacy presentation attributes when their props are omitted", () => {
     render(
-      <ListItem
+      <ListRow
         title="Legacy row"
         data-dn-emphasis="secondary"
         data-dn-depth="-1"
@@ -103,7 +103,7 @@ describe("ListItem", () => {
 
   it("prefers explicit presentation props over legacy attributes", () => {
     render(
-      <ListItem
+      <ListRow
         title="Explicit row"
         emphasis="tertiary"
         depth={0}
@@ -118,7 +118,7 @@ describe("ListItem", () => {
   });
 
   it("renders a button-like clickable row with the default primary presentation", () => {
-    render(<ListItem title="Default row" />);
+    render(<ListRow title="Default row" />);
 
     const item = screen.getByRole("button", { name: "Default row" });
 
@@ -130,9 +130,9 @@ describe("ListItem", () => {
     expect(item.hasAttribute("data-dn-depth")).toBe(false);
   });
 
-  it("renders ListItem with title, subtitle, slots, and Density attributes", () => {
+  it("renders ListRow with title, subtitle, slots, and Density attributes", () => {
     render(
-      <ListItem
+      <ListRow
         title="Database cluster"
         subtitle="Primary region"
         childrenStart={<span aria-label="Start slot">S</span>}
@@ -168,7 +168,7 @@ describe("ListItem", () => {
     render(
       <>
         {sizes.map((size) => (
-          <ListItem
+          <ListRow
             key={size}
             title={`${size} title`}
             subtitle={`${size} subtitle`}
@@ -191,9 +191,9 @@ describe("ListItem", () => {
     );
   });
 
-  it("keeps button-like padding in ListItem-owned geometry", () => {
+  it("keeps button-like padding in ListRow-owned geometry", () => {
     const listItemStyles = readFileSync(
-      "./src/react/components/ListItem/ListItem.css",
+      "./src/react/components/List/ListRow.css",
       "utf8",
     );
 
@@ -206,7 +206,7 @@ describe("ListItem", () => {
   });
 
   it("uses an explicit padding token when provided", () => {
-    render(<ListItem title="Padded row" padding />);
+    render(<ListRow title="Padded row" padding />);
 
     expect(
       screen
@@ -218,7 +218,7 @@ describe("ListItem", () => {
   it("inherits a parent size scope while stepping subtitle typography down", () => {
     render(
       <div data-dn-size="lg">
-        <ListItem title="Inherited title" subtitle="Inherited subtitle" />
+        <ListRow title="Inherited title" subtitle="Inherited subtitle" />
       </div>,
     );
 
@@ -231,8 +231,8 @@ describe("ListItem", () => {
     expect(subtitle.hasAttribute("data-dn-size")).toBe(false);
   });
 
-  it("lets explicit ListItem emphasis override the primary default", () => {
-    render(<ListItem title="Explicit" data-dn-emphasis="secondary" />);
+  it("lets explicit ListRow emphasis override the primary default", () => {
+    render(<ListRow title="Explicit" data-dn-emphasis="secondary" />);
 
     expect(
       screen
@@ -242,7 +242,7 @@ describe("ListItem", () => {
   });
 
   it("uses a full-width row by default", () => {
-    render(<ListItem title="Full-width row" />);
+    render(<ListRow title="Full-width row" />);
 
     const item = screen.getByRole("button", { name: "Full-width row" });
 
@@ -264,8 +264,8 @@ describe("ListItem", () => {
     );
   });
 
-  it("always marks a ListItem as a behaviorally inert reveal host", () => {
-    render(<ListItem title="Draft" />);
+  it("always marks a ListRow as a behaviorally inert reveal host", () => {
+    render(<ListRow title="Draft" />);
 
     expect(
       screen

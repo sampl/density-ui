@@ -1,9 +1,36 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Dialog } from "../../index";
+import { Button, Dialog } from "../../index";
 
 describe("Dialog", () => {
+  it("opens with keyboard activation on a Density Button trigger", async () => {
+    const user = userEvent.setup();
+    const consoleError = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
+
+    try {
+      render(
+        <Dialog trigger={<Button>Open settings</Button>} title="Settings" />,
+      );
+
+      await user.tab();
+      expect(document.activeElement).toBe(
+        screen.getByRole("button", { name: "Open settings" }),
+      );
+      await user.keyboard("[Space]");
+      expect(
+        await screen.findByRole("dialog", { name: "Settings" }),
+      ).toBeTruthy();
+      expect(consoleError).not.toHaveBeenCalledWith(
+        expect.stringContaining("nativeButton` prop is false"),
+      );
+    } finally {
+      consoleError.mockRestore();
+    }
+  });
+
   it("opens and closes Dialog through its public trigger and close controls", async () => {
     const user = userEvent.setup();
 

@@ -1,13 +1,15 @@
-import { Text, ListItem, View } from "density-ui/react";
+import { List, Text } from "density-ui/react";
 
 export default function TextHoverVisibilityExample() {
   return (
-    <View align="start" gap="md" padding={false}>
-      <ListItem
-        as="div"
-        title="Release notes"
-        childrenEnd={<Text hoverVisibility="hover">Edited just now</Text>}
-      />
-    </View>
+    <List
+      items={[
+        {
+          id: "release",
+          label: "Release notes",
+          childrenEnd: <Text hoverVisibility="hover">Edited just now</Text>,
+        },
+      ]}
+    />
   );
 }

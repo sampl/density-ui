@@ -6,7 +6,7 @@ import type {
   DensitySize,
 } from "../../../core/index";
 import { Field, type FieldOrientation } from "../Field/Field";
-import { ListItem } from "../ListItem/ListItem";
+import { ListRow } from "../List/ListRow";
 import "./Combobox.css";
 import "../../shared/overlayMotion.css";
 
@@ -143,7 +143,7 @@ export const Combobox = (props: ComboboxProps) => {
                   value={item}
                   disabled={item.disabled}
                   render={(itemProps, state) => (
-                    <ListItem
+                    <ListRow
                       {...itemProps}
                       as="div"
                       active={state.selected}

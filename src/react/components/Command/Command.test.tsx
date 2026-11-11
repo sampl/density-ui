@@ -88,7 +88,7 @@ describe("Command", () => {
     }
   });
 
-  it("renders a controlled palette with grouped ListItem options", async () => {
+  it("renders grouped options in a controlled palette", async () => {
     render(
       <Command
         items={commandItems}
@@ -105,9 +105,11 @@ describe("Command", () => {
     expect(dialog.classList.contains("dn-base-ui-dialog-popup")).toBe(true);
     expect(dialog.classList.contains("dn-base-ui-command-popup")).toBe(true);
     expect(dialog.getAttribute("data-dn-shadow")).toBe("3xl");
-    expect(screen.getByRole("combobox").getAttribute("placeholder")).toBe(
-      "Type a command or search…",
-    );
+    expect(dialog.getAttribute("data-dn-gap")).toBe("3xl");
+    const input = screen.getByRole("combobox");
+    expect(input.getAttribute("placeholder")).toBe("Type a command or search…");
+    expect(input.getAttribute("data-dn-appearance")).toBe("filled");
+    expect(input.getAttribute("data-dn-emphasis")).toBe("primary");
     expect(screen.getByText("Navigation")).toBeTruthy();
     expect(screen.getByText("Actions")).toBeTruthy();
     const searchDocs = screen.getByRole("option", { name: "Search docs" });
@@ -187,6 +189,9 @@ describe("Command", () => {
 
     expect(commandStyles).toMatch(
       /\.dn-base-ui-dialog-popup\.dn-base-ui-command-popup\s*\{[^}]*max-height:\s*min\(32rem, calc\(80vh - 1rem\)\);[^}]*top:\s*20vh;[^}]*transform:\s*translateX\(-50%\);/s,
+    );
+    expect(commandStyles).toMatch(
+      /\.dn-base-ui-dialog-popup\.dn-base-ui-command-popup\s*\{[^}]*gap:\s*var\(--dn-layout-gap\);/,
     );
     expect(commandStyles).toMatch(
       /\.dn-base-ui-command-list\s*\{[^}]*min-height:\s*0;[^}]*overflow-y:\s*auto;/s,

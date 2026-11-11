@@ -17,11 +17,16 @@ test("the article sidebar matches control sizes and spaces the rows inside the s
   expect(add.getAttribute("data-dn-size")).toBe("md");
   expect(articleSidebar.getAttribute("data-dn-gap")).toBe("none");
 
-  const first = sidebar.getByRole("button", { name: /^Homepage refresh/ });
-  const second = sidebar.getByRole("button", { name: /^Release notes/ });
-  expect(first.nextElementSibling).toBe(second);
-  expect(first.parentElement?.getAttribute("data-dn-gap")).toBe("xl");
-  expect(first.closest(".dn-base-ui-scroll-area-viewport")).toBeTruthy();
+  const list = sidebar.getByRole("list", { name: "Article list" });
+  const [first, second] = within(list).getAllByRole("listitem");
+  expect(
+    within(first).getByRole("button", { name: /^Homepage refresh/ }),
+  ).toBeTruthy();
+  expect(
+    within(second).getByRole("button", { name: /^Release notes/ }),
+  ).toBeTruthy();
+  expect(list.getAttribute("data-dn-gap")).toBe("xl");
+  expect(list.closest(".dn-base-ui-scroll-area-viewport")).toBeTruthy();
 });
 
 test("the editor and preview use larger labels and the top bar keeps navigation and actions", () => {

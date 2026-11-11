@@ -2,23 +2,31 @@ import { useEffect, useId, useState } from "react";
 import {
   Checkbox,
   getDensityDebugMode,
-  Text,
   Navigation,
   Select,
   setDensityDebugMode,
+  Text,
+  Toolbar,
   View,
-  type SelectGroup,
 } from "density-ui/react";
 import { densityThemes } from "density-ui/theme";
 import { allExamples } from "./examples";
 import { ExamplePreviewFrame } from "./ExamplePreviewFrame";
 
+type ColorMode = "light" | "dark" | "system";
+
+const colorModes = [
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+  { value: "system", label: "System" },
+];
 const themeItems = densityThemes.map(({ id, name }) => ({
   value: id,
   label: name,
 }));
+const shellTheme = "density-modern";
 
-const exampleGroups: SelectGroup[] = [
+const exampleGroups = [
   {
     label: "Public",
     items: allExamples
@@ -52,18 +60,16 @@ function getExampleIdFromUrl() {
 export default function ExampleBrowser() {
   const [selectedExampleId, setSelectedExampleId] =
     useState(getExampleIdFromUrl);
-  const [isDarkMode, setIsDarkMode] = useState(true);
-  const [theme, setTheme] = useState(themeItems[0]?.value);
+  const [colorMode, setColorMode] = useState<ColorMode>("dark");
+  const [systemMode, setSystemMode] = useState<"light" | "dark">("light");
+  const [selectedTheme, setSelectedTheme] = useState(densityThemes[0]);
   const [isDebugMode, setIsDebugMode] = useState(getDensityDebugMode);
-  const [isPickerOpen, setIsPickerOpen] = useState(false);
   const [frameControls, setFrameControls] = useState<HTMLSpanElement | null>(
     null,
   );
   const modeHintId = useId();
-  const themeLabelId = useId();
-  const selectedTheme = densityThemes.find((entry) => entry.id === theme)!;
   const supportsDark = selectedTheme.colorModes.includes("dark");
-  const mode = isDarkMode && supportsDark ? "dark" : "light";
+  const mode = colorMode === "system" ? systemMode : colorMode;
   const selectedExample = allExamples.find(
     (example) => example.id === selectedExampleId,
   );
@@ -83,18 +89,37 @@ export default function ExampleBrowser() {
   useEffect(() => {
     const restoreExample = () => {
       setSelectedExampleId(getExampleIdFromUrl());
-      setIsPickerOpen(false);
     };
     window.addEventListener("popstate", restoreExample);
     return () => window.removeEventListener("popstate", restoreExample);
   }, []);
 
   useEffect(() => {
-    // The menu is portalled, so hiding its trigger on resize must also close it.
-    const closePicker = () => setIsPickerOpen(false);
-    window.addEventListener("resize", closePicker);
-    return () => window.removeEventListener("resize", closePicker);
+    const preference = window.matchMedia?.("(prefers-color-scheme: dark)");
+    if (!preference) return;
+
+    const updateSystemMode = () =>
+      setSystemMode(preference.matches ? "dark" : "light");
+    updateSystemMode();
+    preference.addEventListener("change", updateSystemMode);
+    return () => preference.removeEventListener("change", updateSystemMode);
   }, []);
+
+  useEffect(() => {
+    const { body } = document;
+    const previousTheme = body.getAttribute("data-dn-theme");
+    const previousMode = body.getAttribute("data-dn-color-mode");
+
+    body.setAttribute("data-dn-theme", shellTheme);
+    body.setAttribute("data-dn-color-mode", systemMode);
+
+    return () => {
+      if (previousTheme === null) body.removeAttribute("data-dn-theme");
+      else body.setAttribute("data-dn-theme", previousTheme);
+      if (previousMode === null) body.removeAttribute("data-dn-color-mode");
+      else body.setAttribute("data-dn-color-mode", previousMode);
+    };
+  }, [systemMode]);
 
   useEffect(() => {
     const originalDebugMode = getDensityDebugMode();
@@ -109,72 +134,71 @@ export default function ExampleBrowser() {
   const SelectedExample = selectedExample.component;
 
   return (
-    <main className="example-browser">
-      <View
+    <main className="example-browser" data-dn-depth={-2}>
+      {/* Keep the toolbar aligned with Component Preview and Theme Preview when changing the controls. */}
+      <Toolbar
         aria-label="Example controls"
         className="example-top-bar"
         role="toolbar"
-        orientation="horizontal"
-        align="center"
-        gap="xl"
-        padding={false}
-      >
-        <span className="example-picker">
-          <span id="example-picker-label" hidden>
-            Example
-          </span>
-          <Select
-            aria-labelledby="example-picker-label"
-            items={exampleGroups}
-            value={selectedExampleId}
-            open={isPickerOpen}
-            onOpenChange={setIsPickerOpen}
-            onValueChange={(value) => {
-              if (typeof value === "string") {
-                selectExample(value);
-              }
-            }}
-          />
-        </span>
-        <Checkbox
-          checked={mode === "dark"}
-          onCheckedChange={setIsDarkMode}
-          disabled={!supportsDark}
-          aria-describedby={!supportsDark ? modeHintId : undefined}
-        >
-          Dark mode
-        </Checkbox>
-        {!supportsDark && (
-          <Text id={modeHintId} size="sm">
-            {selectedTheme.name} supports light mode only.
-          </Text>
-        )}
-        <span id={themeLabelId} hidden>
-          Theme
-        </span>
-        <Select
-          aria-labelledby={themeLabelId}
-          items={themeItems}
-          value={theme}
-          onValueChange={(value) => {
-            const selected = densityThemes.find((entry) => entry.id === value);
-            if (!selected) return;
-            setTheme(selected.id);
-            setIsDarkMode((current) => {
-              const requested = current ? "dark" : "light";
-              return (
-                (selected.colorModes.includes(requested)
-                  ? requested
-                  : selected.colorModes[0]) === "dark"
-              );
-            });
-          }}
-        />
-        <Checkbox checked={isDebugMode} onCheckedChange={setIsDebugMode}>
-          Debug mode
-        </Checkbox>
-        <span className="example-frame-controls" ref={setFrameControls} />
-      </View>
+        depth={0}
+        childrenStart={
+          <>
+            <Text as="h1" size="md" title>
+              Example preview
+            </Text>
+            <div className="example-picker">
+              <Select
+                aria-label="Example"
+                items={exampleGroups}
+                value={selectedExample.id}
+                onValueChange={(id) => {
+                  if (typeof id === "string") selectExample(id);
+                }}
+              />
+            </div>
+            <span className="example-frame-controls" ref={setFrameControls} />
+          </>
+        }
+        childrenEnd={
+          <>
+            <Select
+              aria-label="Theme"
+              items={themeItems}
+              value={selectedTheme.id}
+              onValueChange={(id) => {
+                const theme = densityThemes.find((entry) => entry.id === id);
+                if (!theme) return;
+                setSelectedTheme(theme);
+                if (!theme.colorModes.includes("dark")) setColorMode("light");
+              }}
+            />
+            <Select
+              aria-label="Color mode"
+              items={colorModes}
+              value={colorMode}
+              onValueChange={(value) => {
+                if (
+                  value === "light" ||
+                  value === "dark" ||
+                  value === "system"
+                ) {
+                  setColorMode(value);
+                }
+              }}
+              disabled={!supportsDark}
+              aria-describedby={!supportsDark ? modeHintId : undefined}
+            />
+            {!supportsDark && (
+              <Text id={modeHintId}>
+                {selectedTheme.name} supports light mode only.
+              </Text>
+            )}
+            <Checkbox checked={isDebugMode} onCheckedChange={setIsDebugMode}>
+              Debug
+            </Checkbox>
+          </>
+        }
+      />
       <div className="example-workspace">
         <aside aria-label="Examples" className="example-sidebar">
           <View padding={false} gap="xl">
@@ -197,13 +221,12 @@ export default function ExampleBrowser() {
             ))}
           </View>
         </aside>
-        <section
-          aria-label={selectedExample.title}
-          className="example-preview"
-          data-dn-color-mode={mode}
-          data-dn-theme={theme}
-        >
-          <ExamplePreviewFrame controls={frameControls}>
+        <section aria-label={selectedExample.title} className="example-preview">
+          <ExamplePreviewFrame
+            controls={frameControls}
+            theme={selectedTheme.id}
+            colorMode={mode}
+          >
             <SelectedExample key={selectedExample.id} />
           </ExamplePreviewFrame>
         </section>

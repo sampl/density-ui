@@ -8,7 +8,7 @@
 ## Implementation details
 
 - Menus and submenus fade and subtly scale from their anchor over 140ms on entry and 100ms on exit. Reduced motion and immediate transitions are instant.
-- Base UI owns opening, dismissal, focus, typeahead, native links, and submenu navigation. ListItem supplies row anatomy without adding another interactive element.
+- Base UI owns opening, dismissal, focus, typeahead, native links, and submenu navigation. Each item uses the shared list row layout.
 - The consumer-owned trigger must forward its ref and every received prop to its interactive DOM root.
 - Items accept leading and trailing display content. Submenus retain trailing content beside their built-in disclosure chevron.
 - Items use fixed ghost appearance and primary emphasis and support destructive, warning, and success colors. Disabled actions and submenu triggers remain unavailable; links retain native navigation semantics.

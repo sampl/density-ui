@@ -8,38 +8,34 @@ import type {
   DensitySize,
 } from "../../../core/index";
 import "../../shared/icons/supporting-icons.css";
-import "./ListItem.css";
+import "./ListRow.css";
 
-// ListItem is the shared row anatomy for button-like controls that need more than
+// ListRow is the shared row anatomy for button-like controls that need more than
 // one text node. The outer element is clickable for
 // interaction states, while nested label spans own title/subtitle typography.
 // Consumers can swap the root with `as` so Base UI primitives keep their
 // accessibility behavior and state wiring.
-export type ListItemSize = DensitySize;
-export type ListItemEmphasis = DensityEmphasis;
-export type ListItemDepth = DensityDepth;
-
-type ListItemOwnProps = {
+type ListRowOwnProps = {
   title: React.ReactNode;
   subtitle?: React.ReactNode;
   childrenStart?: React.ReactNode;
   childrenEnd?: React.ReactNode;
   active?: boolean;
   padding?: DensityPadding;
-  size?: ListItemSize;
-  emphasis?: ListItemEmphasis;
-  depth?: ListItemDepth;
+  size?: DensitySize;
+  emphasis?: DensityEmphasis;
+  depth?: DensityDepth;
 };
 
-export type ListItemProps = ListItemOwnProps & {
+export type ListRowProps = ListRowOwnProps & {
   as?: React.ElementType;
   value?: unknown;
 } & Omit<
     React.ButtonHTMLAttributes<HTMLButtonElement>,
-    keyof ListItemOwnProps | "children" | "title" | "value"
+    keyof ListRowOwnProps | "children" | "title" | "value"
   >;
 
-export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
+export const ListRow = React.forwardRef<HTMLElement, ListRowProps>(
   (props, ref) => {
     const {
       as,
@@ -53,41 +49,41 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
       emphasis,
       depth,
       className,
-      ...listItemProps
+      ...listRowProps
     } = props;
     const Component = (as ?? "button") as React.ElementType;
-    const listItemDataProps = listItemProps as {
+    const listRowDataProps = listRowProps as {
       "data-dn-clickable"?: "semantic-ghost";
       "data-dn-appearance"?: DensityAppearance;
       "data-dn-emphasis"?: DensityEmphasis;
       "data-dn-radius"?: DensityRadius;
-      "data-dn-depth"?: ListItemDepth | `${ListItemDepth}`;
+      "data-dn-depth"?: DensityDepth | `${DensityDepth}`;
     };
     // Keep legacy attributes working while giving explicit React props priority.
     const resolvedAppearance =
-      listItemDataProps["data-dn-appearance"] ?? "ghost";
+      listRowDataProps["data-dn-appearance"] ?? "ghost";
     const resolvedEmphasis =
-      emphasis ?? listItemDataProps["data-dn-emphasis"] ?? "primary";
-    const resolvedDepth = depth ?? listItemDataProps["data-dn-depth"];
-    const listItemClassNames = ["dn-base-ui-list-item"];
+      emphasis ?? listRowDataProps["data-dn-emphasis"] ?? "primary";
+    const resolvedDepth = depth ?? listRowDataProps["data-dn-depth"];
+    const listRowClassNames = ["dn-base-ui-list-item"];
     if (subtitle != null) {
-      listItemClassNames.push("dn-base-ui-list-item-has-subtitle");
+      listRowClassNames.push("dn-base-ui-list-item-has-subtitle");
     }
     if (className) {
-      listItemClassNames.push(className);
+      listRowClassNames.push(className);
     }
-    const listItemClassName = listItemClassNames.join(" ");
+    const listRowClassName = listRowClassNames.join(" ");
 
     return (
       <Component
         ref={ref}
-        className={listItemClassName}
-        {...listItemProps}
+        className={listRowClassName}
+        {...listRowProps}
         data-dn-appearance={resolvedAppearance}
         data-dn-emphasis={resolvedEmphasis}
         data-dn-depth={resolvedDepth}
-        data-dn-clickable={listItemDataProps["data-dn-clickable"] ?? ""}
-        data-dn-radius={listItemDataProps["data-dn-radius"] ?? "sm"}
+        data-dn-clickable={listRowDataProps["data-dn-clickable"] ?? ""}
+        data-dn-radius={listRowDataProps["data-dn-radius"] ?? "sm"}
         data-dn-padding={padding ? undefined : "false"}
         data-dn-size={size}
         data-dn-active={active ? "" : undefined}
@@ -114,4 +110,4 @@ export const ListItem = React.forwardRef<HTMLElement, ListItemProps>(
   },
 );
 
-ListItem.displayName = "ListItem";
+ListRow.displayName = "ListRow";

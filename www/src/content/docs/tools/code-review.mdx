@@ -2,7 +2,15 @@
 title: Code review
 description: Check that changes use the Density design system.
 order: 8
-comingSoon: true
 ---
 
-Density will integrate with code-review tools such as CodeRabbit and Greptile to check that changes use the design system.
+import CodeBlock from "@/components/CodeBlock.astro";
+
+# Code review
+
+Add this instruction to your code review prompt.
+
+<CodeBlock
+  lang="plaintext"
+  code="Use the density-ui skill’s QA flow to verify that the UI changes use Density correctly."
+/>

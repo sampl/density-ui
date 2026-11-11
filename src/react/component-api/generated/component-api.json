@@ -627,7 +627,7 @@
           "type": "\"always\" | \"hover\" | \"not-hover\"",
           "values": ["always", "hover", "not-hover"],
           "defaultValue": "\"always\"",
-          "description": "Controls whether the button is visible inside a ListItem reveal host.",
+          "description": "Controls whether the button is visible inside a reveal host such as a List row.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-reveal-target" }
         },
         {
@@ -718,8 +718,8 @@
           "description": "A button specialized for dismissing content."
         },
         {
-          "component": "ListItem",
-          "description": "A full-width action row with a title, subtitle, and optional content on either side."
+          "component": "List",
+          "description": "Groups full-width actions, links, and static content into a list."
         }
       ]
     },
@@ -2653,47 +2653,28 @@
       ]
     },
     {
-      "name": "ListItem",
+      "name": "List",
       "props": [
         {
-          "name": "active",
+          "name": "gap",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-gap" }
+        },
+        {
+          "name": "items",
+          "required": true,
+          "type": "readonly ListEntry[]",
+          "description": "Rows with stable IDs. Rows can display content, run an action, or link to another location."
+        },
+        {
+          "name": "ordered",
           "required": false,
           "type": "boolean",
           "values": ["false", "true"],
-          "defaultValue": "false"
-        },
-        {
-          "name": "as",
-          "required": false,
-          "type": "React.ElementType<any, keyof React.JSX.IntrinsicElements>"
-        },
-        { "name": "childrenEnd", "required": false, "type": "React.ReactNode" },
-        {
-          "name": "childrenStart",
-          "required": false,
-          "type": "React.ReactNode"
-        },
-        {
-          "name": "depth",
-          "required": false,
-          "type": "0 | 2 | -2 | 1 | -1",
-          "values": ["0", "2", "-2", "1", "-1"],
-          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
-        },
-        {
-          "name": "emphasis",
-          "required": false,
-          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
-          "values": ["primary", "secondary", "tertiary"],
-          "defaultValue": "primary",
-          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
-        },
-        {
-          "name": "padding",
-          "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true"
+          "defaultValue": "false",
+          "description": "Renders an ordered list to convey that item order is meaningful."
         },
         {
           "name": "size",
@@ -2701,24 +2682,21 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
-        },
-        { "name": "subtitle", "required": false, "type": "React.ReactNode" },
-        { "name": "title", "required": true, "type": "React.ReactNode" },
-        { "name": "value", "required": false, "type": "unknown" }
+        }
       ],
       "passthrough": { "sources": ["native"] },
       "relatedComponents": [
         {
-          "component": "Button",
-          "description": "A compact action control instead of a full-width row."
+          "component": "Select",
+          "description": "Lets users choose a value from a list of options."
         },
         {
           "component": "Navigation",
-          "description": "Adds a navigation landmark and active-item state to a collection of items."
+          "description": "Groups navigation links and tracks the current destination."
         },
         {
           "component": "Tree",
-          "description": "Adds nested hierarchy, expansion, and selection to rows."
+          "description": "Adds expandable levels for hierarchical rows."
         }
       ]
     },
@@ -4399,8 +4377,8 @@
       ],
       "relatedComponents": [
         {
-          "component": "ListItem",
-          "description": "A flexible row without aligned columns or table semantics."
+          "component": "List",
+          "description": "Groups rows of content, links, or actions without aligned columns."
         },
         {
           "component": "Tree",
@@ -4680,8 +4658,8 @@
       "passthrough": { "sources": ["native"] },
       "relatedComponents": [
         {
-          "component": "ListItem",
-          "description": "A general row without event markers or connecting lines."
+          "component": "List",
+          "description": "Groups general content without event markers or connecting lines."
         },
         {
           "component": "Table",
@@ -5630,6 +5608,12 @@
     {
       "code": "function-or-object-prop",
       "component": "DropdownMenu",
+      "prop": "items",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "List",
       "prop": "items",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     },

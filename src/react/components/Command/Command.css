@@ -9,7 +9,7 @@
 
 .dn-base-ui-dialog-popup.dn-base-ui-command-popup {
   display: grid;
-  gap: calc(var(--dn-size-current-gap) * 0.5);
+  gap: var(--dn-layout-gap);
   width: min(36rem, calc(100vw - 2rem));
   max-height: min(32rem, calc(80vh - 1rem));
   overflow: hidden;
@@ -35,8 +35,6 @@
   min-height: var(--dn-size-current-height);
   padding: calc(var(--dn-size-current-height) * 0.1875)
     calc(var(--dn-size-current-height) * 0.25);
-  color: var(--dn-color-text);
-  background: var(--dn-color-surface);
   font-family: var(--dn-font-family);
   font-size: var(--dn-size-current-font);
   line-height: var(--dn-size-current-line);

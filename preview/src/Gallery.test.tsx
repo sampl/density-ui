@@ -19,6 +19,57 @@ import {
 import getComponentDefaultProps from "./componentDefaultProps";
 
 describe("Gallery", () => {
+  it("resizes the component sidebar by dragging or using the keyboard", async () => {
+    window.location.hash = "#camera-preview";
+    const user = userEvent.setup();
+    render(<Gallery />);
+
+    const rail = screen.getByRole("separator", {
+      name: "Resize component sidebar",
+    });
+    const sidebar = screen.getByLabelText("Components", { exact: true });
+    expect(rail.getAttribute("aria-controls")).toBe(sidebar.id);
+
+    rail.focus();
+    await user.keyboard("{Home}{ArrowRight}");
+    const keyboardWidth = Number(rail.getAttribute("aria-valuemin")) + 16;
+    expect(sidebar.style.width).toBe(`${keyboardWidth}px`);
+    expect(rail.getAttribute("aria-valuenow")).toBe(String(keyboardWidth));
+
+    fireEvent.pointerDown(rail, { button: 0, clientX: 100 });
+    fireEvent.pointerMove(rail, { clientX: 140 });
+    fireEvent.pointerUp(rail);
+    fireEvent.pointerMove(rail, { clientX: 180 });
+    expect(sidebar.style.width).toBe(`${keyboardWidth + 40}px`);
+    expect(rail.getAttribute("aria-valuenow")).toBe(String(keyboardWidth + 40));
+
+    await user.keyboard("{End}");
+    expect(sidebar.style.width).toBe(`${rail.getAttribute("aria-valuemax")}px`);
+  });
+
+  it("moves between sidebar links with the keyboard without changing the current page", async () => {
+    window.location.hash = "#camera-preview";
+    const user = userEvent.setup();
+    render(<Gallery />);
+
+    const navigation = within(
+      screen.getByRole("navigation", { name: "All components" }),
+    );
+    const links = navigation.getAllByRole("link");
+
+    links[0].focus();
+    expect(document.activeElement).toBe(links[0]);
+
+    await user.keyboard("{ArrowDown}");
+    expect(document.activeElement).toBe(links[1]);
+    expect(
+      navigation
+        .getByRole("link", { name: "CameraPreview" })
+        .getAttribute("aria-current"),
+    ).toBe("page");
+    expect(window.location.hash).toBe("#camera-preview");
+  });
+
   it("lists and renders CameraPreview with its image and caption", () => {
     window.location.hash = "#camera-preview";
     render(<Gallery />);
@@ -141,7 +192,7 @@ describe("Gallery", () => {
     expect(defaultValues("table", "cellPadding")).toEqual(["md"]);
     expect(defaultValues("window", "osControls")).toEqual(["none"]);
     expect(defaultValues("map-scale", "maxWidth")).toEqual(["120 px"]);
-    expect(defaultValues("list-item", "emphasis")).toEqual(["primary"]);
+    expect(defaultValues("list", "ordered")).toEqual(["false"]);
     expect(defaultValues("chat-input", "submitEmphasis")).toEqual([]);
     expect(defaultValues("switch", "size")).toEqual([]);
 
@@ -328,6 +379,9 @@ describe("Gallery", () => {
       name: "Command palette",
     });
     expect(palette.getAttribute("data-dn-depth")).toBe("-2");
+    expect(screen.getByLabelText("Component preview").contains(palette)).toBe(
+      true,
+    );
   });
 
   beforeEach(() => {
@@ -838,7 +892,7 @@ describe("Gallery", () => {
     ["heading", ".dn-base-ui-heading", ".dn-base-ui-heading-start"],
     ["alert", ".dn-base-ui-alert", ".dn-base-ui-alert__start"],
     ["toast", ".dn-base-ui-toast", ".dn-base-ui-toast__start"],
-    ["list-item", ".dn-base-ui-list-item", ".dn-base-ui-list-item-start"],
+    ["list", ".dn-base-ui-list-item", ".dn-base-ui-list-item-start"],
   ])(
     "shows %s with and without a leading icon while retaining trailing content",
     (id, rootSelector, startSelector) => {
@@ -871,6 +925,15 @@ describe("Gallery", () => {
     rows.slice(1).forEach((row) => {
       expect(row.querySelector(":scope > [role=separator]")).toBeTruthy();
     });
+  });
+
+  it("opens List when following the former ListItem link", () => {
+    window.location.hash = "#list-item";
+    render(<Gallery />);
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "List" }),
+    ).toBeTruthy();
   });
 
   it("renders one component page and follows direct component URLs", async () => {
@@ -1521,6 +1584,23 @@ describe("Gallery", () => {
     }
   });
 
+  it.each(["preview-card", "popover", "tooltip", "dropdown-menu", "dialog"])(
+    "uses Density buttons for the %s preview triggers",
+    (id) => {
+      window.location.hash = `#${id}`;
+      render(<Gallery />);
+
+      for (const trigger of screen.getAllByRole("button", { name: "Open" })) {
+        expect(trigger.tagName).toBe("BUTTON");
+        expect(trigger.hasAttribute("data-dn-clickable")).toBe(true);
+      }
+      const disabledTrigger = within(
+        screen.getByLabelText("Trigger"),
+      ).getByRole("button", { name: "Open" });
+      expect(disabledTrigger).toHaveProperty("disabled", true);
+    },
+  );
+
   it("shows grouped dropdown actions with two separators", async () => {
     const user = userEvent.setup();
     window.location.hash = "#dropdown-menu";
@@ -1595,11 +1675,16 @@ describe("Gallery", () => {
   );
 
   it("opens the component command from search or Cmd/Ctrl+K and navigates from it", async () => {
+    const user = userEvent.setup();
     render(<Gallery />);
-    fireEvent.click(
-      screen.getByRole("button", { name: "Jump to a component" }),
-    );
+    const search = screen.getByRole("textbox", { name: "Jump to a component" });
+    expect(search.getAttribute("placeholder")).toBe("Search...");
+    await user.click(search);
     const input = await screen.findByPlaceholderText("Jump to a component…");
+    await waitFor(() => expect(document.activeElement).toBe(input));
+    expect(screen.getByLabelText("Component preview").contains(input)).toBe(
+      false,
+    );
     fireEvent.change(input, { target: { value: "Avatar" } });
     fireEvent.click(screen.getAllByText("Avatar").at(-1)!);
     await waitFor(() =>
@@ -1607,6 +1692,14 @@ describe("Gallery", () => {
         screen.getByRole("heading", { level: 1, name: "Avatar" }),
       ).toBeTruthy(),
     );
+
+    search.focus();
+    await user.keyboard("{Enter}");
+    expect(
+      await screen.findByPlaceholderText("Jump to a component…"),
+    ).toBeTruthy();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(document.activeElement).toBe(search));
 
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
     expect(
@@ -1621,7 +1714,7 @@ describe("Gallery", () => {
     expect(sidebar.getAttribute("data-dn-depth")).toBe("-1");
     expect(sidebar.style.flex).toBe("");
     expect(sidebar.style.width).toBe("fit-content");
-    expect(sidebar.style.height).toBe("100vh");
+    expect(sidebar.style.height).toBe("100%");
     expect(sidebar.style.position).toBe("sticky");
     expect(preview.getAttribute("data-dn-depth")).toBe("0");
     expect(screen.queryByText("Components")).toBeNull();
@@ -1631,22 +1724,33 @@ describe("Gallery", () => {
     expect(container.querySelector(".gallery-sidebar")).toBeNull();
   });
 
-  it("groups the compact search button with the preview controls", () => {
+  it("shows the preview title and puts component search before the appearance controls", async () => {
+    const user = userEvent.setup();
     render(<Gallery />);
-    const preview = within(screen.getByLabelText("Component preview"));
-    const search = preview.getByRole("button", { name: "Jump to a component" });
-    const colorMode = preview.getByRole("combobox", { name: "Color mode" });
-    const debug = preview.getByRole("button", { name: "Debug mode" });
-
-    expect(search.parentElement).toBe(debug.parentElement);
-    expect(search.parentElement?.contains(colorMode)).toBe(true);
-    expect(search.getAttribute("data-dn-size")).toBe(
-      debug.getAttribute("data-dn-size"),
+    const toolbar = within(
+      screen.getByRole("toolbar", { name: "Component preview controls" }),
     );
-    expect(search.querySelector("svg")?.getAttribute("width")).toBe("1em");
+    const theme = toolbar.getByRole("combobox", { name: "Theme" });
+    const colorMode = toolbar.getByRole("combobox", { name: "Color mode" });
+
+    expect(
+      toolbar.getByRole("heading", { name: "Component preview", level: 2 }),
+    ).toBeTruthy();
+    expect(theme.classList.contains("dn-base-ui-select-trigger")).toBe(true);
+    expect(colorMode.classList.contains("dn-base-ui-select-trigger")).toBe(
+      true,
+    );
+    await user.tab();
+    expect(document.activeElement).toBe(
+      toolbar.getByRole("textbox", { name: "Jump to a component" }),
+    );
+    await user.tab();
+    expect(document.activeElement).toBe(theme);
+    await user.tab();
+    expect(document.activeElement).toBe(colorMode);
   });
 
-  it("sets the gallery color mode from the preview header", async () => {
+  it("keeps the shell in System while setting the component preview color mode", async () => {
     const user = userEvent.setup();
     const systemPreference = Object.assign(new EventTarget(), {
       matches: false,
@@ -1654,35 +1758,31 @@ describe("Gallery", () => {
     vi.stubGlobal("matchMedia", vi.fn().mockReturnValue(systemPreference));
     try {
       const { unmount } = render(<Gallery />);
-      const preview = within(screen.getByLabelText("Component preview"));
-      const colorMode = preview.getByRole("combobox", { name: "Color mode" });
-      expect(
-        preview
-          .getByRole("navigation", { name: "Breadcrumb" })
-          .parentElement?.contains(colorMode),
-      ).toBe(true);
+      const colorMode = screen.getByRole("combobox", { name: "Color mode" });
+      const preview = screen.getByLabelText("Component preview");
 
-      const chooseMode = async (name: string) => {
-        await user.click(colorMode);
-        await user.click(await screen.findByRole("option", { name }));
-      };
-
-      expect(document.body.dataset.dnColorMode).toBe("dark");
-      await chooseMode("Light");
+      expect(preview.dataset.dnColorMode).toBe("dark");
       expect(document.body.dataset.dnColorMode).toBe("light");
-      await chooseMode("System");
-      expect(document.body.dataset.dnColorMode).toBe("light");
+      await user.click(colorMode);
+      await user.click(await screen.findByRole("option", { name: "Light" }));
+      expect(preview.dataset.dnColorMode).toBe("light");
+      await user.click(colorMode);
+      await user.click(await screen.findByRole("option", { name: "System" }));
+      expect(preview.dataset.dnColorMode).toBe("light");
       act(() => {
         systemPreference.matches = true;
         systemPreference.dispatchEvent(new Event("change"));
       });
+      expect(preview.dataset.dnColorMode).toBe("dark");
       expect(document.body.dataset.dnColorMode).toBe("dark");
-      await chooseMode("Dark");
+      await user.click(colorMode);
+      await user.click(await screen.findByRole("option", { name: "Dark" }));
       act(() => {
         systemPreference.matches = false;
         systemPreference.dispatchEvent(new Event("change"));
       });
-      expect(document.body.dataset.dnColorMode).toBe("dark");
+      expect(preview.dataset.dnColorMode).toBe("dark");
+      expect(document.body.dataset.dnColorMode).toBe("light");
       unmount();
       expect(document.body.dataset.dnColorMode).toBeUndefined();
     } finally {
@@ -1691,24 +1791,48 @@ describe("Gallery", () => {
     }
   });
 
+  it("applies the selected theme and keeps Light after leaving Redmond 95", async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<Gallery />);
+    const theme = screen.getByRole("combobox", {
+      name: "Theme",
+    });
+    const colorMode = screen.getByRole("combobox", {
+      name: "Color mode",
+    });
+    const defaultTheme = document.body.dataset.dnTheme;
+    const preview = screen.getByLabelText("Component preview");
+    expect(theme.textContent).toBe("Density Modern");
+
+    await user.click(theme);
+    await user.click(await screen.findByRole("option", { name: "Redmond 95" }));
+    expect(document.body.dataset.dnTheme).toBe(defaultTheme);
+    expect(preview.dataset.dnTheme).toBe("density-redmond-95");
+    expect(preview.dataset.dnColorMode).toBe("light");
+    expect(colorMode.textContent).toBe("Light");
+    expect(colorMode).toHaveProperty("disabled", true);
+
+    await user.click(theme);
+    await user.click(
+      await screen.findByRole("option", { name: "Density Modern" }),
+    );
+    expect(preview.dataset.dnTheme).toBe(defaultTheme);
+    expect(preview.dataset.dnColorMode).toBe("light");
+    expect(colorMode).toHaveProperty("disabled", false);
+    unmount();
+    expect(document.body.dataset.dnTheme).toBeUndefined();
+  });
+
   it("toggles document debug mode from the preview header and cleans up", () => {
     const { unmount } = render(<Gallery />);
-    const preview = within(screen.getByLabelText("Component preview"));
-    const debug = preview.getByRole("button", {
-      name: "Debug mode",
-      pressed: false,
-    });
-    expect(
-      preview
-        .getByRole("navigation", { name: "Breadcrumb" })
-        .parentElement?.contains(debug),
-    ).toBe(true);
+    const debug = screen.getByRole("checkbox", { name: "Debug" });
+    expect(debug.getAttribute("aria-checked")).toBe("false");
 
     fireEvent.click(debug);
-    expect(debug.getAttribute("aria-pressed")).toBe("true");
+    expect(debug.getAttribute("aria-checked")).toBe("true");
     expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(true);
     fireEvent.click(debug);
-    expect(debug.getAttribute("aria-pressed")).toBe("false");
+    expect(debug.getAttribute("aria-checked")).toBe("false");
     expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(false);
     fireEvent.click(debug);
     unmount();

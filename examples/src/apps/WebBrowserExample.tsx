@@ -5,7 +5,7 @@ import {
   Heading,
   Input,
   Text,
-  // ListItem,
+  // List,
   Separator,
   Tabs,
   View,
@@ -371,26 +371,21 @@ export default function WebBrowserExample() {
                 History
               </Button>
             </View>
-            <View
-              className="web-browser-recent-pages"
-              role="list"
-              padding={false}
-              gap="xs"
-              depth={0}
-            >
-              {recentPages.map(({ title, visited, icon }) => (
-                <ListItem
-                  key={title}
-                  as="li"
-                  title={<Text emphasis="secondary">{title}</Text>}
-                  childrenStart={icon}
-                  childrenEnd={
+            <View padding={false} depth={0}>
+              <List
+                className="web-browser-recent-pages"
+                gap="xs"
+                items={recentPages.map(({ title, visited, icon }) => ({
+                  id: title,
+                  label: <Text emphasis="secondary">{title}</Text>,
+                  childrenStart: icon,
+                  childrenEnd: (
                     <Text size="sm" emphasis="tertiary">
                       {visited}
                     </Text>
-                  }
-                />
-              ))}
+                  ),
+                }))}
+              />
             </View>
           </View>
           */}

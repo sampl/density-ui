@@ -1,6 +1,6 @@
 ---
 name: density-ui
-description: Install, update, and build interfaces with Density UI, including core CSS, controlled React components, tokens, themes, and local package snapshots.
+description: Install and update Density UI, and build or review interfaces that use its core CSS, controlled React components, tokens, and themes.
 ---
 
 # Density UI
@@ -12,6 +12,7 @@ Inspect the installed `density-ui` version and application entrypoint before cha
 - [Find React components](resources/finding-and-using-components.md): select controlled components and version-matching metadata.
 - [Create a component](resources/making-a-new-component.md): extend the existing primitives when needed.
 - [First integration](resources/creating-a-tracer-bullet.md): verify a small working screen.
+- [QA flow](resources/reviewing-ui.md): review changed UI for correct use of Density.
 - [Migration](resources/converting-old-ui.md): replace existing UI incrementally.
 - [Theming](resources/adjusting-the-theme.md): configure token scopes.
 - [Updates and rollback](resources/updates.md): move between immutable package snapshots.

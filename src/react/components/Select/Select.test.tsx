@@ -294,7 +294,7 @@ describe("Select", () => {
     expect(trigger.dataset.dnAppearance).toBe("outline");
   });
 
-  it("gives each dropdown item its full ListItem content column", async () => {
+  it("gives each dropdown item its full row content column", async () => {
     const user = userEvent.setup();
 
     render(<Select items={densityItems} value="compact" />);

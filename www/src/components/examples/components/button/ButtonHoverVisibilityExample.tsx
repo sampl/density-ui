@@ -1,17 +1,19 @@
-import { Button, ListItem, View } from "density-ui/react";
+import { Button, List } from "density-ui/react";
 
 export default function ButtonHoverVisibilityExample() {
   return (
-    <View align="start" gap="md" padding={false}>
-      <ListItem
-        as="div"
-        title="Release notes"
-        childrenEnd={
-          <Button hoverVisibility="hover" size="sm" type="button">
-            View
-          </Button>
-        }
-      />
-    </View>
+    <List
+      items={[
+        {
+          id: "release",
+          label: "Release notes",
+          childrenEnd: (
+            <Button hoverVisibility="hover" size="sm" type="button">
+              View
+            </Button>
+          ),
+        },
+      ]}
+    />
   );
 }

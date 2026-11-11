@@ -8,7 +8,7 @@ import type {
 } from "../../../core/index";
 import "./Popover.css";
 import "../../shared/overlayMotion.css";
-import { Button } from "../Button/Button";
+import { Button, type ButtonProps } from "../Button/Button";
 import { Close } from "../Close/Close";
 import { Heading } from "../Heading/Heading";
 
@@ -53,7 +53,12 @@ export const PopoverOverlay = (
   return (
     <BasePopover.Root {...rootProps}>
       <BasePopover.Trigger
-        nativeButton={trigger.type === "button"}
+        nativeButton={
+          trigger.type === "button" ||
+          (trigger.type === Button &&
+            React.isValidElement<ButtonProps>(trigger) &&
+            trigger.props.nativeButton !== false)
+        }
         openOnHover={openOnHover}
         render={trigger}
       />

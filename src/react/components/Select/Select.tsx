@@ -7,7 +7,7 @@ import type {
 } from "../../../core/index";
 import { Field, type FieldOrientation } from "../Field/Field";
 import { ChevronRight } from "../../shared/icons/ChevronRight";
-import { ListItem } from "../ListItem/ListItem";
+import { ListRow } from "../List/ListRow";
 import { Text } from "../Text/Text";
 import "../../shared/icons/supporting-icons.css";
 import "./Select.css";
@@ -83,7 +83,7 @@ export const Select = (props: SelectProps) => {
       value={item.value}
       disabled={item.disabled}
       render={(itemProps, state) => (
-        <ListItem
+        <ListRow
           {...itemProps}
           as="div"
           active={state.selected}
@@ -100,7 +100,7 @@ export const Select = (props: SelectProps) => {
     />
   );
   const trigger = (
-    <ListItem
+    <ListRow
       as={BaseSelect.Trigger}
       id={id}
       aria-describedby={ariaDescribedBy}

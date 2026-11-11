@@ -9,13 +9,16 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
+import { Button, Select } from "density-ui/react";
 
 type Dimensions = { width: number; height: number };
 type Edge = keyof Dimensions | "corner";
 
 const maximumSize = 16384;
 const defaultScale = 66;
-const scales = [25, 33, 50, 66, 75, 90, 100, 110, 125, 150, 175, 200];
+const scaleItems = [25, 33, 50, 66, 75, 90, 100, 110, 125, 150, 175, 200].map(
+  (scale) => ({ value: String(scale), label: `${scale}%` }),
+);
 const edges = ["width", "height", "corner"] as const;
 const arrowOffsets: Record<string, Partial<Dimensions>> = {
   ArrowLeft: { width: -1 },
@@ -30,14 +33,18 @@ function clampSize(size: number) {
 
 export function ExamplePreviewFrame({
   children,
+  colorMode,
   controls,
+  theme,
 }: {
   children: ReactNode;
+  colorMode: "light" | "dark";
   controls: HTMLElement | null;
+  theme: string;
 }) {
   const contentId = useId();
   const frameRef = useRef<HTMLDivElement>(null);
-  const scaleRef = useRef<HTMLSelectElement>(null);
+  const scaleId = useId();
   const [scale, setScale] = useState(defaultScale);
   const drag = useRef<{
     pointerId: number;
@@ -123,29 +130,25 @@ export function ExamplePreviewFrame({
       {controls &&
         createPortal(
           <>
-            <select
+            <Select
+              id={scaleId}
               aria-label="Scale"
-              ref={scaleRef}
-              value={scale}
-              onChange={(event) => setScale(Number(event.target.value))}
-            >
-              {scales.map((option) => (
-                <option key={option} value={option}>
-                  {option}%
-                </option>
-              ))}
-            </select>
+              items={scaleItems}
+              value={String(scale)}
+              onValueChange={(value) => {
+                if (typeof value === "string") setScale(Number(value));
+              }}
+            />
             {(size || scale !== defaultScale) && (
-              <button
-                type="button"
+              <Button
                 onClick={() => {
                   setSize(undefined);
                   setScale(defaultScale);
-                  scaleRef.current?.focus();
+                  controls.ownerDocument.getElementById(scaleId)?.focus();
                 }}
               >
                 Reset
-              </button>
+              </Button>
             )}
           </>,
           controls,
@@ -184,7 +187,13 @@ export function ExamplePreviewFrame({
             onLostPointerCapture={endResize}
           />
         ))}
-        <div id={contentId} className="example-frame-content">
+        <div
+          id={contentId}
+          className="example-frame-content"
+          data-dn-theme={theme}
+          data-dn-color-mode={colorMode}
+          data-dn-depth={0}
+        >
           <div
             className="example-preview-scale"
             style={{ "--preview-scale": scale / 100 } as CSSProperties}

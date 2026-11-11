@@ -6,7 +6,7 @@ import {
   FormActions,
   Heading,
   Input,
-  ListItem,
+  List,
   Skeleton,
 } from "density-ui/react";
 import { FileText, Settings, Users } from "lucide-react";
@@ -108,15 +108,19 @@ export function PopoverCatalogPreview() {
 export function DropdownMenuCatalogPreview() {
   return (
     <OverlaySurface placement="popover" target="Actions">
-      <ListItem
-        as="div"
-        title="Duplicate"
+      <List
         size="sm"
-        childrenStart={<FileText aria-hidden="true" size={14} />}
-        childrenEnd="⌘D"
+        items={[
+          {
+            id: "duplicate",
+            label: "Duplicate",
+            childrenStart: <FileText aria-hidden="true" size={14} />,
+            childrenEnd: "⌘D",
+          },
+          { id: "share", label: "Share", childrenEnd: "›" },
+          { id: "delete", label: "Delete", color: "destructive" },
+        ]}
       />
-      <ListItem as="div" title="Share" size="sm" childrenEnd="›" />
-      <ListItem as="div" title="Delete" size="sm" color="destructive" />
     </OverlaySurface>
   );
 }
@@ -141,19 +145,26 @@ export function CommandCatalogPreview() {
   return (
     <OverlaySurface>
       <Input aria-label="Search commands" placeholder="Search commands…" />
-      <div>
-        <ListItem
-          size="xs"
-          title="Projects"
-          childrenStart={<FileText size={14} />}
-        />
-        <ListItem size="xs" title="Team" childrenStart={<Users size={14} />} />
-        <ListItem
-          size="xs"
-          title="Settings"
-          childrenStart={<Settings size={14} />}
-        />
-      </div>
+      <List
+        size="xs"
+        items={[
+          {
+            id: "projects",
+            label: "Projects",
+            childrenStart: <FileText aria-hidden="true" size={14} />,
+          },
+          {
+            id: "team",
+            label: "Team",
+            childrenStart: <Users aria-hidden="true" size={14} />,
+          },
+          {
+            id: "settings",
+            label: "Settings",
+            childrenStart: <Settings aria-hidden="true" size={14} />,
+          },
+        ]}
+      />
     </OverlaySurface>
   );
 }

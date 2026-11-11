@@ -1,0 +1,31 @@
+.dn-base-ui-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dn-base-ui-list-row {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* Hover-only controls must still accept focus so focus-within can reveal them. */
+@media (hover: hover) {
+  .dn-base-ui-list
+    > [data-dn-reveal]:not(:hover):not(:focus-within)
+    [data-dn-reveal-target="hover"]:is(
+      button,
+      a[href],
+      input,
+      select,
+      textarea,
+      [tabindex]
+    ) {
+    display: revert !important;
+    opacity: 0;
+    pointer-events: none;
+  }
+}

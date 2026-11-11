@@ -1,31 +1,37 @@
 .example-browser {
-  background: #ddd;
   min-height: 100vh;
 }
 
 .example-top-bar {
+  /* Let the toolbar slots wrap to separate rows when they no longer fit side by side. */
+  display: flex !important;
   flex-wrap: wrap;
+  row-gap: 0.375rem;
+}
+
+.example-top-bar > div {
+  flex-wrap: wrap;
+  row-gap: 0.375rem;
+  max-width: 100%;
+}
+
+.example-top-bar > :last-child {
+  justify-content: flex-end;
+  margin-inline-start: auto;
+}
+
+.example-frame-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
   min-width: 0;
-  padding: 1rem 2rem;
 }
 
 .example-preview {
   min-width: 0;
   overflow: auto;
   padding: 2rem;
-}
-
-.example-frame-controls {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.example-frame-controls select,
-.example-frame-controls button {
-  all: revert;
-  color-scheme: normal;
 }
 
 .example-preview-scale {
@@ -110,7 +116,7 @@
 }
 
 @media (min-width: 1300px) {
-  .example-picker {
+  .example-top-bar .example-picker {
     display: none;
   }
 
