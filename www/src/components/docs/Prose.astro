@@ -1,12 +1,19 @@
 ---
 interface Props {
   variant?: "docs";
+  docs?: { title: string; description: string; comingSoon?: boolean };
 }
 
-const { variant } = Astro.props;
+const { variant, docs } = Astro.props;
 ---
 
-<div class="prose" data-prose-variant={variant}>
+<div
+  class="prose"
+  data-prose-variant={variant}
+  data-docs-title={docs?.title}
+  data-docs-description={docs?.description}
+  data-docs-coming-soon={docs?.comingSoon ? "true" : undefined}
+>
   <slot />
 </div>
 

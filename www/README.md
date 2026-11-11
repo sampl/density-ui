@@ -42,7 +42,7 @@ It is not the internal component-preview dashboard.
 - Interactive documentation examples let readers compare Density Modern, Acid, One Dark, Solarized, Gruvbox, Dracula, Catppuccin, and Nord in light and dark modes, plus Redmond 95 in light mode only. Selecting Redmond 95 switches that preview to light and disables its dark-mode toggle; switching back retains light and enables the toggle. Each preview keeps independent appearance settings.
 - **Advanced** (`/docs/advanced/`, Beta) shows how to build custom components with the attribute API and documents Density CSS attributes for color, depth, border, radius, shadow, emphasis, size, typography, clickable and typable field states, and contextual reveal behavior.
 - **Components** (`/docs/components/`) lists built components alphabetically by display name, with compact, non-interactive previews that fit on mobile. The component index supplies membership, names, categories, aliases, and routes for the public catalog, as well as membership and names for the internal preview. Component docs provide card descriptions. The catalog uses the table-of-contents space for three cards per row on wide desktop screens.
-- **Tools** (`/docs/tools/`) lists [Agents.md](/docs/tools/agents/), [Code review](/docs/tools/code-review/), [Coverage](/docs/tools/coverage/), [Linting](/docs/tools/code-checks/), [llms.txt](/docs/tools/llms-txt/), [MCP server](/docs/tools/mcp-server/), [Skills](/docs/tools/agent-skills/), and [Visual debug mode](/docs/tools/debugger/) in alphabetical order. Coverage, llms.txt, and MCP server titles and navigation entries carry a coming soon badge.
+- **Tools** (`/docs/tools/`) lists [Agents.md](/docs/tools/agents/), [Code review](/docs/tools/code-review/), [Coverage](/docs/tools/coverage/), [Linting](/docs/tools/code-checks/), [llms.txt](/docs/tools/llms-txt/), [MCP server](/docs/tools/mcp-server/), [Skills](/docs/tools/agent-skills/), and [Visual debug mode](/docs/tools/debugger/) in alphabetical order. Coverage and MCP server titles and navigation entries carry a coming soon badge.
 - **Agents.md** and **Code review** provide copyable instructions for using the Density skill during UI edits and running its QA flow during review.
 - **Skills** (`/docs/tools/agent-skills/`) documents direct installation from GitHub and the bundled copy. Installation and Skills show a shared neutral private-beta alert below the page title, with a link to Contact.
 
@@ -153,6 +153,7 @@ Indicators provide decorative dot or swatch markers for compact status UI. Legen
 ## Documentation navigation
 
 - The docs use an Astro content collection in `src/content/docs`.
+- The website build generates `dist/llms.txt` and a Markdown reference beside each published component page. From the repo root, run `pnpm --dir www build`, then `pnpm --dir www exec astro preview` and open `/llms.txt` on the preview server.
 - Docs pages render through a catch-all route with a persistent side nav for Introduction, Tools, Components, Advanced, and their child pages.
 - Former Foundations URLs redirect to Key concepts and its size, color, and emphasis sections using static HTML redirects.
 - Docs may mark an entry as `comingSoon` to show a compact "Soon" badge in navigation and the full "Coming soon" badge beside a docs-page title.

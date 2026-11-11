@@ -3,6 +3,7 @@ import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
+import llmsDocs from "./scripts/llms-docs.mjs";
 
 const PUBLIC_SITE_URL = "https://densityui.com";
 
@@ -27,7 +28,7 @@ export default defineConfig({
     port: 7210,
     host: true,
   },
-  integrations: [mdx(), react(), sitemap()],
+  integrations: [mdx(), react(), sitemap(), llmsDocs()],
   vite: {
     server: { strictPort: true },
     envDir: "..",
