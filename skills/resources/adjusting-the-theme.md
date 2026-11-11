@@ -13,4 +13,6 @@ Use the [core styling guidance](core-styling.md) for the current CSS API and tok
 
 The `density-ui/theme/validate` JavaScript API returns the same structured findings as the CLI. Theme checks validate declared color relationships without rendering; verify actual component states separately. Resolve unsupported checks explicitly rather than treating them as passing.
 
+Define red, yellow, green, blue, and purple hue tokens in every appearance. Density derives palette states and categorical chart slots from the five hues. Provide a translucent `--dn-color-modal-backdrop` for Dialog, AlertDialog, Drawer, and Command. Use a transparent mix with the theme text color when the backdrop should follow text color changes.
+
 Define all five depth fills, from `--dn-color-depth--2` through `--dn-color-depth-2`, with depth 0 as the base. Validate primary, secondary, and tertiary text and focus on every fill. When depths share a fill, set an optional stripe alias to keep alternating rows distinct. For example, `--dn-color-depth-stripe-0` can reference `var(--dn-color-depth-1)`.

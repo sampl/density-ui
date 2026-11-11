@@ -16,7 +16,7 @@ export const inspectThemeVariables = async ({
   });
   // Contrast findings need separate palette review; this audit owns catalog consistency only.
   const contract = report.findings.filter(({ code }) =>
-    ["missing-variable", "unknown-variable"].includes(code),
+    ["missing-variable", "unknown-variable", "derived-variable"].includes(code),
   );
   const namesFor = (code) =>
     [

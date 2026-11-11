@@ -5,6 +5,9 @@
  * and documentation metadata shared by validation tooling and documentation.
  */
 import { densityDepths } from "./depths.mjs";
+import { densityPaletteHues } from "./palette.mjs";
+
+export { densityDerivedPaletteVariableNames } from "./palette.mjs";
 
 const clickableEmphases = ["primary", "secondary", "outline", "ghost"];
 const clickableStates = [
@@ -17,8 +20,6 @@ const clickableStates = [
   "selected-active",
 ];
 const clickableChannels = ["background", "border", "foreground"];
-const authoredPaletteHues = ["red", "yellow", "green"];
-const paletteClickableEmphases = ["primary", "secondary", "outline", "ghost"];
 const typableEmphases = ["primary", "secondary", "outline", "ghost"];
 const typableStates = ["normal", "focus", "disabled"];
 const typableChannels = ["background", "border", "foreground"];
@@ -38,20 +39,10 @@ const colorTokenNames = [
   "chart-label",
   "chart-negative",
   "chart-positive",
-  "chart-series-1",
-  "chart-series-2",
-  "chart-series-3",
-  "chart-series-4",
-  "chart-series-5",
-  "chart-series-6",
   "primary",
   "primary-active",
   "primary-hover",
   "debug",
-  "red",
-  "red-background",
-  "red-border",
-  "red-foreground",
   "focus",
   "focus-shadow",
   "mac-traffic-close",
@@ -68,19 +59,11 @@ const colorTokenNames = [
   "surface-hover",
   "surface-hover-translucent",
   "surface-selected-translucent",
-  "green-background",
-  "green",
-  "green-border",
-  "green-foreground",
   "skeleton-translucent",
   "text",
   "text-inverted",
   "text-secondary",
   "text-tertiary",
-  "yellow-background",
-  "yellow",
-  "yellow-border",
-  "yellow-foreground",
 ];
 
 const sizeTokenNames = [
@@ -107,21 +90,13 @@ const toDescription = (name, subject) =>
   `${subject} ${name.replace(/^--dn-(?:color-|size-)?/, "").replaceAll("-", " ")}.`;
 
 // Creates the immutable metadata record shared by validation and documentation.
-const createVariable = ({
-  name,
-  category,
-  description,
-  owner,
-  visibility,
-  optional,
-}) =>
+const createVariable = ({ name, category, description, owner, visibility }) =>
   Object.freeze({
     name,
     category,
     description,
     owner,
     visibility,
-    ...(optional ? { optional } : {}),
     valueType: name.startsWith("--dn-color-")
       ? "color"
       : name.startsWith("--dn-font-family")
@@ -134,31 +109,23 @@ const createVariable = ({
   });
 
 const colorVariables = [
-  ...["blue", "purple"].map((name) =>
+  ...densityPaletteHues.map((hue) =>
     createVariable({
-      name: `--dn-color-${name}`,
+      name: `--dn-color-${hue}`,
       category: "Color",
-      description: `Overrides the default ${name} hue for UI and chart colors.`,
-      owner: "src/core/styles/internal.css",
-      visibility: "public",
-      optional: true,
-    }),
-  ),
-  ...["blue", "purple"].map((hue) =>
-    createVariable({
-      name: `--dn-color-${hue}-background`,
-      category: "Color",
-      description: `Overrides the tinted ${hue} surface background.`,
+      description: `Configures the ${hue} hue for controls and chart marks.`,
       owner: "src/theme/themes/*.css",
       visibility: "public",
-      optional: true,
     }),
   ),
   ...colorTokenNames.map((name) =>
     createVariable({
       name: `--dn-color-${name}`,
       category: name.startsWith("chart-") ? "Charts" : "Color",
-      description: toDescription(`--dn-color-${name}`, "Configures the"),
+      description:
+        name === "modal-backdrop"
+          ? "Configures the translucent modal backdrop color."
+          : toDescription(`--dn-color-${name}`, "Configures the"),
       owner: "src/theme/themes/*.css",
       visibility: "public",
     }),
@@ -182,21 +149,6 @@ const colorVariables = [
           owner: "src/theme/themes/*.css",
           visibility: "public",
         }),
-      ),
-    ),
-  ),
-  ...authoredPaletteHues.flatMap((color) =>
-    paletteClickableEmphases.flatMap((emphasis) =>
-      clickableStates.flatMap((state) =>
-        clickableChannels.map((channel) =>
-          createVariable({
-            name: `--dn-color-clickable-${color}-${emphasis}-${state}-${channel}`,
-            category: "Palette clickable colors",
-            description: `Configures the ${channel} color for ${color} ${emphasis} clickables in their ${state} state.`,
-            owner: "src/theme/themes/*.css",
-            visibility: "public",
-          }),
-        ),
       ),
     ),
   ),
@@ -324,14 +276,6 @@ export const densityThemeContrastPairs = Object.freeze([
         `Primary clickable text must be readable in its ${state} state.`,
       ),
     ),
-  ...authoredPaletteHues.map((color) =>
-    contrastPair(
-      `--dn-color-${color}-foreground`,
-      `--dn-color-${color}-background`,
-      4.5,
-      `${color} foreground must be readable on its matching background.`,
-    ),
-  ),
 ]);
 
 // The built-in Density themes available to applications and documentation.

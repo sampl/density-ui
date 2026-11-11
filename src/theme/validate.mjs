@@ -4,12 +4,20 @@ import { lexer } from "css-tree";
 import { densityThemeVariables, densityThemeContrastPairs } from "./index.mjs";
 import { contrastRatio } from "./contrast.mjs";
 import {
+  densityDerivedPaletteVariableNames,
+  densityPaletteHues,
+} from "./palette.mjs";
+import {
   densityDepthStripeVariableNames,
   readDepthColorReference,
 } from "./depths.mjs";
 
 const variables = new Map(
   densityThemeVariables.map((variable) => [variable.name, variable]),
+);
+const derivedPaletteVariables = new Set(densityDerivedPaletteVariableNames);
+const namedClickableVariable = new RegExp(
+  `^--dn-color-clickable-(?:${densityPaletteHues.join("|")})-`,
 );
 const appearances = ["light", "dark"];
 const contextKeywords =
@@ -272,7 +280,16 @@ export const validateTheme = (source, options = {}) => {
             `${record.name} must reference a signed depth color or use initial.`,
             diagnostic,
           );
-      } else
+      } else if (
+        derivedPaletteVariables.has(record.name) ||
+        namedClickableVariable.test(record.name)
+      )
+        add(
+          "derived-variable",
+          `${record.name} is derived from the five palette hues.`,
+          diagnostic,
+        );
+      else
         add(
           "unknown-variable",
           `Unknown theme variable ${record.name}.`,
@@ -321,8 +338,7 @@ export const validateTheme = (source, options = {}) => {
           location: locationOf(declaration?.node, options.from),
         };
         if (!declaration) {
-          if (!variable.optional)
-            add("missing-variable", `Missing ${name}.`, diagnostic);
+          add("missing-variable", `Missing ${name}.`, diagnostic);
           continue;
         }
         let value;
@@ -391,6 +407,14 @@ export const validateTheme = (source, options = {}) => {
           const color = convert.colorToRgb(value);
           if (color.length !== 4 || !color.every(Number.isFinite))
             throw new Error("Unresolved color channels.");
+          if (name === "--dn-color-modal-backdrop" && color[3] >= 1) {
+            add(
+              "invalid-value",
+              `${name} must have opacity below 100%.`,
+              diagnostic,
+            );
+            continue;
+          }
           colors.set(name, color);
         } catch (error) {
           add(

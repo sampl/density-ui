@@ -80,7 +80,7 @@ const timelineRows = [
       {
         label: "Screen",
         widthWeight: 4,
-        color: "var(--dn-color-chart-series-6)",
+        color: "var(--dn-color-chart-series-5)",
       },
       { label: "Logo", widthWeight: 1, color: "var(--dn-color-text-tertiary)" },
     ],
@@ -129,7 +129,7 @@ const timelineRows = [
 ];
 
 // Density does define a categorical color token set for exactly this case
-// (--dn-color-chart-series-1..6, see src/core/variables.mjs), and PieChart
+// (--dn-color-chart-series-1..5, see src/theme/index.mjs), and PieChart
 // uses it. But it's only wired up via a data-dn-chart-color attribute scoped
 // to .dn-base-ui-chart in Chart.css — plain Views don't respond to it,
 // and applying the CSS variable directly would require a style prop. Media

@@ -914,20 +914,26 @@ describe("charts", () => {
     );
   });
 
-  it("uses distinct series colors for pie slices, including legacy color props", () => {
+  it("cycles five series colors for pie slices, ignoring the chart-wide color prop", () => {
     const { container } = render(
       <PieChart
         {...({ color: "negative" } as PieChartProps & { color: "negative" })}
         aria-label="Pie"
-        data={valueData}
+        data={Array.from({ length: 7 }, (_, index) => ({
+          label: `Category ${index + 1}`,
+          value: index + 1,
+        }))}
       />,
     );
     const slices = container.querySelectorAll<SVGPathElement>(
       '[data-dn-chart-mark="pie"]',
     );
 
-    expect(slices[0]?.style.fill).toBe("var(--dn-color-chart-series-1)");
-    expect(slices[1]?.style.fill).toBe("var(--dn-color-chart-series-2)");
+    expect(Array.from(slices, (slice) => slice.style.fill)).toEqual(
+      [1, 2, 3, 4, 5, 1, 2].map(
+        (slot) => `var(--dn-color-chart-series-${slot})`,
+      ),
+    );
   });
 
   it("fades area chart fills to transparent at the chart baseline", () => {

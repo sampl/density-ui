@@ -24,7 +24,6 @@ describe.each([
     ["chart-3", "--dn-color-chart-series-3"],
     ["chart-4", "--dn-color-chart-series-4"],
     ["chart-5", "--dn-color-chart-series-5"],
-    ["chart-6", "--dn-color-chart-series-6"],
     ["positive", "--dn-color-chart-positive"],
     ["negative", "--dn-color-chart-negative"],
     ["neutral", "--dn-color-chart-label"],
@@ -59,6 +58,29 @@ describe.each([
       "[data-dn-meter-fill]",
     )!;
     expect(fill.style.background || fill.style.stroke).toBe("");
+  });
+
+  it("cycles five series colors for stacked quantities", () => {
+    const { container } = render(
+      <Component
+        aria-label="Storage"
+        items={Array.from({ length: 7 }, (_, index) => ({
+          label: `Category ${index + 1}`,
+          value: 10,
+        }))}
+      />,
+    );
+    const fills = container.querySelectorAll<HTMLElement | SVGElement>(
+      "[data-dn-meter-fill]",
+    );
+
+    expect(
+      Array.from(fills, (fill) => fill.style.background || fill.style.stroke),
+    ).toEqual(
+      [1, 2, 3, 4, 5, 1, 2].map(
+        (slot) => `var(--dn-color-chart-series-${slot})`,
+      ),
+    );
   });
 
   it("exposes an accessible bounded reading and external visible label", () => {

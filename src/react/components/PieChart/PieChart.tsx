@@ -1,5 +1,9 @@
 import * as React from "react";
 import { arc, pie } from "d3";
+import {
+  getCategoricalChartColor,
+  getChartColor,
+} from "../../charts/shared/chartColors";
 import { ChartFrame } from "../../charts/shared/ChartFrame";
 import {
   ChartTooltip,
@@ -68,11 +72,9 @@ export function PieChart({ data, spark = false, ...props }: PieChartProps) {
                     data-dn-chart-slice={index + 1}
                     key={slice.data.label}
                     role="img"
-                    style={
-                      {
-                        fill: `var(--dn-color-chart-series-${(index % 6) + 1})`,
-                      } as React.CSSProperties
-                    }
+                    style={{
+                      fill: getChartColor(getCategoricalChartColor(index)),
+                    }}
                     tabIndex={0}
                     onBlur={hideTooltip}
                     onFocus={(event) =>

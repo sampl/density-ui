@@ -20,10 +20,6 @@ const chartColors = [
     token: "--dn-color-chart-series-5",
   },
   {
-    description: "Categorical series 6",
-    token: "--dn-color-chart-series-6",
-  },
-  {
     description: "Positive value",
     token: "--dn-color-chart-positive",
   },

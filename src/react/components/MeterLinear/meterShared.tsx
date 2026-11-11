@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Meter as BaseMeter } from "@base-ui/react/meter";
 import type { DensityEmphasis, DensitySize } from "../../../core/index";
+import { getCategoricalChartColor } from "../../charts/shared/chartColors";
 import type { ChartColor } from "../../charts/shared/chartTypes";
 import "./MeterLinear.css";
 
@@ -94,7 +95,7 @@ export function getMeterReading(
         const fill = {
           start,
           amount: itemAmount,
-          color: item.color ?? (`chart-${(index % 6) + 1}` as ChartColor),
+          color: item.color ?? getCategoricalChartColor(index),
         };
         start += itemAmount;
         return fill;

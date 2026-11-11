@@ -3,6 +3,10 @@ import {
   densityThemeVariableNames,
 } from "../theme/index.mjs";
 import { densityDepthStripeVariableNames } from "../theme/depths.mjs";
+import {
+  densityDerivedPaletteVariableNames,
+  densityPaletteChannels,
+} from "../theme/palette.mjs";
 
 const clickableStates = [
   "normal",
@@ -15,7 +19,6 @@ const clickableStates = [
 ];
 const clickableChannels = ["background", "border", "foreground"];
 const paletteClickableEmphases = ["primary", "secondary", "outline", "ghost"];
-const paletteColorChannels = ["background", "border", "foreground"];
 
 const internalSizeTokenNames = [
   "current-font",
@@ -48,6 +51,16 @@ const internalSizeVariables = internalSizeTokenNames.map((name) =>
   }),
 );
 
+const derivedPaletteVariables = densityDerivedPaletteVariableNames.map((name) =>
+  createVariable({
+    name,
+    category: "Palette colors",
+    description: "Color derived from the current theme palette.",
+    owner: "src/core/styles/internal.css",
+    visibility: "public",
+  }),
+);
+
 const internalTokenVariables = [
   createVariable({
     name: "--dn-layout-gap",
@@ -57,13 +70,33 @@ const internalTokenVariables = [
     visibility: "internal",
   }),
   createVariable({
-    name: "--dn-color-current-background-default",
+    name: "--dn-color-palette-surface",
     category: "Color aliases",
-    description:
-      "Internal fallback for a palette without an authored background.",
+    description: "Internal surface under the current palette.",
     owner: "src/core/styles/internal.css",
     visibility: "internal",
   }),
+  ...[
+    "background-luminance",
+    "contrast-b",
+    "contrast-g",
+    "contrast-limit",
+    "contrast-neutral",
+    "contrast-r",
+    "encoded-luminance",
+    "hue-luminance",
+    "hue-weight",
+    "luminance",
+    "neutral",
+  ].map((name) =>
+    createVariable({
+      name: `--dn-color-palette-${name}`,
+      category: "Color aliases",
+      description: `Internal ${name.replaceAll("-", " ")} used to adjust palette text contrast.`,
+      owner: "src/core/styles/internal.css",
+      visibility: "internal",
+    }),
+  ),
   createVariable({
     name: "--dn-color-current-hue",
     category: "Color aliases",
@@ -121,7 +154,7 @@ const internalTokenVariables = [
     owner: "src/core/styles/internal.css",
     visibility: "internal",
   }),
-  ...paletteColorChannels.map((channel) =>
+  ...densityPaletteChannels.map((channel) =>
     createVariable({
       name: `--dn-color-current-${channel}`,
       category: "Color aliases",
@@ -130,7 +163,7 @@ const internalTokenVariables = [
       visibility: "internal",
     }),
   ),
-  ...paletteColorChannels.map((channel) =>
+  ...densityPaletteChannels.map((channel) =>
     createVariable({
       name: `--dn-color-current-surface-${channel}`,
       category: "Color aliases",
@@ -198,6 +231,7 @@ const typableAliases = ["", "normal-", "focus-", "disabled-"].flatMap((state) =>
 
 export const densityVariables = Object.freeze([
   ...densityThemeVariables,
+  ...derivedPaletteVariables,
   ...internalSizeVariables,
   ...internalTokenVariables,
   ...clickableAliases,

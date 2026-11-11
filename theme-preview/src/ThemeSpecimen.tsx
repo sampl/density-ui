@@ -240,7 +240,6 @@ export function ThemeSpecimen() {
                   { color: "chart-3", title: "Engineering" },
                   { color: "chart-4", title: "Support" },
                   { color: "chart-5", title: "Research" },
-                  { color: "chart-6", title: "Operations" },
                   { color: "positive", title: "Growing" },
                   { color: "negative", title: "Declining" },
                 ]}

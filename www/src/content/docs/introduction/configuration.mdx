@@ -27,7 +27,9 @@ The editor-inspired themes adapt MIT-licensed palettes from [Atom One Dark](http
 
 Configure Density styles to match your brand with theme `--dn-*` CSS properties. Set a property on an ancestor to customize the Density styles in that subtree. See [Density Modern on GitHub](https://github.com/sampl/density-ui/blob/main/src/theme/themes/density-modern.css) for the full list of supported properties.
 
-Custom themes define the red, yellow, and green palettes by name. When upgrading an older theme, rename the `destructive`, `warning`, and `success` segments in its CSS properties to `red`, `yellow`, and `green`. This includes the base colors, foregrounds, backgrounds, borders, and clickable states. For example, replace `--dn-color-destructive-foreground` with `--dn-color-red-foreground`. The status values remain available in component props and `data-dn-color`. Set the optional `--dn-color-blue-background` or `--dn-color-purple-background` to override its tinted surface background.
+Each appearance defines five hue inputs, `--dn-color-red`, `--dn-color-yellow`, `--dn-color-green`, `--dn-color-blue`, and `--dn-color-purple`. Density derives the palette foregrounds, backgrounds, borders, and interaction states from these hues. The `destructive`, `warning`, and `success` values in component props and `data-dn-color` use red, yellow, and green respectively. Categorical chart slots use blue, purple, green, yellow, and red in that order.
+
+When updating an existing theme, remove authored palette state values and categorical chart colors. Set `--dn-color-modal-backdrop` to a color with opacity below 100%. Dialog, AlertDialog, Drawer, and Command use this color. A mix of the theme text color and transparency lets the backdrop follow changes to that appearance’s text color.
 
 For example, a parent can give primary buttons one color while a nested part of the interface uses its own primary-button color:
 

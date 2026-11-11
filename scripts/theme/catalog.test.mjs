@@ -4,6 +4,7 @@ import { convert } from "@asamuzakjp/css-color";
 import postcss from "postcss";
 import { test } from "vitest";
 import {
+  densityDerivedPaletteVariableNames,
   densityThemeContrastPairs,
   densityThemeVariableNames,
   densityThemeVariables,
@@ -26,7 +27,7 @@ test("theme catalog owns only unique public appearance values with editor metada
     new Set(densityThemeVariableNames).size,
     densityThemeVariables.length,
   );
-  assert.equal(densityThemeVariables.length, 475);
+  assert.equal(densityThemeVariables.length, 206);
   assert.ok(Object.isFrozen(densityThemeVariables));
   for (const variable of densityThemeVariables) {
     assert.equal(variable.visibility, "public");
@@ -51,6 +52,13 @@ test("theme catalog owns only unique public appearance values with editor metada
   assert.ok(!densityThemeVariableNames.includes("--dn-color-text-current"));
 });
 
+test("derived palette colors are separate from theme appearance inputs", () => {
+  assert.ok(Object.isFrozen(densityDerivedPaletteVariableNames));
+  assert.equal(new Set(densityDerivedPaletteVariableNames).size, 20);
+  for (const name of densityDerivedPaletteVariableNames)
+    assert.ok(!densityThemeVariableNames.includes(name));
+});
+
 test("contrast relationships use known colors and explicitly cover the baseline", () => {
   const colors = new Set(
     densityThemeVariables
@@ -61,7 +69,7 @@ test("contrast relationships use known colors and explicitly cover the baseline"
     new Set(densityThemeContrastPairs.map(({ id }) => id)).size,
     densityThemeContrastPairs.length,
   );
-  assert.equal(densityThemeContrastPairs.length, 29);
+  assert.equal(densityThemeContrastPairs.length, 26);
   for (const pair of densityThemeContrastPairs) {
     assert.ok(Object.isFrozen(pair));
     assert.ok(colors.has(pair.foreground));

@@ -13,5 +13,6 @@ test("every built-in appearance exactly matches the theme catalog", async () => 
   for (const { report } of themes) {
     assert.deepEqual(report.undocumentedDeclarations, []);
     assert.deepEqual(report.imaginaryVariables, []);
+    assert.deepEqual(report.errors, []);
   }
 });

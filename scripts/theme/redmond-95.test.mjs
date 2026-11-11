@@ -55,11 +55,11 @@ describe("Redmond 95", () => {
     expect(css).not.toContain('data-dn-color-mode="dark"');
   });
 
-  it("keeps selected controls readable with gray backgrounds and black text", () => {
+  it("keeps selected neutral controls readable with gray backgrounds and black text", () => {
     const selectedBackgrounds = [...colors].filter(([name]) =>
       /-selected(?:-active)?-background$/.test(name),
     );
-    expect(selectedBackgrounds).toHaveLength(32);
+    expect(selectedBackgrounds).toHaveLength(8);
     for (const [name, background] of selectedBackgrounds) {
       const foreground = colors.get(name.replace(/background$/, "foreground"));
       expect(foreground).toBe("#000000");

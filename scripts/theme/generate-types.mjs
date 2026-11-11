@@ -1,6 +1,9 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
-import { densityThemeVariables } from "../../src/theme/index.mjs";
+import {
+  densityDerivedPaletteVariableNames,
+  densityThemeVariables,
+} from "../../src/theme/index.mjs";
 
 const declarationFile = new URL("../../src/theme/index.d.ts", import.meta.url);
 
@@ -8,9 +11,8 @@ export function renderThemeDeclarations() {
   const names = densityThemeVariables
     .map(({ name }) => `  | ${JSON.stringify(name)}`)
     .join("\n");
-  const optionalNames = densityThemeVariables
-    .filter(({ optional }) => optional)
-    .map(({ name }) => `  | ${JSON.stringify(name)}`)
+  const derivedNames = densityDerivedPaletteVariableNames
+    .map((name) => `  | ${JSON.stringify(name)}`)
     .join("\n");
   const valueTypes = [
     ...new Set(densityThemeVariables.map(({ valueType }) => valueType)),
@@ -24,13 +26,9 @@ ${names};
 export type DensityThemeValueType =
   ${valueTypes};
 
-type OptionalThemeVariableName =
-${optionalNames};
-
 // Values remain CSS text; the validator checks their syntax and relationships.
 export type DensityThemeValues = Readonly<
-  Record<Exclude<DensityThemeVariableName, OptionalThemeVariableName>, string> &
-    Partial<Record<OptionalThemeVariableName, string>>
+  Record<DensityThemeVariableName, string>
 >;
 
 export interface DensityThemeVariable {
@@ -40,7 +38,6 @@ export interface DensityThemeVariable {
   readonly owner: string;
   readonly visibility: "public";
   readonly valueType: DensityThemeValueType;
-  readonly optional?: true;
 }
 
 export interface DensityThemeContrastPair {
@@ -60,6 +57,9 @@ export interface DensityTheme {
 
 export const densityThemeVariables: readonly DensityThemeVariable[];
 export const densityThemeVariableNames: readonly DensityThemeVariableName[];
+export const densityDerivedPaletteVariableNames: readonly (
+${derivedNames}
+)[];
 export const densityThemeContrastPairs: readonly DensityThemeContrastPair[];
 export const densityThemes: readonly DensityTheme[];
 `;

@@ -31,12 +31,6 @@
   --dn-color-depth-stripe-2: initial;
 }
 
-/* An optional palette background must come from the current theme or mode. */
-:where([data-dn-theme], [data-dn-color-mode="light"]) {
-  --dn-color-blue-background: initial;
-  --dn-color-purple-background: initial;
-}
-
 /* Descendants can use the adjacent surface without knowing their ancestor's depth. */
 :where(:root, [data-dn-theme], [data-dn-color-mode]) {
   --dn-color-depth-adjacent: var(
@@ -61,14 +55,79 @@
   color: inherit;
 }
 
-/* stylelint-disable density/no-rogue-tokens -- Defaults must ship in Core for custom themes that predate named hues. */
-:where(:root, [data-dn-theme]) {
-  --dn-color-blue: light-dark(#0042cb, #82ceff);
-  --dn-color-purple: light-dark(#4c2375, #e5caff);
+/* Chart slots follow the same ordering in every appearance. */
+:where(:root, [data-dn-theme], [data-dn-color-mode]) {
+  --dn-color-chart-series-1: var(--dn-color-blue);
+  --dn-color-chart-series-2: var(--dn-color-purple);
+  --dn-color-chart-series-3: var(--dn-color-green);
+  --dn-color-chart-series-4: var(--dn-color-yellow);
+  --dn-color-chart-series-5: var(--dn-color-red);
 }
-/* stylelint-enable density/no-rogue-tokens */
 
-/* All palettes share the same treatment. Authored roles can refine it by palette. */
+/* Recompute named colors where a theme, mode, or depth changes the surface. */
+:where(:root, [data-dn-theme], [data-dn-color-mode], [data-dn-depth]) {
+  --dn-color-palette-surface: var(
+    --dn-color-depth-current,
+    var(--dn-color-surface)
+  );
+  --dn-color-red-background: color-mix(
+    in srgb,
+    var(--dn-color-red) 12%,
+    var(--dn-color-palette-surface)
+  );
+  --dn-color-red-border: var(--dn-color-red);
+  --dn-color-red-foreground: var(--dn-color-text);
+  --dn-color-yellow-background: color-mix(
+    in srgb,
+    var(--dn-color-yellow) 12%,
+    var(--dn-color-palette-surface)
+  );
+  --dn-color-yellow-border: var(--dn-color-yellow);
+  --dn-color-yellow-foreground: var(--dn-color-text);
+  --dn-color-green-background: color-mix(
+    in srgb,
+    var(--dn-color-green) 12%,
+    var(--dn-color-palette-surface)
+  );
+  --dn-color-green-border: var(--dn-color-green);
+  --dn-color-green-foreground: var(--dn-color-text);
+  --dn-color-blue-background: color-mix(
+    in srgb,
+    var(--dn-color-blue) 12%,
+    var(--dn-color-palette-surface)
+  );
+  --dn-color-blue-border: var(--dn-color-blue);
+  --dn-color-blue-foreground: var(--dn-color-text);
+  --dn-color-purple-background: color-mix(
+    in srgb,
+    var(--dn-color-purple) 12%,
+    var(--dn-color-palette-surface)
+  );
+  --dn-color-purple-border: var(--dn-color-purple);
+  --dn-color-purple-foreground: var(--dn-color-text);
+}
+
+:where([data-dn-color="red"], [data-dn-color="destructive"]) {
+  --dn-color-current-hue: var(--dn-color-red);
+}
+
+:where([data-dn-color="yellow"], [data-dn-color="warning"]) {
+  --dn-color-current-hue: var(--dn-color-yellow);
+}
+
+:where([data-dn-color="green"], [data-dn-color="success"]) {
+  --dn-color-current-hue: var(--dn-color-green);
+}
+
+:where([data-dn-color="blue"]) {
+  --dn-color-current-hue: var(--dn-color-blue);
+}
+
+:where([data-dn-color="purple"]) {
+  --dn-color-current-hue: var(--dn-color-purple);
+}
+
+/* All named and semantic colors share the same treatment. */
 :where(
   [data-dn-color="red"],
   [data-dn-color="destructive"],
@@ -79,14 +138,13 @@
   [data-dn-color="blue"],
   [data-dn-color="purple"]
 ) {
-  --dn-color-current-background-default: color-mix(
+  --dn-color-current-background: color-mix(
     in srgb,
     var(--dn-color-current-hue) 12%,
-    var(--dn-color-surface)
+    var(--dn-color-palette-surface)
   );
-  --dn-color-current-background: var(--dn-color-current-background-default);
   --dn-color-current-border: var(--dn-color-current-hue);
-  --dn-color-current-foreground: var(--dn-color-current-hue);
+  --dn-color-current-foreground: var(--dn-color-text);
   --dn-color-current-clickable-primary-normal-background: var(
     --dn-color-current-hue
   );
@@ -94,7 +152,7 @@
     --dn-color-current-border
   );
   --dn-color-current-clickable-primary-normal-foreground: var(
-    --dn-color-surface
+    --dn-color-text-inverted
   );
   --dn-color-current-clickable-primary-hover-background: color-mix(
     in srgb,
@@ -105,7 +163,7 @@
     --dn-color-current-border
   );
   --dn-color-current-clickable-primary-hover-foreground: var(
-    --dn-color-surface
+    --dn-color-text-inverted
   );
   --dn-color-current-clickable-primary-active-background: color-mix(
     in srgb,
@@ -116,7 +174,7 @@
     --dn-color-current-border
   );
   --dn-color-current-clickable-primary-active-foreground: var(
-    --dn-color-surface
+    --dn-color-text-inverted
   );
   --dn-color-current-clickable-primary-focus-background: var(
     --dn-color-current-hue
@@ -125,7 +183,7 @@
     --dn-color-current-border
   );
   --dn-color-current-clickable-primary-focus-foreground: var(
-    --dn-color-surface
+    --dn-color-text-inverted
   );
   --dn-color-current-clickable-primary-disabled-background: var(
     --dn-color-clickable-primary-disabled-background
@@ -145,7 +203,7 @@
     --dn-color-current-border
   );
   --dn-color-current-clickable-primary-selected-foreground: var(
-    --dn-color-surface
+    --dn-color-text-inverted
   );
   --dn-color-current-clickable-primary-selected-active-background: color-mix(
     in srgb,
@@ -156,7 +214,7 @@
     --dn-color-current-border
   );
   --dn-color-current-clickable-primary-selected-active-foreground: var(
-    --dn-color-surface
+    --dn-color-text-inverted
   );
   --dn-color-current-clickable-secondary-normal-background: var(
     --dn-color-current-background
@@ -170,7 +228,7 @@
   --dn-color-current-clickable-secondary-hover-background: color-mix(
     in srgb,
     var(--dn-color-current-hue) 16%,
-    var(--dn-color-surface)
+    var(--dn-color-palette-surface)
   );
   --dn-color-current-clickable-secondary-hover-border: var(
     --dn-color-current-border
@@ -181,7 +239,7 @@
   --dn-color-current-clickable-secondary-active-background: color-mix(
     in srgb,
     var(--dn-color-current-hue) 20%,
-    var(--dn-color-surface)
+    var(--dn-color-palette-surface)
   );
   --dn-color-current-clickable-secondary-active-border: var(
     --dn-color-current-border
@@ -210,7 +268,7 @@
   --dn-color-current-clickable-secondary-selected-background: color-mix(
     in srgb,
     var(--dn-color-current-hue) 16%,
-    var(--dn-color-surface)
+    var(--dn-color-palette-surface)
   );
   --dn-color-current-clickable-secondary-selected-border: var(
     --dn-color-current-border
@@ -221,7 +279,7 @@
   --dn-color-current-clickable-secondary-selected-active-background: color-mix(
     in srgb,
     var(--dn-color-current-hue) 20%,
-    var(--dn-color-surface)
+    var(--dn-color-palette-surface)
   );
   --dn-color-current-clickable-secondary-selected-active-border: var(
     --dn-color-current-border
@@ -353,797 +411,346 @@
   );
 }
 
-:where([data-dn-color="blue"]) {
-  --dn-color-current-hue: var(--dn-color-blue);
-  --dn-color-current-background: var(
-    --dn-color-blue-background,
-    var(--dn-color-current-background-default)
-  );
-}
+/* Encode the fill's linear luminance as the alpha of black so color-mix can
+   carry the fill and the hue into a single relative color. Reverse the mix's
+   alpha scaling and retain as much hue as the 4.5:1 contrast limit allows. */
+@supports (color: color(from black srgb-linear round(up, 0, 1) g b)) {
+  :root {
+    --dn-color-palette-luminance: calc(r * 0.2126 + g * 0.7152 + b * 0.0722);
+    --dn-color-palette-contrast-neutral: calc(
+      1 - round(up, max(0, var(--dn-color-palette-luminance) - 0.1791288), 1)
+    );
+    --dn-color-palette-encoded-luminance: calc(
+      0.5 + 0.5 * var(--dn-color-palette-luminance)
+    );
+    --dn-color-palette-background-luminance: calc(4 * alpha - 3);
+    --dn-color-palette-hue-luminance: calc(
+      2 * alpha * var(--dn-color-palette-luminance)
+    );
+    --dn-color-palette-neutral: calc(
+      1 -
+        round(
+          up,
+          max(0, var(--dn-color-palette-background-luminance) - 0.1791288),
+          1
+        )
+    );
+    --dn-color-palette-contrast-limit: calc(
+      (1 - var(--dn-color-palette-neutral)) *
+        max(
+          0,
+          (var(--dn-color-palette-background-luminance) + 0.05) / 4.51 - 0.05
+        ) +
+        var(--dn-color-palette-neutral) *
+        max(
+          0,
+          1.05 - (var(--dn-color-palette-background-luminance) + 0.05) * 4.51
+        )
+    );
+    --dn-color-palette-hue-weight: min(
+      1,
+      var(--dn-color-palette-contrast-limit) /
+        max(
+          0.000001,
+          var(--dn-color-palette-neutral) +
+            (1 - 2 * var(--dn-color-palette-neutral)) *
+            var(--dn-color-palette-hue-luminance)
+        )
+    );
+    --dn-color-palette-contrast-r: calc(
+      var(--dn-color-palette-neutral) +
+        (2 * alpha * r - var(--dn-color-palette-neutral)) *
+        var(--dn-color-palette-hue-weight)
+    );
+    --dn-color-palette-contrast-g: calc(
+      var(--dn-color-palette-neutral) +
+        (2 * alpha * g - var(--dn-color-palette-neutral)) *
+        var(--dn-color-palette-hue-weight)
+    );
+    --dn-color-palette-contrast-b: calc(
+      var(--dn-color-palette-neutral) +
+        (2 * alpha * b - var(--dn-color-palette-neutral)) *
+        var(--dn-color-palette-hue-weight)
+    );
+  }
 
-:where([data-dn-color="purple"]) {
-  --dn-color-current-hue: var(--dn-color-purple);
-  --dn-color-current-background: var(
-    --dn-color-purple-background,
-    var(--dn-color-current-background-default)
-  );
-}
+  :where(:root, [data-dn-theme], [data-dn-color-mode], [data-dn-depth]) {
+    --dn-color-red-foreground: color(
+      from
+        color-mix(
+          in srgb-linear,
+          color(
+            from var(--dn-color-red) srgb-linear clamp(0, r, 1) clamp(0, g, 1)
+              clamp(0, b, 1) / 1
+          ),
+          color(
+            from var(--dn-color-palette-surface) srgb-linear 0 0 0 /
+              var(--dn-color-palette-encoded-luminance)
+          )
+        )
+        srgb-linear var(--dn-color-palette-contrast-r)
+        var(--dn-color-palette-contrast-g) var(--dn-color-palette-contrast-b) /
+        1
+    );
+    --dn-color-yellow-foreground: color(
+      from
+        color-mix(
+          in srgb-linear,
+          color(
+            from var(--dn-color-yellow) srgb-linear clamp(0, r, 1)
+              clamp(0, g, 1) clamp(0, b, 1) / 1
+          ),
+          color(
+            from var(--dn-color-palette-surface) srgb-linear 0 0 0 /
+              var(--dn-color-palette-encoded-luminance)
+          )
+        )
+        srgb-linear var(--dn-color-palette-contrast-r)
+        var(--dn-color-palette-contrast-g) var(--dn-color-palette-contrast-b) /
+        1
+    );
+    --dn-color-green-foreground: color(
+      from
+        color-mix(
+          in srgb-linear,
+          color(
+            from var(--dn-color-green) srgb-linear clamp(0, r, 1) clamp(0, g, 1)
+              clamp(0, b, 1) / 1
+          ),
+          color(
+            from var(--dn-color-palette-surface) srgb-linear 0 0 0 /
+              var(--dn-color-palette-encoded-luminance)
+          )
+        )
+        srgb-linear var(--dn-color-palette-contrast-r)
+        var(--dn-color-palette-contrast-g) var(--dn-color-palette-contrast-b) /
+        1
+    );
+    --dn-color-blue-foreground: color(
+      from
+        color-mix(
+          in srgb-linear,
+          color(
+            from var(--dn-color-blue) srgb-linear clamp(0, r, 1) clamp(0, g, 1)
+              clamp(0, b, 1) / 1
+          ),
+          color(
+            from var(--dn-color-palette-surface) srgb-linear 0 0 0 /
+              var(--dn-color-palette-encoded-luminance)
+          )
+        )
+        srgb-linear var(--dn-color-palette-contrast-r)
+        var(--dn-color-palette-contrast-g) var(--dn-color-palette-contrast-b) /
+        1
+    );
+    --dn-color-purple-foreground: color(
+      from
+        color-mix(
+          in srgb-linear,
+          color(
+            from var(--dn-color-purple) srgb-linear clamp(0, r, 1)
+              clamp(0, g, 1) clamp(0, b, 1) / 1
+          ),
+          color(
+            from var(--dn-color-palette-surface) srgb-linear 0 0 0 /
+              var(--dn-color-palette-encoded-luminance)
+          )
+        )
+        srgb-linear var(--dn-color-palette-contrast-r)
+        var(--dn-color-palette-contrast-g) var(--dn-color-palette-contrast-b) /
+        1
+    );
+  }
 
-:where([data-dn-color="red"], [data-dn-color="destructive"]) {
-  --dn-color-current-hue: var(--dn-color-red);
-  --dn-color-current-background: var(--dn-color-red-background);
-  --dn-color-current-border: var(--dn-color-red-border);
-  --dn-color-current-foreground: var(--dn-color-red-foreground);
-  --dn-color-current-clickable-primary-normal-background: var(
-    --dn-color-clickable-red-primary-normal-background
-  );
-  --dn-color-current-clickable-primary-normal-border: var(
-    --dn-color-clickable-red-primary-normal-border
-  );
-  --dn-color-current-clickable-primary-normal-foreground: var(
-    --dn-color-clickable-red-primary-normal-foreground
-  );
-  --dn-color-current-clickable-primary-hover-background: var(
-    --dn-color-clickable-red-primary-hover-background
-  );
-  --dn-color-current-clickable-primary-hover-border: var(
-    --dn-color-clickable-red-primary-hover-border
-  );
-  --dn-color-current-clickable-primary-hover-foreground: var(
-    --dn-color-clickable-red-primary-hover-foreground
-  );
-  --dn-color-current-clickable-primary-active-background: var(
-    --dn-color-clickable-red-primary-active-background
-  );
-  --dn-color-current-clickable-primary-active-border: var(
-    --dn-color-clickable-red-primary-active-border
-  );
-  --dn-color-current-clickable-primary-active-foreground: var(
-    --dn-color-clickable-red-primary-active-foreground
-  );
-  --dn-color-current-clickable-primary-focus-background: var(
-    --dn-color-clickable-red-primary-focus-background
-  );
-  --dn-color-current-clickable-primary-focus-border: var(
-    --dn-color-clickable-red-primary-focus-border
-  );
-  --dn-color-current-clickable-primary-focus-foreground: var(
-    --dn-color-clickable-red-primary-focus-foreground
-  );
-  --dn-color-current-clickable-primary-disabled-background: var(
-    --dn-color-clickable-red-primary-disabled-background
-  );
-  --dn-color-current-clickable-primary-disabled-border: var(
-    --dn-color-clickable-red-primary-disabled-border
-  );
-  --dn-color-current-clickable-primary-disabled-foreground: var(
-    --dn-color-clickable-red-primary-disabled-foreground
-  );
-  --dn-color-current-clickable-primary-selected-background: var(
-    --dn-color-clickable-red-primary-selected-background
-  );
-  --dn-color-current-clickable-primary-selected-border: var(
-    --dn-color-clickable-red-primary-selected-border
-  );
-  --dn-color-current-clickable-primary-selected-foreground: var(
-    --dn-color-clickable-red-primary-selected-foreground
-  );
-  --dn-color-current-clickable-primary-selected-active-background: var(
-    --dn-color-clickable-red-primary-selected-active-background
-  );
-  --dn-color-current-clickable-primary-selected-active-border: var(
-    --dn-color-clickable-red-primary-selected-active-border
-  );
-  --dn-color-current-clickable-primary-selected-active-foreground: var(
-    --dn-color-clickable-red-primary-selected-active-foreground
-  );
-  --dn-color-current-clickable-secondary-normal-background: var(
-    --dn-color-clickable-red-secondary-normal-background
-  );
-  --dn-color-current-clickable-secondary-normal-border: var(
-    --dn-color-clickable-red-secondary-normal-border
-  );
-  --dn-color-current-clickable-secondary-normal-foreground: var(
-    --dn-color-clickable-red-secondary-normal-foreground
-  );
-  --dn-color-current-clickable-secondary-hover-background: var(
-    --dn-color-clickable-red-secondary-hover-background
-  );
-  --dn-color-current-clickable-secondary-hover-border: var(
-    --dn-color-clickable-red-secondary-hover-border
-  );
-  --dn-color-current-clickable-secondary-hover-foreground: var(
-    --dn-color-clickable-red-secondary-hover-foreground
-  );
-  --dn-color-current-clickable-secondary-active-background: var(
-    --dn-color-clickable-red-secondary-active-background
-  );
-  --dn-color-current-clickable-secondary-active-border: var(
-    --dn-color-clickable-red-secondary-active-border
-  );
-  --dn-color-current-clickable-secondary-active-foreground: var(
-    --dn-color-clickable-red-secondary-active-foreground
-  );
-  --dn-color-current-clickable-secondary-focus-background: var(
-    --dn-color-clickable-red-secondary-focus-background
-  );
-  --dn-color-current-clickable-secondary-focus-border: var(
-    --dn-color-clickable-red-secondary-focus-border
-  );
-  --dn-color-current-clickable-secondary-focus-foreground: var(
-    --dn-color-clickable-red-secondary-focus-foreground
-  );
-  --dn-color-current-clickable-secondary-disabled-background: var(
-    --dn-color-clickable-red-secondary-disabled-background
-  );
-  --dn-color-current-clickable-secondary-disabled-border: var(
-    --dn-color-clickable-red-secondary-disabled-border
-  );
-  --dn-color-current-clickable-secondary-disabled-foreground: var(
-    --dn-color-clickable-red-secondary-disabled-foreground
-  );
-  --dn-color-current-clickable-secondary-selected-background: var(
-    --dn-color-clickable-red-secondary-selected-background
-  );
-  --dn-color-current-clickable-secondary-selected-border: var(
-    --dn-color-clickable-red-secondary-selected-border
-  );
-  --dn-color-current-clickable-secondary-selected-foreground: var(
-    --dn-color-clickable-red-secondary-selected-foreground
-  );
-  --dn-color-current-clickable-secondary-selected-active-background: var(
-    --dn-color-clickable-red-secondary-selected-active-background
-  );
-  --dn-color-current-clickable-secondary-selected-active-border: var(
-    --dn-color-clickable-red-secondary-selected-active-border
-  );
-  --dn-color-current-clickable-secondary-selected-active-foreground: var(
-    --dn-color-clickable-red-secondary-selected-active-foreground
-  );
-  --dn-color-current-clickable-outline-normal-background: var(
-    --dn-color-clickable-red-outline-normal-background
-  );
-  --dn-color-current-clickable-outline-normal-border: var(
-    --dn-color-clickable-red-outline-normal-border
-  );
-  --dn-color-current-clickable-outline-normal-foreground: var(
-    --dn-color-clickable-red-outline-normal-foreground
-  );
-  --dn-color-current-clickable-outline-hover-background: var(
-    --dn-color-clickable-red-outline-hover-background
-  );
-  --dn-color-current-clickable-outline-hover-border: var(
-    --dn-color-clickable-red-outline-hover-border
-  );
-  --dn-color-current-clickable-outline-hover-foreground: var(
-    --dn-color-clickable-red-outline-hover-foreground
-  );
-  --dn-color-current-clickable-outline-active-background: var(
-    --dn-color-clickable-red-outline-active-background
-  );
-  --dn-color-current-clickable-outline-active-border: var(
-    --dn-color-clickable-red-outline-active-border
-  );
-  --dn-color-current-clickable-outline-active-foreground: var(
-    --dn-color-clickable-red-outline-active-foreground
-  );
-  --dn-color-current-clickable-outline-focus-background: var(
-    --dn-color-clickable-red-outline-focus-background
-  );
-  --dn-color-current-clickable-outline-focus-border: var(
-    --dn-color-clickable-red-outline-focus-border
-  );
-  --dn-color-current-clickable-outline-focus-foreground: var(
-    --dn-color-clickable-red-outline-focus-foreground
-  );
-  --dn-color-current-clickable-outline-disabled-background: var(
-    --dn-color-clickable-red-outline-disabled-background
-  );
-  --dn-color-current-clickable-outline-disabled-border: var(
-    --dn-color-clickable-red-outline-disabled-border
-  );
-  --dn-color-current-clickable-outline-disabled-foreground: var(
-    --dn-color-clickable-red-outline-disabled-foreground
-  );
-  --dn-color-current-clickable-outline-selected-background: var(
-    --dn-color-clickable-red-outline-selected-background
-  );
-  --dn-color-current-clickable-outline-selected-border: var(
-    --dn-color-clickable-red-outline-selected-border
-  );
-  --dn-color-current-clickable-outline-selected-foreground: var(
-    --dn-color-clickable-red-outline-selected-foreground
-  );
-  --dn-color-current-clickable-outline-selected-active-background: var(
-    --dn-color-clickable-red-outline-selected-active-background
-  );
-  --dn-color-current-clickable-outline-selected-active-border: var(
-    --dn-color-clickable-red-outline-selected-active-border
-  );
-  --dn-color-current-clickable-outline-selected-active-foreground: var(
-    --dn-color-clickable-red-outline-selected-active-foreground
-  );
-  --dn-color-current-clickable-ghost-normal-background: var(
-    --dn-color-clickable-red-ghost-normal-background
-  );
-  --dn-color-current-clickable-ghost-normal-border: var(
-    --dn-color-clickable-red-ghost-normal-border
-  );
-  --dn-color-current-clickable-ghost-normal-foreground: var(
-    --dn-color-clickable-red-ghost-normal-foreground
-  );
-  --dn-color-current-clickable-ghost-hover-background: var(
-    --dn-color-clickable-red-ghost-hover-background
-  );
-  --dn-color-current-clickable-ghost-hover-border: var(
-    --dn-color-clickable-red-ghost-hover-border
-  );
-  --dn-color-current-clickable-ghost-hover-foreground: var(
-    --dn-color-clickable-red-ghost-hover-foreground
-  );
-  --dn-color-current-clickable-ghost-active-background: var(
-    --dn-color-clickable-red-ghost-active-background
-  );
-  --dn-color-current-clickable-ghost-active-border: var(
-    --dn-color-clickable-red-ghost-active-border
-  );
-  --dn-color-current-clickable-ghost-active-foreground: var(
-    --dn-color-clickable-red-ghost-active-foreground
-  );
-  --dn-color-current-clickable-ghost-focus-background: var(
-    --dn-color-clickable-red-ghost-focus-background
-  );
-  --dn-color-current-clickable-ghost-focus-border: var(
-    --dn-color-clickable-red-ghost-focus-border
-  );
-  --dn-color-current-clickable-ghost-focus-foreground: var(
-    --dn-color-clickable-red-ghost-focus-foreground
-  );
-  --dn-color-current-clickable-ghost-disabled-background: var(
-    --dn-color-clickable-red-ghost-disabled-background
-  );
-  --dn-color-current-clickable-ghost-disabled-border: var(
-    --dn-color-clickable-red-ghost-disabled-border
-  );
-  --dn-color-current-clickable-ghost-disabled-foreground: var(
-    --dn-color-clickable-red-ghost-disabled-foreground
-  );
-  --dn-color-current-clickable-ghost-selected-background: var(
-    --dn-color-clickable-red-ghost-selected-background
-  );
-  --dn-color-current-clickable-ghost-selected-border: var(
-    --dn-color-clickable-red-ghost-selected-border
-  );
-  --dn-color-current-clickable-ghost-selected-foreground: var(
-    --dn-color-clickable-red-ghost-selected-foreground
-  );
-  --dn-color-current-clickable-ghost-selected-active-background: var(
-    --dn-color-clickable-red-ghost-selected-active-background
-  );
-  --dn-color-current-clickable-ghost-selected-active-border: var(
-    --dn-color-clickable-red-ghost-selected-active-border
-  );
-  --dn-color-current-clickable-ghost-selected-active-foreground: var(
-    --dn-color-clickable-red-ghost-selected-active-foreground
-  );
-}
-
-:where([data-dn-color="green"], [data-dn-color="success"]) {
-  --dn-color-current-hue: var(--dn-color-green);
-  --dn-color-current-background: var(--dn-color-green-background);
-  --dn-color-current-border: var(--dn-color-green-border);
-  --dn-color-current-foreground: var(--dn-color-green-foreground);
-  --dn-color-current-clickable-primary-normal-background: var(
-    --dn-color-clickable-green-primary-normal-background
-  );
-  --dn-color-current-clickable-primary-normal-border: var(
-    --dn-color-clickable-green-primary-normal-border
-  );
-  --dn-color-current-clickable-primary-normal-foreground: var(
-    --dn-color-clickable-green-primary-normal-foreground
-  );
-  --dn-color-current-clickable-primary-hover-background: var(
-    --dn-color-clickable-green-primary-hover-background
-  );
-  --dn-color-current-clickable-primary-hover-border: var(
-    --dn-color-clickable-green-primary-hover-border
-  );
-  --dn-color-current-clickable-primary-hover-foreground: var(
-    --dn-color-clickable-green-primary-hover-foreground
-  );
-  --dn-color-current-clickable-primary-active-background: var(
-    --dn-color-clickable-green-primary-active-background
-  );
-  --dn-color-current-clickable-primary-active-border: var(
-    --dn-color-clickable-green-primary-active-border
-  );
-  --dn-color-current-clickable-primary-active-foreground: var(
-    --dn-color-clickable-green-primary-active-foreground
-  );
-  --dn-color-current-clickable-primary-focus-background: var(
-    --dn-color-clickable-green-primary-focus-background
-  );
-  --dn-color-current-clickable-primary-focus-border: var(
-    --dn-color-clickable-green-primary-focus-border
-  );
-  --dn-color-current-clickable-primary-focus-foreground: var(
-    --dn-color-clickable-green-primary-focus-foreground
-  );
-  --dn-color-current-clickable-primary-disabled-background: var(
-    --dn-color-clickable-green-primary-disabled-background
-  );
-  --dn-color-current-clickable-primary-disabled-border: var(
-    --dn-color-clickable-green-primary-disabled-border
-  );
-  --dn-color-current-clickable-primary-disabled-foreground: var(
-    --dn-color-clickable-green-primary-disabled-foreground
-  );
-  --dn-color-current-clickable-primary-selected-background: var(
-    --dn-color-clickable-green-primary-selected-background
-  );
-  --dn-color-current-clickable-primary-selected-border: var(
-    --dn-color-clickable-green-primary-selected-border
-  );
-  --dn-color-current-clickable-primary-selected-foreground: var(
-    --dn-color-clickable-green-primary-selected-foreground
-  );
-  --dn-color-current-clickable-primary-selected-active-background: var(
-    --dn-color-clickable-green-primary-selected-active-background
-  );
-  --dn-color-current-clickable-primary-selected-active-border: var(
-    --dn-color-clickable-green-primary-selected-active-border
-  );
-  --dn-color-current-clickable-primary-selected-active-foreground: var(
-    --dn-color-clickable-green-primary-selected-active-foreground
-  );
-  --dn-color-current-clickable-secondary-normal-background: var(
-    --dn-color-clickable-green-secondary-normal-background
-  );
-  --dn-color-current-clickable-secondary-normal-border: var(
-    --dn-color-clickable-green-secondary-normal-border
-  );
-  --dn-color-current-clickable-secondary-normal-foreground: var(
-    --dn-color-clickable-green-secondary-normal-foreground
-  );
-  --dn-color-current-clickable-secondary-hover-background: var(
-    --dn-color-clickable-green-secondary-hover-background
-  );
-  --dn-color-current-clickable-secondary-hover-border: var(
-    --dn-color-clickable-green-secondary-hover-border
-  );
-  --dn-color-current-clickable-secondary-hover-foreground: var(
-    --dn-color-clickable-green-secondary-hover-foreground
-  );
-  --dn-color-current-clickable-secondary-active-background: var(
-    --dn-color-clickable-green-secondary-active-background
-  );
-  --dn-color-current-clickable-secondary-active-border: var(
-    --dn-color-clickable-green-secondary-active-border
-  );
-  --dn-color-current-clickable-secondary-active-foreground: var(
-    --dn-color-clickable-green-secondary-active-foreground
-  );
-  --dn-color-current-clickable-secondary-focus-background: var(
-    --dn-color-clickable-green-secondary-focus-background
-  );
-  --dn-color-current-clickable-secondary-focus-border: var(
-    --dn-color-clickable-green-secondary-focus-border
-  );
-  --dn-color-current-clickable-secondary-focus-foreground: var(
-    --dn-color-clickable-green-secondary-focus-foreground
-  );
-  --dn-color-current-clickable-secondary-disabled-background: var(
-    --dn-color-clickable-green-secondary-disabled-background
-  );
-  --dn-color-current-clickable-secondary-disabled-border: var(
-    --dn-color-clickable-green-secondary-disabled-border
-  );
-  --dn-color-current-clickable-secondary-disabled-foreground: var(
-    --dn-color-clickable-green-secondary-disabled-foreground
-  );
-  --dn-color-current-clickable-secondary-selected-background: var(
-    --dn-color-clickable-green-secondary-selected-background
-  );
-  --dn-color-current-clickable-secondary-selected-border: var(
-    --dn-color-clickable-green-secondary-selected-border
-  );
-  --dn-color-current-clickable-secondary-selected-foreground: var(
-    --dn-color-clickable-green-secondary-selected-foreground
-  );
-  --dn-color-current-clickable-secondary-selected-active-background: var(
-    --dn-color-clickable-green-secondary-selected-active-background
-  );
-  --dn-color-current-clickable-secondary-selected-active-border: var(
-    --dn-color-clickable-green-secondary-selected-active-border
-  );
-  --dn-color-current-clickable-secondary-selected-active-foreground: var(
-    --dn-color-clickable-green-secondary-selected-active-foreground
-  );
-  --dn-color-current-clickable-outline-normal-background: var(
-    --dn-color-clickable-green-outline-normal-background
-  );
-  --dn-color-current-clickable-outline-normal-border: var(
-    --dn-color-clickable-green-outline-normal-border
-  );
-  --dn-color-current-clickable-outline-normal-foreground: var(
-    --dn-color-clickable-green-outline-normal-foreground
-  );
-  --dn-color-current-clickable-outline-hover-background: var(
-    --dn-color-clickable-green-outline-hover-background
-  );
-  --dn-color-current-clickable-outline-hover-border: var(
-    --dn-color-clickable-green-outline-hover-border
-  );
-  --dn-color-current-clickable-outline-hover-foreground: var(
-    --dn-color-clickable-green-outline-hover-foreground
-  );
-  --dn-color-current-clickable-outline-active-background: var(
-    --dn-color-clickable-green-outline-active-background
-  );
-  --dn-color-current-clickable-outline-active-border: var(
-    --dn-color-clickable-green-outline-active-border
-  );
-  --dn-color-current-clickable-outline-active-foreground: var(
-    --dn-color-clickable-green-outline-active-foreground
-  );
-  --dn-color-current-clickable-outline-focus-background: var(
-    --dn-color-clickable-green-outline-focus-background
-  );
-  --dn-color-current-clickable-outline-focus-border: var(
-    --dn-color-clickable-green-outline-focus-border
-  );
-  --dn-color-current-clickable-outline-focus-foreground: var(
-    --dn-color-clickable-green-outline-focus-foreground
-  );
-  --dn-color-current-clickable-outline-disabled-background: var(
-    --dn-color-clickable-green-outline-disabled-background
-  );
-  --dn-color-current-clickable-outline-disabled-border: var(
-    --dn-color-clickable-green-outline-disabled-border
-  );
-  --dn-color-current-clickable-outline-disabled-foreground: var(
-    --dn-color-clickable-green-outline-disabled-foreground
-  );
-  --dn-color-current-clickable-outline-selected-background: var(
-    --dn-color-clickable-green-outline-selected-background
-  );
-  --dn-color-current-clickable-outline-selected-border: var(
-    --dn-color-clickable-green-outline-selected-border
-  );
-  --dn-color-current-clickable-outline-selected-foreground: var(
-    --dn-color-clickable-green-outline-selected-foreground
-  );
-  --dn-color-current-clickable-outline-selected-active-background: var(
-    --dn-color-clickable-green-outline-selected-active-background
-  );
-  --dn-color-current-clickable-outline-selected-active-border: var(
-    --dn-color-clickable-green-outline-selected-active-border
-  );
-  --dn-color-current-clickable-outline-selected-active-foreground: var(
-    --dn-color-clickable-green-outline-selected-active-foreground
-  );
-  --dn-color-current-clickable-ghost-normal-background: var(
-    --dn-color-clickable-green-ghost-normal-background
-  );
-  --dn-color-current-clickable-ghost-normal-border: var(
-    --dn-color-clickable-green-ghost-normal-border
-  );
-  --dn-color-current-clickable-ghost-normal-foreground: var(
-    --dn-color-clickable-green-ghost-normal-foreground
-  );
-  --dn-color-current-clickable-ghost-hover-background: var(
-    --dn-color-clickable-green-ghost-hover-background
-  );
-  --dn-color-current-clickable-ghost-hover-border: var(
-    --dn-color-clickable-green-ghost-hover-border
-  );
-  --dn-color-current-clickable-ghost-hover-foreground: var(
-    --dn-color-clickable-green-ghost-hover-foreground
-  );
-  --dn-color-current-clickable-ghost-active-background: var(
-    --dn-color-clickable-green-ghost-active-background
-  );
-  --dn-color-current-clickable-ghost-active-border: var(
-    --dn-color-clickable-green-ghost-active-border
-  );
-  --dn-color-current-clickable-ghost-active-foreground: var(
-    --dn-color-clickable-green-ghost-active-foreground
-  );
-  --dn-color-current-clickable-ghost-focus-background: var(
-    --dn-color-clickable-green-ghost-focus-background
-  );
-  --dn-color-current-clickable-ghost-focus-border: var(
-    --dn-color-clickable-green-ghost-focus-border
-  );
-  --dn-color-current-clickable-ghost-focus-foreground: var(
-    --dn-color-clickable-green-ghost-focus-foreground
-  );
-  --dn-color-current-clickable-ghost-disabled-background: var(
-    --dn-color-clickable-green-ghost-disabled-background
-  );
-  --dn-color-current-clickable-ghost-disabled-border: var(
-    --dn-color-clickable-green-ghost-disabled-border
-  );
-  --dn-color-current-clickable-ghost-disabled-foreground: var(
-    --dn-color-clickable-green-ghost-disabled-foreground
-  );
-  --dn-color-current-clickable-ghost-selected-background: var(
-    --dn-color-clickable-green-ghost-selected-background
-  );
-  --dn-color-current-clickable-ghost-selected-border: var(
-    --dn-color-clickable-green-ghost-selected-border
-  );
-  --dn-color-current-clickable-ghost-selected-foreground: var(
-    --dn-color-clickable-green-ghost-selected-foreground
-  );
-  --dn-color-current-clickable-ghost-selected-active-background: var(
-    --dn-color-clickable-green-ghost-selected-active-background
-  );
-  --dn-color-current-clickable-ghost-selected-active-border: var(
-    --dn-color-clickable-green-ghost-selected-active-border
-  );
-  --dn-color-current-clickable-ghost-selected-active-foreground: var(
-    --dn-color-clickable-green-ghost-selected-active-foreground
-  );
-}
-
-:where([data-dn-color="yellow"], [data-dn-color="warning"]) {
-  --dn-color-current-hue: var(--dn-color-yellow);
-  --dn-color-current-background: var(--dn-color-yellow-background);
-  --dn-color-current-border: var(--dn-color-yellow-border);
-  --dn-color-current-foreground: var(--dn-color-yellow-foreground);
-  --dn-color-current-clickable-primary-normal-background: var(
-    --dn-color-clickable-yellow-primary-normal-background
-  );
-  --dn-color-current-clickable-primary-normal-border: var(
-    --dn-color-clickable-yellow-primary-normal-border
-  );
-  --dn-color-current-clickable-primary-normal-foreground: var(
-    --dn-color-clickable-yellow-primary-normal-foreground
-  );
-  --dn-color-current-clickable-primary-hover-background: var(
-    --dn-color-clickable-yellow-primary-hover-background
-  );
-  --dn-color-current-clickable-primary-hover-border: var(
-    --dn-color-clickable-yellow-primary-hover-border
-  );
-  --dn-color-current-clickable-primary-hover-foreground: var(
-    --dn-color-clickable-yellow-primary-hover-foreground
-  );
-  --dn-color-current-clickable-primary-active-background: var(
-    --dn-color-clickable-yellow-primary-active-background
-  );
-  --dn-color-current-clickable-primary-active-border: var(
-    --dn-color-clickable-yellow-primary-active-border
-  );
-  --dn-color-current-clickable-primary-active-foreground: var(
-    --dn-color-clickable-yellow-primary-active-foreground
-  );
-  --dn-color-current-clickable-primary-focus-background: var(
-    --dn-color-clickable-yellow-primary-focus-background
-  );
-  --dn-color-current-clickable-primary-focus-border: var(
-    --dn-color-clickable-yellow-primary-focus-border
-  );
-  --dn-color-current-clickable-primary-focus-foreground: var(
-    --dn-color-clickable-yellow-primary-focus-foreground
-  );
-  --dn-color-current-clickable-primary-disabled-background: var(
-    --dn-color-clickable-yellow-primary-disabled-background
-  );
-  --dn-color-current-clickable-primary-disabled-border: var(
-    --dn-color-clickable-yellow-primary-disabled-border
-  );
-  --dn-color-current-clickable-primary-disabled-foreground: var(
-    --dn-color-clickable-yellow-primary-disabled-foreground
-  );
-  --dn-color-current-clickable-primary-selected-background: var(
-    --dn-color-clickable-yellow-primary-selected-background
-  );
-  --dn-color-current-clickable-primary-selected-border: var(
-    --dn-color-clickable-yellow-primary-selected-border
-  );
-  --dn-color-current-clickable-primary-selected-foreground: var(
-    --dn-color-clickable-yellow-primary-selected-foreground
-  );
-  --dn-color-current-clickable-primary-selected-active-background: var(
-    --dn-color-clickable-yellow-primary-selected-active-background
-  );
-  --dn-color-current-clickable-primary-selected-active-border: var(
-    --dn-color-clickable-yellow-primary-selected-active-border
-  );
-  --dn-color-current-clickable-primary-selected-active-foreground: var(
-    --dn-color-clickable-yellow-primary-selected-active-foreground
-  );
-  --dn-color-current-clickable-secondary-normal-background: var(
-    --dn-color-clickable-yellow-secondary-normal-background
-  );
-  --dn-color-current-clickable-secondary-normal-border: var(
-    --dn-color-clickable-yellow-secondary-normal-border
-  );
-  --dn-color-current-clickable-secondary-normal-foreground: var(
-    --dn-color-clickable-yellow-secondary-normal-foreground
-  );
-  --dn-color-current-clickable-secondary-hover-background: var(
-    --dn-color-clickable-yellow-secondary-hover-background
-  );
-  --dn-color-current-clickable-secondary-hover-border: var(
-    --dn-color-clickable-yellow-secondary-hover-border
-  );
-  --dn-color-current-clickable-secondary-hover-foreground: var(
-    --dn-color-clickable-yellow-secondary-hover-foreground
-  );
-  --dn-color-current-clickable-secondary-active-background: var(
-    --dn-color-clickable-yellow-secondary-active-background
-  );
-  --dn-color-current-clickable-secondary-active-border: var(
-    --dn-color-clickable-yellow-secondary-active-border
-  );
-  --dn-color-current-clickable-secondary-active-foreground: var(
-    --dn-color-clickable-yellow-secondary-active-foreground
-  );
-  --dn-color-current-clickable-secondary-focus-background: var(
-    --dn-color-clickable-yellow-secondary-focus-background
-  );
-  --dn-color-current-clickable-secondary-focus-border: var(
-    --dn-color-clickable-yellow-secondary-focus-border
-  );
-  --dn-color-current-clickable-secondary-focus-foreground: var(
-    --dn-color-clickable-yellow-secondary-focus-foreground
-  );
-  --dn-color-current-clickable-secondary-disabled-background: var(
-    --dn-color-clickable-yellow-secondary-disabled-background
-  );
-  --dn-color-current-clickable-secondary-disabled-border: var(
-    --dn-color-clickable-yellow-secondary-disabled-border
-  );
-  --dn-color-current-clickable-secondary-disabled-foreground: var(
-    --dn-color-clickable-yellow-secondary-disabled-foreground
-  );
-  --dn-color-current-clickable-secondary-selected-background: var(
-    --dn-color-clickable-yellow-secondary-selected-background
-  );
-  --dn-color-current-clickable-secondary-selected-border: var(
-    --dn-color-clickable-yellow-secondary-selected-border
-  );
-  --dn-color-current-clickable-secondary-selected-foreground: var(
-    --dn-color-clickable-yellow-secondary-selected-foreground
-  );
-  --dn-color-current-clickable-secondary-selected-active-background: var(
-    --dn-color-clickable-yellow-secondary-selected-active-background
-  );
-  --dn-color-current-clickable-secondary-selected-active-border: var(
-    --dn-color-clickable-yellow-secondary-selected-active-border
-  );
-  --dn-color-current-clickable-secondary-selected-active-foreground: var(
-    --dn-color-clickable-yellow-secondary-selected-active-foreground
-  );
-  --dn-color-current-clickable-outline-normal-background: var(
-    --dn-color-clickable-yellow-outline-normal-background
-  );
-  --dn-color-current-clickable-outline-normal-border: var(
-    --dn-color-clickable-yellow-outline-normal-border
-  );
-  --dn-color-current-clickable-outline-normal-foreground: var(
-    --dn-color-clickable-yellow-outline-normal-foreground
-  );
-  --dn-color-current-clickable-outline-hover-background: var(
-    --dn-color-clickable-yellow-outline-hover-background
-  );
-  --dn-color-current-clickable-outline-hover-border: var(
-    --dn-color-clickable-yellow-outline-hover-border
-  );
-  --dn-color-current-clickable-outline-hover-foreground: var(
-    --dn-color-clickable-yellow-outline-hover-foreground
-  );
-  --dn-color-current-clickable-outline-active-background: var(
-    --dn-color-clickable-yellow-outline-active-background
-  );
-  --dn-color-current-clickable-outline-active-border: var(
-    --dn-color-clickable-yellow-outline-active-border
-  );
-  --dn-color-current-clickable-outline-active-foreground: var(
-    --dn-color-clickable-yellow-outline-active-foreground
-  );
-  --dn-color-current-clickable-outline-focus-background: var(
-    --dn-color-clickable-yellow-outline-focus-background
-  );
-  --dn-color-current-clickable-outline-focus-border: var(
-    --dn-color-clickable-yellow-outline-focus-border
-  );
-  --dn-color-current-clickable-outline-focus-foreground: var(
-    --dn-color-clickable-yellow-outline-focus-foreground
-  );
-  --dn-color-current-clickable-outline-disabled-background: var(
-    --dn-color-clickable-yellow-outline-disabled-background
-  );
-  --dn-color-current-clickable-outline-disabled-border: var(
-    --dn-color-clickable-yellow-outline-disabled-border
-  );
-  --dn-color-current-clickable-outline-disabled-foreground: var(
-    --dn-color-clickable-yellow-outline-disabled-foreground
-  );
-  --dn-color-current-clickable-outline-selected-background: var(
-    --dn-color-clickable-yellow-outline-selected-background
-  );
-  --dn-color-current-clickable-outline-selected-border: var(
-    --dn-color-clickable-yellow-outline-selected-border
-  );
-  --dn-color-current-clickable-outline-selected-foreground: var(
-    --dn-color-clickable-yellow-outline-selected-foreground
-  );
-  --dn-color-current-clickable-outline-selected-active-background: var(
-    --dn-color-clickable-yellow-outline-selected-active-background
-  );
-  --dn-color-current-clickable-outline-selected-active-border: var(
-    --dn-color-clickable-yellow-outline-selected-active-border
-  );
-  --dn-color-current-clickable-outline-selected-active-foreground: var(
-    --dn-color-clickable-yellow-outline-selected-active-foreground
-  );
-  --dn-color-current-clickable-ghost-normal-background: var(
-    --dn-color-clickable-yellow-ghost-normal-background
-  );
-  --dn-color-current-clickable-ghost-normal-border: var(
-    --dn-color-clickable-yellow-ghost-normal-border
-  );
-  --dn-color-current-clickable-ghost-normal-foreground: var(
-    --dn-color-clickable-yellow-ghost-normal-foreground
-  );
-  --dn-color-current-clickable-ghost-hover-background: var(
-    --dn-color-clickable-yellow-ghost-hover-background
-  );
-  --dn-color-current-clickable-ghost-hover-border: var(
-    --dn-color-clickable-yellow-ghost-hover-border
-  );
-  --dn-color-current-clickable-ghost-hover-foreground: var(
-    --dn-color-clickable-yellow-ghost-hover-foreground
-  );
-  --dn-color-current-clickable-ghost-active-background: var(
-    --dn-color-clickable-yellow-ghost-active-background
-  );
-  --dn-color-current-clickable-ghost-active-border: var(
-    --dn-color-clickable-yellow-ghost-active-border
-  );
-  --dn-color-current-clickable-ghost-active-foreground: var(
-    --dn-color-clickable-yellow-ghost-active-foreground
-  );
-  --dn-color-current-clickable-ghost-focus-background: var(
-    --dn-color-clickable-yellow-ghost-focus-background
-  );
-  --dn-color-current-clickable-ghost-focus-border: var(
-    --dn-color-clickable-yellow-ghost-focus-border
-  );
-  --dn-color-current-clickable-ghost-focus-foreground: var(
-    --dn-color-clickable-yellow-ghost-focus-foreground
-  );
-  --dn-color-current-clickable-ghost-disabled-background: var(
-    --dn-color-clickable-yellow-ghost-disabled-background
-  );
-  --dn-color-current-clickable-ghost-disabled-border: var(
-    --dn-color-clickable-yellow-ghost-disabled-border
-  );
-  --dn-color-current-clickable-ghost-disabled-foreground: var(
-    --dn-color-clickable-yellow-ghost-disabled-foreground
-  );
-  --dn-color-current-clickable-ghost-selected-background: var(
-    --dn-color-clickable-yellow-ghost-selected-background
-  );
-  --dn-color-current-clickable-ghost-selected-border: var(
-    --dn-color-clickable-yellow-ghost-selected-border
-  );
-  --dn-color-current-clickable-ghost-selected-foreground: var(
-    --dn-color-clickable-yellow-ghost-selected-foreground
-  );
-  --dn-color-current-clickable-ghost-selected-active-background: var(
-    --dn-color-clickable-yellow-ghost-selected-active-background
-  );
-  --dn-color-current-clickable-ghost-selected-active-border: var(
-    --dn-color-clickable-yellow-ghost-selected-active-border
-  );
-  --dn-color-current-clickable-ghost-selected-active-foreground: var(
-    --dn-color-clickable-yellow-ghost-selected-active-foreground
-  );
+  :where(
+    [data-dn-color="red"],
+    [data-dn-color="destructive"],
+    [data-dn-color="yellow"],
+    [data-dn-color="warning"],
+    [data-dn-color="green"],
+    [data-dn-color="success"],
+    [data-dn-color="blue"],
+    [data-dn-color="purple"]
+  ) {
+    --dn-color-current-foreground: color(
+      from
+        color-mix(
+          in srgb-linear,
+          color(
+            from var(--dn-color-current-hue) srgb-linear clamp(0, r, 1)
+              clamp(0, g, 1) clamp(0, b, 1) / 1
+          ),
+          color(
+            from var(--dn-color-palette-surface) srgb-linear 0 0 0 /
+              var(--dn-color-palette-encoded-luminance)
+          )
+        )
+        srgb-linear var(--dn-color-palette-contrast-r)
+        var(--dn-color-palette-contrast-g) var(--dn-color-palette-contrast-b) /
+        1
+    );
+    --dn-color-current-clickable-primary-normal-foreground: color(
+      from var(--dn-color-current-clickable-primary-normal-background)
+        srgb-linear var(--dn-color-palette-contrast-neutral)
+        var(--dn-color-palette-contrast-neutral)
+        var(--dn-color-palette-contrast-neutral) / 1
+    );
+    --dn-color-current-clickable-primary-hover-foreground: color(
+      from var(--dn-color-current-clickable-primary-hover-background)
+        srgb-linear var(--dn-color-palette-contrast-neutral)
+        var(--dn-color-palette-contrast-neutral)
+        var(--dn-color-palette-contrast-neutral) / 1
+    );
+    --dn-color-current-clickable-primary-active-foreground: color(
+      from var(--dn-color-current-clickable-primary-active-background)
+        srgb-linear var(--dn-color-palette-contrast-neutral)
+        var(--dn-color-palette-contrast-neutral)
+        var(--dn-color-palette-contrast-neutral) / 1
+    );
+    --dn-color-current-clickable-primary-focus-foreground: var(
+      --dn-color-current-clickable-primary-normal-foreground
+    );
+    --dn-color-current-clickable-primary-selected-foreground: var(
+      --dn-color-current-clickable-primary-hover-foreground
+    );
+    --dn-color-current-clickable-primary-selected-active-foreground: var(
+      --dn-color-current-clickable-primary-active-foreground
+    );
+    --dn-color-current-clickable-secondary-normal-foreground: color(
+      from
+        color-mix(
+          in srgb-linear,
+          color(
+            from var(--dn-color-current-hue) srgb-linear clamp(0, r, 1)
+              clamp(0, g, 1) clamp(0, b, 1) / 1
+          ),
+          color(
+            from var(--dn-color-current-clickable-secondary-normal-background)
+              srgb-linear 0 0 0 / var(--dn-color-palette-encoded-luminance)
+          )
+        )
+        srgb-linear var(--dn-color-palette-contrast-r)
+        var(--dn-color-palette-contrast-g) var(--dn-color-palette-contrast-b) /
+        1
+    );
+    --dn-color-current-clickable-secondary-hover-foreground: color(
+      from
+        color-mix(
+          in srgb-linear,
+          color(
+            from var(--dn-color-current-hue) srgb-linear clamp(0, r, 1)
+              clamp(0, g, 1) clamp(0, b, 1) / 1
+          ),
+          color(
+            from var(--dn-color-current-clickable-secondary-hover-background)
+              srgb-linear 0 0 0 / var(--dn-color-palette-encoded-luminance)
+          )
+        )
+        srgb-linear var(--dn-color-palette-contrast-r)
+        var(--dn-color-palette-contrast-g) var(--dn-color-palette-contrast-b) /
+        1
+    );
+    --dn-color-current-clickable-secondary-active-foreground: color(
+      from
+        color-mix(
+          in srgb-linear,
+          color(
+            from var(--dn-color-current-hue) srgb-linear clamp(0, r, 1)
+              clamp(0, g, 1) clamp(0, b, 1) / 1
+          ),
+          color(
+            from var(--dn-color-current-clickable-secondary-active-background)
+              srgb-linear 0 0 0 / var(--dn-color-palette-encoded-luminance)
+          )
+        )
+        srgb-linear var(--dn-color-palette-contrast-r)
+        var(--dn-color-palette-contrast-g) var(--dn-color-palette-contrast-b) /
+        1
+    );
+    --dn-color-current-clickable-secondary-focus-foreground: var(
+      --dn-color-current-clickable-secondary-normal-foreground
+    );
+    --dn-color-current-clickable-secondary-selected-foreground: var(
+      --dn-color-current-clickable-secondary-hover-foreground
+    );
+    --dn-color-current-clickable-secondary-selected-active-foreground: var(
+      --dn-color-current-clickable-secondary-active-foreground
+    );
+    --dn-color-current-clickable-outline-normal-foreground: var(
+      --dn-color-current-foreground
+    );
+    --dn-color-current-clickable-outline-hover-foreground: color(
+      from
+        color-mix(
+          in srgb-linear,
+          color(
+            from var(--dn-color-current-hue) srgb-linear clamp(0, r, 1)
+              clamp(0, g, 1) clamp(0, b, 1) / 1
+          ),
+          color(
+            from
+              color-mix(
+                in srgb,
+                var(--dn-color-current-hue) 10%,
+                var(--dn-color-palette-surface)
+              )
+              srgb-linear 0 0 0 / var(--dn-color-palette-encoded-luminance)
+          )
+        )
+        srgb-linear var(--dn-color-palette-contrast-r)
+        var(--dn-color-palette-contrast-g) var(--dn-color-palette-contrast-b) /
+        1
+    );
+    --dn-color-current-clickable-outline-active-foreground: color(
+      from
+        color-mix(
+          in srgb-linear,
+          color(
+            from var(--dn-color-current-hue) srgb-linear clamp(0, r, 1)
+              clamp(0, g, 1) clamp(0, b, 1) / 1
+          ),
+          color(
+            from
+              color-mix(
+                in srgb,
+                var(--dn-color-current-hue) 14%,
+                var(--dn-color-palette-surface)
+              )
+              srgb-linear 0 0 0 / var(--dn-color-palette-encoded-luminance)
+          )
+        )
+        srgb-linear var(--dn-color-palette-contrast-r)
+        var(--dn-color-palette-contrast-g) var(--dn-color-palette-contrast-b) /
+        1
+    );
+    --dn-color-current-clickable-outline-focus-foreground: var(
+      --dn-color-current-clickable-outline-normal-foreground
+    );
+    --dn-color-current-clickable-outline-selected-foreground: var(
+      --dn-color-current-clickable-outline-hover-foreground
+    );
+    --dn-color-current-clickable-outline-selected-active-foreground: var(
+      --dn-color-current-clickable-outline-active-foreground
+    );
+    --dn-color-current-clickable-ghost-normal-foreground: var(
+      --dn-color-current-foreground
+    );
+    --dn-color-current-clickable-ghost-hover-foreground: var(
+      --dn-color-current-clickable-outline-hover-foreground
+    );
+    --dn-color-current-clickable-ghost-active-foreground: var(
+      --dn-color-current-clickable-outline-active-foreground
+    );
+    --dn-color-current-clickable-ghost-focus-foreground: var(
+      --dn-color-current-clickable-ghost-normal-foreground
+    );
+    --dn-color-current-clickable-ghost-selected-foreground: var(
+      --dn-color-current-clickable-ghost-hover-foreground
+    );
+    --dn-color-current-clickable-ghost-selected-active-foreground: var(
+      --dn-color-current-clickable-ghost-active-foreground
+    );
+  }
 }
 
 /* Colored surfaces default to primary and follow a local or inherited emphasis. */

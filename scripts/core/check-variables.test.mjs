@@ -63,90 +63,33 @@ test("themes author named palettes and semantic aliases share their roles", asyn
     ),
   ]);
 
-  assert.equal((theme.match(/--dn-color-red:/g) ?? []).length, 2);
   assert.match(theme, /--dn-color-red: #e60000;/);
   assert.match(theme, /--dn-color-red: #ff5050;/);
   for (const [hue, alias] of [
     ["red", "destructive"],
     ["yellow", "warning"],
     ["green", "success"],
+    ["blue"],
+    ["purple"],
   ]) {
+    const selector = [hue, alias]
+      .filter(Boolean)
+      .map((color) => `[data-dn-color="${color}"]`)
+      .join(", ");
     assert.ok(
       internal.includes(
-        `:where([data-dn-color="${hue}"], [data-dn-color="${alias}"]) {`,
+        `:where(${selector}) {\n  --dn-color-current-hue: var(--dn-color-${hue});`,
       ),
-      `${hue} and ${alias} use one palette scope`,
+      `${hue} uses the shared palette`,
     );
-  }
-  for (const color of ["red", "yellow", "green"]) {
     for (const channel of ["background", "border", "foreground"]) {
-      assert.equal(
-        (theme.match(new RegExp(`--dn-color-${color}-${channel}:`, "g")) ?? [])
-          .length,
-        2,
-      );
-      assert.match(
-        internal,
-        new RegExp(
-          `--dn-color-current-${channel}:\\s*var\\(\\s*--dn-color-${color}-${channel}\\s*\\)`,
-        ),
-      );
-    }
-
-    for (const recipe of ["primary", "secondary", "outline", "ghost"]) {
-      for (const channel of ["background", "border", "foreground"]) {
-        const token = `--dn-color-clickable-${color}-${recipe}-normal-${channel}`;
-        assert.match(
-          theme,
-          new RegExp(`${token}:`),
-          `${token} is available to semantic surfaces`,
-        );
-        assert.match(
-          internal,
-          new RegExp(
-            `data-dn-semantic-surface[^{}]*\\{[^}]*--dn-color-current-surface-${channel}:[^;]*var\\(\\s*--dn-color-current-clickable-${recipe}-normal-${channel}\\s*\\)`,
-          ),
-        );
-      }
+      const token = `--dn-color-${hue}-${channel}`;
+      assert.doesNotMatch(theme, new RegExp(`${token}:`));
+      assert.match(internal, new RegExp(`${token}:`));
     }
   }
 
-  for (const color of ["red", "yellow", "green"]) {
-    for (const emphasis of ["primary", "secondary", "outline", "ghost"]) {
-      for (const state of [
-        "normal",
-        "hover",
-        "active",
-        "focus",
-        "disabled",
-        "selected",
-        "selected-active",
-      ]) {
-        for (const channel of ["background", "border", "foreground"]) {
-          const token = `--dn-color-clickable-${color}-${emphasis}-${state}-${channel}`;
-          assert.equal(
-            (theme.match(new RegExp(`${token}:`, "g")) ?? []).length,
-            2,
-            `${token} is defined for both color modes`,
-          );
-          assert.match(
-            internal,
-            new RegExp(
-              `--dn-color-current-clickable-${emphasis}-${state}-${channel}:\\s*var\\(\\s*${token}\\s*\\)`,
-            ),
-          );
-          assert.match(
-            clickable,
-            new RegExp(
-              `--dn-clickable-${state}-${channel}:[^;]*var\\(\\s*--dn-color-current-clickable-${emphasis}-${state}-${channel}\\s*[,)]`,
-            ),
-          );
-        }
-      }
-    }
-  }
-
-  for (const color of ["red", "yellow", "green"]) {
+  for (const emphasis of ["primary", "secondary", "outline", "ghost"]) {
     for (const state of [
       "normal",
       "hover",
@@ -156,20 +99,16 @@ test("themes author named palettes and semantic aliases share their roles", asyn
       "selected",
       "selected-active",
     ]) {
-      const outlineBackground = `--dn-color-clickable-${color}-outline-${state}-background`;
-      const secondaryBackground = `--dn-color-clickable-${color}-secondary-${state}-background`;
-      assert.equal(
-        (
-          theme.match(
-            new RegExp(
-              `${outlineBackground}:\\s*var\\(\\s*${secondaryBackground}\\s*\\)\\s*;`,
-              "g",
-            ),
-          ) ?? []
-        ).length,
-        2,
-        `${outlineBackground} reuses the secondary background in both color modes`,
-      );
+      for (const channel of ["background", "border", "foreground"]) {
+        const token = `--dn-color-current-clickable-${emphasis}-${state}-${channel}`;
+        assert.match(internal, new RegExp(`${token}:`));
+        assert.match(
+          clickable,
+          new RegExp(
+            `--dn-clickable-${state}-${channel}:[^;]*var\\(\\s*${token}\\s*[,)]`,
+          ),
+        );
+      }
     }
   }
 
@@ -209,13 +148,15 @@ test("Stylelint rejects unknown and non-Density custom properties", async () => 
   assert.match(result.report, /--dn-missing/);
 });
 
-test("Stylelint accepts named hue references and rejects literal fallback colors", async () => {
+test("Stylelint accepts colors derived from tokens and rejects literal origins and fallbacks", async () => {
   const result = await stylelint.lint({
     code: `
       .example {
         color: var(--dn-color-blue);
         background: var(--dn-color-purple, red);
         border-color: red;
+        outline-color: color(from var(--dn-color-green) srgb r g b);
+        box-shadow: 0 0 1px rgb(from red r g b);
       }
     `,
     config: {
@@ -225,7 +166,7 @@ test("Stylelint accepts named hue references and rejects literal fallback colors
   });
 
   const warnings = result.results[0].warnings;
-  assert.equal(warnings.length, 2);
+  assert.equal(warnings.length, 3);
   for (const warning of warnings) {
     assert.match(warning.text, /Unexpected literal color "red"/);
   }

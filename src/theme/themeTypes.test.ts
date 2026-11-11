@@ -20,3 +20,14 @@ it("includes signed depth colors in the public theme contract", () => {
   const removed: DensityThemeVariableName = "--dn-color-depth-7";
   expect(depth).not.toBe(removed);
 });
+
+it("exposes palette hue inputs and excludes derived palette values", () => {
+  const blue: DensityThemeVariableName = "--dn-color-blue";
+  const purple: DensityThemeVariableName = "--dn-color-purple";
+  // @ts-expect-error Shared styles derive this palette color.
+  const foreground: DensityThemeVariableName = "--dn-color-red-foreground";
+  // @ts-expect-error Shared styles derive this categorical slot.
+  const slot: DensityThemeVariableName = "--dn-color-chart-series-1";
+  expect([blue, purple]).not.toContain(foreground);
+  expect([blue, purple]).not.toContain(slot);
+});

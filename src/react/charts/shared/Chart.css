@@ -159,13 +159,6 @@
   .dn-base-ui-chart,
   .dn-base-ui-heatmap-cell,
   .dn-base-ui-chart-mark
-)[data-dn-chart-color="chart-6"] {
-  --dn-chart-color: var(--dn-color-chart-series-6);
-}
-:is(
-  .dn-base-ui-chart,
-  .dn-base-ui-heatmap-cell,
-  .dn-base-ui-chart-mark
 )[data-dn-chart-color="positive"] {
   --dn-chart-color: var(--dn-color-chart-positive);
 }

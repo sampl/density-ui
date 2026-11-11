@@ -33,7 +33,7 @@ it.each(densityThemes)("defines the backdrop for each $id palette", (theme) => {
   );
 });
 
-it.each(["AlertDialog", "Dialog", "Drawer"])(
+it.each(["AlertDialog", "Command", "Dialog", "Drawer"])(
   "%s uses the theme backdrop with the existing mix as a fallback",
   (component) => {
     const stylesheet = new URL(

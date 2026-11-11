@@ -1,11 +1,20 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Accordion, Input, Select, Switch, Text, View } from "density-ui/react";
-import { densityThemes, densityThemeVariables } from "density-ui/theme";
+import {
+  densityDerivedPaletteVariableNames,
+  densityThemes,
+  densityThemeVariables,
+} from "density-ui/theme";
 import { ThemeSpecimen } from "./ThemeSpecimen";
 
-const colors = densityThemeVariables.filter(
-  (variable) => variable.valueType === "color",
-);
+const colors = [
+  ...densityThemeVariables.filter((variable) => variable.valueType === "color"),
+  ...densityDerivedPaletteVariableNames.map((name) => ({
+    name,
+    category: name.startsWith("--dn-color-chart-") ? "Charts" : "Color",
+    description: "Color derived from the current theme palette.",
+  })),
+];
 const categories = [...new Set(colors.map((variable) => variable.category))];
 const categoryLabels: Record<string, string> = {
   Color: "General",

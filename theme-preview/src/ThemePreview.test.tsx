@@ -1,7 +1,10 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { densityThemeVariables } from "density-ui/theme";
+import {
+  densityDerivedPaletteVariableNames,
+  densityThemeVariables,
+} from "density-ui/theme";
 import { ThemePreview } from "./ThemePreview";
 
 const colors = densityThemeVariables.filter(
@@ -65,30 +68,28 @@ describe("Theme preview", () => {
       name: "Theme colors",
     });
     const rows = within(inventory).getAllByRole("listitem");
-    for (const name of [
-      "Charts",
-      "Clickable",
-      "Semantic clickable",
-      "Typable",
-    ]) {
+    for (const name of ["Charts", "Clickable", "Typable"]) {
       await user.click(within(inventory).getByRole("button", { name }));
       rows.push(...within(inventory).getAllByRole("listitem"));
     }
 
-    expect(rows).toHaveLength(colors.length);
+    const names = [
+      ...colors.map((color) => color.name),
+      ...densityDerivedPaletteVariableNames,
+    ];
+    expect(rows).toHaveLength(names.length);
     expect(
       rows.map((row) => row.getAttribute("data-color-token")).sort(),
-    ).toEqual(colors.map((color) => color.name).sort());
-    for (const color of colors) {
+    ).toEqual(names.sort());
+    for (const name of names) {
       const row = rows.find(
-        (candidate) =>
-          candidate.getAttribute("data-color-token") === color.name,
+        (candidate) => candidate.getAttribute("data-color-token") === name,
       )!;
-      expect(within(row).getByText(color.name)).toBeTruthy();
+      expect(within(row).getByText(name)).toBeTruthy();
       expect(
         row.querySelector<HTMLElement>(".theme-color-swatch-fill")?.style
           .backgroundColor,
-      ).toBe(`var(${color.name})`);
+      ).toBe(`var(${name})`);
     }
   });
 
@@ -144,23 +145,18 @@ describe("Theme preview", () => {
     fireEvent.change(filter, { target: { value: "foreground" } });
     const general = screen.getByRole("button", { name: "General" });
     const clickable = screen.getByRole("button", { name: "Clickable" });
-    expect(general.getAttribute("aria-expanded")).toBe("true");
-    expect(clickable.getAttribute("aria-expanded")).toBe("false");
-    expect(
-      screen
-        .getByRole("button", { name: "Semantic clickable" })
-        .getAttribute("aria-expanded"),
-    ).toBe("false");
+    expect(clickable.getAttribute("aria-expanded")).toBe("true");
+    expect(general.getAttribute("aria-expanded")).toBe("false");
     expect(
       screen
         .getByRole("button", { name: "Typable" })
         .getAttribute("aria-expanded"),
     ).toBe("false");
-    await user.click(clickable);
-    expect(clickable.getAttribute("aria-expanded")).toBe("true");
-    expect(general.getAttribute("aria-expanded")).toBe("false");
-    await user.click(clickable);
+    await user.click(general);
+    expect(general.getAttribute("aria-expanded")).toBe("true");
     expect(clickable.getAttribute("aria-expanded")).toBe("false");
+    await user.click(general);
+    expect(general.getAttribute("aria-expanded")).toBe("false");
     fireEvent.change(filter, { target: { value: "" } });
     expect(
       screen
@@ -239,13 +235,25 @@ describe("Theme preview", () => {
 
   it("filters the inventory without changing the rendered specimen", () => {
     render(<ThemePreview />);
-    fireEvent.change(screen.getByRole("textbox", { name: "Filter colors" }), {
+    const filter = screen.getByRole("textbox", { name: "Filter colors" });
+    fireEvent.change(filter, {
       target: { value: "chart-series" },
     });
     const inventory = screen.getByRole("complementary", {
       name: "Theme colors",
     });
-    expect(within(inventory).getAllByRole("listitem")).toHaveLength(6);
+    const rows = within(inventory).getAllByRole("listitem");
+    expect(rows.map((row) => row.getAttribute("data-color-token"))).toEqual(
+      [1, 2, 3, 4, 5].map((slot) => `--dn-color-chart-series-${slot}`),
+    );
+    expect(
+      rows[0].querySelector<HTMLElement>(".theme-color-swatch-fill")?.style
+        .backgroundColor,
+    ).toBe("var(--dn-color-chart-series-1)");
+    fireEvent.change(filter, { target: { value: "red-foreground" } });
+    expect(
+      within(inventory).getByText("--dn-color-red-foreground"),
+    ).toBeTruthy();
     expect(
       screen.getByRole("main", { name: "Rendered theme preview" }),
     ).toBeTruthy();

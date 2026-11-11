@@ -8,17 +8,19 @@ const values = () =>
   Object.fromEntries(
     densityThemeVariables.map(({ name, valueType }) => [
       name,
-      valueType === "color"
-        ? name.endsWith("background") || name.includes("depth-")
-          ? "white"
-          : "black"
-        : valueType === "number"
-          ? "1"
-          : valueType === "length"
-            ? "1rem"
-            : valueType === "shadow"
-              ? "none"
-              : "sans-serif",
+      name === "--dn-color-modal-backdrop"
+        ? "rgb(0 0 0 / 22%)"
+        : valueType === "color"
+          ? name.endsWith("background") || name.includes("depth-")
+            ? "white"
+            : "black"
+          : valueType === "number"
+            ? "1"
+            : valueType === "length"
+              ? "1rem"
+              : valueType === "shadow"
+                ? "none"
+                : "sans-serif",
     ]),
   );
 const declarations = (tokens) =>
@@ -38,38 +40,71 @@ describe("theme validation", () => {
     expect(report.themes).toEqual([{ id: "test", appearances: ["light"] }]);
   });
 
-  it("keeps existing themes valid without named hues and checks supplied overrides", () => {
-    const tokens = values();
-    delete tokens["--dn-color-blue"];
-    delete tokens["--dn-color-purple"];
-    delete tokens["--dn-color-blue-background"];
-    delete tokens["--dn-color-purple-background"];
-    expect(validateTheme(theme(tokens)).findings).toEqual([]);
+  it.each(["red", "yellow", "green", "blue", "purple"])(
+    "requires a valid %s hue in every appearance",
+    (hue) => {
+      const tokens = values();
+      const name = `--dn-color-${hue}`;
+      delete tokens[name];
+      expect(validateTheme(theme(tokens)).findings).toContainEqual(
+        expect.objectContaining({
+          code: "missing-variable",
+          variables: [name],
+        }),
+      );
 
-    tokens["--dn-color-purple"] = "1px";
-    expect(validateTheme(theme(tokens)).findings).toContainEqual(
-      expect.objectContaining({
-        code: "invalid-value",
-        variables: ["--dn-color-purple"],
-      }),
-    );
-  });
+      tokens[name] = "1px";
+      expect(validateTheme(theme(tokens)).findings).toContainEqual(
+        expect.objectContaining({
+          code: "invalid-value",
+          variables: [name],
+        }),
+      );
+    },
+  );
 
-  it("validates an optional background in a default mode guarded from named themes", () => {
-    const tokens = values();
-    delete tokens["--dn-color-blue-background"];
+  it.each([
+    "--dn-color-blue-background",
+    "--dn-color-red-foreground",
+    "--dn-color-purple-border",
+    "--dn-color-clickable-yellow-outline-selected-active-foreground",
+    "--dn-color-chart-series-5",
+  ])("rejects authoring derived palette color %s", (name) => {
     const scope =
       ':where([data-dn-color-mode="dark"]:not([data-dn-theme]):not([data-dn-theme] *))';
     const result = validateTheme(
-      `${theme(tokens, ":root")}\n${theme(tokens, ':where([data-dn-color-mode="dark"])')}\n${theme({ "--dn-color-blue-background": "1px" }, scope)}`,
+      `${theme(values(), ":root")}\n${theme(values(), ':where([data-dn-color-mode="dark"])')}\n${theme({ [name]: "black" }, scope)}`,
     );
     expect(result.findings).toEqual([
       expect.objectContaining({
         appearance: "dark",
-        code: "invalid-value",
-        variables: ["--dn-color-blue-background"],
+        code: "derived-variable",
+        variables: [name],
       }),
     ]);
+  });
+
+  it("requires a translucent backdrop and resolves a text-linked backdrop", () => {
+    const tokens = values();
+    const name = "--dn-color-modal-backdrop";
+    delete tokens[name];
+    expect(validateTheme(theme(tokens)).findings).toContainEqual(
+      expect.objectContaining({
+        code: "missing-variable",
+        variables: [name],
+      }),
+    );
+
+    tokens[name] = "black";
+    expect(validateTheme(theme(tokens)).findings).toContainEqual(
+      expect.objectContaining({
+        code: "invalid-value",
+        variables: [name],
+      }),
+    );
+
+    tokens[name] = "color-mix(in srgb, var(--dn-color-text) 22%, transparent)";
+    expect(validateTheme(theme(tokens)).findings).toEqual([]);
   });
 
   it("rejects old semantic theme declarations", () => {
