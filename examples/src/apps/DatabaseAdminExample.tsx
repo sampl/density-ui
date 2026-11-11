@@ -732,22 +732,14 @@ export default function DatabaseAdminExample() {
                 {customerRows.length} of {customerTotalLabel} rows
               </Text>
             </View>
-            <View
-              border="none"
-              depth={0}
-              gap="none"
-              padding={false}
-              scroll
-              style={styles.tableScrollPanel}
-            >
-              <Table
-                size="sm"
-                dividers
-                hover={true}
-                columns={customerColumns}
-                rows={[customer, ...customerRows.slice(1)]}
-              />
-            </View>
+            <Table
+              size="sm"
+              dividers
+              hover={true}
+              columns={customerColumns}
+              rows={[customer, ...customerRows.slice(1)]}
+              style={styles.customerTable}
+            />
             <View
               aria-label="Results pagination"
               orientation="horizontal"
@@ -947,9 +939,7 @@ const styles = {
     borderBottom: "1px solid var(--dn-color-border)",
     padding: "0.25rem 0.25rem 0.5rem",
   },
-  // View's `scroll` prop supplies the vertical ScrollArea itself; minHeight: 0
-  // lets it shrink inside the results panel when the workspace is short.
-  tableScrollPanel: { minHeight: 0, whiteSpace: "nowrap" },
+  customerTable: { whiteSpace: "nowrap" },
   pagination: { alignSelf: "center", flexShrink: 0, width: "max-content" },
   recordInspector: {
     minHeight: 0,

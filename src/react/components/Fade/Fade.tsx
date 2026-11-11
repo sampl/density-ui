@@ -13,6 +13,7 @@ export type FadeStyle = React.CSSProperties & {
 export type FadeProps = Omit<React.HTMLAttributes<HTMLDivElement>, "style"> & {
   direction?: FadeDirection;
   depth?: DensityDepth;
+  size?: string;
   style?: FadeStyle;
 };
 
@@ -22,6 +23,7 @@ export const Fade = React.forwardRef<HTMLDivElement, FadeProps>(function Fade(
     className,
     direction = "fade-out-bottom",
     depth: densityDepth = 0,
+    size,
     style,
     ...fadeProps
   },
@@ -30,6 +32,7 @@ export const Fade = React.forwardRef<HTMLDivElement, FadeProps>(function Fade(
   const fadeStyle: FadeStyle & { "--dn-fade-color": string } = {
     "--dn-fade-color": `var(--dn-color-depth-${densityDepth})`,
     ...style,
+    "--dn-fade-size": size ?? style?.["--dn-fade-size"],
   };
 
   return (

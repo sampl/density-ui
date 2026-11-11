@@ -1,3 +1,4 @@
+import { densityHues } from "density-ui/core";
 import { Indicator, View } from "density-ui/react";
 
 export default function IndicatorColorExample() {
@@ -15,6 +16,18 @@ export default function IndicatorColorExample() {
         <Indicator color="success" />
         Healthy
       </View>
+      {densityHues.map((color) => (
+        <View
+          key={color}
+          align="center"
+          gap="sm"
+          orientation="horizontal"
+          padding={false}
+        >
+          <Indicator color={color} />
+          {color[0].toUpperCase() + color.slice(1)}
+        </View>
+      ))}
     </View>
   );
 }

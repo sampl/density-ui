@@ -102,11 +102,11 @@
 }
 
 .web-browser-site-calendar > rect {
-  fill: var(--dn-color-success);
+  fill: var(--dn-color-green);
 }
 
 .web-browser-site-design > rect {
-  fill: var(--dn-color-warning);
+  fill: var(--dn-color-yellow);
 }
 
 .web-browser .web-browser-favorites {

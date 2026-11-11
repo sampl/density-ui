@@ -189,7 +189,16 @@ describe("Gallery", () => {
       within(screen.getByLabelText("Action colors"))
         .getAllByRole("button", { name: "Save" })
         .map((button) => button.getAttribute("data-dn-color")),
-    ).toEqual(["destructive", "warning", "success"]);
+    ).toEqual([
+      "destructive",
+      "warning",
+      "success",
+      "red",
+      "yellow",
+      "green",
+      "blue",
+      "purple",
+    ]);
     const states = within(screen.getByLabelText("Action states"));
     expect(
       states.getByRole("button", { name: "Save" }).hasAttribute("disabled"),
@@ -249,17 +258,25 @@ describe("Gallery", () => {
     expect(content.values[3]?.props.src).toBe("/avatar.webp");
     expect(
       getComponentPreviewVariantRows("avatar")
-        .find((row) => row.label === "Custom border color")
-        ?.values.map(({ props }) => props.size),
-    ).toEqual(["md", "lg"]);
+        .find((row) => row.label === "Ring spacing")
+        ?.values.map(({ props }) => [props.size, props.color]),
+    ).toEqual([
+      ["md", "blue"],
+      ["lg", "blue"],
+    ]);
     expect(
       getComponentPreviewVariantRows("avatar")
-        .find((row) => row.label === "Semantic border color")
+        .find((row) => row.label === "color")
         ?.values.map(({ label, props }) => [label, props.color]),
     ).toEqual([
       ["Destructive", "destructive"],
       ["Warning", "warning"],
       ["Success", "success"],
+      ["Red", "red"],
+      ["Yellow", "yellow"],
+      ["Green", "green"],
+      ["Blue", "blue"],
+      ["Purple", "purple"],
     ]);
     expect(
       getComponentPreviewVariantRows("command")
@@ -334,6 +351,30 @@ describe("Gallery", () => {
     expect(
       tabs.getByRole("tab", { name: "Files" }).getAttribute("aria-selected"),
     ).toBe("false");
+  });
+
+  it("shows bounded, selectable well tabs for overflow in both orientations", () => {
+    window.location.hash = "#tabs";
+    render(<Gallery />);
+
+    const overflow = within(screen.getByLabelText("Overflow"));
+    for (const orientation of ["Horizontal", "Vertical"]) {
+      const list = overflow.getByRole("tablist", {
+        name: `${orientation} overflow`,
+      });
+      const tabs = within(list);
+      expect(tabs.getAllByRole("tab")).toHaveLength(12);
+      expect(list.getAttribute("data-dn-orientation")).toBe(
+        orientation.toLowerCase(),
+      );
+      expect(list.getAttribute("data-dn-tabs-style")).toBe("well");
+      expect(tabs.getByRole("tab", { selected: true }).textContent).toBe(
+        "Document 1",
+      );
+      const lastTab = tabs.getByRole("tab", { name: "Document 12" });
+      fireEvent.click(lastTab);
+      expect(lastTab.getAttribute("aria-selected")).toBe("true");
+    }
   });
 
   it("shows text, leading, trailing, and accessible icon-only badges", () => {
@@ -430,6 +471,14 @@ describe("Gallery", () => {
           "positive",
           "negative",
           "neutral",
+          "destructive",
+          "warning",
+          "success",
+          "red",
+          "yellow",
+          "green",
+          "blue",
+          "purple",
         ].sort(),
       );
     },
@@ -1024,7 +1073,7 @@ describe("Gallery", () => {
     const buttonRows = getComponentPreviewVariantRows("button");
     const colorRow = buttonRows.find((row) => row.label === "color");
 
-    expect(colorRow?.values).toHaveLength(12);
+    expect(colorRow?.values).toHaveLength(32);
     expect(colorRow?.values).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
@@ -1036,7 +1085,7 @@ describe("Gallery", () => {
         }),
         expect.objectContaining({
           props: {
-            color: "success",
+            color: "purple",
             appearance: "outline",
             emphasis: "secondary",
           },
@@ -1145,7 +1194,7 @@ describe("Gallery", () => {
 
     window.location.hash = "#avatar";
     const avatarGallery = render(<Gallery />);
-    expect(document.querySelectorAll(".dn-base-ui-avatar")).toHaveLength(18);
+    expect(document.querySelectorAll(".dn-base-ui-avatar")).toHaveLength(23);
     avatarGallery.unmount();
 
     window.location.hash = "#fade";
@@ -1155,6 +1204,45 @@ describe("Gallery", () => {
 
     expect(fadeHost.style.position).toBe("relative");
     expect(fadeHost.style.minHeight).toBe("8rem");
+  });
+
+  it("compares short, default, and tall fades", () => {
+    window.location.hash = "#fade";
+    render(<Gallery />);
+
+    const sizes = screen.getByLabelText("size");
+    expect(
+      Array.from(
+        sizes.querySelectorAll<HTMLElement>(".dn-base-ui-fade"),
+        (fade) => fade.style.getPropertyValue("--dn-fade-size"),
+      ),
+    ).toEqual(["24px", "", "112px"]);
+  });
+
+  it("labels the tooltip hover delay comparison", () => {
+    window.location.hash = "#tooltip";
+    render(<Gallery />);
+
+    const delays = within(screen.getByLabelText("hoverDelay"));
+    for (const delay of [150, 600, 1200]) {
+      expect(
+        delays.getByRole("button", { name: `Hover for ${delay} ms` }),
+      ).toBeTruthy();
+    }
+  });
+
+  it("renders ticker entries as separate marquee children", () => {
+    window.location.hash = "#marquee";
+    render(<Gallery />);
+
+    const ticker = screen
+      .getByLabelText("Default")
+      .querySelector(".dn-base-ui-marquee-content");
+    expect(Array.from(ticker!.children, (item) => item.textContent)).toEqual([
+      "ASTER +1.4%",
+      "NORTH -0.6%",
+      "HELIO +2.1%",
+    ]);
   });
 
   it("labels Spinner only in its orientation examples", () => {

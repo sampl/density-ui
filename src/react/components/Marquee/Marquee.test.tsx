@@ -1,4 +1,5 @@
 // cspell:ignore unstub
+import { readFileSync } from "node:fs";
 import { act, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Marquee } from "./Marquee";
@@ -54,6 +55,61 @@ describe("Marquee", () => {
       </Marquee>,
     );
     expect(ticker.style.getPropertyValue("--dn-marquee-duration")).toBe("2s");
+  });
+
+  it("uses the same gap for items and the repeat seam", () => {
+    const style = document.createElement("style");
+    style.textContent = [
+      readFileSync("src/core/styles/internal.css", "utf8"),
+      readFileSync("src/react/components/Marquee/Marquee.css", "utf8"),
+    ].join("\n");
+    document.head.append(style);
+
+    try {
+      measureContent(200, 150);
+      const { rerender } = render(
+        <Marquee aria-label="Market ticker">Market update</Marquee>,
+      );
+      const ticker = screen.getByLabelText("Market ticker");
+      const sequences = Array.from(ticker.firstElementChild!.children);
+      expect(sequences).toHaveLength(2);
+      for (const sequence of sequences) {
+        expect(sequence.hasAttribute("data-dn-gap")).toBe(false);
+        expect(getComputedStyle(sequence).gap).toBe(
+          "var(--dn-size-current-gap)",
+        );
+        expect(getComputedStyle(sequence).paddingInlineEnd).toBe(
+          "var(--dn-size-current-gap)",
+        );
+      }
+
+      for (const [gap, value, width] of [
+        ["3xl", "0.625rem", 204],
+        ["none", "0", 194],
+      ] as const) {
+        measureContent(width, 150);
+        rerender(
+          <Marquee aria-label="Market ticker" gap={gap}>
+            Market update
+          </Marquee>,
+        );
+        for (const sequence of sequences) {
+          expect(sequence.getAttribute("data-dn-gap")).toBe(gap);
+          expect(
+            getComputedStyle(sequence).getPropertyValue("--dn-layout-gap"),
+          ).toBe(value);
+          expect(getComputedStyle(sequence).gap).toBe("var(--dn-layout-gap)");
+          expect(getComputedStyle(sequence).paddingInlineEnd).toBe(
+            "var(--dn-layout-gap)",
+          );
+        }
+        expect(ticker.style.getPropertyValue("--dn-marquee-distance")).toBe(
+          `-${width}px`,
+        );
+      }
+    } finally {
+      style.remove();
+    }
   });
 
   it("fills wide viewports with inaccessible, non-interactive visual repeats", () => {

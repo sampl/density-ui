@@ -16,9 +16,17 @@
   display: flex;
   flex: none;
   align-items: center;
+  white-space: nowrap;
+}
+
+/* Include the seam gap in the measured width of every content sequence. */
+.dn-base-ui-marquee-content:not([data-dn-gap]) {
   gap: var(--dn-size-current-gap);
   padding-inline-end: var(--dn-size-current-gap);
-  white-space: nowrap;
+}
+
+.dn-base-ui-marquee-content[data-dn-gap] {
+  padding-inline-end: var(--dn-layout-gap);
 }
 
 .dn-base-ui-marquee[data-moving="true"] {

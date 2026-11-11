@@ -14,8 +14,8 @@ const clickableStates = [
   "selected-active",
 ];
 const clickableChannels = ["background", "border", "foreground"];
-const semanticClickableEmphases = ["primary", "secondary", "outline", "ghost"];
-const semanticColorChannels = ["background", "border", "foreground"];
+const paletteClickableEmphases = ["primary", "secondary", "outline", "ghost"];
+const paletteColorChannels = ["background", "border", "foreground"];
 
 const internalSizeTokenNames = [
   "current-font",
@@ -49,6 +49,28 @@ const internalSizeVariables = internalSizeTokenNames.map((name) =>
 );
 
 const internalTokenVariables = [
+  createVariable({
+    name: "--dn-layout-gap",
+    category: "Layout aliases",
+    description: "Internal alias for the explicit layout gap.",
+    owner: "src/core/styles/internal.css",
+    visibility: "internal",
+  }),
+  createVariable({
+    name: "--dn-color-current-background-default",
+    category: "Color aliases",
+    description:
+      "Internal fallback for a palette without an authored background.",
+    owner: "src/core/styles/internal.css",
+    visibility: "internal",
+  }),
+  createVariable({
+    name: "--dn-color-current-hue",
+    category: "Color aliases",
+    description: "Internal alias for the selected named hue.",
+    owner: "src/core/styles/internal.css",
+    visibility: "internal",
+  }),
   ...["primary-strength", "muted-foreground"].map((name) =>
     createVariable({
       name: `--dn-emphasis-${name}`,
@@ -99,31 +121,31 @@ const internalTokenVariables = [
     owner: "src/core/styles/internal.css",
     visibility: "internal",
   }),
-  ...semanticColorChannels.map((channel) =>
+  ...paletteColorChannels.map((channel) =>
     createVariable({
       name: `--dn-color-current-${channel}`,
       category: "Color aliases",
-      description: `Internal ${channel} alias for the current semantic status color.`,
+      description: `Internal ${channel} alias for the selected palette.`,
       owner: "src/core/styles/internal.css",
       visibility: "internal",
     }),
   ),
-  ...semanticColorChannels.map((channel) =>
+  ...paletteColorChannels.map((channel) =>
     createVariable({
       name: `--dn-color-current-surface-${channel}`,
       category: "Color aliases",
-      description: `Internal ${channel} alias for the current semantic color and emphasis surface.`,
+      description: `Internal ${channel} alias for the selected palette and emphasis surface.`,
       owner: "src/core/styles/internal.css",
       visibility: "internal",
     }),
   ),
-  ...semanticClickableEmphases.flatMap((emphasis) =>
+  ...paletteClickableEmphases.flatMap((emphasis) =>
     clickableStates.flatMap((state) =>
       clickableChannels.map((channel) =>
         createVariable({
           name: `--dn-color-current-clickable-${emphasis}-${state}-${channel}`,
           category: "Color aliases",
-          description: `Internal ${channel} alias for the current semantic color's ${emphasis} clickable in its ${state} state.`,
+          description: `Internal ${channel} alias for the selected palette's ${emphasis} clickable in its ${state} state.`,
           owner: "src/core/styles/internal.css",
           visibility: "internal",
         }),

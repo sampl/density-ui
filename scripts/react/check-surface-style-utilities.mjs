@@ -15,6 +15,8 @@ const allowedDeclarations = new Set([
   // Content owns rounded code-block anatomy for arbitrary nested prose markup.
   "components/Content/Content.css:border-radius",
   "components/Field/Field.css:box-shadow",
+  // MapMarker resets the native popover trigger button without affecting its focus outline.
+  "components/MapMarker/MapMarker.css:border",
   "components/Window/Window.css:border",
   "components/Window/Window.css:border-radius",
   "components/Progress/Progress.css:border-radius",

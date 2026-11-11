@@ -6,6 +6,7 @@ import {
   Dialog,
   DropdownMenu,
   Legend,
+  MapMarker,
   Progress,
   Separator,
   Slider,
@@ -13,6 +14,7 @@ import {
   Table,
   Tabs,
   Text,
+  Timeline,
   ToggleGroup,
   Toolbar,
   View,
@@ -45,6 +47,7 @@ import "./election-night.css";
 
 const formatVotes = new Intl.NumberFormat("en-US");
 const parties = ["democratic", "republican"] as const;
+const partyColors = { democratic: "blue", republican: "red" } as const;
 const totalElectors = 538;
 const neededToWin = 270;
 const electionDeskTabs = [
@@ -62,8 +65,8 @@ function CandidateAvatar({ party }: { party: Party }) {
   return (
     <Avatar
       alt=""
-      className={`election-portrait ${party}`}
-      color="currentColor"
+      className="election-portrait"
+      color={partyColors[party]}
       fallback={candidate.initials}
       size="3xl"
       src={portrait.profileSrc}
@@ -116,6 +119,7 @@ function ElectoralCount({
             </View>
             <Stat
               className="election-called-stat"
+              color={partyColors[party]}
               value={totals[party]}
               monospace
               size="3xl"
@@ -310,11 +314,11 @@ function StateCard({
 }
 
 const mapLegend: LegendItem[] = [
-  { title: "Ward wins", color: "chart-1" },
-  { title: "Ward leads", color: "chart-1" },
+  { title: "Ward wins", color: partyColors.democratic },
+  { title: "Ward leads", color: partyColors.democratic },
   { title: "Unreported", color: "neutral" },
-  { title: "Mercer leads", color: "negative" },
-  { title: "Mercer wins", color: "negative" },
+  { title: "Mercer leads", color: partyColors.republican },
+  { title: "Mercer wins", color: partyColors.republican },
 ];
 
 function stateTransform(code: string) {
@@ -622,9 +626,20 @@ function ResultsMap({ states }: { states: StateResult[] }) {
                   <circle cx={state.x} cy={state.y} r={4.5} />
                 )}
                 {showLabel && (
-                  <text x={state.x} y={state.y} aria-hidden="true">
-                    {state.code}
-                  </text>
+                  <foreignObject
+                    className="election-map-marker"
+                    x={state.x}
+                    y={state.y}
+                    width={1}
+                    height={1}
+                    aria-hidden="true"
+                  >
+                    <MapMarker
+                      label={state.code}
+                      indicatorStyle="none"
+                      size="3xl"
+                    />
+                  </foreignObject>
                 )}
               </g>
             );
@@ -952,7 +967,11 @@ function PopularVote({
           return (
             <View className={party} key={party} padding={false} gap="none">
               <Text size="xs">{candidates[party].surname}</Text>
-              <Stat value={votePercent(votes, totals.votes)} size="3xl" />
+              <Stat
+                color={partyColors[party]}
+                value={votePercent(votes, totals.votes)}
+                size="3xl"
+              />
               <Text size="2xs" emphasis="secondary">
                 {formatVotes.format(votes)} votes
               </Text>
@@ -986,29 +1005,21 @@ function News({ snapshot }: { snapshot: Snapshot }) {
           From the election desk
         </Text>
       </View>
-      <View className="election-news" padding={false} gap="none">
-        {updates[snapshot].news.map((item) => (
-          <View
-            className="election-news-item"
-            key={item.time}
-            role="article"
-            padding={false}
-            layout="grid"
-            gap="md"
-          >
-            <Text className="election-kicker" size="2xs" emphasis="secondary">
-              {item.time}
-            </Text>
-            <View padding={false} gap="none">
-              <Text as="h3" size="sm" title>
+      <View>
+        <Timeline
+          role="list"
+          size="sm"
+          items={updates[snapshot].news.map((item) => ({
+            id: item.time,
+            title: (
+              <Text title role="heading" aria-level={3}>
                 {item.title}
               </Text>
-              <Text size="xs" emphasis="secondary">
-                {item.description}
-              </Text>
-            </View>
-          </View>
-        ))}
+            ),
+            detail: item.description,
+            meta: item.time,
+          }))}
+        />
       </View>
     </View>
   );

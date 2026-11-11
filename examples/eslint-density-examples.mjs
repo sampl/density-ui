@@ -9,10 +9,34 @@ const LAYOUT_ELEMENT_NAMES = new Set([
   "nav",
 ]);
 
-const isCustomStylesObject = (node) =>
-  node.id?.type === "Identifier" &&
-  /style/i.test(node.id.name) &&
-  node.init?.type === "ObjectExpression";
+function isCustomStylesObject({ id, init }) {
+  if (id.type !== "Identifier") return false;
+  const annotations = [id.typeAnnotation?.typeAnnotation];
+  while (
+    init &&
+    ["TSAsExpression", "TSSatisfiesExpression", "TSTypeAssertion"].includes(
+      init.type,
+    )
+  ) {
+    annotations.push(init.typeAnnotation);
+    init = init.expression;
+  }
+  return (
+    init?.type === "ObjectExpression" &&
+    (/^styles?$|Styles?$|_styles?$/u.test(id.name) ||
+      annotations.some(({ typeName } = {}) => {
+        const name = typeName?.right ?? typeName;
+        return name?.name === "CSSProperties";
+      }))
+  );
+}
+
+function isStyleMember(node) {
+  return (
+    node?.type === "MemberExpression" &&
+    (node.computed ? node.property.value : node.property.name) === "style"
+  );
+}
 
 const noRawStyles = {
   meta: {
@@ -37,15 +61,64 @@ const noRawStyles = {
         });
       },
       JSXAttribute(node) {
-        if (node.name?.name !== "style") {
+        if (!["style", "rowStyle"].includes(node.name?.name)) {
           return;
         }
 
         context.report({
           node,
           message:
-            "Examples must not use raw style props. Use Density components and composable Density attributes instead.",
+            "Examples must not use raw style props. Use Density components and presentation props instead.",
         });
+      },
+      AssignmentExpression(node) {
+        const target = node.left;
+        if (!isStyleMember(target) && !isStyleMember(target.object)) return;
+
+        context.report({
+          node,
+          message:
+            "Examples must not write styles directly to the DOM. Use Density components and presentation props instead.",
+        });
+      },
+    };
+  },
+};
+
+const describeStyleSuppression = {
+  meta: {
+    type: "suggestion",
+    schema: [],
+  },
+  create(context) {
+    return {
+      Program() {
+        for (const comment of context.sourceCode.getAllComments()) {
+          const directive = comment.value
+            .trim()
+            .match(/^eslint-disable(-next-line|-line)?\s+([\s\S]+)$/u);
+          if (!directive) continue;
+          const [, lineScope, body] = directive;
+          const [rules, reason] = body.split(/\s+--+\s+/u, 2);
+          if (
+            !rules
+              .split(/[\s,]+/u)
+              .some((rule) =>
+                [
+                  "examples/no-raw-styles",
+                  "examples/no-layout-html-elements",
+                ].includes(rule),
+              ) ||
+            (lineScope && reason?.trim())
+          ) {
+            continue;
+          }
+          context.report({
+            loc: comment.loc,
+            message:
+              "Disable the specific example styling rule on one line and explain why a Density presentation API cannot be used.",
+          });
+        }
       },
     };
   },
@@ -81,6 +154,7 @@ const noLayoutHtmlElements = {
 
 export default {
   rules: {
+    "describe-style-suppression": describeStyleSuppression,
     "no-raw-styles": noRawStyles,
     "no-layout-html-elements": noLayoutHtmlElements,
   },

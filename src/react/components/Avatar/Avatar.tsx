@@ -1,16 +1,16 @@
 import * as React from "react";
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
-import { densityColors, type DensitySize } from "../../../core/index";
+import { type DensityColor, type DensitySize } from "../../../core/index";
 import "./Avatar.css";
 
 export type AvatarSize = DensitySize;
 
 export type AvatarProps = Omit<
   React.ComponentPropsWithoutRef<typeof BaseAvatar.Root>,
-  "children"
+  "children" | "color"
 > & {
   alt: string;
-  color?: string;
+  color?: DensityColor;
   delay?: number;
   fallback: string;
   size?: AvatarSize;
@@ -36,9 +36,7 @@ export const Avatar = React.forwardRef<
   const rootClassName =
     className == null ? "dn-base-ui-avatar" : `dn-base-ui-avatar ${className}`;
   const borderStyle: React.CSSProperties = {
-    borderColor: densityColors.some((semanticColor) => semanticColor === color)
-      ? `var(--dn-color-${color}-foreground)`
-      : color,
+    borderColor: "var(--dn-color-current-foreground)",
     borderStyle: "solid",
     borderWidth: 2,
   };
@@ -53,6 +51,7 @@ export const Avatar = React.forwardRef<
     <BaseAvatar.Root
       ref={ref}
       className={rootClassName}
+      data-dn-color={color}
       data-dn-avatar-ring={color == null ? undefined : ""}
       data-dn-radius="full"
       data-dn-size={size}
@@ -63,6 +62,7 @@ export const Avatar = React.forwardRef<
         <BaseAvatar.Image
           alt={alt}
           className="dn-base-ui-avatar-image"
+          data-dn-radius={color == null ? undefined : "full"}
           src={src}
         />
       ) : null}

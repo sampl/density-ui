@@ -1,4 +1,5 @@
 import { examplePortraits, examplePetPortrait } from "../examplePortraits";
+import { useId } from "react";
 // cspell:ignore Mbps precip
 import {
   AreaChart,
@@ -286,6 +287,8 @@ function EnergyCard() {
 }
 
 function MediaCard() {
+  const volumeLabelId = useId();
+
   return (
     <View
       depth={0}
@@ -357,12 +360,23 @@ function MediaCard() {
                 <SkipForward aria-hidden size={20} fill="currentColor" />
               </Button>
             </View>
-            <Slider
-              size="xs"
-              label={<Volume2 role="img" aria-label="Volume" size={16} />}
-              fieldOrientation="horizontal"
-              value={volume}
-            />
+            <View
+              className="home-automation-volume"
+              orientation="horizontal"
+              align="center"
+              gap="xs"
+              padding={false}
+            >
+              <Volume2 aria-hidden="true" size={16} />
+              <span id={volumeLabelId} hidden>
+                Volume
+              </span>
+              <Slider
+                aria-labelledby={volumeLabelId}
+                size="xs"
+                value={volume}
+              />
+            </View>
           </View>
         </View>
       </View>

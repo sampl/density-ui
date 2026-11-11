@@ -1,11 +1,13 @@
 import type * as React from "react";
 import type {
+  DensityColor,
   DensityEmphasis,
   DensityPadding,
   DensitySize,
 } from "../../../core/index";
 
 export type ChartColor =
+  | DensityColor
   | "chart-1"
   | "chart-2"
   | "chart-3"

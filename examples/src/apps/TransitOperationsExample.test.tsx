@@ -109,10 +109,13 @@ test("the map, sidebar, and full-width train table share a bounded workspace", (
   expect(table.parentElement).toBe(workspace);
   expect(sidebar.parentElement).toBe(mapBand);
   expect(workspace?.parentElement).toBe(shell);
-  expect(table.querySelector(".dn-base-ui-scroll-area-vertical")).toBeTruthy();
+  const viewport = within(table)
+    .getByRole("table")
+    .closest(".dn-base-ui-scroll-area-viewport");
+  expect(viewport?.closest(".dn-base-ui-scroll-area-both")).toBeTruthy();
   expect(
-    table.querySelector(".dn-base-ui-scroll-area-horizontal"),
-  ).toBeTruthy();
+    table.querySelectorAll(".dn-base-ui-scroll-area-viewport"),
+  ).toHaveLength(1);
   expect(sidebar.querySelector(".dn-base-ui-scroll-area-both")).toBeTruthy();
 });
 

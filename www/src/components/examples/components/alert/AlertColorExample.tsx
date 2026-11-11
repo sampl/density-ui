@@ -1,6 +1,6 @@
+import { densityColors } from "density-ui/core";
 import { Alert, View } from "density-ui/react";
 
-const colors = ["destructive", "warning", "success"] as const;
 const emphases = ["primary", "secondary", "tertiary"] as const;
 
 export default function AlertColorExample() {
@@ -19,7 +19,7 @@ export default function AlertColorExample() {
           </span>
         ))}
       </View>
-      {colors.map((color) => (
+      {densityColors.map((color) => (
         <View
           key={color}
           align="center"

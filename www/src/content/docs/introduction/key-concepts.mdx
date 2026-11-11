@@ -49,9 +49,9 @@ You can also use Density's size system in your own custom components with the [a
 
 ## Color
 
-Density provides a unified semantic color layer for consistent, legible color across components. This means buttons, charts, legends, and more all share the same meaningful colors.
+Density components share the named colors `red`, `yellow`, `green`, `blue`, and `purple`. For status feedback, `destructive` uses the red palette, `warning` uses yellow, and `success` uses green. Use the name that describes what the color means in your interface.
 
-Colors support various warning levels, categorical chart data, and linear scales in [perceptually even color spaces](https://bottosson.github.io/posts/oklab/). Setting a color variable in [Density config](/docs/introduction/configuration/) can apply this color to badges, charts, legends, table cells, and more.
+Charts also support ordered series colors for categorical data and linear scales in [perceptually even color spaces](https://bottosson.github.io/posts/oklab/). Use [Density configuration](/docs/introduction/configuration/) to customize the theme colors used across badges, charts, legends, and table cells.
 
 <InteractiveExampleWrapper allowToggleColorMode>
   <SemanticColorComparisonExample client:load />
@@ -90,7 +90,7 @@ For inherited properties, a value set on an element takes precedence. Otherwise,
 | Size       | <SquareCheck aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "-0.125em" }} /> Yes |
 | Appearance | <X aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "-0.125em" }} /> No            |
 
-An inherited semantic color applies when the appearance uses it. For example, a filled button takes on the inherited color and a ghost button keeps its neutral styling.
+An inherited color applies when the appearance uses it. For example, a filled button takes on the inherited color and a ghost button keeps its neutral styling.
 
 Each View sets a different emphasis. Text, Button, and Toggle inherit that tier. The Button and Toggle use the same ghost appearance in every View, so you can see what changes with emphasis alone.
 

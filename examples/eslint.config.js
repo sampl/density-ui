@@ -32,13 +32,24 @@ export default tseslint.config(
     },
   },
   {
-    files: ["src/**/*Example.tsx"],
+    files: ["src/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
+    ignores: [
+      "**/*.{test,spec}.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+      "src/dev.tsx",
+      "src/ExampleBrowser.tsx",
+      "src/ExamplePreviewFrame.tsx",
+    ],
+    languageOptions: {
+      parser: tseslint.parser,
+      parserOptions: { ecmaFeatures: { jsx: true } },
+    },
     plugins: {
       examples: densityExamples,
     },
     rules: {
       "examples/no-raw-styles": "warn",
       "examples/no-layout-html-elements": "warn",
+      "examples/describe-style-suppression": "warn",
     },
   },
 );

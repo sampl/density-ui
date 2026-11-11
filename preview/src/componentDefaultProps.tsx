@@ -78,7 +78,9 @@ export default function getComponentDefaultProps(
   switch (id) {
     case "marquee":
       return {
-        children: "ASTER +1.4% · NORTH -0.6% · HELIO +2.1%",
+        children: ["ASTER +1.4%", "NORTH -0.6%", "HELIO +2.1%"].map((item) => (
+          <span key={item}>{item}</span>
+        )),
         style: { width: 280, maxWidth: "100%" },
         "aria-label": "Sample stock ticker",
       };
@@ -582,6 +584,11 @@ export default function getComponentDefaultProps(
       return { angle: 45, label: "Map bearing" };
     case "map-location-dot":
       return { label: "Current location" };
+    case "map-marker":
+      return {
+        label: "Station",
+        style: { margin: "0.75rem 6rem 0.75rem 0.5rem" },
+      };
     case "map-scale":
       return { metersPerPixel: 2 };
     case "legend":

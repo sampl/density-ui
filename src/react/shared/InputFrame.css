@@ -76,7 +76,7 @@
 }
 
 .dn-base-ui-input-frame:has(> input[aria-invalid="true"]) {
-  border-color: var(--dn-color-destructive-foreground);
+  border-color: var(--dn-color-red-foreground);
 }
 
 :where([data-dn-debug-mode] .dn-base-ui-input-frame > input)::placeholder {

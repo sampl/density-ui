@@ -7,6 +7,7 @@ import StockTradingExample from "./StockTradingExample";
 test("the terminal opens with fictional stock prices and signed changes above its toolbar", () => {
   render(<StockTradingExample />);
   const ticker = screen.getByLabelText("Stock ticker");
+  expect(ticker.querySelector('[data-dn-gap="3xl"]')).toBeTruthy();
   expect(within(ticker).getByText("ASTER")).toBeTruthy();
   expect(within(ticker).getByText("$184.20")).toBeTruthy();
   expect(within(ticker).getByText("+1.4%")).toBeTruthy();
@@ -28,13 +29,18 @@ test("the terminal opens with fictional stock prices and signed changes above it
   expect(within(toolbar).queryByAltText("Jordan Lee")).toBeNull();
 });
 
-test("watch list changes use semantic text colors", () => {
+test("the watch list marks the current company and uses semantic change colors", () => {
   render(<StockTradingExample />);
-  const table = within(
-    screen.getByRole("complementary", { name: "Watch list" }),
-  ).getByRole("table");
-  expect(table.closest(".dn-base-ui-scroll-area-horizontal")).toBeTruthy();
-  expect(table.closest(".dn-base-ui-scroll-area-vertical")).toBeTruthy();
+  const watchList = screen.getByRole("complementary", { name: "Watch list" });
+  const table = within(watchList).getByRole("table");
+  const viewport = table.closest(".dn-base-ui-scroll-area-viewport");
+  expect(viewport?.closest(".dn-base-ui-scroll-area-both")).toBeTruthy();
+  expect(
+    watchList.querySelectorAll(".dn-base-ui-scroll-area-viewport"),
+  ).toHaveLength(1);
+  expect(
+    within(table).getByRole("row", { current: true }).textContent,
+  ).toContain("Aster Labs");
   expect(
     screen
       .getByLabelText("Aster Labs price chart")
@@ -100,10 +106,15 @@ test("the chart shows the symbol below the company and the price below today's c
 test("market news shows recent headlines without controls and a fixed featured article", () => {
   render(<StockTradingExample />);
 
-  const news = within(screen.getByRole("region", { name: "Market news" }));
+  const newsRegion = screen.getByRole("region", { name: "Market news" });
+  const news = within(newsRegion);
   const table = news.getByRole("table");
   expect(table.hasAttribute("data-dn-row-hover")).toBe(true);
-  expect(table.closest(".dn-base-ui-scroll-area-vertical")).toBeTruthy();
+  const viewport = table.closest(".dn-base-ui-scroll-area-viewport");
+  expect(viewport?.closest(".dn-base-ui-scroll-area-both")).toBeTruthy();
+  expect(
+    newsRegion.querySelectorAll(".dn-base-ui-scroll-area-viewport"),
+  ).toHaveLength(1);
   expect(within(table).queryByRole("button")).toBeNull();
   expect(
     table.querySelector("tbody [tabindex], tbody [aria-current]"),
@@ -133,8 +144,10 @@ test("market news shows recent headlines without controls and a fixed featured a
   expect(article.getByText(/Aster Labs shares moved higher/)).toBeTruthy();
   const readMore = article.getByRole("button", { name: "Read more" });
   expect(
-    readMore.closest('[data-dn-fade-direction="fade-out-bottom"]'),
-  ).toBeTruthy();
+    readMore
+      .closest<HTMLElement>('[data-dn-fade-direction="fade-out-bottom"]')
+      ?.style.getPropertyValue("--dn-fade-size"),
+  ).toBe("7rem");
   expect(readMore.closest(".dn-base-ui-scroll-area-viewport")).toBeNull();
   expect(heading.closest(".dn-base-ui-scroll-area-viewport")).toBeNull();
 });

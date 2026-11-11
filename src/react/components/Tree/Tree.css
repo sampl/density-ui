@@ -78,8 +78,13 @@
   outline: 1px solid var(--dn-color-border-translucent);
 }
 
+.dn-base-ui-tree-item[aria-current="true"] .dn-base-ui-tree-row,
 .dn-base-ui-tree-item[data-selected] .dn-base-ui-tree-row {
   background: var(--dn-color-surface-selected-translucent);
+}
+
+.dn-base-ui-tree-item[aria-current="true"] .dn-base-ui-tree-label {
+  font-weight: var(--dn-size-current-title-font-weight);
 }
 
 .dn-base-ui-tree-item[data-focus-visible] .dn-base-ui-tree-row {

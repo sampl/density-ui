@@ -110,22 +110,6 @@ export function getMeterReading(
   };
 }
 
-export function getMeterColor(color: ChartColor | undefined) {
-  if (color?.startsWith("chart-")) {
-    return `var(--dn-color-chart-series-${color.slice(6)})`;
-  }
-  switch (color) {
-    case "positive":
-      return "var(--dn-color-chart-positive)";
-    case "negative":
-      return "var(--dn-color-chart-negative)";
-    case "neutral":
-      return "var(--dn-color-chart-label)";
-    default:
-      return undefined;
-  }
-}
-
 function getReadingText(
   reading: MeterReading,
   format: Intl.NumberFormatOptions | undefined,

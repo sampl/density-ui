@@ -294,8 +294,8 @@ test("planting readings stack bordered panels flush with spacing consistency sec
   expect(
     sidebar
       .getByRole("tablist", { name: "Planting sidebar" })
-      .closest(".dn-base-ui-scroll-area"),
-  ).toBeNull();
+      .closest(".dn-base-ui-scroll-area-horizontal"),
+  ).not.toBeNull();
   expect(stack?.getAttribute("data-dn-padding")).toBe("false");
   expect(stack?.getAttribute("data-dn-gap")).toBe("none");
   for (const title of titles) {
@@ -356,26 +356,29 @@ test("camera row shows two locally bundled tractor views", () => {
   expect(rear.getAttribute("src")).not.toMatch(/^https?:/);
 });
 
-test("spacing chart has 50 varied deterministic samples with mostly green authored categories", () => {
+test("spacing chart has 50 varied deterministic samples with mostly successful authored samples", () => {
   render(<AgriculturePlantingExample />);
   const chart = screen.getByRole("img", {
     name: "Recent seed spacing samples in inches",
   });
   const samples = within(chart).getAllByRole("img");
   expect(samples).toHaveLength(50);
-  expect(samples[0].getAttribute("aria-label")).toMatch(/^Sample 1 · green:/);
-  expect(samples[49].getAttribute("aria-label")).toMatch(/^Sample 50 · green:/);
-  for (const [color, count] of [
-    ["green", 38],
-    ["yellow", 6],
-    ["orange", 4],
-    ["red", 2],
+  expect(samples[0].getAttribute("aria-label")).toMatch(/^Sample 1 · success:/);
+  expect(samples[49].getAttribute("aria-label")).toMatch(
+    /^Sample 50 · success:/,
+  );
+  for (const [status, color, count] of [
+    ["success", "success", 38],
+    ["warning", "warning", 10],
+    ["error", "destructive", 2],
   ] as const) {
+    const statusSamples = samples.filter((sample) =>
+      sample.getAttribute("aria-label")?.includes(`· ${status}:`),
+    );
+    expect(statusSamples).toHaveLength(count);
     expect(
-      samples.filter((sample) =>
-        sample.getAttribute("aria-label")?.includes(`· ${color}:`),
-      ),
-    ).toHaveLength(count);
+      statusSamples.map((sample) => sample.getAttribute("data-dn-chart-color")),
+    ).toEqual(Array(count).fill(color));
   }
   const values = samples.map((sample) =>
     Number(sample.getAttribute("aria-label")?.split(": ").at(-1)),

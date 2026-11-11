@@ -10,7 +10,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-test("each semantic color is demonstrated on the same samples without tinting the row", () => {
+test("each Density color is demonstrated on the same samples without tinting the row", () => {
   vi.stubGlobal(
     "ResizeObserver",
     class {
@@ -39,15 +39,20 @@ test("each semantic color is demonstrated on the same samples without tinting th
   ).toEqual(["Color", "Name", "Badge", "Text", "Bar chart"]);
 
   const rows = within(table).getAllByRole("row").slice(1);
-  expect(rows).toHaveLength(4);
+  expect(rows).toHaveLength(9);
 
   const palette = [
-    { label: "Normal", color: null, chartColor: "chart-1" },
-    { label: "Destructive", color: "destructive", chartColor: "negative" },
-    { label: "Warning", color: "warning", chartColor: "chart-3" },
-    { label: "Success", color: "success", chartColor: "positive" },
+    { label: "Normal", color: null },
+    { label: "Destructive", color: "destructive" },
+    { label: "Warning", color: "warning" },
+    { label: "Success", color: "success" },
+    { label: "Red", color: "red" },
+    { label: "Yellow", color: "yellow" },
+    { label: "Green", color: "green" },
+    { label: "Blue", color: "blue" },
+    { label: "Purple", color: "purple" },
   ];
-  for (const [index, { label, color, chartColor }] of palette.entries()) {
+  for (const [index, { label, color }] of palette.entries()) {
     const row = rows[index];
     const [colorCell, nameCell, badgeCell, textCell, chartCell] =
       within(row).getAllByRole("cell");
@@ -60,13 +65,8 @@ test("each semantic color is demonstrated on the same samples without tinting th
 
     const avatar = within(nameCell).getByRole("img", { name: "Maya Chen" });
     expect(within(nameCell).queryByText("Maya Chen")).toBeNull();
-    if (color) {
-      expect(avatar.getAttribute("style")).toContain(
-        `--dn-color-${color}-foreground`,
-      );
-    } else {
-      expect(avatar.hasAttribute("data-dn-avatar-ring")).toBe(false);
-    }
+    expect(avatar.getAttribute("data-dn-color")).toBe(color);
+    expect(avatar.hasAttribute("data-dn-avatar-ring")).toBe(color !== null);
     expect(
       within(badgeCell).getByText("Status").getAttribute("data-dn-color"),
     ).toBe(color);
@@ -79,9 +79,7 @@ test("each semantic color is demonstrated on the same samples without tinting th
     expect(spark.querySelectorAll('[data-dn-chart-mark="bar"]')).toHaveLength(
       18,
     );
-    expect(chart?.getAttribute("data-dn-chart-color")).toBe(chartColor);
-    expect(chart?.style.getPropertyValue("--dn-color-chart-series-3")).toBe(
-      color === "warning" ? "var(--dn-color-warning)" : "",
-    );
+    expect(chart?.getAttribute("data-dn-chart-color")).toBe(color ?? "chart-1");
+    expect(chart?.style.getPropertyValue("--dn-color-chart-series-3")).toBe("");
   }
 });

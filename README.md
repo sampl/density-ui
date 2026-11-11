@@ -56,7 +56,8 @@ Tool consumers install the compatible ESLint/Stylelint peer shown in `package.js
 ## Theme authoring and validation
 
 - Built-in theme metadata includes each theme’s supported `colorModes`. Redmond 95 is light-only: select it with `data-dn-theme="density-redmond-95"` and `data-dn-color-mode="light"`. Its neutral gray surfaces, square corners, gray controls and selection with black text, white fields, navy focus and chart accents, and crisp surface shadows recall Windows 95 within the existing token contract; controls retain Density’s anatomy rather than reproducing beveled edges or historical window chrome.
-- Author complete themes in CSS. Each supplied light or dark appearance must provide every registered value; shared definitions apply to each appearance. Scoped application overrides remain supported by CSS, but partial-override validation is not available yet.
+- Author complete themes in CSS. Each supplied light or dark appearance must provide every required value. Shared definitions apply to each appearance. Blue and purple hue and background overrides are optional. Without an explicit background, the palette tints the surrounding surface with the hue. Scoped application overrides remain supported by CSS, but partial-override validation is not available yet.
+- Themes define named color palettes for red, yellow, green, blue, and purple. Density’s `destructive`, `warning`, and `success` color props select the same palettes as `red`, `yellow`, and `green` respectively. A palette supplies the color used for chart marks and the foreground, surface, border, and interaction treatments used by controls.
 - Depth selects one of five absolute surfaces from `-2` to `2`. Zero paints the base, negative levels are recessed, and positive levels are raised. Themes choose the tones and can reuse colors at the extremes. An unpainted wrapper leaves the surrounding surface visible, and an explicit depth stays the same wherever it is nested. Text emphasis is separate.
 - Dialog, AlertDialog, and Drawer share a theme backdrop color. Density Modern dark uses 55% black. The other built-in palettes use a 22% tint of the theme text color, which is also the fallback when no backdrop color is in scope.
 - The dependency-free theme catalog describes names, categories, purposes, value kinds, and known foreground/background relationships. Its exact TypeScript declarations are generated from the same definitions; regenerate them with `pnpm generate:theme-types` after catalog changes.
@@ -78,6 +79,8 @@ Each delivery uses a new package version and filename. Copy the new archive into
 The package is ESM only. Verified integrations include framework-neutral core, TypeScript React 18.2 and 19.3 with Vite 7, and this repository's Astro documentation. Vite 2.9 cannot resolve private imports in the tested current Base UI dependency graph. Next.js App Router, RSC, CommonJS, and universal SSR are not verified. Consult the installed peer ranges and versioned release report before claiming support for another environment.
 
 ## Migrating older checkouts
+
+- Rename custom theme color tokens from `destructive`, `warning`, and `success` to `red`, `yellow`, and `green`, including foreground, background, border, and clickable variants. For example, `--dn-color-destructive-foreground` becomes `--dn-color-red-foreground`. Semantic component prop values remain supported.
 
 - Replace standalone `MacTrafficLights` with Window’s `osControls="mac"`; choose gray lights with `trafficLightsColor="gray"`. Replace Window’s `dismissable`/`onDismiss` with `osControls` and `onClose`. Window owns OS controls, accepts header content, and applies padding only around its body.
 
@@ -109,7 +112,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - Its color filter and group headers stay visible, with at most one color list expanded and scrolling at a time. The test interface includes a small Canvas with map indicators and a selectable, sortable service DataTable beneath it. The right specimen column scrolls when its chart, map, and table exceed the available display height.
 - Specimen panes meet at decorative resize rails and keep padding inside each pane.
 - Sample actions stay fixed; fields and checkboxes keep normal interaction feedback.
-- Tabs gallery examples keep selection interactive so the well highlight can slide between tabs. The well defaults to depth `-1` and honors an explicit depth.
+- Tabs gallery examples keep selection interactive so the well highlight can slide between tabs. The well defaults to depth `-1` and honors an explicit depth. The Overflow example shows default scrolling in bounded horizontal and vertical tab lists.
 - Navigation, Tabs, and Tree show leading icons in a dedicated comparison, with the same trailing icon in both examples. Tree also compares wiki rows with visible and hidden chevrons to show how the leading space changes. Other variants use plain items.
 - Badge compares text, leading and trailing icons, and icon-only content. A dedicated icon-only row shows circular badges across the full size scale.
 - Table gallery examples contain three columns and four body rows. DataTable gallery samples add employee department, location, app count, and invitation status. Switch examples omit visible labels except for one comparison with and without text; every switch retains an accessible name.
@@ -126,6 +129,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - Input and NumberInput keep at least two characters of editable width beside their add-ons while shrinking to fit narrow Field columns.
 - Gallery page headers pair the category/component breadcrumb with component search, a light, dark, or system color mode selector, and a debug mode toggle. A generously spaced separator divides the header from the previews, and each page retains an accessible heading.
 - The Breadcrumb gallery compares chevron and slash separators. Dialog, AlertDialog, and Drawer previews use skeletons for sample content.
+- The Fade gallery compares fade sizes, Tooltip demonstrates hover delay, and Marquee shows spacing between separate items and across repeats.
 - Variant headings and value captions use monospace. Compact variant headings occupy a fixed left column beside their examples on desktop and stack above them on mobile.
 - Prop variant captions mark known literal defaults from component metadata with an asterisk. Unknown, inherited, and computed defaults remain unmarked.
 - Keyboard focus uses a one-pixel outline with no offset across shared clickable controls, fields, and selectable cards. Fields preserve their resting border under focus and fade their focus outline in from transparent. Density Modern dark mode uses its tertiary neutral for a subtler focus color; applications can override the theme focus color token.
@@ -139,11 +143,11 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - Built-in chevrons in Button, Select, Accordion, Tree, Pagination, and ScrollArea use the theme’s step-down color. Primary Button, Select, and Pagination controls and disabled controls with a dedicated foreground use their control foreground. Button's `showChevron` defaults to `false`; Select's defaults to `true`.
 - Standalone icons that follow the text color use the step-down color in Accordion, Alert, Badge, Heading, ListItem, Navigation, Tabs, Timeline, Toast, and Tree slots. Primary Badge icons use the badge foreground. Status and control states with their own icon foreground preserve that contrast.
 - DropdownMenu provides actions, native links, separators, and nested menus from a caller-owned trigger. It shares ListItem presentation and leading/trailing row slots with ContextMenu and Command while keeping menu behavior separate. See [DropdownMenu](src/react/components/DropdownMenu/README.md).
-- Marquee scrolls static content continuously to the left at a configurable speed in pixels per second (40 by default). Hover and keyboard focus pause motion; reduced motion and stopped speeds show one horizontally scrollable sequence. Visual repeats are hidden from assistive technology and inert; use non-interactive content without element IDs.
+- Marquee scrolls static content continuously to the left at a configurable speed in pixels per second (40 by default). Its gap controls item spacing and the seam between repeats, defaulting to the inherited size’s gap. Hover and keyboard focus pause motion; reduced motion and stopped speeds show one horizontally scrollable sequence. Visual repeats are hidden from assistive technology and inert; use non-interactive content without element IDs.
 - Overlays share restrained entry and exit motion, with faster dismissal: anchored popups fade and subtly scale from their anchor; Dialog, AlertDialog, and Command fade and scale with their backdrop; Drawer slides from its screen edge. Reduced motion and immediate transitions are instant. Filtering an open popup does not replay its entry.
 - React exposes single-component APIs with controlled interactive state, data-driven collection items, and explicit overlay triggers. Keep compound Base UI parts private.
 - MeterLinear shows horizontal or vertical measurements; MeterRadial shows rings and partial arcs with optional static center content. Both use Base UI meter semantics, support continuous or equal-block scalar readings and separate stacked-quantity mode, and keep actual overflow in value text while capping the visual fill. Size controls track thickness; stacked sections have small visual gaps. Radial partial arcs are symmetric over the top with a bottom opening, controlled by their sweep. Values are opt-in; callers supply readable category breakdowns. Use Progress for task completion.
-- Scalar meters can use theme chart colors or keep the surrounding emphasis foreground.
+- Scalar meters can use theme chart colors or shared Density colors, or keep the surrounding emphasis foreground.
 - Heatmap shows square activity cells on a grid. Values set opacity, and size scales the full grid, including the squares and gaps. The gallery compares the default chart color, a chart-wide color, and individual cell colors in seven-row grids, plus a one-row spark view. Both use fourteen columns.
 - CameraPreview overlays a still image or SVG with an inline caption in a translucent top bar. Enable hover zoom to zoom and pan the image while the caption and its optional leading and trailing content stay in place. Reduced motion keeps the image stationary. Optional media controls request playback changes and seeking from the caller.
 - Canvas fills a bounded area with a caller-owned scene. It defaults to a dotted surface at depth `-1` and also supports grid and plain backgrounds.
@@ -151,6 +155,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - CanvasOverlay anchors controls above the scene with a solid, frosted, or transparent surface. Overlays fit flush around their contents by default and can opt into padding.
 - Zoom groups plus and minus vertically, with an optional slider and independent disabled states. The caller owns the zoom level and can place the control in CanvasOverlay.
 - Map widgets work as standalone controls or indicators. The compass takes a heading and reports requested rotations, the location dot shows optional accuracy and a pulse, and the scale legend converts screen distance to metric or imperial distance.
+- MapMarker places a dot, swatch, or outlined label at a caller-positioned map coordinate without taking up layout space. The label sits above the indicator by default and can move to any side. A label-only marker stays centered. A tooltip opens on hover or keyboard focus. A popover opens on hover or activation. Give an indicator-only marker an accessible name when it opens an overlay.
 - Debug mode highlights stepped foregrounds, Tree child guides, text entry placeholders, compass markings, the location marker, and the scale legend in red.
 - Components inherit core debug foregrounds. When component-owned text, icons, lines, or other anatomy set their own colors, add local debug styles where needed using `--dn-color-debug`. Use outlines for new perimeter highlights so layout stays stable.
 - Rebuild the package before checking visual debug mode in the gallery. Toggle it on and off for the default without explicit size or emphasis and for supported variants, including disabled states and portalled content.
@@ -221,6 +226,8 @@ Packaging and delivery:
 
 Theme:
 
+- Consider a coordinated chart and text palette for all semantic colors, including destructive, warning, and success.
+- Explore an intentional API for arbitrary colors, with a warning when a caller supplies a color outside the shared palette.
 - Revisit semantic names for depth levels and consider `layer`, `surface`, or `elevation` as alternatives to `depth`.
 - Explore whether elevation should define a surface color together with its shadow, outline, or border.
 

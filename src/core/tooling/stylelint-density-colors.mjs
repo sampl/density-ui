@@ -101,7 +101,9 @@ const rule = stylelint.createPlugin(ruleName, (enabled, options = {}) => {
       }
 
       if (!allowColorLiterals) {
-        const colorMatch = declaration.value.match(literalColorPattern);
+        const colorMatch = declaration.value
+          .replace(variableReferencePattern, "var(")
+          .match(literalColorPattern);
 
         if (colorMatch) {
           report({

@@ -30,12 +30,13 @@ export type DataTableColumn<T> = {
 };
 export type DataTableProps<T> = Omit<
   TableProps,
-  "rows" | "columns" | "getRowColor"
+  "rows" | "columns" | "getRowColor" | "isRowActive"
 > & {
   rows: T[];
   columns: DataTableColumn<T>[];
   getRowId: (row: T) => string;
   getRowColor?: (row: T) => DensityColor | undefined;
+  isRowActive?: (row: T) => boolean;
   selectedRowIds?: string[];
   onSelectedRowIdsChange?: (ids: string[]) => void;
   onRowClick?: (row: T) => void;
@@ -52,6 +53,7 @@ export function DataTable<T>({
   columns,
   getRowId,
   getRowColor,
+  isRowActive,
   selectedRowIds = [],
   onSelectedRowIdsChange,
   onRowClick,
@@ -338,6 +340,9 @@ export function DataTable<T>({
                     : visibleRows.map((row) => (
                         <tr
                           key={row.id}
+                          aria-current={
+                            isRowActive?.(row.original) || undefined
+                          }
                           data-dn-color={getRowColor?.(row.original)}
                           data-dn-row-interactive={onRowClick ? "" : undefined}
                           tabIndex={onRowClick ? 0 : undefined}

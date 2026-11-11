@@ -53,7 +53,7 @@
 }
 .mars-science-marker {
   fill: none;
-  stroke: var(--dn-color-warning);
+  stroke: var(--dn-color-yellow);
   stroke-width: 2;
 }
 .mars-science-label {
@@ -137,9 +137,6 @@
 .mars-payload-scroll {
   block-size: 8rem;
   min-block-size: 0;
-}
-.mars-route-list .dn-base-ui-timeline-detail {
-  white-space: normal;
 }
 .mars-direction-pad {
   display: grid;

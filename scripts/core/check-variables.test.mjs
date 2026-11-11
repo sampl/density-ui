@@ -47,7 +47,7 @@ test("reports definition-only variables without failing validation", async () =>
   );
 });
 
-test("themes expose semantic status colors and clickables scope their use", async () => {
+test("themes author named palettes and semantic aliases share their roles", async () => {
   const [theme, internal, clickable] = await Promise.all([
     readFile(
       new URL("../../src/theme/themes/density-modern.css", import.meta.url),
@@ -63,10 +63,22 @@ test("themes expose semantic status colors and clickables scope their use", asyn
     ),
   ]);
 
-  assert.equal((theme.match(/--dn-color-destructive:/g) ?? []).length, 2);
-  assert.match(theme, /--dn-color-destructive: #e60000;/);
-  assert.match(theme, /--dn-color-destructive: #ff5050;/);
-  for (const color of ["destructive", "warning", "success"]) {
+  assert.equal((theme.match(/--dn-color-red:/g) ?? []).length, 2);
+  assert.match(theme, /--dn-color-red: #e60000;/);
+  assert.match(theme, /--dn-color-red: #ff5050;/);
+  for (const [hue, alias] of [
+    ["red", "destructive"],
+    ["yellow", "warning"],
+    ["green", "success"],
+  ]) {
+    assert.ok(
+      internal.includes(
+        `:where([data-dn-color="${hue}"], [data-dn-color="${alias}"]) {`,
+      ),
+      `${hue} and ${alias} use one palette scope`,
+    );
+  }
+  for (const color of ["red", "yellow", "green"]) {
     for (const channel of ["background", "border", "foreground"]) {
       assert.equal(
         (theme.match(new RegExp(`--dn-color-${color}-${channel}:`, "g")) ?? [])
@@ -99,7 +111,7 @@ test("themes expose semantic status colors and clickables scope their use", asyn
     }
   }
 
-  for (const color of ["destructive", "warning", "success"]) {
+  for (const color of ["red", "yellow", "green"]) {
     for (const emphasis of ["primary", "secondary", "outline", "ghost"]) {
       for (const state of [
         "normal",
@@ -134,7 +146,7 @@ test("themes expose semantic status colors and clickables scope their use", asyn
     }
   }
 
-  for (const color of ["destructive", "warning", "success"]) {
+  for (const color of ["red", "yellow", "green"]) {
     for (const state of [
       "normal",
       "hover",
@@ -195,6 +207,28 @@ test("Stylelint rejects unknown and non-Density custom properties", async () => 
   assert.match(result.report, /--rogue/);
   assert.match(result.report, /--dn-imaginary/);
   assert.match(result.report, /--dn-missing/);
+});
+
+test("Stylelint accepts named hue references and rejects literal fallback colors", async () => {
+  const result = await stylelint.lint({
+    code: `
+      .example {
+        color: var(--dn-color-blue);
+        background: var(--dn-color-purple, red);
+        border-color: red;
+      }
+    `,
+    config: {
+      plugins: [densityStylelintRule],
+      rules: { "density/no-rogue-tokens": true },
+    },
+  });
+
+  const warnings = result.results[0].warnings;
+  assert.equal(warnings.length, 2);
+  for (const warning of warnings) {
+    assert.match(warning.text, /Unexpected literal color "red"/);
+  }
 });
 
 test("size scopes provide inherited native typography and step-down context", async () => {

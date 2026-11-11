@@ -519,6 +519,22 @@
     }
   },
   {
+    "id": "map-marker",
+    "aliases": ["map pin", "map label"],
+    "name": "MapMarker",
+    "category": "Maps",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/map-marker/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
     "id": "map-scale",
     "aliases": ["scale bar", "distance"],
     "name": "MapScale",

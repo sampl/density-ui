@@ -9,12 +9,19 @@ import {
 import { getYScale } from "../../charts/shared/chartScales";
 import type {
   ChartAnimationProps,
+  ChartColor,
+  ValueChartDatum,
   ValueChartProps,
 } from "../../charts/shared/chartTypes";
 
 const MARGIN = { bottom: 28, left: 38, right: 8, top: 8 };
-export type BarChartProps = ValueChartProps &
+export type BarChartDatum = ValueChartDatum & {
+  color?: ChartColor;
+};
+
+export type BarChartProps = Omit<ValueChartProps, "data"> &
   ChartAnimationProps & {
+    data: BarChartDatum[];
     /** Whether to render text labels beneath the x-axis. */
     showXAxisLabels?: boolean;
   };
@@ -92,6 +99,7 @@ export function BarChart({
                         ? "dn-base-ui-chart-mark dn-base-ui-chart-reveal-from-bottom"
                         : "dn-base-ui-chart-mark"
                     }
+                    data-dn-chart-color={datum.color}
                     data-dn-chart-mark="bar"
                     height={Math.max(0, yScale(0) - yScale(datum.value))}
                     key={datum.label}

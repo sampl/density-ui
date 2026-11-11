@@ -57,7 +57,7 @@ describe("field labels and hints", () => {
       /\.dn-base-ui-field-hint\s*\{[^}]*color: var\(--dn-color-text-tertiary\);/s,
     );
     expect(fieldStyles).toMatch(
-      /\.dn-base-ui-field-hint\[role="alert"\]\s*\{[^}]*color: var\(--dn-color-destructive-foreground\);/s,
+      /\.dn-base-ui-field-hint\[role="alert"\]\s*\{[^}]*color: var\(--dn-color-red-foreground\);/s,
     );
   });
 

@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { densityColors } from "../../../core/index";
 import { Avatar } from "../../index";
@@ -30,13 +30,16 @@ describe("Avatar", () => {
       <Avatar
         alt="Sam"
         fallback="S"
-        color="rebeccapurple"
+        color="purple"
         style={() => ({ marginLeft: 4 })}
       />,
     );
     const avatar = screen.getByText("S").parentElement;
 
-    expect(avatar?.style.borderColor).toBe("rebeccapurple");
+    expect(avatar?.style.borderColor).toBe(
+      "var(--dn-color-current-foreground)",
+    );
+    expect(avatar?.getAttribute("data-dn-color")).toBe("purple");
     expect(avatar?.style.borderStyle).toBe("solid");
     expect(avatar?.style.borderWidth).toBe("2px");
     expect(avatar?.style.marginLeft).toBe("4px");
@@ -45,6 +48,7 @@ describe("Avatar", () => {
     rerender(<Avatar alt="Sam" fallback="S" />);
 
     expect(avatar?.style.borderColor).toBe("");
+    expect(avatar?.hasAttribute("data-dn-color")).toBe(false);
     expect(avatar?.style.borderStyle).toBe("");
     expect(avatar?.style.borderWidth).toBe("");
   });
@@ -52,9 +56,35 @@ describe("Avatar", () => {
   it.each(densityColors)("uses the theme’s %s color for the ring", (color) => {
     render(<Avatar alt="Sam" fallback="S" color={color} />);
 
-    expect(screen.getByText("S").parentElement?.style.borderColor).toBe(
-      `var(--dn-color-${color}-foreground)`,
-    );
+    const ring = screen.getByText("S").parentElement;
+    expect(ring?.getAttribute("data-dn-color")).toBe(color);
+    expect(ring?.style.borderColor).toBe("var(--dn-color-current-foreground)");
+  });
+
+  it("rounds an image within the ring using the shared full radius", () => {
+    const complete = vi
+      .spyOn(HTMLImageElement.prototype, "complete", "get")
+      .mockReturnValue(true);
+    const naturalWidth = vi
+      .spyOn(HTMLImageElement.prototype, "naturalWidth", "get")
+      .mockReturnValue(32);
+
+    try {
+      const { rerender } = render(
+        <Avatar alt="Sam" fallback="S" src="/avatar.webp" color="blue" />,
+      );
+      expect(
+        screen.getByRole("img", { name: "Sam" }).getAttribute("data-dn-radius"),
+      ).toBe("full");
+
+      rerender(<Avatar alt="Sam" fallback="S" src="/avatar.webp" />);
+      expect(
+        screen.getByRole("img", { name: "Sam" }).hasAttribute("data-dn-radius"),
+      ).toBe(false);
+    } finally {
+      complete.mockRestore();
+      naturalWidth.mockRestore();
+    }
   });
 
   it("sets ring spacing at the nearest Density size scope", () => {

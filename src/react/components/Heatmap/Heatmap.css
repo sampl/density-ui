@@ -1,7 +1,3 @@
 .dn-base-ui-heatmap-cell-background {
   fill: var(--dn-color-depth-2);
 }
-
-.dn-base-ui-heatmap-cell[data-dn-chart-color="warning"] {
-  fill: var(--dn-color-warning);
-}

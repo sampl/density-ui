@@ -1,0 +1,83 @@
+.dn-base-ui-map-marker {
+  display: block;
+  position: relative;
+  flex: none;
+  inline-size: 0;
+  block-size: 0;
+  overflow: visible;
+}
+
+.dn-base-ui-map-marker-visual {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+}
+
+button.dn-base-ui-map-marker-visual {
+  padding: 0;
+  border: 0;
+  appearance: none;
+  background: transparent;
+}
+
+.dn-base-ui-map-marker-visual:focus-visible {
+  outline: 2px solid var(--dn-color-focus);
+}
+
+.dn-base-ui-map-marker-label {
+  color: var(--dn-color-text);
+  -webkit-text-stroke: 0.22em var(--dn-color-surface);
+  paint-order: stroke fill;
+  font-size: var(--dn-size-step-down-font);
+  font-weight: normal;
+  line-height: 1;
+  -webkit-user-select: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.dn-base-ui-map-marker[data-dn-map-marker-label-position]
+  .dn-base-ui-map-marker-label {
+  position: absolute;
+}
+
+.dn-base-ui-map-marker[data-dn-map-marker-label-position="top"]
+  .dn-base-ui-map-marker-label {
+  bottom: calc(100% + var(--dn-size-current-gap) * 0.5);
+  left: 50%;
+  translate: -50% 0;
+}
+
+.dn-base-ui-map-marker[data-dn-map-marker-label-position="right"]
+  .dn-base-ui-map-marker-label {
+  top: 50%;
+  left: calc(100% + var(--dn-size-current-gap) * 0.5);
+  translate: 0 -50%;
+}
+
+.dn-base-ui-map-marker[data-dn-map-marker-label-position="bottom"]
+  .dn-base-ui-map-marker-label {
+  top: calc(100% + var(--dn-size-current-gap) * 0.5);
+  left: 50%;
+  translate: -50% 0;
+}
+
+.dn-base-ui-map-marker[data-dn-map-marker-label-position="left"]
+  .dn-base-ui-map-marker-label {
+  top: 50%;
+  right: calc(100% + var(--dn-size-current-gap) * 0.5);
+  translate: 0 -50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dn-base-ui-map-marker-indicator {
+    transition: scale 140ms ease-out;
+  }
+
+  .dn-base-ui-map-marker-visual:hover .dn-base-ui-map-marker-indicator {
+    scale: 1.15;
+  }
+}

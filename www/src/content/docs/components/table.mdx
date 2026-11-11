@@ -1,6 +1,6 @@
 ---
 title: Table
-description: Use Density's Table to render columns and rows as a dense, horizontally scrollable native table.
+description: Use Density's Table to render columns and rows as a scrollable native table with sticky column headers.
 ---
 
 import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
@@ -30,7 +30,7 @@ import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
 # Table
 
-Table renders `columns` and `rows` data as a native table. It always wraps its `<table>` in a horizontal `ScrollArea`, so wide tables scroll instead of overflowing their layout. `dividers`, `zebra`, `hover`, and `border` are all opt-in.
+Table renders `columns` and `rows` data as a native table. The table scrolls when its available width or height is constrained. `dividers`, `zebra`, `hover`, and `border` are all opt-in.
 
 <DocsTabs>
 <Fragment slot="documentation">
@@ -44,7 +44,7 @@ Row order follows the `rows` array, and each cell reads `row[column.key]`. Use [
 
 ## Padding
 
-`padding` adds a size-derived inset around the horizontal scroll area and defaults to `false`. A row cell can be `{ content, padding: false }` to remove that cell’s inset; `true` or no override uses the table’s chosen cell padding. Plain React node cell values remain supported.
+`padding` adds a size-derived inset around the scroll area and defaults to `false`. A row cell can be `{ content, padding: false }` to remove that cell’s inset; `true` or no override uses the table’s chosen cell padding. Plain React node cell values remain supported.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <TablePaddingExample client:load />
@@ -114,7 +114,7 @@ Set `border="border"` to draw the standard layout-safe outline around the table.
 
 ## Horizontal scrolling
 
-Table always wraps its `<table>` in a horizontal `ScrollArea`. When columns outgrow the available width, the table scrolls instead of overflowing its layout. Set `scrollbarVisibility="always"` to keep the scrollbar visible instead of only showing it on hover, scrolling, or keyboard focus.
+The table owns one scroll area for both axes. Constrain its height to scroll rows while keeping the column headers visible. When scrolling horizontally, the headers stay aligned with their columns. Set `scrollbarVisibility="always"` to keep the scrollbar visible instead of only showing it on hover, scrolling, or keyboard focus.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <TableScrollExample client:load />

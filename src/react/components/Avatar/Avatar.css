@@ -56,10 +56,6 @@
   width: 100%;
 }
 
-.dn-base-ui-avatar[data-dn-avatar-ring] .dn-base-ui-avatar-image {
-  border-radius: 50%;
-}
-
 .dn-base-ui-avatar-fallback {
   align-items: center;
   display: inline-grid;

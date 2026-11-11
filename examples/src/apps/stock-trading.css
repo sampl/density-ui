@@ -27,10 +27,6 @@
   min-height: 0;
 }
 
-.stock-trading-watch-list tr:has([aria-current="true"]) {
-  background: var(--dn-color-depth-adjacent);
-}
-
 .stock-trading-watch-list td {
   white-space: nowrap;
 }
@@ -73,10 +69,6 @@
   overflow: clip;
 }
 
-.stock-trading-article-fade.dn-base-ui-fade {
-  --dn-fade-size: 7rem;
-}
-
 .stock-trading-article-fade button {
   place-self: end center;
   margin-block-end: 0.75rem;
@@ -114,11 +106,6 @@
 
 .stock-trading-ticker {
   padding-block: var(--dn-size-current-gap);
-}
-
-.stock-trading-ticker .dn-base-ui-marquee-content {
-  gap: calc(var(--dn-size-current-gap) * 3);
-  padding-inline-end: calc(var(--dn-size-current-gap) * 3);
 }
 
 .stock-trading-ticker-item {

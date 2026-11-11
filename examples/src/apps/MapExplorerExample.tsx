@@ -148,13 +148,7 @@ export default function MapExplorerExample() {
           items={savedPlaces.map(([name, category, detail, status, color]) => ({
             id: name,
             title: name,
-            detail: (
-              <>
-                {category}
-                <br />
-                {detail}
-              </>
-            ),
+            detail: `${category} · ${detail}`,
             childrenEnd: (
               <Badge color={color} emphasis="secondary" size="xs">
                 {status}

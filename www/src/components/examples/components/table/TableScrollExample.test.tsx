@@ -13,6 +13,6 @@ describe("Table scrolling documentation example", () => {
     for (const container of containers ?? []) {
       expect(container).toContain("width:100%");
     }
-    expect(html.match(/dn-base-ui-scroll-area-horizontal/g)).toHaveLength(2);
+    expect(html.match(/dn-base-ui-scroll-area-both/g)).toHaveLength(2);
   });
 });

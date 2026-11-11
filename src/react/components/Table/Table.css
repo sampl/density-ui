@@ -1,9 +1,26 @@
 .dn-base-ui-table-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   padding: calc(
     var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor)
   );
   width: 100%;
   overflow: hidden;
+}
+.dn-base-ui-table-wrapper > .dn-base-ui-scroll-area {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.dn-base-ui-table-wrapper
+  > .dn-base-ui-scroll-area
+  > .dn-base-ui-scroll-area-viewport {
+  /* A max-height constraint can shrink this viewport without a definite percentage height. */
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
 }
 .dn-base-ui-table {
   width: 100%;
@@ -39,6 +56,12 @@
   font-size: var(--dn-size-current-font);
   line-height: var(--dn-size-current-line);
 }
+.dn-base-ui-table > thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--dn-color-depth-current, var(--dn-color-surface));
+}
 .dn-base-ui-table thead tr {
   border-bottom: 1px solid var(--dn-color-border);
 }
@@ -50,6 +73,9 @@
 }
 .dn-base-ui-table[data-dn-row-hover] tbody tr:hover {
   background: var(--dn-color-surface-hover);
+}
+.dn-base-ui-table tbody tr[aria-current="true"]:not([data-dn-color]) {
+  background: var(--dn-color-surface-selected-translucent);
 }
 
 :where([data-dn-debug-mode]) :is(.dn-base-ui-table, .dn-base-ui-table th) {

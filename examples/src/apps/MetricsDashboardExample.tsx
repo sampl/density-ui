@@ -20,6 +20,7 @@ import {
   ToggleGroup,
   View,
   Text,
+  type MeterItem,
 } from "density-ui/react";
 import { useId } from "react";
 import p95LatencySeries from "../data/p95-latency-series.json";
@@ -70,6 +71,12 @@ const metricCards = [
 ];
 
 const chartDurations = ["30m", "1h", "5h", "24h", "48h", "72h"];
+
+const diskStorage = [
+  { label: "Data", value: 480, color: "chart-1" },
+  { label: "Backups", value: 160, color: "chart-2" },
+  { label: "Logs", value: 12, color: "chart-3" },
+] satisfies MeterItem[];
 
 const alertRows = [
   {
@@ -425,11 +432,7 @@ export default function MetricsDashboardExample() {
               <View gap="xs" padding={false}>
                 <MeterLinear
                   label="Disk storage"
-                  items={[
-                    { label: "Data", value: 480, color: "chart-1" },
-                    { label: "Backups", value: 160, color: "chart-2" },
-                    { label: "Logs", value: 12, color: "chart-3" },
-                  ]}
+                  items={diskStorage}
                   max={1000}
                   size="sm"
                   showValue
@@ -440,19 +443,11 @@ export default function MetricsDashboardExample() {
                   id={diskBreakdownId}
                   aria-label="Disk storage breakdown"
                   size="sm"
-                  items={[
-                    {
-                      color: "chart-1",
-                      title: "Data",
-                      subtitle: "480 GB",
-                    },
-                    {
-                      color: "chart-2",
-                      title: "Backups",
-                      subtitle: "160 GB",
-                    },
-                    { color: "chart-3", title: "Logs", subtitle: "12 GB" },
-                  ]}
+                  items={diskStorage.map(({ label, value, color }) => ({
+                    color,
+                    title: label,
+                    subtitle: `${value} GB`,
+                  }))}
                 />
               </View>
             </View>

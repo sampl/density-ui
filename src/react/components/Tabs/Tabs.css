@@ -1,5 +1,10 @@
+.dn-base-ui-tabs {
+  min-width: 0;
+}
+
 .dn-base-ui-tabs-list {
   display: inline-flex;
+  flex-wrap: nowrap;
   align-items: center;
   width: 100%;
   padding: calc(
@@ -26,7 +31,9 @@
 }
 
 .dn-base-ui-tabs-scroll-area
-  .dn-base-ui-tabs-list[data-dn-orientation="horizontal"] {
+  .dn-base-ui-tabs-list[data-dn-orientation="horizontal"]:not(
+    [data-dn-tabs-equal-width]
+  ) {
   width: max-content;
   min-width: 100%;
 }
@@ -112,6 +119,26 @@
   border-color: transparent;
   background: transparent;
   color: inherit;
+}
+
+.dn-base-ui-tabs-list[data-dn-tabs-equal-width] > .dn-base-ui-tabs-item {
+  flex: 1 1 0px;
+  max-width: 24rem;
+}
+
+/* A dismissable item includes the clickable border around the tab and Close. */
+.dn-base-ui-tabs-list[data-dn-tabs-equal-width]:not(
+    [data-dn-tabs-style="well"]
+  ):has(> .dn-base-ui-tabs-item[data-dn-clickable])
+  > .dn-base-ui-tabs-item:not([data-dn-clickable]) {
+  flex-basis: 2px;
+}
+
+.dn-base-ui-tabs-list[data-dn-tabs-equal-width]
+  > .dn-base-ui-tabs-item
+  > .dn-base-ui-tabs-tab {
+  flex: 1 1 auto;
+  max-width: none;
 }
 
 .dn-base-ui-tabs-dismiss {

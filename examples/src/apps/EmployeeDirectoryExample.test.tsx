@@ -63,8 +63,9 @@ test("Maya is the current profile independently of checkbox selection", async ()
   ).toBeTruthy();
   expect(screen.queryByText("1 selected")).toBeNull();
   const row = employeeRow("Maya Chen").closest("tr")!;
-  expect(row.querySelector('[aria-current="true"]')).toBeTruthy();
+  expect(row.getAttribute("aria-current")).toBe("true");
   await user.click(within(row).getByRole("checkbox"));
+  expect(row.getAttribute("aria-current")).toBe("true");
   expect(screen.getByText("1 selected")).toBeTruthy();
   expect(screen.getByRole("complementary", { name: "Employee profile" })).toBe(
     profile,

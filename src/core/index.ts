@@ -8,10 +8,22 @@ export const densityAppearances = ["filled", "outline", "ghost"] as const;
 export type DensityAppearance = (typeof densityAppearances)[number];
 export const densityAppearanceAttribute = "data-dn-appearance";
 
-export const densityColors = ["destructive", "warning", "success"] as const;
+export const densityHues = [
+  "red",
+  "yellow",
+  "green",
+  "blue",
+  "purple",
+] as const;
+export const densityColors = [
+  "destructive",
+  "warning",
+  "success",
+  ...densityHues,
+] as const;
 export type DensityColor = (typeof densityColors)[number];
 
-/** The DOM attribute that selects a semantic status color. */
+/** The DOM attribute that selects a status color or named hue. */
 export const densityColorAttribute = "data-dn-color";
 
 /** The boolean DOM attribute that marks a focusable clickable control. */

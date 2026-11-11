@@ -10,9 +10,6 @@
   min-height: 0;
   overflow: auto;
 }
-.map-example-sidebar .dn-base-ui-timeline-detail {
-  white-space: normal;
-}
 .map-example-scene {
   position: absolute;
   width: 100%;
@@ -44,12 +41,12 @@
   stroke-width: 1.4;
 }
 .map-example-parks {
-  fill: var(--dn-color-success-background);
-  stroke: var(--dn-color-success-border);
+  fill: var(--dn-color-green-background);
+  stroke: var(--dn-color-green-border);
   stroke-width: 0.8;
 }
 .map-example-park-paths {
-  stroke: var(--dn-color-success-border);
+  stroke: var(--dn-color-green-border);
 }
 .map-example-buildings {
   fill: var(--dn-color-depth--1);

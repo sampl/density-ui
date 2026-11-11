@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { Button, Close, Text, Toggle, ToggleGroup, View } from "./index";
+import { Badge, Button, Close, Text, Toggle, ToggleGroup, View } from "./index";
 
 const densitySizes = [
   "2xs",
@@ -451,6 +451,37 @@ describe("clickable styles", () => {
     );
     expect(winningDeclarations(outline, [background])[background]).toContain(
       "--dn-color-clickable-outline-normal-background",
+    );
+  });
+
+  it("uses named hues for filled controls and outline badges inside a status scope", () => {
+    render(
+      <div data-dn-color="success">
+        <Button color="blue" emphasis="primary">
+          Publish
+        </Button>
+        <Badge appearance="outline" color="purple">
+          Planning
+        </Badge>
+      </div>,
+    );
+
+    const button = screen.getByRole("button", { name: "Publish" });
+    const badge = screen.getByText("Planning");
+    const hue = "--dn-color-current-hue";
+    const primaryFill =
+      "--dn-color-current-clickable-primary-normal-background";
+    const outlineText =
+      "--dn-color-current-clickable-outline-normal-foreground";
+    expect(button.getAttribute("data-dn-color")).toBe("blue");
+    expect(badge.getAttribute("data-dn-color")).toBe("purple");
+    const buttonDeclarations = winningDeclarations(button, [hue, primaryFill]);
+    const badgeDeclarations = winningDeclarations(badge, [hue, outlineText]);
+    expect(buttonDeclarations[hue]).toBe("var(--dn-color-blue)");
+    expect(buttonDeclarations[primaryFill]).toContain("--dn-color-current-hue");
+    expect(badgeDeclarations[hue]).toBe("var(--dn-color-purple)");
+    expect(badgeDeclarations[outlineText]).toContain(
+      "--dn-color-current-foreground",
     );
   });
 

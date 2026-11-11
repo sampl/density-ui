@@ -92,17 +92,13 @@
   max-inline-size: max-content;
 }
 
-.home-automation-transport > .dn-base-ui-field {
+.home-automation-volume {
   flex: 1 1 6rem;
   min-inline-size: 0;
 }
 
-.home-automation-transport
-  > .dn-base-ui-field[data-dn-field-orientation="horizontal"]
-  > .dn-base-ui-field-label {
-  align-self: center;
-  display: flex;
-  padding-block-start: 0;
+.home-automation-volume > svg {
+  flex-shrink: 0;
 }
 
 .home-automation-media-content {

@@ -1,9 +1,6 @@
-import {
-  densityColors,
-  type DensityColor,
-  type DensitySize,
-} from "../../../core/index";
+import { densityColors, type DensitySize } from "../../../core/index";
 import * as React from "react";
+import { getChartColor } from "../../charts/shared/chartColors";
 import type { ChartColor } from "../../charts/shared/chartTypes";
 import { Indicator, type IndicatorStyle } from "../Indicator/Indicator";
 import { Text } from "../Text/Text";
@@ -14,7 +11,7 @@ export type LegendStyle = IndicatorStyle;
 export type LegendOrientation = "horizontal" | "vertical";
 
 export type LegendItem = {
-  color: DensityColor | ChartColor;
+  color: ChartColor;
   title: React.ReactNode;
   subtitle?: React.ReactNode;
 };
@@ -76,6 +73,11 @@ export const Legend = React.forwardRef<HTMLDivElement, LegendProps>(
               className="dn-base-ui-legend-indicator"
               color={densityColors.find((color) => color === item.color)}
               data-dn-legend-color={item.color}
+              style={
+                {
+                  "--dn-chart-color": getChartColor(item.color),
+                } as React.CSSProperties
+              }
               indicatorStyle={legendStyle}
               size={size}
             />

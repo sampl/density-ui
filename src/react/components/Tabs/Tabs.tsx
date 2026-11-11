@@ -8,6 +8,7 @@ import type {
   DensityGap,
   DensityOrientation,
   DensityPadding,
+  DensityRadius,
   DensitySize,
 } from "../../../core/index";
 import "./Tabs.css";
@@ -40,10 +41,12 @@ export type TabsProps = Omit<
   ) => void;
   appearance?: DensityAppearance;
   emphasis?: DensityEmphasis;
+  equalWidth?: boolean | { maxWidth: string };
   depth?: DensityDepth;
   gap?: DensityGap;
   orientation?: DensityOrientation;
   padding?: DensityPadding;
+  radius?: DensityRadius;
   scrollable?: boolean;
   size?: DensitySize;
   tabStyle?: TabsTabStyle;
@@ -88,11 +91,13 @@ export const Tabs = React.forwardRef<
     onValueChange,
     appearance = "ghost",
     emphasis,
+    equalWidth = false,
     depth,
     gap,
     orientation = "horizontal",
     padding = true,
-    scrollable = false,
+    radius,
+    scrollable = true,
     size,
     tabStyle = "button",
     listProps,
@@ -106,6 +111,13 @@ export const Tabs = React.forwardRef<
 ) {
   const hasContent = items.some((item) => item.content != null);
   const resolvedDepth = depth ?? (tabStyle === "well" ? -1 : 0);
+  const shareWidth = orientation === "horizontal" && Boolean(equalWidth);
+  const itemWidthStyle =
+    shareWidth && typeof equalWidth === "object"
+      ? { maxWidth: equalWidth.maxWidth }
+      : undefined;
+  const tabRadius =
+    radius ?? (tabStyle === "button" || tabStyle === "well" ? "sm" : "none");
 
   const tabList = (
     <BaseTabs.List
@@ -118,6 +130,7 @@ export const Tabs = React.forwardRef<
       data-dn-radius={tabStyle === "well" ? "md" : undefined}
       data-dn-orientation={orientation}
       data-dn-padding={padding ? undefined : "false"}
+      data-dn-tabs-equal-width={shareWidth ? "" : undefined}
       data-dn-tabs-style={tabStyle}
       data-dn-size={size}
     >
@@ -138,13 +151,16 @@ export const Tabs = React.forwardRef<
             data-dn-appearance={item.dismissable ? tabAppearance : undefined}
             data-dn-emphasis={item.dismissable ? tabEmphasis : undefined}
             data-dn-radius={
-              tabStyle === "well" || (item.dismissable && tabStyle === "button")
-                ? "sm"
+              tabStyle === "well" ||
+              (item.dismissable &&
+                (tabStyle === "button" || radius !== undefined))
+                ? tabRadius
                 : undefined
             }
             data-dn-tabs-style={item.dismissable ? tabStyle : undefined}
             data-selected={item.dismissable && selected ? "" : undefined}
             key={item.id}
+            style={itemWidthStyle}
           >
             <BaseTabs.Tab
               value={item.id}
@@ -162,12 +178,10 @@ export const Tabs = React.forwardRef<
               data-dn-clickable={item.dismissable ? undefined : ""}
               data-dn-radius={
                 tabStyle === "well"
-                  ? "sm"
+                  ? tabRadius
                   : item.dismissable
                     ? "none"
-                    : tabStyle === "button"
-                      ? "sm"
-                      : "none"
+                    : tabRadius
               }
               data-dn-tabs-style={tabStyle}
               data-dn-active={selected ? "" : undefined}
@@ -215,7 +229,7 @@ export const Tabs = React.forwardRef<
       <BaseTabs.Indicator
         data-dn-clickable={tabStyle === "well" ? "" : undefined}
         data-dn-appearance={tabStyle === "well" ? appearance : undefined}
-        data-dn-radius={tabStyle === "well" ? "sm" : undefined}
+        data-dn-radius={tabStyle === "well" ? tabRadius : undefined}
         data-dn-shadow={tabStyle === "well" ? "xs" : undefined}
         data-dn-emphasis={
           tabStyle === "well" ? (emphasis ?? "primary") : undefined

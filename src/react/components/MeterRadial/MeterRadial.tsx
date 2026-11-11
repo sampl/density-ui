@@ -1,6 +1,6 @@
 import * as React from "react";
+import { getChartColor } from "../../charts/shared/chartColors";
 import {
-  getMeterColor,
   getMeterReading,
   MeterFrame,
   type MeterCommonProps,
@@ -113,7 +113,7 @@ export const MeterRadial = React.forwardRef<HTMLDivElement, MeterRadialProps>(
                             trimStart,
                           fillAngle - trimStart - trimEnd,
                         )}
-                        style={{ stroke: getMeterColor(fill.color) }}
+                        style={{ stroke: getChartColor(fill.color) }}
                       />
                     );
                   })}

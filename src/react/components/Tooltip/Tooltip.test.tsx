@@ -1,10 +1,55 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { setDensityDebugMode, Tooltip } from "../../index";
 
 describe("Tooltip", () => {
+  it.each([
+    [undefined, 600],
+    [150, 150],
+  ] as const)(
+    "opens after the hover delay %s",
+    async (hoverDelay, duration) => {
+      vi.useFakeTimers();
+      try {
+        render(
+          <Tooltip
+            content="More information"
+            trigger={<button type="button">Details</button>}
+            hoverDelay={hoverDelay}
+          />,
+        );
+        const trigger = screen.getByRole("button", { name: "Details" });
+        fireEvent.pointerOver(trigger, { pointerType: "mouse" });
+        fireEvent.mouseOver(trigger);
+        fireEvent.mouseEnter(trigger);
+        fireEvent.mouseMove(trigger);
+
+        await act(() => vi.advanceTimersByTimeAsync(duration - 1));
+        expect(screen.queryByText("More information")).toBeNull();
+        await act(() => vi.advanceTimersByTimeAsync(1));
+        expect(screen.getByText("More information")).toBeTruthy();
+      } finally {
+        vi.useRealTimers();
+      }
+    },
+  );
+
+  it("does not delay opening on keyboard focus", async () => {
+    const user = userEvent.setup();
+    render(
+      <Tooltip
+        content="More information"
+        trigger={<button type="button">Details</button>}
+        hoverDelay={60_000}
+      />,
+    );
+
+    await user.tab();
+    expect(await screen.findByText("More information")).toBeTruthy();
+  });
+
   it("colors the popup text and outline in debug mode", () => {
     const style = document.createElement("style");
     style.textContent = readFileSync(

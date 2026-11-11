@@ -47,7 +47,7 @@ It is not the internal component-preview dashboard.
 
 ## Examples and previews
 
-- The Key concepts color demo compares the default and semantic colors in a single table, with the same component samples in each row.
+- The Key concepts color demo compares the default, five named hues, and three status aliases in one table. Each row uses the same color for its swatch, avatar ring, badge, text, and chart.
 - DataTable documents controlled selection, raw-value sorting, automatic and explicit page sizing, semantic colors, custom row actions, and loading, empty, and error states. View documents explicit loading, empty, and error props; ErrorState and EmptyState are also standalone components with caller-owned actions.
 
 - Button compares all nine appearance and emphasis combinations and explains when tertiary uses secondary styling. The internal Button preview also repeats the table for disabled and selected buttons. The Button docs also compare selected and unselected states in each combination using ToggleGroup. Toggle compares the shared appearances and emphasis tiers.
@@ -60,7 +60,7 @@ It is not the internal component-preview dashboard.
 - Component demos live in a kebab-case folder named for their documented component, while reusable chart data lives in `components/charts`.
 - DropdownMenu documents actions, native links, nested menus, row slots, semantic colors, and placement. Its rows share visual conventions and slot names with ContextMenu and Command.
 - Badge docs compare leading, trailing, both, and no icons in one example, with a separate accessible icon-only example. The internal preview also shows these patterns. Slot icons scale with the badge; a single slot without main content becomes circular unless dismissal is enabled.
-- Avatar docs compare the three semantic ring colors at a size that shows the gap between the avatar and the ring.
+- Avatar docs compare shared Density ring colors at a size that shows the gap between the avatar and the ring.
 - Checkbox, CheckboxGroup, RadioGroup, CheckboxCards, and RadioCards document wrapping subtitles below the main option text with smaller, lower-contrast styling.
 - CheckboxCards and RadioCards document built-in titles and subtitles, custom content, optional indicators, row counts, gap, depth, size, and field wrappers. Their default indicators are hidden; the standard CheckboxGroup and RadioGroup pages link to these separate card components.
 - Card examples use mutually exclusive built-in title/subtitle and custom content modes. Custom content includes icons and supplies its own layout and text styling so it is visibly distinct from the built-in treatment. CheckboxCards custom content places large icons above the text.

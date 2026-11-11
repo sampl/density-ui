@@ -27,12 +27,13 @@ describe("Zoom", () => {
   it("rounds only the outside corners when the buttons touch", () => {
     const style = document.createElement("style");
     style.textContent =
+      readFileSync("src/core/styles/internal.css", "utf8") +
       readFileSync("src/react/components/ButtonGroup/ButtonGroup.css", "utf8") +
       readFileSync("src/react/components/Zoom/Zoom.css", "utf8");
     document.head.append(style);
 
     try {
-      render(<Zoom />);
+      const { rerender } = render(<Zoom />);
       const group = screen.getByRole("group", { name: "Zoom controls" });
       const [zoomIn, zoomOut] = within(group).getAllByRole("button");
       const top = getComputedStyle(zoomIn);
@@ -45,6 +46,14 @@ describe("Zoom", () => {
       expect(bottom.getPropertyValue("border-start-end-radius")).toBe("0");
       expect(top.borderRadius).toBe("var(--dn-radius-sm)");
       expect(bottom.borderRadius).toBe("var(--dn-radius-sm)");
+
+      rerender(<Zoom slider />);
+      for (const button of within(group).getAllByRole("button")) {
+        const separated = getComputedStyle(button);
+        expect(separated.borderRadius).toBe("var(--dn-radius-sm)");
+        expect(separated.getPropertyValue("border-end-start-radius")).toBe("");
+        expect(separated.getPropertyValue("border-start-end-radius")).toBe("");
+      }
     } finally {
       style.remove();
     }

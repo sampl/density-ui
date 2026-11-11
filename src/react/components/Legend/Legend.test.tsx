@@ -21,17 +21,18 @@ describe("Legend", () => {
     expect(screen.getByText("$120k")).toBeTruthy();
   });
 
-  it("supports chart colors beside existing semantic status colors", () => {
+  it("renders chart, status, and named colors in the supplied item order", () => {
     const { container } = render(
       <Legend
         items={[
-          { color: "chart-1", title: "Database", subtitle: "480 GB" },
-          { color: "chart-2", title: "Backups", subtitle: "160 GB" },
-          { color: "chart-3", title: "Logs", subtitle: "120 GB" },
+          { color: "chart-3", title: "Database", subtitle: "480 GB" },
+          { color: "chart-1", title: "Backups", subtitle: "160 GB" },
+          { color: "chart-2", title: "Logs", subtitle: "120 GB" },
           { color: "positive", title: "Growth" },
           { color: "negative", title: "Decline" },
           { color: "neutral", title: "No change" },
           { color: "success", title: "Healthy" },
+          { color: "purple", title: "Archive" },
         ]}
       />,
     );
@@ -41,16 +42,18 @@ describe("Legend", () => {
         marker.getAttribute("data-dn-legend-color"),
       ),
     ).toEqual([
+      "chart-3",
       "chart-1",
       "chart-2",
-      "chart-3",
       "positive",
       "negative",
       "neutral",
       "success",
+      "purple",
     ]);
     expect(markers[0].hasAttribute("data-dn-color")).toBe(false);
     expect(markers[6].getAttribute("data-dn-color")).toBe("success");
+    expect(markers[7].getAttribute("data-dn-color")).toBe("purple");
     for (const marker of markers)
       expect(marker.getAttribute("aria-hidden")).toBe("true");
     expect(screen.getByText("Database")).toBeTruthy();
@@ -58,6 +61,29 @@ describe("Legend", () => {
     expect(
       container.querySelector(".dn-base-ui-legend-item-content")?.textContent,
     ).toBe("Database 480 GB");
+  });
+
+  it.each([
+    ["red", "destructive"],
+    ["yellow", "warning"],
+    ["green", "success"],
+  ] as const)("uses the same mark color for %s and %s", (hue, alias) => {
+    const { container } = render(
+      <Legend
+        items={[
+          { color: hue, title: "Named" },
+          { color: alias, title: "Semantic" },
+        ]}
+      />,
+    );
+    const markers = container.querySelectorAll<HTMLElement>(
+      ".dn-base-ui-legend-indicator",
+    );
+    expect(
+      Array.from(markers, (marker) =>
+        marker.style.getPropertyValue("--dn-chart-color"),
+      ),
+    ).toEqual([`var(--dn-color-${hue})`, `var(--dn-color-${hue})`]);
   });
 
   it("passes custom style and size to every indicator", () => {

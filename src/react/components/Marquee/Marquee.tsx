@@ -1,13 +1,16 @@
 import * as React from "react";
+import type { DensityGap } from "../../../core/index";
 import "./Marquee.css";
 
 export type MarqueeProps = React.HTMLAttributes<HTMLDivElement> & {
   children: React.ReactNode;
+  gap?: DensityGap;
   speed?: number;
 };
 
 export function Marquee({
   children,
+  gap,
   speed = 40,
   className,
   style,
@@ -41,7 +44,7 @@ export function Marquee({
     observer?.observe(viewport);
     observer?.observe(content);
     return () => observer?.disconnect();
-  }, [children]);
+  }, [children, gap]);
 
   const moving = Number.isFinite(speed) && speed > 0 && measurement.width > 0;
   const marqueeStyle = {
@@ -60,13 +63,18 @@ export function Marquee({
       data-moving={moving}
     >
       <div className="dn-base-ui-marquee-track">
-        <div className="dn-base-ui-marquee-content" ref={contentRef}>
+        <div
+          className="dn-base-ui-marquee-content"
+          data-dn-gap={gap}
+          ref={contentRef}
+        >
           {children}
         </div>
         {moving &&
           Array.from({ length: measurement.copies }, (_, index) => (
             <div
               className="dn-base-ui-marquee-content dn-base-ui-marquee-copy"
+              data-dn-gap={gap}
               key={index}
               aria-hidden="true"
               ref={(element) => {

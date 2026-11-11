@@ -143,6 +143,8 @@ export default function WebBrowserExample() {
             value="new"
             items={tabs}
             tabStyle="button"
+            radius="full"
+            equalWidth={{ maxWidth: "11rem" }}
             gap="xs"
             size="md"
             padding={false}

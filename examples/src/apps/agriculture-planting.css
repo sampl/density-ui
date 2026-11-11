@@ -39,7 +39,7 @@
   min-height: 0;
 }
 .planting-field-progress .dn-base-ui-progress-indicator {
-  background: var(--dn-color-success);
+  background: var(--dn-color-green);
 }
 .planting-readings {
   min-width: 0;
@@ -67,16 +67,16 @@
   height: 100%;
 }
 .planting-field {
-  fill: color-mix(in oklch, var(--dn-color-warning-border), transparent 93%);
-  stroke: var(--dn-color-warning);
+  fill: color-mix(in oklch, var(--dn-color-yellow-border), transparent 93%);
+  stroke: var(--dn-color-yellow);
   stroke-width: 3;
 }
 .planting-coverage,
 .planting-active-coverage {
-  fill: color-mix(in oklch, var(--dn-color-success), transparent 60%);
+  fill: color-mix(in oklch, var(--dn-color-green), transparent 60%);
 }
 .planting-completed-lines {
-  stroke: var(--dn-color-success-border);
+  stroke: var(--dn-color-green-border);
   stroke-width: 2;
   opacity: 0.75;
 }
@@ -118,12 +118,12 @@
   stroke-width: 5;
 }
 .planting-planter-unit {
-  fill: var(--dn-color-success);
+  fill: var(--dn-color-green);
   stroke: var(--dn-color-surface);
   stroke-width: 1.5;
 }
 .planting-blocked-unit {
-  fill: var(--dn-color-destructive);
+  fill: var(--dn-color-red);
   stroke: var(--dn-color-surface);
   stroke-width: 1.5;
 }
@@ -144,24 +144,24 @@
   align-items: center;
   padding-block: var(--dn-size-current-gap);
   border-radius: var(--dn-radius-sm);
-  background: var(--dn-color-success-background);
-  outline: 1px solid var(--dn-color-success-border);
-  color: var(--dn-color-success-foreground);
+  background: var(--dn-color-green-background);
+  outline: 1px solid var(--dn-color-green-border);
+  color: var(--dn-color-green-foreground);
 }
 .planting-row-indicator path {
   fill: none;
-  stroke: var(--dn-color-success-foreground);
+  stroke: var(--dn-color-green-foreground);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .planting-row-blocked {
-  background: var(--dn-color-destructive-background);
-  outline: 1px solid var(--dn-color-destructive-border);
-  color: var(--dn-color-destructive-foreground);
+  background: var(--dn-color-red-background);
+  outline: 1px solid var(--dn-color-red-border);
+  color: var(--dn-color-red-foreground);
 }
 .planting-row-blocked .planting-row-indicator path {
-  stroke: var(--dn-color-destructive-foreground);
+  stroke: var(--dn-color-red-foreground);
 }
 .planting-tractor-3d {
   height: 100%;
@@ -172,21 +172,4 @@
   height: 100%;
   place-items: center;
   text-align: center;
-}
-/* BarChart has one public series color; fixed sample categories need local mark colors. */
-.planting-spacing-chart .dn-base-ui-chart-mark {
-  fill: var(--dn-color-success);
-}
-.planting-spacing-chart .dn-base-ui-chart-mark[aria-label*="· yellow:"] {
-  fill: var(--dn-color-warning);
-}
-.planting-spacing-chart .dn-base-ui-chart-mark[aria-label*="· orange:"] {
-  fill: color-mix(
-    in oklch,
-    var(--dn-color-warning),
-    var(--dn-color-destructive) 45%
-  );
-}
-.planting-spacing-chart .dn-base-ui-chart-mark[aria-label*="· red:"] {
-  fill: var(--dn-color-destructive);
 }

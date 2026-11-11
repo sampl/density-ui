@@ -8,6 +8,10 @@ export function renderThemeDeclarations() {
   const names = densityThemeVariables
     .map(({ name }) => `  | ${JSON.stringify(name)}`)
     .join("\n");
+  const optionalNames = densityThemeVariables
+    .filter(({ optional }) => optional)
+    .map(({ name }) => `  | ${JSON.stringify(name)}`)
+    .join("\n");
   const valueTypes = [
     ...new Set(densityThemeVariables.map(({ valueType }) => valueType)),
   ]
@@ -20,9 +24,13 @@ ${names};
 export type DensityThemeValueType =
   ${valueTypes};
 
+type OptionalThemeVariableName =
+${optionalNames};
+
 // Values remain CSS text; the validator checks their syntax and relationships.
 export type DensityThemeValues = Readonly<
-  Record<DensityThemeVariableName, string>
+  Record<Exclude<DensityThemeVariableName, OptionalThemeVariableName>, string> &
+    Partial<Record<OptionalThemeVariableName, string>>
 >;
 
 export interface DensityThemeVariable {
@@ -32,6 +40,7 @@ export interface DensityThemeVariable {
   readonly owner: string;
   readonly visibility: "public";
   readonly valueType: DensityThemeValueType;
+  readonly optional?: true;
 }
 
 export interface DensityThemeContrastPair {

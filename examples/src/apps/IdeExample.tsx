@@ -511,7 +511,6 @@ export default function IdeExample() {
                 appearance="ghost"
                 emphasis="primary"
                 size="sm"
-                style={styles.projectButton}
               >
                 my-project
               </Button>
@@ -715,6 +714,7 @@ export default function IdeExample() {
                         <Tree
                           size="sm"
                           aria-label="Files"
+                          activeId={editorTabs[0].id}
                           expandedIds={expandedFileIds}
                           onExpandedIdsChange={setExpandedFileIds}
                           selectedId={selectedFileId}
@@ -767,7 +767,8 @@ export default function IdeExample() {
                               childrenStart={<FileIcon name={change.file} />}
                               childrenEnd={
                                 <Checkbox
-                                  aria-label={`Stage ${change.file}`}
+                                  aria-label={`Unstage ${change.file}`}
+                                  checked
                                   size="sm"
                                 />
                               }
@@ -791,6 +792,7 @@ export default function IdeExample() {
                               childrenEnd={
                                 <Checkbox
                                   aria-label={`Stage ${change.file}`}
+                                  checked={false}
                                   size="sm"
                                 />
                               }
@@ -863,7 +865,6 @@ export default function IdeExample() {
                   tabStyle="block"
                   aria-label="Open buffers"
                   padding={false}
-                  scrollable
                   value={editorTabs[0].id}
                   items={editorTabs}
                 />
@@ -1352,6 +1353,8 @@ export default function IdeExample() {
             }
             childrenMiddle={
               <View
+                role="img"
+                aria-label="0 errors and 5 warnings"
                 layout="flex"
                 style={styles.inlineLayout}
                 orientation="horizontal"
@@ -1439,9 +1442,6 @@ const styles = {
   },
   windowToolbar: {
     borderBottom: "1px solid var(--dn-color-border)",
-  },
-  projectButton: {
-    marginLeft: "0.375rem",
   },
   toolbarSearch: {
     width: "min(26rem, 100%)",

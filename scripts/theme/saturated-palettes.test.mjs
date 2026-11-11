@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import postcss from "postcss";
 import { describe, expect, it } from "vitest";
 import { contrastRatio } from "../../src/theme/contrast.mjs";
+import { densityThemes } from "../../src/theme/index.mjs";
 
 const themeTokens = (theme, mode) => {
   const tokens = new Map();
@@ -17,10 +18,10 @@ const themeTokens = (theme, mode) => {
   return tokens;
 };
 
-const palette = (theme, mode) => {
+const palette = (theme, mode, defaults = {}) => {
   const tokens = themeTokens(theme, mode);
   const color = (name) => {
-    const value = tokens.get(`--dn-color-${name}`);
+    const value = tokens.get(`--dn-color-${name}`) ?? defaults[name];
     const reference = /^var\(\s*--dn-color-([\w-]+)\s*\)$/.exec(value);
     if (reference) return color(reference[1]);
     expect(value).toMatch(/^#[\da-f]{6}$/i);
@@ -33,13 +34,91 @@ const palette = (theme, mode) => {
   return color;
 };
 
+it("keeps named palettes legible across built-in themes", () => {
+  const css = readFileSync(
+    new URL("../../src/core/styles/internal.css", import.meta.url),
+    "utf8",
+  );
+  const defaults = Array.from(
+    css.matchAll(
+      /--dn-color-(blue|purple): light-dark\((#[\da-f]+), (#[\da-f]+)\)/g,
+    ),
+    ([, name, light, dark]) => [name, { light, dark }],
+  );
+  expect(defaults.map(([name]) => name)).toEqual(["blue", "purple"]);
+
+  for (const { id, colorModes } of densityThemes) {
+    for (const mode of colorModes) {
+      const color = palette(
+        id.replace(/^density-/, ""),
+        mode,
+        Object.fromEntries(
+          defaults.map(([name, values]) => [name, values[mode]]),
+        ),
+      );
+      expect(
+        contrastRatio(color("red"), color("surface")),
+        `${id} ${mode} red on the base surface`,
+      ).toBeGreaterThanOrEqual(4.5);
+
+      const blue = color("blue");
+      expect(
+        blue[2] - blue[0],
+        `${id} ${mode} blue saturation`,
+      ).toBeGreaterThanOrEqual(100);
+      expect(blue[2], `${id} ${mode} blue hue`).toBeGreaterThan(blue[1]);
+
+      for (const [hue] of defaults) {
+        const foreground = color(hue);
+        const activeTint = [...foreground.slice(0, 3), 0.14];
+        expect(
+          contrastRatio(foreground, color("surface")),
+          `${id} ${mode} ${hue} on the base surface`,
+        ).toBeGreaterThanOrEqual(4.5);
+        expect(
+          contrastRatio(
+            foreground,
+            [...foreground.slice(0, 3), 0.2],
+            color("surface"),
+          ),
+          `${id} ${mode} ${hue} on the active filled tint`,
+        ).toBeGreaterThanOrEqual(4.5);
+        for (const depth of [-2, -1, 0, 1, 2]) {
+          expect(
+            contrastRatio(foreground, activeTint, color(`depth-${depth}`)),
+            `${id} ${mode} ${hue} on the active tint at depth ${depth}`,
+          ).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+    }
+  }
+});
+
+it("gives Modern dark blue and purple readable backgrounds beside other palette surfaces", () => {
+  const color = palette("modern", "dark", {
+    blue: "#82ceff",
+    purple: "#e5caff",
+  });
+  for (const hue of ["blue", "purple"]) {
+    const background = color(`${hue}-background`);
+    expect(contrastRatio(color(hue), background)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(background, color("surface"))).toBeLessThan(1.25);
+  }
+  const light = themeTokens("modern", "light");
+  const acid = themeTokens("acid", "dark");
+  for (const hue of ["blue", "purple"]) {
+    expect(light.has(`--dn-color-${hue}-background`)).toBe(false);
+    expect(acid.has(`--dn-color-${hue}-background`)).toBe(false);
+  }
+});
+
 it("keeps Modern dark reds distinct on the highest raised surface", () => {
   const color = palette("modern", "dark");
   expect(
     contrastRatio(color("chart-negative"), color("depth-2")),
   ).toBeGreaterThan(3.7);
   expect(
-    contrastRatio(color("destructive-foreground"), color("depth-2")),
+    contrastRatio(color("red-foreground"), color("depth-2")),
   ).toBeGreaterThan(3.8);
 });
 
@@ -158,8 +237,8 @@ describe.each(["light", "dark"])("saturated palettes in %s mode", (mode) => {
   it("keeps Modern red accents saturated and destructive actions readable", () => {
     const color = palette("modern", mode);
     for (const token of [
-      "destructive",
-      "destructive-foreground",
+      "red",
+      "red-foreground",
       "chart-negative",
       "debug",
       "map-compass-north",
@@ -170,8 +249,8 @@ describe.each(["light", "dark"])("saturated palettes in %s mode", (mode) => {
     for (const emphasis of ["primary", "secondary"]) {
       expect(
         contrastRatio(
-          color(`clickable-destructive-${emphasis}-normal-foreground`),
-          color(`clickable-destructive-${emphasis}-normal-background`),
+          color(`clickable-red-${emphasis}-normal-foreground`),
+          color(`clickable-red-${emphasis}-normal-background`),
         ),
       ).toBeGreaterThanOrEqual(4.5);
     }
@@ -192,15 +271,15 @@ describe.each(["light", "dark"])("saturated palettes in %s mode", (mode) => {
       expect(Math.max(...rgb)).toBe(255);
       expect(Math.max(...rgb) - Math.min(...rgb)).toBeGreaterThanOrEqual(235);
     }
-    for (const status of ["success", "destructive"]) {
+    for (const hue of ["green", "red"]) {
       expect(
-        color(`chart-${status === "success" ? "positive" : "negative"}`),
-      ).toEqual(color(status));
+        color(`chart-${hue === "green" ? "positive" : "negative"}`),
+      ).toEqual(color(hue));
       for (const emphasis of ["primary", "secondary"]) {
         expect(
           contrastRatio(
-            color(`clickable-${status}-${emphasis}-normal-foreground`),
-            color(`clickable-${status}-${emphasis}-normal-background`),
+            color(`clickable-${hue}-${emphasis}-normal-foreground`),
+            color(`clickable-${hue}-${emphasis}-normal-background`),
           ),
         ).toBeGreaterThanOrEqual(4.5);
       }

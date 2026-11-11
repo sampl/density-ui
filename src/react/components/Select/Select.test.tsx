@@ -1,12 +1,32 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import { useState } from "react";
 import userEvent from "@testing-library/user-event";
 import { Select } from "../../index";
 import { densityItems } from "../../test/componentFixtures";
 
 describe("Select", () => {
+  it("names a standalone trigger independently of its value and restores focus on Escape", async () => {
+    const user = userEvent.setup();
+    render(<Select aria-label="Model" items={densityItems} value="compact" />);
+
+    const trigger = screen.getByRole("combobox", { name: "Model" });
+    expect(within(trigger).getByText("Compact")).toBeTruthy();
+
+    await user.click(trigger);
+    const listbox = await screen.findByRole("listbox");
+    expect(
+      within(listbox).getByRole("option", { name: "Compact", selected: true }),
+    ).toBeTruthy();
+
+    await user.keyboard("{Escape}");
+    await waitFor(() => {
+      expect(screen.queryByRole("listbox")).toBeNull();
+      expect(document.activeElement).toBe(trigger);
+    });
+  });
+
   it("renders optional leading content in the trigger before the value", async () => {
     const user = userEvent.setup();
     render(

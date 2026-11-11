@@ -12,10 +12,6 @@
   inline-size: 1.125em;
 }
 
-.dn-base-ui-button-group.dn-base-ui-zoom > [data-dn-clickable] {
-  border-radius: var(--dn-radius-sm);
-}
-
 .dn-base-ui-button-group.dn-base-ui-zoom
   > [data-dn-clickable]:has(+ [data-dn-clickable]) {
   border-end-end-radius: 0;

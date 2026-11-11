@@ -72,9 +72,9 @@ Density handles most color for you, including
 - UI colors for controls, status, and text
 - Data visualization colors for charts
 
-Use `data-dn-color` for semantic UI status colors. It accepts `destructive`, `warning`, and `success`, and exposes matching background, border, and foreground variables to HTML elements.
+Use `data-dn-color` for `red`, `yellow`, `green`, `blue`, or `purple`. It exposes matching background, border, and foreground variables to HTML elements. The status values `destructive`, `warning`, and `success` use the same palettes as `red`, `yellow`, and `green`, respectively.
 
-Customize the underlying status color variables on the [configuration page](/docs/introduction/configuration/).
+Customize the underlying theme colors on the [configuration page](/docs/introduction/configuration/).
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <StatusColorExample client:load />
@@ -85,6 +85,8 @@ Customize the underlying status color variables on the [configuration page](/doc
 Use the ordered `--dn-color-chart-series-1` through `--dn-color-chart-series-6` variables for categorical series. Assign them consistently so a category keeps its color across related charts.
 
 Use `--dn-color-chart-positive` and `--dn-color-chart-negative` for signed or semantic values, such as gains and losses. They describe the value’s meaning rather than its series position.
+
+React charts also accept any shared Density color through the `color` prop.
 
 `--dn-color-chart-axis`, `--dn-color-chart-grid`, and `--dn-color-chart-label` style chart structure and labels without competing with the data.
 

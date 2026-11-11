@@ -77,6 +77,29 @@ test("query clauses use raised surfaces with stronger outlines", () => {
   }
 });
 
+test("customer results keep pagination outside the table-owned viewport", () => {
+  render(<DatabaseAdminExample />);
+  const rail = screen.getByRole("separator", { name: "Resize query results" });
+  const results = document.getElementById(rail.getAttribute("aria-controls")!)!;
+  const table = within(results).getByRole("table");
+  const viewport = table.closest(".dn-base-ui-scroll-area-viewport");
+
+  expect(viewport?.closest(".dn-base-ui-scroll-area-both")).toBeTruthy();
+  expect(
+    results.querySelectorAll(".dn-base-ui-scroll-area-viewport"),
+  ).toHaveLength(1);
+  expect(
+    viewport?.contains(
+      within(results).getByRole("heading", { name: "Customers" }),
+    ),
+  ).toBe(false);
+  expect(
+    viewport?.contains(
+      within(results).getByRole("group", { name: "Results pagination" }),
+    ),
+  ).toBe(false);
+});
+
 test("the results divider resizes its panel and restores the saved size on remount", async () => {
   const storageKey = "density-ui:example-pane-sizes:v1:database-administration";
   const user = userEvent.setup();

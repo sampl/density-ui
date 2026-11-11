@@ -265,8 +265,14 @@ test("home automation shows climate, fixed light states, and simulated room pres
   const volumeLabel = document.getElementById(
     volumeSlider.getAttribute("aria-labelledby"),
   );
-  assert.ok(volumeLabel.querySelector('svg[aria-label="Volume"]'));
-  assert.equal(volumeLabel.textContent, "");
+  assert.equal(volumeLabel.textContent, "Volume");
+  assert.equal(volumeLabel.hidden, true);
+  const volumeRow = volumeSlider.closest(".home-automation-volume");
+  assert.equal(volumeRow.getAttribute("data-dn-orientation"), "horizontal");
+  assert.equal(volumeRow.getAttribute("data-dn-align"), "center");
+  assert.equal(volumeRow.getAttribute("data-dn-gap"), "xs");
+  assert.ok(volumeRow.querySelector('svg[aria-hidden="true"]'));
+  assert.equal(volumeRow.querySelector(".dn-base-ui-field"), null);
   assert.deepEqual(
     Array.from(document.querySelectorAll('[role="switch"]'), (light) => [
       light.getAttribute("aria-label"),
@@ -861,6 +867,20 @@ test("metrics shows network utilization and a described disk storage breakdown",
   );
   assert.ok(breakdown.matches(".dn-base-ui-legend"));
   assert.equal(breakdown.getAttribute("aria-label"), "Disk storage breakdown");
+  const segmentColors = Array.from(
+    disk.querySelectorAll("[data-dn-meter-fill]"),
+    (segment) => segment.style.background,
+  );
+  const legendColors = Array.from(
+    breakdown.querySelectorAll("[data-dn-legend-color]"),
+    (marker) => marker.getAttribute("data-dn-legend-color"),
+  );
+  assert.deepEqual(
+    segmentColors,
+    legendColors.map(
+      (color) => `var(--dn-color-chart-series-${color.slice(6)})`,
+    ),
+  );
   assert.deepEqual(
     [...breakdown.querySelectorAll(".dn-base-ui-legend-item")].map((item) => ({
       color: item
@@ -1051,8 +1071,8 @@ test("map explorer presents nine unnumbered places with status badges", () => {
     tabs.querySelector('[role="tab"][aria-selected="true"]').textContent,
     "Saved",
   );
-  const newRoute = tabs.parentElement.nextElementSibling;
-  assert.equal(newRoute.getAttribute("aria-label"), "New route");
+  const newRoute = sidebar.querySelector('button[aria-label="New route"]');
+  assert.ok(newRoute);
   assert.equal(newRoute.dataset.dnEmphasis, "secondary");
   assert.ok(newRoute.querySelector("svg.lucide-plus"));
   const timeline = sidebar.querySelector('ol[aria-label="Saved places list"]');
@@ -1078,16 +1098,15 @@ test("map explorer presents nine unnumbered places with status badges", () => {
   assert.deepEqual(
     places
       .slice(0, 4)
-      .map((place) =>
-        [...place.querySelector(".dn-base-ui-timeline-detail").childNodes]
-          .filter((node) => node.nodeType === 3)
-          .map((node) => node.textContent),
+      .map(
+        (place) =>
+          place.querySelector(".dn-base-ui-timeline-detail").textContent,
       ),
     [
-      ["Coffee & breakfast", "4.9 · Opens at 7 am"],
-      ["Seasonal dining", "4.8 · Waterfront terrace"],
-      ["Park & gardens", "Open now · Free entry"],
-      ["Scenic viewpoint", "12 min walk · Sunset spot"],
+      "Coffee & breakfast · 4.9 · Opens at 7 am",
+      "Seasonal dining · 4.8 · Waterfront terrace",
+      "Park & gardens · Open now · Free entry",
+      "Scenic viewpoint · 12 min walk · Sunset spot",
     ],
   );
   assert.deepEqual(
@@ -1453,10 +1472,8 @@ test("trading combines watch list data in a single table", () => {
   assert.equal(new Set(symbols).size, symbols.length);
 
   const [aster, north] = rows;
-  assert.equal(
-    aster.cells[0].querySelector('[aria-current="true"]').textContent,
-    "ASTER",
-  );
+  assert.equal(aster.getAttribute("aria-current"), "true");
+  assert.equal(aster.cells[0].textContent, "ASTER");
   assert.equal(watchList.querySelectorAll('[aria-current="true"]').length, 1);
   assert.equal(aster.cells[1].textContent, "Aster Labs");
   assert.equal(

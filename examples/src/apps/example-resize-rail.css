@@ -1,13 +1,16 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- Reserve pointer drags for pane resizing and keep the rail above the neighboring panels. */
 .example-resize-rail {
   touch-action: none;
   z-index: 1;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Keep the interactive horizontal rail in its one-pixel grid track. */
 .dn-base-ui-resize-rail.example-resize-rail[data-dn-resize-rail-orientation="horizontal"] {
   height: 1px;
   min-height: 1px;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The example makes the decorative rail keyboard-operable and supplies its focus indicator. */
 .example-resize-rail:focus-visible {
   outline: 2px solid var(--dn-color-accent);
   z-index: 2;

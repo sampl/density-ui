@@ -1,8 +1,8 @@
 import * as React from "react";
+import { getChartColor } from "../../charts/shared/chartColors";
 import type { DensityEmphasis, DensitySize } from "../../../core/index";
 import type { ChartColor } from "../../charts/shared/chartTypes";
 import {
-  getMeterColor,
   getMeterReading,
   MeterFrame,
   type MeterCommonProps,
@@ -81,7 +81,7 @@ export const MeterLinear = React.forwardRef<HTMLDivElement, MeterLinearProps>(
                           [vertical ? "blockSize" : "inlineSize"]: `${amount}%`,
                           [vertical ? "insetBlockEnd" : "insetInlineStart"]:
                             `${inset}%`,
-                          background: getMeterColor(fill.color),
+                          background: getChartColor(fill.color),
                         }}
                       />
                     );

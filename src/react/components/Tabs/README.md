@@ -13,14 +13,10 @@ Selectable sections and document navigation.
 - The well highlight slides and resizes smoothly between selections, includes dismiss controls, and follows horizontal, vertical, scrolling, and right-to-left layouts. Reduced motion disables the transition.
 - Tab close buttons use ghost appearance and secondary emphasis. Set `appearance` and `emphasis` for the selected tab independently.
 - Tab labels align to the start in every style and follow the writing direction. Plain text uses the theme's title weight.
+- Set `radius` to change the rounding on each tab's surface, including the shared surface around a dismissable label and its Close control.
+- Opt into `equalWidth` to give horizontal tabs equal space as the list shrinks. Each tab, including its Close control when present, is capped at 24rem by default. Pass a maximum width to set a different cap.
 - Standalone SVG icons that follow the text color use one lower neutral contrast step in either slot. Disabled tabs and primary button-style tabs use the control foreground for their icons.
 - Use `value` and `onValueChange`, and omit item content for document navigation.
-- Use `scrollable` to let the tab list scroll in its orientation while keeping panels outside the scroll area. Constrain the available width for horizontal tabs or the height for vertical tabs. Scrollable tab lists show short edge fades where more content is hidden; each fade disappears at its endpoint. Fade color follows the Tabs depth, so set depth to match the surrounding surface for styles without a well.
+- Tab lists stay on one row or column and scroll in their orientation by default. Panels stay outside the scroll area. Constrain the available width for horizontal tabs or the height for vertical tabs. Use `scrollable={false}` to disable scrolling. Scrollable tab lists show short edge fades where more content is hidden; each fade disappears at its endpoint. Fade color follows the Tabs depth, so set depth to match the surrounding surface for styles without a well.
 - An overflowing tab strip scrolls without a visible scrollbar and keeps keyboard navigation.
 - Visual debug mode colors the selected underline red.
-
-## TODO
-
-### Later
-
-- Make overflow scrolling automatic when the tab list runs out of space. Preserve existing tab sizing and keyboard navigation.

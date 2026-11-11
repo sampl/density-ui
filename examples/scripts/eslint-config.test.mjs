@@ -59,6 +59,64 @@ test("warns about layout HTML elements but not semantic content", async () => {
   );
 });
 
+test.each(["js", "jsx", "mjs", "cjs", "ts", "tsx", "mts", "cts"])(
+  "warns about custom styles in %s app helpers",
+  async (extension) => {
+    const messages = await lintExampleCode(
+      "export const markerStyles = { left: 0 };",
+      `src/apps/helpers/geometry.${extension}`,
+    );
+
+    assert.equal(
+      messages.filter(({ ruleId }) => ruleId === "examples/no-raw-styles")
+        .length,
+      1,
+    );
+  },
+);
+
+test("detects embedded style forms without warning on helper logic", async () => {
+  const messages = await lintExampleCode(
+    `
+      import type { CSSProperties } from "react";
+      const bounds: CSSProperties = { left: 0 };
+      export function MapLabel({ element }: { element: HTMLElement }) {
+        const range = { start: 0, end: 20 };
+        element.style.left = \`\${range.start}px\`;
+        return <Tree rowStyle={bounds} tabStyle="button" />;
+      }
+    `,
+    "src/apps/helpers/MapLabel.tsx",
+  );
+
+  assert.equal(
+    messages.filter(({ ruleId }) => ruleId === "examples/no-raw-styles").length,
+    3,
+  );
+});
+
+test("requires a reason and line scope for custom style suppressions", async () => {
+  const messages = await lintExampleCode(`
+    // eslint-disable-next-line examples/no-raw-styles -- the map anchor follows the projected coordinates
+    export const markerStyle = { left: 0 };
+    // eslint-disable-next-line examples/no-raw-styles
+    export const panelStyle = { width: 100 };
+    /* eslint-disable examples/no-raw-styles -- custom layout */
+    export const tableStyle = { display: "grid" };
+  `);
+
+  assert.equal(
+    messages.filter(
+      ({ ruleId }) => ruleId === "examples/describe-style-suppression",
+    ).length,
+    2,
+  );
+  assert.equal(
+    messages.filter(({ ruleId }) => ruleId === "examples/no-raw-styles").length,
+    0,
+  );
+});
+
 test("does not apply example layout rules to the development browser", async () => {
   const messages = await lintExampleCode(
     `

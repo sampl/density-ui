@@ -38,10 +38,6 @@
   height: 100%;
 }
 
-.employee-directory-table tbody tr:has([aria-current="true"]) > td {
-  background: var(--dn-color-depth-1);
-}
-
 .employee-directory-toast {
   position: absolute;
   inset-block-end: var(--dn-size-current-gap);

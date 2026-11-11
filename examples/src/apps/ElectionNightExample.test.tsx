@@ -73,6 +73,41 @@ test("the newspaper actions open and close local demo dialogs", async () => {
   }
 });
 
+test("the election desk lists the selected snapshot's news in order", () => {
+  render(<ElectionNightExample />);
+
+  const desk = within(
+    screen.getByRole("region", { name: "Election desk updates" }),
+  );
+  expect(
+    desk.getByRole("heading", { level: 2, name: "From the election desk" }),
+  ).toBeTruthy();
+  const list = within(desk.getByRole("list"));
+  const titles = () =>
+    list.getAllByRole("heading", { level: 3 }).map((item) => item.textContent);
+
+  expect(titles()).toEqual([
+    "West Coast calls give Ward a boost",
+    "Pennsylvania remains too close to call",
+    "Mercer holds Texas and Florida",
+    "In Michigan, the biggest counties are still counting",
+    "Ward holds New York and Illinois",
+  ]);
+  const first = within(list.getAllByRole("listitem")[0]);
+  expect(first.getByText("11:04 PM")).toBeTruthy();
+  expect(
+    first.getByText(
+      "California, Oregon and Washington add 74 electoral votes to Ward’s total.",
+    ),
+  ).toBeTruthy();
+
+  fireEvent.keyDown(screen.getByRole("slider", { name: "Election update" }), {
+    key: "End",
+  });
+  expect(titles()).toHaveLength(7);
+  expect(titles()[0]).toBe("Ward picks up Minnesota and New Hampshire");
+});
+
 test("news category links have matching local destinations", () => {
   render(<ElectionNightExample />);
   const sections = within(screen.getByRole("group", { name: "News sections" }));
@@ -105,6 +140,23 @@ test("the More menu opens additional local news sections", async () => {
   }
 });
 
+test("party indicators and totals use dedicated blue and red colors", () => {
+  render(<ElectionNightExample />);
+
+  const legend = screen.getByRole("group", { name: "Map legend" });
+  const swatches = legend.querySelectorAll("[data-dn-legend-color]");
+  expect(
+    Array.from(swatches, (swatch) =>
+      swatch.getAttribute("data-dn-legend-color"),
+    ),
+  ).toEqual(["blue", "blue", "neutral", "red", "red"]);
+  expect(
+    Array.from(document.querySelectorAll(".election-called-stat"), (stat) =>
+      stat.getAttribute("data-dn-color"),
+    ),
+  ).toEqual(["blue", "red"]);
+});
+
 test("the map reveals state vote counts and precincts on hover and keyboard focus", () => {
   render(<ElectionNightExample />);
 
@@ -114,6 +166,10 @@ test("the map reveals state vote counts and precincts on hover and keyboard focu
   const pennsylvania = within(map).getByRole("button", {
     name: /^Pennsylvania/,
   });
+  const label = pennsylvania.querySelector("foreignObject");
+  expect(label?.getAttribute("aria-hidden")).toBe("true");
+  expect(label?.textContent).toBe("PA");
+  expect(label?.querySelector(".dn-base-ui-map-marker-indicator")).toBeNull();
   fireEvent.mouseEnter(pennsylvania);
   const details = screen.getByRole("region", { name: "Pennsylvania results" });
   const voteTable = within(details).getByRole("table");

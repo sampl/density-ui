@@ -641,6 +641,8 @@ export default function AiChatAppExample() {
               value="launch-plan"
               items={documentTabs}
               tabStyle="button"
+              radius="full"
+              equalWidth={{ maxWidth: "11rem" }}
               gap="xs"
               size="md"
               padding={false}

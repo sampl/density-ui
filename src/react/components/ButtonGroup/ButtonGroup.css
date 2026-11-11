@@ -4,8 +4,12 @@
 }
 
 .dn-base-ui-button-group > [data-dn-clickable] {
-  border-radius: 0;
   position: relative;
+}
+
+.dn-base-ui-button-group:where(:not([data-dn-orientation="vertical"]))
+  > [data-dn-clickable] {
+  border-radius: 0;
 }
 
 .dn-base-ui-button-group[data-dn-color]
@@ -43,12 +47,14 @@
   margin-inline-start: -1px;
 }
 
-.dn-base-ui-button-group > [data-dn-clickable]:first-child {
+.dn-base-ui-button-group:where(:not([data-dn-orientation="vertical"]))
+  > [data-dn-clickable]:first-child {
   border-end-start-radius: var(--dn-radius-sm);
   border-start-start-radius: var(--dn-radius-sm);
 }
 
-.dn-base-ui-button-group > [data-dn-clickable]:last-child {
+.dn-base-ui-button-group:where(:not([data-dn-orientation="vertical"]))
+  > [data-dn-clickable]:last-child {
   border-end-end-radius: var(--dn-radius-sm);
   border-start-end-radius: var(--dn-radius-sm);
 }

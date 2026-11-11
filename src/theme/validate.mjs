@@ -20,6 +20,13 @@ const selectorContext = (selector) => {
   if (selector.startsWith(":where(") && selector.endsWith(")"))
     selector = selector.slice(7, -1).trim();
   if (selector === ":root") return { theme: null, appearance: null };
+  // Scope exclusions prevent default palettes from leaking into named themes.
+  selector = selector
+    .replace(/:not\(\[data-dn-theme\]\):not\(\[data-dn-theme\] \*\)$/, "")
+    .replace(
+      /:not\(\[data-dn-theme\]\):not\(\s*\[data-dn-theme\]:not\(\[data-dn-theme="density-modern"\]\)\s+\*\s*\)$/,
+      "",
+    );
   const attributes = [
     ...selector.matchAll(
       /\[data-dn-(theme|color-mode)\s*=\s*(["'])([^"']+)\2\]/g,
@@ -314,7 +321,8 @@ export const validateTheme = (source, options = {}) => {
           location: locationOf(declaration?.node, options.from),
         };
         if (!declaration) {
-          add("missing-variable", `Missing ${name}.`, diagnostic);
+          if (!variable.optional)
+            add("missing-variable", `Missing ${name}.`, diagnostic);
           continue;
         }
         let value;

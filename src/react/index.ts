@@ -3,7 +3,10 @@ import "./components/Command/Command.css";
 export { AreaChart } from "./components/AreaChart/AreaChart";
 export type { AreaChartProps } from "./components/AreaChart/AreaChart";
 export { BarChart } from "./components/BarChart/BarChart";
-export type { BarChartProps } from "./components/BarChart/BarChart";
+export type {
+  BarChartDatum,
+  BarChartProps,
+} from "./components/BarChart/BarChart";
 export type {
   CartesianChartDatum,
   CartesianChartYDomain,
@@ -229,6 +232,12 @@ export { MapCompass } from "./components/MapCompass/MapCompass";
 export type { MapCompassProps } from "./components/MapCompass/MapCompass";
 export { MapLocationDot } from "./components/MapLocationDot/MapLocationDot";
 export type { MapLocationDotProps } from "./components/MapLocationDot/MapLocationDot";
+export { MapMarker } from "./components/MapMarker/MapMarker";
+export type {
+  MapMarkerIndicatorStyle,
+  MapMarkerLabelPosition,
+  MapMarkerProps,
+} from "./components/MapMarker/MapMarker";
 export { MapScale } from "./components/MapScale/MapScale";
 export type { MapScaleProps } from "./components/MapScale/MapScale";
 export { Window } from "./components/Window/Window";

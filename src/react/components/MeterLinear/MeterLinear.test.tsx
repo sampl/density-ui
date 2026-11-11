@@ -28,35 +28,38 @@ describe.each([
     ["positive", "--dn-color-chart-positive"],
     ["negative", "--dn-color-chart-negative"],
     ["neutral", "--dn-color-chart-label"],
-  ] as const)(
-    "uses the theme chart token for scalar color %s",
-    (color, token) => {
-      const { rerender } = render(
-        <Component
-          aria-label="Reading"
-          color={color}
-          segments={4}
-          value={62.5}
-        />,
-      );
-      const fills = document.querySelectorAll<HTMLElement | SVGElement>(
-        "[data-dn-meter-fill]",
-      );
-      expect(fills).toHaveLength(3);
-      for (const fill of fills) {
-        expect(fill.style.background || fill.style.stroke).toBe(
-          `var(${token})`,
-        );
-      }
-      expect(screen.getByRole("meter").hasAttribute("color")).toBe(false);
+    ["red", "--dn-color-red"],
+    ["blue", "--dn-color-blue"],
+    ["purple", "--dn-color-purple"],
+    ["green", "--dn-color-green"],
+    ["yellow", "--dn-color-yellow"],
+    ["success", "--dn-color-green"],
+    ["warning", "--dn-color-yellow"],
+    ["destructive", "--dn-color-red"],
+  ] as const)("uses the theme token for scalar color %s", (color, token) => {
+    const { rerender } = render(
+      <Component
+        aria-label="Reading"
+        color={color}
+        segments={4}
+        value={62.5}
+      />,
+    );
+    const fills = document.querySelectorAll<HTMLElement | SVGElement>(
+      "[data-dn-meter-fill]",
+    );
+    expect(fills).toHaveLength(3);
+    for (const fill of fills) {
+      expect(fill.style.background || fill.style.stroke).toBe(`var(${token})`);
+    }
+    expect(screen.getByRole("meter").hasAttribute("color")).toBe(false);
 
-      rerender(<Component aria-label="Reading" value={62.5} />);
-      const fill = document.querySelector<HTMLElement | SVGElement>(
-        "[data-dn-meter-fill]",
-      )!;
-      expect(fill.style.background || fill.style.stroke).toBe("");
-    },
-  );
+    rerender(<Component aria-label="Reading" value={62.5} />);
+    const fill = document.querySelector<HTMLElement | SVGElement>(
+      "[data-dn-meter-fill]",
+    )!;
+    expect(fill.style.background || fill.style.stroke).toBe("");
+  });
 
   it("exposes an accessible bounded reading and external visible label", () => {
     render(<Component label="Storage" showValue value={64} />);

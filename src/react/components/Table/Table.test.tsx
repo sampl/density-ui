@@ -75,6 +75,56 @@ describe("Table", () => {
     ]);
   });
 
+  it("marks the current row and keeps its fill distinct from zebra stripes", () => {
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "src/react/components/Table/Table.css",
+      "utf8",
+    );
+    document.head.append(style);
+
+    try {
+      const { rerender } = render(
+        <Table
+          columns={columns}
+          rows={rows}
+          isRowActive={(row, index) =>
+            index === 1 && row.name === "Grace Hopper"
+          }
+          zebra
+        />,
+      );
+      const grace = screen.getByRole("row", { name: "Grace Hopper Engineer" });
+      expect(grace.getAttribute("aria-current")).toBe("true");
+      expect(grace.hasAttribute("aria-selected")).toBe(false);
+      expect(getComputedStyle(grace).background).toBe(
+        "var(--dn-color-surface-selected-translucent)",
+      );
+
+      rerender(
+        <Table
+          columns={columns}
+          rows={rows}
+          getRowColor={() => "warning"}
+          isRowActive={(_, index) => index === 1}
+          zebra
+        />,
+      );
+      expect(grace.getAttribute("aria-current")).toBe("true");
+      expect(getComputedStyle(grace).background).toBe(
+        "var(--dn-color-current-background)",
+      );
+
+      rerender(<Table columns={columns} rows={rows} zebra />);
+      expect(grace.hasAttribute("aria-current")).toBe(false);
+      expect(getComputedStyle(grace).background).toBe(
+        "var(--dn-color-depth-adjacent)",
+      );
+    } finally {
+      style.remove();
+    }
+  });
+
   it("omits data-dn-size when unset and forwards it when set", () => {
     const { rerender } = render(<Table columns={columns} rows={rows} />);
     expect(screen.getByRole("table").hasAttribute("data-dn-size")).toBe(false);
@@ -321,12 +371,21 @@ describe("Table", () => {
     );
   });
 
-  it("always wraps the table in a horizontal ScrollArea", () => {
-    render(<Table columns={columns} rows={rows} />);
+  it("uses a single two-axis viewport for native headers and body rows", () => {
+    render(<Table columns={columns} rows={rows} style={{ maxHeight: 96 }} />);
 
+    const table = screen.getByRole("table") as HTMLTableElement;
+    const viewport = table.closest(".dn-base-ui-scroll-area-viewport");
+    expect(viewport?.closest(".dn-base-ui-scroll-area-both")).toBeTruthy();
+    expect(table.tHead?.closest(".dn-base-ui-scroll-area-viewport")).toBe(
+      viewport,
+    );
+    expect(table.tBodies[0].closest(".dn-base-ui-scroll-area-viewport")).toBe(
+      viewport,
+    );
     expect(
-      screen.getByRole("table").closest(".dn-base-ui-scroll-area-horizontal"),
-    ).not.toBeNull();
+      table.closest<HTMLElement>(".dn-base-ui-table-wrapper")?.style.maxHeight,
+    ).toBe("96px");
   });
 
   it("passes scrollbarVisibility through to ScrollArea", () => {

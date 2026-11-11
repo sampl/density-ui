@@ -1,6 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { setDensityDebugMode, Tabs } from "../../index";
 
 const items = [
@@ -11,6 +17,68 @@ const items = [
 const tabsStyles = readFileSync("./src/react/components/Tabs/Tabs.css", "utf8");
 
 describe("Tabs", () => {
+  it("applies a custom radius to both ordinary and dismissable button tab surfaces", () => {
+    render(
+      <Tabs
+        items={[items[0], { ...items[1], dismissable: true }]}
+        radius="full"
+        value="overview"
+      />,
+    );
+    const ordinary = screen.getByRole("tab", { name: "Overview" });
+    const dismissable = screen.getByRole("tab", { name: "Activity" });
+    expect(ordinary.getAttribute("data-dn-radius")).toBe("full");
+    expect(dismissable.parentElement?.getAttribute("data-dn-radius")).toBe(
+      "full",
+    );
+    expect(dismissable.getAttribute("data-dn-radius")).toBe("none");
+    expect(
+      screen.getByRole("tablist").hasAttribute("data-dn-tabs-equal-width"),
+    ).toBe(false);
+  });
+
+  it("shares horizontal space equally up to the requested width, including the Close control", () => {
+    const style = document.createElement("style");
+    style.textContent = tabsStyles;
+    document.head.append(style);
+    const tabItems = [items[0], { ...items[1], dismissable: true }];
+
+    try {
+      const { rerender } = render(
+        <Tabs
+          items={tabItems}
+          equalWidth={{ maxWidth: "11rem" }}
+          value="overview"
+        />,
+      );
+      for (const tab of screen.getAllByRole("tab")) {
+        const itemStyle = getComputedStyle(tab.parentElement!);
+        expect(itemStyle.flexGrow).toBe("1");
+        expect(itemStyle.maxWidth).toBe("11rem");
+        expect(getComputedStyle(tab).flexGrow).toBe("1");
+      }
+      expect(
+        screen
+          .getByRole("tab", { name: "Overview" })
+          .getAttribute("data-dn-radius"),
+      ).toBe("sm");
+
+      rerender(
+        <Tabs
+          items={tabItems}
+          equalWidth
+          orientation="vertical"
+          value="overview"
+        />,
+      );
+      expect(
+        screen.getByRole("tablist").hasAttribute("data-dn-tabs-equal-width"),
+      ).toBe(false);
+    } finally {
+      style.remove();
+    }
+  });
+
   it.each(["button", "block", "underline", "well"] as const)(
     "aligns %s tab labels to the start",
     (tabStyle) => {
@@ -35,9 +103,11 @@ describe("Tabs", () => {
     for (const tab of screen.getAllByRole("tab")) {
       expect(tab.hasAttribute("data-dn-depth")).toBe(false);
     }
-    expect(screen.getByRole("presentation", { hidden: true }).className).toBe(
-      "dn-base-ui-tabs-well-indicator",
-    );
+    expect(
+      within(screen.getByRole("tablist")).getByRole("presentation", {
+        hidden: true,
+      }).className,
+    ).toBe("dn-base-ui-tabs-well-indicator");
   });
 
   it.each(["horizontal", "vertical"] as const)(
@@ -52,6 +122,7 @@ describe("Tabs", () => {
             items={items}
             tabStyle="well"
             orientation={orientation}
+            scrollable={false}
             value="overview"
           />,
         );
@@ -70,7 +141,10 @@ describe("Tabs", () => {
     document.head.append(style);
     try {
       render(<Tabs items={items} tabStyle="well" value="overview" />);
-      const indicator = screen.getByRole("presentation", { hidden: true });
+      const indicator = within(screen.getByRole("tablist")).getByRole(
+        "presentation",
+        { hidden: true },
+      );
       expect(indicator.hasAttribute("data-dn-border")).toBe(false);
       expect(indicator.getAttribute("data-dn-shadow")).toBe("xs");
       expect(indicator.getAttribute("data-dn-emphasis")).toBe("primary");
@@ -96,13 +170,13 @@ describe("Tabs", () => {
       <Tabs items={wellItems} tabStyle="well" value="overview" />,
     );
     expect(
-      screen
+      within(screen.getByRole("tablist"))
         .getByRole("presentation", { hidden: true })
         .hasAttribute("data-dn-dismissable"),
     ).toBe(false);
     rerender(<Tabs items={wellItems} tabStyle="well" value="document" />);
     expect(
-      screen
+      within(screen.getByRole("tablist"))
         .getByRole("presentation", { hidden: true })
         .hasAttribute("data-dn-dismissable"),
     ).toBe(true);
@@ -237,7 +311,15 @@ describe("Tabs", () => {
     const overview = screen.getByRole("tab", { name: "Overview" });
     expect(overview.hasAttribute("data-dn-clickable")).toBe(true);
     expect(overview.getAttribute("data-dn-radius")).toBe("sm");
-    expect(overview.closest(".dn-base-ui-scroll-area")).toBeNull();
+    expect(overview.closest(".dn-base-ui-scroll-area")).not.toBeNull();
+  });
+
+  it("allows opting out of scroll wrapping", () => {
+    render(<Tabs items={items} scrollable={false} value="overview" />);
+
+    expect(
+      screen.getByRole("tablist").closest(".dn-base-ui-scroll-area"),
+    ).toBeNull();
   });
 
   it.each(["horizontal", "vertical"] as const)(
@@ -257,7 +339,6 @@ describe("Tabs", () => {
           listRef={listRef}
           onValueChange={onValueChange}
           orientation={orientation}
-          scrollable
           value="overview"
         />,
       );
@@ -523,7 +604,7 @@ describe("Tabs", () => {
       />,
     );
 
-    const root = screen.getByRole("tablist").parentElement;
+    const root = screen.getByRole("tablist").closest(".dn-base-ui-tabs");
     const panel = screen.getByRole("tabpanel");
 
     expect(root?.classList.contains("dn-base-ui-tabs-vertical")).toBe(true);

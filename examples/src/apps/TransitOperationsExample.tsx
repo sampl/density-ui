@@ -889,9 +889,7 @@ export default function TransitOperationsExample() {
           depth={0}
           padding={false}
           gap="none"
-          scroll
           aria-label="Train status table"
-          className="transit-vehicle-panel"
         >
           <Table
             size="xs"

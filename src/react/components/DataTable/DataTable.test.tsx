@@ -82,6 +82,37 @@ describe("DataTable", () => {
     ).toBe("true");
   });
 
+  it("keeps the current row distinct from checkbox selection after sorting", () => {
+    const onSelectedRowIdsChange = vi.fn();
+    render(
+      <DataTable
+        rows={rows}
+        columns={columns}
+        getRowId={getRowId}
+        isRowActive={(row) => row.id === "b"}
+        selectedRowIds={["a"]}
+        onSelectedRowIdsChange={onSelectedRowIdsChange}
+      />,
+    );
+    const graceCheckbox = screen.getByRole("checkbox", {
+      name: "Select row b",
+    });
+    const adaCheckbox = screen.getByRole("checkbox", { name: "Select row a" });
+    const grace = graceCheckbox.closest("tr")!;
+    const ada = adaCheckbox.closest("tr")!;
+
+    expect(grace.getAttribute("aria-current")).toBe("true");
+    expect(graceCheckbox.getAttribute("aria-checked")).toBe("false");
+    expect(ada.hasAttribute("aria-current")).toBe(false);
+    expect(adaCheckbox.getAttribute("aria-checked")).toBe("true");
+
+    fireEvent.click(screen.getByRole("button", { name: "Count" }));
+    expect(screen.getAllByRole("row")[1]).toBe(grace);
+    fireEvent.click(graceCheckbox);
+    expect(onSelectedRowIdsChange).toHaveBeenCalledWith(["a", "b"]);
+    expect(grace.getAttribute("aria-current")).toBe("true");
+  });
+
   it("shows pagination automatically only when there is more than one page", () => {
     const { rerender } = render(
       <DataTable
@@ -103,6 +134,16 @@ describe("DataTable", () => {
       />,
     );
     expect(screen.getByText("Page 1 of 2")).toBeTruthy();
+    const table = screen.getByRole("table") as HTMLTableElement;
+    const viewport = table.closest(".dn-base-ui-scroll-area-viewport");
+    expect(table.tHead?.closest(".dn-base-ui-scroll-area-viewport")).toBe(
+      viewport,
+    );
+    expect(
+      screen
+        .getByRole("navigation", { name: "Pagination" })
+        .closest(".dn-base-ui-scroll-area-viewport"),
+    ).toBeNull();
     expect(
       screen
         .getByRole("button", { name: "Next page" })

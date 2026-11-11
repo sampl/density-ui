@@ -1,6 +1,6 @@
+import { densityColors } from "density-ui/core";
 import { Button, View } from "density-ui/react";
 
-const colors = ["destructive", "warning", "success"] as const;
 const treatments = [
   { appearance: "filled", emphasis: "primary" },
   { appearance: "filled", emphasis: "secondary" },
@@ -23,7 +23,7 @@ export default function ButtonColorExample() {
           </span>
         ))}
       </View>
-      {colors.map((color) => (
+      {densityColors.map((color) => (
         <View
           key={color}
           align="center"

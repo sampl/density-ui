@@ -61,6 +61,86 @@ describe("charts", () => {
   });
 
   it.each([
+    ["red", "red"],
+    ["blue", "blue"],
+    ["purple", "purple"],
+    ["green", "green"],
+    ["yellow", "yellow"],
+    ["success", "green"],
+    ["warning", "yellow"],
+    ["destructive", "red"],
+  ] as const)(
+    "resolves %s to the %s theme mark on the chart and individual bars",
+    (color, hue) => {
+      const style = document.createElement("style");
+      style.textContent = readFileSync(
+        "src/react/charts/shared/Chart.css",
+        "utf8",
+      );
+      document.head.append(style);
+      try {
+        const { container } = render(
+          <BarChart
+            aria-label="Shared colors"
+            color={color}
+            data={[
+              { label: "Default", value: 1 },
+              { label: "Override", value: 2, color },
+            ]}
+          />,
+        );
+        const frame = container.querySelector(".dn-base-ui-chart")!;
+        const override = screen.getByRole("img", { name: "Override: 2" });
+        for (const element of [frame, override]) {
+          expect(element.getAttribute("data-dn-chart-color")).toBe(color);
+          expect(
+            getComputedStyle(element).getPropertyValue("--dn-chart-color"),
+          ).toBe(`var(--dn-color-${hue})`);
+        }
+      } finally {
+        style.remove();
+      }
+    },
+  );
+
+  it("uses per-bar colors when supplied and inherits the chart color otherwise", () => {
+    const { container } = render(
+      <BarChart
+        aria-label="Bar color overrides"
+        color="chart-2"
+        data={[
+          { label: "Default", value: 1 },
+          { label: "Palette", value: 2, color: "chart-4" },
+          { label: "Success", value: 3, color: "success" },
+          { label: "Warning", value: 4, color: "warning" },
+          { label: "Error", value: 5, color: "destructive" },
+        ]}
+      />,
+    );
+
+    expect(
+      container
+        .querySelector(".dn-base-ui-chart")
+        ?.getAttribute("data-dn-chart-color"),
+    ).toBe("chart-2");
+    expect(
+      screen
+        .getByRole("img", { name: "Default: 1" })
+        .getAttribute("data-dn-chart-color"),
+    ).toBeNull();
+    for (const [name, color] of [
+      ["Palette: 2", "chart-4"],
+      ["Success: 3", "success"],
+      ["Warning: 4", "warning"],
+      ["Error: 5", "destructive"],
+    ]) {
+      expect(
+        screen.getByRole("img", { name }).getAttribute("data-dn-chart-color"),
+      ).toBe(color);
+    }
+  });
+
+  it.each([
     ["scatter", <ScatterPlot aria-label="Scatter" data={cartesianData} />],
     ["bar", <BarChart aria-label="Bar" data={valueData} />],
     ["histogram", <Histogram aria-label="Histogram" data={[1, 2, 3, 4]} />],

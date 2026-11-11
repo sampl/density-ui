@@ -7,6 +7,7 @@ Single selection from a fixed list.
 ## Implementation details
 
 - Choose appearance separately from emphasis.
+- Give a standalone Select an accessible name with `aria-label` when there is no visible label.
 
 - The popup fades and subtly scales from its anchor over 140ms on entry and 100ms on exit. Reduced motion and immediate transitions are instant.
 - The built-in disclosure chevron sits at the trigger’s trailing edge and uses one lower neutral contrast step. Primary and disabled triggers use their control foreground for the chevron.

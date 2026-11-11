@@ -1,8 +1,5 @@
 .dn-base-ui-data-table {
-  display: flex;
-  flex-direction: column;
   height: 100%;
-  min-height: 0;
   min-width: 0;
 }
 
@@ -25,13 +22,6 @@
 
 .dn-base-ui-data-table-scroll[data-dn-empty] .dn-base-ui-table {
   flex: 0 0 auto;
-}
-
-.dn-base-ui-data-table thead {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  background: var(--dn-color-surface);
 }
 
 .dn-base-ui-data-table tbody tr {

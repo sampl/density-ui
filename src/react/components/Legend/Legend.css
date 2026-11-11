@@ -33,38 +33,7 @@
   min-width: 0;
 }
 
-.dn-base-ui-legend-indicator[data-dn-legend-color="chart-1"] {
-  color: var(--dn-color-chart-series-1);
-}
-
-.dn-base-ui-legend-indicator[data-dn-legend-color="chart-2"] {
-  color: var(--dn-color-chart-series-2);
-}
-
-.dn-base-ui-legend-indicator[data-dn-legend-color="chart-3"] {
-  color: var(--dn-color-chart-series-3);
-}
-
-.dn-base-ui-legend-indicator[data-dn-legend-color="chart-4"] {
-  color: var(--dn-color-chart-series-4);
-}
-
-.dn-base-ui-legend-indicator[data-dn-legend-color="chart-5"] {
-  color: var(--dn-color-chart-series-5);
-}
-
-.dn-base-ui-legend-indicator[data-dn-legend-color="chart-6"] {
-  color: var(--dn-color-chart-series-6);
-}
-
-.dn-base-ui-legend-indicator[data-dn-legend-color="positive"] {
-  color: var(--dn-color-chart-positive);
-}
-
-.dn-base-ui-legend-indicator[data-dn-legend-color="negative"] {
-  color: var(--dn-color-chart-negative);
-}
-
-.dn-base-ui-legend-indicator[data-dn-legend-color="neutral"] {
-  color: var(--dn-color-chart-label);
+.dn-base-ui-legend-indicator[data-dn-legend-color] {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Private resolved chart mark color. */
+  color: var(--dn-chart-color);
 }

@@ -189,13 +189,13 @@
   stroke-width: 2;
 }
 .transit-delay-dot {
-  fill: var(--dn-color-warning);
+  fill: var(--dn-color-yellow);
   stroke: var(--dn-color-depth-0);
   stroke-width: 1.5;
 }
 .transit-selected-ring {
   fill: none;
-  stroke: var(--dn-color-warning);
+  stroke: var(--dn-color-yellow);
   stroke-width: 2;
   stroke-dasharray: 3 3;
 }
@@ -208,7 +208,7 @@
 }
 .transit-map-callout rect {
   fill: var(--dn-color-depth-0);
-  stroke: var(--dn-color-warning);
+  stroke: var(--dn-color-yellow);
   stroke-width: 1;
 }
 .transit-map-callout text {
@@ -217,15 +217,7 @@
   font-size: var(--dn-size-xs-font);
 }
 .transit-alert {
-  border-inline-start: 2px solid var(--dn-color-warning);
-}
-.transit-vehicle-panel
-  .dn-base-ui-view-scroll-area
-  > .dn-base-ui-scroll-area-viewport
-  > .dn-base-ui-scroll-area-content {
-  /* The table already owns horizontal scrolling, so constrain its outer viewport. */
-  inline-size: 100%;
-  min-width: 0 !important;
+  border-inline-start: 2px solid var(--dn-color-yellow);
 }
 .transit-mono {
   font-family: var(--dn-font-family-mono);

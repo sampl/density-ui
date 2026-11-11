@@ -40,6 +40,59 @@ function ControlledTree(props: {
 }
 
 describe("Tree", () => {
+  it("keeps the current row distinct from selection and keyboard focus", async () => {
+    const user = userEvent.setup();
+    const onSelectedIdChange = vi.fn();
+    const treeStyles = readFileSync(
+      "./src/react/components/Tree/Tree.css",
+      "utf8",
+    );
+    render(
+      <>
+        <style>{treeStyles}</style>
+        <Tree
+          aria-label="Files"
+          activeId="open"
+          selectedId="selected"
+          onSelectedIdChange={onSelectedIdChange}
+          items={[
+            {
+              id: "src",
+              label: "src",
+              children: [{ id: "open", label: "open.ts" }],
+            },
+            { id: "selected", label: "selected.ts" },
+            { id: "next", label: "next.ts" },
+          ]}
+          expandedIds={["src"]}
+        />
+      </>,
+    );
+
+    const open = screen.getByRole("row", { name: "open.ts" });
+    const selected = screen.getByRole("row", { name: "selected.ts" });
+    const next = screen.getByRole("row", { name: "next.ts" });
+    expect(open.getAttribute("aria-current")).toBe("true");
+    expect(open.getAttribute("aria-selected")).toBe("false");
+    expect(selected.hasAttribute("aria-current")).toBe(false);
+    expect(selected.getAttribute("aria-selected")).toBe("true");
+    expect(
+      getComputedStyle(open.querySelector(".dn-base-ui-tree-row")!).background,
+    ).toBe("var(--dn-color-surface-selected-translucent)");
+
+    await user.tab();
+    await user.keyboard("{ArrowDown}");
+
+    expect(next.hasAttribute("data-focus-visible")).toBe(true);
+    expect(open.hasAttribute("data-focus-visible")).toBe(false);
+    expect(
+      getComputedStyle(next.querySelector(".dn-base-ui-tree-row")!).outline,
+    ).toBe("2px solid var(--dn-color-focus)");
+    expect(open.getAttribute("aria-current")).toBe("true");
+    expect(selected.getAttribute("aria-selected")).toBe("true");
+    expect(onSelectedIdChange).toHaveBeenCalledWith("next");
+  });
+
   it.each(["primary", "secondary", "tertiary"] as const)(
     "applies %s emphasis to every row while keeping the shared row treatment",
     (emphasis) => {

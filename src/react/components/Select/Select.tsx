@@ -34,6 +34,7 @@ export type SelectProps = Omit<
   items: SelectItem[] | SelectGroup[];
   id?: string;
   "aria-describedby"?: string;
+  "aria-label"?: string;
   "aria-labelledby"?: string;
   label?: React.ReactNode;
   hint?: React.ReactNode;
@@ -68,6 +69,7 @@ export const Select = (props: SelectProps) => {
     size,
     id,
     "aria-describedby": ariaDescribedBy,
+    "aria-label": ariaLabel,
     "aria-labelledby": ariaLabelledBy,
     ...rootProps
   } = props;
@@ -102,6 +104,7 @@ export const Select = (props: SelectProps) => {
       as={BaseSelect.Trigger}
       id={id}
       aria-describedby={ariaDescribedBy}
+      aria-label={ariaLabel}
       aria-labelledby={ariaLabelledBy}
       title={<BaseSelect.Value placeholder={placeholder} />}
       childrenStart={childrenStart}

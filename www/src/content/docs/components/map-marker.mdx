@@ -1,0 +1,34 @@
+---
+title: MapMarker
+description: Anchor an outlined label or colored marker at a map coordinate.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import MapMarkerExample from "@/components/examples/components/map-marker/MapMarkerExample";
+import mapMarkerExampleCode from "@/components/examples/components/map-marker/MapMarkerExample.tsx?raw";
+
+# MapMarker
+
+MapMarker has a zero-size anchor. Position it at a map coordinate inside a positioned container. The indicator is centered on the anchor and the outlined label sits above it by default.
+
+<DocsTabs>
+<Fragment slot="documentation">
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <MapMarkerExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={mapMarkerExampleCode} />
+
+Set `labelPosition` to `"right"`, `"bottom"`, or `"left"` to move the label while keeping the indicator centered. Use `indicatorStyle="swatch"` for a rounded square or `indicatorStyle="none"` for a centered label alone. Markers inherit the surrounding Density size unless you set `size` explicitly. The label uses one size smaller and stops at `2xs`.
+
+Pass `tooltip` for brief information on hover or keyboard focus. Use `popover` for richer content that also opens when the trigger is activated. Give an indicator-only trigger an accessible name with `aria-label`.
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="MapMarker" />
+</Fragment>
+</DocsTabs>

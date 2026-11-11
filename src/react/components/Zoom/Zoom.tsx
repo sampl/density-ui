@@ -74,6 +74,7 @@ export const Zoom = forwardRef<HTMLDivElement, ZoomProps>(function Zoom(
     >
       <Button
         square
+        radius="sm"
         aria-label={zoomInLabel}
         title={zoomInLabel}
         size={size}
@@ -93,6 +94,7 @@ export const Zoom = forwardRef<HTMLDivElement, ZoomProps>(function Zoom(
       )}
       <Button
         square
+        radius="sm"
         aria-label={zoomOutLabel}
         title={zoomOutLabel}
         size={size}

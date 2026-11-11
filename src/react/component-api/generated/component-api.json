@@ -78,8 +78,17 @@
         {
           "name": "color",
           "required": false,
-          "type": "\"destructive\" | \"warning\" | \"success\"",
-          "values": ["destructive", "warning", "success"]
+          "type": "\"destructive\" | \"warning\" | \"success\" | \"red\" | \"yellow\" | \"green\" | \"blue\" | \"purple\"",
+          "values": [
+            "destructive",
+            "warning",
+            "success",
+            "red",
+            "yellow",
+            "green",
+            "blue",
+            "purple"
+          ]
         },
         {
           "name": "dismissable",
@@ -219,6 +228,14 @@
           "required": false,
           "type": "import(\"density-ui/react\").ChartColor",
           "values": [
+            "destructive",
+            "warning",
+            "success",
+            "red",
+            "yellow",
+            "green",
+            "blue",
+            "purple",
             "chart-1",
             "chart-2",
             "chart-3",
@@ -315,9 +332,19 @@
         {
           "name": "color",
           "required": false,
-          "type": "string",
-          "description": "Density status color (destructive, warning, or success) or CSS color for the ring around the image or fallback initials.",
-          "renderedAs": { "kind": "style", "name": "border-color" }
+          "type": "\"destructive\" | \"warning\" | \"success\" | \"red\" | \"yellow\" | \"green\" | \"blue\" | \"purple\"",
+          "values": [
+            "destructive",
+            "warning",
+            "success",
+            "red",
+            "yellow",
+            "green",
+            "blue",
+            "purple"
+          ],
+          "description": "Uses the Density color’s foreground for the ring around the image or fallback initials.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
         },
         {
           "name": "delay",
@@ -356,8 +383,17 @@
         {
           "name": "color",
           "required": false,
-          "type": "\"destructive\" | \"warning\" | \"success\"",
-          "values": ["destructive", "warning", "success"],
+          "type": "\"destructive\" | \"warning\" | \"success\" | \"red\" | \"yellow\" | \"green\" | \"blue\" | \"purple\"",
+          "values": [
+            "destructive",
+            "warning",
+            "success",
+            "red",
+            "yellow",
+            "green",
+            "blue",
+            "purple"
+          ],
           "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
         },
         {
@@ -422,8 +458,16 @@
         {
           "name": "color",
           "required": false,
-          "type": "import(\"density-ui/react\").ChartColor",
+          "type": "ChartColor",
           "values": [
+            "destructive",
+            "warning",
+            "success",
+            "red",
+            "yellow",
+            "green",
+            "blue",
+            "purple",
             "chart-1",
             "chart-2",
             "chart-3",
@@ -433,12 +477,14 @@
             "positive",
             "negative",
             "neutral"
-          ]
+          ],
+          "description": "Sets the default bar color. Uses the first chart color in the active theme when omitted. A data item can override its own color."
         },
         {
           "name": "data",
           "required": true,
-          "type": "import(\"density-ui/react\").ValueChartDatum[]"
+          "type": "BarChartDatum[]",
+          "description": "Provides one labeled value per bar, optionally with a chart color or shared Density color."
         },
         {
           "name": "emphasis",
@@ -555,8 +601,17 @@
         {
           "name": "color",
           "required": false,
-          "type": "\"destructive\" | \"warning\" | \"success\"",
-          "values": ["destructive", "warning", "success"],
+          "type": "\"destructive\" | \"warning\" | \"success\" | \"red\" | \"yellow\" | \"green\" | \"blue\" | \"purple\"",
+          "values": [
+            "destructive",
+            "warning",
+            "success",
+            "red",
+            "yellow",
+            "green",
+            "blue",
+            "purple"
+          ],
           "description": "Applies a Density status color to filled or outline buttons. Ghost appearance uses neutral colors.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
         },
@@ -676,8 +731,17 @@
         {
           "name": "color",
           "required": false,
-          "type": "\"destructive\" | \"warning\" | \"success\"",
-          "values": ["destructive", "warning", "success"],
+          "type": "\"destructive\" | \"warning\" | \"success\" | \"red\" | \"yellow\" | \"green\" | \"blue\" | \"purple\"",
+          "values": [
+            "destructive",
+            "warning",
+            "success",
+            "red",
+            "yellow",
+            "green",
+            "blue",
+            "purple"
+          ],
           "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
         },
         {
@@ -1184,8 +1248,17 @@
         {
           "name": "color",
           "required": false,
-          "type": "\"destructive\" | \"warning\" | \"success\"",
-          "values": ["destructive", "warning", "success"]
+          "type": "\"destructive\" | \"warning\" | \"success\" | \"red\" | \"yellow\" | \"green\" | \"blue\" | \"purple\"",
+          "values": [
+            "destructive",
+            "warning",
+            "success",
+            "red",
+            "yellow",
+            "green",
+            "blue",
+            "purple"
+          ]
         },
         {
           "name": "emphasis",
@@ -1556,6 +1629,12 @@
           "type": "boolean",
           "values": ["false", "true"],
           "defaultValue": "false"
+        },
+        {
+          "name": "isRowActive",
+          "required": false,
+          "type": "(row: T) => boolean",
+          "description": "Marks the row for the original record currently being viewed. Current row state is independent of checkbox selection."
         },
         {
           "name": "loading",
@@ -1969,7 +2048,7 @@
           "required": false,
           "type": "0 | 2 | -2 | 1 | -1",
           "values": ["0", "2", "-2", "1", "-1"],
-          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+          "renderedAs": { "kind": "style", "name": "--dn-fade-color" }
         },
         {
           "name": "direction",
@@ -1982,6 +2061,14 @@
             "fade-out-left"
           ],
           "defaultValue": "\"fade-out-bottom\""
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "string",
+          "description": "Sets the gradient's length perpendicular to the selected edge. Accepts CSS sizing values and defaults to 64px.",
+          "defaultValue": "\"64px\"",
+          "renderedAs": { "kind": "style", "name": "--dn-fade-size" }
         },
         { "name": "style", "required": false, "type": "FadeStyle" }
       ],
@@ -2124,6 +2211,14 @@
           "required": false,
           "type": "ChartColor",
           "values": [
+            "destructive",
+            "warning",
+            "success",
+            "red",
+            "yellow",
+            "green",
+            "blue",
+            "purple",
             "chart-1",
             "chart-2",
             "chart-3",
@@ -2216,6 +2311,14 @@
           "required": false,
           "type": "import(\"density-ui/react\").ChartColor",
           "values": [
+            "destructive",
+            "warning",
+            "success",
+            "red",
+            "yellow",
+            "green",
+            "blue",
+            "purple",
             "chart-1",
             "chart-2",
             "chart-3",
@@ -2277,8 +2380,17 @@
         {
           "name": "color",
           "required": false,
-          "type": "\"destructive\" | \"warning\" | \"success\"",
-          "values": ["destructive", "warning", "success"],
+          "type": "\"destructive\" | \"warning\" | \"success\" | \"red\" | \"yellow\" | \"green\" | \"blue\" | \"purple\"",
+          "values": [
+            "destructive",
+            "warning",
+            "success",
+            "red",
+            "yellow",
+            "green",
+            "blue",
+            "purple"
+          ],
           "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
         },
         {
@@ -2379,7 +2491,7 @@
           "name": "items",
           "required": true,
           "type": "LegendItem[]",
-          "description": "Color-label mappings with optional supporting text. Item colors accept Density status colors or chart colors matching meter and chart series."
+          "description": "Color-label mappings with optional supporting text. Item colors accept shared Density colors and chart colors matching meter and chart series."
         },
         {
           "name": "legendStyle",
@@ -2444,6 +2556,14 @@
           "required": false,
           "type": "import(\"density-ui/react\").ChartColor",
           "values": [
+            "destructive",
+            "warning",
+            "success",
+            "red",
+            "yellow",
+            "green",
+            "blue",
+            "purple",
             "chart-1",
             "chart-2",
             "chart-3",
@@ -2677,6 +2797,73 @@
       ]
     },
     {
+      "name": "MapMarker",
+      "props": [
+        {
+          "name": "color",
+          "required": false,
+          "type": "\"destructive\" | \"warning\" | \"success\" | \"red\" | \"yellow\" | \"green\" | \"blue\" | \"purple\"",
+          "values": [
+            "destructive",
+            "warning",
+            "success",
+            "red",
+            "yellow",
+            "green",
+            "blue",
+            "purple"
+          ],
+          "description": "Sets the indicator's Density color."
+        },
+        {
+          "name": "indicatorStyle",
+          "required": false,
+          "type": "MapMarkerIndicatorStyle",
+          "values": ["none", "dot", "swatch"],
+          "defaultValue": "\"dot\"",
+          "description": "Shows a dot by default. Use swatch for a rounded square or none for a centered label alone."
+        },
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | number",
+          "description": "An optional outlined map label. Empty and nullish labels are omitted."
+        },
+        {
+          "name": "labelPosition",
+          "required": false,
+          "type": "MapMarkerLabelPosition",
+          "values": ["top", "left", "right", "bottom"],
+          "defaultValue": "\"top\"",
+          "description": "Places the outlined label above, to the right, below, or to the left of the indicator. Defaults to top. A label without an indicator stays centered.",
+          "renderedAs": {
+            "kind": "attribute",
+            "name": "data-dn-map-marker-label-position"
+          }
+        },
+        {
+          "name": "popover",
+          "required": false,
+          "type": "ReactNode",
+          "description": "Shows content on hover or trigger activation. Supply a label or aria-label to name the trigger."
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "description": "Sets the indicator size. The label uses the next smaller size, with a minimum of 2xs. Inherits the surrounding Density size when omitted."
+        },
+        {
+          "name": "tooltip",
+          "required": false,
+          "type": "ReactNode",
+          "description": "Shows brief text on hover or keyboard focus. Supply a label or aria-label to name the trigger."
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
+    },
+    {
       "name": "MapScale",
       "props": [
         { "name": "className", "required": false, "type": "string" },
@@ -2725,6 +2912,14 @@
       "props": [
         { "name": "children", "required": true, "type": "React.ReactNode" },
         {
+          "name": "gap",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
+          "description": "Sets the space between items and between repeated sequences. Omit to use the inherited size’s gap.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-gap" }
+        },
+        {
           "name": "speed",
           "required": false,
           "type": "number",
@@ -2742,6 +2937,14 @@
           "required": false,
           "type": "ChartColor",
           "values": [
+            "destructive",
+            "warning",
+            "success",
+            "red",
+            "yellow",
+            "green",
+            "blue",
+            "purple",
             "chart-1",
             "chart-2",
             "chart-3",
@@ -2752,7 +2955,7 @@
             "negative",
             "neutral"
           ],
-          "description": "Sets a scalar fill to a theme chart color. Omit to retain the surrounding foreground and emphasis; stacked quantities use per-item colors."
+          "description": "Sets a scalar fill to a chart color or shared Density color. Omit to retain the surrounding foreground and emphasis; stacked quantities use per-item colors."
         },
         {
           "name": "emphasis",
@@ -2766,7 +2969,7 @@
           "name": "items",
           "required": false,
           "type": "import(\"density-ui/react\").MeterItem[]",
-          "description": "Stacked quantities with labels, values, and optional chart colors. Their sum supplies the reading. Invalid amounts count as zero; overflowing totals scale categories proportionally. Mutually exclusive with value, min, and segments."
+          "description": "Stacked quantities with labels, values, and optional chart or shared Density colors. Their sum supplies the reading. Invalid amounts count as zero; overflowing totals scale categories proportionally. Mutually exclusive with value, min, and segments."
         },
         {
           "name": "label",
@@ -2866,6 +3069,14 @@
           "required": false,
           "type": "import(\"density-ui/react\").ChartColor",
           "values": [
+            "destructive",
+            "warning",
+            "success",
+            "red",
+            "yellow",
+            "green",
+            "blue",
+            "purple",
             "chart-1",
             "chart-2",
             "chart-3",
@@ -2876,7 +3087,7 @@
             "negative",
             "neutral"
           ],
-          "description": "Sets a scalar fill to a theme chart color. Omit to retain the surrounding foreground and emphasis; stacked quantities use per-item colors."
+          "description": "Sets a scalar fill to a chart color or shared Density color. Omit to retain the surrounding foreground and emphasis; stacked quantities use per-item colors."
         },
         {
           "name": "emphasis",
@@ -2890,7 +3101,7 @@
           "name": "items",
           "required": false,
           "type": "import(\"density-ui/react\").MeterItem[]",
-          "description": "Stacked quantities with labels, values, and optional chart colors. Their sum supplies the reading. Invalid amounts count as zero; overflowing totals scale categories proportionally. Mutually exclusive with value, min, and segments."
+          "description": "Stacked quantities with labels, values, and optional chart or shared Density colors. Their sum supplies the reading. Invalid amounts count as zero; overflowing totals scale categories proportionally. Mutually exclusive with value, min, and segments."
         },
         {
           "name": "label",
@@ -3566,6 +3777,14 @@
           "required": false,
           "type": "import(\"density-ui/react\").ChartColor",
           "values": [
+            "destructive",
+            "warning",
+            "success",
+            "red",
+            "yellow",
+            "green",
+            "blue",
+            "purple",
             "chart-1",
             "chart-2",
             "chart-3",
@@ -3968,8 +4187,17 @@
         {
           "name": "color",
           "required": false,
-          "type": "\"destructive\" | \"warning\" | \"success\"",
-          "values": ["destructive", "warning", "success"],
+          "type": "\"destructive\" | \"warning\" | \"success\" | \"red\" | \"yellow\" | \"green\" | \"blue\" | \"purple\"",
+          "values": [
+            "destructive",
+            "warning",
+            "success",
+            "red",
+            "yellow",
+            "green",
+            "blue",
+            "purple"
+          ],
           "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
         },
         {
@@ -4139,6 +4367,12 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-row-hover" }
         },
         {
+          "name": "isRowActive",
+          "required": false,
+          "type": "(row: TableRow, index: number) => boolean",
+          "description": "Marks the row for the item currently being viewed. The current row has a theme fill and exposes aria-current."
+        },
+        {
           "name": "padding",
           "required": false,
           "type": "boolean",
@@ -4211,6 +4445,13 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
+          "name": "equalWidth",
+          "required": false,
+          "type": "boolean | { maxWidth: string; }",
+          "defaultValue": "false",
+          "description": "Gives horizontal tabs equal width, capped at 24rem by default or at the supplied maximum width."
+        },
+        {
           "name": "gap",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
@@ -4255,12 +4496,31 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
+          "name": "radius",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\" | \"full\"",
+          "values": [
+            "2xs",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xl",
+            "3xl",
+            "none",
+            "full"
+          ],
+          "description": "Overrides the rounding of each tab surface.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
+        },
+        {
           "name": "scrollable",
           "required": false,
           "type": "boolean",
           "values": ["false", "true"],
-          "defaultValue": "false",
-          "description": "Lets the tab list scroll in its orientation while keeping tab panels outside the scroll area."
+          "defaultValue": "true",
+          "description": "Controls whether the tab list scrolls in its orientation. Defaults to true. Tab panels stay outside the scroll area."
         },
         {
           "name": "size",
@@ -4445,8 +4705,17 @@
         {
           "name": "color",
           "required": false,
-          "type": "\"destructive\" | \"warning\" | \"success\"",
-          "values": ["destructive", "warning", "success"]
+          "type": "\"destructive\" | \"warning\" | \"success\" | \"red\" | \"yellow\" | \"green\" | \"blue\" | \"purple\"",
+          "values": [
+            "destructive",
+            "warning",
+            "success",
+            "red",
+            "yellow",
+            "green",
+            "blue",
+            "purple"
+          ]
         },
         {
           "name": "depth",
@@ -4666,6 +4935,13 @@
       "props": [
         { "name": "content", "required": true, "type": "React.ReactNode" },
         {
+          "name": "hoverDelay",
+          "required": false,
+          "type": "number",
+          "description": "Milliseconds to wait before opening on hover. Keyboard focus opens immediately.",
+          "defaultValue": "600"
+        },
+        {
           "name": "padding",
           "required": false,
           "type": "boolean",
@@ -4714,6 +4990,13 @@
     {
       "name": "Tree",
       "props": [
+        {
+          "name": "activeId",
+          "required": false,
+          "type": "string",
+          "description": "Marks the current or open item independently of selection and keyboard focus.",
+          "renderedAs": { "kind": "attribute", "name": "aria-current" }
+        },
         { "name": "className", "required": false, "type": "string" },
         {
           "name": "emphasis",
@@ -5403,6 +5686,12 @@
     {
       "code": "function-or-object-prop",
       "component": "Tabs",
+      "prop": "equalWidth",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Tabs",
       "prop": "onItemDismiss",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     },
@@ -5522,6 +5811,12 @@
     },
     {
       "code": "function-or-object-prop",
+      "component": "Table",
+      "prop": "isRowActive",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
       "component": "DataTable",
       "prop": "rows",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
@@ -5542,6 +5837,12 @@
       "code": "function-or-object-prop",
       "component": "DataTable",
       "prop": "getRowColor",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "DataTable",
+      "prop": "isRowActive",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     },
     {

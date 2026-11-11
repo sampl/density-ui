@@ -38,6 +38,50 @@ describe("theme validation", () => {
     expect(report.themes).toEqual([{ id: "test", appearances: ["light"] }]);
   });
 
+  it("keeps existing themes valid without named hues and checks supplied overrides", () => {
+    const tokens = values();
+    delete tokens["--dn-color-blue"];
+    delete tokens["--dn-color-purple"];
+    delete tokens["--dn-color-blue-background"];
+    delete tokens["--dn-color-purple-background"];
+    expect(validateTheme(theme(tokens)).findings).toEqual([]);
+
+    tokens["--dn-color-purple"] = "1px";
+    expect(validateTheme(theme(tokens)).findings).toContainEqual(
+      expect.objectContaining({
+        code: "invalid-value",
+        variables: ["--dn-color-purple"],
+      }),
+    );
+  });
+
+  it("validates an optional background in a default mode guarded from named themes", () => {
+    const tokens = values();
+    delete tokens["--dn-color-blue-background"];
+    const scope =
+      ':where([data-dn-color-mode="dark"]:not([data-dn-theme]):not([data-dn-theme] *))';
+    const result = validateTheme(
+      `${theme(tokens, ":root")}\n${theme(tokens, ':where([data-dn-color-mode="dark"])')}\n${theme({ "--dn-color-blue-background": "1px" }, scope)}`,
+    );
+    expect(result.findings).toEqual([
+      expect.objectContaining({
+        appearance: "dark",
+        code: "invalid-value",
+        variables: ["--dn-color-blue-background"],
+      }),
+    ]);
+  });
+
+  it("rejects old semantic theme declarations", () => {
+    const tokens = { ...values(), "--dn-color-destructive": "#ff0000" };
+    expect(validateTheme(theme(tokens)).findings).toContainEqual(
+      expect.objectContaining({
+        code: "unknown-variable",
+        variables: ["--dn-color-destructive"],
+      }),
+    );
+  });
+
   it("accepts optional stripe aliases to signed depth colors", () => {
     const tokens = values();
     tokens["--dn-color-depth-stripe--1"] = "var(--dn-color-depth--2)";

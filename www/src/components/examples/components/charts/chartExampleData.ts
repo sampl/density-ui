@@ -1,3 +1,6 @@
+import { densityColors } from "density-ui/core";
+import type { ChartColor } from "density-ui/react";
+
 export const requestsByPriority = [
   { label: "P0", value: 8 },
   { label: "P1", value: 19 },
@@ -14,3 +17,21 @@ export const releaseRisk = [
   { x: 5, y: 34, label: "Settings" },
   { x: 6, y: 48, label: "Insights" },
 ];
+
+export const chartColorExamples = (
+  [
+    "chart-1",
+    "chart-2",
+    "chart-3",
+    "chart-4",
+    "chart-5",
+    "chart-6",
+    "positive",
+    "negative",
+    "neutral",
+    ...densityColors,
+  ] as const satisfies readonly ChartColor[]
+).map((color) => ({
+  color,
+  label: color[0].toUpperCase() + color.slice(1).replace("-", " "),
+}));

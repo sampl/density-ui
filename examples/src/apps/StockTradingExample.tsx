@@ -43,11 +43,7 @@ const watchListRows = watchList.map(({ symbol, name, price, change }) => {
   const isGain = change.startsWith("+");
 
   return {
-    symbol: (
-      <Text aria-current={symbol === asterLabs.symbol ? true : undefined}>
-        {symbol}
-      </Text>
-    ),
+    symbol: <Text>{symbol}</Text>,
     company: <Text>{name}</Text>,
     price: <Stat monospace size="sm" value={price} />,
     trend: (
@@ -122,7 +118,7 @@ function MarketNews() {
       gap="none"
       className="stock-trading-widgets"
     >
-      <View border="border" depth={1} padding={false} scroll>
+      <View border="border" depth={1} padding={false}>
         <Table
           columns={marketNewsColumns}
           rows={marketNewsRows}
@@ -153,6 +149,7 @@ function MarketNews() {
         <Fade
           depth={1}
           direction="fade-out-bottom"
+          size="7rem"
           className="stock-trading-article-fade"
         >
           <Button type="button" emphasis="secondary" size="sm">
@@ -214,6 +211,7 @@ export default function StockTradingExample() {
         <Marquee
           aria-label="Stock ticker"
           className="stock-trading-ticker"
+          gap="3xl"
           speed={40}
         >
           {watchList.map(({ symbol, price, change }) => (
@@ -296,17 +294,19 @@ export default function StockTradingExample() {
           depth={1}
           padding={false}
           role="complementary"
-          scroll
         >
-          <View className="stock-trading-watch-list-content" padding>
-            <Table
-              columns={watchListColumns}
-              rows={watchListRows}
-              size="sm"
-              dividers
-              hover={true}
-            />
-          </View>
+          <Table
+            className="stock-trading-watch-list-content"
+            columns={watchListColumns}
+            rows={watchListRows}
+            isRowActive={(_, index) =>
+              watchList[index].symbol === asterLabs.symbol
+            }
+            size="sm"
+            dividers
+            hover
+            padding
+          />
         </View>
         <ExampleResizeRail
           label="Resize watch list"

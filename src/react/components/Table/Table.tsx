@@ -40,6 +40,7 @@ export type TableProps = {
   columns: TableColumn[];
   rows: TableRow[];
   getRowColor?: (row: TableRow, index: number) => DensityColor | undefined;
+  isRowActive?: (row: TableRow, index: number) => boolean;
   size?: TableSize;
   emphasis?: TableEmphasis;
   padding?: TablePadding;
@@ -57,6 +58,7 @@ export function Table({
   columns,
   rows,
   getRowColor,
+  isRowActive,
   size,
   emphasis,
   padding = false,
@@ -82,10 +84,7 @@ export function Table({
       data-dn-radius="sm"
       style={style}
     >
-      <ScrollArea
-        orientation="horizontal"
-        scrollbarVisibility={scrollbarVisibility}
-      >
+      <ScrollArea orientation="both" scrollbarVisibility={scrollbarVisibility}>
         <table
           className="dn-base-ui-table"
           data-dn-size={size}
@@ -109,7 +108,11 @@ export function Table({
             {rows.map((row, rowIndex) => (
               // No row id in this pass (sorting and selection are deferred), so
               // array index is a stable-enough React key.
-              <tr key={rowIndex} data-dn-color={getRowColor?.(row, rowIndex)}>
+              <tr
+                key={rowIndex}
+                aria-current={isRowActive?.(row, rowIndex) || undefined}
+                data-dn-color={getRowColor?.(row, rowIndex)}
+              >
                 {columns.map((column) => {
                   const cell = row[column.key];
                   const cellItem = asTableCellItem(cell);

@@ -933,13 +933,7 @@ export default function EmployeeDirectoryExample() {
       header: "Employee",
       accessor: (employee) => employee.name,
       cell: (employee) => (
-        <View
-          orientation="horizontal"
-          padding={false}
-          gap="sm"
-          align="center"
-          aria-current={employee.id === profile.id ? "true" : undefined}
-        >
+        <View orientation="horizontal" padding={false} gap="sm" align="center">
           <Avatar
             alt={employee.name}
             src={portraitsByEmployeeId.get(employee.id)?.src}
@@ -1268,6 +1262,7 @@ export default function EmployeeDirectoryExample() {
             columns={columns}
             cellPadding="sm"
             getRowId={(employee) => employee.id}
+            isRowActive={(employee) => employee.id === profile.id}
             selectedRowIds={selectedRowIds}
             onSelectedRowIdsChange={setSelectedRowIds}
             hover

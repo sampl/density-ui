@@ -44,6 +44,15 @@ test("paints the IDE shell and chrome on the same base surface", () => {
   ).toBe("-2");
 });
 
+test("exposes the diagnostic counts with their meanings", () => {
+  render(<IdeExample />);
+
+  const statusBar = within(screen.getByLabelText("IDE status"));
+  expect(
+    statusBar.getByRole("img", { name: "0 errors and 5 warnings" }),
+  ).toBeTruthy();
+});
+
 test("paints the editor and breadcrumb on the same inset surface", () => {
   render(<IdeExample />);
 
@@ -177,6 +186,33 @@ test("editor buffers stay open with a breadcrumb for the fixed active file", asy
   expect(
     within(breadcrumb).getByText("IdeExample.tsx").getAttribute("aria-current"),
   ).toBe("page");
+
+  const files = within(screen.getByRole("treegrid", { name: "Files" }));
+  const openFile = files.getByRole("row", { name: "IdeExample.tsx" });
+  const otherFile = files.getByRole("row", { name: "examples.astro" });
+  expect(openFile.getAttribute("aria-current")).toBe("true");
+  await user.click(otherFile);
+  expect(otherFile.getAttribute("aria-selected")).toBe("true");
+  expect(otherFile.hasAttribute("aria-current")).toBe(false);
+  expect(openFile.getAttribute("aria-selected")).toBe("false");
+  expect(openFile.getAttribute("aria-current")).toBe("true");
+});
+
+test("shows checked staging controls for staged files only", () => {
+  render(<IdeExample />);
+
+  const changes = screen.getByRole("button", { name: "Changes" });
+  const changesPanel = within(
+    document.getElementById(changes.getAttribute("aria-controls")!)!,
+  );
+
+  expect(
+    changesPanel.getAllByRole("checkbox", { checked: true, name: /^Unstage / }),
+  ).toHaveLength(8);
+  expect(
+    changesPanel.getAllByRole("checkbox", { checked: false, name: /^Stage / }),
+  ).toHaveLength(7);
+  expect(changesPanel.getAllByRole("checkbox")).toHaveLength(15);
 });
 
 test("the IDE reuses file-type icons across the workspace", () => {

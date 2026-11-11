@@ -38,6 +38,7 @@ export type TreeItem = {
 export type TreeProps = {
   "aria-label": string;
   items: TreeItem[];
+  activeId?: string;
   selectedId?: string;
   expandedIds?: string[];
   onSelectedIdChange?: (selectedId: string | undefined) => void;
@@ -73,6 +74,7 @@ function isInteractiveTarget(target: EventTarget | null) {
 
 function TreeRows(props: {
   items: TreeItem[];
+  activeId?: string;
   expandedIds: string[];
   onExpandedIdsChange?: (expandedIds: string[]) => void;
   rowStyle?: React.CSSProperties;
@@ -84,6 +86,7 @@ function TreeRows(props: {
 }) {
   const {
     items,
+    activeId,
     expandedIds,
     onExpandedIdsChange,
     rowStyle,
@@ -119,6 +122,12 @@ function TreeRows(props: {
         textValue={typeof item.label === "string" ? item.label : item.id}
         isDisabled={item.disabled}
         hasChildItems={hasChildren}
+        // React Aria filters aria-current from TreeItem's forwarded props.
+        render={
+          item.id === activeId
+            ? (rowProps) => <div {...rowProps} aria-current="true" />
+            : undefined
+        }
         className="dn-base-ui-tree-item"
       >
         <TreeItemContent>
@@ -202,6 +211,7 @@ function TreeRows(props: {
         {hasChildren ? (
           <TreeRows
             items={item.children ?? []}
+            activeId={activeId}
             expandedIds={expandedIds}
             onExpandedIdsChange={onExpandedIdsChange}
             rowStyle={rowStyle}
@@ -221,6 +231,7 @@ export const Tree = React.forwardRef<HTMLDivElement, TreeProps>(
   (props, ref) => {
     const {
       items,
+      activeId,
       selectedId,
       expandedIds = [],
       onSelectedIdChange,
@@ -266,6 +277,7 @@ export const Tree = React.forwardRef<HTMLDivElement, TreeProps>(
       >
         <TreeRows
           items={items}
+          activeId={activeId}
           expandedIds={expandedIds}
           onExpandedIdsChange={onExpandedIdsChange}
           rowStyle={rowStyle}

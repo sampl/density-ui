@@ -30,9 +30,15 @@ export type PopoverProps = React.ComponentPropsWithoutRef<
   depth?: DensityDepth;
 };
 
-export const Popover = (props: PopoverProps) => {
+export const Popover = (props: PopoverProps) => <PopoverOverlay {...props} />;
+
+export const PopoverOverlay = (
+  props: PopoverProps & { openOnHover?: boolean; popupLabel?: string },
+) => {
   const {
     trigger,
+    openOnHover,
+    popupLabel,
     title,
     subtitle,
     children,
@@ -48,11 +54,13 @@ export const Popover = (props: PopoverProps) => {
     <BasePopover.Root {...rootProps}>
       <BasePopover.Trigger
         nativeButton={trigger.type === "button"}
+        openOnHover={openOnHover}
         render={trigger}
       />
       <BasePopover.Portal>
         <BasePopover.Positioner className="dn-base-ui-popover-positioner">
           <BasePopover.Popup
+            aria-label={popupLabel}
             className="dn-base-ui-popover-popup dn-overlay-motion dn-overlay-motion-anchored"
             data-dn-depth={depth}
             data-dn-padding={padding ? undefined : "false"}

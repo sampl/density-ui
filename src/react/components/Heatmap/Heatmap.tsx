@@ -32,7 +32,7 @@ export type HeatmapDatum = {
   value: number;
   label?: string;
   /** Overrides the chart color with a palette color or the theme warning color. */
-  color?: ChartColor | "warning";
+  color?: ChartColor;
 };
 
 export type HeatmapProps = ChartProps & {

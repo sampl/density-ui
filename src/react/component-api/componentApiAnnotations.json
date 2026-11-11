@@ -215,8 +215,8 @@
   "Avatar": {
     "props": {
       "color": {
-        "description": "Density status color (destructive, warning, or success) or CSS color for the ring around the image or fallback initials.",
-        "renderedAs": { "kind": "style", "name": "border-color" }
+        "description": "Uses the Density color’s foreground for the ring around the image or fallback initials.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
       },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
     },
@@ -675,7 +675,7 @@
   "Legend": {
     "props": {
       "items": {
-        "description": "Color-label mappings with optional supporting text. Item colors accept Density status colors or chart colors matching meter and chart series."
+        "description": "Color-label mappings with optional supporting text. Item colors accept shared Density colors and chart colors matching meter and chart series."
       },
       "orientation": {
         "renderedAs": {
@@ -731,6 +731,35 @@
       }
     }
   },
+  "MapMarker": {
+    "props": {
+      "color": {
+        "description": "Sets the indicator's Density color."
+      },
+      "size": {
+        "description": "Sets the indicator size. The label uses the next smaller size, with a minimum of 2xs. Inherits the surrounding Density size when omitted."
+      },
+      "indicatorStyle": {
+        "description": "Shows a dot by default. Use swatch for a rounded square or none for a centered label alone."
+      },
+      "label": {
+        "description": "An optional outlined map label. Empty and nullish labels are omitted."
+      },
+      "labelPosition": {
+        "description": "Places the outlined label above, to the right, below, or to the left of the indicator. Defaults to top. A label without an indicator stays centered.",
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-map-marker-label-position"
+        }
+      },
+      "tooltip": {
+        "description": "Shows brief text on hover or keyboard focus. Supply a label or aria-label to name the trigger."
+      },
+      "popover": {
+        "description": "Shows content on hover or trigger activation. Supply a label or aria-label to name the trigger."
+      }
+    }
+  },
   "MapScale": {
     "props": {
       "emphasis": {
@@ -779,7 +808,12 @@
   "Fade": {
     "props": {
       "depth": {
-        "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+        "renderedAs": { "kind": "style", "name": "--dn-fade-color" }
+      },
+      "size": {
+        "description": "Sets the gradient's length perpendicular to the selected edge. Accepts CSS sizing values and defaults to 64px.",
+        "defaultValue": "\"64px\"",
+        "renderedAs": { "kind": "style", "name": "--dn-fade-size" }
       }
     },
     "requirements": { "props": { "depth": ["renderedAs"] } }
@@ -955,10 +989,12 @@
   },
   "Popover": {
     "props": {
+      "dismissable": { "defaultValue": "false" },
       "depth": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
       },
       "padding": {
+        "defaultValue": "true",
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
@@ -1008,10 +1044,18 @@
       }
     ]
   },
+  "Marquee": {
+    "props": {
+      "gap": {
+        "description": "Sets the space between items and between repeated sequences. Omit to use the inherited size’s gap.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-gap" }
+      }
+    }
+  },
   "MeterLinear": {
     "props": {
       "color": {
-        "description": "Sets a scalar fill to a theme chart color. Omit to retain the surrounding foreground and emphasis; stacked quantities use per-item colors."
+        "description": "Sets a scalar fill to a chart color or shared Density color. Omit to retain the surrounding foreground and emphasis; stacked quantities use per-item colors."
       },
       "emphasis": {
         "description": "Applies the Density emphasis to the scalar fill.",
@@ -1043,7 +1087,7 @@
         "defaultValue": "100"
       },
       "items": {
-        "description": "Stacked quantities with labels, values, and optional chart colors. Their sum supplies the reading. Invalid amounts count as zero; overflowing totals scale categories proportionally. Mutually exclusive with value, min, and segments."
+        "description": "Stacked quantities with labels, values, and optional chart or shared Density colors. Their sum supplies the reading. Invalid amounts count as zero; overflowing totals scale categories proportionally. Mutually exclusive with value, min, and segments."
       },
       "segments": {
         "description": "A positive integer splits a scalar track into equal blocks, including proportional fill of the last block. Omit for continuous fill."
@@ -1074,7 +1118,7 @@
   "MeterRadial": {
     "props": {
       "color": {
-        "description": "Sets a scalar fill to a theme chart color. Omit to retain the surrounding foreground and emphasis; stacked quantities use per-item colors."
+        "description": "Sets a scalar fill to a chart color or shared Density color. Omit to retain the surrounding foreground and emphasis; stacked quantities use per-item colors."
       },
       "emphasis": {
         "description": "Applies the Density emphasis to the scalar fill.",
@@ -1106,7 +1150,7 @@
         "defaultValue": "100"
       },
       "items": {
-        "description": "Stacked quantities with labels, values, and optional chart colors. Their sum supplies the reading. Invalid amounts count as zero; overflowing totals scale categories proportionally. Mutually exclusive with value, min, and segments."
+        "description": "Stacked quantities with labels, values, and optional chart or shared Density colors. Their sum supplies the reading. Invalid amounts count as zero; overflowing totals scale categories proportionally. Mutually exclusive with value, min, and segments."
       },
       "segments": {
         "description": "A positive integer splits a scalar arc into equal blocks, including proportional fill of the last block. Omit for continuous fill."
@@ -1382,6 +1426,9 @@
       "hover": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-row-hover" }
       },
+      "isRowActive": {
+        "description": "Marks the row for the item currently being viewed. The current row has a theme fill and exposes aria-current."
+      },
       "padding": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       },
@@ -1424,6 +1471,9 @@
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
+      "equalWidth": {
+        "description": "Gives horizontal tabs equal width, capped at 24rem by default or at the supplied maximum width."
+      },
       "gap": { "renderedAs": { "kind": "attribute", "name": "data-dn-gap" } },
       "orientation": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
@@ -1431,8 +1481,12 @@
       "padding": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       },
+      "radius": {
+        "description": "Overrides the rounding of each tab surface.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
+      },
       "scrollable": {
-        "description": "Lets the tab list scroll in its orientation while keeping tab panels outside the scroll area."
+        "description": "Controls whether the tab list scrolls in its orientation. Defaults to true. Tab panels stay outside the scroll area."
       },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
     },
@@ -1599,6 +1653,10 @@
   },
   "Tooltip": {
     "props": {
+      "hoverDelay": {
+        "description": "Milliseconds to wait before opening on hover. Keyboard focus opens immediately.",
+        "defaultValue": "600"
+      },
       "radius": {
         "description": "Applies the Density corner radius; defaults to small.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
@@ -1621,6 +1679,10 @@
   },
   "Tree": {
     "props": {
+      "activeId": {
+        "description": "Marks the current or open item independently of selection and keyboard focus.",
+        "renderedAs": { "kind": "attribute", "name": "aria-current" }
+      },
       "emphasis": {
         "description": "Sets row emphasis; defaults to primary.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
@@ -1960,6 +2022,14 @@
     ]
   },
   "BarChart": {
+    "props": {
+      "color": {
+        "description": "Sets the default bar color. Uses the first chart color in the active theme when omitted. A data item can override its own color."
+      },
+      "data": {
+        "description": "Provides one labeled value per bar, optionally with a chart color or shared Density color."
+      }
+    },
     "relatedComponents": [
       {
         "component": "Histogram",
@@ -2226,6 +2296,9 @@
       },
       "getRowColor": {
         "description": "Applies semantic row background and foreground. An explicit cell color overrides the row and diagnostics remain visible on hover and zebra stripes."
+      },
+      "isRowActive": {
+        "description": "Marks the row for the original record currently being viewed. Current row state is independent of checkbox selection."
       },
       "selectedRowIds": {
         "description": "Caller-owned selected IDs. Selection persists across sorting and pagination; the header checkbox selects all supplied rows across pages."

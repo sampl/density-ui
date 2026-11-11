@@ -24,7 +24,7 @@ function FadePreview({
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
         tempor incididunt ut labore et dolore magna aliqua.
       </Text>
-      <Fade depth={depth} style={{ "--dn-fade-size": "70%" }} />
+      <Fade depth={depth} size="70%" />
     </View>
   );
 }

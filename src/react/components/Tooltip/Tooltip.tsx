@@ -11,6 +11,7 @@ export type TooltipProps = React.ComponentPropsWithoutRef<
   typeof BaseTooltip.Root
 > & {
   content: React.ReactNode;
+  hoverDelay?: number;
   trigger: React.ReactElement;
   padding?: TooltipPadding;
   radius?: TooltipRadius;
@@ -20,6 +21,7 @@ export const Tooltip = (props: TooltipProps) => {
   const {
     trigger,
     content,
+    hoverDelay,
     padding = true,
     radius = "sm",
     ...rootProps
@@ -28,7 +30,7 @@ export const Tooltip = (props: TooltipProps) => {
   return (
     <BaseTooltip.Provider>
       <BaseTooltip.Root {...rootProps}>
-        <BaseTooltip.Trigger render={trigger} />
+        <BaseTooltip.Trigger render={trigger} delay={hoverDelay} />
         <BaseTooltip.Portal>
           <BaseTooltip.Positioner className="dn-base-ui-tooltip-positioner">
             <BaseTooltip.Popup

@@ -28,7 +28,6 @@ type DocumentedProp = {
   declaredDefault?: string;
 };
 
-const buttonColors = ["destructive", "warning", "success"] as const;
 const buttonTreatments = [
   { appearance: "filled", emphasis: "primary" },
   { appearance: "filled", emphasis: "secondary" },
@@ -246,6 +245,11 @@ const textContentSamples: Record<
   },
 };
 
+const overflowTabItems = Array.from({ length: 12 }, (_, index) => ({
+  id: String(index + 1),
+  label: `Document ${index + 1}`,
+}));
+
 function getTextContentRow(id: string): ComponentPreviewVariantRow | undefined {
   const sample = textContentSamples[id];
   if (!sample) return;
@@ -297,6 +301,57 @@ export function getComponentPreviewVariantRows(
   const rows: ComponentPreviewVariantRow[] = [
     { label: "Default", values: [{ label: "Default", props: {} }] },
   ];
+  if (id === "fade")
+    rows.push({
+      label: "size",
+      values: [
+        { label: "24 px", props: { size: "24px" } },
+        { label: "64 px (default)", props: {} },
+        { label: "112 px", props: { size: "112px" } },
+      ],
+    });
+  if (id === "tooltip")
+    rows.push({
+      label: "hoverDelay",
+      values: [150, 600, 1200].map((delay) => ({
+        label: delay === 600 ? "600 ms (default)" : `${delay} ms`,
+        props: {
+          hoverDelay: delay === 600 ? undefined : delay,
+          trigger: <Button>Hover for {delay} ms</Button>,
+        },
+      })),
+    });
+  if (id === "tabs")
+    rows.push({
+      label: "Overflow",
+      values: [
+        {
+          label: "Horizontal overflow",
+          props: {
+            "aria-label": "Horizontal overflow",
+            items: overflowTabItems,
+            value: "1",
+            tabStyle: "well",
+            appearance: "filled",
+            emphasis: "secondary",
+            style: { width: "16rem", maxWidth: "100%" },
+          },
+        },
+        {
+          label: "Vertical overflow",
+          props: {
+            "aria-label": "Vertical overflow",
+            items: overflowTabItems,
+            value: "1",
+            tabStyle: "well",
+            appearance: "filled",
+            emphasis: "secondary",
+            orientation: "vertical",
+            style: { width: "10rem", height: "8rem", maxWidth: "100%" },
+          },
+        },
+      ],
+    });
   if (id === "button")
     rows.push(
       {
@@ -454,7 +509,7 @@ export function getComponentPreviewVariantRows(
       },
       {
         label: "Action colors",
-        values: buttonColors.map((color) => ({
+        values: densityColors.map((color) => ({
           label: color,
           props: {
             children: (
@@ -582,19 +637,19 @@ export function getComponentPreviewVariantRows(
         ],
       },
       {
-        label: "Custom border color",
+        label: "Ring spacing",
         values: (["md", "lg"] as const).map((size) => ({
           label:
             size === "md" ? "Medium, flush ring" : "Large, ring with a gap",
           props: {
             size,
             src: "/avatar.webp",
-            color: "var(--dn-color-chart-series-1)",
+            color: "blue",
           },
         })),
       },
       {
-        label: "Semantic border color",
+        label: "color",
         values: densityColors.map((color) => ({
           label: color[0].toUpperCase() + color.slice(1),
           props: { color },
@@ -1160,7 +1215,7 @@ export function getComponentPreviewVariantRows(
   if (id === "button")
     rows.push({
       label: "color",
-      values: buttonColors.flatMap((color) =>
+      values: densityColors.flatMap((color) =>
         buttonTreatments
           .filter(({ appearance }) => appearance !== "ghost")
           .map(({ appearance, emphasis }) => ({
