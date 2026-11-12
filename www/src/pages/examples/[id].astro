@@ -1,4 +1,5 @@
 ---
+// cspell:ignore Trolove Geograph Jezero MSSS
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
 import Breadcrumb from "@/components/website/Breadcrumb.astro";
 import CardLink from "@/components/website/CardLink.astro";
@@ -58,6 +59,36 @@ const otherExamples = examples.filter(
               Compare to: {example.comparators.join(", ")}
             </p>
           ) : null
+        }
+        {
+          example.id === "agriculture-planting" && (
+            <p class="www-eyebrow">
+              The forward and side camera views use generated stills.
+              The rear camera shows{" "}
+              <a href="https://commons.wikimedia.org/wiki/File:Drilling_Wheat_-_geograph.org.uk_-_1010100.jpg">
+                Drilling Wheat
+              </a>
+              {" "}by Michael Trolove, from Geograph via Wikimedia Commons
+              (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>).
+            </p>
+          )
+        }
+        {
+          example.id === "mars-rover" && (
+            <p class="www-eyebrow">
+              Mars imagery from NASA/JPL-Caltech includes the{" "}
+              <a href="https://www.jpl.nasa.gov/images/pia26379-tracks-tell-tale-of-perseverances-crater-rim-climb/">navigation camera view</a>
+              {" "}and{" "}
+              <a href="https://science.nasa.gov/photojournal/perseverance-hazcam-first-drive/">hazard camera view</a>.
+              The{" "}
+              <a href="https://www.jpl.nasa.gov/images/pia26344-perseverances-selfie-with-cheyava-falls/">rover selfie</a>
+              {" "}and{" "}
+              <a href="https://science.nasa.gov/photojournal/zooming-in-on-perseverance-rovers-kenmore-abrasion-patch/">rock detail</a>
+              {" "}are credited to NASA/JPL-Caltech/MSSS. The{" "}
+              <a href="https://science.nasa.gov/photojournal/jezero-crater-mars-2020s-landing-site/">Jezero crater map</a>
+              {" "}is credited to NASA/JPL-Caltech/MSSS/JHU-APL.
+            </p>
+          )
         }
       </section>
 

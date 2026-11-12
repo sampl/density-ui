@@ -1,4 +1,4 @@
-// cspell:ignore Singulation Downforce naip FieldSAFE fieldsafe
+// cspell:ignore Singulation Downforce naip
 import { useId, useState } from "react";
 import {
   Badge,
@@ -8,7 +8,6 @@ import {
   Canvas,
   CanvasOverlay,
   Heading,
-  Indicator,
   MapCompass,
   MapLocationDot,
   MapScale,
@@ -23,19 +22,20 @@ import {
 } from "density-ui/react";
 import {
   ArrowLeft,
-  ArrowUp,
+  CircleArrowUp,
   Crosshair,
   ExternalLink,
   Layers,
   Maximize2,
+  Navigation,
   Satellite,
   Settings2,
-  Sprout,
   TriangleAlert,
 } from "lucide-react";
 import PlantingTractor3D from "./PlantingTractor3D";
-import forwardCameraArchive from "../assets/agriculture/fieldsafe-camera-archive.jpg?url";
+import forwardFieldCamera from "../assets/agriculture/forward-field-camera.jpg?url";
 import rearPlanterCamera from "../assets/agriculture/rear-planter-camera.jpg?url";
+import sidePlanterCamera from "../assets/agriculture/side-planter-camera.jpg?url";
 import fieldAerial from "../assets/agriculture/field-naip.jpg?url";
 import "./agriculture-planting.css";
 import "./example-app-root.css";
@@ -165,25 +165,11 @@ function PlantingMap() {
         />
       </g>
       <g className="planting-map-labels">
-        <text x="356" y="334">
-          North field
-        </text>
-        <text x="356" y="358" className="planting-map-subtitle">
-          80.0 ac · Corn
-        </text>
         <text x="538" y="315" textAnchor="middle">
           A
         </text>
         <text x="538" y="645" textAnchor="middle">
           B
-        </text>
-        <text
-          x="725"
-          y="450"
-          textAnchor="middle"
-          className="planting-map-subtitle"
-        >
-          Next pass
         </text>
         <text
           x="210"
@@ -264,19 +250,10 @@ function PlantingReadings() {
       <View
         depth={0}
         role="group"
-        aria-label="Planting"
+        aria-label="Field progress"
         border="border"
         gap="lg"
       >
-        <Heading
-          padding={false}
-          title={<h2>Planting</h2>}
-          childrenEnd={
-            <Badge emphasis="secondary" size="md" childrenStart={<Sprout />}>
-              Corn
-            </Badge>
-          }
-        />
         <View
           padding={false}
           orientation="horizontal"
@@ -571,7 +548,7 @@ function PlantingSidebar() {
         aria-label="Planting sidebar"
         value={activeTab}
         onValueChange={setActiveTab}
-        tabStyle="underline"
+        tabStyle="button"
         size="xl"
         padding={false}
         gap="none"
@@ -612,6 +589,8 @@ function PlantingSidebar() {
 }
 
 export default function AgriculturePlantingExample() {
+  const [autoSteerEngaged, setAutoSteerEngaged] = useState(true);
+
   return (
     <View
       aria-label="Planting console example"
@@ -643,9 +622,19 @@ export default function AgriculturePlantingExample() {
             <ArrowLeft size={24} />
           </Button>
           <View padding={false} gap="xs">
-            <Text size="xl" title>
-              North field
-            </Text>
+            <View
+              orientation="horizontal"
+              align="baseline"
+              padding={false}
+              gap="xl"
+            >
+              <Text size="xl" title>
+                North field
+              </Text>
+              <Text size="sm" emphasis="secondary">
+                80.0 ac · Corn
+              </Text>
+            </View>
             <Text size="sm" emphasis="secondary">
               Cedar Creek Farm · Spring planting
             </Text>
@@ -666,10 +655,8 @@ export default function AgriculturePlantingExample() {
           >
             RTK fixed
           </Badge>
-          <Text size="lg">
-            <time dateTime="10:42" className="planting-clock">
-              10:42 AM
-            </time>
+          <Text size="lg" fontFamily="mono" wrap={false}>
+            <time dateTime="10:42">10:42 AM</time>
           </Text>
           <Button
             square
@@ -710,7 +697,11 @@ export default function AgriculturePlantingExample() {
                     align="center"
                     gap="lg"
                   >
-                    <ArrowUp size={28} aria-hidden="true" />
+                    <CircleArrowUp
+                      size={28}
+                      aria-hidden="true"
+                      transform={`rotate(${passHeading})`}
+                    />
                     <View padding={false} gap="xs">
                       <Text title size="lg">
                         Pass 09 / 16
@@ -719,13 +710,6 @@ export default function AgriculturePlantingExample() {
                         A–B straight · Heading{" "}
                         {String(passHeading).padStart(3, "0")}°
                       </Text>
-                      <Stat
-                        value="0.8"
-                        unit="in"
-                        label="Right of line"
-                        size="lg"
-                        monospace
-                      />
                     </View>
                   </View>
                 </CanvasOverlay>
@@ -756,16 +740,28 @@ export default function AgriculturePlantingExample() {
                     orientation="vertical"
                     monospace
                   />
-                  <Badge
-                    color="success"
-                    emphasis="secondary"
-                    size="lg"
-                    childrenStart={<Indicator color="success" size="sm" />}
-                  >
-                    Guidance engaged
-                  </Badge>
                 </CanvasOverlay>
-                <CanvasOverlay position="bottom-left" surface="transparent">
+                <CanvasOverlay position="bottom-left" padding>
+                  <Button
+                    aria-pressed={autoSteerEngaged}
+                    selected={autoSteerEngaged}
+                    color={autoSteerEngaged ? "green" : "yellow"}
+                    appearance="filled"
+                    onClick={() => setAutoSteerEngaged((engaged) => !engaged)}
+                    size="lg"
+                  >
+                    <Navigation size={18} aria-hidden="true" />
+                    Auto steer
+                  </Button>
+                  <Stat
+                    value="0.8"
+                    unit="in"
+                    label="Right of line"
+                    size="lg"
+                    monospace
+                  />
+                </CanvasOverlay>
+                <CanvasOverlay position="bottom" surface="transparent">
                   <MapScale metersPerPixel={0.65} units="imperial" size="lg" />
                 </CanvasOverlay>
                 <CanvasOverlay position="bottom-right" padding>
@@ -800,14 +796,14 @@ export default function AgriculturePlantingExample() {
             padding={false}
             gap="xl"
             layout="grid"
-            columns={2}
+            columns={3}
             aria-label="Camera previews"
           >
             <CameraPreview
               image={
                 <img
-                  src={forwardCameraArchive}
-                  alt="FieldSAFE tractor-camera archive, mowing safety test"
+                  src={forwardFieldCamera}
+                  alt="View from a tractor cab looking across a furrowed field"
                 />
               }
               title="Forward field"
@@ -825,6 +821,17 @@ export default function AgriculturePlantingExample() {
               zoomOnHover
               childrenEnd={<CameraExpandButton label="Expand rear planter" />}
             />
+            <CameraPreview
+              image={
+                <img
+                  src={sidePlanterCamera}
+                  alt="Side view of red planter row units beside a furrowed field"
+                />
+              }
+              title="Side planter"
+              zoomOnHover
+              childrenEnd={<CameraExpandButton label="Expand side planter" />}
+            />
           </View>
         </View>
         <PlantingSidebar />
@@ -837,7 +844,6 @@ export default function AgriculturePlantingExample() {
         size="lg"
         flex="fixed"
         className="planting-row-strip"
-        scroll
       >
         <View
           role="list"
@@ -845,7 +851,7 @@ export default function AgriculturePlantingExample() {
           layout="grid"
           columns={16}
           padding={false}
-          gap="sm"
+          gap="xl"
         >
           {rowUnits.map((row) => (
             <View

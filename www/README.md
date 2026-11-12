@@ -31,7 +31,7 @@ It is not the internal component-preview dashboard.
 - **Homepage** (`/`) points to the interactive Trading terminal showcase with a reusable arrow and label. The Trading terminal also appears as a regular card in the example grid. The showcase omits debug and light/dark toggles.
 - **Contact** (`/contact/`) is the contact page.
 - **Pricing** (`/pricing/`) has Open source, Startup, and Enterprise tiers kept in sync with the Density presentations, plus an FAQ section built with `FaqAccordion` (`src/components/website/FaqAccordion.tsx`), a marketing-styled accordion built directly on `@base-ui/react` rather than the `density-ui/react` package's dense-UI `Accordion`.
-- **Examples** (`/examples/`) lists compact IDE, trading terminal, AI chat, and metrics dashboard patterns. The index uses large application demos without debug or light/dark toggles.
+- **Examples** (`/examples/`) lists compact IDE, trading terminal, AI chat, metrics dashboard, and Kanban board patterns. The index uses large application demos without debug or light/dark toggles.
 - **Documentation** (`/docs/`) has Introduction, Tools, Components, and Advanced navigation, including a mobile current-page drawer with text filtering and a Cmd/Ctrl-K title-and-summary search palette from the shared header. Docs pages use link cards with optional embedded media, subtitles, body text, and icons for component previews and introduction links; previous/next navigation uses compact chevron links.
 - **Introduction** (`/docs/`) is a short documentation landing page with links to What's in the box, Key concepts, Installation, and Configuration, in that order.
 - **What's in the box** (`/docs/introduction/whats-in-the-box/`) explains the component library, AI tooling, advanced Density core, and full app examples, with a link to the examples gallery and an embedded Trading terminal.
@@ -83,7 +83,7 @@ It is not the internal component-preview dashboard.
 - Accordion, Heading, Alert, Toast, and List slot examples show the same trailing content with and without leading icons, in both the gallery and copyable documentation examples.
 - `examples` and the `density-ui/react` preview are internal development dashboards, not public destinations.
 
-- Full app examples can be marked as secret in the examples registry. Public examples include the design editor, web browser, database administration, content dashboard, home automation, company wiki, and employee directory.
+- Full app examples can be marked as secret in the examples registry. Public examples include the design editor, web browser, database administration, content dashboard, home automation, company wiki, employee directory, Planting console, Mars rover, Transit operations, and Election night.
 - Secret examples stay out of public navigation, the carousel, the examples index, and generated detail routes and appear in the internal examples browser’s Secret group.
 
 - Full app examples use the public `density-ui/react` chart, timeline, content, badge, and text components so their data displays, activity streams, rich text previews, and status labels share the same responsive, accessible, theme-aware behavior as component documentation.
@@ -101,6 +101,7 @@ It is not the internal component-preview dashboard.
 - The website appearance setting leaves examples in their own color mode. Example appearance controls continue to work independently.
 - Preview toolbar controls share a consistent height, with space before the demo. Debug and color mode form a joined pair. The native theme picker shows a palette icon and an inset chevron. Individual example pages have a primary “Copy code” link with a copy icon in the toolbar. It currently opens Contact.
 - Individual example pages show comparable product names as plain text below the caption, prefixed with “Compare to:”. The names come from the shared example descriptions and render in the initial HTML; cards omit this line.
+- The Planting console detail page identifies its generated stills and credits the rear camera photo with source and license links. The Mars rover detail page credits its five archived images and links to their sources.
 - Component docs examples keep their natural size.
 - Preview content can shrink to its mobile container; wide tables scroll within the example instead of widening the page.
 - Shared previews form a boundary for article styling: headings, links, lists, and tables inside a preview keep Density presentation while theme and size contexts still inherit.

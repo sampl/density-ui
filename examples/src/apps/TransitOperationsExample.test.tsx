@@ -17,13 +17,11 @@ if (!Element.prototype.getAnimations) {
   Element.prototype.getAnimations = () => [];
 }
 
-test("transit operations stays private and shows multiple trains with matching selected details", () => {
+test("the public transit example shows the same trains in the table and map", () => {
   const example = getExampleById("transit-operations");
-  expect(example?.secret).toBe(true);
-  expect(getPublicExampleById("transit-operations")).toBeUndefined();
-  expect(publicExamples.some(({ id }) => id === "transit-operations")).toBe(
-    false,
-  );
+  expect(example?.component).toBe(TransitOperationsExample);
+  expect(getPublicExampleById("transit-operations")).toBe(example);
+  expect(publicExamples).toContain(example);
   render(<TransitOperationsExample />);
   const monitor = within(screen.getByLabelText("Train status table"));
   const rows = monitor.getAllByRole("row");
@@ -40,10 +38,8 @@ test("transit operations stays private and shows multiple trains with matching s
       .closest("[aria-current]")
       ?.getAttribute("aria-current"),
   ).toBe("true");
-  const selected = within(screen.getByLabelText("Selected train details"));
-  expect(selected.getByText("A-071")).toBeTruthy();
-  expect(selected.getByText("Signal hold · +4 min")).toBeTruthy();
-  expect(selected.getByText("NYCT subway · R211 · 10 cars")).toBeTruthy();
+  expect(screen.getByLabelText("Selected train A-071")).toBeTruthy();
+  expect(screen.queryByLabelText("Selected train details")).toBeNull();
   const positions = screen.getByLabelText("15 illustrative train positions");
   expect(positions.children).toHaveLength(15);
   expect(
@@ -80,6 +76,10 @@ test("transit shows operational footer copy without the map tabs or header badge
   ).toBeTruthy();
   expect(status.getByText("Map source · MTA subway network")).toBeTruthy();
   expect(status.getByText("All times Eastern")).toBeTruthy();
+  const time = status.getByText("14:32:08 EDT");
+  expect(time.closest(".example-bar-group")).toBe(
+    screen.getByLabelText("Transit showcase status").lastElementChild,
+  );
 });
 
 test("map controls preserve fixed geography, train locations, and subway layer", async () => {
@@ -92,7 +92,19 @@ test("map controls preserve fixed geography, train locations, and subway layer",
   await user.click(screen.getByRole("button", { name: "Zoom in" }));
   await user.click(screen.getByRole("button", { name: "Center map" }));
   expect(map.innerHTML).toBe(fixedScene);
-  expect(screen.getByLabelText("Map layer").textContent).toContain("Subway");
+  const layerPicker = screen.getByLabelText("Map layer");
+  expect(layerPicker.textContent).toContain("Subway");
+  expect(
+    layerPicker
+      .closest(".dn-base-ui-canvas-overlay")
+      ?.getAttribute("data-position"),
+  ).toBe("top-right");
+  expect(screen.queryByLabelText("North up")).toBeNull();
+  expect(screen.queryByText("Lower Manhattan / Brooklyn")).toBeNull();
+  expect(
+    screen.queryByText("Geographic routes · illustrative vehicle positions"),
+  ).toBeNull();
+  expect(screen.queryByText("MTA route geometry · offline extract")).toBeNull();
   expect(screen.queryByText("NYC Ferry")).toBeNull();
   expect(screen.queryByText("M15-604")).toBeNull();
   expect(
@@ -107,55 +119,58 @@ test("the map, sidebar, and full-width train table share a bounded workspace", (
     "Lower Manhattan and Brooklyn operations map",
   );
   const table = screen.getByLabelText("Train status table");
-  const sidebar = screen.getByLabelText("Service alerts and train details");
+  const sidebar = screen.getByLabelText("Service alerts");
   const mapBand = map.parentElement;
   const workspace = mapBand?.parentElement;
 
   expect(table.parentElement).toBe(workspace);
   expect(sidebar.parentElement).toBe(mapBand);
+  expect(within(sidebar).getByText("Service alerts")).toBeTruthy();
+  expect(within(sidebar).getAllByText(/ · Illustrative$/)).toHaveLength(8);
+  expect(within(sidebar).queryByText("3 open")).toBeNull();
   expect(workspace?.parentElement).toBe(shell);
   const viewport = within(table)
     .getByRole("table")
     .closest(".dn-base-ui-scroll-area-viewport");
-  expect(viewport?.closest(".dn-base-ui-scroll-area-both")).toBeTruthy();
+  const tableScrollArea = viewport?.parentElement;
+  expect(
+    tableScrollArea?.classList.contains("dn-base-ui-scroll-area-both"),
+  ).toBe(true);
+  expect(tableScrollArea?.parentElement).toBe(table.firstElementChild);
+  expect(table.closest(".dn-base-ui-scroll-area")).toBeNull();
   expect(
     table.querySelectorAll(".dn-base-ui-scroll-area-viewport"),
   ).toHaveLength(1);
   expect(sidebar.querySelector(".dn-base-ui-scroll-area-both")).toBeTruthy();
 });
 
-test("the title toolbar and train metrics share one scrollable header row", () => {
+test("the MTA logo and citywide metrics share one scrollable header row", () => {
   render(<TransitOperationsExample />);
-  const title = screen.getByText("NYC transit operations");
-  const summary = screen.getByText("Total trains");
-  const toolbar = title.closest(".transit-title-toolbar");
+  const logo = screen.getByRole("img", { name: "MTA" });
+  const summary = screen.getByText("Subway routes");
+  const toolbar = logo.closest<HTMLDivElement>(".transit-title-toolbar");
   const metrics = summary.closest<HTMLDivElement>(".transit-summary");
-  const header = title.closest(".transit-header");
+  const header = logo.closest(".transit-header");
 
+  expect(logo.getAttribute("src")).toContain("mta-logo.svg");
+  expect(header?.textContent).not.toContain("14:32:08 EDT");
   expect(header?.classList.contains("dn-base-ui-scroll-area-both")).toBe(true);
   expect(toolbar?.nextElementSibling).toBe(metrics);
   expect(screen.queryByText("New York / Lower Manhattan sector")).toBeNull();
   expect(screen.queryByRole("button", { name: "Dispatch log" })).toBeNull();
   expect(metrics?.textContent).not.toMatch(/NYCT subway|displayed trains/);
-  expect(summary.closest(".transit-summary-cell")?.textContent).toBe(
-    "Total trains15",
-  );
   expect(
-    within(metrics!).getByText("Total lines").closest(".transit-summary-cell")
-      ?.textContent,
-  ).toBe("Total lines7");
-  expect(
-    within(metrics!).getByText("On time").closest(".transit-summary-cell")
-      ?.textContent,
-  ).toBe("On time7Illustrative snapshot");
-  expect(
-    within(metrics!).getByText("Delayed").closest(".transit-summary-cell")
-      ?.textContent,
-  ).toBe("Delayed83 require attention");
-  expect(
-    within(metrics!).getByText("Mean delay").closest(".transit-summary-cell")
-      ?.textContent,
-  ).toBe("Mean delay1.2 min");
+    Array.from(
+      metrics!.querySelectorAll(".transit-summary-cell"),
+      (cell) => cell.textContent,
+    ),
+  ).toEqual([
+    "Subway routes25",
+    "Subway cars6,712",
+    "2024 weekday on-time81.62%",
+    "2024 weekday terminal delays / month32,321",
+    "2024 weekday additional train time31 sec",
+  ]);
 });
 
 test("water and waves cover wide and narrow canvas panes beyond the focused view", () => {

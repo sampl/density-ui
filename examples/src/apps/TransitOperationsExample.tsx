@@ -5,12 +5,10 @@ import {
   Canvas,
   CanvasOverlay,
   Heading,
-  MapCompass,
   MapLocationDot,
   MapScale,
   MeterLinear,
   ScrollArea,
-  Separator,
   Select,
   Stat,
   Table,
@@ -18,15 +16,8 @@ import {
   View,
   Zoom,
 } from "density-ui/react";
-import {
-  ArrowUpRight,
-  ChevronRight,
-  Clock3,
-  Layers,
-  LocateFixed,
-  MapPin,
-  TriangleAlert,
-} from "lucide-react";
+import { ChevronRight, Layers, LocateFixed } from "lucide-react";
+import mtaLogo from "../assets/transit/mta-logo.svg?url";
 import {
   projectTransit,
   transitLandPaths,
@@ -239,13 +230,14 @@ const vehicles = [
 ] as const;
 
 const attentionDelayMinutes = 3;
-const lineCount = new Set(vehicles.map(({ route }) => route)).size;
-const onTimeCount = vehicles.filter(({ delay }) => delay === 0).length;
-const attentionCount = vehicles.filter(
-  ({ delay }) => delay >= attentionDelayMinutes,
-).length;
-const meanDelay =
-  vehicles.reduce((total, { delay }) => total + delay, 0) / vehicles.length;
+
+const citywideMetrics = [
+  { label: "Subway routes", value: 25 },
+  { label: "Subway cars", value: "6,712" },
+  { label: "2024 weekday on-time", value: "81.62%" },
+  { label: "2024 weekday terminal delays / month", value: "32,321" },
+  { label: "2024 weekday additional train time", value: "31 sec" },
+];
 
 function routeFamily(route: string) {
   if (["1", "2", "3"].includes(route)) return "red";
@@ -316,6 +308,51 @@ const alerts = [
     time: "14:19",
     severity: "neutral",
   },
+  {
+    id: "EQP-0614",
+    routes: ["4"],
+    title: "Door inspection",
+    place: "Wall St · northbound",
+    detail: "A crew inspected a door before the train continued in service.",
+    time: "14:16",
+    severity: "neutral",
+  },
+  {
+    id: "SIG-2478",
+    routes: ["2"],
+    title: "Signal check",
+    place: "Clark St · Brooklyn-bound",
+    detail: "Trains are running at reduced speed while crews check a signal.",
+    time: "14:12",
+    severity: "warning",
+  },
+  {
+    id: "STN-0729",
+    routes: ["J"],
+    title: "Longer boarding time",
+    place: "Delancey St–Essex St · Brooklyn-bound",
+    detail: "A busy transfer added about one minute to the platform stop.",
+    time: "14:08",
+    severity: "neutral",
+  },
+  {
+    id: "TRK-0912",
+    routes: ["F"],
+    title: "Track inspection",
+    place: "East Broadway / York St",
+    detail: "A temporary speed restriction is in effect in both directions.",
+    time: "14:04",
+    severity: "warning",
+  },
+  {
+    id: "STN-0726",
+    routes: ["C"],
+    title: "Platform assistance",
+    place: "Spring St · southbound",
+    detail: "Station staff assisted a rider during a brief platform hold.",
+    time: "14:01",
+    severity: "neutral",
+  },
 ] as const;
 
 function TransitMap() {
@@ -357,22 +394,6 @@ function TransitMap() {
       background={null}
       overlays={
         <>
-          <CanvasOverlay position="top-left" surface="translucent" padding>
-            <View padding={false} gap="xs">
-              <View
-                orientation="horizontal"
-                padding={false}
-                align="center"
-                gap="xs"
-              >
-                <MapPin size={13} />
-                <Text>Lower Manhattan / Brooklyn</Text>
-              </View>
-              <Text size="xs" emphasis="secondary">
-                Geographic routes · illustrative vehicle positions
-              </Text>
-            </View>
-          </CanvasOverlay>
           <CanvasOverlay position="top-right" surface="translucent" padding>
             <View
               orientation="horizontal"
@@ -396,16 +417,6 @@ function TransitMap() {
                 ]}
               />
             </View>
-          </CanvasOverlay>
-          <CanvasOverlay position="bottom-left" surface="translucent" padding>
-            <View padding={false} gap="sm">
-              <Text size="xs" emphasis="secondary">
-                MTA route geometry · offline extract
-              </Text>
-            </View>
-          </CanvasOverlay>
-          <CanvasOverlay position="bottom-right" surface="transparent">
-            <MapCompass angle={0} label="North up" size="sm" />
           </CanvasOverlay>
           <CanvasOverlay position="bottom-right" surface="translucent">
             <View padding={false} gap="none">
@@ -616,23 +627,9 @@ export default function TransitOperationsExample() {
             className="transit-title-toolbar"
             orientation="horizontal"
             align="center"
-            justify="between"
             border="none"
-            gap="xl"
           >
-            <View className="example-bar-group" padding={false}>
-              <Heading padding={false} title="NYC transit operations" />
-            </View>
-            <View
-              className="example-bar-group"
-              orientation="horizontal"
-              padding={false}
-              align="center"
-              gap="sm"
-            >
-              <Clock3 size={13} />
-              <Stat fontFamily="mono" value="14:32:08 EDT" />
-            </View>
+            <img src={mtaLogo} alt="MTA" width={25} height={28} />
           </View>
           <View
             border="inline-start"
@@ -643,33 +640,7 @@ export default function TransitOperationsExample() {
             padding={false}
             gap="none"
           >
-            {[
-              {
-                label: "Total trains",
-                value: vehicles.length,
-              },
-              {
-                label: "Total lines",
-                value: lineCount,
-              },
-              {
-                label: "On time",
-                value: onTimeCount,
-                note: "Illustrative snapshot",
-                color: "success" as const,
-              },
-              {
-                label: "Delayed",
-                value: vehicles.length - onTimeCount,
-                note: `${attentionCount} require attention`,
-                color: "warning" as const,
-              },
-              {
-                label: "Mean delay",
-                value: `${meanDelay.toFixed(1)} min`,
-                color: "warning" as const,
-              },
-            ].map((metric, index) => (
+            {citywideMetrics.map((metric, index) => (
               <View
                 border={index === 0 ? "none" : "inline-start"}
                 depth={0}
@@ -680,26 +651,7 @@ export default function TransitOperationsExample() {
                 <Text size="xs" emphasis="secondary">
                   {metric.label}
                 </Text>
-                <View
-                  orientation="horizontal"
-                  padding={false}
-                  align="baseline"
-                  justify="between"
-                  gap="sm"
-                  wrap
-                >
-                  <Stat
-                    value={metric.value}
-                    color={metric.color}
-                    size="xl"
-                    monospace
-                  />
-                  {metric.note && (
-                    <Text size="xs" emphasis="secondary">
-                      {metric.note}
-                    </Text>
-                  )}
-                </View>
+                <Stat value={metric.value} size="xl" monospace />
               </View>
             ))}
           </View>
@@ -743,27 +695,13 @@ export default function TransitOperationsExample() {
             border="none"
             depth={0}
             className="transit-sidebar"
-            aria-label="Service alerts and train details"
+            aria-label="Service alerts"
             padding={false}
             gap="none"
           >
             <ScrollArea orientation="both" className="transit-sidebar-scroll">
               <View border="none" depth={0} gap="sm">
-                <View
-                  orientation="horizontal"
-                  padding={false}
-                  align="center"
-                  justify="between"
-                >
-                  <Heading
-                    title="Service alerts"
-                    padding={false}
-                    childrenStart={<TriangleAlert size={15} />}
-                  />
-                  <Badge color="warning" size="xs" emphasis="secondary">
-                    3 open
-                  </Badge>
-                </View>
+                <Heading title="Service alerts" padding={false} />
                 {alerts.map((alert) => (
                   <View
                     border="none"
@@ -805,70 +743,6 @@ export default function TransitOperationsExample() {
                     </Text>
                   </View>
                 ))}
-              </View>
-              <Separator />
-              <View
-                border="none"
-                depth={0}
-                gap="sm"
-                aria-label="Selected train details"
-              >
-                <View
-                  orientation="horizontal"
-                  padding={false}
-                  align="center"
-                  justify="between"
-                >
-                  <View
-                    orientation="horizontal"
-                    padding={false}
-                    align="center"
-                    gap="sm"
-                  >
-                    <RouteBadge route="A" />
-                    <Heading
-                      title="A-071"
-                      subtitle="NYCT subway · R211 · 10 cars"
-                      padding={false}
-                    />
-                  </View>
-                  <ArrowUpRight size={16} />
-                </View>
-                <Badge color="warning" emphasis="secondary" size="xs">
-                  Signal hold · +4 min
-                </Badge>
-                <Text>Far Rockaway–Mott Av</Text>
-                <Text size="xs" emphasis="secondary">
-                  High St → Jay St–MetroTech · Southbound
-                </Text>
-                <View
-                  orientation="horizontal"
-                  padding={false}
-                  justify="between"
-                >
-                  <Text size="xs" emphasis="secondary">
-                    Headway / scheduled
-                  </Text>
-                  <Stat size="xs" fontFamily="mono" value="7:20 / 5:00" />
-                </View>
-                <View
-                  orientation="horizontal"
-                  padding={false}
-                  justify="between"
-                >
-                  <Text size="xs" emphasis="secondary">
-                    Estimated load
-                  </Text>
-                  <Stat size="xs" value="82%" monospace />
-                </View>
-                <MeterLinear
-                  aria-label="Selected train load"
-                  value={82}
-                  size="xs"
-                />
-                <Text size="xs" emphasis="secondary">
-                  Next arrival 14:36 · Last station 14:29
-                </Text>
               </View>
             </ScrollArea>
           </View>
@@ -1013,6 +887,7 @@ export default function TransitOperationsExample() {
               align="center"
             >
               <Text>All times Eastern</Text>
+              <Stat fontFamily="mono" value="14:32:08 EDT" />
             </View>
           </View>
         </View>

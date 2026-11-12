@@ -150,6 +150,66 @@ const messages: Array<{
     text: "Share the preview link, the completed checklist, the open review owners, and the time you need feedback by.",
     time: "10:47 AM",
   },
+  {
+    author: "user",
+    text: "What should we check on the homepage before handing it off?",
+    time: "10:48 AM",
+  },
+  {
+    author: "agent",
+    text: "Check the first heading, the alpha signup link, and the example cards at both desktop and phone widths.",
+    time: "10:48 AM",
+  },
+  {
+    author: "user",
+    text: "Give the docs reviewer something more specific than checking routes.",
+    time: "10:49 AM",
+  },
+  {
+    author: "agent",
+    text: "Open the installation guide, follow its first example from a clean project, and check that the sidebar and next-page link agree.",
+    time: "10:49 AM",
+  },
+  {
+    author: "user",
+    text: "Can we make the example review manageable for one person?",
+    time: "10:50 AM",
+  },
+  {
+    author: "agent",
+    text: "Pick one example per layout: a dashboard, a split-pane workspace, and an editor. Check scrolling and keyboard focus in each.",
+    time: "10:50 AM",
+  },
+  {
+    author: "user",
+    text: "Where should reviewers put screenshots?",
+    time: "10:51 AM",
+  },
+  {
+    author: "agent",
+    text: "Attach each screenshot to its checklist item with the page name, viewport size, and a sentence about what needs attention.",
+    time: "10:51 AM",
+  },
+  {
+    author: "user",
+    text: "Add a line for the final build check.",
+    time: "10:52 AM",
+  },
+  {
+    author: "agent",
+    text: "Build the site from the review branch, then open the generated homepage and installation guide to verify their styles and links.",
+    time: "10:52 AM",
+  },
+  {
+    author: "user",
+    text: "Keep the handoff to one paragraph.",
+    time: "10:53 AM",
+  },
+  {
+    author: "agent",
+    text: "The website and docs preview is ready for alpha review. Please check the homepage, installation guide, and assigned examples, then leave any issues and screenshots on the checklist before the final build review.",
+    time: "10:53 AM",
+  },
 ];
 
 export default function AiChatAppExample() {

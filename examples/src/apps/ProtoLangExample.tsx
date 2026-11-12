@@ -1,4 +1,4 @@
-// cspell:ignore ProtoLang accorgersi svolta prenotare comunque allora magari imperfetto condizionale congiuntivo buongiorno vorrei biglietto treno piacere parlare ordinare caffè Treccani RaiPlay presente passato prossimo futuro favore cosa piace ascolta ripeti andavo ogni andata ritorno bene grazie raccontami giornata piace Italiano CEFR
+// cspell:ignore ProtoLang accorgersi svolta prenotare comunque allora magari riuscire consiglio tranquillo spesso scegliere quartiere imperfetto condizionale congiuntivo buongiorno vorrei biglietto treno piacere parlare ordinare caffè Treccani RaiPlay presente passato prossimo futuro favore cosa piace ascolta ripeti andavo ogni andata ritorno bene grazie raccontami giornata piace Italiano CEFR
 import {
   Avatar,
   Badge,
@@ -9,6 +9,7 @@ import {
   Legend,
   LineChart,
   MeterLinear,
+  Pagination,
   Select,
   type MeterItem,
   Stat,
@@ -109,8 +110,51 @@ const vocabulary = [
     score: 86,
     trend: [55, 62, 66, 72, 70, 86],
   },
+  {
+    word: "riuscire",
+    meaning: "to manage to",
+    type: "verb",
+    score: 68,
+    trend: [37, 45, 54, 49, 60, 68],
+  },
+  {
+    word: "il consiglio",
+    meaning: "piece of advice",
+    type: "noun",
+    score: 80,
+    trend: [51, 56, 64, 68, 74, 80],
+  },
+  {
+    word: "tranquillo",
+    meaning: "calm",
+    type: "adjective",
+    score: 75,
+    trend: [43, 55, 51, 66, 71, 75],
+  },
+  {
+    word: "spesso",
+    meaning: "often",
+    type: "adverb",
+    score: 88,
+    trend: [61, 66, 71, 78, 82, 88],
+  },
+  {
+    word: "scegliere",
+    meaning: "to choose",
+    type: "verb",
+    score: 62,
+    trend: [72, 73, 67, 68, 59, 62],
+  },
+  {
+    word: "il quartiere",
+    meaning: "neighborhood",
+    type: "noun",
+    score: 84,
+    trend: [48, 59, 64, 74, 70, 84],
+  },
 ];
 type VocabularyWord = (typeof vocabulary)[number];
+const vocabularyPageSize = 6;
 
 const vocabularyColumns = [
   { key: "word", label: "Word" },
@@ -300,6 +344,13 @@ function VocabularyPanel({
 }: {
   onPractice: (word: VocabularyWord) => void;
 }) {
+  const [page, setPage] = useState(1);
+  const pageStart = (page - 1) * vocabularyPageSize;
+  const visibleEntries = vocabulary.slice(
+    pageStart,
+    pageStart + vocabularyPageSize,
+  );
+
   return (
     <View
       role="region"
@@ -322,7 +373,7 @@ function VocabularyPanel({
         columns={vocabularyColumns}
         dividers
         size="xs"
-        rows={vocabulary.map((entry) => {
+        rows={visibleEntries.map((entry) => {
           const { word, meaning, type, score, trend } = entry;
           return {
             word: (
@@ -365,6 +416,12 @@ function VocabularyPanel({
             ),
           };
         })}
+      />
+      <Pagination
+        page={page}
+        totalPages={Math.ceil(vocabulary.length / vocabularyPageSize)}
+        onPageChange={setPage}
+        size="xs"
       />
     </View>
   );

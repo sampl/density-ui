@@ -215,6 +215,14 @@ const lights = [
   { name: "Cabinet lights", room: "Kitchen", on: true, icon: Lightbulb },
   { name: "Reading lamp", room: "Living room", on: false, icon: Lamp },
   { name: "Ceiling light", room: "Office", on: false, icon: Lightbulb },
+  { name: "Wall sconces", room: "Hallway", on: true, icon: Lightbulb },
+  { name: "Vanity lights", room: "Bathroom", on: false, icon: Lightbulb },
+  { name: "Table lamp", room: "Guest room", on: false, icon: Lamp },
+  { name: "Lantern", room: "Front porch", on: true, icon: Lightbulb },
+  { name: "String lights", room: "Patio", on: false, icon: Lightbulb },
+  { name: "Task light", room: "Laundry room", on: false, icon: Lamp },
+  { name: "Track lights", room: "Dining room", on: true, icon: Lightbulb },
+  { name: "Workshop light", room: "Garage", on: false, icon: Lightbulb },
 ];
 
 function ClimateCard({

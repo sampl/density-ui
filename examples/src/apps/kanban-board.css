@@ -37,10 +37,14 @@
 
 .kanban-example .kanban-board {
   height: 100%;
-  grid-template-columns: repeat(4, minmax(12.5rem, 1fr));
+  grid-template-columns: repeat(3, minmax(12.5rem, 1fr) 1px) minmax(
+      12.5rem,
+      1fr
+    );
   grid-template-rows: minmax(0, 1fr);
   min-width: min-content;
   padding: 1rem;
+  padding-block-start: 0.75rem;
 }
 
 .kanban-example svg.lucide {

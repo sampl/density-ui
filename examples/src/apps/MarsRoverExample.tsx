@@ -1,6 +1,7 @@
 // cspell:ignore Jezero Mastcam Navcam Hazcam Sol MMRTG Mbps multispectral Unstow topbar LMST MSSS WATSON watson
 import { useId, useState, type CSSProperties } from "react";
 import { ExampleResizeRail } from "./ExampleResizeRail";
+import MarsRoverArm3D from "./MarsRoverArm3D";
 import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import {
   Badge,
@@ -14,6 +15,7 @@ import {
   Indicator,
   MapCompass,
   MapLocationDot,
+  MapMarker,
   MapScale,
   MeterLinear,
   NumberInput,
@@ -21,7 +23,6 @@ import {
   ScrollArea,
   Select,
   Separator,
-  Slider,
   Stat,
   Text,
   Timeline,
@@ -37,10 +38,8 @@ import {
   Camera,
   Check,
   ChevronRight,
-  Crosshair,
   Ellipsis,
   FlaskConical,
-  Pause,
   Radio,
   RotateCcw,
   Route,
@@ -48,7 +47,6 @@ import {
   ShieldCheck,
   Signal,
   Satellite,
-  ScanLine,
 } from "lucide-react";
 import nasaLogo from "../assets/mars/nasa-logo.svg?url";
 import roverScene from "../assets/mars/rover-scene.jpg?url";
@@ -59,28 +57,48 @@ import rockStill from "../assets/mars/watson-abrasion.jpg?url";
 import "./mars-rover.css";
 import "./example-app-root.css";
 
+const landingSite = { x: 65, y: 161 };
+
 const routeStops = [
   {
     id: "01",
     title: "Landing overlook",
     detail: "Panorama captured · 09:12",
     complete: true,
+    waypoint: { x: 121, y: 153 },
   },
   {
     id: "02",
     title: "Ripple crossing",
     detail: "Traverse complete · 09:38",
     complete: true,
+    waypoint: { x: 239, y: 141 },
   },
   {
     id: "03",
     title: "Delta approach",
     detail: "Driving · 42 m remaining",
     active: true,
+    waypoint: { x: 321, y: 118, showTitle: true },
   },
-  { id: "04", title: "Little ridge", detail: "Abrasion + multispectral scan" },
-  { id: "05", title: "Core site alpha", detail: "Collect rock core · Tube 24" },
-  { id: "06", title: "Evening waypoint", detail: "Park + downlink · 14:30" },
+  {
+    id: "04",
+    title: "Little ridge",
+    detail: "Abrasion + multispectral scan",
+    waypoint: { x: 390, y: 127, showTitle: true },
+  },
+  {
+    id: "05",
+    title: "Core site alpha",
+    detail: "Collect rock core · Tube 24",
+    waypoint: { x: 465, y: 116 },
+  },
+  {
+    id: "06",
+    title: "Evening waypoint",
+    detail: "Park + downlink · 14:30",
+    waypoint: { x: 510, y: 107 },
+  },
 ];
 
 function Reading({
@@ -148,17 +166,6 @@ function TopographicMap() {
           <CanvasOverlay position="top-right" surface="transparent">
             <MapCompass angle={72} size="sm" label="Traverse map compass" />
           </CanvasOverlay>
-          <CanvasOverlay position="top-right" surface="translucent">
-            <Button
-              square
-              size="xs"
-              appearance="ghost"
-              emphasis="secondary"
-              aria-label="Center map on rover"
-            >
-              <Crosshair size={13} aria-hidden="true" />
-            </Button>
-          </CanvasOverlay>
           <CanvasOverlay position="bottom-left" surface="translucent" padding>
             <MapScale metersPerPixel={0.5} maxWidth={80} size="xs" />
           </CanvasOverlay>
@@ -172,7 +179,7 @@ function TopographicMap() {
         viewBox="0 0 600 260"
         preserveAspectRatio="xMidYMid slice"
         className="mars-topography"
-        role="img"
+        role="group"
         aria-label="Completed tracks and planned science waypoints"
       >
         <defs>
@@ -199,36 +206,60 @@ function TopographicMap() {
         </g>
         <rect width="600" height="260" fill="url(#mars-map-grid)" />
         <path
-          d="M65 210L121 192L177 159L239 149L281 127"
+          d={`M${landingSite.x} ${landingSite.y}C86 161 99 151 121 153C138 154 148 160 165 156C182 152 187 142 203 142C215 142 225 148 239 141C252 135 252 130 265 130L281 127`}
           className="mars-map-tracks"
         />
         <path
-          d="M281 127L345 107L402 124L467 93L530 69"
+          d="M281 127C297 124 307 120 321 118C345 113 356 121 372 126C379 128 383 129 390 127C408 123 418 111 431 112C445 113 451 121 465 116C479 111 484 104 496 106L510 107"
           className="mars-map-planned"
         />
-        <g className="mars-waypoints">
-          <circle cx="121" cy="192" r="6" />
-          <circle cx="239" cy="149" r="6" />
-          <circle cx="345" cy="107" r="7" />
-          <circle cx="467" cy="93" r="7" />
-          <circle cx="530" cy="69" r="7" />
-        </g>
+        <foreignObject
+          x={landingSite.x}
+          y={landingSite.y}
+          width={1}
+          height={1}
+          className="mars-waypoint"
+        >
+          <MapMarker
+            size="xs"
+            color="blue"
+            label="Landing site"
+            aria-label="Landing site"
+          />
+        </foreignObject>
+        {routeStops.map(({ id, title, waypoint: { x, y, showTitle } }) => (
+          <foreignObject
+            key={id}
+            x={x}
+            y={y}
+            width={1}
+            height={1}
+            className="mars-waypoint"
+          >
+            <MapMarker
+              size="xs"
+              color="blue"
+              label={showTitle ? `${id} · ${title}` : id}
+              aria-label={`${id} · ${title}`}
+            />
+          </foreignObject>
+        ))}
+        <foreignObject
+          x="349"
+          y="151"
+          width={1}
+          height={1}
+          className="mars-waypoint"
+        >
+          <MapMarker
+            size="xs"
+            color="yellow"
+            label="Basalt outcrop"
+            aria-label="Basalt outcrop"
+            labelPosition="right"
+          />
+        </foreignObject>
         <g className="mars-map-labels">
-          <text x="101" y="178">
-            01
-          </text>
-          <text x="218" y="135">
-            02
-          </text>
-          <text x="335" y="89">
-            04 / LITTLE RIDGE
-          </text>
-          <text x="450" y="76">
-            05
-          </text>
-          <text x="515" y="52">
-            06
-          </text>
           <text x="25" y="47">
             JEZERO DELTA
           </text>
@@ -264,9 +295,15 @@ const obstacleAvoidanceOptions = [
   { value: "disabled", label: "Disabled" },
 ];
 
+const driveReadings = [
+  { label: "Ground speed", value: "0.042", unit: "m/s" },
+  { label: "Steering", value: "+12.4", unit: "°" },
+  { label: "Wheel slip", value: "3.2", unit: "%" },
+];
+
 function DriveControls() {
   const [avoidance, setAvoidance] = useState("enabled");
-  const [wheelSlip, setWheelSlip] = useState<number | null>(3.2);
+  const [speedLimit, setSpeedLimit] = useState<number | null>(0.06);
 
   return (
     <View
@@ -287,45 +324,42 @@ function DriveControls() {
         ]}
         size="xs"
       />
-      <View orientation="horizontal" padding gap="sm" align="center">
+      <View orientation="horizontal" padding justify="center">
         <View
           border="none"
           align="center"
           padding={false}
           gap="xs"
-          size="sm"
+          size="lg"
           flex="fixed"
           className="mars-direction-pad"
           layout="grid"
         >
           <Button square aria-label="Drive forward" emphasis="secondary">
-            <ArrowUp size={16} />
+            <ArrowUp size={20} />
           </Button>
           <Button square aria-label="Steer left" emphasis="secondary">
-            <ArrowLeft size={16} />
-          </Button>
-          <Button square aria-label="Hold position" emphasis="primary">
-            <Pause size={16} />
+            <ArrowLeft size={20} />
           </Button>
           <Button square aria-label="Steer right" emphasis="secondary">
-            <ArrowRight size={16} />
+            <ArrowRight size={20} />
           </Button>
           <Button square aria-label="Drive backward" emphasis="secondary">
-            <ArrowDown size={16} />
+            <ArrowDown size={20} />
           </Button>
         </View>
-        <View padding={false} gap="sm">
-          <Reading label="Ground speed" value="0.042" unit="m/s" />
-          <Reading label="Steering" value="+12.4" unit="°" />
-        </View>
       </View>
-      <View padding={false} gap="xs">
-        <View orientation="horizontal" padding={false} justify="between">
-          <Text emphasis="secondary">Speed limit</Text>
-          <Stat fontFamily="mono" value="0.06 m/s" />
-        </View>
-        <Slider aria-label="Drive speed limit" value={60} />
-      </View>
+      <Field label="Speed limit" orientation="horizontal" controlAlign="end">
+        <NumberInput
+          size="xs"
+          emphasis="secondary"
+          value={speedLimit}
+          onValueChange={setSpeedLimit}
+          min={0}
+          step={0.01}
+          childrenEnd="m/s"
+        />
+      </Field>
       <Field
         label="Obstacle avoidance"
         orientation="horizontal"
@@ -343,20 +377,23 @@ function DriveControls() {
           }}
         />
       </Field>
-      <Field label="Wheel slip" orientation="horizontal" controlAlign="end">
-        <NumberInput
-          size="xs"
-          emphasis="secondary"
-          value={wheelSlip}
-          onValueChange={setWheelSlip}
-          step={0.1}
-          childrenEnd="%"
-        />
-      </Field>
-      <Button emphasis="secondary">
-        <Pause size={13} />
-        Pause traverse
-      </Button>
+      <table aria-label="Drive telemetry" className="mars-drive-telemetry">
+        <tbody>
+          {driveReadings.map(({ label, value, unit }) => (
+            <tr key={label}>
+              <th scope="row">
+                <Text>{label}</Text>
+              </th>
+              <td>
+                <Text fontFamily="mono">{value}</Text>
+              </td>
+              <td>
+                <Text emphasis="secondary">{unit}</Text>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </View>
   );
 }
@@ -376,38 +413,21 @@ function ArmControls() {
         title="Robotic arm"
         childrenStart={<Settings2 size={15} />}
         childrenEnd={
-          <Badge size="xs" emphasis="secondary">
-            Stowed
-          </Badge>
+          <Select
+            aria-label="Arm pose"
+            appearance="filled"
+            emphasis="secondary"
+            value="travel"
+            readOnly
+            items={[
+              { value: "travel", label: "Travel / stowed" },
+              { value: "survey", label: "Surface survey" },
+              { value: "sample", label: "Sample collection" },
+            ]}
+          />
         }
       />
-      <Select
-        aria-label="Arm pose"
-        value="travel"
-        readOnly
-        items={[
-          { value: "travel", label: "Travel / stowed" },
-          { value: "survey", label: "Surface survey" },
-          { value: "sample", label: "Sample collection" },
-        ]}
-      />
-      <svg
-        viewBox="0 0 240 85"
-        role="img"
-        aria-label="Robotic arm in travel pose"
-        className="mars-arm-diagram"
-      >
-        <g className="mars-arm-guide">
-          <path d="M16 70H224M25 15V75M85 15V75M145 15V75M205 15V75" />
-        </g>
-        <g className="mars-arm-body">
-          <path d="M45 66L78 30L156 48L195 30" />
-          <circle cx="45" cy="66" r="7" />
-          <circle cx="78" cy="30" r="7" />
-          <circle cx="156" cy="48" r="7" />
-          <path d="M190 22L203 28L200 38L187 32Z" />
-        </g>
-      </svg>
+      <MarsRoverArm3D />
       <View layout="grid" columns={3} padding={false} gap="xs">
         <Reading label="Shoulder" value="−18.0°" />
         <Reading label="Elbow" value="42.6°" />
@@ -761,25 +781,6 @@ export default function MarsRoverExample() {
                 <path d="M644 260v28" />
               </g>
             </svg>
-            <View
-              border="none"
-              depth={0}
-              className="mars-science-label"
-              align="start"
-              padding={false}
-              gap="none"
-            >
-              <Badge
-                emphasis="primary"
-                size="xs"
-                childrenStart={<ScanLine size={11} />}
-              >
-                03 · Delta approach
-              </Badge>
-              <Badge emphasis="secondary" size="xs">
-                42 m / Basalt outcrop
-              </Badge>
-            </View>
           </Canvas>
           <View
             border={["block-start", "block-end"]}

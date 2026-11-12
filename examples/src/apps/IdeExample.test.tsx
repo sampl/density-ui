@@ -66,6 +66,23 @@ test("paints the editor and breadcrumb on the same inset surface", () => {
   );
 });
 
+test("fills the editor and the expanded file tree with sample content", () => {
+  render(<IdeExample />);
+
+  const editor = screen.getByLabelText("Editor");
+  const lineNumbers = editor.querySelectorAll(".ide-line-number");
+  expect(lineNumbers.length).toBeGreaterThanOrEqual(60);
+  expect(lineNumbers[lineNumbers.length - 1].textContent).toBe(
+    String(lineNumbers.length),
+  );
+
+  const files = within(screen.getByRole("treegrid", { name: "Files" }));
+  const fileRows = files
+    .getAllByRole("row")
+    .filter((row) => !row.hasAttribute("aria-expanded"));
+  expect(fileRows).toHaveLength(33);
+});
+
 test("shows agent context window usage on keyboard focus", async () => {
   const user = userEvent.setup();
   render(<IdeExample />);

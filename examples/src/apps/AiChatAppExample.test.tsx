@@ -73,6 +73,19 @@ test("composer starts locally and orders attachment before environment, branch, 
   }
 });
 
+test("the central conversation shows 24 messages in its scroll area", () => {
+  render(<AiChatAppExample />);
+
+  const firstMessage = screen.getByText(
+    "Draft a concise launch checklist for the private alpha.",
+  );
+  const transcript = firstMessage.closest<HTMLElement>(
+    ".dn-base-ui-scroll-area-viewport",
+  );
+  expect(transcript).toBeTruthy();
+  expect(within(transcript!).getAllByRole("article")).toHaveLength(24);
+});
+
 test("environment selection updates the composer label and icon", async () => {
   const user = userEvent.setup();
   render(<AiChatAppExample />);

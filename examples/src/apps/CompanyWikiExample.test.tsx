@@ -24,6 +24,7 @@ test("the wiki presents a selected article in its nested page tree", () => {
   const favorites = within(favoritesGroup);
   expect(favorites.getByText("Operating principles")).toBeTruthy();
   expect(favorites.getByText("Team directory")).toBeTruthy();
+  expect(favorites.getAllByRole("listitem")).toHaveLength(4);
   const calendar = sidebar.getByRole("button", { name: "Calendar" });
   const help = sidebar.getByRole("button", { name: "Help" });
   const sidebarToggle = sidebar.getByRole("button", { name: "Toggle sidebar" });
@@ -47,7 +48,9 @@ test("the wiki presents a selected article in its nested page tree", () => {
   const body = tree.closest(scrollViewport);
   expect(body).toBeTruthy();
   expect(favoritesGroup.closest(scrollViewport)).toBe(body);
-  for (const row of within(tree).getAllByRole("row")) {
+  const pageRows = within(tree).getAllByRole("row");
+  expect(pageRows).toHaveLength(28);
+  for (const row of pageRows) {
     expect(
       row
         .querySelector(".dn-base-ui-tree-row")

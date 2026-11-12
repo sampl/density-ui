@@ -67,6 +67,68 @@ const articles = [
     owner: "Lee",
     time: "Jul 22",
   },
+  {
+    title: "Partner spotlight",
+    status: "Review",
+    owner: "Sam",
+    time: "Jul 21",
+  },
+  {
+    title: "Support page refresh",
+    status: "Draft",
+    owner: "Nia",
+    time: "Jul 20",
+  },
+  {
+    title: "Getting started video",
+    status: "Ready",
+    owner: "Jules",
+    time: "Jul 18",
+  },
+  {
+    title: "Security overview",
+    status: "Review",
+    owner: "Taylor",
+    time: "Jul 17",
+  },
+  {
+    title: "Workspace setup guide",
+    status: "Scheduled",
+    owner: "Ari",
+    time: "Jul 15",
+  },
+  {
+    title: "Changelog archive",
+    status: "Draft",
+    owner: "Noah",
+    time: "Jul 14",
+  },
+  {
+    title: "Customer interview",
+    status: "Review",
+    owner: "Lee",
+    time: "Jul 13",
+  },
+  {
+    title: "Template gallery intro",
+    status: "Ready",
+    owner: "Mira",
+    time: "Jul 11",
+  },
+  { title: "Import guide", status: "Blocked", owner: "Sam", time: "Jul 10" },
+  {
+    title: "Team permissions FAQ",
+    status: "Draft",
+    owner: "Taylor",
+    time: "Jul 9",
+  },
+  {
+    title: "July newsletter",
+    status: "Scheduled",
+    owner: "Noah",
+    time: "Jul 8",
+  },
+  { title: "Glossary update", status: "Ready", owner: "Nia", time: "Jul 7" },
 ];
 
 const fields = [

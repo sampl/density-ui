@@ -126,6 +126,56 @@ const alertRows = [
     title: "reporting-api",
     detail: "OK: Query volume stabilized",
   },
+  {
+    id: "catalog-api",
+    title: "catalog-api",
+    detail: "Warning: Cache misses above baseline",
+  },
+  {
+    id: "inventory-sync",
+    title: "inventory-sync",
+    detail: "OK: Stock updates caught up",
+  },
+  {
+    id: "session-store",
+    title: "session-store",
+    detail: "OK: Replica lag recovered",
+  },
+  {
+    id: "webhook-worker",
+    title: "webhook-worker",
+    detail: "Warning: Delivery backlog increasing",
+  },
+  {
+    id: "image-resizer",
+    title: "image-resizer",
+    detail: "OK: Processing time normalized",
+  },
+  {
+    id: "account-api",
+    title: "account-api",
+    detail: "OK: Connection pool stabilized",
+  },
+  {
+    id: "file-uploads",
+    title: "file-uploads",
+    detail: "Warning: Upload retries above baseline",
+  },
+  {
+    id: "email-gateway",
+    title: "email-gateway",
+    detail: "OK: Delivery queue cleared",
+  },
+  {
+    id: "usage-meter",
+    title: "usage-meter",
+    detail: "OK: Usage totals reconciled",
+  },
+  {
+    id: "audit-log",
+    title: "audit-log",
+    detail: "OK: Export completed",
+  },
 ];
 
 const serviceColumns = [
@@ -135,7 +185,7 @@ const serviceColumns = [
   { key: "errors", header: "Errors" },
 ];
 
-const serviceRows = [
+const featuredServiceRows = [
   {
     service: "api-gateway",
     uptime: "99.99%",
@@ -199,8 +249,68 @@ const serviceRows = [
   },
 ];
 
+const serviceRows = [
+  ...featuredServiceRows,
+  {
+    service: "catalog-api",
+    uptime: "99.98%",
+    latency: "81 ms",
+    errors: "0.04%",
+  },
+  {
+    service: "inventory-sync",
+    uptime: "99.96%",
+    latency: "128 ms",
+    errors: "0.07%",
+  },
+  {
+    service: "session-store",
+    uptime: "100%",
+    latency: "23 ms",
+    errors: "0.00%",
+  },
+  {
+    service: "webhook-worker",
+    uptime: "99.92%",
+    latency: "191 ms",
+    errors: "0.16%",
+  },
+  {
+    service: "image-resizer",
+    uptime: "99.95%",
+    latency: "156 ms",
+    errors: "0.09%",
+  },
+  {
+    service: "account-api",
+    uptime: "99.99%",
+    latency: "67 ms",
+    errors: "0.02%",
+  },
+  {
+    service: "file-uploads",
+    uptime: "99.93%",
+    latency: "212 ms",
+    errors: "0.13%",
+  },
+  {
+    service: "email-gateway",
+    uptime: "99.97%",
+    latency: "95 ms",
+    errors: "0.05%",
+  },
+  {
+    service: "usage-meter",
+    uptime: "99.99%",
+    latency: "51 ms",
+    errors: "0.01%",
+  },
+  { service: "audit-log", uptime: "99.98%", latency: "74 ms", errors: "0.03%" },
+  { service: "status-page", uptime: "100%", latency: "34 ms", errors: "0.00%" },
+];
+
 const p95LatencySamples = p95LatencySeries.map(({ y }) => y);
-const serviceLatencyData = serviceRows.map(({ service, latency }) => ({
+const serviceLatencyData = featuredServiceRows.map(({ service, latency }) => ({
   label: service,
   value: Number.parseInt(latency, 10),
 }));

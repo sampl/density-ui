@@ -6,6 +6,36 @@ import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
 import MarsRoverExample from "./MarsRoverExample";
 
+test("drive telemetry is a three-row table below the drive inputs", () => {
+  render(<MarsRoverExample />);
+  const drive = within(screen.getByRole("group", { name: "Drive controls" }));
+  const telemetry = drive.getByRole("table", { name: "Drive telemetry" });
+
+  expect(
+    within(telemetry)
+      .getAllByRole("row")
+      .map((row) => [
+        within(row).getByRole("rowheader").textContent,
+        ...within(row)
+          .getAllByRole("cell")
+          .map((cell) => cell.textContent),
+      ]),
+  ).toEqual([
+    ["Ground speed", "0.042", "m/s"],
+    ["Steering", "+12.4", "°"],
+    ["Wheel slip", "3.2", "%"],
+  ]);
+
+  for (const input of [
+    drive.getByRole("textbox", { name: "Speed limit" }),
+    drive.getByRole("combobox", { name: "Obstacle avoidance" }),
+  ]) {
+    expect(input.compareDocumentPosition(telemetry)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+  }
+});
+
 test("Mars console keeps route, real imagery, drive and arm visible together", () => {
   render(<MarsRoverExample />);
   const console = within(
@@ -74,8 +104,30 @@ test("Mars console keeps route, real imagery, drive and arm visible together", (
   expect(within(legend).getByText("Completed")).toBeTruthy();
   expect(within(legend).getByText("Planned")).toBeTruthy();
   expect(
-    within(map).getByRole("button", { name: "Center map on rover" }),
-  ).toBeTruthy();
+    within(map).queryByRole("button", { name: "Center map on rover" }),
+  ).toBeNull();
+  expect(
+    within(externalView).queryByText(/Delta approach|Basalt outcrop/),
+  ).toBeNull();
+  for (const name of [
+    "Landing site",
+    "01 · Landing overlook",
+    "02 · Ripple crossing",
+    "03 · Delta approach",
+    "04 · Little ridge",
+    "05 · Core site alpha",
+    "06 · Evening waypoint",
+    "Basalt outcrop",
+  ]) {
+    expect(
+      within(map).getByRole("img", { name }).closest(".dn-base-ui-map-marker"),
+    ).toBeTruthy();
+  }
+  const landingSite = within(map)
+    .getByRole("img", { name: "Landing site" })
+    .closest("foreignObject");
+  expect(landingSite?.getAttribute("x")).toBe("65");
+  expect(landingSite?.getAttribute("y")).toBe("161");
   expect(console.queryByText("Traverse map", { exact: true })).toBeNull();
   expect(within(visualWorkspace).queryByRole("tablist")).toBeNull();
   expect(within(visualWorkspace).queryByText("Illustrative feed")).toBeNull();
@@ -101,14 +153,19 @@ test("Mars console keeps route, real imagery, drive and arm visible together", (
     "Drive backward",
     "Steer left",
     "Steer right",
-    "Hold position",
   ]) {
     const pad = within(drive)
       .getByRole("button", { name })
       .closest(".mars-direction-pad");
-    expect(pad?.getAttribute("data-dn-size")).toBe("sm");
+    expect(pad?.getAttribute("data-dn-size")).toBe("lg");
     expect(pad?.hasAttribute("data-dn-depth")).toBe(false);
   }
+  expect(
+    within(drive).queryByRole("button", { name: "Hold position" }),
+  ).toBeNull();
+  expect(
+    within(drive).queryByRole("button", { name: "Pause traverse" }),
+  ).toBeNull();
   expect(
     within(sidebar).queryByRole("group", { name: "Drive controls" }),
   ).toBeNull();
@@ -129,10 +186,10 @@ test("Mars console keeps route, real imagery, drive and arm visible together", (
       .getByLabelText("Science payload readings")
       .classList.contains("mars-payload-scroll"),
   ).toBe(true);
-  expect(
-    console.getByRole("img", { name: "NASA" }).getAttribute("src"),
-  ).toContain("nasa-logo.svg");
   const header = console.getByText("PERSEVERANCE").closest(".mars-topbar");
+  const logo = console.getByRole("img", { name: "NASA" });
+  expect(logo.getAttribute("src")).toContain("nasa-logo.svg");
+  expect(logo.closest(".mars-topbar")).toBe(header);
   const status = header?.lastElementChild;
   expect(status?.textContent).toContain("SOL 1,248 · 10:42:18 LMST");
   expect(status?.textContent).toContain("UHF linked");
@@ -153,6 +210,14 @@ test("Mars console keeps route, real imagery, drive and arm visible together", (
   const arm = within(
     console.getByRole("group", { name: "Robotic arm controls" }),
   );
+  const armPose = arm.getByRole("combobox", { name: "Arm pose" });
+  expect(armPose.textContent).toContain("Travel / stowed");
+  expect(armPose.getAttribute("data-dn-appearance")).toBe("filled");
+  expect(armPose.getAttribute("data-dn-emphasis")).toBe("secondary");
+  expect(armPose.closest(".dn-base-ui-heading")).toBe(
+    arm.getByText("Robotic arm").closest(".dn-base-ui-heading"),
+  );
+  expect(arm.queryByText("Stowed", { exact: true })).toBeNull();
   expect(
     arm
       .getByRole("button", { name: "Collect sample" })
@@ -179,7 +244,7 @@ test("Mars console keeps route, real imagery, drive and arm visible together", (
   expect(within(map).getByRole("img", { name: "Rover location" })).toBeTruthy();
 });
 
-test("obstacle avoidance and wheel slip can be edited locally", async () => {
+test("obstacle avoidance and speed limit can be edited locally", async () => {
   const user = userEvent.setup();
   render(<MarsRoverExample />);
   const drive = within(screen.getByRole("group", { name: "Drive controls" }));
@@ -192,12 +257,13 @@ test("obstacle avoidance and wheel slip can be edited locally", async () => {
   await user.click(await screen.findByRole("option", { name: "Disabled" }));
   expect(avoidance.textContent).toContain("Disabled");
 
-  const slip = drive.getByRole<HTMLInputElement>("textbox", {
-    name: "Wheel slip",
+  const speedLimit = drive.getByRole<HTMLInputElement>("textbox", {
+    name: "Speed limit",
   });
-  expect(slip.value).toBe("3.2");
-  expect(slip.nextElementSibling?.textContent).toBe("%");
-  await user.click(slip);
+  expect(speedLimit.value).toBe("0.06");
+  expect(speedLimit.nextElementSibling?.textContent).toBe("m/s");
+  expect(drive.queryByRole("slider")).toBeNull();
+  await user.click(speedLimit);
   await user.keyboard("{ArrowUp}");
-  expect(slip.value).toBe("3.3");
+  expect(speedLimit.value).toBe("0.07");
 });

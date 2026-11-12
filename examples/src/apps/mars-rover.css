@@ -23,7 +23,8 @@
   > .dn-base-ui-scroll-area-viewport
   > .dn-base-ui-scroll-area-content {
   display: grid;
-  grid-template-rows: minmax(28rem, 1fr) 11rem 15rem;
+  /* Keep the route inside the map's cover crop as the preview widens. */
+  grid-template-rows: minmax(28rem, 1fr) 11rem max(15rem, 12cqw);
   min-block-size: 100%;
 }
 .mars-rover-viewport {
@@ -51,12 +52,6 @@
   stroke: var(--dn-color-yellow);
   stroke-width: 2;
 }
-.mars-science-label {
-  position: absolute;
-  inset-inline-start: 65%;
-  inset-block-start: 47%;
-  background: transparent;
-}
 .mars-camera + .mars-camera {
   border-inline-start: 1px solid var(--dn-color-border);
 }
@@ -83,16 +78,20 @@
 .mars-map-planned {
   fill: none;
   stroke: var(--dn-color-map-location);
-  stroke-width: 3;
+  stroke-width: 1.5;
   stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
 }
 .mars-map-planned {
   stroke-dasharray: 7 5;
 }
-.mars-waypoints {
-  fill: var(--dn-color-surface);
-  stroke: var(--dn-color-map-location);
-  stroke-width: 2;
+.mars-waypoint {
+  overflow: visible;
+}
+/* The markers share the SVG transform so their labels grow with the map. */
+.mars-waypoint .dn-base-ui-map-marker-label {
+  font-size: calc(var(--dn-size-2xs-font) * 0.55);
 }
 .mars-map-labels {
   fill: var(--dn-color-text-secondary);
@@ -135,27 +134,31 @@
 .mars-direction-pad > :nth-child(2) {
   grid-column: 1;
 }
+.mars-direction-pad > :nth-child(3) {
+  grid-column: 3;
+}
 .mars-direction-pad > :last-child {
   grid-column: 2;
 }
 .mars-drive-controls .dn-base-ui-input-frame {
   inline-size: 5rem;
 }
-.mars-arm-diagram {
+.mars-drive-telemetry {
+  border-collapse: collapse;
+}
+.mars-drive-telemetry th {
   inline-size: 100%;
-  block-size: 5rem;
+  font-weight: inherit;
+  text-align: start;
 }
-.mars-arm-guide {
-  fill: none;
-  stroke: var(--dn-color-border);
-  stroke-dasharray: 2 4;
+.mars-drive-telemetry td:nth-child(2) {
+  text-align: end;
 }
-.mars-arm-body {
-  fill: var(--dn-color-depth-1);
-  stroke: var(--dn-color-text-secondary);
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.mars-drive-telemetry td:last-child {
+  padding-inline-start: calc(var(--dn-size-current-height) * 0.25);
+}
+.mars-arm-3d {
+  block-size: 7rem;
 }
 
 .mars-topbar > * {

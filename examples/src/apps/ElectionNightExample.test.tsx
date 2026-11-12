@@ -8,7 +8,7 @@ import {
   within,
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import ElectionNightExample from "./ElectionNightExample";
 
 test("all race tabs are interactive while the presidential results stay selected", async () => {
@@ -43,37 +43,42 @@ test("all race tabs are interactive while the presidential results stay selected
   );
   await user.keyboard("{Enter}");
   expect(president.getAttribute("aria-selected")).toBe("true");
-  expect(screen.getByRole("separator")).toBeTruthy();
+  expect(screen.getAllByRole("separator")).toHaveLength(2);
   expect(
     screen.getByRole("heading", {
       name: "US presidential election results",
       level: 1,
     }),
   ).toBeTruthy();
+  const title = screen.getByRole("heading", { level: 1 });
+  expect(title.nextElementSibling?.textContent).toBe("No winner called");
+  expect(title.parentElement?.getAttribute("data-dn-gap")).toBe("3xl");
+  expect(screen.queryByText("7 battlegrounds to watch")).toBeNull();
   expect(screen.queryByText("U.S. presidential election")).toBeNull();
   expect(screen.queryByText("Simulation")).toBeNull();
   expect(screen.queryByText(/^Fictional candidates/)).toBeNull();
   expect(screen.queryByText("Eastern time")).toBeNull();
 });
 
-test("the newspaper actions open and close local demo dialogs", async () => {
+test("Log in opens its demo dialog and Subscribe stays static", async () => {
   render(<ElectionNightExample />);
   const masthead = within(
     screen.getByRole("group", { name: "The Daily Ledger" }),
   );
 
-  for (const action of ["Log in", "Subscribe"]) {
-    fireEvent.click(masthead.getByRole("button", { name: action }));
-    const dialog = within(screen.getByRole("dialog", { name: action }));
-    expect(dialog.getByText(/This is a demo/)).toBeTruthy();
-    fireEvent.click(dialog.getByRole("button", { name: "Done" }));
-    await waitFor(() =>
-      expect(screen.queryByRole("dialog", { name: action })).toBeNull(),
-    );
-  }
+  fireEvent.click(masthead.getByRole("button", { name: "Subscribe" }));
+  expect(screen.queryByRole("dialog")).toBeNull();
+
+  fireEvent.click(masthead.getByRole("button", { name: "Log in" }));
+  const dialog = within(screen.getByRole("dialog", { name: "Log in" }));
+  expect(dialog.getByText(/This is a demo/)).toBeTruthy();
+  fireEvent.click(dialog.getByRole("button", { name: "Done" }));
+  await waitFor(() =>
+    expect(screen.queryByRole("dialog", { name: "Log in" })).toBeNull(),
+  );
 });
 
-test("the election desk lists the selected snapshot's news in order", () => {
+test("the election desk lists the fixed snapshot's news in order", () => {
   render(<ElectionNightExample />);
 
   const desk = within(
@@ -82,30 +87,29 @@ test("the election desk lists the selected snapshot's news in order", () => {
   expect(
     desk.getByRole("heading", { level: 2, name: "From the election desk" }),
   ).toBeTruthy();
-  const list = within(desk.getByRole("list"));
-  const titles = () =>
-    list.getAllByRole("heading", { level: 3 }).map((item) => item.textContent);
+  const timeline = desk.getByRole("list");
+  expect(timeline.getAttribute("data-dn-size")).toBe("lg");
+  expect(timeline.parentElement?.getAttribute("data-dn-emphasis")).toBe(
+    "secondary",
+  );
+  const list = within(timeline);
+  const titles = list
+    .getAllByRole("heading", { level: 3 })
+    .map((item) => item.textContent);
 
-  expect(titles()).toEqual([
-    "West Coast calls give Ward a boost",
-    "Pennsylvania remains too close to call",
-    "Mercer holds Texas and Florida",
-    "In Michigan, the biggest counties are still counting",
-    "Ward holds New York and Illinois",
-  ]);
+  expect(titles).toHaveLength(15);
+  expect(titles[0]).toBe("West Coast calls give Ward a boost");
+  expect(titles.at(-1)).toBe("Mercer wins Indiana and Kentucky");
   const first = within(list.getAllByRole("listitem")[0]);
+  expect(
+    first.getByRole("heading", { level: 3 }).getAttribute("data-dn-emphasis"),
+  ).toBe("secondary");
   expect(first.getByText("11:04 PM")).toBeTruthy();
   expect(
     first.getByText(
       "California, Oregon and Washington add 74 electoral votes to Ward’s total.",
     ),
   ).toBeTruthy();
-
-  fireEvent.keyDown(screen.getByRole("slider", { name: "Election update" }), {
-    key: "End",
-  });
-  expect(titles()).toHaveLength(7);
-  expect(titles()[0]).toBe("Ward picks up Minnesota and New Hampshire");
 });
 
 test("news category links have matching local destinations", () => {
@@ -155,12 +159,41 @@ test("party indicators and totals use dedicated blue and red colors", () => {
       stat.getAttribute("data-dn-color"),
     ),
   ).toEqual(["blue", "red"]);
+  expect(
+    Array.from(
+      document.querySelectorAll(".election-called-stat [data-dn-font-family]"),
+      (value) => value.getAttribute("data-dn-font-family"),
+    ),
+  ).toEqual(["default", "default"]);
+  const count = within(
+    screen.getByRole("group", { name: "Called electoral votes" }),
+  );
+  for (const [name, party] of [
+    ["Elena Ward", "Democrat"],
+    ["Thomas Mercer", "Republican"],
+  ]) {
+    const heading = count.getByRole("heading", { name });
+    const affiliation = heading.nextElementSibling;
+    expect(affiliation?.textContent).toBe(party);
+    expect(affiliation?.nextElementSibling?.classList).toContain(
+      "election-called-stat",
+    );
+  }
 });
 
 test("the map reveals state vote counts and precincts on hover and keyboard focus", () => {
   render(<ElectionNightExample />);
 
   const map = screen.getByRole("group", { name: "Presidential results map" });
+  const mapPanel = screen.getByRole("region", {
+    name: "State-by-state results",
+  });
+  expect(mapPanel.hasAttribute("data-dn-border")).toBe(false);
+  expect(map.closest(".election-map-plot")?.getAttribute("data-dn-depth")).toBe(
+    "0",
+  );
+  expect(within(mapPanel).queryByRole("heading")).toBeNull();
+  expect(within(mapPanel).queryByText("Select a state for details")).toBeNull();
   expect(within(map).getAllByRole("button")).toHaveLength(51);
 
   const pennsylvania = within(map).getByRole("button", {
@@ -190,7 +223,11 @@ test("the map reveals state vote counts and precincts on hover and keyboard focu
       "Ward leads",
     ),
   ).toBeTruthy();
-  expect(within(details).getByText(/precincts reporting/)).toBeTruthy();
+  expect(
+    within(details)
+      .getByText(/precincts reporting/)
+      .getAttribute("data-dn-emphasis"),
+  ).toBe("tertiary");
   expect(within(details).getByText("Ward leads")).toBeTruthy();
   const outline = map.lastElementChild;
   expect(outline?.getAttribute("pointer-events")).toBe("none");
@@ -209,27 +246,50 @@ test("the map reveals state vote counts and precincts on hover and keyboard focu
   ).toBeTruthy();
 });
 
-test("snapshot navigation updates called votes separately from forecast odds", () => {
+test("the fixed snapshot shows called votes separately from forecast odds", () => {
   render(<ElectionNightExample />);
 
   const count = screen.getByRole("group", { name: "Called electoral votes" });
   const forecast = screen.getByRole("region", { name: "Chance of winning" });
-  const initialCount = count.textContent;
-  const initialForecast = forecast.textContent;
-  const slider = screen.getByRole("slider", { name: "Election update" });
-  expect(screen.getByText("As of 11:06 PM ET")).toBeTruthy();
-  expect(within(count).getByText("270 to win")).toBeTruthy();
-
-  fireEvent.keyDown(slider, { key: "End" });
-  expect(count.textContent).not.toBe(initialCount);
-  expect(forecast.textContent).not.toBe(initialForecast);
-  expect(screen.getByText("No winner called")).toBeTruthy();
-  expect(screen.getByText("As of 11:28 PM ET")).toBeTruthy();
-
-  fireEvent.keyDown(slider, { key: "ArrowLeft" });
-  expect(count.textContent).toBe(initialCount);
-  fireEvent.keyDown(slider, { key: "Home" });
-  expect(screen.getByText("As of 10:46 PM ET")).toBeTruthy();
+  expect(count.querySelector(".election-portrait")).toBeNull();
+  expect(within(forecast).queryByText("Forecast")).toBeNull();
+  const portraits = forecast.querySelectorAll(".election-portrait");
+  expect(portraits).toHaveLength(2);
+  const portraitRow = portraits[0].parentElement;
+  expect(portraits[1].parentElement).toBe(portraitRow);
+  expect(portraitRow?.getAttribute("data-dn-justify")).toBe("between");
+  expect(portraitRow?.nextElementSibling?.textContent).toBe(
+    "Ward 63%Mercer 37%",
+  );
+  const forecastMeter = within(forecast).getByRole("meter", {
+    name: "Candidate forecast odds",
+  });
+  expect(forecastMeter.getAttribute("aria-valuetext")).toBe(
+    "Ward 63%, Mercer 37%",
+  );
+  expect(
+    Array.from(
+      forecastMeter.querySelectorAll("[data-dn-meter-amount]"),
+      (fill) => fill.getAttribute("data-dn-meter-amount"),
+    ),
+  ).toEqual(["63", "37"]);
+  expect(screen.queryByRole("slider")).toBeNull();
+  expect(screen.getByText("11:06 PM ET").getAttribute("data-dn-emphasis")).toBe(
+    "tertiary",
+  );
+  expect(screen.queryByText(/^As of /)).toBeNull();
+  const winningThreshold = within(count).getByText("270 to win");
+  expect(winningThreshold.previousElementSibling?.textContent).toBe(
+    "124 uncalled",
+  );
+  expect(winningThreshold.getAttribute("data-dn-emphasis")).toBe("tertiary");
+  expect(within(count).queryByText("Called for Ward")).toBeNull();
+  expect(within(count).queryByText("Called for Mercer")).toBeNull();
+  expect(
+    within(forecast)
+      .getByText("Model estimate based on returns and pre-election polls.")
+      .getAttribute("data-dn-emphasis"),
+  ).toBe("tertiary");
 });
 
 test("zoom in and zoom out change the canvas view in bounded steps", () => {
@@ -250,39 +310,108 @@ test("zoom in and zoom out change the canvas view in bounded steps", () => {
   expect(screen.queryByRole("button", { name: "Fit map" })).toBeNull();
 });
 
-test("the map offers expand and exit when native fullscreen is unavailable", () => {
+test("the map has a static expand control styled like the zoom controls", () => {
   render(<ElectionNightExample />);
-  const expand = screen.getByRole("button", {
-    name: "Expand map to fullscreen",
-  });
-  const fullscreenOverlay = expand.closest(".dn-base-ui-canvas-overlay");
+  const expand = screen.getByRole("button", { name: "Expand map" });
+  const expandOverlay = expand.closest(".dn-base-ui-canvas-overlay");
   const zoomGroup = screen.getByRole("group", { name: "Map zoom" });
   const zoomOverlay = zoomGroup.closest(".dn-base-ui-canvas-overlay");
-  expect(fullscreenOverlay?.getAttribute("data-position")).toBe("top-right");
+  expect(expandOverlay?.getAttribute("data-position")).toBe("top-right");
   expect(zoomOverlay?.getAttribute("data-position")).toBe("bottom-right");
-  for (const overlay of [fullscreenOverlay, zoomOverlay]) {
+  for (const overlay of [expandOverlay, zoomOverlay]) {
     expect(overlay?.getAttribute("data-dn-padding")).toBe("false");
   }
   for (const button of within(zoomGroup).getAllByRole("button")) {
-    expect(button.getAttribute("data-dn-size")).toBe(
-      expand.getAttribute("data-dn-size"),
-    );
+    for (const prop of ["appearance", "emphasis", "radius", "size"]) {
+      expect(button.getAttribute(`data-dn-${prop}`)).toBe(
+        expand.getAttribute(`data-dn-${prop}`),
+      );
+    }
   }
+
+  const plot = expand.closest(".election-map-plot")!;
+  const requestFullscreen = vi.fn();
+  Object.defineProperty(plot, "requestFullscreen", {
+    value: requestFullscreen,
+  });
   fireEvent.click(expand);
-  const exit = screen.getByRole("button", { name: "Exit fullscreen" });
-  fireEvent.keyDown(exit, { key: "Escape" });
-  expect(
-    screen.getByRole("button", { name: "Expand map to fullscreen" }),
-  ).toBeTruthy();
+  expect(requestFullscreen).not.toHaveBeenCalled();
+  expect(screen.getByRole("button", { name: "Expand map" })).toBe(expand);
+  expect(screen.queryByText("Statewide presidential returns")).toBeNull();
 });
 
-test("battleground rows reveal shared state results on hover and focus", () => {
+test("all states follow the popular vote card in closest-race order", () => {
+  render(<ElectionNightExample />);
+
+  const forecast = screen.getByRole("region", { name: "Chance of winning" });
+  const popularVote = screen.getByRole("region", {
+    name: "National popular vote",
+  });
+  const allStates = screen.getByRole("region", { name: "All states" });
+  expect(forecast.getAttribute("data-dn-depth")).toBe("1");
+  for (const region of [
+    popularVote,
+    allStates,
+    screen.getByRole("region", { name: "Election desk updates" }),
+  ]) {
+    expect(region.hasAttribute("data-dn-depth")).toBe(false);
+    expect(region.hasAttribute("data-dn-border")).toBe(false);
+  }
+  expect(forecast.nextElementSibling).toBe(popularVote);
+  const separator = within(forecast.parentElement!).getByRole("separator");
+  expect(popularVote.nextElementSibling).toBe(separator);
+  expect(separator.nextElementSibling).toBe(allStates);
+  expect(
+    within(popularVote)
+      .getAllByText(/^[\d,]+ votes$/)
+      .map((votes) => votes.getAttribute("data-dn-emphasis")),
+  ).toEqual(["tertiary", "tertiary"]);
+  const allStatesTitle = within(allStates).getByRole("heading", {
+    name: "All states",
+  });
+  expect(allStatesTitle.nextElementSibling?.textContent).toBe(
+    "38 of 51 races called",
+  );
+
+  const table = within(allStates).getByRole("table", { name: "State returns" });
+  const rows = within(table).getAllByRole("row").slice(1);
+  expect(rows).toHaveLength(50);
+  const names = rows.map(
+    (row) => within(row).getByRole("rowheader").textContent,
+  );
+  expect(new Set(names).size).toBe(50);
+  expect(names.slice(0, 7).map((name) => name?.replace(/\d+ EV$/, ""))).toEqual(
+    [
+      "Wisconsin",
+      "Pennsylvania",
+      "Nevada",
+      "North Carolina",
+      "Michigan",
+      "Georgia",
+      "Arizona",
+    ],
+  );
+  expect(names.at(-1)).toContain("Hawaii");
+  expect(names.some((name) => name?.includes("District of Columbia"))).toBe(
+    false,
+  );
+
+  const margins = rows.slice(0, -1).map((row) => {
+    const margin = within(row).getAllByRole("cell")[0].textContent;
+    return Number(margin?.split("+")[1]);
+  });
+  expect(margins).toEqual([...margins].sort((a, b) => a - b));
+
+  expect(within(rows.at(-1)!).getByText("—")).toBeTruthy();
+});
+
+test("state rows reveal shared state results on hover and focus", () => {
   render(<ElectionNightExample />);
   const panelElement = screen.getByRole("region", {
-    name: "Battleground states",
+    name: "All states",
   });
   const panel = within(panelElement);
-  const table = panel.getByRole("table", { name: "Battleground returns" });
+  const table = panel.getByRole("table", { name: "State returns" });
   const row = within(table).getByRole("row", { name: /^Pennsylvania/ });
   expect(
     within(row)
@@ -312,11 +441,13 @@ test("battleground rows reveal shared state results on hover and focus", () => {
   ).toBeNull();
 });
 
-test("the battleground panel keeps one mode selected for pointer and keyboard input", async () => {
+test("the all-states panel keeps one mode selected for pointer and keyboard input", async () => {
   const user = userEvent.setup();
   render(<ElectionNightExample />);
 
-  const view = within(screen.getByRole("group", { name: "Battleground view" }));
+  const view = within(
+    screen.getByRole("group", { name: "State results view" }),
+  );
   const results = view.getByRole("button", { name: "Results", pressed: true });
   const polls = view.getByRole("button", { name: "Polls", pressed: false });
   const reporting = screen.getByRole("progressbar", {
@@ -337,6 +468,9 @@ test("the battleground panel keeps one mode selected for pointer and keyboard in
   expect(
     pollingTable.getByRole("rowheader", { name: "Pennsylvania" }),
   ).toBeTruthy();
+  expect(pollingTable.getAllByRole("rowheader")).toHaveLength(50);
+  const alabama = pollingTable.getByRole("row", { name: /^Alabama/ });
+  expect(within(alabama).getByText("—")).toBeTruthy();
   expect(screen.queryByRole("progressbar")).toBeNull();
 
   await user.click(polls);
@@ -346,7 +480,49 @@ test("the battleground panel keeps one mode selected for pointer and keyboard in
   await user.keyboard(" ");
   expect(results.getAttribute("aria-pressed")).toBe("true");
   expect(polls.getAttribute("aria-pressed")).toBe("false");
+  expect(screen.getByRole("table", { name: "State returns" })).toBeTruthy();
+});
+
+test("every polling row has a stable, scrubbable synthetic trend", () => {
+  render(<ElectionNightExample />);
+  const polls = screen.getByRole("button", { name: "Polls" });
+  const results = screen.getByRole("button", { name: "Results" });
+  expect(screen.queryByRole("columnheader", { name: "Trend" })).toBeNull();
+  fireEvent.click(polls);
+
+  const table = within(
+    screen.getByRole("table", { name: "Pre-election polling averages" }),
+  );
+  expect(table.getByRole("columnheader", { name: "Trend" })).toBeTruthy();
   expect(
-    screen.getByRole("table", { name: "Battleground returns" }),
-  ).toBeTruthy();
+    table.getAllByRole("img", { name: /synthetic polling trend/ }),
+  ).toHaveLength(50);
+  const getPennsylvaniaChart = () =>
+    screen.getByRole("img", { name: /^Pennsylvania synthetic polling trend/ });
+  const chart = getPennsylvaniaChart();
+  const scrubber = chart.querySelector(".dn-base-ui-chart-scrubber")!;
+  const plot = scrubber.parentElement!.querySelector(":scope > rect")!;
+  const lastPosition = scrubber.getAttribute("cx");
+  const line = chart.querySelector(".dn-base-ui-chart-line")?.getAttribute("d");
+
+  fireEvent.mouseMove(plot, { clientX: 1, clientY: 8 });
+  expect(scrubber.getAttribute("cx")).not.toBe(lastPosition);
+  const row = within(chart.closest("tr")!);
+  expect(row.getByRole("status").textContent).toContain("28 days before");
+  fireEvent.mouseLeave(plot);
+
+  const lastPoint = within(chart).getByRole("img", {
+    name: "1 day before: 0.8",
+  });
+  fireEvent.focus(lastPoint);
+  expect(row.getByRole("status").textContent).toContain("1 day before");
+
+  fireEvent.click(results);
+  expect(screen.queryByRole("columnheader", { name: "Trend" })).toBeNull();
+  fireEvent.click(polls);
+  expect(
+    getPennsylvaniaChart()
+      .querySelector(".dn-base-ui-chart-line")
+      ?.getAttribute("d"),
+  ).toBe(line);
 });

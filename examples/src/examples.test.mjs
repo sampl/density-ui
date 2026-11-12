@@ -74,6 +74,10 @@ test("public examples expose their comparable products in editorial order", () =
         "TablePlus",
         "DataGrip",
       ],
+      "kanban-board": undefined,
+      "agriculture-planting": undefined,
+      "mars-rover": undefined,
+      "transit-operations": undefined,
       "design-editor": [
         "Figma",
         "Framer",
@@ -88,6 +92,7 @@ test("public examples expose their comparable products in editorial order", () =
         "Opera",
         "Microsoft Edge",
       ],
+      "election-night": undefined,
     },
   );
 });
@@ -113,14 +118,14 @@ test("catalog includes the intended public and secret examples", () => {
       { id: "settings-page", secret: true },
       { id: "onboarding-wizard", secret: true },
       { id: "saas-login", secret: true },
-      { id: "kanban-board", secret: true },
+      { id: "kanban-board", secret: false },
       { id: "map-explorer", secret: true },
-      { id: "agriculture-planting", secret: true },
-      { id: "mars-rover", secret: true },
-      { id: "transit-operations", secret: true },
+      { id: "agriculture-planting", secret: false },
+      { id: "mars-rover", secret: false },
+      { id: "transit-operations", secret: false },
       { id: "design-editor", secret: false },
       { id: "web-browser", secret: false },
-      { id: "election-night", secret: true },
+      { id: "election-night", secret: false },
       { id: "protolang", secret: true },
     ],
   );
@@ -136,18 +141,21 @@ test("catalog includes the intended public and secret examples", () => {
       "home-automation",
       "content-dashboard-cms",
       "database-administration",
+      "kanban-board",
+      "agriculture-planting",
+      "mars-rover",
+      "transit-operations",
       "design-editor",
       "web-browser",
+      "election-night",
     ],
   );
 });
 
-test("Mars rover is available internally and excluded from public website lookup", () => {
+test("Mars rover is available in the public website catalog", () => {
   const mars = examplesModule.getExampleById("mars-rover");
   assert.equal(mars.title, "Mars rover");
-  assert.equal(mars.secret, true);
-  assert.equal(examplesModule.getPublicExampleById("mars-rover"), undefined);
-  assert.equal(examplesModule.publicExamples.includes(mars), false);
+  assert.equal(examplesModule.getPublicExampleById("mars-rover"), mars);
 });
 
 test("home automation shows climate, fixed light states, and simulated room presence", () => {
@@ -287,9 +295,17 @@ test("home automation shows climate, fixed light states, and simulated room pres
       ["Kitchen cabinet lights", "true"],
       ["Living room reading lamp", "false"],
       ["Office ceiling light", "false"],
+      ["Hallway wall sconces", "true"],
+      ["Bathroom vanity lights", "false"],
+      ["Guest room table lamp", "false"],
+      ["Front porch lantern", "true"],
+      ["Patio string lights", "false"],
+      ["Laundry room task light", "false"],
+      ["Dining room track lights", "true"],
+      ["Garage workshop light", "false"],
     ],
   );
-  assert.doesNotMatch(document.body.textContent, /4 of 8 on/);
+  assert.doesNotMatch(document.body.textContent, /\d+ of \d+ on/);
   const floorPlan = document.querySelector(
     '[aria-label="Floor plan room map"]',
   );
@@ -467,7 +483,7 @@ test("web browser example shows fixed window chrome and a new tab page", () => {
 
 test("Kanban board shows project issues, workflow states, and matching totals", () => {
   const { component: KanbanBoard } =
-    examplesModule.getExampleById("kanban-board");
+    examplesModule.getPublicExampleById("kanban-board");
   const { document } = new JSDOM(
     renderToStaticMarkup(createElement(KanbanBoard)),
   ).window;
@@ -476,6 +492,22 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
 
   assert.ok(workspace);
   assert.ok(board);
+  const { component: DesignEditor } =
+    examplesModule.getExampleById("design-editor");
+  const designMarkup = new JSDOM(
+    renderToStaticMarkup(createElement(DesignEditor)),
+  );
+  const designMark = designMarkup.window.document.querySelector(
+    'svg[aria-label="Studio"] path',
+  );
+  const workspaceMark = workspace.querySelector('svg[aria-label="Relay"]');
+  assert.equal(
+    workspaceMark.querySelector("path").getAttribute("d"),
+    designMark.getAttribute("d"),
+  );
+  assert.equal(workspaceMark.closest(".dn-base-ui-avatar"), null);
+  assert.doesNotMatch(workspace.textContent, /Relay/);
+  designMarkup.window.close();
   assert.equal(workspace.querySelector(':scope > [role="separator"]'), null);
   assert.deepEqual(
     Array.from(
@@ -545,14 +577,14 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
     ),
     ["Project", "Type", "Priority", "Assignee"],
   );
-  const header = filters.closest(".kanban-intro");
-  assert.ok(header.contains(breadcrumb));
+  const header = breadcrumb.closest(".kanban-intro");
+  assert.equal(header.getAttribute("data-dn-border"), "block-end");
   assert.ok(header.contains(actions));
-  assert.ok(
-    header.contains(document.querySelector('[aria-label="Board summary"]')),
-  );
-  assert.equal(header.contains(board), false);
-  assert.equal(filters.parentElement.hasAttribute("data-dn-depth"), false);
+  const boardSurface = header.nextElementSibling;
+  assert.equal(boardSurface.getAttribute("data-dn-depth"), "-1");
+  assert.ok(boardSurface.contains(filters));
+  assert.ok(boardSurface.querySelector('[aria-label="Board summary"]'));
+  assert.ok(boardSurface.contains(board));
   assert.equal(
     filters.querySelectorAll(
       'button[role="combobox"][data-dn-emphasis="tertiary"]',
@@ -577,8 +609,24 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
     columns.map((column) => column.querySelector("h2").textContent),
     ["Backlog", "In progress", "In review", "Done"],
   );
+  assert.deepEqual(
+    Array.from(
+      board.children,
+      (child) =>
+        child.getAttribute("aria-orientation") ?? child.getAttribute("role"),
+    ),
+    [
+      "region",
+      "vertical",
+      "region",
+      "vertical",
+      "region",
+      "vertical",
+      "region",
+    ],
+  );
 
-  const expectedCounts = [24, 7, 8, 4];
+  const expectedCounts = [24, 7, 8, 24];
   const issueIds = new Set();
 
   for (const [index, column] of columns.entries()) {
@@ -662,9 +710,9 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
       summary.querySelectorAll(".dn-base-ui-badge"),
       (badge) => badge.textContent,
     ),
-    ["Cycle 18 · Nov 2–13", "43 issues", "4 done", "1 blocked"],
+    ["Cycle 18 · Nov 2–13", "63 issues", "24 done", "1 blocked"],
   );
-  assert.match(document.body.textContent, /43 issues/);
+  assert.match(document.body.textContent, /63 issues/);
   assert.match(document.body.textContent, /1 blocked/);
 });
 
@@ -1644,10 +1692,9 @@ test("all status content inherits tertiary emphasis", () => {
   }
 });
 
-test("planting console keeps its field, readings, and blocked row private and static", () => {
-  const example = examplesModule.getExampleById("agriculture-planting");
-  assert.equal(example.secret, true);
-  assert.equal(examplesModule.getPublicExampleById(example.id), undefined);
+test("public planting console shows the field, sample readings, and blocked row", () => {
+  const example = examplesModule.getPublicExampleById("agriculture-planting");
+  assert.equal(example, examplesModule.getExampleById("agriculture-planting"));
   const { document } = new JSDOM(
     renderToStaticMarkup(createElement(example.component)),
   ).window;
@@ -1680,15 +1727,20 @@ test("planting console keeps its field, readings, and blocked row private and st
     null,
   );
   assert.equal(console.querySelectorAll("video, iframe").length, 0);
-  assert.equal(console.querySelectorAll("img").length, 2);
+  assert.equal(console.querySelectorAll("img").length, 3);
   assert.ok(
     console.querySelector(
-      'img[alt="FieldSAFE tractor-camera archive, mowing safety test"]',
+      'img[alt="View from a tractor cab looking across a furrowed field"]',
     ),
   );
   assert.ok(
     console.querySelector(
       'img[alt="Rear view from a tractor seat looking back at a red seed drill"]',
+    ),
+  );
+  assert.ok(
+    console.querySelector(
+      'img[alt="Side view of red planter row units beside a furrowed field"]',
     ),
   );
   assert.equal(

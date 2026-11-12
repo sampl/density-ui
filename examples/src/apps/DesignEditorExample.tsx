@@ -85,6 +85,7 @@ const layers: TreeItem[] = [
               { id: "shore", label: "Rocky shore" },
               { id: "pines", label: "Pines" },
               { id: "grasses", label: "Shore grasses" },
+              { id: "shore-base", label: "Shore silhouette" },
             ],
           },
           {
@@ -96,6 +97,7 @@ const layers: TreeItem[] = [
             children: [
               { id: "ripples", label: "Ripples" },
               { id: "reflection", label: "Mountain reflections" },
+              { id: "waterline", label: "Waterline mask" },
               { id: "water", label: "Water" },
             ],
           },
@@ -107,6 +109,7 @@ const layers: TreeItem[] = [
             children: [
               { id: "foothills", label: "Forested foothills" },
               { id: "snow", label: "Snowfields" },
+              { id: "ridge-shadows", label: "Ridge shadows" },
               { id: "ridge", label: "Main ridge" },
               { id: "summits", label: "Distant summits" },
             ],

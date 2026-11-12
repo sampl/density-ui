@@ -209,7 +209,6 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "kanban-board",
-    secret: true,
     title: "Kanban board",
     summary:
       "A dense engineering board with project navigation, issue cards, and workflow totals.",
@@ -229,17 +228,15 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "agriculture-planting",
-    secret: true,
     title: "Planting console",
     summary:
       "A wide in-cab precision planting display with field guidance and row health.",
     explanation:
-      "A static tractor operator console pairs an authored field map with planting readings, generous touch controls, and a blocked-row alert. All sample content is fixed and works offline.",
+      "A tractor operator console pairs a field map with an auto steer toggle, sample planting readings, and a blocked-row alert. The demo works offline.",
     component: AgriculturePlantingExample,
   },
   {
     id: "mars-rover",
-    secret: true,
     title: "Mars rover",
     summary:
       "A scientific driving console with rover cameras, route planning, telemetry, and robotic arm controls.",
@@ -249,12 +246,11 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "transit-operations",
-    secret: true,
     title: "Transit operations",
     summary:
       "A dense subway dispatch workspace with actual NYC route geometry and fixed sample trains.",
     explanation:
-      "A private static operations showcase pairs bundled Lower Manhattan and Brooklyn subway geometry with nine illustrative trains, service alerts, selected-train details, and a delay table. No live data or operational connection.",
+      "A static subway dispatch workspace pairs Lower Manhattan and Brooklyn route geometry with 15 fictional trains, service alerts, and a delay table.",
     component: TransitOperationsExample,
   },
   {
@@ -284,7 +280,6 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "election-night",
-    secret: true,
     title: "Election night",
     summary:
       "A fictional presidential election dashboard with state results and a path to 270 electoral votes.",

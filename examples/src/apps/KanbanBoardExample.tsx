@@ -9,6 +9,7 @@ import {
   List,
   ScrollArea,
   Select,
+  Separator,
   Stat,
   View,
   type IndicatorColor,
@@ -40,8 +41,9 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { useId, type CSSProperties } from "react";
+import { Fragment, useId, type CSSProperties } from "react";
 import { ExampleResizeRail } from "./ExampleResizeRail";
+import { StudioMark } from "./StudioMark";
 import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import "./example-app-root.css";
 import "./kanban-board.css";
@@ -587,6 +589,223 @@ const issues: Issue[] = [
     points: 2,
     owner: "AT",
   },
+  {
+    project: "API",
+    number: 164,
+    title: "Return retry guidance with rate-limit errors",
+    status: "Done",
+    type: "Feature",
+    priority: "Normal",
+    points: 3,
+    owner: "SR",
+    comments: 2,
+  },
+  {
+    project: "MOB",
+    number: 82,
+    title: "Keep search text when switching tabs",
+    status: "Done",
+    type: "Bug",
+    priority: "Normal",
+    points: 2,
+    owner: "JL",
+    comments: 2,
+  },
+  {
+    project: "WEB",
+    number: 106,
+    title: "Update examples for cursor pagination",
+    status: "Done",
+    type: "Task",
+    priority: "Low",
+    points: 2,
+    owner: "NP",
+    comments: 1,
+  },
+  {
+    project: "INF",
+    number: 48,
+    title: "Add a dashboard for backup duration",
+    status: "Done",
+    type: "Feature",
+    priority: "Normal",
+    points: 3,
+    owner: "AT",
+    comments: 2,
+  },
+  {
+    project: "API",
+    number: 163,
+    title: "Include a request ID in error responses",
+    status: "Done",
+    type: "Feature",
+    priority: "Normal",
+    points: 3,
+    owner: "MC",
+    comments: 3,
+  },
+  {
+    project: "MOB",
+    number: 81,
+    title: "Fix a blank screen when reopening notifications",
+    status: "Done",
+    type: "Bug",
+    priority: "High",
+    points: 5,
+    owner: "JL",
+    comments: 4,
+  },
+  {
+    project: "WEB",
+    number: 105,
+    title: "Add a filter for archived API versions",
+    status: "Done",
+    type: "Feature",
+    priority: "Normal",
+    points: 3,
+    owner: "NP",
+    comments: 2,
+  },
+  {
+    project: "INF",
+    number: 47,
+    title: "Remove retired worker pools from monitoring",
+    status: "Done",
+    type: "Task",
+    priority: "Low",
+    points: 2,
+    owner: "AT",
+  },
+  {
+    project: "API",
+    number: 162,
+    title: "Fix empty page tokens on the final result page",
+    status: "Done",
+    type: "Bug",
+    priority: "Normal",
+    points: 2,
+    owner: "SR",
+    comments: 2,
+  },
+  {
+    project: "MOB",
+    number: 80,
+    title: "Show when downloads are waiting for Wi-Fi",
+    status: "Done",
+    type: "Feature",
+    priority: "Normal",
+    points: 5,
+    owner: "JL",
+    comments: 3,
+  },
+  {
+    project: "WEB",
+    number: 104,
+    title: "Fix missing headings in generated guides",
+    status: "Done",
+    type: "Bug",
+    priority: "Normal",
+    points: 2,
+    owner: "NP",
+    comments: 2,
+  },
+  {
+    project: "INF",
+    number: 46,
+    title: "Record deployment duration by environment",
+    status: "Done",
+    type: "Feature",
+    priority: "Normal",
+    points: 3,
+    owner: "AT",
+    comments: 2,
+  },
+  {
+    project: "API",
+    number: 161,
+    title: "Document maximum request sizes",
+    status: "Done",
+    type: "Task",
+    priority: "Low",
+    points: 2,
+    owner: "MC",
+  },
+  {
+    project: "MOB",
+    number: 79,
+    title: "Add screen reader labels to file actions",
+    status: "Done",
+    type: "Task",
+    priority: "Normal",
+    points: 3,
+    owner: "JL",
+    comments: 1,
+  },
+  {
+    project: "WEB",
+    number: 103,
+    title: "Show the current scope in API key examples",
+    status: "Done",
+    type: "Feature",
+    priority: "Normal",
+    points: 3,
+    owner: "NP",
+    comments: 3,
+  },
+  {
+    project: "INF",
+    number: 45,
+    title: "Fix duplicate alerts after worker restarts",
+    status: "Done",
+    type: "Bug",
+    priority: "High",
+    points: 5,
+    owner: "AT",
+    comments: 5,
+  },
+  {
+    project: "API",
+    number: 160,
+    title: "Include version headers on status responses",
+    status: "Done",
+    type: "Task",
+    priority: "Low",
+    points: 2,
+    owner: "MC",
+    comments: 1,
+  },
+  {
+    project: "MOB",
+    number: 78,
+    title: "Fix text clipping in the account switcher",
+    status: "Done",
+    type: "Bug",
+    priority: "Normal",
+    points: 2,
+    owner: "JL",
+    comments: 1,
+  },
+  {
+    project: "WEB",
+    number: 102,
+    title: "Add links between related API guides",
+    status: "Done",
+    type: "Task",
+    priority: "Low",
+    points: 2,
+    owner: "NP",
+  },
+  {
+    project: "INF",
+    number: 44,
+    title: "Document staging alert ownership",
+    status: "Done",
+    type: "Task",
+    priority: "Low",
+    points: 2,
+    owner: "AT",
+    comments: 1,
+  },
 ];
 
 type SidebarItem = {
@@ -654,7 +873,7 @@ function BoardFilters() {
   const blocked = issues.filter((issue) => issue.blocked).length;
 
   return (
-    <View orientation="horizontal" align="center" gap="sm" wrap padding={false}>
+    <View orientation="horizontal" align="center" gap="sm" wrap padding="lg">
       <View
         className="kanban-filter-controls"
         role="toolbar"
@@ -746,8 +965,7 @@ function WorkspaceSidebar({ id }: { id: string }) {
       padding={false}
     >
       <View orientation="horizontal" align="center" size="md">
-        <Avatar alt="" fallback="R" />
-        <Text title>Relay</Text>
+        <StudioMark label="Relay" />
       </View>
       <ScrollArea className="kanban-sidebar-scroll">
         <View gap="3xl">
@@ -954,64 +1172,70 @@ export default function KanbanBoardExample() {
         gap="none"
         padding={false}
       >
-        <View className="kanban-intro" border="block-end" gap="lg" padding="lg">
+        <View
+          className="kanban-intro"
+          border="block-end"
+          orientation="horizontal"
+          align="center"
+          justify="between"
+          wrap
+          padding="lg"
+        >
+          <Breadcrumb
+            size="lg"
+            items={[
+              { label: "Engineering" },
+              { label: "Issue tracking" },
+              { label: "Engineering board" },
+            ]}
+          />
           <View
+            role="group"
+            aria-label="Board actions"
+            className="kanban-board-actions"
             orientation="horizontal"
             align="center"
-            justify="between"
+            gap="xs"
             wrap
             padding={false}
           >
-            <Breadcrumb
-              size="lg"
-              items={[
-                { label: "Engineering" },
-                { label: "Issue tracking" },
-                { label: "Engineering board" },
-              ]}
-            />
+            <Button emphasis="secondary">
+              <Share2 aria-hidden="true" />
+              Share
+            </Button>
+            <Button emphasis="secondary">
+              <Download aria-hidden="true" />
+              Export
+            </Button>
+            <Button aria-label="More actions" emphasis="secondary" square>
+              <Ellipsis aria-hidden="true" />
+            </Button>
+          </View>
+        </View>
+        <View depth={-1} flex="fill" gap="none" padding={false}>
+          <BoardFilters />
+          <ScrollArea orientation="horizontal" className="kanban-board-scroll">
             <View
               role="group"
-              aria-label="Board actions"
-              className="kanban-board-actions"
-              orientation="horizontal"
-              align="center"
+              aria-label="Issue board"
+              className="kanban-board"
+              layout="grid"
               gap="xs"
-              wrap
-              padding={false}
             >
-              <Button emphasis="secondary">
-                <Share2 aria-hidden="true" />
-                Share
-              </Button>
-              <Button emphasis="secondary">
-                <Download aria-hidden="true" />
-                Export
-              </Button>
-              <Button aria-label="More actions" emphasis="secondary" square>
-                <Ellipsis aria-hidden="true" />
-              </Button>
+              {workflow.map((column, index) => (
+                <Fragment key={column.name}>
+                  {index > 0 && <Separator orientation="vertical" />}
+                  <BoardColumn
+                    column={column}
+                    cards={issues.filter(
+                      (issue) => issue.status === column.name,
+                    )}
+                  />
+                </Fragment>
+              ))}
             </View>
-          </View>
-          <BoardFilters />
+          </ScrollArea>
         </View>
-        <ScrollArea orientation="horizontal" className="kanban-board-scroll">
-          <View
-            role="group"
-            aria-label="Issue board"
-            className="kanban-board"
-            layout="grid"
-            gap="sm"
-          >
-            {workflow.map((column) => (
-              <BoardColumn
-                key={column.name}
-                column={column}
-                cards={issues.filter((issue) => issue.status === column.name)}
-              />
-            ))}
-          </View>
-        </ScrollArea>
       </View>
     </View>
   );

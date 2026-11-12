@@ -1,15 +1,17 @@
 import {
   Avatar,
+  Badge,
   Button,
   Canvas,
   CanvasOverlay,
   Dialog,
   DropdownMenu,
   Legend,
+  LineChart,
   MapMarker,
+  MeterLinear,
   Progress,
   Separator,
-  Slider,
   Stat,
   Table,
   Tabs,
@@ -21,9 +23,9 @@ import {
   Zoom,
   type LegendItem,
 } from "density-ui/react";
-import { ChevronDown, Maximize, Minimize } from "lucide-react";
+import { ChevronDown, Maximize } from "lucide-react";
 import {
-  useEffect,
+  memo,
   useId,
   useLayoutEffect,
   useRef,
@@ -34,12 +36,12 @@ import { examplePortraits } from "../examplePortraits";
 import {
   battlegrounds,
   candidates,
+  electionSnapshot,
   getNationalResults,
+  getPollingHistory,
   getStateResults,
-  updates,
   votePercent,
   type Party,
-  type Snapshot,
   type StateResult,
 } from "./electionNightData";
 import "./example-app-root.css";
@@ -99,30 +101,20 @@ function ElectoralCount({
         {parties.map((party) => (
           <View
             key={party}
-            className={`election-ticket ${party}`}
-            orientation="horizontal"
-            align="center"
+            className={`election-candidate-name ${party}`}
             padding={false}
-            gap="md"
+            gap="none"
+            align={party === "democratic" ? "start" : "end"}
           >
-            <CandidateAvatar party={party} />
-            <View
-              className="election-candidate-name"
-              padding={false}
-              gap="none"
-            >
-              <Text as="h2" className="election-editorial" size="3xl">
-                {candidates[party].fullName}
-              </Text>
-              <Text size="xs" emphasis="secondary">
-                {candidates[party].party}
-              </Text>
-            </View>
+            <Text as="h2" className="election-editorial" size="3xl">
+              {candidates[party].fullName}
+            </Text>
+            <Text size="xs">{candidates[party].party}</Text>
             <Stat
               className="election-called-stat"
               color={partyColors[party]}
               value={totals[party]}
-              monospace
+              fontFamily="default"
               size="3xl"
             />
           </View>
@@ -138,6 +130,9 @@ function ElectoralCount({
           </Text>
           <Text size="sm">
             <strong>{uncalled} uncalled</strong>
+          </Text>
+          <Text size="2xs" emphasis="tertiary">
+            {neededToWin} to win
           </Text>
         </View>
       </View>
@@ -171,23 +166,6 @@ function ElectoralCount({
           y2="12"
         />
       </svg>
-      <View
-        className="election-count-labels"
-        layout="grid"
-        align="center"
-        padding={false}
-        gap="none"
-      >
-        <Text size="2xs" emphasis="tertiary">
-          Called for Ward
-        </Text>
-        <Text size="2xs">
-          <strong>270 to win</strong>
-        </Text>
-        <Text size="2xs" emphasis="tertiary">
-          Called for Mercer
-        </Text>
-      </View>
     </View>
   );
 }
@@ -299,7 +277,7 @@ function StateCard({
           },
         ]}
       />
-      <Text size="2xs" emphasis="secondary">
+      <Text size="2xs" emphasis="tertiary">
         {formatVotes.format(state.precinctsReporting)} of{" "}
         {formatVotes.format(state.precincts)} precincts reporting (
         {state.reporting}%)
@@ -357,8 +335,6 @@ function ResultsMap({ states }: { states: StateResult[] }) {
   const [pinned, setPinned] = useState<string>();
   const [zoomLevel, setZoomLevel] = useState(0);
   const [zoomCenter, setZoomCenter] = useState<string>();
-  const [fullscreen, setFullscreen] = useState(false);
-  const [expanded, setExpanded] = useState(false);
   const plotRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const mapSourceId = useId();
@@ -374,41 +350,6 @@ function ResultsMap({ states }: { states: StateResult[] }) {
     zoomLevel,
     states.find(({ code }) => code === zoomCenter),
   );
-
-  useEffect(() => {
-    const updateFullscreen = () =>
-      setFullscreen(document.fullscreenElement === plotRef.current);
-    document.addEventListener("fullscreenchange", updateFullscreen);
-    return () =>
-      document.removeEventListener("fullscreenchange", updateFullscreen);
-  }, []);
-
-  useEffect(() => {
-    if (!expanded) return;
-    const collapse = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setExpanded(false);
-    };
-    document.addEventListener("keydown", collapse);
-    return () => document.removeEventListener("keydown", collapse);
-  }, [expanded]);
-
-  const toggleFullscreen = async () => {
-    const canvas = plotRef.current;
-    if (!canvas) return;
-    if (fullscreen) {
-      await document.exitFullscreen();
-    } else if (expanded) {
-      setExpanded(false);
-    } else if (canvas.requestFullscreen) {
-      try {
-        await canvas.requestFullscreen();
-      } catch {
-        setExpanded(true);
-      }
-    } else {
-      setExpanded(true);
-    }
-  };
 
   const adjustZoom = (change: number) => {
     if (active) setZoomCenter(active.code);
@@ -472,47 +413,20 @@ function ResultsMap({ states }: { states: StateResult[] }) {
     observer.observe(plot);
     observer.observe(card);
     return () => observer.disconnect();
-  }, [activeCode, activeX, activeY, viewBox, fullscreen, expanded]);
+  }, [activeCode, activeX, activeY, viewBox]);
 
   return (
     <View
-      className="election-map-panel"
       role="region"
       aria-label="State-by-state results"
-      depth={1}
-      border="border"
       padding={false}
       gap="none"
     >
-      <View
-        border="block-end"
-        className="election-panel-heading"
-        padding={false}
-        orientation="horizontal"
-        align="center"
-        justify="between"
-      >
-        <View padding={false} gap="none">
-          <Text as="h2" className="election-editorial" size="3xl">
-            The electoral map
-          </Text>
-          <Text size="xs" emphasis="secondary">
-            Statewide presidential returns
-          </Text>
-        </View>
-        <Text className="election-map-hint" size="2xs" emphasis="secondary">
-          Select a state for details
-        </Text>
-      </View>
       <Canvas
-        className={
-          expanded
-            ? "election-map-plot election-map-expanded"
-            : "election-map-plot"
-        }
+        className="election-map-plot"
         ref={plotRef}
         background={null}
-        depth={1}
+        depth={0}
         overlays={
           <>
             <CanvasOverlay position="bottom-right" padding={false}>
@@ -528,27 +442,14 @@ function ResultsMap({ states }: { states: StateResult[] }) {
             </CanvasOverlay>
             <CanvasOverlay position="top-right" padding={false}>
               <Button
-                aria-label={
-                  fullscreen || expanded
-                    ? "Exit fullscreen"
-                    : "Expand map to fullscreen"
-                }
-                title={
-                  fullscreen || expanded
-                    ? "Exit fullscreen"
-                    : "Expand map to fullscreen"
-                }
-                appearance="ghost"
-                emphasis="primary"
+                aria-label="Expand map"
+                title="Expand map"
+                emphasis="secondary"
+                radius="sm"
                 size="sm"
                 square
-                onClick={() => void toggleFullscreen()}
               >
-                {fullscreen || expanded ? (
-                  <Minimize size={15} aria-hidden="true" />
-                ) : (
-                  <Maximize size={15} aria-hidden="true" />
-                )}
+                <Maximize size={16} aria-hidden="true" />
               </Button>
             </CanvasOverlay>
           </>
@@ -674,7 +575,31 @@ function ResultsMap({ states }: { states: StateResult[] }) {
   );
 }
 
-function BattlegroundPanel({ states }: { states: StateResult[] }) {
+const StatePollingTrend = memo(function StatePollingTrend({
+  state,
+}: {
+  state: StateResult;
+}) {
+  return (
+    <LineChart
+      aria-label={`${state.name} synthetic polling trend, Ward margin in percentage points`}
+      className="election-polling-trend"
+      data={getPollingHistory(state.code)}
+      padding={false}
+      size="2xs"
+      spark
+      scrubber
+    />
+  );
+});
+
+function AllStatesPanel({
+  states,
+  calledRaces,
+}: {
+  states: StateResult[];
+  calledRaces: number;
+}) {
   const [showPolls, setShowPolls] = useState(false);
   const [hovered, setHovered] = useState<string>();
   const [focused, setFocused] = useState<string>();
@@ -683,13 +608,21 @@ function BattlegroundPanel({ states }: { states: StateResult[] }) {
   const cardId = useId();
   const activeCode = hovered ?? focused;
   const active = states.find((state) => state.code === activeCode);
+  const orderedStates = states
+    .filter(({ code }) => code !== "DC")
+    .map((state) => ({
+      state,
+      voteMargin: state.votes
+        ? (Math.abs(state.ward - state.mercer) / state.votes) * 100
+        : Infinity,
+    }))
+    // A state awaiting its first returns has no measured margin yet.
+    .sort((a, b) => a.voteMargin - b.voteMargin);
 
   useLayoutEffect(() => {
     const panel = panelRef.current;
     const card = cardRef.current;
-    const row = panel?.querySelector(
-      `[data-battleground-code="${activeCode}"]`,
-    );
+    const row = panel?.querySelector(`[data-state-code="${activeCode}"]`);
     if (!panel || !card || !row) return;
     const viewport = panel.closest(".dn-base-ui-scroll-area-viewport");
 
@@ -740,26 +673,28 @@ function BattlegroundPanel({ states }: { states: StateResult[] }) {
     <View
       ref={panelRef}
       role="region"
-      aria-label="Battleground states"
-      depth={1}
-      border="border"
-      className="election-panel election-battleground-panel"
+      aria-label="All states"
+      className="election-all-states-panel"
       padding={false}
       gap="none"
     >
       <View
-        border="block-end"
         className="election-panel-heading"
         padding={false}
         orientation="horizontal"
         justify="between"
         align="center"
       >
-        <Text as="h2" className="election-editorial" size="2xl">
-          Battlegrounds
-        </Text>
+        <View padding={false} gap="none">
+          <Text as="h2" className="election-editorial" size="2xl">
+            All states
+          </Text>
+          <Text size="xs" emphasis="secondary">
+            {calledRaces} of 51 races called
+          </Text>
+        </View>
         <ToggleGroup
-          aria-label="Battleground view"
+          aria-label="State results view"
           size="xs"
           emphasis="secondary"
           items={[
@@ -773,26 +708,29 @@ function BattlegroundPanel({ states }: { states: StateResult[] }) {
         />
       </View>
       <Table
-        className="election-battleground-table"
+        className="election-all-states-table"
         aria-label={
-          showPolls ? "Pre-election polling averages" : "Battleground returns"
+          showPolls ? "Pre-election polling averages" : "State returns"
         }
         scroll={false}
         columns={[
           { key: "state", header: "State", rowHeader: true },
           { key: "margin", header: showPolls ? "Polling avg." : "Vote margin" },
+          ...(showPolls ? [{ key: "trend", header: "Trend" }] : []),
           { key: "reporting", header: showPolls ? "EV" : "Reporting" },
         ]}
-        rows={battlegrounds.map(({ code, pollingMargin }) => {
-          const state = states.find((result) => result.code === code)!;
-          const leader = showPolls
-            ? pollingMargin > 0
-              ? "democratic"
-              : "republican"
-            : state.leader;
-          const margin = showPolls
-            ? Math.abs(pollingMargin)
-            : (Math.abs(state.ward - state.mercer) / state.votes) * 100;
+        rows={orderedStates.map(({ state, voteMargin }) => {
+          const pollingMargin = battlegrounds.find(
+            ({ code }) => code === state.code,
+          )?.pollingMargin;
+          const leader = !showPolls
+            ? state.leader
+            : pollingMargin === undefined
+              ? null
+              : pollingMargin > 0
+                ? "democratic"
+                : "republican";
+          const margin = showPolls ? Math.abs(pollingMargin ?? 0) : voteMargin;
 
           return {
             state: (
@@ -820,6 +758,7 @@ function BattlegroundPanel({ states }: { states: StateResult[] }) {
                 }
               />
             ),
+            trend: showPolls ? <StatePollingTrend state={state} /> : undefined,
             reporting: showPolls ? (
               <Stat size="xs" value={String(state.electoral)} />
             ) : (
@@ -844,10 +783,10 @@ function BattlegroundPanel({ states }: { states: StateResult[] }) {
           };
         })}
         getRowProps={(_, index) => {
-          const { code } = battlegrounds[index];
+          const { code } = orderedStates[index].state;
           return {
             tabIndex: 0,
-            "data-battleground-code": code,
+            "data-state-code": code,
             "aria-details": activeCode === code ? cardId : undefined,
             onMouseEnter: () => setHovered(code),
             onMouseLeave: () => setHovered(undefined),
@@ -864,19 +803,24 @@ function BattlegroundPanel({ states }: { states: StateResult[] }) {
       />
       <Text className="election-panel-foot" size="2xs" emphasis="secondary">
         {showPolls
-          ? "Final pre-election averages · margin in percentage points"
-          : "Uncalled races · reporting reflects precincts"}
+          ? "Poll averages for battlegrounds · Synthetic trends show Ward’s margin in points"
+          : "Margins in percentage points · reporting reflects precincts"}
       </Text>
       {active && <StateCard state={active} cardRef={cardRef} id={cardId} />}
     </View>
   );
 }
 
-function Forecast({ snapshot }: { snapshot: Snapshot }) {
-  const chance = updates[snapshot].wardChance;
+function Forecast() {
+  const chance = electionSnapshot.wardChance;
+  const odds = parties.map((party) => ({
+    label: candidates[party].surname,
+    value: party === "democratic" ? chance : 100 - chance,
+    color: partyColors[party],
+  }));
   return (
     <View
-      className="election-forecast election-panel"
+      className="election-forecast"
       role="region"
       aria-label="Chance of winning"
       depth={1}
@@ -895,11 +839,18 @@ function Forecast({ snapshot }: { snapshot: Snapshot }) {
         <Text as="h2" className="election-editorial" size="2xl">
           Chance of winning
         </Text>
-        <Text size="2xs" className="election-kicker" emphasis="secondary">
-          Forecast
-        </Text>
       </View>
       <View className="election-forecast-body" padding={false} gap="xs">
+        <View
+          orientation="horizontal"
+          justify="between"
+          align="center"
+          padding={false}
+        >
+          {parties.map((party) => (
+            <CandidateAvatar key={party} party={party} />
+          ))}
+        </View>
         <View
           orientation="horizontal"
           justify="between"
@@ -913,16 +864,16 @@ function Forecast({ snapshot }: { snapshot: Snapshot }) {
             Mercer <strong>{100 - chance}%</strong>
           </Text>
         </View>
-        <svg
+        <MeterLinear
+          aria-label="Candidate forecast odds"
           className="election-odds"
-          viewBox="0 0 100 7"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <rect className="election-meter-rep" width="100" height="7" />
-          <rect className="election-meter-dem" width={chance} height="7" />
-        </svg>
-        <Text size="2xs" emphasis="secondary">
+          items={odds}
+          size="lg"
+          valueText={odds
+            .map(({ label, value }) => `${label} ${value}%`)
+            .join(", ")}
+        />
+        <Text size="2xs" emphasis="tertiary">
           Model estimate based on returns and pre-election polls.
         </Text>
       </View>
@@ -937,16 +888,12 @@ function PopularVote({
 }) {
   return (
     <View
-      className="election-panel"
       role="region"
       aria-label="National popular vote"
-      depth={1}
-      border="border"
       padding={false}
       gap="none"
     >
       <View
-        border="block-end"
         className="election-panel-heading"
         orientation="horizontal"
         align="center"
@@ -982,11 +929,9 @@ function PopularVote({
                 value={votePercent(votes, totals.votes)}
                 size="3xl"
               />
-              <Stat
-                size="2xs"
-                emphasis="secondary"
-                value={`${formatVotes.format(votes)} votes`}
-              />
+              <Text size="2xs" emphasis="tertiary">
+                {formatVotes.format(votes)} votes
+              </Text>
             </View>
           );
         })}
@@ -995,19 +940,15 @@ function PopularVote({
   );
 }
 
-function News({ snapshot }: { snapshot: Snapshot }) {
+function News() {
   return (
     <View
-      className="election-panel"
       role="region"
       aria-label="Election desk updates"
-      depth={1}
-      border="border"
       padding={false}
       gap="none"
     >
       <View
-        border="block-end"
         className="election-panel-heading"
         orientation="horizontal"
         align="center"
@@ -1018,14 +959,14 @@ function News({ snapshot }: { snapshot: Snapshot }) {
           From the election desk
         </Text>
       </View>
-      <View>
+      <View emphasis="secondary">
         <Timeline
           role="list"
-          size="sm"
-          items={updates[snapshot].news.map((item) => ({
+          size="lg"
+          items={electionSnapshot.news.map((item) => ({
             id: item.time,
             title: (
-              <Text title role="heading" aria-level={3}>
+              <Text title role="heading" aria-level={3} emphasis="secondary">
                 {item.title}
               </Text>
             ),
@@ -1122,15 +1063,7 @@ function NewsSectionPreviews() {
     ));
 }
 
-function ElectionMasthead({
-  snapshot,
-  onUpdate,
-}: {
-  snapshot: Snapshot;
-  onUpdate: (snapshot: Snapshot) => void;
-}) {
-  const sliderLabelId = useId();
-
+function ElectionMasthead() {
   return (
     <>
       <Toolbar
@@ -1202,21 +1135,9 @@ function ElectionMasthead({
               }
               closeLabel="Done"
             />
-            <Dialog
-              title="Subscribe"
-              subtitle="This is a demo. No subscription will be started."
-              trigger={
-                <Button
-                  size="sm"
-                  emphasis="primary"
-                  nativeButton={false}
-                  render={<span />}
-                >
-                  Subscribe
-                </Button>
-              }
-              closeLabel="Done"
-            />
+            <Button size="sm" emphasis="primary">
+              Subscribe
+            </Button>
           </>
         }
       />
@@ -1244,41 +1165,25 @@ function ElectionMasthead({
           />
         }
         childrenEnd={
-          <>
-            <Text
-              className="election-clock"
-              fontFamily="mono"
-              size="sm"
-              wrap={false}
-              aria-live="polite"
-            >
-              As of {updates[snapshot].time} ET
-            </Text>
-            <span id={sliderLabelId} hidden>
-              Election update
-            </span>
-            <Slider
-              aria-labelledby={sliderLabelId}
-              className="election-replay-slider"
-              size="xs"
-              min={0}
-              max={updates.length - 1}
-              step={1}
-              value={snapshot}
-              onValueChange={(value) => onUpdate(value as Snapshot)}
-            />
-          </>
+          <Text
+            className="election-clock"
+            fontFamily="mono"
+            size="sm"
+            emphasis="tertiary"
+            wrap={false}
+          >
+            {electionSnapshot.time} ET
+          </Text>
         }
       />
     </>
   );
 }
 
-export default function ElectionNightExample() {
-  const [snapshot, setSnapshot] = useState<Snapshot>(1);
-  const states = getStateResults(snapshot);
-  const totals = getNationalResults(states);
+const states = getStateResults();
+const totals = getNationalResults(states);
 
+export default function ElectionNightExample() {
   return (
     <View
       className="example-app-root election-app"
@@ -1290,51 +1195,45 @@ export default function ElectionNightExample() {
       aria-label="Election Night"
     >
       <View className="election-layout" padding={false} gap="none">
-        <ElectionMasthead snapshot={snapshot} onUpdate={setSnapshot} />
-        <Text
-          className="election-editorial election-title"
-          id="election-results"
-          as="h1"
-          size="3xl"
-          tabIndex={-1}
-        >
-          US presidential election results
-        </Text>
-        <Separator />
-        <ElectoralCount totals={totals} />
+        <ElectionMasthead />
         <View
-          className="election-summary"
+          className="election-title-row"
           orientation="horizontal"
           align="center"
           wrap
           padding={false}
-          gap="sm"
+          gap="3xl"
         >
-          <Text size="xs">
-            <strong>No winner called</strong>
+          <Text
+            className="election-editorial election-title"
+            id="election-results"
+            as="h1"
+            size="3xl"
+            tabIndex={-1}
+          >
+            US presidential election results
           </Text>
-          <Text size="xs" emphasis="secondary">
-            {totals.called} of 51 races called
-          </Text>
-          <Text size="xs" emphasis="secondary">
-            7 battlegrounds to watch
-          </Text>
+          <Badge size="sm" emphasis="secondary">
+            No winner called
+          </Badge>
         </View>
+        <Separator />
+        <ElectoralCount totals={totals} />
         <View
           className="election-workspace"
           padding={false}
           layout="grid"
           align="start"
-          gap="md"
         >
-          <View className="election-main-column" padding={false} gap="md">
+          <View className="election-main-column" padding={false}>
             <ResultsMap states={states} />
-            <News snapshot={snapshot} />
+            <News />
           </View>
-          <View className="election-side-column" padding={false} gap="md">
-            <Forecast snapshot={snapshot} />
-            <BattlegroundPanel states={states} />
+          <View className="election-side-column" padding={false}>
+            <Forecast />
             <PopularVote totals={totals} />
+            <Separator />
+            <AllStatesPanel states={states} calledRaces={totals.called} />
           </View>
         </View>
         <NewsSectionPreviews />

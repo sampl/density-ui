@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// cspell:ignore accorgersi svolta prenotare biglietto grazie Treccani raccontami giornata Italiano comunque
+// cspell:ignore accorgersi svolta prenotare biglietto grazie Treccani raccontami giornata Italiano comunque riuscire
 import "../../../src/react/test/setup";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -69,6 +69,37 @@ test("reveals translations and finishes a quick review", () => {
   expect(review.getByText("Review complete")).toBeTruthy();
   fireEvent.click(review.getByRole("button", { name: "Review again" }));
   expect(review.getByText("accorgersi")).toBeTruthy();
+});
+
+test("pages through recent vocabulary and practices a word from the next page", () => {
+  render(<ProtoLangExample />);
+
+  const vocabulary = within(
+    screen.getByRole("region", { name: "Recent vocabulary" }),
+  );
+  const previous = vocabulary.getByRole("button", { name: "Previous page" });
+  const next = vocabulary.getByRole("button", { name: "Next page" });
+  expect(previous.hasAttribute("disabled")).toBe(true);
+  expect(vocabulary.getByText("Page 1 of 2")).toBeTruthy();
+  expect(vocabulary.getByText("accorgersi")).toBeTruthy();
+  expect(vocabulary.queryByText("riuscire")).toBeNull();
+
+  fireEvent.click(next);
+  expect(next.hasAttribute("disabled")).toBe(true);
+  expect(vocabulary.getByText("Page 2 of 2")).toBeTruthy();
+  expect(vocabulary.queryByText("accorgersi")).toBeNull();
+  fireEvent.click(
+    vocabulary.getByRole("button", { name: "Practice riuscire" }),
+  );
+  expect(
+    within(screen.getByRole("region", { name: "Quick review" })).getByText(
+      "riuscire",
+    ),
+  ).toBeTruthy();
+
+  fireEvent.click(previous);
+  expect(vocabulary.getByText("Page 1 of 2")).toBeTruthy();
+  expect(vocabulary.getByText("accorgersi")).toBeTruthy();
 });
 
 test("practices a vocabulary word within the existing review queue", () => {

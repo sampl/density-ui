@@ -125,8 +125,13 @@ test("picker groups public and secret examples and shares selection with navigat
     "Home automation",
     "Content dashboard (CMS)",
     "Database administration",
+    "Kanban board",
+    "Planting console",
+    "Mars rover",
+    "Transit operations",
     "Design editor",
     "Web browser",
+    "Election night",
   ]);
   expect(
     within(secretGroup)
@@ -138,12 +143,7 @@ test("picker groups public and secret examples and shares selection with navigat
     "Settings page",
     "Onboarding wizard",
     "SaaS login",
-    "Kanban board",
     "Map explorer",
-    "Planting console",
-    "Mars rover",
-    "Transit operations",
-    "Election night",
     "Language learning",
   ]);
 

@@ -34,9 +34,20 @@ import "./example-app-root.css";
 
 const onboardingTitle = "New hire onboarding";
 const onboardingId = "new-hire-onboarding";
-const expandedPages = ["company", "people", "getting-started", "engineering"];
+const expandedPages = [
+  "company",
+  "people",
+  "getting-started",
+  "engineering",
+  "product",
+  "design",
+  "operations",
+  "support",
+];
 const principlesEmoji = "🧭";
 const directoryEmoji = "📇";
+const roadmapEmoji = "🗺️";
+const incidentEmoji = "🚨";
 const handbookOptions = [{ value: "company", label: "Acme" }];
 
 function wikiIcon(emoji: string) {
@@ -96,7 +107,37 @@ const wikiPages: TreeItem[] = [
     children: [
       page("development-setup", "Development setup", "🛠️"),
       page("code-review", "Code review", "🔍"),
-      page("incident-response", "Incident response", "🚨"),
+      page("incident-response", "Incident response", incidentEmoji),
+    ],
+  },
+  {
+    ...page("product", "Product", "📦"),
+    children: [
+      page("roadmap", "Product roadmap", roadmapEmoji),
+      page("product-research", "Customer research", "🎤"),
+      page("release-process", "Release process", "🚀"),
+    ],
+  },
+  {
+    ...page("design", "Design", "🎨"),
+    children: [
+      page("design-library", "Design library", "📚"),
+      page("design-review", "Design review", "✏️"),
+    ],
+  },
+  {
+    ...page("operations", "Operations", "⚙️"),
+    children: [
+      page("equipment", "Equipment requests", "🖥️"),
+      page("expenses", "Expenses and travel", "🧾"),
+      page("security", "Security guidelines", "🔒"),
+    ],
+  },
+  {
+    ...page("support", "Customer support", "🎧"),
+    children: [
+      page("support-hours", "Support hours", "🕒"),
+      page("escalation", "Escalation guide", "📞"),
     ],
   },
 ];
@@ -228,6 +269,16 @@ export default function CompanyWikiExample() {
                       id: "directory",
                       label: "Team directory",
                       childrenStart: wikiIcon(directoryEmoji),
+                    },
+                    {
+                      id: "roadmap",
+                      label: "Product roadmap",
+                      childrenStart: wikiIcon(roadmapEmoji),
+                    },
+                    {
+                      id: "incident-response",
+                      label: "Incident response",
+                      childrenStart: wikiIcon(incidentEmoji),
                     },
                   ]}
                 />

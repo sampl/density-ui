@@ -18,7 +18,9 @@ test("the article sidebar matches control sizes and spaces the rows inside the s
   expect(articleSidebar.getAttribute("data-dn-gap")).toBe("none");
 
   const list = sidebar.getByRole("list", { name: "Article list" });
-  const [first, second] = within(list).getAllByRole("listitem");
+  const articleRows = within(list).getAllByRole("listitem");
+  expect(articleRows).toHaveLength(24);
+  const [first, second] = articleRows;
   expect(
     within(first).getByRole("button", { name: /^Homepage refresh/ }),
   ).toBeTruthy();
