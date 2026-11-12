@@ -282,7 +282,7 @@ export default function AiChatAppExample() {
         gap="none"
         style={styles.chatPanel}
       >
-        <View border="none" depth={0} padding={false} style={styles.chatHeader}>
+        <View border="none" depth={0} padding={false}>
           <View
             aria-label="Chat header"
             size="sm"
@@ -795,9 +795,6 @@ const styles = {
   },
   notebookLastParagraph: {
     marginBottom: 0,
-  },
-  chatHeader: {
-    position: "relative",
   },
   chatBody: {
     position: "relative",

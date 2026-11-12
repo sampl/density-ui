@@ -63,8 +63,6 @@
   background: transparent;
 }
 .mars-camera-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-block: 1px solid var(--dn-color-border);
 }
 .mars-camera + .mars-camera {
@@ -158,9 +156,6 @@
 }
 .mars-drive-controls .dn-base-ui-input-frame {
   inline-size: 5rem;
-}
-.mars-three-readings {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .mars-arm-diagram {
   inline-size: 100%;

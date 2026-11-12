@@ -45,6 +45,7 @@ export type ViewProps = React.HTMLAttributes<HTMLDivElement> & {
   error?: ErrorStateProps;
   align?: ViewAlign;
   border?: ViewBorder;
+  columns?: number;
   depth?: ViewDepth;
   emphasis?: ViewEmphasis;
   gap?: ViewGap;
@@ -57,6 +58,7 @@ export type ViewProps = React.HTMLAttributes<HTMLDivElement> & {
   scrollbarVisibility?: ScrollAreaScrollbarVisibility;
   showReturnToBottom?: boolean;
   size?: ViewSize;
+  width?: "auto";
   wrap?: boolean;
   hoverVisibility?: ViewHoverVisibility;
 };
@@ -72,6 +74,7 @@ export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
     "aria-busy": ariaBusy,
     align,
     border,
+    columns,
     depth,
     emphasis,
     gap,
@@ -84,6 +87,7 @@ export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
     scrollbarVisibility = "hover",
     showReturnToBottom = false,
     size,
+    width,
     wrap = false,
     hoverVisibility = "always",
     style,
@@ -91,6 +95,14 @@ export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
   },
   ref,
 ) {
+  const gridTemplateColumns =
+    layout === "grid" &&
+    columns !== undefined &&
+    Number.isSafeInteger(columns) &&
+    columns > 0
+      ? `repeat(${columns}, minmax(0, 1fr))`
+      : undefined;
+
   return (
     <div
       ref={ref}
@@ -109,7 +121,8 @@ export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
         hoverVisibility === "always" ? undefined : hoverVisibility
       }
       style={{
-        width: "100%",
+        width: width ?? "100%",
+        gridTemplateColumns,
         ...style,
       }}
       {...viewProps}

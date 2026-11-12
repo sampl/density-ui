@@ -726,11 +726,7 @@ export default function DesignEditorExample() {
           <Separator />
           <View border="none" depth={0} role="group" aria-label="Position">
             <Text title>Position</Text>
-            <View
-              className="design-example-numeric-row"
-              layout="grid"
-              padding={false}
-            >
+            <View layout="grid" columns={2} padding={false}>
               <Field label="X" orientation="horizontal" size="sm">
                 <NumberInput
                   size="sm"
@@ -754,11 +750,7 @@ export default function DesignEditorExample() {
           <Separator />
           <View border="none" depth={0} role="group" aria-label="Layout">
             <Text title>Layout</Text>
-            <View
-              className="design-example-numeric-row"
-              layout="grid"
-              padding={false}
-            >
+            <View layout="grid" columns={2} padding={false}>
               <Field label="W" orientation="horizontal" size="sm">
                 <NumberInput
                   size="sm"

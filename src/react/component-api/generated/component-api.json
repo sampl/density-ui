@@ -5063,6 +5063,12 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
         },
         {
+          "name": "columns",
+          "required": false,
+          "type": "number",
+          "description": "Sets a positive whole number of equal-width columns when layout is grid. Caller inline styles can override the tracks."
+        },
+        {
           "name": "depth",
           "required": false,
           "type": "0 | 2 | -2 | 1 | -1",
@@ -5194,6 +5200,12 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+        },
+        {
+          "name": "width",
+          "required": false,
+          "type": "\"auto\"",
+          "description": "Uses automatic width when set to auto. By default View fills the available width. Caller inline styles can override either setting."
         },
         {
           "name": "wrap",

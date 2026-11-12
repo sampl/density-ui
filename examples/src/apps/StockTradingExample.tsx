@@ -114,6 +114,7 @@ function MarketNews() {
       role="region"
       aria-label="Market news"
       layout="grid"
+      columns={2}
       padding={false}
       gap="none"
       className="stock-trading-widgets"
@@ -387,6 +388,7 @@ export default function StockTradingExample() {
                   layout="grid"
                   gap="2xs"
                   padding={false}
+                  width="auto"
                   style={styles.chartMeta}
                 >
                   <Stat
@@ -481,7 +483,6 @@ const styles = {
     paddingBottom: "0.625rem",
   },
   chartMeta: {
-    width: "auto",
     justifyItems: "end",
   },
   chartStack: {

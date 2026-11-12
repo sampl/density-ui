@@ -332,7 +332,7 @@ function PlantingReadings() {
         gap="lg"
       >
         <Heading padding={false} title={<h3>Placement quality</h3>} />
-        <View padding={false} gap="sm" className="planting-quality-metrics">
+        <View layout="grid" columns={3} padding={false} gap="sm">
           <Stat
             label="Singulation"
             value="99.4"
@@ -798,6 +798,8 @@ export default function AgriculturePlantingExample() {
             padding={false}
             gap="none"
             className="planting-camera-row"
+            layout="grid"
+            columns={2}
             aria-label="Camera previews"
           >
             <CameraPreview
@@ -839,9 +841,9 @@ export default function AgriculturePlantingExample() {
           role="list"
           aria-label="16 planter rows"
           layout="grid"
+          columns={16}
           padding={false}
           gap="sm"
-          className="planting-rows"
         >
           {rowUnits.map((row) => (
             <View

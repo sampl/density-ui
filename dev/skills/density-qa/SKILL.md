@@ -9,9 +9,17 @@ metadata:
 
 Please do a QA pass at the Density code and report findings to me.
 
-WORK STYLE: While working on finding issues, please queue up a batch of findings and report them to me. Keep a round-robin list of sub-agents working on fixing the findings I approve so we're never blocked on waiting for an agent to finish their work. That way, you and I can quickly review the proposals, make decisions, and I can review agent work. Regularly keep me updated with a table list of what's been proposed and the status of each sub-agents work on the answer. Skip giving me updates about tests and your updates (except for reporting in the table) and focus on the next styling question for me.
+## Work style
+
+- While working on finding issues, please queue up a batch of findings and report them to me.
+- Prefer to find issues in large batches that can be fixed all at once. An example would be "10 examples have unnecessary `position: relative` tags"
+- Keep a round-robin list of sub-agents working on fixing the findings I approve so we're never blocked on waiting for an agent to finish their work. That way, you and I can quickly review the proposals, make decisions, and I can review agent work.
+- Regularly keep me updated with a table list of what's been proposed and the status of each sub-agents work on the answer.
+- Skip giving me updates about tests and your updates (except for reporting in the table) and focus on the next styling question for me.
 
 Confirm with me (the user) what we should start reviewing before starting. Common things to review:
+
+## Modules to review
 
 ### Theme
 

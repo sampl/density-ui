@@ -504,12 +504,7 @@ function QuickReview({
       </View>
       {word ? (
         revealed ? (
-          <View
-            className="protolang-review-actions"
-            layout="grid"
-            gap="xs"
-            padding={false}
-          >
+          <View layout="grid" columns={2} gap="xs" padding={false}>
             <Button
               size="sm"
               appearance="outline"
@@ -1094,12 +1089,7 @@ export default function ProtoLangExample() {
                         </Badge>
                       }
                     />
-                    <View
-                      className="protolang-progress-stats"
-                      layout="grid"
-                      padding={false}
-                      gap="sm"
-                    >
+                    <View layout="grid" columns={2} padding={false} gap="sm">
                       <View padding={false} gap="xs">
                         <Stat
                           label="Language rating"

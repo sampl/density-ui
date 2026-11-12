@@ -24,7 +24,6 @@
   min-inline-size: max-content;
 }
 .transit-summary {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
   border-inline-start: 1px solid var(--dn-color-border);
 }
 .transit-summary-cell + .transit-summary-cell {

@@ -180,12 +180,7 @@ export default function SaasLoginExample() {
             </View>
 
             <View gap="sm" padding={false}>
-              <View
-                className="saas-login-providers"
-                layout="grid"
-                gap="sm"
-                padding={false}
-              >
+              <View layout="grid" columns={2} gap="sm" padding={false}>
                 {providers.map(({ name, icon }) => (
                   <Button
                     key={name}

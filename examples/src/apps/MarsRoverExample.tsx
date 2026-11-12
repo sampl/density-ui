@@ -410,12 +410,7 @@ function ArmControls() {
           <path d="M190 22L203 28L200 38L187 32Z" />
         </g>
       </svg>
-      <View
-        className="mars-three-readings"
-        layout="grid"
-        padding={false}
-        gap="xs"
-      >
+      <View layout="grid" columns={3} padding={false} gap="xs">
         <Reading label="Shoulder" value="−18.0°" />
         <Reading label="Elbow" value="42.6°" />
         <Reading label="Wrist" value="90.0°" />
@@ -793,6 +788,8 @@ export default function MarsRoverExample() {
             border="none"
             depth={0}
             className="mars-camera-strip"
+            layout="grid"
+            columns={3}
             padding={false}
             gap="none"
             role="group"

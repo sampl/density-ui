@@ -9,6 +9,8 @@ import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
 import ViewExample from "@/components/examples/components/view/ViewExample";
 import ViewLayoutExample from "@/components/examples/components/view/ViewLayoutExample";
+import ViewColumnsExample from "@/components/examples/components/view/ViewColumnsExample";
+import ViewWidthExample from "@/components/examples/components/view/ViewWidthExample";
 import ViewOrientationExample from "@/components/examples/components/view/ViewOrientationExample";
 import ViewPaddingExample from "@/components/examples/components/view/ViewPaddingExample";
 import ViewBorderExample from "@/components/examples/components/view/ViewBorderExample";
@@ -21,6 +23,8 @@ import ViewEmphasisExample from "@/components/examples/components/view/ViewEmpha
 import ViewHoverVisibilityExample from "@/components/examples/components/view/ViewHoverVisibilityExample";
 import viewExampleCode from "@/components/examples/components/view/ViewExample.tsx?raw";
 import viewLayoutExampleCode from "@/components/examples/components/view/ViewLayoutExample.tsx?raw";
+import viewColumnsExampleCode from "@/components/examples/components/view/ViewColumnsExample.tsx?raw";
+import viewWidthExampleCode from "@/components/examples/components/view/ViewWidthExample.tsx?raw";
 import viewOrientationExampleCode from "@/components/examples/components/view/ViewOrientationExample.tsx?raw";
 import viewPaddingExampleCode from "@/components/examples/components/view/ViewPaddingExample.tsx?raw";
 import viewBorderExampleCode from "@/components/examples/components/view/ViewBorderExample.tsx?raw";
@@ -72,7 +76,7 @@ View defaults to a padded vertical flexbox stack. Use it to choose flexbox or gr
 
 <CodeBlock code={viewExampleCode} />
 
-`orientation` selects the primary flex direction or grid auto-flow direction. `wrap` applies only when `layout` is `flex`; use local grid styles when a grid needs explicit tracks or placement.
+`orientation` selects the primary flex direction or grid auto-flow direction. `wrap` applies only when `layout` is `flex`.
 
 ## Surface
 
@@ -86,13 +90,33 @@ Set `depth` to paint a themed background. Use `depth={0}` for the base surface a
 
 ## Layout
 
-Use the default flex layout for one-dimensional composition. Set `layout="grid"` for grid auto-placement, then add local styles only when the grid needs explicit tracks or placement.
+Use the default flex layout for one-dimensional composition. Set `layout="grid"` for grid auto-placement.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <ViewLayoutExample client:load />
 </InteractiveExampleWrapper>
 
 <CodeBlock code={viewLayoutExampleCode} />
+
+## Columns
+
+Set `columns={2}` on a grid View to create two equal columns. Use local styles for custom tracks or explicit placement.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ViewColumnsExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={viewColumnsExampleCode} />
+
+## Width
+
+View defaults to filling the available width. Use `width="auto"` to let the surrounding layout determine its width. In this example, the parent aligns its children to the start, so the auto-width View fits its content.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ViewWidthExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={viewWidthExampleCode} />
 
 ## Orientation
 

@@ -6,9 +6,10 @@ Generic flex or grid layout.
 
 ## Implementation details
 
-- View is the generic flex or grid layout primitive. It fills the available width unless its `style` overrides that width.
+- View fills the available width by default. Set `width="auto"` to use the surrounding layout's automatic width instead.
 - It defaults to vertical flex, with padding and gaps based on the current Density size. An explicit size sets the scope for size-aware descendants. Set `padding={false}` to remove the View's inset. Caller CSS can override the padding.
 - Set orientation, alignment, and justification to arrange children. Gap accepts `none` or a Density size. Wrapping applies to flex layouts.
+- With `layout="grid"`, set `columns` to a positive integer for equal-width columns that can shrink below their content width. Flex layouts and invalid counts leave the column layout to CSS. Caller inline styles can override the width and column tracks.
 - Set a depth from -2 to 2 to paint an absolute themed surface. Zero paints the base surface. Omit depth to leave the View transparent. Emphasis sets context for interactive descendants.
 - A primary, secondary, or tertiary emphasis scope also sets foreground strength for text. Controls can choose their own appearance while inheriting the scope's emphasis.
 - Set `border="border"` for the standard Density outline without changing layout, or `border="none"` to clear it. Omitting border leaves the outline alone. Debug mode highlights the standard outline in red.
@@ -24,6 +25,6 @@ Generic flex or grid layout.
 
 ### Later
 
-- Support filling available space, shrinking within bounded layouts, and sizing to content without custom minimum dimensions, flex rules, or width overrides.
-- Support common grid arrangements and explicit alignment of grid content.
+- Support shrinking within bounded layouts and filling flex space without custom minimum dimensions or flex rules.
+- Support mixed grid track sizes and explicit alignment of grid content.
 - Fold Toolbar into View once View supports start, middle, and end groups with a dedicated center track. Migrate the remaining centered bars to that layout.

@@ -219,6 +219,7 @@ export default function ContentDashboardExample() {
               layout="grid"
               gap="xl"
               padding={false}
+              width="auto"
               style={styles.headerActions}
             >
               <Button type="button">Cancel</Button>
@@ -437,7 +438,6 @@ const styles = {
     borderBottom: "1px solid var(--dn-color-border)",
   },
   headerActions: {
-    width: "auto",
     gridTemplateColumns: "auto auto auto",
     marginLeft: "auto",
   },

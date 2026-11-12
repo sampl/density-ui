@@ -62,6 +62,52 @@ describe("View", () => {
     );
   });
 
+  it("uses auto width when requested", () => {
+    const { getByTestId } = render(<View data-testid="view" width="auto" />);
+
+    const view = getByTestId("view");
+    expect(view.style.width).toBe("auto");
+    expect(view.hasAttribute("width")).toBe(false);
+  });
+
+  it("renders equal-width columns in a grid", () => {
+    const { getByTestId } = render(
+      <View data-testid="view" layout="grid" columns={3} />,
+    );
+
+    const view = getByTestId("view");
+    expect(view.style.gridTemplateColumns).toBe("repeat(3, minmax(0, 1fr))");
+    expect(view.hasAttribute("columns")).toBe(false);
+  });
+
+  it("leaves flex layout and invalid column counts without grid tracks", () => {
+    const { getByTestId } = render(
+      <>
+        <View data-testid="flex" columns={3} />
+        <View data-testid="grid" layout="grid" columns={1.5} />
+      </>,
+    );
+
+    expect(getByTestId("flex").style.gridTemplateColumns).toBe("");
+    expect(getByTestId("grid").style.gridTemplateColumns).toBe("");
+  });
+
+  it("lets caller styles override width and column sizing", () => {
+    const { getByTestId } = render(
+      <View
+        data-testid="view"
+        width="auto"
+        layout="grid"
+        columns={3}
+        style={{ width: "24rem", gridTemplateColumns: "1fr auto" }}
+      />,
+    );
+
+    const view = getByTestId("view");
+    expect(view.style.width).toBe("24rem");
+    expect(view.style.gridTemplateColumns).toBe("1fr auto");
+  });
+
   it.each([true, false] as const)("renders %s padding", (padding) => {
     const { container } = render(<View padding={padding} />);
     expect(container.firstElementChild?.getAttribute("data-dn-padding")).toBe(

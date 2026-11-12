@@ -288,6 +288,7 @@ export default function DawExample() {
         </View>
         <View
           layout="grid"
+          columns={4}
           gap="xs"
           padding={false}
           style={styles.effectsStack}
@@ -323,6 +324,7 @@ export default function DawExample() {
               align="center"
               gap="xl"
               padding={false}
+              width="auto"
               style={styles.statusBarCluster}
             >
               <Stat size="sm" label="Rate" value="44.1" unit="kHz" />
@@ -406,14 +408,12 @@ const styles = {
     alignContent: "start",
   },
   effectsStack: {
-    gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
     minWidth: 0,
   },
   effectCard: {
     minWidth: 0,
   },
   statusBarCluster: {
-    width: "auto",
     minWidth: 0,
   },
 } as const;

@@ -1315,7 +1315,7 @@ export default function IdeExample() {
             childrenStart={
               <View
                 layout="flex"
-                style={styles.inlineLayout}
+                width="auto"
                 orientation="horizontal"
                 align="center"
                 gap="xl"
@@ -1323,7 +1323,7 @@ export default function IdeExample() {
               >
                 <View
                   layout="flex"
-                  style={styles.inlineLayout}
+                  width="auto"
                   orientation="horizontal"
                   align="center"
                   gap="md"
@@ -1334,7 +1334,7 @@ export default function IdeExample() {
                 </View>
                 <View
                   layout="flex"
-                  style={styles.inlineLayout}
+                  width="auto"
                   orientation="horizontal"
                   align="center"
                   gap="md"
@@ -1350,7 +1350,7 @@ export default function IdeExample() {
                 role="img"
                 aria-label="0 errors and 5 warnings"
                 layout="flex"
-                style={styles.inlineLayout}
+                width="auto"
                 orientation="horizontal"
                 align="center"
                 gap="xl"
@@ -1358,7 +1358,7 @@ export default function IdeExample() {
               >
                 <View
                   layout="flex"
-                  style={styles.inlineLayout}
+                  width="auto"
                   orientation="horizontal"
                   align="center"
                   gap="md"
@@ -1369,7 +1369,7 @@ export default function IdeExample() {
                 </View>
                 <View
                   layout="flex"
-                  style={styles.inlineLayout}
+                  width="auto"
                   orientation="horizontal"
                   align="center"
                   gap="md"
@@ -1387,7 +1387,7 @@ export default function IdeExample() {
             childrenEnd={
               <View
                 layout="flex"
-                style={styles.inlineLayout}
+                width="auto"
                 orientation="horizontal"
                 align="center"
                 gap="xl"
@@ -1395,7 +1395,7 @@ export default function IdeExample() {
               >
                 <View
                   layout="flex"
-                  style={styles.inlineLayout}
+                  width="auto"
                   orientation="horizontal"
                   align="center"
                   gap="md"
@@ -1406,7 +1406,7 @@ export default function IdeExample() {
                 </View>
                 <View
                   layout="flex"
-                  style={styles.inlineLayout}
+                  width="auto"
                   orientation="horizontal"
                   align="center"
                   gap="md"
@@ -1426,9 +1426,6 @@ export default function IdeExample() {
 }
 
 const styles = {
-  inlineLayout: {
-    width: "auto",
-  },
   shellLayout: {
     gridTemplateRows: "minmax(0, 1fr) auto",
     flex: "1 1 auto",

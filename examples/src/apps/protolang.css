@@ -127,10 +127,6 @@
   color: var(--dn-color-chart-series-4);
 }
 
-.protolang-progress-stats {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 .protolang-rating-trend {
   block-size: 1.5rem;
   margin-block-start: auto;
@@ -189,10 +185,6 @@
     color-mix(in srgb, var(--dn-color-chart-series-3) 12%, transparent),
     transparent 75%
   );
-}
-
-.protolang-review-actions {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .protolang-link-external {

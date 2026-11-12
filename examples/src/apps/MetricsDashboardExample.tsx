@@ -239,6 +239,7 @@ export default function MetricsDashboardExample() {
             align="center"
             gap="md"
             padding={false}
+            width="auto"
             style={styles.controls}
           >
             <Input aria-label="Query" placeholder="Search" size="sm" />
@@ -540,7 +541,6 @@ const styles = {
     borderBottom: "1px solid var(--dn-color-border)",
   },
   controls: {
-    width: "auto",
     gridTemplateColumns: "13rem auto auto auto auto auto",
     paddingRight: "0.5rem",
   },

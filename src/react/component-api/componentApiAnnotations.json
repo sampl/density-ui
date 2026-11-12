@@ -1729,6 +1729,9 @@
       "border": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
       },
+      "columns": {
+        "description": "Sets a positive whole number of equal-width columns when layout is grid. Caller inline styles can override the tracks."
+      },
       "depth": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
       },
@@ -1750,6 +1753,9 @@
       },
       "padding": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+      },
+      "width": {
+        "description": "Uses automatic width when set to auto. By default View fills the available width. Caller inline styles can override either setting."
       },
       "wrap": { "renderedAs": { "kind": "attribute", "name": "data-dn-wrap" } },
       "loading": {

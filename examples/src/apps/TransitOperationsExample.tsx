@@ -639,6 +639,7 @@ export default function TransitOperationsExample() {
             depth={0}
             className="transit-summary"
             layout="grid"
+            columns={5}
             padding={false}
             gap="none"
           >
