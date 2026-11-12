@@ -1063,6 +1063,7 @@ export default function ProtoLangExample() {
             <View
               className="protolang-columns"
               layout="grid"
+              align="start"
               padding={false}
               gap="sm"
             >

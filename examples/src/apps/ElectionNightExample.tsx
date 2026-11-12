@@ -92,6 +92,7 @@ function ElectoralCount({
       <View
         className="election-count-header"
         layout="grid"
+        align="center"
         padding={false}
         gap="md"
       >
@@ -173,6 +174,7 @@ function ElectoralCount({
       <View
         className="election-count-labels"
         layout="grid"
+        align="center"
         padding={false}
         gap="none"
       >
@@ -962,10 +964,16 @@ function PopularVote({
         layout="grid"
         gap="md"
       >
-        {parties.map((party) => {
+        {parties.map((party, index) => {
           const votes = party === "democratic" ? totals.ward : totals.mercer;
           return (
-            <View className={party} key={party} padding={false} gap="none">
+            <View
+              className={party}
+              key={party}
+              align={index === parties.length - 1 ? "end" : undefined}
+              padding={false}
+              gap="none"
+            >
               <Text size="xs">{candidates[party].surname}</Text>
               <Stat
                 color={partyColors[party]}
@@ -1136,6 +1144,7 @@ function ElectionMasthead({
             role="group"
             aria-label="News sections"
             orientation="horizontal"
+            align="center"
             gap="lg"
             padding={false}
           >
@@ -1303,6 +1312,7 @@ export default function ElectionNightExample() {
           className="election-workspace"
           padding={false}
           layout="grid"
+          align="start"
           gap="md"
         >
           <View className="election-main-column" padding={false} gap="md">

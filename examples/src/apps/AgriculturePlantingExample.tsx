@@ -628,6 +628,8 @@ export default function AgriculturePlantingExample() {
         role="group"
         aria-label="Field and operator"
         orientation="horizontal"
+        align="center"
+        justify="between"
         size="xl"
         className="planting-header"
       >
@@ -848,6 +850,7 @@ export default function AgriculturePlantingExample() {
               role="listitem"
               aria-label={`Row ${row}, ${row === 7 ? "blocked" : "planting normally"}`}
               depth={1}
+              align="center"
               gap="sm"
               padding={false}
               className={`planting-row ${row === 7 ? "planting-row-blocked" : ""}`}

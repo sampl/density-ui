@@ -60,7 +60,6 @@
   position: absolute;
   inset-inline-start: 65%;
   inset-block-start: 47%;
-  align-items: flex-start;
   background: transparent;
 }
 .mars-camera-strip {
@@ -113,8 +112,6 @@
   position: relative;
   inline-size: 36px;
   block-size: 36px;
-  align-items: center;
-  justify-content: center;
   background: transparent;
 }
 .mars-route-plan {
@@ -143,7 +140,7 @@
   grid-template-columns: repeat(3, auto);
   flex: none;
   max-inline-size: max-content;
-  place-items: center;
+  justify-items: center;
 }
 .mars-direction-pad > :first-child {
   grid-column: 2;

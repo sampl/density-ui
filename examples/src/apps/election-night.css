@@ -59,10 +59,6 @@
   text-decoration: underline;
 }
 
-.election-news-categories {
-  align-items: center;
-}
-
 .election-desk-tabs {
   min-inline-size: 0;
 }
@@ -100,7 +96,6 @@
 .election-count-labels {
   column-gap: 12px;
   grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
-  align-items: center;
 }
 
 .election-ticket {
@@ -188,7 +183,6 @@
 
 .election-workspace {
   grid-template-columns: minmax(0, 1.85fr) minmax(234px, 1fr);
-  align-items: start;
 }
 
 .election-main-column,
@@ -330,9 +324,12 @@
 .election-share-cell,
 .election-reporting {
   display: inline-flex;
+  gap: 6px;
+}
+
+.election-share-cell {
   align-items: center;
   justify-content: end;
-  gap: 6px;
 }
 
 .election-share-cell > :last-child,
@@ -418,7 +415,6 @@
 
 .election-popular-grid > :last-child {
   text-align: end;
-  align-items: end;
 }
 
 .election-section-preview:not(:target) {

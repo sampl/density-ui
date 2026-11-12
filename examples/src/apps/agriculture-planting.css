@@ -3,8 +3,6 @@
   container-type: inline-size;
 }
 .planting-header {
-  align-items: center;
-  justify-content: space-between;
   min-width: 68rem;
   border-bottom: 1px solid var(--dn-color-border);
 }
@@ -141,7 +139,6 @@
   grid-template-columns: repeat(16, minmax(0, 1fr));
 }
 .planting-row {
-  align-items: center;
   padding-block: var(--dn-size-current-gap);
   border-radius: var(--dn-radius-sm);
   background: var(--dn-color-green-background);

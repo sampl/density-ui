@@ -98,7 +98,6 @@
 
 .protolang-columns {
   grid-template-columns: minmax(0, 1fr) minmax(12.5rem, 26%);
-  align-items: start;
 }
 
 .protolang-top-grid,

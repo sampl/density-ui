@@ -239,6 +239,8 @@ function TopographicMap() {
             depth={0}
             padding={false}
             aria-label="Rover map position"
+            align="center"
+            justify="center"
             className="mars-map-position"
           >
             <MapLocationDot
@@ -292,6 +294,7 @@ function DriveControls() {
       <View orientation="horizontal" padding gap="sm" align="center">
         <View
           border="none"
+          align="center"
           padding={false}
           gap="xs"
           size="sm"
@@ -770,6 +773,7 @@ export default function MarsRoverExample() {
               border="none"
               depth={0}
               className="mars-science-label"
+              align="start"
               padding={false}
               gap="none"
             >
