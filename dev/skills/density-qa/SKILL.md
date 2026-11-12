@@ -42,8 +42,9 @@ Run `pnpm ts:library`, `pnpm check:component-api`, `pnpm exec eslint src/react s
 Identify styles that should live in Density Core (CSS) instead of being defined in the component CSS.
 
 When you find a candidate for using core styles instead:
-  - If it is worth a custom component style, add a comment to prevent future agents from catching it along with an explanation from me (the human user).
-  - If it's not, we should either remove it or extend the core CSS API to support the style. Make a suggestion to me, and if you suggest a Core CSS API change, suggest what it would be called.
+
+- If it is worth a custom component style, add a comment to prevent future agents from catching it along with an explanation from me (the human user).
+- If it's not, we should either remove it or extend the core CSS API to support the style. Make a suggestion to me, and if you suggest a Core CSS API change, suggest what it would be called.
 
 ### Examples
 
@@ -53,6 +54,7 @@ Check to make sure styles in examples are defined in the same way, either via CS
 
 Ensure we have lint rules to encourage examples use idiomatic component props rather than custom styling
 
-Use linters to find custom styling in examples. Work with me to review each one-by-one to decide if it's worth a custom style. 
-  - If it is worth a custom style, add a comment to prevent the linter from catching it along with an explanation from me (the human user).
-  - If it's not, we should either remove it or extend the component's API to support the different option. Make a suggestion to me, and if you suggest a component API change, suggest what it would be called.
+Use linters to find custom styling in examples. Work with me to review each one-by-one to decide if it's worth a custom style.
+
+- If it is worth a custom style, add a comment to prevent the linter from catching it along with an explanation from me (the human user).
+- If it's not, we should either remove it or extend the component's API to support the different option. Make a suggestion to me, and if you suggest a component API change, suggest what it would be called.
