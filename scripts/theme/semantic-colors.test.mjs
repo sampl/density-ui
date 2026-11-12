@@ -16,17 +16,36 @@ it("declares color defaults at theme boundaries below authored styles", async ()
       ":where(:root, [data-dn-theme], [data-dn-color-mode])",
     );
     expect(parent.parent.name).toBe("layer");
-    defaults.set(prop, value);
+    expect(parent.parent.params).toBe("density-theme-defaults");
+    defaults.set(prop, value.replace(/\s/g, ""));
   });
   expect(defaults).toEqual(
     new Map([
       ["--dn-color-destructive", "var(--dn-color-red)"],
       ["--dn-color-warning", "var(--dn-color-yellow)"],
       ["--dn-color-success", "var(--dn-color-green)"],
+      ["--dn-color-chart-axis", "var(--dn-color-border-strong)"],
+      ["--dn-color-chart-grid", "var(--dn-color-border)"],
+      ["--dn-color-chart-label", "var(--dn-color-text-secondary)"],
       ["--dn-color-chart-negative", "var(--dn-color-destructive)"],
       ["--dn-color-chart-positive", "var(--dn-color-success)"],
       ["--dn-color-map-compass-north", "var(--dn-color-red)"],
       ["--dn-color-map-location", "var(--dn-color-blue)"],
+      ...["primary", "secondary", "outline", "ghost"].flatMap((emphasis) =>
+        [
+          "normal",
+          "hover",
+          "active",
+          "focus",
+          "selected",
+          "selected-active",
+        ].map((state) => [
+          `--dn-color-clickable-${emphasis}-${state}-foreground`,
+          emphasis === "primary"
+            ? "var(--dn-color-text-inverted)"
+            : "var(--dn-color-text)",
+        ]),
+      ),
     ]),
   );
   expect(await source("src/core/styles/index.css")).toContain(

@@ -1,6 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
-import { densityThemes } from "../../src/theme/index.mjs";
+import {
+  densityThemes,
+  densityThemeVariables,
+} from "../../src/theme/index.mjs";
 import { validateTheme } from "../../src/theme/validate.mjs";
 import { contrastRatio } from "../../src/theme/contrast.mjs";
 
@@ -11,10 +14,21 @@ const css = await readFile(
   "utf8",
 );
 const colors = new Map(
-  [...css.matchAll(/(--dn-color-[a-z0-9-]+):\s*(#[a-f0-9]{6});/g)].map(
-    ([, name, value]) => [name, value],
+  [...css.matchAll(/(--dn-color-[a-z0-9-]+):\s*([^;]+);/g)].map(
+    ([, name, value]) => [name, value.trim()],
   ),
 );
+const fallbacks = new Map(
+  densityThemeVariables.map(({ name, fallbackTo }) => [name, fallbackTo]),
+);
+const color = (name) => {
+  const value = colors.get(name);
+  const reference = value?.match(/^var\((--dn-color-[a-z0-9-]+)\)$/)?.[1];
+  if (reference) return color(reference);
+  if (value) return value;
+  const fallback = fallbacks.get(name);
+  return fallback && color(fallback);
+};
 const rgba = (hex) =>
   [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16)).concat(1);
 
@@ -37,9 +51,6 @@ describe("Redmond 95", () => {
       "--dn-color-clickable-primary-normal-background: #c0c0c0;",
     );
     expect(css).toContain(
-      "--dn-color-clickable-primary-normal-foreground: #000000;",
-    );
-    expect(css).toContain(
       "--dn-color-clickable-primary-selected-background: #b0b0b0;",
     );
     expect(css).toContain("--dn-color-focus: #000080;");
@@ -53,13 +64,33 @@ describe("Redmond 95", () => {
     expect(css).not.toContain('data-dn-color-mode="dark"');
   });
 
+  it("aliases every enabled primary label to black text on gray", () => {
+    for (const state of [
+      "normal",
+      "hover",
+      "focus",
+      "active",
+      "selected",
+      "selected-active",
+    ]) {
+      const token = `--dn-color-clickable-primary-${state}`;
+      const foreground = color(`${token}-foreground`);
+      const background = color(`${token}-background`);
+      expect(colors.get(`${token}-foreground`)).toBe("var(--dn-color-text)");
+      expect(foreground).toBe("#000000");
+      expect(
+        contrastRatio(rgba(foreground), rgba(background)),
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it("keeps selected neutral controls readable with gray backgrounds and black text", () => {
     const selectedBackgrounds = [...colors].filter(([name]) =>
       /-selected(?:-active)?-background$/.test(name),
     );
     expect(selectedBackgrounds).toHaveLength(8);
     for (const [name, background] of selectedBackgrounds) {
-      const foreground = colors.get(name.replace(/background$/, "foreground"));
+      const foreground = color(name.replace(/background$/, "foreground"));
       expect(foreground).toBe("#000000");
       expect(background).toBe(
         name.includes("selected-active") ? "#a8a8a8" : "#b0b0b0",
@@ -71,7 +102,7 @@ describe("Redmond 95", () => {
 
     // Select shares the active surface instead of each emphasis's selected fill.
     for (const emphasis of ["primary", "secondary", "outline", "ghost"]) {
-      const foreground = colors.get(
+      const foreground = color(
         `--dn-color-clickable-${emphasis}-selected-foreground`,
       );
       expect(

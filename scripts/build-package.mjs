@@ -89,7 +89,7 @@ for (const [source, target] of [
   );
   await cp(`src/${source}.d.ts`, `dist/${target}.d.ts`);
 }
-for (const helper of ["contrast", "depths", "palette"]) {
+for (const helper of ["contrast", "defaults", "depths", "palette"]) {
   await writeFile(
     `dist/theme/${helper}.js`,
     (await readFile(`src/theme/${helper}.mjs`, "utf8")).replaceAll(

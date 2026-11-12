@@ -23,6 +23,12 @@ const clickableStates = [
   "selected-active",
 ];
 const clickableChannels = ["background", "border", "foreground"];
+const clickableForegroundFallbacks = {
+  primary: "--dn-color-text-inverted",
+  secondary: "--dn-color-text",
+  outline: "--dn-color-text",
+  ghost: "--dn-color-text",
+};
 const typableEmphases = ["primary", "secondary", "outline", "ghost"];
 const typableStates = ["normal", "focus", "disabled"];
 const typableChannels = ["background", "border", "foreground"];
@@ -67,6 +73,9 @@ const colorTokenGroups = {
 };
 
 const generalColorFallbacks = {
+  "chart-axis": "--dn-color-border-strong",
+  "chart-grid": "--dn-color-border",
+  "chart-label": "--dn-color-text-secondary",
   "chart-negative": "--dn-color-destructive",
   "chart-positive": "--dn-color-success",
   "map-compass-north": "--dn-color-red",
@@ -192,6 +201,10 @@ const colorVariables = [
           description: `Configures the ${channel} color for ${emphasis} clickables in their ${state} state.`,
           owner: "src/theme/themes/*.css",
           visibility: "public",
+          fallbackTo:
+            state !== "disabled" && channel === "foreground"
+              ? clickableForegroundFallbacks[emphasis]
+              : undefined,
         }),
       ),
     ),

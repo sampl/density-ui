@@ -2,6 +2,7 @@ import postcss from "postcss";
 import { convert, utils } from "@asamuzakjp/css-color";
 import { lexer } from "css-tree";
 import { densityThemeVariables, densityThemeContrastPairs } from "./index.mjs";
+import { densityScopedColorDefaults } from "./defaults.mjs";
 import { contrastRatio } from "./contrast.mjs";
 import {
   densityDerivedPaletteVariableNames,
@@ -17,10 +18,6 @@ const variables = new Map(
 );
 const derivedPaletteVariables = new Set(densityDerivedPaletteVariableNames);
 const depthStripeVariables = new Set(densityDepthStripeVariableNames);
-const paletteDefaults = densityThemeVariables.filter(
-  ({ categoryPath, fallbackTo }) =>
-    fallbackTo && (categoryPath[0] === "color" || categoryPath[1] === "map"),
-);
 const namedClickableVariable = new RegExp(
   `^--dn-color-clickable-(?:${densityPaletteHues.join("|")})-`,
 );
@@ -333,9 +330,9 @@ export const validateTheme = (source, options = {}) => {
           declarations.set(record.name, record);
       }
       const details = { theme: id, appearance };
-      // Core supplies palette defaults even when the theme omits them.
+      // Core supplies scoped defaults even when the theme omits them.
       const effectiveDeclarations = new Map(declarations);
-      for (const { name, fallbackTo } of paletteDefaults) {
+      for (const { name, fallbackTo } of densityScopedColorDefaults) {
         if (!declarations.has(name)) {
           effectiveDeclarations.set(name, { value: `var(${fallbackTo})` });
         }
@@ -449,6 +446,8 @@ export const validateTheme = (source, options = {}) => {
           source = omittedOverrides.get(source);
         }
         if (colors.has(source)) {
+          if (effectiveDeclarations.has(name))
+            colors.set(name, colors.get(source));
           add("missing-override", `Missing ${name}. Using ${fallbackTo}.`, {
             ...details,
             severity: "warning",

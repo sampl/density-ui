@@ -32,7 +32,7 @@ test("theme catalog owns only unique public appearance values with editor metada
   );
   assert.equal(
     densityThemeVariables.filter(({ fallbackTo }) => !fallbackTo).length,
-    199,
+    172,
   );
   assert.ok(Object.isFrozen(densityThemeVariables));
   for (const variable of densityThemeVariables) {
@@ -144,7 +144,7 @@ test("optional theme colors fall back to required colors without cycles", () => 
       )
       .map(({ name }) => name),
   );
-  assert.equal(optional.length, 12);
+  assert.equal(optional.length, 39);
   for (const { name, fallbackTo } of optional) {
     const seen = new Set([name]);
     let source = fallbackTo;
@@ -170,6 +170,9 @@ test("optional theme colors fall back to required colors without cycles", () => 
       .filter(({ categoryPath }) => categoryPath.join("/") === "color/chart")
       .map(({ name, fallbackTo }) => [name, fallbackTo]),
     [
+      ["--dn-color-chart-axis", "--dn-color-border-strong"],
+      ["--dn-color-chart-grid", "--dn-color-border"],
+      ["--dn-color-chart-label", "--dn-color-text-secondary"],
       ["--dn-color-chart-negative", "--dn-color-destructive"],
       ["--dn-color-chart-positive", "--dn-color-success"],
     ],
@@ -183,6 +186,25 @@ test("optional theme colors fall back to required colors without cycles", () => 
       ["--dn-color-map-location", "--dn-color-blue"],
     ],
   );
+});
+
+test("enabled clickable foregrounds default to the appropriate theme text color", () => {
+  const clickables = densityThemeVariables.filter(
+    ({ categoryPath }) => categoryPath[0] === "clickable",
+  );
+  for (const { name, categoryPath, fallbackTo } of clickables) {
+    const [, emphasis, state] = categoryPath;
+    const isEnabledForeground =
+      state !== "disabled" && name.endsWith("-foreground");
+    assert.equal(
+      fallbackTo,
+      isEnabledForeground
+        ? emphasis === "primary"
+          ? "--dn-color-text-inverted"
+          : "--dn-color-text"
+        : undefined,
+    );
+  }
 });
 
 test("depth stripe catalog fallbacks match the scoped CSS", async () => {

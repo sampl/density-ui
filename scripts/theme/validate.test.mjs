@@ -212,6 +212,43 @@ describe("theme validation", () => {
     ]);
   });
 
+  it("checks primary clickable contrast against the fallback in each appearance", () => {
+    const foreground = "--dn-color-clickable-primary-normal-foreground";
+    const background = "--dn-color-clickable-primary-normal-background";
+    const source = "--dn-color-text-inverted";
+    const light = values();
+    const dark = values();
+    delete light[foreground];
+    delete dark[foreground];
+    dark[source] = "white";
+    const darkSelector =
+      ':where([data-dn-theme="test"][data-dn-color-mode="dark"])';
+    const report = validateTheme(
+      `${theme(light)}\n${theme(dark, darkSelector)}`,
+    );
+
+    expect(report.findings).toEqual([
+      expect.objectContaining({
+        code: "missing-override",
+        appearance: "light",
+        variables: [foreground, source],
+      }),
+      expect.objectContaining({
+        code: "missing-override",
+        appearance: "dark",
+        variables: [foreground, source],
+      }),
+      expect.objectContaining({
+        code: "contrast-failure",
+        appearance: "dark",
+        variables: [foreground, background],
+      }),
+    ]);
+
+    dark[foreground] = "black";
+    expect(validateTheme(theme(dark, darkSelector)).findings).toEqual([]);
+  });
+
   it.each([
     ["negative", "destructive", "red"],
     ["positive", "success", "green"],

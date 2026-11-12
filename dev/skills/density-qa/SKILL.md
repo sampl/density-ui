@@ -27,9 +27,11 @@ Run all standard code checks like tests and linters.
 
 Ensure there are no large lists of duplicate theme colors.
 
-Make sure the variables that inherit from other variables make sense.
+Try to find other places where it would make sense to have theme variables inherit their value from other variables using the theme module's existing fallback logic.
 
 ### CSS core
+
+Run all standard code checks like tests and linters.
 
 Make sure the API surface for the CSS core is small and focused.
 
@@ -44,6 +46,8 @@ When you find a candidate for using core styles instead:
   - If it's not, we should either remove it or extend the core CSS API to support the style. Make a suggestion to me, and if you suggest a Core CSS API change, suggest what it would be called.
 
 ### Examples
+
+Run all standard code checks like tests and linters.
 
 Check to make sure styles in examples are defined in the same way, either via CSS modules paired with each example or inline in a css style tag (which one?)
 
