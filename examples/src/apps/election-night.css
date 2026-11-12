@@ -10,7 +10,7 @@
 }
 
 .election-layout {
-  max-inline-size: 1160px;
+  max-inline-size: 1360px;
   margin-inline: auto;
   padding-inline: 20px;
 }
@@ -58,7 +58,7 @@
 }
 
 .election-race-toolbar {
-  grid-template-columns: auto minmax(0, 1fr) auto !important;
+  grid-template-columns: auto minmax(0, 1fr) !important;
 }
 
 .election-race-toolbar > :nth-child(2) {
@@ -76,11 +76,11 @@
 }
 
 .election-clock {
-  text-align: end;
+  margin-inline-start: auto;
 }
 
 .election-count {
-  padding-block: 14px 16px;
+  padding-block: 14px calc(16px + var(--dn-size-current-gap));
 }
 
 .election-count-header {
@@ -105,6 +105,7 @@
   --dn-size-current-font: calc(var(--dn-size-3xl-font) * 1.8);
   --dn-size-current-line: calc(var(--dn-size-3xl-line) * 1.45);
 
+  font-weight: 700;
   margin-block-start: 8px;
 }
 
@@ -183,8 +184,9 @@
   flex: 0 0 auto;
 }
 
-.election-map-plot {
-  block-size: clamp(200px, 60cqi, 302px);
+.election-app .election-map-plot {
+  aspect-ratio: 985 / 619;
+  block-size: auto;
 }
 
 .election-map {
@@ -310,10 +312,6 @@
   inline-size: clamp(2.5rem, 5.5cqi, 4rem);
 }
 
-.election-forecast-body {
-  padding: 7px 10px 8px;
-}
-
 .election-odds {
   margin-block: 2px;
 }
@@ -356,15 +354,6 @@
 
 .election-panel-foot {
   padding: 6px 10px;
-}
-
-.election-popular-grid {
-  grid-template-columns: 1fr 1fr;
-  padding: 8px 10px;
-}
-
-.election-popular-grid > :last-child {
-  text-align: end;
 }
 
 .election-section-preview:not(:target) {
@@ -423,16 +412,6 @@
   .election-news-categories {
     flex-wrap: wrap;
     padding-block-end: 5px;
-  }
-}
-
-@container (max-width: 585px) {
-  .election-race-toolbar {
-    grid-template-columns: auto minmax(0, 1fr) !important;
-  }
-
-  .election-race-toolbar > :last-child {
-    grid-area: 2 / 1 / 3 / -1 !important;
   }
 }
 

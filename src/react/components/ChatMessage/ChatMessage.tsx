@@ -55,11 +55,13 @@ export const ChatMessage = React.forwardRef<HTMLElement, ChatMessageProps>(
       children,
       ...messageProps
     } = props;
+    const hasFooter = time != null || actions != null;
 
     return (
       <article
         ref={ref}
         {...messageProps}
+        {...(hasFooter ? { "data-dn-reveal": "" } : {})}
         className={["dn-base-ui-chat-message", className]
           .filter(Boolean)
           .join(" ")}
@@ -93,8 +95,12 @@ export const ChatMessage = React.forwardRef<HTMLElement, ChatMessageProps>(
             )}
           </div>
         </div>
-        {time != null || actions != null ? (
-          <footer className="dn-base-ui-chat-message-footer">
+        {hasFooter ? (
+          <footer
+            className="dn-base-ui-chat-message-footer"
+            data-dn-reveal-layout="reserve"
+            data-dn-reveal-target="hover"
+          >
             {time != null ? (
               <time className="dn-base-ui-chat-message-time">{time}</time>
             ) : null}

@@ -11,6 +11,7 @@ Structured tabular data.
 - Optional `emphasis` accepts primary, secondary, and tertiary for body text and icons; omit it to preserve inherited presentation. Headers keep their secondary text, and cell content can override its own emphasis.
 - `padding` controls only the outer wrapper and defaults to `false`.
 - `cellPadding` controls header and body-cell insets with `none`, `xs`, `sm`, `md`, `lg`, or `xl`, defaulting to `md`. Its size-aware scale matches Tree row padding and stays separate from outer padding.
+- Column headers, row headers, and data cells align their content to the top by default.
 - Rows keep accepting React nodes; `{ content, padding: false }` makes an individual body cell flush. A cell with `padding: true` or no override uses the table’s chosen inset.
 - Name the native table with `aria-label` or link it to a visible heading with `aria-labelledby`. Set `rowHeader` on a column to render its body cells as native row headers while keeping body-cell typography.
 - Both tables support `onRowClick` for row activation. It makes native body rows focusable so Enter, Space, and clicks on ordinary row content invoke the callback. Nested controls, portaled actions, and DataTable selection keep their own interaction.

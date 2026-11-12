@@ -75,6 +75,32 @@ describe("Table", () => {
     ]);
   });
 
+  it("aligns column headers, row headers, and data cells to the top", () => {
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "src/react/components/Table/Table.css",
+      "utf8",
+    );
+    document.head.append(style);
+
+    try {
+      render(
+        <Table
+          columns={[{ ...columns[0], rowHeader: true }, columns[1]]}
+          rows={rows.slice(0, 1)}
+        />,
+      );
+
+      for (const role of ["columnheader", "rowheader", "cell"]) {
+        for (const cell of screen.getAllByRole(role)) {
+          expect(getComputedStyle(cell).verticalAlign).toBe("top");
+        }
+      }
+    } finally {
+      style.remove();
+    }
+  });
+
   it("applies accessible names to the native table", () => {
     const { rerender } = render(
       <Table aria-label="Staff" columns={columns} rows={rows} />,

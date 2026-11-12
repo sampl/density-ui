@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { ChatMessage } from "../../index";
 
 describe("ChatMessage", () => {
@@ -243,11 +244,29 @@ describe("ChatMessage", () => {
     }
 
     expect(footer.className).toBe("dn-base-ui-chat-message-footer");
+    expect(message.hasAttribute("data-dn-reveal")).toBe(true);
+    expect(footer.getAttribute("data-dn-reveal-target")).toBe("hover");
+    expect(footer.getAttribute("data-dn-reveal-layout")).toBe("reserve");
     expect(footer.textContent).toContain("Copy");
     expect(
       message.compareDocumentPosition(footer) &
         Node.DOCUMENT_POSITION_CONTAINED_BY,
     ).toBeTruthy();
+  });
+
+  it("keeps footer actions in the tab order without a separate message stop", async () => {
+    const user = userEvent.setup();
+    render(
+      <ChatMessage actions={<button type="button">Copy</button>} author="agent">
+        Agent reply
+      </ChatMessage>,
+    );
+
+    await user.tab();
+
+    expect(document.activeElement).toBe(
+      screen.getByRole("button", { name: "Copy" }),
+    );
   });
 
   it("marks user footers for right-aligned metadata and actions", () => {

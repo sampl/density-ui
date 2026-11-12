@@ -1,6 +1,6 @@
 ---
 title: Key concepts
-description: Understand Density's visual hierarchy, data visualization, styling concepts, and visual debug mode.
+description: Understand Density's visual hierarchy, clipping, data visualization, styling concepts, and visual debug mode.
 order: 2
 ---
 
@@ -9,6 +9,7 @@ import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
 import ComponentLibraryDepthExample from "@/components/examples/components/ComponentLibraryDepthExample";
 import DataVisualizationExample from "@/components/examples/components/DataVisualizationExample";
+import ClippingExample from "@/components/examples/styles/ClippingExample";
 import DepthsExample from "@/components/examples/styles/DepthsExample";
 import InheritedEmphasisScopeExample from "@/components/examples/styles/InheritedEmphasisScopeExample";
 import inheritedEmphasisScopeExampleCode from "@/components/examples/styles/InheritedEmphasisScopeExample.tsx?raw";
@@ -46,6 +47,18 @@ Unlike most component libraries, where size is set per-component, components _in
 </InteractiveExampleWrapper>
 
 You can also use Density's size system in your own custom components with the [advanced DOM API](/docs/advanced/#size).
+
+## Clipping
+
+Long labels and variable-length content can push dense layouts out of alignment or displace neighboring controls. Decide how content should fit, what its edge should communicate, and how people can reach the rest.
+
+- **Wrap** when the content needs to stay visible and the layout has room to grow. Text can break onto more lines, and [View can wrap flex items](/docs/components/view/#wrap) onto more rows.
+- **Clip** to keep the available space fixed. A hard edge simply crops the content, while an ellipsis signals that a single line of text was shortened. A [Fade](/docs/components/fade/) can mark the end of a preview. The last example pairs it with a three-dot **Read more** button that expands the label.
+- **Scroll** when people need to explore more content within the same space. A [ScrollArea](/docs/components/scroll-area/#orientation) can use a scrollbar, an edge fade, or both. A scrolling fade disappears when you reach that edge.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ClippingExample client:load />
+</InteractiveExampleWrapper>
 
 ## Color
 

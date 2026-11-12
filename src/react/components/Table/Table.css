@@ -42,7 +42,7 @@
     );
   /* stylelint-enable density/no-rogue-tokens */
   text-align: left;
-  vertical-align: middle;
+  vertical-align: top;
 }
 .dn-base-ui-table-wrapper[data-dn-padding="false"],
 .dn-base-ui-table :is(th, td)[data-dn-padding="false"] {

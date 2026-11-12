@@ -25,7 +25,8 @@
     background-color 120ms ease,
     border-color 120ms ease,
     color 120ms ease,
-    outline-color 120ms ease;
+    outline-color 120ms ease,
+    var(--dn-reveal-transition, opacity 0s);
 }
 
 :where([data-dn-typable]:not([data-dn-clickable])):focus-visible {

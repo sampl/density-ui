@@ -106,7 +106,7 @@ function ElectoralCount({
             gap="none"
             align={party === "democratic" ? "start" : "end"}
           >
-            <Text as="h2" className="election-editorial" size="3xl">
+            <Text as="h2" fontFamily="default" size="3xl">
               {candidates[party].fullName}
             </Text>
             <Text size="xs">{candidates[party].party}</Text>
@@ -166,6 +166,24 @@ function ElectoralCount({
           y2="12"
         />
       </svg>
+      <View
+        role="group"
+        aria-label="Popular vote"
+        orientation="horizontal"
+        justify="between"
+        padding={false}
+        gap="sm"
+      >
+        {parties.map((party) => {
+          const votes = party === "democratic" ? totals.ward : totals.mercer;
+          return (
+            <Text key={party} size="2xs" emphasis="tertiary">
+              {formatVotes.format(votes)} votes (
+              {votePercent(votes, totals.votes)})
+            </Text>
+          );
+        })}
+      </View>
     </View>
   );
 }
@@ -593,13 +611,7 @@ const StatePollingTrend = memo(function StatePollingTrend({
   );
 });
 
-function AllStatesPanel({
-  states,
-  calledRaces,
-}: {
-  states: StateResult[];
-  calledRaces: number;
-}) {
+function AllStatesPanel({ states }: { states: StateResult[] }) {
   const [showPolls, setShowPolls] = useState(false);
   const [hovered, setHovered] = useState<string>();
   const [focused, setFocused] = useState<string>();
@@ -684,17 +696,9 @@ function AllStatesPanel({
         className="election-panel-heading"
         padding={false}
         orientation="horizontal"
-        justify="between"
+        justify="end"
         align="center"
       >
-        <View padding={false} gap="none">
-          <Text as="h2" className="election-editorial" size="2xl">
-            All states
-          </Text>
-          <Text size="xs" emphasis="secondary">
-            {calledRaces} of 51 races called
-          </Text>
-        </View>
         <ToggleGroup
           aria-label="State results view"
           size="xs"
@@ -841,17 +845,16 @@ function Forecast() {
     >
       <View
         border="block-end"
-        className="election-panel-heading"
         orientation="horizontal"
         align="center"
         justify="between"
-        padding={false}
+        padding="lg"
       >
         <Text as="h2" className="election-editorial" size="2xl">
           Chance of winning
         </Text>
       </View>
-      <View className="election-forecast-body" padding={false} gap="xs">
+      <View padding="lg" gap="xs">
         <View
           orientation="horizontal"
           justify="between"
@@ -892,65 +895,6 @@ function Forecast() {
   );
 }
 
-function PopularVote({
-  totals,
-}: {
-  totals: ReturnType<typeof getNationalResults>;
-}) {
-  return (
-    <View
-      role="region"
-      aria-label="National popular vote"
-      padding={false}
-      gap="none"
-    >
-      <View
-        className="election-panel-heading"
-        orientation="horizontal"
-        align="center"
-        justify="between"
-        padding={false}
-      >
-        <Text as="h2" className="election-editorial" size="2xl">
-          Popular vote
-        </Text>
-        <Text size="2xs" emphasis="secondary">
-          {formatVotes.format(totals.votes)} counted
-        </Text>
-      </View>
-      <View
-        className="election-popular-grid"
-        padding={false}
-        layout="grid"
-        gap="md"
-      >
-        {parties.map((party, index) => {
-          const votes = party === "democratic" ? totals.ward : totals.mercer;
-          return (
-            <View
-              className={party}
-              key={party}
-              align={index === parties.length - 1 ? "end" : undefined}
-              padding={false}
-              gap="none"
-            >
-              <Text size="xs">{candidates[party].surname}</Text>
-              <Stat
-                color={partyColors[party]}
-                value={votePercent(votes, totals.votes)}
-                size="3xl"
-              />
-              <Text size="2xs" emphasis="tertiary">
-                {formatVotes.format(votes)} votes
-              </Text>
-            </View>
-          );
-        })}
-      </View>
-    </View>
-  );
-}
-
 function News() {
   return (
     <View
@@ -959,6 +903,7 @@ function News() {
       padding={false}
       gap="none"
     >
+      <Separator />
       <View
         className="election-panel-heading"
         orientation="horizontal"
@@ -1014,11 +959,6 @@ const newsCategories = [
     id: "ledger-sports",
     label: "Sports",
     headline: "The Harbor City Comets clinch a playoff berth",
-  },
-  {
-    id: "ledger-opinion",
-    label: "Opinion",
-    headline: "What a neighborhood library can do for a city",
   },
   {
     id: "ledger-games",
@@ -1169,22 +1109,11 @@ function ElectionMasthead() {
             items={electionDeskTabs}
             value="president"
             tabStyle="underline"
-            size="xl"
+            size="lg"
             gap="xs"
             padding={false}
             scrollable
           />
-        }
-        childrenEnd={
-          <Text
-            className="election-clock"
-            fontFamily="mono"
-            size="sm"
-            emphasis="tertiary"
-            wrap={false}
-          >
-            {electionSnapshot.time} ET
-          </Text>
         }
       />
     </>
@@ -1227,6 +1156,15 @@ export default function ElectionNightExample() {
           <Badge size="sm" emphasis="secondary">
             No winner called
           </Badge>
+          <Text
+            className="election-clock"
+            fontFamily="mono"
+            size="sm"
+            emphasis="tertiary"
+            wrap={false}
+          >
+            {electionSnapshot.time} ET
+          </Text>
         </View>
         <Separator />
         <ElectoralCount totals={totals} />
@@ -1242,9 +1180,7 @@ export default function ElectionNightExample() {
           </View>
           <View className="election-side-column" padding={false}>
             <Forecast />
-            <PopularVote totals={totals} />
-            <Separator />
-            <AllStatesPanel states={states} calledRaces={totals.called} />
+            <AllStatesPanel states={states} />
           </View>
         </View>
         <NewsSectionPreviews />

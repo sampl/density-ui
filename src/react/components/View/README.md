@@ -31,6 +31,7 @@ Generic flex or grid layout.
 ### Later
 
 - Revisit how a single-column grid should let its track shrink below the content width. Today an explicit column count of one opts into that behavior.
-- Decide whether View should expose native overflow and clipping on its layout box. The IDE editor and terminal panels and the ProtoLang sidebar use custom CSS today. ScrollArea remains suitable for custom scrollbars and scroll anchors.
+- Decide whether View should expose native overflow and clipping on its layout box. Treat flex-item wrapping, box overflow, and edge treatments as independent choices. The IDE editor and terminal panels and the ProtoLang sidebar use custom CSS today. ScrollArea remains suitable for custom scrollbars and scroll anchors.
+- Decide how View should expose ScrollArea's optional edge fades and their surface depth when scrolling is enabled.
 - Support mixed grid track sizes and explicit alignment of grid content.
 - Fold Toolbar into View once View supports start, middle, and end groups with a dedicated center track. Migrate the remaining centered bars to that layout.

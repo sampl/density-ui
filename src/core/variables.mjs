@@ -50,6 +50,13 @@ const internalSizeVariables = internalSizeTokenNames.map((name) =>
 
 const internalTokenVariables = [
   createVariable({
+    name: "--dn-reveal-transition",
+    category: "Interaction aliases",
+    description: "Internal motion added to controls within a hover reveal.",
+    owner: "src/core/styles/reveal.css",
+    visibility: "internal",
+  }),
+  createVariable({
     name: "--dn-layout-gap",
     category: "Layout aliases",
     description: "Internal alias for the explicit layout gap.",

@@ -10,7 +10,8 @@
     background-color 120ms ease,
     border-color 120ms ease,
     color 120ms ease,
-    outline-color 120ms ease;
+    outline-color 120ms ease,
+    var(--dn-reveal-transition, opacity 0s);
   user-select: none;
 }
 

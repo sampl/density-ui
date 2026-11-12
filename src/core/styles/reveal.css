@@ -3,7 +3,24 @@
     [data-dn-reveal]:not(:hover):not(:focus-within)
       [data-dn-reveal-target="hover"]
   ) {
-    display: none !important;
+    /* Keep controls in the tab order so focus-within can reveal them. */
+    clip-path: inset(50%) !important;
+    pointer-events: none !important;
+  }
+
+  :where(
+    [data-dn-reveal]:not(:hover):not(:focus-within)
+      [data-dn-reveal-target="hover"]:not([data-dn-reveal-layout="reserve"])
+  ) {
+    position: absolute !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    min-inline-size: 0 !important;
+    min-block-size: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden !important;
   }
 
   :where(
@@ -11,5 +28,50 @@
     [data-dn-reveal]:focus-within [data-dn-reveal-target="not-hover"]
   ) {
     display: none !important;
+    pointer-events: none !important;
+  }
+}
+
+@property --dn-reveal-transition {
+  syntax: "*";
+  inherits: false;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  @supports (transition-behavior: allow-discrete) {
+    :where([data-dn-reveal] [data-dn-reveal-target]) {
+      --dn-reveal-transition: opacity 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition: var(--dn-reveal-transition);
+    }
+
+    :where(
+      [data-dn-reveal]:not(:hover):not(:focus-within)
+        [data-dn-reveal-target="hover"],
+      [data-dn-reveal]:hover [data-dn-reveal-target="not-hover"]
+    ) {
+      opacity: 0 !important;
+      /* Keep the outgoing box intact until the fade finishes. */
+      --dn-reveal-transition:
+        opacity 100ms cubic-bezier(0.4, 0, 1, 1),
+        clip-path 0s 100ms allow-discrete, position 0s 100ms allow-discrete,
+        inline-size 0s 100ms allow-discrete, block-size 0s 100ms allow-discrete,
+        min-inline-size 0s 100ms allow-discrete,
+        min-block-size 0s 100ms allow-discrete, margin 0s 100ms allow-discrete,
+        padding 0s 100ms allow-discrete, border 0s 100ms allow-discrete,
+        overflow 0s 100ms allow-discrete, display 0s 100ms allow-discrete;
+    }
+
+    :where([data-dn-reveal]:focus-within [data-dn-reveal-target]) {
+      --dn-reveal-transition: opacity 0s;
+    }
+
+    @starting-style {
+      :where(
+        [data-dn-reveal]:not(:hover):not(:focus-within)
+          [data-dn-reveal-target="not-hover"]
+      ) {
+        opacity: 0 !important;
+      }
+    }
   }
 }

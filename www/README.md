@@ -35,7 +35,7 @@ It is not the internal component-preview dashboard.
 - **Documentation** (`/docs/`) has Introduction, Tools, Components, and Advanced navigation, including a mobile current-page drawer with text filtering and a Cmd/Ctrl-K title-and-summary search palette from the shared header. Docs pages use link cards with optional embedded media, subtitles, body text, and icons for component previews and introduction links; previous/next navigation uses compact chevron links.
 - **Introduction** (`/docs/`) is a short documentation landing page with links to What's in the box, Key concepts, Installation, and Configuration, in that order.
 - **What's in the box** (`/docs/introduction/whats-in-the-box/`) explains the component library, AI tooling, advanced Density core, and full app examples, with a link to the examples gallery and an embedded Trading terminal.
-- **Key concepts** (`/docs/introduction/key-concepts/`) introduces visual hierarchy, then shows emphasis, depth, size, color, data visualization, visual debug mode, property inheritance, and other common props in that order.
+- **Key concepts** (`/docs/introduction/key-concepts/`) introduces visual hierarchy, then shows emphasis, depth, size, clipping, color, data visualization, visual debug mode, property inheritance, and other common props in that order.
 - **Blog** (`/blog/`) contains draft and published long-form posts about dense user-interface design.
 - **Installation** (`/docs/introduction/installation/`) walks users through downloading a verified GitHub Actions artifact, installing it, and checking their setup.
 - **Configuration** (`/docs/introduction/configuration/`) explains scoped Density CSS property customization, links to the complete theme reference, and covers explicit built-in theme loading and complete-theme validation.
@@ -49,6 +49,7 @@ It is not the internal component-preview dashboard.
 ## Examples and previews
 
 - The Key concepts color demo compares the default, five named hues, and three status aliases in one table. Each row uses the same color for its swatch, avatar ring, badge, text, and chart.
+- The Key concepts clipping table uses the same long label to compare wrapping, a hard edge, ellipsis, horizontal scrolling with a fade, and clipping with a fade. A second clipped preview uses a three-dot Read more button to reveal the full label.
 - Table and DataTable document row activation and pointer hover. DataTable also documents controlled selection, raw-value sorting, automatic and explicit page sizing, internal and surrounding-container scrolling, semantic colors, custom row actions, and loading, empty, and error states. View documents explicit loading, empty, and error props; ErrorState and EmptyState are also standalone components with caller-owned actions.
 
 - Button compares all nine appearance and emphasis combinations and explains when tertiary uses secondary styling. The internal Button preview also repeats the table for disabled and selected buttons. The Button docs also compare selected and unselected states in each combination using ToggleGroup. Toggle compares the shared appearances and emphasis tiers.
@@ -92,6 +93,7 @@ It is not the internal component-preview dashboard.
 - Shared example previews can optionally set a minimum content width.
 - Demos with a minimum content width scale down uniformly below it. Pointer interactions are controlled per preview.
 - Full-app detail pages use a 16:9 frame and scale the complete app to fit on narrow screens, using the same minimum layout width as the homepage and cards. The Trading terminal docs embed grows with its content.
+- On example detail pages, a full-width dotted surface holds the toolbar, interactive app, and caption. Its contents align with the title and the sections below.
 - Linked, non-interactive previews fade in the same dark overlay in both website modes, with a centered eye-icon Preview link on hover or keyboard focus. Card shadows fade in and out on hover. These changes are instant with reduced motion enabled.
 - Component docs use a full-width, generously padded neutral `data-dn-depth="0"` surface without an extra layout surface around each component.
 - The component catalog uses the same surface in a compact centered layout.

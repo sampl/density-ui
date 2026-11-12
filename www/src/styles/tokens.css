@@ -25,7 +25,7 @@
 }
 
 html[data-site-color-mode="dark"] {
-  --background: #141414;
+  --background: #222;
   --surface: #1c1c1c;
   --surface-muted: #262626;
   --border-color: #343434;

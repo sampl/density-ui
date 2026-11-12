@@ -11,7 +11,7 @@
     [data-dn-emphasis="tertiary"]
   ):not(:disabled):not([data-disabled]) {
   opacity: 0.8;
-  transition: opacity 120ms ease;
+  transition: var(--dn-reveal-transition, opacity 120ms ease);
 }
 
 .dn-base-ui-close[data-dn-appearance="ghost"]:is(

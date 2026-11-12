@@ -53,6 +53,9 @@ test("all race tabs are interactive while the presidential results stay selected
   ).toBeTruthy();
   const title = screen.getByRole("heading", { level: 1 });
   expect(title.nextElementSibling?.textContent).toBe("No winner called");
+  expect(title.parentElement?.lastElementChild).toBe(
+    screen.getByText("11:06 PM ET"),
+  );
   expect(title.parentElement?.getAttribute("data-dn-gap")).toBe("3xl");
   expect(screen.queryByText("7 battlegrounds to watch")).toBeNull();
   expect(screen.queryByText("U.S. presidential election")).toBeNull();
@@ -85,9 +88,13 @@ test("the election desk lists the fixed snapshot's news in order", () => {
   const desk = within(
     screen.getByRole("region", { name: "Election desk updates" }),
   );
-  expect(
-    desk.getByRole("heading", { level: 2, name: "From the election desk" }),
-  ).toBeTruthy();
+  const heading = desk.getByRole("heading", {
+    level: 2,
+    name: "From the election desk",
+  });
+  expect(heading.parentElement?.previousElementSibling).toBe(
+    desk.getByRole("separator"),
+  );
   const timeline = desk.getByRole("list");
   expect(timeline.getAttribute("data-dn-size")).toBe("lg");
   expect(timeline.parentElement?.getAttribute("data-dn-emphasis")).toBe(
@@ -116,7 +123,7 @@ test("the election desk lists the fixed snapshot's news in order", () => {
 test("news category links have matching local destinations", () => {
   render(<ElectionNightExample />);
   const sections = within(screen.getByRole("group", { name: "News sections" }));
-  for (const name of ["US", "World", "Culture", "Sports", "Opinion", "Games"]) {
+  for (const name of ["US", "World", "Culture", "Sports", "Games"]) {
     const link = sections.getByRole("link", { name });
     const destination = document.querySelector(link.getAttribute("href")!);
     expect(destination?.getAttribute("aria-label")).toBe(
@@ -127,6 +134,10 @@ test("news category links have matching local destinations", () => {
   expect(business.getAttribute("href")).toBe("#election-results");
   expect(
     screen.queryByRole("region", { name: "Business news preview" }),
+  ).toBeNull();
+  expect(sections.queryByRole("link", { name: "Opinion" })).toBeNull();
+  expect(
+    screen.queryByRole("region", { name: "Opinion news preview" }),
   ).toBeNull();
 });
 
@@ -174,6 +185,7 @@ test("party indicators and totals use dedicated blue and red colors", () => {
     ["Thomas Mercer", "Republican"],
   ]) {
     const heading = count.getByRole("heading", { name });
+    expect(heading.getAttribute("data-dn-font-family")).toBe("default");
     const affiliation = heading.nextElementSibling;
     expect(affiliation?.textContent).toBe(party);
     expect(affiliation?.nextElementSibling?.classList).toContain(
@@ -252,6 +264,10 @@ test("the fixed snapshot shows called votes separately from forecast odds", () =
 
   const count = screen.getByRole("group", { name: "Called electoral votes" });
   const forecast = screen.getByRole("region", { name: "Chance of winning" });
+  expect(forecast.firstElementChild?.getAttribute("data-dn-padding")).toBe(
+    "lg",
+  );
+  expect(forecast.lastElementChild?.getAttribute("data-dn-padding")).toBe("lg");
   expect(count.querySelector(".election-portrait")).toBeNull();
   expect(within(forecast).queryByText("Forecast")).toBeNull();
   const portraits = forecast.querySelectorAll(".election-portrait");
@@ -284,6 +300,20 @@ test("the fixed snapshot shows called votes separately from forecast odds", () =
     "124 uncalled",
   );
   expect(winningThreshold.getAttribute("data-dn-emphasis")).toBe("tertiary");
+  const popularVote = within(count).getByRole("group", {
+    name: "Popular vote",
+  });
+  expect(popularVote.previousElementSibling).toBe(
+    count.querySelector(".election-meter"),
+  );
+  for (const result of [
+    "63,720,812 votes (49.5%)",
+    "62,986,290 votes (48.9%)",
+  ]) {
+    const summary = within(popularVote).getByText(result);
+    expect(summary.getAttribute("data-dn-emphasis")).toBe("tertiary");
+    expect(summary.getAttribute("data-dn-size")).toBe("2xs");
+  }
   expect(within(count).queryByText("Called for Ward")).toBeNull();
   expect(within(count).queryByText("Called for Mercer")).toBeNull();
   expect(
@@ -341,38 +371,23 @@ test("the map has a static expand control styled like the zoom controls", () => 
   expect(screen.queryByText("Statewide presidential returns")).toBeNull();
 });
 
-test("all states follow the popular vote card in closest-race order", () => {
+test("the state returns follow the forecast in closest-race order", () => {
   render(<ElectionNightExample />);
 
   const forecast = screen.getByRole("region", { name: "Chance of winning" });
-  const popularVote = screen.getByRole("region", {
-    name: "National popular vote",
-  });
   const allStates = screen.getByRole("region", { name: "All states" });
   expect(forecast.getAttribute("data-dn-depth")).toBe("1");
   for (const region of [
-    popularVote,
     allStates,
     screen.getByRole("region", { name: "Election desk updates" }),
   ]) {
     expect(region.hasAttribute("data-dn-depth")).toBe(false);
     expect(region.hasAttribute("data-dn-border")).toBe(false);
   }
-  expect(forecast.nextElementSibling).toBe(popularVote);
-  const separator = within(forecast.parentElement!).getByRole("separator");
-  expect(popularVote.nextElementSibling).toBe(separator);
-  expect(separator.nextElementSibling).toBe(allStates);
-  expect(
-    within(popularVote)
-      .getAllByText(/^[\d,]+ votes$/)
-      .map((votes) => votes.getAttribute("data-dn-emphasis")),
-  ).toEqual(["tertiary", "tertiary"]);
-  const allStatesTitle = within(allStates).getByRole("heading", {
-    name: "All states",
-  });
-  expect(allStatesTitle.nextElementSibling?.textContent).toBe(
-    "38 of 51 races called",
-  );
+  expect(forecast.nextElementSibling).toBe(allStates);
+  expect(screen.queryByRole("heading", { name: "Popular vote" })).toBeNull();
+  expect(within(allStates).queryByRole("heading")).toBeNull();
+  expect(within(allStates).queryByText("38 of 51 races called")).toBeNull();
 
   const table = within(allStates).getByRole("table", { name: "State returns" });
   const rows = within(table).getAllByRole("row").slice(1);

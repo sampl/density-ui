@@ -4,6 +4,7 @@ import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.as
 import Breadcrumb from "@/components/website/Breadcrumb.astro";
 import CardLink from "@/components/website/CardLink.astro";
 import CTA from "@/components/website/CTA.astro";
+import ExampleCanvas from "@/components/website/ExampleCanvas.astro";
 import ExampleRenderer from "@/components/website/ExampleRenderer.astro";
 import Section from "@/components/website/Section.astro";
 import SiteLayout from "@/layouts/SiteLayout.astro";
@@ -28,8 +29,8 @@ const otherExamples = examples.filter(
 ---
 
 <SiteLayout title={example.title} description={example.summary}>
-  <Section as="main" width="wide">
-    <div class="example-detail-page" style="--www-example-aspect-ratio: 16 / 9;">
+  <main class="example-detail-page" style="--www-example-aspect-ratio: 16 / 9;">
+    <Section as="div" width="wide" class="example-heading">
       <Breadcrumb
         items={[
           { href: "/examples/", label: "Examples" },
@@ -37,8 +38,10 @@ const otherExamples = examples.filter(
         ]}
       />
 
-      <h1 class="www-heading-1 example-title">{example.title}</h1>
+      <h1 class="www-heading-1">{example.title}</h1>
+    </Section>
 
+    <ExampleCanvas>
       <InteractiveExampleWrapper
         minimumContentWidth={1200}
         frame="fixed"
@@ -91,7 +94,9 @@ const otherExamples = examples.filter(
           )
         }
       </section>
+    </ExampleCanvas>
 
+    <Section as="div" width="wide" class="example-followup">
       <CTA
         heading="Need design help? Talk to a pro."
         subtext="Get a free consultation with a professional product designer and see if Density is right for your team"
@@ -107,20 +112,24 @@ const otherExamples = examples.filter(
           }
         </div>
       </section>
-    </div>
-  </Section>
+    </Section>
+  </main>
 </SiteLayout>
 
 <style>
-  .example-detail-page > :global(.component-example-shell) > :global(.component-example-preview-fixed) {
+  .example-detail-page :global(.example-heading) {
+    padding-block-end: 0;
+  }
+
+  .example-detail-page :global(.example-followup) {
+    padding-block-start: 0;
+  }
+
+  .example-detail-page :global(.component-example-shell) > :global(.component-example-preview-fixed) {
     height: auto;
     min-block-size: 0;
     aspect-ratio: var(--www-example-aspect-ratio);
     overflow: hidden;
-  }
-
-  .example-title {
-    margin-bottom: 16px;
   }
 
   .example-explanation {

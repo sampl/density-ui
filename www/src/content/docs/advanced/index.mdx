@@ -212,7 +212,9 @@ Size is inherited by Density components in the light DOM. The example below show
 
 Add `data-dn-reveal` to a container and `data-dn-reveal-target` to its children to switch content when the container is hovered or contains focus. Use `data-dn-reveal-target="hover"` for actions that appear while active and `data-dn-reveal-target="not-hover"` for the resting content.
 
-Reveal behavior applies on devices that support hover. Keyboard focus also reveals the active target, so controls remain available to keyboard users; keep essential actions available by another path on touch devices.
+On devices that support hover, hidden `hover` targets take up no layout space by default. Their controls stay in the normal Tab order, and focusing a control reveals its target. Devices without hover show both targets.
+
+Pointer hover fades content in and out where the browser supports discrete transitions. Content that leaves the layout fades out first. Keyboard focus and reduced motion use instant changes.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <RevealExample client:load />

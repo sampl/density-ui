@@ -11,21 +11,3 @@
   align-items: center;
   min-width: 0;
 }
-
-/* Hover-only controls must still accept focus so focus-within can reveal them. */
-@media (hover: hover) {
-  .dn-base-ui-list
-    > [data-dn-reveal]:not(:hover):not(:focus-within)
-    [data-dn-reveal-target="hover"]:is(
-      button,
-      a[href],
-      input,
-      select,
-      textarea,
-      [tabindex]
-    ) {
-    display: revert !important;
-    opacity: 0;
-    pointer-events: none;
-  }
-}
