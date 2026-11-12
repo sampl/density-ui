@@ -86,7 +86,7 @@ test("the chart shows the symbol below the company and the price below today's c
   expect(company.getAttribute("data-dn-size")).toBe("lg");
   expect(company.hasAttribute("data-dn-text-title")).toBe(true);
   expect(symbol.getAttribute("data-dn-size")).toBe("sm");
-  expect(symbol.classList.contains("stock-trading-chart-symbol")).toBe(true);
+  expect(symbol.getAttribute("data-dn-font-family")).toBe("mono");
   expect(company.nextElementSibling).toBe(symbol);
   expect(today.parentElement?.nextElementSibling?.contains(price)).toBe(true);
   const orderActions = chart.getByRole("group", { name: "Aster Labs orders" });

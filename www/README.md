@@ -35,7 +35,7 @@ It is not the internal component-preview dashboard.
 - **Documentation** (`/docs/`) has Introduction, Tools, Components, and Advanced navigation, including a mobile current-page drawer with text filtering and a Cmd/Ctrl-K title-and-summary search palette from the shared header. Docs pages use link cards with optional embedded media, subtitles, body text, and icons for component previews and introduction links; previous/next navigation uses compact chevron links.
 - **Introduction** (`/docs/`) is a short documentation landing page with links to What's in the box, Key concepts, Installation, and Configuration, in that order.
 - **What's in the box** (`/docs/introduction/whats-in-the-box/`) explains the component library, AI tooling, advanced Density core, and full app examples, with a link to the examples gallery and an embedded Trading terminal.
-- **Key concepts** (`/docs/introduction/key-concepts/`) introduces visual hierarchy, then shows emphasis, depth, size, color, data visualization, visual debug mode, and property inheritance in that order.
+- **Key concepts** (`/docs/introduction/key-concepts/`) introduces visual hierarchy, then shows emphasis, depth, size, color, data visualization, visual debug mode, property inheritance, and other common props in that order.
 - **Blog** (`/blog/`) contains draft and published long-form posts about dense user-interface design.
 - **Installation** (`/docs/introduction/installation/`) walks users through downloading a verified GitHub Actions artifact, installing it, and checking their setup.
 - **Configuration** (`/docs/introduction/configuration/`) explains scoped Density CSS property customization, links to the complete theme reference, and covers explicit built-in theme loading and complete-theme validation.
@@ -59,7 +59,7 @@ It is not the internal component-preview dashboard.
 
 - Example components live in `src/components/examples`, split into `styles` for raw Density CSS style demos and `components` for `density-ui/react` component docs.
 - Component demos live in a kebab-case folder named for their documented component, while reusable chart data lives in `components/charts`.
-- DropdownMenu documents actions, native links, nested menus, row slots, semantic colors, and placement. Its rows share visual conventions and slot names with ContextMenu and Command.
+- DropdownMenu documents actions, native links, nested menus, trigger and item icons, semantic colors, and placement. Its rows share visual conventions and slot names with ContextMenu and Command.
 - List documents static rows, actions, links, keyboard navigation, and separate controls that can reveal on focus. The former ListItem docs URL redirects to List.
 - Badge docs compare leading, trailing, both, and no icons in one example, with a separate accessible icon-only example. The internal preview also shows these patterns. Slot icons scale with the badge; a single slot without main content becomes circular unless dismissal is enabled.
 - Avatar docs compare shared Density ring colors at a size that shows the gap between the avatar and the ring.
@@ -72,7 +72,7 @@ It is not the internal component-preview dashboard.
 - Canvas opens with a layer selector at the upper left and grouped zoom controls at the lower right of a dotted surface. Its overlay demo shows a button at all nine positions.
 - CameraPreview documents inline captions, opt-in hover zoom, and caption slots for caller-owned status or actions. It appears in the component catalog and the internal preview.
 - Examples use `View` for layout and surfaces. View docs show equal grid columns, automatic width, themed surfaces, scrolling, and a composed Close control.
-- Key concepts uses focused examples of visual hierarchy, data visualization, inherited size and emphasis, semantic color, and five signed depth levels. The visual debug mode example uses a mixed component group. The final property inheritance section compares the same Text, Button, and Toggle in three labeled emphasis scopes.
+- Key concepts uses focused examples of visual hierarchy, data visualization, inherited size and emphasis, semantic color, and five signed depth levels. The visual debug mode example uses a mixed component group. The property inheritance section compares the same Text, Button, and Toggle in three labeled emphasis scopes. The Other common props table links to component docs for rounding, spacing, borders, orientation, and start and end content.
 - What's in the box keeps the component example, mixed component group, and custom CSS composition example, and embeds the responsive Trading terminal with debug and color mode controls.
 - Full app examples live in the sibling `examples` package and are imported by the site.
 - The examples index shows up to two cards per row and stacks them on narrow screens. Set `EXAMPLES_PER_ROW` in `src/pages/examples.astro` to `3` to fit an extra card on wide screens.

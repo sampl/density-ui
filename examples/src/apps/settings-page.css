@@ -20,7 +20,6 @@
   max-inline-size: min(58rem, calc(100% - 2rem));
   block-size: min(42rem, calc(100% - 2rem));
   container: settings-dialog / inline-size;
-  border-radius: var(--dn-radius-sm);
   box-shadow: var(--dn-shadow-md);
   overflow: hidden;
   transform: translate(-50%, -50%);
@@ -65,7 +64,6 @@
 
 .settings-example-section {
   padding: calc(var(--dn-size-current-height) * 0.5 * var(--dn-padding-factor));
-  border-radius: var(--dn-radius-sm);
 }
 
 @container settings-dialog (width < 37rem) {

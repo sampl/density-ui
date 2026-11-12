@@ -118,6 +118,13 @@ const internalTokenVariables = [
     visibility: "internal",
   }),
   createVariable({
+    name: "--dn-color-border-edge",
+    category: "Color aliases",
+    description: "Internal debug color for logical surface borders.",
+    owner: "src/core/styles/debug.css",
+    visibility: "internal",
+  }),
+  createVariable({
     name: "--dn-color-depth-current",
     category: "Color aliases",
     description: "Internal alias for the selected depth surface.",

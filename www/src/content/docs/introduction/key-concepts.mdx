@@ -99,3 +99,17 @@ Each View sets a different emphasis. Text, Button, and Toggle inherit that tier.
 </InteractiveExampleWrapper>
 
 <CodeBlock code={inheritedEmphasisScopeExampleCode} />
+
+## Other common props
+
+Density components share prop names for common choices such as rounding, spacing, and layout. The available props, values, and defaults vary by component. Check the component’s examples and API tab for its exact behavior. [Browse components](/docs/components/).
+
+| Property name   | Description                                                                                                                                                                                                                                                                     |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `radius`        | Sets corner rounding. Use `none` for square corners, `2xs` through `3xl` for graded rounding, or `full` for maximum rounding. [View surface](/docs/components/view/#surface), [Button shape](/docs/components/button/#shape), [Switch radius](/docs/components/switch/#radius). |
+| `padding`       | Sets the space inside a component’s edges. View supports size-derived padding, `false` for flush edges, and named sizes for fixed insets. [View padding](/docs/components/view/#padding), [Tabs padding](/docs/components/tabs/#padding).                                       |
+| `gap`           | Sets the space between a component’s children. Use `none` to remove that spacing. [View gap](/docs/components/view/#gap).                                                                                                                                                       |
+| `border`        | Draws an outline with `true`. Use a logical edge such as `block-end` for a single border or pass an array to combine edges. [View border](/docs/components/view/#border), [Toolbar](/docs/components/toolbar/).                                                                 |
+| `orientation`   | Sets the layout, tab list, or scroll axis, depending on the component. [View orientation](/docs/components/view/#orientation), [Tabs orientation](/docs/components/tabs/#orientation), [ScrollArea orientation](/docs/components/scroll-area/#orientation).                     |
+| `childrenStart` | Places an icon or supporting content before the main label. A Select option’s icon follows the option into the trigger when selected. [Navigation icons](/docs/components/navigation/#icons-on-the-left), [Select option icons](/docs/components/select/#option-icons).         |
+| `childrenEnd`   | Places an icon or supporting content after the main label. [List icons](/docs/components/list/#icons-on-the-right).                                                                                                                                                             |

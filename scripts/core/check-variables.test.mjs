@@ -392,6 +392,27 @@ test("surface utilities expose every public border, radius, and shadow value", a
   assert.match(internal, /--dn-radius-sm\);/);
 });
 
+test("surface border edges use logical properties and can be combined", async () => {
+  const internal = await readFile(
+    new URL("../../src/core/styles/internal.css", import.meta.url),
+    "utf8",
+  );
+
+  for (const edge of [
+    "block-start",
+    "block-end",
+    "inline-start",
+    "inline-end",
+  ]) {
+    assert.match(
+      internal,
+      new RegExp(
+        `:where\\(\\[data-dn-border~="${edge}"\\]\\)\\s*\\{\\s*border-${edge}:\\s*1px\\s+solid`,
+      ),
+    );
+  }
+});
+
 test("typables default to primary colors while preserving emphasis overrides", async () => {
   const sourceDirectory = new URL("../../src/core/styles/", import.meta.url);
   const [clickable, typable, theme] = await Promise.all(

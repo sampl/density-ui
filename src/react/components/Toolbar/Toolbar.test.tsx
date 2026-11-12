@@ -103,6 +103,16 @@ describe("Toolbar", () => {
     expect(screen.getByText("Middle tools").style.gridColumn).toBe("2");
   });
 
+  it("accepts View's border edges", () => {
+    render(
+      <Toolbar aria-label="Actions" border={["block-end", "inline-start"]} />,
+    );
+
+    expect(
+      screen.getByLabelText("Actions").getAttribute("data-dn-border"),
+    ).toBe("block-end inline-start");
+  });
+
   it("does not introduce a depth scope inside an emphasis scope", () => {
     render(
       <div data-dn-emphasis="tertiary">

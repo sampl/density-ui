@@ -228,10 +228,11 @@ function ClimateCard({
   return (
     <View
       depth={0}
-      className="home-automation-card"
+      radius="xl"
       role="group"
       aria-label={label}
       border="border"
+      padding="lg"
       gap="sm"
     >
       <View orientation="horizontal" align="center" padding={false} gap="xs">
@@ -262,10 +263,11 @@ function EnergyCard() {
   return (
     <View
       depth={0}
-      className="home-automation-card"
+      radius="xl"
       role="group"
       aria-label="Energy usage"
       border="border"
+      padding="lg"
       gap="sm"
     >
       <View orientation="horizontal" align="center" padding={false} gap="xs">
@@ -292,10 +294,12 @@ function MediaCard() {
   return (
     <View
       depth={0}
-      className="home-automation-card home-automation-media"
+      className="home-automation-media"
+      radius="xl"
       role="group"
       aria-label="Now playing"
       border="border"
+      padding="lg"
       gap="sm"
     >
       <View
@@ -312,7 +316,7 @@ function MediaCard() {
           height={480}
         />
         <View
-          className="home-automation-media-controls"
+          flex="fill"
           orientation="vertical"
           justify="between"
           gap="sm"
@@ -392,10 +396,12 @@ function Weather() {
       </Text>
       <View
         depth={0}
-        className="home-automation-card home-automation-weather"
+        className="home-automation-weather"
+        radius="xl"
         role="group"
         aria-label="Today’s weather"
         border="border"
+        padding="lg"
         gap="md"
       >
         <View orientation="horizontal" align="center" gap="sm" padding={false}>
@@ -475,7 +481,7 @@ function FloorPlan() {
         Rooms
       </Text>
       <Canvas
-        className="home-automation-canvas home-automation-card"
+        className="home-automation-canvas"
         aria-label="Floor plan room map"
         role="group"
         depth={0}
@@ -631,9 +637,10 @@ export default function HomeAutomationExample() {
               {lights.map(({ name, room, on, icon: Icon }) => (
                 <View
                   depth={0}
-                  className="home-automation-card"
+                  radius="xl"
                   key={name}
                   border="border"
+                  padding="lg"
                   gap="sm"
                 >
                   <View

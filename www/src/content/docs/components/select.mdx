@@ -12,6 +12,7 @@ import SelectFieldExample from "@/components/examples/components/select/SelectFi
 import SelectFieldOrientationExample from "@/components/examples/components/select/SelectFieldOrientationExample";
 import SelectPlaceholderExample from "@/components/examples/components/select/SelectPlaceholderExample";
 import SelectIconExample from "@/components/examples/components/select/SelectIconExample";
+import SelectOptionIconExample from "@/components/examples/components/select/SelectOptionIconExample";
 import SelectChevronExample from "@/components/examples/components/select/SelectChevronExample";
 import selectChevronExampleCode from "@/components/examples/components/select/SelectChevronExample.tsx?raw";
 import SelectEmphasisExample from "@/components/examples/components/select/SelectEmphasisExample";
@@ -22,6 +23,7 @@ import selectFieldExampleCode from "@/components/examples/components/select/Sele
 import selectFieldOrientationExampleCode from "@/components/examples/components/select/SelectFieldOrientationExample.tsx?raw";
 import selectPlaceholderExampleCode from "@/components/examples/components/select/SelectPlaceholderExample.tsx?raw";
 import selectIconExampleCode from "@/components/examples/components/select/SelectIconExample.tsx?raw";
+import selectOptionIconExampleCode from "@/components/examples/components/select/SelectOptionIconExample.tsx?raw";
 import selectEmphasisExampleCode from "@/components/examples/components/select/SelectEmphasisExample.tsx?raw";
 import selectErrorExampleCode from "@/components/examples/components/select/SelectErrorExample.tsx?raw";
 import selectSizeExampleCode from "@/components/examples/components/select/SelectSizeExample.tsx?raw";
@@ -66,6 +68,16 @@ Select renders Base UI's select primitives from one `items` prop and uses the sh
   <SelectIconExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={selectIconExampleCode} />
+
+## Option icons
+
+Set `childrenStart` on an item to show a decorative icon before its label in the popup and in the selected value. Use the label for the option’s name. Use the Select’s own `childrenStart` for an icon that stays in the trigger as the value changes.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <SelectOptionIconExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={selectOptionIconExampleCode} />
 
 ## Chevron
 

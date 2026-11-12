@@ -3,6 +3,7 @@ import { AnimatedStatValue } from "./AnimatedStatValue";
 import type {
   DensityColor,
   DensityEmphasis,
+  DensityFontFamily,
   DensitySize,
 } from "../../../core/index";
 import "./Stat.css";
@@ -15,6 +16,7 @@ export type StatOrientation = "horizontal" | "vertical";
 export type StatProps = React.HTMLAttributes<HTMLSpanElement> & {
   animationKey?: React.Key;
   animate?: boolean;
+  fontFamily?: DensityFontFamily;
   label?: string;
   monospace?: boolean;
   orientation?: StatOrientation;
@@ -30,6 +32,7 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
     const {
       animationKey,
       animate: shouldAnimate = false,
+      fontFamily,
       label,
       monospace = false,
       orientation = "horizontal",
@@ -81,7 +84,7 @@ export const Stat = React.forwardRef<HTMLSpanElement, StatProps>(
           <span
             className="dn-base-ui-stat-value"
             data-dn-emphasis={emphasis}
-            data-dn-font-family={monospace ? "mono" : undefined}
+            data-dn-font-family={fontFamily ?? (monospace ? "mono" : undefined)}
           >
             {typeof value === "number" ? (
               <AnimatedStatValue

@@ -45,10 +45,6 @@
   padding-inline: clamp(1rem, 2.5cqi, 2rem);
 }
 
-.home-automation-dashboard h2 {
-  margin: 0;
-}
-
 .home-automation-overview {
   grid-template-columns: minmax(0, 1fr) minmax(22rem, 1.35fr) minmax(0, 1fr);
 }
@@ -56,17 +52,6 @@
 .home-automation-monitoring,
 .home-automation-lights {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.home-automation-card {
-  border-radius: var(--dn-radius-xl);
-}
-
-.home-automation-monitoring > .home-automation-card,
-.home-automation-lights > .home-automation-card,
-.home-automation-media,
-.home-automation-weather {
-  padding: 1rem;
 }
 
 .home-automation-media,
@@ -98,11 +83,6 @@
   min-block-size: 8.5rem;
 }
 
-.home-automation-media-controls {
-  flex: 1;
-  min-inline-size: 0;
-}
-
 .home-automation-album {
   align-self: center;
   flex: none;
@@ -113,6 +93,7 @@
 }
 
 .home-automation-canvas {
+  border-radius: var(--dn-radius-xl);
   min-block-size: 12rem;
   flex: 1;
   outline: 1px solid var(--dn-color-border);

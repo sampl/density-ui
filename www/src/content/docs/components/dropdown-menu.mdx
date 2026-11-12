@@ -38,6 +38,8 @@ DropdownMenu opens actions and navigation from a consumer-owned trigger. Base UI
 
 Use `open` and `onOpenChange` for controlled state, or `defaultOpen` for an initial uncontrolled state. Custom triggers must forward their ref and all received props to their interactive root.
 
+When the trigger is a Density Button, put the icon before the label in the Button's children. Set an individual item's `childrenStart` for its own icon.
+
 ## Items
 
 Use actions, native links, separators, and recursive submenus. Actions and submenu triggers support `disabled`; links retain native navigation and have no disabled state. Selecting an action or link closes the menu.

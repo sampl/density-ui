@@ -12,6 +12,7 @@ import {
   Select,
   type MeterItem,
   Stat,
+  Table,
   Text,
   View,
   Window,
@@ -110,6 +111,22 @@ const vocabulary = [
   },
 ];
 type VocabularyWord = (typeof vocabulary)[number];
+
+const vocabularyColumns = [
+  { key: "word", label: "Word" },
+  { key: "meaning", label: "Meaning" },
+  { key: "type", label: "Part of speech" },
+  { key: "mastery", label: "Mastery" },
+  { key: "trend", label: "Trend" },
+  { key: "practice", label: "Practice" },
+].map(({ key, label }) => ({
+  key,
+  header: (
+    <Text size="2xs" emphasis="tertiary" wrap={key === "type"}>
+      {label}
+    </Text>
+  ),
+}));
 
 const dueCards = vocabulary.slice(0, 3);
 
@@ -241,6 +258,7 @@ function StudyHistory() {
     <View
       role="region"
       aria-label="Study history"
+      radius="sm"
       className="protolang-panel"
       depth={0}
       gap="sm"
@@ -286,6 +304,7 @@ function VocabularyPanel({
     <View
       role="region"
       aria-label="Recent vocabulary"
+      radius="sm"
       className="protolang-panel"
       depth={0}
       gap="sm"
@@ -298,77 +317,55 @@ function VocabularyPanel({
           </Text>
         }
       />
-      <View className="protolang-vocab-table-scroll" padding={false}>
-        <table className="protolang-vocab-table">
-          <thead>
-            <tr>
-              {[
-                "Word",
-                "Meaning",
-                "Part of speech",
-                "Mastery",
-                "Trend",
-                "Practice",
-              ].map((column) => (
-                <th key={column} scope="col">
-                  <Text size="2xs" emphasis="tertiary">
-                    {column}
-                  </Text>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {vocabulary.map((entry) => {
-              const { word, meaning, type, score, trend } = entry;
-              return (
-                <tr key={word}>
-                  <td>
-                    <Text lang="it" title size="xs">
-                      {word}
-                    </Text>
-                  </td>
-                  <td>
-                    <Text size="xs" emphasis="secondary">
-                      {meaning}
-                    </Text>
-                  </td>
-                  <td>
-                    <Text size="xs" emphasis="secondary">
-                      {type}
-                    </Text>
-                  </td>
-                  <td>
-                    <Stat value={score} unit="%" size="xs" monospace />
-                  </td>
-                  <td>
-                    <View padding={false} className="protolang-spark">
-                      <LineChart
-                        aria-label={`${word} mastery trend`}
-                        color={trend[0] > score ? "negative" : "chart-3"}
-                        data={trend.map((y, x) => ({ x, y }))}
-                        padding={false}
-                        spark
-                        yDomain="data"
-                      />
-                    </View>
-                  </td>
-                  <td>
-                    <Button
-                      size="xs"
-                      emphasis="secondary"
-                      aria-label={`Practice ${word}`}
-                      onClick={() => onPractice(entry)}
-                    >
-                      Practice
-                    </Button>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </View>
+      <Table
+        className="protolang-vocab-table"
+        columns={vocabularyColumns}
+        dividers
+        size="xs"
+        rows={vocabulary.map((entry) => {
+          const { word, meaning, type, score, trend } = entry;
+          return {
+            word: (
+              <Text lang="it" title size="xs">
+                {word}
+              </Text>
+            ),
+            meaning: (
+              <Text size="xs" emphasis="secondary">
+                {meaning}
+              </Text>
+            ),
+            type: (
+              <Text size="xs" emphasis="secondary">
+                {type}
+              </Text>
+            ),
+            mastery: <Stat value={score} unit="%" size="xs" monospace />,
+            trend: (
+              <View padding={false} className="protolang-spark">
+                <LineChart
+                  aria-label={`${word} mastery trend`}
+                  color={trend[0] > score ? "negative" : "chart-3"}
+                  data={trend.map((y, x) => ({ x, y }))}
+                  padding={false}
+                  spark
+                  yDomain="data"
+                />
+              </View>
+            ),
+            practice: (
+              <Button
+                size="xs"
+                emphasis="secondary"
+                aria-label={`Practice ${word}`}
+                onClick={() => onPractice(entry)}
+              >
+                Practice
+              </Button>
+            ),
+          };
+        })}
+      />
     </View>
   );
 }
@@ -378,6 +375,7 @@ function SkillsPanel() {
     <View
       role="region"
       aria-label="Skill balance"
+      radius="sm"
       className="protolang-panel"
       depth={0}
       gap="sm"
@@ -410,6 +408,7 @@ function TensesPanel() {
     <View
       role="region"
       aria-label="Verb tenses"
+      radius="sm"
       className="protolang-panel"
       depth={0}
       gap="sm"
@@ -464,6 +463,7 @@ function QuickReview({
       tabIndex={-1}
       role="region"
       aria-label="Quick review"
+      radius="sm"
       className="protolang-panel"
       depth={0}
       gap="sm"
@@ -478,13 +478,19 @@ function QuickReview({
       />
       <View
         depth={-1}
+        radius="sm"
         className="protolang-review-card"
         align="center"
         justify="center"
         gap="xs"
         aria-live="polite"
       >
-        <Text size="2xs" emphasis="tertiary" className="protolang-kicker">
+        <Text
+          size="2xs"
+          emphasis="tertiary"
+          fontFamily="mono"
+          className="protolang-kicker"
+        >
           {word ? "Italian → English" : "Flashcards"}
         </Text>
         {word ? (
@@ -576,6 +582,7 @@ function QuickChat() {
     <View
       role="region"
       aria-label="Practice chat"
+      radius="sm"
       className="protolang-panel"
       depth={0}
       gap="sm"
@@ -795,6 +802,7 @@ function ActivityPanel({
     <View
       role="region"
       aria-label={entry.title}
+      radius="sm"
       className="protolang-panel"
       depth={0}
       gap="sm"
@@ -891,7 +899,7 @@ export default function ProtoLangExample() {
           orientation="horizontal"
           align="center"
           justify="between"
-          border="none"
+          border="block-end"
           gap="xl"
         >
           <Text title>ProtoLang</Text>
@@ -905,6 +913,7 @@ export default function ProtoLangExample() {
             wrap
           >
             <View
+              flex="fixed"
               className="protolang-toolbar-pair"
               orientation="horizontal"
               align="center"
@@ -924,6 +933,7 @@ export default function ProtoLangExample() {
               {courseLevel}
             </Badge>
             <View
+              flex="fixed"
               className="protolang-toolbar-pair"
               orientation="horizontal"
               align="center"
@@ -964,6 +974,7 @@ export default function ProtoLangExample() {
       }
     >
       <View
+        flex="fill"
         className="protolang-workspace"
         layout="grid"
         padding={false}
@@ -972,6 +983,7 @@ export default function ProtoLangExample() {
         <View
           role="navigation"
           aria-label="Study tools"
+          border="inline-end"
           className="protolang-sidebar"
           depth={0}
           gap="sm"
@@ -1000,8 +1012,18 @@ export default function ProtoLangExample() {
               )}
             </Button>
           ))}
-          <View className="protolang-sidebar-footer" padding={false} gap="xs">
-            <Text size="2xs" emphasis="tertiary" className="protolang-kicker">
+          <View
+            border="block-start"
+            className="protolang-sidebar-footer"
+            padding={false}
+            gap="xs"
+          >
+            <Text
+              size="2xs"
+              emphasis="tertiary"
+              fontFamily="mono"
+              className="protolang-kicker"
+            >
               Weekly goal
             </Text>
             <MeterLinear
@@ -1073,6 +1095,7 @@ export default function ProtoLangExample() {
                   <View
                     role="region"
                     aria-label="Language progress"
+                    radius="sm"
                     className="protolang-panel"
                     depth={0}
                     gap="sm"
@@ -1162,6 +1185,7 @@ export default function ProtoLangExample() {
                 <View
                   role="region"
                   aria-label="Practice queue"
+                  radius="sm"
                   className="protolang-panel"
                   depth={0}
                   gap="sm"
@@ -1205,6 +1229,7 @@ export default function ProtoLangExample() {
                 <View
                   role="region"
                   aria-label="Library"
+                  radius="sm"
                   className="protolang-panel"
                   depth={0}
                   gap="sm"
@@ -1216,6 +1241,7 @@ export default function ProtoLangExample() {
                 <View
                   role="region"
                   aria-label="Media"
+                  radius="sm"
                   className="protolang-panel"
                   depth={0}
                   gap="sm"
@@ -1230,6 +1256,7 @@ export default function ProtoLangExample() {
         </View>
       </View>
       <View
+        border="block-start"
         className="protolang-status"
         orientation="horizontal"
         align="center"

@@ -34,7 +34,12 @@ test("transit operations stays private and shows multiple trains with matching s
       .slice(-addedTrains.length)
       .map((row) => row.firstElementChild?.textContent),
   ).toEqual(addedTrains);
-  expect(monitor.getByText("A-071").getAttribute("aria-current")).toBe("true");
+  expect(
+    monitor
+      .getByText("A-071")
+      .closest("[aria-current]")
+      ?.getAttribute("aria-current"),
+  ).toBe("true");
   const selected = within(screen.getByLabelText("Selected train details"));
   expect(selected.getByText("A-071")).toBeTruthy();
   expect(selected.getByText("Signal hold · +4 min")).toBeTruthy();

@@ -6,6 +6,8 @@
     var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor)
   );
   width: 100%;
+}
+.dn-base-ui-table-wrapper:where(:not([data-dn-table-scroll="false"])) {
   overflow: hidden;
 }
 .dn-base-ui-table-wrapper > .dn-base-ui-scroll-area {
@@ -46,17 +48,20 @@
 .dn-base-ui-table :is(th, td)[data-dn-padding="false"] {
   padding: 0;
 }
-.dn-base-ui-table th {
+.dn-base-ui-table th:where(:not([scope="row"])) {
   color: var(--dn-color-text-secondary);
   font-weight: 400;
   font-size: var(--dn-size-step-down-font);
   line-height: var(--dn-size-step-down-line);
 }
-.dn-base-ui-table td {
+.dn-base-ui-table :is(td, th:where([scope="row"])) {
   font-size: var(--dn-size-current-font);
   line-height: var(--dn-size-current-line);
 }
-.dn-base-ui-table > thead {
+.dn-base-ui-table th:where([scope="row"]) {
+  font-weight: inherit;
+}
+:where(.dn-base-ui-scroll-area-content) > .dn-base-ui-table > thead {
   position: sticky;
   inset-block-start: 0;
   z-index: 1;
@@ -96,7 +101,7 @@
 .dn-base-ui-table[data-dn-zebra] tbody tr[data-dn-color],
 .dn-base-ui-table[data-dn-row-hover] tbody tr[data-dn-color]:hover,
 .dn-base-ui-table tbody tr[data-dn-color],
-.dn-base-ui-table tbody td[data-dn-color] {
+.dn-base-ui-table tbody :is(td, th)[data-dn-color] {
   background: var(--dn-color-current-background);
   color: var(--dn-color-current-foreground);
 }

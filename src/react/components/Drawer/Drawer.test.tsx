@@ -1,10 +1,44 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Drawer, setDensityDebugMode } from "../../index";
+import { Button, Drawer, setDensityDebugMode } from "../../index";
 
 describe("Drawer", () => {
+  it.each([
+    ["native", <Button>Open drawer</Button>, "BUTTON"],
+    [
+      "non-native",
+      <Button nativeButton={false} render={<span />}>
+        Open drawer
+      </Button>,
+      "SPAN",
+    ],
+  ])("supports a %s Density Button trigger", async (_, trigger, tagName) => {
+    const user = userEvent.setup();
+    const consoleError = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
+
+    try {
+      render(<Drawer title="Project details" trigger={trigger} />);
+
+      const button = screen.getByRole("button", { name: "Open drawer" });
+      expect(button.tagName).toBe(tagName);
+      await user.tab();
+      expect(document.activeElement).toBe(button);
+      await user.keyboard("{Enter}");
+      expect(
+        await screen.findByRole("dialog", { name: "Project details" }),
+      ).toBeTruthy();
+      expect(consoleError).not.toHaveBeenCalledWith(
+        expect.stringContaining("`nativeButton` prop"),
+      );
+    } finally {
+      consoleError.mockRestore();
+    }
+  });
+
   it("colors the popup, body text, and swipe handle in debug mode", () => {
     const style = document.createElement("style");
     style.textContent = readFileSync(

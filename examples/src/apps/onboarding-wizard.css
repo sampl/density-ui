@@ -19,7 +19,6 @@
 .onboarding-wizard .onboarding-wizard-panel {
   grid-template-columns: 14rem minmax(0, 1fr);
   max-width: 68rem;
-  border-radius: var(--dn-radius-2xl);
 }
 
 .onboarding-wizard .onboarding-wizard-sidebar {
@@ -70,13 +69,6 @@
   margin-top: 0.75rem;
 }
 
-.onboarding-wizard .onboarding-wizard-choice-content {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: var(--dn-size-current-gap);
-}
-
 .onboarding-wizard .onboarding-wizard-choice-icon {
   color: var(--dn-color-text-secondary);
 }
@@ -87,11 +79,6 @@
 
 .onboarding-wizard .onboarding-wizard-actions {
   padding-block: 0.875rem;
-  border-top: 1px solid var(--dn-color-border);
-}
-
-.onboarding-wizard .onboarding-wizard-footer {
-  padding: 1rem;
 }
 
 @container (max-width: 42rem) {

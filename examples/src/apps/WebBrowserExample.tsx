@@ -138,7 +138,7 @@ export default function WebBrowserExample() {
           padding={false}
         >
           <Tabs
-            className="document-tabs web-browser-tabs"
+            className="web-browser-tabs"
             listProps={{ "aria-label": "Browser tabs" }}
             value="new"
             items={tabs}

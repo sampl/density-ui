@@ -34,7 +34,6 @@
 
 .election-masthead {
   min-block-size: 38px;
-  border-block-end: 1px solid var(--dn-color-border);
 }
 
 .election-masthead :is(.election-wordmark, .election-kicker, button) {
@@ -59,10 +58,6 @@
   text-decoration: underline;
 }
 
-.election-desk-tabs {
-  min-inline-size: 0;
-}
-
 .election-race-toolbar {
   grid-template-columns: auto minmax(0, 1fr) auto !important;
 }
@@ -84,8 +79,6 @@
 
 .election-clock {
   text-align: end;
-  white-space: nowrap;
-  font-family: var(--dn-font-family-mono);
 }
 
 .election-count {
@@ -190,7 +183,6 @@
 .election-panel-heading {
   min-block-size: 36px;
   padding: 6px 10px;
-  border-block-end: 1px solid var(--dn-color-border);
 }
 
 .election-panel-heading > :first-child {
@@ -289,7 +281,6 @@
 
 .election-state-table :is(th, td):not(:first-child) {
   text-align: end;
-  font-variant-numeric: tabular-nums;
 }
 
 .election-battleground-panel {
@@ -352,14 +343,10 @@
   margin-block: 2px;
 }
 
-.election-battleground-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-}
-
 .election-battleground-table :is(th, td) {
   padding: 3px 6px;
+  font-size: inherit;
+  line-height: inherit;
   text-align: start;
   white-space: nowrap;
 }
@@ -378,16 +365,14 @@
 }
 
 .election-battleground-table tbody th {
+  color: inherit;
   font-weight: 550;
 }
 
-.election-battleground-table thead {
+.election-battleground-table thead th {
   color: var(--dn-color-text-secondary);
   font-size: var(--dn-size-2xs-font);
-}
-
-.election-battleground-table td .dn-base-ui-text {
-  color: inherit;
+  font-weight: bold;
 }
 
 .election-elector-label {
@@ -401,7 +386,6 @@
 .election-popular-grid {
   grid-template-columns: 1fr 1fr;
   padding: 8px 10px;
-  font-variant-numeric: tabular-nums;
 }
 
 .election-popular-grid > :last-child {

@@ -125,6 +125,7 @@ export default function OnboardingWizardExample() {
       >
         <View
           layout="grid"
+          radius="2xl"
           className="onboarding-wizard-panel"
           depth={1}
           border="border"
@@ -197,8 +198,14 @@ export default function OnboardingWizardExample() {
                     value: title,
                     "aria-label": title,
                     "aria-describedby": `${titleId}-choice-${index}`,
+                    // A track with a zero minimum lets long descriptions wrap inside narrow cards.
                     content: (
-                      <span className="onboarding-wizard-choice-content">
+                      <View
+                        layout="grid"
+                        columns={1}
+                        align="start"
+                        padding={false}
+                      >
                         <Icon
                           aria-hidden="true"
                           className="onboarding-wizard-choice-icon"
@@ -215,7 +222,7 @@ export default function OnboardingWizardExample() {
                             {description}
                           </Text>
                         </span>
-                      </span>
+                      </View>
                     ),
                   }),
                 )}
@@ -223,6 +230,7 @@ export default function OnboardingWizardExample() {
             </View>
 
             <View
+              border="block-start"
               className="onboarding-wizard-actions"
               orientation="horizontal"
               justify="between"
@@ -246,7 +254,7 @@ export default function OnboardingWizardExample() {
         role="contentinfo"
         className="onboarding-wizard-footer"
         align="center"
-        padding={false}
+        padding="lg"
       >
         <Text size="sm" emphasis="tertiary">
           © 2026 Aster

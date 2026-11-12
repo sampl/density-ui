@@ -108,9 +108,9 @@ Color mode is set with `data-dn-color-mode`. Put it on any ancestor to switch th
 
 ## Border
 
-Set `data-dn-border` on a surface to use Density's layout-safe inset border. It accepts `none` or `border`; omit it when the element has no border.
+Set `data-dn-border="border"` for a standard surface outline that leaves layout dimensions unchanged. Set `data-dn-border="none"` to clear the outline, or omit the attribute to leave it alone.
 
-Use `data-dn-border="border"` for standard surface outlines. Do not write custom surface borders when this attribute expresses the intended treatment.
+Use one or more space-separated logical edges, such as `data-dn-border="block-end inline-start"`, to add one-pixel borders that participate in layout. Supported edges are `block-start`, `block-end`, `inline-start`, and `inline-end`.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <BorderExample client:load />

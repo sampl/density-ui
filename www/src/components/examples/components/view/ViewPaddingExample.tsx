@@ -9,6 +9,9 @@ export default function ViewPaddingExample() {
       <View border="border">
         <Skeleton />
       </View>
+      <View border="border" padding="lg">
+        <Skeleton />
+      </View>
     </View>
   );
 }

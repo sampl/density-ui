@@ -1,5 +1,6 @@
 import type {
   DensityEmphasis,
+  DensityFontFamily,
   DensityHoverVisibility,
   DensitySize,
 } from "../../../core/index";
@@ -15,9 +16,11 @@ export type TextProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & {
   animate?: boolean;
   as?: React.ElementType;
   emphasis?: TextEmphasis;
+  fontFamily?: DensityFontFamily;
   size?: DensitySize;
   title?: boolean;
   hoverVisibility?: TextHoverVisibility;
+  wrap?: boolean;
 };
 
 export const Text = React.forwardRef<HTMLElement, TextProps>(function Text(
@@ -27,9 +30,11 @@ export const Text = React.forwardRef<HTMLElement, TextProps>(function Text(
     as,
     children,
     emphasis,
+    fontFamily,
     size,
     title = false,
     hoverVisibility = "always",
+    wrap,
     ...props
   },
   ref,
@@ -43,6 +48,7 @@ export const Text = React.forwardRef<HTMLElement, TextProps>(function Text(
 
   return (
     <Component
+      data-dn-font-family={fontFamily}
       {...props}
       ref={ref}
       className={
@@ -53,6 +59,7 @@ export const Text = React.forwardRef<HTMLElement, TextProps>(function Text(
       data-dn-emphasis={emphasis}
       data-dn-size={size}
       data-dn-text-title={title ? "" : undefined}
+      data-dn-text-wrap={wrap}
       data-dn-reveal-target={
         hoverVisibility === "always" ? undefined : hoverVisibility
       }

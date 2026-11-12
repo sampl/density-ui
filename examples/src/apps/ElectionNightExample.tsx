@@ -220,7 +220,7 @@ function VoteShare({
         <rect className="election-meter-base" width="100" height="10" />
         <rect className="election-share-fill" width={share} height="10" />
       </svg>
-      <Text size="xs">{votePercent(votes, total)}</Text>
+      <Stat size="xs" value={votePercent(votes, total)} />
     </span>
   );
 }
@@ -247,7 +247,7 @@ function StateCard({
           {candidates[party].surname}
         </Text>
       ),
-      votes: formatVotes.format(count),
+      votes: <Stat value={formatVotes.format(count)} />,
       share: <VoteShare votes={count} total={state.votes} party={party} />,
     };
   });
@@ -294,7 +294,7 @@ function StateCard({
                 Other
               </Text>
             ),
-            votes: formatVotes.format(state.other),
+            votes: <Stat value={formatVotes.format(state.other)} />,
             share: <VoteShare votes={state.other} total={state.votes} />,
           },
         ]}
@@ -485,6 +485,7 @@ function ResultsMap({ states }: { states: StateResult[] }) {
       gap="none"
     >
       <View
+        border="block-end"
         className="election-panel-heading"
         padding={false}
         orientation="horizontal"
@@ -747,6 +748,7 @@ function BattlegroundPanel({ states }: { states: StateResult[] }) {
       gap="none"
     >
       <View
+        border="block-end"
         className="election-panel-heading"
         padding={false}
         orientation="horizontal"
@@ -770,98 +772,96 @@ function BattlegroundPanel({ states }: { states: StateResult[] }) {
           }}
         />
       </View>
-      <table
+      <Table
         className="election-battleground-table"
         aria-label={
           showPolls ? "Pre-election polling averages" : "Battleground returns"
         }
-      >
-        <thead>
-          <tr>
-            <th scope="col">State</th>
-            <th scope="col">{showPolls ? "Polling avg." : "Vote margin"}</th>
-            <th scope="col">{showPolls ? "EV" : "Reporting"}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {battlegrounds.map(({ code, pollingMargin }) => {
-            const state = states.find((result) => result.code === code)!;
-            const leader = showPolls
-              ? pollingMargin > 0
-                ? "democratic"
-                : "republican"
-              : state.leader;
-            const margin = showPolls
-              ? Math.abs(pollingMargin)
-              : (Math.abs(state.ward - state.mercer) / state.votes) * 100;
-            return (
-              <tr
-                key={code}
-                tabIndex={0}
-                data-battleground-code={code}
-                aria-details={activeCode === code ? cardId : undefined}
-                onMouseEnter={() => setHovered(code)}
-                onMouseLeave={() => setHovered(undefined)}
-                onFocus={() => setFocused(code)}
-                onBlur={() => setFocused(undefined)}
-                onKeyDown={(event) => {
-                  if (event.key === "Escape") {
-                    setHovered(undefined);
-                    setFocused(undefined);
-                  }
-                }}
-              >
-                <th scope="row">
-                  <Text size="xs">{state.name}</Text>
-                  {!showPolls && (
-                    <Text
-                      className="election-elector-label"
-                      size="2xs"
-                      emphasis="tertiary"
-                    >
-                      {state.electoral} EV
-                    </Text>
-                  )}
-                </th>
-                <td className={leader ?? undefined}>
-                  <Text size="xs">
-                    {leader
-                      ? `${candidates[leader].surname} +${margin.toFixed(1)}`
-                      : "—"}
+        scroll={false}
+        columns={[
+          { key: "state", header: "State", rowHeader: true },
+          { key: "margin", header: showPolls ? "Polling avg." : "Vote margin" },
+          { key: "reporting", header: showPolls ? "EV" : "Reporting" },
+        ]}
+        rows={battlegrounds.map(({ code, pollingMargin }) => {
+          const state = states.find((result) => result.code === code)!;
+          const leader = showPolls
+            ? pollingMargin > 0
+              ? "democratic"
+              : "republican"
+            : state.leader;
+          const margin = showPolls
+            ? Math.abs(pollingMargin)
+            : (Math.abs(state.ward - state.mercer) / state.votes) * 100;
+
+          return {
+            state: (
+              <>
+                <Text size="xs">{state.name}</Text>
+                {!showPolls && (
+                  <Text
+                    className="election-elector-label"
+                    size="2xs"
+                    emphasis="tertiary"
+                  >
+                    <Stat value={`${state.electoral} EV`} />
                   </Text>
-                </td>
-                <td>
-                  {showPolls ? (
-                    <Text size="xs" emphasis="secondary">
-                      {state.electoral}
-                    </Text>
-                  ) : (
-                    <View
-                      className="election-reporting"
-                      orientation="horizontal"
-                      align="center"
-                      justify="end"
-                      gap="xs"
-                      padding={false}
-                    >
-                      <Progress
-                        className="election-reporting-bar"
-                        size="2xs"
-                        emphasis="primary"
-                        value={state.reporting}
-                        aria-label={`${state.name} precincts reporting`}
-                      />
-                      <Text size="xs" emphasis="secondary">
-                        {state.reporting}%
-                      </Text>
-                    </View>
-                  )}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+                )}
+              </>
+            ),
+            margin: (
+              <Stat
+                className={leader ?? undefined}
+                size="xs"
+                value={
+                  leader
+                    ? `${candidates[leader].surname} +${margin.toFixed(1)}`
+                    : "—"
+                }
+              />
+            ),
+            reporting: showPolls ? (
+              <Stat size="xs" value={String(state.electoral)} />
+            ) : (
+              <View
+                className="election-reporting"
+                orientation="horizontal"
+                align="center"
+                justify="end"
+                gap="xs"
+                padding={false}
+              >
+                <Progress
+                  className="election-reporting-bar"
+                  size="2xs"
+                  emphasis="primary"
+                  value={state.reporting}
+                  aria-label={`${state.name} precincts reporting`}
+                />
+                <Stat size="xs" value={`${state.reporting}%`} />
+              </View>
+            ),
+          };
+        })}
+        getRowProps={(_, index) => {
+          const { code } = battlegrounds[index];
+          return {
+            tabIndex: 0,
+            "data-battleground-code": code,
+            "aria-details": activeCode === code ? cardId : undefined,
+            onMouseEnter: () => setHovered(code),
+            onMouseLeave: () => setHovered(undefined),
+            onFocus: () => setFocused(code),
+            onBlur: () => setFocused(undefined),
+            onKeyDown: (event) => {
+              if (event.key === "Escape") {
+                setHovered(undefined);
+                setFocused(undefined);
+              }
+            },
+          };
+        }}
+      />
       <Text className="election-panel-foot" size="2xs" emphasis="secondary">
         {showPolls
           ? "Final pre-election averages · margin in percentage points"
@@ -885,6 +885,7 @@ function Forecast({ snapshot }: { snapshot: Snapshot }) {
       gap="none"
     >
       <View
+        border="block-end"
         className="election-panel-heading"
         orientation="horizontal"
         align="center"
@@ -945,6 +946,7 @@ function PopularVote({
       gap="none"
     >
       <View
+        border="block-end"
         className="election-panel-heading"
         orientation="horizontal"
         align="center"
@@ -980,9 +982,11 @@ function PopularVote({
                 value={votePercent(votes, totals.votes)}
                 size="3xl"
               />
-              <Text size="2xs" emphasis="secondary">
-                {formatVotes.format(votes)} votes
-              </Text>
+              <Stat
+                size="2xs"
+                emphasis="secondary"
+                value={`${formatVotes.format(votes)} votes`}
+              />
             </View>
           );
         })}
@@ -1003,6 +1007,7 @@ function News({ snapshot }: { snapshot: Snapshot }) {
       gap="none"
     >
       <View
+        border="block-end"
         className="election-panel-heading"
         orientation="horizontal"
         align="center"
@@ -1131,6 +1136,7 @@ function ElectionMasthead({
       <Toolbar
         role="group"
         aria-label="The Daily Ledger"
+        border="block-end"
         className="election-masthead election-news-toolbar"
         padding={false}
         childrenStart={
@@ -1217,6 +1223,7 @@ function ElectionMasthead({
       <Toolbar
         role="group"
         aria-label="Election 2028"
+        border="block-end"
         className="election-masthead election-race-toolbar"
         size="lg"
         childrenStart={
@@ -1227,7 +1234,6 @@ function ElectionMasthead({
         childrenMiddle={
           <Tabs
             aria-label="Election desk"
-            className="election-desk-tabs"
             items={electionDeskTabs}
             value="president"
             tabStyle="underline"
@@ -1239,7 +1245,13 @@ function ElectionMasthead({
         }
         childrenEnd={
           <>
-            <Text className="election-clock" size="sm" aria-live="polite">
+            <Text
+              className="election-clock"
+              fontFamily="mono"
+              size="sm"
+              wrap={false}
+              aria-live="polite"
+            >
               As of {updates[snapshot].time} ET
             </Text>
             <span id={sliderLabelId} hidden>

@@ -22,11 +22,6 @@
   min-width: 0;
 }
 
-.content-dashboard-article-search {
-  flex: 1;
-  min-width: 0;
-}
-
 .content-dashboard-article-list {
   align-content: start;
   min-height: 0;

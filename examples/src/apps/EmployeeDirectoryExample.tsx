@@ -1053,7 +1053,7 @@ export default function EmployeeDirectoryExample() {
         orientation="horizontal"
         align="center"
         justify="between"
-        border="none"
+        border="block-end"
         gap="xl"
       >
         <Text title>Employee directory</Text>
@@ -1081,14 +1081,13 @@ export default function EmployeeDirectoryExample() {
         </View>
       </View>
       <View
-        className="employee-directory-rail"
         role="navigation"
         aria-label="Workspace navigation"
         size="sm"
         orientation="vertical"
         align="center"
         justify="between"
-        border="none"
+        border="inline-end"
         gap="xl"
       >
         <View orientation="vertical" align="center" gap="none" padding={false}>
@@ -1209,7 +1208,7 @@ export default function EmployeeDirectoryExample() {
               className="employee-directory-selection-scroll"
             >
               {selectedRowIds.length === 0 ? (
-                <Text className="employee-directory-count" emphasis="secondary">
+                <Text emphasis="secondary" wrap={false}>
                   {employees.length} employees
                 </Text>
               ) : (
@@ -1221,7 +1220,7 @@ export default function EmployeeDirectoryExample() {
                   align="center"
                   aria-label="Selected employees"
                 >
-                  <Text className="employee-directory-count" emphasis="primary">
+                  <Text emphasis="primary" wrap={false}>
                     {selectedRowIds.length} selected
                   </Text>
                   <Button

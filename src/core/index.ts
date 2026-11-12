@@ -65,6 +65,9 @@ export type DensitySize = (typeof densitySizes)[number];
  */
 export type DensityPadding = boolean;
 
+export const densityLayoutPaddings = ["sm", "md", "lg"] as const;
+export type DensityLayoutPadding = (typeof densityLayoutPaddings)[number];
+
 export const densityRowPaddings = [
   "none",
   "xs",
@@ -82,6 +85,14 @@ export type DensityGap = (typeof densityGaps)[number];
 export const densityBorders = ["none", "border"] as const;
 export type DensityBorder = (typeof densityBorders)[number];
 
+export const densityBorderEdges = [
+  "block-start",
+  "block-end",
+  "inline-start",
+  "inline-end",
+] as const;
+export type DensityBorderEdge = (typeof densityBorderEdges)[number];
+
 export const densityRadii = ["none", ...densitySizes, "full"] as const;
 export type DensityRadius = (typeof densityRadii)[number];
 
@@ -90,6 +101,9 @@ export type DensityShadow = (typeof densityShadows)[number];
 
 export const densityLayouts = ["flex", "grid"] as const;
 export type DensityLayout = (typeof densityLayouts)[number];
+
+export const densityFlexModes = ["fill", "fixed"] as const;
+export type DensityFlexMode = (typeof densityFlexModes)[number];
 
 export const densityOrientations = ["horizontal", "vertical"] as const;
 export type DensityOrientation = (typeof densityOrientations)[number];

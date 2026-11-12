@@ -16,13 +16,6 @@
   overflow-x: auto;
 }
 
-/* A Select label appears inside the trigger and the popup's option text. */
-.database-admin-context-option {
-  align-items: center;
-  display: inline-flex;
-  gap: 0.25rem;
-}
-
 .database-admin-workspace {
   grid-area: workspace;
   overflow-x: auto;
@@ -81,10 +74,6 @@
   padding: 0.125rem 0.5rem;
 }
 
-.database-admin-query-keyword {
-  font-family: var(--dn-font-family-mono);
-}
-
 .database-admin-condition-group {
   padding-inline-start: 1rem;
   margin-block-start: -0.25rem;
@@ -123,8 +112,6 @@
 }
 
 .database-admin-panel-title {
-  flex-shrink: 0;
-  border-bottom: 1px solid var(--dn-color-border);
   padding: 0.25rem 0.25rem 0.5rem;
 }
 
@@ -134,7 +121,6 @@
 
 .database-admin-pagination {
   align-self: center;
-  flex-shrink: 0;
 }
 
 .database-admin-record-inspector {

@@ -36,6 +36,10 @@
   outline-color: var(--dn-color-debug);
 }
 
+:where([data-dn-debug-mode] [data-dn-border]) {
+  --dn-color-border-edge: var(--dn-color-debug);
+}
+
 :where([data-dn-debug-mode] :is([data-dn-chart-mark], .dn-base-ui-chart-area)) {
   fill: var(--dn-color-debug) !important;
   outline: 1px solid var(--dn-color-debug) !important;

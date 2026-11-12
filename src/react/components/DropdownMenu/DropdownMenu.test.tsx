@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { Button } from "../Button/Button";
 import { DropdownMenu } from "./DropdownMenu";
 
 describe("DropdownMenu", () => {
@@ -150,12 +151,17 @@ describe("DropdownMenu", () => {
     ]);
   });
 
-  it("renders slots, destructive and disabled rows, separators, and parent presentation", async () => {
+  it("renders trigger and row slots alongside disabled actions and separators", async () => {
     const user = userEvent.setup();
     const onClick = vi.fn();
     render(
       <DropdownMenu
-        trigger={<button type="button">Actions</button>}
+        trigger={
+          <Button>
+            <svg aria-hidden="true" data-testid="trigger-icon" />
+            Actions
+          </Button>
+        }
         size="lg"
         depth={2}
         padding={false}
@@ -175,7 +181,9 @@ describe("DropdownMenu", () => {
         ]}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Actions" }));
+    const trigger = screen.getByRole("button", { name: "Actions" });
+    expect(trigger.contains(screen.getByTestId("trigger-icon"))).toBe(true);
+    await user.click(trigger);
     const menu = await screen.findByRole("menu");
     expect(menu.getAttribute("data-dn-size")).toBe("lg");
     expect(menu.getAttribute("data-dn-depth")).toBe("2");

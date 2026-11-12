@@ -13,18 +13,8 @@
   min-height: 0;
 }
 
-.kanban-example .kanban-column,
-.kanban-example .kanban-card {
-  border-radius: var(--dn-radius-sm);
-}
-
 .kanban-example .kanban-main {
   min-width: 0;
-}
-
-.kanban-example .kanban-intro {
-  border-block-end: 1px solid var(--dn-color-border);
-  padding: 1rem;
 }
 
 .kanban-example .kanban-board-actions,

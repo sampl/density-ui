@@ -101,7 +101,6 @@ export type {
 } from "./components/CheckboxGroup/CheckboxGroup";
 export { Close } from "./components/Close/Close";
 export type {
-  CloseColor,
   CloseEmphasis,
   CloseHoverVisibility,
   CloseProps,
@@ -264,6 +263,7 @@ export type {
   ViewBorder,
   ViewDepth,
   ViewEmphasis,
+  ViewFlex,
   ViewGap,
   ViewHoverVisibility,
   ViewJustify,
@@ -271,6 +271,7 @@ export type {
   ViewOrientation,
   ViewPadding,
   ViewProps,
+  ViewRadius,
 } from "./components/View/View";
 export { Popover } from "./components/Popover/Popover";
 export type {
@@ -427,6 +428,7 @@ export type {
   TableEmphasis,
   TableProps,
   TableRow,
+  TableRowProps,
   TableScrollbarVisibility,
   TableSize,
 } from "./components/Table/Table";

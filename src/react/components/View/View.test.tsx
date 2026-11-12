@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { densityDepths, densityGaps } from "../../../core/index";
+import { densityDepths, densityGaps, densityRadii } from "../../../core/index";
 import { View } from "../../index";
 
 describe("View", () => {
@@ -12,6 +12,8 @@ describe("View", () => {
     expect(view.getAttribute("data-dn-padding")).toBeNull();
     expect(view.hasAttribute("data-dn-gap")).toBe(false);
     expect(view.hasAttribute("data-dn-border")).toBe(false);
+    expect(view.hasAttribute("data-dn-radius")).toBe(false);
+    expect(view.hasAttribute("data-dn-flex")).toBe(false);
     expect(view.hasAttribute("data-dn-depth")).toBe(false);
     expect(view.style.width).toBe("100%");
   });
@@ -44,6 +46,23 @@ describe("View", () => {
     );
   });
 
+  it.each([
+    [true, "border"],
+    [false, "none"],
+    ["block-start", "block-start"],
+    [["inline-start", "block-end"], "inline-start block-end"],
+    [[], null],
+  ] as const)(
+    "maps the border prop %j to the surface attribute",
+    (border, value) => {
+      const { container } = render(<View border={border} />);
+
+      expect(container.firstElementChild?.getAttribute("data-dn-border")).toBe(
+        value,
+      );
+    },
+  );
+
   it("preserves an explicit border data attribute", () => {
     const { container } = render(
       <View border="none" data-dn-border="border" />,
@@ -53,6 +72,17 @@ describe("View", () => {
       "border",
     );
   });
+
+  it.each(densityRadii)(
+    "renders the %s radius on the View surface",
+    (radius) => {
+      const { getByTestId } = render(
+        <View data-testid="view" radius={radius} />,
+      );
+
+      expect(getByTestId("view").getAttribute("data-dn-radius")).toBe(radius);
+    },
+  );
 
   it("allows callers to override its default width", () => {
     const { container } = render(<View style={{ width: "24rem" }} />);
@@ -69,6 +99,21 @@ describe("View", () => {
     expect(view.style.width).toBe("auto");
     expect(view.hasAttribute("width")).toBe(false);
   });
+
+  it.each(["fill", "fixed"] as const)(
+    "sets flex=%s without changing width or the View's own layout",
+    (flex) => {
+      const { getByTestId } = render(
+        <View data-testid="view" flex={flex} layout="grid" width="auto" />,
+      );
+
+      const view = getByTestId("view");
+      expect(view.getAttribute("data-dn-flex")).toBe(flex);
+      expect(view.getAttribute("data-dn-layout")).toBe("grid");
+      expect(view.style.width).toBe("auto");
+      expect(view.hasAttribute("flex")).toBe(false);
+    },
+  );
 
   it("renders equal-width columns in a grid", () => {
     const { getByTestId } = render(
@@ -114,6 +159,19 @@ describe("View", () => {
       padding ? null : "false",
     );
   });
+
+  it.each(["sm", "md", "lg"] as const)(
+    "applies the %s padding preset without changing the size scope",
+    (padding) => {
+      const { getByTestId } = render(
+        <View data-testid="view" padding={padding} size="xs" />,
+      );
+
+      const view = getByTestId("view");
+      expect(view.getAttribute("data-dn-padding")).toBe(padding);
+      expect(view.getAttribute("data-dn-size")).toBe("xs");
+    },
+  );
 
   it.each(densityGaps)("renders %s gap", (gap) => {
     const { container } = render(<View gap={gap} />);

@@ -23,19 +23,11 @@
 .transit-status-bar {
   min-inline-size: max-content;
 }
-.transit-summary {
-  border-inline-start: 1px solid var(--dn-color-border);
-}
-.transit-summary-cell + .transit-summary-cell {
-  border-inline-start: 1px solid var(--dn-color-border);
-}
 .transit-workspace {
   grid-template-rows: minmax(0, 3fr) 1px var(
       --transit-trains-track,
       minmax(0, 2fr)
     );
-  flex: 1 1 0;
-  min-block-size: 0;
 }
 .transit-map-band {
   grid-template-columns:
@@ -214,10 +206,6 @@
 }
 .transit-alert {
   border-inline-start: 2px solid var(--dn-color-yellow);
-}
-.transit-mono {
-  font-family: var(--dn-font-family-mono);
-  font-variant-numeric: tabular-nums;
 }
 .transit-footer {
   border-block-start: 1px solid var(--dn-color-border);

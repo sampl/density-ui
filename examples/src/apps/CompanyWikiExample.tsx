@@ -140,7 +140,7 @@ export default function CompanyWikiExample() {
             border="none"
             role="group"
             aria-label="Wiki sidebar header"
-            className="company-wiki-sidebar-edge"
+            flex="fixed"
             depth={-1}
             gap="lg"
           >
@@ -252,7 +252,7 @@ export default function CompanyWikiExample() {
             border="none"
             role="group"
             aria-label="Wiki sidebar footer"
-            className="company-wiki-sidebar-edge"
+            flex="fixed"
             depth={-1}
             gap="none"
             padding={false}
@@ -309,6 +309,7 @@ export default function CompanyWikiExample() {
           <View
             role="group"
             aria-label="Page toolbar"
+            flex="fixed"
             className="company-wiki-toolbar"
             size="sm"
             orientation="horizontal"
@@ -331,7 +332,11 @@ export default function CompanyWikiExample() {
               gap="md"
               padding={false}
             >
-              <Text className="company-wiki-edit-status" emphasis="tertiary">
+              <Text
+                className="company-wiki-edit-status"
+                emphasis="tertiary"
+                wrap={false}
+              >
                 Edited 1h ago
               </Text>
               <Button appearance="ghost" emphasis="secondary">

@@ -12,10 +12,10 @@ Please do a QA pass at the Density code and report findings to me.
 ## Work style
 
 - While working on finding issues, please queue up a batch of findings and report them to me.
-- Prefer to find issues in large batches that can be fixed all at once. An example would be "10 examples have unnecessary `position: relative` tags"
+- Prefer to find issues in large batches that can be fixed all at once. An example would be "10 examples have unnecessary `position: relative` tags". Find categories of issues based on how many errors we can fix at once, more is better.
 - Keep a round-robin list of sub-agents working on fixing the findings I approve so we're never blocked on waiting for an agent to finish their work. That way, you and I can quickly review the proposals, make decisions, and I can review agent work.
 - Regularly keep me updated with a table list of what's been proposed and the status of each sub-agents work on the answer.
-- Skip giving me updates about tests and your updates (except for reporting in the table) and focus on the next styling question for me.
+- Don't report back updates to me about how many tests are passing etc (except for reporting in the table). Focus instead on reporting new issues for me to consider.
 
 Confirm with me (the user) what we should start reviewing before starting. Common things to review:
 
@@ -23,7 +23,7 @@ Confirm with me (the user) what we should start reviewing before starting. Commo
 
 ### Theme
 
-Run all standard code checks like tests and linters.
+Run `pnpm check:theme-types`, `pnpm check:semantic-colors`, `node scripts/theme/check-variables.mjs`, `pnpm exec stylelint "src/theme/**/*.css"`, and `pnpm exec vitest run src/theme scripts/theme`. Report theme contract errors, Stylelint warnings and errors, and failed tests.
 
 Ensure there are no large lists of duplicate theme colors.
 
@@ -31,13 +31,13 @@ Try to find other places where it would make sense to have theme variables inher
 
 ### CSS core
 
-Run all standard code checks like tests and linters.
+Run `node scripts/core/check-variables.mjs`, `pnpm exec eslint src/core scripts/core`, `pnpm exec stylelint "src/core/**/*.css"`, and `pnpm exec vitest run scripts/core`. Report Core contract errors, ESLint and Stylelint warnings and errors, and failed tests.
 
 Make sure the API surface for the CSS core is small and focused.
 
 ### Components
 
-Run all standard code checks like tests and linters.
+Run `pnpm ts:library`, `pnpm check:component-api`, `pnpm exec eslint src/react scripts/react`, `pnpm exec stylelint "src/react/**/*.css"`, and `pnpm exec vitest run src/react scripts/react`. Report type and component API errors, ESLint and Stylelint warnings and errors, and failed tests.
 
 Identify styles that should live in Density Core (CSS) instead of being defined in the component CSS.
 
@@ -47,7 +47,7 @@ When you find a candidate for using core styles instead:
 
 ### Examples
 
-Run all standard code checks like tests and linters.
+Run `pnpm --dir examples ts`, `pnpm --dir examples test`, `pnpm --dir examples exec eslint . --format json`, and `pnpm --dir examples exec stylelint "src/**/*.css" --formatter json`. Report type errors, failed tests, lint warnings and errors, and separate counts for CSS blocks (`examples/no-custom-styles`), raw-style reports (`examples/no-raw-styles`), and distinct examples affected by either rule.
 
 Check to make sure styles in examples are defined in the same way, either via CSS modules paired with each example or inline in a css style tag (which one?)
 

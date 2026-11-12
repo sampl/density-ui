@@ -1358,6 +1358,18 @@ describe("Gallery", () => {
     ).toBeTruthy();
   });
 
+  it("shows Close appearance variants without a color variant", () => {
+    window.location.hash = "#close";
+    render(<Gallery />);
+
+    expect(
+      within(screen.getByLabelText("appearance")).getAllByRole("button", {
+        name: "Close",
+      }),
+    ).toHaveLength(3);
+    expect(screen.queryByLabelText("color")).toBeNull();
+  });
+
   it("bounds ScrollArea examples and overflows content along each demonstrated axis", () => {
     window.location.hash = "#scroll-area";
     const { container } = render(<Gallery />);
@@ -1504,6 +1516,25 @@ describe("Gallery", () => {
     }
   });
 
+  it("shows Select option icons in the selected value and popup", async () => {
+    window.location.hash = "#select";
+    render(<Gallery />);
+
+    const trigger = within(screen.getByLabelText("Option icons")).getByRole(
+      "combobox",
+    );
+    expect(trigger.textContent).toContain("Folder");
+    expect(
+      trigger.querySelector(".dn-base-ui-select-item-start svg"),
+    ).toBeTruthy();
+
+    fireEvent.click(trigger);
+    const option = await screen.findByRole("option", { name: "File" });
+    expect(
+      option.querySelector(".dn-base-ui-select-item-start svg"),
+    ).toBeTruthy();
+  });
+
   it("renders the BarChart gallery without an invalid-data state", () => {
     window.location.hash = "#bar-chart";
     render(<Gallery />);
@@ -1584,22 +1615,27 @@ describe("Gallery", () => {
     }
   });
 
-  it.each(["preview-card", "popover", "tooltip", "dropdown-menu", "dialog"])(
-    "uses Density buttons for the %s preview triggers",
-    (id) => {
-      window.location.hash = `#${id}`;
-      render(<Gallery />);
+  it.each([
+    "preview-card",
+    "popover",
+    "tooltip",
+    "dropdown-menu",
+    "dialog",
+    "drawer",
+  ])("uses Density buttons for the %s preview triggers", (id) => {
+    window.location.hash = `#${id}`;
+    render(<Gallery />);
 
-      for (const trigger of screen.getAllByRole("button", { name: "Open" })) {
-        expect(trigger.tagName).toBe("BUTTON");
-        expect(trigger.hasAttribute("data-dn-clickable")).toBe(true);
-      }
-      const disabledTrigger = within(
-        screen.getByLabelText("Trigger"),
-      ).getByRole("button", { name: "Open" });
-      expect(disabledTrigger).toHaveProperty("disabled", true);
-    },
-  );
+    for (const trigger of screen.getAllByRole("button", { name: "Open" })) {
+      expect(trigger.tagName).toBe("BUTTON");
+      expect(trigger.hasAttribute("data-dn-clickable")).toBe(true);
+    }
+    const disabledTrigger = within(screen.getByLabelText("Trigger")).getByRole(
+      "button",
+      { name: "Open" },
+    );
+    expect(disabledTrigger).toHaveProperty("disabled", true);
+  });
 
   it("shows grouped dropdown actions with two separators", async () => {
     const user = userEvent.setup();
@@ -1613,6 +1649,19 @@ describe("Gallery", () => {
     expect(within(menu).getByRole("menuitem", { name: "Open" })).toBeTruthy();
     expect(within(menu).getByRole("menuitem", { name: "Share" })).toBeTruthy();
     expect(within(menu).getByRole("menuitem", { name: "Delete" })).toBeTruthy();
+  });
+
+  it("shows leading icons on a dropdown trigger and its items", async () => {
+    const user = userEvent.setup();
+    window.location.hash = "#dropdown-menu";
+    render(<Gallery />);
+    const example = within(screen.getByLabelText("Trigger and item icons"));
+    const trigger = example.getByRole("button", { name: "Open" });
+    expect(trigger.querySelector('svg[aria-hidden="true"]')).toBeTruthy();
+
+    await user.click(trigger);
+    const item = await screen.findByRole("menuitem", { name: "Open ⌘O" });
+    expect(item.querySelector('svg[aria-hidden="true"]')).toBeTruthy();
   });
 
   it("opens dropdown items, follows links, and reveals nested actions", async () => {

@@ -3,9 +3,6 @@
   overflow: auto;
 }
 /* cspell:ignore topbar */
-.mars-topbar {
-  border-block-end: 1px solid var(--dn-color-border);
-}
 .mars-workspace {
   grid-template-columns:
     minmax(0, 1fr) 1px
@@ -59,9 +56,6 @@
   inset-inline-start: 65%;
   inset-block-start: 47%;
   background: transparent;
-}
-.mars-camera-strip {
-  border-block: 1px solid var(--dn-color-border);
 }
 .mars-camera + .mars-camera {
   border-inline-start: 1px solid var(--dn-color-border);
@@ -132,7 +126,6 @@
 }
 .mars-direction-pad {
   grid-template-columns: repeat(3, auto);
-  flex: none;
   max-inline-size: max-content;
   justify-items: center;
 }
@@ -144,11 +137,6 @@
 }
 .mars-direction-pad > :last-child {
   grid-column: 2;
-}
-.mars-avoidance-enabled {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--dn-size-current-gap);
 }
 .mars-drive-controls .dn-base-ui-input-frame {
   inline-size: 5rem;
@@ -169,14 +157,6 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.mars-footer {
-  border-block-start: 1px solid var(--dn-color-border);
-}
-
-.mars-monospace {
-  font-family: var(--dn-font-family-mono);
-  font-variant-numeric: tabular-nums;
-}
 
 .mars-topbar > * {
   flex: 0 0 max-content;
@@ -186,7 +166,6 @@
 }
 .mars-status-item {
   inline-size: auto;
-  flex: 0 0 auto;
 }
 .mars-topbar,
 .mars-footer {
@@ -194,14 +173,12 @@
 }
 .mars-topbar,
 .mars-footer {
-  flex: none;
   overflow-x: auto;
 }
 .mars-status-row {
   min-inline-size: max-content;
 }
 .mars-status-group {
-  flex: none;
   inline-size: max-content;
 }
 @container (max-width: 56rem) {

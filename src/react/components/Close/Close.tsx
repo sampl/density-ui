@@ -1,7 +1,6 @@
 import * as React from "react";
 import type { ButtonProps as BaseButtonProps } from "@base-ui/react/button";
 import type {
-  DensityColor,
   DensityAppearance,
   DensityEmphasis,
   DensityHoverVisibility,
@@ -12,14 +11,12 @@ import { Button } from "../Button/Button";
 import { X } from "./X";
 import "./Close.css";
 
-export type CloseColor = DensityColor;
 export type CloseEmphasis = DensityEmphasis;
 export type CloseHoverVisibility = DensityHoverVisibility;
 export type CloseRadius = DensityRadius;
 export type CloseSize = DensitySize;
 
-export type CloseProps = Omit<BaseButtonProps, "children"> & {
-  color?: CloseColor;
+export type CloseProps = Omit<BaseButtonProps, "children" | "color"> & {
   appearance?: DensityAppearance;
   emphasis?: CloseEmphasis;
   hoverVisibility?: CloseHoverVisibility;
@@ -47,6 +44,7 @@ export const Close = React.forwardRef<
       radius={radius}
       square
       {...buttonProps}
+      color={undefined}
     >
       <X />
     </Button>

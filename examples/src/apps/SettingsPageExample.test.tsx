@@ -88,7 +88,9 @@ test("settings preview shows categories and common SaaS settings", () => {
     const rows = group.getAllByRole("button");
     expect(rows.map((row) => row.textContent)).toEqual(labels);
     for (const row of rows) {
-      expect(row.getAttribute("data-dn-size")).toBe("md");
+      expect(row.closest("[data-dn-size]")?.getAttribute("data-dn-size")).toBe(
+        "md",
+      );
       expect(row.getAttribute("data-dn-emphasis")).toBe("secondary");
       expect(row.hasAttribute("data-selected")).toBe(
         row.textContent === "General",

@@ -43,7 +43,7 @@ Use `label` and `unit` to keep metric text in the correct DOM order:
 
 <CodeBlock code={statExampleCode} />
 
-`value` is required and uses the component's local numeric typography. `label` and `unit` use the component's local label typography when rendered. Primary and secondary emphasis colors apply consistently to the value and unit. Use `color` for semantic metric status. Use `orientation="vertical"` to stack label above the value group while keeping value and unit on one line; vertical labels use the compact `sm` size while the value and unit retain the Stat's size scope. The value uses the base typeface by default; set `monospace` to opt into the monospace typeface.
+`value` is required and uses the component's local numeric typography. `label` and `unit` use the component's local label typography when rendered. Primary and secondary emphasis colors apply consistently to the value and unit. Use `color` for semantic metric status. Use `orientation="vertical"` to stack the label above the value group while keeping the value and unit on one line. Vertical labels use the compact `sm` size while the value and unit retain the Stat's size scope.
 
 ## Animate
 
@@ -87,7 +87,9 @@ Vertical Stats keep labels compact while their value and unit use each supported
 
 <CodeBlock code={statColorExampleCode} />
 
-## Monospace
+## Font family
+
+Stat values use tabular digits in the theme's default font. Set `fontFamily="mono"` for the theme's monospace font or `fontFamily="default"` to select the default explicitly. An explicit font family takes precedence over the `monospace` prop.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <StatMonospaceExample client:load />

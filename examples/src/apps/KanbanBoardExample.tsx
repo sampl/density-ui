@@ -782,6 +782,7 @@ function IssueCard({ issue }: { issue: Issue }) {
 
   return (
     <View
+      radius="sm"
       className="kanban-card"
       role="article"
       aria-labelledby={titleId}
@@ -872,6 +873,7 @@ function BoardColumn({ column, cards }: { column: Column; cards: Issue[] }) {
     <View
       role="region"
       aria-labelledby={titleId}
+      radius="sm"
       className="kanban-column"
       depth={-1}
       gap="none"
@@ -952,7 +954,7 @@ export default function KanbanBoardExample() {
         gap="none"
         padding={false}
       >
-        <View className="kanban-intro" border="none" gap="lg">
+        <View className="kanban-intro" border="block-end" gap="lg" padding="lg">
           <View
             orientation="horizontal"
             align="center"

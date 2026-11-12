@@ -38,6 +38,10 @@ Text renders compact UI text with Density typography. Use it for app UI text, St
 
 `size` and `emphasis` inherit from the nearest Density scope. Set either prop to override its scope for this component.
 
+Set `fontFamily="mono"` to use the theme’s monospace font for text such as identifiers or timestamps. Text uses the theme’s default font otherwise.
+
+Set `wrap={false}` to keep a label on one line, or `wrap` to restore normal wrapping inside a single-line scope. With the prop omitted, Text inherits white-space behavior.
+
 ## Animate
 
 Set `animate` to fade plain string children in comma-separated parts, preserving commas and whitespace. Parts appear 0.15 seconds apart when Text mounts. Change `animationKey` to replay an enabled animation. Content updates alone render immediately; rich children remain static.

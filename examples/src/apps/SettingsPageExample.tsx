@@ -122,6 +122,7 @@ export default function SettingsPageExample() {
         padding={false}
       />
       <View
+        radius="sm"
         className="settings-example-dialog"
         role="dialog"
         aria-label="Settings"
@@ -188,6 +189,7 @@ function SettingsContent() {
           <View
             depth={1}
             gap="xs"
+            radius="sm"
             className="settings-example-section"
             role="group"
             aria-label="Profile"
@@ -218,6 +220,7 @@ function SettingsContent() {
           <View
             depth={1}
             gap="xs"
+            radius="sm"
             className="settings-example-section"
             role="group"
             aria-label="Workspace"
@@ -248,6 +251,7 @@ function SettingsContent() {
           <View
             depth={1}
             gap="xs"
+            radius="sm"
             className="settings-example-section"
             role="group"
             aria-label="Preferences"

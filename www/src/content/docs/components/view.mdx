@@ -82,6 +82,8 @@ View defaults to a padded vertical flexbox stack. Use it to choose flexbox or gr
 
 Set `depth` to paint a themed background. Use `depth={0}` for the base surface and `border="border"` to draw an outline.
 
+Set `radius` to a Density size or `"full"` to round the surface. Use `"none"` to clear its rounding, or omit the prop to leave the existing radius alone.
+
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <ViewSurfaceExample client:load />
 </InteractiveExampleWrapper>
@@ -97,6 +99,12 @@ Use the default flex layout for one-dimensional composition. Set `layout="grid"`
 </InteractiveExampleWrapper>
 
 <CodeBlock code={viewLayoutExampleCode} />
+
+## Flex item sizing
+
+Set `flex="fill"` on a child View to share the remaining space and shrink when needed. A direct Density flex parent lets the child shrink below its content size along the parent's main axis.
+
+Set `flex="fixed"` to keep the child's automatic flex basis without growing or shrinking. Pair it with `width="auto"` when a child in a horizontal row should fit its content.
 
 ## Columns
 
@@ -130,7 +138,7 @@ Set the primary flex direction or grid auto-flow direction.
 
 ## Padding
 
-View uses size-derived padding by default. Set `padding={false}` to make that View flush without changing descendant padding. A CSS class or inline style can override the padding.
+View uses size- and theme-derived padding by default. Set `padding={false}` to make that View flush without changing descendant padding. Use `padding="sm"` for 0.5rem, `"md"` for 0.75rem, or `"lg"` for 1rem on every side. A CSS class or inline style can override the padding.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <ViewPaddingExample client:load />
@@ -140,7 +148,9 @@ View uses size-derived padding by default. Set `padding={false}` to make that Vi
 
 ## Border
 
-Set `border="border"` to draw the standard Density outline without affecting layout. Use `border="none"` to clear the outline. Omitting the prop leaves the outline alone.
+Set `border={true}` or `border="border"` to draw the standard Density outline without affecting layout. Use `false` or `"none"` to clear it. Omitting the prop leaves the outline alone.
+
+Use `"block-start"`, `"block-end"`, `"inline-start"`, or `"inline-end"` to draw a one-pixel border on a logical side. Pass an array to combine sides. These borders participate in layout.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <ViewBorderExample client:load />

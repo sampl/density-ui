@@ -379,12 +379,7 @@ function PlantingReadings() {
         gap="lg"
       >
         <Heading padding={false} title={<h3>Ground contact</h3>} />
-        <View
-          layout="grid"
-          padding={false}
-          className="planting-metrics"
-          gap="sm"
-        >
+        <View layout="grid" columns={2} padding={false} gap="sm">
           <Stat
             label="Applied downforce"
             value="120"
@@ -429,12 +424,7 @@ function PlantingReadings() {
         gap="lg"
       >
         <Heading padding={false} title={<h3>Seed system</h3>} />
-        <View
-          layout="grid"
-          padding={false}
-          className="planting-metrics"
-          gap="sm"
-        >
+        <View layout="grid" columns={2} padding={false} gap="sm">
           <Stat
             label="Vacuum"
             value="16.5"
@@ -510,7 +500,7 @@ function PlantingPrescription() {
         </Badge>
       </View>
       <View padding={false} gap="sm">
-        <View layout="grid" padding={false} className="planting-metrics">
+        <View layout="grid" columns={2} padding={false}>
           <Stat
             label="Prescribed"
             value="32,000"
@@ -633,7 +623,7 @@ export default function AgriculturePlantingExample() {
       className="example-app-root planting-shell"
     >
       <View
-        border="none"
+        border="block-end"
         depth={0}
         role="group"
         aria-label="Field and operator"
@@ -666,7 +656,7 @@ export default function AgriculturePlantingExample() {
           align="center"
           justify="end"
           padding={false}
-          className="planting-header-status"
+          width="auto"
         >
           <Badge
             size="lg"
@@ -696,7 +686,7 @@ export default function AgriculturePlantingExample() {
         border="none"
         depth={0}
         padding={false}
-        gap="none"
+        gap="2xs"
         className="planting-workspace"
       >
         <View
@@ -704,7 +694,7 @@ export default function AgriculturePlantingExample() {
           border="none"
           depth={0}
           padding={false}
-          gap="none"
+          gap="2xs"
           className="planting-map-column"
         >
           <Canvas
@@ -808,8 +798,7 @@ export default function AgriculturePlantingExample() {
             border="none"
             depth={0}
             padding={false}
-            gap="none"
-            className="planting-camera-row"
+            gap="xl"
             layout="grid"
             columns={2}
             aria-label="Camera previews"
@@ -846,6 +835,7 @@ export default function AgriculturePlantingExample() {
         aria-label="Planter row health"
         gap="lg"
         size="lg"
+        flex="fixed"
         className="planting-row-strip"
         scroll
       >
@@ -867,6 +857,7 @@ export default function AgriculturePlantingExample() {
               align="center"
               gap="sm"
               padding={false}
+              radius="sm"
               className={`planting-row ${row === 7 ? "planting-row-blocked" : ""}`}
             >
               <Text size="md">{String(row).padStart(2, "0")}</Text>

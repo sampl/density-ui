@@ -64,4 +64,46 @@ describe("View presentation styles", () => {
     view.setAttribute("data-dn-gap", "none");
     expect(matchedDeclarations(view, "gap")).toEqual([]);
   });
+
+  it("fills the parent flex axis while leaving the cross-axis minimum alone", () => {
+    const parent = document.createElement("div");
+    parent.setAttribute("data-dn-layout", "flex");
+    parent.setAttribute("data-dn-orientation", "horizontal");
+    const view = document.createElement("div");
+    view.setAttribute("data-dn-orientation", "vertical");
+    view.setAttribute("data-dn-flex", "fill");
+    parent.append(view);
+
+    expect(matchedDeclarations(view, "flex")).toEqual(["1 1 0"]);
+    expect(matchedDeclarations(view, "min-inline-size")).toEqual(["0"]);
+    expect(matchedDeclarations(view, "min-block-size")).toEqual([]);
+
+    parent.setAttribute("data-dn-orientation", "vertical");
+    expect(matchedDeclarations(view, "min-inline-size")).toEqual([]);
+    expect(matchedDeclarations(view, "min-block-size")).toEqual(["0"]);
+
+    parent.setAttribute("data-dn-layout", "grid");
+    expect(matchedDeclarations(view, "min-inline-size")).toEqual([]);
+    expect(matchedDeclarations(view, "min-block-size")).toEqual([]);
+  });
+
+  it("keeps a fixed flex item at its automatic basis", () => {
+    const view = document.createElement("div");
+    view.setAttribute("data-dn-flex", "fixed");
+
+    expect(matchedDeclarations(view, "flex")).toEqual(["0 0 auto"]);
+  });
+
+  it.each([
+    ["sm", "0.5rem"],
+    ["md", "0.75rem"],
+    ["lg", "1rem"],
+  ])("maps %s padding to %s only on layouts", (preset, amount) => {
+    const view = document.createElement("div");
+    view.setAttribute("data-dn-padding", preset);
+    expect(matchedDeclarations(view, "padding")).toEqual([]);
+
+    view.setAttribute("data-dn-layout", "flex");
+    expect(matchedDeclarations(view, "padding").at(-1)).toBe(amount);
+  });
 });

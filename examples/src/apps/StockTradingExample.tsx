@@ -239,7 +239,7 @@ export default function StockTradingExample() {
           orientation="horizontal"
           align="center"
           justify="between"
-          border="none"
+          border={["block-start", "block-end", "inline-start", "inline-end"]}
           gap="xl"
         >
           <Navigation
@@ -363,11 +363,7 @@ export default function StockTradingExample() {
                     <Text size="lg" title>
                       {asterLabs.name}
                     </Text>
-                    <Text
-                      className="stock-trading-chart-symbol"
-                      emphasis="secondary"
-                      size="sm"
-                    >
+                    <Text emphasis="secondary" fontFamily="mono" size="sm">
                       {asterLabs.symbol}
                     </Text>
                   </View>

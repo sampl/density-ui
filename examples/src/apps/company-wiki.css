@@ -12,10 +12,6 @@
   overflow: auto;
 }
 
-.company-wiki-sidebar-edge {
-  flex: none;
-}
-
 .company-wiki-sidebar-pages {
   flex: 1 1 auto;
   min-height: 0;
@@ -47,23 +43,14 @@
   inset-inline-end: calc(50% - 8px);
 }
 
-.company-wiki-toolbar {
-  flex: none;
-}
-
 .company-wiki-toolbar .dn-base-ui-breadcrumb {
   color: var(--dn-color-text-secondary);
-}
-
-.company-wiki-toolbar .dn-base-ui-breadcrumb__separator {
-  color: var(--dn-color-text-tertiary);
 }
 
 .company-wiki-edit-status {
   min-inline-size: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .company-wiki-article-scroll {

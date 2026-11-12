@@ -896,11 +896,21 @@ export function getComponentPreviewVariantRows(
     });
   if (id === "dropdown-menu" || id === "context-menu")
     rows.push({
-      label: "Item slots",
+      label: id === "dropdown-menu" ? "Trigger and item icons" : "Item slots",
       values: [
         {
           label: "Leading and trailing content",
           props: {
+            ...(id === "dropdown-menu"
+              ? {
+                  trigger: (
+                    <Button>
+                      {folderIcon}
+                      Open
+                    </Button>
+                  ),
+                }
+              : {}),
             items: [
               {
                 id: "open",
@@ -1366,7 +1376,7 @@ export function getComponentPreviewVariantRows(
       ],
     });
   }
-  if (id === "select")
+  if (id === "select") {
     rows.push({
       label: "Grouped items",
       values: [
@@ -1394,6 +1404,22 @@ export function getComponentPreviewVariantRows(
         },
       ],
     });
+    rows.push({
+      label: "Option icons",
+      values: [
+        {
+          label: "Leading content on options",
+          props: {
+            items: [
+              { value: "folder", label: "Folder", childrenStart: folderIcon },
+              { value: "file", label: "File", childrenStart: fileIcon },
+            ],
+            value: "folder",
+          },
+        },
+      ],
+    });
+  }
   if (id === "marquee")
     rows.push({
       label: "speed",

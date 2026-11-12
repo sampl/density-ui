@@ -631,11 +631,11 @@ export default function TransitOperationsExample() {
               gap="sm"
             >
               <Clock3 size={13} />
-              <Text className="transit-mono">14:32:08 EDT</Text>
+              <Stat fontFamily="mono" value="14:32:08 EDT" />
             </View>
           </View>
           <View
-            border="none"
+            border="inline-start"
             depth={0}
             className="transit-summary"
             layout="grid"
@@ -669,9 +669,9 @@ export default function TransitOperationsExample() {
                 value: `${meanDelay.toFixed(1)} min`,
                 color: "warning" as const,
               },
-            ].map((metric) => (
+            ].map((metric, index) => (
               <View
-                border="none"
+                border={index === 0 ? "none" : "inline-start"}
                 depth={0}
                 key={metric.label}
                 gap="xs"
@@ -706,6 +706,7 @@ export default function TransitOperationsExample() {
         </View>
       </ScrollArea>
       <View
+        flex="fill"
         className="transit-workspace"
         style={
           {
@@ -782,13 +783,12 @@ export default function TransitOperationsExample() {
                           <RouteBadge key={route} route={route} />
                         ))}
                       </View>
-                      <Text
+                      <Stat
                         size="xs"
                         emphasis="secondary"
-                        className="transit-mono"
-                      >
-                        {alert.time}
-                      </Text>
+                        fontFamily="mono"
+                        value={alert.time}
+                      />
                     </View>
                     <Text>{alert.title}</Text>
                     <Text size="xs" emphasis="secondary">
@@ -797,12 +797,11 @@ export default function TransitOperationsExample() {
                     <Text size="xs" emphasis="secondary">
                       {alert.detail}
                     </Text>
-                    <Text
-                      size="xs"
-                      emphasis="tertiary"
-                      className="transit-mono"
-                    >
-                      {alert.id} · Illustrative
+                    <Text size="xs" emphasis="tertiary">
+                      <Stat
+                        fontFamily="mono"
+                        value={`${alert.id} · Illustrative`}
+                      />
                     </Text>
                   </View>
                 ))}
@@ -850,9 +849,7 @@ export default function TransitOperationsExample() {
                   <Text size="xs" emphasis="secondary">
                     Headway / scheduled
                   </Text>
-                  <Text className="transit-mono" size="xs">
-                    7:20 / 5:00
-                  </Text>
+                  <Stat size="xs" fontFamily="mono" value="7:20 / 5:00" />
                 </View>
                 <View
                   orientation="horizontal"
@@ -920,12 +917,11 @@ export default function TransitOperationsExample() {
                   gap="xs"
                   align="center"
                 >
-                  <Text
-                    className="transit-mono"
+                  <Stat
+                    fontFamily="mono"
                     aria-current={vehicle.id === "A-071" ? true : undefined}
-                  >
-                    {vehicle.id}
-                  </Text>
+                    value={vehicle.id}
+                  />
                 </View>
               ),
               line: <RouteBadge route={vehicle.route} />,

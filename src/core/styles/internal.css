@@ -874,6 +874,26 @@
   outline: 1px solid var(--dn-color-border);
 }
 
+:where([data-dn-border~="block-start"]) {
+  border-block-start: 1px solid
+    var(--dn-color-border-edge, var(--dn-color-border));
+}
+
+:where([data-dn-border~="block-end"]) {
+  border-block-end: 1px solid
+    var(--dn-color-border-edge, var(--dn-color-border));
+}
+
+:where([data-dn-border~="inline-start"]) {
+  border-inline-start: 1px solid
+    var(--dn-color-border-edge, var(--dn-color-border));
+}
+
+:where([data-dn-border~="inline-end"]) {
+  border-inline-end: 1px solid
+    var(--dn-color-border-edge, var(--dn-color-border));
+}
+
 :where([data-dn-radius="none"]) {
   border-radius: 0;
 }

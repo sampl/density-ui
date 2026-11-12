@@ -131,7 +131,7 @@ function QueryRow({ label, children }: { label: string; children: ReactNode }) {
       className="database-admin-query-line"
     >
       <GripVertical aria-hidden="true" size={14} strokeWidth={1.75} />
-      <Text className="database-admin-query-keyword">{label}</Text>
+      <Text fontFamily="mono">{label}</Text>
       {children}
     </View>
   );
@@ -260,12 +260,8 @@ const databaseViews = [
 function contextOptions(labels: string[], Icon: LucideIcon) {
   return labels.map((label) => ({
     value: label,
-    label: (
-      <Text className="database-admin-context-option">
-        <Icon aria-hidden="true" size={14} strokeWidth={1.75} />
-        {label}
-      </Text>
-    ),
+    label,
+    childrenStart: <Icon aria-hidden="true" size={14} strokeWidth={1.75} />,
   }));
 }
 
@@ -715,6 +711,8 @@ export default function DatabaseAdminExample() {
               justify="between"
               orientation="horizontal"
               padding={false}
+              border="block-end"
+              flex="fixed"
               className="database-admin-panel-title"
             >
               <Text as="h2" title>
@@ -737,6 +735,7 @@ export default function DatabaseAdminExample() {
               orientation="horizontal"
               role="group"
               padding={false}
+              flex="fixed"
               className="database-admin-pagination"
               width="auto"
             >

@@ -386,7 +386,7 @@ export default function AiChatAppExample() {
           >
             <View
               layout="grid"
-              padding={false}
+              padding="lg"
               gap="3xl"
               className="ai-chat-messages-content"
             >
@@ -484,28 +484,24 @@ export default function AiChatAppExample() {
                       items={[
                         {
                           value: "local",
-                          label: (
-                            <Text className="ai-chat-picker-label">
-                              <Laptop
-                                aria-hidden="true"
-                                size={14}
-                                strokeWidth={1.75}
-                              />
-                              Local
-                            </Text>
+                          label: "Local",
+                          childrenStart: (
+                            <Laptop
+                              aria-hidden="true"
+                              size={14}
+                              strokeWidth={1.75}
+                            />
                           ),
                         },
                         {
                           value: "cloud",
-                          label: (
-                            <Text className="ai-chat-picker-label">
-                              <Cloud
-                                aria-hidden="true"
-                                size={14}
-                                strokeWidth={1.75}
-                              />
-                              Cloud
-                            </Text>
+                          label: "Cloud",
+                          childrenStart: (
+                            <Cloud
+                              aria-hidden="true"
+                              size={14}
+                              strokeWidth={1.75}
+                            />
                           ),
                         },
                       ]}
@@ -522,41 +518,35 @@ export default function AiChatAppExample() {
                       items={[
                         {
                           value: "main",
-                          label: (
-                            <Text className="ai-chat-picker-label">
-                              <GitBranch
-                                aria-hidden="true"
-                                size={14}
-                                strokeWidth={1.75}
-                              />
-                              main
-                            </Text>
+                          label: "main",
+                          childrenStart: (
+                            <GitBranch
+                              aria-hidden="true"
+                              size={14}
+                              strokeWidth={1.75}
+                            />
                           ),
                         },
                         {
                           value: "alpha",
-                          label: (
-                            <Text className="ai-chat-picker-label">
-                              <GitBranch
-                                aria-hidden="true"
-                                size={14}
-                                strokeWidth={1.75}
-                              />
-                              alpha-launch
-                            </Text>
+                          label: "alpha-launch",
+                          childrenStart: (
+                            <GitBranch
+                              aria-hidden="true"
+                              size={14}
+                              strokeWidth={1.75}
+                            />
                           ),
                         },
                         {
                           value: "docs",
-                          label: (
-                            <Text className="ai-chat-picker-label">
-                              <GitBranch
-                                aria-hidden="true"
-                                size={14}
-                                strokeWidth={1.75}
-                              />
-                              docs-refresh
-                            </Text>
+                          label: "docs-refresh",
+                          childrenStart: (
+                            <GitBranch
+                              aria-hidden="true"
+                              size={14}
+                              strokeWidth={1.75}
+                            />
                           ),
                         },
                       ]}
@@ -642,7 +632,6 @@ export default function AiChatAppExample() {
             padding={false}
           >
             <Tabs
-              className="document-tabs"
               listProps={{ "aria-label": "Document tabs" }}
               value="launch-plan"
               items={documentTabs}
@@ -677,7 +666,7 @@ export default function AiChatAppExample() {
             >
               <View
                 layout="grid"
-                padding={false}
+                padding="lg"
                 gap="3xl"
                 className="ai-chat-notebook-content"
               >

@@ -7,7 +7,7 @@ import type {
 } from "../../../core/index";
 import "./Drawer.css";
 import "../../shared/overlayMotion.css";
-import { Button } from "../Button/Button";
+import { Button, type ButtonProps } from "../Button/Button";
 import { Close } from "../Close/Close";
 import { FormActions, type FormAction } from "../FormActions/FormActions";
 import { Heading } from "../Heading/Heading";
@@ -54,7 +54,12 @@ export const Drawer = (props: DrawerProps) => {
     <BaseDrawer.Root swipeDirection="down" {...rootProps}>
       {trigger != null ? (
         <BaseDrawer.Trigger
-          nativeButton={trigger.type === "button"}
+          nativeButton={
+            trigger.type === "button" ||
+            (trigger.type === Button &&
+              React.isValidElement<ButtonProps>(trigger) &&
+              trigger.props.nativeButton !== false)
+          }
           render={trigger}
         />
       ) : null}

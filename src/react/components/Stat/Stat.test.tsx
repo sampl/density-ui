@@ -137,6 +137,50 @@ describe("Stat", () => {
     );
   });
 
+  it("selects the value's font family while keeping tabular digits", () => {
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "src/react/components/Stat/Stat.css",
+      "utf8",
+    );
+    document.head.append(style);
+
+    try {
+      const { rerender } = render(
+        <Stat fontFamily="mono" label="Latency" unit="ms" value="17" />,
+      );
+      const value = screen.getByText("17");
+
+      expect(value.getAttribute("data-dn-font-family")).toBe("mono");
+      expect(getComputedStyle(value).fontFamily).toBe(
+        "var(--dn-font-family-mono)",
+      );
+      for (const text of ["Latency", "ms"]) {
+        expect(getComputedStyle(screen.getByText(text)).fontFamily).toBe(
+          "var(--dn-font-family)",
+        );
+      }
+
+      rerender(
+        <Stat
+          fontFamily="default"
+          monospace
+          label="Latency"
+          unit="ms"
+          value="17"
+        />,
+      );
+
+      expect(value.getAttribute("data-dn-font-family")).toBe("default");
+      expect(getComputedStyle(value).fontFamily).toBe("var(--dn-font-family)");
+      expect(
+        getComputedStyle(value).getPropertyValue("font-variant-numeric"),
+      ).toBe("tabular-nums");
+    } finally {
+      style.remove();
+    }
+  });
+
   it("renders numeric values immediately and preserves rounding by default", () => {
     const { container } = render(<Stat value={42.6} />);
     expect(container.textContent).toBe("43");

@@ -162,12 +162,7 @@ export default function ContentDashboardExample() {
                 orientation="horizontal"
                 padding={false}
               >
-                <View
-                  border="none"
-                  depth={0}
-                  padding={false}
-                  className="content-dashboard-article-search"
-                >
+                <View border="none" depth={0} padding={false} flex="fill">
                   <Input
                     aria-label="Search articles"
                     emphasis="secondary"

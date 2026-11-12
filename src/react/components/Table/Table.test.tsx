@@ -1,5 +1,5 @@
-import { describe, expect, expectTypeOf, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { describe, expect, expectTypeOf, it, vi } from "vitest";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { setDensityDebugMode, Table, type TableProps } from "../../index";
 
@@ -73,6 +73,86 @@ describe("Table", () => {
       "Ada LovelaceEngineer",
       "Grace HopperEngineer",
     ]);
+  });
+
+  it("applies accessible names to the native table", () => {
+    const { rerender } = render(
+      <Table aria-label="Staff" columns={columns} rows={rows} />,
+    );
+    const table = screen.getByRole("table", { name: "Staff" });
+    expect(table.tagName).toBe("TABLE");
+
+    rerender(
+      <>
+        <h2 id="staff-heading">Engineering team</h2>
+        <Table aria-labelledby="staff-heading" columns={columns} rows={rows} />
+      </>,
+    );
+    expect(
+      screen.getByRole("table", { name: "Engineering team" }).tagName,
+    ).toBe("TABLE");
+  });
+
+  it("renders a row header with the cell's options", () => {
+    render(
+      <Table
+        columns={[{ ...columns[0], rowHeader: true }, columns[1]]}
+        rows={[
+          {
+            name: { content: "Ada Lovelace", color: "warning", padding: false },
+            role: "Engineer",
+          },
+        ]}
+      />,
+    );
+
+    const header = screen.getByRole("rowheader", { name: "Ada Lovelace" });
+    expect(header.tagName).toBe("TH");
+    expect(header.getAttribute("scope")).toBe("row");
+    expect(header.getAttribute("data-dn-color")).toBe("warning");
+    expect(header.getAttribute("data-dn-padding")).toBe("false");
+    expect(
+      screen.getByRole("columnheader", { name: "Name" }).getAttribute("scope"),
+    ).toBe("col");
+    expect(
+      within(header.closest("tr")!).getByRole("cell", { name: "Engineer" }),
+    ).toBeTruthy();
+  });
+
+  it("adds attributes and events to the intended native row", () => {
+    const onFocus = vi.fn();
+    const onKeyDown = vi.fn();
+    render(
+      <Table
+        columns={columns}
+        rows={rows}
+        isRowActive={(_, index) => index === 0}
+        getRowColor={(_, index) => (index === 0 ? "warning" : undefined)}
+        getRowProps={(row, index) =>
+          row.name === "Ada Lovelace" && index === 0
+            ? {
+                tabIndex: 0,
+                "aria-details": "ada-details",
+                "data-staff-id": "ada",
+                onFocus,
+                onKeyDown,
+              }
+            : undefined
+        }
+      />,
+    );
+    const ada = screen.getByRole("row", { name: "Ada Lovelace Engineer" });
+    const grace = screen.getByRole("row", { name: "Grace Hopper Engineer" });
+    expect(ada.getAttribute("tabindex")).toBe("0");
+    expect(ada.getAttribute("aria-details")).toBe("ada-details");
+    expect(ada.getAttribute("data-staff-id")).toBe("ada");
+    expect(ada.getAttribute("aria-current")).toBe("true");
+    expect(ada.getAttribute("data-dn-color")).toBe("warning");
+    expect(grace.hasAttribute("tabindex")).toBe(false);
+    fireEvent.focus(ada);
+    fireEvent.keyDown(ada, { key: "Escape" });
+    expect(onFocus).toHaveBeenCalledOnce();
+    expect(onKeyDown).toHaveBeenCalledOnce();
   });
 
   it("marks the current row and keeps its fill distinct from zebra stripes", () => {
@@ -386,6 +466,46 @@ describe("Table", () => {
     expect(
       table.closest<HTMLElement>(".dn-base-ui-table-wrapper")?.style.maxHeight,
     ).toBe("96px");
+  });
+
+  it("uses the surrounding scroll container when scroll is false", () => {
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "src/react/components/Table/Table.css",
+      "utf8",
+    );
+    document.head.append(style);
+
+    try {
+      const { rerender } = render(
+        <div data-testid="surrounding-scroll" style={{ overflow: "auto" }}>
+          <Table columns={columns} rows={rows} scroll={false} />
+        </div>,
+      );
+      const table = screen.getByRole<HTMLTableElement>("table");
+      const wrapper = table.parentElement!;
+
+      expect(wrapper.classList.contains("dn-base-ui-table-wrapper")).toBe(true);
+      expect(wrapper.parentElement).toBe(
+        screen.getByTestId("surrounding-scroll"),
+      );
+      expect(getComputedStyle(wrapper).overflow).not.toBe("hidden");
+      expect(getComputedStyle(table.tHead!).position).not.toBe("sticky");
+
+      rerender(
+        <div data-testid="surrounding-scroll" style={{ overflow: "auto" }}>
+          <Table columns={columns} rows={rows} />
+        </div>,
+      );
+      const scrollableTable = screen.getByRole<HTMLTableElement>("table");
+      expect(
+        scrollableTable.closest(".dn-base-ui-scroll-area-viewport"),
+      ).toBeTruthy();
+      expect(getComputedStyle(wrapper).overflow).toBe("hidden");
+      expect(getComputedStyle(scrollableTable.tHead!).position).toBe("sticky");
+    } finally {
+      style.remove();
+    }
   });
 
   it("passes scrollbarVisibility through to ScrollArea", () => {

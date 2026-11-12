@@ -1,10 +1,15 @@
 import { Button, DropdownMenu } from "density-ui/react";
-import { Copy, Trash } from "lucide-react";
+import { Copy, Folder, Trash } from "lucide-react";
 
 export default function DropdownMenuItemsExample() {
   return (
     <DropdownMenu
-      trigger={<Button>Project actions</Button>}
+      trigger={
+        <Button>
+          <Folder aria-hidden="true" />
+          Project actions
+        </Button>
+      }
       items={[
         {
           id: "duplicate",

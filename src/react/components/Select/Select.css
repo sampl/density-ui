@@ -72,3 +72,23 @@
   min-width: 0;
   color: inherit;
 }
+
+.dn-base-ui-select-selected-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dn-size-current-gap);
+  max-inline-size: 100%;
+  vertical-align: middle;
+}
+
+.dn-base-ui-select-item-start {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+}
+
+.dn-base-ui-select-selected-text {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

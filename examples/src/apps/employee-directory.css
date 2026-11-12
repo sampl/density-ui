@@ -7,13 +7,9 @@
 }
 .employee-directory-top-bar {
   grid-column: 1 / -1;
-  border-block-end: 1px solid var(--dn-color-border);
 }
 .employee-directory-top-actions {
   max-width: max-content;
-}
-.employee-directory-rail {
-  border-inline-end: 1px solid var(--dn-color-border);
 }
 .employee-directory-workspace {
   grid-template-columns:
@@ -110,9 +106,6 @@
 }
 .employee-directory-bulk {
   width: max-content;
-}
-.employee-directory-count {
-  white-space: nowrap;
 }
 @container employee-directory (max-width: 650px) {
   .employee-directory-list-toolbar {

@@ -2,14 +2,18 @@ import * as React from "react";
 import type {
   DensityAlignment,
   DensityBorder,
+  DensityBorderEdge,
   DensityDepth,
   DensityEmphasis,
+  DensityFlexMode,
   DensityGap,
   DensityHoverVisibility,
   DensityJustification,
   DensityLayout,
+  DensityLayoutPadding,
   DensityOrientation,
   DensityPadding,
+  DensityRadius,
   DensitySize,
 } from "../../../core/index";
 
@@ -26,14 +30,17 @@ import { Spinner } from "../Spinner/Spinner";
 import "./View.css";
 
 export type ViewAlign = DensityAlignment;
-export type ViewBorder = DensityBorder;
+export type ViewBorder =
+  DensityBorder | boolean | DensityBorderEdge | readonly DensityBorderEdge[];
 export type ViewDepth = DensityDepth;
 export type ViewEmphasis = DensityEmphasis;
+export type ViewFlex = DensityFlexMode;
 export type ViewGap = DensityGap;
 export type ViewJustify = DensityJustification;
 export type ViewLayout = DensityLayout;
 export type ViewOrientation = DensityOrientation;
-export type ViewPadding = DensityPadding;
+export type ViewPadding = DensityPadding | DensityLayoutPadding;
+export type ViewRadius = DensityRadius;
 export type ViewSize = DensitySize;
 export type ViewHoverVisibility = DensityHoverVisibility;
 
@@ -48,11 +55,13 @@ export type ViewProps = React.HTMLAttributes<HTMLDivElement> & {
   columns?: number;
   depth?: ViewDepth;
   emphasis?: ViewEmphasis;
+  flex?: ViewFlex;
   gap?: ViewGap;
   justify?: ViewJustify;
   layout?: ViewLayout;
   orientation?: ViewOrientation;
   padding?: ViewPadding;
+  radius?: ViewRadius;
   scroll?: boolean;
   scrollAnchor?: ScrollAreaScrollAnchor;
   scrollbarVisibility?: ScrollAreaScrollbarVisibility;
@@ -77,11 +86,13 @@ export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
     columns,
     depth,
     emphasis,
+    flex,
     gap,
     justify,
     layout = "flex",
     orientation = "vertical",
     padding = true,
+    radius,
     scroll = false,
     scrollAnchor = "top",
     scrollbarVisibility = "hover",
@@ -102,19 +113,29 @@ export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
     columns > 0
       ? `repeat(${columns}, minmax(0, 1fr))`
       : undefined;
+  let borderAttribute: string | undefined;
+  if (typeof border === "boolean") {
+    borderAttribute = border ? "border" : "none";
+  } else if (typeof border === "string") {
+    borderAttribute = border;
+  } else {
+    borderAttribute = border?.join(" ") || undefined;
+  }
 
   return (
     <div
       ref={ref}
       data-dn-align={align}
-      data-dn-border={border}
+      data-dn-border={borderAttribute}
       data-dn-depth={depth}
       data-dn-emphasis={emphasis}
+      data-dn-flex={flex}
       data-dn-gap={gap}
       data-dn-justify={justify}
       data-dn-layout={layout}
       data-dn-orientation={orientation}
-      data-dn-padding={padding ? undefined : "false"}
+      data-dn-padding={padding === true ? undefined : String(padding)}
+      data-dn-radius={radius}
       data-dn-size={size}
       data-dn-wrap={layout === "flex" && wrap ? "" : undefined}
       data-dn-reveal-target={

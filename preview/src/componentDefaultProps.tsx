@@ -70,9 +70,14 @@ function ChatModelPicker() {
 
 export function getOverlayPreviewTrigger(id: string, disabled = false) {
   if (
-    ["dialog", "dropdown-menu", "popover", "preview-card", "tooltip"].includes(
-      id,
-    )
+    [
+      "dialog",
+      "drawer",
+      "dropdown-menu",
+      "popover",
+      "preview-card",
+      "tooltip",
+    ].includes(id)
   ) {
     return <Button disabled={disabled}>Open</Button>;
   }

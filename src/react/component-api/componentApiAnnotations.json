@@ -614,10 +614,16 @@
       "depth": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
       },
+      "items": {
+        "description": "Action, link, and submenu rows support childrenStart for leading content and childrenEnd for trailing content."
+      },
       "padding": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       },
-      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
+      "trigger": {
+        "description": "Caller-owned trigger. Place a leading icon before the label in a Density Button trigger's children."
+      }
     },
     "requirements": {
       "props": {
@@ -851,20 +857,30 @@
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
+      "fontFamily": {
+        "description": "Selects the theme's default or monospace font family.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-font-family" }
+      },
       "hoverVisibility": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-reveal-target" }
       },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
       "title": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-text-title" }
+      },
+      "wrap": {
+        "description": "Keeps text on one line when false and restores normal wrapping when true. Omit to inherit white-space behavior.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-text-wrap" }
       }
     },
     "requirements": {
       "props": {
         "emphasis": ["renderedAs"],
+        "fontFamily": ["renderedAs"],
         "hoverVisibility": ["renderedAs"],
         "size": ["renderedAs"],
-        "title": ["renderedAs"]
+        "title": ["renderedAs"],
+        "wrap": ["renderedAs"]
       }
     },
     "relatedComponents": [
@@ -1232,6 +1248,9 @@
       "childrenStart": {
         "description": "Optional leading content before the selected value in the trigger."
       },
+      "items": {
+        "description": "Flat or grouped options. Set an item's childrenStart to show decorative content before its label in the popup and selected value."
+      },
       "showChevron": {
         "description": "Shows the trailing disclosure indicator, including a custom icon. Defaults to true; false removes its space."
       },
@@ -1352,7 +1371,12 @@
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
+      "fontFamily": {
+        "description": "Selects the theme's default or monospace font for the value. Takes precedence over monospace.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-font-family" }
+      },
       "monospace": {
+        "description": "Selects the monospace font for the value when fontFamily is omitted.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-font-family" }
       },
       "orientation": {
@@ -1364,6 +1388,7 @@
       "props": {
         "color": ["renderedAs"],
         "emphasis": ["renderedAs"],
+        "fontFamily": ["renderedAs"],
         "monospace": ["renderedAs"],
         "orientation": ["renderedAs"],
         "size": ["renderedAs"]
@@ -1414,6 +1439,9 @@
         "description": "Scales header and body-cell insets with the table size; defaults to medium. Individual cells can remain flush.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-cell-padding" }
       },
+      "columns": {
+        "description": "Defines the column header and row key. Set rowHeader to render native row headers for that column's body cells."
+      },
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
@@ -1423,6 +1451,9 @@
       "dividers": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-dividers" }
       },
+      "getRowProps": {
+        "description": "Adds attributes and handlers to the native body row. Returned props take precedence over generated row attributes."
+      },
       "hover": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-row-hover" }
       },
@@ -1431,6 +1462,10 @@
       },
       "padding": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+      },
+      "scroll": {
+        "description": "Uses a dedicated scroll area with sticky column headers by default. Set false to scroll the whole table in a surrounding container.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-table-scroll" }
       },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
       "zebra": {
@@ -1738,6 +1773,10 @@
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
+      "flex": {
+        "description": "Sizes this View in a flex parent. Fill grows and shrinks from a zero basis and removes the main-axis minimum under a Density flex parent. Fixed keeps the automatic basis without growing or shrinking.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-flex" }
+      },
       "gap": { "renderedAs": { "kind": "attribute", "name": "data-dn-gap" } },
       "hoverVisibility": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-reveal-target" }
@@ -1752,7 +1791,12 @@
         "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
       },
       "padding": {
+        "description": "Uses a size- and theme-derived inset by default. Set false to remove it, or sm, md, or lg for fixed insets of 0.5rem, 0.75rem, or 1rem.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+      },
+      "radius": {
+        "description": "Rounds the surface using a theme radius. Omit to leave the radius alone.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
       },
       "width": {
         "description": "Uses automatic width when set to auto. By default View fills the available width. Caller inline styles can override either setting."
@@ -1792,12 +1836,14 @@
         "border": ["renderedAs"],
         "depth": ["renderedAs"],
         "emphasis": ["renderedAs"],
+        "flex": ["renderedAs"],
         "gap": ["renderedAs"],
         "hoverVisibility": ["renderedAs"],
         "justify": ["renderedAs"],
         "layout": ["renderedAs"],
         "orientation": ["renderedAs"],
         "padding": ["renderedAs"],
+        "radius": ["renderedAs"],
         "wrap": ["renderedAs"]
       }
     },

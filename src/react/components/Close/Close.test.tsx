@@ -1,7 +1,7 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Close } from "../../index";
+import { Close, type CloseProps } from "../../index";
 
 describe("Close", () => {
   it("renders a full-radius square close button with a default accessible label", async () => {
@@ -82,5 +82,19 @@ describe("Close", () => {
     expect(
       screen.getByRole("button", { name: "Dismiss notification" }),
     ).toBeTruthy();
+  });
+
+  it("ignores a color supplied by an untyped caller", () => {
+    expectTypeOf<
+      "color" extends keyof CloseProps ? true : false
+    >().toEqualTypeOf<false>();
+    const legacyProps = { "aria-label": "Dismiss notification", color: "red" };
+    render(<Close {...legacyProps} />);
+
+    expect(
+      screen
+        .getByRole("button", { name: "Dismiss notification" })
+        .hasAttribute("data-dn-color"),
+    ).toBe(false);
   });
 });

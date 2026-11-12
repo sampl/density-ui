@@ -12,6 +12,7 @@ Single selection from a fixed list.
 - The popup fades and subtly scales from its anchor over 140ms on entry and 100ms on exit. Reduced motion and immediate transitions are instant.
 - The built-in disclosure chevron sits at the trigger’s trailing edge and uses one lower neutral contrast step. Primary and disabled triggers use their control foreground for the chevron.
 - Use `childrenStart` to place a logo or icon before the value in the trigger. Decorative content should be hidden from assistive technology.
+- Set `childrenStart` on an item to show a decorative icon before that option’s label in the popup and whenever it is selected. Keep the option’s name in its label.
 - `showChevron` defaults to `true`; set it to `false` to remove the trailing indicator and its space, including a custom `icon`.
 - Debug mode highlights the built-in chevron in red.
 - The popup aligns with the trigger’s leading edge. It opens below the trigger and can flip above it when space is limited. Long lists scroll within the available space.

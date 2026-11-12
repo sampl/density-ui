@@ -114,9 +114,11 @@ function TopographicMap() {
       overlays={
         <>
           <CanvasOverlay position="top-left" surface="translucent" padding>
-            <Text size="xs" className="mars-monospace">
-              LOCAL TRAVERSE / 1:2,500
-            </Text>
+            <Stat
+              size="xs"
+              fontFamily="mono"
+              value="LOCAL TRAVERSE / 1:2,500"
+            />
           </CanvasOverlay>
           <CanvasOverlay
             position="top-left"
@@ -161,9 +163,7 @@ function TopographicMap() {
             <MapScale metersPerPixel={0.5} maxWidth={80} size="xs" />
           </CanvasOverlay>
           <CanvasOverlay position="bottom-right" surface="translucent" padding>
-            <Text size="xs" className="mars-monospace">
-              18.44° N / 77.45° E
-            </Text>
+            <Stat size="xs" fontFamily="mono" value="18.44° N / 77.45° E" />
           </CanvasOverlay>
         </>
       }
@@ -258,12 +258,8 @@ function TopographicMap() {
 const obstacleAvoidanceOptions = [
   {
     value: "enabled",
-    label: (
-      <span className="mars-avoidance-enabled">
-        <Indicator color="success" size="2xs" />
-        Enabled
-      </span>
-    ),
+    label: "Enabled",
+    childrenStart: <Indicator color="success" size="2xs" />,
   },
   { value: "disabled", label: "Disabled" },
 ];
@@ -298,6 +294,7 @@ function DriveControls() {
           padding={false}
           gap="xs"
           size="sm"
+          flex="fixed"
           className="mars-direction-pad"
           layout="grid"
         >
@@ -325,7 +322,7 @@ function DriveControls() {
       <View padding={false} gap="xs">
         <View orientation="horizontal" padding={false} justify="between">
           <Text emphasis="secondary">Speed limit</Text>
-          <Text className="mars-monospace">0.06 m/s</Text>
+          <Stat fontFamily="mono" value="0.06 m/s" />
         </View>
         <Slider aria-label="Drive speed limit" value={60} />
       </View>
@@ -423,11 +420,11 @@ function ArmControls() {
       </View>
       <View orientation="horizontal" padding={false} justify="between">
         <Text emphasis="secondary">Sample tube</Text>
-        <Text className="mars-monospace">24 / 43 · Empty</Text>
+        <Stat fontFamily="mono" value="24 / 43 · Empty" />
       </View>
       <View orientation="horizontal" padding={false} justify="between">
         <Text emphasis="secondary">Contact force</Text>
-        <Text className="mars-monospace">0.0 N</Text>
+        <Stat fontFamily="mono" value="0.0 N" />
       </View>
       <ButtonGroup aria-label="Arm actions">
         <Button emphasis="secondary">
@@ -475,7 +472,7 @@ function RoutePlan() {
         />
         <View orientation="horizontal" padding={false} justify="between">
           <Text emphasis="secondary">Traverse progress</Text>
-          <Text className="mars-monospace">218 / 340 m</Text>
+          <Stat fontFamily="mono" value="218 / 340 m" />
         </View>
         <Progress aria-label="Traverse progress" value={64} />
         <View orientation="horizontal" padding={false} gap="xs">
@@ -494,7 +491,7 @@ function RoutePlan() {
         scrollbarVisibility="always"
       >
         <View border="none" depth={0} gap="sm">
-          <Text emphasis="secondary" size="xs" className="mars-monospace">
+          <Text emphasis="secondary" size="xs" fontFamily="mono">
             ROUTE / COLLECTION TASKS
           </Text>
           <Timeline
@@ -507,9 +504,7 @@ function RoutePlan() {
               childrenStart: stop.complete ? (
                 <Check size={13} />
               ) : (
-                <Text className="mars-monospace" size="xs">
-                  {stop.id}
-                </Text>
+                <Stat size="xs" fontFamily="mono" value={stop.id} />
               ),
               childrenEnd: stop.active ? (
                 <Badge size="xs" color="success" emphasis="secondary">
@@ -555,7 +550,7 @@ function SciencePayload() {
           <View border="none" depth={0} padding={false} gap="sm">
             <View orientation="horizontal" padding={false} justify="between">
               <Text emphasis="secondary">Samples sealed</Text>
-              <Text className="mars-monospace">23 / 43</Text>
+              <Stat fontFamily="mono" value="23 / 43" />
             </View>
             <MeterLinear
               aria-label="Sample tube capacity"
@@ -616,6 +611,8 @@ export default function MarsRoverExample() {
         wrap
         align="center"
         justify="between"
+        border="block-end"
+        flex="fixed"
         className="mars-topbar"
       >
         <View orientation="horizontal" align="center" padding={false} gap="sm">
@@ -633,9 +630,7 @@ export default function MarsRoverExample() {
           padding={false}
           className="mars-topbar-status"
         >
-          <Text className="mars-monospace" size="xs">
-            SOL 1,248 · 10:42:18 LMST
-          </Text>
+          <Stat size="xs" fontFamily="mono" value="SOL 1,248 · 10:42:18 LMST" />
           <Badge
             color="success"
             emphasis="secondary"
@@ -687,7 +682,7 @@ export default function MarsRoverExample() {
                     align="center"
                   >
                     <Camera size={12} />
-                    <Text size="xs" className="mars-monospace">
+                    <Text size="xs" fontFamily="mono">
                       EXTERNAL / NASA SELFIE
                     </Text>
                   </View>
@@ -698,12 +693,12 @@ export default function MarsRoverExample() {
                   padding
                 >
                   <View padding={false} gap="xs">
-                    <Text className="mars-monospace" size="xs">
-                      HDG 072.4° ENE
-                    </Text>
-                    <Text className="mars-monospace" size="xs">
-                      PITCH +4.2° / ROLL −1.8°
-                    </Text>
+                    <Stat size="xs" fontFamily="mono" value="HDG 072.4° ENE" />
+                    <Stat
+                      size="xs"
+                      fontFamily="mono"
+                      value="PITCH +4.2° / ROLL −1.8°"
+                    />
                   </View>
                 </CanvasOverlay>
                 <CanvasOverlay
@@ -787,9 +782,8 @@ export default function MarsRoverExample() {
             </View>
           </Canvas>
           <View
-            border="none"
+            border={["block-start", "block-end"]}
             depth={0}
-            className="mars-camera-strip"
             layout="grid"
             columns={3}
             padding={false}
@@ -876,7 +870,7 @@ export default function MarsRoverExample() {
             />
             <View orientation="horizontal" padding={false} justify="between">
               <Text emphasis="secondary">Battery</Text>
-              <Text className="mars-monospace">84% · 28.6 V</Text>
+              <Stat fontFamily="mono" value="84% · 28.6 V" />
             </View>
             <MeterLinear
               aria-label="Battery charge"
@@ -886,20 +880,21 @@ export default function MarsRoverExample() {
             />
             <View orientation="horizontal" padding={false} justify="between">
               <Text emphasis="secondary">MMRTG output</Text>
-              <Text className="mars-monospace">108 W</Text>
+              <Stat fontFamily="mono" value="108 W" />
             </View>
             <View orientation="horizontal" padding={false} justify="between">
               <Text emphasis="secondary">Electronics / ambient</Text>
-              <Text className="mars-monospace">+21 / −63 °C</Text>
+              <Stat fontFamily="mono" value="+21 / −63 °C" />
             </View>
           </View>
         </View>
       </View>
       <View
-        border="none"
+        border="block-start"
         depth={0}
         padding={false}
         emphasis="tertiary"
+        flex="fixed"
         className="mars-footer"
       >
         <View
@@ -917,6 +912,7 @@ export default function MarsRoverExample() {
             align="center"
             padding={false}
             gap="sm"
+            flex="fixed"
             className="mars-status-group"
           >
             <View
@@ -924,6 +920,7 @@ export default function MarsRoverExample() {
               align="center"
               padding={false}
               gap="xs"
+              flex="fixed"
               className="mars-status-item"
             >
               <ShieldCheck size={12} />
@@ -934,6 +931,7 @@ export default function MarsRoverExample() {
               align="center"
               padding={false}
               gap="xs"
+              flex="fixed"
               className="mars-status-item"
             >
               <Satellite size={12} />
@@ -944,6 +942,7 @@ export default function MarsRoverExample() {
               align="center"
               padding={false}
               gap="xs"
+              flex="fixed"
               className="mars-status-item"
             >
               <Radio size={12} />
@@ -955,11 +954,12 @@ export default function MarsRoverExample() {
             align="center"
             padding={false}
             gap="xs"
+            flex="fixed"
             className="mars-status-group"
           >
             <Text>Static mission showcase · NASA/JPL-Caltech/MSSS</Text>
             <ChevronRight size={12} />
-            <Text className="mars-monospace">SEQ 01248.07</Text>
+            <Stat fontFamily="mono" value="SEQ 01248.07" />
           </View>
         </View>
       </View>

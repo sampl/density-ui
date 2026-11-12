@@ -16,10 +16,6 @@
   overflow: clip;
 }
 
-.stock-trading > header .stock-trading-toolbar {
-  border: 1px solid var(--dn-color-border);
-}
-
 .stock-trading-watch-list-content td {
   white-space: nowrap;
 }
@@ -31,10 +27,6 @@
 
 .stock-trading-main {
   grid-template-rows: minmax(0, 1fr) 10rem;
-}
-
-.stock-trading .stock-trading-chart-symbol {
-  font-family: var(--dn-font-family-mono);
 }
 
 .stock-trading-company-actions {

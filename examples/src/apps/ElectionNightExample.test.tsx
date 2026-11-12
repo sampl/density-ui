@@ -278,10 +278,21 @@ test("the map offers expand and exit when native fullscreen is unavailable", () 
 
 test("battleground rows reveal shared state results on hover and focus", () => {
   render(<ElectionNightExample />);
-  const panel = within(
-    screen.getByRole("region", { name: "Battleground states" }),
-  );
-  const row = panel.getByRole("row", { name: /^Pennsylvania/ });
+  const panelElement = screen.getByRole("region", {
+    name: "Battleground states",
+  });
+  const panel = within(panelElement);
+  const table = panel.getByRole("table", { name: "Battleground returns" });
+  const row = within(table).getByRole("row", { name: /^Pennsylvania/ });
+  expect(
+    within(row)
+      .getByRole("rowheader", { name: /^Pennsylvania/ })
+      .getAttribute("scope"),
+  ).toBe("row");
+  expect(row.tabIndex).toBe(0);
+  const viewport = panelElement.closest(".dn-base-ui-scroll-area-viewport");
+  expect(viewport).not.toBeNull();
+  expect(table.closest(".dn-base-ui-scroll-area-viewport")).toBe(viewport);
   expect(
     panel.queryByRole("region", { name: "Pennsylvania results" }),
   ).toBeNull();
@@ -317,8 +328,14 @@ test("the battleground panel keeps one mode selected for pointer and keyboard in
   await user.click(polls);
   expect(polls.getAttribute("aria-pressed")).toBe("true");
   expect(results.getAttribute("aria-pressed")).toBe("false");
-  expect(
+  const pollingTable = within(
     screen.getByRole("table", { name: "Pre-election polling averages" }),
+  );
+  expect(
+    pollingTable.getByRole("columnheader", { name: "Polling avg." }),
+  ).toBeTruthy();
+  expect(
+    pollingTable.getByRole("rowheader", { name: "Pennsylvania" }),
   ).toBeTruthy();
   expect(screen.queryByRole("progressbar")).toBeNull();
 

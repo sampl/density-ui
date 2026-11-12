@@ -8,8 +8,3 @@
     var(--dn-color-accent) 7%
   );
 }
-
-/* Let the Tabs root shrink alongside the strip's other controls. */
-.document-tabs {
-  min-width: 0;
-}

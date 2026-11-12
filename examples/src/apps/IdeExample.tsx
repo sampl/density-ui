@@ -504,7 +504,7 @@ export default function IdeExample() {
           aria-label="IDE toolbar"
           depth={0}
           size="sm"
-          className="ide-window-toolbar"
+          border="block-end"
           childrenStart={
             <>
               <Button
@@ -862,6 +862,7 @@ export default function IdeExample() {
                 align="center"
                 padding={false}
                 gap="none"
+                border="block-end"
                 className="ide-editor-tabs-bar"
               >
                 <Tabs
@@ -1030,6 +1031,7 @@ export default function IdeExample() {
                 align="center"
                 gap="xl"
                 padding={false}
+                border="block-end"
                 className="ide-terminal-toolbar"
               >
                 <Tabs
@@ -1185,7 +1187,7 @@ export default function IdeExample() {
                 justify="between"
                 gap="sm"
                 padding={true}
-                className="ide-agent-header"
+                border="block-end"
               >
                 <Text emphasis="secondary" size="xs">
                   Agent

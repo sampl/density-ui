@@ -19,6 +19,7 @@ export type SelectButtonSize = DensitySize;
 export type SelectItem = {
   value: string;
   label: React.ReactNode;
+  childrenStart?: React.ReactNode;
   disabled?: boolean;
 };
 
@@ -53,6 +54,25 @@ const defaultSelectIcon = (
   <ChevronRight className="dn-base-ui-select-caret dn-supporting-icon dn-indicator-sm" />
 );
 
+function renderItemStart(content: React.ReactNode) {
+  return content == null ? undefined : (
+    <span aria-hidden="true" className="dn-base-ui-select-item-start">
+      {content}
+    </span>
+  );
+}
+
+function renderSelectedLabel(label: React.ReactNode, start: React.ReactNode) {
+  if (start == null) return label;
+
+  return (
+    <span className="dn-base-ui-select-selected-label">
+      {renderItemStart(start)}
+      <span className="dn-base-ui-select-selected-text">{label}</span>
+    </span>
+  );
+}
+
 export const Select = (props: SelectProps) => {
   const {
     items,
@@ -77,6 +97,49 @@ export const Select = (props: SelectProps) => {
   const leafItems = items.flatMap((item) =>
     "items" in item ? item.items : [item],
   );
+  const { itemToStringLabel, isItemEqualToValue = Object.is } = rootProps;
+  const valueItems = leafItems.map((item) =>
+    item.childrenStart == null || itemToStringLabel
+      ? item
+      : { ...item, label: renderSelectedLabel(item.label, item.childrenStart) },
+  );
+  const valueContent =
+    itemToStringLabel &&
+    leafItems.some((item) => item.childrenStart != null) ? (
+      <BaseSelect.Value
+        render={(valueProps, state) => (
+          <span {...valueProps}>
+            {state.placeholder && placeholder != null
+              ? placeholder
+              : valueProps.children}
+          </span>
+        )}
+      >
+        {(value: unknown) => {
+          function formatLabel(selected: unknown) {
+            if (selected == null) return null;
+            const item = leafItems.find((option) =>
+              isItemEqualToValue(option.value, selected),
+            );
+            return renderSelectedLabel(
+              itemToStringLabel?.(selected),
+              item?.childrenStart,
+            );
+          }
+
+          return Array.isArray(value)
+            ? value.map((selected, index) => (
+                <React.Fragment key={index}>
+                  {index > 0 ? ", " : null}
+                  {formatLabel(selected)}
+                </React.Fragment>
+              ))
+            : formatLabel(value);
+        }}
+      </BaseSelect.Value>
+    ) : (
+      <BaseSelect.Value placeholder={placeholder} />
+    );
   const renderItem = (item: SelectItem) => (
     <BaseSelect.Item
       key={item.value}
@@ -89,6 +152,7 @@ export const Select = (props: SelectProps) => {
           active={state.selected}
           className="dn-base-ui-select-item"
           data-dn-radius="xs"
+          childrenStart={renderItemStart(item.childrenStart)}
           title={
             <BaseSelect.ItemText className="dn-base-ui-select-text">
               {item.label}
@@ -106,7 +170,7 @@ export const Select = (props: SelectProps) => {
       aria-describedby={ariaDescribedBy}
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledBy}
-      title={<BaseSelect.Value placeholder={placeholder} />}
+      title={valueContent}
       childrenStart={childrenStart}
       childrenEnd={
         showChevron ? (
@@ -124,7 +188,7 @@ export const Select = (props: SelectProps) => {
   );
 
   return (
-    <BaseSelect.Root {...rootProps} items={leafItems}>
+    <BaseSelect.Root {...rootProps} items={valueItems}>
       {label != null || hint != null || errorMessage != null ? (
         <Field
           label={label}

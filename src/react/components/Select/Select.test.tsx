@@ -51,6 +51,87 @@ describe("Select", () => {
     expect(within(listbox).queryByText("Workspace mark")).toBeNull();
   });
 
+  it("shows each option's leading content in the popup and when selected", async () => {
+    const user = userEvent.setup();
+    render(
+      <Select
+        aria-label="Layout"
+        placeholder="Choose a layout"
+        items={[
+          {
+            label: "Workspace",
+            items: [
+              { value: "compact", label: "Compact", childrenStart: "C" },
+              { value: "wide", label: "Wide", childrenStart: "W" },
+              { value: "plain", label: "Plain" },
+            ],
+          },
+        ]}
+      />,
+    );
+
+    const trigger = screen.getByRole("combobox", { name: "Layout" });
+    expect(within(trigger).getByText("Choose a layout")).toBeTruthy();
+    expect(within(trigger).queryByText("C")).toBeNull();
+
+    await user.click(trigger);
+    const compact = await screen.findByRole("option", { name: "Compact" });
+    const wide = screen.getByRole("option", { name: "Wide" });
+    expect(within(compact).getByText("C").getAttribute("aria-hidden")).toBe(
+      "true",
+    );
+    expect(within(wide).getByText("W").getAttribute("aria-hidden")).toBe(
+      "true",
+    );
+    await user.click(compact);
+
+    const selectedIcon = within(trigger).getByText("C");
+    const selectedLabel = within(trigger).getByText("Compact");
+    expect(selectedIcon.getAttribute("aria-hidden")).toBe("true");
+    expect(
+      selectedIcon.compareDocumentPosition(selectedLabel) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+
+    await user.click(trigger);
+    await user.click(await screen.findByRole("option", { name: "Plain" }));
+    expect(within(trigger).getByText("Plain")).toBeTruthy();
+    expect(within(trigger).queryByText("C")).toBeNull();
+  });
+
+  it("keeps leading content with custom selected labels and preserves form values", () => {
+    render(
+      <form aria-label="Preferences">
+        <Select
+          aria-label="Layout"
+          multiple
+          name="layout"
+          value={["compact", "wide"]}
+          itemToStringLabel={(value) => `Layout: ${value}`}
+          items={[
+            { value: "compact", label: "Compact", childrenStart: "C" },
+            { value: "wide", label: "Wide", childrenStart: "W" },
+          ]}
+        />
+      </form>,
+    );
+
+    const trigger = screen.getByRole("combobox", { name: "Layout" });
+    expect(within(trigger).getByText("Layout: compact")).toBeTruthy();
+    expect(within(trigger).getByText("Layout: wide")).toBeTruthy();
+    expect(within(trigger).getByText("C").getAttribute("aria-hidden")).toBe(
+      "true",
+    );
+    expect(within(trigger).getByText("W").getAttribute("aria-hidden")).toBe(
+      "true",
+    );
+    expect(
+      new FormData(
+        screen.getByRole("form", { name: "Preferences" }) as HTMLFormElement,
+      ).getAll("layout"),
+    ).toEqual(["compact", "wide"]);
+  });
+
   it("hides the complete indicator slot without changing selection behavior", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();

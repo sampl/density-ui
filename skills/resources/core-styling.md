@@ -10,6 +10,12 @@ Use `density-ui/core` for exported contract arrays and types, `density-ui/theme`
 
 Depth selects a themed surface. Use 0 for the base, negative values for inset surfaces, and positive values for raised surfaces, within the range −2 to 2. Pass numeric React props such as `depth={-1}`, or use a DOM attribute such as `data-dn-depth="-1"`. Depth is absolute within the theme. Each nested surface selects its own level.
 
+Use `data-dn-border="border"` for a layout-neutral outline or `data-dn-border="none"` to clear it. Use logical edges such as `data-dn-border="block-end inline-start"` for one-pixel borders that participate in layout.
+
+Set `data-dn-flex="fill"` on a flex item to grow and shrink from a zero basis. A direct Density flex parent also removes its main-axis minimum. Use `data-dn-flex="fixed"` to keep the automatic flex basis without growing or shrinking.
+
+On a Density layout, use `data-dn-padding="sm"` for 0.5rem, `"md"` for 0.75rem, or `"lg"` for 1rem. Set `data-dn-padding="false"` to remove the inset. Omit the attribute for size- and theme-derived padding.
+
 Supporting text in Heading, ChatMessage, List, Toast, and Field follows its main text by one neutral contrast step: primary to secondary, secondary to tertiary, and tertiary stays tertiary. Explicit emphasis establishes a context; omitted emphasis inherits it. Supporting text does not establish another contrast context. Preserve component defaults: ChatMessage bodies, Field labels, and neutral Toasts retain primary text. Disabled List row text shares the disabled foreground, status Toast text shares the status foreground, and Field errors retain destructive color. This behavior needs no additional props or theme tokens.
 
 ESLint token rules are available at `density-ui/eslint/core`; CSS validation is at `density-ui/stylelint`. Install compatible tool peers only when using those integrations. TypeScript tool configurations also need the usual Node.js types required by ESLint/Stylelint.

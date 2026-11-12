@@ -7,6 +7,7 @@ Responsive side or bottom-sheet panels.
 ## Implementation details
 
 - Each action accepts appearance separately from emphasis.
+- Drawer triggers can use a Density Button with either a native button or a custom element. Both support keyboard activation.
 
 - The drawer slides from its screen edge with a matching backdrop fade: 200ms on entry and 150ms on exit. Dragging follows the pointer directly; reduced motion is instant.
 - The theme controls the backdrop color. Density Modern dark uses a 55% black overlay.

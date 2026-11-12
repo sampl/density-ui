@@ -1,11 +1,10 @@
 import * as React from "react";
 import type {
   DensityDepth,
-  DensityBorder,
   DensityPadding,
   DensitySize,
 } from "../../../core/index";
-import { View } from "../View/View";
+import { View, type ViewBorder } from "../View/View";
 
 export type ToolbarProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
@@ -21,7 +20,7 @@ export type ToolbarProps = Omit<
   padding?: DensityPadding;
 };
 
-export type ToolbarBorder = DensityBorder;
+export type ToolbarBorder = ViewBorder;
 export type ToolbarOrientation = "horizontal" | "vertical";
 
 const horizontalRootStyle = {

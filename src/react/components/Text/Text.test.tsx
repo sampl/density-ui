@@ -68,6 +68,49 @@ describe("Text", () => {
     ).toBe("");
   });
 
+  it("selects the theme font family for ordinary and title text", () => {
+    const styles = document.createElement("style");
+    styles.textContent = [
+      "src/core/styles/internal.css",
+      "src/react/components/Text/Text.css",
+    ]
+      .map((file) => readFileSync(file, "utf8"))
+      .join("\n");
+    document.head.append(styles);
+
+    try {
+      render(
+        <>
+          <Text>Default text</Text>
+          <Text fontFamily="mono" title>
+            Monospace title
+          </Text>
+          <Text fontFamily="default">Explicit default text</Text>
+        </>,
+      );
+
+      const defaultText = screen.getByText("Default text");
+      const monospaceTitle = screen.getByText("Monospace title");
+      const explicitDefaultText = screen.getByText("Explicit default text");
+      expect(defaultText.hasAttribute("data-dn-font-family")).toBe(false);
+      expect(getComputedStyle(defaultText).fontFamily).toBe(
+        "var(--dn-font-family)",
+      );
+      expect(monospaceTitle.getAttribute("data-dn-font-family")).toBe("mono");
+      expect(getComputedStyle(monospaceTitle).fontFamily).toBe(
+        "var(--dn-font-family-mono)",
+      );
+      expect(explicitDefaultText.getAttribute("data-dn-font-family")).toBe(
+        "default",
+      );
+      expect(getComputedStyle(explicitDefaultText).fontFamily).toBe(
+        "var(--dn-font-family)",
+      );
+    } finally {
+      styles.remove();
+    }
+  });
+
   it("marks text as a hover reveal target only when configured", () => {
     const { rerender } = render(<Text>Queued</Text>);
 
@@ -80,6 +123,37 @@ describe("Text", () => {
     expect(
       screen.getByText("Queued").getAttribute("data-dn-reveal-target"),
     ).toBe("hover");
+  });
+
+  it("changes white-space only when wrapping is explicitly configured", () => {
+    const styles = document.createElement("style");
+    styles.textContent = readFileSync(
+      "src/react/components/Text/Text.css",
+      "utf8",
+    );
+    document.head.append(styles);
+
+    try {
+      render(
+        <>
+          <Text>Inherit wrapping</Text>
+          <Text wrap={false}>Stay on one line</Text>
+          <Text wrap>Allow wrapping</Text>
+        </>,
+      );
+
+      expect(
+        screen.getByText("Inherit wrapping").hasAttribute("data-dn-text-wrap"),
+      ).toBe(false);
+      expect(
+        getComputedStyle(screen.getByText("Stay on one line")).whiteSpace,
+      ).toBe("nowrap");
+      expect(
+        getComputedStyle(screen.getByText("Allow wrapping")).whiteSpace,
+      ).toBe("normal");
+    } finally {
+      styles.remove();
+    }
   });
 
   it("preserves primitive string children for custom and text-only elements", () => {

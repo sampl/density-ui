@@ -1244,21 +1244,6 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
         },
         {
-          "name": "color",
-          "required": false,
-          "type": "\"destructive\" | \"warning\" | \"success\" | \"red\" | \"yellow\" | \"green\" | \"blue\" | \"purple\"",
-          "values": [
-            "destructive",
-            "warning",
-            "success",
-            "red",
-            "yellow",
-            "green",
-            "blue",
-            "purple"
-          ]
-        },
-        {
           "name": "emphasis",
           "required": false,
           "type": "\"primary\" | \"secondary\" | \"tertiary\"",
@@ -1622,6 +1607,11 @@
           "description": "Returns a stable unique ID used for row identity and controlled selection."
         },
         {
+          "name": "getRowProps",
+          "required": false,
+          "type": "(row: import(\"density-ui/react\").TableRow, index: number) => import(\"density-ui/react\").TableRowProps | undefined"
+        },
+        {
           "name": "hover",
           "required": false,
           "type": "boolean",
@@ -1682,6 +1672,12 @@
           "description": "Auto shows pagination when rows need more than one page. Always also shows controls for a single nonempty page. Never shows all rows in the scroll area."
         },
         { "name": "rows", "required": true, "type": "T[]" },
+        {
+          "name": "scroll",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"]
+        },
         {
           "name": "scrollbarVisibility",
           "required": false,
@@ -1879,7 +1875,12 @@
           "defaultValue": "0",
           "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
-        { "name": "items", "required": true, "type": "DropdownMenuItem[]" },
+        {
+          "name": "items",
+          "required": true,
+          "type": "DropdownMenuItem[]",
+          "description": "Action, link, and submenu rows support childrenStart for leading content and childrenEnd for trailing content."
+        },
         {
           "name": "padding",
           "required": false,
@@ -1898,7 +1899,8 @@
         {
           "name": "trigger",
           "required": true,
-          "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>"
+          "type": "React.ReactElement<unknown, string | React.JSXElementConstructor<any>>",
+          "description": "Caller-owned trigger. Place a leading icon before the label in a Density Button trigger's children."
         }
       ],
       "passthrough": { "sources": ["native"] },
@@ -3939,7 +3941,8 @@
         {
           "name": "items",
           "required": true,
-          "type": "SelectItem[] | SelectGroup[]"
+          "type": "SelectItem[] | SelectGroup[]",
+          "description": "Flat or grouped options. Set an item's childrenStart to show decorative content before its label in the popup and selected value."
         },
         { "name": "label", "required": false, "type": "React.ReactNode" },
         { "name": "placeholder", "required": false, "type": "React.ReactNode" },
@@ -4177,6 +4180,14 @@
           "values": ["primary", "secondary"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
+        {
+          "name": "fontFamily",
+          "required": false,
+          "type": "\"default\" | \"mono\"",
+          "values": ["default", "mono"],
+          "description": "Selects the theme's default or monospace font for the value. Takes precedence over monospace.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-font-family" }
+        },
         { "name": "label", "required": false, "type": "string" },
         {
           "name": "monospace",
@@ -4184,6 +4195,7 @@
           "type": "boolean",
           "values": ["false", "true"],
           "defaultValue": "false",
+          "description": "Selects the monospace font for the value when fontFamily is omitted.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-font-family" }
         },
         {
@@ -4307,7 +4319,12 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-cell-padding" }
         },
         { "name": "className", "required": false, "type": "string" },
-        { "name": "columns", "required": true, "type": "TableColumn[]" },
+        {
+          "name": "columns",
+          "required": true,
+          "type": "TableColumn[]",
+          "description": "Defines the column header and row key. Set rowHeader to render native row headers for that column's body cells."
+        },
         {
           "name": "dividers",
           "required": false,
@@ -4327,6 +4344,12 @@
           "name": "getRowColor",
           "required": false,
           "type": "(row: TableRow, index: number) => DensityColor | undefined"
+        },
+        {
+          "name": "getRowProps",
+          "required": false,
+          "type": "(row: TableRow, index: number) => TableRowProps | undefined",
+          "description": "Adds attributes and handlers to the native body row. Returned props take precedence over generated row attributes."
         },
         {
           "name": "hover",
@@ -4351,6 +4374,15 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         { "name": "rows", "required": true, "type": "TableRow[]" },
+        {
+          "name": "scroll",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "true",
+          "description": "Uses a dedicated scroll area with sticky column headers by default. Set false to scroll the whole table in a surrounding container.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-table-scroll" }
+        },
         {
           "name": "scrollbarVisibility",
           "required": false,
@@ -4389,6 +4421,11 @@
           "description": "Adds raw-value sorting, controlled row selection, automatic page sizing, pagination, and shared loading, empty, and error states."
         }
       ]
+    },
+    {
+      "name": "TableRow",
+      "props": [],
+      "passthrough": { "sources": ["native"] }
     },
     {
       "name": "Tabs",
@@ -4547,6 +4584,14 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
         },
         {
+          "name": "fontFamily",
+          "required": false,
+          "type": "\"default\" | \"mono\"",
+          "values": ["default", "mono"],
+          "description": "Selects the theme's default or monospace font family.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-font-family" }
+        },
+        {
           "name": "hoverVisibility",
           "required": false,
           "type": "\"always\" | \"hover\" | \"not-hover\"",
@@ -4568,6 +4613,14 @@
           "values": ["false", "true"],
           "defaultValue": "false",
           "renderedAs": { "kind": "attribute", "name": "data-dn-text-title" }
+        },
+        {
+          "name": "wrap",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Keeps text on one line when false and restores normal wrapping when true. Omit to inherit white-space behavior.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-text-wrap" }
         }
       ],
       "passthrough": { "sources": ["native"] },
@@ -4838,8 +4891,7 @@
         {
           "name": "border",
           "required": false,
-          "type": "\"none\" | \"border\"",
-          "values": ["none", "border"],
+          "type": "ViewBorder",
           "defaultValue": "\"none\"",
           "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
         },
@@ -5058,8 +5110,7 @@
         {
           "name": "border",
           "required": false,
-          "type": "\"none\" | \"border\"",
-          "values": ["none", "border"],
+          "type": "ViewBorder",
           "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
         },
         {
@@ -5101,6 +5152,14 @@
           "required": false,
           "type": "import(\"density-ui/react\").EmptyAndErrorStatePresentationProps",
           "description": "Replaces all children and other states with the shared ErrorState and optional destructive action."
+        },
+        {
+          "name": "flex",
+          "required": false,
+          "type": "\"fill\" | \"fixed\"",
+          "values": ["fill", "fixed"],
+          "description": "Sizes this View in a flex parent. Fill grows and shrinks from a zero basis and removes the main-axis minimum under a Density flex parent. Fixed keeps the automatic basis without growing or shrinking.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-flex" }
         },
         {
           "name": "gap",
@@ -5158,10 +5217,30 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
+          "type": "ViewPadding",
+          "values": ["false", "true", "sm", "md", "lg"],
           "defaultValue": "true",
+          "description": "Uses a size- and theme-derived inset by default. Set false to remove it, or sm, md, or lg for fixed insets of 0.5rem, 0.75rem, or 1rem.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
+        },
+        {
+          "name": "radius",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\" | \"full\"",
+          "values": [
+            "2xs",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xl",
+            "3xl",
+            "none",
+            "full"
+          ],
+          "description": "Rounds the surface using a theme radius. Omit to leave the radius alone.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
         },
         {
           "name": "scroll",
@@ -5800,7 +5879,19 @@
     {
       "code": "function-or-object-prop",
       "component": "Table",
+      "prop": "getRowProps",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Table",
       "prop": "isRowActive",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "DataTable",
+      "prop": "getRowProps",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     },
     {

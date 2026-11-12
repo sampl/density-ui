@@ -5,7 +5,6 @@
 
 .protolang-titlebar {
   min-block-size: 2.5rem;
-  border-block-end: 1px solid var(--dn-color-border);
 }
 
 .protolang-toolbar-status {
@@ -15,7 +14,6 @@
 
 .protolang-toolbar-pair {
   max-inline-size: max-content;
-  flex: none;
 }
 
 .protolang-link svg,
@@ -28,13 +26,10 @@
 .protolang-workspace {
   grid-template-columns: 10.25rem minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
-  flex: 1;
-  min-block-size: 0;
 }
 
 .protolang-sidebar {
   overflow: auto;
-  border-inline-end: 1px solid var(--dn-color-border);
 }
 
 .protolang-flag {
@@ -45,7 +40,6 @@
 }
 
 .protolang-kicker {
-  font-family: var(--dn-font-family-mono);
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
@@ -70,7 +64,6 @@
 .protolang-sidebar-footer {
   margin-block-start: auto;
   padding-block-start: 0.75rem;
-  border-block-start: 1px solid var(--dn-color-border);
 }
 
 .protolang-main .dn-base-ui-scroll-area-viewport {
@@ -86,11 +79,6 @@
   justify-self: end;
 }
 
-.protolang-intro h1,
-.protolang-panel-title h2 {
-  margin: 0;
-}
-
 .protolang-columns {
   grid-template-columns: minmax(0, 1fr) minmax(12.5rem, 26%);
 }
@@ -103,7 +91,6 @@
 .protolang-panel {
   min-inline-size: 0;
   border: 1px solid var(--dn-color-border);
-  border-radius: var(--dn-radius-sm);
 }
 
 .protolang-panel-title {
@@ -127,27 +114,9 @@
   margin-block-start: auto;
 }
 
-.protolang-vocab-table-scroll {
-  overflow-x: auto;
-}
-
-.protolang-vocab-table {
-  border-collapse: collapse;
-  inline-size: 100%;
-}
-
-.protolang-vocab-table th {
-  text-align: start;
-  font-weight: inherit;
-  white-space: nowrap;
-}
-
-.protolang-vocab-table td {
-  border-block-start: 1px solid var(--dn-color-border);
-}
-
 .protolang-vocab-table :is(th, td) {
   padding: 0.28rem 0.35rem;
+  text-align: start;
 }
 
 .protolang-vocab-table :is(th, td):first-child {
@@ -156,10 +125,6 @@
 
 .protolang-vocab-table :is(th, td):last-child {
   padding-inline-end: 0;
-}
-
-.protolang-vocab-table th:nth-child(3) {
-  white-space: normal;
 }
 
 .protolang-spark {
@@ -174,7 +139,6 @@
 
 .protolang-review-card {
   min-block-size: 5.1rem;
-  border-radius: var(--dn-radius-sm);
   background-image: linear-gradient(
     145deg,
     color-mix(in srgb, var(--dn-color-chart-series-3) 12%, transparent),
@@ -207,7 +171,6 @@
 }
 
 .protolang-status {
-  border-block-start: 1px solid var(--dn-color-border);
   padding: 0.2rem var(--dn-size-current-gap);
 }
 

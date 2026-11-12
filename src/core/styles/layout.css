@@ -27,6 +27,28 @@
   flex-wrap: wrap;
 }
 
+:where([data-dn-flex="fill"]) {
+  flex: 1 1 0;
+}
+
+:where([data-dn-flex="fixed"]) {
+  flex: 0 0 auto;
+}
+
+:where(
+  [data-dn-layout="flex"][data-dn-orientation="horizontal"]
+    > [data-dn-flex="fill"]
+) {
+  min-inline-size: 0;
+}
+
+:where(
+  [data-dn-layout="flex"][data-dn-orientation="vertical"]
+    > [data-dn-flex="fill"]
+) {
+  min-block-size: 0;
+}
+
 :where([data-dn-layout][data-dn-justify="start"]) {
   justify-content: flex-start;
 }
@@ -83,4 +105,16 @@
 
 :where([data-dn-layout][data-dn-padding="false"]) {
   padding: 0;
+}
+
+:where([data-dn-layout][data-dn-padding="sm"]) {
+  padding: 0.5rem;
+}
+
+:where([data-dn-layout][data-dn-padding="md"]) {
+  padding: 0.75rem;
+}
+
+:where([data-dn-layout][data-dn-padding="lg"]) {
+  padding: 1rem;
 }
