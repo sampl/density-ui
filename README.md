@@ -164,7 +164,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - Components inherit core debug foregrounds. When component-owned text, icons, lines, or other anatomy set their own colors, add local debug styles where needed using `--dn-color-debug`. Use outlines for new perimeter highlights so layout stays stable.
 - Rebuild the package before checking visual debug mode in the gallery. Toggle it on and off for the default without explicit size or emphasis and for supported variants, including disabled states and portalled content.
 - Component API metadata combines compiler-proven props with editorial runtime annotations and related-component guidance. Relationships have separately written descriptions in each direction and ship through `density-ui/react/component-api`; the website uses the same data for See also bullets in Docs and Related preview tabs. Regenerate metadata explicitly with `pnpm generate:component-api`; builds check freshness without rewriting it.
-- Repository-maintainer skills stay outside the package file allowlist. The root `skills/` directory contains the one consumer skill.
+- The bundled consumer skill in `skills/` guides installation, component use, styling, themes, UI review, and upgrades in downstream projects. For the checkout-only maintainer QA skill and local verification commands, see `DEVELOPERS.md` in the repository.
 
 ```sh
 pnpm install
@@ -181,7 +181,9 @@ pnpm test:package
 ```
 
 - Authored Node/ESM scripts and configuration use `.mjs`; generated library ESM uses `.js` under `type: module`. UI and application source use TypeScript.
-- Vitest tests run through `pnpm test`; `pnpm check` keeps executable validation separate.
+- Repository tests cover components and interactions, Core styling and lint rules, theme contracts, and development tooling. Vitest runs through `pnpm test`; `pnpm check` verifies repository contracts separately.
+- Package acceptance checks install the actual archive into clean consumer projects and exercise representative behavior in Chromium. Maintainers also use the local previews for targeted browser and accessibility reviews.
+- The [AI evals](evals/README.md) measure how well agents build downstream interfaces from Density's public tools and documentation. Maintainers run them on demand.
 - GitHub Actions validates pull requests to `main` and pushes to `main`, including package installation checks. The intended branch policy requires the `CI` check to pass before merging.
 - Cloudflare publishes the documentation website on merges to `main`; GitHub Actions does not manage that deployment.
 
@@ -204,7 +206,7 @@ pnpm test:package
 
 ## Verification and size baselines
 
-- The verification suite includes 554 repository tests, supporting production builds, and isolated core/React 18.2/19.3 consumers. Detailed results and the exact checksum belong in the adjacent release records.
+- Release verification includes repository tests, supporting production builds, and isolated Core and React 18.2/19.3 consumers. Detailed results and the exact checksum belong in the adjacent release records.
 - Size comparison points for `0.1.2`: 108,417-byte archive; 207,341-byte core CSS; 75,228-byte React CSS; 137-byte representative core JS; and Button bundles including React/Base UI of 91,945 bytes on React 18.2 and 70,100 bytes on React 19.3. These are comparison points, not budgets; investigate unexplained growth before setting one.
 
 ## TODO

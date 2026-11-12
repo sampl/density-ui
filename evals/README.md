@@ -19,6 +19,8 @@ Two public contexts are available:
 
 ## Development
 
+Run AI evals on demand to measure downstream agent use of Density's public tools. The fixed desktop screenshot supports visual review. For browser interaction checks and maintainer code review, see [Developing Density UI](../DEVELOPERS.md).
+
 Install workspace dependencies and build the root Density package before running an evaluation. The scaffold depends on its compiled public workspace exports, and the public context uses the single bundled consumer skill. Keep source policy, usage detection, documentation snapshots, and generated manifests aligned with those public entrypoints.
 
 Run one prompt with explicit generator and reviewer commands:
@@ -68,7 +70,7 @@ pnpm --filter evals test
 pnpm --filter evals check
 ```
 
-`check` validates the committed evaluation contracts, including prompt metadata and the six-development/two-held-out v1 split. `test` covers the runner, contracts, policy checks, gallery, demo, documentation snapshots, and local adapters. The workspace scaffold and local adapters are diagnostic evaluation tools; they do not replace the root package acceptance test that installs the actual archive into clean consumers outside the checkout.
+`check` validates the committed evaluation contracts, including prompt metadata and the six-development/two-held-out v1 split. `test` covers the runner, contracts, policy checks, gallery, demo, documentation snapshots, and local adapters. CI runs these checks through root validation. The workspace scaffold and local adapters support evaluation diagnostics. Package acceptance separately installs the actual archive into clean consumers outside the checkout.
 
 ## Notes
 
