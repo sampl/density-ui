@@ -49,6 +49,7 @@ const otherExamples = examples.filter(
         allowToggleDebugMode
         allowToggleColorMode
         allowThemePicker
+        inspectHref={`/examples/${example.id}/inspect/`}
         copyCodeHref="/contact/"
       >
         <ExampleRenderer id={example.id} hydrate />

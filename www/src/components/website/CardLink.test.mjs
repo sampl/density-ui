@@ -1,0 +1,28 @@
+import { readFileSync } from "node:fs";
+import { expect, test } from "vitest";
+
+const card = readFileSync(new URL("./CardLink.astro", import.meta.url), "utf8");
+
+test("full-app cards hide the arrow and round the preview", () => {
+  expect(card).toMatch(/example && "example-card-app"/);
+  expect(card).toMatch(/!example && icon !== false/);
+  expect(card).toMatch(
+    /\.example-card-app \.example-card-media\s*\{[^}]*border-radius: 8px;/,
+  );
+});
+
+test("hovering anywhere on a full-app card reveals its preview overlay", () => {
+  expect(card).toMatch(/previewHref=\{cardHref\}/);
+  expect(card).toMatch(
+    /\.example-card-app:hover :global\(\.component-example-preview-link\)[^{]*\{\s*opacity: 1;/,
+  );
+});
+
+test("full-app card captions use margin and lift on card hover", () => {
+  expect(card).toMatch(
+    /\.example-card-app \.example-card-link\s*\{[^}]*margin-top:[^;]+;\s*padding: 0;/,
+  );
+  expect(card).toMatch(
+    /\.example-card-app:hover \.example-card-link > \*\s*\{[^}]*transform: translateY\(-/,
+  );
+});

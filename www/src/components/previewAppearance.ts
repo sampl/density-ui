@@ -32,7 +32,7 @@ export function initializePreviewAppearance(shell: HTMLElement) {
     button.disabled = !supportsDark;
     button.setAttribute("aria-pressed", String(isDark));
     button.setAttribute("aria-label", supportsDark ? action : "Dark mode");
-    button.title = supportsDark ? action : explanation;
+    button.dataset.exampleTooltip = supportsDark ? action : explanation;
     const label = button.querySelector("[data-dn-color-mode-toggle-label]");
     if (label)
       label.textContent = !supportsDark || isDark ? "Dark mode" : "Light mode";

@@ -1,0 +1,56 @@
+---
+import "density-ui/core.css";
+import "density-ui/themes.css";
+import "density-ui/react.css";
+import "@/styles/global.css";
+
+import { densityThemes } from "density-ui/theme";
+import ExampleRenderer from "@/components/website/ExampleRenderer.astro";
+import { examples, getExampleById } from "@/examples";
+
+export function getStaticPaths() {
+  return examples.map((example) => ({ params: { id: example.id } }));
+}
+
+const { id } = Astro.params;
+const example = id ? getExampleById(id) : undefined;
+if (!example) {
+  return Astro.redirect("/examples/");
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Magnified example</title>
+  </head>
+  <body>
+    <div class="inspection-plane" data-preview-inspection-plane>
+      <div
+        data-preview-inspection-render
+        data-dn-theme={densityThemes[0]?.id}
+        data-dn-color-mode="dark"
+      >
+        <ExampleRenderer id={example.id} hydrate />
+      </div>
+    </div>
+  </body>
+</html>
+
+<style>
+  html,
+  body {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  .inspection-plane {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+</style>

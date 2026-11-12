@@ -12,13 +12,15 @@ import Section from "./Section.astro";
   .example-canvas {
     margin-block-start: 32px;
     border-block: 1px solid var(--border);
-    background-color: color-mix(in srgb, var(--background), black 1%);
+    background-color: color-mix(in srgb, var(--background), black 5%);
+    /* Dot pattern temporarily hidden.
     background-image: radial-gradient(
       circle,
       color-mix(in srgb, var(--border) 92.5%, var(--text)) 1px,
       transparent 1.25px
     );
     background-size: 16px 16px;
+    */
   }
 
   :global(html[data-site-color-mode="dark"]) .example-canvas {

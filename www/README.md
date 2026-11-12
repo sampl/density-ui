@@ -28,7 +28,7 @@ It is not the internal component-preview dashboard.
 
 ## Pages
 
-- **Homepage** (`/`) points to the interactive Trading terminal showcase with a reusable arrow and label. The Trading terminal also appears as a regular card in the example grid. The showcase omits debug and light/dark toggles.
+- **Homepage** (`/`) points to the interactive Trading terminal showcase with a reusable arrow and label. The Trading terminal also appears as a regular card in the example grid. The showcase has an always-on loupe and omits the Inspect, debug, and light/dark toggles.
 - **Contact** (`/contact/`) is the contact page.
 - **Pricing** (`/pricing/`) has Open source, Startup, and Enterprise tiers kept in sync with the Density presentations, plus an FAQ section built with `FaqAccordion` (`src/components/website/FaqAccordion.tsx`), a marketing-styled accordion built directly on `@base-ui/react` rather than the `density-ui/react` package's dense-UI `Accordion`.
 - **Examples** (`/examples/`) lists compact IDE, trading terminal, AI chat, metrics dashboard, and Kanban board patterns. The index uses large application demos without debug or light/dark toggles.
@@ -93,15 +93,16 @@ It is not the internal component-preview dashboard.
 - Shared example previews can optionally set a minimum content width.
 - Demos with a minimum content width scale down uniformly below it. Pointer interactions are controlled per preview.
 - Full-app detail pages use a 16:9 frame and scale the complete app to fit on narrow screens, using the same minimum layout width as the homepage and cards. The Trading terminal docs embed grows with its content.
-- On example detail pages, a full-width dotted surface holds the toolbar, interactive app, and caption. Its contents align with the title and the sections below.
-- Linked, non-interactive previews fade in the same dark overlay in both website modes, with a centered eye-icon Preview link on hover or keyboard focus. Card shadows fade in and out on hover. These changes are instant with reduced motion enabled.
+- On example detail pages, a full-width surface holds the toolbar, interactive app, and caption. Its contents align with the title and the sections below.
+- Full-app example cards round the preview and place the title and description below it on the page background. Hovering anywhere on the card lifts the text slightly and reveals the dark Preview overlay in both website modes. The overlay also appears when its link receives keyboard focus. With reduced motion enabled, the overlay appears instantly and the text stays in place.
 - Component docs use a full-width, generously padded neutral `data-dn-depth="0"` surface without an extra layout surface around each component.
 - The component catalog uses the same surface in a compact centered layout.
 - Non-doc previews opt out with `showSurface={false}`.
 - The homepage showcase and example cards own their 16:9 frames. Every full-app showcase fills its virtual frame before scaling, so the site can size and clip the display independently.
 - Docs examples and individual example pages include debug and light/dark toggles; the debug control turns Density CSS diagnostics on for the page, while the color control affects only its preview.
+- Full-app example detail pages include an Inspect toggle that starts off. The circular loupe follows the pointer and shows a separately rendered, enlarged view of the example in its original state.
 - The website appearance setting leaves examples in their own color mode. Example appearance controls continue to work independently.
-- Preview toolbar controls share a consistent height, with space before the demo. Debug and color mode form a joined pair. The native theme picker shows a palette icon and an inset chevron. Individual example pages have a primary “Copy code” link with a copy icon in the toolbar. It currently opens Contact.
+- Preview toolbar controls share a consistent height, with space before the demo. Each control shows its tooltip immediately on hover or keyboard focus. Debug and color mode form a joined pair. The native theme picker shows a palette icon and an inset chevron. Individual example pages have a primary “Copy code” link with a copy icon in the toolbar. It currently opens Contact.
 - Individual example pages show comparable product names as plain text below the caption, prefixed with “Compare to:”. The names come from the shared example descriptions and render in the initial HTML; cards omit this line.
 - The Planting console detail page identifies its generated stills and credits the rear camera photo with source and license links. The Mars rover detail page credits its five archived images and links to their sources.
 - Component docs examples keep their natural size.

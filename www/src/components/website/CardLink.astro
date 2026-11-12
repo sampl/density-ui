@@ -40,7 +40,13 @@ if (!cardHref || !cardTitle) {
 }
 ---
 
-<article class:list={["example-card", hasMedia && "example-card-with-media"]}>
+<article
+  class:list={[
+    "example-card",
+    hasMedia && "example-card-with-media",
+    example && "example-card-app",
+  ]}
+>
   {
     hasMedia && (
       <div class="example-card-media">
@@ -87,7 +93,7 @@ if (!cardHref || !cardTitle) {
     <span class="example-card-title-row">
       <span class="example-card-title">{cardTitle}</span>
       {
-        icon !== false && (
+        !example && icon !== false && (
           <span class="example-card-icon" aria-hidden="true">
             {icon ?? "↗"}
           </span>
@@ -106,6 +112,9 @@ if (!cardHref || !cardTitle) {
     position: relative;
     color: inherit;
     text-decoration: none;
+  }
+
+  .example-card:not(.example-card-app) {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -116,7 +125,7 @@ if (!cardHref || !cardTitle) {
       transform 120ms ease;
   }
 
-  .example-card:hover {
+  .example-card:not(.example-card-app):hover {
     border-color: var(--border-hover);
     box-shadow: 0 8px 24px rgb(0 0 0 / 6%);
     /* transform: translateY(-1px); */
@@ -128,7 +137,7 @@ if (!cardHref || !cardTitle) {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .example-card {
+    .example-card:not(.example-card-app) {
       transition: none;
     }
   }
@@ -141,6 +150,16 @@ if (!cardHref || !cardTitle) {
     overflow: hidden;
     background: var(--surface-muted);
     border-bottom: 1px solid var(--border);
+  }
+
+  .example-card-app .example-card-media {
+    border-bottom: 0;
+    border-radius: 8px;
+  }
+
+  .example-card-app:hover :global(.component-example-preview-link),
+  .example-card-app:hover :global(.component-example-preview-button) {
+    opacity: 1;
   }
 
   .example-card-media :global(.component-example-preview) {
@@ -177,6 +196,21 @@ if (!cardHref || !cardTitle) {
     padding-top: 14px;
   }
 
+  .example-card-app .example-card-link {
+    margin-top: 14px;
+    padding: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .example-card-app .example-card-link > * {
+      transition: transform 120ms ease;
+    }
+
+    .example-card-app:hover .example-card-link > * {
+      transform: translateY(-3px);
+    }
+  }
+
   .example-card-title-row {
     display: flex;
     align-items: flex-start;
@@ -196,6 +230,10 @@ if (!cardHref || !cardTitle) {
     line-height: 1.25;
   }
 
+  .example-card-app .example-card-title {
+    font-size: var(--text-size-md);
+  }
+
   .example-card-icon {
     flex: 0 0 auto;
     color: var(--text-muted);
@@ -207,5 +245,9 @@ if (!cardHref || !cardTitle) {
     color: var(--text-muted);
     font-size: var(--text-size-sm);
     line-height: 1.5;
+  }
+
+  .example-card-app .example-card-text {
+    color: var(--muted);
   }
 </style>

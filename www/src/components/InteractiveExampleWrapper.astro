@@ -7,6 +7,7 @@ import {
   Moon,
   Palette,
   Sun,
+  ZoomIn,
 } from "lucide-react";
 import { densityThemes } from "density-ui/theme";
 
@@ -18,6 +19,8 @@ interface Props {
   allowToggleDebugMode?: boolean;
   allowToggleColorMode?: boolean;
   allowThemePicker?: boolean;
+  inspectHref?: string;
+  hideInspectToggle?: boolean;
   copyCodeHref?: string;
   colorMode?: "light" | "dark";
   presentation?: "default" | "thumbnail" | "catalog";
@@ -32,6 +35,8 @@ const {
   allowToggleDebugMode = false,
   allowToggleColorMode = false,
   allowThemePicker = false,
+  inspectHref,
+  hideInspectToggle = false,
   copyCodeHref,
   colorMode,
   presentation = "default",
@@ -52,6 +57,7 @@ const isCatalog = presentation === "catalog";
     (allowToggleDebugMode ||
       allowToggleColorMode ||
       allowThemePicker ||
+      (inspectHref && !hideInspectToggle) ||
       copyCodeHref) && (
       <div class="component-example-toolbar">
         {(allowToggleDebugMode || allowToggleColorMode) && (
@@ -63,7 +69,7 @@ const isCatalog = presentation === "catalog";
                 data-dn-debug-toggle
                 aria-pressed="false"
                 aria-label="Turn debug on"
-                title="Turn debug on"
+                data-example-tooltip="Turn debug on"
               >
                 <Binoculars aria-hidden="true" size={16} strokeWidth={2} />
                 <span
@@ -81,7 +87,7 @@ const isCatalog = presentation === "catalog";
                 data-dn-color-mode-toggle
                 aria-pressed="true"
                 aria-label="Switch to light mode"
-                title="Switch to light mode"
+                data-example-tooltip="Switch to light mode"
               >
                 <Moon
                   aria-hidden="true"
@@ -109,7 +115,10 @@ const isCatalog = presentation === "catalog";
           <span data-dn-color-mode-hint hidden />
         )}
         {allowThemePicker && (
-          <div class="component-example-theme-picker">
+          <div
+            class="component-example-theme-picker"
+            data-example-tooltip="Select theme"
+          >
             <select
               class="component-example-control"
               data-dn-theme-picker
@@ -131,8 +140,26 @@ const isCatalog = presentation === "catalog";
             />
           </div>
         )}
+        {inspectHref && !hideInspectToggle && (
+          <button
+            type="button"
+            class="component-example-control"
+            data-preview-inspect
+            aria-pressed="false"
+            aria-label="Inspect example"
+            data-example-tooltip="Inspect example"
+          >
+            <ZoomIn aria-hidden="true" size={16} strokeWidth={2} />
+            <span>Inspect</span>
+          </button>
+        )}
         {copyCodeHref && (
-          <a class="www-button component-example-copy-link" href={copyCodeHref}>
+          <a
+            class="www-button component-example-copy-link"
+            href={copyCodeHref}
+            aria-label="Copy code"
+            data-example-tooltip="Copy code"
+          >
             <Copy size={16} aria-hidden="true" />
             <span>Copy code</span>
           </a>
@@ -163,6 +190,7 @@ const isCatalog = presentation === "catalog";
     data-disable-interactions={disableInteractions ? "true" : undefined}
     data-dn-color-mode-preview
     data-dn-theme-preview
+    data-preview-loupe-source={inspectHref ? "" : undefined}
     data-dn-theme={allowThemePicker ? densityThemes[0]?.id : undefined}
     data-dn-color-mode={colorMode ?? (allowToggleColorMode ? "dark" : "light")}
     data-dn-depth={showSurface ? "0" : undefined}
@@ -179,6 +207,19 @@ const isCatalog = presentation === "catalog";
     }
   </div>
   {
+    inspectHref && (
+      <div class="component-example-loupe" data-preview-loupe aria-hidden="true" inert>
+        <iframe
+          class="component-example-loupe-frame"
+          data-preview-loupe-content
+          data-src={inspectHref}
+          title="Magnified example"
+          tabindex="-1"
+        />
+      </div>
+    )
+  }
+  {
     previewHref && (
       <a class="component-example-preview-link" href={previewHref}>
         <span class="component-example-preview-button">
@@ -192,6 +233,7 @@ const isCatalog = presentation === "catalog";
 
 <script>
   import { initializePreviewAppearance } from "./previewAppearance";
+  import { initializePreviewLoupe } from "./previewLoupe";
   import {
     getDensityDebugMode,
     setDensityDebugMode,
@@ -209,14 +251,9 @@ const isCatalog = presentation === "catalog";
 
     for (const button of debugToggleButtons) {
       button.setAttribute("aria-pressed", String(enabled));
-      button.setAttribute(
-        "aria-label",
-        enabled ? "Turn debug off" : "Turn debug on",
-      );
-      button.setAttribute(
-        "title",
-        enabled ? "Turn debug off" : "Turn debug on",
-      );
+      const action = enabled ? "Turn debug off" : "Turn debug on";
+      button.setAttribute("aria-label", action);
+      button.dataset.exampleTooltip = action;
       const label = button.querySelector("[data-dn-debug-toggle-label]");
       if (label) {
         label.textContent = enabled ? "Debug on" : "Debug off";
@@ -240,6 +277,7 @@ const isCatalog = presentation === "catalog";
     ".component-example-shell",
   )) {
     initializePreviewAppearance(shell);
+    initializePreviewLoupe(shell);
   }
 
   const scaledExampleWrappers = document.querySelectorAll<HTMLElement>(
@@ -298,6 +336,65 @@ const isCatalog = presentation === "catalog";
 <style>
   .component-example-shell {
     margin: 0 0 24px;
+  }
+
+  .component-example-loupe {
+    position: fixed;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    width: 288px;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--background);
+    box-shadow:
+      0 24px 56px 10px rgb(0 0 0 / 55%),
+      0 8px 20px rgb(0 0 0 / 40%),
+      0 0 0 1px rgb(0 0 0 / 45%);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 140ms ease, visibility 0s linear 140ms;
+  }
+
+  .component-example-loupe::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 46%),
+      inset 0 0 0 3px rgb(255 255 255 / 10%),
+      inset 0 2px 3px rgb(255 255 255 / 24%);
+    background: linear-gradient(
+      145deg,
+      rgb(255 255 255 / 8%),
+      transparent 40%,
+      transparent 80%,
+      rgb(255 255 255 / 4%)
+    );
+    pointer-events: none;
+  }
+
+  .component-example-loupe[data-preview-loupe-visible] {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .component-example-loupe-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .component-example-loupe {
+      transition: none;
+    }
   }
 
   .component-example-shell-preview {
@@ -459,6 +556,47 @@ const isCatalog = presentation === "catalog";
 
   .component-example-control[aria-pressed="true"] {
     color: var(--text);
+  }
+
+  .component-example-control[data-preview-inspect][aria-pressed="true"] {
+    color: var(--surface);
+    background: var(--text);
+    border-color: var(--text);
+  }
+
+  [data-example-tooltip] {
+    position: relative;
+  }
+
+  [data-example-tooltip]::after {
+    content: attr(data-example-tooltip) / "";
+    position: absolute;
+    z-index: 3;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    width: max-content;
+    max-width: min(240px, 90vw);
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: var(--surface);
+    background: var(--text);
+    font-size: var(--text-size-xs);
+    line-height: 1.4;
+    text-align: center;
+    translate: -50%;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  [data-example-tooltip]:focus-visible::after,
+  [data-example-tooltip]:has(> select:focus-visible)::after {
+    visibility: visible;
+  }
+
+  @media (any-hover: hover) {
+    [data-example-tooltip]:hover::after {
+      visibility: visible;
+    }
   }
 
   .component-example-color-mode-toggle[aria-pressed="true"]

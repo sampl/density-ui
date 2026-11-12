@@ -7,7 +7,7 @@ test("the example canvas contains the interactive preview and its complete capti
   const canvas = page.match(/<ExampleCanvas>([\s\S]*?)<\/ExampleCanvas>/)?.[1];
 
   expect(canvas).toMatch(
-    /<InteractiveExampleWrapper\b[^>]*>\s*<ExampleRenderer\b[^>]*\bhydrate\b[\s\S]*?<\/InteractiveExampleWrapper>/,
+    /<InteractiveExampleWrapper\b[^>]*\binspectHref=[^>]*>\s*<ExampleRenderer\b[^>]*\bhydrate\b[\s\S]*?<\/InteractiveExampleWrapper>/,
   );
   expect(canvas).toContain("{example.explanation}");
   expect(canvas).toContain("example.comparators");

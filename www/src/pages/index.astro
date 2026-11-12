@@ -72,6 +72,8 @@ const homepageExamples = examples.filter(
           showSurface={false}
           colorMode="dark"
           frame="fixed"
+          inspectHref={`/examples/${showcaseId}/inspect/`}
+          hideInspectToggle
         >
           <ExampleRenderer id={showcaseId} hydrate />
         </InteractiveExampleWrapper>

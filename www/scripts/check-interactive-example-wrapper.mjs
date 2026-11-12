@@ -169,6 +169,11 @@ expectMatch(
   "sets the hero frame ratio in site CSS",
 );
 expectMatch(homepage, fullAppPreview, "includes the homepage full-app demo");
+expectMatch(
+  homepage,
+  /inspectHref=\{`\/examples\/\$\{showcaseId\}\/inspect\/`\}\s+hideInspectToggle/,
+  "enables inspection on the homepage showcase without adding a toggle",
+);
 expectNoMatch(
   homepage.match(fullAppPreview)?.[0] ?? "",
   /\b(?:disableInteractions|previewHref)\b/,

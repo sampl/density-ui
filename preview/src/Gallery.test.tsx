@@ -2059,7 +2059,7 @@ describe("Gallery", () => {
     const sidebar = screen.getByLabelText("Components");
     const preview = screen.getByLabelText("Component preview");
     expect(sidebar.getAttribute("data-dn-depth")).toBe("-1");
-    expect(sidebar.style.flex).toBe("");
+    expect(sidebar.style.flex).toBe("0 0 auto");
     expect(sidebar.style.width).toBe("fit-content");
     expect(sidebar.style.height).toBe("100%");
     expect(sidebar.style.position).toBe("sticky");

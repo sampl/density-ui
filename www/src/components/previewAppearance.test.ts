@@ -32,6 +32,9 @@ test("light-only selection normalizes mode and disables dark until another theme
   expect(toggle.getAttribute("aria-pressed")).toBe("false");
   expect(hint.hidden).toBe(false);
   expect(hint.textContent).toBe("Redmond 95 supports light mode only.");
+  expect(toggle.dataset.exampleTooltip).toBe(
+    "Redmond 95 supports light mode only.",
+  );
   toggle.click();
   expect(preview.dataset.dnColorMode).toBe("light");
   theme.value = "density-modern";
