@@ -6,6 +6,7 @@ import { contrastRatio } from "./contrast.mjs";
 import {
   densityDerivedPaletteVariableNames,
   densityPaletteHues,
+  densitySemanticHues,
 } from "./palette.mjs";
 import {
   densityDepthStripeVariableNames,
@@ -16,6 +17,10 @@ const variables = new Map(
   densityThemeVariables.map((variable) => [variable.name, variable]),
 );
 const derivedPaletteVariables = new Set(densityDerivedPaletteVariableNames);
+const depthStripeVariables = new Set(densityDepthStripeVariableNames);
+const semanticVariables = Object.keys(densitySemanticHues).map((role) =>
+  variables.get(`--dn-color-${role}`),
+);
 const namedClickableVariable = new RegExp(
   `^--dn-color-clickable-(?:${densityPaletteHues.join("|")})-`,
 );
@@ -259,7 +264,8 @@ export const validateTheme = (source, options = {}) => {
     for (const record of themeRecords) {
       if (
         !record.name.startsWith("--dn-") ||
-        variables.has(record.name) ||
+        (variables.has(record.name) &&
+          !depthStripeVariables.has(record.name)) ||
         seenDeclarations.has(record.node)
       )
         continue;
@@ -270,7 +276,7 @@ export const validateTheme = (source, options = {}) => {
         variables: [record.name],
         location: locationOf(record.node, options.from),
       };
-      if (densityDepthStripeVariableNames.includes(record.name)) {
+      if (depthStripeVariables.has(record.name)) {
         if (
           record.value.trim().toLowerCase() !== "initial" &&
           !readDepthColorReference(record.value)
@@ -327,8 +333,16 @@ export const validateTheme = (source, options = {}) => {
           declarations.set(record.name, record);
       }
       const details = { theme: id, appearance };
-      const resolve = resolveReferences(declarations);
+      // Core defines the semantic properties even when the theme omits them.
+      const effectiveDeclarations = new Map(declarations);
+      for (const { name, fallbackTo } of semanticVariables) {
+        if (!declarations.has(name)) {
+          effectiveDeclarations.set(name, { value: `var(${fallbackTo})` });
+        }
+      }
+      const resolve = resolveReferences(effectiveDeclarations);
       const colors = new Map();
+      const omittedOverrides = [];
       for (const variable of densityThemeVariables) {
         const name = variable.name;
         const declaration = declarations.get(name);
@@ -338,9 +352,11 @@ export const validateTheme = (source, options = {}) => {
           location: locationOf(declaration?.node, options.from),
         };
         if (!declaration) {
-          add("missing-variable", `Missing ${name}.`, diagnostic);
+          if (variable.fallbackTo) omittedOverrides.push(variable);
+          else add("missing-variable", `Missing ${name}.`, diagnostic);
           continue;
         }
+        if (depthStripeVariables.has(name)) continue;
         let value;
         try {
           value = resolve(name);
@@ -422,6 +438,15 @@ export const validateTheme = (source, options = {}) => {
             `Cannot resolve color for ${name}: ${error.message}`,
             diagnostic,
           );
+        }
+      }
+      for (const { name, fallbackTo } of omittedOverrides) {
+        if (colors.has(fallbackTo)) {
+          add("missing-override", `Missing ${name}. Using ${fallbackTo}.`, {
+            ...details,
+            severity: "warning",
+            variables: [name, fallbackTo],
+          });
         }
       }
       for (const pair of densityThemeContrastPairs) {

@@ -32,9 +32,9 @@ describe.each([
     ["purple", "--dn-color-purple"],
     ["green", "--dn-color-green"],
     ["yellow", "--dn-color-yellow"],
-    ["success", "--dn-color-green"],
-    ["warning", "--dn-color-yellow"],
-    ["destructive", "--dn-color-red"],
+    ["success", "--dn-color-success"],
+    ["warning", "--dn-color-warning"],
+    ["destructive", "--dn-color-destructive"],
   ] as const)("uses the theme token for scalar color %s", (color, token) => {
     const { rerender } = render(
       <Component

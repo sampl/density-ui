@@ -67,12 +67,12 @@ describe("Legend", () => {
     ["red", "destructive"],
     ["yellow", "warning"],
     ["green", "success"],
-  ] as const)("uses the same mark color for %s and %s", (hue, alias) => {
+  ] as const)("uses separate theme colors for %s and %s", (hue, semantic) => {
     const { container } = render(
       <Legend
         items={[
           { color: hue, title: "Named" },
-          { color: alias, title: "Semantic" },
+          { color: semantic, title: "Semantic" },
         ]}
       />,
     );
@@ -83,7 +83,7 @@ describe("Legend", () => {
       Array.from(markers, (marker) =>
         marker.style.getPropertyValue("--dn-chart-color"),
       ),
-    ).toEqual([`var(--dn-color-${hue})`, `var(--dn-color-${hue})`]);
+    ).toEqual([`var(--dn-color-${hue})`, `var(--dn-color-${semantic})`]);
   });
 
   it("passes custom style and size to every indicator", () => {

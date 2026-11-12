@@ -11,6 +11,10 @@ export function renderThemeDeclarations() {
   const names = densityThemeVariables
     .map(({ name }) => `  | ${JSON.stringify(name)}`)
     .join("\n");
+  const optionalNames = densityThemeVariables
+    .filter(({ fallbackTo }) => fallbackTo)
+    .map(({ name }) => `  | ${JSON.stringify(name)}`)
+    .join("\n");
   const derivedNames = densityDerivedPaletteVariableNames
     .map((name) => `  | ${JSON.stringify(name)}`)
     .join("\n");
@@ -23,21 +27,43 @@ export function renderThemeDeclarations() {
 export type DensityThemeVariableName =
 ${names};
 
+export type DensityOptionalThemeVariableName =
+${optionalNames};
+
+export type DensityRequiredThemeVariableName = Exclude<
+  DensityThemeVariableName,
+  DensityOptionalThemeVariableName
+>;
+
+export type DensityGeneratedThemeVariableName =
+${derivedNames};
+
 export type DensityThemeValueType =
   ${valueTypes};
 
 // Values remain CSS text; the validator checks their syntax and relationships.
 export type DensityThemeValues = Readonly<
-  Record<DensityThemeVariableName, string>
+  Record<DensityRequiredThemeVariableName, string> &
+    Partial<Record<DensityOptionalThemeVariableName, string>>
 >;
 
-export interface DensityThemeVariable {
-  readonly name: DensityThemeVariableName;
+interface DensityThemeVariableMetadata {
   readonly category: string;
+  readonly categoryPath: readonly string[];
   readonly description: string;
   readonly owner: string;
   readonly visibility: "public";
   readonly valueType: DensityThemeValueType;
+}
+
+export interface DensityThemeVariable extends DensityThemeVariableMetadata {
+  readonly name: DensityThemeVariableName;
+  readonly fallbackTo?: DensityThemeVariableName;
+}
+
+export interface DensityGeneratedThemeVariable extends DensityThemeVariableMetadata {
+  readonly name: DensityGeneratedThemeVariableName;
+  readonly generatedFrom: DensityThemeVariableName;
 }
 
 export interface DensityThemeContrastPair {
@@ -57,9 +83,8 @@ export interface DensityTheme {
 
 export const densityThemeVariables: readonly DensityThemeVariable[];
 export const densityThemeVariableNames: readonly DensityThemeVariableName[];
-export const densityDerivedPaletteVariableNames: readonly (
-${derivedNames}
-)[];
+export const densityGeneratedThemeVariables: readonly DensityGeneratedThemeVariable[];
+export const densityDerivedPaletteVariableNames: readonly DensityGeneratedThemeVariableName[];
 export const densityThemeContrastPairs: readonly DensityThemeContrastPair[];
 export const densityThemes: readonly DensityTheme[];
 `;

@@ -8,7 +8,6 @@ import {
 } from "react";
 import type { DensityColorMode } from "density-ui/core";
 import {
-  Accordion,
   Checkbox,
   Input,
   ResizeRail,
@@ -16,35 +15,11 @@ import {
   Text,
   Toolbar,
 } from "density-ui/react";
-import {
-  densityDerivedPaletteVariableNames,
-  densityThemes,
-  densityThemeVariables,
-} from "density-ui/theme";
+import { densityThemes } from "density-ui/theme";
+import omittedOverrides from "virtual:density-theme-color-declarations";
+import { ThemeColorTree, themeColors } from "./ThemeColorTree";
 import { ThemeSpecimen } from "./ThemeSpecimen";
 
-const colors = [
-  ...densityThemeVariables.filter((variable) => variable.valueType === "color"),
-  ...densityDerivedPaletteVariableNames.map((name) => ({
-    name,
-    category: name.startsWith("--dn-color-chart-") ? "Charts" : "Color",
-    description: "Color derived from the current theme palette.",
-  })),
-];
-const categories = [...new Set(colors.map((variable) => variable.category))];
-const categoryLabels: Record<string, string> = {
-  Color: "General",
-  Charts: "Charts",
-  "Clickable colors": "Clickable",
-  "Semantic clickable colors": "Semantic clickable",
-  "Typable colors": "Typable",
-};
-const filterColors = (query: string) =>
-  colors.filter((color) =>
-    `${color.name} ${color.category} ${color.description}`
-      .toLowerCase()
-      .includes(query.trim().toLowerCase()),
-  );
 type ColorMode = DensityColorMode | "system";
 const themeOptions = densityThemes.map(({ id, name }) => ({
   value: id,
@@ -82,12 +57,6 @@ export function ThemePreview() {
   const [sidebarSize, setSidebarSize] =
     useState<ReturnType<typeof measureSidebar>>();
   const [values, setValues] = useState<Record<string, string>>({});
-  const [openCategories, setOpenCategories] = useState<string[]>([
-    categories[0],
-  ]);
-  const [searchOpenCategories, setSearchOpenCategories] = useState<string[]>(
-    [],
-  );
   const specimen = useRef<HTMLDivElement>(null);
   const sidebarRail = useRef<HTMLDivElement>(null);
   const sidebarDrag = useRef<{ id: number; x: number; width: number } | null>(
@@ -100,8 +69,6 @@ export function ThemePreview() {
   const supportsDark = selectedTheme.colorModes.includes("dark");
   const systemMode = systemDark ? "dark" : "light";
   const mode = colorMode === "system" ? systemMode : colorMode;
-  const visibleColors = filterColors(query);
-  const searching = query.trim().length > 0;
 
   function resizeSidebar(width: number, max: number) {
     const next = Math.min(
@@ -129,57 +96,6 @@ export function ThemePreview() {
     observer.observe(sidebar);
     return () => observer.disconnect();
   }, []);
-
-  function updateQuery(nextQuery: string) {
-    setQuery(nextQuery);
-    if (nextQuery.trim()) {
-      // Search expansion is separate so clearing a filter restores the browsing state.
-      setSearchOpenCategories(
-        [
-          ...new Set(filterColors(nextQuery).map((color) => color.category)),
-        ].slice(0, 1),
-      );
-    }
-  }
-
-  const colorGroups = categories.flatMap((category) => {
-    const entries = visibleColors.filter(
-      (color) => color.category === category,
-    );
-    if (entries.length === 0) return [];
-    return [
-      {
-        id: category,
-        label: categoryLabels[category],
-        chevronPosition: "start" as const,
-        scroll: true,
-        content: (
-          <ul>
-            {entries.map((color) => (
-              <li
-                key={color.name}
-                data-color-token={color.name}
-                title={color.description}
-              >
-                <span className="theme-color-swatch" aria-hidden="true">
-                  <span
-                    className="theme-color-swatch-fill"
-                    style={{ backgroundColor: values[color.name] }}
-                  />
-                </span>
-                <span className="theme-color-details">
-                  <code>{color.name}</code>
-                  <span className="theme-color-value">
-                    {values[color.name] || "Unresolved"}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        ),
-      },
-    ];
-  });
 
   useEffect(() => {
     const preference = window.matchMedia?.("(prefers-color-scheme: dark)");
@@ -210,7 +126,10 @@ export function ThemePreview() {
     const style = window.getComputedStyle(specimen.current);
     setValues(
       Object.fromEntries(
-        colors.map(({ name }) => [name, style.getPropertyValue(name).trim()]),
+        themeColors.map(({ name }) => [
+          name,
+          style.getPropertyValue(name).trim(),
+        ]),
       ),
     );
   }, [theme, mode]);
@@ -242,7 +161,7 @@ export function ThemePreview() {
                   aria-label="Filter colors"
                   placeholder="Filter colors…"
                   value={query}
-                  onValueChange={updateQuery}
+                  onValueChange={setQuery}
                   emphasis="secondary"
                   childrenStart={
                     <label htmlFor={filterId}>
@@ -322,28 +241,12 @@ export function ThemePreview() {
           aria-label="Theme colors"
         >
           <div className="theme-color-groups">
-            <Accordion
-              fill
-              items={colorGroups}
-              multiple={false}
-              value={(searching ? searchOpenCategories : openCategories).slice(
-                0,
-                1,
-              )}
-              onValueChange={(nextValue) => {
-                const setExpanded = searching
-                  ? setSearchOpenCategories
-                  : setOpenCategories;
-                setExpanded(nextValue.slice(0, 1));
-              }}
-              headerDepth={-1}
-              panelDepth={-1}
-              panelPadding={false}
-              border={false}
+            <ThemeColorTree
+              query={query}
+              values={values}
+              omittedOverrides={omittedOverrides[`${theme}/${mode}`]}
+              onQueryChange={setQuery}
             />
-            {visibleColors.length === 0 ? (
-              <Text emphasis="secondary">No matching colors.</Text>
-            ) : null}
           </div>
         </aside>
 

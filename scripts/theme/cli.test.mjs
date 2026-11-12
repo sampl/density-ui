@@ -72,4 +72,26 @@ describe("theme check CLI", () => {
       await rm(directory, { recursive: true, force: true });
     }
   });
+
+  it("reports fallback warnings and fails on them only at the warning threshold", async () => {
+    const filename = fileURLToPath(
+      new URL("../../src/theme/themes/density-redmond-95.css", import.meta.url),
+    );
+    const allowed = await invoke([filename, "--json"]);
+    const failed = await invoke([filename, "--json", "--fail-on", "warning"]);
+    const ignored = await invoke([filename, "--json", "--fail-on", "none"]);
+
+    expect([allowed.status, failed.status, ignored.status]).toEqual([0, 1, 0]);
+    expect(failed.out).toBe(allowed.out);
+    expect(ignored.out).toBe(allowed.out);
+    const [report] = JSON.parse(allowed.out);
+    expect(report.valid).toBe(true);
+    expect(report.findings).toContainEqual(
+      expect.objectContaining({
+        code: "missing-override",
+        severity: "warning",
+        variables: expect.arrayContaining(["--dn-color-destructive"]),
+      }),
+    );
+  });
 });

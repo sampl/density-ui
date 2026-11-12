@@ -6,6 +6,7 @@
 @import "modern-normalize/modern-normalize.css";
 
 /* Core */
+@import "./semantic-colors.css";
 @import "./internal.css";
 @import "./layout.css";
 

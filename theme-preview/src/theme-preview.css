@@ -76,25 +76,27 @@ body {
 }
 
 .theme-color-groups {
-  display: flex;
-  flex-direction: column;
   flex: 1 1 auto;
-  overflow: hidden;
+  overflow: auto;
   min-height: 0;
+  scrollbar-gutter: stable;
 }
 
-.theme-color-groups ul {
-  list-style: none;
-  margin: 0;
-  padding: 0 1.25rem;
+.theme-color-groups .dn-base-ui-tree-label {
+  min-width: 0;
+  white-space: normal;
 }
 
-.theme-color-groups li {
+.theme-color-row {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.625rem 0;
-  border-bottom: 1px solid var(--dn-color-border-translucent);
+  gap: 0.5rem;
+  padding-block: 0.25rem;
+}
+
+.theme-color-relationship {
+  color: var(--dn-color-text-secondary);
+  font-size: var(--dn-size-2xs-font);
 }
 
 .theme-color-swatch {

@@ -8,6 +8,17 @@ Object.defineProperty(window, "PointerEvent", {
   value: MouseEvent,
 });
 
+// React Aria looks up focused collection items with CSS.escape, which jsdom lacks.
+if (!globalThis.CSS?.escape) {
+  Object.defineProperty(globalThis, "CSS", {
+    configurable: true,
+    value: {
+      ...globalThis.CSS,
+      escape: (value: string) => value.replace(/[^a-zA-Z0-9_-]/g, "\\$&"),
+    },
+  });
+}
+
 // jsdom lacks the animation inspection that ScrollArea uses for its viewport.
 Object.defineProperty(Element.prototype, "getAnimations", {
   configurable: true,

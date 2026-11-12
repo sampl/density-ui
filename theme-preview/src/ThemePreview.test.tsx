@@ -1,10 +1,18 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import {
   densityDerivedPaletteVariableNames,
   densityThemeVariables,
 } from "density-ui/theme";
+import { ThemeColorTree } from "./ThemeColorTree";
 import { ThemePreview } from "./ThemePreview";
 
 const colors = densityThemeVariables.filter(
@@ -197,18 +205,34 @@ describe("Theme preview", () => {
     expect(specimen().dataset.dnColorMode).toBe("dark");
   });
 
-  it("lists every public theme color with a swatch in expandable groups", async () => {
-    const user = userEvent.setup();
+  it("lists every public theme color with a swatch in the nested tree", () => {
     render(<ThemePreview />);
-    const inventory = screen.getByRole("complementary", {
-      name: "Theme colors",
+    const inventory = screen.getByRole("treegrid", {
+      name: "Theme color inventory",
     });
-    const rows = within(inventory).getAllByRole("listitem");
-    for (const name of ["Charts", "Clickable", "Typable"]) {
-      await user.click(within(inventory).getByRole("button", { name }));
-      rows.push(...within(inventory).getAllByRole("listitem"));
+    expect(
+      within(inventory)
+        .getAllByRole("row")
+        .filter((row) => row.getAttribute("aria-level") === "1")
+        .map((row) => row.getAttribute("aria-label")),
+    ).toEqual(["General", "Color", "Clickable", "Typable"]);
+    for (const name of [
+      "Accent",
+      "Border",
+      "Surface",
+      "Text",
+      "Depth",
+      "OS-specific",
+    ]) {
+      expect(
+        within(inventory).getByRole("row", { name }).getAttribute("aria-level"),
+      ).toBe("2");
     }
 
+    fireEvent.change(screen.getByRole("textbox", { name: "Filter colors" }), {
+      target: { value: "--dn-color-" },
+    });
+    const rows = [...inventory.querySelectorAll("[data-color-token]")];
     const names = [
       ...colors.map((color) => color.name),
       ...densityDerivedPaletteVariableNames,
@@ -217,13 +241,47 @@ describe("Theme preview", () => {
     expect(
       rows.map((row) => row.getAttribute("data-color-token")).sort(),
     ).toEqual(names.sort());
-    for (const name of names) {
-      const row = rows.find(
-        (candidate) => candidate.getAttribute("data-color-token") === name,
-      )!;
-      expect(within(row).getByText(name)).toBeTruthy();
+    for (const row of rows) {
+      const name = row.getAttribute("data-color-token")!;
+      expect(within(row as HTMLElement).getByText(name)).toBeTruthy();
       expect(row.querySelector(".theme-color-swatch-fill")).toBeTruthy();
     }
+  });
+
+  it("groups Clickable and Typable channels under interaction states", () => {
+    render(<ThemePreview />);
+    const inventory = within(
+      screen.getByRole("treegrid", { name: "Theme color inventory" }),
+    );
+    const filter = screen.getByRole("textbox", { name: "Filter colors" });
+    const stateNames = () =>
+      inventory
+        .getAllByRole("row")
+        .filter((row) => row.getAttribute("aria-level") === "3")
+        .map((row) => row.getAttribute("aria-label"));
+
+    fireEvent.change(filter, { target: { value: "clickable-primary" } });
+    expect(stateNames()).toEqual([
+      "Normal",
+      "Hover",
+      "Active",
+      "Focus",
+      "Disabled",
+      "Selected",
+      "Selected active",
+    ]);
+    expect(
+      inventory
+        .getByRole("row", {
+          name: "--dn-color-clickable-primary-selected-active-border",
+        })
+        .getAttribute("aria-level"),
+    ).toBe("4");
+    fireEvent.change(filter, { target: { value: "selected active" } });
+    expect(new Set(stateNames())).toEqual(new Set(["Selected active"]));
+
+    fireEvent.change(filter, { target: { value: "typable-secondary" } });
+    expect(stateNames()).toEqual(["Normal", "Focus", "Disabled"]);
   });
 
   it("keeps the sidebar and specimen free of redundant introductions", () => {
@@ -247,60 +305,115 @@ describe("Theme preview", () => {
     expect(screen.queryByText("Team location")).toBeNull();
     expect(
       screen
-        .getByRole("button", { name: "General" })
+        .getByRole("row", { name: "General" })
         .getAttribute("aria-expanded"),
     ).toBe("true");
     expect(
-      screen
-        .getByRole("button", { name: "Charts" })
-        .getAttribute("aria-expanded"),
+      screen.getByRole("row", { name: "Chart" }).getAttribute("aria-expanded"),
     ).toBe("false");
   });
 
-  it("opens at most one color group and lets the open group close", async () => {
+  it("expands nested color branches independently and lets them close", async () => {
     const user = userEvent.setup();
     render(<ThemePreview />);
-    const general = screen.getByRole("button", { name: "General" });
-    const charts = screen.getByRole("button", { name: "Charts" });
-    await user.click(charts);
-    expect(general.getAttribute("aria-expanded")).toBe("false");
-    expect(charts.getAttribute("aria-expanded")).toBe("true");
-    await user.click(charts);
-    expect(charts.getAttribute("aria-expanded")).toBe("false");
-    expect(general.getAttribute("aria-expanded")).toBe("false");
+    const general = screen.getByRole("row", { name: "General" });
+    const chart = screen.getByRole("row", { name: "Chart" });
+    await user.click(
+      within(chart).getByRole("button", { name: "Expand Chart" }),
+    );
+    expect(general.getAttribute("aria-expanded")).toBe("true");
+    expect(chart.getAttribute("aria-expanded")).toBe("true");
+    await user.click(
+      within(chart).getByRole("button", { name: "Collapse Chart" }),
+    );
+    expect(chart.getAttribute("aria-expanded")).toBe("false");
+    expect(general.getAttribute("aria-expanded")).toBe("true");
   });
 
-  it("opens the first search group and restores the unfiltered section after searching", async () => {
+  it("opens matching branches and restores browsing expansion after searching", async () => {
     const user = userEvent.setup();
     render(<ThemePreview />);
-    await user.click(screen.getByRole("button", { name: "Charts" }));
+    const chart = screen.getByRole("row", { name: "Chart" });
+    await user.click(
+      within(chart).getByRole("button", { name: "Expand Chart" }),
+    );
     const filter = screen.getByRole("textbox", { name: "Filter colors" });
     fireEvent.change(filter, { target: { value: "foreground" } });
-    const general = screen.getByRole("button", { name: "General" });
-    const clickable = screen.getByRole("button", { name: "Clickable" });
-    expect(clickable.getAttribute("aria-expanded")).toBe("true");
-    expect(general.getAttribute("aria-expanded")).toBe("false");
-    expect(
-      screen
-        .getByRole("button", { name: "Typable" })
-        .getAttribute("aria-expanded"),
-    ).toBe("false");
-    await user.click(general);
-    expect(general.getAttribute("aria-expanded")).toBe("true");
+    for (const name of ["Clickable", "Typable", "Named"]) {
+      expect(
+        screen.getByRole("row", { name }).getAttribute("aria-expanded"),
+      ).toBe("true");
+    }
+    const clickable = screen.getByRole("row", { name: "Clickable" });
+    await user.click(
+      within(clickable).getByRole("button", { name: "Collapse Clickable" }),
+    );
     expect(clickable.getAttribute("aria-expanded")).toBe("false");
-    await user.click(general);
-    expect(general.getAttribute("aria-expanded")).toBe("false");
     fireEvent.change(filter, { target: { value: "" } });
     expect(
       screen
-        .getByRole("button", { name: "General" })
-        .getAttribute("aria-expanded"),
-    ).toBe("false");
-    expect(
-      screen
-        .getByRole("button", { name: "Charts" })
+        .getByRole("row", { name: "General" })
         .getAttribute("aria-expanded"),
     ).toBe("true");
+    expect(
+      screen.getByRole("row", { name: "Chart" }).getAttribute("aria-expanded"),
+    ).toBe("true");
+    expect(
+      screen.getByRole("row", { name: "Named" }).getAttribute("aria-expanded"),
+    ).toBe("false");
+  });
+
+  it("shows generated and default relationships and opens their source colors", async () => {
+    const user = userEvent.setup();
+    render(<ThemePreview />);
+    const filter = screen.getByRole("textbox", { name: "Filter colors" });
+    const inventory = screen.getByRole("treegrid", {
+      name: "Theme color inventory",
+    });
+    fireEvent.change(filter, { target: { value: "destructive" } });
+    expect(within(inventory).getByText("Defaults to")).toBeTruthy();
+    const red = within(inventory).getByRole("link", { name: "red" });
+    expect(red.getAttribute("href")).toBe("#--dn-color-red");
+    red.focus();
+    await user.keyboard("{Enter}");
+    expect((filter as HTMLInputElement).value).toBe("--dn-color-red");
+    expect(
+      within(inventory).getByText("--dn-color-red", { exact: true }),
+    ).toBeTruthy();
+
+    await waitFor(() =>
+      expect(document.activeElement).toBe(
+        within(inventory).getByRole("row", { name: "--dn-color-red" }),
+      ),
+    );
+
+    fireEvent.change(filter, { target: { value: "red-foreground" } });
+    expect(within(inventory).getByText("Generated from")).toBeTruthy();
+    expect(within(inventory).getByRole("link", { name: "red" })).toBeTruthy();
+  });
+
+  it("distinguishes equal overrides from defaults using declaration data", () => {
+    const props = {
+      query: "--dn-color-destructive",
+      values: {
+        "--dn-color-destructive": "#e00",
+        "--dn-color-red": "#e00",
+      },
+      onQueryChange: vi.fn(),
+    };
+    const { rerender } = render(
+      <ThemeColorTree
+        {...props}
+        omittedOverrides={["--dn-color-destructive"]}
+      />,
+    );
+    expect(screen.getByText("Defaults to")).toBeTruthy();
+    rerender(<ThemeColorTree {...props} omittedOverrides={[]} />);
+    expect(screen.getByText("Overridden · defaults to")).toBeTruthy();
+    rerender(<ThemeColorTree {...props} />);
+    expect(
+      screen.getByText("Override status unknown · defaults to"),
+    ).toBeTruthy();
   });
 
   it("switches the selected theme for both colors and the single specimen", async () => {
@@ -347,9 +460,8 @@ describe("Theme preview", () => {
 
     try {
       const { unmount } = render(<ThemePreview />);
-      const first = screen
-        .getByRole("complementary", { name: "Theme colors" })
-        .querySelector("li");
+      await user.click(screen.getByRole("button", { name: "Expand Accent" }));
+      const first = screen.getByRole("row", { name: "--dn-color-accent" });
       expect(first?.textContent).toContain("#101010");
       await chooseOption(
         user,
@@ -384,7 +496,7 @@ describe("Theme preview", () => {
     const inventory = screen.getByRole("complementary", {
       name: "Theme colors",
     });
-    const rows = within(inventory).getAllByRole("listitem");
+    const rows = [...inventory.querySelectorAll("[data-color-token]")];
     expect(rows.map((row) => row.getAttribute("data-color-token"))).toEqual(
       [1, 2, 3, 4, 5].map((slot) => `--dn-color-chart-series-${slot}`),
     );

@@ -5,6 +5,9 @@ export type DensityThemeVariableName =
   | "--dn-color-green"
   | "--dn-color-blue"
   | "--dn-color-purple"
+  | "--dn-color-destructive"
+  | "--dn-color-warning"
+  | "--dn-color-success"
   | "--dn-color-accent"
   | "--dn-color-accent-active"
   | "--dn-color-accent-hover"
@@ -49,6 +52,11 @@ export type DensityThemeVariableName =
   | "--dn-color-depth-0"
   | "--dn-color-depth-1"
   | "--dn-color-depth-2"
+  | "--dn-color-depth-stripe--2"
+  | "--dn-color-depth-stripe--1"
+  | "--dn-color-depth-stripe-0"
+  | "--dn-color-depth-stripe-1"
+  | "--dn-color-depth-stripe-2"
   | "--dn-color-clickable-primary-normal-background"
   | "--dn-color-clickable-primary-normal-border"
   | "--dn-color-clickable-primary-normal-foreground"
@@ -207,41 +215,22 @@ export type DensityThemeVariableName =
   | "--dn-radius-control"
   | "--dn-padding-factor";
 
-export type DensityThemeValueType =
-  "color" | "length" | "font-family" | "shadow" | "number";
+export type DensityOptionalThemeVariableName =
+  | "--dn-color-destructive"
+  | "--dn-color-warning"
+  | "--dn-color-success"
+  | "--dn-color-depth-stripe--2"
+  | "--dn-color-depth-stripe--1"
+  | "--dn-color-depth-stripe-0"
+  | "--dn-color-depth-stripe-1"
+  | "--dn-color-depth-stripe-2";
 
-// Values remain CSS text; the validator checks their syntax and relationships.
-export type DensityThemeValues = Readonly<
-  Record<DensityThemeVariableName, string>
+export type DensityRequiredThemeVariableName = Exclude<
+  DensityThemeVariableName,
+  DensityOptionalThemeVariableName
 >;
 
-export interface DensityThemeVariable {
-  readonly name: DensityThemeVariableName;
-  readonly category: string;
-  readonly description: string;
-  readonly owner: string;
-  readonly visibility: "public";
-  readonly valueType: DensityThemeValueType;
-}
-
-export interface DensityThemeContrastPair {
-  readonly id: string;
-  readonly foreground: DensityThemeVariableName;
-  readonly background: DensityThemeVariableName;
-  readonly minimum: number;
-  readonly description: string;
-  readonly backdrop?: DensityThemeVariableName;
-}
-
-export interface DensityTheme {
-  readonly id: string;
-  readonly name: string;
-  readonly colorModes: readonly ("light" | "dark")[];
-}
-
-export const densityThemeVariables: readonly DensityThemeVariable[];
-export const densityThemeVariableNames: readonly DensityThemeVariableName[];
-export const densityDerivedPaletteVariableNames: readonly (
+export type DensityGeneratedThemeVariableName =
   | "--dn-color-red-background"
   | "--dn-color-red-border"
   | "--dn-color-red-foreground"
@@ -261,7 +250,54 @@ export const densityDerivedPaletteVariableNames: readonly (
   | "--dn-color-chart-series-2"
   | "--dn-color-chart-series-3"
   | "--dn-color-chart-series-4"
-  | "--dn-color-chart-series-5"
-)[];
+  | "--dn-color-chart-series-5";
+
+export type DensityThemeValueType =
+  "color" | "length" | "font-family" | "shadow" | "number";
+
+// Values remain CSS text; the validator checks their syntax and relationships.
+export type DensityThemeValues = Readonly<
+  Record<DensityRequiredThemeVariableName, string> &
+    Partial<Record<DensityOptionalThemeVariableName, string>>
+>;
+
+interface DensityThemeVariableMetadata {
+  readonly category: string;
+  readonly categoryPath: readonly string[];
+  readonly description: string;
+  readonly owner: string;
+  readonly visibility: "public";
+  readonly valueType: DensityThemeValueType;
+}
+
+export interface DensityThemeVariable extends DensityThemeVariableMetadata {
+  readonly name: DensityThemeVariableName;
+  readonly fallbackTo?: DensityThemeVariableName;
+}
+
+export interface DensityGeneratedThemeVariable extends DensityThemeVariableMetadata {
+  readonly name: DensityGeneratedThemeVariableName;
+  readonly generatedFrom: DensityThemeVariableName;
+}
+
+export interface DensityThemeContrastPair {
+  readonly id: string;
+  readonly foreground: DensityThemeVariableName;
+  readonly background: DensityThemeVariableName;
+  readonly minimum: number;
+  readonly description: string;
+  readonly backdrop?: DensityThemeVariableName;
+}
+
+export interface DensityTheme {
+  readonly id: string;
+  readonly name: string;
+  readonly colorModes: readonly ("light" | "dark")[];
+}
+
+export const densityThemeVariables: readonly DensityThemeVariable[];
+export const densityThemeVariableNames: readonly DensityThemeVariableName[];
+export const densityGeneratedThemeVariables: readonly DensityGeneratedThemeVariable[];
+export const densityDerivedPaletteVariableNames: readonly DensityGeneratedThemeVariableName[];
 export const densityThemeContrastPairs: readonly DensityThemeContrastPair[];
 export const densityThemes: readonly DensityTheme[];

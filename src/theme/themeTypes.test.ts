@@ -1,5 +1,10 @@
 import { expect, it } from "vitest";
-import type { DensityThemeVariableName, DensityThemeValues } from "./index";
+import type {
+  DensityOptionalThemeVariableName,
+  DensityRequiredThemeVariableName,
+  DensityThemeVariableName,
+  DensityThemeValues,
+} from "./index";
 
 it("exposes exact CSS token names and a complete CSS value map", () => {
   const token: DensityThemeVariableName = "--dn-color-text";
@@ -30,4 +35,13 @@ it("exposes palette hue inputs and excludes derived palette values", () => {
   const slot: DensityThemeVariableName = "--dn-color-chart-series-1";
   expect([blue, purple]).not.toContain(foreground);
   expect([blue, purple]).not.toContain(slot);
+});
+
+it("allows optional color overrides in a complete theme value map", () => {
+  const required = {} as Record<DensityRequiredThemeVariableName, string>;
+  const override: DensityOptionalThemeVariableName = "--dn-color-destructive";
+  const inherited: DensityThemeValues = required;
+  const explicit: DensityThemeValues = { ...required, [override]: "red" };
+  expect(inherited[override]).toBeUndefined();
+  expect(explicit[override]).toBe("red");
 });

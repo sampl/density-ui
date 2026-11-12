@@ -4,10 +4,13 @@
  * CSS remains the source of each token's value. This registry owns the names
  * and documentation metadata shared by validation tooling and documentation.
  */
-import { densityDepths } from "./depths.mjs";
-import { densityPaletteHues } from "./palette.mjs";
+import { densityDepths, densityDepthStripeFallbacks } from "./depths.mjs";
+import { densityPaletteHues, densitySemanticHues } from "./palette.mjs";
 
-export { densityDerivedPaletteVariableNames } from "./palette.mjs";
+export {
+  densityDerivedPaletteVariableNames,
+  densityGeneratedThemeVariables,
+} from "./palette.mjs";
 
 const clickableEmphases = ["primary", "secondary", "outline", "ghost"];
 const clickableStates = [
@@ -24,47 +27,47 @@ const typableEmphases = ["primary", "secondary", "outline", "ghost"];
 const typableStates = ["normal", "focus", "disabled"];
 const typableChannels = ["background", "border", "foreground"];
 
-const colorTokenNames = [
-  "accent",
-  "accent-active",
-  "accent-hover",
-  "border",
-  "border-strong",
-  "border-translucent",
-  "card-border",
-  "card-shadow",
-  "card-shadow-subtle",
-  "chart-axis",
-  "chart-grid",
-  "chart-label",
-  "chart-negative",
-  "chart-positive",
-  "primary",
-  "primary-active",
-  "primary-hover",
-  "debug",
-  "focus",
-  "focus-shadow",
-  "mac-traffic-close",
-  "mac-traffic-close-border",
-  "mac-traffic-minimize",
-  "mac-traffic-minimize-border",
-  "mac-traffic-zoom",
-  "mac-traffic-zoom-border",
-  "map-compass-north",
-  "map-location",
-  "modal-backdrop",
-  "surface",
-  "surface-active",
-  "surface-hover",
-  "surface-hover-translucent",
-  "surface-selected-translucent",
-  "skeleton-translucent",
-  "text",
-  "text-inverted",
-  "text-secondary",
-  "text-tertiary",
-];
+const colorTokenGroups = {
+  accent: "accent",
+  "accent-active": "accent",
+  "accent-hover": "accent",
+  border: "border",
+  "border-strong": "border",
+  "border-translucent": "border",
+  "card-border": "card",
+  "card-shadow": "card",
+  "card-shadow-subtle": "card",
+  "chart-axis": "chart",
+  "chart-grid": "chart",
+  "chart-label": "chart",
+  "chart-negative": "chart",
+  "chart-positive": "chart",
+  primary: "primary",
+  "primary-active": "primary",
+  "primary-hover": "primary",
+  debug: "debug",
+  focus: "focus",
+  "focus-shadow": "focus",
+  "mac-traffic-close": "os-specific",
+  "mac-traffic-close-border": "os-specific",
+  "mac-traffic-minimize": "os-specific",
+  "mac-traffic-minimize-border": "os-specific",
+  "mac-traffic-zoom": "os-specific",
+  "mac-traffic-zoom-border": "os-specific",
+  "map-compass-north": "map",
+  "map-location": "map",
+  "modal-backdrop": "surface",
+  surface: "surface",
+  "surface-active": "surface",
+  "surface-hover": "surface",
+  "surface-hover-translucent": "surface",
+  "surface-selected-translucent": "surface",
+  "skeleton-translucent": "surface",
+  text: "text",
+  "text-inverted": "text",
+  "text-secondary": "text",
+  "text-tertiary": "text",
+};
 
 const sizeTokenNames = [
   "2xs-font",
@@ -90,13 +93,23 @@ const toDescription = (name, subject) =>
   `${subject} ${name.replace(/^--dn-(?:color-|size-)?/, "").replaceAll("-", " ")}.`;
 
 // Creates the immutable metadata record shared by validation and documentation.
-const createVariable = ({ name, category, description, owner, visibility }) =>
+const createVariable = ({
+  name,
+  category,
+  categoryPath,
+  description,
+  owner,
+  visibility,
+  fallbackTo,
+}) =>
   Object.freeze({
     name,
     category,
+    categoryPath: Object.freeze(categoryPath),
     description,
     owner,
     visibility,
+    ...(fallbackTo && { fallbackTo }),
     valueType: name.startsWith("--dn-color-")
       ? "color"
       : name.startsWith("--dn-font-family")
@@ -113,15 +126,28 @@ const colorVariables = [
     createVariable({
       name: `--dn-color-${hue}`,
       category: "Color",
+      categoryPath: ["color", "named", hue],
       description: `Configures the ${hue} hue for controls and chart marks.`,
       owner: "src/theme/themes/*.css",
       visibility: "public",
     }),
   ),
-  ...colorTokenNames.map((name) =>
+  ...Object.entries(densitySemanticHues).map(([role, hue]) =>
+    createVariable({
+      name: `--dn-color-${role}`,
+      category: "Color",
+      categoryPath: ["color", "semantic"],
+      description: `Overrides the hue for ${role} controls and chart marks.`,
+      owner: "src/theme/themes/*.css",
+      visibility: "public",
+      fallbackTo: `--dn-color-${hue}`,
+    }),
+  ),
+  ...Object.entries(colorTokenGroups).map(([name, group]) =>
     createVariable({
       name: `--dn-color-${name}`,
-      category: name.startsWith("chart-") ? "Charts" : "Color",
+      category: group === "chart" ? "Charts" : "Color",
+      categoryPath: group === "chart" ? ["color", group] : ["general", group],
       description:
         name === "modal-backdrop"
           ? "Configures the translucent modal backdrop color."
@@ -134,9 +160,21 @@ const colorVariables = [
     createVariable({
       name: `--dn-color-depth-${depth}`,
       category: "Color",
+      categoryPath: ["general", "depth"],
       description: `Configures the surface color for depth ${depth}.`,
       owner: "src/theme/themes/*.css",
       visibility: "public",
+    }),
+  ),
+  ...densityDepths.map((depth) =>
+    createVariable({
+      name: `--dn-color-depth-stripe-${depth}`,
+      category: "Color",
+      categoryPath: ["general", "depth"],
+      description: `Overrides the stripe color on the depth ${depth} surface.`,
+      owner: "src/theme/themes/*.css",
+      visibility: "public",
+      fallbackTo: `--dn-color-depth-${densityDepthStripeFallbacks[depth]}`,
     }),
   ),
   ...clickableEmphases.flatMap((emphasis) =>
@@ -145,6 +183,7 @@ const colorVariables = [
         createVariable({
           name: `--dn-color-clickable-${emphasis}-${state}-${channel}`,
           category: "Clickable colors",
+          categoryPath: ["clickable", emphasis, state],
           description: `Configures the ${channel} color for ${emphasis} clickables in their ${state} state.`,
           owner: "src/theme/themes/*.css",
           visibility: "public",
@@ -158,6 +197,7 @@ const colorVariables = [
         createVariable({
           name: `--dn-color-typable-${emphasis}-${state}-${channel}`,
           category: "Typable colors",
+          categoryPath: ["typable", emphasis, state],
           description: `Configures the ${channel} color for ${emphasis} typables in their ${state} state.`,
           owner: "src/theme/themes/*.css",
           visibility: "public",
@@ -172,6 +212,7 @@ const themeFoundationVariables = [
     createVariable({
       name: `--dn-size-${name}`,
       category: "Sizing and typography",
+      categoryPath: ["sizing-and-typography"],
       description: toDescription(`--dn-size-${name}`, "Configures the"),
       owner: "src/theme/themes/*.css",
       visibility: "public",
@@ -180,6 +221,7 @@ const themeFoundationVariables = [
   createVariable({
     name: "--dn-font-family",
     category: "Typography",
+    categoryPath: ["typography"],
     description: "Configures the interface font family.",
     owner: "src/theme/themes/*.css",
     visibility: "public",
@@ -187,6 +229,7 @@ const themeFoundationVariables = [
   createVariable({
     name: "--dn-font-family-mono",
     category: "Typography",
+    categoryPath: ["typography"],
     description: "Configures the monospaced font family.",
     owner: "src/theme/themes/*.css",
     visibility: "public",
@@ -195,6 +238,7 @@ const themeFoundationVariables = [
     createVariable({
       name: `--dn-radius-${size}`,
       category: "Shape",
+      categoryPath: ["shape"],
       description: `Configures the ${size} corner radius.`,
       owner: "src/theme/themes/*.css",
       visibility: "public",
@@ -204,6 +248,7 @@ const themeFoundationVariables = [
     createVariable({
       name: `--dn-shadow-${size}`,
       category: "Effects",
+      categoryPath: ["effects"],
       description: `Configures the ${size} surface shadow.`,
       owner: "src/theme/themes/*.css",
       visibility: "public",
@@ -212,6 +257,7 @@ const themeFoundationVariables = [
   createVariable({
     name: "--dn-radius-control",
     category: "Shape",
+    categoryPath: ["shape"],
     description: "Legacy control corner-radius alias.",
     owner: "src/theme/themes/*.css",
     visibility: "public",
@@ -219,6 +265,7 @@ const themeFoundationVariables = [
   createVariable({
     name: "--dn-padding-factor",
     category: "Sizing and typography",
+    categoryPath: ["sizing-and-typography"],
     description:
       "Scales normal component padding without changing control height.",
     owner: "src/theme/themes/*.css",

@@ -1,5 +1,15 @@
 export const densityDepths = Object.freeze([-2, -1, 0, 1, 2]);
 
+export const densityDepthStripeFallbacks = Object.freeze(
+  Object.fromEntries([
+    [-2, -1],
+    [-1, 0],
+    [0, -1],
+    [1, 0],
+    [2, 1],
+  ]),
+);
+
 export const densityDepthStripeVariableNames = Object.freeze(
   densityDepths.map((depth) => `--dn-color-depth-stripe-${depth}`),
 );

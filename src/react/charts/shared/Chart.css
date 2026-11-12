@@ -176,22 +176,46 @@
 )[data-dn-chart-color="neutral"] {
   --dn-chart-color: var(--dn-color-chart-label);
 }
-:is(.dn-base-ui-chart, .dn-base-ui-heatmap-cell, .dn-base-ui-chart-mark):is(
-  [data-dn-chart-color="success"],
-  [data-dn-chart-color="green"]
-) {
+:is(
+  .dn-base-ui-chart,
+  .dn-base-ui-heatmap-cell,
+  .dn-base-ui-chart-mark
+)[data-dn-chart-color="success"] {
+  --dn-chart-color: var(--dn-color-success);
+}
+:is(
+  .dn-base-ui-chart,
+  .dn-base-ui-heatmap-cell,
+  .dn-base-ui-chart-mark
+)[data-dn-chart-color="green"] {
   --dn-chart-color: var(--dn-color-green);
 }
-:is(.dn-base-ui-chart, .dn-base-ui-heatmap-cell, .dn-base-ui-chart-mark):is(
-  [data-dn-chart-color="warning"],
-  [data-dn-chart-color="yellow"]
-) {
+:is(
+  .dn-base-ui-chart,
+  .dn-base-ui-heatmap-cell,
+  .dn-base-ui-chart-mark
+)[data-dn-chart-color="warning"] {
+  --dn-chart-color: var(--dn-color-warning);
+}
+:is(
+  .dn-base-ui-chart,
+  .dn-base-ui-heatmap-cell,
+  .dn-base-ui-chart-mark
+)[data-dn-chart-color="yellow"] {
   --dn-chart-color: var(--dn-color-yellow);
 }
-:is(.dn-base-ui-chart, .dn-base-ui-heatmap-cell, .dn-base-ui-chart-mark):is(
-  [data-dn-chart-color="destructive"],
-  [data-dn-chart-color="red"]
-) {
+:is(
+  .dn-base-ui-chart,
+  .dn-base-ui-heatmap-cell,
+  .dn-base-ui-chart-mark
+)[data-dn-chart-color="destructive"] {
+  --dn-chart-color: var(--dn-color-destructive);
+}
+:is(
+  .dn-base-ui-chart,
+  .dn-base-ui-heatmap-cell,
+  .dn-base-ui-chart-mark
+)[data-dn-chart-color="red"] {
   --dn-chart-color: var(--dn-color-red);
 }
 :is(

@@ -8,7 +8,7 @@ Chart series keys and other compact color-label mappings.
 
 - Legend renders decorative Indicators beside item titles and optional subtitles.
 - Items render in the supplied order.
-- Markers accept shared Density colors and chart colors, including series slots and positive, negative, and neutral. Markers match chart and meter marks, with destructive using red, warning using yellow, and success using green.
+- Markers accept named colors, semantic colors, and chart colors, including series slots and positive, negative, and neutral. Markers match chart and meter marks. Themes can override destructive, warning, and success independently of their defaults of red, yellow, and green.
 - `legendStyle` defaults to `swatch`; set it to `dot` for circular markers.
 - Horizontal legends wrap; use `orientation="vertical"` for a stacked list.
 

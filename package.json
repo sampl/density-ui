@@ -15,7 +15,7 @@
     "check:surface-style-utilities": "node scripts/react/check-surface-style-utilities.mjs",
     "check:tab-slot-prop-names": "node scripts/react/check-tab-slot-prop-names.mjs",
     "generate:component-api": "node scripts/react/generate-component-api.mjs",
-    "check:variables": "pnpm check:theme-types && node scripts/theme/check-variables.mjs && node scripts/core/check-variables.mjs",
+    "check:variables": "pnpm check:theme-types && pnpm check:semantic-colors && node scripts/theme/check-variables.mjs && node scripts/core/check-variables.mjs",
     "ts:library": "tsc --noEmit",
     "ts": "pnpm build:package && pnpm ts:library && pnpm -r --filter ./www --filter ./examples --filter ./evals --filter ./theme-preview --filter ./preview run ts",
     "test:library": "vitest run",
@@ -31,7 +31,9 @@
     "validate": "pnpm ts && pnpm lint && pnpm spellcheck && pnpm format:check && pnpm test && pnpm check",
     "build:apps": "pnpm build:package && pnpm --dir preview build:app && pnpm --dir theme-preview build:app && pnpm --dir examples build:app && pnpm --dir www build:app",
     "generate:theme-types": "node scripts/theme/generate-types.mjs",
-    "check:theme-types": "node scripts/theme/generate-types.mjs --check"
+    "check:theme-types": "node scripts/theme/generate-types.mjs --check",
+    "generate:semantic-colors": "node scripts/theme/generate-semantic-colors.mjs",
+    "check:semantic-colors": "node scripts/theme/generate-semantic-colors.mjs --check"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",

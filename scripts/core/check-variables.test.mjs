@@ -47,7 +47,7 @@ test("reports definition-only variables without failing validation", async () =>
   );
 });
 
-test("themes author named palettes and semantic aliases share their roles", async () => {
+test("named and semantic colors use their own hues and share the same treatments", async () => {
   const [theme, internal, clickable] = await Promise.all([
     readFile(
       new URL("../../src/theme/themes/density-modern.css", import.meta.url),
@@ -65,23 +65,24 @@ test("themes author named palettes and semantic aliases share their roles", asyn
 
   assert.match(theme, /--dn-color-red: #e60000;/);
   assert.match(theme, /--dn-color-red: #ff5050;/);
-  for (const [hue, alias] of [
-    ["red", "destructive"],
-    ["yellow", "warning"],
-    ["green", "success"],
-    ["blue"],
-    ["purple"],
+  for (const color of [
+    "red",
+    "yellow",
+    "green",
+    "blue",
+    "purple",
+    "destructive",
+    "warning",
+    "success",
   ]) {
-    const selector = [hue, alias]
-      .filter(Boolean)
-      .map((color) => `[data-dn-color="${color}"]`)
-      .join(", ");
     assert.ok(
       internal.includes(
-        `:where(${selector}) {\n  --dn-color-current-hue: var(--dn-color-${hue});`,
+        `:where([data-dn-color="${color}"]) {\n  --dn-color-current-hue: var(--dn-color-${color});`,
       ),
-      `${hue} uses the shared palette`,
+      `${color} reads its theme hue`,
     );
+  }
+  for (const hue of ["red", "yellow", "green", "blue", "purple"]) {
     for (const channel of ["background", "border", "foreground"]) {
       const token = `--dn-color-${hue}-${channel}`;
       assert.doesNotMatch(theme, new RegExp(`${token}:`));

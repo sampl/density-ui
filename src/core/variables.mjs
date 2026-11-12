@@ -1,12 +1,9 @@
 import {
+  densityGeneratedThemeVariables,
   densityThemeVariables,
   densityThemeVariableNames,
 } from "../theme/index.mjs";
-import { densityDepthStripeVariableNames } from "../theme/depths.mjs";
-import {
-  densityDerivedPaletteVariableNames,
-  densityPaletteChannels,
-} from "../theme/palette.mjs";
+import { densityPaletteChannels } from "../theme/palette.mjs";
 
 const clickableStates = [
   "normal",
@@ -48,16 +45,6 @@ const internalSizeVariables = internalSizeTokenNames.map((name) =>
     description: `Internal inherited size alias for ${name.replaceAll("-", " ")}.`,
     owner: "src/core/styles/internal.css",
     visibility: "internal",
-  }),
-);
-
-const derivedPaletteVariables = densityDerivedPaletteVariableNames.map((name) =>
-  createVariable({
-    name,
-    category: "Palette colors",
-    description: "Color derived from the current theme palette.",
-    owner: "src/core/styles/internal.css",
-    visibility: "public",
   }),
 );
 
@@ -137,15 +124,6 @@ const internalTokenVariables = [
     owner: "src/core/styles/internal.css",
     visibility: "internal",
   }),
-  ...densityDepthStripeVariableNames.map((name) =>
-    createVariable({
-      name,
-      category: "Color aliases",
-      description: "Optional theme override for the stripe on a depth surface.",
-      owner: "src/core/styles/internal.css",
-      visibility: "internal",
-    }),
-  ),
   createVariable({
     name: "--dn-color-depth-adjacent",
     category: "Color aliases",
@@ -231,7 +209,7 @@ const typableAliases = ["", "normal-", "focus-", "disabled-"].flatMap((state) =>
 
 export const densityVariables = Object.freeze([
   ...densityThemeVariables,
-  ...derivedPaletteVariables,
+  ...densityGeneratedThemeVariables,
   ...internalSizeVariables,
   ...internalTokenVariables,
   ...clickableAliases,

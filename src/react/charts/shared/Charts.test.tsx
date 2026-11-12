@@ -66,9 +66,10 @@ describe("charts", () => {
     ["purple", "purple"],
     ["green", "green"],
     ["yellow", "yellow"],
-    ["success", "green"],
-    ["warning", "yellow"],
-    ["destructive", "red"],
+    ["success", "success"],
+    ["warning", "warning"],
+    ["destructive", "destructive"],
+    ["chart-5", "chart-series-5"],
   ] as const)(
     "resolves %s to the %s theme mark on the chart and individual bars",
     (color, hue) => {

@@ -5,6 +5,7 @@ import postcss from "postcss";
 import { test } from "vitest";
 import {
   densityDerivedPaletteVariableNames,
+  densityGeneratedThemeVariables,
   densityThemeContrastPairs,
   densityThemeVariableNames,
   densityThemeVariables,
@@ -14,24 +15,31 @@ import { validateTheme } from "../../src/theme/validate.mjs";
 import { readDepthColorReference } from "../../src/theme/depths.mjs";
 import { renderThemeDeclarations } from "./generate-types.mjs";
 
-const stripeFallbacks = new Map([
-  [-2, -1],
-  [-1, 0],
-  [0, -1],
-  [1, 0],
-  [2, 1],
-]);
+const stripePrefix = "--dn-color-depth-stripe-";
+const stripeFallbacks = new Map(
+  densityThemeVariables
+    .filter(({ name }) => name.startsWith(stripePrefix))
+    .map(({ name, fallbackTo }) => [
+      Number(name.slice(stripePrefix.length)),
+      fallbackTo,
+    ]),
+);
 
 test("theme catalog owns only unique public appearance values with editor metadata", () => {
   assert.equal(
     new Set(densityThemeVariableNames).size,
     densityThemeVariables.length,
   );
-  assert.equal(densityThemeVariables.length, 206);
+  assert.equal(
+    densityThemeVariables.filter(({ fallbackTo }) => !fallbackTo).length,
+    206,
+  );
   assert.ok(Object.isFrozen(densityThemeVariables));
   for (const variable of densityThemeVariables) {
     assert.equal(variable.visibility, "public");
     assert.ok(variable.description && variable.category);
+    assert.ok(variable.categoryPath.length > 0);
+    assert.ok(Object.isFrozen(variable.categoryPath));
     assert.ok(Object.isFrozen(variable));
     assert.ok(
       ["color", "length", "number", "font-family", "shadow"].includes(
@@ -52,11 +60,124 @@ test("theme catalog owns only unique public appearance values with editor metada
   assert.ok(!densityThemeVariableNames.includes("--dn-color-text-current"));
 });
 
+test("general colors have explicit subgroups", () => {
+  const examples = {
+    "accent-hover": "accent",
+    "border-strong": "border",
+    "card-shadow": "card",
+    "depth-0": "depth",
+    "depth-stripe-0": "depth",
+    debug: "debug",
+    "focus-shadow": "focus",
+    "map-location": "map",
+    "mac-traffic-close-border": "os-specific",
+    "primary-active": "primary",
+    "modal-backdrop": "surface",
+    "skeleton-translucent": "surface",
+    "text-secondary": "text",
+  };
+  for (const [suffix, group] of Object.entries(examples)) {
+    const variable = densityThemeVariables.find(
+      ({ name }) => name === `--dn-color-${suffix}`,
+    );
+    assert.deepEqual(variable?.categoryPath, ["general", group]);
+    assert.equal(variable.category, "Color");
+  }
+  assert.ok(
+    densityThemeVariables
+      .filter(({ categoryPath }) => categoryPath[0] === "general")
+      .every(({ categoryPath }) => categoryPath.length === 2),
+  );
+});
+
+test("interaction colors group channels by emphasis and state", () => {
+  for (const [path, category] of [
+    [["clickable", "primary", "selected-active"], "Clickable colors"],
+    [["typable", "secondary", "disabled"], "Typable colors"],
+  ]) {
+    const variables = densityThemeVariables.filter(
+      ({ categoryPath }) => categoryPath.join("/") === path.join("/"),
+    );
+    assert.deepEqual(
+      variables.map(({ name }) => name),
+      ["background", "border", "foreground"].map(
+        (channel) => `--dn-color-${path.join("-")}-${channel}`,
+      ),
+    );
+    assert.ok(variables.every((variable) => variable.category === category));
+  }
+});
+
 test("derived palette colors are separate from theme appearance inputs", () => {
   assert.ok(Object.isFrozen(densityDerivedPaletteVariableNames));
   assert.equal(new Set(densityDerivedPaletteVariableNames).size, 20);
   for (const name of densityDerivedPaletteVariableNames)
     assert.ok(!densityThemeVariableNames.includes(name));
+  assert.deepEqual(
+    densityGeneratedThemeVariables.map(({ name }) => name),
+    densityDerivedPaletteVariableNames,
+  );
+  const chartSeries = densityGeneratedThemeVariables.filter(
+    ({ categoryPath }) => categoryPath.join("/") === "color/chart",
+  );
+  assert.deepEqual(
+    chartSeries.map(({ generatedFrom }) => generatedFrom),
+    ["blue", "purple", "green", "yellow", "red"].map(
+      (hue) => `--dn-color-${hue}`,
+    ),
+  );
+  for (const variable of densityGeneratedThemeVariables) {
+    assert.ok(Object.isFrozen(variable));
+    assert.ok(Object.isFrozen(variable.categoryPath));
+    assert.ok(densityThemeVariableNames.includes(variable.generatedFrom));
+  }
+});
+
+test("optional theme variables reference required colors", () => {
+  const optional = densityThemeVariables.filter(({ fallbackTo }) => fallbackTo);
+  const requiredColors = new Set(
+    densityThemeVariables
+      .filter(
+        ({ fallbackTo, valueType }) => !fallbackTo && valueType === "color",
+      )
+      .map(({ name }) => name),
+  );
+  assert.equal(optional.length, 8);
+  for (const { fallbackTo } of optional)
+    assert.ok(requiredColors.has(fallbackTo));
+  assert.deepEqual(
+    optional
+      .filter(({ categoryPath }) => categoryPath.join("/") === "color/semantic")
+      .map(({ name, fallbackTo }) => [name, fallbackTo]),
+    [
+      ["--dn-color-destructive", "--dn-color-red"],
+      ["--dn-color-warning", "--dn-color-yellow"],
+      ["--dn-color-success", "--dn-color-green"],
+    ],
+  );
+});
+
+test("depth stripe catalog fallbacks match the scoped CSS", async () => {
+  const css = postcss.parse(
+    await readFile(
+      new URL("../../src/core/styles/internal.css", import.meta.url),
+      "utf8",
+    ),
+  );
+  const rules = new Map();
+  css.walkDecls("--dn-color-depth-adjacent", ({ parent, value }) => {
+    rules.set(parent.selector, value.replace(/\s/g, ""));
+  });
+  assert.equal(stripeFallbacks.size, 5);
+  for (const [depth, fallbackTo] of stripeFallbacks)
+    assert.equal(
+      rules.get(`:where([data-dn-depth="${depth}"])`),
+      `var(${stripePrefix}${depth},var(${fallbackTo}))`,
+    );
+  assert.equal(
+    rules.get(":where(:root, [data-dn-theme], [data-dn-color-mode])"),
+    `var(${stripePrefix}0,var(${stripeFallbacks.get(0)}))`,
+  );
 });
 
 test("contrast relationships use known colors and explicitly cover the baseline", () => {
@@ -100,8 +221,9 @@ test.each(
 )("%s provides readable depth and stripes in %s mode", async (id, mode) => {
   const from = new URL(`../../src/theme/themes/${id}.css`, import.meta.url);
   const css = await readFile(from, "utf8");
+  const report = validateTheme(css, { mode, theme: id, from: from.pathname });
   assert.deepEqual(
-    validateTheme(css, { mode, theme: id, from: from.pathname }).findings,
+    report.findings.filter(({ severity }) => severity === "error"),
     [],
   );
 
@@ -122,11 +244,10 @@ test.each(
       resolveColor(`--dn-color-depth-${depth}`).join(),
     ),
   );
-  for (const [depth, fallback] of stripeFallbacks) {
-    const override = tokens.get(`--dn-color-depth-stripe-${depth}`);
+  for (const [depth, fallbackTo] of stripeFallbacks) {
+    const override = tokens.get(`${stripePrefix}${depth}`);
     assert.ok(override, `Depth ${depth} must define or reset its stripe`);
-    const stripe =
-      override === "initial" ? `var(--dn-color-depth-${fallback})` : override;
+    const stripe = override === "initial" ? `var(${fallbackTo})` : override;
     const alias = readDepthColorReference(stripe);
     assert.ok(alias, `Depth ${depth} stripe must reference a depth color`);
     if (depthColors.size > 1)

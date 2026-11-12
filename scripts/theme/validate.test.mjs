@@ -8,19 +8,21 @@ const values = () =>
   Object.fromEntries(
     densityThemeVariables.map(({ name, valueType }) => [
       name,
-      name === "--dn-color-modal-backdrop"
-        ? "rgb(0 0 0 / 22%)"
-        : valueType === "color"
-          ? name.endsWith("background") || name.includes("depth-")
-            ? "white"
-            : "black"
-          : valueType === "number"
-            ? "1"
-            : valueType === "length"
-              ? "1rem"
-              : valueType === "shadow"
-                ? "none"
-                : "sans-serif",
+      name.startsWith("--dn-color-depth-stripe-")
+        ? "initial"
+        : name === "--dn-color-modal-backdrop"
+          ? "rgb(0 0 0 / 22%)"
+          : valueType === "color"
+            ? name.endsWith("background") || name.includes("depth-")
+              ? "white"
+              : "black"
+            : valueType === "number"
+              ? "1"
+              : valueType === "length"
+                ? "1rem"
+                : valueType === "shadow"
+                  ? "none"
+                  : "sans-serif",
     ]),
   );
 const declarations = (tokens) =>
@@ -107,14 +109,107 @@ describe("theme validation", () => {
     expect(validateTheme(theme(tokens)).findings).toEqual([]);
   });
 
-  it("rejects old semantic theme declarations", () => {
-    const tokens = { ...values(), "--dn-color-destructive": "#ff0000" };
-    expect(validateTheme(theme(tokens)).findings).toContainEqual(
+  it("validates an explicitly authored semantic color override", () => {
+    const name = "--dn-color-destructive";
+    const tokens = { ...values(), [name]: "var(--dn-color-blue)" };
+    expect(validateTheme(theme(tokens)).findings).toEqual([]);
+    tokens[name] = "1px";
+    expect(validateTheme(theme(tokens)).findings).toEqual([
       expect.objectContaining({
-        code: "unknown-variable",
-        variables: ["--dn-color-destructive"],
+        code: "invalid-value",
+        severity: "error",
+        variables: [name],
+      }),
+    ]);
+  });
+
+  it("warns about omitted overrides separately for each appearance", () => {
+    const light = values();
+    const dark = values();
+    delete light["--dn-color-destructive"];
+    delete dark["--dn-color-depth-stripe-0"];
+    const css = `${theme(light)}\n${theme(dark, ':where([data-dn-theme="test"][data-dn-color-mode="dark"])')}`;
+    const report = validateTheme(css);
+
+    expect(report.valid).toBe(true);
+    expect(report.findings).toEqual([
+      expect.objectContaining({
+        code: "missing-override",
+        severity: "warning",
+        theme: "test",
+        appearance: "light",
+        variables: ["--dn-color-destructive", "--dn-color-red"],
+      }),
+      expect.objectContaining({
+        code: "missing-override",
+        severity: "warning",
+        theme: "test",
+        appearance: "dark",
+        variables: ["--dn-color-depth-stripe-0", "--dn-color-depth--1"],
+      }),
+    ]);
+    expect(validateTheme(css, { mode: "dark" }).findings).toEqual([
+      report.findings[1],
+    ]);
+  });
+
+  it("reports the required color error when the fallback cannot resolve", () => {
+    const tokens = values();
+    delete tokens["--dn-color-destructive"];
+    delete tokens["--dn-color-red"];
+    const report = validateTheme(theme(tokens));
+
+    expect(report.valid).toBe(false);
+    expect(report.findings).toEqual([
+      expect.objectContaining({
+        code: "missing-variable",
+        severity: "error",
+        variables: ["--dn-color-red"],
+      }),
+    ]);
+  });
+
+  it("resolves references to an omitted semantic color and honors explicit overrides", () => {
+    const tokens = values();
+    tokens["--dn-color-text"] = "var(--dn-color-destructive)";
+    delete tokens["--dn-color-destructive"];
+
+    const report = validateTheme(theme(tokens));
+    expect(report.valid).toBe(true);
+    expect(report.findings).toEqual([
+      expect.objectContaining({
+        code: "missing-override",
+        variables: ["--dn-color-destructive", "--dn-color-red"],
+      }),
+    ]);
+
+    tokens["--dn-color-destructive"] = "white";
+    const overridden = validateTheme(theme(tokens));
+    expect(overridden.findings).toContainEqual(
+      expect.objectContaining({
+        code: "contrast-failure",
+        variables: ["--dn-color-text", "--dn-color-depth-0"],
       }),
     );
+    expect(overridden.findings.map(({ code }) => code)).not.toContain(
+      "missing-override",
+    );
+  });
+
+  it("detects a cycle through an omitted semantic color fallback", () => {
+    const tokens = values();
+    delete tokens["--dn-color-destructive"];
+    tokens["--dn-color-red"] = "var(--dn-color-destructive, black)";
+    const report = validateTheme(theme(tokens));
+
+    expect(report.valid).toBe(false);
+    expect(report.findings).toEqual([
+      expect.objectContaining({
+        code: "unresolved-variable",
+        message: expect.stringContaining("Cyclic reference"),
+        variables: ["--dn-color-red"],
+      }),
+    ]);
   });
 
   it("accepts optional stripe aliases to signed depth colors", () => {

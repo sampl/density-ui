@@ -22,10 +22,8 @@ describe("Redmond 95", () => {
   it("provides one complete, readable light appearance", () => {
     const report = validateTheme(css, { theme: id });
     expect(report.themes).toEqual([{ id, appearances: ["light"] }]);
-    expect(report.findings).toEqual([]);
-    expect(validateTheme(css, { theme: id, mode: "light" }).findings).toEqual(
-      [],
-    );
+    expect(report.valid).toBe(true);
+    expect(validateTheme(css, { theme: id, mode: "light" })).toEqual(report);
     expect(
       validateTheme(css, { theme: id, mode: "dark" }).findings.some(
         ({ code }) => code === "missing-variable",

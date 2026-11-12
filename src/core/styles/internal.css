@@ -107,16 +107,28 @@
   --dn-color-purple-foreground: var(--dn-color-text);
 }
 
-:where([data-dn-color="red"], [data-dn-color="destructive"]) {
+:where([data-dn-color="red"]) {
   --dn-color-current-hue: var(--dn-color-red);
 }
 
-:where([data-dn-color="yellow"], [data-dn-color="warning"]) {
+:where([data-dn-color="destructive"]) {
+  --dn-color-current-hue: var(--dn-color-destructive);
+}
+
+:where([data-dn-color="yellow"]) {
   --dn-color-current-hue: var(--dn-color-yellow);
 }
 
-:where([data-dn-color="green"], [data-dn-color="success"]) {
+:where([data-dn-color="warning"]) {
+  --dn-color-current-hue: var(--dn-color-warning);
+}
+
+:where([data-dn-color="green"]) {
   --dn-color-current-hue: var(--dn-color-green);
+}
+
+:where([data-dn-color="success"]) {
+  --dn-color-current-hue: var(--dn-color-success);
 }
 
 :where([data-dn-color="blue"]) {

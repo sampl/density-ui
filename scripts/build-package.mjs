@@ -15,6 +15,7 @@ export function run(command, args, options = {}) {
 await rm("dist", { recursive: true, force: true });
 run("node", ["scripts/react/check-component-api.mjs"]);
 run("node", ["scripts/theme/generate-types.mjs", "--check"]);
+run("node", ["scripts/theme/generate-semantic-colors.mjs", "--check"]);
 const manifest = JSON.parse(await readFile("package.json", "utf8"));
 const external = (id) =>
   [

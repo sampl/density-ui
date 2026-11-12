@@ -53,8 +53,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (errors.length > 0) {
     console.error(errors.join("\n"));
     process.exitCode = 1;
-  } else
+  } else {
+    const requiredCount = densityThemeVariables.filter(
+      ({ fallbackTo }) => !fallbackTo,
+    ).length;
     console.log(
-      `Verified ${densityThemeVariables.length} public appearance values in ${themes.length} themes.`,
+      `Verified ${requiredCount} required appearance values in ${themes.length} themes.`,
     );
+  }
 }
