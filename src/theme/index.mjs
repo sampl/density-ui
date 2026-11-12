@@ -42,9 +42,6 @@ const colorTokenGroups = {
   "chart-label": "chart",
   "chart-negative": "chart",
   "chart-positive": "chart",
-  primary: "primary",
-  "primary-active": "primary",
-  "primary-hover": "primary",
   debug: "debug",
   focus: "focus",
   "focus-shadow": "focus",
@@ -67,6 +64,13 @@ const colorTokenGroups = {
   "text-inverted": "text",
   "text-secondary": "text",
   "text-tertiary": "text",
+};
+
+const generalColorFallbacks = {
+  "chart-negative": "--dn-color-destructive",
+  "chart-positive": "--dn-color-success",
+  "map-compass-north": "--dn-color-red",
+  "map-location": "--dn-color-blue",
 };
 
 const sizeTokenNames = [
@@ -154,6 +158,7 @@ const colorVariables = [
           : toDescription(`--dn-color-${name}`, "Configures the"),
       owner: "src/theme/themes/*.css",
       visibility: "public",
+      fallbackTo: generalColorFallbacks[name],
     }),
   ),
   ...densityDepths.map((depth) =>

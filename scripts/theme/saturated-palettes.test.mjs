@@ -1,8 +1,16 @@
 import { readFileSync } from "node:fs";
+import { convert } from "@asamuzakjp/css-color";
 import postcss from "postcss";
 import { describe, expect, it } from "vitest";
 import { contrastRatio } from "../../src/theme/contrast.mjs";
-import { densityThemes } from "../../src/theme/index.mjs";
+import {
+  densityThemes,
+  densityThemeVariables,
+} from "../../src/theme/index.mjs";
+
+const fallbacks = new Map(
+  densityThemeVariables.map(({ name, fallbackTo }) => [name, fallbackTo]),
+);
 
 const themeTokens = (theme, mode) => {
   const tokens = new Map();
@@ -21,7 +29,9 @@ const themeTokens = (theme, mode) => {
 const palette = (theme, mode) => {
   const tokens = themeTokens(theme, mode);
   const color = (name) => {
-    const value = tokens.get(`--dn-color-${name}`);
+    const token = `--dn-color-${name}`;
+    const fallbackTo = fallbacks.get(token);
+    const value = tokens.get(token) ?? (fallbackTo && `var(${fallbackTo})`);
     const reference = /^var\(\s*--dn-color-([\w-]+)\s*\)$/.exec(value);
     if (reference) return color(reference[1]);
     expect(value).toMatch(/^#[\da-f]{6}$/i);
@@ -66,12 +76,53 @@ it("keeps existing hue choices where a theme supplied an override", () => {
   );
 });
 
+it.each([
+  ["light", 0.75],
+  ["dark", 18 / 28],
+])(
+  "derives the Modern %s subtle shadow from its base color",
+  (mode, opacity) => {
+    const tokens = themeTokens("modern", mode);
+    const shadow = "--dn-color-card-shadow";
+    const subtle = tokens.get(`${shadow}-subtle`);
+    const channels = convert.colorToRgb(subtle, {
+      customProperty: { [shadow]: "rgb(12 34 56 / 50%)" },
+    });
+    expect(channels.slice(0, 3).map(Math.round)).toEqual([12, 34, 56]);
+    expect(channels[3]).toBeCloseTo(opacity * 0.5, 3);
+  },
+);
+
 it("keeps Modern dark negative chart marks distinct on the highest raised surface", () => {
   const color = palette("modern", "dark");
   expect(
     contrastRatio(color("chart-negative"), color("depth-2")),
   ).toBeGreaterThan(3.7);
 });
+
+it.each(["light", "dark"])(
+  "uses semantic chart defaults in Density Modern %s",
+  (mode) => {
+    const tokens = themeTokens("modern", mode);
+    const color = palette("modern", mode);
+    expect(tokens.has("--dn-color-chart-negative")).toBe(false);
+    expect(tokens.has("--dn-color-chart-positive")).toBe(false);
+    expect(color("chart-negative")).toEqual(color("destructive"));
+    expect(color("chart-positive")).toEqual(color("success"));
+  },
+);
+
+it.each(["light", "dark"])(
+  "uses palette map defaults in Density Modern %s",
+  (mode) => {
+    const tokens = themeTokens("modern", mode);
+    const color = palette("modern", mode);
+    expect(tokens.has("--dn-color-map-compass-north")).toBe(false);
+    expect(tokens.has("--dn-color-map-location")).toBe(false);
+    expect(color("map-compass-north")).toEqual(color("red"));
+    expect(color("map-location")).toEqual(color("blue"));
+  },
+);
 
 it("uses Modern's proportional UI font while retaining Acid's explicit monospace font", () => {
   const acid = themeTokens("acid", "light");

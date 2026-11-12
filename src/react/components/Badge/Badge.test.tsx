@@ -221,6 +221,17 @@ describe("Badge", () => {
     );
   });
 
+  it("uses matching resting clickable colors for filled primary badges", () => {
+    const badgeStyles = readFileSync(
+      "./src/react/components/Badge/Badge.css",
+      "utf8",
+    );
+
+    expect(badgeStyles).toMatch(
+      /\.dn-base-ui-badge:not\([^{}]*\)\s*\{[^}]*background:[^;]*var\(--dn-color-clickable-primary-normal-background\)[^;]*;[^}]*color:[^;]*var\(--dn-color-clickable-primary-normal-foreground\)/s,
+    );
+  });
+
   it("uses inherited step-down typography with normal font weight", () => {
     const badgeStyles = readFileSync(
       "./src/react/components/Badge/Badge.css",

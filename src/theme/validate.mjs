@@ -6,7 +6,6 @@ import { contrastRatio } from "./contrast.mjs";
 import {
   densityDerivedPaletteVariableNames,
   densityPaletteHues,
-  densitySemanticHues,
 } from "./palette.mjs";
 import {
   densityDepthStripeVariableNames,
@@ -18,8 +17,9 @@ const variables = new Map(
 );
 const derivedPaletteVariables = new Set(densityDerivedPaletteVariableNames);
 const depthStripeVariables = new Set(densityDepthStripeVariableNames);
-const semanticVariables = Object.keys(densitySemanticHues).map((role) =>
-  variables.get(`--dn-color-${role}`),
+const paletteDefaults = densityThemeVariables.filter(
+  ({ categoryPath, fallbackTo }) =>
+    fallbackTo && (categoryPath[0] === "color" || categoryPath[1] === "map"),
 );
 const namedClickableVariable = new RegExp(
   `^--dn-color-clickable-(?:${densityPaletteHues.join("|")})-`,
@@ -333,16 +333,16 @@ export const validateTheme = (source, options = {}) => {
           declarations.set(record.name, record);
       }
       const details = { theme: id, appearance };
-      // Core defines the semantic properties even when the theme omits them.
+      // Core supplies palette defaults even when the theme omits them.
       const effectiveDeclarations = new Map(declarations);
-      for (const { name, fallbackTo } of semanticVariables) {
+      for (const { name, fallbackTo } of paletteDefaults) {
         if (!declarations.has(name)) {
           effectiveDeclarations.set(name, { value: `var(${fallbackTo})` });
         }
       }
       const resolve = resolveReferences(effectiveDeclarations);
       const colors = new Map();
-      const omittedOverrides = [];
+      const omittedOverrides = new Map();
       for (const variable of densityThemeVariables) {
         const name = variable.name;
         const declaration = declarations.get(name);
@@ -352,7 +352,8 @@ export const validateTheme = (source, options = {}) => {
           location: locationOf(declaration?.node, options.from),
         };
         if (!declaration) {
-          if (variable.fallbackTo) omittedOverrides.push(variable);
+          if (variable.fallbackTo)
+            omittedOverrides.set(name, variable.fallbackTo);
           else add("missing-variable", `Missing ${name}.`, diagnostic);
           continue;
         }
@@ -440,8 +441,14 @@ export const validateTheme = (source, options = {}) => {
           );
         }
       }
-      for (const { name, fallbackTo } of omittedOverrides) {
-        if (colors.has(fallbackTo)) {
+      for (const [name, fallbackTo] of omittedOverrides) {
+        let source = fallbackTo;
+        const seen = new Set([name]);
+        while (omittedOverrides.has(source) && !seen.has(source)) {
+          seen.add(source);
+          source = omittedOverrides.get(source);
+        }
+        if (colors.has(source)) {
           add("missing-override", `Missing ${name}. Using ${fallbackTo}.`, {
             ...details,
             severity: "warning",

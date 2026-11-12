@@ -15,4 +15,5 @@ Short status, category, or count labels.
 - Set `dismissable` to add a Close x and handle it with `onDismiss`.
 - Set `color` to `destructive`, `warning`, or `success` for semantic status labels, and combine it with an appearance and emphasis tier.
 - Badge inherits emphasis unless its optional `emphasis` prop sets one explicitly.
+- Filled primary badges without a semantic color use the background and text colors of a resting primary button.
 - Debug mode highlights badge text and inherited icon colors in red.

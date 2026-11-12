@@ -70,7 +70,7 @@
 }
 
 .metrics-dashboard-critical-alert.dn-base-ui-indicator {
-  color: var(--dn-color-primary);
+  color: var(--dn-color-text);
 }
 
 .metrics-dashboard-alert.dn-base-ui-indicator {

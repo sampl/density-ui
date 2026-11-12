@@ -15,6 +15,7 @@
   --dn-color-surface-hover-translucent: rgb(17 24 39 / 3%);
   --dn-color-surface-selected-translucent: rgb(17 24 39 / 6%);
 
+  /* Control tokens */
   /* Ghost clickable */
   --dn-color-clickable-ghost-active-background: var(
     --dn-color-surface-selected-translucent
@@ -146,19 +147,17 @@
   /* Card tokens */
   --dn-color-card-border: rgb(17 24 39 / 5%);
   --dn-color-card-shadow: rgb(17 24 39 / 4%);
-  --dn-color-card-shadow-subtle: rgb(17 24 39 / 3%);
+  --dn-color-card-shadow-subtle: color-mix(
+    in srgb,
+    var(--dn-color-card-shadow) 75%,
+    transparent
+  );
 
   /* Chart tokens */
   --dn-color-chart-axis: var(--dn-color-border-strong);
   --dn-color-chart-grid: var(--dn-color-border);
   --dn-color-chart-label: var(--dn-color-text-secondary);
-  --dn-color-chart-negative: #e60000;
-  --dn-color-chart-positive: #24834d;
 
-  /* Control tokens */
-  --dn-color-primary: #111827;
-  --dn-color-primary-hover: #1f2937;
-  --dn-color-primary-active: #374151;
   /* Named palette hues. */
   --dn-color-red: #e60000;
   --dn-color-yellow: #ca8a04;
@@ -191,9 +190,7 @@
   --dn-color-mac-traffic-zoom: #28c840;
   --dn-color-mac-traffic-zoom-border: #1dad2b;
 
-  /* Map tokens */
-  --dn-color-map-compass-north: #e60000;
-  --dn-color-map-location: #2563eb;
+  /* Map tokens inherit the palette defaults. */
 
   /* Surface and foreground tokens */
   --dn-color-surface: #ffffff;
@@ -318,6 +315,7 @@
   --dn-color-surface-hover-translucent: rgb(255 255 255 / 4%);
   --dn-color-surface-selected-translucent: rgb(255 255 255 / 8%);
 
+  /* Control tokens */
   /* Ghost clickable */
   --dn-color-clickable-ghost-active-background: var(
     --dn-color-surface-selected-translucent
@@ -449,19 +447,17 @@
   /* Card tokens */
   --dn-color-card-border: rgb(255 255 255 / 10%);
   --dn-color-card-shadow: rgb(0 0 0 / 28%);
-  --dn-color-card-shadow-subtle: rgb(0 0 0 / 18%);
+  --dn-color-card-shadow-subtle: color-mix(
+    in srgb,
+    var(--dn-color-card-shadow) 64.2857%,
+    transparent
+  );
 
   /* Chart tokens */
   --dn-color-chart-axis: var(--dn-color-border-strong);
   --dn-color-chart-grid: var(--dn-color-border);
   --dn-color-chart-label: var(--dn-color-text-secondary);
-  --dn-color-chart-negative: #ff5050;
-  --dn-color-chart-positive: #72c893;
 
-  /* Control tokens */
-  --dn-color-primary: #f7f7f8;
-  --dn-color-primary-hover: #e5e7eb;
-  --dn-color-primary-active: #d1d5db;
   /* Named palette hues. */
   --dn-color-red: #ff5050;
   --dn-color-yellow: #facc15;
@@ -494,9 +490,7 @@
   --dn-color-mac-traffic-zoom: #28c840;
   --dn-color-mac-traffic-zoom-border: #1dad2b;
 
-  /* Map tokens */
-  --dn-color-map-compass-north: #ff4040;
-  --dn-color-map-location: #60a5fa;
+  /* Map tokens inherit the palette defaults. */
 
   /* Surface and foreground tokens */
   --dn-color-surface: #24282d;

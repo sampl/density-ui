@@ -17,7 +17,7 @@ export function BarChart({
 }: BarChartProps) {
   return values.map((value, index) => (
     <rect
-      fill="var(--dn-color-primary)"
+      fill="var(--dn-color-chart-series-1)"
       height={value}
       key={index}
       opacity="0.82"

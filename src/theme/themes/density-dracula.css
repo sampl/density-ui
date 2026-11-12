@@ -16,6 +16,7 @@
   --dn-color-surface-hover-translucent: rgb(105 58 161 / 5%);
   --dn-color-surface-selected-translucent: rgb(105 58 161 / 13%);
 
+  /* Control tokens */
   /* Ghost clickable */
   --dn-color-clickable-ghost-active-background: var(
     --dn-color-surface-selected-translucent
@@ -156,10 +157,6 @@
   --dn-color-chart-negative: #a92b49;
   --dn-color-chart-positive: #26633e;
 
-  /* Control tokens */
-  --dn-color-primary: #693aa1;
-  --dn-color-primary-hover: #613894;
-  --dn-color-primary-active: #794fab;
   /* Named palette hues. */
   --dn-color-red: #a92b49;
   --dn-color-yellow: #854b15;
@@ -319,6 +316,7 @@
   --dn-color-surface-hover-translucent: rgb(189 147 249 / 8%);
   --dn-color-surface-selected-translucent: rgb(189 147 249 / 17%);
 
+  /* Control tokens */
   /* Ghost clickable */
   --dn-color-clickable-ghost-active-background: var(
     --dn-color-surface-selected-translucent
@@ -459,10 +457,6 @@
   --dn-color-chart-negative: #ff9b9b;
   --dn-color-chart-positive: #75f597;
 
-  /* Control tokens */
-  --dn-color-primary: #bd93f9;
-  --dn-color-primary-hover: #c49ff8;
-  --dn-color-primary-active: #ad87e4;
   /* Named palette hues. */
   --dn-color-red: #ff9b9b;
   --dn-color-yellow: #ffca8c;

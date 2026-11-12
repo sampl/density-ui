@@ -6,7 +6,7 @@ function source(file) {
   return readFile(new URL(`../../${file}`, import.meta.url), "utf8");
 }
 
-it("declares semantic defaults at theme boundaries below authored styles", async () => {
+it("declares color defaults at theme boundaries below authored styles", async () => {
   const css = postcss.parse(
     await source("src/core/styles/semantic-colors.css"),
   );
@@ -23,6 +23,10 @@ it("declares semantic defaults at theme boundaries below authored styles", async
       ["--dn-color-destructive", "var(--dn-color-red)"],
       ["--dn-color-warning", "var(--dn-color-yellow)"],
       ["--dn-color-success", "var(--dn-color-green)"],
+      ["--dn-color-chart-negative", "var(--dn-color-destructive)"],
+      ["--dn-color-chart-positive", "var(--dn-color-success)"],
+      ["--dn-color-map-compass-north", "var(--dn-color-red)"],
+      ["--dn-color-map-location", "var(--dn-color-blue)"],
     ]),
   );
   expect(await source("src/core/styles/index.css")).toContain(

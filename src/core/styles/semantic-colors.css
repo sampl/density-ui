@@ -5,5 +5,9 @@
     --dn-color-destructive: var(--dn-color-red);
     --dn-color-warning: var(--dn-color-yellow);
     --dn-color-success: var(--dn-color-green);
+    --dn-color-chart-negative: var(--dn-color-destructive);
+    --dn-color-chart-positive: var(--dn-color-success);
+    --dn-color-map-compass-north: var(--dn-color-red);
+    --dn-color-map-location: var(--dn-color-blue);
   }
 }

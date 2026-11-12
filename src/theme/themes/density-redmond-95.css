@@ -16,6 +16,7 @@
   --dn-color-surface-hover-translucent: rgb(0 0 0 / 6%);
   --dn-color-surface-selected-translucent: rgb(0 0 0 / 15%);
 
+  /* Control tokens */
   /* Ghost clickable */
   --dn-color-clickable-ghost-active-background: #a8a8a8;
   --dn-color-clickable-ghost-active-border: transparent;
@@ -120,10 +121,6 @@
   --dn-color-chart-negative: #800000;
   --dn-color-chart-positive: #008000;
 
-  /* Control tokens */
-  --dn-color-primary: #000000;
-  --dn-color-primary-hover: #202020;
-  --dn-color-primary-active: #404040;
   /* Named palette hues. */
   --dn-color-red: #800000;
   --dn-color-yellow: #805000;

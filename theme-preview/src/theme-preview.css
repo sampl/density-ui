@@ -109,8 +109,9 @@ body {
   border: 1px solid var(--dn-color-border-strong);
   border-radius: var(--dn-radius-xs);
   background: repeating-conic-gradient(
-      var(--dn-color-depth-0) 0% 25%,
-      var(--dn-color-depth-2) 0% 50%
+      var(--dn-color-depth-2) 0% 25%,
+      color-mix(in srgb, var(--dn-color-depth-2) 70%, var(--dn-color-text)) 0%
+        50%
     )
     50% / 0.75rem 0.75rem;
 }

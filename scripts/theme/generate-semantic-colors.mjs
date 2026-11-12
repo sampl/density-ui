@@ -8,9 +8,7 @@ const stylesheet = new URL(
 const defaults = densityThemeVariables
   .filter(
     ({ categoryPath, fallbackTo }) =>
-      categoryPath[0] === "color" &&
-      categoryPath[1] === "semantic" &&
-      fallbackTo,
+      fallbackTo && (categoryPath[0] === "color" || categoryPath[1] === "map"),
   )
   .map(({ name, fallbackTo }) => `    ${name}: var(${fallbackTo});`)
   .join("\n");
@@ -27,7 +25,7 @@ if (process.argv.includes("--check")) {
   const actual = await readFile(stylesheet, "utf8");
   if (actual !== source)
     throw new Error(
-      "Semantic color defaults are stale. Run pnpm generate:semantic-colors.",
+      "Palette color defaults are stale. Run pnpm generate:semantic-colors.",
     );
 } else {
   await writeFile(stylesheet, source);

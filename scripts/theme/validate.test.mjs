@@ -212,6 +212,45 @@ describe("theme validation", () => {
     ]);
   });
 
+  it.each([
+    ["negative", "destructive", "red"],
+    ["positive", "success", "green"],
+  ])(
+    "resolves omitted chart %s through its semantic color",
+    (role, semantic, hue) => {
+      const tokens = values();
+      const chart = `--dn-color-chart-${role}`;
+      const source = `--dn-color-${semantic}`;
+      const palette = `--dn-color-${hue}`;
+      const text = "--dn-color-text";
+      tokens[text] = `var(${chart})`;
+      delete tokens[chart];
+      delete tokens[source];
+
+      expect(validateTheme(theme(tokens)).findings).toEqual([
+        expect.objectContaining({
+          code: "missing-override",
+          variables: [source, palette],
+        }),
+        expect.objectContaining({
+          code: "missing-override",
+          variables: [chart, source],
+        }),
+      ]);
+
+      tokens[source] = "white";
+      expect(validateTheme(theme(tokens)).findings).toContainEqual(
+        expect.objectContaining({
+          code: "contrast-failure",
+          variables: [text, "--dn-color-depth-0"],
+        }),
+      );
+
+      tokens[chart] = "black";
+      expect(validateTheme(theme(tokens)).findings).toEqual([]);
+    },
+  );
+
   it("accepts optional stripe aliases to signed depth colors", () => {
     const tokens = values();
     tokens["--dn-color-depth-stripe--1"] = "var(--dn-color-depth--2)";

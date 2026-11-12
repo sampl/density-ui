@@ -32,7 +32,7 @@ test("theme catalog owns only unique public appearance values with editor metada
   );
   assert.equal(
     densityThemeVariables.filter(({ fallbackTo }) => !fallbackTo).length,
-    206,
+    199,
   );
   assert.ok(Object.isFrozen(densityThemeVariables));
   for (const variable of densityThemeVariables) {
@@ -71,7 +71,6 @@ test("general colors have explicit subgroups", () => {
     "focus-shadow": "focus",
     "map-location": "map",
     "mac-traffic-close-border": "os-specific",
-    "primary-active": "primary",
     "modal-backdrop": "surface",
     "skeleton-translucent": "surface",
     "text-secondary": "text",
@@ -133,8 +132,11 @@ test("derived palette colors are separate from theme appearance inputs", () => {
   }
 });
 
-test("optional theme variables reference required colors", () => {
+test("optional theme colors fall back to required colors without cycles", () => {
   const optional = densityThemeVariables.filter(({ fallbackTo }) => fallbackTo);
+  const fallbacks = new Map(
+    optional.map(({ name, fallbackTo }) => [name, fallbackTo]),
+  );
   const requiredColors = new Set(
     densityThemeVariables
       .filter(
@@ -142,9 +144,17 @@ test("optional theme variables reference required colors", () => {
       )
       .map(({ name }) => name),
   );
-  assert.equal(optional.length, 8);
-  for (const { fallbackTo } of optional)
-    assert.ok(requiredColors.has(fallbackTo));
+  assert.equal(optional.length, 12);
+  for (const { name, fallbackTo } of optional) {
+    const seen = new Set([name]);
+    let source = fallbackTo;
+    while (fallbacks.has(source)) {
+      assert.ok(!seen.has(source), `Cycle in fallback for ${name}`);
+      seen.add(source);
+      source = fallbacks.get(source);
+    }
+    assert.ok(requiredColors.has(source));
+  }
   assert.deepEqual(
     optional
       .filter(({ categoryPath }) => categoryPath.join("/") === "color/semantic")
@@ -153,6 +163,24 @@ test("optional theme variables reference required colors", () => {
       ["--dn-color-destructive", "--dn-color-red"],
       ["--dn-color-warning", "--dn-color-yellow"],
       ["--dn-color-success", "--dn-color-green"],
+    ],
+  );
+  assert.deepEqual(
+    optional
+      .filter(({ categoryPath }) => categoryPath.join("/") === "color/chart")
+      .map(({ name, fallbackTo }) => [name, fallbackTo]),
+    [
+      ["--dn-color-chart-negative", "--dn-color-destructive"],
+      ["--dn-color-chart-positive", "--dn-color-success"],
+    ],
+  );
+  assert.deepEqual(
+    optional
+      .filter(({ categoryPath }) => categoryPath.join("/") === "general/map")
+      .map(({ name, fallbackTo }) => [name, fallbackTo]),
+    [
+      ["--dn-color-map-compass-north", "--dn-color-red"],
+      ["--dn-color-map-location", "--dn-color-blue"],
     ],
   );
 });
