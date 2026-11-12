@@ -177,7 +177,7 @@ describe("supporting icon slots", () => {
       for (const slot of ["start", "end"]) {
         const color = iconColor(screen.getByTestId(slot));
         if (component === "Badge") {
-          expect(color).toContain(inheritedStep);
+          expect(color).toBe("inherit");
         } else {
           expect(color).toBe(supporting);
         }
@@ -211,17 +211,57 @@ describe("supporting icon slots", () => {
     },
   );
 
-  it("lets filled Badge icons follow inherited emphasis", () => {
-    render(
-      <div data-dn-emphasis="primary">
-        <Badge childrenStart={<svg />}>Label</Badge>
-      </div>,
-    );
+  it.each([undefined, "primary", "secondary", "tertiary"] as const)(
+    "matches neutral filled Badge text with %s inherited emphasis",
+    (emphasis) => {
+      render(
+        <div data-dn-emphasis={emphasis}>
+          <Badge appearance="filled" {...slots()}>
+            Label
+          </Badge>
+        </div>,
+      );
 
-    expect(
-      iconColor(screen.getByText("Label").querySelector("svg")!),
-    ).toContain("currentColor var(--dn-emphasis-primary-strength, 0%)");
-  });
+      expect(iconColor(screen.getByTestId("start"))).toBe("inherit");
+      expect(iconColor(screen.getByTestId("end"))).toBe("inherit");
+    },
+  );
+
+  it.each([undefined, "filled", "outline", "ghost"] as const)(
+    "matches colored Badge text for the %s appearance",
+    (appearance) => {
+      render(
+        <>
+          <Badge
+            appearance={appearance}
+            color="red"
+            emphasis="secondary"
+            {...slots()}
+          >
+            Explicit color
+          </Badge>
+          <div data-dn-color="success">
+            <Badge appearance={appearance} emphasis="secondary" {...slots()}>
+              Inherited color
+            </Badge>
+          </div>
+        </>,
+      );
+
+      expect(screen.getAllByTestId("start").map(iconColor)).toEqual([
+        "inherit",
+        "inherit",
+      ]);
+      expect(screen.getAllByTestId("end").map(iconColor)).toEqual([
+        "inherit",
+        "inherit",
+      ]);
+      expect(screen.getAllByTestId("nested").map(iconColor)).toEqual([
+        "currentColor",
+        "currentColor",
+      ]);
+    },
+  );
 
   it("retains Navigation disabled foreground and Tree disabled opacity", () => {
     render(

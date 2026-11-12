@@ -697,6 +697,33 @@ export function getComponentPreviewVariantRows(
       ],
     });
     rows.push({
+      label: "Colored icons",
+      values: [
+        { label: "Filled success", appearance: "filled", color: "success" },
+        { label: "Filled gray", appearance: "filled" },
+        { label: "Filled red", appearance: "filled", color: "red" },
+        {
+          label: "Outline success",
+          appearance: "outline",
+          color: "success",
+          emphasis: "secondary",
+        },
+        {
+          label: "Ghost success",
+          appearance: "ghost",
+          color: "success",
+          emphasis: "secondary",
+        },
+      ].map(({ label, ...treatment }) => ({
+        label,
+        props: {
+          ...treatment,
+          children: "Complete",
+          childrenStart: leadingIcon,
+        },
+      })),
+    });
+    rows.push({
       label: "Icon only",
       values: ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"].map(
         (size) => ({

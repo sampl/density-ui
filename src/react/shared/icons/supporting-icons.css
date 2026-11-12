@@ -43,18 +43,15 @@
   );
 }
 
-/* Badge's inherited and explicit emphasis follow its foreground cascade. */
-.dn-base-ui-badge:not(
-    [data-dn-appearance="outline"],
-    [data-dn-appearance="ghost"]
+/* Filled and colored Badge icons follow the label's resolved foreground. */
+.dn-base-ui-badge:where(
+    :not([data-dn-appearance="outline"], [data-dn-appearance="ghost"])
   )
   > .dn-supporting-icon-slot
-  > svg {
-  color: color-mix(
-    in srgb,
-    currentColor var(--dn-emphasis-primary-strength, 0%),
-    var(--dn-color-text-step-down)
-  );
+  > svg,
+:where([data-dn-color]) .dn-base-ui-badge > .dn-supporting-icon-slot > svg,
+.dn-base-ui-badge[data-dn-color] > .dn-supporting-icon-slot > svg {
+  color: inherit;
 }
 
 /* Small disclosure indicators are separate from color policy. Standalone

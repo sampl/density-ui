@@ -9,7 +9,7 @@ Short status, category, or count labels.
 - Badge renders short status text with component-local badge styling.
 - Badge stays sized to its content, including inside flex and grid layouts.
 - Leading and trailing content slots accept icons, decorative dots, or other compact content alongside the main label.
-- Slot SVG icons scale with the badge's text size and use the step-down text color. Primary badges keep their foreground color for icons; other slot content keeps its own size and color.
+- Slot SVG icons scale with the badge's text size. Filled and colored badges use the label color for these icons. Neutral outline and ghost badges use the step-down text color. Other slot content keeps its own size and color.
 - A single occupied slot without main content or a dismiss control becomes a compact circle. Null, undefined, booleans, empty strings, and arrays containing only empty content count as absent; zero remains visible content.
 - Give meaningful icon-only badges an accessible name and image role, and hide redundant icons from assistive technology when text already supplies their meaning.
 - Set `dismissable` to add a Close x and handle it with `onDismiss`.

@@ -449,6 +449,32 @@ describe("Gallery", () => {
     ).toBeTruthy();
   });
 
+  it("compares default filled badge icons and success icons across appearances", () => {
+    window.location.hash = "#badge";
+    render(<Gallery />);
+
+    const examples = screen.getByLabelText("Colored icons");
+    const badges = within(examples).getAllByText("Complete");
+    expect(
+      badges.map(({ dataset }) => [
+        dataset.dnAppearance,
+        dataset.dnColor,
+        dataset.dnEmphasis,
+      ]),
+    ).toEqual([
+      ["filled", "success", undefined],
+      ["filled", undefined, undefined],
+      ["filled", "red", undefined],
+      ["outline", "success", "secondary"],
+      ["ghost", "success", "secondary"],
+    ]);
+    for (const badge of badges) {
+      expect(
+        badge.querySelector('svg[aria-hidden="true"][stroke="currentColor"]'),
+      ).toBeTruthy();
+    }
+  });
+
   it("compares circular icon-only badges across the full size scale", () => {
     window.location.hash = "#badge";
     render(<Gallery />);
