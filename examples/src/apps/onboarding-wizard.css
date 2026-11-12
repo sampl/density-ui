@@ -17,7 +17,6 @@
 }
 
 .onboarding-wizard .onboarding-wizard-panel {
-  display: grid;
   grid-template-columns: 14rem minmax(0, 1fr);
   max-width: 68rem;
   border-radius: var(--dn-radius-2xl);

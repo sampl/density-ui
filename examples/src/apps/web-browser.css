@@ -33,10 +33,6 @@
   justify-self: end;
 }
 
-.web-browser .web-browser-address {
-  min-width: 0;
-}
-
 .web-browser-address,
 .web-browser-search {
   position: relative;

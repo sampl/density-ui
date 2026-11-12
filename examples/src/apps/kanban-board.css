@@ -53,10 +53,6 @@
   padding: 1rem;
 }
 
-.kanban-example .kanban-column {
-  min-height: 0;
-}
-
 .kanban-example svg.lucide {
   flex: none;
   inline-size: var(--dn-size-sm-font);

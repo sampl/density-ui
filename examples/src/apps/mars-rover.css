@@ -7,7 +7,6 @@
   border-block-end: 1px solid var(--dn-color-border);
 }
 .mars-workspace {
-  display: grid;
   grid-template-columns:
     minmax(0, 1fr) 1px
     clamp(16rem, var(--mars-sidebar-width, 22rem), calc(100% - 24rem - 1px));
@@ -21,7 +20,6 @@
 }
 .mars-visual-workspace {
   min-block-size: 0;
-  min-inline-size: 0;
 }
 .mars-visual-workspace
   > .dn-base-ui-view-scroll-area
@@ -107,7 +105,6 @@
   font: var(--dn-size-xs-font) var(--dn-font-family-mono);
 }
 .mars-map-position {
-  position: relative;
   inline-size: 36px;
   block-size: 36px;
   background: transparent;
@@ -134,7 +131,6 @@
   min-block-size: 0;
 }
 .mars-direction-pad {
-  display: grid;
   grid-template-columns: repeat(3, auto);
   flex: none;
   max-inline-size: max-content;

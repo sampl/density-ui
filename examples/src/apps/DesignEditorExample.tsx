@@ -393,6 +393,7 @@ export default function DesignEditorExample() {
       className="example-app-root design-example-shell"
     >
       <View
+        layout="grid"
         className="design-example-workspace"
         padding={false}
         gap="none"

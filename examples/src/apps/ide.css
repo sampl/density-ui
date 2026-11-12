@@ -13,7 +13,6 @@
 }
 
 .ide-workspace {
-  min-height: 0;
   overflow-x: auto;
 }
 
@@ -57,7 +56,6 @@
 
 .ide-editor-pane {
   grid-template-rows: auto auto minmax(0, 1fr);
-  min-height: 0;
 }
 
 .ide-editor-tabs-bar {
@@ -80,7 +78,6 @@
 
 /* ScrollArea needs a shrinkable parent to remain bounded by the editor grid row. */
 .ide-editor-scroll-panel {
-  min-height: 0;
   overflow: hidden;
 }
 
@@ -105,7 +102,6 @@
 
 .ide-terminal-panel {
   grid-template-rows: auto minmax(0, 1fr);
-  min-height: 0;
   overflow: hidden;
 }
 
@@ -129,7 +125,6 @@
 
 /* The terminal shares the editor's bounded-scroll pattern below its fixed toolbar. */
 .ide-terminal-scroll-panel {
-  min-height: 0;
   overflow: hidden;
 }
 
@@ -181,7 +176,6 @@
 }
 
 .ide-agent-transcript {
-  min-height: 0;
   overflow: auto;
 }
 

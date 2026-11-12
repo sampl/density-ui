@@ -144,6 +144,7 @@ export default function ContentDashboardExample() {
         }}
       >
         <View
+          layout="grid"
           border="none"
           className="content-dashboard-article-sidebar"
           id={articlesId}
@@ -189,6 +190,7 @@ export default function ContentDashboardExample() {
             </View>
           </header>
           <View
+            layout="grid"
             border="none"
             depth={0}
             scroll
@@ -288,6 +290,7 @@ export default function ContentDashboardExample() {
           onResize={(width) => setPaneSize("preview", width)}
         />
         <View
+          layout="grid"
           border="none"
           className="content-dashboard-preview-panel"
           id={previewId}

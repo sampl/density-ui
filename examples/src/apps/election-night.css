@@ -98,10 +98,6 @@
   grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
 }
 
-.election-ticket {
-  min-inline-size: 0;
-}
-
 .election-ticket.republican {
   grid-column: 3;
   grid-row: 1;
@@ -183,11 +179,6 @@
 
 .election-workspace {
   grid-template-columns: minmax(0, 1.85fr) minmax(234px, 1fr);
-}
-
-.election-main-column,
-.election-side-column {
-  min-inline-size: 0;
 }
 
 .election-panel,

@@ -379,7 +379,12 @@ function PlantingReadings() {
         gap="lg"
       >
         <Heading padding={false} title={<h3>Ground contact</h3>} />
-        <View padding={false} className="planting-metrics" gap="sm">
+        <View
+          layout="grid"
+          padding={false}
+          className="planting-metrics"
+          gap="sm"
+        >
           <Stat
             label="Applied downforce"
             value="120"
@@ -424,7 +429,12 @@ function PlantingReadings() {
         gap="lg"
       >
         <Heading padding={false} title={<h3>Seed system</h3>} />
-        <View padding={false} className="planting-metrics" gap="sm">
+        <View
+          layout="grid"
+          padding={false}
+          className="planting-metrics"
+          gap="sm"
+        >
           <Stat
             label="Vacuum"
             value="16.5"
@@ -500,7 +510,7 @@ function PlantingPrescription() {
         </Badge>
       </View>
       <View padding={false} gap="sm">
-        <View padding={false} className="planting-metrics">
+        <View layout="grid" padding={false} className="planting-metrics">
           <Stat
             label="Prescribed"
             value="32,000"
@@ -682,6 +692,7 @@ export default function AgriculturePlantingExample() {
         </View>
       </View>
       <View
+        layout="grid"
         border="none"
         depth={0}
         padding={false}
@@ -689,6 +700,7 @@ export default function AgriculturePlantingExample() {
         className="planting-workspace"
       >
         <View
+          layout="grid"
           border="none"
           depth={0}
           padding={false}

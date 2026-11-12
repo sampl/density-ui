@@ -13,7 +13,6 @@
 }
 
 .home-automation-status-layout {
-  display: grid;
   grid-template-columns: max-content 1fr minmax(0, max-content);
   grid-template-areas: "start center end";
 }
@@ -41,7 +40,6 @@
 }
 
 .home-automation-dashboard {
-  min-inline-size: 0;
   gap: 1.25rem;
   padding-block: clamp(1rem, 1.75cqi, 1.5rem);
   padding-inline: clamp(1rem, 2.5cqi, 2rem);
@@ -49,13 +47,6 @@
 
 .home-automation-dashboard h2 {
   margin: 0;
-}
-
-.home-automation-overview,
-.home-automation-monitoring,
-.home-automation-lights {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .home-automation-overview {
@@ -69,7 +60,6 @@
 
 .home-automation-card {
   border-radius: var(--dn-radius-xl);
-  min-inline-size: 0;
 }
 
 .home-automation-monitoring > .home-automation-card,

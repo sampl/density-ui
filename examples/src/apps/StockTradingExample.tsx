@@ -202,6 +202,7 @@ export default function StockTradingExample() {
     <View
       role="region"
       layout="grid"
+      columns={1}
       padding={false}
       gap="none"
       className="example-app-root stock-trading"
@@ -291,7 +292,6 @@ export default function StockTradingExample() {
           id={watchListId}
           aria-label="Watch list"
           border="border"
-          className="stock-trading-watch-list"
           depth={1}
           padding={false}
           role="complementary"

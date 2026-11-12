@@ -124,6 +124,7 @@ export default function OnboardingWizardExample() {
         padding={false}
       >
         <View
+          layout="grid"
           className="onboarding-wizard-panel"
           depth={1}
           border="border"

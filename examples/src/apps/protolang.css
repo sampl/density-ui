@@ -73,11 +73,6 @@
   border-block-start: 1px solid var(--dn-color-border);
 }
 
-.protolang-main {
-  min-inline-size: 0;
-  min-block-size: 0;
-}
-
 .protolang-main .dn-base-ui-scroll-area-viewport {
   overscroll-behavior-y: contain;
 }

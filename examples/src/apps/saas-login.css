@@ -4,14 +4,8 @@
 }
 
 .saas-login .saas-login-columns {
-  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   flex: 1 0 auto;
-}
-
-.saas-login .saas-login-auth,
-.saas-login .saas-login-preview {
-  min-width: 0;
 }
 
 .saas-login .saas-login-auth {
@@ -56,7 +50,6 @@
 }
 
 .saas-login .saas-login-footer {
-  display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
 }
 

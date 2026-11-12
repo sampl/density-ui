@@ -9,7 +9,6 @@
     calc(100% - 36rem - 2px)
   );
 
-  display: grid;
   grid-template-columns:
     clamp(
       12rem,

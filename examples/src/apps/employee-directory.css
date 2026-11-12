@@ -15,12 +15,6 @@
 .employee-directory-rail {
   border-inline-end: 1px solid var(--dn-color-border);
 }
-.employee-directory-workspace,
-.employee-directory-list,
-.employee-directory-profile {
-  min-width: 0;
-  min-height: 0;
-}
 .employee-directory-workspace {
   grid-template-columns:
     minmax(0, 1fr) auto
@@ -34,7 +28,6 @@
   grid-template-rows: auto minmax(0, 1fr);
 }
 .employee-directory-table {
-  min-width: 0;
   height: 100%;
 }
 
@@ -46,7 +39,6 @@
   z-index: 3;
 }
 .employee-directory-profile {
-  position: relative;
   display: flex;
   overflow: hidden;
 }
@@ -111,7 +103,6 @@
 .employee-directory-list-toolbar > :first-child,
 .employee-directory-selection-scroll {
   width: 100%;
-  min-width: 0;
 }
 .employee-directory-list-toolbar > :last-child {
   justify-self: end;

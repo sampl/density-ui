@@ -299,6 +299,7 @@ function DriveControls() {
           gap="xs"
           size="sm"
           className="mars-direction-pad"
+          layout="grid"
         >
           <Button square aria-label="Drive forward" emphasis="secondary">
             <ArrowUp size={16} />
@@ -650,6 +651,7 @@ export default function MarsRoverExample() {
         padding={false}
         gap="none"
         className="mars-workspace"
+        layout="grid"
         style={
           {
             "--mars-sidebar-width":

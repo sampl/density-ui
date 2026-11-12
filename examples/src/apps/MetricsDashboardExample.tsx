@@ -212,6 +212,7 @@ export default function MetricsDashboardExample() {
       role="region"
       className="example-app-root metrics-dashboard-shell"
       layout="grid"
+      columns={1}
       depth={0}
       border="border"
       padding={false}
@@ -291,7 +292,7 @@ export default function MetricsDashboardExample() {
           </View>
         </View>
       </header>
-      <ScrollArea orientation="both" className="metrics-dashboard-workspace">
+      <ScrollArea orientation="both">
         <View
           role="main"
           layout="grid"

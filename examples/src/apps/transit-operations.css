@@ -47,9 +47,7 @@
     );
   grid-template-rows: minmax(0, 1fr);
 }
-.transit-workspace > *,
-.transit-map-band > * {
-  min-block-size: 0;
+.transit-workspace > * {
   min-inline-size: 0;
 }
 @container (max-width: 32rem) {

@@ -12,10 +12,6 @@
   overflow: auto;
 }
 
-.company-wiki-sidebar {
-  min-height: 0;
-}
-
 .company-wiki-sidebar-edge {
   flex: none;
 }
@@ -49,10 +45,6 @@
   position: absolute;
   inset-block-end: calc(50% - 7px);
   inset-inline-end: calc(50% - 8px);
-}
-
-.company-wiki-main {
-  min-width: 0;
 }
 
 .company-wiki-toolbar {

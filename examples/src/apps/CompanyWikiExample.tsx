@@ -305,12 +305,7 @@ export default function CompanyWikiExample() {
           otherMinRem={23}
           onResize={(width) => setPaneSize("sidebar", width)}
         />
-        <View
-          className="company-wiki-main"
-          role="main"
-          gap="none"
-          padding={false}
-        >
+        <View role="main" gap="none" padding={false}>
           <View
             role="group"
             aria-label="Page toolbar"

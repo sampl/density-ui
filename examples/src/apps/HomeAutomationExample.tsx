@@ -591,7 +591,11 @@ export default function HomeAutomationExample() {
             <Text as="h2" title>
               Stats
             </Text>
-            <View className="home-automation-monitoring" padding={false}>
+            <View
+              className="home-automation-monitoring"
+              layout="grid"
+              padding={false}
+            >
               {climate.map((reading) => (
                 <ClimateCard key={reading.label} reading={reading} />
               ))}
@@ -600,7 +604,11 @@ export default function HomeAutomationExample() {
             </View>
           </View>
 
-          <View className="home-automation-overview" padding={false}>
+          <View
+            className="home-automation-overview"
+            layout="grid"
+            padding={false}
+          >
             <FloorPlan />
             <View orientation="vertical" gap="sm" padding={false}>
               <Text as="h2" title>
@@ -615,7 +623,11 @@ export default function HomeAutomationExample() {
             <Text as="h2" title>
               Lights
             </Text>
-            <View className="home-automation-lights" padding={false}>
+            <View
+              className="home-automation-lights"
+              layout="grid"
+              padding={false}
+            >
               {lights.map(({ name, room, on, icon: Icon }) => (
                 <View
                   depth={0}
@@ -664,6 +676,7 @@ export default function HomeAutomationExample() {
       >
         <View
           className="home-automation-status-layout"
+          layout="grid"
           role="group"
           aria-label="Home status"
           size="sm"

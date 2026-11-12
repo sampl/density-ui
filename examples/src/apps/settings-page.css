@@ -40,7 +40,6 @@
 .settings-example-content {
   grid-template-columns: 13rem minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
-  min-block-size: 0;
 }
 
 .settings-example-sidebar {

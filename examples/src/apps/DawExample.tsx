@@ -162,12 +162,7 @@ export default function DawExample() {
               className="daw-track-row"
               depth={1}
             >
-              <View
-                layout="grid"
-                gap="2xs"
-                padding={false}
-                className="daw-track-identity"
-              >
+              <View layout="grid" gap="2xs" padding={false}>
                 <strong>{track.name}</strong>
                 <span>{track.armed ? "Armed" : "Ready"}</span>
               </View>
@@ -270,6 +265,7 @@ export default function DawExample() {
         </View>
       </View>
       <View
+        layout="grid"
         border="border"
         depth={0}
         padding={true}
@@ -290,13 +286,7 @@ export default function DawExample() {
             Chain active
           </Text>
         </View>
-        <View
-          layout="grid"
-          columns={4}
-          gap="xs"
-          padding={false}
-          className="daw-effects-stack"
-        >
+        <View layout="grid" columns={4} gap="xs" padding={false}>
           {effects.map((effect) => (
             <View
               key={effect.name}
@@ -304,7 +294,6 @@ export default function DawExample() {
               depth={1}
               padding={true}
               size="2xs"
-              className="daw-effect-card"
             >
               <Text as="strong" size="2xs">
                 {effect.name}

@@ -108,7 +108,12 @@ export default function SaasLoginExample() {
       padding={false}
       gap="none"
     >
-      <View className="saas-login-columns" gap="none" padding={false}>
+      <View
+        className="saas-login-columns"
+        layout="grid"
+        gap="none"
+        padding={false}
+      >
         <View
           className="saas-login-auth"
           depth={0}
@@ -230,6 +235,7 @@ export default function SaasLoginExample() {
           <View
             role="contentinfo"
             className="saas-login-footer"
+            layout="grid"
             emphasis="tertiary"
             align="center"
             gap="sm"

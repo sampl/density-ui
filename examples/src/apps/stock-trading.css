@@ -1,6 +1,5 @@
 .stock-trading {
   container: stock-trading / inline-size;
-  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto minmax(0, 1fr) auto;
   overflow: clip;
 }
@@ -14,7 +13,6 @@
     )
     auto minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
-  min-height: 0;
   overflow: clip;
 }
 
@@ -22,12 +20,7 @@
   border: 1px solid var(--dn-color-border);
 }
 
-.stock-trading-watch-list {
-  min-width: 0;
-  min-height: 0;
-}
-
-.stock-trading-watch-list td {
+.stock-trading-watch-list-content td {
   white-space: nowrap;
 }
 
@@ -38,8 +31,6 @@
 
 .stock-trading-main {
   grid-template-rows: minmax(0, 1fr) 10rem;
-  min-width: 0;
-  min-height: 0;
 }
 
 .stock-trading .stock-trading-chart-symbol {
@@ -56,11 +47,6 @@
 
 .stock-trading-widgets {
   grid-template-rows: minmax(0, 1fr);
-}
-
-.stock-trading-widgets > * {
-  min-width: 0;
-  min-height: 0;
 }
 
 .stock-trading-article {
@@ -135,5 +121,4 @@
 
 .stock-trading-chart-stack {
   grid-template-rows: minmax(0, 1fr) minmax(0, min(80px, 30%));
-  min-height: 0;
 }

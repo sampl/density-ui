@@ -7,12 +7,7 @@
   border-bottom: 1px solid var(--dn-color-border);
 }
 
-.content-dashboard-workspace {
-  min-height: 0;
-}
-
 .content-dashboard-article-sidebar {
-  display: grid;
   grid-template-rows: auto 1fr;
   min-width: 12rem;
   min-height: 0;
@@ -33,7 +28,6 @@
 }
 
 .content-dashboard-article-list {
-  display: grid;
   align-content: start;
   min-height: 0;
   padding-block-start: 0;
@@ -85,7 +79,6 @@
 }
 
 .content-dashboard-preview-panel {
-  display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   min-width: 23rem;
   min-height: 0;

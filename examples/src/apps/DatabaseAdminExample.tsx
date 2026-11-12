@@ -439,6 +439,7 @@ export default function DatabaseAdminExample() {
         }}
       >
         <View
+          layout="grid"
           id={schemaId}
           border="none"
           depth={-1}
@@ -767,6 +768,7 @@ export default function DatabaseAdminExample() {
           className="database-admin-record-inspector"
         >
           <View
+            layout="grid"
             border="none"
             depth={0}
             size="sm"
