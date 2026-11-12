@@ -38,13 +38,13 @@ Pass caller-owned `selectedRowIds` and `onSelectedRowIdsChange` to enable the le
 
 ## Automatic pagination
 
-Pagination defaults to `"auto"` and appears when the rows need more than one page. Set `pagination="always"` to show controls for a single nonempty page or `pagination="never"` to show all rows in the scroll area.
+Pagination defaults to `"auto"` and appears when the rows need more than one page. Set `pagination="always"` to show controls for a single nonempty page or `pagination="never"` to display every row.
 
-A bounded wrapper lets DataTable fit fixed-height rows to the available space automatically. When DataTable cannot measure the space, it falls back to 25 rows. Headers stay visible while scrolling and pagination stays below the viewport.
+A bounded wrapper lets DataTable fit fixed-height rows to the available space automatically. DataTable uses 25 rows per page when it cannot measure the space or internal scrolling is disabled.
 
 ## Page size
 
-An explicit `pageSize` overrides automatic fitting. Pages larger than the visible capacity scroll inside ScrollArea.
+An explicit `pageSize` overrides automatic fitting. With internal scrolling enabled, pages larger than the visible capacity scroll inside DataTable.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <DataTablePageSizeExample client:load />
@@ -90,9 +90,11 @@ Use `getRowColor` and column `color` for destructive, warning, or success backgr
 
 Set `onRowClick` to make native table rows focusable and activate them by clicking ordinary row content or pressing Enter or Space. Keyboard focus uses the same row highlight as hover. Nested buttons, selection cells, and portalled actions do not open the row. Trailing custom cells can contain standard DropdownMenu triggers.
 
+Set `onRowHover` to receive the original record when the pointer enters its row and `undefined` when it leaves. Keyboard focus is independent.
+
 ## Shared presentation
 
-DataTable shares Table’s size, emphasis, padding, cell padding, divider, zebra, hover, border, and scrollbar options.
+DataTable shares Table’s size, emphasis, padding, cell padding, divider, zebra, hover, border, and scrolling options. By default, column headers stay visible during internal scrolling and pagination stays below the viewport. Set `scroll={false}` to scroll the headers, rows, and pagination together in a surrounding container.
 
 </Fragment>
 <Fragment slot="api">

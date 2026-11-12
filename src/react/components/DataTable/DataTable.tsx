@@ -8,6 +8,7 @@ import {
 } from "@tanstack/react-table";
 import type { DensityColor } from "../../../core/index";
 import type { TableProps } from "../Table/Table";
+import { getTableRowInteractionProps } from "../Table/tableRowInteractions";
 import { getRowPaddingStyle } from "../../shared/rowPadding";
 import { Button } from "../Button/Button";
 import { Checkbox } from "../Checkbox/Checkbox";
@@ -30,7 +31,12 @@ export type DataTableColumn<T> = {
 };
 export type DataTableProps<T> = Omit<
   TableProps,
-  "rows" | "columns" | "getRowColor" | "isRowActive"
+  | "rows"
+  | "columns"
+  | "getRowColor"
+  | "isRowActive"
+  | "onRowClick"
+  | "onRowHover"
 > & {
   rows: T[];
   columns: DataTableColumn<T>[];
@@ -40,6 +46,7 @@ export type DataTableProps<T> = Omit<
   selectedRowIds?: string[];
   onSelectedRowIdsChange?: (ids: string[]) => void;
   onRowClick?: (row: T) => void;
+  onRowHover?: (row: T | undefined) => void;
   pagination?: "auto" | "always" | "never";
   pageSize?: number;
   loading?: boolean;
@@ -57,6 +64,7 @@ export function DataTable<T>({
   selectedRowIds = [],
   onSelectedRowIdsChange,
   onRowClick,
+  onRowHover,
   pagination = "auto",
   pageSize,
   loading = false,
@@ -71,6 +79,7 @@ export function DataTable<T>({
   zebra = false,
   hover = false,
   border = "none",
+  scroll = true,
   scrollbarVisibility = "hover",
   className,
   style,
@@ -107,12 +116,14 @@ export function DataTable<T>({
     pageSize === undefined
       ? undefined
       : Math.max(1, Math.floor(Number.isFinite(pageSize) ? pageSize : 1));
+  const measuredCapacity = scroll ? capacity : undefined;
   const showPagination =
     rows.length > 0 &&
     (pagination === "always" ||
       (pagination === "auto" &&
-        rows.length > (validPageSize ?? capacity?.withoutFooter ?? 25)));
-  const effectivePageSize = validPageSize ?? capacity?.withFooter ?? 25;
+        rows.length >
+          (validPageSize ?? measuredCapacity?.withoutFooter ?? 25)));
+  const effectivePageSize = validPageSize ?? measuredCapacity?.withFooter ?? 25;
   const totalPages = showPagination
     ? Math.max(1, Math.ceil(rows.length / effectivePageSize))
     : 1;
@@ -148,7 +159,7 @@ export function DataTable<T>({
   React.useLayoutEffect(() => {
     const body = bodyRef.current;
     const element = tableRef.current;
-    if (!body || !element || error) return;
+    if (!scroll || !body || !element || error) return;
     const measure = () => {
       const height = body.clientHeight;
       const headerHeight = element.tHead?.getBoundingClientRect().height ?? 0;
@@ -182,7 +193,189 @@ export function DataTable<T>({
     observer?.observe(element);
     if (footerRef.current) observer?.observe(footerRef.current);
     return () => observer?.disconnect();
-  }, [rows.length, columns, size, cellPadding, loading, error, showPagination]);
+  }, [
+    rows.length,
+    columns,
+    size,
+    cellPadding,
+    loading,
+    error,
+    scroll,
+    showPagination,
+  ]);
+
+  const isEmpty = !loading && rows.length === 0;
+  const rowInteractions = { onRowClick, onRowHover };
+  const tableContent = error ? null : (
+    <>
+      <table
+        ref={tableRef}
+        className="dn-base-ui-table"
+        aria-busy={loading || undefined}
+        data-dn-size={size}
+        data-dn-emphasis={emphasis}
+        data-dn-dividers={dividers && !loading ? "" : undefined}
+        data-dn-zebra={zebra ? "" : undefined}
+        data-dn-row-hover={hover || onRowClick ? "" : undefined}
+        data-dn-cell-padding={cellPadding}
+        style={getRowPaddingStyle(cellPadding)}
+      >
+        <thead>
+          <tr>
+            {selectionEnabled && (
+              <th
+                scope="col"
+                className="dn-base-ui-data-table-select"
+                onClick={(event) => {
+                  if (
+                    !loading &&
+                    !(event.target as Element).closest(
+                      "[role=checkbox],input,button",
+                    )
+                  )
+                    toggleAll();
+                }}
+              >
+                <Checkbox
+                  aria-label="Select all rows"
+                  checked={allSelected}
+                  indeterminate={someSelected && !allSelected}
+                  disabled={loading || !rows.length}
+                  onCheckedChange={toggleAll}
+                />
+              </th>
+            )}
+            {columns.map((column) => {
+              const instance = table.getColumn(column.id)!;
+              const sorted = instance.getIsSorted();
+              const sort = () => {
+                instance.toggleSorting();
+                setPage(1);
+              };
+              return (
+                <th
+                  scope="col"
+                  key={column.id}
+                  className={
+                    instance.getCanSort()
+                      ? "dn-base-ui-data-table-sortable-header"
+                      : undefined
+                  }
+                  onClick={
+                    instance.getCanSort()
+                      ? (event) => {
+                          if (!loading && event.target === event.currentTarget)
+                            sort();
+                        }
+                      : undefined
+                  }
+                  aria-sort={
+                    instance.getCanSort()
+                      ? sorted === "asc"
+                        ? "ascending"
+                        : sorted === "desc"
+                          ? "descending"
+                          : "none"
+                      : undefined
+                  }
+                >
+                  {instance.getCanSort() ? (
+                    <Button
+                      appearance="ghost"
+                      emphasis="secondary"
+                      radius="none"
+                      className="dn-base-ui-data-table-sort"
+                      disabled={loading}
+                      onClick={sort}
+                    >
+                      {column.header}
+                      {sorted && (
+                        <span aria-hidden="true">
+                          {sorted === "asc" ? " ↑" : " ↓"}
+                        </span>
+                      )}
+                    </Button>
+                  ) : (
+                    column.header
+                  )}
+                </th>
+              );
+            })}
+          </tr>
+        </thead>
+        <tbody>
+          {loading
+            ? Array.from(
+                {
+                  length: Math.min(
+                    effectivePageSize,
+                    Math.max(1, visibleRows.length),
+                  ),
+                },
+                (_, index) => (
+                  <tr key={index}>
+                    {selectionEnabled && (
+                      <td>
+                        <Skeleton pulse />
+                      </td>
+                    )}
+                    {columns.map((column) => (
+                      <td key={column.id}>
+                        <Skeleton pulse />
+                      </td>
+                    ))}
+                  </tr>
+                ),
+              )
+            : visibleRows.map((row) => (
+                <tr
+                  key={row.id}
+                  aria-current={isRowActive?.(row.original) || undefined}
+                  data-dn-color={getRowColor?.(row.original)}
+                  {...getTableRowInteractionProps(
+                    row.original,
+                    rowInteractions,
+                  )}
+                >
+                  {selectionEnabled && (
+                    <td
+                      className="dn-base-ui-data-table-select"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        if (
+                          !(event.target as Element).closest(
+                            "[role=checkbox],input,button",
+                          )
+                        )
+                          toggleRow(row.id);
+                      }}
+                    >
+                      <Checkbox
+                        aria-label={`Select row ${row.id}`}
+                        checked={selected.has(row.id)}
+                        onCheckedChange={() => toggleRow(row.id)}
+                      />
+                    </td>
+                  )}
+                  {columns.map((column) => (
+                    <td
+                      key={column.id}
+                      data-dn-color={column.color?.(row.original)}
+                    >
+                      <div className="dn-base-ui-data-table-cell">
+                        {column.cell
+                          ? column.cell(row.original)
+                          : String(column.accessor?.(row.original) ?? "")}
+                      </div>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+        </tbody>
+      </table>
+      {isEmpty && <EmptyState {...emptyState} />}
+    </>
+  );
 
   return (
     <div
@@ -197,6 +390,7 @@ export function DataTable<T>({
       data-dn-padding={padding ? undefined : "false"}
       data-dn-radius="sm"
       data-dn-size={size}
+      data-dn-table-scroll={scroll ? undefined : "false"}
       style={style}
     >
       {error ? (
@@ -208,215 +402,23 @@ export function DataTable<T>({
               {loadingLabel}
             </span>
           )}
-          <div className="dn-base-ui-data-table-body" ref={bodyRef}>
-            <ScrollArea
-              orientation="both"
-              scrollbarVisibility={scrollbarVisibility}
-              className="dn-base-ui-data-table-scroll"
-              data-dn-empty={!loading && rows.length === 0 ? "" : undefined}
-            >
-              <table
-                ref={tableRef}
-                className="dn-base-ui-table"
-                aria-busy={loading || undefined}
-                data-dn-size={size}
-                data-dn-emphasis={emphasis}
-                data-dn-dividers={dividers && !loading ? "" : undefined}
-                data-dn-zebra={zebra ? "" : undefined}
-                data-dn-row-hover={hover || onRowClick ? "" : undefined}
-                data-dn-cell-padding={cellPadding}
-                style={getRowPaddingStyle(cellPadding)}
+          <div
+            className="dn-base-ui-data-table-body"
+            data-dn-empty={!scroll && isEmpty ? "" : undefined}
+            ref={bodyRef}
+          >
+            {scroll ? (
+              <ScrollArea
+                orientation="both"
+                scrollbarVisibility={scrollbarVisibility}
+                className="dn-base-ui-data-table-scroll"
+                data-dn-empty={isEmpty ? "" : undefined}
               >
-                <thead>
-                  <tr>
-                    {selectionEnabled && (
-                      <th
-                        scope="col"
-                        className="dn-base-ui-data-table-select"
-                        onClick={(event) => {
-                          if (
-                            !loading &&
-                            !(event.target as Element).closest(
-                              "[role=checkbox],input,button",
-                            )
-                          )
-                            toggleAll();
-                        }}
-                      >
-                        <Checkbox
-                          aria-label="Select all rows"
-                          checked={allSelected}
-                          indeterminate={someSelected && !allSelected}
-                          disabled={loading || !rows.length}
-                          onCheckedChange={toggleAll}
-                        />
-                      </th>
-                    )}
-                    {columns.map((column) => {
-                      const instance = table.getColumn(column.id)!;
-                      const sorted = instance.getIsSorted();
-                      const sort = () => {
-                        instance.toggleSorting();
-                        setPage(1);
-                      };
-                      return (
-                        <th
-                          scope="col"
-                          key={column.id}
-                          className={
-                            instance.getCanSort()
-                              ? "dn-base-ui-data-table-sortable-header"
-                              : undefined
-                          }
-                          onClick={
-                            instance.getCanSort()
-                              ? (event) => {
-                                  if (
-                                    !loading &&
-                                    event.target === event.currentTarget
-                                  )
-                                    sort();
-                                }
-                              : undefined
-                          }
-                          aria-sort={
-                            instance.getCanSort()
-                              ? sorted === "asc"
-                                ? "ascending"
-                                : sorted === "desc"
-                                  ? "descending"
-                                  : "none"
-                              : undefined
-                          }
-                        >
-                          {instance.getCanSort() ? (
-                            <Button
-                              appearance="ghost"
-                              emphasis="secondary"
-                              radius="none"
-                              className="dn-base-ui-data-table-sort"
-                              disabled={loading}
-                              onClick={sort}
-                            >
-                              {column.header}
-                              {sorted && (
-                                <span aria-hidden="true">
-                                  {sorted === "asc" ? " ↑" : " ↓"}
-                                </span>
-                              )}
-                            </Button>
-                          ) : (
-                            column.header
-                          )}
-                        </th>
-                      );
-                    })}
-                  </tr>
-                </thead>
-                <tbody>
-                  {loading
-                    ? Array.from(
-                        {
-                          length: Math.min(
-                            effectivePageSize,
-                            Math.max(1, visibleRows.length),
-                          ),
-                        },
-                        (_, index) => (
-                          <tr key={index}>
-                            {selectionEnabled && (
-                              <td>
-                                <Skeleton pulse />
-                              </td>
-                            )}
-                            {columns.map((column) => (
-                              <td key={column.id}>
-                                <Skeleton pulse />
-                              </td>
-                            ))}
-                          </tr>
-                        ),
-                      )
-                    : visibleRows.map((row) => (
-                        <tr
-                          key={row.id}
-                          aria-current={
-                            isRowActive?.(row.original) || undefined
-                          }
-                          data-dn-color={getRowColor?.(row.original)}
-                          data-dn-row-interactive={onRowClick ? "" : undefined}
-                          tabIndex={onRowClick ? 0 : undefined}
-                          onKeyDown={
-                            onRowClick
-                              ? (event) => {
-                                  if (
-                                    event.target !== event.currentTarget ||
-                                    event.repeat ||
-                                    (event.key !== "Enter" && event.key !== " ")
-                                  )
-                                    return;
-                                  event.preventDefault();
-                                  onRowClick(row.original);
-                                }
-                              : undefined
-                          }
-                          onClick={
-                            onRowClick
-                              ? (event) => {
-                                  // Portals bubble through React even when their DOM lives outside this row.
-                                  const target = event.target as Element;
-                                  if (
-                                    !event.currentTarget.contains(target) ||
-                                    target.closest(
-                                      "button,a,input,select,textarea,[role=button],[role=checkbox],[role=radio],[role=switch],[role=combobox],[role=menuitem],[contenteditable=true],[data-dn-row-action]",
-                                    )
-                                  )
-                                    return;
-                                  onRowClick(row.original);
-                                }
-                              : undefined
-                          }
-                        >
-                          {selectionEnabled && (
-                            <td
-                              className="dn-base-ui-data-table-select"
-                              onClick={(event) => {
-                                event.stopPropagation();
-                                if (
-                                  !(event.target as Element).closest(
-                                    "[role=checkbox],input,button",
-                                  )
-                                )
-                                  toggleRow(row.id);
-                              }}
-                            >
-                              <Checkbox
-                                aria-label={`Select row ${row.id}`}
-                                checked={selected.has(row.id)}
-                                onCheckedChange={() => toggleRow(row.id)}
-                              />
-                            </td>
-                          )}
-                          {columns.map((column) => (
-                            <td
-                              key={column.id}
-                              data-dn-color={column.color?.(row.original)}
-                            >
-                              <div className="dn-base-ui-data-table-cell">
-                                {column.cell
-                                  ? column.cell(row.original)
-                                  : String(
-                                      column.accessor?.(row.original) ?? "",
-                                    )}
-                              </div>
-                            </td>
-                          ))}
-                        </tr>
-                      ))}
-                </tbody>
-              </table>
-              {!loading && !rows.length && <EmptyState {...emptyState} />}
-            </ScrollArea>
+                {tableContent}
+              </ScrollArea>
+            ) : (
+              tableContent
+            )}
           </div>
           {showPagination && (
             <div className="dn-base-ui-data-table-pagination" ref={footerRef}>

@@ -1,5 +1,6 @@
 import * as React from "react";
 import {
+  Badge,
   Button,
   DropdownMenu,
   Indicator,
@@ -18,6 +19,8 @@ import getComponentDefaultProps, {
   selectionItems,
 } from "./componentDefaultProps";
 import { builtComponents } from "./componentIndex";
+import { getCollectionPreviewScenarios } from "./collectionPreviewScenarios";
+import { getComponentPreviewScenarios } from "./componentPreviewScenarios";
 import ButtonEmphasisExample from "../../www/src/components/examples/components/button/ButtonEmphasisExample";
 import ToggleEmphasisExample from "../../www/src/components/examples/components/toggle/ToggleEmphasisExample";
 import InheritedEmphasisScopeExample from "../../www/src/components/examples/styles/InheritedEmphasisScopeExample";
@@ -198,12 +201,11 @@ export const finitePreviewPropsByComponent = Object.fromEntries(
       componentId(component.name),
       component.props.map((prop): DocumentedProp => ({
         name: prop.name,
-        values:
-          prop.name === "depth"
-            ? densityDepths.filter((depth) =>
-                prop.values?.includes(String(depth)),
-              )
-            : getFinitePropValues(prop.values),
+        values: prop.name.toLowerCase().endsWith("depth")
+          ? densityDepths.filter((depth) =>
+              prop.values?.includes(String(depth)),
+            )
+          : getFinitePropValues(prop.values),
         declaredDefault: prop.defaultValue,
       })),
     ]),
@@ -232,7 +234,20 @@ export type ComponentPreviewVariantRow = {
   label: string;
   values: ComponentPreviewVariant[];
   content?: React.ReactNode;
+  demonstrates?: readonly string[];
 };
+
+function DismissableBadgeExample() {
+  const [visible, setVisible] = React.useState(true);
+
+  return visible ? (
+    <Badge dismissable onDismiss={() => setVisible(false)}>
+      Applied filter
+    </Badge>
+  ) : (
+    <Button onClick={() => setVisible(true)}>Restore badge</Button>
+  );
+}
 
 const textContentSamples: Record<
   string,
@@ -307,7 +322,53 @@ export function getComponentPreviewVariantRows(
 ): ComponentPreviewVariantRow[] {
   const rows: ComponentPreviewVariantRow[] = [
     { label: "Default", values: [{ label: "Default", props: {} }] },
+    ...getCollectionPreviewScenarios(id),
+    ...getComponentPreviewScenarios(id),
   ];
+  if (id === "command")
+    rows.push(
+      {
+        label: "Empty results",
+        values: [
+          {
+            label: "Custom empty message",
+            props: {
+              initialValue: "Publish",
+              emptyLabel: "No commands match your search.",
+              title: "Project commands",
+              trigger: <Button>Open with no results</Button>,
+            },
+          },
+        ],
+        demonstrates: [
+          "inputValue",
+          "items",
+          "onInputValueChange",
+          "onOpenChange",
+        ],
+      },
+      {
+        label: "open",
+        values: [
+          {
+            label: "Initially closed",
+            props: { open: false, triggerLabel: "Open with its trigger" },
+          },
+          { label: "Open from caller state", props: { open: true } },
+        ],
+      },
+    );
+  if (id === "camera-preview")
+    rows.push({
+      label: "Playback controls",
+      values: [
+        {
+          label: "Seek through the archive",
+          props: { showMediaControls: true, seekable: true },
+        },
+      ],
+      demonstrates: ["onFastForward", "onPlayingChange", "onRewind"],
+    });
   if (id === "fade")
     rows.push({
       label: "size",
@@ -327,6 +388,32 @@ export function getComponentPreviewVariantRows(
           trigger: <Button>Hover for {delay} ms</Button>,
         },
       })),
+    });
+  if (id === "tabs")
+    rows.push({
+      label: "equalWidth",
+      values: [
+        { label: "Natural widths", equalWidth: false },
+        { label: "Equal widths", equalWidth: true },
+      ].map(({ label, equalWidth }) => ({
+        label,
+        props: {
+          equalWidth,
+          items: [
+            { id: "one", label: "Files" },
+            { id: "two", label: "Activity history" },
+          ],
+          style: { width: "18rem", maxWidth: "100%" },
+        },
+      })),
+    });
+  if (id === "toolbar" || id === "view")
+    rows.push({
+      label: "border",
+      values: [
+        { label: "Full outline", props: { border: "border" } },
+        { label: "Bottom edge", props: { border: "block-end" } },
+      ],
     });
   if (id === "tabs")
     rows.push({
@@ -382,6 +469,7 @@ export function getComponentPreviewVariantRows(
       label: "Appearance and emphasis",
       values: [],
       content: <ToggleEmphasisExample />,
+      demonstrates: ["appearance", "emphasis"],
     });
   if (id === "button" || id === "view")
     rows.push({
@@ -485,6 +573,21 @@ export function getComponentPreviewVariantRows(
       {
         label: "Page size",
         values: [{ label: "Two rows", props: { pageSize: 2 } }],
+      },
+      {
+        label: "scroll",
+        values: [
+          { label: "Table scrolls", scroll: true },
+          { label: "Container scrolls", scroll: false },
+        ].map(({ label, scroll }) => ({
+          label,
+          props: {
+            scroll,
+            pagination: "never",
+            scrollbarVisibility: "always",
+            style: { height: "8rem", width: "100%" },
+          },
+        })),
       },
     );
   }
@@ -665,6 +768,12 @@ export function getComponentPreviewVariantRows(
     );
   }
   if (id === "badge") {
+    rows.push({
+      label: "onDismiss",
+      values: [],
+      content: <DismissableBadgeExample />,
+      demonstrates: ["onDismiss", "dismissable"],
+    });
     rows.push({
       label: "Icon content",
       values: [

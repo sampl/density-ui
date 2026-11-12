@@ -1607,11 +1607,6 @@
           "description": "Returns a stable unique ID used for row identity and controlled selection."
         },
         {
-          "name": "getRowProps",
-          "required": false,
-          "type": "(row: import(\"density-ui/react\").TableRow, index: number) => import(\"density-ui/react\").TableRowProps | undefined"
-        },
-        {
           "name": "hover",
           "required": false,
           "type": "boolean",
@@ -1645,6 +1640,12 @@
           "description": "Makes native table rows focusable and handles ordinary row clicks or Enter/Space activation separately from selection. Nested controls and portalled custom actions do not trigger it."
         },
         {
+          "name": "onRowHover",
+          "required": false,
+          "type": "(row: T | undefined) => void",
+          "description": "Reports the original record when the pointer enters its row and undefined when it leaves. Keyboard focus is independent."
+        },
+        {
           "name": "onSelectedRowIdsChange",
           "required": false,
           "type": "(ids: string[]) => void",
@@ -1661,7 +1662,7 @@
           "name": "pageSize",
           "required": false,
           "type": "number",
-          "description": "Overrides automatic fixed-height row fitting. Without a measurable bounded container, auto-fit falls back to 25 rows. Explicit larger pages scroll below sticky headers and above fixed pagination."
+          "description": "Overrides automatic fixed-height row fitting. The default is 25 rows when the viewport cannot be measured or internal scrolling is disabled."
         },
         {
           "name": "pagination",
@@ -1669,14 +1670,17 @@
           "type": "\"always\" | \"auto\" | \"never\"",
           "values": ["always", "auto", "never"],
           "defaultValue": "\"auto\"",
-          "description": "Auto shows pagination when rows need more than one page. Always also shows controls for a single nonempty page. Never shows all rows in the scroll area."
+          "description": "Auto shows pagination when rows need more than one page. Use always to show controls for a single nonempty page or never to display all rows."
         },
         { "name": "rows", "required": true, "type": "T[]" },
         {
           "name": "scroll",
           "required": false,
           "type": "boolean",
-          "values": ["false", "true"]
+          "values": ["false", "true"],
+          "defaultValue": "true",
+          "description": "Uses a dedicated scroll area with sticky column headers and pagination below the viewport. Set false to scroll headers, rows, and pagination together in a surrounding container.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-table-scroll" }
         },
         {
           "name": "scrollbarVisibility",
@@ -4346,12 +4350,6 @@
           "type": "(row: TableRow, index: number) => DensityColor | undefined"
         },
         {
-          "name": "getRowProps",
-          "required": false,
-          "type": "(row: TableRow, index: number) => TableRowProps | undefined",
-          "description": "Adds attributes and handlers to the native body row. Returned props take precedence over generated row attributes."
-        },
-        {
           "name": "hover",
           "required": false,
           "type": "boolean",
@@ -4364,6 +4362,18 @@
           "required": false,
           "type": "(row: TableRow, index: number) => boolean",
           "description": "Marks the row for the item currently being viewed. The current row has a theme fill and exposes aria-current."
+        },
+        {
+          "name": "onRowClick",
+          "required": false,
+          "type": "(row: TableRow) => void",
+          "description": "Makes body rows focusable and reports activation by clicking ordinary row content or pressing Enter or Space. Nested controls retain their own behavior."
+        },
+        {
+          "name": "onRowHover",
+          "required": false,
+          "type": "(row: TableRow | undefined) => void",
+          "description": "Reports the row when the pointer enters and undefined when it leaves. Keyboard focus is independent."
         },
         {
           "name": "padding",
@@ -4421,11 +4431,6 @@
           "description": "Adds raw-value sorting, controlled row selection, automatic page sizing, pagination, and shared loading, empty, and error states."
         }
       ]
-    },
-    {
-      "name": "TableRow",
-      "props": [],
-      "passthrough": { "sources": ["native"] }
     },
     {
       "name": "Tabs",
@@ -5879,19 +5884,19 @@
     {
       "code": "function-or-object-prop",
       "component": "Table",
-      "prop": "getRowProps",
-      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
-    },
-    {
-      "code": "function-or-object-prop",
-      "component": "Table",
       "prop": "isRowActive",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     },
     {
       "code": "function-or-object-prop",
-      "component": "DataTable",
-      "prop": "getRowProps",
+      "component": "Table",
+      "prop": "onRowClick",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Table",
+      "prop": "onRowHover",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     },
     {
@@ -5940,6 +5945,12 @@
       "code": "function-or-object-prop",
       "component": "DataTable",
       "prop": "onRowClick",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "DataTable",
+      "prop": "onRowHover",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     },
     {

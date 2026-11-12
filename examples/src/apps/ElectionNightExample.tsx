@@ -622,7 +622,9 @@ function AllStatesPanel({
   useLayoutEffect(() => {
     const panel = panelRef.current;
     const card = cardRef.current;
-    const row = panel?.querySelector(`[data-state-code="${activeCode}"]`);
+    const row = panel
+      ?.querySelector(`[data-state-code="${activeCode}"]`)
+      ?.closest("tr");
     if (!panel || !card || !row) return;
     const viewport = panel.closest(".dn-base-ui-scroll-area-viewport");
 
@@ -733,9 +735,33 @@ function AllStatesPanel({
           const margin = showPolls ? Math.abs(pollingMargin ?? 0) : voteMargin;
 
           return {
+            code: state.code,
             state: (
               <>
-                <Text size="xs">{state.name}</Text>
+                <Button
+                  appearance="ghost"
+                  emphasis="primary"
+                  size="xs"
+                  padding={false}
+                  className="election-state-name"
+                  data-state-code={state.code}
+                  aria-details={activeCode === state.code ? cardId : undefined}
+                  onFocus={() => setFocused(state.code)}
+                  onBlur={() => setFocused(undefined)}
+                  onClick={(event) => {
+                    event.currentTarget.focus({ preventScroll: true });
+                    setHovered(undefined);
+                    setFocused(state.code);
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") {
+                      setHovered(undefined);
+                      setFocused(undefined);
+                    }
+                  }}
+                >
+                  {state.name}
+                </Button>
                 {!showPolls && (
                   <Text
                     className="election-elector-label"
@@ -782,24 +808,9 @@ function AllStatesPanel({
             ),
           };
         })}
-        getRowProps={(_, index) => {
-          const { code } = orderedStates[index].state;
-          return {
-            tabIndex: 0,
-            "data-state-code": code,
-            "aria-details": activeCode === code ? cardId : undefined,
-            onMouseEnter: () => setHovered(code),
-            onMouseLeave: () => setHovered(undefined),
-            onFocus: () => setFocused(code),
-            onBlur: () => setFocused(undefined),
-            onKeyDown: (event) => {
-              if (event.key === "Escape") {
-                setHovered(undefined);
-                setFocused(undefined);
-              }
-            },
-          };
-        }}
+        onRowHover={(row) =>
+          setHovered(typeof row?.code === "string" ? row.code : undefined)
+        }
       />
       <Text className="election-panel-foot" size="2xs" emphasis="secondary">
         {showPolls

@@ -1451,14 +1451,17 @@
       "dividers": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-dividers" }
       },
-      "getRowProps": {
-        "description": "Adds attributes and handlers to the native body row. Returned props take precedence over generated row attributes."
-      },
       "hover": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-row-hover" }
       },
       "isRowActive": {
         "description": "Marks the row for the item currently being viewed. The current row has a theme fill and exposes aria-current."
+      },
+      "onRowClick": {
+        "description": "Makes body rows focusable and reports activation by clicking ordinary row content or pressing Enter or Space. Nested controls retain their own behavior."
+      },
+      "onRowHover": {
+        "description": "Reports the row when the pointer enters and undefined when it leaves. Keyboard focus is independent."
       },
       "padding": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
@@ -2361,11 +2364,18 @@
       "onRowClick": {
         "description": "Makes native table rows focusable and handles ordinary row clicks or Enter/Space activation separately from selection. Nested controls and portalled custom actions do not trigger it."
       },
+      "onRowHover": {
+        "description": "Reports the original record when the pointer enters its row and undefined when it leaves. Keyboard focus is independent."
+      },
       "pageSize": {
-        "description": "Overrides automatic fixed-height row fitting. Without a measurable bounded container, auto-fit falls back to 25 rows. Explicit larger pages scroll below sticky headers and above fixed pagination."
+        "description": "Overrides automatic fixed-height row fitting. The default is 25 rows when the viewport cannot be measured or internal scrolling is disabled."
       },
       "pagination": {
-        "description": "Auto shows pagination when rows need more than one page. Always also shows controls for a single nonempty page. Never shows all rows in the scroll area."
+        "description": "Auto shows pagination when rows need more than one page. Use always to show controls for a single nonempty page or never to display all rows."
+      },
+      "scroll": {
+        "description": "Uses a dedicated scroll area with sticky column headers and pagination below the viewport. Set false to scroll headers, rows, and pagination together in a surrounding container.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-table-scroll" }
       },
       "loading": {
         "description": "Keeps table headers and row structure while rendering Skeleton cells, hiding row dividers, and announcing loading. Error takes priority."

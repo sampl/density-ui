@@ -49,7 +49,7 @@ It is not the internal component-preview dashboard.
 ## Examples and previews
 
 - The Key concepts color demo compares the default, five named hues, and three status aliases in one table. Each row uses the same color for its swatch, avatar ring, badge, text, and chart.
-- DataTable documents controlled selection, raw-value sorting, automatic and explicit page sizing, semantic colors, custom row actions, and loading, empty, and error states. View documents explicit loading, empty, and error props; ErrorState and EmptyState are also standalone components with caller-owned actions.
+- Table and DataTable document row activation and pointer hover. DataTable also documents controlled selection, raw-value sorting, automatic and explicit page sizing, internal and surrounding-container scrolling, semantic colors, custom row actions, and loading, empty, and error states. View documents explicit loading, empty, and error props; ErrorState and EmptyState are also standalone components with caller-owned actions.
 
 - Button compares all nine appearance and emphasis combinations and explains when tertiary uses secondary styling. The internal Button preview also repeats the table for disabled and selected buttons. The Button docs also compare selected and unselected states in each combination using ToggleGroup. Toggle compares the shared appearances and emphasis tiers.
 - Button and Select document `showChevron` with visible and hidden examples; their defaults are `false` and `true`, respectively.

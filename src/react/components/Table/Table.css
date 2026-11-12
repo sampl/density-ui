@@ -79,6 +79,20 @@
 .dn-base-ui-table[data-dn-row-hover] tbody tr:hover {
   background: var(--dn-color-surface-hover);
 }
+.dn-base-ui-table tbody tr[data-dn-row-interactive] {
+  cursor: pointer;
+}
+
+.dn-base-ui-table tbody tr[data-dn-row-interactive]:hover {
+  outline: 1px solid var(--dn-color-border);
+  outline-offset: -1px;
+}
+
+.dn-base-ui-table tbody tr[data-dn-row-interactive]:focus-visible {
+  outline: 1px solid var(--dn-color-focus);
+  outline-offset: -1px;
+}
+
 .dn-base-ui-table tbody tr[aria-current="true"]:not([data-dn-color]) {
   background: var(--dn-color-surface-selected-translucent);
 }

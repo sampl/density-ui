@@ -118,7 +118,9 @@ describe("DataTable boundaries", () => {
     }
     vi.stubGlobal("ResizeObserver", MeasurementObserver);
     try {
-      render(<DataTable rows={rows} columns={columns} getRowId={getRowId} />);
+      const { rerender } = render(
+        <DataTable rows={rows} columns={columns} getRowId={getRowId} />,
+      );
       expect(screen.getAllByRole("row")).toHaveLength(3);
       expect(screen.getByText("Page 1 of 4")).toBeTruthy();
       height = 300;
@@ -134,6 +136,18 @@ describe("DataTable boundaries", () => {
       height -= 1;
       act(() => resizeCallbacks.forEach((resize) => resize()));
       expect(screen.getByText("Page 1 of 2")).toBeTruthy();
+      rerender(
+        <DataTable
+          rows={rows}
+          columns={columns}
+          getRowId={getRowId}
+          scroll={false}
+        />,
+      );
+      expect(screen.getAllByRole("row")).toHaveLength(9);
+      expect(
+        screen.queryByRole("navigation", { name: "Pagination" }),
+      ).toBeNull();
     } finally {
       vi.stubGlobal("ResizeObserver", originalObserver);
     }

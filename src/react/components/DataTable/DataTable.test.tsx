@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { DataTable } from "./DataTable";
+import { ScrollArea } from "../ScrollArea/ScrollArea";
 import { Table } from "../Table/Table";
 
 const rows = [
@@ -174,6 +175,39 @@ describe("DataTable", () => {
     );
     expect(screen.queryByRole("navigation", { name: "Pagination" })).toBeNull();
     expect(screen.getAllByRole("row")).toHaveLength(4);
+  });
+
+  it("uses its surrounding scroll area and retains pagination when scroll is false", () => {
+    const manyRows = Array.from({ length: 26 }, (_, index) => ({
+      id: String(index),
+      name: `Employee ${index + 1}`,
+      count: index,
+    }));
+    const { container } = render(
+      <ScrollArea>
+        <DataTable
+          rows={manyRows}
+          columns={columns}
+          getRowId={getRowId}
+          scroll={false}
+        />
+      </ScrollArea>,
+    );
+    const viewport = container.querySelector(
+      ".dn-base-ui-scroll-area-viewport",
+    );
+    const table = screen.getByRole("table");
+    const pagination = screen.getByRole("navigation", { name: "Pagination" });
+    expect(viewport).toBeTruthy();
+    expect(table.closest(".dn-base-ui-scroll-area-viewport")).toBe(viewport);
+    expect(pagination.closest(".dn-base-ui-scroll-area-viewport")).toBe(
+      viewport,
+    );
+    expect(screen.getAllByRole("row")).toHaveLength(26);
+    expect(screen.getByText("Page 1 of 2")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Next page" }));
+    expect(screen.getAllByRole("row")).toHaveLength(2);
+    expect(screen.getByRole("cell", { name: "Employee 26" })).toBeTruthy();
   });
 
   it("separates row opening from selection and nested actions", () => {
@@ -416,4 +450,23 @@ it("keeps nested controls independent from keyboard row activation and preserves
       .closest("tr")
       ?.hasAttribute("tabindex"),
   ).toBe(false);
+});
+
+it("reports pointer hover for original records after sorting without enabling row activation", () => {
+  const onRowHover = vi.fn();
+  render(
+    <DataTable
+      rows={rows}
+      columns={columns}
+      getRowId={getRowId}
+      onRowHover={onRowHover}
+    />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Count" }));
+  const grace = screen.getAllByRole("row")[1];
+  expect(grace.textContent).toContain("Grace");
+  expect(grace.hasAttribute("tabindex")).toBe(false);
+  fireEvent.mouseEnter(grace);
+  fireEvent.mouseLeave(grace);
+  expect(onRowHover.mock.calls).toEqual([[rows[1]], [undefined]]);
 });

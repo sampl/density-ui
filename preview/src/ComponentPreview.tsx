@@ -6,7 +6,7 @@ import {
   Canvas,
   CheckboxCards,
   Command,
-  type CommandDepth,
+  type CommandProps,
   Input,
   Text,
   Tabs,
@@ -62,23 +62,14 @@ export function ComponentPreview({ id }: { id: string }) {
   const hasFadeInstances = id === "fade";
   const hasScrollAreaInstances = id === "scroll-area";
   const variants = getComponentPreviewVariantRows(id);
-  const visibleVariants =
-    id === "command"
-      ? variants.filter(
-          ({ label }) =>
-            label === "Default" ||
-            label === "Text content" ||
-            label === "backdrop" ||
-            label === "depth",
-        )
-      : variants;
 
   return (
     <View gap="lg" padding={false}>
-      {visibleVariants.map((variant, index) => {
+      {variants.map((variant, index) => {
         const isButtonColorMatrix =
           id === "button" && variant.label === "color";
         const hasLeadingIconInstances = variant.label === "Leading icon";
+        const isHoverVisibility = variant.label === "hoverVisibility";
         const hasFramedTextInstances =
           id === "number-input" ||
           (id === "input" && variant.label === "Add-ons");
@@ -118,19 +109,36 @@ export function ComponentPreview({ id }: { id: string }) {
               style={{ fontFamily: "var(--dn-font-family-mono)" }}
             >
               {variant.label}
+              {isHoverVisibility && (
+                <Text
+                  as="span"
+                  size="xs"
+                  emphasis="tertiary"
+                  style={{
+                    display: "block",
+                    fontFamily: "var(--dn-font-family)",
+                  }}
+                >
+                  Hover or focus the examples.
+                </Text>
+              )}
             </Text>
             <View
               align="start"
+              aria-label={isHoverVisibility ? "Visibility examples" : undefined}
               className="gallery-variant-values"
+              data-dn-reveal={isHoverVisibility ? "" : undefined}
               gap="lg"
               layout={isButtonColorMatrix ? "grid" : "flex"}
               orientation={isButtonColorMatrix ? undefined : "horizontal"}
               padding={false}
+              role={isHoverVisibility ? "group" : undefined}
               style={
                 isButtonColorMatrix
                   ? { gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }
                   : undefined
               }
+              tabIndex={isHoverVisibility ? 0 : undefined}
               wrap={!isButtonColorMatrix}
             >
               {variant.content && (
@@ -224,9 +232,11 @@ export function ComponentPreview({ id }: { id: string }) {
 
 function CameraPreviewFixture({
   playing: initiallyPlaying = false,
+  seekable = false,
   ...props
-}: Partial<CameraPreviewProps>) {
+}: Partial<CameraPreviewProps> & { seekable?: boolean }) {
   const [playing, setPlaying] = React.useState(initiallyPlaying);
+  const [seconds, setSeconds] = React.useState(30);
 
   return (
     <CameraPreview
@@ -234,6 +244,13 @@ function CameraPreviewFixture({
       {...props}
       playing={playing}
       onPlayingChange={setPlaying}
+      {...(seekable
+        ? {
+            subtitle: `Archive at ${seconds} seconds`,
+            onRewind: () => setSeconds((current) => Math.max(0, current - 10)),
+            onFastForward: () => setSeconds((current) => current + 10),
+          }
+        : {})}
     />
   );
 }
@@ -383,23 +400,24 @@ function ResizeRailPreviewFixture({
 
 function CommandPreviewFixture({
   initialValue = "",
-  placeholder,
   depth,
+  open: openFromOutside,
   triggerLabel = depth === undefined ? "Open" : `Open at depth ${depth}`,
-  backdrop,
-}: {
+  trigger,
+  ...props
+}: Omit<
+  Partial<CommandProps>,
+  "inputValue" | "onInputValueChange" | "onOpenChange"
+> & {
   initialValue?: string;
-  placeholder?: string;
   triggerLabel?: string;
-  backdrop?: boolean;
-  depth?: CommandDepth;
 }) {
   const [open, setOpen] = React.useState(false);
   const [inputValue, setInputValue] = React.useState(initialValue);
 
-  return (
+  const command = (
     <Command
-      backdrop={backdrop}
+      {...props}
       depth={depth}
       inputValue={inputValue}
       items={[
@@ -433,8 +451,19 @@ function CommandPreviewFixture({
       onInputValueChange={setInputValue}
       onOpenChange={setOpen}
       open={open}
-      placeholder={placeholder}
-      trigger={<Button>{triggerLabel}</Button>}
+      trigger={
+        openFromOutside
+          ? undefined
+          : (trigger ?? <Button>{triggerLabel}</Button>)
+      }
     />
+  );
+  if (!openFromOutside) return command;
+
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Open from outside</Button>
+      {command}
+    </>
   );
 }

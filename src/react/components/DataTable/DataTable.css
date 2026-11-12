@@ -3,10 +3,19 @@
   min-width: 0;
 }
 
+.dn-base-ui-data-table[data-dn-table-scroll="false"] {
+  height: auto;
+}
+
 .dn-base-ui-data-table-body {
   flex: 1 1 auto;
   min-height: 0;
   min-width: 0;
+}
+
+.dn-base-ui-data-table[data-dn-table-scroll="false"]
+  > .dn-base-ui-data-table-body {
+  flex-shrink: 0;
 }
 
 .dn-base-ui-data-table-scroll {
@@ -14,13 +23,15 @@
 }
 
 /* Empty content fills the allocated viewport below the retained column headers. */
-.dn-base-ui-data-table-scroll[data-dn-empty] .dn-base-ui-scroll-area-content {
+.dn-base-ui-data-table-scroll[data-dn-empty] .dn-base-ui-scroll-area-content,
+.dn-base-ui-data-table-body[data-dn-empty] {
   display: flex;
   flex-direction: column;
   min-height: 100%;
 }
 
-.dn-base-ui-data-table-scroll[data-dn-empty] .dn-base-ui-table {
+.dn-base-ui-data-table-scroll[data-dn-empty] .dn-base-ui-table,
+.dn-base-ui-data-table-body[data-dn-empty] > .dn-base-ui-table {
   flex: 0 0 auto;
 }
 
@@ -96,18 +107,4 @@
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
-}
-
-.dn-base-ui-data-table tbody tr[data-dn-row-interactive] {
-  cursor: pointer;
-}
-
-.dn-base-ui-data-table tbody tr[data-dn-row-interactive]:hover {
-  outline: 1px solid var(--dn-color-border);
-  outline-offset: -1px;
-}
-
-.dn-base-ui-data-table tbody tr[data-dn-row-interactive]:focus-visible {
-  outline: 1px solid var(--dn-color-focus);
-  outline-offset: -1px;
 }

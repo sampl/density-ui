@@ -12,6 +12,7 @@ import {
   type ScrollAreaScrollbarVisibility,
 } from "../ScrollArea/ScrollArea";
 import { getRowPaddingStyle } from "../../shared/rowPadding";
+import { getTableRowInteractionProps } from "./tableRowInteractions";
 import "./Table.css";
 
 export type TableSize = DensitySize;
@@ -37,21 +38,15 @@ export type TableCell = React.ReactNode | TableCellItem;
 
 export type TableRow = Record<string, TableCell>;
 
-export type TableRowProps = Omit<
-  React.HTMLAttributes<HTMLTableRowElement>,
-  "children" | "dangerouslySetInnerHTML"
-> & {
-  [attribute: `data-${string}`]: string | number | boolean | undefined;
-};
-
 export type TableProps = {
   "aria-label"?: string;
   "aria-labelledby"?: string;
   columns: TableColumn[];
   rows: TableRow[];
   getRowColor?: (row: TableRow, index: number) => DensityColor | undefined;
-  getRowProps?: (row: TableRow, index: number) => TableRowProps | undefined;
   isRowActive?: (row: TableRow, index: number) => boolean;
+  onRowClick?: (row: TableRow) => void;
+  onRowHover?: (row: TableRow | undefined) => void;
   size?: TableSize;
   emphasis?: TableEmphasis;
   padding?: TablePadding;
@@ -72,7 +67,8 @@ export function Table({
   columns,
   rows,
   getRowColor,
-  getRowProps,
+  onRowClick,
+  onRowHover,
   isRowActive,
   size,
   emphasis,
@@ -92,6 +88,7 @@ export function Table({
     wrapperClassNames.push(className);
   }
 
+  const rowInteractions = { onRowClick, onRowHover };
   const table = (
     <table
       className="dn-base-ui-table"
@@ -101,7 +98,7 @@ export function Table({
       data-dn-emphasis={emphasis}
       data-dn-dividers={dividers ? "" : undefined}
       data-dn-zebra={zebra ? "" : undefined}
-      data-dn-row-hover={hover ? "" : undefined}
+      data-dn-row-hover={hover || onRowClick ? "" : undefined}
       data-dn-cell-padding={cellPadding}
       style={getRowPaddingStyle(cellPadding)}
     >
@@ -121,7 +118,7 @@ export function Table({
           <tr
             aria-current={isRowActive?.(row, rowIndex) || undefined}
             data-dn-color={getRowColor?.(row, rowIndex)}
-            {...getRowProps?.(row, rowIndex)}
+            {...getTableRowInteractionProps(row, rowInteractions)}
             key={rowIndex}
           >
             {columns.map((column) => {

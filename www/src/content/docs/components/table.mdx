@@ -42,7 +42,9 @@ Table renders `columns` and `rows` data as a native table. The table scrolls whe
 
 Row order follows the `rows` array, and each cell reads `row[column.key]`. Use [DataTable](/docs/components/data-table/) when you need sorting, controlled row selection, or pagination.
 
-Give the native table an accessible name with `aria-label`, or use `aria-labelledby` to reference a visible heading. Set `rowHeader: true` on a column whose cells identify each row. Use `getRowProps` to add attributes and event handlers to body rows.
+Give the native table an accessible name with `aria-label`, or use `aria-labelledby` to reference a visible heading. Set `rowHeader: true` on a column whose cells identify each row.
+
+Set `onRowClick` to activate a row by clicking ordinary row content or pressing Enter or Space on the focused row. Nested controls retain their own interaction. Set `onRowHover` to receive the row when the pointer enters and `undefined` when it leaves. Keyboard focus is independent.
 
 ## Padding
 

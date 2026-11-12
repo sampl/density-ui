@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import "../../../src/react/test/setup";
 import {
+  act,
   fireEvent,
   render,
   screen,
@@ -405,7 +406,8 @@ test("all states follow the popular vote card in closest-race order", () => {
   expect(within(rows.at(-1)!).getByText("—")).toBeTruthy();
 });
 
-test("state rows reveal shared state results on hover and focus", () => {
+test("state rows reveal results on hover and state names provide keyboard access", async () => {
+  const user = userEvent.setup();
   render(<ElectionNightExample />);
   const panelElement = screen.getByRole("region", {
     name: "All states",
@@ -413,12 +415,15 @@ test("state rows reveal shared state results on hover and focus", () => {
   const panel = within(panelElement);
   const table = panel.getByRole("table", { name: "State returns" });
   const row = within(table).getByRole("row", { name: /^Pennsylvania/ });
-  expect(
-    within(row)
-      .getByRole("rowheader", { name: /^Pennsylvania/ })
-      .getAttribute("scope"),
-  ).toBe("row");
-  expect(row.tabIndex).toBe(0);
+  const rowHeader = within(row).getByRole("rowheader", {
+    name: /^Pennsylvania/,
+  });
+  const stateName = within(rowHeader).getByRole("button", {
+    name: "Pennsylvania",
+  });
+  expect(rowHeader.getAttribute("scope")).toBe("row");
+  expect(row.hasAttribute("tabindex")).toBe(false);
+  expect(stateName.tabIndex).toBe(0);
   const viewport = panelElement.closest(".dn-base-ui-scroll-area-viewport");
   expect(viewport).not.toBeNull();
   expect(table.closest(".dn-base-ui-scroll-area-viewport")).toBe(viewport);
@@ -428,14 +433,28 @@ test("state rows reveal shared state results on hover and focus", () => {
   fireEvent.mouseEnter(row);
   const details = panel.getByRole("region", { name: "Pennsylvania results" });
   expect(within(details).getByText("49.8%")).toBeTruthy();
-  expect(row.getAttribute("aria-details")).toBe(details.id);
+  expect(stateName.getAttribute("aria-details")).toBe(details.id);
   fireEvent.mouseLeave(row);
   expect(details.isConnected).toBe(false);
-  fireEvent.focus(row);
+  expect(stateName.hasAttribute("aria-details")).toBe(false);
+
+  act(() => stateName.focus());
+  expect(document.activeElement).toBe(stateName);
+  expect(stateName.getAttribute("aria-details")).toBe(
+    panel.getByRole("region", { name: "Pennsylvania results" }).id,
+  );
+  await user.keyboard("{Escape}");
   expect(
-    panel.getByRole("region", { name: "Pennsylvania results" }),
-  ).toBeTruthy();
-  fireEvent.keyDown(row, { key: "Escape" });
+    panel.queryByRole("region", { name: "Pennsylvania results" }),
+  ).toBeNull();
+  expect(document.activeElement).toBe(stateName);
+  expect(stateName.hasAttribute("aria-details")).toBe(false);
+  await user.keyboard("{Enter}");
+  expect(stateName.getAttribute("aria-details")).toBe(
+    panel.getByRole("region", { name: "Pennsylvania results" }).id,
+  );
+  await user.tab();
+  expect(stateName.hasAttribute("aria-details")).toBe(false);
   expect(
     panel.queryByRole("region", { name: "Pennsylvania results" }),
   ).toBeNull();

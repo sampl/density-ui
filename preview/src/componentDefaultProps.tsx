@@ -644,6 +644,29 @@ export default function getComponentDefaultProps(
     case "avatar":
       return { alt: "Sam", fallback: "S" };
     case "view":
+      if (
+        [
+          "scroll",
+          "scrollAnchor",
+          "scrollbarVisibility",
+          "showReturnToBottom",
+        ].some((prop) => Object.hasOwn(variantProps, prop))
+      ) {
+        return {
+          border: "border",
+          scroll: true,
+          scrollAnchor: "bottom",
+          style: { height: "10rem", overflow: "hidden" },
+          children: (
+            <View gap="sm" padding={false}>
+              {scrollAreaActivity.map((activity) => (
+                <span key={activity}>{activity}</span>
+              ))}
+            </View>
+          ),
+        };
+      }
+      return { children: <Skeleton /> };
     case "window":
       return { children: <Skeleton /> };
     default:

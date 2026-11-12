@@ -46,6 +46,8 @@ When you find a candidate for using core styles instead:
 - If it is worth a custom component style, add a comment to prevent future agents from catching it along with an explanation from me (the human user).
 - If it's not, we should either remove it or extend the core CSS API to support the style. Make a suggestion to me, and if you suggest a Core CSS API change, suggest what it would be called.
 
+Please make sure the component preview has at least one example for all density-specific props.
+
 ### Examples
 
 Run `pnpm --dir examples ts`, `pnpm --dir examples test`, `pnpm --dir examples exec eslint . --format json`, and `pnpm --dir examples exec stylelint "src/**/*.css" --formatter json`. Report type errors, failed tests, lint warnings and errors, and separate counts for CSS blocks (`examples/no-custom-styles`), raw-style reports (`examples/no-raw-styles`), and distinct examples affected by either rule.

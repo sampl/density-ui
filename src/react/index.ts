@@ -428,7 +428,6 @@ export type {
   TableEmphasis,
   TableProps,
   TableRow,
-  TableRowProps,
   TableScrollbarVisibility,
   TableSize,
 } from "./components/Table/Table";

@@ -182,13 +182,27 @@ function DataTableSpecimen(
   const [selectedRowIds, setSelectedRowIds] = React.useState(
     props.selectedRowIds ?? [],
   );
-  return (
+  const parentScrolls = props.scroll === false;
+  const table = (
     <DataTable
       {...props}
+      style={parentScrolls ? undefined : props.style}
       selectedRowIds={selectedRowIds}
       onSelectedRowIdsChange={
         props.onSelectedRowIdsChange ? setSelectedRowIds : undefined
       }
     />
+  );
+
+  return parentScrolls ? (
+    <ScrollArea
+      orientation="both"
+      scrollbarVisibility="always"
+      style={props.style}
+    >
+      {table}
+    </ScrollArea>
+  ) : (
+    table
   );
 }

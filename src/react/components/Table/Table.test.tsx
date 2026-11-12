@@ -119,40 +119,50 @@ describe("Table", () => {
     ).toBeTruthy();
   });
 
-  it("adds attributes and events to the intended native row", () => {
-    const onFocus = vi.fn();
-    const onKeyDown = vi.fn();
+  it("activates rows independently from nested controls and reports pointer hover", () => {
+    const onRowClick = vi.fn();
+    const onRowHover = vi.fn();
+    const inspect = vi.fn();
+    const projectRows = [
+      { ...rows[0], role: <button onClick={inspect}>Inspect</button> },
+      rows[1],
+    ];
     render(
       <Table
         columns={columns}
-        rows={rows}
+        rows={projectRows}
         isRowActive={(_, index) => index === 0}
         getRowColor={(_, index) => (index === 0 ? "warning" : undefined)}
-        getRowProps={(row, index) =>
-          row.name === "Ada Lovelace" && index === 0
-            ? {
-                tabIndex: 0,
-                "aria-details": "ada-details",
-                "data-staff-id": "ada",
-                onFocus,
-                onKeyDown,
-              }
-            : undefined
-        }
+        onRowClick={onRowClick}
+        onRowHover={onRowHover}
       />,
     );
-    const ada = screen.getByRole("row", { name: "Ada Lovelace Engineer" });
-    const grace = screen.getByRole("row", { name: "Grace Hopper Engineer" });
-    expect(ada.getAttribute("tabindex")).toBe("0");
-    expect(ada.getAttribute("aria-details")).toBe("ada-details");
-    expect(ada.getAttribute("data-staff-id")).toBe("ada");
+    const adaName = screen.getByRole("cell", { name: "Ada Lovelace" });
+    const ada = adaName.closest("tr")!;
+    const button = screen.getByRole("button", { name: "Inspect" });
+    expect(ada.tabIndex).toBe(0);
     expect(ada.getAttribute("aria-current")).toBe("true");
     expect(ada.getAttribute("data-dn-color")).toBe("warning");
-    expect(grace.hasAttribute("tabindex")).toBe(false);
-    fireEvent.focus(ada);
-    fireEvent.keyDown(ada, { key: "Escape" });
-    expect(onFocus).toHaveBeenCalledOnce();
-    expect(onKeyDown).toHaveBeenCalledOnce();
+
+    ada.focus();
+    expect(onRowHover).not.toHaveBeenCalled();
+    fireEvent.mouseEnter(ada);
+    fireEvent.mouseLeave(ada);
+    expect(onRowHover.mock.calls).toEqual([[projectRows[0]], [undefined]]);
+
+    fireEvent.click(button);
+    fireEvent.keyDown(button, { key: "Enter" });
+    expect(inspect).toHaveBeenCalledOnce();
+    expect(onRowClick).not.toHaveBeenCalled();
+
+    fireEvent.click(adaName);
+    fireEvent.keyDown(ada, { key: "Enter" });
+    fireEvent.keyDown(ada, { key: " " });
+    expect(onRowClick.mock.calls).toEqual([
+      [projectRows[0]],
+      [projectRows[0]],
+      [projectRows[0]],
+    ]);
   });
 
   it("marks the current row and keeps its fill distinct from zebra stripes", () => {

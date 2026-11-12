@@ -271,13 +271,8 @@
 }
 
 .election-all-states-table tbody tr:hover,
-.election-all-states-table tbody tr:focus-visible {
+.election-all-states-table tbody tr:has(.election-state-name:focus-visible) {
   background: var(--dn-color-surface-active);
-}
-
-.election-all-states-table tbody tr:focus-visible {
-  outline: 1px solid var(--dn-color-focus);
-  outline-offset: -1px;
 }
 
 .election-share-cell,

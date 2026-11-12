@@ -90,6 +90,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - Replace standalone `MacTrafficLights` with Window’s `osControls="mac"`; choose gray lights with `trafficLightsColor="gray"`. Replace Window’s `dismissable`/`onDismiss` with `osControls` and `onClose`. Window owns OS controls, accepts header content, and applies padding only around its body.
 
 - Replace Table's boolean `cellPadding` with the shared padding scale: `"none"` replaces `false`, and `"md"` replaces `true`. Tree's new `rowPadding` uses the same scale, defaulting to `"md"`; row and cell insets scale with the component size.
+- Replace Table's `getRowProps` with `onRowClick` for row activation or `onRowHover` for pointer entry and exit. Place other attributes and handlers on content inside a cell. DataTable supports the same row callbacks.
 - Remove `color` from Close calls. Choose the dismiss action's presentation with `appearance` and `emphasis`.
 - Replace Pagination's `showNumbers` with `paginationStyle`: use `"numberList"` for numbered buttons, `"textLabel"` for the default page label, or `"dots"` for a window of up to ten page dots. The old prop has been removed.
 - Replace Pagination's `showFirstLast` with `arrowStyle`: use `"prevNext"` for the default previous and next buttons, `"prevNextFirstLast"` to include first and last buttons, or `"none"` to hide arrows. The old prop has been removed.
@@ -141,6 +142,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - The Fade gallery compares fade sizes, Tooltip demonstrates hover delay, and Marquee shows spacing between separate items and across repeats.
 - Variant headings and value captions use monospace. Compact variant headings occupy a fixed left column beside their examples on desktop and stack above them on mobile.
 - Prop variant captions mark known literal defaults from component metadata with an asterisk. Unknown, inherited, and computed defaults remain unmarked.
+- The gallery checks example coverage against Density-owned props extracted from the public TypeScript types. Finite values use generated rows. Authored examples show content slots, layout, validation messages, interactive callbacks, and the difference between internal and surrounding-container scrolling in DataTable.
 - Keyboard focus uses a one-pixel outline with no offset across shared clickable controls, fields, and selectable cards. Fields preserve their resting border under focus and fade their focus outline in from transparent. Density Modern dark mode uses its tertiary neutral for a subtler focus color; applications can override the theme focus color token.
 - Avatar gallery examples compare no initials, one initial, several initials, and a local photo source. Window examples have a useful width that shrinks to their container. The gallery exposes Command backdrop, Spinner emphasis, and Tooltip radius options.
 - Text-entry controls use primary emphasis when no emphasis scope is present; ancestor emphasis still applies unless the control overrides it.

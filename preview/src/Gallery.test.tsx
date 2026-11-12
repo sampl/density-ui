@@ -9,6 +9,7 @@ import {
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Skeleton, type HeatmapDatum } from "density-ui/react";
+import { componentApiMetadata } from "density-ui/react/component-api";
 import { Gallery } from "./Gallery";
 import { alphabetizedBuiltComponents, builtComponents } from "./componentIndex";
 import { registeredComponentIds } from "./componentPreviewRegistry";
@@ -19,6 +20,40 @@ import {
 import getComponentDefaultProps from "./componentDefaultProps";
 
 describe("Gallery", () => {
+  it("shows a full Toolbar outline and a logical border edge", () => {
+    window.location.hash = "#toolbar";
+    render(<Gallery />);
+
+    const row = screen.getByLabelText("border");
+    expect(row.querySelector('[data-dn-border="border"]')).toBeTruthy();
+    expect(row.querySelector('[data-dn-border="block-end"]')).toBeTruthy();
+  });
+
+  it("shows Tabs with natural widths and equal widths", () => {
+    window.location.hash = "#tabs";
+    render(<Gallery />);
+
+    const lists = within(screen.getByLabelText("equalWidth")).getAllByRole(
+      "tablist",
+    );
+    expect(lists).toHaveLength(2);
+    expect(lists[0].hasAttribute("data-dn-tabs-equal-width")).toBe(false);
+    expect(lists[1].hasAttribute("data-dn-tabs-equal-width")).toBe(true);
+  });
+
+  it("lets the Badge dismissal example remove and restore its badge", async () => {
+    window.location.hash = "#badge";
+    const user = userEvent.setup();
+    render(<Gallery />);
+
+    const row = within(screen.getByLabelText("onDismiss"));
+    expect(row.getByText("Applied filter")).toBeTruthy();
+    await user.click(row.getByRole("button", { name: "Close" }));
+    expect(row.queryByText("Applied filter")).toBeNull();
+    await user.click(row.getByRole("button", { name: "Restore badge" }));
+    expect(row.getByText("Applied filter")).toBeTruthy();
+  });
+
   it("resizes the component sidebar by dragging or using the keyboard", async () => {
     window.location.hash = "#camera-preview";
     const user = userEvent.setup();
@@ -174,7 +209,9 @@ describe("Gallery", () => {
       2,
     );
     expect(
-      screen.getAllByRole("switch", { name: /Enabled|Field label/ }),
+      screen.getAllByRole("switch", {
+        name: /Enabled|Field label|Notifications/,
+      }),
     ).toHaveLength(
       screen
         .getAllByRole("switch")
@@ -831,6 +868,211 @@ describe("Gallery", () => {
     ).toEqual(alphabetizedBuiltComponents.map((component) => component.name));
   });
 
+  it("accounts for each Density-owned prop in the component examples", () => {
+    // These props connect the specimen to the caller's DOM, form, or ref.
+    const integrationProps = new Set([
+      "className",
+      "form",
+      "id",
+      "listProps",
+      "listRef",
+      "name",
+      "style",
+    ]);
+    const examplesMissing: string[] = [];
+    const unknownDeclarations: string[] = [];
+
+    for (const component of componentApiMetadata.components) {
+      const entry = builtComponents.find(({ name }) => name === component.name);
+      if (!entry) {
+        if (component.props.length > 0) examplesMissing.push(component.name);
+        continue;
+      }
+
+      const rows = getComponentPreviewVariantRows(entry.id);
+      const exampleProps = new Set<string>();
+      const declaredProps = new Set(
+        rows.flatMap(({ demonstrates }) => demonstrates ?? []),
+      );
+
+      for (const row of rows) {
+        for (const { props } of row.values) {
+          const renderedProps = {
+            ...getComponentDefaultProps(entry.id, props),
+            ...props,
+          };
+          for (const [name, value] of Object.entries(renderedProps)) {
+            // Callback examples explicitly declare the behavior their fixtures demonstrate.
+            if (
+              value !== undefined &&
+              value !== null &&
+              typeof value !== "function"
+            ) {
+              exampleProps.add(name);
+            }
+          }
+        }
+      }
+
+      const ownedProps = new Set(component.props.map(({ name }) => name));
+      for (const name of ownedProps) {
+        const prop = `${component.name}.${name}`;
+        if (
+          !integrationProps.has(name) &&
+          !exampleProps.has(name) &&
+          !declaredProps.has(name)
+        ) {
+          examplesMissing.push(prop);
+        }
+      }
+      for (const name of declaredProps) {
+        if (!ownedProps.has(name))
+          unknownDeclarations.push(`${component.name}.${name}`);
+      }
+    }
+
+    expect(examplesMissing).toEqual([]);
+    expect(unknownDeclarations).toEqual([]);
+  });
+
+  it("renders all Command preview rows", () => {
+    window.location.hash = "#command";
+    const { container } = render(<Gallery />);
+    const labels = Array.from(
+      container.querySelectorAll("[data-gallery-variant]"),
+      (row) => row.getAttribute("aria-label"),
+    );
+
+    expect(labels).toEqual(
+      getComponentPreviewVariantRows("command").map(({ label }) => label),
+    );
+  });
+
+  it.each(["badge", "button", "close", "text", "view"])(
+    "gives the %s visibility specimens a shared, focusable reveal host",
+    (id) => {
+      window.location.hash = `#${id}`;
+      render(<Gallery />);
+      const host = screen.getByRole("group", { name: "Visibility examples" });
+
+      expect(host.hasAttribute("data-dn-reveal")).toBe(true);
+      expect(host.tabIndex).toBe(0);
+      expect(
+        host.querySelector('[data-dn-reveal-target="hover"]'),
+      ).toBeTruthy();
+      expect(
+        host.querySelector('[data-dn-reveal-target="not-hover"]'),
+      ).toBeTruthy();
+    },
+  );
+
+  it("activates and selects DataTable rows independently", async () => {
+    window.location.hash = "#data-table";
+    const user = userEvent.setup();
+    render(<Gallery />);
+    const example = within(
+      screen.getByLabelText("Row activation and selection"),
+    );
+
+    const grace = example.getByRole("row", { name: /Grace Hopper/ });
+    await user.hover(grace);
+    expect(example.getByText("Hovering Grace Hopper.")).toBeTruthy();
+    await user.hover(example.getByText("Viewing Ada Lovelace. 1 selected."));
+    expect(example.queryByText("Hovering Grace Hopper.")).toBeNull();
+    await user.click(grace);
+    expect(grace.getAttribute("aria-current")).toBe("true");
+    expect(example.getByText("Viewing Grace Hopper. 1 selected.")).toBeTruthy();
+
+    await user.click(
+      example.getByRole("checkbox", { name: "Select row grace" }),
+    );
+    expect(example.getByText("Viewing Grace Hopper. 2 selected.")).toBeTruthy();
+  });
+
+  it("shows separate pointer hover and keyboard activation for Table rows", async () => {
+    window.location.hash = "#table";
+    const user = userEvent.setup();
+    render(<Gallery />);
+    const example = within(screen.getByLabelText("Row details"));
+    const row = example.getByRole("row", { name: /Alpha/ });
+
+    await user.hover(row);
+    expect(example.getByText("Hovering Alpha.")).toBeTruthy();
+    await user.hover(example.getByText("Viewing Gamma."));
+    expect(example.queryByText("Hovering Alpha.")).toBeNull();
+
+    row.focus();
+    await user.keyboard("{Enter}");
+    expect(example.getByText("Viewing Alpha.")).toBeTruthy();
+    expect(row.getAttribute("aria-current")).toBe("true");
+  });
+
+  it("shows a DataTable that scrolls internally and one that scrolls with its container", () => {
+    window.location.hash = "#data-table";
+    render(<Gallery />);
+    const examples = within(screen.getByLabelText("scroll"));
+    const [internal, external] = examples.getAllByRole("table");
+    expect(examples.getByText("Table scrolls*")).toBeTruthy();
+    expect(examples.getByText("Container scrolls")).toBeTruthy();
+
+    const viewportSelector = ".dn-base-ui-scroll-area-viewport";
+    const internalViewport = internal.closest(viewportSelector);
+    const externalViewport = external.closest(viewportSelector);
+    expect(internalViewport).toBeTruthy();
+    expect(externalViewport).toBeTruthy();
+    expect(
+      internal.closest(".dn-base-ui-data-table")?.contains(internalViewport),
+    ).toBe(true);
+    expect(
+      external.closest(".dn-base-ui-data-table")?.contains(externalViewport),
+    ).toBe(false);
+  });
+
+  it("switches and closes document tabs", async () => {
+    window.location.hash = "#tabs";
+    const user = userEvent.setup();
+    render(<Gallery />);
+    const example = within(screen.getByLabelText("Switch and close tabs"));
+
+    await user.click(example.getByRole("tab", { name: "Specification" }));
+    expect(example.getByRole("tabpanel").textContent).toBe(
+      "Design specification",
+    );
+    await user.click(example.getByRole("button", { name: "Close" }));
+    expect(example.queryByRole("tab", { name: "Specification" })).toBeNull();
+    expect(example.getByRole("tabpanel").textContent).toBe("Project notes");
+  });
+
+  it("keeps Tree selection separate from the open file and branch expansion", async () => {
+    window.location.hash = "#tree";
+    const user = userEvent.setup();
+    // jsdom lacks CSS.escape. The fixture's item IDs need no escaping.
+    vi.stubGlobal("CSS", { escape: (value: string) => value });
+    try {
+      render(<Gallery />);
+      const tree = within(
+        screen.getByRole("treegrid", { name: "Project files" }),
+      );
+
+      const openFile = tree.getByRole("row", { name: "index.ts" });
+      expect(openFile.getAttribute("aria-current")).toBe("true");
+      expect(openFile.getAttribute("aria-selected")).toBe("false");
+      await user.click(openFile);
+      expect(openFile.getAttribute("aria-selected")).toBe("true");
+
+      await user.click(tree.getByRole("button", { name: "Collapse src" }));
+      expect(tree.queryByRole("row", { name: "index.ts" })).toBeNull();
+      await user.click(tree.getByRole("button", { name: "Expand src" }));
+      expect(
+        tree
+          .getByRole("row", { name: "index.ts" })
+          .getAttribute("aria-current"),
+      ).toBe("true");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("renders Alert color values only from generated component metadata", () => {
     const alertRows = getComponentPreviewVariantRows("alert");
 
@@ -1282,7 +1524,11 @@ describe("Gallery", () => {
 
     window.location.hash = "#avatar";
     const avatarGallery = render(<Gallery />);
-    expect(document.querySelectorAll(".dn-base-ui-avatar")).toHaveLength(23);
+    expect(
+      screen
+        .getByLabelText("Delayed fallback")
+        .querySelector(".dn-base-ui-avatar"),
+    ).toBeTruthy();
     avatarGallery.unmount();
 
     window.location.hash = "#fade";
@@ -1663,6 +1909,28 @@ describe("Gallery", () => {
     expect(disabledTrigger).toHaveProperty("disabled", true);
   });
 
+  it.each([
+    { id: "alert-dialog", role: "alertdialog" },
+    { id: "dialog", role: "dialog" },
+    { id: "drawer", role: "dialog" },
+    { id: "popover", role: "dialog" },
+  ])(
+    "renders the custom close action in the $id preview",
+    async ({ id, role }) => {
+      window.location.hash = `#${id}`;
+      const user = userEvent.setup();
+      render(<Gallery />);
+      const example = within(screen.getByLabelText("Header and close label"));
+
+      await user.click(example.getByRole("button", { name: "Open" }));
+      const popup = await screen.findByRole(role);
+      await user.click(
+        within(popup).getByRole("button", { name: "Close project details" }),
+      );
+      await waitFor(() => expect(screen.queryByRole(role)).toBeNull());
+    },
+  );
+
   it("shows grouped dropdown actions with two separators", async () => {
     const user = userEvent.setup();
     window.location.hash = "#dropdown-menu";
@@ -1715,7 +1983,11 @@ describe("Gallery", () => {
     window.location.hash = "#command";
     render(<Gallery />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Open" }));
+    fireEvent.click(
+      within(screen.getByLabelText("Default")).getByRole("button", {
+        name: "Open",
+      }),
+    );
     expect(
       await screen.findByRole("dialog", { name: "Command palette" }),
     ).toBeTruthy();
