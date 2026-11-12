@@ -113,3 +113,27 @@
   align-items: center;
   gap: var(--dn-size-current-gap);
 }
+
+.stock-trading-chart-card {
+  position: relative;
+  overflow: clip;
+}
+
+.stock-trading-chart-card-content {
+  grid-template-rows: auto minmax(0, 1fr);
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.stock-trading-chart-header {
+  padding-bottom: 0.625rem;
+}
+
+.stock-trading-chart-meta {
+  justify-items: end;
+}
+
+.stock-trading-chart-stack {
+  grid-template-rows: minmax(0, 1fr) minmax(0, min(80px, 30%));
+  min-height: 0;
+}

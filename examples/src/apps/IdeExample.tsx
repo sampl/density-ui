@@ -64,6 +64,7 @@ import { ExampleResizeRail } from "./ExampleResizeRail";
 import { exampleWorkspaceColumns } from "./exampleWorkspaceColumns";
 import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import "./example-app-root.css";
+import "./ide.css";
 
 const navigationWidthRem = 3;
 const filesMinWidthRem = 12;
@@ -455,20 +456,20 @@ function renderEditorLine(line: string) {
     .split(/("(?:[^"\\]|\\.)*")|(<\/?[A-Za-z][\w-]*)|(\b[A-Za-z][\w]*\b)/)
     .filter((token): token is string => token !== undefined && token !== "")
     .map((token, index) => {
-      const tokenStyle = token.startsWith('"')
-        ? styles.codeString
+      const tokenClassName = token.startsWith('"')
+        ? "ide-code-string"
         : token.startsWith("<")
-          ? styles.codeTag
+          ? "ide-code-tag"
           : codeKeywords.has(token)
-            ? styles.codeKeyword
+            ? "ide-code-keyword"
             : codeIdentifiers.has(token)
-              ? styles.codeIdentifier
+              ? "ide-code-identifier"
               : codeAttributes.has(token)
-                ? styles.codeAttribute
+                ? "ide-code-attribute"
                 : undefined;
 
       return (
-        <span key={`${index}-${token}`} style={tokenStyle}>
+        <span key={`${index}-${token}`} className={tokenClassName}>
           {token}
         </span>
       );
@@ -503,7 +504,7 @@ export default function IdeExample() {
           aria-label="IDE toolbar"
           depth={0}
           size="sm"
-          style={styles.windowToolbar}
+          className="ide-window-toolbar"
           childrenStart={
             <>
               <Button
@@ -523,7 +524,7 @@ export default function IdeExample() {
               align="center"
               gap="xs"
               padding={false}
-              style={styles.toolbarSearch}
+              className="ide-toolbar-search"
             >
               <ButtonGroup aria-label="Search result navigation" size="sm">
                 <Button
@@ -590,13 +591,18 @@ export default function IdeExample() {
       aria-label="IDE command example"
       data-file-icon-license={iconLicense}
     >
-      <View layout="grid" padding={false} gap="none" style={styles.shellLayout}>
+      <View
+        layout="grid"
+        padding={false}
+        gap="none"
+        className="ide-shell-layout"
+      >
         <View
           layout="grid"
           padding={false}
           gap="none"
+          className="ide-workspace"
           style={{
-            ...styles.workspace,
             gridTemplateColumns: exampleWorkspaceColumns(
               {
                 minRem: filesMinWidthRem,
@@ -618,7 +624,7 @@ export default function IdeExample() {
             aria-label="Workspace views"
             padding={true}
             size="sm"
-            style={styles.globalNavigation}
+            className="ide-global-navigation"
             orientation="vertical"
             align="center"
             justify="between"
@@ -656,7 +662,7 @@ export default function IdeExample() {
               layout="grid"
               gap="md"
               padding={false}
-              style={styles.globalNavFooter}
+              className="ide-global-nav-footer"
             >
               <Button
                 type="button"
@@ -674,7 +680,7 @@ export default function IdeExample() {
             id={filesId}
             border="none"
             gap="none"
-            style={styles.sidebar}
+            className="ide-sidebar"
             aria-label="Project files"
             role="complementary"
             depth={0}
@@ -684,7 +690,7 @@ export default function IdeExample() {
               layout="grid"
               padding={false}
               gap="none"
-              style={styles.sidebarLayout}
+              className="ide-sidebar-layout"
             >
               <Accordion
                 defaultValue={["files", "staged", "history"]}
@@ -710,7 +716,7 @@ export default function IdeExample() {
                     chevronPosition: "end",
                     scroll: true,
                     content: (
-                      <div style={styles.accordionPanel}>
+                      <div className="ide-accordion-panel">
                         <Tree
                           size="sm"
                           aria-label="Files"
@@ -720,7 +726,7 @@ export default function IdeExample() {
                           selectedId={selectedFileId}
                           onSelectedIdChange={setSelectedFileId}
                           showChildHairline
-                          rowStyle={styles.fileRow}
+                          className="ide-file-tree"
                           items={fileTreeItemsWithIcons}
                         />
                       </div>
@@ -748,7 +754,7 @@ export default function IdeExample() {
                     chevronPosition: "end",
                     scroll: true,
                     content: (
-                      <div style={styles.accordionPanel}>
+                      <div className="ide-accordion-panel">
                         <View layout="grid" gap="xs" padding={false}>
                           {[
                             {
@@ -768,7 +774,7 @@ export default function IdeExample() {
                               <Text
                                 emphasis="secondary"
                                 size="xs"
-                                style={{ paddingTop: "0.25rem" }}
+                                className="ide-change-label"
                                 title
                               >
                                 {label}
@@ -802,7 +808,7 @@ export default function IdeExample() {
                     chevronPosition: "end",
                     scroll: true,
                     content: (
-                      <div style={styles.accordionPanel}>
+                      <div className="ide-accordion-panel">
                         <Timeline
                           aria-label="Commit history"
                           size="xs"
@@ -832,13 +838,16 @@ export default function IdeExample() {
             layout="grid"
             padding={false}
             gap="none"
+            className={
+              terminalHeight === undefined
+                ? "ide-editor-panel"
+                : "ide-editor-panel ide-editor-panel-resized"
+            }
             style={
               terminalHeight === undefined
-                ? styles.editorPanel
+                ? undefined
                 : {
-                    ...styles.editorPanel,
                     gridTemplateRows: `minmax(${editorMinHeightRem}rem, 1fr) 1px clamp(${terminalMinHeightRem}rem, ${terminalHeight}px, calc(100% - ${editorMinHeightRem}rem - 1px))`,
-                    overflowY: "auto",
                   }
             }
           >
@@ -846,14 +855,14 @@ export default function IdeExample() {
               layout="grid"
               padding={false}
               gap="none"
-              style={styles.editorPane}
+              className="ide-editor-pane"
             >
               <View
                 layout="grid"
                 align="center"
                 padding={false}
                 gap="none"
-                style={styles.editorTabsBar}
+                className="ide-editor-tabs-bar"
               >
                 <Tabs
                   tabStyle="block"
@@ -867,7 +876,7 @@ export default function IdeExample() {
                   gap="2xs"
                   orientation="horizontal"
                   padding={false}
-                  style={styles.tabActions}
+                  className="ide-tab-actions"
                   aria-label="Editor actions"
                 >
                   <Button
@@ -937,17 +946,17 @@ export default function IdeExample() {
                 depth={-2}
                 gap="none"
                 padding={false}
-                style={styles.editorScrollPanel}
+                className="ide-editor-scroll-panel"
               >
                 <ScrollArea
                   orientation="both"
                   scrollAnchor="bottom"
-                  style={styles.scrollArea}
+                  className="ide-scroll-area"
                 >
                   <Text
                     as="pre"
                     size="xs"
-                    style={styles.editor}
+                    className="ide-editor"
                     aria-label="Editor"
                   >
                     <code>
@@ -984,8 +993,11 @@ export default function IdeExample() {
                         "  );",
                         "}",
                       ].map((line, index) => (
-                        <span key={`${index}-${line}`} style={styles.codeLine}>
-                          <span style={styles.lineNumber}>{index + 1}</span>
+                        <span
+                          key={`${index}-${line}`}
+                          className="ide-code-line"
+                        >
+                          <span className="ide-line-number">{index + 1}</span>
                           <span>{line ? renderEditorLine(line) : " "}</span>
                         </span>
                       ))}
@@ -1009,7 +1021,7 @@ export default function IdeExample() {
               layout="grid"
               padding={false}
               gap="none"
-              style={styles.terminalPanel}
+              className="ide-terminal-panel"
               aria-label="Terminal"
               depth={-1}
             >
@@ -1018,7 +1030,7 @@ export default function IdeExample() {
                 align="center"
                 gap="xl"
                 padding={false}
-                style={styles.terminalToolbar}
+                className="ide-terminal-toolbar"
               >
                 <Tabs
                   aria-label="Terminal tabs"
@@ -1037,7 +1049,7 @@ export default function IdeExample() {
                   gap="2xs"
                   orientation="horizontal"
                   padding={false}
-                  style={styles.terminalTabActions}
+                  className="ide-terminal-tab-actions"
                 >
                   <Button
                     type="button"
@@ -1100,42 +1112,42 @@ export default function IdeExample() {
                 depth={-2}
                 gap="none"
                 padding={false}
-                style={styles.terminalScrollPanel}
+                className="ide-terminal-scroll-panel"
               >
-                <ScrollArea orientation="both" style={styles.scrollArea}>
-                  <Text as="pre" size="xs" style={styles.terminal}>
+                <ScrollArea orientation="both" className="ide-scroll-area">
+                  <Text as="pre" size="xs" className="ide-terminal">
                     <code>
-                      <span style={styles.codePrompt}>$ </span>pnpm --filter www
-                      ts{"\n"}
-                      <span style={styles.codeKeyword}>astro</span> sync
+                      <span className="ide-code-prompt">$ </span>pnpm --filter
+                      www ts{"\n"}
+                      <span className="ide-code-keyword">astro</span> sync
                       complete
                       {"\n"}
-                      <span style={styles.codeKeyword}>tsc</span>{" "}
-                      <span style={styles.codeFlag}>--noEmit</span>
+                      <span className="ide-code-keyword">tsc</span>{" "}
+                      <span className="ide-code-flag">--noEmit</span>
                       {"\n"}
-                      <span style={styles.codeSuccess}>Found 0 errors.</span>
+                      <span className="ide-code-success">Found 0 errors.</span>
                       {"\n\n"}
-                      <span style={styles.codePrompt}>$ </span>pnpm --filter
+                      <span className="ide-code-prompt">$ </span>pnpm --filter
                       examples lint{"\n"}
-                      <span style={styles.codeSuccess}>
+                      <span className="ide-code-success">
                         Checked 42 files. No warnings found.
                       </span>
                       {"\n\n"}
-                      <span style={styles.codePrompt}>$ </span>pnpm --filter
+                      <span className="ide-code-prompt">$ </span>pnpm --filter
                       examples test:examples{"\n"}
                       <span>✓ IDE command example renders (184 ms){"\n"}</span>
                       <span>
                         ✓ examples index lists public routes (103 ms){"\n"}
                       </span>
-                      <span style={styles.codeSuccess}>
+                      <span className="ide-code-success">
                         Tests: 18 passed, 18 total
                       </span>
                       {"\n\n"}
-                      <span style={styles.codePrompt}>$ </span>git status
+                      <span className="ide-code-prompt">$ </span>git status
                       --short
                       {"\n"}
                       <span> M src/IdeExample.tsx{"\n"}</span>
-                      <span style={styles.codePrompt}>$ </span>
+                      <span className="ide-code-prompt">$ </span>
                     </code>
                   </Text>
                 </ScrollArea>
@@ -1155,7 +1167,7 @@ export default function IdeExample() {
             id={agentId}
             border="none"
             gap="none"
-            style={styles.agentSidebar}
+            className="ide-agent-sidebar"
             aria-label="Agent chat"
             role="complementary"
             depth={0}
@@ -1165,7 +1177,7 @@ export default function IdeExample() {
               layout="grid"
               padding={false}
               gap="none"
-              style={styles.agentSidebarLayout}
+              className="ide-agent-sidebar-layout"
             >
               <View
                 orientation="horizontal"
@@ -1173,7 +1185,7 @@ export default function IdeExample() {
                 justify="between"
                 gap="sm"
                 padding={true}
-                style={styles.agentHeader}
+                className="ide-agent-header"
               >
                 <Text emphasis="secondary" size="xs">
                   Agent
@@ -1219,7 +1231,7 @@ export default function IdeExample() {
                 scroll
                 scrollAnchor="bottom"
                 showReturnToBottom
-                style={styles.agentTranscript}
+                className="ide-agent-transcript"
               >
                 <View gap="3xl" padding={true}>
                   {agentMessages.map((message) => (
@@ -1267,7 +1279,7 @@ export default function IdeExample() {
                 </View>
               </View>
               <form
-                style={styles.agentComposer}
+                className="ide-agent-composer"
                 onSubmit={(event) => {
                   event.preventDefault();
                 }}
@@ -1424,156 +1436,3 @@ export default function IdeExample() {
     </Window>
   );
 }
-
-const styles = {
-  shellLayout: {
-    gridTemplateRows: "minmax(0, 1fr) auto",
-    flex: "1 1 auto",
-    minHeight: 0,
-  },
-  windowToolbar: {
-    borderBottom: "1px solid var(--dn-color-border)",
-  },
-  toolbarSearch: {
-    width: "min(26rem, 100%)",
-  },
-  workspace: {
-    minHeight: 0,
-    overflowX: "auto",
-  },
-  sidebarLayout: {
-    gridTemplateRows: "minmax(0, 1fr)",
-    flex: "1 1 auto",
-    minHeight: 0,
-  },
-  sidebar: {
-    minWidth: `${filesMinWidthRem}rem`,
-    minHeight: 0,
-    overflow: "hidden",
-  },
-  globalNavigation: {
-    borderRight: "1px solid var(--dn-color-border)",
-  },
-  accordionPanel: {
-    padding: "0.375rem 0 0.5rem 0.25rem",
-  },
-  fileRow: {
-    textAlign: "left",
-  },
-  editorPanel: {
-    gridTemplateRows: "minmax(0, 1fr) 1px 9rem",
-    minWidth: `${editorMinWidthRem}rem`,
-    minHeight: 0,
-  },
-  editorPane: {
-    gridTemplateRows: "auto auto minmax(0, 1fr)",
-    minHeight: 0,
-  },
-  editorTabsBar: {
-    gridTemplateColumns: "minmax(0, 1fr) auto",
-    borderBottom: "1px solid var(--dn-color-border)",
-  },
-  tabActions: {
-    flex: "0 0 auto",
-    padding: "0 0.5rem",
-  },
-  editor: {
-    margin: 0,
-    padding: "1rem",
-    color: "#d7dde8",
-    fontFamily: "var(--font-mono, monospace)",
-    lineHeight: 1.6,
-  },
-  // ScrollArea needs a shrinkable parent to remain bounded by the editor grid row.
-  editorScrollPanel: {
-    minHeight: 0,
-    overflow: "hidden",
-  },
-  scrollArea: {
-    height: "100%",
-    width: "100%",
-  },
-  // Keep code lines as phrasing content so the editor remains valid pre/code markup.
-  codeLine: {
-    display: "grid",
-    gridTemplateColumns: "3rem minmax(0, 1fr)",
-    minWidth: "max-content",
-  },
-  lineNumber: {
-    paddingRight: "1rem",
-    color: "color-mix(in srgb, var(--dn-color-text) 38%, transparent)",
-    textAlign: "right",
-    userSelect: "none",
-  },
-  terminalPanel: {
-    gridTemplateRows: "auto minmax(0, 1fr)",
-    minHeight: 0,
-    overflow: "hidden",
-  },
-  terminalToolbar: {
-    gridTemplateColumns: "minmax(0, 1fr) auto",
-    minWidth: 0,
-    borderBottom: "1px solid var(--dn-color-border)",
-  },
-  terminalTabActions: {
-    flex: "0 0 auto",
-  },
-  terminal: {
-    margin: 0,
-    padding: "0.75rem",
-    color: "#d7dde8",
-    fontFamily: "var(--font-mono, monospace)",
-    lineHeight: 1.5,
-  },
-  // The terminal shares the editor's bounded-scroll pattern below its fixed toolbar.
-  terminalScrollPanel: {
-    minHeight: 0,
-    overflow: "hidden",
-  },
-  codeKeyword: {
-    color: "#ff5f7a",
-  },
-  codeIdentifier: {
-    color: "#9b7cff",
-  },
-  codeTag: {
-    color: "#4ea1ff",
-  },
-  codeAttribute: {
-    color: "#b58cff",
-  },
-  codeString: {
-    color: "#7cc7ff",
-  },
-  codePrompt: {
-    color: "#b58cff",
-  },
-  codeFlag: {
-    color: "#4ea1ff",
-  },
-  codeSuccess: {
-    color: "#7bd88f",
-  },
-  agentSidebarLayout: {
-    gridTemplateRows: "auto minmax(0, 1fr) auto",
-    flex: "1 1 auto",
-    minHeight: 0,
-  },
-  agentSidebar: {
-    minWidth: `${agentMinWidthRem}rem`,
-    minHeight: 0,
-  },
-  agentHeader: {
-    borderBottom: "1px solid var(--dn-color-border)",
-  },
-  agentTranscript: {
-    minHeight: 0,
-    overflow: "auto",
-  },
-  agentComposer: {
-    borderTop: "1px solid var(--dn-color-border)",
-  },
-  globalNavFooter: {
-    justifyItems: "center",
-  },
-} as const;

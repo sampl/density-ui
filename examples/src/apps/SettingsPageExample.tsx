@@ -179,16 +179,16 @@ function SettingsContent() {
         border="none"
         role="main"
         aria-label="General settings"
+        className="settings-example-main"
         depth={-2}
         gap="xl"
         scroll
-        style={styles.main}
       >
-        <View padding={false} style={styles.groups}>
+        <View className="settings-example-groups" padding={false}>
           <View
             depth={1}
             gap="xs"
-            style={styles.section}
+            className="settings-example-section"
             role="group"
             aria-label="Profile"
           >
@@ -218,7 +218,7 @@ function SettingsContent() {
           <View
             depth={1}
             gap="xs"
-            style={styles.section}
+            className="settings-example-section"
             role="group"
             aria-label="Workspace"
           >
@@ -248,7 +248,7 @@ function SettingsContent() {
           <View
             depth={1}
             gap="xs"
-            style={styles.section}
+            className="settings-example-section"
             role="group"
             aria-label="Preferences"
           >
@@ -312,23 +312,3 @@ function SettingsContent() {
     </View>
   );
 }
-
-// View has no inset scale, so these layouts use shared Density tokens.
-const styles = {
-  main: {
-    minHeight: 0,
-    paddingBlock:
-      "calc(var(--dn-size-current-height) * 1.5 * var(--dn-padding-factor))",
-  },
-  groups: {
-    // Double the 3xl gap, the largest named option.
-    gap: "1.25rem",
-    maxWidth: "48rem",
-    marginInline: "auto",
-  },
-  section: {
-    padding:
-      "calc(var(--dn-size-current-height) * 0.5 * var(--dn-padding-factor))",
-    borderRadius: "var(--dn-radius-sm)",
-  },
-} as const;

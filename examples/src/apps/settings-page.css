@@ -49,6 +49,26 @@
   );
 }
 
+/* View has no inset scale, so these layouts use shared Density tokens. */
+.settings-example-main {
+  min-height: 0;
+  padding-block: calc(
+    var(--dn-size-current-height) * 1.5 * var(--dn-padding-factor)
+  );
+}
+
+.settings-example-groups {
+  /* Double the 3xl gap, the largest named option. */
+  gap: 1.25rem;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.settings-example-section {
+  padding: calc(var(--dn-size-current-height) * 0.5 * var(--dn-padding-factor));
+  border-radius: var(--dn-radius-sm);
+}
+
 @container settings-dialog (width < 37rem) {
   .settings-example-content {
     grid-template-columns: minmax(0, 1fr);

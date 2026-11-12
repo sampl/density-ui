@@ -19,7 +19,7 @@ import { useId, type CSSProperties } from "react";
 import { ExampleResizeRail } from "./ExampleResizeRail";
 import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import { MapExplorerMap } from "./MapExplorerMap";
-import "./spatial-examples.css";
+import "./map-explorer.css";
 import "./example-app-root.css";
 
 const savedPlaces = [

@@ -2,3 +2,172 @@
   align-self: flex-end;
   flex: 0 0 auto;
 }
+
+.database-admin-shell {
+  grid-template-areas: "rail header" "rail workspace";
+  grid-template-columns: 3rem minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.database-admin-top-bar {
+  border-bottom: 1px solid var(--dn-color-border);
+  grid-area: header;
+  overflow-x: auto;
+}
+
+/* A Select label appears inside the trigger and the popup's option text. */
+.database-admin-context-option {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.database-admin-workspace {
+  grid-area: workspace;
+  min-height: 0;
+  overflow-x: auto;
+}
+
+.database-admin-global-navigation {
+  border-right: 1px solid var(--dn-color-border);
+  grid-area: rail;
+  overflow: auto;
+}
+
+.database-admin-sidebar {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  min-width: 12rem;
+  overflow: hidden;
+}
+
+.database-admin-schema-tree {
+  padding: 0.5rem;
+}
+
+.database-admin-recent-query-dot {
+  background-color: #3b82f6;
+}
+
+.database-admin-quiet-query-dot {
+  background-color: var(--dn-color-clickable-ghost-disabled-foreground);
+}
+
+.database-admin-main-area {
+  display: grid;
+  background: var(--dn-color-surface-raised);
+  grid-template-rows: minmax(min-content, 1fr) 1px auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.database-admin-query-panel {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-block: 0;
+}
+
+.database-admin-query-builder {
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+}
+
+.database-admin-query-body {
+  padding-block: 0.5rem;
+}
+
+.database-admin-query-line {
+  border: 1px solid var(--dn-color-border-strong);
+  border-radius: 0.375rem;
+  grid-template-columns: auto 3.25rem minmax(0, 1fr);
+  padding: 0.125rem 0.5rem;
+}
+
+.database-admin-query-keyword {
+  font-family: var(--dn-font-family-mono);
+}
+
+.database-admin-condition-group {
+  padding-inline-start: 1rem;
+  margin-block-start: -0.25rem;
+}
+
+.database-admin-condition-item {
+  padding-block-start: 0.25rem;
+  padding-inline-start: 1rem;
+  position: relative;
+}
+
+.database-admin-condition-guide {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  bottom: 0;
+  border-inline-start: 1px solid var(--dn-color-border-strong);
+}
+
+.database-admin-condition-item:last-child .database-admin-condition-guide {
+  bottom: calc(50% - 0.125rem);
+}
+
+.database-admin-condition-branch {
+  position: absolute;
+  inset-inline-start: 0;
+  inline-size: 1rem;
+  /* Offset the midpoint by half the padding above the row. */
+  inset-block-start: calc(50% + 0.125rem);
+  border-block-start: 1px solid var(--dn-color-border-strong);
+}
+
+.database-admin-table-panel {
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.database-admin-panel-title {
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--dn-color-border);
+  padding: 0.25rem 0.25rem 0.5rem;
+}
+
+.database-admin-customer-table {
+  white-space: nowrap;
+}
+
+.database-admin-pagination {
+  align-self: center;
+  flex-shrink: 0;
+}
+
+.database-admin-record-inspector {
+  min-height: 0;
+  min-width: 14rem;
+  overflow: hidden;
+}
+
+.database-admin-inspector-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+}
+
+.database-admin-inspector-header {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.database-admin-properties {
+  border-top: 1px solid var(--dn-color-border);
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  padding-block-start: 0.5rem;
+  row-gap: var(--dn-size-current-gap);
+}

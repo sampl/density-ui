@@ -31,8 +31,41 @@ test("warns once per example style block, including nested rules and font faces"
 
 test("keeps development browser styling outside the custom style rule", async () => {
   assert.deepEqual(
-    await lintExampleCss(".preview { display: grid; }", "src/dev.css"),
+    await lintExampleCss(".preview { color: #fff; }", "src/dev.css"),
     [],
+  );
+});
+
+test("reports literal colors and font sizes alongside custom style warnings", async () => {
+  const warnings = await lintExampleCss(`
+    .app {
+      color: #123456;
+      font-size: 14px;
+    }
+  `);
+  const tokenWarnings = warnings.filter(
+    ({ rule }) => rule === "density/no-rogue-tokens",
+  );
+
+  assert(warnings.some(({ rule }) => rule === "examples/no-custom-styles"));
+  assert.equal(tokenWarnings.length, 2);
+  assert.match(tokenWarnings[0].text, /literal color/u);
+  assert.match(tokenWarnings[1].text, /literal font size/u);
+  assert(tokenWarnings.every(({ severity }) => severity === "warning"));
+});
+
+test("allows Density token references and local runtime custom properties", async () => {
+  const warnings = await lintExampleCss(`
+    .app {
+      --app-pane-width: 20rem;
+      inline-size: var(--app-pane-width);
+      color: var(--dn-color-success);
+    }
+  `);
+
+  assert.deepEqual(
+    warnings.map(({ rule }) => rule),
+    ["examples/no-custom-styles"],
   );
 });
 
@@ -51,4 +84,20 @@ test("only allows documented line suppressions", async () => {
     "--report-descriptionless-disables",
     "comment-word-disallowed-list",
   ]);
+});
+
+test("limits a documented suppression to its targeted rule and line", async () => {
+  const warnings = await lintExampleCss(`
+    /* stylelint-disable-next-line examples/no-custom-styles -- The map viewport needs an app-specific frame. */
+    .map { color: #123456; }
+    .panel { display: grid; }
+  `);
+
+  assert.deepEqual(
+    warnings.map(({ rule, line }) => [rule, line]),
+    [
+      ["density/no-rogue-tokens", 3],
+      ["examples/no-custom-styles", 4],
+    ],
+  );
 });

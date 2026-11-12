@@ -328,12 +328,16 @@ export default function StockTradingExample() {
         >
           <View
             gap="none"
-            style={styles.chartCard}
+            className="stock-trading-chart-card"
             aria-label="Aster Labs price chart"
             border="border"
             depth={-1}
           >
-            <View layout="grid" padding={false} style={styles.chartCardContent}>
+            <View
+              layout="grid"
+              padding={false}
+              className="stock-trading-chart-card-content"
+            >
               <View
                 layout="flex"
                 orientation="horizontal"
@@ -341,7 +345,7 @@ export default function StockTradingExample() {
                 justify="between"
                 gap="3xl"
                 padding={false}
-                style={styles.chartHeader}
+                className="stock-trading-chart-header"
               >
                 <View
                   className="stock-trading-company-actions"
@@ -389,7 +393,7 @@ export default function StockTradingExample() {
                   gap="2xs"
                   padding={false}
                   width="auto"
-                  style={styles.chartMeta}
+                  className="stock-trading-chart-meta"
                 >
                   <Stat
                     color="success"
@@ -406,7 +410,7 @@ export default function StockTradingExample() {
                 layout="grid"
                 gap="xl"
                 padding={false}
-                style={styles.chartStack}
+                className="stock-trading-chart-stack"
               >
                 <View ref={pricePlot.ref} padding={false}>
                   <AreaChart
@@ -468,25 +472,3 @@ export default function StockTradingExample() {
     </View>
   );
 }
-
-const styles = {
-  chartCard: {
-    position: "relative",
-    overflow: "clip",
-  },
-  chartCardContent: {
-    gridTemplateRows: "auto minmax(0, 1fr)",
-    flex: "1 1 auto",
-    minHeight: 0,
-  },
-  chartHeader: {
-    paddingBottom: "0.625rem",
-  },
-  chartMeta: {
-    justifyItems: "end",
-  },
-  chartStack: {
-    gridTemplateRows: "minmax(0, 1fr) minmax(0, min(80px, 30%))",
-    minHeight: 0,
-  },
-} as const;

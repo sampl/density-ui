@@ -11,6 +11,7 @@ import { useId } from "react";
 import { ExampleResizeRail } from "./ExampleResizeRail";
 import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import "./example-app-root.css";
+import "./daw.css";
 
 const tracks = [
   {
@@ -80,13 +81,13 @@ export default function DawExample() {
   const boundedMixer = `clamp(10rem, ${mixerWidth}, calc(100% - 16rem - 1.125rem - 2px - ${boundedTracks}))`;
   return (
     <View
-      className="example-app-root"
+      className="example-app-root daw-shell"
       layout="grid"
       depth={0}
       border="border"
       gap="3xl"
       padding={false}
-      style={styles.shell}
+
       aria-label="Audio workstation DAW example"
     >
       <View border="none" depth={0}>
@@ -139,8 +140,8 @@ export default function DawExample() {
         layout="grid"
         gap="none"
         padding={false}
+        className="daw-grid"
         style={{
-          ...styles.grid,
           gridTemplateColumns: `${boundedTracks} 1px minmax(16rem, 1fr) 1px ${boundedMixer}`,
         }}
       >
@@ -149,7 +150,7 @@ export default function DawExample() {
           layout="grid"
           gap="xl"
           padding={false}
-          style={styles.trackList}
+          className="daw-track-list"
         >
           {tracks.map((track) => (
             <View
@@ -158,14 +159,14 @@ export default function DawExample() {
               align="center"
               gap="xl"
               padding={false}
-              style={styles.trackRow}
+              className="daw-track-row"
               depth={1}
             >
               <View
                 layout="grid"
                 gap="2xs"
                 padding={false}
-                style={styles.trackIdentity}
+                className="daw-track-identity"
               >
                 <strong>{track.name}</strong>
                 <span>{track.armed ? "Armed" : "Ready"}</span>
@@ -202,18 +203,19 @@ export default function DawExample() {
           otherMinRem={16}
           onResize={(size) => setPaneSize("tracks", size)}
         />
-        <View layout="grid" gap="xl" padding={false} style={styles.timeline}>
+        <View layout="grid" gap="xl" padding={false} className="daw-timeline">
           {tracks.map((track, index) => (
             <View
               key={track.name}
               padding={false}
               gap="none"
-              style={styles.clipLane}
+              className="daw-clip-lane"
               depth={-1}
             >
               <Text
                 size="xs"
-                style={{ ...styles.clip, width: `${58 + index * 8}%` }}
+                className="daw-clip"
+                style={{ width: `${58 + index * 8}%` }}
               >
                 {track.name} region
               </Text>
@@ -234,7 +236,7 @@ export default function DawExample() {
           layout="grid"
           gap="xl"
           padding={false}
-          style={styles.mixer}
+          className="daw-mixer"
         >
           {tracks.map((track) => (
             <View
@@ -242,7 +244,7 @@ export default function DawExample() {
               layout="grid"
               gap="md"
               padding={false}
-              style={styles.channel}
+              className="daw-channel"
               depth={0}
             >
               <Text size="xs">{track.name}</Text>
@@ -251,11 +253,13 @@ export default function DawExample() {
                 align="end"
                 padding={false}
                 gap="none"
-                style={styles.meter}
+                className="daw-meter"
                 depth={-1}
+                width="auto"
               >
                 <span
-                  style={{ ...styles.meterFill, height: `${track.level}%` }}
+                  className="daw-meter-fill"
+                  style={{ height: `${track.level}%` }}
                 />
               </View>
               <Text as="small" size="xs">
@@ -270,14 +274,14 @@ export default function DawExample() {
         depth={0}
         padding={true}
         gap="xl"
-        style={styles.effectsPanel}
+        className="daw-effects-panel"
         aria-label="Effects chain"
       >
         <View
           layout="grid"
           gap="xs"
           padding={false}
-          style={styles.effectsHeader}
+          className="daw-effects-header"
         >
           <Text as="strong" size="xs">
             Vocal bus effects
@@ -291,7 +295,7 @@ export default function DawExample() {
           columns={4}
           gap="xs"
           padding={false}
-          style={styles.effectsStack}
+          className="daw-effects-stack"
         >
           {effects.map((effect) => (
             <View
@@ -300,7 +304,7 @@ export default function DawExample() {
               depth={1}
               padding={true}
               size="2xs"
-              style={styles.effectCard}
+              className="daw-effect-card"
             >
               <Text as="strong" size="2xs">
                 {effect.name}
@@ -325,7 +329,7 @@ export default function DawExample() {
               gap="xl"
               padding={false}
               width="auto"
-              style={styles.statusBarCluster}
+              className="daw-status-bar-cluster"
             >
               <Stat size="sm" label="Rate" value="44.1" unit="kHz" />
               <Text size="xs" aria-hidden="true">
@@ -341,79 +345,3 @@ export default function DawExample() {
     </View>
   );
 }
-
-const styles = {
-  shell: {
-    gridTemplateRows: "auto minmax(0, 1fr) auto auto",
-    overflow: "auto",
-  },
-  grid: {
-    columnGap: "0.28125rem",
-    minHeight: 0,
-    overflow: "auto",
-  },
-  trackList: {
-    alignContent: "stretch",
-    minHeight: 0,
-  },
-  trackRow: {
-    gridTemplateColumns: "minmax(0, 1fr) auto",
-    minHeight: "2.25rem",
-    padding: "0.5rem",
-    border: "1px solid var(--dn-color-border)",
-  },
-  trackIdentity: {
-    minWidth: 0,
-  },
-  timeline: {
-    minWidth: "16rem",
-    minHeight: 0,
-  },
-  clipLane: {
-    display: "block",
-    minHeight: "2.25rem",
-    padding: "0.3125rem",
-    border: "1px solid var(--dn-color-border)",
-  },
-  clip: {
-    display: "block",
-    padding: "0.3125rem 0.5rem",
-    background: "color-mix(in srgb, var(--dn-color-accent) 34%, #1f7a6d)",
-  },
-  mixer: {
-    gridTemplateColumns: "repeat(4, minmax(2.25rem, 1fr))",
-    minWidth: "10rem",
-    minHeight: 0,
-  },
-  channel: {
-    justifyItems: "center",
-    padding: "0.5rem 0.25rem",
-    border: "1px solid var(--dn-color-border)",
-  },
-  meter: {
-    width: "0.75rem",
-    height: "4.5rem",
-  },
-  meterFill: {
-    display: "block",
-    width: "100%",
-    background: "color-mix(in srgb, var(--dn-color-accent) 28%, #2f7d32)",
-  },
-  effectsPanel: {
-    display: "grid",
-    gridTemplateColumns: "9rem minmax(0, 1fr)",
-    minHeight: 0,
-  },
-  effectsHeader: {
-    alignContent: "start",
-  },
-  effectsStack: {
-    minWidth: 0,
-  },
-  effectCard: {
-    minWidth: 0,
-  },
-  statusBarCluster: {
-    minWidth: 0,
-  },
-} as const;

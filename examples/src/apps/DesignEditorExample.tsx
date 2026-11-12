@@ -45,7 +45,7 @@ import {
 import { useId, type CSSProperties, type ReactNode } from "react";
 import { ExampleResizeRail } from "./ExampleResizeRail";
 import { useExamplePaneSizes } from "./useExamplePaneSizes";
-import "./spatial-examples.css";
+import "./design-editor.css";
 import "./example-app-root.css";
 
 function LayerLock({ layer }: { layer: string }) {

@@ -30,6 +30,8 @@
 - Use `Text` for app UI text, `Stat` for numeric presentation, and `Content` for long-form copy.
 - All examples use React presentation props instead of authored Density CSS attributes. Native semantic elements and unsupported presentation keep custom styles, including responsive grid tracks and inline text layouts.
 - Use Density components and React props for supported layout, alignment, and spacing. Keep custom styles only where an equivalent is unavailable; the TODO inventory below tracks those remaining instances. The development browser uses Density attributes to scope the preview’s theme and color mode.
+- Put static custom styles in one sibling stylesheet per app and import it from the example. Keep rules used by multiple apps in shared stylesheets and preview shell styles with the preview.
+- Keep values computed from example data or interaction state in the example. Use local CSS custom properties when they let the stylesheet define how those values are applied.
 - Use View's column count for grids with fixed, equal tracks. Use automatic width when the parent layout should size a View around its content.
 - Use Zoom for map and canvas magnification, keeping any CanvasOverlay around the control and managing zoom bounds in the example.
 - Use View for bars with content at the edges. Use Toolbar when a separate center group needs its own grid track.
@@ -126,7 +128,7 @@
 - `pnpm lint` imports the public Density CSS and Base UI lint plugins.
 - CheckboxCards and RadioCards reject statically visible interactive item content as a lint error. Review custom component internals and imported or dynamic content separately.
 - When an example needs a style that Density cannot express, raise the proposed exception or shared component change with the project owner. Leave the warning visible until the owner approves an exception.
-- Density CSS rejects literal color and text-size tokens, while Base UI warns about uncontrolled interactive props. Regression tests prevent authored Density CSS attributes in the examples while allowing components to emit them internally.
+- Density lint checks flag literal colors and font sizes in inline styles and example stylesheets. Stylesheets can use local custom properties for runtime values. Base UI warns about uncontrolled interactive props. Regression tests prevent authored Density CSS attributes in the examples while allowing components to emit them internally.
 
 - Examples also add warning-only checks that keep these full product surfaces from recreating the design system:
   - Avoid custom style objects, raw JSX style props, direct DOM style writes, and custom CSS blocks. The checks cover example entry files and helpers in JavaScript and TypeScript, including JSX and TSX, and their stylesheets. The development browser, frame, and tests are outside these example-specific checks.
@@ -140,7 +142,6 @@
 ### Later
 
 - **Transit operations**: Add optional static bus and ferry layers with bundled source geometry; label NYC Ferry as a separate operator.
-- Converge static example styles on one colocated stylesheet per example where practical so Stylelint can inspect the full CSS syntax. Keep genuinely data-driven values inline where needed and document any approved exceptions locally.
 
 Retained one-off styles (replace when Density supports the same presentation without changing the examples):
 

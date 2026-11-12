@@ -35,6 +35,7 @@ import {
   Settings,
 } from "lucide-react";
 import "./example-app-root.css";
+import "./metrics-dashboard.css";
 
 const dashboardTabs = [
   { id: "overview", label: "Overview" },
@@ -209,16 +210,15 @@ export default function MetricsDashboardExample() {
   return (
     <View
       role="region"
-      className="example-app-root"
+      className="example-app-root metrics-dashboard-shell"
       layout="grid"
       depth={0}
       border="border"
       padding={false}
       gap="none"
-      style={styles.shell}
       aria-label="Metrics dashboard example"
     >
-      <header style={styles.topBar}>
+      <header className="metrics-dashboard-top-bar">
         <View
           aria-label="Dashboard toolbar"
           depth={0}
@@ -240,7 +240,7 @@ export default function MetricsDashboardExample() {
             gap="md"
             padding={false}
             width="auto"
-            style={styles.controls}
+            className="metrics-dashboard-controls"
           >
             <Input aria-label="Query" placeholder="Search" size="sm" />
             <Button
@@ -291,20 +291,20 @@ export default function MetricsDashboardExample() {
           </View>
         </View>
       </header>
-      <ScrollArea orientation="both" style={styles.workspace}>
+      <ScrollArea orientation="both" className="metrics-dashboard-workspace">
         <View
           role="main"
           layout="grid"
           padding={false}
           gap="none"
-          style={styles.main}
+          className="metrics-dashboard-main"
         >
           <View depth={0} border="border" padding={true}>
             <View
               layout="grid"
               padding={false}
               gap="none"
-              style={styles.metricGrid}
+              className="metrics-dashboard-metric-grid"
             >
               {metricCards.map((metric) => (
                 <View
@@ -330,7 +330,7 @@ export default function MetricsDashboardExample() {
             layout="grid"
             padding={false}
             gap="none"
-            style={styles.chartGrid}
+            className="metrics-dashboard-chart-grid"
           >
             <View
               border="border"
@@ -338,13 +338,13 @@ export default function MetricsDashboardExample() {
               scroll
               orientation="vertical"
               padding={true}
-              style={styles.leftColumnPanel}
+              className="metrics-dashboard-left-column-panel"
               aria-label="Metrics charts and service health"
             >
               <View
                 layout="grid"
                 padding={false}
-                style={styles.leftColumnContent}
+                className="metrics-dashboard-left-column-content"
               >
                 <AreaChart
                   aria-label="Requests over the last four hours"
@@ -355,7 +355,7 @@ export default function MetricsDashboardExample() {
                   size="xs"
                   emphasis="secondary"
                   height={100}
-                  style={styles.chart}
+                  className="metrics-dashboard-chart"
                   yDomain="data"
                   childrenEnd={
                     <ToggleGroup
@@ -378,7 +378,7 @@ export default function MetricsDashboardExample() {
                   size="xs"
                   emphasis="secondary"
                   height={75}
-                  style={styles.chart}
+                  className="metrics-dashboard-chart"
                   childrenEnd={
                     <ToggleGroup
                       aria-label="P95 latency time range"
@@ -412,7 +412,7 @@ export default function MetricsDashboardExample() {
             <View
               border="border"
               depth={1}
-              style={styles.resourceMetricsCard}
+              className="metrics-dashboard-resource-metrics-card"
               aria-label="Network and disk metrics"
             >
               <View align="center" gap="xs" padding={false}>
@@ -423,7 +423,7 @@ export default function MetricsDashboardExample() {
                   sweepAngle={240}
                   segments={10}
                   size="xl"
-                  style={{ width: 180, maxWidth: "100%" }}
+                  className="metrics-dashboard-network-meter"
                   valueText="620 Mbps of 1,000 Mbps capacity (62%)"
                 >
                   <Stat value={620} unit="Mbps" size="lg" />
@@ -457,7 +457,7 @@ export default function MetricsDashboardExample() {
               depth={1}
               scroll
               orientation="vertical"
-              style={styles.alertTimelineCard}
+              className="metrics-dashboard-alert-timeline-card"
               aria-label="Alerts"
             >
               <Timeline
@@ -467,11 +467,11 @@ export default function MetricsDashboardExample() {
                   ...alert,
                   childrenStart: (
                     <Indicator
-                      style={{
-                        color: alert.detail.startsWith("Critical")
-                          ? "var(--dn-color-primary)"
-                          : "var(--dn-color-accent)",
-                      }}
+                      className={
+                        alert.detail.startsWith("Critical")
+                          ? "metrics-dashboard-critical-alert"
+                          : "metrics-dashboard-alert"
+                      }
                     />
                   ),
                 }))}
@@ -530,60 +530,3 @@ export default function MetricsDashboardExample() {
     </View>
   );
 }
-
-const styles = {
-  shell: {
-    gridTemplateColumns: "minmax(0, 1fr)",
-    gridTemplateRows: "auto minmax(0, 1fr) auto",
-    overflow: "clip",
-  },
-  topBar: {
-    borderBottom: "1px solid var(--dn-color-border)",
-  },
-  controls: {
-    gridTemplateColumns: "13rem auto auto auto auto auto",
-    paddingRight: "0.5rem",
-  },
-  workspace: {
-    minHeight: 0,
-    minWidth: 0,
-  },
-  main: {
-    gridTemplateRows: "auto minmax(0, 1fr) auto",
-    minWidth: "48rem",
-    minHeight: 0,
-  },
-  metricGrid: {
-    gridTemplateColumns: "repeat(6, minmax(8rem, 1fr))",
-  },
-  chartGrid: {
-    gridTemplateColumns: "minmax(0, 2fr) minmax(14rem, 0.72fr)",
-    gridTemplateRows: "auto minmax(0, 1fr)",
-    minHeight: 0,
-  },
-  leftColumnPanel: {
-    gridColumn: "1",
-    gridRow: "1 / 3",
-    minWidth: 0,
-    minHeight: 0,
-  },
-  leftColumnContent: {
-    alignContent: "start",
-    minWidth: 0,
-  },
-  resourceMetricsCard: {
-    gridColumn: "2",
-    gridRow: "1",
-    minWidth: 0,
-    minHeight: 0,
-  },
-  alertTimelineCard: {
-    gridColumn: "2",
-    gridRow: "2",
-    minWidth: 0,
-    minHeight: 0,
-  },
-  chart: {
-    minHeight: 0,
-  },
-} as const;

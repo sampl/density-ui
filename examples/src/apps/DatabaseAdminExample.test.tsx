@@ -2,6 +2,7 @@
 import "../../../src/react/test/setup";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import DatabaseAdminExample from "./DatabaseAdminExample";
 
@@ -66,14 +67,23 @@ test("the database rail displays its view shortcuts in order", () => {
 });
 
 test("query clauses use raised surfaces with stronger outlines", () => {
-  render(<DatabaseAdminExample />);
-  const builder = within(
-    screen.getByRole("tabpanel", { name: "Query builder" }),
-  );
-  for (const clause of builder.getAllByText(/^(SELECT|FROM|WHERE|AND)$/)) {
-    const row = clause.parentElement;
-    expect(row?.getAttribute("data-dn-depth")).toBe("1");
-    expect(row?.style.border).toBe("1px solid var(--dn-color-border-strong)");
+  const stylesheet = document.createElement("style");
+  stylesheet.textContent = readFileSync("src/apps/database-admin.css", "utf8");
+  document.head.append(stylesheet);
+  try {
+    render(<DatabaseAdminExample />);
+    const builder = within(
+      screen.getByRole("tabpanel", { name: "Query builder" }),
+    );
+    for (const clause of builder.getAllByText(/^(SELECT|FROM|WHERE|AND)$/)) {
+      const row = clause.parentElement!;
+      expect(row.getAttribute("data-dn-depth")).toBe("1");
+      expect(getComputedStyle(row).border).toBe(
+        "1px solid var(--dn-color-border-strong)",
+      );
+    }
+  } finally {
+    stylesheet.remove();
   }
 });
 

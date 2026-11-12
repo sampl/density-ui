@@ -17,6 +17,7 @@ import { ExampleResizeRail } from "./ExampleResizeRail";
 import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import { useId } from "react";
 import "./example-app-root.css";
+import "./content-dashboard.css";
 
 const articles = [
   { title: "Homepage refresh", status: "Review", owner: "Mira", time: "10:24" },
@@ -86,19 +87,19 @@ export default function ContentDashboardExample() {
   const previewId = useId();
   const [{ articles: articlesWidth, preview }, setPaneSize] =
     useExamplePaneSizes("content-dashboard-cms");
+  // Native landmarks and the file label keep their semantic tags; layout components render div elements.
   return (
     <View
       aria-label="Content dashboard CMS example"
       role="region"
-      className="example-app-root"
+      className="example-app-root content-dashboard-shell"
       layout="grid"
       depth={0}
       border="border"
       gap="none"
       padding={false}
-      style={styles.shell}
     >
-      <header style={styles.topBar}>
+      <header className="content-dashboard-top-bar">
         <View
           aria-label="Content toolbar"
           role="group"
@@ -137,14 +138,14 @@ export default function ContentDashboardExample() {
         layout="grid"
         padding={false}
         gap="none"
+        className="content-dashboard-workspace"
         style={{
-          ...styles.workspace,
           gridTemplateColumns: workspaceColumns(articlesWidth, preview),
         }}
       >
         <View
           border="none"
-          style={styles.articleSidebar}
+          className="content-dashboard-article-sidebar"
           id={articlesId}
           aria-label="Articles"
           role="complementary"
@@ -152,7 +153,7 @@ export default function ContentDashboardExample() {
           gap="none"
           padding={false}
         >
-          <header style={styles.articleSidebarHeader}>
+          <header className="content-dashboard-article-sidebar-header">
             <View layout="grid" gap="xl" padding={false}>
               <View
                 align="center"
@@ -164,14 +165,14 @@ export default function ContentDashboardExample() {
                   border="none"
                   depth={0}
                   padding={false}
-                  style={styles.articleSearch}
+                  className="content-dashboard-article-search"
                 >
                   <Input
                     aria-label="Search articles"
                     emphasis="secondary"
                     placeholder="Search..."
                     size="md"
-                    style={styles.articleSearchInput}
+                    className="content-dashboard-article-search-input"
                   />
                 </View>
                 <Button
@@ -187,7 +188,12 @@ export default function ContentDashboardExample() {
               </View>
             </View>
           </header>
-          <View border="none" depth={0} scroll style={styles.articleList}>
+          <View
+            border="none"
+            depth={0}
+            scroll
+            className="content-dashboard-article-list"
+          >
             <List
               aria-label="Article list"
               gap="xl"
@@ -210,8 +216,8 @@ export default function ContentDashboardExample() {
           otherMinRem={20}
           onResize={(width) => setPaneSize("articles", width)}
         />
-        <main style={styles.main}>
-          <header style={styles.editorHeader}>
+        <main className="content-dashboard-main">
+          <header className="content-dashboard-editor-header">
             <Text as="strong" size="sm">
               Edit article
             </Text>
@@ -220,7 +226,7 @@ export default function ContentDashboardExample() {
               gap="xl"
               padding={false}
               width="auto"
-              style={styles.headerActions}
+              className="content-dashboard-header-actions"
             >
               <Button type="button">Cancel</Button>
               <Button type="button" emphasis="primary">
@@ -229,7 +235,7 @@ export default function ContentDashboardExample() {
             </View>
           </header>
           <ScrollArea>
-            <form style={styles.form}>
+            <form className="content-dashboard-form">
               <View
                 border="none"
                 depth={0}
@@ -250,22 +256,22 @@ export default function ContentDashboardExample() {
                   label="Subtitle"
                   size="md"
                   defaultValue="A compact refresh to help teams publish sharper launch content without leaving the CMS."
-                  style={styles.shortTextArea}
+                  className="content-dashboard-short-text-area"
                 />
                 <Textarea
                   label="Body"
                   size="md"
                   defaultValue={`The homepage refresh tightens the story around dense, professional tools for product teams.\n\nThis draft updates the lead section, reorganizes proof points, and adds a clearer path from examples into documentation.`}
-                  style={styles.bodyTextArea}
+                  className="content-dashboard-body-text-area"
                 />
-                <label style={styles.thumbnailField}>
+                <label className="content-dashboard-thumbnail-field">
                   <Text emphasis="secondary" size="xs">
                     Thumbnail
                   </Text>
                   <input
                     type="file"
                     accept="image/*"
-                    style={styles.fileInput}
+                    className="content-dashboard-file-input"
                   />
                 </label>
               </View>
@@ -283,20 +289,24 @@ export default function ContentDashboardExample() {
         />
         <View
           border="none"
-          style={styles.previewPanel}
+          className="content-dashboard-preview-panel"
           id={previewId}
           aria-label="Article preview"
           role="complementary"
           depth={1}
           padding={false}
         >
-          <header style={styles.previewHeader}>
+          <header className="content-dashboard-preview-header">
             <Text as="strong" size="sm">
               Preview
             </Text>
           </header>
           <ScrollArea>
-            <Content as="article" size="sm" style={styles.previewArticle}>
+            <Content
+              as="article"
+              size="sm"
+              className="content-dashboard-preview-article"
+            >
               <h2>Homepage refresh</h2>
               <p>
                 A compact refresh to help teams publish sharper launch content
@@ -323,7 +333,7 @@ export default function ContentDashboardExample() {
               <img
                 src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80"
                 alt=""
-                style={styles.previewImage}
+                className="content-dashboard-preview-image"
               />
               <p>
                 The homepage refresh tightens the story around dense,
@@ -387,99 +397,3 @@ function workspaceColumns(articlesWidth?: number, previewWidth?: number) {
       : `clamp(23rem, ${previewWidth}px, calc(${sideBudget} - ${articlesTrack}))`;
   return `${articlesTrack} 1px minmax(20rem, 1fr) 1px ${previewTrack}`;
 }
-
-// Native landmarks and the file label keep their semantic tags; layout components render div elements.
-const styles = {
-  shell: {
-    gridTemplateRows: "auto minmax(0, 1fr) auto",
-    overflowX: "auto",
-  },
-  topBar: {
-    borderBottom: "1px solid var(--dn-color-border)",
-  },
-  workspace: {
-    minHeight: 0,
-  },
-  articleSidebar: {
-    display: "grid",
-    gridTemplateRows: "auto 1fr",
-    minWidth: "12rem",
-    minHeight: 0,
-  },
-  articleSidebarHeader: {
-    padding: "0.625rem",
-    borderBottom: "1px solid var(--dn-color-border)",
-  },
-  articleSearchInput: {
-    minWidth: 0,
-  },
-  articleSearch: {
-    flex: 1,
-    minWidth: 0,
-  },
-  articleList: {
-    display: "grid",
-    alignContent: "start",
-    minHeight: 0,
-    paddingBlockStart: 0,
-  },
-  main: {
-    display: "grid",
-    gridTemplateRows: "auto minmax(0, 1fr)",
-    minWidth: "20rem",
-    minHeight: 0,
-  },
-  editorHeader: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: "1rem",
-    padding: "0.375rem 0.5rem",
-    borderBottom: "1px solid var(--dn-color-border)",
-  },
-  headerActions: {
-    gridTemplateColumns: "auto auto auto",
-    marginLeft: "auto",
-  },
-  form: {
-    padding: "1rem",
-  },
-  shortTextArea: {
-    minHeight: "4rem",
-    resize: "none",
-  },
-  bodyTextArea: {
-    minHeight: "10rem",
-    resize: "none",
-  },
-  thumbnailField: {
-    display: "grid",
-    gap: "0.375rem",
-  },
-  fileInput: {
-    font: "inherit",
-    color: "var(--dn-color-text)",
-  },
-  previewPanel: {
-    display: "grid",
-    gridTemplateRows: "auto minmax(0, 1fr)",
-    minWidth: "23rem",
-    minHeight: 0,
-  },
-  previewHeader: {
-    padding: "0.75rem",
-    borderBottom: "1px solid var(--dn-color-border)",
-  },
-  previewArticle: {
-    display: "grid",
-    gap: "0.625rem",
-    alignContent: "start",
-    padding: "1rem",
-  },
-  previewImage: {
-    width: "100%",
-    height: "12rem",
-    objectFit: "cover",
-    border: "1px solid var(--dn-color-border)",
-  },
-} as const;

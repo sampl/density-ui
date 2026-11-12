@@ -1,0 +1,89 @@
+.daw-shell {
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  overflow: auto;
+}
+
+.daw-grid {
+  column-gap: 0.28125rem;
+  min-height: 0;
+  overflow: auto;
+}
+
+.daw-track-list {
+  align-content: stretch;
+  min-height: 0;
+}
+
+.daw-track-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 2.25rem;
+  padding: 0.5rem;
+  border: 1px solid var(--dn-color-border);
+}
+
+.daw-track-identity {
+  min-width: 0;
+}
+
+.daw-timeline {
+  min-width: 16rem;
+  min-height: 0;
+}
+
+.daw-clip-lane {
+  display: block;
+  min-height: 2.25rem;
+  padding: 0.3125rem;
+  border: 1px solid var(--dn-color-border);
+}
+
+.daw-clip {
+  display: block;
+  padding: 0.3125rem 0.5rem;
+  background: color-mix(in srgb, var(--dn-color-accent) 34%, #1f7a6d);
+}
+
+.daw-mixer {
+  grid-template-columns: repeat(4, minmax(2.25rem, 1fr));
+  min-width: 10rem;
+  min-height: 0;
+}
+
+.daw-channel {
+  justify-items: center;
+  padding: 0.5rem 0.25rem;
+  border: 1px solid var(--dn-color-border);
+}
+
+.daw-meter {
+  min-width: 0.75rem;
+  height: 4.5rem;
+}
+
+.daw-meter-fill {
+  display: block;
+  width: 100%;
+  background: color-mix(in srgb, var(--dn-color-accent) 28%, #2f7d32);
+}
+
+.daw-effects-panel {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  min-height: 0;
+}
+
+.daw-effects-header {
+  align-content: start;
+}
+
+.daw-effects-stack {
+  min-width: 0;
+}
+
+.daw-effect-card {
+  min-width: 0;
+}
+
+.daw-status-bar-cluster {
+  min-width: 0;
+}

@@ -5,8 +5,6 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import ExampleBrowser from "./ExampleBrowser";
 import "./dev.css";
-import "./apps/onboarding-wizard.css";
-import "./apps/kanban-board.css";
 
 const rootElement = document.getElementById("root");
 

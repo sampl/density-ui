@@ -44,6 +44,7 @@ import { useId, type CSSProperties } from "react";
 import { ExampleResizeRail } from "./ExampleResizeRail";
 import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import "./example-app-root.css";
+import "./kanban-board.css";
 
 const projects = {
   API: { name: "API gateway", icon: Server },

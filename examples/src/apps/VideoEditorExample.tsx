@@ -306,20 +306,11 @@ export default function VideoEditorExample() {
             column height the way the original grid-row layout did. Left as
             an honest gap rather than reaching for a raw style. */}
             <View depth={-1} justify="center" align="center" padding={true}>
-              {/* Density has no aspect-ratio prop or data-dn-* token
-              (checked View.tsx and src/core/styles — padding,
-              gap, and depth don't cover intrinsic sizing ratios), so a
-              real <video> preview surface needs one set directly. No
-              color is set in the style below — the surrounding
-              depth={-1} View supplies the surface background, so only
-              the aspect-ratio sizing needs the raw-style exception (see
-              the core styling contract). */}
               <video
                 muted
                 playsInline
                 aria-label="Video preview"
-                // eslint-disable-next-line examples/no-raw-styles -- no Density aspect-ratio prop/token exists yet; see the core styling contract
-                style={{ width: "100%", aspectRatio: "16 / 9" }}
+                className="video-editor-preview"
               />
             </View>
             <ButtonGroup aria-label="Preview transport controls" size="md">

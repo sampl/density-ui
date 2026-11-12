@@ -39,6 +39,7 @@ import { exampleWorkspaceColumns } from "./exampleWorkspaceColumns";
 import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import "./document-tabs.css";
 import "./example-app-root.css";
+import "./ai-chat-app.css";
 
 const documentTabs = [
   {
@@ -161,14 +162,13 @@ export default function AiChatAppExample() {
 
   return (
     <View
-      className="example-app-root"
+      className="example-app-root ai-chat-shell"
       layout="grid"
       depth={0}
       border="border"
       gap="none"
       padding={false}
       style={{
-        ...styles.shell,
         gridTemplateColumns: exampleWorkspaceColumns(
           { minRem: 12, defaultRem: 15, width: sidebar },
           20,
@@ -177,13 +177,17 @@ export default function AiChatAppExample() {
       }}
       aria-label="AI chat example"
     >
-      <aside id={sidebarId} aria-label="Chat sidebar" style={styles.sidebar}>
+      <aside
+        id={sidebarId}
+        aria-label="Chat sidebar"
+        className="ai-chat-sidebar"
+      >
         <View
           aria-label="Chat navigation"
           depth={-1}
           layout="grid"
           border="border"
-          style={styles.sidebarContent}
+          className="ai-chat-sidebar-content"
         >
           <View
             border="none"
@@ -202,14 +206,14 @@ export default function AiChatAppExample() {
                 ),
               }))}
             />
-            <Separator padding="sm" style={styles.sidebarDivider} />
+            <Separator padding="sm" className="ai-chat-sidebar-divider" />
           </View>
           <View
             border="none"
             scroll
             depth={-1}
             padding={true}
-            style={styles.sidebarNavigation}
+            className="ai-chat-sidebar-navigation"
           >
             <View gap="xl" padding={false}>
               {chatFolders.map((folder) => (
@@ -235,7 +239,7 @@ export default function AiChatAppExample() {
                       id: chat,
                       kind: "action" as const,
                       label: chat,
-                      childrenStart: <div style={styles.chatItemIndent} />,
+                      childrenStart: <div className="ai-chat-item-indent" />,
                     })),
                   ]}
                 />
@@ -280,7 +284,7 @@ export default function AiChatAppExample() {
         layout="grid"
         padding={false}
         gap="none"
-        style={styles.chatPanel}
+        className="ai-chat-panel"
       >
         <View border="none" depth={0} padding={false}>
           <View
@@ -370,7 +374,7 @@ export default function AiChatAppExample() {
             </View>
           </View>
         </View>
-        <div style={styles.chatBody}>
+        <div className="ai-chat-body">
           <View
             border="none"
             depth={0}
@@ -378,13 +382,13 @@ export default function AiChatAppExample() {
             padding={false}
             scrollAnchor="bottom"
             showReturnToBottom
-            style={styles.messages}
+            className="ai-chat-messages"
           >
             <View
               layout="grid"
               padding={false}
               gap="3xl"
-              style={styles.messagesContent}
+              className="ai-chat-messages-content"
             >
               {messages.map((message) => (
                 <ChatMessage
@@ -432,10 +436,11 @@ export default function AiChatAppExample() {
           <Fade
             depth={0}
             direction="fade-out-bottom"
-            style={styles.composerFade}
+            className="ai-chat-composer-fade"
+            size="9rem"
           >
             <form
-              style={styles.composer}
+              className="ai-chat-composer"
               onSubmit={(event) => {
                 event.preventDefault();
               }}
@@ -480,7 +485,7 @@ export default function AiChatAppExample() {
                         {
                           value: "local",
                           label: (
-                            <Text style={styles.pickerLabel}>
+                            <Text className="ai-chat-picker-label">
                               <Laptop
                                 aria-hidden="true"
                                 size={14}
@@ -493,7 +498,7 @@ export default function AiChatAppExample() {
                         {
                           value: "cloud",
                           label: (
-                            <Text style={styles.pickerLabel}>
+                            <Text className="ai-chat-picker-label">
                               <Cloud
                                 aria-hidden="true"
                                 size={14}
@@ -518,7 +523,7 @@ export default function AiChatAppExample() {
                         {
                           value: "main",
                           label: (
-                            <Text style={styles.pickerLabel}>
+                            <Text className="ai-chat-picker-label">
                               <GitBranch
                                 aria-hidden="true"
                                 size={14}
@@ -531,7 +536,7 @@ export default function AiChatAppExample() {
                         {
                           value: "alpha",
                           label: (
-                            <Text style={styles.pickerLabel}>
+                            <Text className="ai-chat-picker-label">
                               <GitBranch
                                 aria-hidden="true"
                                 size={14}
@@ -544,7 +549,7 @@ export default function AiChatAppExample() {
                         {
                           value: "docs",
                           label: (
-                            <Text style={styles.pickerLabel}>
+                            <Text className="ai-chat-picker-label">
                               <GitBranch
                                 aria-hidden="true"
                                 size={14}
@@ -619,14 +624,14 @@ export default function AiChatAppExample() {
         id={notebookId}
         aria-label="Notebook preview"
         role="complementary"
-        style={styles.notebookSidebar}
+        className="ai-chat-notebook-sidebar"
       >
         <View
           border="none"
           depth={-1}
           orientation="vertical"
           padding={false}
-          style={styles.notebookPanel}
+          className="ai-chat-notebook-panel"
         >
           <View
             className="document-tab-strip"
@@ -663,14 +668,18 @@ export default function AiChatAppExample() {
             depth={0}
             scroll
             padding={false}
-            style={styles.notebookPreview}
+            className="ai-chat-notebook-preview"
           >
-            <Content as="article" size="sm" style={styles.notebookArticle}>
+            <Content
+              as="article"
+              size="sm"
+              className="ai-chat-notebook-article"
+            >
               <View
                 layout="grid"
                 padding={false}
                 gap="3xl"
-                style={styles.notebookContent}
+                className="ai-chat-notebook-content"
               >
                 <h2>Private alpha handoff</h2>
                 <p>
@@ -731,7 +740,7 @@ export default function AiChatAppExample() {
                   <li>Post final status in team channel by 4:00 PM.</li>
                 </ol>
                 <h3>Notes</h3>
-                <p style={styles.notebookLastParagraph}>
+                <p className="ai-chat-notebook-last-paragraph">
                   Keep this notebook in sync with the source control summary. If
                   the agent proposes a UI behavior change, add a one-line
                   rationale and a rollback note before continuing.
@@ -744,92 +753,3 @@ export default function AiChatAppExample() {
     </View>
   );
 }
-
-const styles = {
-  shell: {
-    gridTemplateRows: "minmax(0, 1fr)",
-    overflowX: "auto",
-  },
-  sidebar: {
-    position: "relative",
-    minWidth: "12rem",
-    minHeight: 0,
-  },
-  sidebarContent: {
-    gridTemplateRows: "auto minmax(0, 1fr) auto",
-    height: "100%",
-    minHeight: 0,
-  },
-  sidebarNavigation: {
-    minHeight: 0,
-  },
-  sidebarDivider: {
-    background: "var(--dn-color-border)",
-  },
-  chatItemIndent: {
-    width: "14px",
-  },
-  chatPanel: {
-    gridTemplateRows: "auto minmax(0, 1fr)",
-    minWidth: "20rem",
-    minHeight: 0,
-  },
-  notebookSidebar: {
-    minWidth: "16rem",
-    minHeight: 0,
-  },
-  notebookPanel: {
-    height: "100%",
-    minHeight: 0,
-  },
-  notebookPreview: {
-    flex: "1 1 auto",
-    minHeight: 0,
-  },
-  notebookArticle: {
-    padding: 0,
-  },
-  notebookContent: {
-    alignContent: "start",
-    padding: "1rem",
-  },
-  notebookLastParagraph: {
-    marginBottom: 0,
-  },
-  chatBody: {
-    position: "relative",
-    width: "100%",
-    height: "100%",
-    minWidth: 0,
-    minHeight: 0,
-  },
-  messages: {
-    height: "100%",
-    minHeight: 0,
-  },
-  messagesContent: {
-    alignContent: "start",
-    maxWidth: "37.5rem",
-    margin: "0 auto",
-    padding: "1rem",
-    paddingBottom: "7rem",
-  },
-  composerFade: {
-    insetInline: "1px",
-    width: "100%",
-    "--dn-fade-size": "9rem",
-  },
-  composer: {
-    alignSelf: "end",
-    width: "100%",
-    maxWidth: "37.5rem",
-    margin: "0 auto",
-    padding: "0.75rem 1rem 1rem",
-  },
-  // Select labels remain phrasing content inside the trigger and option text.
-  pickerLabel: {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "0.25rem",
-  },
-} as const;
