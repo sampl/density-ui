@@ -1,0 +1,145 @@
+---
+import MarketingHeading from "./MarketingHeading.astro";
+import { densityThemes } from "density-ui/theme";
+import InteractiveExampleWrapper from "../InteractiveExampleWrapper.astro";
+import ExampleRenderer from "./ExampleRenderer.astro";
+import Section from "./Section.astro";
+
+const minimumRenderedWidth = 720;
+---
+
+<Section width="wide" surface="gray">
+  <div class="theme-showcase" data-theme-showcase>
+    <div class="theme-showcase-heading">
+      <MarketingHeading heading="Customize colors, type, and feel to suit your existing brand" centered />
+    </div>
+    <div class="theme-showcase-layout">
+      <div class="theme-showcase-picker" role="group" aria-label="Example theme">
+        {
+          densityThemes.map((theme, index) => (
+            <button
+              type="button"
+              data-showcase-theme={theme.id}
+              data-current={index === 0 ? "" : undefined}
+              aria-pressed="false"
+            >
+              {theme.name}
+            </button>
+          ))
+        }
+      </div>
+      <div
+        class="theme-showcase-example"
+        style={`--minimum-preview-width: ${minimumRenderedWidth}px`}
+      >
+        <InteractiveExampleWrapper
+          minimumContentWidth={1200}
+          minimumRenderedWidth={minimumRenderedWidth}
+          showSurface={false}
+          colorMode="dark"
+          theme={densityThemes[0].id}
+          frame="fixed"
+        >
+          <ExampleRenderer id="stock-trading-tool" hydrate />
+        </InteractiveExampleWrapper>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<script>
+  import { initializeThemeShowcase } from "./themeShowcase";
+
+  for (const showcase of document.querySelectorAll<HTMLElement>(
+    "[data-theme-showcase]",
+  )) {
+    initializeThemeShowcase(showcase);
+  }
+</script>
+
+<style>
+  .theme-showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(20px, 4vw, 40px);
+  }
+
+  .theme-showcase-heading {
+    display: grid;
+    justify-items: center;
+  }
+
+  .theme-showcase-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .theme-showcase-picker {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 4px;
+  }
+
+  .theme-showcase-picker button {
+    flex: 0 0 auto;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    padding: 7px 11px;
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    font: inherit;
+    font-size: var(--text-size-md);
+    font-weight: 500;
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  .theme-showcase-picker button[data-previewing],
+  .theme-showcase-picker button[data-current] {
+    border-color: var(--border-hover);
+    background: var(--surface-muted);
+    color: var(--text);
+  }
+
+  .theme-showcase-picker button[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .theme-showcase-picker button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .theme-showcase-example {
+    --www-example-aspect-ratio: 16 / 9;
+    aspect-ratio: var(--www-example-aspect-ratio);
+    inline-size: 100%;
+    min-block-size: calc(var(--minimum-preview-width) * 9 / 16);
+    min-inline-size: 0;
+    overflow: clip;
+    border-radius: 8px;
+    background: var(--surface-muted);
+  }
+
+  .theme-showcase-example :global(.component-example-shell) {
+    height: 100%;
+    margin: 0;
+  }
+
+  @media (min-width: 760px) {
+    .theme-showcase-layout {
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .theme-showcase-picker {
+      flex-direction: column;
+      align-self: start;
+    }
+  }
+</style>

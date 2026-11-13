@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 
-import CTA from "../../components/website/CTA.astro";
+import MinorCTA from "../../components/website/MinorCTA.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 
 const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
@@ -41,7 +41,7 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
         ))
       }
     </ol>
-    <CTA
+    <MinorCTA
       actionHref="/contact/"
       heading="Get updates from Density"
       subtext="Subscribe for new posts on building complex user interfaces."

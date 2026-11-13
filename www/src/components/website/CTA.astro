@@ -1,76 +1,82 @@
 ---
+import MarketingHeading from "./MarketingHeading.astro";
+import Section from "./Section.astro";
+import { DotPattern } from "./DotPattern";
+
 interface Props {
-  actionHref?: string;
-  actionLabel?: string;
+  actionHref: string;
+  actionLabel: string;
   heading: string;
   subtext?: string;
+  secondaryAction?: { href: string; label: string };
 }
 
-const consultingHref = "https://productdesignforstartups.com/services";
-const {
-  actionHref = consultingHref,
-  actionLabel = "Book a free call",
-  heading,
-  subtext,
-} = Astro.props;
-const isConsultingLink = actionHref === consultingHref;
+const { actionHref, actionLabel, heading, subtext, secondaryAction } =
+  Astro.props;
 ---
 
-<section class="cta">
-  <div class="cta-copy">
-    <h2 class="www-heading-2">{heading}</h2>
-    {subtext && <p class="www-body">{subtext}</p>}
-  </div>
-  <a
-    class="www-button"
-    href={actionHref}
-    target={isConsultingLink ? "_blank" : undefined}
-    rel={isConsultingLink ? "noopener noreferrer" : undefined}
-  >{actionLabel}</a>
-</section>
+<div class="cta-section">
+  <div class="cta-dot-pattern" aria-hidden="true"><DotPattern /></div>
+  <Section class="cta-frame" padding="large">
+    <div class="cta">
+      <MarketingHeading heading={heading} centered />
+      {subtext && <p class="www-body">{subtext}</p>}
+      <div class="www-actions cta-actions">
+        <a class="www-button" href={actionHref}>{actionLabel}</a>
+        {
+          secondaryAction && (
+            <a class="www-button www-button-secondary" href={secondaryAction.href}>
+              {secondaryAction.label}
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </Section>
+</div>
 
 <style>
+  .cta-section {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .cta-section > :global(.cta-frame) {
+    --section-rule-extra-inset: max(0px, calc((100% - 1180px) / 2 - var(--section-inline-padding)));
+    --section-horizontal-rule-inset: 0px;
+    padding-inline: max(var(--section-inline-padding), calc((100% - 1180px) / 2));
+  }
+
+  .cta-dot-pattern {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  .cta-dot-pattern::after {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 65% 72% at center, transparent 0%, var(--background) 100%);
+    content: "";
+  }
+
   .cta {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .cta p {
+    max-inline-size: 52ch;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .cta .cta-actions {
     justify-content: center;
-    gap: 24px;
-    margin-top: 48px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 28px;
-    background: var(--surface);
-    text-align: left;
-  }
-
-  .cta-copy h2 {
-    margin-bottom: 0;
-  }
-
-  .cta-copy p {
-    margin: 6px 0 0;
-  }
-
-  .cta .www-button {
-    width: 100%;
-  }
-
-  @media (min-width: 760px) {
-    .cta {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      text-align: left;
-    }
-
-    .cta-copy {
-      flex: 1 1 auto;
-    }
-
-    .cta .www-button {
-      flex: 0 0 auto;
-      width: auto;
-    }
+    margin-block-start: 8px;
   }
 </style>

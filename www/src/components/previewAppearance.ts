@@ -1,5 +1,21 @@
 import { densityThemes } from "density-ui/theme";
 
+function normalizePreviewAppearance(preview: HTMLElement) {
+  const theme = densityThemes.find(
+    (entry) => entry.id === preview.dataset.dnTheme,
+  );
+  const modes = theme?.colorModes ?? ["light", "dark"];
+  const requested = preview.dataset.dnColorMode === "dark" ? "dark" : "light";
+  const mode = modes.includes(requested) ? requested : modes[0];
+  if (preview.dataset.dnColorMode || theme) preview.dataset.dnColorMode = mode;
+  return { theme, mode, supportsDark: modes.includes("dark") };
+}
+
+export function setPreviewTheme(preview: HTMLElement, themeId: string) {
+  preview.dataset.dnTheme = themeId;
+  return normalizePreviewAppearance(preview);
+}
+
 export function initializePreviewAppearance(shell: HTMLElement) {
   const preview = shell.querySelector<HTMLElement>("[data-dn-theme-preview]");
   if (!preview) return;
@@ -11,16 +27,11 @@ export function initializePreviewAppearance(shell: HTMLElement) {
   );
   const hint = shell.querySelector<HTMLElement>("[data-dn-color-mode-hint]");
 
-  const update = () => {
-    const theme = densityThemes.find(
-      (entry) => entry.id === preview.dataset.dnTheme,
-    );
-    const modes = theme?.colorModes ?? ["light", "dark"];
-    const requested = preview.dataset.dnColorMode === "dark" ? "dark" : "light";
-    const mode = modes.includes(requested) ? requested : modes[0];
-    if (preview.dataset.dnColorMode || theme)
-      preview.dataset.dnColorMode = mode;
-    const supportsDark = modes.includes("dark");
+  const update = ({
+    theme,
+    mode,
+    supportsDark,
+  }: ReturnType<typeof normalizePreviewAppearance>) => {
     const explanation = `${theme?.name} supports light mode only.`;
     if (hint) {
       hint.hidden = supportsDark;
@@ -41,15 +52,14 @@ export function initializePreviewAppearance(shell: HTMLElement) {
   if (select) {
     select.value = preview.dataset.dnTheme ?? select.value;
     select.addEventListener("change", () => {
-      preview.dataset.dnTheme = select.value;
-      update();
+      update(setPreviewTheme(preview, select.value));
     });
   }
   button?.addEventListener("click", () => {
     if (button.disabled) return;
     preview.dataset.dnColorMode =
       preview.dataset.dnColorMode === "dark" ? "light" : "dark";
-    update();
+    update(normalizePreviewAppearance(preview));
   });
-  update();
+  update(normalizePreviewAppearance(preview));
 }

@@ -31,6 +31,7 @@ const consumers = await Promise.all(
     "src/pages/index.astro",
     "src/pages/examples/[id].astro",
     "src/content/docs/introduction/whats-in-the-box.mdx",
+    "src/components/website/ThemeShowcase.astro",
   ].map(readPackageFile),
 );
 
@@ -61,7 +62,7 @@ expectMatch(
 );
 expectMatch(
   wrapper,
-  /data-dn-theme-preview[\s\S]*data-dn-theme=\{allowThemePicker \? densityThemes\[0\]\?\.id : undefined\}/,
+  /data-dn-theme-preview[\s\S]*data-dn-theme=\{theme \?\? \(allowThemePicker \? densityThemes\[0\]\?\.id : undefined\)\}/,
   "sets the selected theme only on the preview root",
 );
 expectMatch(
@@ -76,7 +77,7 @@ expectMatch(
 );
 expectMatch(
   appearance,
-  /preview\.dataset\.dnTheme = select\.value/,
+  /preview\.dataset\.dnTheme = themeId[\s\S]*setPreviewTheme\(preview, select\.value\)/,
   "updates only the owning preview root when its theme changes",
 );
 expectNoMatch(
@@ -86,8 +87,13 @@ expectNoMatch(
 );
 expectMatch(
   wrapper,
-  /Math\.min\(1, availableWidth \/ minimumContentWidth\)/,
-  "caps scaling at the responsive layout size",
+  /Math\.min\(\s*1,\s*Math\.max\(availableWidth, minimumRenderedWidth\) \/ minimumContentWidth,/,
+  "caps scaling at the responsive layout size and honors the optional floor",
+);
+expectMatch(
+  wrapper,
+  /minimumRenderedWidth\?: number[\s\S]*Number\(wrapper\.dataset\.exampleMinimumRenderedWidth\) \|\| 0[\s\S]*\.component-example-preview-cropped\s*\{\s*overflow: clip/,
+  "enables clipping only when a minimum rendered width is provided",
 );
 expectMatch(
   wrapper,
@@ -135,13 +141,32 @@ expectMatch(
   "keeps the preview overlay dark in either site mode",
 );
 
-const [cardLink, homepage, detailPage, introduction] = consumers;
+const [cardLink, homepage, detailPage, introduction, showcase] = consumers;
 
-for (const consumer of [cardLink, homepage, detailPage]) {
+for (const consumer of [cardLink, homepage, detailPage, showcase]) {
   expectMatch(
     consumer,
     /minimumContentWidth=\{1200\}/,
     "uses the shared virtual content minimum for full-app showcases",
+  );
+}
+for (const consumer of [cardLink, detailPage]) {
+  expectNoMatch(
+    consumer,
+    /minimumRenderedWidth=/,
+    "preserves fit-to-width sizing on example cards and detail pages",
+  );
+}
+for (const consumer of [homepage, showcase]) {
+  expectMatch(
+    consumer,
+    /Width = 720;[\s\S]*minimumRenderedWidth=\{/,
+    "opts both homepage trading previews into a 720px rendered minimum",
+  );
+  expectMatch(
+    consumer,
+    /grid-template-columns:[^;]*minmax\(0, 1fr\)[^;]*;[\s\S]*\binline-size: 100%;(?=[^}]*\bmin-inline-size: 0;)/,
+    "keeps the responsive preview grid and frame from widening the page",
   );
 }
 
@@ -181,13 +206,13 @@ expectNoMatch(
 );
 expectMatch(
   homepage,
-  /<TryMeArrow label="see it in action" \/>\s*<div class="homepage-example">/,
+  /<TryMeArrow label="see it in action" \/>\s*<div\s+class="homepage-example"/,
   "places the lowercase callout above the homepage demo",
 );
 expectMatch(
   homepage,
-  /const showcaseId = "stock-trading-tool";[\s\S]*examples\.filter\(\s*\(example, index\) => index < 3 \|\| example\.id === showcaseId[\s\S]*homepageExamples\.map\(\(example\) => \(\s*<CardLink example=\{example\} \/>/,
-  "includes the trading showcase in the regular homepage card grid",
+  /const showcaseId = "stock-trading-tool";[\s\S]*examples\s*\.filter\(\(example\) => example\.id !== showcaseId\)\s*\.slice\(0, 12\)[\s\S]*homepageExamples\.map\(\(example\) => <CardLink example=\{example\} \/>/,
+  "keeps the stock trading preview out of the twelve homepage example cards",
 );
 expectMatch(
   cardLink,
@@ -213,7 +238,7 @@ expectNoMatch(
 expectNoMatch(
   `${cardLink}\n${homepage}`,
   /allowThemePicker/,
-  "keeps compact and homepage previews free of the theme picker",
+  "keeps cards and the hero preview free of the standard theme picker",
 );
 expectMatch(
   detailPage,

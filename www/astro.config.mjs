@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url";
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
-import { defineConfig } from "astro/config";
+import { defineConfig, passthroughImageService } from "astro/config";
 import llmsDocs from "./scripts/llms-docs.mjs";
 
 const PUBLIC_SITE_URL = "https://densityui.com";
@@ -28,8 +28,32 @@ export default defineConfig({
     port: 7210,
     host: true,
   },
-  integrations: [mdx(), react(), sitemap(), llmsDocs()],
+  image: {
+    service: passthroughImageService(),
+  },
+  integrations: [
+    mdx(),
+    react(),
+    sitemap({
+      filter: (page) => !/^\/components\/?$/.test(new URL(page).pathname),
+    }),
+    llmsDocs(),
+  ],
   vite: {
+    plugins: [
+      {
+        name: "density-dev-module-cache",
+        apply: "serve",
+        config: () => ({
+          // Move optimized modules off URLs previously served with immutable caching.
+          cacheDir: fileURLToPath(
+            new URL("./node_modules/.vite-density-website", import.meta.url),
+          ),
+          // Optimizer rebuilds can change a chunk's exports without changing its URL.
+          server: { headers: { "Cache-Control": "no-store" } },
+        }),
+      },
+    ],
     server: { strictPort: true },
     envDir: "..",
     resolve: {

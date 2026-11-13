@@ -1,0 +1,264 @@
+---
+import {
+  AppWindow,
+  Atom,
+  Blocks,
+  Bot,
+  Brush,
+  Bug,
+  ChartLine,
+  Component,
+  Factory,
+  GraduationCap,
+  Handshake,
+  ListChecks,
+  Palette,
+  X,
+} from "lucide-react";
+
+const tiers = [
+  {
+    id: "open-source",
+    name: "Open source",
+    description: "For open-source power tools with complex data",
+    cta: "Use in open source",
+    features: [
+      "Density core",
+      "React component library",
+      "Code linting",
+      "Agent skills",
+      "Debug tools",
+      "Adoption tracking",
+      "Example apps",
+      "No commercial use",
+    ],
+  },
+  {
+    id: "startup",
+    name: "Startups",
+    cta: "Get per-seat price",
+    description:
+      "Great for early-stage companies who want to build on a solid foundation",
+    features: [
+      "Density core",
+      "React component library",
+      "Code linting",
+      "Agent skills",
+      "Debug tools",
+      "Adoption tracking",
+      "Example apps",
+      "Commercial Use",
+    ],
+  },
+  {
+    id: "enterprise",
+    name: "Enterprise",
+    cta: "Contact for custom pricing",
+    description:
+      "Great for established companies who need to transform an existing codebase",
+    features: [
+      "Density core",
+      "React component library",
+      "Code linting",
+      "Agent skills",
+      "Debug tools",
+      "Adoption tracking",
+      "Example apps",
+      "Commercial Use",
+      "Full UX design",
+      "Custom components",
+      "Custom navigation",
+      "On-site training",
+      "Pairing with engineers",
+    ],
+  },
+];
+
+const startupTier = tiers.find((tier) => tier.id === "startup");
+const startupFeatures = new Set(startupTier?.features);
+const featureIcons = {
+  "Density core": Palette,
+  "React component library": Atom,
+  "Code linting": ListChecks,
+  "Agent skills": Bot,
+  "Debug tools": Bug,
+  "Adoption tracking": ChartLine,
+  "Example apps": AppWindow,
+  "Commercial Use": Factory,
+  "No commercial use": X,
+  "Full UX design": Brush,
+  "Custom components": Component,
+  "Custom navigation": Palette,
+  "On-site training": GraduationCap,
+  "Pairing with engineers": Handshake,
+};
+---
+
+<div class="pricing-grid" aria-label="Pricing tiers">
+  {
+    tiers.map((tier) => (
+      <article class="pricing-card">
+        <div class="pricing-card-content">
+          <div class="pricing-card-header">
+            <h2 class="www-heading-2">{tier.name}</h2>
+          </div>
+          <p class="tier-description">{tier.description}</p>
+          <ul class="feature-list">
+            {tier.features.map((feature, featureIndex) => {
+              const FeatureIcon = featureIcons[feature];
+              const previousFeature = tier.features[featureIndex - 1];
+              const startsEnterpriseFeatures =
+                tier.id === "enterprise" &&
+                !startupFeatures.has(feature) &&
+                Boolean(previousFeature) &&
+                startupFeatures.has(previousFeature);
+
+              return (
+                <>
+                  {startsEnterpriseFeatures && (
+                    <li class="feature-list-eyebrow www-eyebrow">
+                      Plus
+                    </li>
+                  )}
+                  <li
+                    class:list={[
+                      tier.id === "enterprise" &&
+                        startupFeatures.has(feature) &&
+                        "included-in-startup",
+                    ]}
+                  >
+                    <FeatureIcon aria-hidden="true" />
+                    <span>{feature}</span>
+                  </li>
+                </>
+              );
+            })}
+          </ul>
+        </div>
+        <div class="pricing-card-footer">
+          <a
+            class:list={[
+              "www-button",
+              (tier.id === "open-source" || tier.id === "startup") &&
+                "www-button-secondary",
+            ]}
+            href="/contact/"
+          >
+            {tier.id === "enterprise" ? (
+              <span class="pricing-cta-label">{tier.cta}</span>
+            ) : (
+              tier.cta
+            )}
+          </a>
+        </div>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 36px;
+  }
+
+  @media (min-width: 760px) {
+    .pricing-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .tier-description {
+      height: 110px;
+    }
+  }
+
+  .pricing-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  .pricing-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .pricing-card-header {
+    padding: 20px 20px 12px;
+  }
+
+  .pricing-card h2 {
+    margin: 0;
+    font-size: var(--text-size-heading-md);
+    line-height: 1.1;
+  }
+
+  .tier-description {
+    margin: 0;
+    padding: 0 20px 20px;
+    color: var(--muted);
+    font-size: var(--text-size-md);
+    line-height: 1.6;
+  }
+
+  .feature-list {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0 20px 20px;
+    list-style: none;
+  }
+
+  .feature-list li {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    align-items: start;
+    gap: 10px;
+    color: var(--text);
+    font-size: var(--text-size-md);
+    line-height: 1.6;
+  }
+
+  .feature-list li :global(svg) {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    color: var(--muted);
+    stroke-width: 1.8;
+  }
+
+  .feature-list li.included-in-startup {
+    color: var(--muted);
+  }
+
+  .feature-list .feature-list-eyebrow {
+    display: block;
+    margin-top: 8px;
+  }
+
+  .pricing-card-footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-top: auto;
+    padding: 20px;
+  }
+
+  .pricing-cta-label {
+    min-inline-size: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .pricing-card-footer .www-button {
+    width: 100%;
+  }
+</style>

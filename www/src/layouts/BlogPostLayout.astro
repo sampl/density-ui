@@ -4,7 +4,7 @@ import type { CollectionEntry } from "astro:content";
 
 import PageToc from "../components/docs/PageToc.astro";
 import Prose from "../components/docs/Prose.astro";
-import CTA from "../components/website/CTA.astro";
+import MinorCTA from "../components/website/MinorCTA.astro";
 import SiteLayout from "./SiteLayout.astro";
 
 interface Props {
@@ -57,7 +57,7 @@ const publishedDate = publishedAt.toLocaleDateString("en-US", {
           </section>
         )
       }
-      <CTA
+      <MinorCTA
         heading="Need design help? Talk to a pro."
         subtext="Get a free consultation with a professional product designer and see if Density is right for your team"
       />

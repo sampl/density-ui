@@ -1,6 +1,6 @@
 ---
 import CardLink from "@/components/website/CardLink.astro";
-import CTA from "@/components/website/CTA.astro";
+import MinorCTA from "@/components/website/MinorCTA.astro";
 import Section from "@/components/website/Section.astro";
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import { examples } from "@/examples";
@@ -22,7 +22,7 @@ const EXAMPLES_PER_ROW: 2 | 3 = 2;
       {examples.map((example) => <CardLink example={example} />)}
     </div>
 
-    <CTA
+    <MinorCTA
       heading="Need design help? Talk to a pro."
       subtext="Get a free consultation with a professional product designer and see if Density is right for your team"
     />

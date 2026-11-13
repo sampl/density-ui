@@ -2,17 +2,24 @@
 interface Props {
   as?: "div" | "main" | "section";
   width?: "default" | "narrow" | "wide";
-  padding?: "default" | "compact" | "footer" | "basement";
+  padding?: "default" | "compact" | "large" | "footer";
+  surface?: "gray";
   class?: string;
+  showRules?: boolean;
 }
 
 const Tag = Astro.props.as ?? "section";
 const width = Astro.props.width ?? "default";
 const padding = Astro.props.padding ?? "default";
 const className = Astro.props.class;
+const { showRules, surface } = Astro.props;
 ---
 
-<Tag class:list={["section", `section-${width}`, `section-padding-${padding}`, className]}>
+<Tag
+  class:list={["section", `section-${width}`, `section-padding-${padding}`, className]}
+  data-section-rules={showRules === undefined ? undefined : String(showRules)}
+  data-section-surface={surface}
+>
   <slot />
 </Tag>
 
@@ -28,27 +35,74 @@ const className = Astro.props.class;
     padding-block: clamp(24px, 4vw, 44px) 56px;
   }
 
+  .section:not(.section .section) {
+    --section-horizontal-rule-inset: 0px;
+  }
+
+  /* Keep the intersections inside the gutters and draw one frame for nested sections. */
+  .section[data-section-rules="true"],
+  .section:not([data-section-rules], .section .section) {
+    --section-rule-inset: calc(var(--section-inline-padding) / 2 + var(--section-rule-extra-inset, 0px));
+    --section-rule-crossing: clamp(5px, 1vw, 8px);
+    --section-rule-end: var(--section-horizontal-rule-inset, calc(var(--section-rule-inset) - var(--section-rule-crossing)));
+    --section-rule: linear-gradient(var(--border), var(--border));
+    background-image:
+      var(--section-rule), var(--section-rule),
+      var(--section-rule), var(--section-rule);
+    background-position:
+      left var(--section-rule-inset) top 0px,
+      right var(--section-rule-inset) top 0px,
+      left var(--section-rule-end) top var(--section-rule-crossing),
+      left var(--section-rule-end) bottom var(--section-rule-crossing);
+    background-size:
+      1px 100%, 1px 100%,
+      calc(100% - var(--section-rule-end) * 2) 1px,
+      calc(100% - var(--section-rule-end) * 2) 1px;
+    background-repeat: no-repeat;
+  }
+
   .section-padding-compact {
     padding-block: 14px;
+  }
+
+  .section-padding-large {
+    padding-block: clamp(72px, 8vw, 120px);
   }
 
   .section-padding-footer {
     padding-block: 48px 148px;
   }
 
-  .section-padding-basement {
-    padding-block: 12px;
-  }
-
   .section-default {
     max-width: none;
   }
 
+  .section-wide,
+  .section-narrow {
+    max-width: calc(var(--section-content-width) + var(--section-inline-padding) * 2);
+  }
+
   .section-wide {
-    max-width: calc(1180px + var(--section-inline-padding) * 2);
+    --section-content-width: 1180px;
   }
 
   .section-narrow {
-    max-width: calc(760px + var(--section-inline-padding) * 2);
+    --section-content-width: 760px;
+  }
+
+  .section[data-section-surface="gray"] {
+    border-block: 1px solid var(--border);
+    background-color: color-mix(in srgb, var(--background), black 5%);
+  }
+
+  :global(html[data-site-color-mode="dark"]) .section[data-section-surface="gray"] {
+    background-color: #000;
+  }
+
+  /* Match the capped content width while allowing full-width rules and surfaces. */
+  :is(.section-wide, .section-narrow):is(:not(.section .section), [data-section-surface="gray"]) {
+    max-width: none;
+    --section-rule-extra-inset: max(0px, calc((100% - var(--section-content-width)) / 2 - var(--section-inline-padding)));
+    padding-inline: max(var(--section-inline-padding), calc((100% - var(--section-content-width)) / 2));
   }
 </style>

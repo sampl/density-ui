@@ -1,3 +1,12 @@
+.www-heading-display,
+.www-heading-1,
+.www-heading-2,
+.www-heading-3 {
+  font-family: var(--font-family-heading);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+.www-heading-display,
 .www-heading-1,
 .www-heading-2,
 .www-heading-3,
@@ -5,11 +14,18 @@
   margin-top: 0;
 }
 
+.www-heading-display {
+  font-size: var(--text-size-heading-display);
+  font-weight: 600;
+  line-height: 1.05;
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
+
 .www-heading-1 {
   font-size: var(--text-size-heading-lg);
   font-weight: 500;
   line-height: 1.05;
-  letter-spacing: 0;
   margin-bottom: 16px;
 }
 

@@ -1,0 +1,22 @@
+---
+interface Props {
+  heading: string;
+  level?: 1 | 2;
+  centered?: boolean;
+}
+
+const { heading, level = 2, centered = false } = Astro.props;
+const Heading = level === 1 ? "h1" : "h2";
+---
+
+<Heading class:list={["www-heading-display", { "marketing-heading-centered": centered }]}>
+  {heading}
+</Heading>
+
+<style>
+  .marketing-heading-centered {
+    margin-block: 0;
+    max-inline-size: 26ch;
+    text-align: center;
+  }
+</style>

@@ -13,6 +13,7 @@ import { densityThemes } from "density-ui/theme";
 
 interface Props {
   minimumContentWidth?: number;
+  minimumRenderedWidth?: number;
   showSurface?: boolean;
   disableInteractions?: boolean;
   previewHref?: string;
@@ -23,12 +24,14 @@ interface Props {
   hideInspectToggle?: boolean;
   copyCodeHref?: string;
   colorMode?: "light" | "dark";
+  theme?: string;
   presentation?: "default" | "thumbnail" | "catalog";
   frame?: "fixed";
 }
 
 const {
   minimumContentWidth,
+  minimumRenderedWidth,
   showSurface = true,
   disableInteractions = false,
   previewHref,
@@ -39,6 +42,7 @@ const {
   hideInspectToggle = false,
   copyCodeHref,
   colorMode,
+  theme,
   presentation = "default",
   frame,
 } = Astro.props;
@@ -172,6 +176,7 @@ const isCatalog = presentation === "catalog";
       "component-example-preview",
       showSurface && "component-example-preview-surface",
       hasMinimumContentWidth && "component-example-preview-scaled",
+      minimumRenderedWidth && "component-example-preview-cropped",
       isThumbnail && "component-example-preview-thumbnail",
       isCatalog && "component-example-preview-catalog",
       frame && `component-example-preview-${frame}`,
@@ -184,6 +189,7 @@ const isCatalog = presentation === "catalog";
     data-example-minimum-content-width={hasMinimumContentWidth
       ? minimumContentWidth
       : undefined}
+    data-example-minimum-rendered-width={minimumRenderedWidth}
     data-example-presentation={presentation}
     data-example-frame={frame}
     data-prose-exclude
@@ -191,7 +197,7 @@ const isCatalog = presentation === "catalog";
     data-dn-color-mode-preview
     data-dn-theme-preview
     data-preview-loupe-source={inspectHref ? "" : undefined}
-    data-dn-theme={allowThemePicker ? densityThemes[0]?.id : undefined}
+    data-dn-theme={theme ?? (allowThemePicker ? densityThemes[0]?.id : undefined)}
     data-dn-color-mode={colorMode ?? (allowToggleColorMode ? "dark" : "light")}
     data-dn-depth={showSurface ? "0" : undefined}
     inert={disableInteractions ? true : undefined}
@@ -290,6 +296,8 @@ const isCatalog = presentation === "catalog";
     const minimumContentWidth = Number(
       wrapper.dataset.exampleMinimumContentWidth,
     );
+    const minimumRenderedWidth =
+      Number(wrapper.dataset.exampleMinimumRenderedWidth) || 0;
 
     if (
       !scaler ||
@@ -308,7 +316,10 @@ const isCatalog = presentation === "catalog";
         0,
         wrapper.clientWidth - horizontalPadding,
       );
-      const scale = Math.min(1, availableWidth / minimumContentWidth);
+      const scale = Math.min(
+        1,
+        Math.max(availableWidth, minimumRenderedWidth) / minimumContentWidth,
+      );
       wrapper.style.setProperty("--example-scale", String(scale));
       if (!usesFixedFrame) {
         const scaledHeight =
@@ -645,6 +656,10 @@ const isCatalog = presentation === "catalog";
 
   .component-example-preview-scaled[data-example-scaled-ready="true"] {
     visibility: visible;
+  }
+
+  .component-example-preview-cropped {
+    overflow: clip;
   }
 
   .component-example-preview-bare {

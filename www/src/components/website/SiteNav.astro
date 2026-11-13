@@ -16,7 +16,7 @@ const docsSearchIndex = createDocsSearchIndex(await getCollection("docs"));
 ---
 
 <header class="site-header">
-  <Section as="div" width="wide" padding="compact" class="site-header-section">
+  <Section as="div" padding="compact" class="site-header-section">
     <div class="site-header-visual">
       <div class="site-header-content">
         <Logo animateOnLoad className="site-mark" />
@@ -42,7 +42,10 @@ const docsSearchIndex = createDocsSearchIndex(await getCollection("docs"));
     z-index: 1;
   }
   .site-header :global(.site-header-section) {
-    padding-block: clamp(12px, 2vw, 28px) 14px;
+    --section-rule-extra-inset: max(0px, calc((100% - 1180px) / 2 - var(--section-inline-padding)));
+    --section-horizontal-rule-inset: 0px;
+    padding-inline: max(var(--section-inline-padding), calc((100% - 1180px) / 2));
+    padding-block: calc((clamp(12px, 2vw, 28px) + 14px) / 2);
   }
   .site-header-visual {
     border-radius: 0;
@@ -58,6 +61,11 @@ const docsSearchIndex = createDocsSearchIndex(await getCollection("docs"));
   .site-mark {
     font-weight: 700;
     text-decoration: none;
+  }
+
+  .site-header :global(.logo-word.site-mark) {
+    font-family: var(--font-family-heading);
+    letter-spacing: -0.02em;
   }
   .site-header-navigation {
     display: flex;

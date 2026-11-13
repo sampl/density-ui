@@ -13,8 +13,9 @@ test("the example canvas contains the interactive preview and its complete capti
   expect(canvas).toContain("example.comparators");
   expect(canvas).toContain('example.id === "agriculture-planting"');
   expect(canvas).toContain('example.id === "mars-rover"');
+  expect(page).not.toContain("Need design help?");
   expect(page).toMatch(
-    /<Breadcrumb\b[\s\S]*?<h1\b[\s\S]*?<ExampleCanvas>[\s\S]*?<\/ExampleCanvas>[\s\S]*?<CTA\b[\s\S]*?More examples/,
+    /<Breadcrumb\b[\s\S]*?<h1\b[\s\S]*?<ExampleCanvas>[\s\S]*?<\/ExampleCanvas>[\s\S]*?More examples/,
   );
 });
 

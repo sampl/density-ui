@@ -11,6 +11,15 @@ test("full-app cards hide the arrow and round the preview", () => {
   );
 });
 
+test("only standard link cards render descriptive text", () => {
+  expect(card).toMatch(
+    /const cardText = example \? undefined : \(text \?\? summary\);/,
+  );
+  expect(card).toMatch(
+    /\{cardText && <span class="example-card-text">\{cardText\}<\/span>\}/,
+  );
+});
+
 test("hovering anywhere on a full-app card reveals its preview overlay", () => {
   expect(card).toMatch(/previewHref=\{cardHref\}/);
   expect(card).toMatch(

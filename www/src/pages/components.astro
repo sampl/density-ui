@@ -1,0 +1,371 @@
+---
+import designEditor from "@/assets/design-editor.png";
+import metricsDashboard from "@/assets/metrics-dashboard.png";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ComingSoonBadge from "@/components/docs/ComingSoonBadge.astro";
+import DocsPagination from "@/components/docs/DocsPagination.astro";
+import DocsTabs from "@/components/docs/DocsTabs.astro";
+import PageToc from "@/components/docs/PageToc.astro";
+import PrivateBetaNotice from "@/components/docs/PrivateBetaNotice.astro";
+import Breadcrumb from "@/components/website/Breadcrumb.astro";
+import CardLink from "@/components/website/CardLink.astro";
+import CTA from "@/components/website/CTA.astro";
+import ExampleCanvas from "@/components/website/ExampleCanvas.astro";
+import ExampleRenderer from "@/components/website/ExampleRenderer.astro";
+import FeatureBlock from "@/components/website/FeatureBlock.astro";
+import Footnotes from "@/components/website/Footnotes.astro";
+import Hero from "@/components/website/Hero.astro";
+import LinkCardGrid from "@/components/website/LinkCardGrid.astro";
+import MarketingHeading from "@/components/website/MarketingHeading.astro";
+import MinorCTA from "@/components/website/MinorCTA.astro";
+import PricingFaq from "@/components/website/PricingFaq.astro";
+import PricingTierList from "@/components/website/PricingTierList.astro";
+import Section from "@/components/website/Section.astro";
+import ThemeShowcase from "@/components/website/ThemeShowcase.astro";
+import TryMeArrow from "@/components/website/TryMeArrow.astro";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { getExampleById } from "@/examples";
+
+const tradingId = "stock-trading-tool";
+const installationHref = "/docs/introduction/installation/";
+const chatExample = getExampleById("ai-chat-app");
+---
+
+<SiteLayout
+  title="Components"
+  description="A catalog of Astro components used on the Density website."
+  noindex
+>
+  <Section as="main" width="wide" class="catalog">
+    <h1 class="www-heading-1">Components</h1>
+
+    <section class="catalog-group" aria-labelledby="typography">
+      <h2 id="typography" class="www-heading-2">Typography</h2>
+      <dl class="typography-samples">
+        <div>
+          <dt class="www-eyebrow">Display heading</dt>
+          <dd class="www-heading-display">Build powerful workspaces</dd>
+        </div>
+        <div>
+          <dt class="www-eyebrow">Page heading</dt>
+          <dd class="www-heading-1">Examples built with Density</dd>
+        </div>
+        <div>
+          <dt class="www-eyebrow">Section heading</dt>
+          <dd class="www-heading-2">Explore the examples</dd>
+        </div>
+        <div>
+          <dt class="www-eyebrow">Subsection heading</dt>
+          <dd class="www-heading-3">Interactive previews</dd>
+        </div>
+        <div>
+          <dt class="www-eyebrow">Introduction</dt>
+          <dd class="www-intro">Explore tools built for data-heavy workflows.</dd>
+        </div>
+        <div>
+          <dt class="www-eyebrow">Body</dt>
+          <dd class="www-body">Switch between themes to see how the preview’s appearance changes.</dd>
+        </div>
+        <div>
+          <dt class="www-eyebrow">Eyebrow</dt>
+          <dd class="www-eyebrow">Example gallery</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="catalog-group" aria-labelledby="layout">
+      <h2 id="layout" class="www-heading-2">Layout</h2>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Wide section</h3>
+        <Section as="div" width="wide" showRules>Wide content area</Section>
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Narrow section</h3>
+        <Section as="div" width="narrow" showRules>Narrow content area</Section>
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Section with compact padding</h3>
+        <Section as="div" padding="compact" showRules>Compact content area</Section>
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Section with large padding</h3>
+        <Section as="div" padding="large" showRules>
+          Content area with large padding
+        </Section>
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Section with footer padding</h3>
+        <Section as="div" padding="footer" showRules>Footer content area</Section>
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Section with gray surface</h3>
+        <Section as="div" width="wide" surface="gray">Gray content area</Section>
+      </div>
+    </section>
+
+    <section class="catalog-group" aria-labelledby="marketing">
+      <h2 id="marketing" class="www-heading-2">Marketing</h2>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Hero</h3>
+        <Hero headingLevel={2} />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Pricing tier list</h3>
+        <PricingTierList />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">FAQ accordion</h3>
+        <PricingFaq />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Minor CTA</h3>
+        <MinorCTA
+          heading="Need design help? Talk to a pro."
+          subtext="Get a free consultation with a professional product designer and see if Density is right for your team"
+        />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">CTA</h3>
+        <CTA
+          heading="Build with Density"
+          subtext="Start building data-heavy interfaces for your product."
+          actionLabel="Get started"
+          actionHref={installationHref}
+          secondaryAction={{ label: "View pricing", href: "/pricing/" }}
+        />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Feature block with the image at the start</h3>
+        <FeatureBlock
+          image={metricsDashboard}
+          imageAlt="Operations dashboard with live metrics and incident panels"
+          heading="Bring complex data into focus"
+          body="Keep operational metrics and incident details in a single workspace."
+        />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Feature block with the image at the end and an action link</h3>
+        <FeatureBlock
+          image={designEditor}
+          imageAlt="Design editor with a layer tree, canvas, and property inspector"
+          imagePlacement="end"
+          heading="Build powerful workspaces"
+          body="Give users room to work with a canvas, layer tree, and inspector."
+          links={[{ label: "View design editor", href: "/examples/design-editor/" }]}
+        />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Marketing heading and card links in a link card grid</h3>
+        <MarketingHeading heading="Explore what you can build" centered />
+        <LinkCardGrid>
+          <CardLink
+            href={installationHref}
+            title="Installation"
+            text="Install Density in your project."
+          />
+          <CardLink
+            href="/examples/"
+            title="Examples"
+            subtitle="Gallery"
+            text="Explore tools built with Density."
+          />
+        </LinkCardGrid>
+      </div>
+    </section>
+
+    <section class="catalog-group" aria-labelledby="interactive-previews">
+      <h2 id="interactive-previews" class="www-heading-2">Interactive previews</h2>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Interactive preview on a documentation surface</h3>
+        <InteractiveExampleWrapper allowToggleColorMode allowThemePicker>
+          <details>
+            <summary>Preview controls</summary>
+            <p>Use the controls to change the theme and appearance of this preview.</p>
+          </details>
+        </InteractiveExampleWrapper>
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Interactive preview with the try-me arrow</h3>
+        <TryMeArrow label="see it in action" />
+        <div class="plain-preview">
+          <InteractiveExampleWrapper
+            minimumContentWidth={1200}
+            showSurface={false}
+            colorMode="dark"
+            frame="fixed"
+            inspectHref={`/examples/${tradingId}/inspect/`}
+            hideInspectToggle
+          >
+            <ExampleRenderer id={tradingId} hydrate />
+          </InteractiveExampleWrapper>
+        </div>
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Interactive preview with controls in an example canvas</h3>
+        <ExampleCanvas>
+          <InteractiveExampleWrapper
+            minimumContentWidth={1200}
+            frame="fixed"
+            showSurface={false}
+            allowToggleDebugMode
+            allowToggleColorMode
+            allowThemePicker
+            inspectHref={`/examples/${tradingId}/inspect/`}
+            copyCodeHref="/contact/"
+          >
+            <ExampleRenderer id={tradingId} hydrate />
+          </InteractiveExampleWrapper>
+          <p class="www-eyebrow">Trading terminal</p>
+        </ExampleCanvas>
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Interactive preview as a linked thumbnail</h3>
+        <div class="thumbnail-preview">
+          {chatExample && <CardLink example={chatExample} />}
+        </div>
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Theme showcase</h3>
+        <ThemeShowcase />
+      </div>
+    </section>
+
+    <section class="catalog-group" aria-labelledby="documentation">
+      <h2 id="documentation" class="www-heading-2">Documentation</h2>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Page table of contents</h3>
+        <PageToc
+          headings={[
+            { depth: 2, slug: "typography", text: "Typography" },
+            { depth: 2, slug: "layout", text: "Layout" },
+            { depth: 2, slug: "marketing", text: "Marketing" },
+            { depth: 2, slug: "interactive-previews", text: "Interactive previews" },
+            { depth: 2, slug: "documentation", text: "Documentation" },
+          ]}
+        />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Breadcrumb</h3>
+        <Breadcrumb
+          items={[
+            { href: "/docs/", label: "Documentation" },
+            { href: "/docs/tools/", label: "Tools" },
+            { label: "Coverage" },
+          ]}
+        />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Coming soon badge</h3>
+        <ComingSoonBadge />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Private beta notice</h3>
+        <PrivateBetaNotice />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Docs tabs</h3>
+        <DocsTabs>
+          <Fragment slot="documentation">
+            <p class="www-body">Import the Density core and theme styles in your application.</p>
+          </Fragment>
+          <p class="www-body" slot="api">
+            Use <code>data-dn-theme</code> on an element to apply a theme to that element and its descendants.
+          </p>
+        </DocsTabs>
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Code block</h3>
+        <CodeBlock
+          lang="tsx"
+          code={'import "density-ui/core.css";\nimport "density-ui/themes.css";'}
+        />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Docs pagination and pagination links</h3>
+        <DocsPagination
+          previous={{
+            title: "Key concepts",
+            href: "/docs/introduction/key-concepts/",
+            description: "Core concepts for using Density",
+          }}
+          next={{
+            title: "Configuration",
+            href: "/docs/introduction/configuration/",
+            description: "Customize Density",
+          }}
+        />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Footnotes</h3>
+        <Footnotes>
+          <li><a href={installationHref}>Install Density</a> to use the theme styles locally.</li>
+        </Footnotes>
+      </div>
+    </section>
+  </Section>
+</SiteLayout>
+
+<style>
+  :global(main.catalog) {
+    display: grid;
+    gap: 24px;
+    --www-example-aspect-ratio: 16 / 9;
+  }
+
+  .catalog-group {
+    display: grid;
+    min-width: 0;
+    gap: 32px;
+    margin-block-start: 32px;
+  }
+
+  .catalog-demo {
+    min-width: 0;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+
+  .catalog-demo > .www-eyebrow {
+    margin: 0 0 16px;
+  }
+
+  .typography-samples {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 24px;
+    margin: 0;
+  }
+
+  .typography-samples > div {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+
+  .typography-samples dd {
+    margin: 0;
+  }
+
+  .plain-preview {
+    min-width: 0;
+    aspect-ratio: var(--www-example-aspect-ratio);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-muted);
+  }
+
+  .plain-preview :global(.component-example-shell),
+  .plain-preview :global(.component-example-preview) {
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .thumbnail-preview {
+    max-width: 560px;
+  }
+</style>

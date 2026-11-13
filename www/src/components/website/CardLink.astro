@@ -8,7 +8,6 @@ interface Props {
   example?: {
     id: ExampleId;
     title: string;
-    summary: string;
   };
   href?: string;
   title?: string;
@@ -31,7 +30,7 @@ const {
 } = Astro.props;
 const cardHref = href ?? (example ? `/examples/${example.id}/` : undefined);
 const cardTitle = title ?? example?.title;
-const cardText = text ?? summary ?? example?.summary;
+const cardText = example ? undefined : (text ?? summary);
 const hasCustomMedia = Astro.slots.has("default");
 const hasMedia = hasCustomMedia || Boolean(example);
 
@@ -207,7 +206,7 @@ if (!cardHref || !cardTitle) {
     }
 
     .example-card-app:hover .example-card-link > * {
-      transform: translateY(-3px);
+      transform: translateY(-1px);
     }
   }
 
@@ -245,9 +244,5 @@ if (!cardHref || !cardTitle) {
     color: var(--text-muted);
     font-size: var(--text-size-sm);
     line-height: 1.5;
-  }
-
-  .example-card-app .example-card-text {
-    color: var(--muted);
   }
 </style>
