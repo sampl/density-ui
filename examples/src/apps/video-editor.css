@@ -1,6 +1,3 @@
-.video-editor {
-  overflow: auto;
-}
 .video-editor-workspace {
   --video-media-track: minmax(14rem, 1fr);
 

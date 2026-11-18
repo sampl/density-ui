@@ -85,7 +85,6 @@
 
 .election-count-header {
   column-gap: 12px;
-  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
 }
 
 .election-candidate-name.republican {
@@ -168,7 +167,6 @@
 
 .election-forecast {
   border-radius: 4px;
-  overflow: hidden;
 }
 
 .election-panel-heading {
@@ -264,7 +262,6 @@
 
 .election-all-states-panel {
   position: relative;
-  overflow: visible;
 }
 
 .election-all-states-panel .election-state-card {

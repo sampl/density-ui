@@ -106,6 +106,27 @@ test("environment selection updates the composer label and icon", async () => {
   expect(environment.querySelector(".lucide-cloud")).toBeNull();
 });
 
+test("composer text and selections stay editable independently", async () => {
+  const user = userEvent.setup();
+  render(<AiChatAppExample />);
+  const message = screen.getByRole("textbox", { name: "Message" });
+  const branch = screen.getByRole("combobox", { name: "Branch" });
+  const model = screen.getByRole("combobox", { name: "Model" });
+
+  await user.clear(message);
+  await user.type(message, "Draft a checklist");
+  await user.click(branch);
+  await user.click(await screen.findByRole("option", { name: "docs-refresh" }));
+  await user.click(model);
+  await user.click(
+    await screen.findByRole("option", { name: "Claude Opus 5.5" }),
+  );
+
+  expect((message as HTMLTextAreaElement).value).toBe("Draft a checklist");
+  expect(branch.textContent).toContain("docs-refresh");
+  expect(model.textContent).toContain("Claude Opus 5.5");
+});
+
 test("shows context window usage on hover beside the send action", async () => {
   const user = userEvent.setup();
   render(<AiChatAppExample />);

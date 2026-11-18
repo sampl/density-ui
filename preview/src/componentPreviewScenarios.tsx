@@ -427,25 +427,90 @@ export function getComponentPreviewScenarios(
         ]),
       );
       break;
-    case "view":
+    case "view": {
+      const gridItems = [
+        "Plan",
+        "Design",
+        "Build",
+        "Review",
+        "Test",
+        "Ship",
+      ].map((label) => (
+        <View key={label} depth={-1}>
+          <Text>{label}</Text>
+        </View>
+      ));
+      const gridFrame = {
+        layout: "grid",
+        border: "border",
+        style: { maxWidth: "26rem" },
+      };
+      const mixedGridFrame = {
+        ...gridFrame,
+        columns: 2,
+        rows: ["fill", "fill"],
+        style: { ...gridFrame.style, height: "7rem" },
+        children: gridItems.slice(0, 4),
+      };
+      const sizingFrame = {
+        align: "start",
+        border: "border",
+        style: { maxWidth: "20rem" },
+      };
+
       rows.push(
-        example("Equal-width columns", {
-          layout: "grid",
-          columns: 2,
-          children: (
-            <>
-              <Skeleton />
-              <Skeleton />
-              <Skeleton />
-              <Skeleton />
-            </>
-          ),
-        }),
-        example("Content width", {
-          width: "auto",
-          border: "border",
-          children: "Sized to content",
-        }),
+        {
+          label: "Equal-width columns",
+          values: [2, 3].map((columns) => ({
+            label: `columns={${columns}}`,
+            props: { ...gridFrame, columns, children: gridItems },
+          })),
+        },
+        {
+          label: "Mixed grid tracks",
+          values: [
+            { label: "Equal tracks", props: mixedGridFrame },
+            {
+              label: 'columns={["auto", "fill"]}',
+              props: { ...mixedGridFrame, columns: ["auto", "fill"] },
+            },
+            {
+              label: 'rows={["auto", "fill"]}',
+              props: { ...mixedGridFrame, rows: ["auto", "fill"] },
+            },
+          ],
+        },
+        {
+          label: "Content width",
+          values: [undefined, "auto" as const].map((width) => ({
+            label: width ? 'width="auto"' : "Default width",
+            props: {
+              ...sizingFrame,
+              children: (
+                <View width={width} depth={-1}>
+                  <Text>Project summary</Text>
+                </View>
+              ),
+            },
+          })),
+          demonstrates: ["width"],
+        },
+        {
+          label: "Full height",
+          values: [undefined, "full" as const].map((height) => ({
+            label: height ? 'height="full"' : "Default height",
+            props: {
+              ...sizingFrame,
+              style: { ...sizingFrame.style, height: "6rem" },
+              children: (
+                <View height={height} depth={-1}>
+                  <Text>Project summary</Text>
+                </View>
+              ),
+            },
+          })),
+          demonstrates: ["height"],
+        },
         {
           label: "Custom state content",
           values: [
@@ -465,6 +530,7 @@ export function getComponentPreviewScenarios(
         },
       );
       break;
+    }
     case "window":
       rows.push(
         interactiveExample(

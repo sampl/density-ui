@@ -92,6 +92,7 @@ function ElectoralCount({
       gap="sm"
     >
       <View
+        columns={["fill", "max-content", "fill"]}
         className="election-count-header"
         layout="grid"
         align="center"
@@ -422,7 +423,9 @@ function ResultsMap({ states }: { states: StateResult[] }) {
           position.top <= maxTop,
       ) ?? { left: clamp(right, maxLeft), top: clamp(y - height / 2, maxTop) };
 
+      // eslint-disable-next-line examples/no-raw-styles -- Place the map callout horizontally within the measured canvas bounds.
       card.style.left = `${placement.left}px`;
+      // eslint-disable-next-line examples/no-raw-styles -- Place the map callout vertically within the measured canvas bounds.
       card.style.top = `${placement.top}px`;
     };
 
@@ -667,7 +670,9 @@ function AllStatesPanel({ states }: { states: StateResult[] }) {
           : right
         : clamp(target.left, minX, maxX);
       const y = fitsBeside ? rowCenter : above >= minY ? above : below;
+      // eslint-disable-next-line examples/no-raw-styles -- Keep the row callout's horizontal position aligned with the scaled table viewport.
       card.style.left = `${(x - bounds.left) / scale}px`;
+      // eslint-disable-next-line examples/no-raw-styles -- Keep the row callout's vertical position aligned as the table scrolls.
       card.style.top = `${(clamp(y, minY, maxY) - bounds.top) / scale}px`;
     };
 
@@ -688,6 +693,7 @@ function AllStatesPanel({ states }: { states: StateResult[] }) {
       ref={panelRef}
       role="region"
       aria-label="All states"
+      overflow="visible"
       className="election-all-states-panel"
       padding={false}
       gap="none"
@@ -835,6 +841,7 @@ function Forecast() {
   }));
   return (
     <View
+      overflow="hidden"
       className="election-forecast"
       role="region"
       aria-label="Chance of winning"

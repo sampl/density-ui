@@ -12,7 +12,7 @@ Depth selects a themed surface. Use 0 for the base, negative values for inset su
 
 Use `data-dn-border="border"` for a layout-neutral outline or `data-dn-border="none"` to clear it. Use logical edges such as `data-dn-border="block-end inline-start"` for one-pixel borders that participate in layout.
 
-Set `data-dn-flex="fill"` on a flex item to grow and shrink from a zero basis. A direct Density flex parent also removes its main-axis minimum. Use `data-dn-flex="fixed"` to keep the automatic flex basis without growing or shrinking.
+Set `data-dn-flex="fill"` on a flex item to grow and shrink from a zero basis, or `data-dn-flex="grow"` to start from its automatic flex basis. A direct Density flex parent removes the main-axis minimum for either value. Use `data-dn-flex="fixed"` to keep the automatic flex basis without growing or shrinking.
 
 On a Density layout, use `data-dn-padding="sm"` for 0.5rem, `"md"` for 0.75rem, or `"lg"` for 1rem. Set `data-dn-padding="false"` to remove the inset. Omit the attribute for size- and theme-derived padding.
 

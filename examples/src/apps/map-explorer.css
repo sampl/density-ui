@@ -4,11 +4,6 @@
       1fr
     );
   grid-template-rows: minmax(24rem, 1fr);
-  overflow: auto;
-}
-.map-example-sidebar {
-  min-height: 0;
-  overflow: auto;
 }
 .map-example-scene {
   position: absolute;

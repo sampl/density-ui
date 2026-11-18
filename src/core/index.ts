@@ -102,7 +102,7 @@ export type DensityShadow = (typeof densityShadows)[number];
 export const densityLayouts = ["flex", "grid"] as const;
 export type DensityLayout = (typeof densityLayouts)[number];
 
-export const densityFlexModes = ["fill", "fixed"] as const;
+export const densityFlexModes = ["fill", "grow", "fixed"] as const;
 export type DensityFlexMode = (typeof densityFlexModes)[number];
 
 export const densityOrientations = ["horizontal", "vertical"] as const;

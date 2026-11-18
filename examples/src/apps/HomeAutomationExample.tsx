@@ -345,7 +345,7 @@ function MediaCard() {
             wrap
           >
             <View
-              className="home-automation-playback"
+              width="auto"
               orientation="horizontal"
               gap="xs"
               padding={false}
@@ -571,6 +571,7 @@ export default function HomeAutomationExample() {
     <View
       aria-label="Home automation example"
       role="region"
+      rows={["fill", "auto"]}
       className="example-app-root home-automation-shell"
       layout="grid"
       depth={0}
@@ -581,12 +582,14 @@ export default function HomeAutomationExample() {
       <View
         className="home-automation-workspace"
         layout="grid"
+        rows={["fill"]}
         padding={false}
         gap="none"
       >
         <View
-          border="none"
+          border="inline-end"
           depth={0}
+          padding="lg"
           className="home-automation-sidebar"
           aria-label="Home sidebar"
         >
@@ -600,83 +603,87 @@ export default function HomeAutomationExample() {
           />
         </View>
 
-        <View border="none" className="home-automation-dashboard" depth={1}>
-          <View orientation="vertical" gap="sm" padding={false}>
-            <Text as="h2" title>
-              Stats
-            </Text>
-            <View
-              className="home-automation-monitoring"
-              layout="grid"
-              padding={false}
-            >
-              {climate.map((reading) => (
-                <ClimateCard key={reading.label} reading={reading} />
-              ))}
-              <ClimateCard reading={outdoorTemperature} />
-              <EnergyCard />
-            </View>
-          </View>
-
-          <View
-            className="home-automation-overview"
-            layout="grid"
-            padding={false}
-          >
-            <FloorPlan />
+        <View scroll padding={false} depth={1}>
+          <View border="none" className="home-automation-dashboard">
             <View orientation="vertical" gap="sm" padding={false}>
               <Text as="h2" title>
-                Now playing
+                Stats
               </Text>
-              <MediaCard />
+              <View
+                columns={["fill", "fill", "fill", "fill"]}
+                className="home-automation-monitoring"
+                layout="grid"
+                padding={false}
+              >
+                {climate.map((reading) => (
+                  <ClimateCard key={reading.label} reading={reading} />
+                ))}
+                <ClimateCard reading={outdoorTemperature} />
+                <EnergyCard />
+              </View>
             </View>
-            <Weather />
-          </View>
 
-          <View orientation="vertical" gap="sm" padding={false}>
-            <Text as="h2" title>
-              Lights
-            </Text>
             <View
-              className="home-automation-lights"
+              className="home-automation-overview"
               layout="grid"
               padding={false}
             >
-              {lights.map(({ name, room, on, icon: Icon }) => (
-                <View
-                  depth={0}
-                  radius="xl"
-                  key={name}
-                  border="border"
-                  padding="lg"
-                  gap="sm"
-                >
+              <FloorPlan />
+              <View orientation="vertical" gap="sm" padding={false}>
+                <Text as="h2" title>
+                  Now playing
+                </Text>
+                <MediaCard />
+              </View>
+              <Weather />
+            </View>
+
+            <View orientation="vertical" gap="sm" padding={false}>
+              <Text as="h2" title>
+                Lights
+              </Text>
+              <View
+                columns={["fill", "fill", "fill", "fill"]}
+                className="home-automation-lights"
+                layout="grid"
+                padding={false}
+              >
+                {lights.map(({ name, room, on, icon: Icon }) => (
                   <View
-                    orientation="horizontal"
-                    align="center"
-                    justify="between"
-                    padding={false}
+                    depth={0}
+                    radius="xl"
+                    key={name}
+                    border="border"
+                    padding="lg"
+                    gap="sm"
                   >
-                    <Icon
-                      aria-hidden
-                      className={on ? "home-automation-light-on" : undefined}
-                      size={20}
-                    />
-                    <Switch
-                      aria-label={`${room} ${name.toLowerCase()}`}
-                      size="md"
-                      checked={on}
-                      readOnly
-                    />
+                    <View
+                      orientation="horizontal"
+                      align="center"
+                      justify="between"
+                      padding={false}
+                    >
+                      <Icon
+                        aria-hidden
+                        className={on ? "home-automation-light-on" : undefined}
+                        size={20}
+                      />
+                      <Switch
+                        aria-label={`${room} ${name.toLowerCase()}`}
+                        size="md"
+                        checked={on}
+                        readOnly
+                      />
+                    </View>
+                    <View orientation="vertical" gap="none" padding={false}>
+                      <Text title>{name}</Text>
+                      <Text size="xs" emphasis="secondary">
+                        {room} · {on ? "On" : "Off"}
+                      </Text>
+                    </View>
                   </View>
-                  <View orientation="vertical" gap="none" padding={false}>
-                    <Text title>{name}</Text>
-                    <Text size="xs" emphasis="secondary">
-                      {room} · {on ? "On" : "Off"}
-                    </Text>
-                  </View>
-                </View>
-              ))}
+                ))}
+              </View>
             </View>
           </View>
         </View>

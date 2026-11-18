@@ -1,7 +1,6 @@
 .settings-example {
   position: relative;
   isolation: isolate;
-  overflow: clip;
 }
 
 .settings-example-backdrop {
@@ -16,12 +15,10 @@
   z-index: 2;
   inset-block-start: 50%;
   inset-inline-start: 50%;
-  grid-template-rows: minmax(0, 1fr);
   max-inline-size: min(58rem, calc(100% - 2rem));
   block-size: min(42rem, calc(100% - 2rem));
   container: settings-dialog / inline-size;
   box-shadow: var(--dn-shadow-md);
-  overflow: hidden;
   transform: translate(-50%, -50%);
 }
 
@@ -38,7 +35,6 @@
 
 .settings-example-content {
   grid-template-columns: 13rem minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
 }
 
 .settings-example-sidebar {

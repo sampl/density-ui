@@ -1768,7 +1768,7 @@
         "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
       },
       "columns": {
-        "description": "Sets a positive whole number of equal-width columns when layout is grid. Caller inline styles can override the tracks."
+        "description": "Use a positive count for equal-width, shrinkable grid columns or a list of automatic, fill, or intrinsic tracks. Caller CSS can override a track list."
       },
       "depth": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
@@ -1777,10 +1777,14 @@
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
       "flex": {
-        "description": "Sizes this View in a flex parent. Fill grows and shrinks from a zero basis and removes the main-axis minimum under a Density flex parent. Fixed keeps the automatic basis without growing or shrinking.",
+        "description": "Fill grows and shrinks from a zero basis. Grow starts from the automatic basis. A direct Density flex parent removes the main-axis minimum for both. Fixed keeps the automatic basis without growing or shrinking.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-flex" }
       },
       "gap": { "renderedAs": { "kind": "attribute", "name": "data-dn-gap" } },
+      "height": {
+        "description": "Fills a parent with a definite height. Caller CSS can override it.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-view-height" }
+      },
       "hoverVisibility": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-reveal-target" }
       },
@@ -1793,6 +1797,18 @@
       "orientation": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
       },
+      "overflow": {
+        "description": "Controls clipping and native scrolling on the View itself. Omit to leave overflow to CSS. The scroll prop independently adds a ScrollArea around children.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-view-overflow" }
+      },
+      "overflowX": {
+        "description": "Overrides the View's overflow setting on the horizontal axis using native CSS.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-view-overflow-x" }
+      },
+      "overflowY": {
+        "description": "Overrides the View's overflow setting on the vertical axis using native CSS.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-view-overflow-y" }
+      },
       "padding": {
         "description": "Uses a size- and theme-derived inset by default. Set false to remove it, or sm, md, or lg for fixed insets of 0.5rem, 0.75rem, or 1rem.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
@@ -1800,6 +1816,9 @@
       "radius": {
         "description": "Rounds the surface using a theme radius. Omit to leave the radius alone.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
+      },
+      "rows": {
+        "description": "Sets an optional list of automatic, fill, or intrinsic grid rows. Caller CSS can override the track list."
       },
       "width": {
         "description": "Uses automatic width when set to auto. By default View fills the available width. Caller inline styles can override either setting."
@@ -1841,10 +1860,14 @@
         "emphasis": ["renderedAs"],
         "flex": ["renderedAs"],
         "gap": ["renderedAs"],
+        "height": ["renderedAs"],
         "hoverVisibility": ["renderedAs"],
         "justify": ["renderedAs"],
         "layout": ["renderedAs"],
         "orientation": ["renderedAs"],
+        "overflow": ["renderedAs"],
+        "overflowX": ["renderedAs"],
+        "overflowY": ["renderedAs"],
         "padding": ["renderedAs"],
         "radius": ["renderedAs"],
         "wrap": ["renderedAs"]

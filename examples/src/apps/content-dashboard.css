@@ -1,12 +1,3 @@
-.content-dashboard-shell {
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  overflow-x: auto;
-}
-
-.content-dashboard-top-bar {
-  border-bottom: 1px solid var(--dn-color-border);
-}
-
 .content-dashboard-article-sidebar {
   grid-template-rows: auto 1fr;
   min-width: 12rem;
@@ -44,11 +35,6 @@
   border-bottom: 1px solid var(--dn-color-border);
 }
 
-.content-dashboard-header-actions {
-  grid-template-columns: auto auto auto;
-  margin-left: auto;
-}
-
 .content-dashboard-form {
   padding: 1rem;
 }
@@ -74,7 +60,6 @@
 }
 
 .content-dashboard-preview-panel {
-  grid-template-rows: auto minmax(0, 1fr);
   min-width: 23rem;
   min-height: 0;
 }

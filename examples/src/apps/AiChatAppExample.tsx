@@ -219,15 +219,23 @@ export default function AiChatAppExample() {
     useExamplePaneSizes("ai-chat-app");
   const controlsId = useId();
   const [environment, setEnvironment] = useState("local");
+  const [branch, setBranch] = useState("main");
+  const [model, setModel] = useState("claude-sonnet-5-5");
+  const [messageDraft, setMessageDraft] = useState(
+    "Turn this into a launch checklist",
+  );
 
   return (
     <View
-      className="example-app-root ai-chat-shell"
+      rows={["fill"]}
+      overflowX="auto"
+      className="example-app-root"
       layout="grid"
       depth={0}
       border="border"
       gap="none"
       padding={false}
+      // eslint-disable-next-line examples/no-raw-styles -- Apply saved chat and notebook widths while both panes keep their minimum sizes.
       style={{
         gridTemplateColumns: exampleWorkspaceColumns(
           { minRem: 12, defaultRem: 15, width: sidebar },
@@ -237,6 +245,7 @@ export default function AiChatAppExample() {
       }}
       aria-label="AI chat example"
     >
+      {/* eslint-disable-next-line examples/no-layout-html-elements -- The chat navigation is a native complementary landmark. */}
       <aside
         id={sidebarId}
         aria-label="Chat sidebar"
@@ -247,6 +256,8 @@ export default function AiChatAppExample() {
           depth={-1}
           layout="grid"
           border="border"
+          height="full"
+          rows={["auto", "fill", "auto"]}
           className="ai-chat-sidebar-content"
         >
           <View
@@ -299,7 +310,12 @@ export default function AiChatAppExample() {
                       id: chat,
                       kind: "action" as const,
                       label: chat,
-                      childrenStart: <div className="ai-chat-item-indent" />,
+                      childrenStart: (
+                        <span
+                          aria-hidden="true"
+                          className="ai-chat-item-indent"
+                        />
+                      ),
                     })),
                   ]}
                 />
@@ -344,6 +360,7 @@ export default function AiChatAppExample() {
         layout="grid"
         padding={false}
         gap="none"
+        rows={["auto", "fill"]}
         className="ai-chat-panel"
       >
         <View border="none" depth={0} padding={false}>
@@ -434,7 +451,13 @@ export default function AiChatAppExample() {
             </View>
           </View>
         </View>
-        <div className="ai-chat-body">
+        <View
+          className="ai-chat-body"
+          width="auto"
+          height="full"
+          padding={false}
+          gap="none"
+        >
           <View
             border="none"
             depth={0}
@@ -442,6 +465,7 @@ export default function AiChatAppExample() {
             padding={false}
             scrollAnchor="bottom"
             showReturnToBottom
+            height="full"
             className="ai-chat-messages"
           >
             <View
@@ -507,7 +531,8 @@ export default function AiChatAppExample() {
             >
               <ChatInput
                 aria-label="Message"
-                defaultValue="Turn this into a launch checklist"
+                value={messageDraft}
+                onChange={(event) => setMessageDraft(event.target.value)}
                 emphasis="secondary"
                 submitEmphasis="primary"
                 size="sm"
@@ -571,7 +596,10 @@ export default function AiChatAppExample() {
                     </Text>
                     <Select
                       aria-labelledby={`${controlsId}-branch`}
-                      defaultValue="main"
+                      value={branch}
+                      onValueChange={(value) => {
+                        if (typeof value === "string") setBranch(value);
+                      }}
                       appearance="ghost"
                       emphasis="tertiary"
                       size="sm"
@@ -616,7 +644,10 @@ export default function AiChatAppExample() {
                     </Text>
                     <Select
                       aria-labelledby={`${controlsId}-model`}
-                      defaultValue="claude-sonnet-5-5"
+                      value={model}
+                      onValueChange={(value) => {
+                        if (typeof value === "string") setModel(value);
+                      }}
                       appearance="ghost"
                       emphasis="tertiary"
                       size="sm"
@@ -659,7 +690,7 @@ export default function AiChatAppExample() {
               />
             </form>
           </Fade>
-        </div>
+        </View>
       </View>
       <ExampleResizeRail
         label="Resize notebook preview"
@@ -670,6 +701,7 @@ export default function AiChatAppExample() {
         otherMinRem={20}
         onResize={(width) => setPaneSize("notebook", width)}
       />
+      {/* eslint-disable-next-line examples/no-layout-html-elements -- The notebook is a native complementary landmark. */}
       <aside
         id={notebookId}
         aria-label="Notebook preview"
@@ -681,6 +713,7 @@ export default function AiChatAppExample() {
           depth={-1}
           orientation="vertical"
           padding={false}
+          height="full"
           className="ai-chat-notebook-panel"
         >
           <View
@@ -712,13 +745,7 @@ export default function AiChatAppExample() {
               <Plus aria-hidden="true" size={16} />
             </Button>
           </View>
-          <View
-            border="none"
-            depth={0}
-            scroll
-            padding={false}
-            className="ai-chat-notebook-preview"
-          >
+          <View border="none" depth={0} scroll padding={false} flex="grow">
             <Content
               as="article"
               size="sm"

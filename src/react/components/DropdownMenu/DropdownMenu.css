@@ -5,9 +5,12 @@
   gap: calc(var(--dn-size-current-gap) * 0.35);
   min-width: min(
     calc(var(--dn-size-current-height) * 6),
+    /* stylelint-disable-next-line density/no-rogue-tokens -- Base UI measures the width available to the menu. */
     var(--available-width)
   );
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Keep the menu within Base UI's measured width. */
   max-width: var(--available-width);
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Keep the menu within Base UI's measured height. */
   max-height: var(--available-height);
   overflow-y: auto;
   overscroll-behavior: contain;

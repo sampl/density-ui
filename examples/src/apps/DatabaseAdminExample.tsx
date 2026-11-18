@@ -286,6 +286,7 @@ function DatabaseContextBar() {
   ];
 
   return (
+    // eslint-disable-next-line examples/no-layout-html-elements -- The breadcrumb bar is the example's native banner.
     <header className="database-admin-top-bar">
       <View
         orientation="horizontal"
@@ -356,6 +357,9 @@ export default function DatabaseAdminExample() {
     "app",
   ]);
   const [selectedId, setSelectedId] = useState<string | undefined>("customers");
+  const [sourceTable, setSourceTable] = useState("customers");
+  const [filterColumn, setFilterColumn] = useState("status");
+  const [filterValue, setFilterValue] = useState("active");
   const [customer, setCustomer] = useState(initialCustomer);
   const [draft, setDraft] = useState(initialCustomer);
 
@@ -366,6 +370,8 @@ export default function DatabaseAdminExample() {
   // Keep native main/aside landmarks and form semantics alongside layout components.
   return (
     <View
+      rows={["auto", "fill"]}
+      overflow="hidden"
       className="example-app-root database-admin-shell"
       layout="grid"
       depth={0}
@@ -378,6 +384,7 @@ export default function DatabaseAdminExample() {
         padding={true}
         role="navigation"
         size="sm"
+        overflow="auto"
         className="database-admin-global-navigation"
         orientation="vertical"
         align="center"
@@ -417,7 +424,9 @@ export default function DatabaseAdminExample() {
         layout="grid"
         padding={false}
         gap="none"
+        overflowX="auto"
         className="database-admin-workspace"
+        // eslint-disable-next-line examples/no-raw-styles -- Apply saved schema and inspector widths to the constrained workspace grid.
         style={{
           gridTemplateColumns: exampleWorkspaceColumns(
             {
@@ -441,6 +450,8 @@ export default function DatabaseAdminExample() {
           depth={-1}
           padding={false}
           role="complementary"
+          rows={["fill", "auto"]}
+          overflow="hidden"
           className="database-admin-sidebar"
         >
           <ScrollArea>
@@ -500,8 +511,10 @@ export default function DatabaseAdminExample() {
           onResize={(width) => setPaneSize("schema", width)}
         />
 
+        {/* eslint-disable-next-line examples/no-layout-html-elements -- The query and customer results share the native main landmark. */}
         <main
           className="database-admin-main-area"
+          // eslint-disable-next-line examples/no-raw-styles -- Apply the saved results height to the grid's bottom row.
           style={
             resultsHeight === undefined
               ? undefined
@@ -514,13 +527,16 @@ export default function DatabaseAdminExample() {
             depth={0}
             border="border"
             padding={true}
+            overflowX="hidden"
+            overflowY="auto"
             className="database-admin-query-panel"
           >
             <View
               layout="grid"
               padding={false}
               gap="none"
-              className="database-admin-query-builder"
+              rows={["auto", "fill"]}
+              height="full"
             >
               <View padding={false}>
                 <Tabs
@@ -552,7 +568,11 @@ export default function DatabaseAdminExample() {
                           <QueryRow label="FROM">
                             <Select
                               aria-label="Source table"
-                              defaultValue="customers"
+                              value={sourceTable}
+                              onValueChange={(value) => {
+                                if (typeof value === "string")
+                                  setSourceTable(value);
+                              }}
                               appearance="filled"
                               emphasis="secondary"
                               items={[
@@ -575,7 +595,11 @@ export default function DatabaseAdminExample() {
                             >
                               <Select
                                 aria-label="Filter column"
-                                defaultValue="status"
+                                value={filterColumn}
+                                onValueChange={(value) => {
+                                  if (typeof value === "string")
+                                    setFilterColumn(value);
+                                }}
                                 appearance="filled"
                                 emphasis="secondary"
                                 items={[
@@ -595,7 +619,11 @@ export default function DatabaseAdminExample() {
                               </Button>
                               <Select
                                 aria-label="Filter value"
-                                defaultValue="active"
+                                value={filterValue}
+                                onValueChange={(value) => {
+                                  if (typeof value === "string")
+                                    setFilterValue(value);
+                                }}
                                 appearance="filled"
                                 emphasis="secondary"
                                 items={[
@@ -704,6 +732,7 @@ export default function DatabaseAdminExample() {
             depth={0}
             border="border"
             padding={true}
+            overflow="hidden"
             className="database-admin-table-panel"
           >
             <View
@@ -761,6 +790,7 @@ export default function DatabaseAdminExample() {
           onResize={(width) => setPaneSize("inspector", width)}
         />
 
+        {/* eslint-disable-next-line examples/no-layout-html-elements -- The row editor is a native complementary landmark. */}
         <aside
           id={inspectorId}
           aria-label="Row details"
@@ -771,7 +801,9 @@ export default function DatabaseAdminExample() {
             border="none"
             depth={0}
             size="sm"
-            className="database-admin-inspector-panel"
+            columns={["fill", "auto"]}
+            rows={["auto", "fill"]}
+            height="full"
           >
             <Close
               className="database-admin-inspector-close"

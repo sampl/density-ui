@@ -1,6 +1,5 @@
 .design-example-shell {
   container-type: inline-size;
-  overflow: auto;
 }
 .design-example-workspace {
   --design-properties-track: clamp(
@@ -19,15 +18,6 @@
   grid-template-rows: minmax(24rem, 1fr);
   flex: 1;
   min-block-size: 24rem;
-}
-.design-example-sidebar {
-  overflow: auto;
-}
-.design-example-export-row {
-  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
-}
-.design-example-file-header {
-  grid-template-columns: auto minmax(0, 1fr) auto;
 }
 .design-example-layers {
   flex: 1;

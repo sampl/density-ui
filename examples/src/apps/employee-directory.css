@@ -1,15 +1,9 @@
 .employee-directory {
   container: employee-directory / inline-size;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr);
   position: relative;
-  overflow: auto;
 }
 .employee-directory-top-bar {
   grid-column: 1 / -1;
-}
-.employee-directory-top-actions {
-  max-width: max-content;
 }
 .employee-directory-workspace {
   grid-template-columns:
@@ -19,9 +13,6 @@
       var(--employee-profile-width, calc((100% - 1px) / 3)),
       calc(100% - 26rem - 1px)
     );
-}
-.employee-directory-list {
-  grid-template-rows: auto minmax(0, 1fr);
 }
 .employee-directory-table {
   height: 100%;
@@ -33,10 +24,6 @@
   inset-inline-end: var(--dn-size-current-gap);
   max-width: min(24rem, calc(100% - var(--dn-size-current-gap) * 2));
   z-index: 3;
-}
-.employee-directory-profile {
-  display: flex;
-  overflow: hidden;
 }
 .employee-directory-profile-scroll {
   flex: 1;
@@ -90,11 +77,9 @@
 }
 
 .employee-directory-list-toolbar {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 1rem;
   height: calc(var(--dn-size-current-height) + var(--dn-size-current-gap) * 2);
   padding-inline-end: var(--dn-size-current-gap);
-  flex: none;
 }
 .employee-directory-list-toolbar > :first-child,
 .employee-directory-selection-scroll {

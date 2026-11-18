@@ -1,27 +1,10 @@
-.ide-shell-layout {
-  grid-template-rows: minmax(0, 1fr) auto;
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
 .ide-toolbar-search {
   width: min(26rem, 100%);
-}
-
-.ide-workspace {
-  overflow-x: auto;
-}
-
-.ide-sidebar-layout {
-  grid-template-rows: minmax(0, 1fr);
-  flex: 1 1 auto;
-  min-height: 0;
 }
 
 .ide-sidebar {
   min-width: 12rem;
   min-height: 0;
-  overflow: hidden;
 }
 
 .ide-global-navigation {
@@ -50,30 +33,17 @@
   overflow-y: auto;
 }
 
-.ide-editor-pane {
-  grid-template-rows: auto auto minmax(0, 1fr);
-}
-
-.ide-editor-tabs-bar {
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-
 .ide-tab-actions {
-  flex: 0 0 auto;
   padding: 0 0.5rem;
 }
 
 .ide-editor {
   margin: 0;
   padding: 1rem;
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Use the editor specimen's fixed base text color. */
   color: #d7dde8;
   font-family: var(--font-mono, monospace);
   line-height: 1.6;
-}
-
-/* ScrollArea needs a shrinkable parent to remain bounded by the editor grid row. */
-.ide-editor-scroll-panel {
-  overflow: hidden;
 }
 
 .ide-scroll-area {
@@ -95,78 +65,62 @@
   user-select: none;
 }
 
-.ide-terminal-panel {
-  grid-template-rows: auto minmax(0, 1fr);
-  overflow: hidden;
-}
-
 .ide-terminal-toolbar {
-  grid-template-columns: minmax(0, 1fr) auto;
   min-width: 0;
-}
-
-.ide-terminal-tab-actions {
-  flex: 0 0 auto;
 }
 
 .ide-terminal {
   margin: 0;
   padding: 0.75rem;
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Match the editor specimen's fixed base text color. */
   color: #d7dde8;
   font-family: var(--font-mono, monospace);
   line-height: 1.5;
 }
 
-/* The terminal shares the editor's bounded-scroll pattern below its fixed toolbar. */
-.ide-terminal-scroll-panel {
-  overflow: hidden;
-}
-
 .ide-code-keyword {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Keep keywords distinct in the specimen's syntax palette. */
   color: #ff5f7a;
 }
 
 .ide-code-identifier {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Keep identifiers distinct in the specimen's syntax palette. */
   color: #9b7cff;
 }
 
 .ide-code-tag {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Use the specimen's fixed color for markup tags. */
   color: #4ea1ff;
 }
 
 .ide-code-attribute {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Use the specimen's fixed color for markup attributes. */
   color: #b58cff;
 }
 
 .ide-code-string {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Use the specimen's fixed color for string literals. */
   color: #7cc7ff;
 }
 
 .ide-code-prompt {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Keep the terminal prompt's fixed syntax color. */
   color: #b58cff;
 }
 
 .ide-code-flag {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Keep command flags distinct in the specimen's terminal palette. */
   color: #4ea1ff;
 }
 
 .ide-code-success {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the terminal specimen's fixed successful-output color. */
   color: #7bd88f;
-}
-
-.ide-agent-sidebar-layout {
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  flex: 1 1 auto;
-  min-height: 0;
 }
 
 .ide-agent-sidebar {
   min-width: 14rem;
   min-height: 0;
-}
-
-.ide-agent-transcript {
-  overflow: auto;
 }
 
 .ide-agent-composer {

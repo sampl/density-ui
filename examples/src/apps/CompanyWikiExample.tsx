@@ -156,12 +156,16 @@ export default function CompanyWikiExample() {
       padding={false}
     >
       <View
+        // eslint-disable-next-line examples/no-raw-styles -- Pass the saved sidebar width to the responsive workspace grid.
         style={
           {
             "--wiki-sidebar-width":
               sidebar === undefined ? undefined : `${sidebar}px`,
           } as CSSProperties
         }
+        rows={["fill"]}
+        overflow="auto"
+        flex="grow"
         className="company-wiki-workspace"
         layout="grid"
         gap="none"
@@ -204,7 +208,13 @@ export default function CompanyWikiExample() {
                 size="sm"
                 value="company"
               />
-              <span className="company-wiki-sidebar-actions">
+              <View
+                flex="fixed"
+                gap="none"
+                orientation="horizontal"
+                padding={false}
+                width="auto"
+              >
                 <Button
                   aria-label="Toggle sidebar"
                   appearance="ghost"
@@ -229,7 +239,7 @@ export default function CompanyWikiExample() {
                     size="2xs"
                   />
                 </Button>
-              </span>
+              </View>
             </View>
             <Input
               type="search"
@@ -240,13 +250,7 @@ export default function CompanyWikiExample() {
               readOnly
             />
           </View>
-          <View
-            border="none"
-            className="company-wiki-sidebar-pages"
-            depth={-1}
-            padding={false}
-            scroll
-          >
+          <View border="none" flex="grow" depth={-1} padding={false} scroll>
             <View gap="lg">
               <View
                 role="group"
@@ -318,7 +322,13 @@ export default function CompanyWikiExample() {
                 size="sm"
                 src={examplePortraits[0].src}
               />
-              <span className="company-wiki-sidebar-actions">
+              <View
+                flex="fixed"
+                gap="none"
+                orientation="horizontal"
+                padding={false}
+                width="auto"
+              >
                 <Button
                   aria-label="Calendar"
                   appearance="ghost"
@@ -343,7 +353,7 @@ export default function CompanyWikiExample() {
                 >
                   <Settings aria-hidden="true" size={16} />
                 </Button>
-              </span>
+              </View>
             </View>
           </View>
         </View>

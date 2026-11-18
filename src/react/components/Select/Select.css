@@ -5,6 +5,7 @@
  */
 
 .dn-base-ui-select-popup {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Base UI measures the Select trigger width. */
   min-width: var(--anchor-width);
   max-width: min(24rem, calc(100vw - 2rem));
   padding: calc(
@@ -13,6 +14,7 @@
   color: var(--dn-color-text);
   background: var(--dn-color-surface);
   font-family: var(--dn-font-family);
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Base UI measures the space available for the popup. */
   max-height: min(20rem, calc(100vh - 2rem), var(--available-height));
   overflow-y: auto;
   overscroll-behavior: contain;

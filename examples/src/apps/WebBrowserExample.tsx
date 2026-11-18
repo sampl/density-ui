@@ -339,6 +339,7 @@ export default function WebBrowserExample() {
             aria-label="Favorites"
             role="group"
             className="web-browser-favorites"
+            columns={["fill", "fill", "fill", "fill", "fill"]}
             layout="grid"
             padding={false}
             gap="sm"

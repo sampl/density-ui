@@ -1,6 +1,5 @@
 .transit-shell {
   container-type: inline-size;
-  overflow: clip;
 }
 .transit-shell > * {
   min-inline-size: 0;
@@ -37,7 +36,6 @@
       var(--transit-alerts-width, min(20rem, 35%)),
       calc(100% - 18rem - 1px)
     );
-  grid-template-rows: minmax(0, 1fr);
 }
 .transit-workspace > * {
   min-inline-size: 0;
@@ -103,36 +101,47 @@
 /* Fixed route identity colors from MTA Colors 3uhz-sej2, verified 2026-11-05.
    Keep these independent of theme health/chart colors across every route appearance. */
 .transit-line-red {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official red route color. */
   --transit-route-color: #d82233;
 }
 .transit-line-green {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official green route color. */
   --transit-route-color: #009952;
 }
 .transit-line-purple {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official purple route color. */
   --transit-route-color: #9a38a1;
 }
 .transit-line-blue {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official blue route color. */
   --transit-route-color: #0062cf;
 }
 .transit-line-orange {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official orange route color. */
   --transit-route-color: #eb6800;
 }
 .transit-line-yellow {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official yellow route color. */
   --transit-route-color: #f6bc26;
 }
 .transit-line-light-green {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official light green route color. */
   --transit-route-color: #799534;
 }
 .transit-line-brown {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official brown route color. */
   --transit-route-color: #8e5c33;
 }
 .transit-line-gray {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official gray route color. */
   --transit-route-color: #7c858c;
 }
 .transit-line-teal {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official teal route color. */
   --transit-route-color: #008eb7;
 }
 .transit-line-sir {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official Staten Island Railway route color. */
   --transit-route-color: #08179c;
 }
 .transit-track,

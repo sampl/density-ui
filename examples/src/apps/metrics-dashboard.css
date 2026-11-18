@@ -1,19 +1,9 @@
-.metrics-dashboard-shell {
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  overflow: clip;
-}
-
-.metrics-dashboard-top-bar {
-  border-bottom: 1px solid var(--dn-color-border);
-}
-
 .metrics-dashboard-controls {
   grid-template-columns: 13rem auto auto auto auto auto;
   padding-right: 0.5rem;
 }
 
 .metrics-dashboard-main {
-  grid-template-rows: auto minmax(0, 1fr) auto;
   min-width: 48rem;
   min-height: 0;
 }
@@ -24,7 +14,6 @@
 
 .metrics-dashboard-chart-grid {
   grid-template-columns: minmax(0, 2fr) minmax(14rem, 0.72fr);
-  grid-template-rows: auto minmax(0, 1fr);
 }
 
 .metrics-dashboard-left-column-panel {

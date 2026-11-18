@@ -15,7 +15,7 @@ import {
 import { Download, Globe, Plus } from "lucide-react";
 import { ExampleResizeRail } from "./ExampleResizeRail";
 import { useExamplePaneSizes } from "./useExamplePaneSizes";
-import { useId } from "react";
+import { useId, useState } from "react";
 import "./example-app-root.css";
 import "./content-dashboard.css";
 
@@ -147,6 +147,15 @@ const contentTabs = [
 export default function ContentDashboardExample() {
   const articlesId = useId();
   const previewId = useId();
+  const [fieldValues, setFieldValues] = useState(() =>
+    Object.fromEntries(fields.map(({ label, value }) => [label, value])),
+  );
+  const [subtitle, setSubtitle] = useState(
+    "A compact refresh to help teams publish sharper launch content without leaving the CMS.",
+  );
+  const [body, setBody] = useState(
+    "The homepage refresh tightens the story around dense, professional tools for product teams.\n\nThis draft updates the lead section, reorganizes proof points, and adds a clearer path from examples into documentation.",
+  );
   const [{ articles: articlesWidth, preview }, setPaneSize] =
     useExamplePaneSizes("content-dashboard-cms");
   // Native landmarks and the file label keep their semantic tags; layout components render div elements.
@@ -154,14 +163,17 @@ export default function ContentDashboardExample() {
     <View
       aria-label="Content dashboard CMS example"
       role="region"
-      className="example-app-root content-dashboard-shell"
+      rows={["auto", "fill", "auto"]}
+      overflowX="auto"
+      className="example-app-root"
       layout="grid"
       depth={0}
       border="border"
       gap="none"
       padding={false}
     >
-      <header className="content-dashboard-top-bar">
+      {/* eslint-disable-next-line examples/no-layout-html-elements -- Keep the content toolbar inside the dashboard's native page header. */}
+      <header>
         <View
           aria-label="Content toolbar"
           role="group"
@@ -170,7 +182,7 @@ export default function ContentDashboardExample() {
           orientation="horizontal"
           align="center"
           justify="between"
-          border="none"
+          border="block-end"
           gap="xl"
         >
           <Navigation
@@ -201,6 +213,7 @@ export default function ContentDashboardExample() {
         padding={false}
         gap="none"
         className="content-dashboard-workspace"
+        // eslint-disable-next-line examples/no-raw-styles -- Apply both saved pane widths without changing the editor's minimum track.
         style={{
           gridTemplateColumns: workspaceColumns(articlesWidth, preview),
         }}
@@ -216,6 +229,7 @@ export default function ContentDashboardExample() {
           gap="none"
           padding={false}
         >
+          {/* eslint-disable-next-line examples/no-layout-html-elements -- The article controls form the native header of the sidebar. */}
           <header className="content-dashboard-article-sidebar-header">
             <View layout="grid" gap="xl" padding={false}>
               <View
@@ -224,7 +238,7 @@ export default function ContentDashboardExample() {
                 orientation="horizontal"
                 padding={false}
               >
-                <View border="none" depth={0} padding={false} flex="fill">
+                <View border="none" padding={false} flex="fill">
                   <Input
                     aria-label="Search articles"
                     emphasis="secondary"
@@ -275,7 +289,9 @@ export default function ContentDashboardExample() {
           otherMinRem={20}
           onResize={(width) => setPaneSize("articles", width)}
         />
+        {/* eslint-disable-next-line examples/no-layout-html-elements -- The article editor is the dashboard's native main landmark. */}
         <main className="content-dashboard-main">
+          {/* eslint-disable-next-line examples/no-layout-html-elements -- The edit actions belong to the editor's native section header. */}
           <header className="content-dashboard-editor-header">
             <Text as="strong" size="sm">
               Edit article
@@ -285,7 +301,7 @@ export default function ContentDashboardExample() {
               gap="xl"
               padding={false}
               width="auto"
-              className="content-dashboard-header-actions"
+              columns={["auto", "auto", "auto"]}
             >
               <Button type="button">Cancel</Button>
               <Button type="button" emphasis="primary">
@@ -307,20 +323,29 @@ export default function ContentDashboardExample() {
                   <Input
                     key={field.label}
                     label={field.label}
-                    defaultValue={field.value}
+                    value={fieldValues[field.label]}
+                    onChange={(event) => {
+                      const { value } = event.target;
+                      setFieldValues((current) => ({
+                        ...current,
+                        [field.label]: value,
+                      }));
+                    }}
                     size="md"
                   />
                 ))}
                 <Textarea
                   label="Subtitle"
                   size="md"
-                  defaultValue="A compact refresh to help teams publish sharper launch content without leaving the CMS."
+                  value={subtitle}
+                  onChange={(event) => setSubtitle(event.target.value)}
                   className="content-dashboard-short-text-area"
                 />
                 <Textarea
                   label="Body"
                   size="md"
-                  defaultValue={`The homepage refresh tightens the story around dense, professional tools for product teams.\n\nThis draft updates the lead section, reorganizes proof points, and adds a clearer path from examples into documentation.`}
+                  value={body}
+                  onChange={(event) => setBody(event.target.value)}
                   className="content-dashboard-body-text-area"
                 />
                 <label className="content-dashboard-thumbnail-field">
@@ -349,6 +374,7 @@ export default function ContentDashboardExample() {
         <View
           layout="grid"
           border="none"
+          rows={["auto", "fill"]}
           className="content-dashboard-preview-panel"
           id={previewId}
           aria-label="Article preview"
@@ -356,6 +382,7 @@ export default function ContentDashboardExample() {
           depth={1}
           padding={false}
         >
+          {/* eslint-disable-next-line examples/no-layout-html-elements -- Keep the preview title in its native section header. */}
           <header className="content-dashboard-preview-header">
             <Text as="strong" size="sm">
               Preview

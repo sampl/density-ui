@@ -1041,6 +1041,9 @@ export default function EmployeeDirectoryExample() {
     <View
       role="region"
       aria-label="Employee directory example"
+      columns={["auto", "fill"]}
+      rows={["auto", "fill"]}
+      overflow="auto"
       className="example-app-root employee-directory"
       layout="grid"
       depth={0}
@@ -1058,7 +1061,7 @@ export default function EmployeeDirectoryExample() {
       >
         <Text title>Employee directory</Text>
         <View
-          className="employee-directory-top-actions"
+          width="auto"
           orientation="horizontal"
           align="center"
           gap="md"
@@ -1176,6 +1179,7 @@ export default function EmployeeDirectoryExample() {
         </Button>
       </View>
       <View
+        // eslint-disable-next-line examples/no-raw-styles -- Apply the saved profile width while retaining the narrow layout's stacked panels.
         style={
           {
             "--employee-profile-width":
@@ -1187,13 +1191,10 @@ export default function EmployeeDirectoryExample() {
         depth={0}
         gap="none"
       >
-        <View
-          className="employee-directory-list"
-          layout="grid"
-          padding={false}
-          gap="lg"
-        >
+        <View rows={["auto", "fill"]} layout="grid" padding={false} gap="lg">
           <View
+            columns={["fill", "fill"]}
+            flex="fixed"
             className="employee-directory-list-toolbar"
             aria-label="Employee list controls"
             padding={false}
@@ -1291,6 +1292,7 @@ export default function EmployeeDirectoryExample() {
           role="complementary"
           id={profileId}
           aria-label="Employee profile"
+          overflow="hidden"
           className="employee-directory-profile"
           depth={1}
           padding={false}

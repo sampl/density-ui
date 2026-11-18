@@ -333,6 +333,7 @@ function DriveControls() {
           size="lg"
           flex="fixed"
           className="mars-direction-pad"
+          columns={["auto", "auto", "auto"]}
           layout="grid"
         >
           <Button square aria-label="Drive forward" emphasis="secondary">
@@ -625,6 +626,7 @@ export default function MarsRoverExample() {
       gap="none"
       size="sm"
       className="example-app-root mars-shell"
+      overflow="auto"
     >
       <View
         orientation="horizontal"
@@ -634,6 +636,7 @@ export default function MarsRoverExample() {
         border="block-end"
         flex="fixed"
         className="mars-topbar"
+        overflowX="auto"
       >
         <View orientation="horizontal" align="center" padding={false} gap="sm">
           <img src={nasaLogo} alt="NASA" className="mars-nasa-logo" />
@@ -666,7 +669,10 @@ export default function MarsRoverExample() {
         padding={false}
         gap="none"
         className="mars-workspace"
+        rows={["fill"]}
+        flex="grow"
         layout="grid"
+        // eslint-disable-next-line examples/no-raw-styles -- Pass the saved route sidebar width to the rover workspace grid.
         style={
           {
             "--mars-sidebar-width":
@@ -856,6 +862,7 @@ export default function MarsRoverExample() {
           padding={false}
           gap="none"
           className="mars-right-sidebar"
+          overflow="auto"
         >
           <RoutePlan />
           <Separator />
@@ -897,6 +904,7 @@ export default function MarsRoverExample() {
         emphasis="tertiary"
         flex="fixed"
         className="mars-footer"
+        overflowX="auto"
       >
         <View
           role="group"
@@ -914,7 +922,7 @@ export default function MarsRoverExample() {
             padding={false}
             gap="sm"
             flex="fixed"
-            className="mars-status-group"
+            width="auto"
           >
             <View
               orientation="horizontal"
@@ -922,7 +930,7 @@ export default function MarsRoverExample() {
               padding={false}
               gap="xs"
               flex="fixed"
-              className="mars-status-item"
+              width="auto"
             >
               <ShieldCheck size={12} />
               <Text>All subsystems nominal</Text>
@@ -933,7 +941,7 @@ export default function MarsRoverExample() {
               padding={false}
               gap="xs"
               flex="fixed"
-              className="mars-status-item"
+              width="auto"
             >
               <Satellite size={12} />
               <Text>Orbiter relay · 2.1 Mbps</Text>
@@ -944,7 +952,7 @@ export default function MarsRoverExample() {
               padding={false}
               gap="xs"
               flex="fixed"
-              className="mars-status-item"
+              width="auto"
             >
               <Radio size={12} />
               <Text>Earth delay 12m 24s</Text>
@@ -956,7 +964,7 @@ export default function MarsRoverExample() {
             padding={false}
             gap="xs"
             flex="fixed"
-            className="mars-status-group"
+            width="auto"
           >
             <Text>Static mission showcase · NASA/JPL-Caltech/MSSS</Text>
             <ChevronRight size={12} />

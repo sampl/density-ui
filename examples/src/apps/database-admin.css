@@ -6,8 +6,6 @@
 .database-admin-shell {
   grid-template-areas: "rail header" "rail workspace";
   grid-template-columns: 3rem minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr);
-  overflow: hidden;
 }
 
 .database-admin-top-bar {
@@ -18,19 +16,15 @@
 
 .database-admin-workspace {
   grid-area: workspace;
-  overflow-x: auto;
 }
 
 .database-admin-global-navigation {
   border-right: 1px solid var(--dn-color-border);
   grid-area: rail;
-  overflow: auto;
 }
 
 .database-admin-sidebar {
-  grid-template-rows: minmax(0, 1fr) auto;
   min-width: 12rem;
-  overflow: hidden;
 }
 
 .database-admin-schema-tree {
@@ -38,6 +32,7 @@
 }
 
 .database-admin-recent-query-dot {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Keep the sample query's recent-activity marker blue across themes. */
   background-color: #3b82f6;
 }
 
@@ -53,14 +48,7 @@
 }
 
 .database-admin-query-panel {
-  overflow-x: hidden;
-  overflow-y: auto;
   padding-block: 0;
-}
-
-.database-admin-query-builder {
-  grid-template-rows: auto minmax(0, 1fr);
-  height: 100%;
 }
 
 .database-admin-query-body {
@@ -108,7 +96,6 @@
 
 .database-admin-table-panel {
   max-height: 100%;
-  overflow: hidden;
 }
 
 .database-admin-panel-title {
@@ -126,12 +113,6 @@
 .database-admin-record-inspector {
   min-width: 14rem;
   overflow: hidden;
-}
-
-.database-admin-inspector-panel {
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: auto minmax(0, 1fr);
-  height: 100%;
 }
 
 .database-admin-inspector-header {

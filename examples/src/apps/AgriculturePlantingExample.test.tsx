@@ -221,6 +221,7 @@ test("Rx opens the prescription panel and keeps the product, zone, and rates tog
   render(<AgriculturePlantingExample />);
   const tablist = screen.getByRole("tablist", { name: "Planting sidebar" });
   expect(tablist.getAttribute("data-dn-tabs-style")).toBe("button");
+  expect(tablist.hasAttribute("data-dn-padding")).toBe(false);
   const tabs = within(tablist);
   const planting = tabs.getByRole("tab", { name: "Planting" });
   const rx = tabs.getByRole("tab", { name: "Rx" });

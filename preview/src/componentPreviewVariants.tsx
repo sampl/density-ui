@@ -480,12 +480,10 @@ export function getComponentPreviewVariantRows(
   if (id === "zoom")
     rows.push({
       label: "slider",
+      demonstrates: ["sliderProps"],
       values: [
         { label: "Buttons only", props: { slider: false } },
-        {
-          label: "With slider",
-          props: { slider: true, sliderProps: { defaultValue: 50 } },
-        },
+        { label: "With slider", props: { slider: true } },
       ],
     });
   if (id === "empty-state" || id === "error-state")

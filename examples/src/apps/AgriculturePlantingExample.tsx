@@ -550,7 +550,7 @@ function PlantingSidebar() {
         onValueChange={setActiveTab}
         tabStyle="button"
         size="xl"
-        padding={false}
+        padding
         gap="none"
         className="planting-readings-tabs"
         items={[
@@ -599,6 +599,7 @@ export default function AgriculturePlantingExample() {
       padding={false}
       gap="none"
       size="lg"
+      overflow="auto"
       className="example-app-root planting-shell"
     >
       <View
@@ -674,6 +675,7 @@ export default function AgriculturePlantingExample() {
         depth={0}
         padding={false}
         gap="2xs"
+        rows={["fill"]}
         className="planting-workspace"
       >
         <View

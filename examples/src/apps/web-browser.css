@@ -1,6 +1,5 @@
 .dn-base-ui-window.web-browser {
   container-type: inline-size;
-  flex-direction: column;
 }
 
 .web-browser .dn-base-ui-window-body {
@@ -103,10 +102,6 @@
 
 .web-browser-site-design > rect {
   fill: var(--dn-color-yellow);
-}
-
-.web-browser .web-browser-favorites {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .web-browser .web-browser-shortcut {

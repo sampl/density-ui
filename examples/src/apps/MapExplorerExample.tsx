@@ -103,6 +103,8 @@ export default function MapExplorerExample() {
       gap="none"
       layout="grid"
       className="example-app-root map-example-shell"
+      overflow="auto"
+      // eslint-disable-next-line examples/no-raw-styles -- Apply the stored sidebar width to the map's saved places grid.
       style={
         {
           "--map-saved-places-track":
@@ -119,7 +121,7 @@ export default function MapExplorerExample() {
         aria-label="Saved places"
         depth={0}
         gap="xl"
-        className="map-example-sidebar"
+        overflow="auto"
       >
         <View
           orientation="horizontal"

@@ -149,6 +149,40 @@ test("Stylelint rejects unknown and non-Density custom properties", async () => 
   assert.match(result.report, /--dn-missing/);
 });
 
+test("Stylelint allows component properties only where explicitly configured", async () => {
+  const code = `
+    .chart {
+      --dn-chart-color: red;
+      color: var(--dn-chart-color);
+      height: var(--dn-unknown-height);
+    }
+  `;
+  const lintComponent = async (codeFilename) => {
+    const result = await stylelint.lint({ code, codeFilename });
+    return result.results[0].warnings.map((warning) => warning.text);
+  };
+
+  const chartWarnings = await lintComponent(
+    "src/react/charts/shared/Chart.css",
+  );
+  assert.equal(chartWarnings.length, 2);
+  assert.match(chartWarnings[0], /Unexpected literal color "red"/);
+  assert.match(
+    chartWarnings[1],
+    /Unknown Density custom property "--dn-unknown-height"/,
+  );
+
+  const fadeWarnings = await lintComponent(
+    "src/react/components/Fade/Fade.css",
+  );
+  assert.equal(fadeWarnings.length, 4);
+  assert.equal(
+    fadeWarnings.filter((warning) => warning.includes('"--dn-chart-color"'))
+      .length,
+    2,
+  );
+});
+
 test("Stylelint accepts colors derived from tokens and rejects literal origins and fallbacks", async () => {
   const result = await stylelint.lint({
     code: `

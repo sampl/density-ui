@@ -1033,6 +1033,7 @@ export default function ProtoLangExample() {
       <View
         flex="fill"
         className="protolang-workspace"
+        rows={["fill"]}
         layout="grid"
         padding={false}
         gap="none"
@@ -1044,6 +1045,7 @@ export default function ProtoLangExample() {
           className="protolang-sidebar"
           depth={0}
           gap="sm"
+          overflow="auto"
         >
           {studyTools.map(({ id, label, icon: Icon }) => (
             <Button
@@ -1109,6 +1111,7 @@ export default function ProtoLangExample() {
           <View className="protolang-content" gap="md">
             <View
               className="protolang-intro"
+              columns={["fill", "auto"]}
               role="region"
               aria-label="Study overview"
               layout="grid"
@@ -1144,6 +1147,7 @@ export default function ProtoLangExample() {
               <View className="protolang-column" padding={false} gap="sm">
                 <View
                   className="protolang-top-grid"
+                  columns={["fill", "fill"]}
                   layout="grid"
                   padding={false}
                   gap="sm"
@@ -1210,6 +1214,7 @@ export default function ProtoLangExample() {
                 <VocabularyPanel onPractice={practiceWord} />
                 <View
                   className="protolang-bottom-grid"
+                  columns={["fill", "fill"]}
                   layout="grid"
                   padding={false}
                   gap="sm"

@@ -1,5 +1,4 @@
 .planting-shell {
-  overflow: auto;
   container-type: inline-size;
 }
 .planting-header {
@@ -10,7 +9,6 @@
   min-width: 68rem;
   flex: 1 0 0;
   min-block-size: 32rem;
-  grid-template-rows: minmax(0, 1fr);
 }
 .planting-map-column {
   grid-template-rows: minmax(22rem, 1fr) minmax(6rem, auto);

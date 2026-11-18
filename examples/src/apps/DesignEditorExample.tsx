@@ -393,6 +393,7 @@ export default function DesignEditorExample() {
       depth={0}
       padding={false}
       gap="none"
+      overflow="auto"
       className="example-app-root design-example-shell"
     >
       <View
@@ -400,6 +401,7 @@ export default function DesignEditorExample() {
         className="design-example-workspace"
         padding={false}
         gap="none"
+        // eslint-disable-next-line examples/no-raw-styles -- Apply the saved layers width to the responsive workspace grid.
         style={
           {
             "--design-layers-width":
@@ -414,14 +416,14 @@ export default function DesignEditorExample() {
           role="complementary"
           id={layersId}
           aria-label="Layers sidebar"
-          className="design-example-sidebar"
+          overflow="auto"
           depth={0}
           gap="none"
           padding={false}
         >
           <View border="none" depth={0}>
             <View
-              className="design-example-file-header"
+              columns={["auto", "fill", "auto"]}
               layout="grid"
               align="center"
               gap="sm"
@@ -671,7 +673,7 @@ export default function DesignEditorExample() {
           role="complementary"
           id={propertiesId}
           aria-label="Properties sidebar"
-          className="design-example-sidebar"
+          overflow="auto"
           depth={0}
           gap="none"
           padding={false}
@@ -845,7 +847,7 @@ export default function DesignEditorExample() {
             {[1, 2].map((scale) => (
               <View
                 key={scale}
-                className="design-example-export-row"
+                columns={["fill", "fill", "auto"]}
                 layout="grid"
                 align="center"
                 padding={false}

@@ -103,6 +103,7 @@ export default function SaasLoginExample() {
       role="region"
       aria-label="SaaS login example"
       className="example-app-root saas-login"
+      overflow="auto"
       border="border"
       depth={0}
       padding={false}
@@ -110,6 +111,7 @@ export default function SaasLoginExample() {
     >
       <View
         className="saas-login-columns"
+        columns={["fill", "fill"]}
         layout="grid"
         gap="none"
         padding={false}
@@ -178,7 +180,7 @@ export default function SaasLoginExample() {
               padding={false}
             >
               <Separator />
-              <Text size="sm" emphasis="tertiary">
+              <Text size="sm" emphasis="tertiary" wrap={false}>
                 Or continue with
               </Text>
               <Separator />
@@ -235,6 +237,7 @@ export default function SaasLoginExample() {
           <View
             role="contentinfo"
             className="saas-login-footer"
+            columns={["fill", "auto"]}
             layout="grid"
             emphasis="tertiary"
             align="center"
@@ -258,6 +261,7 @@ export default function SaasLoginExample() {
           role="region"
           aria-labelledby={overviewHeadingId}
           className="saas-login-preview"
+          border="inline-start"
           depth={-1}
           align="center"
           justify="center"
@@ -280,7 +284,12 @@ export default function SaasLoginExample() {
               yDomain="data"
               padding={false}
             />
-            <View className="saas-login-pagination" padding={false}>
+            <View
+              layout="grid"
+              columns={["max-content"]}
+              justify="center"
+              padding={false}
+            >
               <Pagination
                 page={1}
                 totalPages={4}

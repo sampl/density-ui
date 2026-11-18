@@ -7,7 +7,7 @@ import {
   Rewind,
   type LucideIcon,
 } from "lucide-react";
-import { useId } from "react";
+import { useId, useState } from "react";
 import { ExampleResizeRail } from "./ExampleResizeRail";
 import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import "./example-app-root.css";
@@ -68,6 +68,7 @@ const effects = [
 ];
 
 export default function DawExample() {
+  const [tempo, setTempo] = useState("124 bpm");
   const trackListId = useId();
   const mixerId = useId();
   const [paneSizes, setPaneSize] = useExamplePaneSizes(
@@ -81,7 +82,9 @@ export default function DawExample() {
   const boundedMixer = `clamp(10rem, ${mixerWidth}, calc(100% - 16rem - 1.125rem - 2px - ${boundedTracks}))`;
   return (
     <View
-      className="example-app-root daw-shell"
+      rows={["auto", "fill", "auto", "auto"]}
+      overflow="auto"
+      className="example-app-root"
       layout="grid"
       depth={0}
       border="border"
@@ -130,7 +133,8 @@ export default function DawExample() {
           <View className="example-bar-group" padding={false}>
             <Input
               aria-label="Tempo"
-              defaultValue="124 bpm"
+              value={tempo}
+              onChange={(event) => setTempo(event.target.value)}
               placeholder="124 bpm"
             />
           </View>
@@ -140,7 +144,9 @@ export default function DawExample() {
         layout="grid"
         gap="none"
         padding={false}
+        overflow="auto"
         className="daw-grid"
+        // eslint-disable-next-line examples/no-raw-styles -- Size both resizable audio panes without shrinking the timeline below its minimum.
         style={{
           gridTemplateColumns: `${boundedTracks} 1px minmax(16rem, 1fr) 1px ${boundedMixer}`,
         }}
@@ -158,7 +164,8 @@ export default function DawExample() {
               layout="grid"
               align="center"
               gap="xl"
-              padding={false}
+              padding="sm"
+              columns={["fill", "auto"]}
               className="daw-track-row"
               depth={1}
             >
@@ -210,6 +217,7 @@ export default function DawExample() {
               <Text
                 size="xs"
                 className="daw-clip"
+                // eslint-disable-next-line examples/no-raw-styles -- Each sample clip width reflects its position in the track data.
                 style={{ width: `${58 + index * 8}%` }}
               >
                 {track.name} region
@@ -254,6 +262,7 @@ export default function DawExample() {
               >
                 <span
                   className="daw-meter-fill"
+                  // eslint-disable-next-line examples/no-raw-styles -- The custom mixer meter uses the sample level as its fill height.
                   style={{ height: `${track.level}%` }}
                 />
               </View>

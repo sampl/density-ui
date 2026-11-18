@@ -1138,6 +1138,8 @@ export default function KanbanBoardExample() {
     <View
       aria-label="Software project Kanban example"
       className="example-app-root kanban-example"
+      overflow="auto"
+      // eslint-disable-next-line examples/no-raw-styles -- Pass the saved sidebar width to the responsive board grid.
       style={
         {
           "--kanban-sidebar-track":
@@ -1219,6 +1221,9 @@ export default function KanbanBoardExample() {
               role="group"
               aria-label="Issue board"
               className="kanban-board"
+              rows={["fill"]}
+              height="full"
+              padding="lg"
               layout="grid"
               gap="xs"
             >

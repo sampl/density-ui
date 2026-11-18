@@ -163,7 +163,8 @@ export default function VideoEditorExample() {
       gap="md"
       padding={true}
       aria-label="Video editor example"
-      className="example-app-root video-editor"
+      className="example-app-root"
+      overflow="auto"
     >
       <View border="none" depth={0}>
         <View
@@ -199,6 +200,7 @@ export default function VideoEditorExample() {
           gap="sm"
           padding={false}
           align="stretch"
+          // eslint-disable-next-line examples/no-raw-styles -- Pass the saved media pane width to the responsive editor grid.
           style={
             {
               "--video-media-track":

@@ -317,6 +317,20 @@ describe("Gallery", () => {
     ).toHaveLength(2);
   });
 
+  it("lets the zoom slider variant start at 50 and respond to arrow keys", async () => {
+    window.location.hash = "#zoom";
+    const user = userEvent.setup();
+    render(<Gallery />);
+    const row = screen.getByLabelText("slider");
+    const slider = within(row).getByRole("slider", { name: "Zoom" });
+    expect(slider.getAttribute("aria-valuenow")).toBe("50");
+
+    slider.focus();
+    await user.keyboard("{ArrowUp}");
+
+    expect(slider.getAttribute("aria-valuenow")).toBe("51");
+  });
+
   it("gives slider variants a readable width that fits narrow containers", () => {
     window.location.hash = "#slider";
     const { container } = render(<Gallery />);
@@ -1303,6 +1317,60 @@ describe("Gallery", () => {
 
     expect(instanceWrapper.style.flex).toBe("1 1 100%");
     expect(instanceWrapper.style.minWidth).toBe("0");
+  });
+
+  it("renders flex variants inside a bounded row with two content sizes", () => {
+    window.location.hash = "#view";
+    render(<Gallery />);
+
+    const samples = within(screen.getByLabelText("flex")).getAllByRole(
+      "group",
+      { name: "Flex sizing sample" },
+    );
+    expect(
+      samples.map((sample) =>
+        Array.from(sample.children, (item) =>
+          item.getAttribute("data-dn-flex"),
+        ),
+      ),
+    ).toEqual([
+      ["fill", "fill"],
+      ["grow", "grow"],
+      ["fixed", "fixed"],
+    ]);
+    for (const sample of samples) {
+      expect(sample.getAttribute("data-dn-orientation")).toBe("horizontal");
+      expect(within(sample).getByText("Files")).toBeTruthy();
+      expect(within(sample).getByText("Project activity")).toBeTruthy();
+    }
+  });
+
+  it("compares View native overflow with content past the relevant axes", () => {
+    window.location.hash = "#view";
+    render(<Gallery />);
+
+    for (const [prop, columns, tiles] of [
+      ["overflow", 2, 4],
+      ["overflowX", 2, 2],
+      ["overflowY", 1, 2],
+    ] as const) {
+      const row = within(screen.getByLabelText(prop));
+      const samples = row.getAllByRole("group", {
+        name: "Native overflow sample",
+      });
+      expect(samples).toHaveLength(5);
+      expect(row.getAllByText("Fitting content")).toHaveLength(2);
+      expect(
+        row.getAllByRole("button", { name: "Scroll to end" }),
+      ).toHaveLength(2);
+      for (const sample of samples) {
+        const content = sample.firstElementChild as HTMLElement;
+        expect(content.children).toHaveLength(tiles);
+        expect(content.style.gridTemplateColumns).toContain(
+          `repeat(${columns},`,
+        );
+      }
+    }
   });
 
   it("uses concise decorative and timeline fixtures", () => {

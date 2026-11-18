@@ -87,6 +87,22 @@ test("query clauses use raised surfaces with stronger outlines", () => {
   }
 });
 
+test("the source table selector changes its preview value without changing the customer results", async () => {
+  const user = userEvent.setup();
+  render(<DatabaseAdminExample />);
+  const sourceTable = screen.getByRole("combobox", { name: "Source table" });
+  expect(sourceTable.textContent).toBe("public.customers");
+
+  sourceTable.focus();
+  await user.keyboard("{Enter}");
+  await user.click(
+    await screen.findByRole("option", { name: "public.orders" }),
+  );
+
+  expect(sourceTable.textContent).toBe("public.orders");
+  expect(screen.getByRole("cell", { name: "Maya Chen" })).toBeTruthy();
+});
+
 test("customer results keep pagination outside the table-owned viewport", () => {
   render(<DatabaseAdminExample />);
   const rail = screen.getByRole("separator", { name: "Resize query results" });

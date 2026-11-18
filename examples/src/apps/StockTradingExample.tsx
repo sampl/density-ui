@@ -117,7 +117,7 @@ function MarketNews() {
       columns={2}
       padding={false}
       gap="none"
-      className="stock-trading-widgets"
+      rows={["fill"]}
     >
       <View border="border" depth={1} padding={false}>
         <Table
@@ -132,6 +132,7 @@ function MarketNews() {
         role="article"
         aria-label="Featured market news article"
         className="stock-trading-article"
+        overflow="clip"
         border="border"
         depth={1}
       >
@@ -206,6 +207,8 @@ export default function StockTradingExample() {
       padding={false}
       gap="none"
       className="example-app-root stock-trading"
+      rows={["auto", "auto", "fill", "auto"]}
+      overflow="clip"
       aria-label="Trading terminal example"
       depth={0}
     >
@@ -217,7 +220,14 @@ export default function StockTradingExample() {
           speed={40}
         >
           {watchList.map(({ symbol, price, change }) => (
-            <span key={symbol} className="stock-trading-ticker-item">
+            <View
+              key={symbol}
+              align="center"
+              flex="fixed"
+              orientation="horizontal"
+              padding={false}
+              width="auto"
+            >
               <Text size="sm">{symbol}</Text>
               <Stat size="sm" monospace value={price} />
               <Stat
@@ -226,10 +236,11 @@ export default function StockTradingExample() {
                 color={change.startsWith("+") ? "success" : "destructive"}
                 value={change}
               />
-            </span>
+            </View>
           ))}
         </Marquee>
       </View>
+      {/* eslint-disable-next-line examples/no-layout-html-elements -- Keep the ticker and toolbar inside the native page header. */}
       <header>
         <View
           aria-label="Trading toolbar"
@@ -280,6 +291,7 @@ export default function StockTradingExample() {
         layout="grid"
         padding={false}
         gap="none"
+        // eslint-disable-next-line examples/no-raw-styles -- Pass the saved watch list width to the responsive workspace grid.
         style={
           {
             "--stock-watch-list-width":
@@ -287,6 +299,8 @@ export default function StockTradingExample() {
           } as CSSProperties
         }
         className="stock-trading-workspace"
+        rows={["fill"]}
+        overflow="clip"
       >
         <View
           id={watchListId}
@@ -329,6 +343,7 @@ export default function StockTradingExample() {
           <View
             gap="none"
             className="stock-trading-chart-card"
+            overflow="clip"
             aria-label="Aster Labs price chart"
             border="border"
             depth={-1}
@@ -336,7 +351,8 @@ export default function StockTradingExample() {
             <View
               layout="grid"
               padding={false}
-              className="stock-trading-chart-card-content"
+              rows={["auto", "fill"]}
+              flex="grow"
             >
               <View
                 layout="flex"
@@ -384,13 +400,7 @@ export default function StockTradingExample() {
                     </Button>
                   </ButtonGroup>
                 </View>
-                <View
-                  layout="grid"
-                  gap="2xs"
-                  padding={false}
-                  width="auto"
-                  className="stock-trading-chart-meta"
-                >
+                <View align="end" gap="2xs" padding={false} width="auto">
                   <Stat
                     color="success"
                     monospace

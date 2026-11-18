@@ -1,10 +1,8 @@
 .saas-login {
   container-type: inline-size;
-  overflow: auto;
 }
 
 .saas-login .saas-login-columns {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   flex: 1 0 auto;
 }
 
@@ -29,12 +27,7 @@
 }
 
 .saas-login .saas-login-preview {
-  border-inline-start: 1px solid var(--dn-color-border);
   padding: clamp(1.75rem, 5.5cqi, 4.5rem);
-}
-
-.saas-login .saas-login-pagination > nav {
-  justify-content: center;
 }
 
 .saas-login .saas-login-submit {
@@ -43,14 +36,6 @@
 
 .saas-login .saas-login-divider {
   margin-block: var(--dn-size-current-gap);
-}
-
-.saas-login .saas-login-divider > span {
-  flex-shrink: 0;
-}
-
-.saas-login .saas-login-footer {
-  grid-template-columns: minmax(0, 1fr) auto;
 }
 
 @container (max-width: 22rem) {

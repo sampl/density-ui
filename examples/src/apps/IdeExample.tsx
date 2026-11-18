@@ -543,6 +543,15 @@ export default function IdeExample() {
     "ide-example",
   );
   const [searchValue, setSearchValue] = useState("");
+  const [openSidebarPanels, setOpenSidebarPanels] = useState([
+    "files",
+    "staged",
+    "history",
+  ]);
+  const [messageDraft, setMessageDraft] = useState(
+    "Turn this into a launch checklist",
+  );
+  const [model, setModel] = useState("sonnet");
   const [selectedTerminalTab, setSelectedTerminalTab] = useState("terminal");
 
   return (
@@ -645,13 +654,15 @@ export default function IdeExample() {
         layout="grid"
         padding={false}
         gap="none"
-        className="ide-shell-layout"
+        rows={["fill", "auto"]}
+        flex="grow"
       >
         <View
           layout="grid"
           padding={false}
           gap="none"
-          className="ide-workspace"
+          overflowX="auto"
+          // eslint-disable-next-line examples/no-raw-styles -- Apply the saved files and agent pane widths to the constrained workspace grid.
           style={{
             gridTemplateColumns: exampleWorkspaceColumns(
               {
@@ -730,6 +741,7 @@ export default function IdeExample() {
             id={filesId}
             border="none"
             gap="none"
+            overflow="hidden"
             className="ide-sidebar"
             aria-label="Project files"
             role="complementary"
@@ -740,10 +752,12 @@ export default function IdeExample() {
               layout="grid"
               padding={false}
               gap="none"
-              className="ide-sidebar-layout"
+              rows={["fill"]}
+              flex="grow"
             >
               <Accordion
-                defaultValue={["files", "staged", "history"]}
+                value={openSidebarPanels}
+                onValueChange={setOpenSidebarPanels}
                 panelPadding={false}
                 fill
                 size="sm"
@@ -766,7 +780,12 @@ export default function IdeExample() {
                     chevronPosition: "end",
                     scroll: true,
                     content: (
-                      <div className="ide-accordion-panel">
+                      <View
+                        className="ide-accordion-panel"
+                        width="auto"
+                        padding={false}
+                        gap="none"
+                      >
                         <Tree
                           size="sm"
                           aria-label="Files"
@@ -779,7 +798,7 @@ export default function IdeExample() {
                           className="ide-file-tree"
                           items={fileTreeItemsWithIcons}
                         />
-                      </div>
+                      </View>
                     ),
                   },
                   {
@@ -804,7 +823,12 @@ export default function IdeExample() {
                     chevronPosition: "end",
                     scroll: true,
                     content: (
-                      <div className="ide-accordion-panel">
+                      <View
+                        className="ide-accordion-panel"
+                        width="auto"
+                        padding={false}
+                        gap="none"
+                      >
                         <View layout="grid" gap="xs" padding={false}>
                           {[
                             {
@@ -849,7 +873,7 @@ export default function IdeExample() {
                             </Fragment>
                           ))}
                         </View>
-                      </div>
+                      </View>
                     ),
                   },
                   {
@@ -858,7 +882,12 @@ export default function IdeExample() {
                     chevronPosition: "end",
                     scroll: true,
                     content: (
-                      <div className="ide-accordion-panel">
+                      <View
+                        className="ide-accordion-panel"
+                        width="auto"
+                        padding={false}
+                        gap="none"
+                      >
                         <Timeline
                           aria-label="Commit history"
                           size="xs"
@@ -868,7 +897,7 @@ export default function IdeExample() {
                             detail: `${commit.hash} · ${commit.date}`,
                           }))}
                         />
-                      </div>
+                      </View>
                     ),
                   },
                 ]}
@@ -893,6 +922,7 @@ export default function IdeExample() {
                 ? "ide-editor-panel"
                 : "ide-editor-panel ide-editor-panel-resized"
             }
+            // eslint-disable-next-line examples/no-raw-styles -- Apply the saved terminal height to the editor's bottom grid track.
             style={
               terminalHeight === undefined
                 ? undefined
@@ -905,7 +935,7 @@ export default function IdeExample() {
               layout="grid"
               padding={false}
               gap="none"
-              className="ide-editor-pane"
+              rows={["auto", "auto", "fill"]}
             >
               <View
                 layout="grid"
@@ -913,7 +943,7 @@ export default function IdeExample() {
                 padding={false}
                 gap="none"
                 border="block-end"
-                className="ide-editor-tabs-bar"
+                columns={["fill", "auto"]}
               >
                 <Tabs
                   tabStyle="block"
@@ -927,6 +957,7 @@ export default function IdeExample() {
                   gap="2xs"
                   orientation="horizontal"
                   padding={false}
+                  flex="fixed"
                   className="ide-tab-actions"
                   aria-label="Editor actions"
                 >
@@ -992,12 +1023,13 @@ export default function IdeExample() {
                   ]}
                 />
               </View>
+              {/* ScrollArea needs a shrinkable parent to remain bounded by the editor grid row. */}
               <View
                 border="none"
                 depth={-2}
                 gap="none"
+                overflow="hidden"
                 padding={false}
-                className="ide-editor-scroll-panel"
               >
                 <ScrollArea
                   orientation="both"
@@ -1104,7 +1136,8 @@ export default function IdeExample() {
               layout="grid"
               padding={false}
               gap="none"
-              className="ide-terminal-panel"
+              rows={["auto", "fill"]}
+              overflow="hidden"
               aria-label="Terminal"
               depth={-1}
             >
@@ -1114,6 +1147,7 @@ export default function IdeExample() {
                 gap="xl"
                 padding={false}
                 border="block-end"
+                columns={["fill", "auto"]}
                 className="ide-terminal-toolbar"
               >
                 <Tabs
@@ -1133,7 +1167,7 @@ export default function IdeExample() {
                   gap="2xs"
                   orientation="horizontal"
                   padding={false}
-                  className="ide-terminal-tab-actions"
+                  flex="fixed"
                 >
                   <Button
                     type="button"
@@ -1191,12 +1225,13 @@ export default function IdeExample() {
                   </Button>
                 </View>
               </View>
+              {/* The terminal shares the editor's bounded-scroll pattern below its fixed toolbar. */}
               <View
                 border="none"
                 depth={-2}
                 gap="none"
+                overflow="hidden"
                 padding={false}
-                className="ide-terminal-scroll-panel"
               >
                 <ScrollArea orientation="both" className="ide-scroll-area">
                   <Text as="pre" size="xs" className="ide-terminal">
@@ -1261,7 +1296,8 @@ export default function IdeExample() {
               layout="grid"
               padding={false}
               gap="none"
-              className="ide-agent-sidebar-layout"
+              rows={["auto", "fill", "auto"]}
+              flex="grow"
             >
               <View
                 orientation="horizontal"
@@ -1315,7 +1351,7 @@ export default function IdeExample() {
                 scroll
                 scrollAnchor="bottom"
                 showReturnToBottom
-                className="ide-agent-transcript"
+                overflow="auto"
               >
                 <View gap="3xl" padding={true}>
                   {agentMessages.map((message) => (
@@ -1370,7 +1406,8 @@ export default function IdeExample() {
               >
                 <ChatInput
                   aria-label="Ask agent"
-                  defaultValue="Turn this into a launch checklist"
+                  value={messageDraft}
+                  onChange={(event) => setMessageDraft(event.target.value)}
                   appearance="ghost"
                   emphasis="primary"
                   size="sm"
@@ -1386,7 +1423,10 @@ export default function IdeExample() {
                     >
                       <Select
                         aria-label="Model"
-                        defaultValue="sonnet"
+                        value={model}
+                        onValueChange={(value) => {
+                          if (typeof value === "string") setModel(value);
+                        }}
                         appearance="ghost"
                         emphasis="tertiary"
                         size="sm"

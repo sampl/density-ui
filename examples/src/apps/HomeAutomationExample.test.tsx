@@ -4,6 +4,27 @@ import { render, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 import HomeAutomationExample from "./HomeAutomationExample";
 
+test("the dashboard scrolls independently of the sidebar and status bar", () => {
+  render(<HomeAutomationExample />);
+
+  const scrollViewport = ".dn-base-ui-scroll-area-viewport";
+  const dashboard = screen.getByRole("heading", { name: "Stats" });
+  const viewport = dashboard.closest(scrollViewport);
+
+  expect(viewport).toBeTruthy();
+  expect(
+    screen.getByRole("heading", { name: "Lights" }).closest(scrollViewport),
+  ).toBe(viewport);
+  expect(
+    screen
+      .getByRole("navigation", { name: "Home controls" })
+      .closest(scrollViewport),
+  ).toBeNull();
+  expect(
+    screen.getByRole("group", { name: "Home status" }).closest(scrollViewport),
+  ).toBeNull();
+});
+
 test("floor plan shows occupants without room labels and uses illustrative zoom controls", () => {
   render(<HomeAutomationExample />);
 

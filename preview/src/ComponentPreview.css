@@ -6,6 +6,11 @@
   min-width: 0;
 }
 
+.gallery-view-reveal:focus-visible {
+  outline: 1px solid var(--dn-color-focus);
+  outline-offset: 0.25rem;
+}
+
 @media (min-width: 761px) {
   .gallery-variant {
     display: grid;

@@ -1,11 +1,5 @@
-.daw-shell {
-  grid-template-rows: auto minmax(0, 1fr) auto auto;
-  overflow: auto;
-}
-
 .daw-grid {
   column-gap: 0.28125rem;
-  overflow: auto;
 }
 
 .daw-track-list {
@@ -14,9 +8,7 @@
 }
 
 .daw-track-row {
-  grid-template-columns: minmax(0, 1fr) auto;
   min-height: 2.25rem;
-  padding: 0.5rem;
   border: 1px solid var(--dn-color-border);
 }
 
@@ -35,6 +27,7 @@
 .daw-clip {
   display: block;
   padding: 0.3125rem 0.5rem;
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Mix the track clip's fixed teal with the active theme accent. */
   background: color-mix(in srgb, var(--dn-color-accent) 34%, #1f7a6d);
 }
 
@@ -58,6 +51,7 @@
 .daw-meter-fill {
   display: block;
   width: 100%;
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Mix the audio meter's fixed green with the active theme accent. */
   background: color-mix(in srgb, var(--dn-color-accent) 28%, #2f7d32);
 }
 

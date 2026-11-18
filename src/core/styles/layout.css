@@ -31,20 +31,24 @@
   flex: 1 1 0;
 }
 
+:where([data-dn-flex="grow"]) {
+  flex: 1 1 auto;
+}
+
 :where([data-dn-flex="fixed"]) {
   flex: 0 0 auto;
 }
 
 :where(
   [data-dn-layout="flex"][data-dn-orientation="horizontal"]
-    > [data-dn-flex="fill"]
+    > :is([data-dn-flex="fill"], [data-dn-flex="grow"])
 ) {
   min-inline-size: 0;
 }
 
 :where(
   [data-dn-layout="flex"][data-dn-orientation="vertical"]
-    > [data-dn-flex="fill"]
+    > :is([data-dn-flex="fill"], [data-dn-flex="grow"])
 ) {
   min-block-size: 0;
 }

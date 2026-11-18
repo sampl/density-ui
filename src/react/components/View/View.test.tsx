@@ -1,7 +1,15 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { densityDepths, densityGaps, densityRadii } from "../../../core/index";
 import { View } from "../../index";
+
+function attachViewStyles(callerStyles = "") {
+  const sheet = document.createElement("style");
+  sheet.textContent = `${readFileSync("src/react/components/View/View.css", "utf8")}\n${callerStyles}`;
+  document.head.append(sheet);
+  return sheet;
+}
 
 describe("View", () => {
   it("renders the default vertical flex layout", () => {
@@ -15,6 +23,8 @@ describe("View", () => {
     expect(view.hasAttribute("data-dn-radius")).toBe(false);
     expect(view.hasAttribute("data-dn-flex")).toBe(false);
     expect(view.hasAttribute("data-dn-depth")).toBe(false);
+    expect(view.hasAttribute("data-dn-view-height")).toBe(false);
+    expect(view.hasAttribute("data-dn-view-overflow")).toBe(false);
     expect(view.style.width).toBe("100%");
   });
 
@@ -100,7 +110,26 @@ describe("View", () => {
     expect(view.hasAttribute("width")).toBe(false);
   });
 
-  it.each(["fill", "fixed"] as const)(
+  it("fills the available height and allows caller CSS to override it", () => {
+    const sheet = attachViewStyles(".caller-height { height: 5rem; }");
+    try {
+      const { getByTestId, rerender } = render(
+        <View data-testid="view" height="full" />,
+      );
+      const view = getByTestId("view");
+      expect(getComputedStyle(view).height).toBe("100%");
+      expect(view.hasAttribute("height")).toBe(false);
+
+      rerender(
+        <View data-testid="view" height="full" className="caller-height" />,
+      );
+      expect(getComputedStyle(view).height).toBe("5rem");
+    } finally {
+      sheet.remove();
+    }
+  });
+
+  it.each(["fill", "grow", "fixed"] as const)(
     "sets flex=%s without changing width or the View's own layout",
     (flex) => {
       const { getByTestId } = render(
@@ -112,6 +141,31 @@ describe("View", () => {
       expect(view.getAttribute("data-dn-layout")).toBe("grid");
       expect(view.style.width).toBe("auto");
       expect(view.hasAttribute("flex")).toBe(false);
+    },
+  );
+
+  it.each([
+    ["horizontal", "minInlineSize", "minBlockSize"],
+    ["vertical", "minBlockSize", "minInlineSize"],
+  ] as const)(
+    "grows from the content basis and resets the %s flex parent's main-axis minimum",
+    (orientation, mainAxis, crossAxis) => {
+      const sheet = attachViewStyles(
+        readFileSync("src/core/styles/layout.css", "utf8"),
+      );
+      try {
+        const { getByTestId } = render(
+          <View orientation={orientation}>
+            <View data-testid="child" flex="grow" />
+          </View>,
+        );
+        const computed = getComputedStyle(getByTestId("child"));
+        expect(computed.flex).toBe("1 1 auto");
+        expect(Number.parseFloat(computed[mainAxis])).toBe(0);
+        expect(computed[crossAxis]).toBe("");
+      } finally {
+        sheet.remove();
+      }
     },
   );
 
@@ -135,6 +189,104 @@ describe("View", () => {
 
     expect(getByTestId("flex").style.gridTemplateColumns).toBe("");
     expect(getByTestId("grid").style.gridTemplateColumns).toBe("");
+  });
+
+  it("sets explicit grid tracks with content-sized and shrinkable slots", () => {
+    const { getByTestId } = render(
+      <View
+        data-testid="view"
+        layout="grid"
+        columns={["min-content", "fill", "max-content"]}
+        rows={["auto", "fill", "auto"]}
+      />,
+    );
+
+    const view = getByTestId("view");
+    expect(view.hasAttribute("data-dn-view-grid-columns")).toBe(true);
+    expect(view.hasAttribute("data-dn-view-grid-rows")).toBe(true);
+    expect(view.style.getPropertyValue("--dn-view-grid-columns")).toBe(
+      "min-content minmax(0, 1fr) max-content",
+    );
+    expect(view.style.getPropertyValue("--dn-view-grid-rows")).toBe(
+      "auto minmax(0, 1fr) auto",
+    );
+    expect(view.style.gridTemplateColumns).toBe("");
+    expect(view.style.gridTemplateRows).toBe("");
+    expect(view.hasAttribute("columns")).toBe(false);
+    expect(view.hasAttribute("rows")).toBe(false);
+  });
+
+  it("applies mixed tracks through CSS that caller layout rules can override", () => {
+    const sheet = attachViewStyles(`
+      .caller-grid {
+        grid-template-columns: 12rem;
+        grid-template-rows: auto auto;
+      }
+    `);
+    try {
+      const renderGrid = (className?: string) => (
+        <View
+          data-testid="view"
+          className={className}
+          layout="grid"
+          columns={["auto", "fill"]}
+          rows={["auto", "fill"]}
+        />
+      );
+      const { getByTestId, rerender } = render(renderGrid());
+      const view = getByTestId("view");
+      const tracks = getComputedStyle(view);
+      expect(tracks.gridTemplateColumns).toBe("var(--dn-view-grid-columns)");
+      expect(tracks.gridTemplateRows).toBe("var(--dn-view-grid-rows)");
+
+      rerender(renderGrid("caller-grid"));
+      const overridden = getComputedStyle(view);
+      expect(overridden.gridTemplateColumns).toBe("12rem");
+      expect(overridden.gridTemplateRows).toBe("auto auto");
+    } finally {
+      sheet.remove();
+    }
+  });
+
+  it("clears explicit tracks when layout changes and leaves empty track lists to CSS", () => {
+    const { getByTestId, rerender } = render(
+      <View
+        data-testid="view"
+        layout="grid"
+        columns={["fill"]}
+        rows={["auto"]}
+      />,
+    );
+    const view = getByTestId("view");
+
+    rerender(<View data-testid="view" columns={["fill"]} rows={["auto"]} />);
+    expect(view.hasAttribute("data-dn-view-grid-columns")).toBe(false);
+    expect(view.hasAttribute("data-dn-view-grid-rows")).toBe(false);
+    expect(view.style.getPropertyValue("--dn-view-grid-columns")).toBe("");
+    expect(view.style.getPropertyValue("--dn-view-grid-rows")).toBe("");
+
+    rerender(<View data-testid="view" layout="grid" columns={[]} rows={[]} />);
+    expect(view.hasAttribute("data-dn-view-grid-columns")).toBe(false);
+    expect(view.hasAttribute("data-dn-view-grid-rows")).toBe(false);
+  });
+
+  it("combines numeric columns and explicit rows with a caller style override", () => {
+    const { getByTestId } = render(
+      <View
+        data-testid="view"
+        layout="grid"
+        columns={2}
+        rows={["fill"]}
+        style={{ gridTemplateRows: "10rem" }}
+      />,
+    );
+
+    const view = getByTestId("view");
+    expect(view.style.gridTemplateColumns).toBe("repeat(2, minmax(0, 1fr))");
+    expect(view.style.gridTemplateRows).toBe("10rem");
+    expect(view.style.getPropertyValue("--dn-view-grid-rows")).toBe(
+      "minmax(0, 1fr)",
+    );
   });
 
   it("lets caller styles override width and column sizing", () => {
@@ -230,6 +382,61 @@ describe("View", () => {
 });
 
 describe("View scrolling", () => {
+  it.each(["visible", "hidden", "clip", "auto", "scroll"] as const)(
+    "applies %s overflow to the root layout box",
+    (overflow) => {
+      const { getByTestId, getByText } = render(
+        <View data-testid="view" overflow={overflow}>
+          <span>Content</span>
+        </View>,
+      );
+
+      const view = getByTestId("view");
+      expect(view.getAttribute("data-dn-view-overflow")).toBe(overflow);
+      expect(view.hasAttribute("overflow")).toBe(false);
+      expect(getByText("Content").parentElement).toBe(view);
+    },
+  );
+
+  it("allows independent native overflow settings along each axis", () => {
+    const sheet = attachViewStyles();
+    try {
+      const { getByTestId, rerender } = render(
+        <View data-testid="view" overflow="clip" />,
+      );
+      const view = getByTestId("view");
+      expect(getComputedStyle(view).overflow).toBe("clip");
+
+      rerender(
+        <View
+          data-testid="view"
+          overflow="clip"
+          overflowX="hidden"
+          overflowY="auto"
+        />,
+      );
+      expect(view.getAttribute("data-dn-view-overflow-x")).toBe("hidden");
+      expect(view.getAttribute("data-dn-view-overflow-y")).toBe("auto");
+      expect(view.hasAttribute("overflowX")).toBe(false);
+      expect(view.hasAttribute("overflowY")).toBe(false);
+      expect(getComputedStyle(view).overflowX).toBe("hidden");
+      expect(getComputedStyle(view).overflowY).toBe("auto");
+
+      rerender(
+        <View
+          data-testid="view"
+          overflowY="auto"
+          style={{ overflowY: "scroll" }}
+        />,
+      );
+      expect(view.hasAttribute("data-dn-view-overflow")).toBe(false);
+      expect(view.hasAttribute("data-dn-view-overflow-x")).toBe(false);
+      expect(getComputedStyle(view).overflowY).toBe("scroll");
+    } finally {
+      sheet.remove();
+    }
+  });
+
   it("keeps children and native scroll handling on the root by default", () => {
     const onScroll = vi.fn();
     const { getByTestId, getByText } = render(
@@ -264,6 +471,7 @@ describe("View scrolling", () => {
         <View
           data-testid="view"
           orientation={orientation}
+          overflow="hidden"
           scroll
           scrollbarVisibility={visibility}
           style={{ height: 120 }}
@@ -277,6 +485,7 @@ describe("View scrolling", () => {
         `.dn-base-ui-scroll-area-${axis}.dn-base-ui-scroll-area-scrollbar-${scrollbar}`,
       );
       expect(scrollArea?.parentElement).toBe(view);
+      expect(view.getAttribute("data-dn-view-overflow")).toBe("hidden");
       expect(view.hasAttribute("scroll")).toBe(false);
       expect(view.hasAttribute("scrollbarVisibility")).toBe(false);
     },

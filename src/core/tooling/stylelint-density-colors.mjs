@@ -65,6 +65,7 @@ const rule = stylelint.createPlugin(ruleName, (enabled, options = {}) => {
     const allowSizeLiterals = isSizeTokenFile(fileName);
     const severity = options.severity;
     const enforceVariableContract = options.enforceVariableContract !== false;
+    const allowedCustomProperties = new Set(options.allowedCustomProperties);
 
     root.walkDecls((declaration) => {
       if (enforceVariableContract) {
@@ -77,6 +78,10 @@ const rule = stylelint.createPlugin(ruleName, (enabled, options = {}) => {
         ];
 
         for (const property of customProperties) {
+          if (allowedCustomProperties.has(property)) {
+            continue;
+          }
+
           if (!property.startsWith("--dn-")) {
             report({
               declaration,

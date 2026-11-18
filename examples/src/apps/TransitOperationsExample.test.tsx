@@ -168,7 +168,7 @@ test("the MTA logo and citywide metrics share one scrollable header row", () => 
     "Subway routes25",
     "Subway cars6,712",
     "2024 weekday on-time81.62%",
-    "2024 weekday terminal delays / month32,321",
+    "2024 terminal delays / mo32,321",
     "2024 weekday additional train time31 sec",
   ]);
 });

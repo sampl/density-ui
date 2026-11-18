@@ -3,18 +3,9 @@
 }
 
 .company-wiki-workspace {
-  flex: 1 1 auto;
-  min-block-size: 0;
   grid-template-columns:
     clamp(12rem, var(--wiki-sidebar-width, 15rem), calc(100% - 23rem - 1px))
     auto minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  overflow: auto;
-}
-
-.company-wiki-sidebar-pages {
-  flex: 1 1 auto;
-  min-height: 0;
 }
 
 .company-wiki-favorites-divider {
@@ -26,11 +17,6 @@
   inline-size: 1.25em;
   line-height: 1;
   text-align: center;
-}
-
-.company-wiki-sidebar-actions {
-  display: inline-flex;
-  flex: none;
 }
 
 .company-wiki-notifications {

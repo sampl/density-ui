@@ -18,6 +18,7 @@ import {
   Separator,
   Skeleton,
   View,
+  Zoom,
   type NumberInputProps,
 } from "density-ui/react";
 import getComponentDefaultProps, {
@@ -26,6 +27,7 @@ import getComponentDefaultProps, {
 } from "./componentDefaultProps";
 import { componentPreviewRegistry } from "./componentPreviewRegistry";
 import { getComponentPreviewVariantRows } from "./componentPreviewVariants";
+import { ViewPreviewFixture } from "./ViewPreviewFixture";
 import "./ComponentPreview.css";
 
 const wideComponentIds = new Set([
@@ -126,7 +128,11 @@ export function ComponentPreview({ id }: { id: string }) {
             <View
               align="start"
               aria-label={isHoverVisibility ? "Visibility examples" : undefined}
-              className="gallery-variant-values"
+              className={
+                id === "view" && isHoverVisibility
+                  ? "gallery-variant-values gallery-view-reveal"
+                  : "gallery-variant-values"
+              }
               data-dn-reveal={isHoverVisibility ? "" : undefined}
               gap="lg"
               layout={isButtonColorMatrix ? "grid" : "flex"}
@@ -175,6 +181,8 @@ export function ComponentPreview({ id }: { id: string }) {
                     <CameraPreviewFixture {...value.props} />
                   ) : id === "tabs" ? (
                     <TabsPreview {...value.props} />
+                  ) : id === "zoom" && value.props.slider === true ? (
+                    <ZoomSliderPreview {...value.props} />
                   ) : id === "number-input" ? (
                     <NumberInputPreview
                       {...getComponentDefaultProps(id, value.props)}
@@ -214,6 +222,14 @@ export function ComponentPreview({ id }: { id: string }) {
                     >
                       {React.createElement(Component, value.props)}
                     </SeparatorPreviewFixture>
+                  ) : id === "view" ? (
+                    <ViewPreviewFixture
+                      label={variant.label}
+                      props={{
+                        ...getComponentDefaultProps(id, value.props),
+                        ...value.props,
+                      }}
+                    />
                   ) : (
                     React.createElement(Component, {
                       ...getComponentDefaultProps(id, value.props),
@@ -227,6 +243,23 @@ export function ComponentPreview({ id }: { id: string }) {
         );
       })}
     </View>
+  );
+}
+
+function ZoomSliderPreview(props: React.ComponentProps<typeof Zoom>) {
+  const [value, setValue] = React.useState(50);
+
+  return (
+    <Zoom
+      {...props}
+      slider
+      sliderProps={{
+        value,
+        onValueChange: (nextValue) => {
+          if (typeof nextValue === "number") setValue(nextValue);
+        },
+      }}
+    />
   );
 }
 

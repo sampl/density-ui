@@ -83,6 +83,7 @@ export default function OnboardingWizardExample() {
       role="region"
       aria-label="Onboarding wizard example"
       className="example-app-root onboarding-wizard"
+      overflow="auto"
       depth={0}
       border="border"
       padding={false}
@@ -134,7 +135,11 @@ export default function OnboardingWizardExample() {
           aria-labelledby={titleId}
           role="form"
         >
-          <View className="onboarding-wizard-sidebar" padding={false}>
+          <View
+            className="onboarding-wizard-sidebar"
+            border="inline-end"
+            padding={false}
+          >
             <List
               ordered
               aria-label="Onboarding steps"

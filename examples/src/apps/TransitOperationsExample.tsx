@@ -235,7 +235,7 @@ const citywideMetrics = [
   { label: "Subway routes", value: 25 },
   { label: "Subway cars", value: "6,712" },
   { label: "2024 weekday on-time", value: "81.62%" },
-  { label: "2024 weekday terminal delays / month", value: "32,321" },
+  { label: "2024 terminal delays / mo", value: "32,321" },
   { label: "2024 weekday additional train time", value: "31 sec" },
 ];
 
@@ -615,6 +615,7 @@ export default function TransitOperationsExample() {
       gap="none"
       size="sm"
       className="example-app-root transit-shell"
+      overflow="clip"
     >
       <ScrollArea orientation="both" className="transit-header">
         <View
@@ -660,6 +661,7 @@ export default function TransitOperationsExample() {
       <View
         flex="fill"
         className="transit-workspace"
+        // eslint-disable-next-line examples/no-raw-styles -- Pass the saved alerts width to the responsive transit workspace grid.
         style={
           {
             "--transit-alerts-width":
@@ -676,6 +678,7 @@ export default function TransitOperationsExample() {
       >
         <View
           className="transit-map-band"
+          rows={["fill"]}
           layout="grid"
           padding={false}
           gap="none"

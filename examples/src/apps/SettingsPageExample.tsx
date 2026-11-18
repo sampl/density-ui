@@ -110,6 +110,7 @@ export default function SettingsPageExample() {
     <View
       aria-label="Settings page example"
       className="example-app-root settings-example"
+      overflow="clip"
       layout="grid"
       depth={0}
       border="border"
@@ -124,6 +125,8 @@ export default function SettingsPageExample() {
       <View
         radius="sm"
         className="settings-example-dialog"
+        rows={["fill"]}
+        overflow="hidden"
         role="dialog"
         aria-label="Settings"
         layout="grid"
@@ -148,6 +151,7 @@ function SettingsContent() {
   return (
     <View
       className="settings-example-content"
+      rows={["fill"]}
       layout="grid"
       depth={0}
       border="border"

@@ -1,6 +1,5 @@
 .onboarding-wizard {
   container-type: inline-size;
-  overflow: auto;
 }
 
 .onboarding-wizard .onboarding-wizard-top {
@@ -23,15 +22,10 @@
 
 .onboarding-wizard .onboarding-wizard-sidebar {
   padding: clamp(0.875rem, 2.1cqi, 1.4rem);
-  border-inline-end: 1px solid var(--dn-color-border);
 }
 
 .onboarding-wizard-steps {
-  display: grid;
   gap: var(--dn-size-current-gap);
-  list-style: none;
-  margin: 0;
-  padding: 0;
 }
 
 /* Setup steps show progress without offering navigation. */

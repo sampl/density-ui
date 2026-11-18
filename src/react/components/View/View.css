@@ -1,3 +1,76 @@
+:where([data-dn-view-grid-columns]) {
+  grid-template-columns: var(--dn-view-grid-columns);
+}
+
+:where([data-dn-view-grid-rows]) {
+  grid-template-rows: var(--dn-view-grid-rows);
+}
+
+:where([data-dn-view-height="full"]) {
+  height: 100%;
+}
+
+:where([data-dn-view-overflow="visible"]) {
+  overflow: visible;
+}
+
+:where([data-dn-view-overflow="hidden"]) {
+  overflow: hidden;
+}
+
+:where([data-dn-view-overflow="clip"]) {
+  overflow: clip;
+}
+
+:where([data-dn-view-overflow="auto"]) {
+  overflow: auto;
+}
+
+:where([data-dn-view-overflow="scroll"]) {
+  overflow: scroll;
+}
+
+/* Keep axis rules after the shorthand so each axis can override it. */
+:where([data-dn-view-overflow-x="visible"]) {
+  overflow-x: visible;
+}
+
+:where([data-dn-view-overflow-x="hidden"]) {
+  overflow-x: hidden;
+}
+
+:where([data-dn-view-overflow-x="clip"]) {
+  overflow-x: clip;
+}
+
+:where([data-dn-view-overflow-x="auto"]) {
+  overflow-x: auto;
+}
+
+:where([data-dn-view-overflow-x="scroll"]) {
+  overflow-x: scroll;
+}
+
+:where([data-dn-view-overflow-y="visible"]) {
+  overflow-y: visible;
+}
+
+:where([data-dn-view-overflow-y="hidden"]) {
+  overflow-y: hidden;
+}
+
+:where([data-dn-view-overflow-y="clip"]) {
+  overflow-y: clip;
+}
+
+:where([data-dn-view-overflow-y="auto"]) {
+  overflow-y: auto;
+}
+
+:where([data-dn-view-overflow-y="scroll"]) {
+  overflow-y: scroll;
+}
+
 .dn-base-ui-view-scroll-area {
   flex: 1 1 auto;
   height: 100%;

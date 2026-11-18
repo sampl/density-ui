@@ -5121,8 +5121,8 @@
         {
           "name": "columns",
           "required": false,
-          "type": "number",
-          "description": "Sets a positive whole number of equal-width columns when layout is grid. Caller inline styles can override the tracks."
+          "type": "number | readonly ViewGridTrack[]",
+          "description": "Use a positive count for equal-width, shrinkable grid columns or a list of automatic, fill, or intrinsic tracks. Caller CSS can override a track list."
         },
         {
           "name": "depth",
@@ -5161,9 +5161,9 @@
         {
           "name": "flex",
           "required": false,
-          "type": "\"fill\" | \"fixed\"",
-          "values": ["fill", "fixed"],
-          "description": "Sizes this View in a flex parent. Fill grows and shrinks from a zero basis and removes the main-axis minimum under a Density flex parent. Fixed keeps the automatic basis without growing or shrinking.",
+          "type": "\"fill\" | \"grow\" | \"fixed\"",
+          "values": ["fill", "grow", "fixed"],
+          "description": "Fill grows and shrinks from a zero basis. Grow starts from the automatic basis. A direct Density flex parent removes the main-axis minimum for both. Fixed keeps the automatic basis without growing or shrinking.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-flex" }
         },
         {
@@ -5172,6 +5172,13 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-gap" }
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "\"full\"",
+          "description": "Fills a parent with a definite height. Caller CSS can override it.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-view-height" }
         },
         {
           "name": "hoverVisibility",
@@ -5220,6 +5227,36 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         },
         {
+          "name": "overflow",
+          "required": false,
+          "type": "ViewOverflow",
+          "values": ["hidden", "auto", "visible", "clip", "scroll"],
+          "description": "Controls clipping and native scrolling on the View itself. Omit to leave overflow to CSS. The scroll prop independently adds a ScrollArea around children.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-view-overflow" }
+        },
+        {
+          "name": "overflowX",
+          "required": false,
+          "type": "ViewOverflow",
+          "values": ["hidden", "auto", "visible", "clip", "scroll"],
+          "description": "Overrides the View's overflow setting on the horizontal axis using native CSS.",
+          "renderedAs": {
+            "kind": "attribute",
+            "name": "data-dn-view-overflow-x"
+          }
+        },
+        {
+          "name": "overflowY",
+          "required": false,
+          "type": "ViewOverflow",
+          "values": ["hidden", "auto", "visible", "clip", "scroll"],
+          "description": "Overrides the View's overflow setting on the vertical axis using native CSS.",
+          "renderedAs": {
+            "kind": "attribute",
+            "name": "data-dn-view-overflow-y"
+          }
+        },
+        {
           "name": "padding",
           "required": false,
           "type": "ViewPadding",
@@ -5246,6 +5283,12 @@
           ],
           "description": "Rounds the surface using a theme radius. Omit to leave the radius alone.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
+        },
+        {
+          "name": "rows",
+          "required": false,
+          "type": "readonly ViewGridTrack[]",
+          "description": "Sets an optional list of automatic, fill, or intrinsic grid rows. Caller CSS can override the track list."
         },
         {
           "name": "scroll",
@@ -5783,6 +5826,18 @@
       "code": "function-or-object-prop",
       "component": "Pagination",
       "prop": "onPageChange",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "View",
+      "prop": "columns",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "View",
+      "prop": "rows",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     },
     {

@@ -1,11 +1,9 @@
 .home-automation-shell {
-  grid-template-rows: minmax(0, 1fr) auto;
   container: home-automation / inline-size;
 }
 
 .home-automation-workspace {
   grid-template-columns: 13rem minmax(0, 1fr);
-  overflow: auto;
 }
 
 .home-automation-status-bar {
@@ -34,11 +32,6 @@
   flex: none;
 }
 
-.home-automation-sidebar {
-  padding: 1rem;
-  border-inline-end: 1px solid var(--dn-color-border);
-}
-
 .home-automation-dashboard {
   gap: 1.25rem;
   padding-block: clamp(1rem, 1.75cqi, 1.5rem);
@@ -49,11 +42,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(22rem, 1.35fr) minmax(0, 1fr);
 }
 
-.home-automation-monitoring,
-.home-automation-lights {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
 .home-automation-media,
 .home-automation-weather {
   flex: 1;
@@ -61,10 +49,6 @@
 
 .home-automation-forecasts {
   margin-block-start: auto;
-}
-
-.home-automation-playback {
-  max-inline-size: max-content;
 }
 
 .home-automation-volume {
@@ -207,10 +191,23 @@
 @container home-automation (width <= 620px) {
   .home-automation-workspace {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
   }
 
   .home-automation-sidebar {
     border-inline-end: 0;
     border-block-end: 1px solid var(--dn-color-border);
+    padding: 0.5rem;
+  }
+
+  .home-automation-sidebar
+    nav.dn-base-ui-navigation
+    .dn-base-ui-navigation-list {
+    flex-flow: row wrap;
+    gap: 0.25rem;
+  }
+
+  .home-automation-sidebar .dn-base-ui-navigation-control {
+    padding-inline: 0.25rem;
   }
 }

@@ -42,6 +42,7 @@
 
 .dn-base-ui-accordion-panel {
   box-sizing: border-box;
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Base UI supplies the measured panel height for the Accordion transition. */
   height: var(--accordion-panel-height);
   overflow: hidden;
   transition: height 200ms ease-out;

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "../../../src/react/test/setup";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 import ContentDashboardExample from "./ContentDashboardExample";
 
@@ -14,6 +14,7 @@ test("the article sidebar matches control sizes and spaces the rows inside the s
   const search = sidebar.getByRole("textbox", { name: "Search articles" });
   const add = sidebar.getByRole("button", { name: "Add article" });
   expect(search.getAttribute("data-dn-size")).toBe("md");
+  expect(search.closest("[data-dn-depth]")).toBe(articleSidebar);
   expect(add.getAttribute("data-dn-size")).toBe("md");
   expect(articleSidebar.getAttribute("data-dn-gap")).toBe("none");
 
@@ -64,6 +65,22 @@ test("the editor and preview use larger labels and the top bar keeps navigation 
   expect(preview.queryByText("Product updates")).toBeNull();
   expect(
     preview.getByRole("heading", { name: "Homepage refresh" }),
+  ).toBeTruthy();
+});
+
+test("article form edits stay local to the editor", () => {
+  render(<ContentDashboardExample />);
+  const editor = within(screen.getByRole("main"));
+  const title = editor.getByRole("textbox", { name: "Title" });
+  const subtitle = editor.getByRole("textbox", { name: "Subtitle" });
+
+  fireEvent.change(title, { target: { value: "A revised title" } });
+  fireEvent.change(subtitle, { target: { value: "A revised subtitle" } });
+
+  expect((title as HTMLInputElement).value).toBe("A revised title");
+  expect((subtitle as HTMLTextAreaElement).value).toBe("A revised subtitle");
+  expect(
+    screen.getByRole("heading", { name: "Homepage refresh" }),
   ).toBeTruthy();
 });
 

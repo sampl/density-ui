@@ -22,7 +22,7 @@ import {
   Text,
   type MeterItem,
 } from "density-ui/react";
-import { useId } from "react";
+import { useId, useState } from "react";
 import p95LatencySeries from "../data/p95-latency-series.json";
 import requestsSeries from "../data/requests-series.json";
 import {
@@ -317,10 +317,14 @@ const serviceLatencyData = featuredServiceRows.map(({ service, latency }) => ({
 
 export default function MetricsDashboardExample() {
   const diskBreakdownId = useId();
+  const [requestsRange, setRequestsRange] = useState(["5h"]);
+  const [latencyRange, setLatencyRange] = useState(["5h"]);
   return (
     <View
       role="region"
-      className="example-app-root metrics-dashboard-shell"
+      className="example-app-root"
+      rows={["auto", "fill", "auto"]}
+      overflow="clip"
       layout="grid"
       columns={1}
       depth={0}
@@ -329,7 +333,8 @@ export default function MetricsDashboardExample() {
       gap="none"
       aria-label="Metrics dashboard example"
     >
-      <header className="metrics-dashboard-top-bar">
+      {/* eslint-disable-next-line examples/no-layout-html-elements -- Keep the dashboard controls inside the native page header. */}
+      <header>
         <View
           aria-label="Dashboard toolbar"
           depth={0}
@@ -337,7 +342,7 @@ export default function MetricsDashboardExample() {
           orientation="horizontal"
           align="center"
           justify="between"
-          border="none"
+          border="block-end"
           gap="xl"
         >
           <Navigation
@@ -409,6 +414,7 @@ export default function MetricsDashboardExample() {
           padding={false}
           gap="none"
           className="metrics-dashboard-main"
+          rows={["auto", "fill", "auto"]}
         >
           <View depth={0} border="border" padding={true}>
             <View
@@ -442,6 +448,7 @@ export default function MetricsDashboardExample() {
             padding={false}
             gap="none"
             className="metrics-dashboard-chart-grid"
+            rows={["auto", "fill"]}
           >
             <View
               border="border"
@@ -471,7 +478,8 @@ export default function MetricsDashboardExample() {
                   childrenEnd={
                     <ToggleGroup
                       aria-label="Requests time range"
-                      defaultValue={["5h"]}
+                      value={requestsRange}
+                      onValueChange={setRequestsRange}
                       size="xs"
                       items={chartDurations.map((duration) => ({
                         value: duration,
@@ -493,7 +501,8 @@ export default function MetricsDashboardExample() {
                   childrenEnd={
                     <ToggleGroup
                       aria-label="P95 latency time range"
-                      defaultValue={["5h"]}
+                      value={latencyRange}
+                      onValueChange={setLatencyRange}
                       size="xs"
                       items={chartDurations.map((duration) => ({
                         value: duration,
