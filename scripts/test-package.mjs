@@ -82,6 +82,7 @@ try {
     await write(directory, "package.json", {
       private: true,
       type: "module",
+      packageManager: manifest.packageManager,
       dependencies,
       devDependencies: {
         typescript: manifest.devDependencies.typescript,
