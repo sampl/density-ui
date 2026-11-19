@@ -3,13 +3,14 @@ import Section from "./Section.astro";
 
 interface Props {
   flush?: boolean;
+  showRules?: boolean;
 }
 
-const { flush = false } = Astro.props;
+const { flush = false, showRules } = Astro.props;
 ---
 
 <div class="example-canvas" data-flush={flush ? "" : undefined}>
-  <Section as="div" width="wide" surface={flush ? "gray" : undefined}>
+  <Section as="div" width="wide" surface={flush ? "gray" : undefined} showRules={showRules}>
     <slot />
   </Section>
 </div>

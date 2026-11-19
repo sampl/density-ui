@@ -24,7 +24,13 @@ test("the example canvas contains the interactive preview and its complete capti
 test("the example canvas touches the padded title and follow-up sections", () => {
   const page = readFileSync(new URL("./[id].astro", import.meta.url), "utf8");
 
-  expect(page).toContain("<ExampleCanvas flush>");
+  expect(page).toContain(
+    '<Section as="div" width="wide" class="example-heading" showRules={false}>',
+  );
+  expect(page).toContain("<ExampleCanvas flush showRules={false}>");
+  expect(page).toContain(
+    '<Section as="div" width="wide" class="example-followup" showRules={false}>',
+  );
   expect(page).toMatch(/\.example-heading\) \{\s*padding-block-end: 32px;/);
   expect(page).toMatch(/\.example-followup\) \{\s*padding-block-start: 56px;/);
   expect(page).not.toMatch(/\.more-examples\s*\{[^}]*margin-top:/);

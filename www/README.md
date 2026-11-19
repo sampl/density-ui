@@ -100,7 +100,7 @@ It is not the internal component-preview dashboard.
 - Shared example previews can optionally set a minimum content width.
 - Demos with a minimum content width scale down uniformly below it. Pointer interactions are controlled per preview.
 - Full-app detail pages use a 16:9 frame and scale the complete app to fit on narrow screens, using the same minimum layout width as the homepage and cards. The Trading terminal docs embed grows with its content.
-- On example detail pages, a full-width surface holds the toolbar, interactive app, and caption. It shares a separator with the title and More examples sections. Spacing around the headings sits within their sections, and content aligns through all three sections.
+- On example detail pages, a full-width surface holds the toolbar, interactive app, and caption. The title, example, and More examples sections have no borders. Spacing around the headings sits within their sections, and content aligns through all three sections.
 - Full-app example cards round the preview and place the title below it on the page background. Hovering anywhere on the card lifts the title slightly and reveals the dark Preview overlay in both website modes. The overlay also appears when its link receives keyboard focus. With reduced motion enabled, the overlay appears instantly and the title stays in place.
 - Component docs use a full-width, generously padded neutral `data-dn-depth="0"` surface without an extra layout surface around each component.
 - The component catalog uses the same surface in a compact centered layout.

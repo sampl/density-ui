@@ -29,7 +29,7 @@ const otherExamples = examples.filter(
 
 <SiteLayout title={example.title} description={example.summary}>
   <main class="example-detail-page" style="--www-example-aspect-ratio: 16 / 9;">
-    <Section as="div" width="wide" class="example-heading">
+    <Section as="div" width="wide" class="example-heading" showRules={false}>
       <Breadcrumb
         items={[
           { href: "/examples/", label: "Examples" },
@@ -40,7 +40,7 @@ const otherExamples = examples.filter(
       <h1 class="www-heading-1">{example.title}</h1>
     </Section>
 
-    <ExampleCanvas flush>
+    <ExampleCanvas flush showRules={false}>
       <InteractiveExampleWrapper
         minimumContentWidth={1200}
         frame="fixed"
@@ -96,7 +96,7 @@ const otherExamples = examples.filter(
       </section>
     </ExampleCanvas>
 
-    <Section as="div" width="wide" class="example-followup">
+    <Section as="div" width="wide" class="example-followup" showRules={false}>
       <section class="more-examples">
         <h2 class="www-heading-2">More examples</h2>
         <div class="examples-grid">

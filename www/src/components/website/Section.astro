@@ -105,6 +105,10 @@ const { showRules, surface } = Astro.props;
     background-color: color-mix(in srgb, var(--background), black 5%);
   }
 
+  .section[data-section-surface="gray"][data-section-rules="false"] {
+    --section-surface-border-width: 0px;
+  }
+
   :global(html[data-site-color-mode="dark"]) .section[data-section-surface="gray"] {
     background-color: #000;
   }
