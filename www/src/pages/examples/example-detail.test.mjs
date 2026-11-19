@@ -4,7 +4,9 @@ import { expect, test } from "vitest";
 
 test("the example canvas contains the interactive preview and its complete caption", () => {
   const page = readFileSync(new URL("./[id].astro", import.meta.url), "utf8");
-  const canvas = page.match(/<ExampleCanvas>([\s\S]*?)<\/ExampleCanvas>/)?.[1];
+  const canvas = page.match(
+    /<ExampleCanvas\b[^>]*>([\s\S]*?)<\/ExampleCanvas>/,
+  )?.[1];
 
   expect(canvas).toMatch(
     /<InteractiveExampleWrapper\b[^>]*\binspectHref=[^>]*>\s*<ExampleRenderer\b[^>]*\bhydrate\b[\s\S]*?<\/InteractiveExampleWrapper>/,
@@ -15,8 +17,17 @@ test("the example canvas contains the interactive preview and its complete capti
   expect(canvas).toContain('example.id === "mars-rover"');
   expect(page).not.toContain("Need design help?");
   expect(page).toMatch(
-    /<Breadcrumb\b[\s\S]*?<h1\b[\s\S]*?<ExampleCanvas>[\s\S]*?<\/ExampleCanvas>[\s\S]*?More examples/,
+    /<Breadcrumb\b[\s\S]*?<h1\b[\s\S]*?<ExampleCanvas\b[^>]*>[\s\S]*?<\/ExampleCanvas>[\s\S]*?More examples/,
   );
+});
+
+test("the example canvas touches the padded title and follow-up sections", () => {
+  const page = readFileSync(new URL("./[id].astro", import.meta.url), "utf8");
+
+  expect(page).toContain("<ExampleCanvas flush>");
+  expect(page).toMatch(/\.example-heading\) \{\s*padding-block-end: 32px;/);
+  expect(page).toMatch(/\.example-followup\) \{\s*padding-block-start: 56px;/);
+  expect(page).not.toMatch(/\.more-examples\s*\{[^}]*margin-top:/);
 });
 
 test("the shared example detail toolbar offers a Copy code link to Contact", () => {

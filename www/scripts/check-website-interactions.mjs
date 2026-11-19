@@ -111,10 +111,15 @@ expectMatch(
   /mobile-site-nav__popover\) \{[\s\S]*min-width: 260px;[\s\S]*padding: 8px;/,
   "mobile website navigation popover gives its larger links ample room",
 );
+expectMatch(
+  siteNav,
+  /const primaryNavigationItems = \[[^\]]*\{ title: "Blog", href: "\/blog\/" \},\s*\{ title: "Pricing", href: "\/pricing\/" \}/,
+  "primary navigation links to Blog before Pricing",
+);
 expectNoMatch(
   siteNav,
-  /href: "\/(?:blog|contact)\//,
-  "primary navigation excludes Blog and Contact",
+  /href: "\/contact\//,
+  "primary navigation excludes Contact",
 );
 expectMatch(
   siteFooter,

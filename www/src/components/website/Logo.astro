@@ -3,7 +3,7 @@ import { PixelLogo } from "./PixelLogo";
 import logoMarkup from "./logo.svg?raw";
 
 // Wordmark selector: pick which rendering ships. "text" (default) renders
-// a plain Impact text wordmark, "vector" renders the static SVG mark,
+// a Barlow text wordmark, "vector" renders the static SVG mark,
 // "animated" swaps in the pixel-tile wordmark. Not a full secret-debug-mode
 // system (see README TODO).
 type LogoVariant = "vector" | "animated" | "text";
@@ -91,9 +91,9 @@ const {
 
   .logo-word {
     display: inline-flex;
-    font-size: 15px;
+    font-family: var(--font-family-heading);
+    font-size: 1.2rem;
     font-weight: 900;
-    letter-spacing: -0.04em;
     line-height: 1;
     text-decoration: none;
     text-transform: uppercase;

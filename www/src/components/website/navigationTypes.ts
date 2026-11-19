@@ -6,3 +6,9 @@ export type WebsiteNavItem = {
   isComingSoon?: boolean;
   badge?: string;
 };
+
+export type PrimaryNavCurrent = "page" | "location";
+
+export type PrimaryNavItem = Pick<WebsiteNavItem, "title" | "href"> & {
+  current?: PrimaryNavCurrent;
+};

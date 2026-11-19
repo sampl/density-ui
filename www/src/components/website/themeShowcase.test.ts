@@ -3,8 +3,18 @@ import { densityThemes } from "density-ui/theme";
 import { afterEach, expect, test, vi } from "vitest";
 import { initializeThemeShowcase } from "./themeShowcase";
 
+const ROTATION_INTERVAL = 6_000;
+
 function mockMotion(matches = false) {
-  vi.useFakeTimers();
+  vi.useFakeTimers({
+    toFake: [
+      "setTimeout",
+      "clearTimeout",
+      "performance",
+      "requestAnimationFrame",
+      "cancelAnimationFrame",
+    ],
+  });
   const preference = Object.assign(new EventTarget(), { matches });
   vi.stubGlobal("matchMedia", () => preference);
   return preference;
@@ -13,7 +23,7 @@ function mockMotion(matches = false) {
 function fixture() {
   const root = document.createElement("section");
   root.innerHTML = `
-    ${densityThemes.map(({ id }) => `<button data-showcase-theme="${id}"></button>`).join("")}
+    ${densityThemes.map(({ id }) => `<button data-showcase-theme="${id}"><svg><circle data-showcase-countdown-progress></circle></svg></button>`).join("")}
     <div data-dn-theme-preview data-dn-color-mode="dark">
       <button>First control</button><button>Second control</button>
     </div>`;
@@ -29,6 +39,18 @@ function fixture() {
   };
 }
 
+function countdownButton(buttons: HTMLButtonElement[]) {
+  return buttons.find((button) => button.hasAttribute("data-counting-down"));
+}
+
+function countdownProgress(button: HTMLButtonElement) {
+  return Number(
+    button
+      .querySelector("[data-showcase-countdown-progress]")!
+      .getAttribute("stroke-dashoffset"),
+  );
+}
+
 function pointer(target: HTMLElement, type: string, pointerType = "mouse") {
   target.dispatchEvent(
     Object.assign(new Event(type), { pointerType, buttons: 0 }),
@@ -42,7 +64,7 @@ afterEach(() => {
   vi.unstubAllGlobals(); // cspell:ignore unstub
 });
 
-test("advances through the registry every two seconds and wraps", () => {
+test("advances through the registry every six seconds and wraps", () => {
   mockMotion();
   const { buttons, preview } = fixture();
 
@@ -50,12 +72,31 @@ test("advances through the registry every two seconds and wraps", () => {
     expect(preview.dataset.dnTheme).toBe(id);
     expect(buttons[index].hasAttribute("data-current")).toBe(true);
     expect(buttons[index].getAttribute("aria-pressed")).toBe("false");
-    vi.advanceTimersByTime(1_999);
+    vi.advanceTimersByTime(ROTATION_INTERVAL - 1);
     expect(preview.dataset.dnTheme).toBe(id);
     vi.advanceTimersByTime(1);
   }
 
   expect(preview.dataset.dnTheme).toBe(densityThemes[0].id);
+});
+
+test("the countdown runs against the same six-second interval as the theme", () => {
+  mockMotion();
+  const { buttons, preview } = fixture();
+
+  expect(countdownButton(buttons)).toBe(buttons[0]);
+  expect(countdownProgress(buttons[0])).toBe(0);
+  vi.advanceTimersByTime(ROTATION_INTERVAL / 2);
+  expect(countdownProgress(buttons[0])).toBeCloseTo(0.5, 1);
+  vi.advanceTimersByTime(ROTATION_INTERVAL / 2 - 1);
+  expect(countdownProgress(buttons[0])).toBeCloseTo(1, 1);
+  expect(preview.dataset.dnTheme).toBe(densityThemes[0].id);
+
+  vi.advanceTimersByTime(1);
+  expect(preview.dataset.dnTheme).toBe(densityThemes[1].id);
+  expect(buttons[0].hasAttribute("data-counting-down")).toBe(false);
+  expect(countdownButton(buttons)).toBe(buttons[1]);
+  expect(countdownProgress(buttons[1])).toBe(0);
 });
 
 test("locks, switches, and unlocks a theme without affecting other previews", () => {
@@ -65,7 +106,7 @@ test("locks, switches, and unlocks a theme without affecting other previews", ()
   const redmond = first.buttons.at(-1)!;
 
   first.buttons[0].click();
-  vi.advanceTimersByTime(2_000);
+  vi.advanceTimersByTime(ROTATION_INTERVAL);
   expect(first.preview.dataset.dnTheme).toBe(densityThemes[0].id);
   expect(second.preview.dataset.dnTheme).toBe(densityThemes[1].id);
   expect(second.preview.dataset.dnColorMode).toBe("dark");
@@ -76,34 +117,40 @@ test("locks, switches, and unlocks a theme without affecting other previews", ()
   expect(first.buttons[0].getAttribute("aria-pressed")).toBe("false");
   expect(redmond.getAttribute("aria-pressed")).toBe("true");
   expect(redmond.hasAttribute("data-current")).toBe(false);
+  expect(countdownButton(first.buttons)).toBeUndefined();
 
   redmond.click();
   expect(redmond.getAttribute("aria-pressed")).toBe("false");
   expect(redmond.hasAttribute("data-current")).toBe(true);
-  vi.advanceTimersByTime(2_000);
+  expect(countdownButton(first.buttons)).toBe(redmond);
+  expect(countdownProgress(redmond)).toBe(0);
+  vi.advanceTimersByTime(ROTATION_INTERVAL);
   expect(first.preview.dataset.dnTheme).toBe(densityThemes[0].id);
   expect(first.preview.dataset.dnColorMode).toBe("light");
 });
 
 test("waits until both preview hover and focus clear before a fresh interval", () => {
   mockMotion();
-  const { preview, controls } = fixture();
+  const { buttons, preview, controls } = fixture();
 
-  vi.advanceTimersByTime(1_500);
+  vi.advanceTimersByTime(4_500);
   preview.dispatchEvent(new Event("pointerenter"));
   controls[0].focus();
   preview.dispatchEvent(new Event("pointerleave"));
   controls[1].focus();
-  vi.advanceTimersByTime(4_000);
+  vi.advanceTimersByTime(ROTATION_INTERVAL * 2);
   expect(preview.dataset.dnTheme).toBe(densityThemes[0].id);
+  expect(countdownButton(buttons)).toBeUndefined();
 
   preview.dispatchEvent(new Event("pointerenter"));
   controls[1].blur();
-  vi.advanceTimersByTime(4_000);
+  vi.advanceTimersByTime(ROTATION_INTERVAL * 2);
   expect(preview.dataset.dnTheme).toBe(densityThemes[0].id);
 
   preview.dispatchEvent(new Event("pointerleave"));
-  vi.advanceTimersByTime(1_999);
+  expect(countdownButton(buttons)).toBe(buttons[0]);
+  expect(countdownProgress(buttons[0])).toBe(0);
+  vi.advanceTimersByTime(ROTATION_INTERVAL - 1);
   expect(preview.dataset.dnTheme).toBe(densityThemes[0].id);
   vi.advanceTimersByTime(1);
   expect(preview.dataset.dnTheme).toBe(densityThemes[1].id);
@@ -113,18 +160,20 @@ test("supports manual selection while reduced motion disables rotation", () => {
   const motion = mockMotion(true);
   const { buttons, preview } = fixture();
 
-  vi.advanceTimersByTime(5_000);
+  vi.advanceTimersByTime(ROTATION_INTERVAL * 2);
   expect(preview.dataset.dnTheme).toBe(densityThemes[0].id);
+  expect(countdownButton(buttons)).toBeUndefined();
   buttons[2].click();
-  vi.advanceTimersByTime(5_000);
+  vi.advanceTimersByTime(ROTATION_INTERVAL * 2);
   expect(preview.dataset.dnTheme).toBe(densityThemes[2].id);
   buttons[2].click();
-  vi.advanceTimersByTime(5_000);
+  vi.advanceTimersByTime(ROTATION_INTERVAL * 2);
   expect(preview.dataset.dnTheme).toBe(densityThemes[2].id);
 
   motion.matches = false;
   motion.dispatchEvent(new Event("change"));
-  vi.advanceTimersByTime(2_000);
+  expect(countdownButton(buttons)).toBe(buttons[2]);
+  vi.advanceTimersByTime(ROTATION_INTERVAL);
   expect(preview.dataset.dnTheme).toBe(densityThemes[3].id);
 });
 
@@ -132,21 +181,22 @@ test("temporarily previews a theme and restores autoplay with its original appea
   mockMotion();
   const { buttons, preview } = fixture();
   const redmond = buttons.at(-1)!;
-  vi.advanceTimersByTime(2_000);
+  vi.advanceTimersByTime(ROTATION_INTERVAL);
 
   pointer(redmond, "pointerenter");
   expect(preview.dataset.dnTheme).toBe(densityThemes.at(-1)!.id);
   expect(preview.dataset.dnColorMode).toBe("light");
   expect(redmond.hasAttribute("data-previewing")).toBe(true);
   expect(redmond.getAttribute("aria-pressed")).toBe("false");
-  vi.advanceTimersByTime(4_000);
+  expect(countdownButton(buttons)).toBeUndefined();
+  vi.advanceTimersByTime(ROTATION_INTERVAL * 2);
   expect(preview.dataset.dnTheme).toBe(densityThemes.at(-1)!.id);
 
   pointer(redmond, "pointerleave");
   expect(preview.dataset.dnTheme).toBe(densityThemes[1].id);
   expect(preview.dataset.dnColorMode).toBe("dark");
   expect(redmond.hasAttribute("data-previewing")).toBe(false);
-  vi.advanceTimersByTime(2_000);
+  vi.advanceTimersByTime(ROTATION_INTERVAL);
   expect(preview.dataset.dnTheme).toBe(densityThemes[2].id);
 });
 

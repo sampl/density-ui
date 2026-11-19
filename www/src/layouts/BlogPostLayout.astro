@@ -5,6 +5,7 @@ import type { CollectionEntry } from "astro:content";
 import PageToc from "../components/docs/PageToc.astro";
 import Prose from "../components/docs/Prose.astro";
 import MinorCTA from "../components/website/MinorCTA.astro";
+import Section from "../components/website/Section.astro";
 import SiteLayout from "./SiteLayout.astro";
 
 interface Props {
@@ -23,47 +24,49 @@ const publishedDate = publishedAt.toLocaleDateString("en-US", {
 ---
 
 <SiteLayout title={`${title} | Density`} description={subtitle}>
-  <main class="blog-post">
-    <article class="blog-post-content">
-      <header class="blog-post-header">
-        <h1>{title}</h1>
-        <p class="blog-post-subtitle">{subtitle}</p>
-        <div class="blog-post-byline">
-          <img
-            src={author.image}
-            alt={`Portrait of ${author.name}`}
-            width="32"
-            height="32"
-          />
-          <div>
-            <p class="blog-post-author">{author.name}</p>
-            <time datetime={publishedAt.toISOString()}>{publishedDate}</time>
+  <Section as="main" width="wide">
+    <div class="blog-post">
+      <article class="blog-post-content">
+        <header class="blog-post-header">
+          <h1>{title}</h1>
+          <p class="blog-post-subtitle">{subtitle}</p>
+          <div class="blog-post-byline">
+            <img
+              src={author.image}
+              alt={`Portrait of ${author.name}`}
+              width="32"
+              height="32"
+            />
+            <div>
+              <p class="blog-post-author">{author.name}</p>
+              <time datetime={publishedAt.toISOString()}>{publishedDate}</time>
+            </div>
           </div>
-        </div>
-      </header>
-      <Prose><slot /></Prose>
-      {
-        relatedPosts.length > 0 && (
-          <section class="related-posts" aria-labelledby="related-posts-title">
-            <p class="www-eyebrow">More from Density</p>
-            <h2 id="related-posts-title">Related posts</h2>
-            <ul>
-              {relatedPosts.map((post) => (
-                <li>
-                  <a href={`/blog/${post.id}/`}>{post.data.title}</a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )
-      }
-      <MinorCTA
-        heading="Need design help? Talk to a pro."
-        subtext="Get a free consultation with a professional product designer and see if Density is right for your team"
-      />
-    </article>
-    <aside class="blog-post-toc"><PageToc headings={headings} /></aside>
-  </main>
+        </header>
+        <Prose><slot /></Prose>
+        {
+          relatedPosts.length > 0 && (
+            <section class="related-posts" aria-labelledby="related-posts-title">
+              <p class="www-eyebrow">More from Density</p>
+              <h2 id="related-posts-title">Related posts</h2>
+              <ul>
+                {relatedPosts.map((post) => (
+                  <li>
+                    <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        <MinorCTA
+          heading="Need design help? Talk to a pro."
+          subtext="Get a free consultation with a professional product designer and see if Density is right for your team"
+        />
+      </article>
+      <aside class="blog-post-toc"><PageToc headings={headings} /></aside>
+    </div>
+  </Section>
 </SiteLayout>
 
 <style>
@@ -72,8 +75,7 @@ const publishedDate = publishedAt.toLocaleDateString("en-US", {
     grid-template-columns: minmax(0, 720px) minmax(160px, 220px);
     gap: 4rem;
     margin: 0 auto;
-    max-width: 1100px;
-    padding: 5rem 2rem;
+    max-width: 1036px;
   }
 
   .blog-post-header {
@@ -136,7 +138,6 @@ const publishedDate = publishedAt.toLocaleDateString("en-US", {
   @media (max-width: 800px) {
     .blog-post {
       display: block;
-      padding: 3rem 1.5rem;
     }
     .blog-post-toc {
       display: none;

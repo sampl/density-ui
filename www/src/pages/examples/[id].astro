@@ -40,7 +40,7 @@ const otherExamples = examples.filter(
       <h1 class="www-heading-1">{example.title}</h1>
     </Section>
 
-    <ExampleCanvas>
+    <ExampleCanvas flush>
       <InteractiveExampleWrapper
         minimumContentWidth={1200}
         frame="fixed"
@@ -113,11 +113,15 @@ const otherExamples = examples.filter(
 
 <style>
   .example-detail-page :global(.example-heading) {
-    padding-block-end: 0;
+    padding-block-end: 32px;
+  }
+
+  .example-detail-page :global(.example-heading) h1 {
+    margin-block-end: 0;
   }
 
   .example-detail-page :global(.example-followup) {
-    padding-block-start: 0;
+    padding-block-start: 56px;
   }
 
   .example-detail-page :global(.component-example-shell) > :global(.component-example-preview-fixed) {
@@ -132,14 +136,10 @@ const otherExamples = examples.filter(
     margin-top: 32px;
   }
 
-  .more-examples {
-    margin-top: 56px;
-  }
-
   .examples-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-    gap: 40px;
+    gap: var(--examples-grid-gap);
     margin-top: 36px;
   }
 </style>

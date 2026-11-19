@@ -6,16 +6,28 @@ import cursorLogoUrl from "@/components/website/logos/Cursor.svg?url";
 import geminiLogoUrl from "@/components/website/logos/Gemini.svg?url";
 
 interface Props {
+  heading?: string;
   headingLevel?: 1 | 2;
+  waitlistFirst?: boolean;
 }
 
-const Heading = Astro.props.headingLevel === 2 ? "h2" : "h1";
+const {
+  heading = "The agentic design system for data-heavy UI",
+  headingLevel,
+  waitlistFirst,
+} = Astro.props;
+const Heading = headingLevel === 2 ? "h2" : "h1";
+const actions = [
+  { href: "/examples/", label: "See examples" },
+  { href: "/contact/", label: "Join the waitlist", primary: true },
+];
+const orderedActions = waitlistFirst ? [...actions].reverse() : actions;
 ---
 
 <div class="hero-header">
   <div class="hero-text">
     <Heading class="www-heading-1 hero-title">
-      The agentic design system for data-heavy UI
+      {heading}
     </Heading>
     <!-- <h1 class="www-heading-1 hero-title">The only modern design system built for data-dense UI</h1> -->
     <p class="www-intro">
@@ -26,20 +38,16 @@ const Heading = Astro.props.headingLevel === 2 ? "h2" : "h1";
   <div class="hero-actions-column">
     <div class="www-actions hero-actions">
       {
-        <a
-            class="www-button www-button-large www-button-secondary hero-see-examples"
-            href="/examples/"
+        orderedActions.map(({ href, label, primary }) => (
+          <a
+            class:list={["www-button www-button-large", { "www-button-secondary": !primary }]}
+            href={href}
           >
-            <span>See examples</span>
+            <span>{label}{primary && "\u00a0"}</span>
+            {primary && <span aria-hidden="true">↗</span>}
           </a>
+        ))
       }
-      <a
-        class="www-button www-button-large hero-join-waitlist"
-        href="/contact/"
-      >
-        Join the waitlist &nbsp;
-        <span aria-hidden="true">↗</span>
-      </a>
     </div>
     <div class="works-with">
       <span class="www-eyebrow">Works with</span>
@@ -73,6 +81,10 @@ const Heading = Astro.props.headingLevel === 2 ? "h2" : "h1";
     text-wrap: balance;
   }
 
+  h1.hero-title {
+    letter-spacing: -0.04em;
+  }
+
   .www-intro {
     font-size: clamp(18px, 2vw, 22px);
     text-wrap: balance;
@@ -94,11 +106,7 @@ const Heading = Astro.props.headingLevel === 2 ? "h2" : "h1";
   }
 
   @media (max-width: 759px) {
-    .hero-actions .hero-see-examples {
-      order: 2;
-    }
-
-    .hero-actions .hero-join-waitlist {
+    .hero-actions .www-button-secondary {
       order: 1;
     }
   }

@@ -5,13 +5,18 @@ import Logo from "@/components/website/Logo.astro";
 import MobileSiteNav from "@/components/website/MobileSiteNav";
 import Section from "@/components/website/Section.astro";
 import SiteNavButton from "@/components/website/SiteNavButton.astro";
+import { getPrimaryNavCurrent } from "@/components/website/primaryNavigation";
 import { createDocsSearchIndex } from "@/utils/docsSearch";
 
 const primaryNavigationItems = [
   { title: "Docs", href: "/docs/" },
   { title: "Examples", href: "/examples/" },
+  { title: "Blog", href: "/blog/" },
   { title: "Pricing", href: "/pricing/" },
-];
+].map((item) => ({
+  ...item,
+  current: getPrimaryNavCurrent(Astro.url.pathname, item.href),
+}));
 const docsSearchIndex = createDocsSearchIndex(await getCollection("docs"));
 ---
 
@@ -25,7 +30,9 @@ const docsSearchIndex = createDocsSearchIndex(await getCollection("docs"));
           <nav class="site-nav" aria-label="Primary">
             {
               primaryNavigationItems.map((item) => (
-                <SiteNavButton href={item.href}>{item.title}</SiteNavButton>
+                <SiteNavButton href={item.href} current={item.current}>
+                  {item.title}
+                </SiteNavButton>
               ))
             }
           </nav>
@@ -58,15 +65,6 @@ const docsSearchIndex = createDocsSearchIndex(await getCollection("docs"));
     justify-content: space-between;
     gap: 20px;
   }
-  .site-mark {
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .site-header :global(.logo-word.site-mark) {
-    font-family: var(--font-family-heading);
-    letter-spacing: -0.02em;
-  }
   .site-header-navigation {
     display: flex;
     align-items: center;
@@ -93,7 +91,7 @@ const docsSearchIndex = createDocsSearchIndex(await getCollection("docs"));
     line-height: 1.2;
     text-decoration: none;
   }
-  .site-header :global(.mobile-site-nav__link:is(:hover, :focus-visible)) {
+  .site-header :global(.mobile-site-nav__link:is(:hover, :focus-visible, [aria-current])) {
     background: var(--surface-muted);
     color: var(--text);
   }

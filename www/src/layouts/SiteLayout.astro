@@ -48,6 +48,7 @@ const pageTitle = title === "Density" ? title : `${title} | Density`;
   .site-shell { min-height: 100vh; display: flex; flex-direction: column; position: relative; isolation: isolate; }
   .site-page-dot-pattern { position: absolute; z-index: 0; top: 0; right: 0; left: 0; height: 500px; pointer-events: none; }
   .site-page-dot-pattern::after { position: absolute; inset: 0; background: radial-gradient(ellipse 65% 72% at 50% 64px, transparent 0%, var(--background) 100%); content: ""; pointer-events: none; }
+  :global(html[data-site-color-mode="dark"]) .site-page-dot-pattern { opacity: 0.5; }
   .dots-background { position: relative; z-index: 0; }
   .dots-background-content { position: relative; z-index: 1; }
 </style>

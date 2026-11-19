@@ -1,12 +1,15 @@
 ---
+import type { PrimaryNavCurrent } from "./navigationTypes";
+
 interface Props {
   href: string;
+  current?: PrimaryNavCurrent;
 }
 
-const { href } = Astro.props;
+const { href, current } = Astro.props;
 ---
 
-<a class="site-nav-button" href={href}><slot /></a>
+<a class="site-nav-button" href={href} aria-current={current}><slot /></a>
 
 <style>
   .site-nav-button {
@@ -22,7 +25,7 @@ const { href } = Astro.props;
     line-height: 1.2;
     text-decoration: none;
   }
-  .site-nav-button:is(:hover, :focus-visible) {
+  .site-nav-button:is(:hover, :focus-visible, [aria-current]) {
     background: var(--surface-muted);
     color: var(--text);
   }

@@ -14,24 +14,27 @@ It is not the internal component-preview dashboard.
 - Uses Astro site
 
 - Website-only UI pieces such as CTA blocks, breadcrumbs, and example cards live in `src/components/website`.
-- The header, footer, and top-level content sections use inset vertical rules and horizontal rules that span the page. Nested sections can show intersecting rules within their own width in standalone previews.
+- The header, footer, and top-level content sections use inset vertical rules and full-width horizontal rules centered on their top and bottom edges. Adjacent sections share a single separator. The rules share a border color with lower contrast in dark mode. Nested sections can show intersecting rules within their own width in standalone previews.
+- The page-wide dot grid fades into the background and uses half opacity in dark mode.
 - Sections can use a full-width gray surface while preserving their content width and normal vertical spacing. The homepage theme showcase uses this surface.
 - A full call to action uses a centered heading, paragraph, and buttons with the larger section padding. A minor call to action uses a smaller heading and keeps the compact layout used on the examples index.
 
-- The navigation and footer show an Alpha badge beside the shared wordmark. The header’s text wordmark uses Barlow.
+- The navigation and footer use the same Barlow wordmark with an Alpha badge.
 - Two other renderings are available via the `LOGO_VARIANT` const flag in `Logo.astro:
   - A static SVG mark.
   - An animated pixel-tile version (a React SVG that builds the all-caps Density name from reusable 10×10 pixel glyph data, replaying a randomized tile appearance on hover or keyboard focus) that lives in `PixelLogo.tsx`.
 
 - The mobile site header stays at the top while scrolling, with documentation search next to the hamburger menu. The menu uses large, left-aligned primary website links and generous tap targets.
+- The primary navigation highlights the current section on desktop and mobile, including when reading an individual docs page, example, or blog post.
 
-- The footer puts the wordmark and tagline at the start of its top row and the appearance controls at the end. The Examples links use two columns on desktop. The footer uses monitor, moon, and sun icons to switch between System, Dark, and Light. System follows changes to the device appearance. The browser remembers the choice across pages and reloads.
+- The footer puts the wordmark and tagline at the start of its top row and the appearance controls at the end. The Examples links use two columns on desktop.
+- The appearance picker uses monitor, moon, and sun icons for System, Dark, and Light. The choices share a padded, borderless background with a rounded highlight for the selected option. System follows changes to the device appearance. The browser remembers the choice across pages and reloads.
 
 - This package overrides the repo root `@/*` alias so Astro, TypeScript, and IDEs resolve imports from `www/src`.
 
 ## Pages
 
-- **Homepage** (`/`) opens with the Hero and a live Trading terminal with an always-on loupe. Two features pair alternating text and app screenshots, followed by a live theme comparison, twelve example cards, and links to installation and pricing. The final row fades behind the link to the full examples gallery.
+- **Homepage** (`/`) opens with the Hero and a live Trading terminal with an always-on loupe. Two framed feature sections alternate text and app screenshots. On desktop, the tall screenshots align at the page midpoint and fade toward the outer edges of the viewport. A live theme comparison, twelve example cards, and links to installation and pricing follow. The final example rows fade behind the primary link to the full examples gallery.
 - **Website components** (`/components/`) shows working previews of Astro components used by the website, including marketing sections, shared typography, and docs controls. Open it by direct URL. The site omits it from navigation and the sitemap and asks search engines to skip indexing it.
 - **Contact** (`/contact/`) is the contact page.
 - **Pricing** (`/pricing/`) has Open source, Startup, and Enterprise tiers kept in sync with the Density presentations, plus an FAQ section built with `FaqAccordion` (`src/components/website/FaqAccordion.tsx`), a marketing-styled accordion built directly on `@base-ui/react` rather than the `density-ui/react` package's dense-UI `Accordion`.
@@ -40,7 +43,7 @@ It is not the internal component-preview dashboard.
 - **Introduction** (`/docs/`) is a short documentation landing page with links to What's in the box, Key concepts, Installation, and Configuration, in that order.
 - **What's in the box** (`/docs/introduction/whats-in-the-box/`) explains the component library, AI tooling, advanced Density core, and full app examples, with a link to the examples gallery and an embedded Trading terminal.
 - **Key concepts** (`/docs/introduction/key-concepts/`) introduces visual hierarchy, then shows emphasis, depth, size, clipping, color, data visualization, visual debug mode, property inheritance, and other common props in that order.
-- **Blog** (`/blog/`) contains draft and published long-form posts about dense user-interface design.
+- **Blog** (`/blog/`) contains draft and published long-form posts about dense user-interface design. The primary navigation links to Blog before Pricing.
 - **Installation** (`/docs/introduction/installation/`) walks users through downloading a verified GitHub Actions artifact, installing it, and checking their setup.
 - **Configuration** (`/docs/introduction/configuration/`) explains scoped Density CSS property customization, links to the complete theme reference, and covers explicit built-in theme loading and complete-theme validation.
 - Interactive documentation examples let readers compare Density Modern, Acid, One Dark, Solarized, Gruvbox, Dracula, Catppuccin, and Nord in light and dark modes, plus Redmond 95 in light mode only. Selecting Redmond 95 switches that preview to light and disables its dark-mode toggle; switching back retains light and enables the toggle. Each preview keeps independent appearance settings.
@@ -80,7 +83,7 @@ It is not the internal component-preview dashboard.
 - Key concepts uses focused examples of visual hierarchy, data visualization, inherited size and emphasis, semantic color, and five signed depth levels. The visual debug mode example uses a mixed component group. The property inheritance section compares the same Text, Button, and Toggle in three labeled emphasis scopes. The Other common props table links to component docs for rounding, spacing, borders, orientation, and start and end content.
 - What's in the box keeps the component example, mixed component group, and custom CSS composition example, and embeds the responsive Trading terminal with debug and color mode controls.
 - Full app examples live in the sibling `examples` package and are imported by the site.
-- The examples index shows up to two cards per row and stacks them on narrow screens. Set `EXAMPLES_PER_ROW` in `src/pages/examples.astro` to `3` to fit an extra card on wide screens.
+- The homepage, examples index, and More examples lists use the same responsive spacing between cards. The examples index shows up to two cards per row and stacks them on narrow screens. Set `EXAMPLES_PER_ROW` in `src/pages/examples.astro` to `3` to fit an extra card on wide screens.
 
 - `www` is the public documentation surface.
 - For an internal, exhaustive preview while changing `density-ui/react`, run `pnpm --dir preview dev` from the root; its Vite source is isolated in `preview/`.
@@ -97,7 +100,7 @@ It is not the internal component-preview dashboard.
 - Shared example previews can optionally set a minimum content width.
 - Demos with a minimum content width scale down uniformly below it. Pointer interactions are controlled per preview.
 - Full-app detail pages use a 16:9 frame and scale the complete app to fit on narrow screens, using the same minimum layout width as the homepage and cards. The Trading terminal docs embed grows with its content.
-- On example detail pages, a full-width surface holds the toolbar, interactive app, and caption. Its contents align with the title and the sections below.
+- On example detail pages, a full-width surface holds the toolbar, interactive app, and caption. It shares a separator with the title and More examples sections. Spacing around the headings sits within their sections, and content aligns through all three sections.
 - Full-app example cards round the preview and place the title below it on the page background. Hovering anywhere on the card lifts the title slightly and reveals the dark Preview overlay in both website modes. The overlay also appears when its link receives keyboard focus. With reduced motion enabled, the overlay appears instantly and the title stays in place.
 - Component docs use a full-width, generously padded neutral `data-dn-depth="0"` surface without an extra layout surface around each component.
 - The component catalog uses the same surface in a compact centered layout.
@@ -106,7 +109,7 @@ It is not the internal component-preview dashboard.
 - Docs examples and individual example pages include debug and light/dark toggles; the debug control turns Density CSS diagnostics on for the page, while the color control affects only its preview.
 - Full-app example detail pages include an Inspect toggle that starts off. The circular loupe follows the pointer and shows a separately rendered, enlarged view of the example in its original state.
 - The website appearance setting leaves examples in their own color mode. Example appearance controls continue to work independently.
-- The homepage theme comparison cycles through the built-in themes every two seconds. Hover over a theme to preview it temporarily. Select a theme to hold it, and select it again to resume cycling. Hovering over a theme or hovering or focusing within the example pauses cycling. Reduced motion disables automatic cycling. Theme changes affect only that preview.
+- The homepage theme comparison cycles through the built-in themes every six seconds. A ring beside the current theme counts down to the next switch. Hover over a theme to preview it temporarily. Select a theme to hold it, and select it again to resume cycling. Hovering over a theme or hovering or focusing within the example pauses cycling. Reduced motion disables automatic cycling. Theme changes affect only that preview.
 - Both homepage Trading terminal previews scale down to a 720px rendered width. At narrower sizes the left edge stays visible and the right edge is clipped. Other example previews continue to fit their containers.
 - Preview toolbar controls share a consistent height, with space before the demo. Each control shows its tooltip immediately on hover or keyboard focus. Debug and color mode form a joined pair. The native theme picker shows a palette icon and an inset chevron. Individual example pages have a primary “Copy code” link with a copy icon in the toolbar. It currently opens Contact.
 - Individual example pages show comparable product names as plain text below the caption, prefixed with “Compare to:”. The names come from the shared example descriptions and render in the initial HTML; cards omit this line.
@@ -168,6 +171,7 @@ Indicators provide decorative dot or swatch markers for compact status UI. Legen
 - Former Foundations URLs redirect to Key concepts and its size, color, and emphasis sections using static HTML redirects.
 - Docs may mark an entry as `comingSoon` to show a compact "Soon" badge in navigation and the full "Coming soon" badge beside a docs-page title.
 - Desktop docs nav stays sticky with the page content, and the docs layout drops secondary table-of-contents navigation before the main content gets squeezed on narrower screens.
+- The docs sidebar and mobile drawer lists have no extra padding above or below their links.
 - The shared header search uses the same built navigation entries with their content-collection titles, descriptions, URLs, sections, and optional component-index aliases; aliases affect matching only, so results continue to display their documentation title and summary.
 - `src/data/componentIndex.json` is the authoritative component navigation source: it records built Density docs, planned components, optional aliases, and equivalent official external documentation URLs.
 - Both desktop and mobile component navigation show only built entries, alphabetized by their documentation title.
@@ -183,6 +187,7 @@ Indicators provide decorative dot or swatch markers for compact status UI. Legen
 
 ## Blog
 
+- The blog index and posts use the same framed section as other public pages, with a narrower reading column inside.
 - Blog posts are Astro content-collection MDX entries. Their table of contents is visible on desktop and hidden on mobile.
 - Set `draft: true` to keep a post out of the index and generated post pages. Published posts show metadata, author, and the shared docs table of contents.
 - The footer’s Product section links to the blog index and Contact.

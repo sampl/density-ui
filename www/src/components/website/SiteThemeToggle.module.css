@@ -1,0 +1,24 @@
+.root {
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--dn-radius-md);
+  background: var(--surface-muted);
+}
+
+.root[role="group"] > button[aria-pressed] {
+  min-inline-size: 2.25rem;
+  border: 0;
+  border-radius: var(--dn-radius-sm);
+}
+
+.root > button[aria-pressed="true"] {
+  background: var(--surface);
+}
+
+:global(html[data-site-color-mode="dark"]) .root {
+  background: #000;
+}
+
+:global(html[data-site-color-mode="dark"]) .root > button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--surface-muted), var(--text) 15%);
+}

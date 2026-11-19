@@ -1,6 +1,32 @@
 import { setPreviewTheme } from "../previewAppearance";
 
-const ROTATION_INTERVAL = 2_000;
+const ROTATION_INTERVAL = 6_000;
+
+function showCountdown(button: HTMLButtonElement, deadline: number) {
+  const ring = button.querySelector<SVGCircleElement>(
+    "[data-showcase-countdown-progress]",
+  );
+  if (!ring) return;
+
+  button.setAttribute("data-counting-down", "");
+  ring.setAttribute("stroke-dashoffset", "0");
+
+  // Draw from the rotation deadline so delayed frames don't slow the ring.
+  const draw = () => {
+    const remaining = Math.max(0, deadline - window.performance.now());
+    ring.setAttribute(
+      "stroke-dashoffset",
+      String(1 - remaining / ROTATION_INTERVAL),
+    );
+    if (remaining > 0) frame = window.requestAnimationFrame(draw);
+  };
+  let frame = window.requestAnimationFrame(draw);
+
+  return () => {
+    window.cancelAnimationFrame(frame);
+    button.removeAttribute("data-counting-down");
+  };
+}
 
 export function initializeThemeShowcase(showcase: HTMLElement) {
   const preview = showcase.querySelector<HTMLElement>(
@@ -19,6 +45,7 @@ export function initializeThemeShowcase(showcase: HTMLElement) {
   let pointerInside = false;
   let focusInside = preview.contains(document.activeElement);
   let timer: number | undefined;
+  let hideCountdown: (() => void) | undefined;
 
   const renderTheme = (index: number) => {
     const theme = themes[index].dataset.showcaseTheme;
@@ -41,6 +68,8 @@ export function initializeThemeShowcase(showcase: HTMLElement) {
 
   const schedule = () => {
     window.clearTimeout(timer);
+    hideCountdown?.();
+    hideCountdown = undefined;
     if (
       locked ||
       hoverIndex !== undefined ||
@@ -49,11 +78,13 @@ export function initializeThemeShowcase(showcase: HTMLElement) {
       reducedMotion.matches
     )
       return;
+    const deadline = window.performance.now() + ROTATION_INTERVAL;
     timer = window.setTimeout(() => {
       displayedIndex = (displayedIndex + 1) % themes.length;
       render(true);
       schedule();
     }, ROTATION_INTERVAL);
+    hideCountdown = showCountdown(themes[displayedIndex], deadline);
   };
 
   for (const [index, button] of themes.entries()) {

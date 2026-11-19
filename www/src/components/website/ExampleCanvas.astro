@@ -1,15 +1,21 @@
 ---
 import Section from "./Section.astro";
+
+interface Props {
+  flush?: boolean;
+}
+
+const { flush = false } = Astro.props;
 ---
 
-<div class="example-canvas">
-  <Section as="div" width="wide">
+<div class="example-canvas" data-flush={flush ? "" : undefined}>
+  <Section as="div" width="wide" surface={flush ? "gray" : undefined}>
     <slot />
   </Section>
 </div>
 
 <style>
-  .example-canvas {
+  .example-canvas:not([data-flush]) {
     margin-block-start: 32px;
     border-block: 1px solid var(--border);
     background-color: color-mix(in srgb, var(--background), black 5%);
@@ -23,7 +29,7 @@ import Section from "./Section.astro";
     */
   }
 
-  :global(html[data-site-color-mode="dark"]) .example-canvas {
+  :global(html[data-site-color-mode="dark"]) .example-canvas:not([data-flush]) {
     background-color: #000;
   }
 </style>

@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 
 import MinorCTA from "../../components/website/MinorCTA.astro";
+import Section from "../../components/website/Section.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 
 const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
@@ -12,49 +13,50 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
 ---
 
 <SiteLayout title="Blog | Density" description="Notes from the Density team.">
-  <main class="blog-index">
-    <header>
-      <p class="blog-index-eyebrow www-eyebrow">Blog</p>
-      <h1 class="www-heading-1">
-        Insights on building complex user interfaces
-      </h1>
-    </header>
-    <ol class="post-list">
-      {
-        posts.map((post) => (
-          <li>
-            <a href={`/blog/${post.id}/`}>
-              <p class="post-date www-eyebrow">
-                {post.data.publishedAt.toLocaleDateString("en-US", {
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                })}
-              </p>
-              <h2>{post.data.title}</h2>
-              <p>{post.data.subtitle}</p>
-              <span>
-                Read post <span aria-hidden="true">→</span>
-              </span>
-            </a>
-          </li>
-        ))
-      }
-    </ol>
-    <MinorCTA
-      actionHref="/contact/"
-      heading="Get updates from Density"
-      subtext="Subscribe for new posts on building complex user interfaces."
-      actionLabel="Subscribe for updates"
-    />
-  </main>
+  <Section as="main" width="wide">
+    <div class="blog-index">
+      <header>
+        <p class="blog-index-eyebrow www-eyebrow">Blog</p>
+        <h1 class="www-heading-1">
+          Insights on building complex user interfaces
+        </h1>
+      </header>
+      <ol class="post-list">
+        {
+          posts.map((post) => (
+            <li>
+              <a href={`/blog/${post.id}/`}>
+                <p class="post-date www-eyebrow">
+                  {post.data.publishedAt.toLocaleDateString("en-US", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  })}
+                </p>
+                <h2>{post.data.title}</h2>
+                <p>{post.data.subtitle}</p>
+                <span>
+                  Read post <span aria-hidden="true">→</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <MinorCTA
+        actionHref="/contact/"
+        heading="Get updates from Density"
+        subtext="Subscribe for new posts on building complex user interfaces."
+        actionLabel="Subscribe for updates"
+      />
+    </div>
+  </Section>
 </SiteLayout>
 
 <style>
   .blog-index {
     margin: 0 auto;
-    max-width: 900px;
-    padding: 5rem 2rem;
+    max-width: 836px;
   }
   .blog-index-eyebrow {
     margin: 0 0 1rem;
@@ -98,11 +100,5 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
   }
   .post-list span {
     font-size: var(--font-size-sm);
-  }
-
-  @media (max-width: 800px) {
-    .blog-index {
-      padding: 3rem 1.5rem;
-    }
   }
 </style>

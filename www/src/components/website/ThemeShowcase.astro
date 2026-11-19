@@ -5,13 +5,20 @@ import InteractiveExampleWrapper from "../InteractiveExampleWrapper.astro";
 import ExampleRenderer from "./ExampleRenderer.astro";
 import Section from "./Section.astro";
 
+interface Props {
+  heading?: string;
+}
+
+const {
+  heading = "Customize colors, type, and feel to suit your existing brand",
+} = Astro.props;
 const minimumRenderedWidth = 720;
 ---
 
 <Section width="wide" surface="gray">
   <div class="theme-showcase" data-theme-showcase>
     <div class="theme-showcase-heading">
-      <MarketingHeading heading="Customize colors, type, and feel to suit your existing brand" centered />
+      <MarketingHeading heading={heading} centered />
     </div>
     <div class="theme-showcase-layout">
       <div class="theme-showcase-picker" role="group" aria-label="Example theme">
@@ -24,6 +31,26 @@ const minimumRenderedWidth = 720;
               aria-pressed="false"
             >
               {theme.name}
+              <svg
+                class="theme-showcase-countdown"
+                data-showcase-countdown
+                aria-hidden="true"
+                focusable="false"
+                viewBox="0 0 16 16"
+                width="16"
+                height="16"
+              >
+                <circle class="theme-showcase-countdown-track" cx="8" cy="8" r="6" />
+                <circle
+                  data-showcase-countdown-progress
+                  cx="8"
+                  cy="8"
+                  r="6"
+                  pathLength="1"
+                  stroke-dasharray="1"
+                  transform="rotate(-90 8 8)"
+                />
+              </svg>
             </button>
           ))
         }
@@ -83,7 +110,11 @@ const minimumRenderedWidth = 720;
   }
 
   .theme-showcase-picker button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     flex: 0 0 auto;
+    gap: 10px;
     border: 2px solid transparent;
     border-radius: 6px;
     padding: 7px 11px;
@@ -98,16 +129,26 @@ const minimumRenderedWidth = 720;
   }
 
   .theme-showcase-picker button[data-previewing],
-  .theme-showcase-picker button[data-current] {
-    border-color: var(--border-hover);
+  .theme-showcase-picker button[data-current],
+  .theme-showcase-picker button[aria-pressed="true"] {
     background: var(--surface-muted);
     color: var(--text);
   }
 
-  .theme-showcase-picker button[aria-pressed="true"] {
-    border-color: var(--accent);
-    background: var(--surface);
-    color: var(--text);
+  .theme-showcase-countdown {
+    flex: 0 0 auto;
+    visibility: hidden;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+  }
+
+  .theme-showcase-countdown-track {
+    opacity: 0.24;
+  }
+
+  [data-counting-down] .theme-showcase-countdown {
+    visibility: visible;
   }
 
   .theme-showcase-picker button:focus-visible {

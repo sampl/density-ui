@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
 interface Props {
+  bleedImage?: boolean;
   body: string;
   heading: string;
   image: ImageMetadata;
@@ -12,6 +13,7 @@ interface Props {
 }
 
 const {
+  bleedImage,
   body,
   heading,
   image,
@@ -22,9 +24,17 @@ const {
 ---
 
 <section
-  class:list={["feature", { "feature-image-end": imagePlacement === "end" }]}
+  class:list={[
+    "feature",
+    {
+      "feature-image-bleed": bleedImage,
+      "feature-image-end": imagePlacement === "end",
+    },
+  ]}
 >
-  <Image src={image} alt={imageAlt} class="feature-image" />
+  <div class="feature-media">
+    <Image src={image} alt={imageAlt} class="feature-image" />
+  </div>
   <div class="feature-copy">
     <h2 class="www-heading-display">{heading}</h2>
     <p class="www-body">{body}</p>
@@ -70,7 +80,7 @@ const {
       grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     }
 
-    .feature-image-end .feature-image {
+    .feature-image-end .feature-media {
       grid-column: 2;
       grid-row: 1;
     }
@@ -78,6 +88,40 @@ const {
     .feature-image-end .feature-copy {
       grid-column: 1;
       grid-row: 1;
+    }
+
+    .feature-image-bleed {
+      --feature-copy-gap: clamp(56px, 7vw, 88px);
+      min-block-size: 600px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 0;
+    }
+
+    .feature-image-bleed .feature-copy {
+      padding-inline-start: var(--feature-copy-gap);
+    }
+
+    .feature-image-bleed.feature-image-end .feature-copy {
+      padding-inline: 0 var(--feature-copy-gap);
+    }
+
+    .feature-image-bleed .feature-media {
+      position: relative;
+      align-self: stretch;
+    }
+
+    /* Keep the scaled image from determining the grid row height. */
+    .feature-image-bleed .feature-image {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      inline-size: auto;
+      block-size: 100%;
+    }
+
+    .feature-image-bleed.feature-image-end .feature-image {
+      inset-inline-start: 0;
+      inset-inline-end: auto;
     }
   }
 </style>

@@ -26,6 +26,8 @@ const { showRules, surface } = Astro.props;
 <style>
   .section {
     --section-inline-padding: clamp(20px, 5vw, 64px);
+    --section-surface-border-width: 0px;
+    --section-surface-border-color: var(--border);
     width: 100%;
     margin: 0 auto;
     padding-inline: var(--section-inline-padding);
@@ -40,25 +42,32 @@ const { showRules, surface } = Astro.props;
   }
 
   /* Keep the intersections inside the gutters and draw one frame for nested sections. */
-  .section[data-section-rules="true"],
-  .section:not([data-section-rules], .section .section) {
+  .section:is([data-section-rules="true"], :not([data-section-rules], .section .section)) {
     --section-rule-inset: calc(var(--section-inline-padding) / 2 + var(--section-rule-extra-inset, 0px));
     --section-rule-crossing: clamp(5px, 1vw, 8px);
     --section-rule-end: var(--section-horizontal-rule-inset, calc(var(--section-rule-inset) - var(--section-rule-crossing)));
     --section-rule: linear-gradient(var(--border), var(--border));
-    background-image:
-      var(--section-rule), var(--section-rule),
-      var(--section-rule), var(--section-rule);
+    --section-surface-border-color: transparent;
+    position: relative;
+    background-image: var(--section-rule), var(--section-rule);
     background-position:
       left var(--section-rule-inset) top 0px,
-      right var(--section-rule-inset) top 0px,
-      left var(--section-rule-end) top var(--section-rule-crossing),
-      left var(--section-rule-end) bottom var(--section-rule-crossing);
-    background-size:
-      1px 100%, 1px 100%,
-      calc(100% - var(--section-rule-end) * 2) 1px,
-      calc(100% - var(--section-rule-end) * 2) 1px;
+      right var(--section-rule-inset) top 0px;
+    background-origin: border-box;
+    background-size: 1px 100%, 1px 100%;
     background-repeat: no-repeat;
+  }
+
+  .section:is([data-section-rules="true"], :not([data-section-rules], .section .section))::before {
+    content: "";
+    position: absolute;
+    /* Center each line on the border edge so adjacent sections paint the same seam. */
+    inset-block: calc(-0.5px - var(--section-surface-border-width));
+    inset-inline: max(0px, var(--section-rule-end));
+    background:
+      var(--section-rule) top / 100% 1px no-repeat,
+      var(--section-rule) bottom / 100% 1px no-repeat;
+    pointer-events: none;
   }
 
   .section-padding-compact {
@@ -91,7 +100,8 @@ const { showRules, surface } = Astro.props;
   }
 
   .section[data-section-surface="gray"] {
-    border-block: 1px solid var(--border);
+    --section-surface-border-width: 1px;
+    border-block: var(--section-surface-border-width) solid var(--section-surface-border-color);
     background-color: color-mix(in srgb, var(--background), black 5%);
   }
 

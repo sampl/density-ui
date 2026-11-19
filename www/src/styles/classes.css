@@ -23,7 +23,7 @@
 }
 
 .www-heading-1 {
-  font-size: var(--text-size-heading-lg);
+  font-size: var(--text-size-page-heading);
   font-weight: 500;
   line-height: 1.05;
   margin-bottom: 16px;

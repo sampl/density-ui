@@ -27,7 +27,7 @@ const homepageExamples = examples
 >
   <main>
     <Section as="div" width="wide">
-      <Hero />
+      <Hero heading="The AI-native design system for data-heavy UI" waitlistFirst />
       <div class="homepage-showcase">
         <TryMeArrow label="see it in action" />
         <div
@@ -49,32 +49,40 @@ const homepageExamples = examples
       </div>
     </Section>
 
-    <Section width="wide" as="div">
-      <div class="homepage-features">
-        <FeatureBlock
-          image={metricsDashboard}
-          imageAlt="Operations dashboard with live metrics and incident panels"
-          heading="Bring complex data into focus"
-          body="Give teams one place to spot trends, compare service health, and review alerts with compact charts, tables, and timelines."
-        />
-        <FeatureBlock
-          image={designEditor}
-          imageAlt="Design editor with a layer tree, canvas, and property inspector"
-          imagePlacement="end"
-          heading="Build powerful workspaces"
-          body="Build editors and other workspaces with layer trees, toolbars, and property panels that keep controls close to the work."
-        />
-      </div>
+    <Section width="wide" as="div" class="homepage-feature homepage-feature-metrics">
+      <FeatureBlock
+        image={metricsDashboard}
+        imageAlt="Operations dashboard with live metrics and incident panels"
+        heading="Wrangle complex data into simple, well-structured UI"
+        body="Give teams one place to spot trends, compare service health, and review alerts with compact charts, tables, and timelines."
+        bleedImage
+      />
     </Section>
 
-    <ThemeShowcase />
+    <Section width="wide" as="div" class="homepage-feature">
+      <FeatureBlock
+        image={designEditor}
+        imageAlt="Design editor with a layer tree, canvas, and property inspector"
+        imagePlacement="end"
+        heading="Build power tools for professional users"
+        body="Build editors and other workspaces with layer trees, toolbars, and property panels that keep controls close to the work."
+        bleedImage
+      />
+    </Section>
 
-    <Section width="wide" as="div">
+    <ThemeShowcase heading="Customize the theme to your brand" />
+
+    <Section width="wide" as="div" class="homepage-examples-section">
       <section class="homepage-examples">
         <MarketingHeading heading="Get inspiration with examples from every industry" centered />
-        <div class="examples-grid">
-          {homepageExamples.map((example) => <CardLink example={example} />)}
-          <a class="www-button www-button-secondary all-examples-link" href="/examples/">
+        <div
+          class="homepage-examples-preview"
+          style={{ "--homepage-example-count": homepageExamples.length }}
+        >
+          <div class="examples-grid">
+            {homepageExamples.map((example) => <CardLink example={example} />)}
+          </div>
+          <a class="www-button all-examples-link" href="/examples/">
             <span>See all examples</span>
           </a>
         </div>
@@ -82,7 +90,7 @@ const homepageExamples = examples
     </Section>
 
     <CTA
-      heading="Build with Density"
+      heading="Start building professional-class UI with Density"
       subtext="Get started with the design system for data-heavy interfaces."
       actionLabel="Get started"
       actionHref="/docs/introduction/installation/"
@@ -92,9 +100,51 @@ const homepageExamples = examples
 </SiteLayout>
 
 <style>
-  .homepage-features {
-    display: grid;
-    gap: clamp(48px, 8vw, 104px);
+  main {
+    --homepage-fade-opaque: 0.15;
+    --homepage-fade-clear: 0.95;
+  }
+
+  main > :global(.homepage-feature) {
+    overflow-x: clip;
+  }
+
+  /* Hide the bright first pixel row baked into the metrics capture. */
+  main > :global(.homepage-feature-metrics .feature-image) {
+    clip-path: inset(2px 0 0 round 8px);
+  }
+
+  @media (min-width: 900px) {
+    main {
+      container-type: inline-size;
+    }
+
+    main > :global(.homepage-feature .feature-image-bleed .feature-image) {
+      --feature-fade-width: clamp(200px, 24vw, 260px);
+      mask-image: linear-gradient(
+        var(--feature-fade-direction, to left),
+        #000 calc(100% - (1 - var(--homepage-fade-opaque)) * var(--feature-fade-width)),
+        transparent calc(100% - (1 - var(--homepage-fade-clear)) * var(--feature-fade-width))
+      );
+      /* Anchor the mask at the centerline so it ends at the visible edge. */
+      mask-size: 50cqi 100%;
+      mask-position: right center;
+      mask-repeat: no-repeat;
+    }
+
+    main > :global(.homepage-feature .feature-image-bleed.feature-image-end .feature-image) {
+      --feature-fade-direction: to right;
+      mask-position: left center;
+    }
+  }
+
+  main :global(.theme-showcase-heading) {
+    margin-block: clamp(24px, 4vw, 48px) clamp(12px, 2vw, 24px);
+  }
+
+  main > :global(.homepage-examples-section) {
+    --homepage-examples-heading-space: clamp(56px, 9vw, 100px);
+    padding-block-start: var(--homepage-examples-heading-space);
   }
 
   .homepage-showcase {
@@ -116,7 +166,7 @@ const homepageExamples = examples
     }
 
     .homepage-showcase > :global(.try-me-arrow) {
-      font-size: var(--text-size-sm);
+      font-size: var(--text-size-lg);
     }
   }
 
@@ -145,52 +195,68 @@ const homepageExamples = examples
   .homepage-examples {
     container-type: inline-size;
     display: grid;
-    gap: 36px;
+    /* Match the space above the heading. */
+    gap: var(--homepage-examples-heading-space);
     justify-items: center;
-    margin-top: clamp(32px, 5vw, 56px);
   }
 
-  .homepage-examples .examples-grid {
-    --last-row-fade: linear-gradient(to bottom, #000 15%, transparent 95%);
+  .homepage-examples-preview {
+    --homepage-examples-columns: 1;
+    --homepage-examples-rows: max(1, round(up, calc(var(--homepage-example-count) / var(--homepage-examples-columns)), 1));
+    --homepage-examples-row-height: calc((100% - (var(--homepage-examples-rows) - 1) * var(--examples-grid-gap)) / var(--homepage-examples-rows));
+    --last-row-fade: linear-gradient(
+      to bottom,
+      transparent calc(100% * var(--homepage-fade-opaque)),
+      var(--background) calc(100% * var(--homepage-fade-clear))
+    );
     position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
+    isolation: isolate;
     width: 100%;
   }
 
-  .examples-grid > :global(.example-card:last-of-type) {
-    --example-card-mask: var(--last-row-fade);
+  .homepage-examples-preview::after {
+    position: absolute;
+    z-index: 1;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: min(100%, calc(var(--homepage-examples-row-height) * 2.5));
+    background: var(--last-row-fade);
+    pointer-events: none;
+    content: "";
+  }
+
+  .homepage-examples .examples-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--homepage-examples-columns), minmax(0, 1fr));
+    gap: var(--examples-grid-gap);
+  }
+
+  .examples-grid > :global(.example-card) {
+    isolation: isolate;
+  }
+
+  .examples-grid > :global(.example-card:is(:hover, :focus-within)) {
+    z-index: 2;
   }
 
   @container (min-width: 680px) {
-    .homepage-examples .examples-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .examples-grid > :global(.example-card:nth-last-of-type(2)) {
-      --example-card-mask: var(--last-row-fade);
+    .homepage-examples-preview {
+      --homepage-examples-columns: 2;
     }
   }
 
   @container (min-width: 1040px) {
-    .homepage-examples .examples-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .homepage-examples-preview {
+      --homepage-examples-columns: 3;
     }
-
-    .examples-grid > :global(.example-card:nth-last-of-type(3)) {
-      --example-card-mask: var(--last-row-fade);
-    }
-  }
-
-  .examples-grid > :global(.example-card:not(:hover, :focus-within)) {
-    mask-image: var(--example-card-mask, none);
   }
 
   .all-examples-link {
     position: absolute;
-    z-index: 2;
-    inset-block-end: 12px;
-    justify-self: center;
+    z-index: 3;
+    inset-inline: 0;
+    inset-block-end: 32px;
+    width: max-content;
+    margin-inline: auto;
   }
 </style>

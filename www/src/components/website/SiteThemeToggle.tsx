@@ -2,6 +2,7 @@ import { useSyncExternalStore } from "react";
 import { ToggleGroup } from "density-ui/react";
 import { Monitor, Moon, Sun } from "lucide-react";
 import type { SiteThemePreference } from "@/utils/site-theme";
+import styles from "./SiteThemeToggle.module.css";
 
 const items = [
   {
@@ -43,7 +44,8 @@ export default function SiteThemeToggle() {
   return (
     <ToggleGroup
       aria-label="Site appearance"
-      appearance="outline"
+      appearance="ghost"
+      className={styles.root}
       emphasis="primary"
       items={items}
       value={[preference]}

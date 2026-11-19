@@ -1,10 +1,10 @@
 import { Menu, X } from "lucide-react";
 import { useId, useState } from "react";
 
-import type { WebsiteNavItem } from "./navigationTypes";
+import type { PrimaryNavItem } from "./navigationTypes";
 
 type MobileSiteNavProps = {
-  items: WebsiteNavItem[];
+  items: PrimaryNavItem[];
 };
 
 export default function MobileSiteNav({ items }: MobileSiteNavProps) {
@@ -35,6 +35,7 @@ export default function MobileSiteNav({ items }: MobileSiteNavProps) {
         >
           {items.map((item) => (
             <a
+              aria-current={item.current}
               className="mobile-site-nav__link"
               href={item.href}
               key={item.href}
