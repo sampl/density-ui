@@ -88,7 +88,7 @@ export async function checkBrowser(directory, screenshot) {
     ).height;
     assert(smallHeight < regularHeight, "Nested size scope did not apply");
     const styles = [];
-    for (const theme of ["density-modern", "density-acid"])
+    for (const theme of ["density-modern", "density-solarized"])
       for (const mode of ["light", "dark"]) {
         await page.evaluate(
           ({ theme, mode }) => {
@@ -157,7 +157,7 @@ export async function checkBrowser(directory, screenshot) {
       assert.notEqual(
         styles[offset].background,
         styles[offset + 1].background,
-        "Light and dark control styles did not differ",
+        `${styles[offset].theme} light and dark control backgrounds did not differ`,
       );
     }
     assert.notEqual(
@@ -166,9 +166,9 @@ export async function checkBrowser(directory, screenshot) {
       "Modern light and dark portal surfaces did not differ",
     );
     assert.notEqual(
-      styles[0].fontFamily,
-      styles[2].fontFamily,
-      "Built-in themes did not differ",
+      styles[0].background,
+      styles[2].background,
+      "Built-in themes did not render distinct light control backgrounds",
     );
     assert(styles.every((style) => style.height > 0 && style.fontSize !== ""));
     // Existing app styles are loaded after Density, and a nested scope changes a child control's inherited size.
