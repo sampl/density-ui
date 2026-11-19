@@ -55,6 +55,7 @@ It is not the internal component-preview dashboard.
 
 ## Examples and previews
 
+- The Components index uses compact, inert previews sized for its cards. Individual component pages use their own examples and Related previews.
 - The Key concepts color demo compares the default, five named hues, and three status aliases in one table. Each row uses the same color for its swatch, avatar ring, badge, text, and chart.
 - The Key concepts clipping table uses the same long label to compare wrapping, a hard edge, ellipsis, horizontal scrolling with a fade, and clipping with a fade. A second clipped preview uses a three-dot Read more button to reveal the full label.
 - Table and DataTable document row activation and pointer hover. DataTable also documents controlled selection, raw-value sorting, automatic and explicit page sizing, internal and surrounding-container scrolling, semantic colors, custom row actions, and loading, empty, and error states. View documents explicit loading, empty, and error props; ErrorState and EmptyState are also standalone components with caller-owned actions.

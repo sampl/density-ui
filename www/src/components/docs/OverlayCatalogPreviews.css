@@ -47,12 +47,13 @@
   width: 70%;
 }
 
-.catalog-overlay[data-placement="popover"] {
+.catalog-overlay:is([data-placement="popover"], [data-placement="menu-below"]) {
   align-content: center;
   gap: 10px;
 }
 
-.catalog-overlay[data-placement="popover"] .catalog-overlay-surface {
+.catalog-overlay:is([data-placement="popover"], [data-placement="menu-below"])
+  .catalog-overlay-surface {
   width: fit-content;
   max-width: min(100%, 12rem);
 }
@@ -64,7 +65,11 @@
   line-height: var(--dn-size-step-down-line);
 }
 
-.catalog-overlay:is([data-placement="popover"], [data-placement="tooltip"])
+.catalog-overlay:is(
+    [data-placement="popover"],
+    [data-placement="tooltip"],
+    [data-placement="menu-below"]
+  )
   .catalog-overlay-surface::after {
   position: absolute;
   top: 100%;
@@ -75,4 +80,20 @@
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   content: "";
   transform: translateX(-50%);
+}
+
+.catalog-overlay[data-placement="menu-below"] .catalog-overlay-surface::after {
+  top: auto;
+  bottom: 100%;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.catalog-toast-preview .dn-base-ui-toast {
+  min-width: 0;
+}
+
+.catalog-toast-preview .dn-base-ui-toast__content {
+  padding-inline-end: calc(
+    var(--dn-size-current-height) + var(--dn-size-current-gap)
+  );
 }

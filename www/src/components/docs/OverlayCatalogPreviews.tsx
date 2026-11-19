@@ -10,6 +10,7 @@ import {
   Skeleton,
 } from "density-ui/react";
 import { FileText, Settings, Users } from "lucide-react";
+import ToastCatalogExample from "../examples/components/toast/ToastCatalogExample";
 import "./OverlayCatalogPreviews.css";
 
 // Catalog cards are inert and rendered on the server. Keeping the surface in
@@ -20,13 +21,19 @@ function OverlaySurface({
   children,
   target,
 }: {
-  placement?: "center" | "drawer" | "popover" | "tooltip";
+  placement?: "center" | "drawer" | "menu-below" | "popover" | "tooltip";
   size?: DensitySize;
   children: ReactNode;
   target?: string;
 }) {
+  const targetButton = target && (
+    <Button emphasis="secondary" size="xs">
+      {target}
+    </Button>
+  );
   return (
     <div className="catalog-overlay" data-placement={placement}>
+      {placement === "menu-below" && targetButton}
       <div
         className="catalog-overlay-surface"
         data-dn-depth="1"
@@ -36,19 +43,29 @@ function OverlaySurface({
       >
         {children}
       </div>
-      {target && (
-        <Button emphasis="secondary" size="xs">
-          {target}
-        </Button>
-      )}
+      {placement !== "menu-below" && targetButton}
     </div>
   );
 }
 
-export function AlertDialogCatalogPreview() {
+function DialogSkeleton() {
+  return (
+    <>
+      <Skeleton className="catalog-overlay-skeleton" />
+      <Skeleton className="catalog-overlay-skeleton" />
+    </>
+  );
+}
+
+function AlertDialogPreview({
+  showSkeleton = false,
+}: {
+  showSkeleton?: boolean;
+}) {
   return (
     <OverlaySurface size="md">
       <Heading padding={false} title="Delete report?" />
+      {showSkeleton && <DialogSkeleton />}
       <FormActions>
         <Button appearance="ghost" emphasis="primary">
           Cancel
@@ -61,12 +78,19 @@ export function AlertDialogCatalogPreview() {
   );
 }
 
+export function AlertDialogCatalogPreview() {
+  return <AlertDialogPreview />;
+}
+
+export function AlertDialogIndexCatalogPreview() {
+  return <AlertDialogPreview showSkeleton />;
+}
+
 export function DialogCatalogPreview() {
   return (
     <OverlaySurface>
       <Heading padding={false} title="Edit workspace" />
-      <Skeleton className="catalog-overlay-skeleton" />
-      <Skeleton className="catalog-overlay-skeleton" />
+      <DialogSkeleton />
       <FormActions>
         <Button appearance="ghost" emphasis="primary">
           Cancel
@@ -105,9 +129,13 @@ export function PopoverCatalogPreview() {
   );
 }
 
-export function DropdownMenuCatalogPreview() {
+function DropdownMenuPreview({
+  placement,
+}: {
+  placement: "menu-below" | "popover";
+}) {
   return (
-    <OverlaySurface placement="popover" target="Actions">
+    <OverlaySurface placement={placement} target="Actions">
       <List
         size="sm"
         items={[
@@ -117,11 +145,34 @@ export function DropdownMenuCatalogPreview() {
             childrenStart: <FileText aria-hidden="true" size={14} />,
             childrenEnd: "⌘D",
           },
-          { id: "share", label: "Share", childrenEnd: "›" },
+          {
+            id: "share",
+            label: "Share",
+            childrenEnd: placement === "popover" ? "›" : undefined,
+          },
           { id: "delete", label: "Delete", color: "destructive" },
         ]}
       />
     </OverlaySurface>
+  );
+}
+
+export function DropdownMenuCatalogPreview() {
+  return <DropdownMenuPreview placement="popover" />;
+}
+
+export function DropdownMenuIndexCatalogPreview() {
+  return <DropdownMenuPreview placement="menu-below" />;
+}
+
+export function ToastIndexCatalogPreview() {
+  return (
+    <div
+      className="catalog-toast-preview"
+      style={{ width: "min(14rem, 100%)" }}
+    >
+      <ToastCatalogExample />
+    </div>
   );
 }
 

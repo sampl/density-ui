@@ -10,14 +10,27 @@ import type { RelatedComponentDocs } from "@/utils/componentRelationships";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
 import {
   AlertDialogCatalogPreview,
+  AlertDialogIndexCatalogPreview,
   CommandCatalogPreview,
   DialogCatalogPreview,
   DrawerCatalogPreview,
   DropdownMenuCatalogPreview,
+  DropdownMenuIndexCatalogPreview,
   PopoverCatalogPreview,
   PreviewCardCatalogPreview,
+  ToastIndexCatalogPreview,
   TooltipCatalogPreview,
 } from "./OverlayCatalogPreviews";
+import {
+  HeatmapIndexCatalogPreview,
+  MarqueeIndexCatalogPreview,
+  ScrollAreaIndexCatalogPreview,
+} from "./IndexCatalogLayoutPreviews";
+import {
+  hasIndexCatalogChart,
+  IndexCatalogChartPreview,
+} from "./IndexCatalogChartPreview";
+import { indexPreviewOverrides } from "./IndexCatalogPreviews";
 import CardLink from "@/components/website/CardLink.astro";
 import AreaChartSparkExample from "@/components/examples/components/area-chart/AreaChartSparkExample";
 import BarChartSparkExample from "@/components/examples/components/bar-chart/BarChartSparkExample";
@@ -40,6 +53,7 @@ interface Props {
 }
 
 const { relatedComponents } = Astro.props;
+const isComponentIndex = relatedComponents === undefined;
 
 type BuiltComponentIndexEntry = ComponentIndexEntry & {
   status: "built";
@@ -102,6 +116,13 @@ const componentCatalogItems: Record<
   "components/view": { previewName: "ViewCatalogExample" },
 };
 
+const indexCatalogItems: Partial<Record<string, ComponentType>> = {
+  ...indexPreviewOverrides,
+  "alert-dialog": AlertDialogIndexCatalogPreview,
+  "dropdown-menu": DropdownMenuIndexCatalogPreview,
+  toast: ToastIndexCatalogPreview,
+};
+
 function categoryValueFromLabel(label: string) {
   return label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
@@ -122,6 +143,11 @@ const cards: CatalogCard[] = builtComponentIndexEntries.map((component) => {
     throw new Error(
       `Built component index entry ${component.id} references missing docs: ${component.densityDocsUrl}`,
     );
+  }
+
+  const indexExample = isComponentIndex && indexCatalogItems[component.id];
+  if (indexExample) {
+    return { ...component, doc, Example: indexExample };
   }
 
   const catalogItem = componentCatalogItems[doc.id];
@@ -161,7 +187,7 @@ const componentCategoryOptions = [
 ---
 
 {
-  !relatedComponents && (
+  isComponentIndex && (
     <div class="component-filter-tabs" aria-label="Component filters">
       {componentCategoryOptions.map((category, index) => (
         <button
@@ -179,11 +205,12 @@ const componentCategoryOptions = [
 
 <div class="component-card-grid" data-component-card-grid>
   {
-    previewCards.map(({ aliases, category, doc, Example, name, status, densityDocsUrl, description }) => (
+    previewCards.map(({ aliases, category, doc, Example, id, name, status, densityDocsUrl, description }) => (
       <div
         data-component-card
         data-component-aliases={aliases?.join(" ")}
         data-component-category={categoryValueFromLabel(category)}
+        data-component-index-preview={isComponentIndex && (indexCatalogItems[id] || category === "Charts") ? "" : undefined}
         data-component-status={status}
       >
         <CardLink
@@ -196,12 +223,19 @@ const componentCategoryOptions = [
             colorMode="dark"
             presentation="catalog"
           >
-            {/* Charts need client JS to measure their frame before they render
-                anything but a loading spinner, so unlike every other catalog
-                card, these six need an explicit hydration directive. Astro
-                needs a direct static component reference for client:visible,
-                so the glob-resolved Example cannot drive this branch. */}
-            {doc.id === "components/area-chart" ? (
+            {/* Charts, Marquee, and ScrollArea need client JS to measure
+                before drawing, animating, or showing scrollbars. Astro needs
+                a direct static component reference for client:visible, so
+                the resolved Example cannot drive these branches. */}
+            {isComponentIndex && hasIndexCatalogChart(id) ? (
+              <IndexCatalogChartPreview chart={id} client:visible />
+            ) : isComponentIndex && doc.id === "components/heatmap" ? (
+              <HeatmapIndexCatalogPreview client:visible />
+            ) : isComponentIndex && doc.id === "components/marquee" ? (
+              <MarqueeIndexCatalogPreview client:visible />
+            ) : isComponentIndex && doc.id === "components/scroll-area" ? (
+              <ScrollAreaIndexCatalogPreview client:visible />
+            ) : doc.id === "components/area-chart" ? (
               <AreaChartSparkExample client:visible />
             ) : doc.id === "components/bar-chart" ? (
               <BarChartSparkExample client:visible />
@@ -255,6 +289,23 @@ const componentCategoryOptions = [
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: 28px;
     margin-top: 24px;
+  }
+
+  [data-component-index-preview]
+    :global(.component-example-preview-catalog:not(:has(> .catalog-overlay))) {
+    padding: 16px;
+  }
+
+  [data-component-index-preview][data-component-category="charts"]
+    :global(.dn-base-ui-chart) {
+    margin-inline: auto;
+    max-inline-size: 100%;
+  }
+
+  [data-component-index-preview][data-component-category="charts"]
+    :global(.dn-base-ui-chart-mark[data-dn-chart-mark="scatter"]) {
+    /* Keep nearby points distinct in the short spark plot. */
+    r: 1.5px;
   }
 
 </style>
