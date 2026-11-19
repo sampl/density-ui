@@ -396,11 +396,6 @@ export type {
   ToggleGroupEmphasis,
   ToggleGroupSize,
 } from "./components/ToggleGroup/ToggleGroup";
-export { Toolbar } from "./components/Toolbar/Toolbar";
-export type {
-  ToolbarOrientation,
-  ToolbarProps,
-} from "./components/Toolbar/Toolbar";
 export { Tooltip } from "./components/Tooltip/Tooltip";
 export type {
   TooltipPadding,

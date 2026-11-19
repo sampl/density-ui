@@ -57,13 +57,10 @@
   }
 
   .stock-trading-toolbar {
+    /* Switch the desktop status grid to a wrapping row in narrow previews. */
+    display: flex;
     flex-wrap: wrap;
     row-gap: var(--dn-size-current-gap);
-  }
-
-  .stock-trading-toolbar[data-dn-layout="grid"] {
-    /* The centered status bar applies its desktop grid inline. */
-    display: flex !important;
   }
 
   .stock-trading-toolbar > div,

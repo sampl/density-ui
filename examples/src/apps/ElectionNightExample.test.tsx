@@ -16,7 +16,11 @@ test("all race tabs are interactive while the presidential results stay selected
   const user = userEvent.setup();
   render(<ElectionNightExample />);
 
-  const tablist = screen.getByRole("tablist", { name: "Election desk" });
+  const raceBar = screen.getByRole("group", { name: "Election 2028" });
+  expect(raceBar.children).toHaveLength(2);
+  const tablist = within(raceBar).getByRole("tablist", {
+    name: "Election desk",
+  });
   expect(tablist.getAttribute("data-dn-tabs-style")).toBe("underline");
   const tabs = within(tablist);
   expect(

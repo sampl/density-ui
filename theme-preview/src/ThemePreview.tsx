@@ -13,7 +13,7 @@ import {
   ResizeRail,
   Select,
   Text,
-  Toolbar,
+  View,
 } from "density-ui/react";
 import { densityThemes } from "density-ui/theme";
 import omittedOverrides from "virtual:density-theme-color-declarations";
@@ -144,85 +144,103 @@ export function ThemePreview() {
     >
       {/* Keep the Theme, Color mode, and Debug controls aligned with Component Preview and Examples Preview. */}
       <header className="theme-preview-header">
-        <Toolbar
+        {/* Let the toolbar slots wrap to separate rows when they no longer fit side by side. */}
+        <View
           className="theme-preview-toolbar"
           role="toolbar"
           aria-label="Theme preview controls"
           depth={0}
           size="sm"
-          childrenStart={
-            <>
-              <Text as="h1" size="md" title>
-                Theme preview
+          border="none"
+          orientation="horizontal"
+          align="center"
+          gap="none"
+          wrap
+        >
+          <View
+            orientation="horizontal"
+            align="center"
+            width="auto"
+            padding={false}
+            gap="none"
+            wrap
+          >
+            <Text as="h1" size="md" title>
+              Theme preview
+            </Text>
+            <div className="theme-preview-filter">
+              <Input
+                id={filterId}
+                aria-label="Filter colors"
+                placeholder="Filter colors…"
+                value={query}
+                onValueChange={setQuery}
+                emphasis="secondary"
+                childrenStart={
+                  <label htmlFor={filterId}>
+                    <svg
+                      width="1em"
+                      height="1em"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={2}
+                      aria-hidden="true"
+                    >
+                      <circle cx="10.5" cy="10.5" r="6.5" />
+                      <path d="m16 16 5 5" />
+                    </svg>
+                  </label>
+                }
+              />
+            </div>
+          </View>
+          <View
+            orientation="horizontal"
+            align="center"
+            justify="end"
+            width="auto"
+            padding={false}
+            gap="none"
+            wrap
+          >
+            <Select
+              aria-label="Theme"
+              items={themeOptions}
+              value={theme}
+              onValueChange={(value) => {
+                const selected = densityThemes.find(
+                  (entry) => entry.id === value,
+                );
+                if (!selected) return;
+                setSelectedTheme(selected);
+                if (!selected.colorModes.includes("dark"))
+                  setColorMode("light");
+              }}
+            />
+            <Select
+              aria-label="Color mode"
+              aria-describedby={!supportsDark ? modeHintId : undefined}
+              disabled={!supportsDark}
+              items={colorModeOptions}
+              value={colorMode}
+              onValueChange={(value) => {
+                const selected = colorModeOptions.find(
+                  (option) => option.value === value,
+                );
+                if (selected) setColorMode(selected.value);
+              }}
+            />
+            <Checkbox checked={isDebugMode} onCheckedChange={setIsDebugMode}>
+              Debug
+            </Checkbox>
+            {!supportsDark && (
+              <Text id={modeHintId} emphasis="secondary">
+                {selectedTheme.name} supports light mode only.
               </Text>
-              <div className="theme-preview-filter">
-                <Input
-                  id={filterId}
-                  aria-label="Filter colors"
-                  placeholder="Filter colors…"
-                  value={query}
-                  onValueChange={setQuery}
-                  emphasis="secondary"
-                  childrenStart={
-                    <label htmlFor={filterId}>
-                      <svg
-                        width="1em"
-                        height="1em"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth={2}
-                        aria-hidden="true"
-                      >
-                        <circle cx="10.5" cy="10.5" r="6.5" />
-                        <path d="m16 16 5 5" />
-                      </svg>
-                    </label>
-                  }
-                />
-              </div>
-            </>
-          }
-          childrenEnd={
-            <>
-              <Select
-                aria-label="Theme"
-                items={themeOptions}
-                value={theme}
-                onValueChange={(value) => {
-                  const selected = densityThemes.find(
-                    (entry) => entry.id === value,
-                  );
-                  if (!selected) return;
-                  setSelectedTheme(selected);
-                  if (!selected.colorModes.includes("dark"))
-                    setColorMode("light");
-                }}
-              />
-              <Select
-                aria-label="Color mode"
-                aria-describedby={!supportsDark ? modeHintId : undefined}
-                disabled={!supportsDark}
-                items={colorModeOptions}
-                value={colorMode}
-                onValueChange={(value) => {
-                  const selected = colorModeOptions.find(
-                    (option) => option.value === value,
-                  );
-                  if (selected) setColorMode(selected.value);
-                }}
-              />
-              <Checkbox checked={isDebugMode} onCheckedChange={setIsDebugMode}>
-                Debug
-              </Checkbox>
-              {!supportsDark && (
-                <Text id={modeHintId} emphasis="secondary">
-                  {selectedTheme.name} supports light mode only.
-                </Text>
-              )}
-            </>
-          }
-        />
+            )}
+          </View>
+        </View>
       </header>
 
       <div

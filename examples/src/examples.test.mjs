@@ -951,11 +951,18 @@ test("metrics shows network utilization and a described disk storage breakdown",
 test("IDE aligns collaboration status right and softens terminal actions", () => {
   const Example =
     examplesModule.getPublicExampleById("code-editor-ide").component;
-  const { document } = new JSDOM(renderToStaticMarkup(createElement(Example)))
-    .window;
+  const { document, getComputedStyle } = new JSDOM(
+    renderToStaticMarkup(createElement(Example)),
+  ).window;
+  const styles = document.createElement("style");
+  styles.textContent = readFileSync(
+    new URL("./apps/example-app-root.css", import.meta.url),
+    "utf8",
+  );
+  document.head.append(styles);
   const status = document.querySelector('[aria-label="IDE status"]');
   const statusEnd = status.lastElementChild;
-  assert.equal(statusEnd.style.justifySelf, "end");
+  assert.equal(getComputedStyle(statusEnd).justifySelf, "end");
   assert.equal(statusEnd.textContent, "Live collabConnect");
   assert.ok(statusEnd.querySelector('[aria-label="Notifications"]'));
 

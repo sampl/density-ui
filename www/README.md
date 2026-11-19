@@ -79,7 +79,7 @@ It is not the internal component-preview dashboard.
 - Zoom documents the joined button pair, an optional vertical slider, and independently disabled buttons at the zoom limits.
 - Canvas opens with a layer selector at the upper left and grouped zoom controls at the lower right of a dotted surface. Its overlay demo shows a button at all nine positions.
 - CameraPreview documents inline captions, opt-in hover zoom, and caption slots for caller-owned status or actions. It appears in the component catalog and the internal preview.
-- Examples use `View` for layout and surfaces. View docs show equal grid columns, automatic width, themed surfaces, scrolling, and a composed Close control.
+- Examples use `View` for layout and surfaces. View docs cover equal grid columns, mixed tracks for centered bars, edge-aligned groups, automatic width, themed surfaces, scrolling, and a composed Close control.
 - Key concepts uses focused examples of visual hierarchy, data visualization, inherited size and emphasis, semantic color, and five signed depth levels. The visual debug mode example uses a mixed component group. The property inheritance section compares the same Text, Button, and Toggle in three labeled emphasis scopes. The Other common props table links to component docs for rounding, spacing, borders, orientation, and start and end content.
 - What's in the box keeps the component example, mixed component group, and custom CSS composition example, and embeds the responsive Trading terminal with debug and color mode controls.
 - Full app examples live in the sibling `examples` package and are imported by the site.

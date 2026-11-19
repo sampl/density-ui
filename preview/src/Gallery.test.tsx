@@ -20,8 +20,8 @@ import {
 import getComponentDefaultProps from "./componentDefaultProps";
 
 describe("Gallery", () => {
-  it("shows a full Toolbar outline and a logical border edge", () => {
-    window.location.hash = "#toolbar";
+  it("shows a full View outline and a logical border edge", () => {
+    window.location.hash = "#view";
     render(<Gallery />);
 
     const row = screen.getByLabelText("border");

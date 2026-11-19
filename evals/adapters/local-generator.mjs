@@ -3,10 +3,15 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 
 const header = (title, docs) => `import type { ReactNode } from 'react';
-import { Avatar, Badge, Button, Checkbox, Input, Text, List, Navigation, Progress, Select, Stat, Table, Textarea, Timeline, Toolbar, Tree, View } from 'density-ui/react';
+import { Avatar, Badge, Button, Checkbox, Input, Text, List, Navigation, Progress, Select, Stat, Table, Textarea, Timeline, Tree, View } from 'density-ui/react';
 const documentationFingerprint = '${docs}';
 const Documentation = () => <Badge emphasis="secondary" size="sm">Docs ${docs}</Badge>;
-const Header = ({ children }: { children: ReactNode }) => <Toolbar aria-label="${title} toolbar" depth={0} size="sm" childrenStart={<Text as="h1" size="md">${title}</Text>} childrenEnd={children} />;
+const Header = ({ children }: { children: ReactNode }) => (
+  <View align="center" aria-label="${title} toolbar" border="none" depth={0} justify="between" orientation="horizontal" size="sm">
+    <Text as="h1" size="md">${title}</Text>
+    <View align="center" orientation="horizontal" padding={false} width="auto">{children}</View>
+  </View>
+);
 `;
 
 const promptSources = {

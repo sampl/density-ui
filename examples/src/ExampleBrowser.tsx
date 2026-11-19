@@ -6,7 +6,6 @@ import {
   Select,
   setDensityDebugMode,
   Text,
-  Toolbar,
   View,
 } from "density-ui/react";
 import { densityThemes } from "density-ui/theme";
@@ -136,69 +135,82 @@ export default function ExampleBrowser() {
   return (
     <main className="example-browser" data-dn-depth={-2}>
       {/* Keep the toolbar aligned with Component Preview and Theme Preview when changing the controls. */}
-      <Toolbar
+      {/* Let the toolbar slots wrap to separate rows when they no longer fit side by side. */}
+      <View
         aria-label="Example controls"
         className="example-top-bar"
         role="toolbar"
         depth={0}
-        childrenStart={
-          <>
-            <Text as="h1" size="md" title>
-              Example preview
-            </Text>
-            <div className="example-picker">
-              <Select
-                aria-label="Example"
-                items={exampleGroups}
-                value={selectedExample.id}
-                onValueChange={(id) => {
-                  if (typeof id === "string") selectExample(id);
-                }}
-              />
-            </div>
-            <span className="example-frame-controls" ref={setFrameControls} />
-          </>
-        }
-        childrenEnd={
-          <>
+        border="none"
+        orientation="horizontal"
+        align="center"
+        gap="none"
+        wrap
+      >
+        <View
+          orientation="horizontal"
+          align="center"
+          width="auto"
+          padding={false}
+          gap="none"
+          wrap
+        >
+          <Text as="h1" size="md" title>
+            Example preview
+          </Text>
+          <div className="example-picker">
             <Select
-              aria-label="Theme"
-              items={themeItems}
-              value={selectedTheme.id}
+              aria-label="Example"
+              items={exampleGroups}
+              value={selectedExample.id}
               onValueChange={(id) => {
-                const theme = densityThemes.find((entry) => entry.id === id);
-                if (!theme) return;
-                setSelectedTheme(theme);
-                if (!theme.colorModes.includes("dark")) setColorMode("light");
+                if (typeof id === "string") selectExample(id);
               }}
             />
-            <Select
-              aria-label="Color mode"
-              items={colorModes}
-              value={colorMode}
-              onValueChange={(value) => {
-                if (
-                  value === "light" ||
-                  value === "dark" ||
-                  value === "system"
-                ) {
-                  setColorMode(value);
-                }
-              }}
-              disabled={!supportsDark}
-              aria-describedby={!supportsDark ? modeHintId : undefined}
-            />
-            {!supportsDark && (
-              <Text id={modeHintId}>
-                {selectedTheme.name} supports light mode only.
-              </Text>
-            )}
-            <Checkbox checked={isDebugMode} onCheckedChange={setIsDebugMode}>
-              Debug
-            </Checkbox>
-          </>
-        }
-      />
+          </div>
+          <span className="example-frame-controls" ref={setFrameControls} />
+        </View>
+        <View
+          orientation="horizontal"
+          align="center"
+          width="auto"
+          padding={false}
+          gap="none"
+          wrap
+        >
+          <Select
+            aria-label="Theme"
+            items={themeItems}
+            value={selectedTheme.id}
+            onValueChange={(id) => {
+              const theme = densityThemes.find((entry) => entry.id === id);
+              if (!theme) return;
+              setSelectedTheme(theme);
+              if (!theme.colorModes.includes("dark")) setColorMode("light");
+            }}
+          />
+          <Select
+            aria-label="Color mode"
+            items={colorModes}
+            value={colorMode}
+            onValueChange={(value) => {
+              if (value === "light" || value === "dark" || value === "system") {
+                setColorMode(value);
+              }
+            }}
+            disabled={!supportsDark}
+            aria-describedby={!supportsDark ? modeHintId : undefined}
+          />
+          {!supportsDark && (
+            <Text id={modeHintId}>
+              {selectedTheme.name} supports light mode only.
+            </Text>
+          )}
+          <Checkbox checked={isDebugMode} onCheckedChange={setIsDebugMode}>
+            Debug
+          </Checkbox>
+        </View>
+      </View>
       <div className="example-workspace">
         <aside aria-label="Examples" className="example-sidebar">
           <View padding={false} gap="xl">

@@ -761,8 +761,8 @@
           "description": "Aligns action controls without joining their edges."
         },
         {
-          "component": "Toolbar",
-          "description": "Adds start, middle, and end regions for a larger action bar."
+          "component": "View",
+          "description": "Lays out controls and button groups in a larger action bar."
         }
       ]
     },
@@ -2150,8 +2150,8 @@
           "description": "Joins related buttons into one compact group."
         },
         {
-          "component": "Toolbar",
-          "description": "Adds separate start, middle, and end regions instead of right-aligned actions."
+          "component": "View",
+          "description": "Provides flex or grid layout for action bars with multiple groups."
         }
       ]
     },
@@ -4891,73 +4891,6 @@
       ]
     },
     {
-      "name": "Toolbar",
-      "props": [
-        {
-          "name": "border",
-          "required": false,
-          "type": "ViewBorder",
-          "defaultValue": "\"none\"",
-          "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
-        },
-        { "name": "childrenEnd", "required": false, "type": "React.ReactNode" },
-        {
-          "name": "childrenMiddle",
-          "required": false,
-          "type": "React.ReactNode"
-        },
-        {
-          "name": "childrenStart",
-          "required": false,
-          "type": "React.ReactNode"
-        },
-        {
-          "name": "depth",
-          "required": false,
-          "type": "0 | 2 | -2 | 1 | -1",
-          "values": ["0", "2", "-2", "1", "-1"],
-          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
-        },
-        {
-          "name": "orientation",
-          "required": false,
-          "type": "ToolbarOrientation",
-          "values": ["vertical", "horizontal"],
-          "defaultValue": "\"horizontal\""
-        },
-        {
-          "name": "padding",
-          "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true",
-          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
-        },
-        {
-          "name": "size",
-          "required": false,
-          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
-          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
-        }
-      ],
-      "passthrough": { "sources": ["native"] },
-      "relatedComponents": [
-        {
-          "component": "ButtonGroup",
-          "description": "Joins buttons into a compact group instead of separate layout regions."
-        },
-        {
-          "component": "FormActions",
-          "description": "A simpler right-aligned action row."
-        },
-        {
-          "component": "View",
-          "description": "General layout without dedicated start, middle, and end regions."
-        }
-      ]
-    },
-    {
       "name": "Tooltip",
       "props": [
         { "name": "content", "required": true, "type": "React.ReactNode" },
@@ -5348,10 +5281,6 @@
         {
           "component": "ScrollArea",
           "description": "Provides standalone scrolling with optional edge fades and two-axis scrolling."
-        },
-        {
-          "component": "Toolbar",
-          "description": "Adds dedicated start, middle, and end regions for controls."
         },
         {
           "component": "Canvas",

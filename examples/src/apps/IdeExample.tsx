@@ -14,7 +14,6 @@ import {
   Select,
   ScrollArea,
   Timeline,
-  Toolbar,
   Tree,
   View,
   type ChatMessageAuthor,
@@ -559,24 +558,40 @@ export default function IdeExample() {
       osControls="mac"
       depth={0}
       header={
-        <Toolbar
+        <View
           aria-label="IDE toolbar"
+          className="example-centered-bar"
           depth={0}
           size="sm"
           border="block-end"
-          childrenStart={
-            <>
-              <Button
-                type="button"
-                appearance="ghost"
-                emphasis="primary"
-                size="sm"
-              >
-                my-project
-              </Button>
-            </>
-          }
-          childrenMiddle={
+          layout="grid"
+          orientation="horizontal"
+          align="center"
+          gap="none"
+        >
+          <View
+            orientation="horizontal"
+            align="center"
+            width="auto"
+            padding={false}
+            gap="none"
+          >
+            <Button
+              type="button"
+              appearance="ghost"
+              emphasis="primary"
+              size="sm"
+            >
+              my-project
+            </Button>
+          </View>
+          <View
+            orientation="horizontal"
+            align="center"
+            width="auto"
+            padding={false}
+            gap="none"
+          >
             <View
               layout="flex"
               orientation="horizontal"
@@ -613,36 +628,36 @@ export default function IdeExample() {
                 size="sm"
               />
             </View>
-          }
-          childrenEnd={
-            <>
-              <Button
-                type="button"
-                aria-label="Toggle sidebar"
-                size="sm"
-                appearance="ghost"
-                emphasis="primary"
-                square
-              >
-                <PanelLeft aria-hidden="true" size={14} strokeWidth={1.75} />
-              </Button>
-              <Button
-                type="button"
-                aria-label="Open chat"
-                size="sm"
-                appearance="ghost"
-                emphasis="primary"
-                square
-              >
-                <MessageSquare
-                  aria-hidden="true"
-                  size={14}
-                  strokeWidth={1.75}
-                />
-              </Button>
-            </>
-          }
-        />
+          </View>
+          <View
+            orientation="horizontal"
+            align="center"
+            width="auto"
+            padding={false}
+            gap="none"
+          >
+            <Button
+              type="button"
+              aria-label="Toggle sidebar"
+              size="sm"
+              appearance="ghost"
+              emphasis="primary"
+              square
+            >
+              <PanelLeft aria-hidden="true" size={14} strokeWidth={1.75} />
+            </Button>
+            <Button
+              type="button"
+              aria-label="Open chat"
+              size="sm"
+              appearance="ghost"
+              emphasis="primary"
+              square
+            >
+              <MessageSquare aria-hidden="true" size={14} strokeWidth={1.75} />
+            </Button>
+          </View>
+        </View>
       }
       border="border"
       padding={false}
@@ -1444,11 +1459,23 @@ export default function IdeExample() {
           </View>
         </View>
         <View depth={0} padding={false} border="border" emphasis="tertiary">
-          <Toolbar
+          <View
             aria-label="IDE status"
+            className="example-centered-bar"
             size="sm"
-            padding={true}
-            childrenStart={
+            border="none"
+            layout="grid"
+            orientation="horizontal"
+            align="center"
+            gap="none"
+          >
+            <View
+              orientation="horizontal"
+              align="center"
+              width="auto"
+              padding={false}
+              gap="none"
+            >
               <View
                 layout="flex"
                 width="auto"
@@ -1480,8 +1507,14 @@ export default function IdeExample() {
                   <Text size="xs">Formatting</Text>
                 </View>
               </View>
-            }
-            childrenMiddle={
+            </View>
+            <View
+              orientation="horizontal"
+              align="center"
+              width="auto"
+              padding={false}
+              gap="none"
+            >
               <View
                 role="img"
                 aria-label="0 errors and 5 warnings"
@@ -1519,8 +1552,14 @@ export default function IdeExample() {
                   <Text size="xs">5</Text>
                 </View>
               </View>
-            }
-            childrenEnd={
+            </View>
+            <View
+              orientation="horizontal"
+              align="center"
+              width="auto"
+              padding={false}
+              gap="none"
+            >
               <View
                 layout="flex"
                 width="auto"
@@ -1553,8 +1592,8 @@ export default function IdeExample() {
                 </View>
                 <Bell aria-label="Notifications" size={14} strokeWidth={1.75} />
               </View>
-            }
-          />
+            </View>
+          </View>
         </View>
       </View>
     </Window>

@@ -8,7 +8,6 @@ import {
   Navigation,
   ScrollArea,
   Textarea,
-  Toolbar,
   View,
   Text,
 } from "density-ui/react";
@@ -447,22 +446,48 @@ export default function ContentDashboardExample() {
         </View>
       </View>
       <View depth={0} padding={false} border="border" emphasis="tertiary">
-        <Toolbar
+        <View
           aria-label="Content dashboard status"
+          className="example-centered-bar"
           size="sm"
-          padding={true}
-          childrenStart={<Text size="xs">Connected</Text>}
-          childrenEnd={<Text size="xs">Production preview ready</Text>}
-          childrenMiddle={
-            <>
-              <Text size="xs">4 unpublished edits</Text>
-              <Text aria-hidden="true" size="xs">
-                ·
-              </Text>
-              <Text size="xs">Last sync 10:24 AM</Text>
-            </>
-          }
-        />
+          border="none"
+          layout="grid"
+          orientation="horizontal"
+          align="center"
+          gap="none"
+        >
+          <View
+            orientation="horizontal"
+            align="center"
+            width="auto"
+            padding={false}
+            gap="none"
+          >
+            <Text size="xs">Connected</Text>
+          </View>
+          <View
+            orientation="horizontal"
+            align="center"
+            width="auto"
+            padding={false}
+            gap="none"
+          >
+            <Text size="xs">4 unpublished edits</Text>
+            <Text aria-hidden="true" size="xs">
+              ·
+            </Text>
+            <Text size="xs">Last sync 10:24 AM</Text>
+          </View>
+          <View
+            orientation="horizontal"
+            align="center"
+            width="auto"
+            padding={false}
+            gap="none"
+          >
+            <Text size="xs">Production preview ready</Text>
+          </View>
+        </View>
       </View>
     </View>
   );

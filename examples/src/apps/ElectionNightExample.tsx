@@ -18,7 +18,6 @@ import {
   Text,
   Timeline,
   ToggleGroup,
-  Toolbar,
   View,
   Zoom,
   type LegendItem,
@@ -1024,18 +1023,35 @@ function NewsSectionPreviews() {
 function ElectionMasthead() {
   return (
     <>
-      <Toolbar
+      <View
         role="group"
         aria-label="The Daily Ledger"
         border="block-end"
-        className="election-masthead election-news-toolbar"
+        className="example-centered-bar election-masthead election-news-toolbar"
         padding={false}
-        childrenStart={
+        layout="grid"
+        orientation="horizontal"
+        align="center"
+        gap="none"
+      >
+        <View
+          orientation="horizontal"
+          align="center"
+          width="auto"
+          padding={false}
+          gap="none"
+        >
           <Text className="election-wordmark" size="3xl">
             The Daily Ledger
           </Text>
-        }
-        childrenMiddle={
+        </View>
+        <View
+          orientation="horizontal"
+          align="center"
+          width="auto"
+          padding={false}
+          gap="none"
+        >
           <View
             className="election-news-categories"
             role="group"
@@ -1074,43 +1090,65 @@ function ElectionMasthead() {
               }
             />
           </View>
-        }
-        childrenEnd={
-          <>
-            <Dialog
-              title="Log in"
-              subtitle="This is a demo. Account access isn’t available."
-              trigger={
-                <Button
-                  size="sm"
-                  appearance="ghost"
-                  emphasis="secondary"
-                  nativeButton={false}
-                  render={<span />}
-                >
-                  Log in
-                </Button>
-              }
-              closeLabel="Done"
-            />
-            <Button size="sm" emphasis="primary">
-              Subscribe
-            </Button>
-          </>
-        }
-      />
-      <Toolbar
+        </View>
+        <View
+          orientation="horizontal"
+          align="center"
+          width="auto"
+          padding={false}
+          gap="none"
+        >
+          <Dialog
+            title="Log in"
+            subtitle="This is a demo. Account access isn’t available."
+            trigger={
+              <Button
+                size="sm"
+                appearance="ghost"
+                emphasis="secondary"
+                nativeButton={false}
+                render={<span />}
+              >
+                Log in
+              </Button>
+            }
+            closeLabel="Done"
+          />
+          <Button size="sm" emphasis="primary">
+            Subscribe
+          </Button>
+        </View>
+      </View>
+      <View
         role="group"
         aria-label="Election 2028"
         border="block-end"
         className="election-masthead election-race-toolbar"
         size="lg"
-        childrenStart={
+        layout="grid"
+        columns={["auto", "fill"]}
+        orientation="horizontal"
+        align="center"
+        gap="none"
+      >
+        <View
+          orientation="horizontal"
+          align="center"
+          width="auto"
+          padding={false}
+          gap="none"
+        >
           <Text size="sm" className="election-kicker">
             Election 2028
           </Text>
-        }
-        childrenMiddle={
+        </View>
+        <View
+          orientation="horizontal"
+          align="center"
+          width="auto"
+          padding={false}
+          gap="none"
+        >
           <Tabs
             aria-label="Election desk"
             items={electionDeskTabs}
@@ -1121,8 +1159,8 @@ function ElectionMasthead() {
             padding={false}
             scrollable
           />
-        }
-      />
+        </View>
+      </View>
     </>
   );
 }

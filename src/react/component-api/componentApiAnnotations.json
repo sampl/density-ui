@@ -362,8 +362,8 @@
         "description": "Aligns action controls without joining their edges."
       },
       {
-        "component": "Toolbar",
-        "description": "Adds start, middle, and end regions for a larger action bar."
+        "component": "View",
+        "description": "Lays out controls and button groups in a larger action bar."
       }
     ]
   },
@@ -1653,42 +1653,6 @@
       }
     ]
   },
-  "Toolbar": {
-    "props": {
-      "border": {
-        "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
-      },
-      "depth": {
-        "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
-      },
-      "padding": {
-        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
-      },
-      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
-    },
-    "requirements": {
-      "props": {
-        "border": ["renderedAs"],
-        "depth": ["renderedAs"],
-        "padding": ["renderedAs"],
-        "size": ["renderedAs"]
-      }
-    },
-    "relatedComponents": [
-      {
-        "component": "ButtonGroup",
-        "description": "Joins buttons into a compact group instead of separate layout regions."
-      },
-      {
-        "component": "FormActions",
-        "description": "A simpler right-aligned action row."
-      },
-      {
-        "component": "View",
-        "description": "General layout without dedicated start, middle, and end regions."
-      }
-    ]
-  },
   "Tooltip": {
     "props": {
       "hoverDelay": {
@@ -1877,10 +1841,6 @@
       {
         "component": "ScrollArea",
         "description": "Provides standalone scrolling with optional edge fades and two-axis scrolling."
-      },
-      {
-        "component": "Toolbar",
-        "description": "Adds dedicated start, middle, and end regions for controls."
       },
       {
         "component": "Canvas",
@@ -2146,8 +2106,8 @@
         "description": "Joins related buttons into one compact group."
       },
       {
-        "component": "Toolbar",
-        "description": "Adds separate start, middle, and end regions instead of right-aligned actions."
+        "component": "View",
+        "description": "Provides flex or grid layout for action bars with multiple groups."
       }
     ]
   },

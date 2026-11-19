@@ -407,7 +407,7 @@ export function getComponentPreviewVariantRows(
         },
       })),
     });
-  if (id === "toolbar" || id === "view")
+  if (id === "view")
     rows.push({
       label: "border",
       values: [

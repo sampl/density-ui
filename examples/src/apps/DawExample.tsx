@@ -1,4 +1,4 @@
-import { Button, Input, Stat, Toolbar, View, Text } from "density-ui/react";
+import { Button, Input, Stat, View, Text } from "density-ui/react";
 import {
   Circle,
   Music2,
@@ -315,11 +315,23 @@ export default function DawExample() {
         </View>
       </View>
       <View depth={0} padding={false} border="border" emphasis="tertiary">
-        <Toolbar
+        <View
           aria-label="DAW status"
+          className="example-centered-bar"
           size="sm"
-          padding={true}
-          childrenStart={
+          border="none"
+          layout="grid"
+          orientation="horizontal"
+          align="center"
+          gap="none"
+        >
+          <View
+            orientation="horizontal"
+            align="center"
+            width="auto"
+            padding={false}
+            gap="none"
+          >
             <View
               size="xs"
               orientation="horizontal"
@@ -335,10 +347,26 @@ export default function DawExample() {
               </Text>
               <Stat size="sm" label="Depth" value="24" unit="bit" />
             </View>
-          }
-          childrenEnd={<Stat size="sm" label="Autosaved" value="10:42" />}
-          childrenMiddle={<Stat size="sm" label="CPU" value="18" unit="%" />}
-        />
+          </View>
+          <View
+            orientation="horizontal"
+            align="center"
+            width="auto"
+            padding={false}
+            gap="none"
+          >
+            <Stat size="sm" label="CPU" value="18" unit="%" />
+          </View>
+          <View
+            orientation="horizontal"
+            align="center"
+            width="auto"
+            padding={false}
+            gap="none"
+          >
+            <Stat size="sm" label="Autosaved" value="10:42" />
+          </View>
+        </View>
       </View>
     </View>
   );

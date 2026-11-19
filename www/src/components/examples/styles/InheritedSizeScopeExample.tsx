@@ -1,11 +1,4 @@
-import {
-  Button,
-  ButtonGroup,
-  Text,
-  Select,
-  Toolbar,
-  View,
-} from "density-ui/react";
+import { Button, ButtonGroup, Text, Select, View } from "density-ui/react";
 import { MoreHorizontal, Redo2, Undo2 } from "lucide-react";
 
 const toolbarSizes = [
@@ -28,11 +21,22 @@ export default function InheritedSizeScopeExample() {
   return (
     <View align="stretch" gap="md" padding={false}>
       {toolbarSizes.map((size) => (
-        <Toolbar
+        <View
           key={size}
+          align="center"
           aria-label={`${size} toolbar`}
+          border="none"
+          columns={["fill", "auto", "fill"]}
+          layout="grid"
           size={size}
-          childrenStart={
+          style={{ columnGap: "0.5rem" }}
+        >
+          <View
+            orientation="horizontal"
+            padding={false}
+            style={{ justifySelf: "start", minWidth: 0 }}
+            width="auto"
+          >
             <ButtonGroup aria-label="Edit history" size={size}>
               <Button type="button" aria-label="Undo" square>
                 <Undo2 aria-hidden="true" size={16} strokeWidth={1.75} />
@@ -41,9 +45,16 @@ export default function InheritedSizeScopeExample() {
                 <Redo2 aria-hidden="true" size={16} strokeWidth={1.75} />
               </Button>
             </ButtonGroup>
-          }
-          childrenMiddle={<Text>Document toolbar</Text>}
-          childrenEnd={
+          </View>
+          <Text style={{ justifySelf: "center", minWidth: 0 }}>
+            Document toolbar
+          </Text>
+          <View
+            orientation="horizontal"
+            padding={false}
+            style={{ justifySelf: "end", minWidth: 0 }}
+            width="auto"
+          >
             <View gap="sm" orientation="horizontal" padding={false}>
               <Select
                 aria-label="View"
@@ -65,8 +76,8 @@ export default function InheritedSizeScopeExample() {
                 />
               </Button>
             </View>
-          }
-        />
+          </View>
+        </View>
       ))}
     </View>
   );

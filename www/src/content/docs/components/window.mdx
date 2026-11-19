@@ -30,7 +30,7 @@ Window shows a desktop app window shell with rounded corners and a strong drop s
 
 ## Header and OS controls
 
-Pass any React content to `header`, including a Toolbar with its own padding. Window adds no header-content padding. The header grows with its content: macOS lights stay vertically centered, while Windows controls stay at the top right.
+Pass any React content to `header`. Window adds no header-content padding. The header grows with its content. macOS lights stay vertically centered, while Windows controls stay at the top right.
 
 Set `osControls` to `"mac"`, `"windows"`, or `"none"` (the default). `trafficLightsColor` selects `"color"` or `"gray"` for macOS. Handle `onClose`, `onMinimize`, and `onZoom` for macOS actions; Windows uses `onMaximize` instead of zoom. The controlled `maximized` prop selects the maximize or restore button; consumers own resizing and state changes.
 

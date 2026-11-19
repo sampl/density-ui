@@ -922,21 +922,6 @@
     }
   },
   {
-    "id": "toolbar",
-    "name": "Toolbar",
-    "category": "Native",
-    "status": "built",
-    "densityDocsUrl": "/docs/components/toolbar/",
-    "external": {
-      "shadcn": null,
-      "baseUi": null,
-      "radixPrimitives": "https://www.radix-ui.com/primitives/docs/components/toolbar",
-      "radixThemes": null,
-      "mui": "https://mui.com/material-ui/react-app-bar/",
-      "antDesign": null
-    }
-  },
-  {
     "id": "tooltip",
     "name": "Tooltip",
     "category": "Overlays",

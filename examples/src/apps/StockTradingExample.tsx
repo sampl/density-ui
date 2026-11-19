@@ -10,7 +10,6 @@ import {
   Navigation,
   Stat,
   Table,
-  Toolbar,
   View,
 } from "density-ui/react";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
@@ -452,28 +451,51 @@ export default function StockTradingExample() {
         </View>
       </View>
       <View depth={0} padding={false} border="border" emphasis="tertiary">
-        <Toolbar
+        <View
           aria-label="Trading status"
-          className="stock-trading-toolbar"
+          className="example-centered-bar stock-trading-toolbar"
           size="sm"
-          padding={true}
-          childrenStart={<Text size="xs">Connected</Text>}
-          childrenEnd={
+          border="none"
+          layout="grid"
+          orientation="horizontal"
+          align="center"
+          gap="none"
+        >
+          <View
+            orientation="horizontal"
+            align="center"
+            width="auto"
+            padding={false}
+            gap="none"
+          >
+            <Text size="xs">Connected</Text>
+          </View>
+          <View
+            orientation="horizontal"
+            align="center"
+            width="auto"
+            padding={false}
+            gap="none"
+          >
+            <Stat
+              monospace
+              size="sm"
+              label="NYSE delayed"
+              value="15"
+              unit="ms"
+            />
+            <Stat monospace size="sm" label="Buying power" value="$48,120" />
+          </View>
+          <View
+            orientation="horizontal"
+            align="center"
+            width="auto"
+            padding={false}
+            gap="none"
+          >
             <Stat monospace size="sm" label="Risk usage" value="31" unit="%" />
-          }
-          childrenMiddle={
-            <>
-              <Stat
-                monospace
-                size="sm"
-                label="NYSE delayed"
-                value="15"
-                unit="ms"
-              />
-              <Stat monospace size="sm" label="Buying power" value="$48,120" />
-            </>
-          }
-        />
+          </View>
+        </View>
       </View>
     </View>
   );

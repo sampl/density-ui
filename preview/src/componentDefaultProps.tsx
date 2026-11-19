@@ -583,26 +583,6 @@ export default function getComponentDefaultProps(
         value: ["day"],
         onValueChange: onChange,
       };
-    case "toolbar":
-      return {
-        childrenStart: (
-          <>
-            <Skeleton style={{ width: "var(--dn-size-current-height)" }} />
-            <Skeleton style={{ width: "var(--dn-size-current-height)" }} />
-          </>
-        ),
-        childrenMiddle: (
-          <Skeleton
-            style={{ width: "calc(var(--dn-size-current-height) * 5)" }}
-          />
-        ),
-        childrenEnd: (
-          <>
-            <Skeleton style={{ width: "var(--dn-size-current-height)" }} />
-            <Skeleton style={{ width: "var(--dn-size-current-height)" }} />
-          </>
-        ),
-      };
     case "tooltip":
       return {
         trigger: getOverlayPreviewTrigger(id),

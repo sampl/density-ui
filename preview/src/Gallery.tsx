@@ -19,7 +19,6 @@ import {
   Separator,
   setDensityDebugMode,
   Text,
-  Toolbar,
   View,
 } from "density-ui/react";
 import { densityThemes } from "density-ui/theme";
@@ -213,78 +212,94 @@ export function Gallery() {
   return (
     <div className="gallery">
       {/* Keep the Theme and Color mode controls aligned with Examples Preview and Theme Preview. */}
-      <Toolbar
+      {/* Let the toolbar slots wrap to separate rows when they no longer fit side by side. */}
+      <View
         className="gallery-toolbar"
         role="toolbar"
         aria-label="Component preview controls"
         border="border"
         depth={0}
         size="sm"
-        childrenStart={
-          <>
-            <Text as="h2" size="md" title>
-              Component preview
-            </Text>
-            <Input
-              ref={searchInput}
-              id="gallery-component-search"
-              aria-label="Jump to a component"
-              aria-haspopup="dialog"
-              aria-keyshortcuts="Meta+K Control+K"
-              title="Jump to a component (⌘K / Ctrl+K)"
-              placeholder="Search..."
-              emphasis="secondary"
-              childrenStart={
-                <label htmlFor="gallery-component-search">
-                  <Search />
-                </label>
+        orientation="horizontal"
+        align="center"
+        gap="none"
+        wrap
+      >
+        <View
+          orientation="horizontal"
+          align="center"
+          width="auto"
+          padding={false}
+          gap="none"
+        >
+          <Text as="h2" size="md" title>
+            Component preview
+          </Text>
+          <Input
+            ref={searchInput}
+            id="gallery-component-search"
+            aria-label="Jump to a component"
+            aria-haspopup="dialog"
+            aria-keyshortcuts="Meta+K Control+K"
+            title="Jump to a component (⌘K / Ctrl+K)"
+            placeholder="Search..."
+            emphasis="secondary"
+            childrenStart={
+              <label htmlFor="gallery-component-search">
+                <Search />
+              </label>
+            }
+            readOnly
+            onClick={openSearch}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openSearch();
               }
-              readOnly
-              onClick={openSearch}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  openSearch();
-                }
-              }}
-            />
-          </>
-        }
-        childrenEnd={
-          <>
-            <Select
-              aria-label="Theme"
-              items={themeItems}
-              value={theme.id}
-              onValueChange={(nextValue) => {
-                const nextTheme = densityThemes.find(
-                  ({ id }) => id === nextValue,
-                );
-                if (!nextTheme) return;
-                setTheme(nextTheme);
-                if (!nextTheme.colorModes.includes("dark")) {
-                  setColorMode("light");
-                }
-              }}
-            />
-            <Select
-              aria-label="Color mode"
-              disabled={!theme.colorModes.includes("dark")}
-              items={colorModeItems}
-              value={colorMode}
-              onValueChange={(nextValue) => {
-                const item = colorModeItems.find(
-                  ({ value }) => value === nextValue,
-                );
-                if (item) setColorMode(item.value);
-              }}
-            />
-            <Checkbox checked={isDebugMode} onCheckedChange={setIsDebugMode}>
-              Debug
-            </Checkbox>
-          </>
-        }
-      />
+            }}
+          />
+        </View>
+        <View
+          orientation="horizontal"
+          align="center"
+          justify="end"
+          width="auto"
+          padding={false}
+          gap="none"
+          wrap
+        >
+          <Select
+            aria-label="Theme"
+            items={themeItems}
+            value={theme.id}
+            onValueChange={(nextValue) => {
+              const nextTheme = densityThemes.find(
+                ({ id }) => id === nextValue,
+              );
+              if (!nextTheme) return;
+              setTheme(nextTheme);
+              if (!nextTheme.colorModes.includes("dark")) {
+                setColorMode("light");
+              }
+            }}
+          />
+          <Select
+            aria-label="Color mode"
+            disabled={!theme.colorModes.includes("dark")}
+            items={colorModeItems}
+            value={colorMode}
+            onValueChange={(nextValue) => {
+              const item = colorModeItems.find(
+                ({ value }) => value === nextValue,
+              );
+              if (item) setColorMode(item.value);
+            }}
+          />
+          <Checkbox checked={isDebugMode} onCheckedChange={setIsDebugMode}>
+            Debug
+          </Checkbox>
+        </View>
+      </View>
       <View
         ref={galleryPanes}
         aria-label="Component gallery"

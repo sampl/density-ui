@@ -3,16 +3,13 @@
 }
 
 .example-top-bar {
-  /* Let the toolbar slots wrap to separate rows when they no longer fit side by side. */
-  display: flex !important;
-  flex-wrap: wrap;
-  row-gap: 0.375rem;
+  gap: 0.375rem 0.5rem;
 }
 
 .example-top-bar > div {
-  flex-wrap: wrap;
-  row-gap: 0.375rem;
+  gap: 0.375rem;
   max-width: 100%;
+  min-width: 0;
 }
 
 .example-top-bar > :last-child {

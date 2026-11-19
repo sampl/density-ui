@@ -108,7 +108,9 @@ Set `flex="fixed"` to keep the child's automatic flex basis without growing or s
 
 ## Columns
 
-Set `columns={2}` on a grid View to create two equal columns. Use local styles for custom tracks or explicit placement.
+Set `columns={2}` on a grid View to create two equal columns. Pass a list to `columns` or `rows` to mix tracks that share space with tracks that size to their content.
+
+Use `columns={["fill", "auto", "fill"]}` for a bar with a dedicated center group. Use local grid placement styles to keep groups in their assigned tracks when any group is optional.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <ViewColumnsExample client:load />
@@ -170,7 +172,7 @@ Use gap tokens to set space between a View's direct children.
 
 ## Justify
 
-Use `justify` to distribute children along the primary layout axis.
+Use `justify` to distribute available space along the primary axis. For a horizontal bar with two groups, use `justify="between"` and give each group `width="auto"` so it can size to its content.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <ViewJustifyExample client:load />
