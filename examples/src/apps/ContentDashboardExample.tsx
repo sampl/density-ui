@@ -224,7 +224,7 @@ export default function ContentDashboardExample() {
           id={articlesId}
           aria-label="Articles"
           role="complementary"
-          depth={-1}
+          depth={0}
           gap="none"
           padding={false}
         >

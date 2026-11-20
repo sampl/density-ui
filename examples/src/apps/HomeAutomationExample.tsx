@@ -493,7 +493,7 @@ function FloorPlan() {
         aria-label="Floor plan room map"
         role="group"
         depth={0}
-        background={null}
+        background="dots"
         overlays={
           <CanvasOverlay position="bottom-right" surface="translucent">
             <Zoom

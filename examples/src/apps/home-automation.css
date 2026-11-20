@@ -94,9 +94,8 @@
   inset-block-start: 50%;
   inset-inline-start: 50%;
   translate: -50% -50%;
-  /* Crop past the SVG gutters along the axis that limits the scale. */
-  min-inline-size: min(110cqw, 218cqh);
-  max-inline-size: 218cqh;
+  /* Leave room around the entire scene along whichever axis limits its size. */
+  max-inline-size: min(85cqw, calc(85cqh * 320 / 172));
   aspect-ratio: 320 / 172;
 }
 

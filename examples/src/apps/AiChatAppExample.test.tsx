@@ -12,7 +12,8 @@ if (!Element.prototype.getAnimations) {
 
 test("sidebar actions and settings stay outside the scrolling chat groups", () => {
   render(<AiChatAppExample />);
-  const sidebar = within(screen.getByLabelText("Chat navigation"));
+  const navigation = screen.getByLabelText("Chat navigation");
+  const sidebar = within(navigation);
   const scrollViewport = ".dn-base-ui-scroll-area-viewport";
   const header = within(
     sidebar.getByRole("group", { name: "Chat sidebar header" }),
@@ -20,6 +21,10 @@ test("sidebar actions and settings stay outside the scrolling chat groups", () =
   expect(sidebar.queryByRole("textbox", { name: "Search chats" })).toBeNull();
   const newChat = header.getByRole("button", { name: "New chat" });
   expect(newChat.closest(scrollViewport)).toBeNull();
+  expect(navigation.getAttribute("data-dn-gap")).toBe("none");
+  expect(
+    header.getByRole("separator").getAttribute("data-dn-separator-padding"),
+  ).toBe("none");
 
   const work = sidebar.getByRole("button", { name: "Work" });
   const personal = sidebar.getByRole("button", { name: "Personal" });
@@ -150,12 +155,16 @@ test("shows context window usage on hover beside the send action", async () => {
 test("the chat header shares the conversation and the preview shows a document tab", () => {
   render(<AiChatAppExample />);
   const tools = within(screen.getByLabelText("Chat tools"));
+  const search = tools.getByRole("button", { name: "Search" });
+  const notebook = tools.getByRole("button", { name: "Toggle notebook" });
   const share = tools.getByRole("button", { name: "Share" });
+  expect(tools.getAllByRole("button")).toEqual([search, notebook, share]);
+  expect(
+    screen.getByRole("button", { name: "Launch plan options" }),
+  ).toBeTruthy();
   expect(share.textContent).toBe("");
   expect(share.getAttribute("data-dn-emphasis")).toBe(
-    tools
-      .getByRole("button", { name: "Search" })
-      .getAttribute("data-dn-emphasis"),
+    search.getAttribute("data-dn-emphasis"),
   );
 
   const preview = within(

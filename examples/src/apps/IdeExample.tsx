@@ -32,7 +32,6 @@ import {
   Ellipsis,
   Files,
   GitBranch,
-  GitPullRequest,
   Maximize2,
   MessageSquare,
   PanelLeft,
@@ -1327,25 +1326,12 @@ export default function IdeExample() {
                 </Text>
                 <View
                   align="center"
-                  gap="2xs"
                   orientation="horizontal"
                   padding={false}
+                  width="auto"
+                  flex="fixed"
                   aria-label="Agent actions"
                 >
-                  <Button
-                    type="button"
-                    aria-label="Open pull request"
-                    size="sm"
-                    appearance="ghost"
-                    emphasis="primary"
-                    square
-                  >
-                    <GitPullRequest
-                      aria-hidden="true"
-                      size={14}
-                      strokeWidth={1.75}
-                    />
-                  </Button>
                   <Button
                     type="button"
                     aria-label="More agent actions"

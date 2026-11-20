@@ -14,21 +14,39 @@ import {
 } from "density-ui/react";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 
-import asterLabsPriceSeries from "../data/aster-labs-price-series.json";
-import asterLabsVolumeSeries from "../data/aster-labs-volume-series.json";
 import watchList from "../data/stock-watch-list.json";
-import tickerSparklines from "../data/ticker-sparklines.json";
 import "./example-app-root.css";
 import { ExampleResizeRail } from "./ExampleResizeRail";
 import { useExamplePaneSizes } from "./useExamplePaneSizes";
+import { useTradingSimulation } from "./useTradingSimulation";
 import "./stock-trading.css";
 
-const tickerSparklineData: Record<
-  string,
-  Array<{ label: string; x: number; y: number }>
-> = tickerSparklines;
+const enableTradingSimulation = false;
 
-const [asterLabs] = watchList;
+const priceFormatter = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+});
+
+const tickerItems = watchList.map(({ symbol, price, change }) => (
+  <View
+    key={symbol}
+    align="center"
+    flex="fixed"
+    orientation="horizontal"
+    padding={false}
+    width="auto"
+  >
+    <Text size="sm">{symbol}</Text>
+    <Stat size="sm" monospace value={price} />
+    <Stat
+      size="sm"
+      monospace
+      color={change.startsWith("+") ? "success" : "destructive"}
+      value={change}
+    />
+  </View>
+));
 
 const watchListColumns = [
   { key: "symbol", header: "Symbol" },
@@ -37,36 +55,6 @@ const watchListColumns = [
   { key: "trend", header: "Trend" },
   { key: "change", header: "Change" },
 ];
-
-const watchListRows = watchList.map(({ symbol, name, price, change }) => {
-  const isGain = change.startsWith("+");
-
-  return {
-    symbol: <Text>{symbol}</Text>,
-    company: <Text>{name}</Text>,
-    price: <Stat monospace size="sm" value={price} />,
-    trend: (
-      <View className="stock-trading-sparkline" padding={false}>
-        <LineChart
-          aria-label={`${symbol} intraday trend`}
-          color={isGain ? "positive" : "negative"}
-          data={tickerSparklineData[symbol]}
-          padding={false}
-          spark
-          yDomain="data"
-        />
-      </View>
-    ),
-    change: (
-      <Stat
-        color={isGain ? "success" : "destructive"}
-        monospace
-        size="sm"
-        value={change}
-      />
-    ),
-  };
-});
 
 const featuredArticle = {
   headline: "Aster expands data center routing deal",
@@ -197,6 +185,47 @@ export default function StockTradingExample() {
     useExamplePaneSizes("stock-trading-tool");
   const pricePlot = useChartHeight(280);
   const volumePlot = useChartHeight(80);
+  const { stocks, priceSeries, volumeSeries } = useTradingSimulation(
+    enableTradingSimulation,
+  );
+  const [asterLabs] = stocks;
+  const watchListRows = stocks.map(
+    ({ symbol, name, priceCents, sparkline, change }) => {
+      const isGain = change.startsWith("+");
+
+      return {
+        symbol: <Text>{symbol}</Text>,
+        company: <Text>{name}</Text>,
+        price: (
+          <Stat
+            monospace
+            size="sm"
+            value={priceFormatter.format(priceCents / 100)}
+          />
+        ),
+        trend: (
+          <View className="stock-trading-sparkline" padding={false}>
+            <LineChart
+              aria-label={`${symbol} intraday trend`}
+              color={isGain ? "positive" : "negative"}
+              data={sparkline}
+              padding={false}
+              spark
+              yDomain="data"
+            />
+          </View>
+        ),
+        change: (
+          <Stat
+            color={isGain ? "success" : "destructive"}
+            monospace
+            size="sm"
+            value={change}
+          />
+        ),
+      };
+    },
+  );
 
   return (
     <View
@@ -218,25 +247,7 @@ export default function StockTradingExample() {
           gap="3xl"
           speed={40}
         >
-          {watchList.map(({ symbol, price, change }) => (
-            <View
-              key={symbol}
-              align="center"
-              flex="fixed"
-              orientation="horizontal"
-              padding={false}
-              width="auto"
-            >
-              <Text size="sm">{symbol}</Text>
-              <Stat size="sm" monospace value={price} />
-              <Stat
-                size="sm"
-                monospace
-                color={change.startsWith("+") ? "success" : "destructive"}
-                value={change}
-              />
-            </View>
-          ))}
+          {tickerItems}
         </Marquee>
       </View>
       {/* eslint-disable-next-line examples/no-layout-html-elements -- Keep the ticker and toolbar inside the native page header. */}
@@ -314,7 +325,7 @@ export default function StockTradingExample() {
             columns={watchListColumns}
             rows={watchListRows}
             isRowActive={(_, index) =>
-              watchList[index].symbol === asterLabs.symbol
+              stocks[index].symbol === asterLabs.symbol
             }
             size="sm"
             dividers
@@ -408,7 +419,11 @@ export default function StockTradingExample() {
                     value="+2.56"
                     unit="%"
                   />
-                  <Stat monospace size="3xl" value={asterLabs.price} />
+                  <Stat
+                    monospace
+                    size="3xl"
+                    value={priceFormatter.format(asterLabs.priceCents / 100)}
+                  />
                 </View>
               </View>
               <View
@@ -421,7 +436,7 @@ export default function StockTradingExample() {
                   <AreaChart
                     aria-label="Aster Labs intraday price"
                     color="positive"
-                    data={asterLabsPriceSeries}
+                    data={priceSeries}
                     animate
                     size="xs"
                     emphasis="secondary"
@@ -434,7 +449,7 @@ export default function StockTradingExample() {
                   <BarChart
                     aria-label="Aster Labs intraday volume"
                     color="chart-2"
-                    data={asterLabsVolumeSeries}
+                    data={volumeSeries}
                     animate
                     height={volumePlot.height}
                     padding={false}

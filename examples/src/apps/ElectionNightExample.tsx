@@ -319,6 +319,25 @@ const mapLegend: LegendItem[] = [
   { title: "Mercer wins", color: partyColors.republican },
 ];
 
+const statesWithoutMapLabels = new Set<StateResult["code"]>([
+  "DC",
+  "DE",
+  "NJ",
+  "RI",
+]);
+
+// Compact labels and small offsets keep abbreviations clear of nearby borders.
+const mapLabelOverrides: Partial<
+  Record<StateResult["code"], { x?: number; y?: number; size?: "lg" | "xl" }>
+> = {
+  CT: { y: 189.5, size: "lg" },
+  FL: { x: 774.4 },
+  MA: { x: 897.9, y: 171.3, size: "lg" },
+  MD: { x: 834.6, y: 257.5, size: "xl" },
+  NH: { size: "lg" },
+  VT: { size: "lg" },
+};
+
 function stateTransform(code: string) {
   return code === "AK" ? "translate(54 -5)" : undefined;
 }
@@ -498,23 +517,7 @@ function ResultsMap({ states }: { states: StateResult[] }) {
               : state.leader
                 ? "leading"
                 : "unreported";
-            const showLabel =
-              battlegrounds.some(({ code }) => code === state.code) ||
-              [
-                "AK",
-                "HI",
-                "CA",
-                "TX",
-                "FL",
-                "NY",
-                "WA",
-                "CO",
-                "ME",
-                "MN",
-                "OH",
-                "VA",
-                "IL",
-              ].includes(state.code);
+            const label = mapLabelOverrides[state.code];
             return (
               <g
                 key={state.code}
@@ -549,11 +552,11 @@ function ResultsMap({ states }: { states: StateResult[] }) {
                 {state.code === "DC" && (
                   <circle cx={state.x} cy={state.y} r={4.5} />
                 )}
-                {showLabel && (
+                {!statesWithoutMapLabels.has(state.code) && (
                   <foreignObject
                     className="election-map-marker"
-                    x={state.x}
-                    y={state.y}
+                    x={label?.x ?? state.x}
+                    y={label?.y ?? state.y}
                     width={1}
                     height={1}
                     aria-hidden="true"
@@ -561,7 +564,7 @@ function ResultsMap({ states }: { states: StateResult[] }) {
                     <MapMarker
                       label={state.code}
                       indicatorStyle="none"
-                      size="3xl"
+                      size={label?.size ?? "3xl"}
                     />
                   </foreignObject>
                 )}

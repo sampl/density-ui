@@ -15,10 +15,15 @@ test("the article sidebar matches control sizes and spaces the rows inside the s
   const add = sidebar.getByRole("button", { name: "Add article" });
   expect(search.getAttribute("data-dn-size")).toBe("md");
   expect(search.closest("[data-dn-depth]")).toBe(articleSidebar);
+  expect(add.closest("[data-dn-depth]")).toBe(articleSidebar);
+  expect(articleSidebar.getAttribute("data-dn-depth")).toBe("0");
   expect(add.getAttribute("data-dn-size")).toBe("md");
   expect(articleSidebar.getAttribute("data-dn-gap")).toBe("none");
 
   const list = sidebar.getByRole("list", { name: "Article list" });
+  expect(list.closest("[data-dn-depth]")?.getAttribute("data-dn-depth")).toBe(
+    "0",
+  );
   const articleRows = within(list).getAllByRole("listitem");
   expect(articleRows).toHaveLength(24);
   const [first, second] = articleRows;

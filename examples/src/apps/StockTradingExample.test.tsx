@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 import "../../../src/react/test/setup";
-import { render, screen, within } from "@testing-library/react";
-import { expect, test } from "vitest";
+import { act, render, screen, within } from "@testing-library/react";
+import { expect, test, vi } from "vitest";
 import StockTradingExample from "./StockTradingExample";
+import * as tradingSimulation from "./useTradingSimulation";
 
 test("the terminal opens with fictional stock prices and signed changes above its toolbar", () => {
   render(<StockTradingExample />);
@@ -56,6 +57,102 @@ test("the watch list marks the current company and uses semantic change colors",
     expect(cell?.hasAttribute("data-dn-color")).toBe(false);
     expect(cell?.contains(colorSource)).toBe(true);
     expect(colorSource?.getAttribute("data-dn-color")).toBe(color);
+  }
+});
+
+test("prices and chart data stay fixed by default", () => {
+  vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
+  const setInterval = vi.spyOn(window, "setInterval");
+
+  try {
+    const { unmount } = render(<StockTradingExample />);
+
+    expect(setInterval).not.toHaveBeenCalledWith(expect.any(Function), 3000);
+    act(() => vi.advanceTimersByTime(6000));
+    const mainChart = within(screen.getByLabelText("Aster Labs price chart"));
+    expect(mainChart.getByText("$184.20")).toBeTruthy();
+    expect(mainChart.getByRole("img", { name: "17:28: 184.2" })).toBeTruthy();
+    unmount();
+  } finally {
+    setInterval.mockRestore();
+    vi.useRealTimers();
+  }
+});
+
+test("the trading simulation advances every chart and keeps prices in sync", () => {
+  vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
+  const random = vi.spyOn(Math, "random").mockReturnValue(0.75);
+  const { useTradingSimulation } = tradingSimulation;
+  const simulation = vi
+    .spyOn(tradingSimulation, "useTradingSimulation")
+    .mockImplementation(function useEnabledTradingSimulation() {
+      return useTradingSimulation(true);
+    });
+
+  try {
+    const { unmount } = render(<StockTradingExample />);
+    const watchList = screen.getByRole("complementary", {
+      name: "Watch list",
+    });
+    const sparklines = within(watchList).getAllByRole("img", {
+      name: /intraday trend$/,
+    });
+    const priceChart = screen.getByRole("img", {
+      name: "Aster Labs intraday price",
+    });
+    const volumeChart = screen.getByRole("img", {
+      name: "Aster Labs intraday volume",
+    });
+    const mainChart = within(screen.getByLabelText("Aster Labs price chart"));
+    const ticker = within(screen.getByLabelText("Stock ticker"));
+
+    function expectChartWindow(
+      chart: Element,
+      count: number,
+      firstLabel: string | RegExp,
+      lastLabel: string | RegExp,
+    ) {
+      const marks = Array.from(chart.querySelectorAll("[data-dn-chart-mark]"));
+      expect(marks).toHaveLength(count);
+      expect(marks[0]?.getAttribute("aria-label")).toMatch(firstLabel);
+      expect(marks.at(-1)?.getAttribute("aria-label")).toMatch(lastLabel);
+    }
+
+    expect(sparklines).toHaveLength(52);
+    expect(within(watchList).getByText("$184.20")).toBeTruthy();
+    act(() => vi.advanceTimersByTime(2999));
+    expectChartWindow(priceChart, 240, "9:30:", "17:28: 184.2");
+
+    act(() => vi.advanceTimersByTime(1));
+    for (const sparkline of sparklines) {
+      expectChartWindow(sparkline, 24, /^2:/, /^25:/);
+    }
+    expectChartWindow(priceChart, 240, "9:32:", "17:30: 184.66");
+    expectChartWindow(volumeChart, 240, "9:32:", "17:30: 378");
+    expect(within(watchList).getByText("$184.66")).toBeTruthy();
+    expect(within(watchList).getByText("$93.41")).toBeTruthy();
+    expect(mainChart.getByText("$184.66")).toBeTruthy();
+
+    random.mockReturnValue(0.1);
+    act(() => vi.advanceTimersByTime(3000));
+    for (const sparkline of sparklines) {
+      expectChartWindow(sparkline, 24, /^3:/, /^26:/);
+    }
+    expectChartWindow(priceChart, 240, "9:34:", "17:32: 183.92");
+    expectChartWindow(volumeChart, 240, "9:34:", "17:32: 137");
+    expect(within(watchList).getByText("$183.92")).toBeTruthy();
+    expect(mainChart.getByText("$183.92")).toBeTruthy();
+    expect(ticker.getByText("$184.20")).toBeTruthy();
+    expect(ticker.getByText("+1.4%")).toBeTruthy();
+
+    unmount();
+    random.mockClear();
+    act(() => vi.advanceTimersByTime(3000));
+    expect(random).not.toHaveBeenCalled();
+  } finally {
+    simulation.mockRestore();
+    random.mockRestore();
+    vi.useRealTimers();
   }
 });
 

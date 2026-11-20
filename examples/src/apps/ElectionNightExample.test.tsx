@@ -198,6 +198,33 @@ test("party indicators and totals use dedicated blue and red colors", () => {
   }
 });
 
+test("the map labels states with postal abbreviations and no indicators", () => {
+  render(<ElectionNightExample />);
+
+  const map = screen.getByRole("group", { name: "Presidential results map" });
+  const labeled = [];
+  const unlabeled = [];
+
+  for (const state of within(map).getAllByRole("button")) {
+    const code = state.getAttribute("data-state-code");
+    const label = state.querySelector("foreignObject");
+    if (!label) {
+      unlabeled.push(code);
+      continue;
+    }
+
+    expect(label.getAttribute("aria-hidden")).toBe("true");
+    expect(
+      label.querySelector(".dn-base-ui-map-marker-label")?.textContent,
+    ).toBe(code);
+    expect(label.querySelector(".dn-base-ui-map-marker-indicator")).toBeNull();
+    labeled.push(code);
+  }
+
+  expect(labeled).toHaveLength(47);
+  expect(unlabeled.sort()).toEqual(["DC", "DE", "NJ", "RI"]);
+});
+
 test("the map reveals state vote counts and precincts on hover and keyboard focus", () => {
   render(<ElectionNightExample />);
 
@@ -216,10 +243,6 @@ test("the map reveals state vote counts and precincts on hover and keyboard focu
   const pennsylvania = within(map).getByRole("button", {
     name: /^Pennsylvania/,
   });
-  const label = pennsylvania.querySelector("foreignObject");
-  expect(label?.getAttribute("aria-hidden")).toBe("true");
-  expect(label?.textContent).toBe("PA");
-  expect(label?.querySelector(".dn-base-ui-map-marker-indicator")).toBeNull();
   fireEvent.mouseEnter(pennsylvania);
   const details = screen.getByRole("region", { name: "Pennsylvania results" });
   const voteTable = within(details).getByRole("table");

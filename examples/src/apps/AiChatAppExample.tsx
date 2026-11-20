@@ -257,6 +257,7 @@ export default function AiChatAppExample() {
           layout="grid"
           border="border"
           height="full"
+          gap="none"
           rows={["auto", "fill", "auto"]}
           className="ai-chat-sidebar-content"
         >
@@ -265,6 +266,7 @@ export default function AiChatAppExample() {
             role="group"
             aria-label="Chat sidebar header"
             depth={-1}
+            gap="xs"
           >
             <List
               gap="md"
@@ -277,7 +279,7 @@ export default function AiChatAppExample() {
                 ),
               }))}
             />
-            <Separator padding="sm" className="ai-chat-sidebar-divider" />
+            <Separator className="ai-chat-sidebar-divider" />
           </View>
           <View
             border="none"
@@ -434,19 +436,6 @@ export default function AiChatAppExample() {
                 square
               >
                 <Share2 aria-hidden="true" size={16} strokeWidth={1.75} />
-              </Button>
-              <Button
-                type="button"
-                aria-label="Chat options"
-                appearance="ghost"
-                emphasis="primary"
-                square
-              >
-                <MoreHorizontal
-                  aria-hidden="true"
-                  size={16}
-                  strokeWidth={1.75}
-                />
               </Button>
             </View>
           </View>

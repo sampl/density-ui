@@ -54,6 +54,20 @@ test("floor plan shows occupants without room labels and uses illustrative zoom 
   ).toBe(true);
 });
 
+test("the Rooms canvas matches the other overview surfaces", () => {
+  render(<HomeAutomationExample />);
+
+  const canvas = screen.getByRole("group", { name: "Floor plan room map" });
+  const media = screen.getByRole("group", { name: "Now playing" });
+  const weather = screen.getByRole("group", { name: "Today’s weather" });
+
+  expect(
+    [canvas, media, weather].map((widget) =>
+      widget.getAttribute("data-dn-depth"),
+    ),
+  ).toEqual(["0", "0", "0"]);
+});
+
 test("precipitation forecast renders a bar for each hour", () => {
   render(<HomeAutomationExample />);
 

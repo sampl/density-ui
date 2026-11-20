@@ -53,6 +53,25 @@ test("exposes the diagnostic counts with their meanings", () => {
   ).toBeTruthy();
 });
 
+test("places the agent overflow at the trailing edge of its header", () => {
+  render(<IdeExample />);
+
+  const agent = within(
+    screen.getByRole("complementary", { name: "Agent chat" }),
+  );
+  const actions = agent.getByLabelText("Agent actions");
+  const more = within(actions).getByRole("button", {
+    name: "More agent actions",
+  });
+
+  expect(within(actions).getAllByRole("button")).toEqual([more]);
+  expect(actions.style.width).toBe("auto");
+  expect(actions.parentElement).toBe(agent.getByText("Agent").parentElement);
+  expect(actions.parentElement?.getAttribute("data-dn-justify")).toBe(
+    "between",
+  );
+});
+
 test("paints the editor and breadcrumb on the same inset surface", () => {
   render(<IdeExample />);
 

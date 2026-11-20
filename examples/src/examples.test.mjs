@@ -314,7 +314,7 @@ test("home automation shows climate, fixed light states, and simulated room pres
     floorPlan.textContent,
     /Ground floor|Simulated locations|Maya|Alex|Jules|Dog/,
   );
-  assert.equal(floorPlan.querySelector("svg pattern"), null);
+  assert.ok(floorPlan.querySelector("svg pattern > circle"));
   assert.deepEqual(
     Array.from(floorPlan.querySelectorAll('[role="img"]'), (person) =>
       person.getAttribute("aria-label"),
