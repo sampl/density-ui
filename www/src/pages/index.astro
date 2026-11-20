@@ -12,7 +12,7 @@ import Hero from "@/components/website/Hero.astro";
 import MarketingHeading from "@/components/website/MarketingHeading.astro";
 import ThemeShowcase from "@/components/website/ThemeShowcase.astro";
 import metricsDashboard from "@/assets/metrics-dashboard.png";
-import designEditor from "@/assets/design-editor.png";
+import designEditorDark from "@/assets/design-editor-dark.png";
 
 const showcaseId = "stock-trading-tool";
 const tradingPreviewMinimumWidth = 720;
@@ -61,7 +61,7 @@ const homepageExamples = examples
 
     <Section width="wide" as="div" class="homepage-feature">
       <FeatureBlock
-        image={designEditor}
+        image={designEditorDark}
         imageAlt="Design editor with a layer tree, canvas, and property inspector"
         imagePlacement="end"
         heading="Build power tools for professional users"
@@ -109,8 +109,10 @@ const homepageExamples = examples
     overflow-x: clip;
   }
 
-  /* Hide the bright first pixel row baked into the metrics capture. */
   main > :global(.homepage-feature-metrics .feature-image) {
+    --feature-fade-width-scale: 0.5;
+    --feature-fade-edge: rgb(0 0 0 / 50%);
+    /* Hide the bright first pixel row baked into the metrics capture. */
     clip-path: inset(2px 0 0 round 8px);
   }
 
@@ -119,12 +121,12 @@ const homepageExamples = examples
       container-type: inline-size;
     }
 
-    main > :global(.homepage-feature .feature-image-bleed .feature-image) {
-      --feature-fade-width: clamp(200px, 24vw, 260px);
+    :global(html[data-site-color-mode="dark"]) main > :global(.homepage-feature .feature-image-bleed .feature-image) {
+      --feature-fade-width: calc(clamp(200px, 24vw, 260px) * var(--feature-fade-width-scale, 1));
       mask-image: linear-gradient(
         var(--feature-fade-direction, to left),
         #000 calc(100% - (1 - var(--homepage-fade-opaque)) * var(--feature-fade-width)),
-        transparent calc(100% - (1 - var(--homepage-fade-clear)) * var(--feature-fade-width))
+        var(--feature-fade-edge, transparent) calc(100% - (1 - var(--homepage-fade-clear)) * var(--feature-fade-width))
       );
       /* Anchor the mask at the centerline so it ends at the visible edge. */
       mask-size: 50cqi 100%;
@@ -132,7 +134,7 @@ const homepageExamples = examples
       mask-repeat: no-repeat;
     }
 
-    main > :global(.homepage-feature .feature-image-bleed.feature-image-end .feature-image) {
+    :global(html[data-site-color-mode="dark"]) main > :global(.homepage-feature .feature-image-bleed.feature-image-end .feature-image) {
       --feature-fade-direction: to right;
       mask-position: left center;
     }
@@ -219,7 +221,7 @@ const homepageExamples = examples
     z-index: 1;
     inset-inline: 0;
     inset-block-end: 0;
-    block-size: min(100%, calc(var(--homepage-examples-row-height) * 2.5));
+    block-size: min(100%, calc(var(--homepage-examples-row-height) * 1.25));
     background: var(--last-row-fade);
     pointer-events: none;
     content: "";
@@ -255,7 +257,7 @@ const homepageExamples = examples
     position: absolute;
     z-index: 3;
     inset-inline: 0;
-    inset-block-end: 32px;
+    inset-block-end: calc(32px - 1em);
     width: max-content;
     margin-inline: auto;
   }

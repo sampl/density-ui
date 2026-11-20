@@ -18,7 +18,7 @@ test("the homepage example fade scales with the grid and keeps links accessible"
   expect(page).toMatch(
     /<div class="examples-grid">[\s\S]*?<\/div>\s*<a class="www-button all-examples-link" href="\/examples\/">/,
   );
-  expect(page).toContain("var(--homepage-examples-row-height) * 2.5");
+  expect(page).toContain("var(--homepage-examples-row-height) * 1.25");
   expect(page).toMatch(
     /\.homepage-examples-preview::after\s*\{[^}]*background: var\(--last-row-fade\);[^}]*pointer-events: none;/,
   );

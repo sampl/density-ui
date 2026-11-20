@@ -22,6 +22,7 @@ export default function DocsSearchPalette({ items }: DocsSearchPaletteProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeResultIndex, setActiveResultIndex] = useState(0);
+  const [usesCommandKey, setUsesCommandKey] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const searchLabelId = useId();
   const searchResultsId = useId();
@@ -31,6 +32,10 @@ export default function DocsSearchPalette({ items }: DocsSearchPaletteProps) {
   );
 
   useEffect(() => {
+    setUsesCommandKey(
+      /^(Mac|iPad|iPhone|iPod)/.test(window.navigator.platform),
+    );
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -84,11 +89,13 @@ export default function DocsSearchPalette({ items }: DocsSearchPaletteProps) {
   return (
     <Dialog.Root open={isOpen} onOpenChange={setIsOpen}>
       <Dialog.Trigger
+        aria-keyshortcuts="Meta+K Control+K"
         aria-label="Search documentation"
         className="docs-search-palette__trigger"
-        title="Search documentation"
       >
         <Search aria-hidden="true" size={17} />
+        <span>Search</span>
+        <kbd aria-hidden="true">{usesCommandKey ? "⌘K" : "Ctrl+K"}</kbd>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Viewport className="docs-search-palette__viewport">

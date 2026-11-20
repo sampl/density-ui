@@ -38,14 +38,22 @@ test("bleeding images meet at the midpoint, with spacing on the copy side", () =
   );
 });
 
-test("homepage desktop feature fades start at the screenshot midpoint and end at the outer page edge", () => {
+test("homepage desktop feature fades appear only in dark mode at the outer page edge", () => {
   expect(homepage).toMatch(
     /@media \(min-width: 900px\) \{\s*main \{\s*container-type: inline-size;/,
   );
   expect(homepage).toMatch(
-    /:global\(\.homepage-feature \.feature-image-bleed \.feature-image\)\s*\{[^}]*mask-size: 50cqi 100%;[^}]*mask-position: right center;[^}]*mask-repeat: no-repeat;/,
+    /:global\(html\[data-site-color-mode="dark"\]\) main > :global\(\.homepage-feature \.feature-image-bleed \.feature-image\)\s*\{[^}]*mask-size: 50cqi 100%;[^}]*mask-position: right center;[^}]*mask-repeat: no-repeat;/,
   );
   expect(homepage).toMatch(
-    /:global\(\.homepage-feature \.feature-image-bleed\.feature-image-end \.feature-image\)\s*\{[^}]*--feature-fade-direction: to right;[^}]*mask-position: left center;/,
+    /:global\(html\[data-site-color-mode="dark"\]\) main > :global\(\.homepage-feature \.feature-image-bleed\.feature-image-end \.feature-image\)\s*\{[^}]*--feature-fade-direction: to right;[^}]*mask-position: left center;/,
   );
+});
+
+test("the homepage dashboard uses a half-width fade that keeps the edge visible", () => {
+  expect(homepage).toMatch(
+    /:global\(\.homepage-feature-metrics \.feature-image\)\s*\{[^}]*--feature-fade-width-scale: 0\.5;[^}]*--feature-fade-edge: rgb\(0 0 0 \/ 50%\);/,
+  );
+  expect(homepage).toContain("var(--feature-fade-width-scale, 1)");
+  expect(homepage).toContain("var(--feature-fade-edge, transparent)");
 });

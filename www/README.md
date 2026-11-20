@@ -19,11 +19,12 @@ It is not the internal component-preview dashboard.
 - Sections can use a full-width gray surface while preserving their content width and normal vertical spacing. The homepage theme showcase uses this surface.
 - A full call to action uses a centered heading, paragraph, and buttons with the larger section padding. A minor call to action uses a smaller heading and keeps the compact layout used on the examples index.
 
-- The navigation and footer use the same Barlow wordmark with an Alpha badge.
+- The navigation and footer use the same Barlow wordmark with an Alpha badge. The header wordmark is slightly smaller.
 - Two other renderings are available via the `LOGO_VARIANT` const flag in `Logo.astro:
   - A static SVG mark.
   - An animated pixel-tile version (a React SVG that builds the all-caps Density name from reusable 10×10 pixel glyph data, replaying a randomized tile appearance on hover or keyboard focus) that lives in `PixelLogo.tsx`.
 
+- The shared header uses a search field-style button to open the documentation search palette. It shows a Command-K hint on Mac and Ctrl-K elsewhere.
 - The mobile site header stays at the top while scrolling, with documentation search next to the hamburger menu. The menu uses large, left-aligned primary website links and generous tap targets.
 - The primary navigation highlights the current section on desktop and mobile, including when reading an individual docs page, example, or blog post.
 
@@ -34,10 +35,12 @@ It is not the internal component-preview dashboard.
 
 ## Pages
 
-- **Homepage** (`/`) opens with the Hero and a live Trading terminal with an always-on loupe. Two framed feature sections alternate text and app screenshots. On desktop, the tall screenshots align at the page midpoint and fade toward the outer edges of the viewport. A live theme comparison, twelve example cards, and links to installation and pricing follow. The final example rows fade behind the primary link to the full examples gallery.
+- **Homepage** (`/`) opens with the Hero and a live Trading terminal with an always-on loupe. Two framed feature sections alternate text and app screenshots. The design editor screenshot uses its dark theme in both website appearances. On desktop, the tall screenshots align at the page midpoint. In dark mode, they fade toward the outer edges of the viewport. The operations dashboard uses a narrower fade and stays at least half opaque. A live theme comparison, twelve example cards, and links to installation and pricing follow. A short gradient fades the last row behind the link to the full examples gallery.
 - **Website components** (`/components/`) shows working previews of Astro components used by the website, including marketing sections, shared typography, and docs controls. Open it by direct URL. The site omits it from navigation and the sitemap and asks search engines to skip indexing it.
 - **Contact** (`/contact/`) is the contact page.
-- **Pricing** (`/pricing/`) has Open source, Startup, and Enterprise tiers kept in sync with the Density presentations, plus an FAQ section built with `FaqAccordion` (`src/components/website/FaqAccordion.tsx`), a marketing-styled accordion built directly on `@base-ui/react` rather than the `density-ui/react` package's dense-UI `Accordion`.
+- **Pricing** (`/pricing/`) has Open source, Pro, and Enterprise tiers kept in sync with the Density presentations, plus an FAQ section built with `FaqAccordion` (`src/components/website/FaqAccordion.tsx`), a marketing-styled accordion built directly on `@base-ui/react` rather than the `density-ui/react` package's dense-UI `Accordion`.
+  - Open source comes first. Each tier uses a row with the name and description, features, and action in three columns. These sections stack on small screens.
+  - Pro and Enterprise summarize the features they inherit before listing their additions. Both use the primary action style.
 - **Examples** (`/examples/`) lists compact IDE, trading terminal, AI chat, metrics dashboard, and Kanban board patterns. The index uses large application demos without debug or light/dark toggles.
 - **Documentation** (`/docs/`) has Introduction, Tools, Components, and Advanced navigation, including a mobile current-page drawer with text filtering and a Cmd/Ctrl-K title-and-summary search palette from the shared header. Docs pages use link cards with optional embedded media, subtitles, body text, and icons for component previews and introduction links; previous/next navigation uses compact chevron links.
 - **Introduction** (`/docs/`) is a short documentation landing page with links to What's in the box, Key concepts, Installation, and Configuration, in that order.
@@ -110,7 +113,7 @@ It is not the internal component-preview dashboard.
 - Docs examples and individual example pages include debug and light/dark toggles; the debug control turns Density CSS diagnostics on for the page, while the color control affects only its preview.
 - Full-app example detail pages include an Inspect toggle that starts off. The circular loupe follows the pointer and shows a separately rendered, enlarged view of the example in its original state.
 - The website appearance setting leaves examples in their own color mode. Example appearance controls continue to work independently.
-- The homepage theme comparison cycles through the built-in themes every six seconds. A ring beside the current theme counts down to the next switch. Hover over a theme to preview it temporarily. Select a theme to hold it, and select it again to resume cycling. Hovering over a theme or hovering or focusing within the example pauses cycling. Reduced motion disables automatic cycling. Theme changes affect only that preview.
+- The homepage theme comparison cycles through the built-in themes every six seconds. A ring beside the current theme counts down to the next switch. Hover over a theme to preview it temporarily. Select a theme to hold it, and select it again to resume cycling. The picker emphasizes the theme in use with stronger text and keeps the same button background. Hovering over a theme or hovering or focusing within the example pauses cycling. Reduced motion disables automatic cycling. Theme changes affect only that preview.
 - Both homepage Trading terminal previews scale down to a 720px rendered width. At narrower sizes the left edge stays visible and the right edge is clipped. Other example previews continue to fit their containers.
 - Preview toolbar controls share a consistent height, with space before the demo. Each control shows its tooltip immediately on hover or keyboard focus. Debug and color mode form a joined pair. The native theme picker shows a palette icon and an inset chevron. Individual example pages have a primary “Copy code” link with a copy icon in the toolbar. It currently opens Contact.
 - Individual example pages show comparable product names as plain text below the caption, prefixed with “Compare to:”. The names come from the shared example descriptions and render in the initial HTML; cards omit this line.
