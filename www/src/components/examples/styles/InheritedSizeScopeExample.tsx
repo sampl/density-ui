@@ -1,5 +1,5 @@
 import { Button, ButtonGroup, Text, Select, View } from "density-ui/react";
-import { MoreHorizontal, Redo2, Undo2 } from "lucide-react";
+import { Redo2, Undo2 } from "lucide-react";
 
 const toolbarSizes = [
   "2xs",
@@ -27,6 +27,7 @@ export default function InheritedSizeScopeExample() {
           aria-label={`${size} toolbar`}
           border="none"
           columns={["fill", "auto", "fill"]}
+          depth={1}
           layout="grid"
           size={size}
           style={{ columnGap: "0.5rem" }}
@@ -55,27 +56,14 @@ export default function InheritedSizeScopeExample() {
             style={{ justifySelf: "end", minWidth: 0 }}
             width="auto"
           >
-            <View gap="sm" orientation="horizontal" padding={false}>
-              <Select
-                aria-label="View"
-                defaultValue="table"
-                items={viewOptions}
-                size={size}
-              />
-              <Button
-                type="button"
-                aria-label="More options"
-                appearance="ghost"
-                emphasis="primary"
-                square
-              >
-                <MoreHorizontal
-                  aria-hidden="true"
-                  size={16}
-                  strokeWidth={1.75}
-                />
-              </Button>
-            </View>
+            <Select
+              aria-label="View"
+              appearance="filled"
+              defaultValue="table"
+              emphasis="secondary"
+              items={viewOptions}
+              size={size}
+            />
           </View>
         </View>
       ))}

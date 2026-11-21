@@ -1,7 +1,7 @@
 ---
 import MarketingHeading from "./MarketingHeading.astro";
-import { densityThemes } from "density-ui/theme";
 import InteractiveExampleWrapper from "../InteractiveExampleWrapper.astro";
+import ComparisonSlider from "./ComparisonSlider.astro";
 import ExampleRenderer from "./ExampleRenderer.astro";
 import Section from "./Section.astro";
 
@@ -16,73 +16,46 @@ const minimumRenderedWidth = 720;
 ---
 
 <Section width="wide" surface="gray">
-  <div class="theme-showcase" data-theme-showcase>
+  <div class="theme-showcase">
     <div class="theme-showcase-heading">
       <MarketingHeading heading={heading} centered />
     </div>
     <div class="theme-showcase-layout">
-      <div class="theme-showcase-picker" role="group" aria-label="Example theme">
-        {
-          densityThemes.map((theme, index) => (
-            <button
-              type="button"
-              data-showcase-theme={theme.id}
-              data-current={index === 0 ? "" : undefined}
-              aria-pressed="false"
-            >
-              {theme.name}
-              <svg
-                class="theme-showcase-countdown"
-                data-showcase-countdown
-                aria-hidden="true"
-                focusable="false"
-                viewBox="0 0 16 16"
-                width="16"
-                height="16"
-              >
-                <circle class="theme-showcase-countdown-track" cx="8" cy="8" r="6" />
-                <circle
-                  data-showcase-countdown-progress
-                  cx="8"
-                  cy="8"
-                  r="6"
-                  pathLength="1"
-                  stroke-dasharray="1"
-                  transform="rotate(-90 8 8)"
-                />
-              </svg>
-            </button>
-          ))
-        }
-      </div>
       <div
         class="theme-showcase-example"
         style={`--minimum-preview-width: ${minimumRenderedWidth}px`}
       >
-        <InteractiveExampleWrapper
-          minimumContentWidth={1200}
-          minimumRenderedWidth={minimumRenderedWidth}
-          showSurface={false}
-          colorMode="dark"
-          theme={densityThemes[0].id}
-          frame="fixed"
-        >
-          <ExampleRenderer id="stock-trading-tool" hydrate />
-        </InteractiveExampleWrapper>
+        <ComparisonSlider label="Compare Density Modern Dark on the left and Acid Dark on the right">
+          <InteractiveExampleWrapper
+            slot="left"
+            minimumContentWidth={1200}
+            minimumRenderedWidth={minimumRenderedWidth}
+            showSurface={false}
+            disableInteractions
+            colorMode="dark"
+            theme="density-modern"
+            frame="fixed"
+          >
+            <ExampleRenderer id="code-editor-ide" />
+          </InteractiveExampleWrapper>
+          <InteractiveExampleWrapper
+            slot="right"
+            minimumContentWidth={1200}
+            minimumRenderedWidth={minimumRenderedWidth}
+            showSurface={false}
+            disableInteractions
+            colorMode="dark"
+            theme="density-acid"
+            frame="fixed"
+          >
+            <ExampleRenderer id="code-editor-ide" />
+          </InteractiveExampleWrapper>
+        </ComparisonSlider>
       </div>
+      {Astro.slots.has("action") && <div class="theme-showcase-action"><slot name="action" /></div>}
     </div>
   </div>
 </Section>
-
-<script>
-  import { initializeThemeShowcase } from "./themeShowcase";
-
-  for (const showcase of document.querySelectorAll<HTMLElement>(
-    "[data-theme-showcase]",
-  )) {
-    initializeThemeShowcase(showcase);
-  }
-</script>
 
 <style>
   .theme-showcase {
@@ -102,59 +75,6 @@ const minimumRenderedWidth = 720;
     gap: 16px;
   }
 
-  .theme-showcase-picker {
-    display: flex;
-    gap: 4px;
-    overflow-x: auto;
-    padding: 4px;
-  }
-
-  .theme-showcase-picker button {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex: 0 0 auto;
-    gap: 10px;
-    border: 2px solid transparent;
-    border-radius: 6px;
-    padding: 7px 11px;
-    background: var(--surface);
-    color: var(--muted);
-    cursor: pointer;
-    font: inherit;
-    font-size: var(--text-size-md);
-    font-weight: 500;
-    text-align: start;
-    white-space: nowrap;
-  }
-
-  .theme-showcase-picker button[data-previewing],
-  .theme-showcase-picker button[data-current],
-  .theme-showcase-picker button[aria-pressed="true"] {
-    color: var(--text);
-  }
-
-  .theme-showcase-countdown {
-    flex: 0 0 auto;
-    visibility: hidden;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.75;
-  }
-
-  .theme-showcase-countdown-track {
-    opacity: 0.24;
-  }
-
-  [data-counting-down] .theme-showcase-countdown {
-    visibility: visible;
-  }
-
-  .theme-showcase-picker button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 1px;
-  }
-
   .theme-showcase-example {
     --www-example-aspect-ratio: 16 / 9;
     aspect-ratio: var(--www-example-aspect-ratio);
@@ -171,15 +91,7 @@ const minimumRenderedWidth = 720;
     margin: 0;
   }
 
-  @media (min-width: 760px) {
-    .theme-showcase-layout {
-      grid-template-columns: max-content minmax(0, 1fr);
-      gap: 24px;
-    }
-
-    .theme-showcase-picker {
-      flex-direction: column;
-      align-self: start;
-    }
+  .theme-showcase-action {
+    justify-self: center;
   }
 </style>

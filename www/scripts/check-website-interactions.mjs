@@ -113,6 +113,11 @@ expectMatch(
 );
 expectMatch(
   siteNav,
+  /const primaryNavigationItems = \[[^\]]*\{ title: "Examples", href: "\/examples\/" \},\s*\{ title: "Themes", href: "\/themes\/" \}/,
+  "primary navigation puts Themes immediately after Examples",
+);
+expectMatch(
+  siteNav,
   /const primaryNavigationItems = \[[^\]]*\{ title: "Blog", href: "\/blog\/" \},\s*\{ title: "Pricing", href: "\/pricing\/" \}/,
   "primary navigation links to Blog before Pricing",
 );

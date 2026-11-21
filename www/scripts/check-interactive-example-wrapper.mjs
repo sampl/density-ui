@@ -161,7 +161,7 @@ for (const consumer of [homepage, showcase]) {
   expectMatch(
     consumer,
     /Width = 720;[\s\S]*minimumRenderedWidth=\{/,
-    "opts both homepage trading previews into a 720px rendered minimum",
+    "opts the homepage hero and comparison into a 720px rendered minimum",
   );
   expectMatch(
     consumer,
@@ -169,6 +169,21 @@ for (const consumer of [homepage, showcase]) {
     "keeps the responsive preview grid and frame from widening the page",
   );
 }
+
+for (const themeId of ["density-modern", "density-acid"]) {
+  expectMatch(
+    showcase,
+    new RegExp(
+      `<InteractiveExampleWrapper\\b[^>]*disableInteractions[^>]*colorMode="dark"[^>]*theme="${themeId}"[^>]*>\\s*<ExampleRenderer id="code-editor-ide"\\s*/>`,
+    ),
+    `renders a noninteractive static IDE in ${themeId} dark for the comparison`,
+  );
+}
+expectMatch(
+  homepage,
+  /<ThemeShowcase\b[^>]*>\s*<a\b[^>]*slot="action"[^>]*href="\/themes\/"[^>]*>\s*Explore all themes\s*<\/a>/,
+  "links to the themes gallery from the homepage comparison",
+);
 
 const fullAppPreview =
   /<InteractiveExampleWrapper\b[^>]*>\s*<ExampleRenderer\b/;

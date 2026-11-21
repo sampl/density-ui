@@ -13,3 +13,17 @@ test("the header and footer share the logo's neutral Alpha badge", () => {
     /\.logo-status\s*\{[^}]*background: var\(--surface\);[^}]*color: var\(--muted\);/,
   );
 });
+
+test("the text wordmark uses the locally hosted DINish Black face", () => {
+  const logo = readComponent("Logo");
+  const styles = readFileSync(
+    new URL("../../styles/global.css", import.meta.url),
+    "utf8",
+  );
+  expect(logo).toMatch(
+    /\.logo-word\s*\{[^}]*font-family: var\(--font-family-heading\);[^}]*font-weight: 900;/,
+  );
+  expect(styles).toMatch(
+    /@font-face\s*\{[^}]*font-family: DINish;[^}]*dinish\/normal-900\.woff2[^}]*font-weight: 900;/,
+  );
+});

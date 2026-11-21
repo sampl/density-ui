@@ -1,0 +1,134 @@
+---
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import Section from "@/components/website/Section.astro";
+import { examples } from "@/examples";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { defaultThemeGalleryExampleId, defaultThemeGalleryThemeId, exampleInspectHref } from "@/utils/themeGallery";
+import ThemeGalleryPreview, { ThemeExamplePicker } from "./ThemeGalleryPreview";
+import ThemeGallerySelection from "./ThemeGallerySelection";
+
+const exampleOptions = examples.map(({ id, title }) => ({ id, title }));
+const exampleIds = exampleOptions.map(({ id }) => id);
+---
+
+<SiteLayout title="Themes" description="Preview Density themes in interactive examples.">
+  <Section as="main" width="wide">
+    <div class="theme-gallery">
+      <h1 class="www-heading-1">Themes</h1>
+      <ThemeGallerySelection client:load>
+        <InteractiveExampleWrapper
+          theme={defaultThemeGalleryThemeId}
+          colorMode="dark"
+          allowToggleColorMode
+          minimumContentWidth={1200}
+          frame="fixed"
+          showSurface={false}
+          inspectHref={exampleInspectHref(defaultThemeGalleryExampleId)}
+          hideInspectToggle
+          followPreviewInLoupe
+        >
+          <Fragment slot="toolbar-start">
+            <ThemeExamplePicker options={exampleOptions} client:load />
+          </Fragment>
+          <ThemeGalleryPreview exampleIds={exampleIds} client:load />
+        </InteractiveExampleWrapper>
+      </ThemeGallerySelection>
+    </div>
+  </Section>
+</SiteLayout>
+
+<style>
+  .theme-gallery :global(.theme-gallery-layout) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .theme-gallery :global(.theme-gallery-preview) {
+    --www-example-aspect-ratio: 16 / 9;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .theme-gallery :global(.theme-gallery-preview .component-example-shell) {
+    margin-block-end: 0;
+  }
+
+  .theme-gallery :global(.theme-gallery-source) {
+    margin-block-start: 12px;
+    color: var(--muted);
+    font-size: var(--text-size-sm);
+  }
+
+  @media (min-width: 760px) {
+    .theme-gallery :global(.theme-gallery-layout) {
+      grid-template-columns: max-content minmax(0, 1fr);
+      align-items: start;
+      gap: 24px;
+    }
+  }
+
+  .theme-gallery :global(.component-example-preview-fixed) {
+    height: auto;
+    min-block-size: 0;
+    aspect-ratio: var(--www-example-aspect-ratio);
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  .theme-gallery :global(.theme-gallery-example) {
+    width: 100%;
+    block-size: 100%;
+  }
+
+  /* Keep the last toolbar control's tooltip inside the preview width. */
+  .theme-gallery :global(.component-example-color-mode-toggle[data-example-tooltip]::after) {
+    inset-inline: auto 0;
+    translate: none;
+  }
+
+  .theme-gallery :global(.theme-gallery-example-picker) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    margin-inline-end: auto;
+    color: var(--muted);
+    font-size: var(--text-size-sm);
+  }
+
+  .theme-gallery :global(.theme-gallery-example-picker select) {
+    appearance: none;
+    min-width: 0;
+    min-height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding-inline: 8px 30px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .theme-gallery :global(.theme-gallery-example-picker > svg) {
+    position: absolute;
+    inset-inline-end: 8px;
+    pointer-events: none;
+  }
+
+  @media (forced-colors: active) {
+    .theme-gallery :global(.theme-gallery-example-picker select) {
+      appearance: auto;
+      padding-inline: 8px;
+    }
+
+    .theme-gallery :global(.theme-gallery-example-picker > svg) {
+      display: none;
+    }
+  }
+
+  .theme-gallery :global(.theme-gallery-example-picker select:hover),
+  .theme-gallery :global(.theme-gallery-example-picker select:focus-visible) {
+    border-color: var(--border-hover);
+  }
+</style>

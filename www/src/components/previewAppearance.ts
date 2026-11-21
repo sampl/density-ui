@@ -1,5 +1,7 @@
 import { densityThemes } from "density-ui/theme";
 
+const themeChangeEvent = "density:preview-theme-change";
+
 function normalizePreviewAppearance(preview: HTMLElement) {
   const theme = densityThemes.find(
     (entry) => entry.id === preview.dataset.dnTheme,
@@ -11,9 +13,16 @@ function normalizePreviewAppearance(preview: HTMLElement) {
   return { theme, mode, supportsDark: modes.includes("dark") };
 }
 
-export function setPreviewTheme(preview: HTMLElement, themeId: string) {
+export function setPreviewTheme(
+  preview: HTMLElement,
+  themeId: string,
+  colorMode?: "light" | "dark",
+) {
   preview.dataset.dnTheme = themeId;
-  return normalizePreviewAppearance(preview);
+  if (colorMode) preview.dataset.dnColorMode = colorMode;
+  const appearance = normalizePreviewAppearance(preview);
+  preview.dispatchEvent(new Event(themeChangeEvent));
+  return appearance;
 }
 
 export function initializePreviewAppearance(shell: HTMLElement) {
@@ -49,10 +58,13 @@ export function initializePreviewAppearance(shell: HTMLElement) {
       label.textContent = !supportsDark || isDark ? "Dark mode" : "Light mode";
   };
 
+  preview.addEventListener(themeChangeEvent, () => {
+    update(normalizePreviewAppearance(preview));
+  });
   if (select) {
     select.value = preview.dataset.dnTheme ?? select.value;
     select.addEventListener("change", () => {
-      update(setPreviewTheme(preview, select.value));
+      setPreviewTheme(preview, select.value);
     });
   }
   button?.addEventListener("click", () => {

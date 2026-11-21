@@ -94,7 +94,7 @@ export default function DocsSearchPalette({ items }: DocsSearchPaletteProps) {
         className="docs-search-palette__trigger"
       >
         <Search aria-hidden="true" size={17} />
-        <span>Search</span>
+        <span className="docs-search-palette__trigger-label">Search</span>
         <kbd aria-hidden="true">{usesCommandKey ? "⌘K" : "Ctrl+K"}</kbd>
       </Dialog.Trigger>
       <Dialog.Portal>

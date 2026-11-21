@@ -22,6 +22,7 @@ interface Props {
   allowThemePicker?: boolean;
   inspectHref?: string;
   hideInspectToggle?: boolean;
+  followPreviewInLoupe?: boolean;
   copyCodeHref?: string;
   colorMode?: "light" | "dark";
   theme?: string;
@@ -40,6 +41,7 @@ const {
   allowThemePicker = false,
   inspectHref,
   hideInspectToggle = false,
+  followPreviewInLoupe = false,
   copyCodeHref,
   colorMode,
   theme,
@@ -58,12 +60,14 @@ const isCatalog = presentation === "catalog";
   ]}
 >
   {
-    (allowToggleDebugMode ||
+    (Astro.slots.has("toolbar-start") ||
+      allowToggleDebugMode ||
       allowToggleColorMode ||
       allowThemePicker ||
       (inspectHref && !hideInspectToggle) ||
       copyCodeHref) && (
       <div class="component-example-toolbar">
+        <slot name="toolbar-start" />
         {(allowToggleDebugMode || allowToggleColorMode) && (
           <div class="component-example-toggle-group">
             {allowToggleDebugMode && (
@@ -197,6 +201,7 @@ const isCatalog = presentation === "catalog";
     data-dn-color-mode-preview
     data-dn-theme-preview
     data-preview-loupe-source={inspectHref ? "" : undefined}
+    data-preview-loupe-follow-preview={inspectHref && followPreviewInLoupe ? "" : undefined}
     data-dn-theme={theme ?? (allowThemePicker ? densityThemes[0]?.id : undefined)}
     data-dn-color-mode={colorMode ?? (allowToggleColorMode ? "dark" : "light")}
     data-dn-depth={showSurface ? "0" : undefined}
@@ -393,6 +398,12 @@ const isCatalog = presentation === "catalog";
     opacity: 1;
     visibility: visible;
     transition-delay: 0s;
+  }
+
+  .component-example-loupe[data-preview-loupe-loading] {
+    visibility: hidden;
+    opacity: 0;
+    transition: none;
   }
 
   .component-example-loupe-frame {

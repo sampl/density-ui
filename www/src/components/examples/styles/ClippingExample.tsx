@@ -1,6 +1,7 @@
 import { Button, Fade, ScrollArea, Table, Text, View } from "density-ui/react";
 import { MoreHorizontal } from "lucide-react";
 import { useId, useState } from "react";
+import "./clipping-example.css";
 
 const label = "Quarterly infrastructure maintenance schedule";
 const exampleWidth = { maxInlineSize: "14rem" };
@@ -41,7 +42,8 @@ export default function ClippingExample() {
   return (
     <Table
       aria-label="Clipping strategies"
-      dividers
+      className="clipping-example-table"
+      cellPadding="lg"
       scroll={false}
       columns={[
         { key: "strategy", header: "Strategy", rowHeader: true },

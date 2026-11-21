@@ -7,48 +7,46 @@ order: 2
 import { SquareCheck, X } from "lucide-react";
 import CodeBlock from "@/components/CodeBlock.astro";
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
-import ComponentLibraryDepthExample from "@/components/examples/components/ComponentLibraryDepthExample";
 import DataVisualizationExample from "@/components/examples/components/DataVisualizationExample";
 import ClippingExample from "@/components/examples/styles/ClippingExample";
-import DepthsExample from "@/components/examples/styles/DepthsExample";
 import InheritedEmphasisScopeExample from "@/components/examples/styles/InheritedEmphasisScopeExample";
 import inheritedEmphasisScopeExampleCode from "@/components/examples/styles/InheritedEmphasisScopeExample.tsx?raw";
 import InheritedSizeScopeExample from "@/components/examples/styles/InheritedSizeScopeExample";
+import KeyConceptsDepthsExample from "@/components/examples/styles/KeyConceptsDepthsExample";
 import SemanticColorComparisonExample from "@/components/examples/styles/SemanticColorComparisonExample";
+import VisualDebugModeExample from "@/components/examples/styles/VisualDebugModeExample";
 
 # Key concepts
 
-Density gives dense interfaces a clear visual hierarchy. Primary, secondary, and tertiary emphasis help the most important actions stand out while keeping supporting actions nearby.
+Density makes a few design choices that make it particularly well-suited to high-density data interfaces. Take a look at what makes Density unique.
 
-## Emphasis
+## Visual emphasis
+
+<a id="emphasis"></a>
 
 Emphasis sets the relative weight of a control or its text. Many controls also take an appearance that sets their treatment. See the [Button appearance and emphasis table](/docs/components/button/#appearance-and-emphasis) for the available combinations.
 
-You can also use Density's emphasis system in your own custom components with the [advanced DOM API](/docs/advanced/#emphasis).
+<a id="depth"></a>
 
-## Depth
-
-Density provides five depth levels for consistent surfaces across your interface. Use 0 for the base, −1 or −2 for inset surfaces, and 1 or 2 for raised surfaces. React props take numbers, such as `depth={-1}`. Each level sets the background and default text color, so panels and nested regions stay readable in light and dark modes.
+Background color in Density is set with the `depth` property, which takes a number between -2 and 2 (default is zero).
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
-  <DepthsExample client:load />
+  <KeyConceptsDepthsExample client:load />
 </InteractiveExampleWrapper>
-
-You can also use Density's depth system in your own custom components with the [advanced DOM API](/docs/advanced/#depth).
 
 ## Size
 
-Density's size attribute coordinates padding, gaps, and spacing across a whole interface.
+Another way Density tightly manages emphasis is with component size. Density's size attribute coordinates padding, gaps, and spacing across a whole interface.
 
-Unlike most component libraries, where size is set per-component, components _inherit_ size from their parent by default. This makes consistency and packability the norm rather than the exception. Elements align harmoniously even on very large screens.
+Unlike most component libraries, where size is set per-component, components _inherit_ size from their parent by default (see [property inheritance](#property-inheritance) below). This makes consistency and packability the norm rather than the exception. Elements align harmoniously even on very large screens.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <InheritedSizeScopeExample client:load />
 </InteractiveExampleWrapper>
 
-You can also use Density's size system in your own custom components with the [advanced DOM API](/docs/advanced/#size).
-
 ## Clipping
+
+By default, Density prevents unnecessary wrapping by clipping long data. Views in Density have a variety of clipping strategies built in.
 
 Long labels and variable-length content can push dense layouts out of alignment or displace neighboring controls. Decide how content should fit, what its edge should communicate, and how people can reach the rest.
 
@@ -62,19 +60,19 @@ Long labels and variable-length content can push dense layouts out of alignment 
 
 ## Color
 
-Density components share the named colors `red`, `yellow`, `green`, `blue`, and `purple`. For status feedback, `destructive` uses the red palette, `warning` uses yellow, and `success` uses green. Use the name that describes what the color means in your interface.
+Many Density components take a named color property. This is convenient for creating consistent color experiences across charts, maps, tables, legends, and data dashboards.
 
-Charts also support ordered series colors for categorical data and linear scales in [perceptually even color spaces](https://bottosson.github.io/posts/oklab/). Use [Density configuration](/docs/introduction/configuration/) to customize the theme colors used across badges, charts, legends, and table cells.
+Choose a palette color such as `blue` or `green`, or a status color such as `warning` or `success`.
 
 <InteractiveExampleWrapper allowToggleColorMode>
   <SemanticColorComparisonExample client:load />
 </InteractiveExampleWrapper>
 
-You can also use Density's color system in your own custom components with the [advanced DOM API](/docs/advanced/#color).
-
 ## Data visualization
 
-Density is designed to visualize large amounts of complex data. An area chart shows how values change over time, and a heatmap shows patterns across weeks.
+Density has a variety of simple chart types built in. All charts use Density's color theming.
+
+Density also contains UI primitives for maps, infinite canvases, data tables, and other complex data displays.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <DataVisualizationExample client:load />
@@ -84,24 +82,20 @@ Density is designed to visualize large amounts of complex data. An area chart sh
 
 Density includes built-in tools to verify and debug complex interfaces. Visual debug mode adds red outlines and text to Density elements, making it easier to see which parts of an interface use the system. Chart marks, axes, grids, and lines receive matching diagnostic styling.
 
-Click the binoculars on the example below to see it in action:
-
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
-  <ComponentLibraryDepthExample client:load />
+  <VisualDebugModeExample />
 </InteractiveExampleWrapper>
-
-See [Visual debug mode](/docs/tools/debugger/) to enable it in your own application.
 
 ## Property inheritance
 
 For inherited properties, a value set on an element takes precedence. Otherwise, the element uses the nearest DOM ancestor that sets the property, or its default if no ancestor sets it. Portalled content follows its rendered DOM location.
 
-| Property   | Inherited?                                                                                                      |
-| ---------- | --------------------------------------------------------------------------------------------------------------- |
-| Emphasis   | <SquareCheck aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "-0.125em" }} /> Yes |
-| Color      | <SquareCheck aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "-0.125em" }} /> Yes |
-| Size       | <SquareCheck aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "-0.125em" }} /> Yes |
-| Appearance | <X aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "-0.125em" }} /> No            |
+| Property   | Inherited?                                                                                                      | Example values         |
+| ---------- | --------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| Emphasis   | <SquareCheck aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "-0.125em" }} /> Yes | `primary`, `secondary` |
+| Color      | <SquareCheck aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "-0.125em" }} /> Yes | `red`, `success`       |
+| Size       | <SquareCheck aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "-0.125em" }} /> Yes | `sm`, `lg`             |
+| Appearance | <X aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "-0.125em" }} /> No            | `outline`, `ghost`     |
 
 An inherited color applies when the appearance uses it. For example, a filled button takes on the inherited color and a ghost button keeps its neutral styling.
 

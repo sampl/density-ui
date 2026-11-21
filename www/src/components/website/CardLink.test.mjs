@@ -20,6 +20,10 @@ test("only standard link cards render descriptive text", () => {
   );
 });
 
+test("card descriptions use the same muted color as docs prose", () => {
+  expect(card).toMatch(/\.example-card-text\s*\{[^}]*color: var\(--muted\);/);
+});
+
 test("hovering anywhere on a full-app card reveals its preview overlay", () => {
   expect(card).toMatch(/previewHref=\{cardHref\}/);
   expect(card).toMatch(

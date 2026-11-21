@@ -1,3 +1,5 @@
+import { densityThemes } from "density-ui/theme";
+
 const LENS_ZOOM = 4;
 const initialized = new WeakSet<HTMLElement>();
 
@@ -14,8 +16,14 @@ export function initializePreviewLoupe(shell: HTMLElement) {
   const frame = lens?.querySelector<HTMLIFrameElement>(
     "[data-preview-loupe-content]",
   );
-  const frameUrl = frame?.dataset.src;
-  if (!preview || !lens || !frame || !frameUrl || initialized.has(shell)) {
+  const defaultFrameUrl = frame?.dataset.src;
+  if (
+    !preview ||
+    !lens ||
+    !frame ||
+    !defaultFrameUrl ||
+    initialized.has(shell)
+  ) {
     return;
   }
   initialized.add(shell);
@@ -23,6 +31,12 @@ export function initializePreviewLoupe(shell: HTMLElement) {
   const example =
     preview.querySelector<HTMLElement>(":scope > [data-example-scaler]") ??
     preview;
+  const followsPreview = preview.hasAttribute(
+    "data-preview-loupe-follow-preview",
+  );
+  const followedExample = followsPreview
+    ? example.querySelector<HTMLElement>("[data-preview-loupe-url]")
+    : null;
   let enabled = !toggle || toggle.getAttribute("aria-pressed") === "true";
   let pointer: { x: number; y: number } | undefined;
   let plane: HTMLElement | null = null;
@@ -47,7 +61,13 @@ export function initializePreviewLoupe(shell: HTMLElement) {
       return;
     }
 
-    if (!frame.hasAttribute("src")) {
+    const frameUrl =
+      followedExample?.dataset.previewLoupeUrl || defaultFrameUrl;
+    if (frame.getAttribute("src") !== frameUrl) {
+      plane = null;
+      render = null;
+      if (followsPreview) lens.setAttribute("data-preview-loupe-loading", "");
+      lens.removeAttribute("data-preview-loupe-visible");
       frame.src = frameUrl;
       return;
     }
@@ -59,6 +79,26 @@ export function initializePreviewLoupe(shell: HTMLElement) {
     if (!width || !height || !exampleBounds.width) {
       hide();
       return;
+    }
+
+    if (followsPreview) {
+      const theme = densityThemes.find(
+        ({ id }) => id === preview.dataset.dnTheme,
+      );
+      const mode = preview.dataset.dnColorMode;
+      if (
+        theme &&
+        (mode === "light" || mode === "dark") &&
+        theme.colorModes.includes(mode)
+      ) {
+        if (render.dataset.dnTheme !== theme.id) {
+          render.dataset.dnTheme = theme.id;
+        }
+        if (render.dataset.dnColorMode !== mode) {
+          render.dataset.dnColorMode = mode;
+        }
+      }
+      lens.removeAttribute("data-preview-loupe-loading");
     }
 
     // Preserve the original layout width and account for the preview's fit scale.
@@ -88,11 +128,24 @@ export function initializePreviewLoupe(shell: HTMLElement) {
 
   frame.addEventListener("load", () => {
     const document = frame.contentDocument;
+    if (followsPreview && document?.URL !== frame.src) return;
     plane = document?.querySelector("[data-preview-inspection-plane]") ?? null;
     render =
       document?.querySelector("[data-preview-inspection-render]") ?? null;
     update();
   });
+
+  if (followsPreview) {
+    const observer = new MutationObserver(update);
+    observer.observe(preview, {
+      attributeFilter: ["data-dn-theme", "data-dn-color-mode"],
+    });
+    if (followedExample) {
+      observer.observe(followedExample, {
+        attributeFilter: ["data-preview-loupe-url"],
+      });
+    }
+  }
 
   if (toggle) {
     toggle.addEventListener("click", () => {

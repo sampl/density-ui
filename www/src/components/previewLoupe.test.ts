@@ -7,12 +7,13 @@ function fixture({
   inspect = true,
   configured = true,
   enabled = true,
+  followPreview = false,
 } = {}) {
   const shell = document.createElement("div");
   shell.innerHTML = `
     ${inspect ? `<button data-preview-inspect aria-pressed="${enabled}"></button>` : ""}
-    <div data-preview-loupe-source>
-      <div data-example-scaler><button>Live example</button></div>
+    <div data-preview-loupe-source ${followPreview ? 'data-preview-loupe-follow-preview data-dn-theme="density-acid" data-dn-color-mode="dark"' : ""}>
+      <div data-example-scaler><button>Live example</button><div ${followPreview ? 'data-preview-loupe-url="/examples/stock-trading-tool/inspect/"' : ""}></div></div>
     </div>
     <div data-preview-loupe aria-hidden="true" inert>
       <iframe data-preview-loupe-content ${configured ? 'data-src="/inspect/"' : ""}></iframe>
@@ -70,6 +71,70 @@ function visible(lens: HTMLElement) {
 afterEach(() => {
   document.body.replaceChildren();
   vi.restoreAllMocks();
+});
+
+test("the gallery loupe follows the example and mirrors supported appearance changes", async () => {
+  const { preview, lens, frame, render } = fixture({
+    inspect: false,
+    followPreview: true,
+  });
+  const source = preview.querySelector<HTMLElement>(
+    "[data-preview-loupe-url]",
+  )!;
+  const inspection = render.ownerDocument;
+  const stockUrl = source.dataset.previewLoupeUrl;
+  const chatUrl = "/examples/ai-chat-app/inspect/";
+
+  const finishInspectionLoad = (url: string) => {
+    Object.defineProperty(inspection, "URL", {
+      configurable: true,
+      value: new URL(url, document.baseURI).href,
+    });
+    frame.dispatchEvent(new Event("load"));
+  };
+
+  point(preview, "pointerenter");
+  expect(frame.getAttribute("src")).toBe(stockUrl);
+  finishInspectionLoad(stockUrl!);
+  expect(visible(lens)).toBe(true);
+  expect(render.dataset.dnTheme).toBe("density-acid");
+  expect(render.dataset.dnColorMode).toBe("dark");
+
+  preview.dataset.dnColorMode = "light";
+  await Promise.resolve();
+  expect(render.dataset.dnColorMode).toBe("light");
+  expect(frame.getAttribute("src")).toBe(stockUrl);
+
+  preview.dataset.dnTheme = "density-redmond-95";
+  preview.dataset.dnColorMode = "light";
+  await Promise.resolve();
+  expect(render.dataset.dnTheme).toBe("density-redmond-95");
+  expect(render.dataset.dnColorMode).toBe("light");
+  expect(frame.getAttribute("src")).toBe(stockUrl);
+
+  preview.dataset.dnTheme = "unknown";
+  preview.dataset.dnColorMode = "unknown";
+  await Promise.resolve();
+  expect(render.dataset.dnTheme).toBe("density-redmond-95");
+  expect(render.dataset.dnColorMode).toBe("light");
+
+  source.dataset.previewLoupeUrl = chatUrl;
+  preview.dataset.dnTheme = "density-modern";
+  preview.dataset.dnColorMode = "dark";
+  await Promise.resolve();
+  expect(visible(lens)).toBe(false);
+  expect(lens.hasAttribute("data-preview-loupe-loading")).toBe(true);
+  expect(frame.getAttribute("src")).toBe(chatUrl);
+  finishInspectionLoad(stockUrl!);
+  expect(visible(lens)).toBe(false);
+
+  finishInspectionLoad(chatUrl);
+  point(preview, "pointermove", 160, 140);
+  expect(lens.hasAttribute("data-preview-loupe-loading")).toBe(false);
+  expect(visible(lens)).toBe(true);
+  expect(render.dataset.dnTheme).toBe("density-modern");
+  expect(render.dataset.dnColorMode).toBe("dark");
+  expect(frame.getAttribute("src")).toBe(chatUrl);
 });
 
 test("starts on and loads the separate render on the first pointer hover", () => {

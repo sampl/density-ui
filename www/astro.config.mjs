@@ -19,7 +19,8 @@ export default defineConfig({
     "/docs/foundations/": "/docs/introduction/key-concepts/",
     "/docs/foundations/size/": "/docs/introduction/key-concepts/#size",
     "/docs/foundations/color/": "/docs/introduction/key-concepts/#color",
-    "/docs/foundations/emphasis/": "/docs/introduction/key-concepts/#emphasis",
+    "/docs/foundations/emphasis/":
+      "/docs/introduction/key-concepts/#visual-emphasis",
   },
   devToolbar: {
     enabled: false,
@@ -35,7 +36,8 @@ export default defineConfig({
     mdx(),
     react(),
     sitemap({
-      filter: (page) => !/^\/components\/?$/.test(new URL(page).pathname),
+      filter: (page) =>
+        !/^\/(?:components|themes\/[^/]+)\/?$/.test(new URL(page).pathname),
     }),
     llmsDocs(),
   ],

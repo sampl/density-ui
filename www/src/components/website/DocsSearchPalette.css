@@ -19,6 +19,10 @@
   flex: none;
 }
 
+.docs-search-palette__trigger-label {
+  color: color-mix(in srgb, var(--muted) 88%, var(--surface));
+}
+
 .docs-search-palette__trigger kbd {
   margin-inline-start: auto;
   border: 1px solid var(--border);
@@ -29,8 +33,11 @@
   white-space: nowrap;
 }
 
-.docs-search-palette__trigger:focus-visible {
+.docs-search-palette__trigger:is(:hover, :focus-visible) {
   border-color: var(--border-hover);
+}
+
+.docs-search-palette__trigger:focus-visible {
   background: var(--surface-muted);
 }
 

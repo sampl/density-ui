@@ -20,6 +20,7 @@
 ## Architecture
 
 - Full app components, their styles, and app-specific helpers and tests live in `src/apps/`. The local preview browser and frame, preview styles, and shared catalog live in `src/`.
+- The website theme gallery loads app components through a dedicated public entry point. When an example becomes public, include it there so it can render in the gallery.
 - Build full app examples as static UI showcases. Prioritize visual fidelity and illustrate workflows with realistic sample data and fixed application state. Preview browser controls can manage their own state.
 - Keep normal Density component interaction feedback, including built-in animations. Show controls such as toggles with fixed controlled values. Use local state when the example demonstrates a complete interaction such as saving or canceling a row edit. Keep changes in the current preview session.
 - Resizable panes are an exception. Drag a rail or focus it and use the arrow keys. Home and End move it to either limit. Each example remembers its pane sizes in the current browser across example switches and reloads. The layout fits saved sizes to the available space.

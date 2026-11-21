@@ -1,0 +1,28 @@
+---
+import { themeHref, themeRedirectPaths } from "@/utils/themeGallery";
+
+export function getStaticPaths() {
+  return themeRedirectPaths;
+}
+
+const { theme } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{theme.name} | Density themes</title>
+  </head>
+  <body>
+    <a href={themeHref(theme.id)} data-theme-redirect>Open {theme.name} in the theme gallery</a>
+    <script>
+      import { getThemeRedirectUrl } from "@/utils/themeGallery";
+
+      const link = document.querySelector<HTMLAnchorElement>("[data-theme-redirect]");
+      if (link) window.location.replace(getThemeRedirectUrl(link.href, new URL(window.location.href)));
+    </script>
+  </body>
+</html>

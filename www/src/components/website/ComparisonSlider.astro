@@ -1,0 +1,128 @@
+---
+import { ChevronsLeftRight } from "lucide-react";
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="comparison-slider" data-comparison-slider>
+  <div class="comparison-layer" aria-hidden="true" inert>
+    <slot name="right" />
+  </div>
+  <div class="comparison-layer comparison-layer-left" aria-hidden="true" inert>
+    <slot name="left" />
+  </div>
+  <div class="comparison-divider" aria-hidden="true"></div>
+  <div class="comparison-handle" aria-hidden="true">
+    <ChevronsLeftRight size={20} />
+  </div>
+  <input type="range" min="0" max="100" value="50" aria-label={label} />
+</div>
+
+<script>
+  import { initializeComparisonSlider } from "./comparisonSlider";
+
+  for (const slider of document.querySelectorAll<HTMLElement>(
+    "[data-comparison-slider]",
+  )) {
+    initializeComparisonSlider(slider);
+  }
+</script>
+
+<style>
+  .comparison-slider {
+    --comparison-position: 50%;
+    --comparison-handle-radius: 22px;
+    --comparison-outline: var(--text);
+    position: relative;
+    isolation: isolate;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  :global(html[data-site-color-mode="dark"]) .comparison-slider {
+    --comparison-outline: var(--border-hover);
+  }
+
+  .comparison-layer,
+  input {
+    position: absolute;
+    inset: 0;
+  }
+
+  .comparison-layer-left {
+    clip-path: inset(0 calc(100% - var(--comparison-position)) 0 0);
+  }
+
+  .comparison-divider {
+    position: absolute;
+    inset-block: 0;
+    left: var(--comparison-position);
+    width: 2px;
+    background: #686868;
+    box-shadow: 0 0 0 1px var(--comparison-outline);
+    translate: -50% 0;
+  }
+
+  .comparison-handle {
+    position: absolute;
+    top: 50%;
+    left: clamp(
+      var(--comparison-handle-radius),
+      var(--comparison-position),
+      100% - var(--comparison-handle-radius)
+    );
+    display: grid;
+    place-items: center;
+    width: calc(2 * var(--comparison-handle-radius));
+    aspect-ratio: 1;
+    border: 1px solid var(--comparison-outline);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text);
+    translate: -50% -50%;
+  }
+
+  .comparison-slider:has(input:focus-visible) .comparison-handle {
+    box-shadow:
+      0 0 0 2px var(--surface),
+      0 0 0 4px var(--text);
+  }
+
+  input {
+    appearance: none;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    padding: 0;
+    direction: ltr;
+    cursor: ew-resize;
+    opacity: 0;
+    touch-action: pan-y;
+  }
+
+  /* A narrow native thumb keeps its travel aligned with the decorative divider. */
+  input::-webkit-slider-thumb {
+    appearance: none;
+    width: 1px;
+    height: 100%;
+  }
+
+  input::-moz-range-thumb {
+    width: 1px;
+    height: 100%;
+    border: 0;
+  }
+
+  input::-webkit-slider-runnable-track {
+    height: 100%;
+  }
+
+  input::-moz-range-track {
+    height: 100%;
+  }
+</style>

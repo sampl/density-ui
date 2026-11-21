@@ -1,6 +1,9 @@
 // @vitest-environment jsdom
 import { expect, test } from "vitest";
-import { initializePreviewAppearance } from "./previewAppearance";
+import {
+  initializePreviewAppearance,
+  setPreviewTheme,
+} from "./previewAppearance";
 
 function previewFixture() {
   const shell = document.createElement("div");
@@ -55,4 +58,17 @@ test("each preview keeps independent theme and mode state", () => {
   expect(second.preview.dataset.dnColorMode).toBe("dark");
   expect(second.toggle.disabled).toBe(false);
   expect(document.body.dataset.dnTheme).toBeUndefined();
+});
+
+test("external theme switches synchronize the existing appearance toolbar", () => {
+  const { preview, toggle, hint } = previewFixture();
+  setPreviewTheme(preview, "density-redmond-95", "dark");
+  expect(preview.dataset.dnColorMode).toBe("light");
+  expect(toggle.disabled).toBe(true);
+  expect(hint.hidden).toBe(false);
+
+  setPreviewTheme(preview, "density-acid", "dark");
+  expect(toggle.disabled).toBe(false);
+  expect(toggle.getAttribute("aria-label")).toBe("Switch to light mode");
+  expect(hint.hidden).toBe(true);
 });
