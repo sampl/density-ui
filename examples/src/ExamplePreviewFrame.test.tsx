@@ -7,14 +7,27 @@ import ExampleBrowser from "./ExampleBrowser";
 
 vi.mock("./examples", () => ({
   allExamples: [
-    { id: "code-editor-ide", title: "Code editor" },
-    { id: "stock-trading-tool", title: "Trading terminal" },
+    {
+      id: "code-editor-ide",
+      title: "Code editor",
+      defaultTheme: { themeId: "density-one-dark", colorMode: "dark" },
+    },
+    {
+      id: "stock-trading-tool",
+      title: "Trading terminal",
+      defaultTheme: { themeId: "density-modern", colorMode: "dark" },
+    },
     {
       id: "digital-audio-workstation",
       title: "Audio workstation",
+      defaultTheme: { themeId: "density-dracula", colorMode: "dark" },
       secret: true,
     },
-    { id: "company-wiki", title: "Company wiki" },
+    {
+      id: "company-wiki",
+      title: "Company wiki",
+      defaultTheme: { themeId: "density-solarized", colorMode: "light" },
+    },
   ].map((example) => ({
     ...example,
     component: () => <p>{example.title} content</p>,
@@ -160,7 +173,7 @@ test("keyboard resizing is independent and reset restores the fitted frame", asy
   expect(screen.getByText("Code editor content")).toBeTruthy();
 });
 
-test("switching examples keeps the preview dimensions and zoom", async () => {
+test("switching examples keeps preview dimensions, zoom, and debug mode", async () => {
   const user = userEvent.setup();
   renderPreview();
   const toolbar = within(
@@ -175,6 +188,7 @@ test("switching examples keeps the preview dimensions and zoom", async () => {
   const corner = screen.getByTestId("preview-resize-corner");
 
   await chooseOption(user, scale, "75%");
+  await user.click(toolbar.getByRole("checkbox", { name: "Debug" }));
   fireEvent.pointerDown(corner, { button: 0, clientX: 100, clientY: 100 });
   fireEvent.pointerMove(corner, { clientX: 190, clientY: 160 });
   fireEvent.pointerUp(corner);
@@ -192,6 +206,7 @@ test("switching examples keeps the preview dimensions and zoom", async () => {
       content.parentElement?.style.getPropertyValue("--preview-scale"),
     ).toBe("0.75");
     expect(toolbar.getByRole("button", { name: "Reset" })).toBeTruthy();
+    expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(true);
   };
 
   await chooseOption(

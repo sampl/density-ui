@@ -11,6 +11,9 @@ import ComponentLibraryDepthExample from "@/components/examples/components/Compo
 import ButtonExample from "@/components/examples/components/button/ButtonExample";
 import buttonExampleCode from "@/components/examples/components/button/ButtonExample.tsx?raw";
 import ComposedCardExample from "@/components/examples/styles/ComposedCardExample";
+import { getExampleById } from "@/examples";
+
+export const tradingTheme = getExampleById("stock-trading-tool")?.defaultTheme;
 
 # What's in the box
 
@@ -78,6 +81,8 @@ The [Trading terminal](/examples/stock-trading-tool/) example combines a watch l
   showSurface={false}
   allowToggleDebugMode
   allowToggleColorMode
+  theme={tradingTheme?.themeId}
+  colorMode={tradingTheme?.colorMode}
 >
   <ExampleRenderer id="stock-trading-tool" hydrate />
 </InteractiveExampleWrapper>

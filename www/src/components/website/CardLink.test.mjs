@@ -31,6 +31,12 @@ test("hovering anywhere on a full-app card reveals its preview overlay", () => {
   );
 });
 
+test("full-app thumbnails use the example's theme and color mode", () => {
+  expect(card).toMatch(
+    /<InteractiveExampleWrapper\b[^>]*\btheme=\{example\.defaultTheme\.themeId\}[^>]*\bcolorMode=\{example\.defaultTheme\.colorMode\}/,
+  );
+});
+
 test("full-app card captions use margin and lift on card hover", () => {
   expect(card).toMatch(
     /\.example-card-app \.example-card-link\s*\{[^}]*margin-top:[^;]+;\s*padding: 0;/,

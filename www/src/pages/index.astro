@@ -5,7 +5,7 @@ import ExampleRenderer from "@/components/website/ExampleRenderer.astro";
 import Section from "@/components/website/Section.astro";
 import CardLink from "@/components/website/CardLink.astro";
 import TryMeArrow from "@/components/website/TryMeArrow.astro";
-import { examples } from "@/examples";
+import { examples, getExampleById } from "@/examples";
 import CTA from "@/components/website/CTA.astro";
 import FeatureBlock from "@/components/website/FeatureBlock.astro";
 import Hero from "@/components/website/Hero.astro";
@@ -15,6 +15,7 @@ import metricsDashboard from "@/assets/metrics-dashboard.png";
 import designEditorDark from "@/assets/design-editor-dark.png";
 
 const showcaseId = "stock-trading-tool";
+const showcaseTheme = getExampleById(showcaseId)?.defaultTheme;
 const tradingPreviewMinimumWidth = 720;
 const homepageExamples = examples
   .filter((example) => example.id !== showcaseId)
@@ -38,7 +39,8 @@ const homepageExamples = examples
             minimumContentWidth={1200}
             minimumRenderedWidth={tradingPreviewMinimumWidth}
             showSurface={false}
-            colorMode="dark"
+            theme={showcaseTheme?.themeId}
+            colorMode={showcaseTheme?.colorMode}
             frame="fixed"
             inspectHref={`/examples/${showcaseId}/inspect/`}
             hideInspectToggle

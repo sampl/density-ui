@@ -36,6 +36,21 @@ test("the example canvas touches the padded title and follow-up sections", () =>
   expect(page).not.toMatch(/\.more-examples\s*\{[^}]*margin-top:/);
 });
 
+test("detail and inspection previews start in the example's default appearance", () => {
+  const page = readFileSync(new URL("./[id].astro", import.meta.url), "utf8");
+  const inspection = readFileSync(
+    new URL("./[id]/inspect.astro", import.meta.url),
+    "utf8",
+  );
+
+  expect(page).toMatch(
+    /<InteractiveExampleWrapper\b[^>]*\btheme=\{example\.defaultTheme\.themeId\}[^>]*\bcolorMode=\{example\.defaultTheme\.colorMode\}/,
+  );
+  expect(inspection).toMatch(
+    /data-preview-inspection-render\s+data-dn-theme=\{example\.defaultTheme\.themeId\}\s+data-dn-color-mode=\{example\.defaultTheme\.colorMode\}/,
+  );
+});
+
 test("the shared example detail toolbar offers a Copy code link to Contact", () => {
   const page = readFileSync(new URL("./[id].astro", import.meta.url), "utf8");
   const wrapper = readFileSync(

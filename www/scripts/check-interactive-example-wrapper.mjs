@@ -62,12 +62,12 @@ expectMatch(
 );
 expectMatch(
   wrapper,
-  /data-dn-theme-preview[\s\S]*data-dn-theme=\{theme \?\? \(allowThemePicker \? densityThemes\[0\]\?\.id : undefined\)\}/,
+  /const themeId = theme \?\? \(allowThemePicker \? densityThemes\[0\]\?\.id : undefined\);[\s\S]*data-dn-theme-preview[\s\S]*data-dn-theme=\{themeId\}/,
   "sets the selected theme only on the preview root",
 );
 expectMatch(
   wrapper,
-  /data-dn-color-mode=\{colorMode\s*\?\?\s*\(allowToggleColorMode \? "dark" : "light"\)\}/,
+  /getPreviewAppearance\(\s*themeId,\s*colorMode \?\? \(allowToggleColorMode \? "dark" : "light"\),\s*\)[\s\S]*data-dn-color-mode=\{appearance\.mode\}/,
   "gives every preview an explicit mode independent of the site",
 );
 expectMatch(

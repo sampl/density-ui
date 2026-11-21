@@ -9,10 +9,16 @@ import {
   View,
 } from "density-ui/react";
 import { densityThemes } from "density-ui/theme";
-import { allExamples } from "./examples";
+import { allExamples, type Example } from "./examples";
 import { ExamplePreviewFrame } from "./ExamplePreviewFrame";
 
 type ColorMode = "light" | "dark" | "system";
+
+type PreviewSelection = {
+  example: Example;
+  themeId: string;
+  colorMode: ColorMode;
+};
 
 const colorModes = [
   { value: "light", label: "Light" },
@@ -46,33 +52,33 @@ const exampleGroups = [
   },
 ];
 
-function getExampleIdFromUrl() {
+function getExampleFromUrl() {
   const id =
     typeof window === "undefined"
       ? null
       : new URLSearchParams(window.location.search).get("example");
-  return (
-    allExamples.find((example) => example.id === id)?.id ?? allExamples[0]?.id
-  );
+  return allExamples.find((example) => example.id === id) ?? allExamples[0];
+}
+
+function getPreviewSelection(
+  example: Example | undefined,
+  current?: PreviewSelection,
+): PreviewSelection | undefined {
+  if (!example) return undefined;
+  if (current?.example.id === example.id) return current;
+  return { example, ...example.defaultTheme };
 }
 
 export default function ExampleBrowser() {
-  const [selectedExampleId, setSelectedExampleId] =
-    useState(getExampleIdFromUrl);
-  const [colorMode, setColorMode] = useState<ColorMode>("dark");
+  const [selection, setSelection] = useState(() =>
+    getPreviewSelection(getExampleFromUrl()),
+  );
   const [systemMode, setSystemMode] = useState<"light" | "dark">("light");
-  const [selectedTheme, setSelectedTheme] = useState(densityThemes[0]);
   const [isDebugMode, setIsDebugMode] = useState(getDensityDebugMode);
   const [frameControls, setFrameControls] = useState<HTMLSpanElement | null>(
     null,
   );
   const modeHintId = useId();
-  const supportsDark = selectedTheme.colorModes.includes("dark");
-  const mode = colorMode === "system" ? systemMode : colorMode;
-  const selectedExample = allExamples.find(
-    (example) => example.id === selectedExampleId,
-  );
-
   const selectExample = (id: string | undefined) => {
     const example = allExamples.find((example) => example.id === id);
     if (!example) return;
@@ -82,12 +88,13 @@ export default function ExampleBrowser() {
       url.searchParams.set("example", example.id);
       window.history.pushState(window.history.state, "", url);
     }
-    setSelectedExampleId(example.id);
+    setSelection((current) => getPreviewSelection(example, current));
   };
 
   useEffect(() => {
     const restoreExample = () => {
-      setSelectedExampleId(getExampleIdFromUrl());
+      const example = getExampleFromUrl();
+      setSelection((current) => getPreviewSelection(example, current));
     };
     window.addEventListener("popstate", restoreExample);
     return () => window.removeEventListener("popstate", restoreExample);
@@ -126,10 +133,15 @@ export default function ExampleBrowser() {
     return () => setDensityDebugMode(originalDebugMode);
   }, [isDebugMode]);
 
-  if (!selectedExample) {
+  if (!selection) {
     return <p>No examples are registered.</p>;
   }
 
+  const { example: selectedExample, themeId, colorMode } = selection;
+  const selectedTheme =
+    densityThemes.find((theme) => theme.id === themeId) ?? densityThemes[0];
+  const supportsDark = selectedTheme.colorModes.includes("dark");
+  const mode = colorMode === "system" ? systemMode : colorMode;
   const SelectedExample = selectedExample.component;
 
   return (
@@ -185,8 +197,16 @@ export default function ExampleBrowser() {
             onValueChange={(id) => {
               const theme = densityThemes.find((entry) => entry.id === id);
               if (!theme) return;
-              setSelectedTheme(theme);
-              if (!theme.colorModes.includes("dark")) setColorMode("light");
+              setSelection(
+                (current) =>
+                  current && {
+                    ...current,
+                    themeId: theme.id,
+                    colorMode: theme.colorModes.includes("dark")
+                      ? current.colorMode
+                      : "light",
+                  },
+              );
             }}
           />
           <Select
@@ -195,7 +215,9 @@ export default function ExampleBrowser() {
             value={colorMode}
             onValueChange={(value) => {
               if (value === "light" || value === "dark" || value === "system") {
-                setColorMode(value);
+                setSelection(
+                  (current) => current && { ...current, colorMode: value },
+                );
               }
             }}
             disabled={!supportsDark}

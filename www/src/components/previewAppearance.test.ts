@@ -1,9 +1,31 @@
 // @vitest-environment jsdom
 import { expect, test } from "vitest";
 import {
+  getPreviewAppearance,
   initializePreviewAppearance,
   setPreviewTheme,
 } from "./previewAppearance";
+
+test("the initial toolbar matches the requested example appearance", () => {
+  expect(getPreviewAppearance("density-modern", "light")).toMatchObject({
+    theme: { id: "density-modern" },
+    mode: "light",
+    isDark: false,
+    supportsDark: true,
+    ariaLabel: "Switch to dark mode",
+  });
+  expect(getPreviewAppearance("density-modern", "dark")).toMatchObject({
+    mode: "dark",
+    isDark: true,
+    ariaLabel: "Switch to light mode",
+  });
+  expect(getPreviewAppearance("density-redmond-95", "dark")).toMatchObject({
+    mode: "light",
+    isDark: false,
+    supportsDark: false,
+    tooltip: "Redmond 95 supports light mode only.",
+  });
+});
 
 function previewFixture() {
   const shell = document.createElement("div");

@@ -48,6 +48,8 @@ const otherExamples = examples.filter(
         allowToggleDebugMode
         allowToggleColorMode
         allowThemePicker
+        theme={example.defaultTheme.themeId}
+        colorMode={example.defaultTheme.colorMode}
         inspectHref={`/examples/${example.id}/inspect/`}
         copyCodeHref="/contact/"
       >

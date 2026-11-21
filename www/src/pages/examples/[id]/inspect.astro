@@ -4,7 +4,6 @@ import "density-ui/themes.css";
 import "density-ui/react.css";
 import "@/styles/global.css";
 
-import { densityThemes } from "density-ui/theme";
 import ExampleRenderer from "@/components/website/ExampleRenderer.astro";
 import { examples, getExampleById } from "@/examples";
 
@@ -30,8 +29,8 @@ if (!example) {
     <div class="inspection-plane" data-preview-inspection-plane>
       <div
         data-preview-inspection-render
-        data-dn-theme={densityThemes[0]?.id}
-        data-dn-color-mode="dark"
+        data-dn-theme={example.defaultTheme.themeId}
+        data-dn-color-mode={example.defaultTheme.colorMode}
       >
         <ExampleRenderer id={example.id} hydrate />
       </div>

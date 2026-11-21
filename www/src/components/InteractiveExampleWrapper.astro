@@ -10,6 +10,7 @@ import {
   ZoomIn,
 } from "lucide-react";
 import { densityThemes } from "density-ui/theme";
+import { getPreviewAppearance } from "./previewAppearance";
 
 interface Props {
   minimumContentWidth?: number;
@@ -48,6 +49,11 @@ const {
   presentation = "default",
   frame,
 } = Astro.props;
+const themeId = theme ?? (allowThemePicker ? densityThemes[0]?.id : undefined);
+const appearance = getPreviewAppearance(
+  themeId,
+  colorMode ?? (allowToggleColorMode ? "dark" : "light"),
+);
 const hasMinimumContentWidth = typeof minimumContentWidth === "number";
 const isThumbnail = presentation === "thumbnail";
 const isCatalog = presentation === "catalog";
@@ -93,9 +99,10 @@ const isCatalog = presentation === "catalog";
                 type="button"
                 class="component-example-control component-example-icon-control component-example-color-mode-toggle"
                 data-dn-color-mode-toggle
-                aria-pressed="true"
-                aria-label="Switch to light mode"
-                data-example-tooltip="Switch to light mode"
+                disabled={!appearance.supportsDark}
+                aria-pressed={String(appearance.isDark)}
+                aria-label={appearance.ariaLabel}
+                data-example-tooltip={appearance.tooltip}
               >
                 <Moon
                   aria-hidden="true"
@@ -113,14 +120,16 @@ const isCatalog = presentation === "catalog";
                   class="component-example-visually-hidden"
                   data-dn-color-mode-toggle-label
                 >
-                  Dark mode
+                  {appearance.label}
                 </span>
               </button>
             )}
           </div>
         )}
         {(allowToggleColorMode || allowThemePicker) && (
-          <span data-dn-color-mode-hint hidden />
+          <span data-dn-color-mode-hint hidden={appearance.supportsDark}>
+            {appearance.explanation}
+          </span>
         )}
         {allowThemePicker && (
           <div
@@ -132,8 +141,10 @@ const isCatalog = presentation === "catalog";
               data-dn-theme-picker
               aria-label="Select theme"
             >
-              {densityThemes.map((theme) => (
-                <option value={theme.id}>{theme.name}</option>
+              {densityThemes.map((entry) => (
+                <option value={entry.id} selected={entry.id === themeId}>
+                  {entry.name}
+                </option>
               ))}
             </select>
             <Palette
@@ -202,8 +213,8 @@ const isCatalog = presentation === "catalog";
     data-dn-theme-preview
     data-preview-loupe-source={inspectHref ? "" : undefined}
     data-preview-loupe-follow-preview={inspectHref && followPreviewInLoupe ? "" : undefined}
-    data-dn-theme={theme ?? (allowThemePicker ? densityThemes[0]?.id : undefined)}
-    data-dn-color-mode={colorMode ?? (allowToggleColorMode ? "dark" : "light")}
+    data-dn-theme={themeId}
+    data-dn-color-mode={appearance.mode}
     data-dn-depth={showSurface ? "0" : undefined}
     inert={disableInteractions ? true : undefined}
   >

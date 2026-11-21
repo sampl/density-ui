@@ -1,14 +1,11 @@
 ---
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
-import type { ExampleId } from "@/examples";
+import type { Example } from "@/examples";
 import type { LucideIcon } from "lucide-react";
 import ExampleRenderer from "./ExampleRenderer.astro";
 
 interface Props {
-  example?: {
-    id: ExampleId;
-    title: string;
-  };
+  example?: Pick<Example, "id" | "title" | "defaultTheme">;
   href?: string;
   title?: string;
   subtitle?: string;
@@ -58,7 +55,8 @@ if (!cardHref || !cardTitle) {
               showSurface={false}
               disableInteractions
               previewHref={cardHref}
-              colorMode="dark"
+              theme={example.defaultTheme.themeId}
+              colorMode={example.defaultTheme.colorMode}
               presentation="thumbnail"
               frame="fixed"
             >

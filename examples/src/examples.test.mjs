@@ -2,6 +2,7 @@
 // cspell:ignore Webflow Squarespace Supabase ProtoLang
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { densityThemes } from "density-ui/theme";
 import { createElement } from "react";
 import { JSDOM } from "jsdom";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -14,6 +15,40 @@ import MetricsDashboardExample from "./apps/MetricsDashboardExample";
 import ContentDashboardExample from "./apps/ContentDashboardExample";
 import DawExample from "./apps/DawExample";
 import IdeExample from "./apps/IdeExample";
+
+test.each(examplesModule.allExamples)(
+  "$id defaults to a supported built-in theme and color mode",
+  ({ defaultTheme }) => {
+    assert.ok(defaultTheme);
+    const theme = densityThemes.find(({ id }) => id === defaultTheme.themeId);
+    assert.ok(theme, `Unknown theme: ${defaultTheme.themeId}`);
+    assert.ok(
+      theme.colorModes.includes(defaultTheme.colorMode),
+      `${theme.name} does not support ${defaultTheme.colorMode} mode`,
+    );
+  },
+);
+
+test("public examples showcase a variety of themes and both color modes", () => {
+  const defaults = examplesModule.publicExamples.map(
+    ({ defaultTheme }) => defaultTheme,
+  );
+  assert.ok(new Set(defaults.map(({ themeId }) => themeId)).size > 2);
+  assert.deepEqual(
+    new Set(defaults.map(({ colorMode }) => colorMode)),
+    new Set(["light", "dark"]),
+  );
+});
+
+test.each([
+  ["election-night", "light"],
+  ["stock-trading-tool", "dark"],
+])("%s defaults to Density Modern in %s mode", (id, colorMode) => {
+  assert.deepEqual(examplesModule.getExampleById(id)?.defaultTheme, {
+    themeId: "density-modern",
+    colorMode,
+  });
+});
 
 test.each([
   ["code-editor-ide", "IDE command example", "window"],

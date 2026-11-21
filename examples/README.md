@@ -5,6 +5,7 @@
 - Full app examples for Density.
 - These examples are React components that show how `density-ui/react` works in realistic product surfaces such as IDEs, trading terminals, chat apps, dashboards, and editors.
 - The shared example descriptions can include an ordered list of comparable products for the website's individual example pages.
+- Each example defines a built-in theme and color mode. Previews start with this appearance, and the page hosting a preview can override it.
 
 ## Local preview
 
@@ -13,7 +14,7 @@
 - This internal development dashboard is for checking complete product examples only, not individual component changes or styles.
 - At widths of 1300px and above, choose an example from the sidebar. Below 1300px, the example picker is the first toolbar control. Both controls share the selected example and group examples under the same Public and Secret headings.
 - Link directly with `?example=<example-id>`, such as `?example=agriculture-planting` or `?example=mars-rover`. Both controls update the URL while preserving other query parameters and the fragment; refreshing and browser Back/Forward retain the URL's selection. Missing or unknown IDs show the first example. Secret examples support these internal links and remain excluded from the public website.
-- The Example preview toolbar groups example selection and frame controls on the left. Theme, Color mode, and Debug sit on the right. The toolbar, sidebar, and frame controls use Density Modern and follow the operating system appearance. Theme and Color mode apply inside the preview frame. Color mode offers Light, Dark, and System, which follows the operating system preference. Selecting Redmond 95 switches to Light and disables Color mode. Switching to another theme keeps Light and enables the picker again. Debug enables Density’s visual diagnostics across the preview page.
+- The Example preview toolbar groups example selection and frame controls on the left. Theme, Color mode, and Debug sit on the right. The toolbar, sidebar, and frame controls use Density Modern and follow the operating system appearance. Theme and Color mode override the selected example's defaults inside the preview frame. Opening a different example loads its default appearance, including when using the browser's Back and Forward buttons. Color mode offers Light, Dark, and System, which follows the operating system preference. Selecting Redmond 95 switches to Light and disables Color mode. Switching to another theme keeps Light and enables the picker again. Debug enables Density’s visual diagnostics across the preview page.
 - The top bar’s zoom dropdown changes the example’s layout width and zoom together so it fills the same preview width. For example, 50% gives the app twice the layout width. Resizable examples also keep the same displayed height.
 - The preview opens at 66% zoom with a fitted 16:9 frame. Drag its right or bottom edge or its corner to change the dimensions, or use the keyboard on a resize handle. Switching examples keeps the current zoom and frame dimensions. Reset appears beside the zoom dropdown after changing zoom or resizing and restores the starting fit and 66% zoom. The preview scrolls when the frame exceeds the available space.
 

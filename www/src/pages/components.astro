@@ -28,6 +28,7 @@ import SiteLayout from "@/layouts/SiteLayout.astro";
 import { getExampleById } from "@/examples";
 
 const tradingId = "stock-trading-tool";
+const tradingTheme = getExampleById(tradingId)?.defaultTheme;
 const installationHref = "/docs/introduction/installation/";
 const chatExample = getExampleById("ai-chat-app");
 ---
@@ -192,7 +193,8 @@ const chatExample = getExampleById("ai-chat-app");
           <InteractiveExampleWrapper
             minimumContentWidth={1200}
             showSurface={false}
-            colorMode="dark"
+            theme={tradingTheme?.themeId}
+            colorMode={tradingTheme?.colorMode}
             frame="fixed"
             inspectHref={`/examples/${tradingId}/inspect/`}
             hideInspectToggle
@@ -211,6 +213,8 @@ const chatExample = getExampleById("ai-chat-app");
             allowToggleDebugMode
             allowToggleColorMode
             allowThemePicker
+            theme={tradingTheme?.themeId}
+            colorMode={tradingTheme?.colorMode}
             inspectHref={`/examples/${tradingId}/inspect/`}
             copyCodeHref="/contact/"
           >

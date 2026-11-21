@@ -56,6 +56,28 @@ test.each([
   expect(picker.textContent).toBe(title);
 });
 
+test.each([
+  ["election-night", "Election night", "Light", "light"],
+  ["stock-trading-tool", "Trading terminal", "Dark", "dark"],
+])(
+  "opening example=%s loads its assigned appearance",
+  (id, title, label, mode) => {
+    window.history.replaceState(null, "", `/?example=${id}`);
+    render(<ExampleBrowser />);
+
+    expect(getPreviewAppearance(title).dataset).toMatchObject({
+      dnTheme: "density-modern",
+      dnColorMode: mode,
+    });
+    expect(screen.getByRole("combobox", { name: "Theme" }).textContent).toBe(
+      "Density Modern",
+    );
+    expect(
+      screen.getByRole("combobox", { name: "Color mode" }).textContent,
+    ).toBe(label);
+  },
+);
+
 test("sidebar and picker preserve the URL and selection across reloads and history", async () => {
   const user = userEvent.setup();
   window.history.replaceState({ preview: true }, "", "/?review=active#preview");
@@ -68,6 +90,15 @@ test("sidebar and picker preserve the URL and selection across reloads and histo
   expect(window.location.search).toBe("?review=active&example=company-wiki");
   expect(window.location.hash).toBe("#preview");
   expect(window.history.state).toEqual({ preview: true });
+  expect(getPreviewAppearance("Company wiki").dataset).toMatchObject({
+    dnTheme: "density-solarized",
+    dnColorMode: "light",
+  });
+  await chooseOption(
+    user,
+    screen.getByRole("combobox", { name: "Theme" }),
+    "Nord",
+  );
 
   await chooseOption(
     user,
@@ -75,14 +106,34 @@ test("sidebar and picker preserve the URL and selection across reloads and histo
     "Mars rover",
   );
   expect(window.location.search).toBe("?review=active&example=mars-rover");
+  expect(getPreviewAppearance("Mars rover").dataset).toMatchObject({
+    dnTheme: "density-acid",
+    dnColorMode: "dark",
+  });
+  await chooseOption(
+    user,
+    screen.getByRole("combobox", { name: "Color mode" }),
+    "Light",
+  );
 
   unmount();
   render(<ExampleBrowser />);
-  expect(screen.getByRole("region", { name: "Mars rover" })).toBeTruthy();
+  expect(getPreviewAppearance("Mars rover").dataset).toMatchObject({
+    dnTheme: "density-acid",
+    dnColorMode: "dark",
+  });
+  await chooseOption(
+    user,
+    screen.getByRole("combobox", { name: "Theme" }),
+    "Density Modern",
+  );
 
   window.history.back();
   await waitFor(() => {
-    expect(screen.getByRole("region", { name: "Company wiki" })).toBeTruthy();
+    expect(getPreviewAppearance("Company wiki").dataset).toMatchObject({
+      dnTheme: "density-solarized",
+      dnColorMode: "light",
+    });
   });
   window.history.back();
   await waitFor(() => {
@@ -96,7 +147,41 @@ test("sidebar and picker preserve the URL and selection across reloads and histo
   });
   window.history.forward();
   await waitFor(() => {
-    expect(screen.getByRole("region", { name: "Mars rover" })).toBeTruthy();
+    expect(getPreviewAppearance("Mars rover").dataset).toMatchObject({
+      dnTheme: "density-acid",
+      dnColorMode: "dark",
+    });
+  });
+});
+
+test("keeping the same example preserves its appearance overrides", async () => {
+  const user = userEvent.setup();
+  render(<ExampleBrowser />);
+  await chooseOption(
+    user,
+    screen.getByRole("combobox", { name: "Theme" }),
+    "Density Modern",
+  );
+  await chooseOption(
+    user,
+    screen.getByRole("combobox", { name: "Color mode" }),
+    "Light",
+  );
+
+  const sidebar = screen.getByRole("complementary", { name: "Examples" });
+  await user.click(
+    within(sidebar).getByRole("button", { name: "Code editor (IDE)" }),
+  );
+  expect(window.location.search).toBe("?example=code-editor-ide");
+  expect(getPreviewAppearance("Code editor (IDE)").dataset).toMatchObject({
+    dnTheme: "density-modern",
+    dnColorMode: "light",
+  });
+  act(() => window.dispatchEvent(new PopStateEvent("popstate")));
+
+  expect(getPreviewAppearance("Code editor (IDE)").dataset).toMatchObject({
+    dnTheme: "density-modern",
+    dnColorMode: "light",
   });
 });
 
@@ -196,7 +281,7 @@ test("picker groups public and secret examples and shares selection with navigat
   expect(picker.textContent).toBe("AI chat");
   expect(
     getPreviewAppearance("AI chat").getAttribute("data-dn-color-mode"),
-  ).toBe("dark");
+  ).toBe("light");
 });
 
 test("preview controls apply the selected theme, color mode, and Density debug mode", async () => {
@@ -212,7 +297,7 @@ test("preview controls apply the selected theme, color mode, and Density debug m
     name: "Debug",
   });
 
-  expect(preview.getAttribute("data-dn-theme")).toBe("density-modern");
+  expect(preview.getAttribute("data-dn-theme")).toBe("density-one-dark");
   expect(preview.getAttribute("data-dn-color-mode")).toBe("dark");
   expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(false);
 
