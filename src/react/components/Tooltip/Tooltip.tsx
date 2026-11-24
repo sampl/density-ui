@@ -24,16 +24,47 @@ export const Tooltip = (props: TooltipProps) => {
     hoverDelay,
     padding = true,
     radius = "sm",
+    open,
+    onOpenChange,
     ...rootProps
   } = props;
 
+  // Keep the description tied to actual open state, including cancelled changes.
+  const popupId = React.useId();
+  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(
+    rootProps.defaultOpen ?? false,
+  );
+  const isOpen = !rootProps.disabled && (open ?? uncontrolledOpen);
+  const triggerDescription = (trigger.props as React.AriaAttributes)[
+    "aria-describedby"
+  ];
+  const describedBy =
+    [triggerDescription, isOpen ? popupId : undefined]
+      .filter(Boolean)
+      .join(" ") || undefined;
+
   return (
     <BaseTooltip.Provider>
-      <BaseTooltip.Root {...rootProps}>
-        <BaseTooltip.Trigger render={trigger} delay={hoverDelay} />
+      <BaseTooltip.Root
+        {...rootProps}
+        open={open}
+        onOpenChange={(nextOpen, details) => {
+          onOpenChange?.(nextOpen, details);
+          if (!details.isCanceled) setUncontrolledOpen(nextOpen);
+        }}
+      >
+        <BaseTooltip.Trigger
+          render={React.cloneElement(
+            trigger as React.ReactElement<React.AriaAttributes>,
+            { "aria-describedby": describedBy },
+          )}
+          delay={hoverDelay}
+        />
         <BaseTooltip.Portal>
           <BaseTooltip.Positioner className="dn-base-ui-tooltip-positioner">
             <BaseTooltip.Popup
+              id={popupId}
+              role="tooltip"
               className="dn-base-ui-tooltip-popup dn-overlay-motion dn-overlay-motion-anchored"
               data-dn-padding={padding ? undefined : "false"}
               data-dn-radius={radius}

@@ -46,6 +46,16 @@
   background: var(--dn-color-accent);
 }
 
+.dn-base-ui-slider[data-dn-emphasis="secondary"] .dn-base-ui-slider-indicator,
+.dn-base-ui-slider[data-dn-emphasis="secondary"] .dn-base-ui-slider-thumb {
+  background: var(--dn-color-clickable-secondary-normal-background);
+}
+
+.dn-base-ui-slider[data-dn-emphasis="tertiary"] .dn-base-ui-slider-indicator,
+.dn-base-ui-slider[data-dn-emphasis="tertiary"] .dn-base-ui-slider-thumb {
+  background: var(--dn-color-border-strong);
+}
+
 .dn-base-ui-slider-thumb:focus-visible {
   outline: 0;
   box-shadow:

@@ -1,0 +1,109 @@
+---
+title: InfoHover
+description: Reveal contextual information from a small circled info icon.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import InfoHoverExample from "@/components/examples/components/info-hover/InfoHoverExample";
+import infoHoverExampleCode from "@/components/examples/components/info-hover/InfoHoverExample.tsx?raw";
+import InfoHoverPopoverExample from "@/components/examples/components/info-hover/InfoHoverPopoverExample";
+import infoHoverPopoverExampleCode from "@/components/examples/components/info-hover/InfoHoverPopoverExample.tsx?raw";
+import InfoHoverSizeExample from "@/components/examples/components/info-hover/InfoHoverSizeExample";
+import infoHoverSizeExampleCode from "@/components/examples/components/info-hover/InfoHoverSizeExample.tsx?raw";
+import InfoHoverEmphasisExample from "@/components/examples/components/info-hover/InfoHoverEmphasisExample";
+import infoHoverEmphasisExampleCode from "@/components/examples/components/info-hover/InfoHoverEmphasisExample.tsx?raw";
+import InfoHoverHoverDelayExample from "@/components/examples/components/info-hover/InfoHoverHoverDelayExample";
+import infoHoverHoverDelayExampleCode from "@/components/examples/components/info-hover/InfoHoverHoverDelayExample.tsx?raw";
+import InfoHoverDisabledExample from "@/components/examples/components/info-hover/InfoHoverDisabledExample";
+import infoHoverDisabledExampleCode from "@/components/examples/components/info-hover/InfoHoverDisabledExample.tsx?raw";
+
+import InfoHoverOverlayPaddingExample from "@/components/examples/components/info-hover/InfoHoverOverlayPaddingExample";
+import infoHoverOverlayPaddingExampleCode from "@/components/examples/components/info-hover/InfoHoverOverlayPaddingExample.tsx?raw";
+
+# InfoHover
+
+InfoHover owns a small circled lowercase i button. Pass `tooltip` for brief information on hover or keyboard focus, or `popover` for richer content on click, tap, Enter, or Space. Supply exactly one. Use `aria-label` to replace the default “More information” with a contextual name.
+
+<DocsTabs>
+<Fragment slot="documentation">
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <InfoHoverExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={infoHoverExampleCode} />
+
+## Popover
+
+Popover content can contain links and controls. Escape and outside activation dismiss the popup. `open` and `onOpenChange` use the selected overlay’s existing controlled API. Focus returns to the info button after dismissal.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <InfoHoverPopoverExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={infoHoverPopoverExampleCode} />
+
+## Size
+
+Set `size` to scale the icon and its square hit target. The trigger has fixed low padding, between an unpadded and standard Button. The default md target is 22 × 22 CSS pixels. Omit it to inherit the surrounding Density size.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <InfoHoverSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={infoHoverSizeExampleCode} />
+
+## Emphasis
+
+Set `emphasis` to choose the icon button’s prominence. Omit it to inherit the surrounding emphasis.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <InfoHoverEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={infoHoverEmphasisExampleCode} />
+
+## Hover delay
+
+InfoHover tooltips open immediately on hover by default. Set `hoverDelay` in milliseconds to add a wait; keyboard focus always opens immediately. The general Tooltip component keeps its 600-millisecond hover default.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <InfoHoverHoverDelayExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={infoHoverHoverDelayExampleCode} />
+
+## Disabled
+
+Set `disabled` to make the icon button unavailable. It does not open or receive keyboard focus.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <InfoHoverDisabledExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={infoHoverDisabledExampleCode} />
+
+## Overlay padding
+
+Use `padding` to control the tooltip or popover content inset independently of the trigger. Changing popup padding leaves the info button’s footprint unchanged.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <InfoHoverOverlayPaddingExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={infoHoverOverlayPaddingExampleCode} />
+
+## Overlay props
+
+InfoHover reuses Tooltip and Popover behavior and surfaces. Tooltip mode accepts `padding`, `radius`, and Tooltip root props. Popover mode accepts `title`, `subtitle`, `padding`, `depth`, `dismissable`, `closeLabel`, and Popover root props. The icon replaces their caller-owned `trigger`; pass popup content through `tooltip` or `popover` instead of `content` or `children`.
+
+Size and emphasis affect the trigger. Portals form a scope boundary; use the underlying overlay’s explicit popup options where supported. Tooltip content should remain brief and free of interactive controls; put links and actions in a popover.
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="InfoHover" />
+</Fragment>
+</DocsTabs>

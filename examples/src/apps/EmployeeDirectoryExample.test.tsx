@@ -405,3 +405,25 @@ test("a failed repeat copy clears prior success and keeps the existing failure f
   expect(getToast().textContent).toContain("Unable to copy email");
   copy.mockRestore();
 });
+
+test.each(["hover", "focus"] as const)(
+  "directory information opens on %s",
+  async (interaction) => {
+    const user = userEvent.setup();
+    render(<EmployeeDirectoryExample />);
+    const toolbar = screen.getByLabelText("Directory toolbar");
+    const info = within(toolbar).getByRole("button", {
+      name: "About the employee directory",
+    });
+    if (interaction === "hover") await user.hover(info);
+    else {
+      await user.tab();
+      expect(document.activeElement).toBe(info);
+    }
+    const tooltip = await screen.findByRole("tooltip");
+    expect(tooltip.textContent).toContain(
+      "Browse employee profiles, app access, and account status.",
+    );
+    expect(info.getAttribute("aria-describedby")).toBe(tooltip.id);
+  },
+);

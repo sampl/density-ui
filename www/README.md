@@ -97,7 +97,7 @@ It is not the internal component-preview dashboard.
 - Accordion, Heading, Alert, Toast, and List slot examples show the same trailing content with and without leading icons, in both the gallery and copyable documentation examples.
 - `examples` and the `density-ui/react` preview are internal development dashboards, not public destinations.
 
-- Full app examples can be marked as secret in the examples registry. Public examples include the design editor, web browser, database administration, content dashboard, home automation, company wiki, employee directory, Planting console, Mars rover, Transit operations, and Election night.
+- Full app examples can be marked as secret in the examples registry. Public examples include the document editor, file browser, design editor, web browser, database administration, content dashboard, home automation, company wiki, employee directory, Planting console, Mars rover, Transit operations, and Election night.
 - Secret examples stay out of public navigation, the carousel, the examples index, and generated detail routes and appear in the internal examples browser’s Secret group.
 
 - Full app examples use the public `density-ui/react` chart, timeline, content, badge, and text components so their data displays, activity streams, rich text previews, and status labels share the same responsive, accessible, theme-aware behavior as component documentation.
@@ -150,7 +150,9 @@ It is not the internal component-preview dashboard.
 
 - Input-like component examples use local React state and the public controlled APIs so every demo remains interactive and easy to copy.
 
-- Overlay docs use an explicit consumer-owned React element trigger in every example.
+- InfoHover and Close use fixed low trigger padding. InfoHover docs use its built-in circled information trigger. Tooltip mode opens on hover or focus; popover mode opens on activation. Other overlay docs use an explicit consumer-owned React element trigger in every example.
+- Ruler docs use focused examples for orientation, scale, offset, cursor tracking, and all five depth surfaces. The internal gallery keeps the composed document canvas example.
+- KeyboardShortcut docs cover individual keys and full shortcuts in one box, Mac and Windows modifiers, automatic platform detection, size, and emphasis.
 - Triggers may be styled locally; Density overlay components never demonstrate or imply generated trigger markup.
 
 - A custom trigger component must forward its ref and every received prop to its interactive DOM root, because Base UI supplies accessibility and interaction props through render composition.

@@ -3,6 +3,7 @@ import {
   AgriculturePlantingExample,
   MapExplorerExample,
   DesignEditorExample,
+  DocumentEditorExample,
   AiChatAppExample,
   CompanyWikiExample,
   ContentDashboardExample,
@@ -10,6 +11,7 @@ import {
   DatabaseAdminExample,
   ElectionNightExample,
   EmployeeDirectoryExample,
+  FileBrowserExample,
   IdeExample,
   KanbanBoardExample,
   HomeAutomationExample,
@@ -34,6 +36,8 @@ const { id, hydrate = false } = Astro.props;
   <!-- Astro needs direct static component references for client:load, so registry lookup cannot drive hydrated rendering. -->
   {id === "map-explorer" && (hydrate ? <MapExplorerExample client:load /> : <MapExplorerExample />)}
   {id === "design-editor" && (hydrate ? <DesignEditorExample client:load /> : <DesignEditorExample />)}
+  {id === "document-editor" && (hydrate ? <DocumentEditorExample client:load /> : <DocumentEditorExample />)}
+  {id === "file-browser" && (hydrate ? <FileBrowserExample client:load /> : <FileBrowserExample />)}
   {id === "code-editor-ide" &&
     (hydrate ? <IdeExample client:load /> : <IdeExample />)}
   {id === "kanban-board" &&

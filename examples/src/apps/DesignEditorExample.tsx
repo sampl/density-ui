@@ -12,6 +12,7 @@ import {
   Text,
   List,
   NumberInput,
+  Ruler,
   ScrollArea,
   Select,
   Separator,
@@ -42,7 +43,14 @@ import {
   Square,
   Type,
 } from "lucide-react";
-import { useId, type CSSProperties, type ReactNode } from "react";
+import {
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { ExampleResizeRail } from "./ExampleResizeRail";
 import { useExamplePaneSizes } from "./useExamplePaneSizes";
 import "./design-editor.css";
@@ -379,7 +387,76 @@ function PaintRow({
   );
 }
 
+function useDesignCanvasRulers() {
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [rulers, setRulers] = useState({
+    width: 1,
+    height: 1,
+    startX: 0,
+    startY: 0,
+    unitsPerPixelX: 1,
+    unitsPerPixelY: 1,
+  });
+
+  useLayoutEffect(() => {
+    const canvas = canvasRef.current;
+    const frame = frameRef.current;
+    if (!canvas || !frame) return;
+    const measure = () => {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      const canvasBounds = canvas.getBoundingClientRect();
+      const frameBounds = frame.getBoundingClientRect();
+      if (
+        width <= 0 ||
+        height <= 0 ||
+        canvasBounds.width <= 0 ||
+        canvasBounds.height <= 0 ||
+        frameBounds.width <= 0 ||
+        frameBounds.height <= 0
+      )
+        return;
+      // Bounds include the preview's zoom; ruler lengths use local CSS pixels.
+      const scaleX = width / canvasBounds.width;
+      const scaleY = height / canvasBounds.height;
+      const unitsPerPixelX = 1440 / (frameBounds.width * scaleX);
+      const unitsPerPixelY = 1024 / (frameBounds.height * scaleY);
+      const next = {
+        width,
+        height,
+        startX:
+          -(frameBounds.left - canvasBounds.left) * scaleX * unitsPerPixelX,
+        startY: -(frameBounds.top - canvasBounds.top) * scaleY * unitsPerPixelY,
+        unitsPerPixelX,
+        unitsPerPixelY,
+      };
+      setRulers((previous) =>
+        Object.keys(next).every(
+          (key) =>
+            previous[key as keyof typeof next] ===
+            next[key as keyof typeof next],
+        )
+          ? previous
+          : next,
+      );
+    };
+    measure();
+    const observer =
+      typeof ResizeObserver === "undefined"
+        ? undefined
+        : new ResizeObserver(measure);
+    observer?.observe(canvas);
+    observer?.observe(frame);
+    if (frame.parentElement) observer?.observe(frame.parentElement);
+    return () => observer?.disconnect();
+  }, []);
+
+  return { canvasRef, frameRef, rulers };
+}
+
 export default function DesignEditorExample() {
+  const { canvasRef, frameRef, rulers } = useDesignCanvasRulers();
   const layersId = useId();
   const propertiesId = useId();
   const [{ layers: layersWidth, properties }, setPaneSize] =
@@ -555,110 +632,145 @@ export default function DesignEditorExample() {
           otherMinRem={24}
           onResize={(width) => setPaneSize("layers", width)}
         />
-        <Canvas
-          aria-label="Website design canvas"
-          depth={-1}
-          background="dots"
+        <View
           className="design-example-canvas"
-          overlays={
-            <>
-              <CanvasOverlay position="bottom" padding surface="translucent">
-                <View
-                  orientation="horizontal"
-                  padding={false}
-                  gap="xs"
-                  justify="center"
-                  wrap
-                >
-                  <Button
-                    square
-                    aria-label="Selection tool"
-                    emphasis="secondary"
-                  >
-                    <MousePointer2 size={20} />
-                  </Button>
-                  <Button
-                    square
-                    aria-label="Hand tool"
-                    appearance="ghost"
-                    emphasis="primary"
-                  >
-                    <Hand size={20} />
-                  </Button>
-                  <Button
-                    square
-                    aria-label="Frame tool"
-                    appearance="ghost"
-                    emphasis="primary"
-                  >
-                    <Frame size={20} />
-                  </Button>
-                  <Button
-                    square
-                    aria-label="Rectangle tool"
-                    appearance="ghost"
-                    emphasis="primary"
-                  >
-                    <Square size={20} />
-                  </Button>
-                  <Button
-                    square
-                    aria-label="Pen tool"
-                    appearance="ghost"
-                    emphasis="primary"
-                  >
-                    <PenTool size={20} />
-                  </Button>
-                  <Button
-                    square
-                    aria-label="Text tool"
-                    appearance="ghost"
-                    emphasis="primary"
-                  >
-                    <Type size={20} />
-                  </Button>
-                  <Button
-                    square
-                    aria-label="Comment tool"
-                    appearance="ghost"
-                    emphasis="primary"
-                  >
-                    <Circle size={20} />
-                  </Button>
-                </View>
-              </CanvasOverlay>
-              <CanvasOverlay position="top-right" padding={false}>
-                <Select
-                  aria-label="Canvas zoom"
-                  value="75"
-                  readOnly
-                  appearance="ghost"
-                  emphasis="primary"
-                  items={[
-                    { value: "75", label: "75%" },
-                    { value: "100", label: "100%" },
-                    { value: "fit", label: "Fit canvas" },
-                  ]}
-                />
-              </CanvasOverlay>
-            </>
-          }
+          layout="grid"
+          columns={["auto", "fill"]}
+          rows={["auto", "fill"]}
+          padding={false}
+          gap="none"
+          overflow="hidden"
         >
-          <View className="design-example-frame-wrap" padding={false} gap="sm">
-            <Text size="sm" emphasis="secondary">
-              Desktop · 1440 × 1024
-            </Text>
+          <View padding={false} depth={-1} />
+          <Ruler
+            label="Horizontal design ruler"
+            length={rulers.width}
+            start={rulers.startX}
+            unitsPerPixel={rulers.unitsPerPixelX}
+            emphasis="tertiary"
+            depth={-1}
+            size="xs"
+          />
+          <Ruler
+            label="Vertical design ruler"
+            orientation="vertical"
+            length={rulers.height}
+            start={rulers.startY}
+            unitsPerPixel={rulers.unitsPerPixelY}
+            emphasis="tertiary"
+            depth={-1}
+            size="xs"
+          />
+          <Canvas
+            ref={canvasRef}
+            aria-label="Website design canvas"
+            depth={-1}
+            background="dots"
+            overlays={
+              <>
+                <CanvasOverlay position="bottom" padding surface="translucent">
+                  <View
+                    orientation="horizontal"
+                    padding={false}
+                    gap="xs"
+                    justify="center"
+                    wrap
+                  >
+                    <Button
+                      square
+                      aria-label="Selection tool"
+                      emphasis="secondary"
+                    >
+                      <MousePointer2 size={20} />
+                    </Button>
+                    <Button
+                      square
+                      aria-label="Hand tool"
+                      appearance="ghost"
+                      emphasis="primary"
+                    >
+                      <Hand size={20} />
+                    </Button>
+                    <Button
+                      square
+                      aria-label="Frame tool"
+                      appearance="ghost"
+                      emphasis="primary"
+                    >
+                      <Frame size={20} />
+                    </Button>
+                    <Button
+                      square
+                      aria-label="Rectangle tool"
+                      appearance="ghost"
+                      emphasis="primary"
+                    >
+                      <Square size={20} />
+                    </Button>
+                    <Button
+                      square
+                      aria-label="Pen tool"
+                      appearance="ghost"
+                      emphasis="primary"
+                    >
+                      <PenTool size={20} />
+                    </Button>
+                    <Button
+                      square
+                      aria-label="Text tool"
+                      appearance="ghost"
+                      emphasis="primary"
+                    >
+                      <Type size={20} />
+                    </Button>
+                    <Button
+                      square
+                      aria-label="Comment tool"
+                      appearance="ghost"
+                      emphasis="primary"
+                    >
+                      <Circle size={20} />
+                    </Button>
+                  </View>
+                </CanvasOverlay>
+                <CanvasOverlay position="top-right" padding={false}>
+                  <Select
+                    aria-label="Canvas zoom"
+                    value="75"
+                    readOnly
+                    appearance="ghost"
+                    emphasis="primary"
+                    items={[
+                      { value: "75", label: "75%" },
+                      { value: "100", label: "100%" },
+                      { value: "fit", label: "Fit canvas" },
+                    ]}
+                  />
+                </CanvasOverlay>
+              </>
+            }
+          >
             <View
-              className="design-example-frame"
+              className="design-example-frame-wrap"
               padding={false}
-              gap="none"
-              border="border"
-              depth={1}
+              gap="sm"
             >
-              <MountainLandscape />
+              <Text size="sm" emphasis="secondary">
+                Desktop · 1440 × 1024
+              </Text>
+              <View
+                ref={frameRef}
+                className="design-example-frame"
+                padding={false}
+                gap="none"
+                border="border"
+                depth={1}
+              >
+                <MountainLandscape />
+              </View>
             </View>
-          </View>
-        </Canvas>
+          </Canvas>
+        </View>
         <ExampleResizeRail
           label="Resize properties sidebar"
           controls={propertiesId}

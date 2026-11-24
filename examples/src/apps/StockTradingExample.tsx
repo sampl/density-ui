@@ -4,6 +4,7 @@ import {
   Button,
   ButtonGroup,
   Fade,
+  InfoHover,
   LineChart,
   Marquee,
   Text,
@@ -484,6 +485,11 @@ export default function StockTradingExample() {
             gap="none"
           >
             <Text size="xs">Connected</Text>
+            <InfoHover
+              aria-label="About connection status"
+              tooltip="This demo uses fictional market data. No live trading service is connected."
+              size="2xs"
+            />
           </View>
           <View
             orientation="horizontal"

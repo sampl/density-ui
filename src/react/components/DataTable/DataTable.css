@@ -55,9 +55,36 @@
   white-space: nowrap;
 }
 
+/* Selection has no fixed-height content viewport; center its control in the cell. */
+.dn-base-ui-data-table .dn-base-ui-data-table-select {
+  vertical-align: middle;
+}
+
+.dn-base-ui-data-table-select > .dn-base-ui-checkbox {
+  /* A block grid avoids the baseline space reserved for an inline control. */
+  display: grid;
+}
+
 .dn-base-ui-data-table-select {
   width: 1%;
   cursor: pointer;
+}
+
+.dn-base-ui-data-table-cell[data-dn-hierarchy] {
+  /* The table owns depth geometry so callers only supply their records. */
+  padding-inline-start: calc(
+    var(--dn-data-table-row-depth) * var(--dn-size-current-height)
+  );
+}
+
+.dn-base-ui-data-table-disclosure,
+.dn-base-ui-data-table-disclosure-spacer {
+  flex: 0 0 auto;
+  width: var(--dn-size-current-height);
+}
+
+.dn-base-ui-data-table-disclosure[aria-expanded="true"] svg {
+  transform: rotate(90deg);
 }
 
 .dn-base-ui-data-table .dn-base-ui-data-table-sortable-header {

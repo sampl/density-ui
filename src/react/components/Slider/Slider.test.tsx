@@ -1,7 +1,103 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
-import { Slider } from "../../index";
+import { Slider, type SliderEmphasis, type SliderProps } from "../../index";
+import userEvent from "@testing-library/user-event";
+
+it("exposes controlled emphasis without changing range keyboard interaction", async () => {
+  expectTypeOf<SliderProps["emphasis"]>().toEqualTypeOf<
+    SliderEmphasis | undefined
+  >();
+  const user = userEvent.setup();
+  const onValueChange = vi.fn();
+  render(
+    <Slider
+      label="Zoom"
+      emphasis="tertiary"
+      value={50}
+      min={0}
+      max={100}
+      onValueChange={onValueChange}
+    />,
+  );
+  const slider = screen.getByRole("slider", { name: "Zoom" });
+  expect(
+    slider.closest(".dn-base-ui-slider")?.getAttribute("data-dn-emphasis"),
+  ).toBe("tertiary");
+  slider.focus();
+  await user.keyboard("{ArrowRight}");
+  expect(onValueChange).toHaveBeenCalledWith(51, expect.anything());
+});
+
+it.each([
+  [undefined, "rgb(10, 20, 30)"],
+  ["primary", "rgb(10, 20, 30)"],
+  ["secondary", "rgb(40, 50, 60)"],
+  ["tertiary", "rgb(70, 80, 90)"],
+] as const)(
+  "keeps %s thumb and fill colors through hover and disabled states",
+  (emphasis, color) => {
+    const style = document.createElement("style");
+    // Supply concrete palette colors and a hover marker because jsdom does not resolve theme variables or pointer pseudo-classes.
+    style.textContent = readFileSync(
+      "./src/react/components/Slider/Slider.css",
+      "utf8",
+    )
+      .replaceAll("var(--dn-color-accent)", "rgb(10, 20, 30)")
+      .replaceAll(
+        "var(--dn-color-clickable-secondary-normal-background)",
+        "rgb(40, 50, 60)",
+      )
+      .replaceAll("var(--dn-color-border-strong)", "rgb(70, 80, 90)")
+      .replaceAll("var(--dn-color-surface-active)", "rgb(100, 110, 120)")
+      .replaceAll("var(--dn-color-focus)", "rgb(130, 140, 150)")
+      .replaceAll("var(--dn-color-focus-shadow)", "rgb(160, 170, 180)")
+      .replaceAll("var(--dn-color-debug)", "rgb(190, 200, 210)")
+      .replaceAll(":hover", "[data-test-hover]")
+      .replaceAll(":focus-visible", "[data-test-focus]");
+    document.head.append(style);
+    try {
+      const { container, rerender } = render(
+        <Slider
+          aria-label="Range"
+          emphasis={emphasis}
+          value={50}
+          onValueChange={() => {}}
+        />,
+      );
+      const thumb = container.querySelector<HTMLElement>(
+        ".dn-base-ui-slider-thumb",
+      )!;
+      const fill = container.querySelector<HTMLElement>(
+        ".dn-base-ui-slider-indicator",
+      )!;
+      const track = container.querySelector<HTMLElement>(
+        ".dn-base-ui-slider-track",
+      )!;
+      expect(getComputedStyle(thumb).backgroundColor).toBe(color);
+      expect(getComputedStyle(fill).backgroundColor).toBe(color);
+      expect(getComputedStyle(track).backgroundColor).toBe(
+        "rgb(100, 110, 120)",
+      );
+      expect(
+        thumb.closest(".dn-base-ui-slider")?.getAttribute("data-dn-emphasis"),
+      ).toBe(emphasis ?? null);
+      thumb.setAttribute("data-test-hover", "");
+      expect(getComputedStyle(thumb).backgroundColor).toBe(color);
+      thumb.setAttribute("data-test-focus", "");
+      expect(getComputedStyle(thumb).boxShadow).toContain("rgb(130, 140, 150)");
+      rerender(
+        <Slider aria-label="Range" emphasis={emphasis} value={50} disabled />,
+      );
+      expect(getComputedStyle(thumb).backgroundColor).toBe("rgb(70, 80, 90)");
+      expect(getComputedStyle(fill).backgroundColor).toBe("rgb(70, 80, 90)");
+      container.setAttribute("data-dn-debug-mode", "");
+      expect(getComputedStyle(fill).backgroundColor).toBe("rgb(190, 200, 210)");
+    } finally {
+      style.remove();
+    }
+  },
+);
 
 describe("Slider", () => {
   it("renders Slider label, value, and styled anatomy", () => {
@@ -61,6 +157,7 @@ describe("Slider", () => {
         label="Zoom"
         orientation="vertical"
         showFill={false}
+        emphasis="tertiary"
         value={50}
         onValueChange={() => {}}
       />,

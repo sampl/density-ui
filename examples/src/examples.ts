@@ -27,6 +27,8 @@ import VideoEditorExample from "./apps/VideoEditorExample";
 import MapExplorerExample from "./apps/MapExplorerExample";
 import DesignEditorExample from "./apps/DesignEditorExample";
 import WebBrowserExample from "./apps/WebBrowserExample";
+import DocumentEditorExample from "./apps/DocumentEditorExample";
+import FileBrowserExample from "./apps/FileBrowserExample";
 
 export type ExampleId =
   | "employee-directory"
@@ -51,7 +53,9 @@ export type ExampleId =
   | "kanban-board"
   | "web-browser"
   | "election-night"
-  | "protolang";
+  | "protolang"
+  | "document-editor"
+  | "file-browser";
 
 export type Example = {
   id: ExampleId;
@@ -70,7 +74,7 @@ export type Example = {
 export const allExamples: readonly Example[] = [
   {
     id: "code-editor-ide",
-    defaultTheme: { themeId: "density-one-dark", colorMode: "dark" },
+    defaultTheme: { themeId: "density-modern", colorMode: "dark" },
     title: "Code editor (IDE)",
     summary:
       "A compact workspace for editing code, reviewing files, and scanning tool panels.",
@@ -87,7 +91,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "employee-directory",
-    defaultTheme: { themeId: "density-nord", colorMode: "light" },
+    defaultTheme: { themeId: "density-modern", colorMode: "light" },
     title: "Employee directory",
     summary:
       "A people workspace for employee access, invitations, and profiles.",
@@ -109,7 +113,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "company-wiki",
-    defaultTheme: { themeId: "density-solarized", colorMode: "light" },
+    defaultTheme: { themeId: "density-modern", colorMode: "light" },
     title: "Company wiki",
     summary:
       "An internal handbook with nested page navigation and an onboarding guide.",
@@ -142,7 +146,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "ai-chat-app",
-    defaultTheme: { themeId: "density-catppuccin", colorMode: "light" },
+    defaultTheme: { themeId: "density-modern", colorMode: "light" },
     title: "AI chat",
     summary:
       "A chat product surface with conversation history, model controls, and output panes.",
@@ -175,7 +179,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "content-dashboard-cms",
-    defaultTheme: { themeId: "density-solarized", colorMode: "light" },
+    defaultTheme: { themeId: "density-modern", colorMode: "light" },
     title: "Content dashboard (CMS)",
     summary:
       "An editorial workspace for planning, reviewing, publishing, and tracking content.",
@@ -186,7 +190,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "database-administration",
-    defaultTheme: { themeId: "density-redmond-95", colorMode: "light" },
+    defaultTheme: { themeId: "density-modern", colorMode: "dark" },
     title: "Database administration",
     summary:
       "A database workspace for building queries, scanning records, and inspecting row details.",
@@ -228,7 +232,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "kanban-board",
-    defaultTheme: { themeId: "density-gruvbox", colorMode: "light" },
+    defaultTheme: { themeId: "density-modern", colorMode: "dark" },
     title: "Kanban board",
     summary:
       "A dense engineering board with project navigation, issue cards, and workflow totals.",
@@ -279,7 +283,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "design-editor",
-    defaultTheme: { themeId: "density-one-dark", colorMode: "dark" },
+    defaultTheme: { themeId: "density-modern", colorMode: "dark" },
     title: "Design editor",
     summary: "A design canvas between a layer tree and property inspector.",
     explanation:
@@ -324,6 +328,28 @@ export const allExamples: readonly Example[] = [
     explanation:
       "An IDE-like language dashboard pairs a study streak and skill and vocabulary progress with review for selected words, conversation practice, reference, and media.",
     component: ProtoLangExample,
+  },
+  {
+    id: "document-editor",
+    defaultTheme: { themeId: "density-modern", colorMode: "light" },
+    title: "Document editor",
+    summary:
+      "A document workspace with a formatting toolbar, annotations, and a paged brief.",
+    explanation:
+      "A visual document editor pairs a compact formatting toolbar with a long-form project brief and document annotations. Formatting, editing, and collaboration controls remain illustrative.",
+    comparators: ["Google Docs", "Microsoft Word"],
+    component: DocumentEditorExample,
+  },
+  {
+    id: "file-browser",
+    defaultTheme: { themeId: "density-modern", colorMode: "light" },
+    title: "File browser",
+    summary:
+      "A workspace for browsing nested folders, finding files, and inspecting details.",
+    explanation:
+      "An interactive file table combines expandable folders, sibling sorting, recursive search, and a file details panel with familiar desktop and shared-drive navigation.",
+    comparators: ["Finder", "Google Drive"],
+    component: FileBrowserExample,
   },
 ];
 

@@ -635,7 +635,9 @@
           "required": false,
           "type": "boolean",
           "values": ["false", "true"],
-          "defaultValue": "true"
+          "defaultValue": "true",
+          "description": "Uses the standard padded control footprint by default. False removes the inset and fixed minimum height; square buttons shrink to an icon-sized target.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
           "name": "radius",
@@ -688,7 +690,7 @@
           "type": "boolean",
           "values": ["false", "true"],
           "defaultValue": "false",
-          "description": "Makes the button square using the current Density control height.",
+          "description": "Makes the button square. Padded buttons use the current Density control height; unpadded buttons use a compact icon-sized footprint.",
           "renderedAs": {
             "kind": "style",
             "name": "aspect-ratio, padding, width"
@@ -1595,6 +1597,20 @@
           "description": "Replaces the entire table, including headers and pagination, with the shared ErrorState."
         },
         {
+          "name": "expandedRowIds",
+          "required": false,
+          "type": "string[]",
+          "defaultValue": "[]",
+          "description": "Caller-owned expanded branch IDs. Collapsing a parent retains descendant expansion and selection."
+        },
+        {
+          "name": "expansionColumnId",
+          "required": false,
+          "type": "string",
+          "defaultValue": "columns[0]?.id",
+          "description": "Chooses the column containing table-owned indentation and disclosure controls. Defaults to the first data column when child records are supplied."
+        },
+        {
           "name": "getRowColor",
           "required": false,
           "type": "(row: T) => DensityColor | undefined",
@@ -1605,6 +1621,12 @@
           "required": true,
           "type": "(row: T) => string",
           "description": "Returns a stable unique ID used for row identity and controlled selection."
+        },
+        {
+          "name": "getSubRows",
+          "required": false,
+          "type": "(row: T) => T[] | undefined",
+          "description": "Returns child records for nested rows. Row IDs must be globally unique throughout the supplied hierarchy; siblings sort within their parent."
         },
         {
           "name": "hover",
@@ -1632,6 +1654,12 @@
           "required": false,
           "type": "string",
           "defaultValue": "\"Loading table\""
+        },
+        {
+          "name": "onExpandedRowIdsChange",
+          "required": false,
+          "type": "(ids: string[]) => void",
+          "description": "Reports the next expanded branch IDs from disclosure controls without activating or selecting the row."
         },
         {
           "name": "onRowClick",
@@ -1670,7 +1698,7 @@
           "type": "\"always\" | \"auto\" | \"never\"",
           "values": ["always", "auto", "never"],
           "defaultValue": "\"auto\"",
-          "description": "Auto shows pagination when rows need more than one page. Use always to show controls for a single nonempty page or never to display all rows."
+          "description": "Auto shows pagination when rows need more than one page. Use always to show controls for a single nonempty page or never to display all rows. Nested tables count visible expanded rows, so a branch can span pages."
         },
         { "name": "rows", "required": true, "type": "T[]" },
         {
@@ -1694,7 +1722,7 @@
           "required": false,
           "type": "string[]",
           "defaultValue": "[]",
-          "description": "Caller-owned selected IDs. Selection persists across sorting and pagination; the header checkbox selects all supplied rows across pages."
+          "description": "Caller-owned selected IDs. Selection persists across sorting and pagination; the header checkbox selects all supplied rows across pages. Nested rows select independently; the header includes collapsed descendants."
         },
         {
           "name": "size",
@@ -2427,6 +2455,71 @@
       ]
     },
     {
+      "name": "InfoHover",
+      "props": [
+        { "name": "className", "required": false, "type": "string" },
+        {
+          "name": "disabled",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Whether the tooltip is disabled."
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "hoverDelay",
+          "required": false,
+          "type": "number",
+          "description": "Delay in milliseconds before the tooltip opens on hover. Defaults to 0 for immediate information.",
+          "defaultValue": "0"
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "description": "Controls the tooltip or popover content inset. Trigger padding is fixed."
+        },
+        {
+          "name": "popover",
+          "required": false,
+          "type": "React.ReactNode",
+          "description": "Rich content shown on click or keyboard activation. Mutually exclusive with tooltip."
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        { "name": "style", "required": false, "type": "React.CSSProperties" },
+        {
+          "name": "tooltip",
+          "required": false,
+          "type": "React.ReactNode",
+          "description": "Brief non-interactive content shown on hover or focus. Mutually exclusive with popover."
+        }
+      ],
+      "passthrough": { "sources": ["native"] },
+      "relatedComponents": [
+        {
+          "component": "Tooltip",
+          "description": "Adds brief hover or focus content to a caller-owned trigger."
+        },
+        {
+          "component": "Popover",
+          "description": "Adds rich popup content to a caller-owned trigger."
+        }
+      ]
+    },
+    {
       "name": "Input",
       "props": [
         {
@@ -2485,6 +2578,40 @@
           "description": "Adds a filterable list of selectable options."
         }
       ]
+    },
+    {
+      "name": "KeyboardShortcut",
+      "props": [
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "keys",
+          "required": true,
+          "type": "readonly string[]",
+          "description": "Ordered key names displayed together in one box. Keys have a small visual gap; Windows names use plus signs. Use mod for Command or Ctrl. Other strings render literally; an empty array renders nothing."
+        },
+        {
+          "name": "platform",
+          "required": false,
+          "type": "KeyboardShortcutPlatform",
+          "values": ["mac", "windows", "auto"],
+          "defaultValue": "\"auto\"",
+          "description": "Automatically detects the client platform after hydration, or fixes labels to Mac or Windows. Automatic server output uses Windows labels."
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        }
+      ],
+      "passthrough": { "sources": ["native"] }
     },
     {
       "name": "Legend",
@@ -3737,6 +3864,91 @@
       ]
     },
     {
+      "name": "Ruler",
+      "props": [
+        { "name": "className", "required": false, "type": "string" },
+        {
+          "name": "cursor",
+          "required": false,
+          "type": "number",
+          "description": "Controlled document-coordinate cursor marker. Omit or pass null to hide it."
+        },
+        {
+          "name": "depth",
+          "required": false,
+          "type": "0 | 2 | -2 | 1 | -1",
+          "values": ["0", "2", "-2", "1", "-1"],
+          "description": "Paints an absolute themed surface from -2 to 2. Omit to leave the surrounding surface visible.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "formatValue",
+          "required": false,
+          "type": "(value: number) => string"
+        },
+        {
+          "name": "label",
+          "required": false,
+          "type": "string",
+          "defaultValue": "\"Ruler\""
+        },
+        {
+          "name": "length",
+          "required": true,
+          "type": "number",
+          "description": "Visible ruler length in CSS pixels."
+        },
+        {
+          "name": "onCursorChange",
+          "required": false,
+          "type": "(value: number | null) => void",
+          "description": "Reports pointer position in ruler units, or null on pointer leave."
+        },
+        {
+          "name": "orientation",
+          "required": false,
+          "type": "\"vertical\" | \"horizontal\"",
+          "values": ["vertical", "horizontal"],
+          "defaultValue": "\"horizontal\""
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "start",
+          "required": false,
+          "type": "number",
+          "defaultValue": "0",
+          "description": "Document value at the ruler’s left or top edge."
+        },
+        { "name": "style", "required": false, "type": "CSSProperties" },
+        { "name": "unit", "required": false, "type": "string" },
+        {
+          "name": "unitsPerPixel",
+          "required": true,
+          "type": "number",
+          "description": "Document units represented by one CSS pixel. Must be finite and positive."
+        }
+      ],
+      "relatedComponents": [
+        {
+          "component": "MapScale",
+          "description": "Shows a compact ground-distance scale bar for maps rather than document coordinates."
+        }
+      ]
+    },
+    {
       "name": "ScatterPlot",
       "props": [
         {
@@ -4043,6 +4255,14 @@
     {
       "name": "Slider",
       "props": [
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
+          "description": "Sets thumb and fill presentation. Omit or use primary for the accent, secondary for the secondary control background, or tertiary for the strong border color. The neutral rail remains unchanged.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
         {
           "name": "errorMessage",
           "required": false,
@@ -4822,6 +5042,18 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "square",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"],
+          "defaultValue": "false",
+          "description": "Makes the toggle square. Padded toggles use the current Density control height; unpadded toggles fit their content without changing corner radius.",
+          "renderedAs": {
+            "kind": "style",
+            "name": "aspect-ratio, padding, width"
+          }
         }
       ],
       "passthrough": { "sources": ["base-ui"] },
@@ -5904,6 +6136,24 @@
     {
       "code": "function-or-object-prop",
       "component": "DataTable",
+      "prop": "getSubRows",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "DataTable",
+      "prop": "expandedRowIds",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "DataTable",
+      "prop": "onExpandedRowIdsChange",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "DataTable",
       "prop": "getRowColor",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     },
@@ -5947,6 +6197,24 @@
       "code": "function-or-object-prop",
       "component": "Zoom",
       "prop": "onZoomOut",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "KeyboardShortcut",
+      "prop": "keys",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Ruler",
+      "prop": "formatValue",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "Ruler",
+      "prop": "onCursorChange",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     }
   ]

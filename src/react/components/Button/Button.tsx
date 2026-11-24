@@ -68,14 +68,17 @@ export const Button = React.forwardRef<
       ? {
           aspectRatio: "1 / 1",
           padding: 0,
-          width: "var(--dn-size-current-height)",
+          width: padding ? "var(--dn-size-current-height)" : "max-content",
         }
       : null),
   };
+  // Let unpadded squares fit the actual icon, avatar, or working spinner.
+  const unpaddedHeight: React.CSSProperties =
+    square && !padding ? { height: "auto" } : {};
   const buttonStyle: ButtonProps["style"] = square
     ? typeof style === "function"
-      ? (state) => ({ ...style(state), ...shapeStyle })
-      : { ...style, ...shapeStyle }
+      ? (state) => ({ ...unpaddedHeight, ...style(state), ...shapeStyle })
+      : { ...unpaddedHeight, ...style, ...shapeStyle }
     : style;
 
   return (
@@ -89,6 +92,7 @@ export const Button = React.forwardRef<
       data-dn-radius={radius}
       data-dn-size={size}
       data-dn-padding={padding ? undefined : "false"}
+      data-dn-button-square={square ? "" : undefined}
       data-selected={selected ? "" : undefined}
       data-dn-reveal-target={
         hoverVisibility === "always" ? undefined : hoverVisibility

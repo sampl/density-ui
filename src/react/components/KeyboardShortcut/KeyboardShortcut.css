@@ -1,0 +1,22 @@
+.dn-base-ui-keyboard-shortcut {
+  display: inline-flex;
+  inline-size: fit-content;
+  align-items: center;
+  column-gap: 0.15em;
+  color: var(--dn-color-text-current);
+  font-family: var(--dn-font-family-mono);
+  font-size: var(--dn-size-step-down-font);
+  line-height: var(--dn-size-step-down-line);
+  vertical-align: middle;
+  white-space: nowrap;
+  justify-content: center;
+  min-inline-size: 1.5em;
+  padding: 0.075em 0.45em;
+  border: 1px solid var(--dn-color-border);
+  border-block-end-width: 2px;
+  background: var(--dn-color-surface-hover);
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-keyboard-shortcut {
+  color: var(--dn-color-debug) !important;
+}

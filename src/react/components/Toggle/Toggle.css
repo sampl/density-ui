@@ -17,3 +17,8 @@
 .dn-base-ui-toggle[data-dn-padding="false"] {
   padding: 0;
 }
+
+.dn-base-ui-toggle[data-dn-toggle-square] {
+  align-self: center;
+  flex-shrink: 0;
+}

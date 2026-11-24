@@ -20,6 +20,7 @@ export type ToggleProps<Value extends string = string> =
     emphasis?: ToggleEmphasis;
     size?: ToggleSize;
     padding?: TogglePadding;
+    square?: boolean;
   };
 
 export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
@@ -29,9 +30,27 @@ export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
       emphasis,
       size,
       padding = true,
+      square = false,
       className,
+      style,
       ...toggleProps
     } = props;
+
+    const shapeStyle: React.CSSProperties = square
+      ? {
+          aspectRatio: "1 / 1",
+          padding: 0,
+          width: padding ? "var(--dn-size-current-height)" : "max-content",
+        }
+      : {};
+    // Unpadded squares fit their content while keeping caller height overrides.
+    const unpaddedHeight: React.CSSProperties =
+      square && !padding ? { height: "auto" } : {};
+    const toggleStyle: ToggleProps["style"] = square
+      ? typeof style === "function"
+        ? (state) => ({ ...unpaddedHeight, ...style(state), ...shapeStyle })
+        : { ...unpaddedHeight, ...style, ...shapeStyle }
+      : style;
 
     return (
       <BaseToggle
@@ -45,6 +64,8 @@ export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
         data-dn-radius="sm"
         data-dn-size={size}
         data-dn-padding={padding ? undefined : "false"}
+        data-dn-toggle-square={square ? "" : undefined}
+        style={toggleStyle}
         {...toggleProps}
       />
     );

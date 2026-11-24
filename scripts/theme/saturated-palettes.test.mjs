@@ -100,6 +100,39 @@ it("keeps Modern dark negative chart marks distinct on the highest raised surfac
   ).toBeGreaterThan(3.7);
 });
 
+it("uses white Modern light base and raised depths above cool recessed grays", () => {
+  const tokens = themeTokens("modern", "light");
+  expect(
+    [-2, -1, 0, 1, 2].map((depth) => tokens.get(`--dn-color-depth-${depth}`)),
+  ).toEqual(["#f7f8f9", "#f9fafb", "#ffffff", "#ffffff", "#ffffff"]);
+});
+
+it("keeps Modern light raised-depth stripes visible without carrying them into dark mode", () => {
+  const light = themeTokens("modern", "light");
+  const dark = themeTokens("modern", "dark");
+  for (const depth of [1, 2]) {
+    expect(light.get(`--dn-color-depth-stripe-${depth}`)).toBe(
+      "var(--dn-color-depth--1)",
+    );
+    expect(dark.get(`--dn-color-depth-stripe-${depth}`)).toBe("initial");
+  }
+});
+
+it("preserves Modern dark depths from darker recessed to lighter raised surfaces", () => {
+  const tokens = themeTokens("modern", "dark");
+  const depths = [-2, -1, 0, 1, 2];
+  expect(
+    depths.map((depth) => tokens.get(`--dn-color-depth-${depth}`)),
+  ).toEqual(["#181b1e", "#1d2024", "#24282d", "#2b3036", "#32373e"]);
+  const color = palette("modern", "dark");
+  const brightness = depths.map((depth) =>
+    contrastRatio(color(`depth-${depth}`), [0, 0, 0, 1]),
+  );
+  for (let index = 1; index < brightness.length; index += 1) {
+    expect(brightness[index]).toBeGreaterThan(brightness[index - 1]);
+  }
+});
+
 it.each(["light", "dark"])(
   "uses semantic chart defaults in Density Modern %s",
   (mode) => {

@@ -1,9 +1,36 @@
 // @vitest-environment jsdom
+// cspell:ignore unhover
 import "../../../src/react/test/setup";
-import { act, render, screen, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import StockTradingExample from "./StockTradingExample";
 import * as tradingSimulation from "./useTradingSimulation";
+
+test("connection help explains the illustrative status on hover and keyboard focus", async () => {
+  const user = userEvent.setup();
+  render(<StockTradingExample />);
+
+  const status = screen.getByLabelText("Trading status");
+  const trigger = within(status).getByRole("button", {
+    name: "About connection status",
+  });
+  expect(within(status).getByText("Connected").nextElementSibling).toBe(
+    trigger,
+  );
+  await user.hover(trigger);
+  expect((await screen.findByRole("tooltip")).textContent).toBe(
+    "This demo uses fictional market data. No live trading service is connected.",
+  );
+  await user.unhover(trigger);
+  await waitFor(() => expect(screen.queryByRole("tooltip")).toBeNull());
+  act(() => trigger.focus());
+  const tooltip = await screen.findByRole("tooltip");
+  expect(trigger.getAttribute("aria-describedby")).toBe(tooltip.id);
+  expect(tooltip.textContent).toContain(
+    "No live trading service is connected.",
+  );
+});
 
 test("the terminal opens with fictional stock prices and signed changes above its toolbar", () => {
   render(<StockTradingExample />);

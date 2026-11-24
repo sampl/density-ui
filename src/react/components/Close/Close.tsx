@@ -8,6 +8,7 @@ import type {
   DensitySize,
 } from "../../../core/index";
 import { Button } from "../Button/Button";
+import "../../shared/iconButtonContent.css";
 import { X } from "./X";
 import "./Close.css";
 
@@ -44,9 +45,12 @@ export const Close = React.forwardRef<
       radius={radius}
       square
       {...buttonProps}
+      padding={false}
       color={undefined}
     >
-      <X />
+      <span className="dn-icon-button-content" aria-hidden="true">
+        <X />
+      </span>
     </Button>
   );
 });

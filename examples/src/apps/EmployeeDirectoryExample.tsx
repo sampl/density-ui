@@ -7,6 +7,7 @@ import {
   DataTable,
   DropdownMenu,
   Input,
+  InfoHover,
   ScrollArea,
   Separator,
   Table,
@@ -1059,7 +1060,21 @@ export default function EmployeeDirectoryExample() {
         border="block-end"
         gap="xl"
       >
-        <Text title>Employee directory</Text>
+        <View
+          width="auto"
+          orientation="horizontal"
+          align="center"
+          gap="xs"
+          padding={false}
+        >
+          <Text title>Employee directory</Text>
+          <InfoHover
+            aria-label="About the employee directory"
+            tooltip="Browse employee profiles, app access, and account status."
+            emphasis="secondary"
+            size="sm"
+          />
+        </View>
         <View
           width="auto"
           orientation="horizontal"

@@ -1,0 +1,84 @@
+---
+title: KeyboardShortcut
+description: Display platform-aware keyboard keys and shortcuts.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import KeyboardShortcutExample from "@/components/examples/components/keyboard-shortcut/KeyboardShortcutExample";
+import keyboardShortcutExampleCode from "@/components/examples/components/keyboard-shortcut/KeyboardShortcutExample.tsx?raw";
+import KeyboardShortcutKeysExample from "@/components/examples/components/keyboard-shortcut/KeyboardShortcutKeysExample";
+import keyboardShortcutKeysExampleCode from "@/components/examples/components/keyboard-shortcut/KeyboardShortcutKeysExample.tsx?raw";
+import KeyboardShortcutPlatformExample from "@/components/examples/components/keyboard-shortcut/KeyboardShortcutPlatformExample";
+import keyboardShortcutPlatformExampleCode from "@/components/examples/components/keyboard-shortcut/KeyboardShortcutPlatformExample.tsx?raw";
+import KeyboardShortcutSizeExample from "@/components/examples/components/keyboard-shortcut/KeyboardShortcutSizeExample";
+import keyboardShortcutSizeExampleCode from "@/components/examples/components/keyboard-shortcut/KeyboardShortcutSizeExample.tsx?raw";
+import KeyboardShortcutEmphasisExample from "@/components/examples/components/keyboard-shortcut/KeyboardShortcutEmphasisExample";
+import keyboardShortcutEmphasisExampleCode from "@/components/examples/components/keyboard-shortcut/KeyboardShortcutEmphasisExample.tsx?raw";
+
+# KeyboardShortcut
+
+Display keyboard shortcuts using familiar platform labels and accessible modifier names.
+
+<DocsTabs>
+<Fragment slot="documentation">
+
+Show the entire shortcut in one box with an ordered `keys` array. KeyboardShortcut displays the shortcut; the application registers its keyboard handler.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <KeyboardShortcutExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={keyboardShortcutExampleCode} />
+
+## Keys
+
+Use `mod` for the platform’s primary modifier. Other recognized names are `ctrl`, `alt`, `shift`, `meta`, `enter`, `escape`, `tab`, `backspace`, `delete`, `space`, and `arrowUp`, `arrowDown`, `arrowLeft`, `arrowRight`. Other strings display literally.
+
+Pass `keys={["mod", "K"]}` to display `⌘K` on Mac or `Ctrl+K` on Windows. Keys have a small visual gap between them; Windows key names keep plus signs. The entire array always shares one box.
+
+Literal strings stay unchanged. For example, `keys={["⌘K"]}` stays `⌘K` on every platform; give symbolic literals an accessible name such as `aria-label="Command K"`. An empty array renders nothing.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <KeyboardShortcutKeysExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={keyboardShortcutKeysExampleCode} />
+
+## Platform
+
+Automatic mode detects the client platform. `mod` becomes Command on Mac and Ctrl elsewhere; `meta` becomes Command or Windows. Explicit `mac` or `windows` overrides keep labels fixed. Server rendering and initial hydration use Windows labels in automatic mode, then update after client detection.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <KeyboardShortcutPlatformExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={keyboardShortcutPlatformExampleCode} />
+
+## Size
+
+Shortcuts use text one step smaller than their local or inherited Density size.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <KeyboardShortcutSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={keyboardShortcutSizeExampleCode} />
+
+## Emphasis
+
+Set the shortcut foreground emphasis, or inherit it from the surrounding scope.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <KeyboardShortcutEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={keyboardShortcutEmphasisExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="KeyboardShortcut" />
+</Fragment>
+</DocsTabs>

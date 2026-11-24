@@ -1,11 +1,16 @@
 import * as React from "react";
 import { Slider as BaseSlider } from "@base-ui/react/slider";
-import type { DensityRadius, DensitySize } from "../../../core/index";
+import type {
+  DensityEmphasis,
+  DensityRadius,
+  DensitySize,
+} from "../../../core/index";
 import { Field, type FieldOrientation } from "../Field/Field";
 import "./Slider.css";
 
 export type SliderSize = DensitySize;
 export type SliderRadius = DensityRadius;
+export type SliderEmphasis = DensityEmphasis;
 
 export type SliderProps = React.ComponentPropsWithoutRef<
   typeof BaseSlider.Root
@@ -19,6 +24,7 @@ export type SliderProps = React.ComponentPropsWithoutRef<
   valueLabel?: React.ReactNode;
   size?: SliderSize;
   radius?: SliderRadius;
+  emphasis?: SliderEmphasis;
 };
 
 export const Slider = React.forwardRef<
@@ -36,6 +42,7 @@ export const Slider = React.forwardRef<
     valueLabel,
     size,
     radius = "md",
+    emphasis,
     className,
     ...rootProps
   } = props;
@@ -48,6 +55,7 @@ export const Slider = React.forwardRef<
       ref={ref}
       className={rootClassName}
       data-dn-size={size}
+      data-dn-emphasis={emphasis}
       {...rootProps}
     >
       {children ?? (

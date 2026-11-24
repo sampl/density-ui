@@ -30,11 +30,11 @@ Close renders Density's custom X SVG in a square Button with a default accessibl
 
 <CodeBlock code={closeExampleCode} />
 
-Close always uses a square shape. It does not accept `children` or `square`.
+Close uses a square shape with fixed low padding, between an unpadded and standard Button. It does not accept `children` or `square`.
 
 ## Size
 
-Close sizes use the shared Density control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, and `3xl`.
+The default md target is 22 × 22 CSS pixels. Close sizes use the shared Density control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, and `3xl`.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <CloseSizeExample client:load />

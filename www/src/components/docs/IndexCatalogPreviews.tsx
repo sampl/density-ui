@@ -16,12 +16,15 @@ import {
   ErrorState,
   Field,
   Heading,
+  InfoHover,
+  List,
   RadioCards,
+  Ruler,
   Select,
   Skeleton,
   View,
 } from "density-ui/react";
-import { TriangleAlert } from "lucide-react";
+import { FileText, TriangleAlert } from "lucide-react";
 import cameraStill from "../examples/components/camera-preview/camera-still.svg?url";
 import {
   columns,
@@ -232,6 +235,39 @@ function ErrorStatePreview() {
   );
 }
 
+function ListPreview() {
+  return (
+    <List
+      gap="md"
+      items={[
+        {
+          id: "release",
+          label: "Release notes",
+          childrenStart: <FileText aria-hidden="true" size={16} />,
+        },
+        {
+          id: "roadmap",
+          label: "Project roadmap",
+          childrenStart: <FileText aria-hidden="true" size={16} />,
+        },
+      ]}
+    />
+  );
+}
+
+function InfoHoverPreview() {
+  return (
+    <InfoHover
+      tooltip="Includes uploaded files and previous versions."
+      aria-label="About storage usage"
+    />
+  );
+}
+
+function RulerPreview() {
+  return <Ruler length={160} unitsPerPixel={1} />;
+}
+
 function FieldPreview() {
   return (
     <Field label="Project code" hint="Use a short code">
@@ -256,5 +292,8 @@ export const indexPreviewOverrides = {
   "empty-state": EmptyStatePreview,
   "error-state": ErrorStatePreview,
   field: FieldPreview,
+  "info-hover": InfoHoverPreview,
+  list: ListPreview,
   "radio-cards": RadioCardsPreview,
+  ruler: RulerPreview,
 };

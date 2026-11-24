@@ -351,6 +351,7 @@ export type {
 } from "./components/Select/Select";
 export { Slider } from "./components/Slider/Slider";
 export type {
+  SliderEmphasis,
   SliderProps,
   SliderRadius,
   SliderSize,
@@ -449,3 +450,14 @@ export type {
 
 export { Zoom } from "./components/Zoom/Zoom";
 export type { ZoomProps } from "./components/Zoom/Zoom";
+
+export { KeyboardShortcut } from "./components/KeyboardShortcut/KeyboardShortcut";
+export type {
+  KeyboardShortcutProps,
+  KeyboardShortcutPlatform,
+} from "./components/KeyboardShortcut/KeyboardShortcut";
+
+export { InfoHover } from "./components/InfoHover/InfoHover";
+export type { InfoHoverProps } from "./components/InfoHover/InfoHover";
+export { Ruler } from "./components/Ruler/Ruler";
+export type { RulerProps } from "./components/Ruler/Ruler";

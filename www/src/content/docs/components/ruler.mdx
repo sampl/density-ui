@@ -1,0 +1,151 @@
+---
+title: Ruler
+description: Show document coordinates and controlled cursor positions.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import RulerExample from "@/components/examples/components/ruler/RulerExample";
+import rulerExampleCode from "@/components/examples/components/ruler/RulerExample.tsx?raw";
+import RulerOrientationExample from "@/components/examples/components/ruler/RulerOrientationExample";
+import rulerOrientationExampleCode from "@/components/examples/components/ruler/RulerOrientationExample.tsx?raw";
+import RulerLengthExample from "@/components/examples/components/ruler/RulerLengthExample";
+import rulerLengthExampleCode from "@/components/examples/components/ruler/RulerLengthExample.tsx?raw";
+import RulerScaleExample from "@/components/examples/components/ruler/RulerScaleExample";
+import rulerScaleExampleCode from "@/components/examples/components/ruler/RulerScaleExample.tsx?raw";
+import RulerStartExample from "@/components/examples/components/ruler/RulerStartExample";
+import rulerStartExampleCode from "@/components/examples/components/ruler/RulerStartExample.tsx?raw";
+import RulerUnitExample from "@/components/examples/components/ruler/RulerUnitExample";
+import rulerUnitExampleCode from "@/components/examples/components/ruler/RulerUnitExample.tsx?raw";
+import RulerFormatExample from "@/components/examples/components/ruler/RulerFormatExample";
+import rulerFormatExampleCode from "@/components/examples/components/ruler/RulerFormatExample.tsx?raw";
+import RulerCursorExample from "@/components/examples/components/ruler/RulerCursorExample";
+import rulerCursorExampleCode from "@/components/examples/components/ruler/RulerCursorExample.tsx?raw";
+import RulerSizeExample from "@/components/examples/components/ruler/RulerSizeExample";
+import rulerSizeExampleCode from "@/components/examples/components/ruler/RulerSizeExample.tsx?raw";
+import RulerDepthExample from "@/components/examples/components/ruler/RulerDepthExample";
+import rulerDepthExampleCode from "@/components/examples/components/ruler/RulerDepthExample.tsx?raw";
+import RulerEmphasisExample from "@/components/examples/components/ruler/RulerEmphasisExample";
+import rulerEmphasisExampleCode from "@/components/examples/components/ruler/RulerEmphasisExample.tsx?raw";
+
+# Ruler
+
+Ruler shows a linear document scale with adaptive ticks. The app controls the viewport, scale, and cursor. Invalid geometry or values outside numeric precision render nothing.
+
+<DocsTabs>
+<Fragment slot="documentation">
+Pass a viewport length in CSS pixels and the document units represented by each pixel.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RulerExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={rulerExampleCode} />
+
+## Orientation
+
+Values increase rightward on horizontal rulers and downward on vertical rulers. Use `label` to give each ruler a contextual accessible name.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RulerOrientationExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={rulerOrientationExampleCode} />
+
+## Length
+
+Set `length` to the measured viewport length in CSS pixels. The caller updates it when the document viewport resizes.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RulerLengthExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={rulerLengthExampleCode} />
+
+## Scale
+
+Update `unitsPerPixel` as the document zoom changes. Ruler chooses readable major intervals and five minor subdivisions.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RulerScaleExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={rulerScaleExampleCode} />
+
+## Origin
+
+Set `start` to the document value at the beginning of the ruler. Negative and fractional coordinates are supported.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RulerStartExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={rulerStartExampleCode} />
+
+## Unit
+
+An optional `unit` suffix appears directly after each major tick value, without a space. It does not convert values.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RulerUnitExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={rulerUnitExampleCode} />
+
+## Value formatting
+
+Use `formatValue` to control the entire major tick label.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RulerFormatExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={rulerFormatExampleCode} />
+
+## Cursor
+
+Pass a controlled `cursor` value and update it with `onCursorChange`. Pointer exit reports `null`; document pointer tracking can also supply this value.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RulerCursorExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={rulerCursorExampleCode} />
+
+## Size
+
+Size controls ruler thickness and step-down monospaced labels. It inherits the surrounding Density size when omitted.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RulerSizeExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={rulerSizeExampleCode} />
+
+## Depth
+
+Set `depth` from `-2` to `2` to paint an absolute themed surface. Zero paints the base surface. Omit depth to leave the ruler transparent so the surrounding surface stays visible. Depth does not change scale or cursor coordinates.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RulerDepthExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={rulerDepthExampleCode} />
+
+## Emphasis
+
+Emphasis controls the ruler text color and inherits its surrounding scope when omitted.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <RulerEmphasisExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={rulerEmphasisExampleCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="Ruler" />
+</Fragment>
+</DocsTabs>

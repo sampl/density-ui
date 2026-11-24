@@ -29,6 +29,9 @@ import buttonWorkingExampleCode from "@/components/examples/components/button/Bu
 import DocsTabs from "../../../components/docs/DocsTabs.astro";
 import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
 
+import ButtonPaddingExample from "@/components/examples/components/button/ButtonPaddingExample";
+import buttonPaddingExampleCode from "@/components/examples/components/button/ButtonPaddingExample.tsx?raw";
+
 # Button
 
 The button wraps Base UI's button component with Density's shared control attributes.
@@ -119,9 +122,19 @@ Inside a reveal host such as a List row, set `hoverVisibility="hover"` to show a
 
 <CodeBlock code={buttonHoverVisibilityExampleCode} />
 
+## Padding
+
+Button uses the standard control footprint by default. Set `padding={false}` to remove the content inset and fixed minimum height. Square buttons shrink to their icon-sized footprint; `padding` restores the standard square target. The icon and text sizes stay the same.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+  <ButtonPaddingExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={buttonPaddingExampleCode} />
+
 ## Size
 
-Button sizes use the shared Density control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, and `3xl`. A button and input with the same size have the same height.
+Button sizes use the shared Density control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, and `3xl`. A padded button and input with the same size have the same height.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
   <ButtonSizeExample client:load />

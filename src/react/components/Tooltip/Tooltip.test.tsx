@@ -50,6 +50,72 @@ describe("Tooltip", () => {
     expect(await screen.findByText("More information")).toBeTruthy();
   });
 
+  it("associates the open tooltip with its trigger as an accessible description", async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <span id="existing-description">Existing details</span>
+        <Tooltip
+          content="More information"
+          trigger={
+            <button aria-describedby="existing-description">Details</button>
+          }
+        />
+      </>,
+    );
+    const trigger = screen.getByRole("button", { name: "Details" });
+    expect(trigger.getAttribute("aria-describedby")).toBe(
+      "existing-description",
+    );
+    await user.tab();
+    const popup = await screen.findByRole("tooltip");
+    expect(trigger.getAttribute("aria-describedby")?.split(" ")).toEqual([
+      "existing-description",
+      popup.id,
+    ]);
+    await user.keyboard("{Escape}");
+    expect(trigger.getAttribute("aria-describedby")).toBe(
+      "existing-description",
+    );
+  });
+
+  it("keeps descriptions synchronized with controlled state and cancelled opening", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(
+      <Tooltip
+        open
+        content="Controlled details"
+        trigger={<button>Details</button>}
+      />,
+    );
+    const trigger = screen.getByRole("button", { name: "Details" });
+    expect(trigger.getAttribute("aria-describedby")).toBe(
+      screen.getByRole("tooltip").id,
+    );
+    rerender(
+      <Tooltip
+        open={false}
+        content="Controlled details"
+        trigger={<button>Details</button>}
+      />,
+    );
+    expect(trigger.getAttribute("aria-describedby")).toBeNull();
+    rerender(
+      <Tooltip
+        key="cancelled-opening"
+        content="Controlled details"
+        trigger={<button>Details</button>}
+        onOpenChange={(_, details) => details.cancel()}
+      />,
+    );
+    await user.tab();
+    expect(
+      screen
+        .getByRole("button", { name: "Details" })
+        .getAttribute("aria-describedby"),
+    ).toBeNull();
+  });
+
   it("colors the popup text and outline in debug mode", () => {
     const style = document.createElement("style");
     style.textContent = readFileSync(

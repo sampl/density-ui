@@ -85,6 +85,24 @@ describe("component index previews", () => {
     expect(html).not.toMatch(/Status|Active|Pending/);
   });
 
+  it("shows document icons before the two List labels without edit subtitles", () => {
+    const Example = indexPreviewOverrides.list;
+    const html = renderToStaticMarkup(<Example />);
+    const items = html.match(/<li\b[\s\S]*?<\/li>/g) ?? [];
+    expect(items).toHaveLength(2);
+    for (const [index, label] of [
+      "Release notes",
+      "Project roadmap",
+    ].entries()) {
+      expect(items[index]).toContain(label);
+      expect(items[index].indexOf("<svg")).toBeGreaterThan(-1);
+      expect(items[index].indexOf("<svg")).toBeLessThan(
+        items[index].indexOf(label),
+      );
+    }
+    expect(html).not.toContain("Edited");
+  });
+
   it("omits punctuation from the Field hint", () => {
     const Example = indexPreviewOverrides.field;
     const html = renderToStaticMarkup(<Example />);

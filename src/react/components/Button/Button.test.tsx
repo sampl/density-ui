@@ -1,9 +1,149 @@
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Button } from "../../index";
+import { Avatar, Button, ButtonGroup, Close } from "../../index";
+import { readFileSync } from "node:fs";
 
 describe("Button", () => {
+  it("removes the fixed text-button height when padding is false", () => {
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "src/react/components/Button/Button.css",
+      "utf8",
+    );
+    document.head.append(style);
+    try {
+      render(<Button padding={false}>Details</Button>);
+      const button = screen.getByRole("button", { name: "Details" });
+      expect(button.getAttribute("data-dn-padding")).toBe("false");
+      expect(getComputedStyle(button).height).toBe("auto");
+      expect(getComputedStyle(button).padding).toBe("0px");
+    } finally {
+      style.remove();
+    }
+  });
+
+  it("shrinks square controls around their unchanged icon and restores standard sizing with padding", () => {
+    const { rerender } = render(
+      <Button square padding={false} aria-label="Details">
+        <svg width="1em" height="1em" />
+      </Button>,
+    );
+    const button = screen.getByRole("button", { name: "Details" });
+    expect(button.style.width).toBe("max-content");
+    expect(button.style.height).toBe("auto");
+    expect(button.querySelector("svg")?.getAttribute("width")).toBe("1em");
+    expect(button.hasAttribute("data-dn-size")).toBe(false);
+    rerender(
+      <Button square padding aria-label="Details" size="lg">
+        <svg width="1em" height="1em" />
+      </Button>,
+    );
+    expect(button.style.width).toBe("var(--dn-size-current-height)");
+    expect(button.style.height).toBe("");
+    expect(button.getAttribute("data-dn-size")).toBe("lg");
+  });
+
+  it("sizes unpadded squares from larger custom content and working spinners", () => {
+    const { rerender } = render(
+      <Button square padding={false} aria-label="Custom action">
+        <svg width="24" height="16" />
+      </Button>,
+    );
+    const button = screen.getByRole("button", { name: "Custom action" });
+    expect(button.style.width).toBe("max-content");
+    expect(button.style.height).toBe("auto");
+    expect(button.style.aspectRatio).toBe("1 / 1");
+    expect(button.querySelector("svg")?.getAttribute("width")).toBe("24");
+    expect(button.querySelector("svg")?.getAttribute("height")).toBe("16");
+    rerender(
+      <Button square padding={false} aria-label="Custom action">
+        <Avatar size="sm" fallback="AB" alt="Alex Brown" />
+      </Button>,
+    );
+    expect(button.querySelector('[data-dn-size="sm"]')).toBeTruthy();
+    expect(button.style.width).toBe("max-content");
+    rerender(
+      <Button square padding={false} working aria-label="Custom action">
+        <svg width="24" height="24" />
+      </Button>,
+    );
+    expect(button.querySelector(".dn-base-ui-spinner")).toBeTruthy();
+    expect(
+      button.querySelector(".dn-base-ui-spinner")?.hasAttribute("data-dn-size"),
+    ).toBe(false);
+    expect(button.style.width).toBe("max-content");
+    expect(button.style.height).toBe("auto");
+  });
+
+  it.each(["mixed-size row", "ButtonGroup"] as const)(
+    "keeps square controls from stretching or shrinking in a %s",
+    (layout) => {
+      const style = document.createElement("style");
+      style.textContent = [
+        "src/react/components/Button/Button.css",
+        "src/react/components/ButtonGroup/ButtonGroup.css",
+      ]
+        .map((path) => readFileSync(path, "utf8"))
+        .join("\n");
+      document.head.append(style);
+      try {
+        const controls = (
+          <>
+            <Close size="2xs" aria-label="Small close" />
+            <Close size="3xl" aria-label="Large close" />
+          </>
+        );
+        render(
+          layout === "ButtonGroup" ? (
+            <ButtonGroup>
+              {controls}
+              <Button>Save</Button>
+            </ButtonGroup>
+          ) : (
+            <div style={{ display: "flex", alignItems: "stretch" }}>
+              {controls}
+            </div>
+          ),
+        );
+        const small = screen.getByRole("button", { name: "Small close" });
+        const large = screen.getByRole("button", { name: "Large close" });
+        expect(getComputedStyle(small.parentElement!).alignItems).toBe(
+          "stretch",
+        );
+        for (const control of [small, large]) {
+          const computed = getComputedStyle(control);
+          expect(computed.alignSelf).toBe("center");
+          expect(computed.flexShrink).toBe("0");
+          expect(computed.aspectRatio).toBe("1 / 1");
+          expect(computed.width).toBe("max-content");
+          expect(computed.height).toBe("auto");
+        }
+      } finally {
+        style.remove();
+      }
+    },
+  );
+
+  it("preserves caller height overrides on unpadded squares", () => {
+    render(
+      <Button
+        square
+        padding={false}
+        aria-label="Custom action"
+        style={{ height: 30, alignSelf: "end" }}
+      >
+        <svg width="24" height="24" />
+      </Button>,
+    );
+    expect(
+      screen.getByRole("button", { name: "Custom action" }).style.height,
+    ).toBe("30px");
+    expect(
+      screen.getByRole("button", { name: "Custom action" }).style.alignSelf,
+    ).toBe("end");
+  });
+
   it("shows a decorative trailing chevron only when requested", () => {
     const { rerender } = render(<Button>Actions</Button>);
     const button = screen.getByRole("button", { name: "Actions" });

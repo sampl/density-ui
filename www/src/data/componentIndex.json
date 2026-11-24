@@ -1419,11 +1419,11 @@
     }
   },
   {
-    "id": "kbd",
-    "name": "Kbd",
+    "id": "keyboard-shortcut",
+    "name": "KeyboardShortcut",
     "category": "General",
-    "status": "planned",
-    "densityDocsUrl": null,
+    "status": "built",
+    "densityDocsUrl": "/docs/components/keyboard-shortcut/",
     "external": {
       "shadcn": "https://ui.shadcn.com/docs/components/kbd",
       "baseUi": null,
@@ -2535,6 +2535,36 @@
     "category": "Status",
     "status": "built",
     "densityDocsUrl": "/docs/components/error-state/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "info-hover",
+    "name": "InfoHover",
+    "category": "Overlays",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/info-hover/",
+    "external": {
+      "shadcn": null,
+      "baseUi": null,
+      "radixPrimitives": null,
+      "radixThemes": null,
+      "mui": null,
+      "antDesign": null
+    }
+  },
+  {
+    "id": "ruler",
+    "name": "Ruler",
+    "category": "Other",
+    "status": "built",
+    "densityDocsUrl": "/docs/components/ruler/",
     "external": {
       "shadcn": null,
       "baseUi": null,

@@ -1,0 +1,5 @@
+/* Annotation quotes keep Content's blockquote anatomy without its centered reading inset. */
+.document-editor-comment-quote {
+  margin-inline: 0;
+  padding-inline: 0;
+}

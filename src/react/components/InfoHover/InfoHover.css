@@ -1,0 +1,16 @@
+.dn-base-ui-info-hover {
+  flex: none;
+  vertical-align: middle;
+}
+
+.dn-base-ui-info-hover .dn-icon-button-content > svg {
+  inline-size: var(--dn-size-current-font);
+  block-size: var(--dn-size-current-font);
+}
+
+:where([data-dn-debug-mode])
+  .dn-base-ui-info-hover
+  .dn-icon-button-content
+  > svg {
+  color: var(--dn-color-debug) !important;
+}

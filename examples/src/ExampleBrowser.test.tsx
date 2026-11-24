@@ -59,6 +59,14 @@ test.each([
 test.each([
   ["election-night", "Election night", "Light", "light"],
   ["stock-trading-tool", "Trading terminal", "Dark", "dark"],
+  ["code-editor-ide", "Code editor (IDE)", "Dark", "dark"],
+  ["employee-directory", "Employee directory", "Light", "light"],
+  ["company-wiki", "Company wiki", "Light", "light"],
+  ["ai-chat-app", "AI chat", "Light", "light"],
+  ["content-dashboard-cms", "Content dashboard (CMS)", "Light", "light"],
+  ["database-administration", "Database administration", "Dark", "dark"],
+  ["kanban-board", "Kanban board", "Dark", "dark"],
+  ["design-editor", "Design editor", "Dark", "dark"],
 ])(
   "opening example=%s loads its assigned appearance",
   (id, title, label, mode) => {
@@ -91,7 +99,7 @@ test("sidebar and picker preserve the URL and selection across reloads and histo
   expect(window.location.hash).toBe("#preview");
   expect(window.history.state).toEqual({ preview: true });
   expect(getPreviewAppearance("Company wiki").dataset).toMatchObject({
-    dnTheme: "density-solarized",
+    dnTheme: "density-modern",
     dnColorMode: "light",
   });
   await chooseOption(
@@ -131,7 +139,7 @@ test("sidebar and picker preserve the URL and selection across reloads and histo
   window.history.back();
   await waitFor(() => {
     expect(getPreviewAppearance("Company wiki").dataset).toMatchObject({
-      dnTheme: "density-solarized",
+      dnTheme: "density-modern",
       dnColorMode: "light",
     });
   });
@@ -160,7 +168,7 @@ test("keeping the same example preserves its appearance overrides", async () => 
   await chooseOption(
     user,
     screen.getByRole("combobox", { name: "Theme" }),
-    "Density Modern",
+    "Acid",
   );
   await chooseOption(
     user,
@@ -174,13 +182,13 @@ test("keeping the same example preserves its appearance overrides", async () => 
   );
   expect(window.location.search).toBe("?example=code-editor-ide");
   expect(getPreviewAppearance("Code editor (IDE)").dataset).toMatchObject({
-    dnTheme: "density-modern",
+    dnTheme: "density-acid",
     dnColorMode: "light",
   });
   act(() => window.dispatchEvent(new PopStateEvent("popstate")));
 
   expect(getPreviewAppearance("Code editor (IDE)").dataset).toMatchObject({
-    dnTheme: "density-modern",
+    dnTheme: "density-acid",
     dnColorMode: "light",
   });
 });
@@ -217,6 +225,8 @@ test("picker groups public and secret examples and shares selection with navigat
     "Design editor",
     "Web browser",
     "Election night",
+    "Document editor",
+    "File browser",
   ]);
   expect(
     within(secretGroup)
@@ -297,7 +307,7 @@ test("preview controls apply the selected theme, color mode, and Density debug m
     name: "Debug",
   });
 
-  expect(preview.getAttribute("data-dn-theme")).toBe("density-one-dark");
+  expect(preview.getAttribute("data-dn-theme")).toBe("density-modern");
   expect(preview.getAttribute("data-dn-color-mode")).toBe("dark");
   expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(false);
 

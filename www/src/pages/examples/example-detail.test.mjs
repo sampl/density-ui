@@ -99,6 +99,17 @@ test("the Kanban board renderer supports both static and interactive previews", 
   );
 });
 
+test("the document editor renderer supports static cards and interactive detail previews", () => {
+  const renderer = readFileSync(
+    new URL("../../components/website/ExampleRenderer.astro", import.meta.url),
+    "utf8",
+  );
+
+  expect(renderer).toMatch(
+    /id === "document-editor" &&\s*\(hydrate \? <DocumentEditorExample client:load \/> : <DocumentEditorExample \/>\)/,
+  );
+});
+
 test("the Planting console detail hydrates the example and credits the rear camera image", () => {
   const page = readFileSync(new URL("./[id].astro", import.meta.url), "utf8");
   const renderer = readFileSync(
@@ -117,4 +128,14 @@ test("the Planting console detail hydrates the example and credits the rear came
   );
   expect(credits).toContain("Drilling Wheat");
   expect(credits).toContain("https://creativecommons.org/licenses/by-sa/2.0/");
+});
+
+test("the file browser renderer supports static cards and interactive detail previews", () => {
+  const renderer = readFileSync(
+    new URL("../../components/website/ExampleRenderer.astro", import.meta.url),
+    "utf8",
+  );
+  expect(renderer).toMatch(
+    /id === "file-browser" &&\s*\(hydrate \? <FileBrowserExample client:load \/> : <FileBrowserExample \/>\)/,
+  );
 });

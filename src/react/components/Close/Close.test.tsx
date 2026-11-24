@@ -2,6 +2,7 @@ import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Close, type CloseProps } from "../../index";
+import { readFileSync } from "node:fs";
 
 describe("Close", () => {
   it("renders a full-radius square close button with a default accessible label", async () => {
@@ -21,7 +22,7 @@ describe("Close", () => {
     expect(close.getAttribute("data-dn-appearance")).toBe("outline");
     expect(close.getAttribute("data-dn-size")).toBe("sm");
     expect(close.style.aspectRatio).toBe("1 / 1");
-    expect(close.style.width).toBe("var(--dn-size-current-height)");
+    expect(close.style.width).toBe("max-content");
     expect(close.getAttribute("data-dn-radius")).toBe("full");
     expect(close.querySelector("svg")).toBeTruthy();
 
@@ -46,7 +47,7 @@ describe("Close", () => {
 
       ["Default close", "Small close", "Large close"].forEach((name) => {
         expect(screen.getByRole("button", { name }).style.width).toBe(
-          "var(--dn-size-current-height)",
+          "max-content",
         );
       });
       expect(
@@ -57,6 +58,37 @@ describe("Close", () => {
       ).toBe("lg");
     },
   );
+
+  it("uses fixed low icon padding without exposing a padding option", () => {
+    expectTypeOf<
+      "padding" extends keyof CloseProps ? true : false
+    >().toEqualTypeOf<false>();
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "src/react/shared/iconButtonContent.css",
+      "utf8",
+    );
+    document.head.append(style);
+    try {
+      const legacyProps = { padding: true, "aria-label": "Dismiss" };
+      render(<Close {...legacyProps} style={{ height: 30 }} />);
+      const close = screen.getByRole("button", { name: "Dismiss" });
+      expect(close.getAttribute("data-dn-padding")).toBe("false");
+      expect(close.style.height).toBe("30px");
+      const content = close.querySelector(".dn-icon-button-content")!;
+      expect(content).toBeTruthy();
+      expect(getComputedStyle(content).display).toBe("grid");
+      expect(getComputedStyle(content).inlineSize).toContain(
+        "--dn-size-current-height",
+      );
+      expect(getComputedStyle(content).inlineSize).toContain(
+        "--dn-size-current-font",
+      );
+      expect(content.querySelector("svg")?.getAttribute("width")).toBe("1em");
+    } finally {
+      style.remove();
+    }
+  });
 
   it("preserves a caller class alongside its local style class", () => {
     render(<Close className="custom-close" />);

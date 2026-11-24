@@ -5,8 +5,10 @@ import CompanyWikiExample from "./apps/CompanyWikiExample";
 import ContentDashboardExample from "./apps/ContentDashboardExample";
 import DatabaseAdminExample from "./apps/DatabaseAdminExample";
 import DesignEditorExample from "./apps/DesignEditorExample";
+import DocumentEditorExample from "./apps/DocumentEditorExample";
 import ElectionNightExample from "./apps/ElectionNightExample";
 import EmployeeDirectoryExample from "./apps/EmployeeDirectoryExample";
+import FileBrowserExample from "./apps/FileBrowserExample";
 import HomeAutomationExample from "./apps/HomeAutomationExample";
 import IdeExample from "./apps/IdeExample";
 import KanbanBoardExample from "./apps/KanbanBoardExample";
@@ -28,8 +30,10 @@ export const publicExampleComponents: Partial<
   "content-dashboard-cms": ContentDashboardExample,
   "database-administration": DatabaseAdminExample,
   "design-editor": DesignEditorExample,
+  "document-editor": DocumentEditorExample,
   "election-night": ElectionNightExample,
   "employee-directory": EmployeeDirectoryExample,
+  "file-browser": FileBrowserExample,
   "home-automation": HomeAutomationExample,
   "kanban-board": KanbanBoardExample,
   "mars-rover": MarsRoverExample,

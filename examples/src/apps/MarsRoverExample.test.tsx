@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-// cspell:ignore Jezero jezero Navcam Hazcam WATSON topbar LMST Mbps MSSS
+// cspell:ignore Jezero jezero Navcam Hazcam WATSON topbar LMST Mbps MSSS unhover
 import "../../../src/react/test/setup";
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
 import MarsRoverExample from "./MarsRoverExample";
@@ -267,3 +267,36 @@ test("obstacle avoidance and speed limit can be edited locally", async () => {
   await user.keyboard("{ArrowUp}");
   expect(speedLimit.value).toBe("0.07");
 });
+
+test.each([
+  [
+    "About science payload",
+    "Sample tube capacity, camera readiness, and ground radar status.",
+  ],
+  [
+    "About rover heading",
+    "Heading shows the rover's direction; pitch and roll show its tilt.",
+  ],
+  [
+    "About power and thermal readings",
+    "Battery charge and voltage, power output, and electronics and ambient temperatures.",
+  ],
+])(
+  "%s explains visible telemetry on hover and keyboard focus",
+  async (label, description) => {
+    const user = userEvent.setup();
+    render(<MarsRoverExample />);
+    const trigger = screen.getByRole("button", { name: label });
+    await user.hover(trigger);
+    expect((await screen.findByRole("tooltip")).textContent).toContain(
+      description,
+    );
+    await user.keyboard("{Escape}");
+    await user.unhover(trigger);
+    await waitFor(() => expect(screen.queryByRole("tooltip")).toBeNull());
+    act(() => trigger.focus());
+    const tooltip = await screen.findByRole("tooltip");
+    expect(tooltip.textContent).toContain(description);
+    expect(trigger.getAttribute("aria-describedby")).toBe(tooltip.id);
+  },
+);

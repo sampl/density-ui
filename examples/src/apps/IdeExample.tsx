@@ -45,18 +45,7 @@ import {
   TriangleAlert,
   UserRound,
 } from "lucide-react";
-import iconLicense from "../assets/ide/LICENSE?url&no-inline";
-import astroIcon from "../assets/ide/astro.svg?url";
-import cssIcon from "../assets/ide/css.svg?url";
-import documentIcon from "../assets/ide/document.svg?url";
-import folderIcon from "../assets/ide/folder-base.svg?url";
-import componentsFolderIcon from "../assets/ide/folder-components.svg?url";
-import sourceFolderIcon from "../assets/ide/folder-src.svg?url";
-import javascriptIcon from "../assets/ide/javascript.svg?url";
-import jsonIcon from "../assets/ide/json.svg?url";
-import markdownIcon from "../assets/ide/markdown.svg?url";
-import reactIcon from "../assets/ide/react.svg?url";
-import typescriptIcon from "../assets/ide/typescript.svg?url";
+import { ExampleFileIcon, exampleFileIconLicense } from "../ExampleFileIcon";
 import { ExampleContextMeter } from "./ExampleContextMeter";
 import { ExampleResizeRail } from "./ExampleResizeRail";
 import { exampleWorkspaceColumns } from "./exampleWorkspaceColumns";
@@ -70,35 +59,6 @@ const editorMinWidthRem = 26;
 const agentMinWidthRem = 14;
 const editorMinHeightRem = 8;
 const terminalMinHeightRem = 6;
-
-const fileIcons: Partial<Record<string, string>> = {
-  astro: astroIcon,
-  css: cssIcon,
-  json: jsonIcon,
-  md: markdownIcon,
-  mjs: javascriptIcon,
-  ts: typescriptIcon,
-  tsx: reactIcon,
-};
-
-const folderIcons: Partial<Record<string, string>> = {
-  components: componentsFolderIcon,
-  src: sourceFolderIcon,
-};
-
-function FileIcon({
-  name,
-  folder = false,
-}: {
-  name: string;
-  folder?: boolean;
-}) {
-  const source = folder
-    ? (folderIcons[name] ?? folderIcon)
-    : (fileIcons[name.split(".").pop() ?? ""] ?? documentIcon);
-
-  return <img src={source} alt="" width={14} height={14} />;
-}
 
 const fileTreeItems = [
   {
@@ -198,7 +158,10 @@ function withFileTreeIcons(items: FileTreeItem[]): TreeItem[] {
     return {
       ...item,
       childrenStart: (
-        <FileIcon name={item.label} folder={Boolean(item.children?.length)} />
+        <ExampleFileIcon
+          name={item.label}
+          folder={Boolean(item.children?.length)}
+        />
       ),
       children: item.children ? withFileTreeIcons(item.children) : undefined,
     };
@@ -489,11 +452,14 @@ const editorTabs = [
   { id: "metrics-dashboard", label: "MetricsDashboard.tsx" },
   { id: "package", label: "package.json" },
   { id: "astro-config", label: "astro.config.mjs" },
-].map((tab) => ({ ...tab, childrenStart: <FileIcon name={tab.label} /> }));
+].map((tab) => ({
+  ...tab,
+  childrenStart: <ExampleFileIcon name={tab.label} />,
+}));
 
 const editorBreadcrumb = ["src", "components", "full-apps"].map((folder) => ({
   label: folder,
-  childrenStart: <FileIcon name={folder} folder />,
+  childrenStart: <ExampleFileIcon name={folder} folder />,
 }));
 
 function renderEditorLine(line: string) {
@@ -662,7 +628,7 @@ export default function IdeExample() {
       padding={false}
       className="example-app-root"
       aria-label="IDE command example"
-      data-file-icon-license={iconLicense}
+      data-file-icon-license={exampleFileIconLicense}
     >
       <View
         layout="grid"
@@ -874,7 +840,9 @@ export default function IdeExample() {
                                 items={changes.map(({ file }) => ({
                                   id: file,
                                   label: file,
-                                  childrenStart: <FileIcon name={file} />,
+                                  childrenStart: (
+                                    <ExampleFileIcon name={file} />
+                                  ),
                                   childrenEnd: (
                                     <Checkbox
                                       aria-label={`${action} ${file}`}

@@ -1,0 +1,70 @@
+.dn-base-ui-ruler {
+  position: relative;
+  box-sizing: border-box;
+  display: block;
+  flex: none;
+  height: var(--dn-size-current-height);
+  color: var(--dn-color-text-current);
+  border-bottom: 1px solid var(--dn-color-border);
+  font-family: var(--dn-font-family-mono);
+  font-size: var(--dn-size-step-down-font);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--dn-size-step-down-line);
+  user-select: none;
+}
+
+.dn-base-ui-ruler[data-orientation="vertical"] {
+  width: var(--dn-size-current-height);
+  height: auto;
+  border-right: 1px solid var(--dn-color-border);
+  border-bottom: none;
+}
+
+.dn-base-ui-ruler > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.dn-base-ui-ruler line {
+  stroke: var(--dn-color-border-strong);
+  stroke-width: 1;
+}
+
+.dn-base-ui-ruler text {
+  fill: currentColor;
+}
+
+.dn-base-ui-ruler[data-orientation="vertical"] text {
+  writing-mode: vertical-rl;
+}
+
+.dn-base-ui-ruler-cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--dn-color-focus);
+  pointer-events: none;
+}
+
+.dn-base-ui-ruler[data-orientation="vertical"] .dn-base-ui-ruler-cursor {
+  right: 0;
+  bottom: auto;
+  left: 0;
+  width: auto;
+  height: 1px;
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-ruler {
+  color: var(--dn-color-debug) !important;
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-ruler line {
+  stroke: var(--dn-color-debug) !important;
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-ruler-cursor {
+  background: var(--dn-color-debug) !important;
+}

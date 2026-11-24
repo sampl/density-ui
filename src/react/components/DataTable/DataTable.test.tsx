@@ -1,4 +1,5 @@
 import * as React from "react";
+import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -26,7 +27,195 @@ const columns = [
 ];
 const getRowId = (row: (typeof rows)[number]) => row.id;
 
+type NestedRow = { id: string; name: string; children?: NestedRow[] };
+const nestedRows: NestedRow[] = [
+  {
+    id: "projects",
+    name: "Projects",
+    children: [
+      { id: "z", name: "Zulu" },
+      {
+        id: "archive",
+        name: "Archive",
+        children: [{ id: "notes", name: "Notes" }],
+      },
+    ],
+  },
+  { id: "brief", name: "Brief" },
+];
+const nestedColumns = [
+  { id: "name", header: "Name", accessor: (row: NestedRow) => row.name },
+];
+const nestedId = (row: NestedRow) => row.id;
+const children = (row: NestedRow) => row.children;
+
+function NestedTable({
+  onOpen = () => {},
+}: {
+  onOpen?: (row: NestedRow) => void;
+}) {
+  const [expandedRowIds, onExpandedRowIdsChange] = React.useState<string[]>([]);
+  const [selectedRowIds, onSelectedRowIdsChange] = React.useState<string[]>([]);
+  return (
+    <DataTable
+      aria-label="Files"
+      rows={nestedRows}
+      columns={nestedColumns}
+      getRowId={nestedId}
+      getSubRows={children}
+      expandedRowIds={expandedRowIds}
+      onExpandedRowIdsChange={onExpandedRowIdsChange}
+      selectedRowIds={selectedRowIds}
+      onSelectedRowIdsChange={onSelectedRowIdsChange}
+      onRowClick={onOpen}
+      pagination="never"
+    />
+  );
+}
+
+it("expands nested rows with keyboard controls and preserves descendant state", async () => {
+  const user = userEvent.setup();
+  const open = vi.fn();
+  render(<NestedTable onOpen={open} />);
+  expect(screen.getByRole("table", { name: "Files" })).toBeTruthy();
+  expect(screen.queryByText("Archive")).toBeNull();
+  const expand = screen.getByRole("button", { name: "Expand row projects" });
+  expand.focus();
+  await user.keyboard("{Enter}");
+  expect(open).not.toHaveBeenCalled();
+  expect(
+    screen
+      .getByRole("button", { name: "Collapse row projects" })
+      .getAttribute("aria-expanded"),
+  ).toBe("true");
+  fireEvent.click(screen.getByRole("button", { name: "Expand row archive" }));
+  fireEvent.click(screen.getByRole("checkbox", { name: "Select row notes" }));
+  fireEvent.click(
+    screen.getByRole("button", { name: "Collapse row projects" }),
+  );
+  expect(screen.queryByText("Notes")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Expand row projects" }));
+  expect(
+    screen
+      .getByRole("checkbox", { name: "Select row notes" })
+      .getAttribute("aria-checked"),
+  ).toBe("true");
+  expect(
+    screen
+      .getByRole("checkbox", { name: "Select row projects" })
+      .getAttribute("aria-checked"),
+  ).toBe("false");
+  expect(screen.queryByRole("button", { name: "Expand row notes" })).toBeNull();
+});
+
+it("sorts siblings within their parents and selects collapsed descendants", () => {
+  render(<NestedTable />);
+  fireEvent.click(screen.getByRole("checkbox", { name: "Select all rows" }));
+  fireEvent.click(screen.getByRole("button", { name: "Expand row projects" }));
+  fireEvent.click(screen.getByRole("button", { name: "Expand row archive" }));
+  expect(
+    screen
+      .getByRole("checkbox", { name: "Select row notes" })
+      .getAttribute("aria-checked"),
+  ).toBe("true");
+  fireEvent.click(screen.getByRole("button", { name: "Name" }));
+  expect(
+    screen
+      .getAllByRole("row")
+      .slice(1)
+      .map((row) => row.textContent),
+  ).toEqual(["Brief", "Projects", "Archive", "Notes", "Zulu"]);
+  fireEvent.click(screen.getByRole("checkbox", { name: "Select all rows" }));
+  expect(
+    screen
+      .getByRole("checkbox", { name: "Select row notes" })
+      .getAttribute("aria-checked"),
+  ).toBe("false");
+});
+
+it("counts expanded rows for pagination and supports a designated hierarchy column", () => {
+  const { rerender } = render(
+    <DataTable
+      rows={nestedRows}
+      columns={[
+        { id: "id", header: "ID", accessor: nestedId },
+        ...nestedColumns,
+      ]}
+      getRowId={nestedId}
+      getSubRows={children}
+      expandedRowIds={["projects", "archive"]}
+      onExpandedRowIdsChange={() => {}}
+      expansionColumnId="name"
+      pageSize={2}
+    />,
+  );
+  expect(screen.getByText("Page 1 of 3")).toBeTruthy();
+  expect(
+    screen.getByRole("button", { name: "Collapse row projects" }).closest("td")
+      ?.textContent,
+  ).toBe("Projects");
+  fireEvent.click(screen.getByRole("button", { name: "Next page" }));
+  expect(screen.getByText("Notes")).toBeTruthy();
+  rerender(
+    <DataTable
+      aria-labelledby="files-heading"
+      rows={nestedRows}
+      columns={nestedColumns}
+      getRowId={nestedId}
+      getSubRows={children}
+      expandedRowIds={[]}
+      onExpandedRowIdsChange={() => {}}
+      pageSize={2}
+    />,
+  );
+  expect(screen.queryByRole("navigation", { name: "Pagination" })).toBeNull();
+  expect(screen.getByRole("table").getAttribute("aria-labelledby")).toBe(
+    "files-heading",
+  );
+});
+
 describe("DataTable", () => {
+  it("centers selection controls while retaining top-aligned ordinary cells", () => {
+    const style = document.createElement("style");
+    style.textContent = [
+      "src/react/components/Checkbox/Checkbox.css",
+      "src/react/components/Table/Table.css",
+      "src/react/components/DataTable/DataTable.css",
+    ]
+      .map((path) => readFileSync(path, "utf8"))
+      .join("\n");
+    document.head.append(style);
+    try {
+      render(
+        <DataTable
+          rows={rows}
+          columns={columns}
+          getRowId={getRowId}
+          selectedRowIds={[]}
+          onSelectedRowIdsChange={vi.fn()}
+        />,
+      );
+      const header = screen.getByRole("checkbox", { name: "Select all rows" });
+      const body = screen.getByRole("checkbox", { name: "Select row a" });
+      for (const control of [header, body]) {
+        const cell = control.closest("th,td")!;
+        expect(getComputedStyle(cell).display).toBe("table-cell");
+        expect(getComputedStyle(cell).verticalAlign).toBe("middle");
+        expect(getComputedStyle(control).display).toBe("grid");
+      }
+      expect(
+        getComputedStyle(screen.getByRole("cell", { name: "Ada" }))
+          .verticalAlign,
+      ).toBe("top");
+      expect(
+        getComputedStyle(screen.getByRole("columnheader", { name: "Name" }))
+          .verticalAlign,
+      ).toBe("top");
+    } finally {
+      style.remove();
+    }
+  });
+
   it("sorts raw values separately from rich cell content", () => {
     render(<DataTable rows={rows} columns={columns} getRowId={getRowId} />);
     fireEvent.click(screen.getByRole("button", { name: "Count" }));

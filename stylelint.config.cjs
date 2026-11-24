@@ -1,4 +1,5 @@
 const componentProperties = {
+  "src/react/components/DataTable/DataTable.css": ["--dn-data-table-row-depth"],
   "src/react/charts/shared/Chart.css": [
     "--dn-base-ui-chart-height",
     "--dn-chart-color",

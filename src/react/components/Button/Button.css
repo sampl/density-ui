@@ -14,7 +14,14 @@
   white-space: nowrap;
 }
 
+/* A preferred aspect ratio cannot prevent flex stretching or shrinking. */
+.dn-base-ui-button[data-dn-button-square] {
+  align-self: center;
+  flex-shrink: 0;
+}
+
 .dn-base-ui-button[data-dn-padding="false"] {
+  height: auto;
   padding: 0;
 }
 

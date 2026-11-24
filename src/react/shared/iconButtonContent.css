@@ -1,0 +1,12 @@
+.dn-icon-button-content {
+  display: grid;
+  place-items: center;
+  flex: none;
+  /* Midpoint between the bare icon and standard target, excluding Button's borders. */
+  inline-size: calc(
+    (var(--dn-size-current-height) + var(--dn-size-current-font) - 2px) / 2
+  );
+  block-size: calc(
+    (var(--dn-size-current-height) + var(--dn-size-current-font) - 2px) / 2
+  );
+}

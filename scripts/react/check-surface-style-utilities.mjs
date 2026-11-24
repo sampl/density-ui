@@ -8,6 +8,8 @@ const sourceDirectory = join(packageDirectory, "src/react");
 // These are anatomy or state treatments, not reusable surface styles.
 const allowedDeclarations = new Set([
   "components/Badge/Badge.css:border",
+  // Keyboard keys use a physical border with a heavier lower edge for key anatomy.
+  "components/KeyboardShortcut/KeyboardShortcut.css:border",
   "components/ButtonGroup/ButtonGroup.css:border-radius",
   "components/Checkbox/Checkbox.css:box-shadow",
   // Content resets native hr borders so its background hairline stays consistent.

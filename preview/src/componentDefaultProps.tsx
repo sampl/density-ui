@@ -96,6 +96,14 @@ export default function getComponentDefaultProps(
 ): Record<string, unknown> {
   const onChange = () => {};
   switch (id) {
+    case "info-hover":
+      return variantProps.popover !== undefined
+        ? {}
+        : { tooltip: "More about this setting" };
+    case "keyboard-shortcut":
+      return { keys: ["mod", "K"] };
+    case "ruler":
+      return { length: 240, unitsPerPixel: 1 };
     case "marquee":
       return {
         children: ["ASTER +1.4%", "NORTH -0.6%", "HELIO +2.1%"].map((item) => (

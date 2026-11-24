@@ -1,6 +1,7 @@
 import * as React from "react";
 import {
   getCoreRowModel,
+  getExpandedRowModel,
   getSortedRowModel,
   useReactTable,
   type ColumnDef,
@@ -17,6 +18,7 @@ import { ScrollArea } from "../ScrollArea/ScrollArea";
 import { Skeleton } from "../Skeleton/Skeleton";
 import { EmptyState, type EmptyStateProps } from "../EmptyState/EmptyState";
 import { ErrorState, type ErrorStateProps } from "../ErrorState/ErrorState";
+import { ChevronRight } from "../../shared/icons/ChevronRight";
 import "../Table/Table.css";
 import "./DataTable.css";
 
@@ -41,6 +43,10 @@ export type DataTableProps<T> = Omit<
   rows: T[];
   columns: DataTableColumn<T>[];
   getRowId: (row: T) => string;
+  getSubRows?: (row: T) => T[] | undefined;
+  expandedRowIds?: string[];
+  onExpandedRowIdsChange?: (ids: string[]) => void;
+  expansionColumnId?: string;
   getRowColor?: (row: T) => DensityColor | undefined;
   isRowActive?: (row: T) => boolean;
   selectedRowIds?: string[];
@@ -56,9 +62,15 @@ export type DataTableProps<T> = Omit<
 };
 
 export function DataTable<T>({
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
   rows,
   columns,
   getRowId,
+  getSubRows,
+  expandedRowIds = [],
+  onExpandedRowIdsChange,
+  expansionColumnId = columns[0]?.id,
   getRowColor,
   isRowActive,
   selectedRowIds = [],
@@ -107,28 +119,35 @@ export function DataTable<T>({
     data: rows,
     columns: definitions,
     getRowId,
-    state: { sorting },
+    getSubRows,
+    state: {
+      sorting,
+      expanded: Object.fromEntries(expandedRowIds.map((id) => [id, true])),
+    },
+    autoResetExpanded: false,
     onSortingChange: setSorting,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
+    getExpandedRowModel: getExpandedRowModel(),
   });
+  const sortedRows = table.getRowModel().rows;
+  const suppliedRows = table.getCoreRowModel().flatRows;
   const validPageSize =
     pageSize === undefined
       ? undefined
       : Math.max(1, Math.floor(Number.isFinite(pageSize) ? pageSize : 1));
   const measuredCapacity = scroll ? capacity : undefined;
   const showPagination =
-    rows.length > 0 &&
+    sortedRows.length > 0 &&
     (pagination === "always" ||
       (pagination === "auto" &&
-        rows.length >
+        sortedRows.length >
           (validPageSize ?? measuredCapacity?.withoutFooter ?? 25)));
   const effectivePageSize = validPageSize ?? measuredCapacity?.withFooter ?? 25;
   const totalPages = showPagination
-    ? Math.max(1, Math.ceil(rows.length / effectivePageSize))
+    ? Math.max(1, Math.ceil(sortedRows.length / effectivePageSize))
     : 1;
   const currentPage = Math.min(page, totalPages);
-  const sortedRows = table.getRowModel().rows;
   const visibleRows = showPagination
     ? sortedRows.slice(
         (currentPage - 1) * effectivePageSize,
@@ -137,8 +156,9 @@ export function DataTable<T>({
     : sortedRows;
   const selected = new Set(selectedRowIds);
   const allSelected =
-    rows.length > 0 && rows.every((row) => selected.has(getRowId(row)));
-  const someSelected = rows.some((row) => selected.has(getRowId(row)));
+    suppliedRows.length > 0 &&
+    suppliedRows.every((row) => selected.has(row.id));
+  const someSelected = suppliedRows.some((row) => selected.has(row.id));
   const selectionEnabled = !!onSelectedRowIdsChange;
   const toggleRow = (id: string) =>
     onSelectedRowIdsChange?.(
@@ -148,7 +168,7 @@ export function DataTable<T>({
     );
   const toggleAll = () => {
     if (loading || rows.length === 0) return;
-    const suppliedIds = new Set(rows.map(getRowId));
+    const suppliedIds = new Set(suppliedRows.map((row) => row.id));
     onSelectedRowIdsChange?.(
       allSelected
         ? selectedRowIds.filter((id) => !suppliedIds.has(id))
@@ -194,7 +214,7 @@ export function DataTable<T>({
     if (footerRef.current) observer?.observe(footerRef.current);
     return () => observer?.disconnect();
   }, [
-    rows.length,
+    sortedRows.length,
     columns,
     size,
     cellPadding,
@@ -211,6 +231,8 @@ export function DataTable<T>({
       <table
         ref={tableRef}
         className="dn-base-ui-table"
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
         aria-busy={loading || undefined}
         data-dn-size={size}
         data-dn-emphasis={emphasis}
@@ -362,7 +384,50 @@ export function DataTable<T>({
                       key={column.id}
                       data-dn-color={column.color?.(row.original)}
                     >
-                      <div className="dn-base-ui-data-table-cell">
+                      <div
+                        className="dn-base-ui-data-table-cell"
+                        data-dn-hierarchy={
+                          getSubRows && column.id === expansionColumnId
+                            ? ""
+                            : undefined
+                        }
+                        style={
+                          getSubRows && column.id === expansionColumnId
+                            ? ({
+                                "--dn-data-table-row-depth": row.depth,
+                              } as React.CSSProperties)
+                            : undefined
+                        }
+                      >
+                        {getSubRows &&
+                          column.id === expansionColumnId &&
+                          (row.getCanExpand() ? (
+                            <Button
+                              appearance="ghost"
+                              emphasis="secondary"
+                              square
+                              className="dn-base-ui-data-table-disclosure"
+                              aria-label={`${row.getIsExpanded() ? "Collapse" : "Expand"} row ${row.id}`}
+                              aria-expanded={row.getIsExpanded()}
+                              disabled={!onExpandedRowIdsChange}
+                              onClick={() =>
+                                onExpandedRowIdsChange?.(
+                                  row.getIsExpanded()
+                                    ? expandedRowIds.filter(
+                                        (id) => id !== row.id,
+                                      )
+                                    : [...expandedRowIds, row.id],
+                                )
+                              }
+                            >
+                              <ChevronRight className="dn-indicator-sm dn-supporting-icon" />
+                            </Button>
+                          ) : (
+                            <span
+                              className="dn-base-ui-data-table-disclosure-spacer"
+                              aria-hidden="true"
+                            />
+                          ))}
                         {column.cell
                           ? column.cell(row.original)
                           : String(column.accessor?.(row.original) ?? "")}

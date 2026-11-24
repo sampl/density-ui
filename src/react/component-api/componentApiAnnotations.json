@@ -1,6 +1,14 @@
 {
   "Button": {
     "props": {
+      "padding": {
+        "description": "Uses the standard padded control footprint by default. False removes the inset and fixed minimum height; square buttons shrink to an icon-sized target.",
+        "defaultValue": "true",
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-padding"
+        }
+      },
       "appearance": {
         "description": "Chooses filled, outline, or ghost styling independently of emphasis and color.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
@@ -33,7 +41,7 @@
         "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
       },
       "square": {
-        "description": "Makes the button square using the current Density control height.",
+        "description": "Makes the button square. Padded buttons use the current Density control height; unpadded buttons use a compact icon-sized footprint.",
         "renderedAs": {
           "kind": "style",
           "name": "aspect-ratio, padding, width"
@@ -1320,6 +1328,10 @@
   },
   "Slider": {
     "props": {
+      "emphasis": {
+        "description": "Sets thumb and fill presentation. Omit or use primary for the accent, secondary for the secondary control background, or tertiary for the strong border color. The neutral rail remains unchanged.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
       "radius": {
         "description": "Sets thumb rounding and proportionally scales track rounding; defaults to medium.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
@@ -1626,6 +1638,13 @@
   },
   "Toggle": {
     "props": {
+      "square": {
+        "description": "Makes the toggle square. Padded toggles use the current Density control height; unpadded toggles fit their content without changing corner radius.",
+        "renderedAs": {
+          "kind": "style",
+          "name": "aspect-ratio, padding, width"
+        }
+      },
       "appearance": {
         "description": "Chooses filled, outline, or ghost styling independently of emphasis.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
@@ -2339,7 +2358,7 @@
         "description": "Marks the row for the original record currently being viewed. Current row state is independent of checkbox selection."
       },
       "selectedRowIds": {
-        "description": "Caller-owned selected IDs. Selection persists across sorting and pagination; the header checkbox selects all supplied rows across pages."
+        "description": "Caller-owned selected IDs. Selection persists across sorting and pagination; the header checkbox selects all supplied rows across pages. Nested rows select independently; the header includes collapsed descendants."
       },
       "onSelectedRowIdsChange": {
         "description": "Enables leading selection checkboxes and reports the next selected IDs. The caller owns counts, bulk actions, and unloaded server records."
@@ -2354,11 +2373,14 @@
         "description": "Overrides automatic fixed-height row fitting. The default is 25 rows when the viewport cannot be measured or internal scrolling is disabled."
       },
       "pagination": {
-        "description": "Auto shows pagination when rows need more than one page. Use always to show controls for a single nonempty page or never to display all rows."
+        "description": "Auto shows pagination when rows need more than one page. Use always to show controls for a single nonempty page or never to display all rows. Nested tables count visible expanded rows, so a branch can span pages."
       },
       "scroll": {
         "description": "Uses a dedicated scroll area with sticky column headers and pagination below the viewport. Set false to scroll headers, rows, and pagination together in a surrounding container.",
-        "renderedAs": { "kind": "attribute", "name": "data-dn-table-scroll" }
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-table-scroll"
+        }
       },
       "loading": {
         "description": "Keeps table headers and row structure while rendering Skeleton cells, hiding row dividers, and announcing loading. Error takes priority."
@@ -2368,6 +2390,18 @@
       },
       "emptyState": {
         "description": "Customizes the shared EmptyState shown when the supplied rows are empty."
+      },
+      "getSubRows": {
+        "description": "Returns child records for nested rows. Row IDs must be globally unique throughout the supplied hierarchy; siblings sort within their parent."
+      },
+      "expandedRowIds": {
+        "description": "Caller-owned expanded branch IDs. Collapsing a parent retains descendant expansion and selection."
+      },
+      "onExpandedRowIdsChange": {
+        "description": "Reports the next expanded branch IDs from disclosure controls without activating or selecting the row."
+      },
+      "expansionColumnId": {
+        "description": "Chooses the column containing table-owned indentation and disclosure controls. Defaults to the first data column when child records are supplied."
       }
     },
     "relatedComponents": [
@@ -2382,6 +2416,111 @@
       {
         "component": "EmptyState",
         "description": "Provides the standalone empty presentation used for empty datasets."
+      }
+    ]
+  },
+  "KeyboardShortcut": {
+    "props": {
+      "keys": {
+        "description": "Ordered key names displayed together in one box. Keys have a small visual gap; Windows names use plus signs. Use mod for Command or Ctrl. Other strings render literally; an empty array renders nothing."
+      },
+      "platform": {
+        "description": "Automatically detects the client platform after hydration, or fixes labels to Mac or Windows. Automatic server output uses Windows labels."
+      },
+      "size": {
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-size"
+        }
+      },
+      "emphasis": {
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-emphasis"
+        }
+      }
+    }
+  },
+  "InfoHover": {
+    "props": {
+      "padding": {
+        "description": "Controls the tooltip or popover content inset. Trigger padding is fixed."
+      },
+      "hoverDelay": {
+        "description": "Delay in milliseconds before the tooltip opens on hover. Defaults to 0 for immediate information.",
+        "defaultValue": "0"
+      },
+      "tooltip": {
+        "description": "Brief non-interactive content shown on hover or focus. Mutually exclusive with popover."
+      },
+      "popover": {
+        "description": "Rich content shown on click or keyboard activation. Mutually exclusive with tooltip."
+      },
+      "size": {
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-size"
+        }
+      },
+      "emphasis": {
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-emphasis"
+        }
+      }
+    },
+    "relatedComponents": [
+      {
+        "component": "Tooltip",
+        "description": "Adds brief hover or focus content to a caller-owned trigger."
+      },
+      {
+        "component": "Popover",
+        "description": "Adds rich popup content to a caller-owned trigger."
+      }
+    ]
+  },
+  "Ruler": {
+    "props": {
+      "length": {
+        "description": "Visible ruler length in CSS pixels."
+      },
+      "unitsPerPixel": {
+        "description": "Document units represented by one CSS pixel. Must be finite and positive."
+      },
+      "start": {
+        "description": "Document value at the ruler’s left or top edge."
+      },
+      "cursor": {
+        "description": "Controlled document-coordinate cursor marker. Omit or pass null to hide it."
+      },
+      "onCursorChange": {
+        "description": "Reports pointer position in ruler units, or null on pointer leave."
+      },
+      "size": {
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-size"
+        }
+      },
+      "emphasis": {
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-emphasis"
+        }
+      },
+      "depth": {
+        "description": "Paints an absolute themed surface from -2 to 2. Omit to leave the surrounding surface visible.",
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-depth"
+        }
+      }
+    },
+    "relatedComponents": [
+      {
+        "component": "MapScale",
+        "description": "Shows a compact ground-distance scale bar for maps rather than document coordinates."
       }
     ]
   }

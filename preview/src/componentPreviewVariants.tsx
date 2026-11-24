@@ -26,6 +26,13 @@ import ToggleEmphasisExample from "../../www/src/components/examples/components/
 import InheritedEmphasisScopeExample from "../../www/src/components/examples/styles/InheritedEmphasisScopeExample";
 import { coloredActivityCells } from "../../www/src/components/examples/components/heatmap/HeatmapExample";
 
+import InfoHoverExample from "../../www/src/components/examples/components/info-hover/InfoHoverExample";
+import InfoHoverPopoverExample from "../../www/src/components/examples/components/info-hover/InfoHoverPopoverExample";
+import RulerCanvasExample from "../../www/src/components/examples/components/ruler/RulerCanvasExample";
+
+import ButtonPaddingExample from "../../www/src/components/examples/components/button/ButtonPaddingExample";
+import InfoHoverOverlayPaddingExample from "../../www/src/components/examples/components/info-hover/InfoHoverOverlayPaddingExample";
+
 type DocumentedProp = {
   name: string;
   values: Array<boolean | number | string>;
@@ -325,6 +332,135 @@ export function getComponentPreviewVariantRows(
     ...getCollectionPreviewScenarios(id),
     ...getComponentPreviewScenarios(id),
   ];
+  if (id === "button")
+    rows.push({
+      label: "Padding and footprint",
+      values: [],
+      content: <ButtonPaddingExample />,
+      demonstrates: ["padding"],
+    });
+  if (id === "button")
+    rows.push({
+      label: "square",
+      values: [
+        {
+          label: "false",
+          props: {
+            square: false,
+            children: leadingIcon,
+            "aria-label": "Add item",
+          },
+        },
+        {
+          label: "true",
+          props: {
+            square: true,
+            children: leadingIcon,
+            "aria-label": "Add item",
+          },
+        },
+      ],
+    });
+  if (id === "info-hover")
+    rows.push({
+      label: "Overlay padding",
+      values: [],
+      content: <InfoHoverOverlayPaddingExample />,
+      demonstrates: ["padding"],
+    });
+  if (id === "info-hover")
+    rows.push(
+      {
+        label: "Tooltip interaction",
+        values: [],
+        content: <InfoHoverExample />,
+      },
+      {
+        label: "Popover interaction",
+        values: [],
+        content: <InfoHoverPopoverExample />,
+      },
+      {
+        label: "hoverDelay",
+        values: [
+          { label: "0 ms", props: { hoverDelay: 0 } },
+          { label: "600 ms", props: { hoverDelay: 600 } },
+          { label: "1200 ms", props: { hoverDelay: 1200 } },
+        ],
+      },
+      {
+        label: "Content",
+        values: [
+          {
+            label: "Rich popover",
+            props: {
+              popover: (
+                <View padding={false} gap="md">
+                  <Text>More information about this setting</Text>
+                  <Button
+                    nativeButton={false}
+                    render={<a href="/docs/components/info-hover/" />}
+                  >
+                    Read the docs
+                  </Button>
+                </View>
+              ),
+            },
+          },
+        ],
+      },
+    );
+  if (id === "keyboard-shortcut")
+    rows.push({
+      label: "keys",
+      values: [
+        { label: "Single key", props: { keys: ["F12"] } },
+        {
+          label: "Literal shortcut",
+          props: { keys: ["⌘K"], "aria-label": "Command K" },
+        },
+        { label: "Shortcut", props: { keys: ["mod", "shift", "P"] } },
+        { label: "Navigation", props: { keys: ["alt", "arrowLeft"] } },
+      ],
+    });
+  if (id === "ruler")
+    rows.push(
+      {
+        label: "Document canvas",
+        values: [],
+        content: <RulerCanvasExample />,
+        demonstrates: ["cursor", "onCursorChange"],
+      },
+      {
+        label: "Scale",
+        values: [
+          { label: "Fractional units", props: { unitsPerPixel: 0.5 } },
+          { label: "Zoomed out", props: { unitsPerPixel: 4 } },
+        ],
+      },
+      {
+        label: "Origin",
+        values: [{ label: "Negative start", props: { start: -50 } }],
+      },
+      {
+        label: "Length",
+        values: [{ label: "160 px", props: { length: 160 } }],
+      },
+      {
+        label: "Labels",
+        values: [
+          {
+            label: "Centimeters",
+            props: {
+              unit: "cm",
+              label: "Document scale",
+              formatValue: (value: number) => value.toFixed(1),
+            },
+          },
+        ],
+        demonstrates: ["formatValue"],
+      },
+    );
   if (id === "command")
     rows.push(
       {

@@ -1492,6 +1492,20 @@ describe("Gallery", () => {
     );
   });
 
+  it("compares square Button shapes with the same icon-only content", () => {
+    window.location.hash = "#button";
+    render(<Gallery />);
+    const buttons = within(screen.getByLabelText("square")).getAllByRole(
+      "button",
+      { name: "Add item" },
+    );
+    expect(buttons).toHaveLength(2);
+    for (const button of buttons) {
+      expect(button.textContent).toBe("");
+      expect(button.querySelector("svg")).toBeTruthy();
+    }
+  });
+
   it("uses Button copy in Button examples", () => {
     window.location.hash = "#button";
     render(<Gallery />);

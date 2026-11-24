@@ -13,6 +13,7 @@ import {
   Field,
   Heading,
   Indicator,
+  InfoHover,
   MapCompass,
   MapLocationDot,
   MapMarker,
@@ -560,7 +561,23 @@ function SciencePayload() {
       >
         <Heading
           padding={false}
-          title="Science payload"
+          title={
+            <View
+              orientation="horizontal"
+              align="center"
+              gap="xs"
+              padding={false}
+              width="auto"
+            >
+              <Text>Science payload</Text>
+              <InfoHover
+                aria-label="About science payload"
+                tooltip="Sample tube capacity, camera readiness, and ground radar status."
+                emphasis="secondary"
+                size="xs"
+              />
+            </View>
+          }
           childrenStart={<FlaskConical size={15} />}
         />
         <ScrollArea
@@ -719,7 +736,25 @@ export default function MarsRoverExample() {
                   padding
                 >
                   <View padding={false} gap="xs">
-                    <Stat size="xs" fontFamily="mono" value="HDG 072.4° ENE" />
+                    <View
+                      orientation="horizontal"
+                      align="center"
+                      gap="xs"
+                      padding={false}
+                      width="auto"
+                    >
+                      <Stat
+                        size="xs"
+                        fontFamily="mono"
+                        value="HDG 072.4° ENE"
+                      />
+                      <InfoHover
+                        aria-label="About rover heading"
+                        tooltip="Heading shows the rover's direction; pitch and roll show its tilt."
+                        emphasis="secondary"
+                        size="xs"
+                      />
+                    </View>
                     <Stat
                       size="xs"
                       fontFamily="mono"
@@ -873,7 +908,23 @@ export default function MarsRoverExample() {
           <View border="none" depth={0} gap="sm">
             <Heading
               padding={false}
-              title="Power & thermal"
+              title={
+                <View
+                  orientation="horizontal"
+                  align="center"
+                  gap="xs"
+                  padding={false}
+                  width="auto"
+                >
+                  <Text>Power &amp; thermal</Text>
+                  <InfoHover
+                    aria-label="About power and thermal readings"
+                    tooltip="Battery charge and voltage, power output, and electronics and ambient temperatures."
+                    emphasis="secondary"
+                    size="xs"
+                  />
+                </View>
+              }
               childrenStart={<BatteryCharging size={15} />}
             />
             <View orientation="horizontal" padding={false} justify="between">
