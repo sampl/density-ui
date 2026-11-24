@@ -32,7 +32,7 @@ Badge renders short status text with its component-local badge styling.
 
 <DocsTabs>
 <Fragment slot="documentation">
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <BadgeExample client:load />
 </InteractiveExampleWrapper>
 
@@ -42,7 +42,7 @@ Badge renders short status text with its component-local badge styling.
 
 Use a status color for outcomes or a named hue for categories. Choose the treatment with `appearance` and its weight with `emphasis`. The grid compares several combinations for each shared Density color.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <BadgeColorExample client:load />
 </InteractiveExampleWrapper>
 
@@ -52,7 +52,7 @@ Use a status color for outcomes or a named hue for categories. Choose the treatm
 
 Use `childrenStart` for a leading icon and `childrenEnd` for a trailing icon. Use either slot, both, or neither. Slot SVG icons scale with the badge. In filled and colored badges, they match the label color. Neutral outline and ghost badges use the step-down text color. Badge controls the gap around slot content; non-SVG content keeps its own sizing. Hide decorative icons from assistive technology when the text already conveys their meaning.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <BadgeContentExample client:load />
 </InteractiveExampleWrapper>
 
@@ -62,7 +62,7 @@ Use `childrenStart` for a leading icon and `childrenEnd` for a trailing icon. Us
 
 A single occupied slot without main children makes a compact circular badge. Supply an accessible name for the badge and hide its decorative SVG. Badges with both slots occupied or a dismiss control keep their normal pill layout.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <BadgeIconOnlyExample client:load />
 </InteractiveExampleWrapper>
 
@@ -72,7 +72,7 @@ A single occupied slot without main children makes a compact circular badge. Sup
 
 Inside a reveal host such as a List row, set `hoverVisibility="hover"` to show a badge while its host is hovered or contains keyboard focus. Use `not-hover` for the inverse; `always` is the default.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <BadgeHoverVisibilityExample client:load />
 </InteractiveExampleWrapper>
 
@@ -82,7 +82,7 @@ Inside a reveal host such as a List row, set `hoverVisibility="hover"` to show a
 
 Set `dismissable` to show a Close control. Handle `onDismiss` to remove the badge from its owner.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <BadgeDismissableExample client:load />
 </InteractiveExampleWrapper>
 
@@ -92,7 +92,7 @@ Set `dismissable` to show a Close control. Handle `onDismiss` to remove the badg
 
 Choose a filled, outline, or ghost appearance and set emphasis to control the badge’s weight.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <BadgeEmphasisExample client:load />
 </InteractiveExampleWrapper>
 
@@ -100,7 +100,7 @@ Choose a filled, outline, or ghost appearance and set emphasis to control the ba
 
 ## Size
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <BadgeSizeExample client:load />
 </InteractiveExampleWrapper>
 

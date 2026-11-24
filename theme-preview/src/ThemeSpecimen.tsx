@@ -45,7 +45,6 @@ const services = [
 export function ThemeSpecimen(
   props: Pick<ComponentPropsWithRef<typeof Window>, "ref"> & {
     "data-dn-theme"?: string;
-    "data-dn-color-mode"?: "light" | "dark";
     "data-dn-debug-mode"?: string;
   },
 ) {

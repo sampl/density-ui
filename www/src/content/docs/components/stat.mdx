@@ -37,7 +37,7 @@ Stat is a utility component for metrics-first text. It renders label/value pairs
 Use `label` and `unit` to keep metric text in the correct DOM order:
 `label` first, value second, and unit last.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <StatExample client:load />
 </InteractiveExampleWrapper>
 
@@ -49,7 +49,7 @@ Use `label` and `unit` to keep metric text in the correct DOM order:
 
 Set `animate` with a numeric `value` to count up from zero over 0.75 seconds when the Stat mounts. Change `animationKey` to replay an enabled animation. Value updates alone render immediately. Numeric values are rounded to integers; formatted string values remain static.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <StatAnimateExample client:load />
 </InteractiveExampleWrapper>
 
@@ -57,7 +57,7 @@ Set `animate` with a numeric `value` to count up from zero over 0.75 seconds whe
 
 ## Orientation
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <StatOrientationExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={statOrientationExampleCode} />
@@ -66,7 +66,7 @@ Set `animate` with a numeric `value` to count up from zero over 0.75 seconds whe
 
 Vertical Stats keep labels compact while their value and unit use each supported Density size.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <StatVerticalSizeExample client:load />
 </InteractiveExampleWrapper>
 
@@ -74,14 +74,14 @@ Vertical Stats keep labels compact while their value and unit use each supported
 
 ## Unit
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <StatUnitExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={statUnitExampleCode} />
 
 ## Color
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <StatColorExample client:load />
 </InteractiveExampleWrapper>
 
@@ -91,7 +91,7 @@ Vertical Stats keep labels compact while their value and unit use each supported
 
 Stat values use tabular digits in the theme's default font. Set `fontFamily="mono"` for the theme's monospace font or `fontFamily="default"` to select the default explicitly. An explicit font family takes precedence over the `monospace` prop.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <StatMonospaceExample client:load />
 </InteractiveExampleWrapper>
 
@@ -99,7 +99,7 @@ Stat values use tabular digits in the theme's default font. Set `fontFamily="mon
 
 ## Emphasis
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <StatEmphasisExample client:load />
 </InteractiveExampleWrapper>
 
@@ -107,7 +107,7 @@ Stat values use tabular digits in the theme's default font. Set `fontFamily="mon
 
 ## Size
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <StatSizeExample client:load />
 </InteractiveExampleWrapper>
 

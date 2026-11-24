@@ -34,7 +34,7 @@ Provide a visible `label`, `aria-label`, or `aria-labelledby`. Base UI supplies 
 
 <DocsTabs>
 <Fragment slot="documentation">
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterLinearExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={meterLinearExampleCode} />
@@ -43,7 +43,7 @@ Provide a visible `label`, `aria-label`, or `aria-labelledby`. Base UI supplies 
 
 Horizontal follows text direction. Vertical fills from bottom to top; supply a definite height.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterLinearOrientationExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={meterLinearOrientationExampleCode} />
@@ -52,7 +52,7 @@ Horizontal follows text direction. Vertical fills from bottom to top; supply a d
 
 Omit `segments` for a continuous track. A positive integer creates equal blocks; the final block fills proportionally.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterLinearSegmentsExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={meterLinearSegmentsExampleCode} />
@@ -63,7 +63,7 @@ Values are hidden by default. Enable `showValue` to display the reading. `valueT
 
 Overflow is allowed: fill stops at the maximum, while text preserves the actual reading, such as 120%. The accessible numeric reading stays bounded at the maximum; accessible value text communicates the actual amount. Number-formatting options format the actual amount rather than the capped fill.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterLinearValueExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={meterLinearValueExampleCode} />
@@ -76,7 +76,7 @@ Overflowing totals scale all categories proportionally into a full track. Negati
 
 Compose a caller-owned Legend, as below, and connect it with `aria-describedby`. This example stacks its entries vertically. Text labels and amounts keep the breakdown readable without color; MeterLinear does not generate a legend.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterLinearItemsExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={meterLinearItemsExampleCode} />
@@ -85,7 +85,7 @@ Compose a caller-owned Legend, as below, and connect it with `aria-describedby`.
 
 The horizontal fill follows the surrounding text direction, including right-to-left layouts.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterLinearDirectionExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={meterLinearDirectionExampleCode} />
@@ -94,7 +94,7 @@ The horizontal fill follows the surrounding text direction, including right-to-l
 
 Set `color` on a scalar reading to a shared Density color or a chart palette color. Omit it to retain the current emphasis foreground. Stacked quantities use their per-item colors instead.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterLinearColorExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={meterLinearColorExampleCode} />
@@ -105,7 +105,7 @@ Set `emphasis` to `primary`, `secondary`, or `tertiary` to set the meter’s vis
 
 Emphasis follows Density scopes unless set explicitly.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterLinearEmphasisExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={meterLinearEmphasisExampleCode} />
@@ -114,7 +114,7 @@ Emphasis follows Density scopes unless set explicitly.
 
 Size controls track thickness. Larger sizes make the fill more prominent. It does not set a vertical meter’s height.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterLinearSizeExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={meterLinearSizeExampleCode} />

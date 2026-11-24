@@ -28,7 +28,7 @@ Hover over a message or Tab to one of its actions to reveal the timestamp and ac
 
 <DocsTabs>
 <Fragment slot="documentation">
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ChatMessageExample client:load />
 </InteractiveExampleWrapper>
 
@@ -38,7 +38,7 @@ Hover over a message or Tab to one of its actions to reveal the timestamp and ac
 
 Use `author` to distinguish the human message from the agent message.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ChatMessageAuthorExample client:load />
 </InteractiveExampleWrapper>
 
@@ -48,7 +48,7 @@ Use `author` to distinguish the human message from the agent message.
 
 Set `animate` on an agent message with string content to reveal comma-separated text parts in sequence when the message mounts. Change `animationKey` to replay an enabled animation. Content updates alone render immediately. User messages and non-string content remain static.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ChatMessageAnimateExample client:load />
 </InteractiveExampleWrapper>
 
@@ -58,7 +58,7 @@ Set `animate` on an agent message with string content to reveal comma-separated 
 
 Padding applies only to user bubbles. User messages use size-derived padding by default; use `padding={false}` for a flush bubble. Agent messages remain without padding.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ChatMessagePaddingExample client:load />
 </InteractiveExampleWrapper>
 
@@ -68,7 +68,7 @@ Padding applies only to user bubbles. User messages use size-derived padding by 
 
 ChatMessage inherits the surrounding size when `size` is omitted. Its body text matches that scope, so `sm` messages use `sm` body text. Optional time and actions remain smaller.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ChatMessageSizeExample client:load />
 </InteractiveExampleWrapper>
 

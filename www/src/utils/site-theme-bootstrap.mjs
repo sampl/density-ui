@@ -25,7 +25,7 @@
           : "light"
         : preference;
     window.document.documentElement.dataset.siteColorMode = mode;
-    if (shell) shell.dataset.dnColorMode = mode;
+    if (shell) shell.dataset.dnTheme = `density-modern-${mode}`;
   }
 
   applyMode();

@@ -31,7 +31,7 @@ DropdownMenu opens actions and navigation from a consumer-owned trigger. Base UI
 <DocsTabs>
 <Fragment slot="documentation">
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <DropdownMenuExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={dropdownMenuExampleCode} />
@@ -48,7 +48,7 @@ Rows accept `childrenStart` and `childrenEnd` for icons, shortcuts, or other pre
 
 [ContextMenu](/docs/components/context-menu/) and [Command](/docs/components/command/) use the same slot names and compact row styling. Their interaction behavior remains separate.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <DropdownMenuItemsExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={dropdownMenuItemsExampleCode} />
@@ -57,7 +57,7 @@ Rows accept `childrenStart` and `childrenEnd` for icons, shortcuts, or other pre
 
 The parent size applies to all rows, separators, and nested menus. Portals do not inherit a trigger ancestor’s size scope; pass `size` explicitly when needed.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <DropdownMenuSizeExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={dropdownMenuSizeExampleCode} />
@@ -66,7 +66,7 @@ The parent size applies to all rows, separators, and nested menus. Portals do no
 
 Padding is enabled by default and applies to nested menus too.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <DropdownMenuPaddingExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={dropdownMenuPaddingExampleCode} />
@@ -75,7 +75,7 @@ Padding is enabled by default and applies to nested menus too.
 
 Depth defaults to `0` and applies to every menu surface.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <DropdownMenuDepthExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={dropdownMenuDepthExampleCode} />
@@ -84,7 +84,7 @@ Depth defaults to `0` and applies to every menu surface.
 
 Choose a physical or logical side. Base UI can adjust placement to fit the viewport.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <DropdownMenuSideExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={dropdownMenuSideExampleCode} />
@@ -93,7 +93,7 @@ Choose a physical or logical side. Base UI can adjust placement to fit the viewp
 
 Alignment defaults to `start` along the chosen side.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <DropdownMenuAlignExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={dropdownMenuAlignExampleCode} />
@@ -102,7 +102,7 @@ Alignment defaults to `start` along the chosen side.
 
 Use `sideOffset` for the distance from the trigger and `alignOffset` for a shift along its edge. Both default to zero.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <DropdownMenuOffsetsExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={dropdownMenuOffsetsExampleCode} />

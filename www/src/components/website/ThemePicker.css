@@ -39,3 +39,27 @@
     overflow-x: auto;
   }
 }
+
+.theme-picker__group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.theme-picker__group-label {
+  padding: 8px 4px 4px;
+  color: var(--muted);
+  font-size: var(--text-size-sm);
+}
+
+@media (max-width: 759px) {
+  .theme-picker__group {
+    flex-direction: row;
+    align-items: center;
+    flex: 0 0 auto;
+  }
+
+  .theme-picker__group-label {
+    padding: 4px;
+  }
+}

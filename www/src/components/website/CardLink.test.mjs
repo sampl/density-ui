@@ -31,9 +31,9 @@ test("hovering anywhere on a full-app card reveals its preview overlay", () => {
   );
 });
 
-test("full-app thumbnails use the example's theme and color mode", () => {
+test("full-app thumbnails use the example's palette", () => {
   expect(card).toMatch(
-    /<InteractiveExampleWrapper\b[^>]*\btheme=\{example\.defaultTheme\.themeId\}[^>]*\bcolorMode=\{example\.defaultTheme\.colorMode\}/,
+    /<InteractiveExampleWrapper\b[^>]*\btheme=\{example\.defaultTheme\}/,
   );
 });
 

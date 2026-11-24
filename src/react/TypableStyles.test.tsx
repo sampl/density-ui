@@ -13,7 +13,9 @@ const darkFilledTreatmentCases = [
 beforeAll(() => {
   const style = document.createElement("style");
   style.textContent = [
-    readFileSync("src/theme/themes/density-modern.css", "utf8"),
+    ...["light", "dark"].map((mode) =>
+      readFileSync(`src/theme/themes/density-modern-${mode}.css`, "utf8"),
+    ),
     readFileSync("src/core/styles/typable.css", "utf8"),
   ].join("\n");
   document.head.append(style);
@@ -134,10 +136,10 @@ describe("typable styles", () => {
 
   it("uses a transparent border for dark primary inputs", () => {
     const themeCss = readFileSync(
-      "src/theme/themes/density-modern.css",
+      "src/theme/themes/density-modern-dark.css",
       "utf8",
     );
-    const darkTheme = themeCss.split(':where([data-dn-color-mode="dark"])')[1];
+    const darkTheme = themeCss;
 
     expect(darkTheme).toContain(
       "--dn-color-typable-primary-normal-background: var(--dn-color-surface-hover)",
@@ -148,10 +150,10 @@ describe("typable styles", () => {
   });
 
   it.each(darkFilledTreatmentCases)(
-    "uses the dark filled %s treatment when color mode is on an ancestor for %s",
+    "uses the dark filled %s treatment when the palette is on an ancestor for %s",
     (emphasis, controlName, label) => {
       render(
-        <div data-dn-color-mode="dark">
+        <div data-dn-theme="density-modern-dark">
           {controlName === "input" ? (
             <Input
               aria-label={label}
@@ -177,13 +179,13 @@ describe("typable styles", () => {
   );
 
   it.each(darkFilledTreatmentCases)(
-    "uses the dark filled %s treatment when color mode is on the control for %s",
+    "uses the dark filled %s treatment when the palette is on the control for %s",
     (emphasis, controlName, label) => {
       render(
         controlName === "input" ? (
           <Input
             aria-label={label}
-            data-dn-color-mode="dark"
+            data-dn-theme="density-modern-dark"
             emphasis={emphasis}
             value=""
             onChange={() => {}}
@@ -191,7 +193,7 @@ describe("typable styles", () => {
         ) : (
           <Textarea
             aria-label={label}
-            data-dn-color-mode="dark"
+            data-dn-theme="density-modern-dark"
             emphasis={emphasis}
             value=""
             onChange={() => {}}

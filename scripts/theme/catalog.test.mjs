@@ -225,7 +225,7 @@ test("depth stripe catalog fallbacks match the scoped CSS", async () => {
       `var(${stripePrefix}${depth},var(${fallbackTo}))`,
     );
   assert.equal(
-    rules.get(":where(:root, [data-dn-theme], [data-dn-color-mode])"),
+    rules.get(":where(:root, [data-dn-theme])"),
     `var(${stripePrefix}0,var(${stripeFallbacks.get(0)}))`,
   );
 });
@@ -264,53 +264,50 @@ test("contrast relationships use known colors and explicitly cover the baseline"
   );
 });
 
-test.each(
-  densityThemes.flatMap(({ id, colorModes }) =>
-    colorModes.map((mode) => [id, mode]),
-  ),
-)("%s provides readable depth and stripes in %s mode", async (id, mode) => {
-  const from = new URL(`../../src/theme/themes/${id}.css`, import.meta.url);
-  const css = await readFile(from, "utf8");
-  const report = validateTheme(css, { mode, theme: id, from: from.pathname });
-  assert.deepEqual(
-    report.findings.filter(({ severity }) => severity === "error"),
-    [],
-  );
+test.each(densityThemes.map(({ id, colorMode }) => [id, colorMode]))(
+  "%s provides readable depth and stripes in %s mode",
+  async (id, mode) => {
+    const from = new URL(`../../src/theme/themes/${id}.css`, import.meta.url);
+    const css = await readFile(from, "utf8");
+    const report = validateTheme(css, { theme: id, from: from.pathname });
+    assert.deepEqual(
+      report.findings.filter(({ severity }) => severity === "error"),
+      [],
+    );
 
-  const tokens = new Map();
-  postcss.parse(css).walkRules((rule) => {
-    if (mode === "light" && rule.selector.includes('data-dn-color-mode="dark"'))
-      return;
-    rule.walkDecls(({ prop, value }) => tokens.set(prop, value));
-  });
-  const resolveColor = (name) => {
-    const value = tokens.get(name);
-    assert.ok(value, `Missing depth color ${name}`);
-    const alias = readDepthColorReference(value);
-    return alias ? resolveColor(alias) : convert.colorToRgb(value);
-  };
-  const depthColors = new Set(
-    [...stripeFallbacks.keys()].map((depth) =>
-      resolveColor(`--dn-color-depth-${depth}`).join(),
-    ),
-  );
-  for (const [depth, fallbackTo] of stripeFallbacks) {
-    const override = tokens.get(`${stripePrefix}${depth}`);
-    assert.ok(override, `Depth ${depth} must define or reset its stripe`);
-    const stripe = override === "initial" ? `var(${fallbackTo})` : override;
-    const alias = readDepthColorReference(stripe);
-    assert.ok(alias, `Depth ${depth} stripe must reference a depth color`);
-    if (depthColors.size > 1)
-      assert.notDeepEqual(
-        resolveColor(alias),
-        resolveColor(`--dn-color-depth-${depth}`),
-        `Depth ${depth} stripe must differ from its surface`,
-      );
-  }
-});
+    const tokens = new Map();
+    postcss.parse(css).walkRules((rule) => {
+      rule.walkDecls(({ prop, value }) => tokens.set(prop, value));
+    });
+    const resolveColor = (name) => {
+      const value = tokens.get(name);
+      assert.ok(value, `Missing depth color ${name}`);
+      const alias = readDepthColorReference(value);
+      return alias ? resolveColor(alias) : convert.colorToRgb(value);
+    };
+    const depthColors = new Set(
+      [...stripeFallbacks.keys()].map((depth) =>
+        resolveColor(`--dn-color-depth-${depth}`).join(),
+      ),
+    );
+    for (const [depth, fallbackTo] of stripeFallbacks) {
+      const override = tokens.get(`${stripePrefix}${depth}`);
+      assert.ok(override, `Depth ${depth} must define or reset its stripe`);
+      const stripe = override === "initial" ? `var(${fallbackTo})` : override;
+      const alias = readDepthColorReference(stripe);
+      assert.ok(alias, `Depth ${depth} stripe must reference a depth color`);
+      if (depthColors.size > 1)
+        assert.notDeepEqual(
+          resolveColor(alias),
+          resolveColor(`--dn-color-depth-${depth}`),
+          `Depth ${depth} stripe must differ from its surface`,
+        );
+    }
+  },
+);
 
 test("built-in theme metadata and generated declarations stay consistent", async () => {
-  assert.equal(densityThemes.length, 9);
+  assert.equal(densityThemes.length, 16);
   const actual = await readFile(
     new URL("../../src/theme/index.d.ts", import.meta.url),
     "utf8",

@@ -41,7 +41,7 @@ describe("theme check CLI", () => {
     expect((await invoke(["--help"])).status).toBe(0);
     for (const args of [
       [],
-      ["--mode", "system"],
+      ["--mode", "dark"],
       ["--fail-on", "anything"],
       ["--unknown"],
     ])

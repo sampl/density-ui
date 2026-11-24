@@ -437,7 +437,6 @@ describe("Gallery", () => {
 
   beforeEach(() => {
     window.location.hash = "";
-    delete document.body.dataset.dnColorMode;
   });
 
   it("lets the well tab preview change selection on its contrasting default track", () => {
@@ -2153,33 +2152,37 @@ describe("Gallery", () => {
     expect(container.querySelector(".gallery-sidebar")).toBeNull();
   });
 
-  it("shows the preview title and puts component search before the appearance controls", async () => {
+  it("puts the grouped palette selector after component search", async () => {
     const user = userEvent.setup();
     render(<Gallery />);
     const toolbar = within(
       screen.getByRole("toolbar", { name: "Component preview controls" }),
     );
     const theme = toolbar.getByRole("combobox", { name: "Theme" });
-    const colorMode = toolbar.getByRole("combobox", { name: "Color mode" });
-
     expect(
       toolbar.getByRole("heading", { name: "Component preview", level: 2 }),
     ).toBeTruthy();
-    expect(theme.classList.contains("dn-base-ui-select-trigger")).toBe(true);
-    expect(colorMode.classList.contains("dn-base-ui-select-trigger")).toBe(
-      true,
-    );
+    expect(toolbar.queryByRole("combobox", { name: "Color mode" })).toBeNull();
     await user.tab();
     expect(document.activeElement).toBe(
       toolbar.getByRole("textbox", { name: "Jump to a component" }),
     );
     await user.tab();
     expect(document.activeElement).toBe(theme);
-    await user.tab();
-    expect(document.activeElement).toBe(colorMode);
+    await user.click(theme);
+    const light = await screen.findByRole("group", { name: "Light" });
+    const dark = screen.getByRole("group", { name: "Dark" });
+    expect(within(light).getAllByRole("option")).toHaveLength(8);
+    expect(within(dark).getAllByRole("option")).toHaveLength(8);
+    expect(within(light).getAllByRole("option")[0].textContent).toBe(
+      "Density Modern light",
+    );
+    expect(within(dark).getAllByRole("option")[0].textContent).toBe(
+      "Density Modern dark",
+    );
   });
 
-  it("keeps the shell in System while setting the component preview color mode", async () => {
+  it("follows the OS in the shell without changing the component palette", async () => {
     const user = userEvent.setup();
     const systemPreference = Object.assign(new EventTarget(), {
       matches: false,
@@ -2187,69 +2190,50 @@ describe("Gallery", () => {
     vi.stubGlobal("matchMedia", vi.fn().mockReturnValue(systemPreference));
     try {
       const { unmount } = render(<Gallery />);
-      const colorMode = screen.getByRole("combobox", { name: "Color mode" });
+      const theme = screen.getByRole("combobox", { name: "Theme" });
       const preview = screen.getByLabelText("Component preview");
-
-      expect(preview.dataset.dnColorMode).toBe("dark");
-      expect(document.body.dataset.dnColorMode).toBe("light");
-      await user.click(colorMode);
-      await user.click(await screen.findByRole("option", { name: "Light" }));
-      expect(preview.dataset.dnColorMode).toBe("light");
-      await user.click(colorMode);
-      await user.click(await screen.findByRole("option", { name: "System" }));
-      expect(preview.dataset.dnColorMode).toBe("light");
+      expect(preview.dataset.dnTheme).toBe("density-modern-light");
+      expect(document.body.dataset.dnTheme).toBe("density-modern-light");
+      await user.click(theme);
+      await user.click(
+        await screen.findByRole("option", { name: "Density Modern dark" }),
+      );
       act(() => {
         systemPreference.matches = true;
         systemPreference.dispatchEvent(new Event("change"));
       });
-      expect(preview.dataset.dnColorMode).toBe("dark");
-      expect(document.body.dataset.dnColorMode).toBe("dark");
-      await user.click(colorMode);
-      await user.click(await screen.findByRole("option", { name: "Dark" }));
+      expect(preview.dataset.dnTheme).toBe("density-modern-dark");
+      expect(document.body.dataset.dnTheme).toBe("density-modern-dark");
       act(() => {
         systemPreference.matches = false;
         systemPreference.dispatchEvent(new Event("change"));
       });
-      expect(preview.dataset.dnColorMode).toBe("dark");
-      expect(document.body.dataset.dnColorMode).toBe("light");
+      expect(preview.dataset.dnTheme).toBe("density-modern-dark");
+      expect(document.body.dataset.dnTheme).toBe("density-modern-light");
       unmount();
-      expect(document.body.dataset.dnColorMode).toBeUndefined();
+      expect(document.body.dataset.dnTheme).toBeUndefined();
     } finally {
       // cspell:ignore unstub
       vi.unstubAllGlobals();
     }
   });
 
-  it("applies the selected theme and keeps Light after leaving Redmond 95", async () => {
+  it("selects Redmond then an explicit dark palette without recoloring the shell", async () => {
     const user = userEvent.setup();
-    const { unmount } = render(<Gallery />);
-    const theme = screen.getByRole("combobox", {
-      name: "Theme",
-    });
-    const colorMode = screen.getByRole("combobox", {
-      name: "Color mode",
-    });
+    render(<Gallery />);
+    const theme = screen.getByRole("combobox", { name: "Theme" });
     const defaultTheme = document.body.dataset.dnTheme;
     const preview = screen.getByLabelText("Component preview");
-    expect(theme.textContent).toBe("Density Modern");
-
+    expect(theme.textContent).toBe("Density Modern light");
     await user.click(theme);
     await user.click(await screen.findByRole("option", { name: "Redmond 95" }));
     expect(document.body.dataset.dnTheme).toBe(defaultTheme);
     expect(preview.dataset.dnTheme).toBe("density-redmond-95");
-    expect(preview.dataset.dnColorMode).toBe("light");
-    expect(colorMode.textContent).toBe("Light");
-    expect(colorMode).toHaveProperty("disabled", true);
-
     await user.click(theme);
     await user.click(
-      await screen.findByRole("option", { name: "Density Modern" }),
+      await screen.findByRole("option", { name: "Density Modern dark" }),
     );
-    expect(preview.dataset.dnTheme).toBe(defaultTheme);
-    expect(preview.dataset.dnColorMode).toBe("light");
-    expect(colorMode).toHaveProperty("disabled", false);
-    unmount();
-    expect(document.body.dataset.dnTheme).toBeUndefined();
+    expect(preview.dataset.dnTheme).toBe("density-modern-dark");
   });
 
   it("toggles document debug mode from the preview header and cleans up", () => {

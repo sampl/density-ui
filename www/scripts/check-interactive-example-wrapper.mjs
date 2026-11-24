@@ -57,18 +57,18 @@ expectMatch(
 );
 expectMatch(
   wrapper,
-  /allowThemePicker && \([\s\S]*data-dn-theme-picker[\s\S]*densityThemes\.map/,
+  /allowThemePicker && \([\s\S]*data-dn-theme-picker[\s\S]*optgroup[\s\S]*densityThemes\.filter/,
   "renders a theme picker from the exported theme list only when requested",
 );
 expectMatch(
   wrapper,
-  /const themeId = theme \?\? \(allowThemePicker \? densityThemes\[0\]\?\.id : undefined\);[\s\S]*data-dn-theme-preview[\s\S]*data-dn-theme=\{themeId\}/,
-  "sets the selected theme only on the preview root",
+  /const themeId = theme \?\? "density-modern-dark";[\s\S]*data-dn-theme-preview[\s\S]*data-dn-theme=\{themeId\}/,
+  "defaults previews to Modern dark while preserving explicit palettes on the preview root",
 );
-expectMatch(
+expectNoMatch(
   wrapper,
-  /getPreviewAppearance\(\s*themeId,\s*colorMode \?\? \(allowToggleColorMode \? "dark" : "light"\),\s*\)[\s\S]*data-dn-color-mode=\{appearance\.mode\}/,
-  "gives every preview an explicit mode independent of the site",
+  /data-dn-color-mode|allowToggleColorMode/,
+  "selects concrete palettes without a separate mode API",
 );
 expectMatch(
   wrapper,
@@ -170,11 +170,11 @@ for (const consumer of [homepage, showcase]) {
   );
 }
 
-for (const themeId of ["density-modern", "density-acid"]) {
+for (const themeId of ["density-modern-dark", "density-acid-dark"]) {
   expectMatch(
     showcase,
     new RegExp(
-      `<InteractiveExampleWrapper\\b[^>]*disableInteractions[^>]*colorMode="dark"[^>]*theme="${themeId}"[^>]*>\\s*<ExampleRenderer id="code-editor-ide"\\s*/>`,
+      `<InteractiveExampleWrapper\\b[^>]*disableInteractions[^>]*theme="${themeId}"[^>]*>\\s*<ExampleRenderer id="code-editor-ide"\\s*/>`,
     ),
     `renders a noninteractive static IDE in ${themeId} dark for the comparison`,
   );
@@ -257,6 +257,6 @@ expectNoMatch(
 );
 expectMatch(
   detailPage,
-  /allowToggleColorMode[\s\S]*allowThemePicker/,
+  /allowThemePicker/,
   "enables the theme picker for full example detail pages",
 );

@@ -30,7 +30,7 @@ It is not the internal component-preview dashboard.
 
 - The footer puts the wordmark and tagline at the start of its top row and the appearance controls at the end. Docs and Product align with the first two Examples columns and stack when only one column fits. Examples and Themes each have a full-width row with every public example or built-in theme, balanced across up to four and three columns respectively.
 - Footer navigation headings and links to full catalogs use tertiary text. Item links use secondary text. All navigation links use primary text on hover or keyboard focus.
-- The appearance picker uses monitor, moon, and sun icons for System, Dark, and Light. The choices share a padded, borderless background with a rounded highlight for the selected option. System follows changes to the device appearance. The browser remembers the choice across pages and reloads.
+- The appearance picker uses monitor, moon, and sun icons for System, Dark, and Light. The choices share a padded, borderless background with a rounded highlight for the selected option. System follows changes to the device appearance. The browser remembers the choice across pages and reloads. An early bootstrap maps the preference to Modern light or dark on the site shell before its children render; body-level portals retain the library default.
 
 - This package overrides the repo root `@/*` alias so Astro, TypeScript, and IDEs resolve imports from `www/src`.
 
@@ -43,7 +43,7 @@ It is not the internal component-preview dashboard.
   - Open source comes first. Each tier uses a row with the name and description, features, and action in three columns. These sections stack on small screens.
   - Pro and Enterprise summarize the features they inherit before listing their additions. Both use the primary action style.
 - **Examples** (`/examples/`) lists compact IDE, trading terminal, AI chat, metrics dashboard, and Kanban board patterns. The index uses large application demos without debug or light/dark toggles.
-- **Themes** (`/themes/`) opens on Density Modern. The theme picker sits beside the preview on wide screens and scrolls horizontally above it on mobile. The footer opens the gallery with the linked theme selected. Previous theme URLs redirect to the gallery and preserve their chosen example.
+- **Themes** (`/themes/`) opens on Density Modern light. Themes are grouped into Light and Dark. The theme picker sits beside the preview on wide screens and scrolls horizontally above it on mobile. The footer opens the gallery with the linked theme selected. Previous theme URLs redirect to the gallery and preserve their chosen example.
 - **Documentation** (`/docs/`) has Introduction, Tools, Components, and Advanced navigation, including a mobile current-page drawer with text filtering and a Cmd/Ctrl-K title-and-summary search palette from the shared header. Docs pages use link cards with optional embedded media, subtitles, body text, and icons for component previews and introduction links; previous/next navigation uses compact chevron links.
 - **Introduction** (`/docs/`) is a short documentation landing page with links to What's in the box, Key concepts, Installation, and Configuration, in that order.
 - **What's in the box** (`/docs/introduction/whats-in-the-box/`) explains the component library, AI tooling, advanced Density core, and full app examples, with a link to the examples gallery and an embedded Trading terminal.
@@ -51,7 +51,7 @@ It is not the internal component-preview dashboard.
 - **Blog** (`/blog/`) contains draft and published long-form posts about dense user-interface design. The primary navigation links to Blog before Pricing.
 - **Installation** (`/docs/introduction/installation/`) walks users through downloading a verified GitHub Actions artifact, installing it, and checking their setup.
 - **Configuration** (`/docs/introduction/configuration/`) explains scoped Density CSS property customization, links to the complete theme reference, and covers explicit built-in theme loading and complete-theme validation.
-- Interactive documentation examples let readers compare Density Modern, Acid, One Dark, Solarized, Gruvbox, Dracula, Catppuccin, and Nord in light and dark modes, plus Redmond 95 in light mode only. Selecting Redmond 95 switches that preview to light and disables its dark-mode toggle; switching back retains light and enables the toggle. Each preview keeps independent appearance settings.
+- Interactive documentation examples use one palette picker, grouped Light then Dark, with all 16 palettes. Acid has one dark palette and Redmond 95 has one light palette. Documentation previews start in Modern dark unless they supply an explicit palette. Each preview keeps its selection independently.
 - **Advanced** (`/docs/advanced/`, Beta) shows how to build custom components with the attribute API and documents Density CSS attributes for color, depth, border, radius, shadow, emphasis, size, typography, clickable and typable field states, and contextual reveal behavior.
 - **Components** (`/docs/components/`) lists built components alphabetically by display name, with compact, non-interactive previews that fit on mobile. The component index supplies membership, names, categories, aliases, and routes for the public catalog, as well as membership and names for the internal preview. Component docs provide card descriptions. The catalog uses the table-of-contents space for three cards per row on wide desktop screens.
 - **Tools** (`/docs/tools/`) lists [Agents.md](/docs/tools/agents/), [Code review](/docs/tools/code-review/), [Coverage](/docs/tools/coverage/), [Linting](/docs/tools/code-checks/), [llms.txt](/docs/tools/llms-txt/), [MCP server](/docs/tools/mcp-server/), [Skills](/docs/tools/agent-skills/), and [Visual debug mode](/docs/tools/debugger/) in alphabetical order. Coverage and MCP server titles and navigation entries carry a coming soon badge.
@@ -87,7 +87,7 @@ It is not the internal component-preview dashboard.
 - CameraPreview documents inline captions, opt-in hover zoom, and caption slots for caller-owned status or actions. It appears in the component catalog and the internal preview.
 - Examples use `View` for layout and surfaces. View docs cover equal grid columns, mixed tracks for centered bars, edge-aligned groups, automatic width, themed surfaces, scrolling, and a composed Close control.
 - Key concepts uses focused examples of visual hierarchy, data visualization, inherited size and emphasis, semantic color, and five signed depth levels. The visual debug mode example shows a heading and a test button. The property inheritance section compares the same Text, Button, and Toggle in three labeled emphasis scopes and lists example values for each property. The Other common props table links to component docs for rounding, spacing, borders, orientation, and start and end content.
-- What's in the box keeps the component example, mixed component group, and custom CSS composition example, and embeds the responsive Trading terminal with debug and color mode controls.
+- What's in the box keeps the component example, mixed component group, and custom CSS composition example, and embeds the responsive Trading terminal with debug and theme controls.
 - Full app examples live in the sibling `examples` package and are imported by the site.
 - The homepage, examples index, and More examples lists use the same responsive spacing between cards. The examples index shows up to two cards per row and stacks them on narrow screens. Set `EXAMPLES_PER_ROW` in `src/pages/examples.astro` to `3` to fit an extra card on wide screens.
 
@@ -112,16 +112,16 @@ It is not the internal component-preview dashboard.
 - The component catalog uses the same surface in a compact centered layout.
 - Non-doc previews opt out with `showSurface={false}`.
 - The homepage showcase and example cards own their 16:9 frames. Every full-app showcase fills its virtual frame before scaling, so the site can size and clip the display independently.
-- Docs examples and individual example pages include debug and light/dark toggles; the debug control turns Density CSS diagnostics on for the page, while the color control affects only its preview.
+- Docs examples and individual example pages include a debug toggle and one grouped palette picker; the debug control turns Density CSS diagnostics on for the page, while theme selection affects only its preview.
 - Full-app example detail pages include an Inspect toggle that starts off. The circular loupe follows the pointer and shows a separately rendered, enlarged view of the example in its original state.
-- Cards, detail pages, and standard full-app embeds open in each example’s default theme and color mode. Election night opens in Density Modern Light and Trading terminal opens in Density Modern Dark. Website appearance settings leave the previews in their own themes. Detail page controls override the preview for the current visit.
+- Cards, detail pages, and standard full-app embeds open in each example’s default palette. Election night opens in Density Modern Light and Trading terminal opens in Density Modern Dark. Website appearance settings leave the previews in their own themes. Detail page controls override the preview for the current visit.
 - The homepage theme slider shows the same IDE in Density Modern Dark on the left and Acid Dark on the right. It starts halfway across the frame and can be scrubbed with a pointer, touch, or keyboard. Both layers stay inert during comparison.
 - The hero terminal and comparison scale down to a 720px rendered width. At narrower sizes the left edge stays visible and the right edge is clipped. Other example previews continue to fit their containers.
 - The theme gallery previews any public example and opens with Trading terminal by default. Theme and example selections are shareable in the URL. Hovering over a theme previews it temporarily. Clicking a theme selects it.
 - A caption below the preview opens the displayed theme's CSS source on GitHub in a new tab.
-- Themes that support both appearances start in Dark and offer a Light toggle. Redmond 95 uses Light. These controls apply only to the preview.
+- Gallery selections use concrete palette IDs in the URL, with Modern light as the default. Hovering temporarily previews another palette; selecting it commits the URL.
 - The theme gallery’s hover loupe magnifies the selected example in its current theme and appearance. Preview controls remain interactive.
-- Preview toolbar controls share a consistent height, with space before the demo. Each control shows its tooltip immediately on hover or keyboard focus. Debug and color mode form a joined pair. The native theme picker shows a palette icon and an inset chevron. Individual example pages have a primary “Copy code” link with a copy icon in the toolbar. It currently opens Contact.
+- Preview toolbar controls share a consistent height, with space before the demo. Each control shows its tooltip immediately on hover or keyboard focus. Debug remains a separate toggle. The native theme picker shows a palette icon and an inset chevron. Individual example pages have a primary “Copy code” link with a copy icon in the toolbar. It currently opens Contact.
 - Individual example pages show comparable product names as plain text below the caption, prefixed with “Compare to:”. The names come from the shared example descriptions and render in the initial HTML; cards omit this line.
 - The Planting console detail page identifies its generated stills and credits the rear camera photo with source and license links. The Mars rover detail page credits its five archived images and links to their sources.
 - Component docs examples keep their natural size.
@@ -246,6 +246,7 @@ Example code linting rejects hard-coded colors and font sizes so demos keep usin
 
 - `pnpm test` runs the website's data, documentation-search, pixel-logo, and lint-configuration tests with Vitest.
 - `pnpm check` separately validates component documentation, interactive example wrappers, legacy Density attributes, and website interactions.
+- With the website running at its local preview URL, run `node scripts/check-theme-first-paint.mjs` from this package to check early browser frames, delayed hydration, saved and system preferences, blocked storage, and independent preview palettes.
 
 ## TODO
 

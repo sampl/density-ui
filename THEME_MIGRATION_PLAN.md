@@ -4,15 +4,69 @@
 
 - Each Density theme supplies one complete palette. Consumers select a concrete theme with `data-dn-theme`.
 - Applications own System, Light, and Dark preferences and map them to concrete theme IDs.
-- Preserve all 17 existing palettes across the nine current theme families, including light-only Redmond 95.
+- Preserve 16 palettes across the nine current theme families, including dark-only Acid and light-only Redmond 95.
 - Keep palette selection correct before first paint, through hydration, and inside nested scopes and overlays.
 
-## Decisions before implementation
+## Approved contract
 
-- Confirm theme IDs and standalone stylesheet paths. Proposed IDs include `density-modern-light` and `density-modern-dark`; decide whether Redmond 95 also receives a light suffix.
-- Confirm whether to remove the old theme IDs and `data-dn-color-mode` in one breaking release or provide a temporary compatibility layer generated from the same palettes.
-- Confirm website demo controls. Proposed behavior is a concrete palette picker wherever themes are selectable; fixed-family demos may retain a Light/Dark shortcut owned by the website.
-- Confirm the default palette for consumers that supply no theme. Proposed default is Density Modern light.
+- Use concrete `-light` and `-dark` theme IDs and matching standalone stylesheet paths. Acid keeps only `density-acid-dark`; its light variant is removed. Redmond 95 keeps `density-redmond-95` without a suffix.
+- Remove old family IDs, `data-dn-color-mode`, and the mode-selection API in one breaking migration. Do not ship a compatibility layer.
+- Each theme has one `colorMode` property (`light` or `dark`), descriptive metadata rather than application preference state.
+- Use one theme picker grouped into Light then Dark, preserving existing family order within each group. Remove separate demo mode controls.
+- Keep the website's saved System, Light, and Dark preference; the website maps the resolved preference to concrete Modern themes.
+- Default to Density Modern light when no theme is supplied. Explicit themes on the root must win.
+
+## Implementation status
+
+- Implementation complete: selectors, Core boundaries, catalog/validator/CLI, package exports, previews, website, bundled guidance, and migration documentation use concrete palettes.
+- All retained authored palette tokens are preserved by 16 fingerprints. Verification covers the built standalone exports, explicit roots, all nested palette pairs in both stylesheet orders, local text/focus aliases, and first paint.
+- Package acceptance uses a fresh temporary archive and clean Core/React consumers; the repository's existing immutable archive and version are unchanged. Full repository validation still reports the pre-existing Gallery DataTable example-coverage failure.
+
+- All 16 palettes now have complete, independently loadable stylesheets, concrete catalog entries, matching package exports, and aggregate imports.
+- Redmond 95 now uses its exact original selector and declares the native light appearance. Its tokens remain unchanged.
+- Keep token values and existing explanatory comments. Standalone output includes foundation values so it needs no shared stylesheet import.
+- The public catalog replaces the old supported-mode list with singular metadata:
+
+```ts
+export type DensityThemeColorMode = "light" | "dark";
+
+export interface DensityTheme {
+  readonly id: string;
+  readonly name: string;
+  readonly colorMode: DensityThemeColorMode;
+}
+
+// Representative entries from the 16-palette catalog.
+const themes: readonly DensityTheme[] = [
+  {
+    id: "density-modern-light",
+    name: "Density Modern light",
+    colorMode: "light",
+  },
+  { id: "density-modern-dark", name: "Density Modern dark", colorMode: "dark" },
+  { id: "density-redmond-95", name: "Redmond 95", colorMode: "light" },
+];
+```
+
+- The existing Density Select supports labeled groups. Preview pickers use this shape; native website selectors use matching `optgroup` elements:
+
+```tsx
+const themeItems = (["light", "dark"] as const).map((colorMode) => ({
+  label: colorMode === "light" ? "Light" : "Dark",
+  items: densityThemes
+    .filter((theme) => theme.colorMode === colorMode)
+    .map(({ id, name }) => ({ value: id, label: name })),
+}));
+
+<Select
+  aria-label="Theme"
+  items={themeItems}
+  value={themeId}
+  onValueChange={setThemeId}
+/>;
+```
+
+- Representative examples were approved before the full batch. Native appearance support in the validator is limited to literal `color-scheme: light` or `dark` without `!important`.
 
 ## Implementation sequence
 

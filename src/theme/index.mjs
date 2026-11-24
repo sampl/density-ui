@@ -346,19 +346,85 @@ export const densityThemeContrastPairs = Object.freeze([
 // The built-in Density themes available to applications and documentation.
 export const densityThemes = Object.freeze(
   [
-    { id: "density-modern", name: "Density Modern" },
-    { id: "density-acid", name: "Acid" },
-    { id: "density-one-dark", name: "One Dark" },
-    { id: "density-solarized", name: "Solarized" },
-    { id: "density-gruvbox", name: "Gruvbox" },
-    { id: "density-dracula", name: "Dracula" },
-    { id: "density-catppuccin", name: "Catppuccin" },
-    { id: "density-nord", name: "Nord" },
-    { id: "density-redmond-95", name: "Redmond 95", colorModes: ["light"] },
-  ].map((theme) =>
-    Object.freeze({
-      ...theme,
-      colorModes: Object.freeze(theme.colorModes ?? ["light", "dark"]),
-    }),
-  ),
+    {
+      id: "density-modern-light",
+      name: "Density Modern light",
+      colorMode: "light",
+    },
+    {
+      id: "density-modern-dark",
+      name: "Density Modern dark",
+      colorMode: "dark",
+    },
+    {
+      id: "density-acid-dark",
+      name: "Acid dark",
+      colorMode: "dark",
+    },
+    {
+      id: "density-one-dark-light",
+      name: "One Dark light",
+      colorMode: "light",
+    },
+    {
+      id: "density-one-dark-dark",
+      name: "One Dark dark",
+      colorMode: "dark",
+    },
+    {
+      id: "density-solarized-light",
+      name: "Solarized light",
+      colorMode: "light",
+    },
+    {
+      id: "density-solarized-dark",
+      name: "Solarized dark",
+      colorMode: "dark",
+    },
+    {
+      id: "density-gruvbox-light",
+      name: "Gruvbox light",
+      colorMode: "light",
+    },
+    {
+      id: "density-gruvbox-dark",
+      name: "Gruvbox dark",
+      colorMode: "dark",
+    },
+    {
+      id: "density-dracula-light",
+      name: "Dracula light",
+      colorMode: "light",
+    },
+    {
+      id: "density-dracula-dark",
+      name: "Dracula dark",
+      colorMode: "dark",
+    },
+    {
+      id: "density-catppuccin-light",
+      name: "Catppuccin light",
+      colorMode: "light",
+    },
+    {
+      id: "density-catppuccin-dark",
+      name: "Catppuccin dark",
+      colorMode: "dark",
+    },
+    {
+      id: "density-nord-light",
+      name: "Nord light",
+      colorMode: "light",
+    },
+    {
+      id: "density-nord-dark",
+      name: "Nord dark",
+      colorMode: "dark",
+    },
+    {
+      id: "density-redmond-95",
+      name: "Redmond 95",
+      colorMode: "light",
+    },
+  ].map((theme) => Object.freeze(theme)),
 );

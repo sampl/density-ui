@@ -10,12 +10,24 @@ import CodeBlock from "@/components/CodeBlock.astro";
 
 ## Built-in themes
 
-Density includes Density Modern, Acid, One Dark, Solarized, Gruvbox, Dracula, Catppuccin, and Nord in `density-ui/themes.css`. Import `density-ui/core.css` first, followed by `density-ui/themes.css`. Density Modern is the default. Set `data-dn-theme` to select a theme for an application or a section, and set `data-dn-color-mode` to select its light or dark palette. Use `density-ui/theme` for the supported theme IDs and display names.
+Density includes 16 standalone palettes across Density Modern, Acid, One Dark, Solarized, Gruvbox, Dracula, Catppuccin, Nord, and Redmond 95. Import `density-ui/core.css` first, followed by `density-ui/themes.css` for all palettes. Modern light is the default. Select a complete palette with `data-dn-theme`, such as `density-modern-light` or `density-modern-dark`. Acid is dark-only and keeps `density-acid-dark`. Redmond 95 keeps the ID `density-redmond-95` and supplies a light palette.
+
+For one palette, import its stylesheet instead of the aggregate. Load both stylesheets before rendering when the application can switch between them:
+
+<CodeBlock
+  code={`import "density-ui/core.css";
+import "density-ui/themes/density-modern-light.css";
+import "density-ui/themes/density-modern-dark.css";
+import "density-ui/react.css";`}
+  lang="tsx"
+/>
+
+Use `density-ui/theme` for IDs, display names, and each palette's descriptive `colorMode`. Application preferences such as System, Light, and Dark map to concrete palette IDs; Density does not resolve preferences.
 
 The editor-inspired themes adapt MIT-licensed palettes from [Atom One Dark](https://github.com/atom/one-dark-syntax/blob/master/LICENSE.md) and [One Light](https://github.com/atom/one-light-syntax/blob/master/LICENSE.md), [Solarized](https://github.com/altercation/solarized/blob/master/LICENSE), [Gruvbox via gruvbox.nvim](https://github.com/ellisonleao/gruvbox.nvim/blob/main/LICENSE), [Dracula](https://github.com/dracula/dracula-theme/blob/main/LICENSE), [Catppuccin](https://github.com/catppuccin/palette/blob/main/LICENSE), and [Nord](https://github.com/nordtheme/nord/blob/develop/license). The Density package includes the copyright and license text in `THIRD_PARTY_NOTICES.md`.
 
 <CodeBlock
-  code={`<main data-dn-theme="density-gruvbox" data-dn-color-mode="dark">
+  code={`<main data-dn-theme="density-gruvbox-dark">
   <button data-dn-clickable data-dn-emphasis="primary">
     Save changes
   </button>
@@ -23,9 +35,28 @@ The editor-inspired themes adapt MIT-licensed palettes from [Atom One Dark](http
   lang="html"
 />
 
+## Initial appearance
+
+Static HTML can put `data-dn-theme="density-modern-dark"` on the document root or a scoped application container. Nested themes use their own complete palette. Portals inherit the destination's theme; theme their destination explicitly when it differs from the page.
+
+For client-rendered apps, resolve the saved preference and apply the palette before mounting, including the loading background. For server-rendered apps with a server-readable preference, render the selected palette in the initial HTML. Browser-only preferences and System selection need a synchronous browser bootstrap before visible content. Hydration must adopt that selection rather than reset it in an effect.
+
+This minimal browser bootstrap chooses the OS palette before the application renders; an app with saved preferences should resolve those first:
+
+<CodeBlock
+  code={`<script>
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.dataset.dnTheme =
+    dark ? "density-modern-dark" : "density-modern-light";
+</script>`}
+  lang="html"
+/>
+
+Keep both switchable palettes in the initial stylesheets. Subscribe to OS changes while System is selected. Check early rendering, blocked storage, and saved overrides opposite to the OS. These integration patterns do not establish support for an unverified SSR framework.
+
 ## CSS properties
 
-Configure Density styles to match your brand with theme `--dn-*` CSS properties. Set a property on an ancestor to customize the Density styles in that subtree. See [Density Modern on GitHub](https://github.com/sampl/density-ui/blob/main/src/theme/themes/density-modern.css) for the full list of supported properties.
+Configure Density styles to match your brand with theme `--dn-*` CSS properties. Set a property on an ancestor to customize the Density styles in that subtree. See [Density Modern on GitHub](https://github.com/sampl/density-ui/blob/main/src/theme/themes/density-modern-light.css) for the full list of supported properties.
 
 Each appearance defines five hue inputs, `--dn-color-red`, `--dn-color-yellow`, `--dn-color-green`, `--dn-color-blue`, and `--dn-color-purple`. Density derives the palette foregrounds, backgrounds, borders, and interaction states from these hues. The `destructive`, `warning`, and `success` values in component props and `data-dn-color` use red, yellow, and green respectively. Categorical chart slots use blue, purple, green, yellow, and red in that order.
 
@@ -56,11 +87,11 @@ lang="css"
 
 ## Validate a complete theme
 
-Use `density-ui/theme` for the typed appearance catalog, descriptions, value kinds,
+Use `density-ui/theme` for the typed theme catalog, descriptions, value kinds,
 and known contrast relationships. CSS remains the authoring format; private helper
 variables outside the reserved `--dn-*` namespace can supply Density values.
 
-Run `density-theme-check theme.css` to validate complete light, dark, or combined
+Run `density-theme-check theme.css` to validate complete standalone palette
 definitions. The `density-ui/theme/validate` JavaScript API returns structured
 findings for the same checks. The CLI fails error findings by default; use
 `--fail-on error|warning|none` to choose enforcement and `--json` for structured output.

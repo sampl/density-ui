@@ -1,7 +1,7 @@
 import { densityThemes, type DensityTheme } from "density-ui/theme";
 import type { ExampleId } from "@/examples";
 
-export const defaultThemeGalleryThemeId = "density-modern";
+export const defaultThemeGalleryThemeId = "density-modern-light";
 export const defaultThemeGalleryExampleId: ExampleId = "stock-trading-tool";
 export const themeParam = "theme";
 export const themeExampleParam = "example";

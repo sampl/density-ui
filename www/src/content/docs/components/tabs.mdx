@@ -38,7 +38,7 @@ Tabs is Density's controlled tab component. Give an item `content` to render its
 
 <DocsTabs>
 <Fragment slot="documentation">
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TabsExample client:load />
 </InteractiveExampleWrapper>
 
@@ -48,7 +48,7 @@ Tabs is Density's controlled tab component. Give an item `content` to render its
 
 Give an item `content` to render its panel. Omit it for document navigation.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TabsContentExample client:load />
 </InteractiveExampleWrapper>
 
@@ -58,7 +58,7 @@ Give an item `content` to render its panel. Omit it for document navigation.
 
 Set an item's `dismissable` flag to show its Close control. Use `onItemDismiss` to remove that item from the consumer-owned list.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TabsDismissableExample client:load />
 </InteractiveExampleWrapper>
 
@@ -68,7 +68,7 @@ Set an item's `dismissable` flag to show its Close control. Use `onItemDismiss` 
 
 Use `childrenStart` for content before a tab label, such as a status `Indicator` or icon.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TabsChildrenStartExample client:load />
 </InteractiveExampleWrapper>
 
@@ -78,7 +78,7 @@ Use `childrenStart` for content before a tab label, such as a status `Indicator`
 
 Vertical tabs place the tab list beside the selected panel.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TabsOrientationExample client:load />
 </InteractiveExampleWrapper>
 
@@ -88,7 +88,7 @@ Vertical tabs place the tab list beside the selected panel.
 
 Set `scrollable` to use Density's ScrollArea for the tab list. Constrain the available width for horizontal tabs or the height for vertical tabs. Tab panels stay outside the scroll area. Short edge fades show where more tabs are hidden and disappear at each endpoint. Their color follows `depth`; match it to the surrounding surface.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TabsScrollableExample client:load />
 </InteractiveExampleWrapper>
 
@@ -98,7 +98,7 @@ Set `scrollable` to use Density's ScrollArea for the tab list. Constrain the ava
 
 Use `button` for independent controls, `block` for tabs that include block-like seams, and `underline` for document-like navigation. Use `well` for a rounded track that hugs its tabs, with a raised selected tab. The well defaults to depth −1 so it stays visible on a depth 0 surface. Choose a different `depth` from the surrounding surface to keep the track visible. Set `depth` to color the track; the selected tab uses the same selected fill as button tabs, with a subtle shadow and no border. Its highlight slides and resizes between selections, including dismiss controls. Reduced motion disables the transition. Block and underline tabs keep their structural seams in Tabs' local styles.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TabsTabStyleExample client:load />
 </InteractiveExampleWrapper>
 
@@ -106,7 +106,7 @@ Use `button` for independent controls, `block` for tabs that include block-like 
 
 ## Gap
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TabsGapExample client:load />
 </InteractiveExampleWrapper>
 
@@ -116,7 +116,7 @@ Use `button` for independent controls, `block` for tabs that include block-like 
 
 `padding` controls the outer tab-list wrapper. It defaults to `true`; set it to `false` for a flush tab list. Individual tabs keep their own built-in hit-area padding.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TabsPaddingExample client:load />
 </InteractiveExampleWrapper>
 
@@ -126,7 +126,7 @@ Use `button` for independent controls, `block` for tabs that include block-like 
 
 Set appearance for the selected tab and emphasis for the tab buttons. Unselected tabs use a ghost appearance.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TabsEmphasisExample client:load />
 </InteractiveExampleWrapper>
 
@@ -134,7 +134,7 @@ Set appearance for the selected tab and emphasis for the tab buttons. Unselected
 
 ## Size
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TabsSizeExample client:load />
 </InteractiveExampleWrapper>
 

@@ -23,7 +23,7 @@ Density includes [ready-made React components](/docs/components/) that you can u
 
 Like shadcn/ui, you can easily copy and customize these components to match your needs.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ButtonExample client:load />
 </InteractiveExampleWrapper>
 
@@ -33,7 +33,7 @@ Density components are more opinionated than libraries like [shadcn/ui](https://
 
 Density components are built on open source libraries such as [Base UI](https://base-ui.com/react/overview/introduction/) and [React Aria](https://react-spectrum.adobe.com/react-aria/), so applications have enterprise-grade accessibility, keyboard navigability, and render performance built in. We use peer dependencies so you can upgrade those packages independently and receive their security updates immediately.
 
-<InteractiveExampleWrapper allowToggleColorMode>
+<InteractiveExampleWrapper allowThemePicker>
   <ComponentLibraryDepthExample client:load />
 </InteractiveExampleWrapper>
 
@@ -57,7 +57,7 @@ Use Density core to [build your own components](/docs/introduction/configuration
 
 You can create complex, novel UI without losing visual consistency with the rest of your app. Density is unopinionated about your HTML and JavaScript, giving you complete flexibility to create custom UIs that feel consistent with the rest of your app.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ComposedCardExample client:load />
 </InteractiveExampleWrapper>
 
@@ -80,9 +80,10 @@ The [Trading terminal](/examples/stock-trading-tool/) example combines a watch l
 <InteractiveExampleWrapper
   showSurface={false}
   allowToggleDebugMode
-  allowToggleColorMode
-  theme={tradingTheme?.themeId}
-  colorMode={tradingTheme?.colorMode}
+  allowThemePicker
+  theme={tradingTheme}
+
 >
+
   <ExampleRenderer id="stock-trading-tool" hydrate />
 </InteractiveExampleWrapper>

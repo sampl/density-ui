@@ -46,7 +46,7 @@ Core provides the normalize reset, shared attribute mechanics, inherited context
 
 Core covers sizes, typography, depth, emphasis, semantic colors, borders, radii, shadows, flex/grid layout, orientation, wrapping, alignment, justification, gaps, padding, inheritance, reveal, and debug styles. Row-padding values exported by Core's contract are implemented by components rather than a shared Core CSS attribute.
 
-Known gaps: combining clickable and typable attributes currently matches neither primitive; use one per element. Nested explicit themes and color modes can resolve by stylesheet order rather than the nearest theme scope.
+Known gaps: combining clickable and typable attributes currently matches neither primitive; use one per element.
 
 ## Building components
 
@@ -76,7 +76,7 @@ Use `data-dn-color` for `red`, `yellow`, `green`, `blue`, or `purple`. It expose
 
 Customize the underlying theme colors on the [configuration page](/docs/introduction/configuration/).
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <StatusColorExample client:load />
 </InteractiveExampleWrapper>
 
@@ -90,17 +90,17 @@ React charts also accept any shared Density color through the `color` prop.
 
 `--dn-color-chart-axis`, `--dn-color-chart-grid`, and `--dn-color-chart-label` style chart structure and labels without competing with the data.
 
-<InteractiveExampleWrapper allowToggleColorMode>
+<InteractiveExampleWrapper allowThemePicker>
   <ChartColorExample client:load />
 </InteractiveExampleWrapper>
 
 <CodeBlock code={chartColorExampleCode} />
 
-## Dark mode
+## Theme palettes
 
-Color mode is set with `data-dn-color-mode`. Put it on any ancestor to switch the Density color variables inherited by that subtree.
+Select one complete palette with `data-dn-theme`, such as `density-modern-light` or `density-modern-dark`. Put it on any ancestor to theme that subtree independently. Each palette declares its native light or dark appearance. Applications own System preferences and map them to palette IDs.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ColorModeExample client:load />
 </InteractiveExampleWrapper>
 
@@ -112,7 +112,7 @@ Set `data-dn-border="border"` for a standard surface outline that leaves layout 
 
 Use one or more space-separated logical edges, such as `data-dn-border="block-end inline-start"`, to add one-pixel borders that participate in layout. Supported edges are `block-start`, `block-end`, `inline-start`, and `inline-end`.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <BorderExample client:load />
 </InteractiveExampleWrapper>
 
@@ -124,7 +124,7 @@ Depth selects one of five themed surfaces with `data-dn-depth="-2"` through `dat
 
 Depth sets `background` and the default text color. Combine it with `data-dn-border`, `data-dn-radius`, and `data-dn-shadow` to build a complete surface treatment.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <DepthsExample client:load />
 </InteractiveExampleWrapper>
 
@@ -140,7 +140,7 @@ Use native `disabled` on form controls, `data-disabled` on custom controls, and 
 
 Use `data-dn-appearance`, `data-dn-emphasis`, and `data-dn-color` to choose the treatment, visual priority, and semantic status. Do not add `data-dn-typable`: combining both attributes is unsupported and currently excludes both primitive treatments.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ClickableExample client:load />
 </InteractiveExampleWrapper>
 
@@ -152,7 +152,7 @@ Use `data-dn-appearance`, `data-dn-emphasis`, and `data-dn-color` to choose the 
 
 Set `data-dn-emphasis` to `primary`, `secondary`, or `tertiary`. Put it on an HTML ancestor to scope that tier to its light DOM descendants. A descendant can override the tier on its own element. Set `data-dn-appearance` on each clickable or typable control to choose `filled`, `outline`, or `ghost`. Appearance is local to that element.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <AdvancedEmphasisExample client:load />
 </InteractiveExampleWrapper>
 
@@ -164,7 +164,7 @@ Emphasis scopes do not cross React portals or Shadow DOM. Give portal content it
 
 <CodeBlock code={inheritedEmphasisExampleCode} />
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <InheritedEmphasisExample client:load />
 </InteractiveExampleWrapper>
 
@@ -172,7 +172,7 @@ Emphasis scopes do not cross React portals or Shadow DOM. Give portal content it
 
 Set `data-dn-radius` to give a surface consistent corners. It accepts `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, or `full`. Use `full` for pill and circular controls.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <RadiusExample client:load />
 </InteractiveExampleWrapper>
 
@@ -182,7 +182,7 @@ Set `data-dn-radius` to give a surface consistent corners. It accepts `none`, `2
 
 Set `data-dn-shadow` to apply a Density elevation shadow. It accepts `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or `3xl`.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ShadowExample client:load />
 </InteractiveExampleWrapper>
 
@@ -194,7 +194,7 @@ Size is set with `data-dn-size`: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, or 
 
 Size scopes do not cross React portals or Shadow DOM. Give an overlay its own explicit size, or use an overlay component that forwards the context into its portal.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <AdvancedSizeExample client:load />
 </InteractiveExampleWrapper>
 
@@ -202,7 +202,7 @@ Size scopes do not cross React portals or Shadow DOM. Give an overlay its own ex
 
 Size is inherited by Density components in the light DOM. The example below shows a size scope with an explicit descendant override.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <InheritedSizeExample client:load />
 </InteractiveExampleWrapper>
 
@@ -216,7 +216,7 @@ On devices that support hover, hidden `hover` targets take up no layout space by
 
 Pointer hover fades content in and out where the browser supports discrete transitions. Content that leaves the layout fades out first. Keyboard focus and reduced motion use instant changes.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <RevealExample client:load />
 </InteractiveExampleWrapper>
 
@@ -230,7 +230,7 @@ Typable elements respond to keyboard focus and disabled state. Use native `disab
 
 Use `data-dn-emphasis` to select the field’s visual priority. Typable styling owns field state, while the surrounding component owns its geometry and layout.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TypableExample client:load />
 </InteractiveExampleWrapper>
 
@@ -242,7 +242,7 @@ Density’s default font family is inherited by the page. Set `data-dn-font-fami
 
 Use the default family for ordinary interface text. Reserve the monospace family for data where character alignment makes scanning easier.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <NumberTypographyExample client:load />
 </InteractiveExampleWrapper>
 

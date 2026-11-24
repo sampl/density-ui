@@ -34,7 +34,7 @@ Provide a visible `label`, `aria-label`, or `aria-labelledby`. Base UI supplies 
 
 <DocsTabs>
 <Fragment slot="documentation">
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterRadialExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={meterRadialExampleCode} />
@@ -43,7 +43,7 @@ Provide a visible `label`, `aria-label`, or `aria-labelledby`. Base UI supplies 
 
 `sweepAngle` sets the clockwise arc length, up to 360°. The default makes a full ring starting at 12 o’clock. Partial arcs are centered over the top, with a symmetric opening at the bottom. A 240° sweep leaves a 120° bottom opening; a 180° sweep makes a semicircle.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterRadialArcExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={meterRadialArcExampleCode} />
@@ -52,7 +52,7 @@ Provide a visible `label`, `aria-label`, or `aria-labelledby`. Base UI supplies 
 
 Omit `segments` for continuous fill. A positive integer creates equal blocks, including proportionally filled final blocks. Segmentation also works with partial arcs.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterRadialSegmentsExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={meterRadialSegmentsExampleCode} />
@@ -61,7 +61,7 @@ Omit `segments` for continuous fill. A positive integer creates equal blocks, in
 
 Static `children` replaces the default center value with text, icons, or other display content. Use Stat for numeric center content and units. Center content sits outside the meter role and decorative SVG. Supply a separate accessible name; center content does not automatically name the meter.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterRadialCenterExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={meterRadialCenterExampleCode} />
@@ -72,7 +72,7 @@ Values are hidden by default. Enable `showValue` to place the value in the cente
 
 Overflow fills the track completely while retaining the actual numeric reading in text. The accessible numeric reading stays bounded at the maximum; accessible value text communicates the actual overflow. No extra overflow message is inserted.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterRadialValueExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={meterRadialValueExampleCode} />
@@ -85,7 +85,7 @@ Overflow scales category arcs proportionally to fit the full track. Negative or 
 
 Supply a Legend outside the meter, connected through `aria-describedby`, so categories remain understandable without color. This example stacks the legend vertically and uses Stat for the total.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterRadialItemsExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={meterRadialItemsExampleCode} />
@@ -94,7 +94,7 @@ Supply a Legend outside the meter, connected through `aria-describedby`, so cate
 
 Set `color` on a scalar reading to a shared Density color or a chart palette color. Omit it to retain the current emphasis foreground. Stacked quantities use their per-item colors instead.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterRadialColorExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={meterRadialColorExampleCode} />
@@ -105,7 +105,7 @@ Set `emphasis` to `primary`, `secondary`, or `tertiary` to set the meter’s vis
 
 Emphasis follows Density scopes unless set explicitly.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterRadialEmphasisExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={meterRadialEmphasisExampleCode} />
@@ -114,7 +114,7 @@ Emphasis follows Density scopes unless set explicitly.
 
 Size controls track thickness. Larger sizes make the fill more prominent. The default diameter is 120px; override `style.width` to change the diameter.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterRadialSizeExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={meterRadialSizeExampleCode} />

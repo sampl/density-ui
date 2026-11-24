@@ -51,32 +51,48 @@ export default function ThemePicker({
       role="group"
       aria-label="Themes"
     >
-      {densityThemes.map(({ id, name }) => {
-        const endHover = () => {
-          setHoveredId((current) => (current === id ? undefined : current));
-        };
-        return (
-          <button
-            aria-current={currentId === id || undefined}
-            className="theme-picker__option"
-            key={id}
-            ref={selectedThemeId === id ? selectedOptionRef : undefined}
-            type="button"
-            onClick={() => {
-              setHoveredId(undefined);
-              onCommit(id);
-            }}
-            onPointerEnter={(event) => {
-              if (event.pointerType !== "touch" && event.buttons === 0)
-                setHoveredId(id);
-            }}
-            onPointerLeave={endHover}
-            onPointerCancel={endHover}
-          >
-            {name}
-          </button>
-        );
-      })}
+      {(["light", "dark"] as const).map((colorMode) => (
+        <div
+          className="theme-picker__group"
+          role="group"
+          aria-label={colorMode === "light" ? "Light" : "Dark"}
+          key={colorMode}
+        >
+          <span className="theme-picker__group-label">
+            {colorMode === "light" ? "Light" : "Dark"}
+          </span>
+          {densityThemes
+            .filter((theme) => theme.colorMode === colorMode)
+            .map(({ id, name }) => {
+              const endHover = () => {
+                setHoveredId((current) =>
+                  current === id ? undefined : current,
+                );
+              };
+              return (
+                <button
+                  aria-current={currentId === id || undefined}
+                  className="theme-picker__option"
+                  key={id}
+                  ref={selectedThemeId === id ? selectedOptionRef : undefined}
+                  type="button"
+                  onClick={() => {
+                    setHoveredId(undefined);
+                    onCommit(id);
+                  }}
+                  onPointerEnter={(event) => {
+                    if (event.pointerType !== "touch" && event.buttons === 0)
+                      setHoveredId(id);
+                  }}
+                  onPointerLeave={endHover}
+                  onPointerCancel={endHover}
+                >
+                  {name}
+                </button>
+              );
+            })}
+        </div>
+      ))}
     </div>
   );
 }

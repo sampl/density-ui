@@ -127,15 +127,6 @@
     },
     "./core.css": "./dist/core.css",
     "./react.css": "./dist/react.css",
-    "./themes/density-modern.css": "./dist/themes/density-modern.css",
-    "./themes/density-acid.css": "./dist/themes/density-acid.css",
-    "./themes/density-one-dark.css": "./dist/themes/density-one-dark.css",
-    "./themes/density-solarized.css": "./dist/themes/density-solarized.css",
-    "./themes/density-gruvbox.css": "./dist/themes/density-gruvbox.css",
-    "./themes/density-dracula.css": "./dist/themes/density-dracula.css",
-    "./themes/density-catppuccin.css": "./dist/themes/density-catppuccin.css",
-    "./themes/density-nord.css": "./dist/themes/density-nord.css",
-    "./themes/density-redmond-95.css": "./dist/themes/density-redmond-95.css",
     "./theme": {
       "types": "./dist/theme/index.d.ts",
       "import": "./dist/theme/index.js"
@@ -145,7 +136,23 @@
       "import": "./dist/theme/validate.js"
     },
     "./themes.css": "./dist/themes.css",
-    "./all.css": "./dist/all.css"
+    "./all.css": "./dist/all.css",
+    "./themes/density-modern-light.css": "./dist/themes/density-modern-light.css",
+    "./themes/density-modern-dark.css": "./dist/themes/density-modern-dark.css",
+    "./themes/density-acid-dark.css": "./dist/themes/density-acid-dark.css",
+    "./themes/density-one-dark-light.css": "./dist/themes/density-one-dark-light.css",
+    "./themes/density-one-dark-dark.css": "./dist/themes/density-one-dark-dark.css",
+    "./themes/density-solarized-light.css": "./dist/themes/density-solarized-light.css",
+    "./themes/density-solarized-dark.css": "./dist/themes/density-solarized-dark.css",
+    "./themes/density-gruvbox-light.css": "./dist/themes/density-gruvbox-light.css",
+    "./themes/density-gruvbox-dark.css": "./dist/themes/density-gruvbox-dark.css",
+    "./themes/density-dracula-light.css": "./dist/themes/density-dracula-light.css",
+    "./themes/density-dracula-dark.css": "./dist/themes/density-dracula-dark.css",
+    "./themes/density-catppuccin-light.css": "./dist/themes/density-catppuccin-light.css",
+    "./themes/density-catppuccin-dark.css": "./dist/themes/density-catppuccin-dark.css",
+    "./themes/density-nord-light.css": "./dist/themes/density-nord-light.css",
+    "./themes/density-nord-dark.css": "./dist/themes/density-nord-dark.css",
+    "./themes/density-redmond-95.css": "./dist/themes/density-redmond-95.css"
   },
   "bin": {
     "density-theme-check": "./dist/theme/cli.js"

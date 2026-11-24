@@ -29,7 +29,7 @@ export function Search() {
 
 Core-only applications import `density-ui/core.css`, followed by `density-ui/themes.css` for every built-in theme or a chosen standalone theme. Core JavaScript imports do not load React, component code, browser globals, or lint tools. JavaScript imports never apply the global reset implicitly. Core CSS includes the normalize reset, shared mechanics, and primitives; `density-ui/themes.css` loads all built-in theme definitions separately. React CSS contains component anatomy styles. Check integration with existing global styles, nested theme scopes, and portals; size and emphasis do not inherit across portals.
 
-Native links inside a Density theme, color mode, or depth scope inherit the surrounding text color and keep their browser underline and focus indicator. Custom link styles can override the inherited color.
+Native links inside a Density theme or depth scope inherit the surrounding text color and keep their browser underline and focus indicator. Custom link styles can override the inherited color.
 
 ## Public modules
 
@@ -38,8 +38,8 @@ Use explicit entrypoints; there is no root component barrel.
 - `density-ui/core`: attribute values and types.
 - `density-ui/react`: components, props, chart types, and browser-safe helpers.
 - `density-ui/react/component-api`: version-matching metadata, annotations, and adapters.
-- `density-ui/theme`: theme IDs, appearance metadata, exact variable types, and declared contrast relationships.
-- `density-ui/themes/density-{theme}.css`: standalone theme tokens for `modern`, `acid`, `one-dark`, `solarized`, `gruvbox`, `dracula`, `catppuccin`, `nord`, and `redmond-95`.
+- `density-ui/theme`: concrete theme IDs, palette metadata, exact variable types, and declared contrast relationships.
+- `density-ui/themes/density-{theme}.css`: standalone palettes for `modern`, `one-dark`, `solarized`, `gruvbox`, `dracula`, `catppuccin`, and `nord`, each with `-light` and `-dark` suffixes; `density-acid-dark.css` supplies Acid dark and `density-redmond-95.css` supplies Redmond 95 light.
 - `density-ui/theme/validate`: non-rendering CSS theme validation; `density-theme-check` exposes the same checks as a CLI.
 - `density-ui/core.css`, `density-ui/themes.css`, and `density-ui/all.css`: Core mechanics, all theme definitions, or their convenience combination. React CSS is separate.
 - `density-ui/eslint/core` and `density-ui/eslint/react`: optional ESLint plugins.
@@ -55,9 +55,12 @@ Tool consumers install the compatible ESLint/Stylelint peer shown in `package.js
 
 ## Theme authoring and validation
 
-- Built-in theme metadata includes each theme’s supported `colorModes`. Redmond 95 is light-only: select it with `data-dn-theme="density-redmond-95"` and `data-dn-color-mode="light"`. Its neutral gray surfaces, square corners, gray controls and selection with black text, white fields, navy focus and chart accents, and crisp surface shadows recall Windows 95 within the existing token contract; controls retain Density’s anatomy rather than reproducing beveled edges or historical window chrome.
-- Author complete themes in CSS. Each supplied light or dark appearance must provide every required value. Shared definitions apply to each appearance. Each appearance supplies red, yellow, green, blue, and purple hue inputs. Shared rules derive foregrounds, backgrounds, borders, and interaction states from these inputs. Scoped application overrides remain supported by CSS, but partial-override validation is not available yet.
-- Density’s `destructive`, `warning`, and `success` colors default to `red`, `yellow`, and `green`, respectively. These defaults resolve against the named hues at the theme or color-mode boundary. Set `--dn-color-destructive`, `--dn-color-warning`, or `--dn-color-success` in an appearance to override that role. Categorical charts use the named hues in the order blue, purple, green, yellow, and red.
+- Each theme supplies one complete palette, selected by its concrete theme ID. Modern light is the default when no theme is supplied. Explicit root themes and nested palettes use local tokens, native color schemes, semantic defaults, and shadows independently of stylesheet order. Applications own System, Light, and Dark preferences and map them to concrete IDs. Nested palettes retain inherited text emphasis and resolve its colors locally. Ghost controls and badges also resolve inherited tiers locally; primary controls retain their authored state foregrounds. Plain theme wrappers preserve the surrounding painted surface; an explicit depth selects a surface from the local palette.
+- Acid is dark-only and keeps `density-acid-dark`. Its former light variant has been removed; import the dark stylesheet when using Acid.
+- Load `themes.css` for all 16 palettes or a matching standalone stylesheet for one palette. Runtime switching needs all selectable palettes loaded before first paint. Static HTML and SSR with server-readable preferences render the concrete ID initially; CSR and browser-only preferences resolve synchronously before the loading shell paints. Hydrated UI adopts that selection. Without scripts, the authored HTML palette remains the fallback; no automatic System resolver is provided.
+- Built-in theme metadata includes each theme’s singular `colorMode` (`light` or `dark`). Redmond 95 is light-only: select it with `data-dn-theme="density-redmond-95"`. Its neutral gray surfaces, square corners, gray controls and selection with black text, white fields, navy focus and chart accents, and crisp surface shadows recall Windows 95 within the existing token contract; controls retain Density’s anatomy rather than reproducing beveled edges or historical window chrome.
+- Author complete, independently loadable palettes in CSS. Each theme must provide every required value. Each palette supplies red, yellow, green, blue, and purple hue inputs. Shared rules derive foregrounds, backgrounds, borders, and interaction states from these inputs. Scoped application overrides remain supported by CSS, but partial-override validation is not available yet.
+- Density’s `destructive`, `warning`, and `success` colors default to `red`, `yellow`, and `green`, respectively. These defaults resolve against the named hues at the theme boundary. Set `--dn-color-destructive`, `--dn-color-warning`, or `--dn-color-success` in an appearance to override that role. Categorical charts use the named hues in the order blue, purple, green, yellow, and red.
 - Enabled ghost, outline, and secondary control foregrounds default to the theme text color. Filled primary controls default to inverted text. Set a foreground explicitly for a state that needs a different color. Redmond 95 uses regular text for its gray primary controls.
 - Chart axes, gridlines, and labels default to the strong border, border, and secondary text colors. Negative and positive chart colors default to destructive and success. Set any chart color explicitly to override its default.
 - The map compass north marker defaults to red and the location indicator defaults to blue. Density Modern inherits both defaults in light and dark. A theme can override either map color independently.
@@ -66,13 +69,13 @@ Tool consumers install the compatible ESLint/Stylelint peer shown in `package.js
 - Each appearance supplies a modal backdrop color with opacity. Dialog, AlertDialog, Drawer, and Command share this color. Density Modern dark uses 55% black. The other built-in appearances use the theme text color at 22% opacity, which is also the fallback when no backdrop color is in scope.
 - The dependency-free theme catalog describes nested categories, required and optional inputs, fallback references, generated colors, and known foreground/background relationships. Regenerate its TypeScript declarations with `pnpm generate:theme-types` and its semantic CSS defaults with `pnpm generate:semantic-colors` after catalog changes.
 - Authors may reference private helper properties outside the reserved `--dn-*` namespace. Unknown Density properties, assignments to generated colors, and missing required values are errors. When an optional color is omitted and its fallback resolves, the checker warns and identifies the fallback. An explicit `initial` depth stripe selects the fallback.
-- The validator supports Density's existing root/named-theme and explicit color-mode selector patterns. It does not reproduce arbitrary browser cascade, conditional rules, imports, rendering, or component state behavior. Other modules own rendered accessibility checks.
+- The validator supports exact named-theme selectors and root defaults, including root defaults that exclude explicit themes. It does not reproduce arbitrary browser cascade, conditional rules, imports, rendering, or component state behavior. Other modules own rendered accessibility checks.
 - Required contrast relationships begin with 4.5:1 for text and 3:1 for focus indicators. The catalog declares permitted combinations and any backdrop needed for transparency; passing these checks does not establish accessibility of a rendered application.
-- The public checker requires the authored theme CSS. The JavaScript API accepts CSS text and returns structured findings, and `density-theme-check theme.css` reads the CSS from a file. Use `--mode light|dark|both`, `--theme <id>`, `--json`, and `--fail-on error|warning|none` to select appearances, output, and failure policy. By default it checks supplied appearances and fails on errors.
+- The public checker requires the authored theme CSS. The JavaScript API accepts CSS text and returns structured findings, and `density-theme-check theme.css` reads the CSS from a file. Use `--theme <id>`, `--json`, and `--fail-on error|warning|none` to select palettes, output, and failure policy. By default it checks every supplied palette and fails on errors. Reports identify themes without grouping findings by mode.
 - Color parsing uses the supported capabilities of the declared resolver, including variable references and alpha colors. Other value kinds receive CSS grammar checks without computing layout or relative units. Context-dependent colors, reference cycles, and unknown compositing backgrounds are reported rather than assumed readable; cycles remain unresolved even when an outer fallback could recover. Support gaps remain tracked below.
-- Density Modern uses saturated reds for destructive actions, negative chart values, and red diagnostic and compass accents. Acid uses fluorescent palette hues and positive and negative chart accents in both color modes.
+- Density Modern uses saturated reds for destructive actions, negative chart values, and red diagnostic and compass accents. Acid dark uses fluorescent palette hues and positive and negative chart accents.
 - Acid uses the same proportional UI typeface as Density Modern, retaining monospace for code and explicitly requested mono text. Secondary and outline controls, disabled fills, focus indicators, and subtle shadows use its green palette instead of neutral grays. Supporting text keeps the primary green’s saturation while stepping down in brightness; disabled foregrounds follow the matching text tier.
-- The theme test suite audits contrast across every shipped theme and supported color mode. Striped tables use a readable neighboring surface and can skip repeated colors when a theme reuses a depth fill.
+- The theme test suite audits contrast across all 16 shipped palettes. Striped tables use a readable neighboring surface and can skip repeated colors when a theme reuses a depth fill.
 
 ## Agent guidance and updates
 
@@ -83,6 +86,8 @@ Each delivery uses a new package version and filename. Copy the new archive into
 The package is ESM only. Verified integrations include framework-neutral core, TypeScript React 18.2 and 19.3 with Vite 7, and this repository's Astro documentation. Vite 2.9 cannot resolve private imports in the tested current Base UI dependency graph. Next.js App Router, RSC, CommonJS, and universal SSR are not verified. Consult the installed peer ranges and versioned release report before claiming support for another environment.
 
 ## Migrating older checkouts
+
+- Replace a theme family ID plus `data-dn-color-mode` with one concrete ID, such as `density-modern-light` or `density-modern-dark`. Redmond 95 keeps `density-redmond-95`. Match standalone imports to the new IDs and load both palettes before runtime switching. Replace metadata `colorModes` with singular `colorMode`; remove Core mode APIs and validator `mode`/CLI `--mode` usage. Application preference storage and System selection remain application-owned.
 
 - Replace Toolbar with View. Use a horizontal flex layout for edge groups or a three-track grid for centered controls. Keep accessibility roles and labels on the View.
 
@@ -118,7 +123,7 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - The public website includes a theme gallery that previews each built-in theme with any public app example.
 - The gallery sidebar uses List with native links. Arrow keys move focus between components, and activating a link opens its preview.
 - Core owns shared attributes, scoped aliases, layout, and interaction styling; Theme supplies appearance values and React supplies component anatomy. Core's exported row-padding values belong to component geometry and are not a shared Core CSS attribute. Combining clickable and typable attributes is currently unsupported: both primitives exclude that combination.
-- The component, examples, and theme previews put the preview name and app-specific controls on the left of a View header. Theme, Color mode, and Debug where available sit on the right. Light, Dark, and System are available on themes that support both appearances. System follows the OS preference live. Selecting Redmond 95 sets the mode to Light and disables the mode picker. Switching to another theme keeps Light selected until changed.
+- The component, examples, and theme previews put the preview name and app-specific controls on the left of a View header. One concrete Theme picker and Debug where available sit on the right. The picker groups Light then Dark and keeps family order within each group. The preview shells follow the OS through an application-owned Modern palette mapping; specimen choices remain concrete IDs.
 - The preview shells use Density Modern and follow the OS color preference. The toolbar selectors change the component specimens, the selected example, or the theme specimen window in their respective apps.
 - The theme preview has a searchable tree of authored and generated theme colors. General comes first and groups shared colors by purpose, including Accent, Border, Surface, Text, Depth, and OS-specific. Color, Clickable, and Typable follow. Clickable and Typable group colors by emphasis and then interaction state. Generated colors link to their source hue. Semantic colors show whether the selected theme supplies an override or uses the default. The preview consumes public package exports like the gallery and examples.
 - Filter colors from the Theme preview toolbar to open the branches containing matches. The test interface includes a small Canvas with map indicators and a selectable, sortable service DataTable beneath it. The right specimen column scrolls when its chart, map, and table exceed the available display height.
@@ -237,12 +242,11 @@ pnpm test:package
 
 Core:
 
-- Resolve the shared ghost-button fallback at theme boundaries so InfoHover, Button, and Close use the local theme by default. Preserve inherited and explicit emphasis, and verify nested light and dark themes in both orders.
 - Add a small-padding option to Button and let Close and InfoHover inherit that shared option.
 - Explore a brand treatment for buttons and consider whether a brand or accent color option should work across appearances.
 - Consider selecting clickable colors directly from theme tokens for each appearance, emphasis, and state instead of using color mixes to switch recipes. Keep the tertiary fallback to secondary for filled and outline, and consider a dedicated secondary outline border token.
 - Revisit shared hover content using the user goals, constraints, and separate agent suggestions in [Hover content exploration](HOVER_CONTENT_NOTES.md).
-- Add a standalone Core CSS catalog with native HTML specimens for every supported style value, theme and color-mode selectors, and representative inheritance, interaction, layout, reveal, and debug cases. Keep specimen geometry separate from Core behavior and document the contract and known gaps.
+- Add a standalone Core CSS catalog with native HTML specimens for every supported style value, concrete theme selectors, and representative inheritance, interaction, layout, reveal, and debug cases. Keep specimen geometry separate from Core behavior and document the contract and known gaps.
 
 Form controls:
 
@@ -260,7 +264,6 @@ Theme:
 - Revisit semantic names for depth levels and consider `layer`, `surface`, or `elevation` as alternatives to `depth`.
 - Explore whether elevation should define a surface color together with its shadow, outline, or border.
 
-- Consider making each theme definition represent only one appearance instead of combining light and dark.
 - Add validation of partial overrides against a complete base theme.
 - Explore running theme checks in the browser without direct access to the theme source file. Investigate declaration data available at runtime and which checks can run when only computed styles are available.
 - Add a Stylelint adapter backed by the shared validator.
@@ -269,8 +272,6 @@ Theme:
 
 Frameworks and tooling:
 
-- Make explicit light and dark mode overrides inside nested named themes use the nearest theme palette. Overlapping selectors can currently resolve by stylesheet order. Verify nested scopes in either order and preserve the supported browser range.
-- Make explicit themes and color modes on the document root take precedence over Density Modern's default palette.
 - Expose reusable custom-style lint rules and a preset through the public Density tooling so examples and consumer apps share the same checks and documented exceptions.
 - Add Next.js App Router/RSC or other framework adapters only when a consumer needs them, with deliberate client boundaries, directive preservation, CSS rules, and framework-specific tests. CommonJS and broader SSR support also need their own verification.
 - Consider new lint presets and automatic initialization or extraction CLIs only as separately implemented and documented features; no such commands are available today.

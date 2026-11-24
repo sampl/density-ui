@@ -1,4 +1,3 @@
-export type DensityThemeAppearance = "light" | "dark";
 export interface DensityThemeLocation {
   readonly file?: string;
   readonly line: number;
@@ -9,7 +8,6 @@ export interface DensityThemeFinding {
   readonly severity: "error" | "warning";
   readonly message: string;
   readonly theme?: string;
-  readonly appearance?: DensityThemeAppearance;
   readonly variables: readonly string[];
   readonly location?: DensityThemeLocation;
   readonly relatedLocations?: readonly DensityThemeLocation[];
@@ -19,7 +17,6 @@ export interface DensityThemeFinding {
 }
 export interface DensityThemeValidationOptions {
   readonly from?: string;
-  readonly mode?: DensityThemeAppearance | "both";
   readonly theme?: string;
 }
 export interface DensityThemeValidationReport {
@@ -27,7 +24,6 @@ export interface DensityThemeValidationReport {
   readonly findings: readonly DensityThemeFinding[];
   readonly themes: readonly {
     readonly id: string;
-    readonly appearances: readonly DensityThemeAppearance[];
   }[];
 }
 export function validateTheme(

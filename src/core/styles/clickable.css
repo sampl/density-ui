@@ -508,46 +508,46 @@
 
 /* Ghost controls default to a muted foreground. An explicit or inherited
    primary tier instead uses the theme's ghost foreground for each state. */
-:where(:root) {
-  --dn-clickable-ghost-tier-foreground: var(--dn-color-text-secondary);
-}
-
-:where([data-dn-emphasis]) {
-  --dn-clickable-ghost-tier-foreground: var(--dn-emphasis-muted-foreground);
-}
-
 :where([data-dn-clickable][data-dn-appearance="ghost"]:not([data-dn-typable])) {
   --dn-clickable-normal-background: var(
     --dn-color-clickable-ghost-normal-background
   );
   --dn-clickable-normal-border: var(--dn-color-clickable-ghost-normal-border);
-  --dn-clickable-normal-foreground: var(
-    --dn-clickable-ghost-tier-foreground,
+  --dn-clickable-normal-foreground: color-mix(
+    in srgb,
     var(--dn-color-clickable-ghost-normal-foreground)
+      var(--dn-emphasis-primary-strength, 0%),
+    var(--dn-emphasis-muted-foreground, var(--dn-color-text-secondary))
   );
   --dn-clickable-hover-background: var(
     --dn-color-clickable-ghost-hover-background
   );
   --dn-clickable-hover-border: var(--dn-color-clickable-ghost-hover-border);
-  --dn-clickable-hover-foreground: var(
-    --dn-clickable-ghost-tier-foreground,
+  --dn-clickable-hover-foreground: color-mix(
+    in srgb,
     var(--dn-color-clickable-ghost-hover-foreground)
+      var(--dn-emphasis-primary-strength, 0%),
+    var(--dn-emphasis-muted-foreground, var(--dn-color-text-secondary))
   );
   --dn-clickable-focus-background: var(
     --dn-color-clickable-ghost-focus-background
   );
   --dn-clickable-focus-border: var(--dn-color-clickable-ghost-focus-border);
-  --dn-clickable-focus-foreground: var(
-    --dn-clickable-ghost-tier-foreground,
+  --dn-clickable-focus-foreground: color-mix(
+    in srgb,
     var(--dn-color-clickable-ghost-focus-foreground)
+      var(--dn-emphasis-primary-strength, 0%),
+    var(--dn-emphasis-muted-foreground, var(--dn-color-text-secondary))
   );
   --dn-clickable-active-background: var(
     --dn-color-clickable-ghost-active-background
   );
   --dn-clickable-active-border: var(--dn-color-clickable-ghost-active-border);
-  --dn-clickable-active-foreground: var(
-    --dn-clickable-ghost-tier-foreground,
+  --dn-clickable-active-foreground: color-mix(
+    in srgb,
     var(--dn-color-clickable-ghost-active-foreground)
+      var(--dn-emphasis-primary-strength, 0%),
+    var(--dn-emphasis-muted-foreground, var(--dn-color-text-secondary))
   );
   --dn-clickable-selected-background: var(
     --dn-color-clickable-ghost-selected-background
@@ -555,9 +555,11 @@
   --dn-clickable-selected-border: var(
     --dn-color-clickable-ghost-selected-border
   );
-  --dn-clickable-selected-foreground: var(
-    --dn-clickable-ghost-tier-foreground,
+  --dn-clickable-selected-foreground: color-mix(
+    in srgb,
     var(--dn-color-clickable-ghost-selected-foreground)
+      var(--dn-emphasis-primary-strength, 0%),
+    var(--dn-emphasis-muted-foreground, var(--dn-color-text-secondary))
   );
   --dn-clickable-selected-active-background: var(
     --dn-color-clickable-ghost-selected-active-background
@@ -565,9 +567,11 @@
   --dn-clickable-selected-active-border: var(
     --dn-color-clickable-ghost-selected-active-border
   );
-  --dn-clickable-selected-active-foreground: var(
-    --dn-clickable-ghost-tier-foreground,
+  --dn-clickable-selected-active-foreground: color-mix(
+    in srgb,
     var(--dn-color-clickable-ghost-selected-active-foreground)
+      var(--dn-emphasis-primary-strength, 0%),
+    var(--dn-emphasis-muted-foreground, var(--dn-color-text-secondary))
   );
   --dn-clickable-disabled-background: var(
     --dn-color-clickable-ghost-disabled-background
@@ -596,9 +600,11 @@
   );
   --dn-clickable-normal-foreground: var(
     --dn-color-current-clickable-ghost-normal-foreground,
-    var(
-      --dn-clickable-ghost-tier-foreground,
+    color-mix(
+      in srgb,
       var(--dn-color-clickable-ghost-normal-foreground)
+        var(--dn-emphasis-primary-strength, 0%),
+      var(--dn-emphasis-muted-foreground, var(--dn-color-text-secondary))
     )
   );
   --dn-clickable-hover-background: var(
@@ -611,9 +617,11 @@
   );
   --dn-clickable-hover-foreground: var(
     --dn-color-current-clickable-ghost-hover-foreground,
-    var(
-      --dn-clickable-ghost-tier-foreground,
+    color-mix(
+      in srgb,
       var(--dn-color-clickable-ghost-hover-foreground)
+        var(--dn-emphasis-primary-strength, 0%),
+      var(--dn-emphasis-muted-foreground, var(--dn-color-text-secondary))
     )
   );
   --dn-clickable-focus-background: var(
@@ -626,9 +634,11 @@
   );
   --dn-clickable-focus-foreground: var(
     --dn-color-current-clickable-ghost-focus-foreground,
-    var(
-      --dn-clickable-ghost-tier-foreground,
+    color-mix(
+      in srgb,
       var(--dn-color-clickable-ghost-focus-foreground)
+        var(--dn-emphasis-primary-strength, 0%),
+      var(--dn-emphasis-muted-foreground, var(--dn-color-text-secondary))
     )
   );
   --dn-clickable-active-background: var(
@@ -641,9 +651,11 @@
   );
   --dn-clickable-active-foreground: var(
     --dn-color-current-clickable-ghost-active-foreground,
-    var(
-      --dn-clickable-ghost-tier-foreground,
+    color-mix(
+      in srgb,
       var(--dn-color-clickable-ghost-active-foreground)
+        var(--dn-emphasis-primary-strength, 0%),
+      var(--dn-emphasis-muted-foreground, var(--dn-color-text-secondary))
     )
   );
   --dn-clickable-selected-background: var(
@@ -656,9 +668,11 @@
   );
   --dn-clickable-selected-foreground: var(
     --dn-color-current-clickable-ghost-selected-foreground,
-    var(
-      --dn-clickable-ghost-tier-foreground,
+    color-mix(
+      in srgb,
       var(--dn-color-clickable-ghost-selected-foreground)
+        var(--dn-emphasis-primary-strength, 0%),
+      var(--dn-emphasis-muted-foreground, var(--dn-color-text-secondary))
     )
   );
   --dn-clickable-selected-active-background: var(
@@ -671,9 +685,11 @@
   );
   --dn-clickable-selected-active-foreground: var(
     --dn-color-current-clickable-ghost-selected-active-foreground,
-    var(
-      --dn-clickable-ghost-tier-foreground,
+    color-mix(
+      in srgb,
       var(--dn-color-clickable-ghost-selected-active-foreground)
+        var(--dn-emphasis-primary-strength, 0%),
+      var(--dn-emphasis-muted-foreground, var(--dn-color-text-secondary))
     )
   );
   --dn-clickable-disabled-background: var(

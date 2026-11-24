@@ -24,7 +24,7 @@ CanvasOverlay wraps existing controls in a surface that fits its content. Place 
 
 <DocsTabs>
 <Fragment slot="documentation">
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <CanvasOverlayExample client:load />
 </InteractiveExampleWrapper>
 
@@ -34,7 +34,7 @@ CanvasOverlay wraps existing controls in a surface that fits its content. Place 
 
 Choose a corner, the middle of an edge, or the center. The default is `top-left`. The anchor controls placement and the content controls its own layout.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <CanvasOverlayPositionExample client:load />
 </InteractiveExampleWrapper>
 
@@ -44,7 +44,7 @@ Choose a corner, the middle of an edge, or the center. The default is `top-left`
 
 The default `solid` surface is opaque. Use `surface="translucent"` for a lightly frosted backdrop or `surface="transparent"` to show the scene through the overlay without a background, blur, border, or shadow. Browsers without backdrop blur use the solid surface for translucent overlays.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <CanvasOverlaySurfaceExample client:load />
 </InteractiveExampleWrapper>
 
@@ -54,7 +54,7 @@ The default `solid` surface is opaque. Use `surface="translucent"` for a lightly
 
 Overlays fit flush around their contents by default. Set `padding` to add the standard Density inset. Ghost buttons let the overlay provide the shared background around a button group.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <CanvasOverlayPaddingExample client:load />
 </InteractiveExampleWrapper>
 
@@ -64,7 +64,7 @@ Overlays fit flush around their contents by default. Set `padding` to add the st
 
 Use [View](/docs/components/view/) to arrange controls that share one surface. For separate surfaces at the same anchor, pass multiple CanvasOverlay elements with the same position to Canvas. Add a bounded ScrollArea or a scrolling View when the content can grow beyond the available height.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <CanvasOverlayCompositionExample client:load />
 </InteractiveExampleWrapper>
 

@@ -33,12 +33,10 @@ function clampSize(size: number) {
 
 export function ExamplePreviewFrame({
   children,
-  colorMode,
   controls,
   theme,
 }: {
   children: ReactNode;
-  colorMode: "light" | "dark";
   controls: HTMLElement | null;
   theme: string;
 }) {
@@ -191,7 +189,6 @@ export function ExamplePreviewFrame({
           id={contentId}
           className="example-frame-content"
           data-dn-theme={theme}
-          data-dn-color-mode={colorMode}
           data-dn-depth={0}
         >
           <div

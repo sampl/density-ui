@@ -15,7 +15,7 @@ function startTheme({
 } = {}) {
   const system = Object.assign(new EventTarget(), { matches: dark });
   const root = { dataset: { siteColorMode: "" } };
-  const shell = { dataset: { dnColorMode: "" } };
+  const shell = { dataset: { dnTheme: "" } };
   const storage = { getItem: vi.fn(() => saved), setItem: vi.fn() };
   const browser = {
     document: { documentElement: root },
@@ -52,7 +52,7 @@ describe("site theme bootstrap", () => {
     expect(page.theme.getPreference()).toBe("system");
     expect(page.root.dataset.siteColorMode).toBe(expected);
     page.applyToShell();
-    expect(page.shell.dataset.dnColorMode).toBe(expected);
+    expect(page.shell.dataset.dnTheme).toBe(`density-modern-${expected}`);
   });
 
   it("follows system changes only in System mode and persists explicit changes", () => {
@@ -60,7 +60,7 @@ describe("site theme bootstrap", () => {
     page.applyToShell();
     page.changeSystem(true);
     expect(page.root.dataset.siteColorMode).toBe("dark");
-    expect(page.shell.dataset.dnColorMode).toBe("dark");
+    expect(page.shell.dataset.dnTheme).toBe("density-modern-dark");
 
     const listener = vi.fn();
     const unsubscribe = page.theme.subscribe(listener);
@@ -71,14 +71,14 @@ describe("site theme bootstrap", () => {
 
     page.theme.setPreference("light");
     page.changeSystem(true);
-    expect(page.shell.dataset.dnColorMode).toBe("light");
+    expect(page.shell.dataset.dnTheme).toBe("density-modern-light");
     expect(page.storage.setItem).toHaveBeenLastCalledWith(storageKey, "light");
     expect(listener).toHaveBeenCalledTimes(2);
 
     unsubscribe();
     page.theme.setPreference("system");
     expect(page.root.dataset.siteColorMode).toBe("dark");
-    expect(page.shell.dataset.dnColorMode).toBe("dark");
+    expect(page.shell.dataset.dnTheme).toBe("density-modern-dark");
     expect(page.storage.setItem).toHaveBeenLastCalledWith(storageKey, "system");
     expect(listener).toHaveBeenCalledTimes(2);
   });

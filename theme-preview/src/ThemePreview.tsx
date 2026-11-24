@@ -6,7 +6,6 @@ import {
   useState,
   type PointerEvent,
 } from "react";
-import type { DensityColorMode } from "density-ui/core";
 import {
   Checkbox,
   Input,
@@ -20,16 +19,12 @@ import omittedOverrides from "virtual:density-theme-color-declarations";
 import { ThemeColorTree, themeColors } from "./ThemeColorTree";
 import { ThemeSpecimen } from "./ThemeSpecimen";
 
-type ColorMode = DensityColorMode | "system";
-const themeOptions = densityThemes.map(({ id, name }) => ({
-  value: id,
-  label: name,
+const themeOptions = (["light", "dark"] as const).map((colorMode) => ({
+  label: colorMode === "light" ? "Light" : "Dark",
+  items: densityThemes
+    .filter((theme) => theme.colorMode === colorMode)
+    .map(({ id, name }) => ({ value: id, label: name })),
 }));
-const colorModeOptions = [
-  { value: "light", label: "Light" },
-  { value: "dark", label: "Dark" },
-  { value: "system", label: "System" },
-] satisfies { value: ColorMode; label: string }[];
 
 const minimumSidebarWidth = 160;
 const maximumSidebarWidth = 560;
@@ -47,7 +42,6 @@ function measureSidebar(rail: HTMLDivElement) {
 
 export function ThemePreview() {
   const [selectedTheme, setSelectedTheme] = useState(densityThemes[0]);
-  const [colorMode, setColorMode] = useState<ColorMode>("dark");
   const [isDebugMode, setIsDebugMode] = useState(false);
   const [systemDark, setSystemDark] = useState(
     () => window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false,
@@ -64,11 +58,8 @@ export function ThemePreview() {
   );
   const sidebarId = useId();
   const filterId = useId();
-  const modeHintId = useId();
   const theme = selectedTheme.id;
-  const supportsDark = selectedTheme.colorModes.includes("dark");
   const systemMode = systemDark ? "dark" : "light";
-  const mode = colorMode === "system" ? systemMode : colorMode;
 
   function resizeSidebar(width: number, max: number) {
     const next = Math.min(
@@ -109,14 +100,10 @@ export function ThemePreview() {
   useEffect(() => {
     // Portalled toolbar menus use the shell appearance.
     const previousTheme = document.body.dataset.dnTheme;
-    const previousMode = document.body.dataset.dnColorMode;
-    document.body.dataset.dnTheme = "density-modern";
-    document.body.dataset.dnColorMode = systemMode;
+    document.body.dataset.dnTheme = `density-modern-${systemMode}`;
     return () => {
       if (previousTheme === undefined) delete document.body.dataset.dnTheme;
       else document.body.dataset.dnTheme = previousTheme;
-      if (previousMode === undefined) delete document.body.dataset.dnColorMode;
-      else document.body.dataset.dnColorMode = previousMode;
     };
   }, [systemMode]);
 
@@ -132,17 +119,16 @@ export function ThemePreview() {
         ]),
       ),
     );
-  }, [theme, mode]);
+  }, [theme]);
 
   return (
     <div
       className="theme-preview"
       aria-label="Theme preview"
-      data-dn-theme="density-modern"
-      data-dn-color-mode={systemMode}
+      data-dn-theme={`density-modern-${systemMode}`}
       data-dn-size="sm"
     >
-      {/* Keep the Theme, Color mode, and Debug controls aligned with Component Preview and Examples Preview. */}
+      {/* Keep the Theme and Debug controls aligned with Component Preview and Examples Preview. */}
       <header className="theme-preview-header">
         {/* Let the toolbar slots wrap to separate rows when they no longer fit side by side. */}
         <View
@@ -214,31 +200,11 @@ export function ThemePreview() {
                 );
                 if (!selected) return;
                 setSelectedTheme(selected);
-                if (!selected.colorModes.includes("dark"))
-                  setColorMode("light");
-              }}
-            />
-            <Select
-              aria-label="Color mode"
-              aria-describedby={!supportsDark ? modeHintId : undefined}
-              disabled={!supportsDark}
-              items={colorModeOptions}
-              value={colorMode}
-              onValueChange={(value) => {
-                const selected = colorModeOptions.find(
-                  (option) => option.value === value,
-                );
-                if (selected) setColorMode(selected.value);
               }}
             />
             <Checkbox checked={isDebugMode} onCheckedChange={setIsDebugMode}>
               Debug
             </Checkbox>
-            {!supportsDark && (
-              <Text id={modeHintId} emphasis="secondary">
-                {selectedTheme.name} supports light mode only.
-              </Text>
-            )}
           </View>
         </View>
       </header>
@@ -262,7 +228,7 @@ export function ThemePreview() {
             <ThemeColorTree
               query={query}
               values={values}
-              omittedOverrides={omittedOverrides[`${theme}/${mode}`]}
+              omittedOverrides={omittedOverrides[theme]}
               onQueryChange={setQuery}
             />
           </div>
@@ -328,7 +294,6 @@ export function ThemePreview() {
           <ThemeSpecimen
             ref={specimen}
             data-dn-theme={theme}
-            data-dn-color-mode={mode}
             data-dn-debug-mode={isDebugMode ? "" : undefined}
           />
         </main>

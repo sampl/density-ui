@@ -179,7 +179,7 @@ const chatExample = getExampleById("ai-chat-app");
       <h2 id="interactive-previews" class="www-heading-2">Interactive previews</h2>
       <div class="catalog-demo">
         <h3 class="www-eyebrow">Interactive preview on a documentation surface</h3>
-        <InteractiveExampleWrapper allowToggleColorMode allowThemePicker>
+        <InteractiveExampleWrapper allowThemePicker>
           <details>
             <summary>Preview controls</summary>
             <p>Use the controls to change the theme and appearance of this preview.</p>
@@ -193,8 +193,8 @@ const chatExample = getExampleById("ai-chat-app");
           <InteractiveExampleWrapper
             minimumContentWidth={1200}
             showSurface={false}
-            theme={tradingTheme?.themeId}
-            colorMode={tradingTheme?.colorMode}
+            theme={tradingTheme}
+
             frame="fixed"
             inspectHref={`/examples/${tradingId}/inspect/`}
             hideInspectToggle
@@ -211,10 +211,9 @@ const chatExample = getExampleById("ai-chat-app");
             frame="fixed"
             showSurface={false}
             allowToggleDebugMode
-            allowToggleColorMode
             allowThemePicker
-            theme={tradingTheme?.themeId}
-            colorMode={tradingTheme?.colorMode}
+            theme={tradingTheme}
+
             inspectHref={`/examples/${tradingId}/inspect/`}
             copyCodeHref="/contact/"
           >

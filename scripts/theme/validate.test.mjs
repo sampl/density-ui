@@ -35,11 +35,27 @@ const theme = (
 ) => `${selector} {\n${declarations(tokens)}\n}`;
 
 describe("theme validation", () => {
-  it("accepts a complete light-only theme and reports its appearance", () => {
+  it.each(["light", "dark"])(
+    "accepts a single native %s color scheme",
+    (mode) => {
+      const css = theme().replace("{", `{ color-scheme: ${mode};`);
+      expect(validateTheme(css).findings).toEqual([]);
+    },
+  );
+
+  it.each(["auto", "light dark", "var(--scheme)", "dark !important"])(
+    "rejects unsupported native color-scheme value %s",
+    (value) => {
+      const css = theme().replace("{", `{ color-scheme: ${value};`);
+      expect(validateTheme(css).valid).toBe(false);
+    },
+  );
+
+  it("accepts a complete light-only theme and reports its palette identity", () => {
     const report = validateTheme(theme());
     expect(report.findings).toEqual([]);
     expect(report.valid).toBe(true);
-    expect(report.themes).toEqual([{ id: "test", appearances: ["light"] }]);
+    expect(report.themes).toEqual([{ id: "test" }]);
   });
 
   it.each(["red", "yellow", "green", "blue", "purple"])(
@@ -72,14 +88,9 @@ describe("theme validation", () => {
     "--dn-color-clickable-yellow-outline-selected-active-foreground",
     "--dn-color-chart-series-5",
   ])("rejects authoring derived palette color %s", (name) => {
-    const scope =
-      ':where([data-dn-color-mode="dark"]:not([data-dn-theme]):not([data-dn-theme] *))';
-    const result = validateTheme(
-      `${theme(values(), ":root")}\n${theme(values(), ':where([data-dn-color-mode="dark"])')}\n${theme({ [name]: "black" }, scope)}`,
-    );
+    const result = validateTheme(`${theme()}\n${theme({ [name]: "black" })}`);
     expect(result.findings).toEqual([
       expect.objectContaining({
-        appearance: "dark",
         code: "derived-variable",
         variables: [name],
       }),
@@ -123,12 +134,12 @@ describe("theme validation", () => {
     ]);
   });
 
-  it("warns about omitted overrides separately for each appearance", () => {
+  it("warns about omitted overrides separately for each palette", () => {
     const light = values();
     const dark = values();
     delete light["--dn-color-destructive"];
     delete dark["--dn-color-depth-stripe-0"];
-    const css = `${theme(light)}\n${theme(dark, ':where([data-dn-theme="test"][data-dn-color-mode="dark"])')}`;
+    const css = `${theme(light)}\n${theme(dark, ':where([data-dn-theme="test-dark"])')}`;
     const report = validateTheme(css);
 
     expect(report.valid).toBe(true);
@@ -137,18 +148,16 @@ describe("theme validation", () => {
         code: "missing-override",
         severity: "warning",
         theme: "test",
-        appearance: "light",
         variables: ["--dn-color-destructive", "--dn-color-red"],
       }),
       expect.objectContaining({
         code: "missing-override",
         severity: "warning",
-        theme: "test",
-        appearance: "dark",
+        theme: "test-dark",
         variables: ["--dn-color-depth-stripe-0", "--dn-color-depth--1"],
       }),
     ]);
-    expect(validateTheme(css, { mode: "dark" }).findings).toEqual([
+    expect(validateTheme(css, { theme: "test-dark" }).findings).toEqual([
       report.findings[1],
     ]);
   });
@@ -212,7 +221,7 @@ describe("theme validation", () => {
     ]);
   });
 
-  it("checks primary clickable contrast against the fallback in each appearance", () => {
+  it("checks primary clickable contrast against the fallback in each palette", () => {
     const foreground = "--dn-color-clickable-primary-normal-foreground";
     const background = "--dn-color-clickable-primary-normal-background";
     const source = "--dn-color-text-inverted";
@@ -221,8 +230,7 @@ describe("theme validation", () => {
     delete light[foreground];
     delete dark[foreground];
     dark[source] = "white";
-    const darkSelector =
-      ':where([data-dn-theme="test"][data-dn-color-mode="dark"])';
+    const darkSelector = ':where([data-dn-theme="test-dark"])';
     const report = validateTheme(
       `${theme(light)}\n${theme(dark, darkSelector)}`,
     );
@@ -230,17 +238,17 @@ describe("theme validation", () => {
     expect(report.findings).toEqual([
       expect.objectContaining({
         code: "missing-override",
-        appearance: "light",
+        theme: "test",
         variables: [foreground, source],
       }),
       expect.objectContaining({
         code: "missing-override",
-        appearance: "dark",
+        theme: "test-dark",
         variables: [foreground, source],
       }),
       expect.objectContaining({
         code: "contrast-failure",
-        appearance: "dark",
+        theme: "test-dark",
         variables: [foreground, background],
       }),
     ]);
@@ -310,41 +318,36 @@ describe("theme validation", () => {
     ]);
   });
 
-  it("merges shared foundations into dark-only colors without inventing light", () => {
+  it("merges repeated rules for the same concrete palette", () => {
     const shared = {};
     const colors = {};
     for (const variable of densityThemeVariables)
       (variable.valueType === "color" ? colors : shared)[variable.name] =
         values()[variable.name];
     const report = validateTheme(
-      `${theme(shared)}\n${theme(colors, ':where([data-dn-theme="test"][data-dn-color-mode="dark"])')}`,
+      `${theme(shared)}\n${theme(colors, ':where([data-dn-theme="test"])')}`,
     );
     expect(report.findings).toEqual([]);
-    expect(report.themes).toEqual([{ id: "test", appearances: ["dark"] }]);
+    expect(report.themes).toEqual([{ id: "test" }]);
   });
 
-  it("requires explicitly requested appearances", () => {
-    const report = validateTheme(theme(), { mode: "both" });
-    expect(
-      report.findings.some(
-        ({ code, appearance }) =>
-          code === "missing-variable" && appearance === "dark",
-      ),
-    ).toBe(true);
-    expect(report.valid).toBe(false);
+  it("selects a requested concrete palette without mixing another palette", () => {
+    const css = `${theme()}\n${theme(values(), ':where([data-dn-theme="other"])')}`;
+    const report = validateTheme(css, { theme: "other" });
+    expect(report.findings).toEqual([]);
+    expect(report.themes).toEqual([{ id: "other" }]);
   });
 
-  it("tracks completeness separately for each theme and appearance", () => {
+  it("tracks completeness separately for each palette", () => {
     const tokens = values();
     delete tokens["--dn-color-text"];
     const report = validateTheme(
-      `${theme()}\n${theme(tokens, ':where([data-dn-theme="other"][data-dn-color-mode="dark"])')}`,
+      `${theme()}\n${theme(tokens, ':where([data-dn-theme="other"])')}`,
     );
     expect(report.findings).toContainEqual(
       expect.objectContaining({
         code: "missing-variable",
         theme: "other",
-        appearance: "dark",
         variables: ["--dn-color-text"],
       }),
     );
@@ -387,14 +390,13 @@ describe("theme validation", () => {
     );
   });
 
-  it("reports reserved typos even in an otherwise undeclared appearance", () => {
+  it("reports reserved typos in additional rules for a palette", () => {
     const report = validateTheme(
-      `${theme()}\n:where([data-dn-theme="test"][data-dn-color-mode="dark"]) { --dn-made-up: white; }`,
+      `${theme()}\n:where([data-dn-theme="test"]) { --dn-made-up: white; }`,
     );
     expect(report.findings).toContainEqual(
       expect.objectContaining({
         code: "unknown-variable",
-        appearance: "dark",
         variables: ["--dn-made-up"],
       }),
     );

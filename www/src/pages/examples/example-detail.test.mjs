@@ -44,10 +44,10 @@ test("detail and inspection previews start in the example's default appearance",
   );
 
   expect(page).toMatch(
-    /<InteractiveExampleWrapper\b[^>]*\btheme=\{example\.defaultTheme\.themeId\}[^>]*\bcolorMode=\{example\.defaultTheme\.colorMode\}/,
+    /<InteractiveExampleWrapper\b[^>]*\btheme=\{example\.defaultTheme\}/,
   );
   expect(inspection).toMatch(
-    /data-preview-inspection-render\s+data-dn-theme=\{example\.defaultTheme\.themeId\}\s+data-dn-color-mode=\{example\.defaultTheme\.colorMode\}/,
+    /data-preview-inspection-render\s+data-dn-theme=\{example\.defaultTheme\}/,
   );
 });
 

@@ -30,7 +30,7 @@ Emphasis sets the relative weight of a control or its text. Many controls also t
 
 Background color in Density is set with the `depth` property, which takes a number between -2 and 2 (default is zero).
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <KeyConceptsDepthsExample client:load />
 </InteractiveExampleWrapper>
 
@@ -40,7 +40,7 @@ Another way Density tightly manages emphasis is with component size. Density's s
 
 Unlike most component libraries, where size is set per-component, components _inherit_ size from their parent by default (see [property inheritance](#property-inheritance) below). This makes consistency and packability the norm rather than the exception. Elements align harmoniously even on very large screens.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <InheritedSizeScopeExample client:load />
 </InteractiveExampleWrapper>
 
@@ -54,7 +54,7 @@ Long labels and variable-length content can push dense layouts out of alignment 
 - **Clip** to keep the available space fixed. A hard edge simply crops the content, while an ellipsis signals that a single line of text was shortened. A [Fade](/docs/components/fade/) can mark the end of a preview. The last example pairs it with a three-dot **Read more** button that expands the label.
 - **Scroll** when people need to explore more content within the same space. A [ScrollArea](/docs/components/scroll-area/#orientation) can use a scrollbar, an edge fade, or both. A scrolling fade disappears when you reach that edge.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ClippingExample client:load />
 </InteractiveExampleWrapper>
 
@@ -64,7 +64,7 @@ Many Density components take a named color property. This is convenient for crea
 
 Choose a palette color such as `blue` or `green`, or a status color such as `warning` or `success`.
 
-<InteractiveExampleWrapper allowToggleColorMode>
+<InteractiveExampleWrapper allowThemePicker>
   <SemanticColorComparisonExample client:load />
 </InteractiveExampleWrapper>
 
@@ -74,7 +74,7 @@ Density has a variety of simple chart types built in. All charts use Density's c
 
 Density also contains UI primitives for maps, infinite canvases, data tables, and other complex data displays.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <DataVisualizationExample client:load />
 </InteractiveExampleWrapper>
 
@@ -82,7 +82,7 @@ Density also contains UI primitives for maps, infinite canvases, data tables, an
 
 Density includes built-in tools to verify and debug complex interfaces. Visual debug mode adds red outlines and text to Density elements, making it easier to see which parts of an interface use the system. Chart marks, axes, grids, and lines receive matching diagnostic styling.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <VisualDebugModeExample />
 </InteractiveExampleWrapper>
 
@@ -101,7 +101,7 @@ An inherited color applies when the appearance uses it. For example, a filled bu
 
 Each View sets a different emphasis. Text, Button, and Toggle inherit that tier. The Button and Toggle use the same ghost appearance in every View, so you can see what changes with emphasis alone.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <InheritedEmphasisScopeExample client:load />
 </InteractiveExampleWrapper>
 

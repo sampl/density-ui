@@ -92,8 +92,7 @@ export async function checkBrowser(directory, screenshot) {
       for (const mode of ["light", "dark"]) {
         await page.evaluate(
           ({ theme, mode }) => {
-            document.body.dataset.dnTheme = theme;
-            document.body.dataset.dnColorMode = mode;
+            document.body.dataset.dnTheme = `${theme}-${mode}`;
           },
           { theme, mode },
         );
@@ -107,7 +106,9 @@ export async function checkBrowser(directory, screenshot) {
             );
             return {
               theme: document.body.dataset.dnTheme,
-              mode: document.body.dataset.dnColorMode,
+              mode: document.body.dataset.dnTheme.endsWith("-dark")
+                ? "dark"
+                : "light",
               height: node.getBoundingClientRect().height,
               fontSize: getComputedStyle(node).fontSize,
               color: getComputedStyle(node).color,

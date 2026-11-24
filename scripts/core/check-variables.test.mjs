@@ -11,6 +11,21 @@ import stylelint from "stylelint";
 import { inspectVariables, validateVariables } from "./check-variables.mjs";
 import densityStylelintRule from "../../src/core/tooling/stylelint-density-colors.mjs";
 
+const modernStyles = async () =>
+  (
+    await Promise.all(
+      ["light", "dark"].map((mode) =>
+        readFile(
+          new URL(
+            `../../src/theme/themes/density-modern-${mode}.css`,
+            import.meta.url,
+          ),
+          "utf8",
+        ),
+      ),
+    )
+  ).join("\n");
+
 const variable = (name) => ({
   name,
   category: "Test",
@@ -49,10 +64,7 @@ test("reports definition-only variables without failing validation", async () =>
 
 test("named and semantic colors use their own hues and share the same treatments", async () => {
   const [theme, internal, clickable] = await Promise.all([
-    readFile(
-      new URL("../../src/theme/themes/density-modern.css", import.meta.url),
-      "utf8",
-    ),
+    modernStyles(),
     readFile(
       new URL("../../src/core/styles/internal.css", import.meta.url),
       "utf8",
@@ -293,7 +305,7 @@ test("signed depths paint absolute surfaces and expose a scoped stripe", async (
 
   assert.match(
     source,
-    /:where\(:root, \[data-dn-theme\], \[data-dn-color-mode\]\)\s*\{\s*--dn-color-depth-adjacent: var\(\s*--dn-color-depth-stripe-0,\s*var\(--dn-color-depth--1\)/,
+    /:where\(:root, \[data-dn-theme\]\)\s*\{\s*--dn-color-depth-adjacent: var\(\s*--dn-color-depth-stripe-0,\s*var\(--dn-color-depth--1\)/,
   );
 
   for (const [depth, adjacentDepth] of [
@@ -374,10 +386,7 @@ test("surface utilities expose every public border, radius, and shadow value", a
       new URL("../../src/core/styles/internal.css", import.meta.url),
       "utf8",
     ),
-    readFile(
-      new URL("../../src/theme/themes/density-modern.css", import.meta.url),
-      "utf8",
-    ),
+    modernStyles(),
   ]);
   const radiusValues = [
     "none",
@@ -453,7 +462,7 @@ test("typables default to primary colors while preserving emphasis overrides", a
     [
       "clickable.css",
       "typable.css",
-      "../../theme/themes/density-modern.css",
+      "../../theme/themes/density-modern-dark.css",
     ].map((file) => readFile(new URL(file, sourceDirectory), "utf8")),
   );
 
@@ -499,17 +508,23 @@ test("typables default to primary colors while preserving emphasis overrides", a
 
 test("typable primary and secondary share borderless dark treatment and retain focus indicators", async () => {
   for (const themeName of ["modern", "acid"]) {
-    const theme = await readFile(
+    const dark = await readFile(
       new URL(
-        `../../src/theme/themes/density-${themeName}.css`,
+        `../../src/theme/themes/density-${themeName}-dark.css`,
         import.meta.url,
       ),
       "utf8",
     );
-    const darkStart = theme.indexOf('[data-dn-color-mode="dark"]');
-    assert.ok(darkStart > 0);
-    const light = theme.slice(0, darkStart);
-    const dark = theme.slice(darkStart);
+    const light =
+      themeName === "modern"
+        ? await readFile(
+            new URL(
+              "../../src/theme/themes/density-modern-light.css",
+              import.meta.url,
+            ),
+            "utf8",
+          )
+        : undefined;
     const token = (styles, emphasis, state, channel) => {
       const name = `--dn-color-typable-${emphasis}-${state}-${channel}`;
       const match = styles.match(new RegExp(`${name}:\\s*([^;]+);`));
@@ -517,20 +532,24 @@ test("typable primary and secondary share borderless dark treatment and retain f
       return match[1].replace(/\s+/g, "");
     };
 
-    assert.equal(
-      token(light, "primary", "normal", "background"),
-      "var(--dn-color-surface)",
-    );
-    assert.equal(
-      token(light, "primary", "normal", "border"),
-      "var(--dn-color-border-translucent)",
-    );
-    assert.equal(
-      token(light, "secondary", "normal", "background"),
-      "var(--dn-color-surface-hover)",
-    );
-    assert.equal(token(light, "secondary", "normal", "border"), "transparent");
-
+    if (light) {
+      assert.equal(
+        token(light, "primary", "normal", "background"),
+        "var(--dn-color-surface)",
+      );
+      assert.equal(
+        token(light, "primary", "normal", "border"),
+        "var(--dn-color-border-translucent)",
+      );
+      assert.equal(
+        token(light, "secondary", "normal", "background"),
+        "var(--dn-color-surface-hover)",
+      );
+      assert.equal(
+        token(light, "secondary", "normal", "border"),
+        "transparent",
+      );
+    }
     for (const emphasis of ["primary", "secondary"]) {
       for (const state of ["normal", "focus", "disabled"]) {
         assert.equal(
@@ -546,35 +565,26 @@ test("typable primary and secondary share borderless dark treatment and retain f
           "var(--dn-color-text)",
         );
       }
-      assert.equal(
-        token(light, emphasis, "focus", "border"),
-        "var(--dn-color-focus)",
-      );
+      if (light)
+        assert.equal(
+          token(light, emphasis, "focus", "border"),
+          "var(--dn-color-focus)",
+        );
     }
   }
 });
 
 test("base ghost clickables use transparent depth-independent interaction overlays", async () => {
-  const theme = await readFile(
-    new URL("../../src/theme/themes/density-modern.css", import.meta.url),
-    "utf8",
-  );
-
   for (const [mode, hoverOverlay, selectedOverlay] of [
     ["light", "rgb(17 24 39 / 3%)", "rgb(17 24 39 / 6%)"],
     ["dark", "rgb(255 255 255 / 4%)", "rgb(255 255 255 / 8%)"],
   ]) {
-    const modeStart =
-      mode === "light"
-        ? theme.indexOf(":root,")
-        : theme.indexOf(':where([data-dn-color-mode="dark"])');
-    const nextModeStart = theme.indexOf(
-      ':where([data-dn-color-mode="dark"])',
-      modeStart + 1,
-    );
-    const modeTheme = theme.slice(
-      modeStart,
-      nextModeStart === -1 ? undefined : nextModeStart,
+    const modeTheme = await readFile(
+      new URL(
+        `../../src/theme/themes/density-modern-${mode}.css`,
+        import.meta.url,
+      ),
+      "utf8",
     );
 
     assert.ok(

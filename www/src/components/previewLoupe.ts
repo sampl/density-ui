@@ -85,18 +85,8 @@ export function initializePreviewLoupe(shell: HTMLElement) {
       const theme = densityThemes.find(
         ({ id }) => id === preview.dataset.dnTheme,
       );
-      const mode = preview.dataset.dnColorMode;
-      if (
-        theme &&
-        (mode === "light" || mode === "dark") &&
-        theme.colorModes.includes(mode)
-      ) {
-        if (render.dataset.dnTheme !== theme.id) {
-          render.dataset.dnTheme = theme.id;
-        }
-        if (render.dataset.dnColorMode !== mode) {
-          render.dataset.dnColorMode = mode;
-        }
+      if (theme && render.dataset.dnTheme !== theme.id) {
+        render.dataset.dnTheme = theme.id;
       }
       lens.removeAttribute("data-preview-loupe-loading");
     }
@@ -138,7 +128,7 @@ export function initializePreviewLoupe(shell: HTMLElement) {
   if (followsPreview) {
     const observer = new MutationObserver(update);
     observer.observe(preview, {
-      attributeFilter: ["data-dn-theme", "data-dn-color-mode"],
+      attributeFilter: ["data-dn-theme"],
     });
     if (followedExample) {
       observer.observe(followedExample, {

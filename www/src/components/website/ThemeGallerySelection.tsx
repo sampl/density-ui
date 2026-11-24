@@ -17,7 +17,6 @@ export default function ThemeGallerySelection({
     getThemeGalleryTheme(themeId),
   );
   const previewRef = useRef<HTMLElement>(null);
-  const preferredMode = useRef<"light" | "dark">("dark");
 
   const previewTheme = useCallback((id: string) => {
     const preview = previewRef.current?.querySelector<HTMLElement>(
@@ -25,12 +24,7 @@ export default function ThemeGallerySelection({
     );
     if (!preview) return;
 
-    const previousTheme = getThemeGalleryTheme(preview.dataset.dnTheme);
-    if (previousTheme.colorModes.length > 1) {
-      preferredMode.current =
-        preview.dataset.dnColorMode === "light" ? "light" : "dark";
-    }
-    setPreviewTheme(preview, id, preferredMode.current);
+    setPreviewTheme(preview, id);
     setDisplayedTheme(getThemeGalleryTheme(id));
   }, []);
 

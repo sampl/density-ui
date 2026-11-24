@@ -14,38 +14,25 @@ export function themeColorDeclarations() {
     async load(id) {
       if (id !== resolvedId) return;
       const declarations = await Promise.all(
-        densityThemes.flatMap(({ id: theme, colorModes }) =>
-          colorModes.map(async (mode) => {
-            const file = new URL(
-              `../src/theme/themes/${theme}.css`,
-              import.meta.url,
-            );
-            this.addWatchFile(file.pathname);
-            const source = await readFile(file, "utf8");
-            const report = validateTheme(source, {
-              from: file.pathname,
+        densityThemes.map(async ({ id: theme }) => {
+          const file = new URL(
+            `../src/theme/themes/${theme}.css`,
+            import.meta.url,
+          );
+          this.addWatchFile(file.pathname);
+          const source = await readFile(file, "utf8");
+          const report = validateTheme(source, { from: file.pathname, theme });
+          if (!report.valid || !report.themes.some(({ id }) => id === theme))
+            return [];
+          return [
+            [
               theme,
-              mode,
-            });
-            if (
-              !report.valid ||
-              !report.themes.some(
-                ({ id, appearances }) =>
-                  id === theme && appearances.includes(mode),
-              )
-            ) {
-              return [];
-            }
-            return [
-              [
-                `${theme}/${mode}`,
-                report.findings
-                  .filter(({ code }) => code === "missing-override")
-                  .map(({ variables }) => variables[0]),
-              ],
-            ];
-          }),
-        ),
+              report.findings
+                .filter(({ code }) => code === "missing-override")
+                .map(({ variables }) => variables[0]),
+            ],
+          ];
+        }),
       );
       return `export default ${JSON.stringify(Object.fromEntries(declarations.flat()))};`;
     },

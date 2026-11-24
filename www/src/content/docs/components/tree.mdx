@@ -30,7 +30,7 @@ Set `chevronPosition: "none"` on a branch to hide the chevron and remove its spa
 
 <DocsTabs>
 <Fragment slot="documentation">
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TreeExample client:load />
 </InteractiveExampleWrapper>
 
@@ -40,7 +40,7 @@ Set `chevronPosition: "none"` on a branch to hide the chevron and remove its spa
 
 Set `emphasis` to change the foreground of every row, including nested rows. Tree defaults to primary emphasis and uses the same translucent highlight for selected rows across all tiers.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TreeEmphasisExample client:load />
 </InteractiveExampleWrapper>
 
@@ -50,7 +50,7 @@ Set `emphasis` to change the foreground of every row, including nested rows. Tre
 
 Use `showChildHairline` to display a subtle guide beside each nested row.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TreeHairlineExample client:load />
 </InteractiveExampleWrapper>
 
@@ -60,7 +60,7 @@ Use `showChildHairline` to display a subtle guide beside each nested row.
 
 `rowPadding` controls the inset inside every row and defaults to `"md"`. Choose `"none"`, `"xs"`, `"sm"`, `"md"`, `"lg"`, or `"xl"`. It shares Table's cell-padding scale, independently of outer component padding. Insets scale with the tree's size and the theme's padding factor; nested indentation and child guides follow the chosen inset.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TreeRowPaddingExample client:load />
 </InteractiveExampleWrapper>
 
@@ -70,13 +70,13 @@ Use `showChildHairline` to display a subtle guide beside each nested row.
 
 Use `rowStyle` for custom row styles. A row's item `style` takes precedence over `rowStyle`, and both can override `rowPadding`.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TreeRowStyleExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={treeRowStyleExampleCode} />
 ## Size
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TreeSizeExample client:load />
 </InteractiveExampleWrapper>
 

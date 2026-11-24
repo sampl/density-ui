@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Checkbox,
   getDensityDebugMode,
@@ -12,24 +12,17 @@ import { densityThemes } from "density-ui/theme";
 import { allExamples, type Example } from "./examples";
 import { ExamplePreviewFrame } from "./ExamplePreviewFrame";
 
-type ColorMode = "light" | "dark" | "system";
-
 type PreviewSelection = {
   example: Example;
   themeId: string;
-  colorMode: ColorMode;
 };
 
-const colorModes = [
-  { value: "light", label: "Light" },
-  { value: "dark", label: "Dark" },
-  { value: "system", label: "System" },
-];
-const themeItems = densityThemes.map(({ id, name }) => ({
-  value: id,
-  label: name,
+const themeItems = (["light", "dark"] as const).map((colorMode) => ({
+  label: colorMode === "light" ? "Light" : "Dark",
+  items: densityThemes
+    .filter((theme) => theme.colorMode === colorMode)
+    .map(({ id, name }) => ({ value: id, label: name })),
 }));
-const shellTheme = "density-modern";
 
 const exampleGroups = [
   {
@@ -66,7 +59,7 @@ function getPreviewSelection(
 ): PreviewSelection | undefined {
   if (!example) return undefined;
   if (current?.example.id === example.id) return current;
-  return { example, ...example.defaultTheme };
+  return { example, themeId: example.defaultTheme };
 }
 
 export default function ExampleBrowser() {
@@ -78,7 +71,6 @@ export default function ExampleBrowser() {
   const [frameControls, setFrameControls] = useState<HTMLSpanElement | null>(
     null,
   );
-  const modeHintId = useId();
   const selectExample = (id: string | undefined) => {
     const example = allExamples.find((example) => example.id === id);
     if (!example) return;
@@ -114,16 +106,12 @@ export default function ExampleBrowser() {
   useEffect(() => {
     const { body } = document;
     const previousTheme = body.getAttribute("data-dn-theme");
-    const previousMode = body.getAttribute("data-dn-color-mode");
 
-    body.setAttribute("data-dn-theme", shellTheme);
-    body.setAttribute("data-dn-color-mode", systemMode);
+    body.setAttribute("data-dn-theme", `density-modern-${systemMode}`);
 
     return () => {
       if (previousTheme === null) body.removeAttribute("data-dn-theme");
       else body.setAttribute("data-dn-theme", previousTheme);
-      if (previousMode === null) body.removeAttribute("data-dn-color-mode");
-      else body.setAttribute("data-dn-color-mode", previousMode);
     };
   }, [systemMode]);
 
@@ -137,11 +125,9 @@ export default function ExampleBrowser() {
     return <p>No examples are registered.</p>;
   }
 
-  const { example: selectedExample, themeId, colorMode } = selection;
+  const { example: selectedExample, themeId } = selection;
   const selectedTheme =
     densityThemes.find((theme) => theme.id === themeId) ?? densityThemes[0];
-  const supportsDark = selectedTheme.colorModes.includes("dark");
-  const mode = colorMode === "system" ? systemMode : colorMode;
   const SelectedExample = selectedExample.component;
 
   return (
@@ -202,32 +188,10 @@ export default function ExampleBrowser() {
                   current && {
                     ...current,
                     themeId: theme.id,
-                    colorMode: theme.colorModes.includes("dark")
-                      ? current.colorMode
-                      : "light",
                   },
               );
             }}
           />
-          <Select
-            aria-label="Color mode"
-            items={colorModes}
-            value={colorMode}
-            onValueChange={(value) => {
-              if (value === "light" || value === "dark" || value === "system") {
-                setSelection(
-                  (current) => current && { ...current, colorMode: value },
-                );
-              }
-            }}
-            disabled={!supportsDark}
-            aria-describedby={!supportsDark ? modeHintId : undefined}
-          />
-          {!supportsDark && (
-            <Text id={modeHintId}>
-              {selectedTheme.name} supports light mode only.
-            </Text>
-          )}
           <Checkbox checked={isDebugMode} onCheckedChange={setIsDebugMode}>
             Debug
           </Checkbox>
@@ -259,7 +223,6 @@ export default function ExampleBrowser() {
           <ExamplePreviewFrame
             controls={frameControls}
             theme={selectedTheme.id}
-            colorMode={mode}
           >
             <SelectedExample key={selectedExample.id} />
           </ExamplePreviewFrame>

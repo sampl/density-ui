@@ -14,7 +14,7 @@ test.each([
 test.each([
   ["/docs/components/button/", "/docs/"],
   ["/examples/stock-trading-tool/inspect/", "/examples/"],
-  ["/themes/density-acid/", "/themes/"],
+  ["/themes/density-acid-dark/", "/themes/"],
   ["/blog/example-post/", "/blog/"],
 ])("marks %s as part of %s", (pathname, href) => {
   expect(getPrimaryNavCurrent(pathname, href)).toBe("location");

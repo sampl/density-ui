@@ -27,23 +27,17 @@ import { ComponentPreview } from "./ComponentPreview";
 import { Search } from "./Search";
 import "./Gallery.css";
 
-type ColorMode = "light" | "dark" | "system";
-
 const systemColorQuery = "(prefers-color-scheme: dark)";
 const minimumSidebarWidth = 96;
 const maximumSidebarWidth = 400;
 const maximumSidebarFraction = 0.6;
 const sidebarResizeStep = 16;
 
-const colorModeItems: { value: ColorMode; label: string }[] = [
-  { value: "light", label: "Light" },
-  { value: "dark", label: "Dark" },
-  { value: "system", label: "System" },
-];
-
-const themeItems = densityThemes.map(({ id, name }) => ({
-  value: id,
-  label: name,
+const themeItems = (["light", "dark"] as const).map((colorMode) => ({
+  label: colorMode === "light" ? "Light" : "Dark",
+  items: densityThemes
+    .filter((theme) => theme.colorMode === colorMode)
+    .map(({ id, name }) => ({ value: id, label: name })),
 }));
 
 function getComponentIdFromHash() {
@@ -69,7 +63,6 @@ export function Gallery() {
     maximum: maximumSidebarWidth,
   });
   const [theme, setTheme] = useState(densityThemes[0]);
-  const [colorMode, setColorMode] = useState<ColorMode>("dark");
   const [systemColorMode, setSystemColorMode] = useState(() =>
     window.matchMedia?.(systemColorQuery).matches ? "dark" : "light",
   );
@@ -147,15 +140,10 @@ export function Gallery() {
   useEffect(() => {
     // Toolbar menus and component search portal to the shell's appearance.
     const previousTheme = document.body.dataset.dnTheme;
-    const previousColorMode = document.body.dataset.dnColorMode;
-    document.body.dataset.dnTheme = densityThemes[0].id;
-    document.body.dataset.dnColorMode = systemColorMode;
+    document.body.dataset.dnTheme = `density-modern-${systemColorMode}`;
     return () => {
       if (previousTheme === undefined) delete document.body.dataset.dnTheme;
       else document.body.dataset.dnTheme = previousTheme;
-      if (previousColorMode === undefined)
-        delete document.body.dataset.dnColorMode;
-      else document.body.dataset.dnColorMode = previousColorMode;
     };
   }, [systemColorMode]);
 
@@ -211,7 +199,7 @@ export function Gallery() {
 
   return (
     <div className="gallery">
-      {/* Keep the Theme and Color mode controls aligned with Examples Preview and Theme Preview. */}
+      {/* Keep the Theme and Debug controls aligned with Examples Preview and Theme Preview. */}
       {/* Let the toolbar slots wrap to separate rows when they no longer fit side by side. */}
       <View
         className="gallery-toolbar"
@@ -278,21 +266,6 @@ export function Gallery() {
               );
               if (!nextTheme) return;
               setTheme(nextTheme);
-              if (!nextTheme.colorModes.includes("dark")) {
-                setColorMode("light");
-              }
-            }}
-          />
-          <Select
-            aria-label="Color mode"
-            disabled={!theme.colorModes.includes("dark")}
-            items={colorModeItems}
-            value={colorMode}
-            onValueChange={(nextValue) => {
-              const item = colorModeItems.find(
-                ({ value }) => value === nextValue,
-              );
-              if (item) setColorMode(item.value);
             }}
           />
           <Checkbox checked={isDebugMode} onCheckedChange={setIsDebugMode}>
@@ -391,9 +364,6 @@ export function Gallery() {
         />
         <View
           data-dn-theme={theme.id}
-          data-dn-color-mode={
-            colorMode === "system" ? systemColorMode : colorMode
-          }
           border="none"
           depth={0}
           aria-label="Component preview"

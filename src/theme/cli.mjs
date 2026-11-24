@@ -6,7 +6,6 @@ import { validateTheme } from "./validate.mjs";
 
 const usage = `Usage: density-theme-check <file.css> [more.css ...] [options]
 
-  --mode light|dark|both          Required appearances (default: infer from CSS)
   --theme <id>                   Validate a named theme only
   --fail-on error|warning|none    Exit threshold (default: error)
   --json                         Print structured reports
@@ -30,12 +29,11 @@ export const runThemeCheck = async (args, output = {}) => {
       json = true;
       continue;
     }
-    if (["--mode", "--theme", "--fail-on"].includes(argument)) {
+    if (["--theme", "--fail-on"].includes(argument)) {
       const value = args[++index];
       if (
         !value ||
         value.startsWith("--") ||
-        (argument === "--mode" && !["light", "dark", "both"].includes(value)) ||
         (argument === "--fail-on" &&
           !["error", "warning", "none"].includes(value))
       ) {
@@ -78,9 +76,7 @@ export const runThemeCheck = async (args, output = {}) => {
         const location = finding.location
           ? `:${finding.location.line}:${finding.location.column}`
           : "";
-        const context = [finding.theme, finding.appearance]
-          .filter(Boolean)
-          .join("/");
+        const context = finding.theme;
         stdout(
           `${report.file}${location}: ${finding.severity} ${finding.code}${context ? ` [${context}]` : ""}: ${finding.message}\n`,
         );

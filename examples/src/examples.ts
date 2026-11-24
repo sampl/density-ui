@@ -62,10 +62,7 @@ export type Example = {
   title: string;
   summary: string;
   explanation: string;
-  defaultTheme: {
-    themeId: DensityTheme["id"];
-    colorMode: DensityTheme["colorModes"][number];
-  };
+  defaultTheme: DensityTheme["id"];
   comparators?: readonly string[];
   secret?: true;
   component: ComponentType;
@@ -74,7 +71,7 @@ export type Example = {
 export const allExamples: readonly Example[] = [
   {
     id: "code-editor-ide",
-    defaultTheme: { themeId: "density-modern", colorMode: "dark" },
+    defaultTheme: "density-modern-dark",
     title: "Code editor (IDE)",
     summary:
       "A compact workspace for editing code, reviewing files, and scanning tool panels.",
@@ -91,7 +88,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "employee-directory",
-    defaultTheme: { themeId: "density-modern", colorMode: "light" },
+    defaultTheme: "density-modern-light",
     title: "Employee directory",
     summary:
       "A people workspace for employee access, invitations, and profiles.",
@@ -102,7 +99,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "digital-audio-workstation",
-    defaultTheme: { themeId: "density-dracula", colorMode: "dark" },
+    defaultTheme: "density-dracula-dark",
     secret: true,
     title: "Audio workstation (DAW)",
     summary:
@@ -113,7 +110,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "company-wiki",
-    defaultTheme: { themeId: "density-modern", colorMode: "light" },
+    defaultTheme: "density-modern-light",
     title: "Company wiki",
     summary:
       "An internal handbook with nested page navigation and an onboarding guide.",
@@ -124,7 +121,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "video-editor",
-    defaultTheme: { themeId: "density-one-dark", colorMode: "dark" },
+    defaultTheme: "density-one-dark-dark",
     secret: true,
     title: "Video editor",
     summary:
@@ -135,7 +132,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "stock-trading-tool",
-    defaultTheme: { themeId: "density-modern", colorMode: "dark" },
+    defaultTheme: "density-modern-dark",
     title: "Trading terminal",
     summary:
       "A financial workspace for market data, charts, orders, and portfolio context.",
@@ -146,7 +143,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "ai-chat-app",
-    defaultTheme: { themeId: "density-modern", colorMode: "light" },
+    defaultTheme: "density-modern-light",
     title: "AI chat",
     summary:
       "A chat product surface with conversation history, model controls, and output panes.",
@@ -157,7 +154,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "metrics-dashboard",
-    defaultTheme: { themeId: "density-dracula", colorMode: "dark" },
+    defaultTheme: "density-dracula-dark",
     title: "Metrics dashboard",
     summary:
       "An operations dashboard for service health, incidents, alerts, and live metrics.",
@@ -168,7 +165,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "home-automation",
-    defaultTheme: { themeId: "density-catppuccin", colorMode: "dark" },
+    defaultTheme: "density-catppuccin-dark",
     title: "Home automation",
     summary:
       "A smart home dashboard with climate readings, favorite lights, and a room presence map.",
@@ -179,7 +176,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "content-dashboard-cms",
-    defaultTheme: { themeId: "density-modern", colorMode: "light" },
+    defaultTheme: "density-modern-light",
     title: "Content dashboard (CMS)",
     summary:
       "An editorial workspace for planning, reviewing, publishing, and tracking content.",
@@ -190,7 +187,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "database-administration",
-    defaultTheme: { themeId: "density-modern", colorMode: "dark" },
+    defaultTheme: "density-modern-dark",
     title: "Database administration",
     summary:
       "A database workspace for building queries, scanning records, and inspecting row details.",
@@ -201,7 +198,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "settings-page",
-    defaultTheme: { themeId: "density-redmond-95", colorMode: "light" },
+    defaultTheme: "density-redmond-95",
     secret: true,
     title: "Settings page",
     summary:
@@ -212,7 +209,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "onboarding-wizard",
-    defaultTheme: { themeId: "density-catppuccin", colorMode: "light" },
+    defaultTheme: "density-catppuccin-light",
     secret: true,
     title: "Onboarding wizard",
     summary: "A workspace setup wizard with progress and large checkboxes.",
@@ -222,7 +219,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "saas-login",
-    defaultTheme: { themeId: "density-nord", colorMode: "light" },
+    defaultTheme: "density-nord-light",
     secret: true,
     title: "SaaS login",
     summary: "A split login screen with a workspace analytics preview.",
@@ -232,7 +229,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "kanban-board",
-    defaultTheme: { themeId: "density-modern", colorMode: "dark" },
+    defaultTheme: "density-modern-dark",
     title: "Kanban board",
     summary:
       "A dense engineering board with project navigation, issue cards, and workflow totals.",
@@ -242,7 +239,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "map-explorer",
-    defaultTheme: { themeId: "density-solarized", colorMode: "dark" },
+    defaultTheme: "density-solarized-dark",
     secret: true,
     title: "Map explorer",
     summary:
@@ -253,7 +250,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "agriculture-planting",
-    defaultTheme: { themeId: "density-gruvbox", colorMode: "dark" },
+    defaultTheme: "density-gruvbox-dark",
     title: "Planting console",
     summary:
       "A wide in-cab precision planting display with field guidance and row health.",
@@ -263,7 +260,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "mars-rover",
-    defaultTheme: { themeId: "density-acid", colorMode: "dark" },
+    defaultTheme: "density-acid-dark",
     title: "Mars rover",
     summary:
       "A scientific driving console with rover cameras, route planning, telemetry, and robotic arm controls.",
@@ -273,7 +270,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "transit-operations",
-    defaultTheme: { themeId: "density-nord", colorMode: "dark" },
+    defaultTheme: "density-nord-dark",
     title: "Transit operations",
     summary:
       "A dense subway dispatch workspace with actual NYC route geometry and fixed sample trains.",
@@ -283,7 +280,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "design-editor",
-    defaultTheme: { themeId: "density-modern", colorMode: "dark" },
+    defaultTheme: "density-modern-dark",
     title: "Design editor",
     summary: "A design canvas between a layer tree and property inspector.",
     explanation:
@@ -293,7 +290,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "web-browser",
-    defaultTheme: { themeId: "density-nord", colorMode: "light" },
+    defaultTheme: "density-nord-light",
     title: "Web browser",
     summary:
       "A macOS browser window with tabs, navigation, and a search-led start page.",
@@ -310,7 +307,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "election-night",
-    defaultTheme: { themeId: "density-modern", colorMode: "light" },
+    defaultTheme: "density-modern-light",
     title: "Election night",
     summary:
       "A fictional presidential election dashboard with state results and a path to 270 electoral votes.",
@@ -320,7 +317,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "protolang",
-    defaultTheme: { themeId: "density-catppuccin", colorMode: "light" },
+    defaultTheme: "density-catppuccin-light",
     secret: true,
     title: "Language learning",
     summary:
@@ -331,7 +328,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "document-editor",
-    defaultTheme: { themeId: "density-modern", colorMode: "light" },
+    defaultTheme: "density-modern-light",
     title: "Document editor",
     summary:
       "A document workspace with a formatting toolbar, annotations, and a paged brief.",
@@ -342,7 +339,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "file-browser",
-    defaultTheme: { themeId: "density-modern", colorMode: "light" },
+    defaultTheme: "density-modern-light",
     title: "File browser",
     summary:
       "A workspace for browsing nested folders, finding files, and inspecting details.",

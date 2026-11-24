@@ -141,23 +141,29 @@
     --dn-color-typable-ghost-normal-background
   );
   --dn-typable-normal-border: var(--dn-color-typable-ghost-normal-border);
-  --dn-typable-normal-foreground: var(
-    --dn-emphasis-muted-foreground,
+  --dn-typable-normal-foreground: color-mix(
+    in srgb,
     var(--dn-color-typable-ghost-normal-foreground)
+      var(--dn-emphasis-primary-strength, 100%),
+    var(--dn-emphasis-muted-foreground, var(--dn-color-text-secondary))
   );
   --dn-typable-focus-background: var(--dn-color-typable-ghost-focus-background);
   --dn-typable-focus-border: var(--dn-color-typable-ghost-focus-border);
-  --dn-typable-focus-foreground: var(
-    --dn-emphasis-muted-foreground,
+  --dn-typable-focus-foreground: color-mix(
+    in srgb,
     var(--dn-color-typable-ghost-focus-foreground)
+      var(--dn-emphasis-primary-strength, 100%),
+    var(--dn-emphasis-muted-foreground, var(--dn-color-text-secondary))
   );
   --dn-typable-disabled-background: var(
     --dn-color-typable-ghost-disabled-background
   );
   --dn-typable-disabled-border: var(--dn-color-typable-ghost-disabled-border);
-  --dn-typable-disabled-foreground: var(
-    --dn-emphasis-muted-foreground,
+  --dn-typable-disabled-foreground: color-mix(
+    in srgb,
     var(--dn-color-typable-ghost-disabled-foreground)
+      var(--dn-emphasis-primary-strength, 100%),
+    var(--dn-emphasis-muted-foreground, var(--dn-color-text-secondary))
   );
 }
 

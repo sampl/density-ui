@@ -15,12 +15,13 @@ const fallbacks = new Map(
 const themeTokens = (theme, mode) => {
   const tokens = new Map();
   const css = readFileSync(
-    new URL(`../../src/theme/themes/density-${theme}.css`, import.meta.url),
+    new URL(
+      `../../src/theme/themes/density-${theme}${theme === "redmond-95" ? "" : `-${mode}`}.css`,
+      import.meta.url,
+    ),
     "utf8",
   );
   postcss.parse(css).walkRules((rule) => {
-    const dark = rule.selector.includes('data-dn-color-mode="dark"');
-    if (dark && mode !== "dark") return;
     rule.walkDecls(({ prop, value }) => tokens.set(prop, value));
   });
   return tokens;
@@ -46,21 +47,20 @@ const palette = (theme, mode) => {
 
 it("authors the five hue inputs without independent palette states or chart slots", () => {
   const hues = ["red", "yellow", "green", "blue", "purple"];
-  for (const { id, colorModes } of densityThemes) {
-    const name = id.replace(/^density-/, "");
-    for (const mode of colorModes) {
-      const tokens = themeTokens(name, mode);
-      for (const hue of hues) {
-        expect(tokens.get(`--dn-color-${hue}`), `${id} ${mode} ${hue}`).toMatch(
-          /^#[\da-f]{6}$/i,
-        );
-      }
-      for (const token of tokens.keys()) {
-        expect(token).not.toMatch(
-          /^--dn-color-(?:(?:red|yellow|green|blue|purple)-(?:foreground|background|border)$|clickable-(?:red|yellow|green|blue|purple)-|chart-series-)/,
-        );
-      }
-    }
+  for (const { id, colorMode } of densityThemes) {
+    const name =
+      id === "density-redmond-95"
+        ? "redmond-95"
+        : id.replace(/^density-/, "").replace(/-(light|dark)$/, "");
+    const tokens = themeTokens(name, colorMode);
+    for (const hue of hues)
+      expect(tokens.get(`--dn-color-${hue}`), `${id} ${hue}`).toMatch(
+        /^#[\da-f]{6}$/i,
+      );
+    for (const token of tokens.keys())
+      expect(token).not.toMatch(
+        /^--dn-color-(?:(?:red|yellow|green|blue|purple)-(?:foreground|background|border)$|clickable-(?:red|yellow|green|blue|purple)-|chart-series-)/,
+      );
   }
 });
 
@@ -70,7 +70,7 @@ it("keeps existing hue choices where a theme supplied an override", () => {
     "#4c2375",
   );
   expect(themeTokens("nord", "dark").get("--dn-color-blue")).toBe("#92deff");
-  expect(themeTokens("acid", "light").get("--dn-color-purple")).toBe("#e0a1ff");
+  expect(themeTokens("acid", "dark").get("--dn-color-purple")).toBe("#e0a1ff");
   expect(themeTokens("redmond-95", "light").get("--dn-color-blue")).toBe(
     "#00228a",
   );
@@ -158,7 +158,7 @@ it.each(["light", "dark"])(
 );
 
 it("uses Modern's proportional UI font while retaining Acid's explicit monospace font", () => {
-  const acid = themeTokens("acid", "light");
+  const acid = themeTokens("acid", "dark");
   const modern = themeTokens("modern", "light");
   expect(acid.get("--dn-font-family")).toBe(modern.get("--dn-font-family"));
   expect(acid.get("--dn-font-family-mono")).toBe(
@@ -169,7 +169,8 @@ it("uses Modern's proportional UI font while retaining Acid's explicit monospace
   );
 });
 
-describe.each(["light", "dark"])("saturated palettes in %s mode", (mode) => {
+describe("saturated Acid dark palette", () => {
+  const mode = "dark";
   it("gives Acid a near-black green base above its black recessed depths", () => {
     const color = palette("acid", mode);
     const black = color("depth--2");
@@ -269,19 +270,6 @@ describe.each(["light", "dark"])("saturated palettes in %s mode", (mode) => {
     ).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("keeps Modern red accents saturated", () => {
-    const color = palette("modern", mode);
-    for (const token of [
-      "red",
-      "chart-negative",
-      "debug",
-      "map-compass-north",
-    ]) {
-      const [red, green, blue] = color(token);
-      expect(red).toBeGreaterThanOrEqual(3 * Math.max(green, blue));
-    }
-  });
-
   it("preserves Acid's fluorescent positive and negative chart roles", () => {
     const color = palette("acid", mode);
     for (const [role, hue] of [
@@ -296,3 +284,19 @@ describe.each(["light", "dark"])("saturated palettes in %s mode", (mode) => {
     }
   });
 });
+
+it.each(["light", "dark"])(
+  "keeps Modern red accents saturated in %s",
+  (mode) => {
+    const color = palette("modern", mode);
+    for (const token of [
+      "red",
+      "chart-negative",
+      "debug",
+      "map-compass-north",
+    ]) {
+      const [red, green, blue] = color(token);
+      expect(red).toBeGreaterThanOrEqual(3 * Math.max(green, blue));
+    }
+  },
+);

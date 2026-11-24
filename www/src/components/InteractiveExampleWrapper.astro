@@ -4,13 +4,10 @@ import {
   ChevronDown,
   Copy,
   Eye,
-  Moon,
   Palette,
-  Sun,
   ZoomIn,
 } from "lucide-react";
 import { densityThemes } from "density-ui/theme";
-import { getPreviewAppearance } from "./previewAppearance";
 
 interface Props {
   minimumContentWidth?: number;
@@ -19,13 +16,11 @@ interface Props {
   disableInteractions?: boolean;
   previewHref?: string;
   allowToggleDebugMode?: boolean;
-  allowToggleColorMode?: boolean;
   allowThemePicker?: boolean;
   inspectHref?: string;
   hideInspectToggle?: boolean;
   followPreviewInLoupe?: boolean;
   copyCodeHref?: string;
-  colorMode?: "light" | "dark";
   theme?: string;
   presentation?: "default" | "thumbnail" | "catalog";
   frame?: "fixed";
@@ -38,22 +33,16 @@ const {
   disableInteractions = false,
   previewHref,
   allowToggleDebugMode = false,
-  allowToggleColorMode = false,
   allowThemePicker = false,
   inspectHref,
   hideInspectToggle = false,
   followPreviewInLoupe = false,
   copyCodeHref,
-  colorMode,
   theme,
   presentation = "default",
   frame,
 } = Astro.props;
-const themeId = theme ?? (allowThemePicker ? densityThemes[0]?.id : undefined);
-const appearance = getPreviewAppearance(
-  themeId,
-  colorMode ?? (allowToggleColorMode ? "dark" : "light"),
-);
+const themeId = theme ?? "density-modern-dark";
 const hasMinimumContentWidth = typeof minimumContentWidth === "number";
 const isThumbnail = presentation === "thumbnail";
 const isCatalog = presentation === "catalog";
@@ -68,68 +57,23 @@ const isCatalog = presentation === "catalog";
   {
     (Astro.slots.has("toolbar-start") ||
       allowToggleDebugMode ||
-      allowToggleColorMode ||
       allowThemePicker ||
       (inspectHref && !hideInspectToggle) ||
       copyCodeHref) && (
       <div class="component-example-toolbar">
         <slot name="toolbar-start" />
-        {(allowToggleDebugMode || allowToggleColorMode) && (
-          <div class="component-example-toggle-group">
-            {allowToggleDebugMode && (
-              <button
-                type="button"
-                class="component-example-control component-example-icon-control"
-                data-dn-debug-toggle
-                aria-pressed="false"
-                aria-label="Turn debug on"
-                data-example-tooltip="Turn debug on"
-              >
-                <Binoculars aria-hidden="true" size={16} strokeWidth={2} />
-                <span
-                  class="component-example-visually-hidden"
-                  data-dn-debug-toggle-label
-                >
-                  Debug off
-                </span>
-              </button>
-            )}
-            {allowToggleColorMode && (
-              <button
-                type="button"
-                class="component-example-control component-example-icon-control component-example-color-mode-toggle"
-                data-dn-color-mode-toggle
-                disabled={!appearance.supportsDark}
-                aria-pressed={String(appearance.isDark)}
-                aria-label={appearance.ariaLabel}
-                data-example-tooltip={appearance.tooltip}
-              >
-                <Moon
-                  aria-hidden="true"
-                  className="component-example-color-mode-icon component-example-color-mode-icon-dark"
-                  size={16}
-                  strokeWidth={2}
-                />
-                <Sun
-                  aria-hidden="true"
-                  className="component-example-color-mode-icon component-example-color-mode-icon-light"
-                  size={16}
-                  strokeWidth={2}
-                />
-                <span
-                  class="component-example-visually-hidden"
-                  data-dn-color-mode-toggle-label
-                >
-                  {appearance.label}
-                </span>
-              </button>
-            )}
-          </div>
-        )}
-        {(allowToggleColorMode || allowThemePicker) && (
-          <span data-dn-color-mode-hint hidden={appearance.supportsDark}>
-            {appearance.explanation}
-          </span>
+        {allowToggleDebugMode && (
+          <button
+            type="button"
+            class="component-example-control component-example-icon-control"
+            data-dn-debug-toggle
+            aria-pressed="false"
+            aria-label="Turn debug on"
+            data-example-tooltip="Turn debug on"
+          >
+            <Binoculars aria-hidden="true" size={16} strokeWidth={2} />
+            <span class="component-example-visually-hidden" data-dn-debug-toggle-label>Debug off</span>
+          </button>
         )}
         {allowThemePicker && (
           <div
@@ -141,10 +85,12 @@ const isCatalog = presentation === "catalog";
               data-dn-theme-picker
               aria-label="Select theme"
             >
-              {densityThemes.map((entry) => (
-                <option value={entry.id} selected={entry.id === themeId}>
-                  {entry.name}
-                </option>
+              {(["light", "dark"] as const).map((colorMode) => (
+                <optgroup label={colorMode === "light" ? "Light" : "Dark"}>
+                  {densityThemes.filter((entry) => entry.colorMode === colorMode).map((entry) => (
+                    <option value={entry.id} selected={entry.id === themeId}>{entry.name}</option>
+                  ))}
+                </optgroup>
               ))}
             </select>
             <Palette
@@ -209,12 +155,10 @@ const isCatalog = presentation === "catalog";
     data-example-frame={frame}
     data-prose-exclude
     data-disable-interactions={disableInteractions ? "true" : undefined}
-    data-dn-color-mode-preview
     data-dn-theme-preview
     data-preview-loupe-source={inspectHref ? "" : undefined}
     data-preview-loupe-follow-preview={inspectHref && followPreviewInLoupe ? "" : undefined}
     data-dn-theme={themeId}
-    data-dn-color-mode={appearance.mode}
     data-dn-depth={showSurface ? "0" : undefined}
     inert={disableInteractions ? true : undefined}
   >
@@ -630,13 +574,6 @@ const isCatalog = presentation === "catalog";
     [data-example-tooltip]:hover::after {
       visibility: visible;
     }
-  }
-
-  .component-example-color-mode-toggle[aria-pressed="true"]
-    .component-example-color-mode-icon-light,
-  .component-example-color-mode-toggle[aria-pressed="false"]
-    .component-example-color-mode-icon-dark {
-    display: none;
   }
 
   .component-example-visually-hidden {

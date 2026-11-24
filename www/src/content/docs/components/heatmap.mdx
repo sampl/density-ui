@@ -22,7 +22,7 @@ import heatmapSparkExampleCode from "@/components/examples/components/heatmap/He
 <Fragment slot="documentation">
 Use Heatmap to show activity over time or compare values across two dimensions. Each datum occupies a square at its zero-based row and column. Hover or focus a square to read its label and value.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <HeatmapExample client:load />
 </InteractiveExampleWrapper>
 
@@ -34,7 +34,7 @@ Pass a concise `aria-label` and give each datum a `label` when the row and colum
 
 The heatmap uses the first theme chart color by default. Set `color` on the chart to change the color of all squares, or on individual data items to override their color. Individual squares can also use the theme's `warning` color. Zero shows the muted background and the largest value uses full opacity by default. Set `maxValue` to a positive number to compare multiple charts on the same scale. Values at or above the maximum use full opacity.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <HeatmapColorExample client:load />
 </InteractiveExampleWrapper>
 
@@ -44,7 +44,7 @@ The heatmap uses the first theme chart color by default. Set `color` on the char
 
 Set `size` to scale the entire grid. Squares and the gaps between them grow or shrink together, and the grid fits the space available.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <HeatmapSizeExample client:load />
 </InteractiveExampleWrapper>
 
@@ -54,7 +54,7 @@ Set `size` to scale the entire grid. Squares and the gaps between them grow or s
 
 Set `spark` for a compact 48-pixel plot with the heading hidden. This example shows one row of fourteen squares. Hover or focus a square to read its value.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <HeatmapSparkExample client:load />
 </InteractiveExampleWrapper>
 

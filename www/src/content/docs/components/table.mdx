@@ -34,7 +34,7 @@ Table renders `columns` and `rows` data as a native table. The table scrolls whe
 
 <DocsTabs>
 <Fragment slot="documentation">
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TableExample client:load />
 </InteractiveExampleWrapper>
 
@@ -50,7 +50,7 @@ Set `onRowClick` to activate a row by clicking ordinary row content or pressing 
 
 `padding` adds a size-derived inset around the scroll area and defaults to `false`. A row cell can be `{ content, padding: false }` to remove that cell’s inset; `true` or no override uses the table’s chosen cell padding. Plain React node cell values remain supported.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TablePaddingExample client:load />
 </InteractiveExampleWrapper>
 
@@ -60,7 +60,7 @@ Set `onRowClick` to activate a row by clicking ordinary row content or pressing 
 
 `cellPadding` controls the header and body cell inset with `"none"`, `"xs"`, `"sm"`, `"md"`, `"lg"`, or `"xl"`, defaulting to `"md"`. It scales with component size and the theme padding factor, using the same inner-padding scale as Tree’s `rowPadding`. It is independent of outer `padding`.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TableCellPaddingExample client:load />
 </InteractiveExampleWrapper>
 
@@ -70,7 +70,7 @@ Set `onRowClick` to activate a row by clicking ordinary row content or pressing 
 
 `size` scales header and body typography together.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TableSizeExample client:load />
 </InteractiveExampleWrapper>
 
@@ -80,7 +80,7 @@ Set `onRowClick` to activate a row by clicking ordinary row content or pressing 
 
 `dividers` adds a horizontal rule between rows.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TableDividersExample client:load />
 </InteractiveExampleWrapper>
 
@@ -90,7 +90,7 @@ Set `onRowClick` to activate a row by clicking ordinary row content or pressing 
 
 `zebra` alternates the containing surface with a nearby depth color to help the eye track across wide rows. The theme can choose a different depth color for stripes when several levels share a fill.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TableZebraExample client:load />
 </InteractiveExampleWrapper>
 
@@ -100,7 +100,7 @@ Set `onRowClick` to activate a row by clicking ordinary row content or pressing 
 
 `hover` highlights a row's background as the pointer moves over it. Hover over the table below to see it.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TableHoverExample client:load />
 </InteractiveExampleWrapper>
 
@@ -110,7 +110,7 @@ Set `onRowClick` to activate a row by clicking ordinary row content or pressing 
 
 Set `border="border"` to draw the standard layout-safe outline around the table. Set `border="none"` or omit it for no outline.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TableBorderExample client:load />
 </InteractiveExampleWrapper>
 
@@ -122,7 +122,7 @@ The table owns one scroll area for both axes. Constrain its height to scroll row
 
 Set `scroll={false}` when a surrounding container should scroll the entire table. Column headers then move with their rows.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TableScrollExample client:load />
 </InteractiveExampleWrapper>
 

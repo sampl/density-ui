@@ -21,7 +21,6 @@ const depthStripeVariables = new Set(densityDepthStripeVariableNames);
 const namedClickableVariable = new RegExp(
   `^--dn-color-clickable-(?:${densityPaletteHues.join("|")})-`,
 );
-const appearances = ["light", "dark"];
 const contextKeywords =
   /\b(?:currentColor|inherit|initial|unset|revert|revert-layer|none)\b/i;
 
@@ -29,36 +28,10 @@ const selectorContext = (selector) => {
   selector = selector.trim();
   if (selector.startsWith(":where(") && selector.endsWith(")"))
     selector = selector.slice(7, -1).trim();
-  if (selector === ":root") return { theme: null, appearance: null };
-  // Scope exclusions prevent default palettes from leaking into named themes.
-  selector = selector
-    .replace(/:not\(\[data-dn-theme\]\):not\(\[data-dn-theme\] \*\)$/, "")
-    .replace(
-      /:not\(\[data-dn-theme\]\):not\(\s*\[data-dn-theme\]:not\(\[data-dn-theme="density-modern"\]\)\s+\*\s*\)$/,
-      "",
-    );
-  const attributes = [
-    ...selector.matchAll(
-      /\[data-dn-(theme|color-mode)\s*=\s*(["'])([^"']+)\2\]/g,
-    ),
-  ];
-  if (
-    attributes.length === 0 ||
-    selector
-      .replace(/\[data-dn-(?:theme|color-mode)\s*=\s*(["'])[^"']+\1\]/g, "")
-      .trim()
-  )
-    return null;
-  const theme = attributes.filter((attribute) => attribute[1] === "theme");
-  const mode = attributes.filter((attribute) => attribute[1] === "color-mode");
-  if (
-    theme.length > 1 ||
-    mode.length > 1 ||
-    (mode[0] && !appearances.includes(mode[0][3]))
-  )
-    return null;
-  if (theme[0] && mode[0] && theme[0].index > mode[0].index) return null;
-  return { theme: theme[0]?.[3] ?? null, appearance: mode[0]?.[3] ?? null };
+  if (selector === ":root" || selector === ":root:not([data-dn-theme])")
+    return { theme: null };
+  const match = /^\[data-dn-theme\s*=\s*(["'])([^"']+)\1\]$/.exec(selector);
+  return match ? { theme: match[2] } : null;
 };
 
 // Resolve references before validating values so missing or cyclic aliases cannot
@@ -170,11 +143,6 @@ const locationOf = (node, from) =>
     : undefined;
 
 export const validateTheme = (source, options = {}) => {
-  if (
-    options.mode !== undefined &&
-    ![...appearances, "both"].includes(options.mode)
-  )
-    throw new TypeError("mode must be light, dark, or both.");
   const findings = [];
   const add = (code, message, details = {}) =>
     findings.push({
@@ -218,6 +186,17 @@ export const validateTheme = (source, options = {}) => {
     }
     for (const node of rule.nodes) {
       if (node.type === "comment") continue;
+      // A concrete palette also declares the native browser appearance. This is
+      // metadata, not an input to token resolution or contrast calculations.
+      if (node.type === "decl" && node.prop === "color-scheme") {
+        if (!["light", "dark"].includes(node.value) || node.important)
+          add(
+            "unsupported-declaration",
+            "Theme color-scheme must be light or dark without !important.",
+            { location: locationOf(node, options.from) },
+          );
+        continue;
+      }
       if (node.type !== "decl" || !node.prop.startsWith("--")) {
         add(
           "unsupported-declaration",
@@ -241,8 +220,8 @@ export const validateTheme = (source, options = {}) => {
   ];
   // Modern's root colors and named foundations form one theme in its standalone
   // stylesheet. Root declarations never fill gaps in other named palettes.
-  const defaultTheme = named.includes("density-modern")
-    ? "density-modern"
+  const defaultTheme = named.includes("density-modern-light")
+    ? "density-modern-light"
     : named.length === 1
       ? named[0]
       : "default";
@@ -269,7 +248,6 @@ export const validateTheme = (source, options = {}) => {
       seenDeclarations.add(record.node);
       const diagnostic = {
         theme: id,
-        ...(record.appearance ? { appearance: record.appearance } : {}),
         variables: [record.name],
         location: locationOf(record.node, options.from),
       };
@@ -299,205 +277,177 @@ export const validateTheme = (source, options = {}) => {
           diagnostic,
         );
     }
-    const inferred = appearances.filter((appearance) =>
-      themeRecords.some(
-        (record) =>
-          record.appearance === appearance ||
-          (variables.get(record.name)?.valueType === "color" &&
-            (record.appearance ?? "light") === appearance),
-      ),
-    );
-    const modes =
-      options.mode === "both"
-        ? appearances
-        : options.mode
-          ? [options.mode]
-          : inferred.length
-            ? inferred
-            : ["light"];
-    themes.push({ id, appearances: [...modes] });
-    for (const appearance of modes) {
-      const declarations = new Map();
-      // Shared foundations and helpers are inherited by either appearance;
-      // unqualified colors define the default light appearance only.
-      for (const record of themeRecords) {
-        const color = variables.get(record.name)?.valueType === "color";
+    themes.push({ id });
+    const declarations = new Map();
+    for (const record of themeRecords) declarations.set(record.name, record);
+    const details = { theme: id };
+    // Core supplies scoped defaults even when the theme omits them.
+    const effectiveDeclarations = new Map(declarations);
+    for (const { name, fallbackTo } of densityScopedColorDefaults) {
+      if (!declarations.has(name)) {
+        effectiveDeclarations.set(name, { value: `var(${fallbackTo})` });
+      }
+    }
+    const resolve = resolveReferences(effectiveDeclarations);
+    const colors = new Map();
+    const omittedOverrides = new Map();
+    for (const variable of densityThemeVariables) {
+      const name = variable.name;
+      const declaration = declarations.get(name);
+      const diagnostic = {
+        ...details,
+        variables: [name],
+        location: locationOf(declaration?.node, options.from),
+      };
+      if (!declaration) {
+        if (variable.fallbackTo)
+          omittedOverrides.set(name, variable.fallbackTo);
+        else add("missing-variable", `Missing ${name}.`, diagnostic);
+        continue;
+      }
+      if (depthStripeVariables.has(name)) continue;
+      let value;
+      try {
+        value = resolve(name);
+      } catch (error) {
+        add("unresolved-variable", error.message, diagnostic);
+        continue;
+      }
+      if (variable.valueType !== "color") {
         if (
-          record.appearance
-            ? record.appearance === appearance
-            : !color || appearance === "light"
-        )
-          declarations.set(record.name, record);
-      }
-      const details = { theme: id, appearance };
-      // Core supplies scoped defaults even when the theme omits them.
-      const effectiveDeclarations = new Map(declarations);
-      for (const { name, fallbackTo } of densityScopedColorDefaults) {
-        if (!declarations.has(name)) {
-          effectiveDeclarations.set(name, { value: `var(${fallbackTo})` });
-        }
-      }
-      const resolve = resolveReferences(effectiveDeclarations);
-      const colors = new Map();
-      const omittedOverrides = new Map();
-      for (const variable of densityThemeVariables) {
-        const name = variable.name;
-        const declaration = declarations.get(name);
-        const diagnostic = {
-          ...details,
-          variables: [name],
-          location: locationOf(declaration?.node, options.from),
-        };
-        if (!declaration) {
-          if (variable.fallbackTo)
-            omittedOverrides.set(name, variable.fallbackTo);
-          else add("missing-variable", `Missing ${name}.`, diagnostic);
-          continue;
-        }
-        if (depthStripeVariables.has(name)) continue;
-        let value;
-        try {
-          value = resolve(name);
-        } catch (error) {
-          add("unresolved-variable", error.message, diagnostic);
-          continue;
-        }
-        if (variable.valueType !== "color") {
-          if (
-            /^(?:inherit|initial|unset|revert|revert-layer)$/i.test(
-              value.trim(),
-            ) ||
-            /\b(?:env|attr)\s*\(/i.test(value) ||
-            /\bcurrentColor\b/i.test(value)
-          ) {
-            add(
-              "unresolved-value",
-              `Cannot resolve ${name} without external context.`,
-              diagnostic,
-            );
-            continue;
-          }
-          const match =
-            variable.valueType === "font-family"
-              ? lexer.matchProperty("font-family", value)
-              : variable.valueType === "shadow"
-                ? lexer.matchProperty("box-shadow", value)
-                : lexer.matchType(variable.valueType, value);
-          const property = name.startsWith("--dn-radius-")
-            ? "border-top-left-radius"
-            : /-font$/.test(name)
-              ? "font-size"
-              : /-line$/.test(name)
-                ? "line-height"
-                : null;
-          if (
-            match.error ||
-            (property && lexer.matchProperty(property, value).error)
-          )
-            add(
-              "invalid-value",
-              `Invalid ${variable.valueType} for ${name}: ${value}.`,
-              diagnostic,
-            );
-          continue;
-        }
-        if (contextKeywords.test(value) || /\benv\s*\(/i.test(value)) {
+          /^(?:inherit|initial|unset|revert|revert-layer)$/i.test(
+            value.trim(),
+          ) ||
+          /\b(?:env|attr)\s*\(/i.test(value) ||
+          /\bcurrentColor\b/i.test(value)
+        ) {
           add(
             "unresolved-value",
-            `Cannot resolve ${name} without external color context.`,
+            `Cannot resolve ${name} without external context.`,
             diagnostic,
           );
           continue;
         }
-        if (!utils.isColor(value)) {
+        const match =
+          variable.valueType === "font-family"
+            ? lexer.matchProperty("font-family", value)
+            : variable.valueType === "shadow"
+              ? lexer.matchProperty("box-shadow", value)
+              : lexer.matchType(variable.valueType, value);
+        const property = name.startsWith("--dn-radius-")
+          ? "border-top-left-radius"
+          : /-font$/.test(name)
+            ? "font-size"
+            : /-line$/.test(name)
+              ? "line-height"
+              : null;
+        if (
+          match.error ||
+          (property && lexer.matchProperty(property, value).error)
+        )
           add(
             "invalid-value",
-            `Invalid color for ${name}: ${value}.`,
+            `Invalid ${variable.valueType} for ${name}: ${value}.`,
             diagnostic,
           );
-          continue;
-        }
-        try {
-          const color = convert.colorToRgb(value);
-          if (color.length !== 4 || !color.every(Number.isFinite))
-            throw new Error("Unresolved color channels.");
-          if (name === "--dn-color-modal-backdrop" && color[3] >= 1) {
-            add(
-              "invalid-value",
-              `${name} must have opacity below 100%.`,
-              diagnostic,
-            );
-            continue;
-          }
-          colors.set(name, color);
-        } catch (error) {
-          add(
-            "unresolved-value",
-            `Cannot resolve color for ${name}: ${error.message}`,
-            diagnostic,
-          );
-        }
+        continue;
       }
-      for (const [name, fallbackTo] of omittedOverrides) {
-        let source = fallbackTo;
-        const seen = new Set([name]);
-        while (omittedOverrides.has(source) && !seen.has(source)) {
-          seen.add(source);
-          source = omittedOverrides.get(source);
-        }
-        if (colors.has(source)) {
-          if (effectiveDeclarations.has(name))
-            colors.set(name, colors.get(source));
-          add("missing-override", `Missing ${name}. Using ${fallbackTo}.`, {
-            ...details,
-            severity: "warning",
-            variables: [name, fallbackTo],
-          });
-        }
-      }
-      for (const pair of densityThemeContrastPairs) {
-        const names = [
-          pair.foreground,
-          pair.background,
-          ...(pair.backdrop ? [pair.backdrop] : []),
-        ];
-        const locations = names
-          .map((name) => locationOf(declarations.get(name)?.node, options.from))
-          .filter(Boolean);
-        const diagnostic = {
-          ...details,
-          variables: names,
-          relationship: pair.id,
-          minimum: pair.minimum,
-          location: locations[0],
-          relatedLocations: locations.slice(1),
-        };
-        if (names.some((name) => !colors.has(name))) {
-          add(
-            "unresolved-contrast",
-            `Cannot check ${pair.foreground} against ${pair.background}: one or more colors are unresolved.`,
-            diagnostic,
-          );
-          continue;
-        }
-        const ratio = contrastRatio(
-          colors.get(pair.foreground),
-          colors.get(pair.background),
-          pair.backdrop ? colors.get(pair.backdrop) : undefined,
+      if (contextKeywords.test(value) || /\benv\s*\(/i.test(value)) {
+        add(
+          "unresolved-value",
+          `Cannot resolve ${name} without external color context.`,
+          diagnostic,
         );
-        if (ratio === null)
+        continue;
+      }
+      if (!utils.isColor(value)) {
+        add(
+          "invalid-value",
+          `Invalid color for ${name}: ${value}.`,
+          diagnostic,
+        );
+        continue;
+      }
+      try {
+        const color = convert.colorToRgb(value);
+        if (color.length !== 4 || !color.every(Number.isFinite))
+          throw new Error("Unresolved color channels.");
+        if (name === "--dn-color-modal-backdrop" && color[3] >= 1) {
           add(
-            "unresolved-contrast",
-            `Cannot check ${pair.foreground} against ${pair.background}: an opaque backdrop must be declared for the translucent background.`,
+            "invalid-value",
+            `${name} must have opacity below 100%.`,
             diagnostic,
           );
-        else if (ratio < pair.minimum)
-          add(
-            "contrast-failure",
-            `${pair.foreground} against ${pair.background} has contrast ${ratio.toFixed(2)}; requires ${pair.minimum}.`,
-            { ...diagnostic, ratio },
-          );
+          continue;
+        }
+        colors.set(name, color);
+      } catch (error) {
+        add(
+          "unresolved-value",
+          `Cannot resolve color for ${name}: ${error.message}`,
+          diagnostic,
+        );
       }
+    }
+    for (const [name, fallbackTo] of omittedOverrides) {
+      let source = fallbackTo;
+      const seen = new Set([name]);
+      while (omittedOverrides.has(source) && !seen.has(source)) {
+        seen.add(source);
+        source = omittedOverrides.get(source);
+      }
+      if (colors.has(source)) {
+        if (effectiveDeclarations.has(name))
+          colors.set(name, colors.get(source));
+        add("missing-override", `Missing ${name}. Using ${fallbackTo}.`, {
+          ...details,
+          severity: "warning",
+          variables: [name, fallbackTo],
+        });
+      }
+    }
+    for (const pair of densityThemeContrastPairs) {
+      const names = [
+        pair.foreground,
+        pair.background,
+        ...(pair.backdrop ? [pair.backdrop] : []),
+      ];
+      const locations = names
+        .map((name) => locationOf(declarations.get(name)?.node, options.from))
+        .filter(Boolean);
+      const diagnostic = {
+        ...details,
+        variables: names,
+        relationship: pair.id,
+        minimum: pair.minimum,
+        location: locations[0],
+        relatedLocations: locations.slice(1),
+      };
+      if (names.some((name) => !colors.has(name))) {
+        add(
+          "unresolved-contrast",
+          `Cannot check ${pair.foreground} against ${pair.background}: one or more colors are unresolved.`,
+          diagnostic,
+        );
+        continue;
+      }
+      const ratio = contrastRatio(
+        colors.get(pair.foreground),
+        colors.get(pair.background),
+        pair.backdrop ? colors.get(pair.backdrop) : undefined,
+      );
+      if (ratio === null)
+        add(
+          "unresolved-contrast",
+          `Cannot check ${pair.foreground} against ${pair.background}: an opaque backdrop must be declared for the translucent background.`,
+          diagnostic,
+        );
+      else if (ratio < pair.minimum)
+        add(
+          "contrast-failure",
+          `${pair.foreground} against ${pair.background} has contrast ${ratio.toFixed(2)}; requires ${pair.minimum}.`,
+          { ...diagnostic, ratio },
+        );
     }
   }
   return {

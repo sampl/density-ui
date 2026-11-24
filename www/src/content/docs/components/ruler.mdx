@@ -38,7 +38,7 @@ Ruler shows a linear document scale with adaptive ticks. The app controls the vi
 <Fragment slot="documentation">
 Pass a viewport length in CSS pixels and the document units represented by each pixel.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <RulerExample client:load />
 </InteractiveExampleWrapper>
 
@@ -48,7 +48,7 @@ Pass a viewport length in CSS pixels and the document units represented by each 
 
 Values increase rightward on horizontal rulers and downward on vertical rulers. Use `label` to give each ruler a contextual accessible name.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <RulerOrientationExample client:load />
 </InteractiveExampleWrapper>
 
@@ -58,7 +58,7 @@ Values increase rightward on horizontal rulers and downward on vertical rulers. 
 
 Set `length` to the measured viewport length in CSS pixels. The caller updates it when the document viewport resizes.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <RulerLengthExample client:load />
 </InteractiveExampleWrapper>
 
@@ -68,7 +68,7 @@ Set `length` to the measured viewport length in CSS pixels. The caller updates i
 
 Update `unitsPerPixel` as the document zoom changes. Ruler chooses readable major intervals and five minor subdivisions.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <RulerScaleExample client:load />
 </InteractiveExampleWrapper>
 
@@ -78,7 +78,7 @@ Update `unitsPerPixel` as the document zoom changes. Ruler chooses readable majo
 
 Set `start` to the document value at the beginning of the ruler. Negative and fractional coordinates are supported.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <RulerStartExample client:load />
 </InteractiveExampleWrapper>
 
@@ -88,7 +88,7 @@ Set `start` to the document value at the beginning of the ruler. Negative and fr
 
 An optional `unit` suffix appears directly after each major tick value, without a space. It does not convert values.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <RulerUnitExample client:load />
 </InteractiveExampleWrapper>
 
@@ -98,7 +98,7 @@ An optional `unit` suffix appears directly after each major tick value, without 
 
 Use `formatValue` to control the entire major tick label.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <RulerFormatExample client:load />
 </InteractiveExampleWrapper>
 
@@ -108,7 +108,7 @@ Use `formatValue` to control the entire major tick label.
 
 Pass a controlled `cursor` value and update it with `onCursorChange`. Pointer exit reports `null`; document pointer tracking can also supply this value.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <RulerCursorExample client:load />
 </InteractiveExampleWrapper>
 
@@ -118,7 +118,7 @@ Pass a controlled `cursor` value and update it with `onCursorChange`. Pointer ex
 
 Size controls ruler thickness and step-down monospaced labels. It inherits the surrounding Density size when omitted.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <RulerSizeExample client:load />
 </InteractiveExampleWrapper>
 
@@ -128,7 +128,7 @@ Size controls ruler thickness and step-down monospaced labels. It inherits the s
 
 Set `depth` from `-2` to `2` to paint an absolute themed surface. Zero paints the base surface. Omit depth to leave the ruler transparent so the surrounding surface stays visible. Depth does not change scale or cursor coordinates.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <RulerDepthExample client:load />
 </InteractiveExampleWrapper>
 
@@ -138,7 +138,7 @@ Set `depth` from `-2` to `2` to paint an absolute themed surface. Zero paints th
 
 Emphasis controls the ruler text color and inherits its surrounding scope when omitted.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <RulerEmphasisExample client:load />
 </InteractiveExampleWrapper>
 

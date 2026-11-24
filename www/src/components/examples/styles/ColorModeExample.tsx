@@ -1,7 +1,7 @@
 function ColorModePanel({ mode }: { mode: "light" | "dark" }) {
   return (
     <div
-      data-dn-color-mode={mode}
+      data-dn-theme={`density-modern-${mode}`}
       data-dn-depth="1"
       style={{ minWidth: 0, padding: "1rem" }}
     >

@@ -40,7 +40,7 @@ LineChart renders one ordered series. Its x scale is inferred from numeric, date
 
 <DocsTabs>
 <Fragment slot="documentation">
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <LineChartExample client:load />
 </InteractiveExampleWrapper>
 
@@ -52,7 +52,7 @@ LineChart renders one ordered series. Its x scale is inferred from numeric, date
 
 Set `animate` to progressively draw the line from start to end when it mounts. The scrubber follows the tip as it draws. Animation defaults to `false` and respects reduced-motion preferences.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <LineChartAnimateExample client:load />
 </InteractiveExampleWrapper>
 
@@ -62,7 +62,7 @@ Set `animate` to progressively draw the line from start to end when it mounts. T
 
 The scrubber dot snaps to the data point nearest the pointer horizontally and returns to the last point when the pointer leaves the plot. The dot scales with the chart. Set `scrubber` to override the default, which is on for full charts and off for sparklines.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <LineChartScrubberExample client:load />
 </InteractiveExampleWrapper>
 
@@ -72,7 +72,7 @@ The scrubber dot snaps to the data point nearest the pointer horizontally and re
 
 Tooltips show the data point nearest the pointer horizontally anywhere in the plot, or the currently focused point when navigating with the keyboard. They work with either scrubber setting. Set `tooltip={false}` to hide them.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <LineChartTooltipExample client:load />
 </InteractiveExampleWrapper>
 
@@ -82,7 +82,7 @@ Tooltips show the data point nearest the pointer horizontally anywhere in the pl
 
 Set `spark` for a compact 32px chart without axes, gridlines, or visible labels. Spark charts still expose their data through keyboard-accessible tooltips.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <LineChartSparkExample client:load />
 </InteractiveExampleWrapper>
 
@@ -92,7 +92,7 @@ Set `spark` for a compact 32px chart without axes, gridlines, or visible labels.
 
 Set `yDomain="data"` to zoom the y-axis to the observed range with 5% padding on both ends. The default `zero` keeps the zero baseline visible.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <LineChartYDomainExample client:load />
 </InteractiveExampleWrapper>
 
@@ -100,35 +100,35 @@ Set `yDomain="data"` to zoom the y-axis to the observed range with 5% padding on
 
 ## Color
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <LineChartColorExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={lineChartColorExampleCode} />
 
 ## Emphasis
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <LineChartEmphasisExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={lineChartEmphasisExampleCode} />
 
 ## Size
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <LineChartSizeExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={lineChartSizeExampleCode} />
 
 ## Title
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <LineChartTitleExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={lineChartTitleExampleCode} />
 
 ## Height
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <LineChartHeightExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={lineChartHeightExampleCode} />
@@ -137,7 +137,7 @@ Set `yDomain="data"` to zoom the y-axis to the observed range with 5% padding on
 
 Set `padding` to add outer spacing around the frame without changing the plotted line's geometry.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <LineChartPaddingExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={lineChartPaddingExampleCode} />

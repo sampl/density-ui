@@ -39,7 +39,7 @@ AreaChart fills the area between an ordered series and its baseline, fading from
 
 <DocsTabs>
 <Fragment slot="documentation">
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <AreaChartExample client:load />
 </InteractiveExampleWrapper>
 
@@ -51,7 +51,7 @@ AreaChart fills the area between an ordered series and its baseline, fading from
 
 Set `animate` to progressively draw the area chart's trend line from start to end when it mounts. The scrubber follows the tip as it draws. Animation defaults to `false` and respects reduced-motion preferences.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <AreaChartAnimateExample client:load />
 </InteractiveExampleWrapper>
 
@@ -61,7 +61,7 @@ Set `animate` to progressively draw the area chart's trend line from start to en
 
 The scrubber dot snaps to the data point nearest the pointer horizontally and returns to the last point when the pointer leaves the plot. The dot scales with the chart. Set `scrubber` to override the default, which is on for full charts and off for sparklines.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <AreaChartScrubberExample client:load />
 </InteractiveExampleWrapper>
 
@@ -71,7 +71,7 @@ The scrubber dot snaps to the data point nearest the pointer horizontally and re
 
 Tooltips show the data point nearest the pointer horizontally anywhere in the plot, or the currently focused point when navigating with the keyboard. They work with either scrubber setting. Set `tooltip={false}` to hide them.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <AreaChartTooltipExample client:load />
 </InteractiveExampleWrapper>
 
@@ -81,7 +81,7 @@ Tooltips show the data point nearest the pointer horizontally anywhere in the pl
 
 Set `yDomain="data"` to zoom the y-axis to the observed range with 5% padding on both ends. The default `zero` keeps the zero baseline visible; data-domain area charts fill to the lower padded range bound.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <AreaChartYDomainExample client:load />
 </InteractiveExampleWrapper>
 
@@ -89,35 +89,35 @@ Set `yDomain="data"` to zoom the y-axis to the observed range with 5% padding on
 
 ## Color
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <AreaChartColorExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={areaChartColorExampleCode} />
 
 ## Emphasis
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <AreaChartEmphasisExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={areaChartEmphasisExampleCode} />
 
 ## Size
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <AreaChartSizeExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={areaChartSizeExampleCode} />
 
 ## Title
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <AreaChartTitleExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={areaChartTitleExampleCode} />
 
 ## Height
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <AreaChartHeightExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={areaChartHeightExampleCode} />
@@ -126,7 +126,7 @@ Set `yDomain="data"` to zoom the y-axis to the observed range with 5% padding on
 
 Set `padding` to add outer spacing around the frame without changing the plotted area's geometry.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <AreaChartPaddingExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={areaChartPaddingExampleCode} />
@@ -135,7 +135,7 @@ Set `padding` to add outer spacing around the frame without changing the plotted
 
 Set `spark` for a compact 32px chart without axes, gridlines, or visible labels. Spark charts still expose their data through keyboard-accessible tooltips.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <AreaChartSparkExample client:load />
 </InteractiveExampleWrapper>
 

@@ -22,7 +22,7 @@ Canvas fills a bounded area with a caller-provided scene. Give its container a d
 
 <DocsTabs>
 <Fragment slot="documentation">
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <CanvasExample client:load />
 </InteractiveExampleWrapper>
 
@@ -32,7 +32,7 @@ Canvas fills a bounded area with a caller-provided scene. Give its container a d
 
 Canvas draws a repeating SVG dot pattern by default. Use `background="grid"` for a grid or `background={null}` for a plain surface. The pattern follows the active theme and leaves pointer input available to the scene.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <CanvasBackgroundExample client:load />
 </InteractiveExampleWrapper>
 
@@ -42,7 +42,7 @@ Canvas draws a repeating SVG dot pattern by default. Use `background="grid"` for
 
 Canvas defaults to depth −1. Set `depth` to choose a different Density surface.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <CanvasDepthExample client:load />
 </InteractiveExampleWrapper>
 
@@ -56,7 +56,7 @@ Direct CanvasOverlay elements with the same position stack vertically in the ord
 
 Attach panning and zooming to your scene content. Controls in `overlays` stay in place as the scene moves.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <CanvasLayersExample client:load />
 </InteractiveExampleWrapper>
 

@@ -70,7 +70,7 @@ You can still lay out components with Tailwind, raw CSS, or any other approach. 
 
 View defaults to a padded vertical flexbox stack. Use it to choose flexbox or grid layout and control orientation, spacing, alignment, wrapping, border, depth, and emphasis.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewExample client:load />
 </InteractiveExampleWrapper>
 
@@ -84,7 +84,7 @@ Set `depth` to paint a themed background. Use `depth={0}` for the base surface a
 
 Set `radius` to a Density size or `"full"` to round the surface. Use `"none"` to clear its rounding, or omit the prop to leave the existing radius alone.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewSurfaceExample client:load />
 </InteractiveExampleWrapper>
 
@@ -94,7 +94,7 @@ Set `radius` to a Density size or `"full"` to round the surface. Use `"none"` to
 
 Use the default flex layout for one-dimensional composition. Set `layout="grid"` for grid auto-placement.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewLayoutExample client:load />
 </InteractiveExampleWrapper>
 
@@ -112,7 +112,7 @@ Set `columns={2}` on a grid View to create two equal columns. Pass a list to `co
 
 Use `columns={["fill", "auto", "fill"]}` for a bar with a dedicated center group. Use local grid placement styles to keep groups in their assigned tracks when any group is optional.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewColumnsExample client:load />
 </InteractiveExampleWrapper>
 
@@ -122,7 +122,7 @@ Use `columns={["fill", "auto", "fill"]}` for a bar with a dedicated center group
 
 View defaults to filling the available width. Use `width="auto"` to let the surrounding layout determine its width. In this example, the parent aligns its children to the start, so the auto-width View fits its content.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewWidthExample client:load />
 </InteractiveExampleWrapper>
 
@@ -132,7 +132,7 @@ View defaults to filling the available width. Use `width="auto"` to let the surr
 
 Set the primary flex direction or grid auto-flow direction.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewOrientationExample client:load />
 </InteractiveExampleWrapper>
 
@@ -142,7 +142,7 @@ Set the primary flex direction or grid auto-flow direction.
 
 View uses size- and theme-derived padding by default. Set `padding={false}` to make that View flush without changing descendant padding. Use `padding="sm"` for 0.5rem, `"md"` for 0.75rem, or `"lg"` for 1rem on every side. A CSS class or inline style can override the padding.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewPaddingExample client:load />
 </InteractiveExampleWrapper>
 
@@ -154,7 +154,7 @@ Set `border={true}` or `border="border"` to draw the standard Density outline wi
 
 Use `"block-start"`, `"block-end"`, `"inline-start"`, or `"inline-end"` to draw a one-pixel border on a logical side. Pass an array to combine sides. These borders participate in layout.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewBorderExample client:load />
 </InteractiveExampleWrapper>
 
@@ -164,7 +164,7 @@ Use `"block-start"`, `"block-end"`, `"inline-start"`, or `"inline-end"` to draw 
 
 Use gap tokens to set space between a View's direct children.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewGapExample client:load />
 </InteractiveExampleWrapper>
 
@@ -174,7 +174,7 @@ Use gap tokens to set space between a View's direct children.
 
 Use `justify` to distribute available space along the primary axis. For a horizontal bar with two groups, use `justify="between"` and give each group `width="auto"` so it can size to its content.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewJustifyExample client:load />
 </InteractiveExampleWrapper>
 
@@ -184,7 +184,7 @@ Use `justify` to distribute available space along the primary axis. For a horizo
 
 Use `align` to position children along the cross axis.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewAlignExample client:load />
 </InteractiveExampleWrapper>
 
@@ -194,7 +194,7 @@ Use `align` to position children along the cross axis.
 
 Set `wrap` for horizontal flex layouts whose children may continue onto another line. It has no effect when `layout="grid"`.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewWrapExample client:load />
 </InteractiveExampleWrapper>
 
@@ -204,7 +204,7 @@ Set `wrap` for horizontal flex layouts whose children may continue onto another 
 
 Set depth when a View needs a themed background and foreground. Omit depth to inherit the surrounding surface context.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewDepthExample client:load />
 </InteractiveExampleWrapper>
 
@@ -214,7 +214,7 @@ Set depth when a View needs a themed background and foreground. Omit depth to in
 
 Set `size` to change the scale for the View's padding and gaps and for size-aware descendants. Omit it to use the surrounding size.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewSizeExample client:load />
 </InteractiveExampleWrapper>
 
@@ -226,7 +226,7 @@ Set `emphasis` to `primary`, `secondary`, or `tertiary` to scope the tier to cli
 
 Scopes apply within the View's light DOM. React portals and Shadow DOM form scope boundaries, so pass the intended value explicitly to content rendered across a boundary.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewEmphasisExample client:load />
 </InteractiveExampleWrapper>
 
@@ -234,7 +234,7 @@ Scopes apply within the View's light DOM. React portals and Shadow DOM form scop
 
 Children can override inherited size and emphasis by setting their own values.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewScopeExample client:load />
 </InteractiveExampleWrapper>
 
@@ -244,7 +244,7 @@ Children can override inherited size and emphasis by setting their own values.
 
 Inside a reveal host such as a List row, set `hoverVisibility="hover"` to show a View while its host is hovered or contains keyboard focus. Use `not-hover` for the inverse; `always` is the default.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewHoverVisibilityExample client:load />
 </InteractiveExampleWrapper>
 
@@ -256,7 +256,7 @@ Set `scroll` to wrap content in a [ScrollArea](/docs/components/scroll-area/) al
 
 Scrollbars appear during hover, scrolling, and keyboard focus. Set `scrollbarVisibility="always"` to keep them visible. For a transcript, set `scrollAnchor="bottom"` to start at the latest message and follow new messages while at the bottom. Add `showReturnToBottom` to show a return action after the reader scrolls away.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewScrollExample client:load />
 </InteractiveExampleWrapper>
 
@@ -266,7 +266,7 @@ Scrollbars appear during hover, scrolling, and keyboard focus. Set `scrollbarVis
 
 Place a [Close](/docs/components/close/) inside the View when users need to dismiss a surface. Handle its click in the owner to hide the View.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewDismissableExample client:load />
 </InteractiveExampleWrapper>
 
@@ -276,7 +276,7 @@ Place a [Close](/docs/components/close/) inside the View when users need to dism
 
 Set `loading` to replace children with a centered Spinner and accessible `loadingLabel`.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewLoadingExample client:load />
 </InteractiveExampleWrapper>
 
@@ -286,7 +286,7 @@ Set `loading` to replace children with a centered Spinner and accessible `loadin
 
 Set `empty` explicitly; View does not infer emptiness from children. Customize the shared presentation with `emptyState`.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewEmptyExample client:load />
 </InteractiveExampleWrapper>
 
@@ -296,7 +296,7 @@ Set `empty` explicitly; View does not infer emptiness from children. Customize t
 
 Set `error` to replace all children and other states with ErrorState. Error takes priority over loading, which takes priority over empty.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewErrorExample client:load />
 </InteractiveExampleWrapper>
 

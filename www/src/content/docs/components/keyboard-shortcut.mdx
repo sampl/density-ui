@@ -27,7 +27,7 @@ Display keyboard shortcuts using familiar platform labels and accessible modifie
 
 Show the entire shortcut in one box with an ordered `keys` array. KeyboardShortcut displays the shortcut; the application registers its keyboard handler.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <KeyboardShortcutExample client:load />
 </InteractiveExampleWrapper>
 
@@ -41,7 +41,7 @@ Pass `keys={["mod", "K"]}` to display `⌘K` on Mac or `Ctrl+K` on Windows. Keys
 
 Literal strings stay unchanged. For example, `keys={["⌘K"]}` stays `⌘K` on every platform; give symbolic literals an accessible name such as `aria-label="Command K"`. An empty array renders nothing.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <KeyboardShortcutKeysExample client:load />
 </InteractiveExampleWrapper>
 
@@ -51,7 +51,7 @@ Literal strings stay unchanged. For example, `keys={["⌘K"]}` stays `⌘K` on e
 
 Automatic mode detects the client platform. `mod` becomes Command on Mac and Ctrl elsewhere; `meta` becomes Command or Windows. Explicit `mac` or `windows` overrides keep labels fixed. Server rendering and initial hydration use Windows labels in automatic mode, then update after client detection.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <KeyboardShortcutPlatformExample client:load />
 </InteractiveExampleWrapper>
 
@@ -61,7 +61,7 @@ Automatic mode detects the client platform. `mod` becomes Command on Mac and Ctr
 
 Shortcuts use text one step smaller than their local or inherited Density size.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <KeyboardShortcutSizeExample client:load />
 </InteractiveExampleWrapper>
 
@@ -71,7 +71,7 @@ Shortcuts use text one step smaller than their local or inherited Density size.
 
 Set the shortcut foreground emphasis, or inherit it from the surrounding scope.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <KeyboardShortcutEmphasisExample client:load />
 </InteractiveExampleWrapper>
 

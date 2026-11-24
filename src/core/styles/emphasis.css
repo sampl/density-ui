@@ -3,6 +3,9 @@
    elements with their state-specific channels. */
 /* Filled recipes can use their own default when no scope supplies a tier. */
 :where([data-dn-emphasis="primary"]) {
+  --dn-emphasis-tertiary-strength: 0%;
+  --dn-emphasis-text-primary-strength: 100%;
+  --dn-emphasis-text-tertiary-strength: 0%;
   --dn-emphasis-primary-strength: 100%;
   --dn-emphasis-muted-foreground: initial;
   --dn-color-text-current: var(--dn-color-text);
@@ -11,6 +14,9 @@
 }
 
 :where([data-dn-emphasis="secondary"]) {
+  --dn-emphasis-tertiary-strength: 0%;
+  --dn-emphasis-text-primary-strength: 0%;
+  --dn-emphasis-text-tertiary-strength: 0%;
   --dn-emphasis-primary-strength: 0%;
   --dn-emphasis-muted-foreground: var(--dn-color-text-secondary);
   --dn-color-text-current: var(--dn-color-text-secondary);
@@ -19,6 +25,9 @@
 }
 
 :where([data-dn-emphasis="tertiary"]) {
+  --dn-emphasis-tertiary-strength: 100%;
+  --dn-emphasis-text-primary-strength: 0%;
+  --dn-emphasis-text-tertiary-strength: 100%;
   --dn-emphasis-primary-strength: 0%;
   --dn-emphasis-muted-foreground: var(--dn-color-text-tertiary);
   --dn-color-text-current: var(--dn-color-text-tertiary);

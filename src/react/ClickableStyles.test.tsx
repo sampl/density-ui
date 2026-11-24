@@ -28,10 +28,11 @@ const controlSizeTokens = [
   "--dn-size-current-line",
 ] as const;
 
-const densityThemeCss = readFileSync(
-  "src/theme/themes/density-modern.css",
-  "utf8",
-);
+const densityThemeCss = ["light", "dark"]
+  .map((mode) =>
+    readFileSync(`src/theme/themes/density-modern-${mode}.css`, "utf8"),
+  )
+  .join("\n");
 const densityInternalCss = readFileSync("src/core/styles/internal.css", "utf8");
 const densityEmphasisCss = readFileSync("src/core/styles/emphasis.css", "utf8");
 
@@ -375,44 +376,6 @@ describe("foreground context", () => {
     });
   });
 
-  it.each(["light", "dark"])(
-    "preserves inherited foreground across a nested %s palette until explicitly overridden",
-    (mode) => {
-      render(
-        <div data-dn-emphasis="tertiary">
-          <div data-dn-theme="density-acid" data-dn-color-mode={mode}>
-            <span>Inherited palette foreground</span>
-            <span data-dn-emphasis="secondary">Local palette foreground</span>
-          </div>
-        </div>,
-      );
-
-      const inherited = screen.getByText("Inherited palette foreground");
-      expect(
-        winningDeclarations(inherited.parentElement!, [...properties, "color"]),
-      ).toEqual({});
-      expect(
-        inheritedNativeDeclarations(inherited, [...properties, "color"]),
-      ).toEqual({
-        color: "var(--dn-color-text-tertiary)",
-        "--dn-color-text-current": "var(--dn-color-text-tertiary)",
-        "--dn-color-text-step-down": "var(--dn-color-text-tertiary)",
-      });
-      expect(
-        winningDeclarations(screen.getByText("Local palette foreground"), [
-          ...properties,
-          "color",
-        ]),
-      ).toEqual({
-        color: "var(--dn-color-text-secondary)",
-        "--dn-color-text-current": "var(--dn-color-text-secondary)",
-        "--dn-color-text-step-down": "var(--dn-color-text-tertiary)",
-      });
-    },
-  );
-});
-
-describe("clickable styles", () => {
   it("keeps the appearance local while resolving the nearest emphasis scope", () => {
     render(
       <View emphasis="primary">
@@ -945,10 +908,10 @@ describe("clickable styles", () => {
       render(
         <>
           <a href="#outside">Outside Density</a>
-          <div data-dn-theme="density-modern">
+          <div data-dn-theme="density-modern-light">
             <a href="#theme">Themed link</a>
           </div>
-          <div data-dn-color-mode="dark">
+          <div data-dn-theme="density-modern-dark">
             <a href="#mode">Dark mode link</a>
             <a className="custom-link" href="#custom">
               Custom link

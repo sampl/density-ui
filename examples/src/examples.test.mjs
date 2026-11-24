@@ -17,23 +17,17 @@ import DawExample from "./apps/DawExample";
 import IdeExample from "./apps/IdeExample";
 
 test.each(examplesModule.allExamples)(
-  "$id defaults to a supported built-in theme and color mode",
+  "$id defaults to a concrete built-in palette",
   ({ defaultTheme }) => {
-    assert.ok(defaultTheme);
-    const theme = densityThemes.find(({ id }) => id === defaultTheme.themeId);
-    assert.ok(theme, `Unknown theme: ${defaultTheme.themeId}`);
-    assert.ok(
-      theme.colorModes.includes(defaultTheme.colorMode),
-      `${theme.name} does not support ${defaultTheme.colorMode} mode`,
-    );
+    assert.ok(densityThemes.some(({ id }) => id === defaultTheme));
   },
 );
 
-test("public examples showcase a variety of themes and both color modes", () => {
-  const defaults = examplesModule.publicExamples.map(
-    ({ defaultTheme }) => defaultTheme,
+test("public examples showcase a variety of palettes and both appearances", () => {
+  const defaults = examplesModule.publicExamples.map(({ defaultTheme }) =>
+    densityThemes.find(({ id }) => id === defaultTheme),
   );
-  assert.ok(new Set(defaults.map(({ themeId }) => themeId)).size > 2);
+  assert.ok(new Set(defaults.map(({ id }) => id)).size > 2);
   assert.deepEqual(
     new Set(defaults.map(({ colorMode }) => colorMode)),
     new Set(["light", "dark"]),
@@ -52,10 +46,10 @@ test.each([
   ["kanban-board", "dark"],
   ["design-editor", "dark"],
 ])("%s defaults to Density Modern in %s mode", (id, colorMode) => {
-  assert.deepEqual(examplesModule.getExampleById(id)?.defaultTheme, {
-    themeId: "density-modern",
-    colorMode,
-  });
+  assert.equal(
+    examplesModule.getExampleById(id)?.defaultTheme,
+    `density-modern-${colorMode}`,
+  );
 });
 
 test.each([
@@ -1646,15 +1640,15 @@ test("preview browser exposes Density appearance and example controls above the 
   const pickers = [...toolbar.querySelectorAll('button[role="combobox"]')];
   assert.deepEqual(
     pickers.map((picker) => picker.getAttribute("aria-label")),
-    ["Example", "Theme", "Color mode"],
+    ["Example", "Theme"],
   );
   assert.equal(pickers[0].textContent, "Code editor (IDE)");
-  assert.equal(pickers[2].textContent, "Dark");
+  assert.equal(pickers[1].textContent, "Density Modern dark");
   const example = preview.querySelector('[aria-label="IDE command example"]');
   assert.ok(example);
   assert.equal(
-    example.closest("[data-dn-color-mode]").getAttribute("data-dn-color-mode"),
-    "dark",
+    example.closest("[data-dn-theme]").getAttribute("data-dn-theme"),
+    "density-modern-dark",
   );
   assert.equal(document.querySelector(".example-list"), null);
   dom.window.close();

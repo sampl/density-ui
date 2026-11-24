@@ -26,7 +26,7 @@ Sort, select, and paginate dense records with stable row identity.
 <Fragment slot="documentation">
 Use DataTable for interactive datasets and Table for simple React-content rows. Header buttons sort raw accessor values independently of rich cell rendering. Every row needs a stable unique ID.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <DataTableExample client:load />
 </InteractiveExampleWrapper>
 
@@ -46,7 +46,7 @@ A bounded wrapper lets DataTable fit fixed-height rows to the available space au
 
 An explicit `pageSize` overrides automatic fitting. With internal scrolling enabled, pages larger than the visible capacity scroll inside DataTable.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <DataTablePageSizeExample client:load />
 </InteractiveExampleWrapper>
 
@@ -56,7 +56,7 @@ An explicit `pageSize` overrides automatic fitting. With internal scrolling enab
 
 Loading preserves headers and table structure, renders Skeleton cells, and announces `loadingLabel`. Enabled row dividers appear once the content loads.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <DataTableLoadingExample client:load />
 </InteractiveExampleWrapper>
 
@@ -66,7 +66,7 @@ Loading preserves headers and table structure, renders Skeleton cells, and annou
 
 An empty supplied dataset shows the shared EmptyState. Customize its title, subtitle, and optional secondary action through `emptyState`.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <DataTableEmptyExample client:load />
 </InteractiveExampleWrapper>
 
@@ -76,7 +76,7 @@ An empty supplied dataset shows the shared EmptyState. Customize its title, subt
 
 An `error` replaces everything, including headers, rows, and pagination, with ErrorState. It takes priority over loading.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <DataTableErrorExample client:load />
 </InteractiveExampleWrapper>
 

@@ -38,7 +38,7 @@ The button wraps Base UI's button component with Density's shared control attrib
 
 <DocsTabs>
 <Fragment slot="documentation">
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ButtonExample client:load />
 </InteractiveExampleWrapper>
 
@@ -52,7 +52,7 @@ Square and circular icon buttons replace their visible content with the spinner 
 
 When using `render` for a custom element, pass an empty element such as `render={<a href="/reports" />}` and provide the label as Button children so the spinner can appear alongside it.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ButtonWorkingExample client:load />
 </InteractiveExampleWrapper>
 
@@ -62,7 +62,7 @@ When using `render` for a custom element, pass an empty element such as `render=
 
 Use icons and decorative dots alongside a button's text label.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ButtonContentExample client:load />
 </InteractiveExampleWrapper>
 
@@ -74,7 +74,7 @@ Set `showChevron` to add a decorative downward chevron after the content. It def
 
 When using a custom `render` element, leave that element empty and provide the label as Button children so the chevron appears alongside it.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ButtonChevronExample client:load />
 </InteractiveExampleWrapper>
 
@@ -86,7 +86,7 @@ Use `appearance` to choose a filled, outline, or ghost button. Use `emphasis` to
 
 Secondary outline uses a subtler border and the same label color as primary outline. Ghost has a distinct style for each tier.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ButtonEmphasisExample client:load />
 </InteractiveExampleWrapper>
 
@@ -96,7 +96,7 @@ Secondary outline uses a subtler border and the same label color as primary outl
 
 Set `color` to a shared Density status color or named hue for a filled or outline button. Buttons with `appearance="ghost"` keep their neutral colors.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ButtonColorExample client:load />
 </InteractiveExampleWrapper>
 
@@ -106,7 +106,7 @@ Set `color` to a shared Density status color or named hue for a filled or outlin
 
 Use `selected` for a persistent choice on a Button. The table uses [ToggleGroup](/docs/components/toggle-group/) to show the selected and unselected states side by side. Click another option to compare the states.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ButtonSelectedExample client:load />
 </InteractiveExampleWrapper>
 
@@ -116,7 +116,7 @@ Use `selected` for a persistent choice on a Button. The table uses [ToggleGroup]
 
 Inside a reveal host such as a List row, set `hoverVisibility="hover"` to show a button while its host is hovered or contains keyboard focus. Use `not-hover` for the inverse; `always` is the default.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ButtonHoverVisibilityExample client:load />
 </InteractiveExampleWrapper>
 
@@ -126,7 +126,7 @@ Inside a reveal host such as a List row, set `hoverVisibility="hover"` to show a
 
 Button uses the standard control footprint by default. Set `padding={false}` to remove the content inset and fixed minimum height. Square buttons shrink to their icon-sized footprint; `padding` restores the standard square target. The icon and text sizes stay the same.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ButtonPaddingExample client:load />
 </InteractiveExampleWrapper>
 
@@ -136,7 +136,7 @@ Button uses the standard control footprint by default. Set `padding={false}` to 
 
 Button sizes use the shared Density control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, and `3xl`. A padded button and input with the same size have the same height.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ButtonSizeExample client:load />
 </InteractiveExampleWrapper>
 
@@ -146,7 +146,7 @@ Button sizes use the shared Density control scale: `2xs`, `xs`, `sm`, `md`, `lg`
 
 Use `radius="full"` for pill buttons and `square` for icon-only buttons. Combine them for circular icon buttons. Use the other shared radius values when a button must match a surrounding surface.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ButtonShapeExample client:load />
 </InteractiveExampleWrapper>
 

@@ -57,34 +57,27 @@ test.each([
 });
 
 test.each([
-  ["election-night", "Election night", "Light", "light"],
-  ["stock-trading-tool", "Trading terminal", "Dark", "dark"],
-  ["code-editor-ide", "Code editor (IDE)", "Dark", "dark"],
-  ["employee-directory", "Employee directory", "Light", "light"],
-  ["company-wiki", "Company wiki", "Light", "light"],
-  ["ai-chat-app", "AI chat", "Light", "light"],
-  ["content-dashboard-cms", "Content dashboard (CMS)", "Light", "light"],
-  ["database-administration", "Database administration", "Dark", "dark"],
-  ["kanban-board", "Kanban board", "Dark", "dark"],
-  ["design-editor", "Design editor", "Dark", "dark"],
-])(
-  "opening example=%s loads its assigned appearance",
-  (id, title, label, mode) => {
-    window.history.replaceState(null, "", `/?example=${id}`);
-    render(<ExampleBrowser />);
+  ["election-night", "Election night", "light"],
+  ["stock-trading-tool", "Trading terminal", "dark"],
+  ["code-editor-ide", "Code editor (IDE)", "dark"],
+  ["employee-directory", "Employee directory", "light"],
+  ["company-wiki", "Company wiki", "light"],
+  ["ai-chat-app", "AI chat", "light"],
+  ["content-dashboard-cms", "Content dashboard (CMS)", "light"],
+  ["database-administration", "Database administration", "dark"],
+  ["kanban-board", "Kanban board", "dark"],
+  ["design-editor", "Design editor", "dark"],
+])("opening example=%s loads its assigned appearance", (id, title, mode) => {
+  window.history.replaceState(null, "", `/?example=${id}`);
+  render(<ExampleBrowser />);
 
-    expect(getPreviewAppearance(title).dataset).toMatchObject({
-      dnTheme: "density-modern",
-      dnColorMode: mode,
-    });
-    expect(screen.getByRole("combobox", { name: "Theme" }).textContent).toBe(
-      "Density Modern",
-    );
-    expect(
-      screen.getByRole("combobox", { name: "Color mode" }).textContent,
-    ).toBe(label);
-  },
-);
+  expect(getPreviewAppearance(title).dataset).toMatchObject({
+    dnTheme: `density-modern-${mode}`,
+  });
+  expect(screen.getByRole("combobox", { name: "Theme" }).textContent).toBe(
+    `Density Modern ${mode}`,
+  );
+});
 
 test("sidebar and picker preserve the URL and selection across reloads and history", async () => {
   const user = userEvent.setup();
@@ -99,13 +92,12 @@ test("sidebar and picker preserve the URL and selection across reloads and histo
   expect(window.location.hash).toBe("#preview");
   expect(window.history.state).toEqual({ preview: true });
   expect(getPreviewAppearance("Company wiki").dataset).toMatchObject({
-    dnTheme: "density-modern",
-    dnColorMode: "light",
+    dnTheme: "density-modern-light",
   });
   await chooseOption(
     user,
     screen.getByRole("combobox", { name: "Theme" }),
-    "Nord",
+    "Nord light",
   );
 
   await chooseOption(
@@ -115,32 +107,29 @@ test("sidebar and picker preserve the URL and selection across reloads and histo
   );
   expect(window.location.search).toBe("?review=active&example=mars-rover");
   expect(getPreviewAppearance("Mars rover").dataset).toMatchObject({
-    dnTheme: "density-acid",
-    dnColorMode: "dark",
+    dnTheme: "density-acid-dark",
   });
   await chooseOption(
     user,
-    screen.getByRole("combobox", { name: "Color mode" }),
-    "Light",
+    screen.getByRole("combobox", { name: "Theme" }),
+    "Density Modern light",
   );
 
   unmount();
   render(<ExampleBrowser />);
   expect(getPreviewAppearance("Mars rover").dataset).toMatchObject({
-    dnTheme: "density-acid",
-    dnColorMode: "dark",
+    dnTheme: "density-acid-dark",
   });
   await chooseOption(
     user,
     screen.getByRole("combobox", { name: "Theme" }),
-    "Density Modern",
+    "Density Modern light",
   );
 
   window.history.back();
   await waitFor(() => {
     expect(getPreviewAppearance("Company wiki").dataset).toMatchObject({
-      dnTheme: "density-modern",
-      dnColorMode: "light",
+      dnTheme: "density-modern-light",
     });
   });
   window.history.back();
@@ -156,8 +145,7 @@ test("sidebar and picker preserve the URL and selection across reloads and histo
   window.history.forward();
   await waitFor(() => {
     expect(getPreviewAppearance("Mars rover").dataset).toMatchObject({
-      dnTheme: "density-acid",
-      dnColorMode: "dark",
+      dnTheme: "density-acid-dark",
     });
   });
 });
@@ -168,12 +156,7 @@ test("keeping the same example preserves its appearance overrides", async () => 
   await chooseOption(
     user,
     screen.getByRole("combobox", { name: "Theme" }),
-    "Acid",
-  );
-  await chooseOption(
-    user,
-    screen.getByRole("combobox", { name: "Color mode" }),
-    "Light",
+    "Acid dark",
   );
 
   const sidebar = screen.getByRole("complementary", { name: "Examples" });
@@ -182,14 +165,12 @@ test("keeping the same example preserves its appearance overrides", async () => 
   );
   expect(window.location.search).toBe("?example=code-editor-ide");
   expect(getPreviewAppearance("Code editor (IDE)").dataset).toMatchObject({
-    dnTheme: "density-acid",
-    dnColorMode: "light",
+    dnTheme: "density-acid-dark",
   });
   act(() => window.dispatchEvent(new PopStateEvent("popstate")));
 
   expect(getPreviewAppearance("Code editor (IDE)").dataset).toMatchObject({
-    dnTheme: "density-acid",
-    dnColorMode: "light",
+    dnTheme: "density-acid-dark",
   });
 });
 
@@ -289,87 +270,54 @@ test("picker groups public and secret examples and shares selection with navigat
       .hasAttribute("aria-current"),
   ).toBe(false);
   expect(picker.textContent).toBe("AI chat");
-  expect(
-    getPreviewAppearance("AI chat").getAttribute("data-dn-color-mode"),
-  ).toBe("light");
+  expect(getPreviewAppearance("AI chat").getAttribute("data-dn-theme")).toBe(
+    "density-modern-light",
+  );
 });
 
-test("preview controls apply the selected theme, color mode, and Density debug mode", async () => {
+test("grouped palette controls scope the preview and keep debug independent", async () => {
   const user = userEvent.setup();
   const { unmount } = render(<ExampleBrowser />);
   const preview = getPreviewAppearance("Code editor (IDE)");
-  const controls = screen.getByRole("toolbar", { name: "Example controls" });
-  const theme = within(controls).getByRole("combobox", { name: "Theme" });
-  const colorMode = within(controls).getByRole("combobox", {
-    name: "Color mode",
-  });
-  const debugMode = within(controls).getByRole("checkbox", {
-    name: "Debug",
-  });
-
-  expect(preview.getAttribute("data-dn-theme")).toBe("density-modern");
-  expect(preview.getAttribute("data-dn-color-mode")).toBe("dark");
-  expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(false);
-
-  await chooseOption(user, theme, "Acid");
-  await chooseOption(user, colorMode, "Light");
-  await user.click(debugMode);
-
-  expect(preview.getAttribute("data-dn-theme")).toBe("density-acid");
-  expect(preview.getAttribute("data-dn-color-mode")).toBe("light");
-  expect(document.body.getAttribute("data-dn-theme")).toBe("density-modern");
-  expect(document.body.getAttribute("data-dn-color-mode")).toBe("light");
-  expect(
-    screen
-      .getByRole("separator", { name: "Resize preview width" })
-      .closest("[data-dn-theme]"),
-  ).toBe(document.body);
+  const theme = screen.getByRole("combobox", { name: "Theme" });
+  expect(preview.dataset.dnTheme).toBe("density-modern-dark");
+  expect(screen.queryByRole("combobox", { name: "Color mode" })).toBeNull();
+  await user.click(theme);
+  const light = await screen.findByRole("group", { name: "Light" });
+  const dark = screen.getByRole("group", { name: "Dark" });
+  expect(within(light).getAllByRole("option")).toHaveLength(8);
+  expect(within(dark).getAllByRole("option")).toHaveLength(8);
+  await user.click(
+    within(light).getByRole("option", { name: "Density Modern light" }),
+  );
+  expect(preview.dataset.dnTheme).toBe("density-modern-light");
+  expect(document.body.dataset.dnTheme).toBe("density-modern-light");
+  const debug = screen.getByRole("checkbox", { name: "Debug" });
+  await user.click(debug);
   expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(true);
-
-  await user.click(debugMode);
-  expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(false);
-
-  await user.click(debugMode);
   unmount();
   expect(document.body.hasAttribute("data-dn-theme")).toBe(false);
-  expect(document.body.hasAttribute("data-dn-color-mode")).toBe(false);
   expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(false);
 });
 
-test("the shell always follows the OS and the preview follows when System is selected", async () => {
-  const user = userEvent.setup();
-  const systemPreference = Object.assign(new EventTarget(), {
-    matches: false,
-  });
+test("the shell follows the OS without changing the selected palette", async () => {
+  const systemPreference = Object.assign(new EventTarget(), { matches: false });
   vi.stubGlobal("matchMedia", vi.fn().mockReturnValue(systemPreference));
   try {
     const { unmount } = render(<ExampleBrowser />);
     const preview = getPreviewAppearance("Code editor (IDE)");
-    const colorMode = screen.getByRole("combobox", { name: "Color mode" });
     const removeChangeListener = vi.spyOn(
       systemPreference,
       "removeEventListener",
     );
-
-    expect(document.body.dataset.dnColorMode).toBe("light");
-    expect(preview.dataset.dnColorMode).toBe("dark");
+    expect(document.body.dataset.dnTheme).toBe("density-modern-light");
+    expect(preview.dataset.dnTheme).toBe("density-modern-dark");
     act(() => {
       systemPreference.matches = true;
       systemPreference.dispatchEvent(new Event("change"));
     });
-    expect(document.body.dataset.dnColorMode).toBe("dark");
-    await chooseOption(user, colorMode, "Light");
-    expect(preview.dataset.dnColorMode).toBe("light");
-    expect(document.body.dataset.dnColorMode).toBe("dark");
-
-    await chooseOption(user, colorMode, "System");
-    expect(preview.dataset.dnColorMode).toBe("dark");
-    act(() => {
-      systemPreference.matches = false;
-      systemPreference.dispatchEvent(new Event("change"));
-    });
-    expect(document.body.dataset.dnColorMode).toBe("light");
-    expect(preview.dataset.dnColorMode).toBe("light");
+    expect(document.body.dataset.dnTheme).toBe("density-modern-dark");
+    expect(preview.dataset.dnTheme).toBe("density-modern-dark");
     unmount();
     expect(removeChangeListener).toHaveBeenCalledWith(
       "change",
@@ -418,25 +366,14 @@ test("design editor shows trailing lock actions on sample layers", () => {
   expect(within(desktop).queryByRole("button", { name: /^Lock / })).toBeNull();
 });
 
-test("light-only themes normalize the local preview without recoloring the body", async () => {
+test("Redmond is one selectable palette without recoloring the body", async () => {
   const user = userEvent.setup();
   render(<ExampleBrowser />);
   const preview = getPreviewAppearance("Code editor (IDE)");
   const theme = screen.getByRole("combobox", { name: "Theme" });
-  const colorMode = screen.getByRole<HTMLButtonElement>("combobox", {
-    name: "Color mode",
-  });
   await chooseOption(user, theme, "Redmond 95");
   expect(preview.dataset.dnTheme).toBe("density-redmond-95");
-  expect(preview.dataset.dnColorMode).toBe("light");
-  expect(colorMode.textContent).toBe("Light");
-  expect(colorMode.disabled).toBe(true);
-  expect(screen.getByText("Redmond 95 supports light mode only.")).toBeTruthy();
-  expect(document.body.dataset.dnTheme).toBe("density-modern");
-  await chooseOption(user, theme, "Density Modern");
-  expect(colorMode.disabled).toBe(false);
-  expect(colorMode.textContent).toBe("Light");
-  expect(preview.dataset.dnColorMode).toBe("light");
-  await chooseOption(user, colorMode, "Dark");
-  expect(preview.dataset.dnColorMode).toBe("dark");
+  expect(document.body.dataset.dnTheme).toBe("density-modern-light");
+  await chooseOption(user, theme, "Density Modern dark");
+  expect(preview.dataset.dnTheme).toBe("density-modern-dark");
 });

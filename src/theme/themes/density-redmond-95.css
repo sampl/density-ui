@@ -2,9 +2,8 @@
 /* This file defines raw colors, typography, shape, and primitive size values. */
 /* Internal aliases and attribute mappings belong in internal.css instead. */
 
-:where([data-dn-theme="density-redmond-95"]),
-:where([data-dn-theme="density-redmond-95"][data-dn-color-mode="light"]),
-:where([data-dn-theme="density-redmond-95"] [data-dn-color-mode="light"]) {
+:where([data-dn-theme="density-redmond-95"]) {
+  color-scheme: light;
   /* Shared palette anchors for accents, borders, and neutral fills. */
   --dn-color-accent: #000080;
   --dn-color-accent-hover: #000060;
@@ -151,10 +150,8 @@
   );
 }
 
-:where([data-dn-theme="density-redmond-95"]),
-:where([data-dn-theme="density-redmond-95"][data-dn-color-mode="light"]),
-:where([data-dn-theme="density-redmond-95"] [data-dn-color-mode="light"]) {
-  /* Typable interaction tokens resolve against the nearest color-mode palette. */
+:where([data-dn-theme="density-redmond-95"]) {
+  /* Typable interaction tokens resolve against the nearest theme palette. */
   --dn-color-typable-primary-normal-background: #ffffff;
   --dn-color-typable-primary-normal-border: #808080;
   --dn-color-typable-primary-normal-foreground: #000000;
@@ -193,9 +190,7 @@
   --dn-color-typable-ghost-disabled-foreground: #606060;
 }
 
-:where([data-dn-theme="density-redmond-95"]),
-:where([data-dn-theme="density-redmond-95"][data-dn-color-mode="light"]),
-:where([data-dn-theme="density-redmond-95"] [data-dn-color-mode="light"]) {
+:where([data-dn-theme="density-redmond-95"]) {
   --dn-font-family: "MS Sans Serif", Tahoma, Arial, sans-serif;
   --dn-font-family-mono:
     "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;

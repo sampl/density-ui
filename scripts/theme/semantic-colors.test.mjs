@@ -12,9 +12,7 @@ it("declares color defaults at theme boundaries below authored styles", async ()
   );
   const defaults = new Map();
   css.walkDecls(({ parent, prop, value }) => {
-    expect(parent.selector).toBe(
-      ":where(:root, [data-dn-theme], [data-dn-color-mode])",
-    );
+    expect(parent.selector).toBe(":where(:root, [data-dn-theme])");
     expect(parent.parent.name).toBe("layer");
     expect(parent.parent.params).toBe("density-theme-defaults");
     defaults.set(prop, value.replace(/\s/g, ""));

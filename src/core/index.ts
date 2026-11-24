@@ -38,12 +38,6 @@ export type DensityFontFamily = (typeof densityFontFamilies)[number];
 export const densityDepths = [-2, -1, 0, 1, 2] as const;
 export type DensityDepth = (typeof densityDepths)[number];
 
-export const densityColorModes = ["light", "dark"] as const;
-export type DensityColorMode = (typeof densityColorModes)[number];
-
-/** The DOM attribute that scopes a light or dark Density color mode. */
-export const densityColorModeAttribute = "data-dn-color-mode";
-
 /** The DOM attribute that selects an installed Density theme. */
 export const densityThemeAttribute = "data-dn-theme";
 

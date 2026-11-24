@@ -30,7 +30,7 @@ Field wraps one control with a Density label, optional hint, and shared field la
 
 <DocsTabs>
 <Fragment slot="documentation">
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <FieldExample client:load />
 </InteractiveExampleWrapper>
 
@@ -40,7 +40,7 @@ Field wraps one control with a Density label, optional hint, and shared field la
 
 Set `size` on Field to size its label, supporting text, and controls together. Without a size, Field inherits its surrounding scope. Labels and supporting text remain one step smaller than the control, clamped at `2xs`.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <FieldSizeExample client:load />
 </InteractiveExampleWrapper>
 
@@ -48,7 +48,7 @@ Set `size` on Field to size its label, supporting text, and controls together. W
 
 Unsized controls inherit the Field scope. An explicit child size overrides it. Popup content remains outside the Field's light-DOM scope, so pass an explicit size to Select when its popup must use the same size.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <FieldSizeInheritanceExample client:load />
 </InteractiveExampleWrapper>
 
@@ -56,7 +56,7 @@ Unsized controls inherit the Field scope. An explicit child size overrides it. P
 
 ## Orientation
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <FieldOrientationExample client:load />
 </InteractiveExampleWrapper>
 
@@ -66,7 +66,7 @@ Unsized controls inherit the Field scope. An explicit child size overrides it. P
 
 Hints appear below the control by default. In a horizontal Field, set `hintPlacement="label"` to place the hint below the label, as in a settings row. Error messages stay below the control.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <FieldHintPlacementExample client:load />
 </InteractiveExampleWrapper>
 
@@ -76,7 +76,7 @@ Hints appear below the control by default. In a horizontal Field, set `hintPlace
 
 Horizontal Fields use `controlAlign="start"` by default. Set `controlAlign="end"` to place a compact control at the trailing edge and give the label and hint the remaining space. Text inputs retain their natural sizing. Vertical Fields stay unchanged, and errors remain below the control.
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <FieldControlAlignExample client:load />
 </InteractiveExampleWrapper>
 
@@ -84,7 +84,7 @@ Horizontal Fields use `controlAlign="start"` by default. Set `controlAlign="end"
 
 ## Error
 
-<InteractiveExampleWrapper allowToggleDebugMode allowToggleColorMode>
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <FieldErrorExample client:load />
 </InteractiveExampleWrapper>
 

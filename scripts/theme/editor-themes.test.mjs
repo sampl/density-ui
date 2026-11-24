@@ -12,22 +12,16 @@ const themes = {
 };
 for (const [name, [lightCanvas, darkCanvas]] of Object.entries(themes)) {
   describe(name, () => {
-    const id = `density-${name}`;
-    const css = readFileSync(
-      new URL(`../../src/theme/themes/${id}.css`, import.meta.url),
-      "utf8",
-    );
-    const [light, dark] = css.split(
-      `:where([data-dn-theme="${id}"][data-dn-color-mode="dark"]),`,
-    );
-
     it.each([
-      ["light", light, lightCanvas],
-      ["dark", dark, darkCanvas],
-    ])("keeps a recognizable %s palette anchor", (mode, styles, canvas) => {
-      expect(styles).toContain(
-        `:where([data-dn-theme="${id}"] [data-dn-color-mode="${mode}"])`,
+      ["light", lightCanvas],
+      ["dark", darkCanvas],
+    ])("keeps a recognizable %s palette anchor", (mode, canvas) => {
+      const id = `density-${name}-${mode}`;
+      const styles = readFileSync(
+        new URL(`../../src/theme/themes/${id}.css`, import.meta.url),
+        "utf8",
       );
+      expect(styles).toContain(`:where([data-dn-theme="${id}"])`);
       const colors = new Map(
         Array.from(
           styles.matchAll(/--dn-color-([a-z0-9-]+): #([a-f0-9]{6});/g),

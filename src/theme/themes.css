@@ -1,10 +1,17 @@
-/* Built-in appearance definitions, independently loadable from Core. */
-@import "./themes/density-modern.css";
-@import "./themes/density-acid.css";
-@import "./themes/density-one-dark.css";
-@import "./themes/density-solarized.css";
-@import "./themes/density-gruvbox.css";
-@import "./themes/density-dracula.css";
-@import "./themes/density-catppuccin.css";
-@import "./themes/density-nord.css";
+/* Built-in palette definitions, independently loadable from Core. */
+@import "./themes/density-modern-light.css";
+@import "./themes/density-modern-dark.css";
+@import "./themes/density-acid-dark.css";
+@import "./themes/density-one-dark-light.css";
+@import "./themes/density-one-dark-dark.css";
+@import "./themes/density-solarized-light.css";
+@import "./themes/density-solarized-dark.css";
+@import "./themes/density-gruvbox-light.css";
+@import "./themes/density-gruvbox-dark.css";
+@import "./themes/density-dracula-light.css";
+@import "./themes/density-dracula-dark.css";
+@import "./themes/density-catppuccin-light.css";
+@import "./themes/density-catppuccin-dark.css";
+@import "./themes/density-nord-light.css";
+@import "./themes/density-nord-dark.css";
 @import "./themes/density-redmond-95.css";

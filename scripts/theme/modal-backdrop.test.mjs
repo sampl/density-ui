@@ -11,26 +11,15 @@ it.each(densityThemes)("defines the backdrop for each $id palette", (theme) => {
     `../../src/theme/themes/${theme.id}.css`,
     import.meta.url,
   );
-  const valuesByMode = new Map();
+  const values = [];
   postcss.parse(readFileSync(stylesheet, "utf8")).walkDecls(token, (decl) => {
-    const mode = decl.parent.selector.includes('data-dn-color-mode="dark"')
-      ? "dark"
-      : "light";
-    valuesByMode.set(
-      mode,
+    values.push(
       decl.value.replace(/\s+/g, " ").replace(/\( /g, "(").replace(/ \)/g, ")"),
     );
   });
-  expect(valuesByMode).toEqual(
-    new Map(
-      theme.colorModes.map((mode) => [
-        mode,
-        theme.id === "density-modern" && mode === "dark"
-          ? "rgb(0 0 0 / 55%)"
-          : fallback,
-      ]),
-    ),
-  );
+  expect(values).toEqual([
+    theme.id === "density-modern-dark" ? "rgb(0 0 0 / 55%)" : fallback,
+  ]);
 });
 
 it.each(["AlertDialog", "Command", "Dialog", "Drawer"])(

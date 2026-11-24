@@ -56,15 +56,15 @@ test("the picker loads and preserves a public example across theme links", () =>
   window.history.replaceState(
     null,
     "",
-    "/themes/?theme=density-modern&example=ai-chat-app&keep=value#preview",
+    "/themes/?theme=density-modern-light&example=ai-chat-app&keep=value#preview",
   );
   render(
     <>
       <ThemeExamplePicker options={options} />
       <ThemeGalleryPreview exampleIds={exampleIds} />
       <a
-        href="/themes/?theme=density-acid"
-        data-theme-gallery-link="density-acid"
+        href="/themes/?theme=density-acid-dark"
+        data-theme-gallery-link="density-acid-dark"
       >
         Acid in footer
       </a>
@@ -83,17 +83,17 @@ test("the picker loads and preserves a public example across theme links", () =>
   expect(screen.getByText("Chat preview")).toBeTruthy();
   expect(screen.queryByText("Trading preview")).toBeNull();
   expect(footerAcidLink.getAttribute("href")).toBe(
-    "/themes/?theme=density-acid&example=ai-chat-app",
+    "/themes/?theme=density-acid-dark&example=ai-chat-app",
   );
   expect(viewAllLink.getAttribute("href")).toBe("/themes/?example=ai-chat-app");
   fireEvent.change(picker, { target: { value: "stock-trading-tool" } });
 
-  expect(window.location.search).toBe("?theme=density-modern&keep=value");
+  expect(window.location.search).toBe("?theme=density-modern-light&keep=value");
   expect(window.location.hash).toBe("#preview");
   expect(screen.getByText("Trading preview")).toBeTruthy();
   expect(screen.queryByText("Chat preview")).toBeNull();
   expect(footerAcidLink.getAttribute("href")).toBe(
-    "/themes/?theme=density-acid",
+    "/themes/?theme=density-acid-dark",
   );
   expect(viewAllLink.getAttribute("href")).toBe("/themes/");
 
@@ -103,7 +103,7 @@ test("the picker loads and preserves a public example across theme links", () =>
     "ai-chat-app",
   );
   expect(footerAcidLink.getAttribute("href")).toBe(
-    "/themes/?theme=density-acid&example=ai-chat-app",
+    "/themes/?theme=density-acid-dark&example=ai-chat-app",
   );
 });
 
@@ -111,7 +111,7 @@ test("theme selection updates the same preview and retains the example URL", () 
   window.history.replaceState(
     null,
     "",
-    "/themes/?theme=density-acid&example=ai-chat-app",
+    "/themes/?theme=density-acid-dark&example=ai-chat-app",
   );
   render(
     <ThemeGallerySelection>
@@ -119,8 +119,7 @@ test("theme selection updates the same preview and retains the example URL", () 
         role="region"
         aria-label="Demo"
         data-dn-theme-preview
-        data-dn-theme="density-modern"
-        data-dn-color-mode="dark"
+        data-dn-theme="density-modern-light"
       >
         <ThemeGalleryPreview exampleIds={exampleIds} />
       </div>
@@ -129,8 +128,7 @@ test("theme selection updates the same preview and retains the example URL", () 
 
   const preview = screen.getByRole("region", { name: "Demo" });
   const example = screen.getByText("Chat preview");
-  expect(preview.dataset.dnTheme).toBe("density-acid");
-  expect(preview.dataset.dnColorMode).toBe("dark");
+  expect(preview.dataset.dnTheme).toBe("density-acid-dark");
 
   fireEvent.click(screen.getByRole("button", { name: "Redmond 95" }));
   expect(window.location.pathname).toBe("/themes/");
@@ -138,45 +136,42 @@ test("theme selection updates the same preview and retains the example URL", () 
     "?theme=density-redmond-95&example=ai-chat-app",
   );
   expect(preview.dataset.dnTheme).toBe("density-redmond-95");
-  expect(preview.dataset.dnColorMode).toBe("light");
 
-  fireEvent.click(screen.getByRole("button", { name: "Acid" }));
-  expect(preview.dataset.dnColorMode).toBe("dark");
+  fireEvent.click(screen.getByRole("button", { name: "Acid dark" }));
+  expect(preview.dataset.dnTheme).toBe("density-acid-dark");
+  expect(screen.getByRole("group", { name: "Light" })).toBeTruthy();
+  expect(screen.getByRole("group", { name: "Dark" })).toBeTruthy();
   expect(screen.getByText("Chat preview")).toBe(example);
 });
 
 test("the caption links to the displayed theme", () => {
-  window.history.replaceState(null, "", "/themes/?theme=density-acid");
+  window.history.replaceState(null, "", "/themes/?theme=density-acid-dark");
   render(
     <ThemeGallerySelection>
-      <div
-        data-dn-theme-preview
-        data-dn-theme="density-modern"
-        data-dn-color-mode="dark"
-      />
+      <div data-dn-theme-preview data-dn-theme="density-modern-light" />
     </ThemeGallerySelection>,
   );
 
   const acidSource = screen.getByRole("link", {
-    name: "View Acid CSS on GitHub",
+    name: "View Acid dark CSS on GitHub",
   });
   expect(acidSource.closest("figcaption")).not.toBeNull();
-  expect(acidSource.getAttribute("href")).toMatch(/\/density-acid\.css$/);
+  expect(acidSource.getAttribute("href")).toMatch(/\/density-acid-dark\.css$/);
   expect(acidSource.getAttribute("target")).toBe("_blank");
   expect(acidSource.getAttribute("rel")).toBe("noopener noreferrer");
 
-  const nord = screen.getByRole("button", { name: "Nord" });
+  const nord = screen.getByRole("button", { name: "Nord light" });
   fireEvent(nord, new MouseEvent("pointerover", { bubbles: true }));
   expect(
     screen
-      .getByRole("link", { name: "View Nord CSS on GitHub" })
+      .getByRole("link", { name: "View Nord light CSS on GitHub" })
       .getAttribute("href"),
-  ).toMatch(/\/density-nord\.css$/);
+  ).toMatch(/\/density-nord-light\.css$/);
   fireEvent(nord, new MouseEvent("pointerout", { bubbles: true }));
-  expect(screen.getByRole("link", { name: "View Acid CSS on GitHub" })).toBe(
-    acidSource,
-  );
-  expect(window.location.search).toBe("?theme=density-acid");
+  expect(
+    screen.getByRole("link", { name: "View Acid dark CSS on GitHub" }),
+  ).toBe(acidSource);
+  expect(window.location.search).toBe("?theme=density-acid-dark");
 
   fireEvent.click(screen.getByRole("button", { name: "Redmond 95" }));
   expect(

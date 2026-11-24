@@ -35,14 +35,8 @@ const rgba = (hex) =>
 describe("Redmond 95", () => {
   it("provides one complete, readable light appearance", () => {
     const report = validateTheme(css, { theme: id });
-    expect(report.themes).toEqual([{ id, appearances: ["light"] }]);
+    expect(report.themes).toEqual([{ id }]);
     expect(report.valid).toBe(true);
-    expect(validateTheme(css, { theme: id, mode: "light" })).toEqual(report);
-    expect(
-      validateTheme(css, { theme: id, mode: "dark" }).findings.some(
-        ({ code }) => code === "missing-variable",
-      ),
-    ).toBe(true);
   });
 
   it("keeps classic gray controls, square corners, and navy focus", () => {
@@ -116,10 +110,9 @@ describe("Redmond 95", () => {
 
   it("advertises light-only support with immutable metadata", () => {
     const theme = densityThemes.find((entry) => entry.id === id);
-    expect(theme).toEqual({ id, name: "Redmond 95", colorModes: ["light"] });
-    expect(Object.isFrozen(theme.colorModes)).toBe(true);
+    expect(theme).toEqual({ id, name: "Redmond 95", colorMode: "light" });
     for (const entry of densityThemes.filter((entry) => entry.id !== id)) {
-      expect(entry.colorModes).toEqual(["light", "dark"]);
+      expect(["light", "dark"]).toContain(entry.colorMode);
     }
   });
 

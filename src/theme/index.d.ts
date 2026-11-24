@@ -317,10 +317,12 @@ export interface DensityThemeContrastPair {
   readonly backdrop?: DensityThemeVariableName;
 }
 
+export type DensityThemeColorMode = "light" | "dark";
+
 export interface DensityTheme {
   readonly id: string;
   readonly name: string;
-  readonly colorModes: readonly ("light" | "dark")[];
+  readonly colorMode: DensityThemeColorMode;
 }
 
 export const densityThemeVariables: readonly DensityThemeVariable[];

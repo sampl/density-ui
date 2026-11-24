@@ -9,7 +9,7 @@ const themesDirectory = fileURLToPath(
 );
 
 export const inspectThemeVariables = async ({
-  sourceFile = path.join(themesDirectory, "density-modern.css"),
+  sourceFile = path.join(themesDirectory, "density-modern-light.css"),
 } = {}) => {
   const report = validateTheme(await readFile(sourceFile, "utf8"), {
     from: sourceFile,

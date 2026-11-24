@@ -10,23 +10,23 @@ vi.mock("./examples", () => ({
     {
       id: "code-editor-ide",
       title: "Code editor",
-      defaultTheme: { themeId: "density-one-dark", colorMode: "dark" },
+      defaultTheme: "density-one-dark-dark",
     },
     {
       id: "stock-trading-tool",
       title: "Trading terminal",
-      defaultTheme: { themeId: "density-modern", colorMode: "dark" },
+      defaultTheme: "density-modern-dark",
     },
     {
       id: "digital-audio-workstation",
       title: "Audio workstation",
-      defaultTheme: { themeId: "density-dracula", colorMode: "dark" },
+      defaultTheme: "density-dracula-dark",
       secret: true,
     },
     {
       id: "company-wiki",
       title: "Company wiki",
-      defaultTheme: { themeId: "density-solarized", colorMode: "light" },
+      defaultTheme: "density-solarized-light",
     },
   ].map((example) => ({
     ...example,

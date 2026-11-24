@@ -3,14 +3,6 @@
 /* It also maps Density attributes to concrete styles without expanding the theme API. */
 /* Consumers configure theme.css; components consume the context established here. */
 :root {
-  /* Foreground aliases follow the same scope boundaries as inherited text color. */
-  --dn-color-text-current: var(--dn-color-text);
-  --dn-color-text-step-down: var(--dn-color-text-secondary);
-
-  /* Transitional component default while individual components own ratios. */
-  /* The focus ring is derived from the configurable focus-shadow color. */
-  --dn-shadow-focus: 0 0 0 3px var(--dn-color-focus-shadow);
-
   /* The root size context starts at md, with sm as its step-down context. */
   --dn-size-current-font: var(--dn-size-md-font);
   --dn-size-current-line: var(--dn-size-md-line);
@@ -22,8 +14,47 @@
   --dn-size-current-height: 1.75rem;
 }
 
+:where(:root) {
+  /* Foreground aliases follow the same scope boundaries as inherited text color. */
+  --dn-color-text-current: var(--dn-color-text);
+  --dn-color-text-step-down: var(--dn-color-text-secondary);
+}
+
+:where(:root, [data-dn-theme]) {
+  /* Transitional component default while individual components own ratios. */
+  /* The focus ring is derived from the configurable focus-shadow color. */
+  --dn-shadow-focus: 0 0 0 3px var(--dn-color-focus-shadow);
+}
+
+:where([data-dn-theme]) {
+  color: var(--dn-color-text-current);
+  /* Controls keep their inherited tier across a depth reset, while each palette
+     recomputes the muted color instead of inheriting an ancestor's RGB value. */
+  --dn-emphasis-muted-foreground: color-mix(
+    in srgb,
+    var(--dn-color-text-secondary),
+    var(--dn-color-text-tertiary) var(--dn-emphasis-tertiary-strength, 0%)
+  );
+  /* Inherited percentages retain the text tier without capturing another palette's color. */
+  --dn-color-text-current: color-mix(
+    in srgb,
+    color-mix(
+      in srgb,
+      var(--dn-color-text) var(--dn-emphasis-text-primary-strength, 100%),
+      var(--dn-color-text-secondary)
+    ),
+    var(--dn-color-text-tertiary) var(--dn-emphasis-text-tertiary-strength, 0%)
+  );
+  --dn-color-text-step-down: color-mix(
+    in srgb,
+    var(--dn-color-text-secondary)
+      var(--dn-emphasis-text-primary-strength, 100%),
+    var(--dn-color-text-tertiary)
+  );
+}
+
 /* Reset optional overrides so a nested palette cannot inherit another palette's stripes. */
-:where(:root, [data-dn-theme], [data-dn-color-mode]) {
+:where(:root, [data-dn-theme]) {
   --dn-color-depth-stripe--2: initial;
   --dn-color-depth-stripe--1: initial;
   --dn-color-depth-stripe-0: initial;
@@ -32,31 +63,20 @@
 }
 
 /* Descendants can use the adjacent surface without knowing their ancestor's depth. */
-:where(:root, [data-dn-theme], [data-dn-color-mode]) {
+:where(:root, [data-dn-theme]) {
   --dn-color-depth-adjacent: var(
     --dn-color-depth-stripe-0,
     var(--dn-color-depth--1)
   );
 }
 
-/* Tell native controls which color scheme applies to their nearest Density scope. */
-:root,
-:where([data-dn-color-mode="light"]) {
-  color-scheme: light;
-}
-
-:where([data-dn-color-mode="dark"]) {
-  color-scheme: dark;
-}
-
 /* Scoped native links follow the surrounding text. Author link styles can override this. */
-:where([data-dn-theme], [data-dn-color-mode], [data-dn-depth])
-  :where(a:any-link) {
+:where([data-dn-theme], [data-dn-depth]) :where(a:any-link) {
   color: inherit;
 }
 
 /* Chart slots follow the same ordering in every appearance. */
-:where(:root, [data-dn-theme], [data-dn-color-mode]) {
+:where(:root, [data-dn-theme]) {
   --dn-color-chart-series-1: var(--dn-color-blue);
   --dn-color-chart-series-2: var(--dn-color-purple);
   --dn-color-chart-series-3: var(--dn-color-green);
@@ -64,8 +84,8 @@
   --dn-color-chart-series-5: var(--dn-color-red);
 }
 
-/* Recompute named colors where a theme, mode, or depth changes the surface. */
-:where(:root, [data-dn-theme], [data-dn-color-mode], [data-dn-depth]) {
+/* Recompute named colors where a theme or depth changes the surface. */
+:where(:root, [data-dn-theme], [data-dn-depth]) {
   --dn-color-palette-surface: var(
     --dn-color-depth-current,
     var(--dn-color-surface)
@@ -486,7 +506,7 @@
     );
   }
 
-  :where(:root, [data-dn-theme], [data-dn-color-mode], [data-dn-depth]) {
+  :where(:root, [data-dn-theme], [data-dn-depth]) {
     --dn-color-red-foreground: color(
       from
         color-mix(
@@ -819,6 +839,8 @@
 /* Depth attributes select semantic surfaces while inheriting the mode's text color. */
 :where([data-dn-depth]) {
   --dn-color-depth-current: initial;
+  --dn-emphasis-text-primary-strength: 100%;
+  --dn-emphasis-text-tertiary-strength: 0%;
   --dn-color-text-current: var(--dn-color-text);
   --dn-color-text-step-down: var(--dn-color-text-secondary);
   background: var(--dn-color-depth-current);
