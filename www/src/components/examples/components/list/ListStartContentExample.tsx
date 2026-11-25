@@ -8,12 +8,12 @@ export default function ListStartContentExample() {
       items={[
         {
           id: "without-icon",
-          label: "Release notes",
+          title: "Release notes",
           childrenEnd: <MoreHorizontal aria-hidden="true" size={16} />,
         },
         {
           id: "with-icon",
-          label: "Release notes",
+          title: "Release notes",
           childrenStart: <FileText aria-hidden="true" size={16} />,
           childrenEnd: <MoreHorizontal aria-hidden="true" size={16} />,
         },

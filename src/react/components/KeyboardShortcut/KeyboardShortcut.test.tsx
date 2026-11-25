@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { act, render, screen } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { hydrateRoot } from "react-dom/client";
@@ -8,6 +9,29 @@ import {
 } from "./KeyboardShortcut";
 
 describe("KeyboardShortcut", () => {
+  it.each([
+    ["light", "#f3f4f6", "rgb(243, 244, 246)"],
+    ["dark", "#343a41", "rgb(52, 58, 65)"],
+  ])("uses the %s theme's neutral item fill", (_, fill, expected) => {
+    const style = document.createElement("style");
+    // Resolve the theme fill because JSDOM cannot evaluate CSS variables.
+    style.textContent = readFileSync(
+      "src/react/components/KeyboardShortcut/KeyboardShortcut.css",
+      "utf8",
+    ).replaceAll("var(--dn-color-item)", fill);
+    document.head.append(style);
+
+    try {
+      render(<KeyboardShortcut keys={["K"]} />);
+      expect(
+        getComputedStyle(screen.getByRole("img", { name: "K" }))
+          .backgroundColor,
+      ).toBe(expected);
+    } finally {
+      style.remove();
+    }
+  });
+
   it("requires keys without children or combined presentation props", () => {
     expectTypeOf<{}>().not.toExtend<KeyboardShortcutProps>();
     expectTypeOf<KeyboardShortcutProps>()

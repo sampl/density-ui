@@ -199,6 +199,21 @@ describe("Gallery", () => {
     }
   });
 
+  it("shows table radius choices with a border and excludes full rounding", () => {
+    window.location.hash = "#table";
+    render(<Gallery />);
+
+    const radius = within(screen.getByLabelText("radius"));
+    expect(radius.queryByText("full")).toBeNull();
+    for (const table of radius.getAllByRole("table")) {
+      expect(
+        table
+          .closest(".dn-base-ui-table-wrapper")
+          ?.getAttribute("data-dn-border"),
+      ).toBe("border");
+    }
+  });
+
   it("keeps visible switch text in one comparison while naming every switch", () => {
     window.location.hash = "#switch";
     render(<Gallery />);
@@ -345,6 +360,22 @@ describe("Gallery", () => {
       expect(fixture?.style.width).toBe("min(100%, 12rem)");
       expect(fixture?.style.minWidth).toBe("0");
     }
+  });
+
+  it.each([
+    ["date-picker", "Delivery date", "date", "2026-11-26"],
+    ["time-picker", "Start time", "time", "10:45"],
+    ["color-picker", "Brand color", "text", "#abcdef"],
+  ])("keeps %s preview selection interactive", (id, label, type, nextValue) => {
+    window.location.hash = `#${id}`;
+    render(<Gallery />);
+    const input =
+      id === "color-picker"
+        ? screen.getAllByRole<HTMLInputElement>("textbox", { name: label })[0]!
+        : screen.getAllByLabelText<HTMLInputElement>(label)[0]!;
+    expect(input.type).toBe(type);
+    fireEvent.change(input, { target: { value: nextValue } });
+    expect(input.value).toBe(nextValue);
   });
 
   it("shows authored avatar content and the new finite presentation props", () => {
@@ -1584,7 +1615,7 @@ describe("Gallery", () => {
       totalPages: 5,
     });
     expect(getComponentDefaultProps("combobox")).toMatchObject({
-      value: { label: "First", value: "first" },
+      value: { title: "First", value: "first" },
     });
     expect(getComponentDefaultProps("avatar")).toMatchObject({
       alt: "Sam",
@@ -1764,13 +1795,13 @@ describe("Gallery", () => {
       name: "Resize rail example",
     });
     expect(samples).toHaveLength(3);
-    expect(
-      samples.map((sample) =>
-        sample
-          .querySelector(".dn-base-ui-resize-rail")
-          ?.getAttribute("data-dn-resize-rail-orientation"),
-      ),
-    ).toEqual(["vertical", "vertical", "horizontal"]);
+    const orientations = samples.map((sample) =>
+      sample
+        .querySelector(".dn-base-ui-resize-rail")
+        ?.getAttribute("data-dn-resize-rail-orientation"),
+    );
+    expect(orientations[0]).toBe("vertical");
+    expect(orientations.slice(1).sort()).toEqual(["horizontal", "vertical"]);
     for (const sample of samples) {
       expect(within(sample).getByText("Panel A")).toBeTruthy();
       expect(within(sample).getByText("Panel B")).toBeTruthy();

@@ -711,8 +711,8 @@ function QuickChat() {
                 size="sm"
                 value={language}
                 items={[
-                  { value: "it", label: <Text lang="it">Italiano</Text> },
-                  { value: "en", label: "English" },
+                  { value: "it", title: <Text lang="it">Italiano</Text> },
+                  { value: "en", title: "English" },
                 ]}
                 onValueChange={(value) => {
                   if (value === "it" || value === "en") setLanguage(value);

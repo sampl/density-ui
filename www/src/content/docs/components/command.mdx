@@ -42,6 +42,10 @@ DropdownMenu, ContextMenu, and Command share compact row styling and `childrenSt
 
 <DocsTabs>
 <Fragment slot="documentation">
+## Text orientation
+
+Items take a `title` and optional `subtitle`. Text pairs use a compact vertical stack by default. Set `textOrientation="horizontal"` to align the title and subtitle on their baselines. Caller-owned triggers and group headings keep their existing presentation.
+
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <CommandExample client:load />
 </InteractiveExampleWrapper>
@@ -68,7 +72,7 @@ Groups separate related items with labeled dividers. Use `icon` for a compact vi
 
 ## Filtering and empty state
 
-Filtering matches item labels and `keywords`. Try `people` or a query with no matches.
+Filtering matches item titles and `keywords`. Try `people` or a query with no matches.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <CommandFilteringExample client:load />
@@ -86,7 +90,7 @@ Omit `trigger` when the consuming view owns how the palette opens, such as a glo
 
 <CodeBlock code={commandGlobalShortcutExampleCode} />
 
-Each `CommandGroup` has an `id`, optional `label`, and `items`. An item has `id`, `label`, required `onSelect`, and optional `keywords`, `icon`, `shortcut`, `disabled`, and `color` props.
+Each `CommandGroup` has an `id`, optional `label`, and `items`. An item has `id`, `title`, optional `subtitle`, required `onSelect`, and optional `keywords`, `icon`, `shortcut`, `disabled`, and `color` props.
 
 ## Title
 

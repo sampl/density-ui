@@ -6,31 +6,32 @@ import { setDensityDebugMode, Timeline } from "../../index";
 describe("Timeline", () => {
   it("centers each marker in the first title line even with event details", () => {
     const style = document.createElement("style");
-    style.textContent = readFileSync(
-      "src/react/components/Timeline/Timeline.css",
-      "utf8",
-    );
+    style.textContent =
+      readFileSync("src/core/styles/title-pair.css", "utf8") +
+      readFileSync("src/react/components/Timeline/Timeline.css", "utf8");
     document.head.append(style);
 
     try {
       const { container } = render(
         <Timeline
           items={[
-            { id: "build", title: "Build", detail: "Queued" },
+            { id: "build", title: "Build", subtitle: "Queued" },
             { id: "deploy", title: "Deploy", childrenStart: <svg /> },
           ]}
         />,
       );
       const title = screen.getByText("Build");
       const titleLineHeight = getComputedStyle(title).lineHeight;
-      expect(titleLineHeight).toBe("var(--dn-size-current-line)");
+      expect(titleLineHeight).toBe("var(--dn-size-current-title-line)");
 
       for (const marker of container.querySelectorAll(
         ".dn-base-ui-timeline-marker",
       )) {
         const markerStyle = getComputedStyle(marker);
         expect(markerStyle.alignSelf).toBe("start");
-        expect(markerStyle.blockSize).toBe(titleLineHeight);
+        expect(markerStyle.blockSize.replace(/\s/g, "")).toBe(
+          "calc(var(--dn-size-current-font)*var(--dn-size-current-title-line))",
+        );
         expect(markerStyle.placeContent).toBe("center");
         expect(markerStyle.paddingBlockStart).toBe("");
       }
@@ -41,10 +42,9 @@ describe("Timeline", () => {
 
   it("colors timeline titles, markers, and the optional hairline in debug mode", () => {
     const style = document.createElement("style");
-    style.textContent = readFileSync(
-      "src/react/components/Timeline/Timeline.css",
-      "utf8",
-    );
+    style.textContent =
+      readFileSync("src/core/styles/title-pair.css", "utf8") +
+      readFileSync("src/react/components/Timeline/Timeline.css", "utf8");
     document.head.append(style);
 
     try {

@@ -20,7 +20,7 @@ describe("ContextMenu", () => {
     render(
       <ContextMenu
         trigger={<ContextMenuTrigger />}
-        items={[{ id: "rename", label: "Rename" }]}
+        items={[{ id: "rename", title: "Rename" }]}
       />,
     );
 
@@ -36,11 +36,11 @@ describe("ContextMenu", () => {
       <ContextMenu
         trigger={<button type="button">Open context menu</button>}
         items={[
-          { id: "rename", label: "Rename" },
+          { id: "rename", title: "Rename" },
           { id: "separator", type: "separator" },
           {
             id: "delete",
-            label: "Delete",
+            title: "Delete",
             color: "destructive",
             disabled: true,
           },
@@ -94,7 +94,7 @@ describe("ContextMenu", () => {
         items={[
           {
             id: "rename",
-            label: "Rename",
+            title: "Rename",
             childrenStart: <span aria-hidden="true">Start icon</span>,
             childrenEnd: <span aria-hidden="true">End icon</span>,
           },
@@ -126,7 +126,7 @@ describe("ContextMenu", () => {
     render(
       <ContextMenu
         trigger={<button type="button">Open context menu</button>}
-        items={[{ id: "rename", label: "Rename", onClick }]}
+        items={[{ id: "rename", title: "Rename", onClick }]}
       />,
     );
 

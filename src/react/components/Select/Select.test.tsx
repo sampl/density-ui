@@ -4,7 +4,12 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import { useState } from "react";
 import userEvent from "@testing-library/user-event";
 import { Select } from "../../index";
-import { densityItems } from "../../test/componentFixtures";
+import { densityItems as fixtureDensityItems } from "../../test/componentFixtures";
+
+const densityItems = fixtureDensityItems.map(({ label, ...item }) => ({
+  ...item,
+  title: label,
+}));
 
 describe("Select", () => {
   it("names a standalone trigger independently of its value and restores focus on Escape", async () => {
@@ -61,9 +66,9 @@ describe("Select", () => {
           {
             label: "Workspace",
             items: [
-              { value: "compact", label: "Compact", childrenStart: "C" },
-              { value: "wide", label: "Wide", childrenStart: "W" },
-              { value: "plain", label: "Plain" },
+              { value: "compact", title: "Compact", childrenStart: "C" },
+              { value: "wide", title: "Wide", childrenStart: "W" },
+              { value: "plain", title: "Plain" },
             ],
           },
         ]}
@@ -109,8 +114,8 @@ describe("Select", () => {
           value={["compact", "wide"]}
           itemToStringLabel={(value) => `Layout: ${value}`}
           items={[
-            { value: "compact", label: "Compact", childrenStart: "C" },
-            { value: "wide", label: "Wide", childrenStart: "W" },
+            { value: "compact", title: "Compact", childrenStart: "C" },
+            { value: "wide", title: "Wide", childrenStart: "W" },
           ]}
         />
       </form>,
@@ -184,13 +189,13 @@ describe("Select", () => {
   const groupedItems = [
     {
       label: <strong>Public</strong>,
-      items: [{ value: "compact", label: "Compact" }],
+      items: [{ value: "compact", title: "Compact" }],
     },
     {
       label: "Secret",
       items: [
-        { value: "disabled", label: "Disabled", disabled: true },
-        { value: "comfortable", label: "Comfortable" },
+        { value: "disabled", title: "Disabled", disabled: true },
+        { value: "comfortable", title: "Comfortable" },
       ],
     },
   ];

@@ -9,14 +9,14 @@ const commandGroups = [
     items: [
       {
         id: "projects",
-        label: "Projects",
+        title: "Projects",
         childrenEnd: "⌘P",
         childrenStart: <FileText size={16} />,
         onSelect: () => {},
       },
       {
         id: "team",
-        label: "Team",
+        title: "Team",
         childrenStart: <Users size={16} />,
         onSelect: () => {},
       },
@@ -27,7 +27,7 @@ const commandGroups = [
     items: [
       {
         id: "settings",
-        label: "Settings",
+        title: "Settings",
         childrenStart: <Settings size={16} />,
         onSelect: () => {},
       },

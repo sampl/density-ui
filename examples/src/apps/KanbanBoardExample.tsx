@@ -889,8 +889,8 @@ function BoardFilters() {
             key={label}
             value="all"
             items={[
-              { value: "all", label },
-              ...options.map((option) => ({ value: option, label: option })),
+              { value: "all", title: label },
+              ...options.map((option) => ({ value: option, title: option })),
             ]}
             appearance="ghost"
             emphasis="tertiary"
@@ -936,7 +936,7 @@ function SidebarItems({
       size="sm"
       items={items.map(({ name, icon: ItemIcon, active, count }) => ({
         id: name,
-        label: name,
+        title: name,
         "aria-current": active ? "page" : undefined,
         "data-selected": active ? "" : undefined,
         className: "kanban-sidebar-item",

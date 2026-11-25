@@ -1,5 +1,9 @@
 import * as React from "react";
-import type { DensityColor, DensitySize } from "../../../core/index";
+import type {
+  DensityColor,
+  DensityOrientation,
+  DensitySize,
+} from "../../../core/index";
 import "./Timeline.css";
 import { Indicator } from "../Indicator/Indicator";
 
@@ -10,7 +14,7 @@ export type TimelineItem = {
   id: string;
   title: React.ReactNode;
   color?: TimelineItemColor;
-  detail?: React.ReactNode;
+  subtitle?: React.ReactNode;
   meta?: React.ReactNode;
   childrenStart?: React.ReactNode;
   childrenEnd?: React.ReactNode;
@@ -20,11 +24,19 @@ export type TimelineProps = React.OlHTMLAttributes<HTMLOListElement> & {
   items: TimelineItem[];
   size?: TimelineSize;
   showHairline?: boolean;
+  textOrientation?: DensityOrientation;
 };
 
 export const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
   function Timeline(
-    { className, items, showHairline = false, size, ...timelineProps },
+    {
+      className,
+      items,
+      showHairline = false,
+      size,
+      textOrientation = "vertical",
+      ...timelineProps
+    },
     ref,
   ) {
     const timelineClassName = [
@@ -58,10 +70,24 @@ export const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
               <span className="dn-base-ui-timeline-content">
                 <span className="dn-base-ui-timeline-title-row">
                   <span
-                    className="dn-base-ui-timeline-title"
-                    data-dn-size={size}
+                    className="dn-base-ui-timeline-text"
+                    data-dn-title-pair=""
+                    data-dn-orientation={textOrientation}
                   >
-                    {item.title}
+                    <span
+                      className="dn-base-ui-timeline-title"
+                      data-dn-title-pair-title=""
+                    >
+                      {item.title}
+                    </span>
+                    {item.subtitle != null ? (
+                      <span
+                        className="dn-base-ui-timeline-subtitle"
+                        data-dn-title-pair-subtitle=""
+                      >
+                        {item.subtitle}
+                      </span>
+                    ) : null}
                   </span>
                   {item.meta != null ? (
                     <span
@@ -73,15 +99,6 @@ export const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
                     </span>
                   ) : null}
                 </span>
-                {item.detail != null ? (
-                  <span
-                    className="dn-base-ui-timeline-detail"
-                    data-dn-emphasis="secondary"
-                    data-dn-size="xs"
-                  >
-                    {item.detail}
-                  </span>
-                ) : null}
               </span>
               {item.childrenEnd != null ? (
                 <span className="dn-base-ui-timeline-end">

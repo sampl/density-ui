@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Field, Input, Select, Switch, View } from "density-ui/react";
 
 const languages = [
-  { value: "en", label: "English" },
-  { value: "fr", label: "French" },
+  { value: "en", title: "English" },
+  { value: "fr", title: "French" },
 ];
 
 export default function FieldSizeInheritanceExample() {

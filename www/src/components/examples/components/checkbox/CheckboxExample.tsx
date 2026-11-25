@@ -8,8 +8,7 @@ export default function CheckboxExample() {
     <Checkbox
       checked={showArchivedProjects}
       onCheckedChange={setShowArchivedProjects}
-    >
-      Show archived projects
-    </Checkbox>
+      title={<>Show archived projects</>}
+    />
   );
 }

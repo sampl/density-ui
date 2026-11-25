@@ -30,6 +30,10 @@ import InfoHoverExample from "../../www/src/components/examples/components/info-
 import InfoHoverPopoverExample from "../../www/src/components/examples/components/info-hover/InfoHoverPopoverExample";
 import RulerCanvasExample from "../../www/src/components/examples/components/ruler/RulerCanvasExample";
 
+import AvatarStartContentExample from "../../www/src/components/examples/components/avatar/AvatarStartContentExample";
+import AvatarEndContentExample from "../../www/src/components/examples/components/avatar/AvatarEndContentExample";
+import AvatarLogoExample from "../../www/src/components/examples/components/avatar/AvatarLogoExample";
+
 import ButtonPaddingExample from "../../www/src/components/examples/components/button/ButtonPaddingExample";
 import InfoHoverOverlayPaddingExample from "../../www/src/components/examples/components/info-hover/InfoHoverOverlayPaddingExample";
 
@@ -137,7 +141,7 @@ function leadingIconProps(
   if (id === "list")
     return {
       items: [
-        { id: "one", label: "Section details", childrenStart, childrenEnd },
+        { id: "one", title: "Section details", childrenStart, childrenEnd },
       ],
     };
   if (id === "accordion")
@@ -154,9 +158,7 @@ function leadingIconProps(
       ],
     };
   return {
-    ...(id === "alert"
-      ? { children: "Section details" }
-      : { title: "Section details" }),
+    title: "Section details",
     subtitle: undefined,
     childrenStart,
     childrenEnd,
@@ -168,6 +170,84 @@ function componentId(componentName: string): string {
     .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
     .replace(/([A-Z])([A-Z][a-z])/g, "$1-$2")
     .toLowerCase();
+}
+
+const titlePairComponents = new Set([
+  "alert",
+  "heading",
+  "toast",
+  "timeline",
+  "legend",
+  "checkbox",
+  "checkbox-group",
+  "radio-group",
+  "checkbox-cards",
+  "radio-cards",
+  "list",
+  "select",
+  "combobox",
+  "dropdown-menu",
+  "context-menu",
+  "command",
+]);
+
+function titlePairExampleProps(id: string): Record<string, unknown> {
+  if (id === "timeline")
+    return {
+      items: [
+        { id: "saved", title: "Changes saved", subtitle: "Ready for review" },
+      ],
+    };
+  if (id === "legend")
+    return {
+      items: [{ color: "success", title: "Revenue", subtitle: "$120k" }],
+    };
+  if (id === "list")
+    return {
+      items: [
+        { id: "brief", title: "Project brief", subtitle: "Last edited today" },
+      ],
+    };
+  if (["dropdown-menu", "context-menu"].includes(id))
+    return {
+      items: [
+        { id: "open", title: "Open project", subtitle: "View project files" },
+      ],
+    };
+  if (id === "command")
+    return {
+      items: [
+        {
+          id: "workspace",
+          label: "Workspace",
+          items: [
+            {
+              id: "open",
+              title: "Open project",
+              subtitle: "View project files",
+              onSelect: () => {},
+            },
+          ],
+        },
+      ],
+    };
+  if (
+    [
+      "checkbox-group",
+      "radio-group",
+      "checkbox-cards",
+      "radio-cards",
+      "select",
+      "combobox",
+    ].includes(id)
+  )
+    return {
+      items: selectionItems.map((item) => ({
+        ...item,
+        subtitle: "Workspace option",
+      })),
+    };
+  return { title: "Workspace updates", subtitle: "Changes saved today" };
 }
 
 function wikiTreeProps(chevronPosition: "start" | "none") {
@@ -332,6 +412,14 @@ export function getComponentPreviewVariantRows(
     ...getCollectionPreviewScenarios(id),
     ...getComponentPreviewScenarios(id),
   ];
+  if (titlePairComponents.has(id))
+    rows.push({
+      label: "textOrientation",
+      values: ["vertical", "horizontal"].map((textOrientation) => ({
+        label: textOrientation,
+        props: { ...titlePairExampleProps(id), textOrientation },
+      })),
+    });
   if (id === "button")
     rows.push({
       label: "Padding and footprint",
@@ -881,6 +969,23 @@ export function getComponentPreviewVariantRows(
         ],
       },
       {
+        label: "Start content",
+        values: [],
+        content: <AvatarStartContentExample />,
+        demonstrates: ["childrenStart"],
+      },
+      {
+        label: "End content",
+        values: [],
+        content: <AvatarEndContentExample />,
+        demonstrates: ["childrenEnd"],
+      },
+      {
+        label: "Company logos",
+        values: [],
+        content: <AvatarLogoExample />,
+      },
+      {
         label: "Ring spacing",
         values: (["md", "lg"] as const).map((size) => ({
           label:
@@ -1088,6 +1193,28 @@ export function getComponentPreviewVariantRows(
         },
       ],
     });
+  if (["date-picker", "time-picker", "color-picker"].includes(id)) {
+    rows.push({
+      label: "Native form states",
+      values: [
+        { label: "Disabled", props: { disabled: true } },
+        { label: "Read only", props: { readOnly: true } },
+        { label: "Required", props: { required: true } },
+        { label: "Empty", props: { initialValue: "" } },
+        ...(id === "color-picker"
+          ? []
+          : [
+              {
+                label: "Bounds and step",
+                props:
+                  id === "date-picker"
+                    ? { min: "2026-11-01", max: "2026-11-30", step: 1 }
+                    : { min: "09:00", max: "17:00", step: 900 },
+              },
+            ]),
+      ],
+    });
+  }
   if (id === "number-input")
     rows.push({
       label: "Numeric content",
@@ -1107,7 +1234,7 @@ export function getComponentPreviewVariantRows(
             items: [
               {
                 id: "notes",
-                label: "Archived notes",
+                title: "Archived notes",
                 childrenEnd: (
                   <Button
                     appearance="ghost"
@@ -1152,13 +1279,13 @@ export function getComponentPreviewVariantRows(
           label: "Grouped actions",
           props: {
             items: [
-              { id: "open", label: "Open" },
-              { id: "rename", label: "Rename" },
+              { id: "open", title: "Open" },
+              { id: "rename", title: "Rename" },
               { type: "separator", id: "sharing" },
-              { id: "share", label: "Share" },
-              { id: "copy", label: "Copy link" },
+              { id: "share", title: "Share" },
+              { id: "copy", title: "Copy link" },
               { type: "separator", id: "destructive" },
-              { id: "delete", label: "Delete", color: "destructive" },
+              { id: "delete", title: "Delete", color: "destructive" },
             ],
           },
         },
@@ -1184,19 +1311,19 @@ export function getComponentPreviewVariantRows(
             items: [
               {
                 id: "open",
-                label: "Open",
+                title: "Open",
                 childrenStart: folderIcon,
                 childrenEnd: "⌘O",
               },
               {
                 id: "delete",
-                label: "Delete",
+                title: "Delete",
                 color: "destructive",
                 childrenStart: fileIcon,
               },
               {
                 id: "disabled",
-                label: "Unavailable",
+                title: "Unavailable",
                 disabled: true,
                 childrenStart: folderIcon,
               },
@@ -1263,7 +1390,7 @@ export function getComponentPreviewVariantRows(
                         })
                       : folderIcon}
                     <View gap="xs" padding={false}>
-                      <Text title>{item.label}</Text>
+                      <Text title>{item.title}</Text>
                       <Text size="sm" emphasis="secondary">
                         Custom workspace content
                       </Text>
@@ -1292,21 +1419,17 @@ export function getComponentPreviewVariantRows(
             items: [
               {
                 value: "first",
-                ...(id.endsWith("cards")
-                  ? { title: "Email" }
-                  : { label: "Email" }),
+                title: "Email",
                 subtitle: "Receive a weekly summary of workspace activity.",
               },
               {
                 value: "second",
-                ...(id.endsWith("cards")
-                  ? { title: "Push" }
-                  : { label: "Push" }),
+                title: "Push",
                 subtitle: "See updates on your device as they happen.",
               },
               {
                 value: "third",
-                ...(id.endsWith("cards") ? { title: "SMS" } : { label: "SMS" }),
+                title: "SMS",
                 subtitle: "Text message notifications are unavailable.",
                 disabled: true,
               },
@@ -1347,8 +1470,8 @@ export function getComponentPreviewVariantRows(
                 <DropdownMenu
                   align="end"
                   items={[
-                    { id: "details", label: "Camera details" },
-                    { id: "archive", label: "View archive" },
+                    { id: "details", title: "Camera details" },
+                    { id: "archive", title: "View archive" },
                   ]}
                   trigger={
                     <Button
@@ -1657,15 +1780,15 @@ export function getComponentPreviewVariantRows(
               {
                 label: "Fruits",
                 items: [
-                  { value: "apple", label: "Apple" },
-                  { value: "pear", label: "Pear" },
+                  { value: "apple", title: "Apple" },
+                  { value: "pear", title: "Pear" },
                 ],
               },
               {
                 label: "Vegetables",
                 items: [
-                  { value: "carrot", label: "Carrot" },
-                  { value: "broccoli", label: "Broccoli" },
+                  { value: "carrot", title: "Carrot" },
+                  { value: "broccoli", title: "Broccoli" },
                 ],
               },
             ] satisfies SelectGroup[],
@@ -1681,8 +1804,8 @@ export function getComponentPreviewVariantRows(
           label: "Leading content on options",
           props: {
             items: [
-              { value: "folder", label: "Folder", childrenStart: folderIcon },
-              { value: "file", label: "File", childrenStart: fileIcon },
+              { value: "folder", title: "Folder", childrenStart: folderIcon },
+              { value: "file", title: "File", childrenStart: fileIcon },
             ],
             value: "folder",
           },
@@ -1744,6 +1867,9 @@ export function getComponentPreviewVariantRows(
                 }
               : {}),
             [prop.name]: value,
+            ...(id === "table" && prop.name === "radius"
+              ? { border: "border" }
+              : {}),
             ...(id === "camera-preview" && prop.name === "playing"
               ? { showMediaControls: true }
               : {}),

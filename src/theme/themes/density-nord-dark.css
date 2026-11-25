@@ -215,6 +215,7 @@
   --dn-color-map-location: #81a1c1;
 
   /* Surface and foreground tokens */
+  --dn-color-item: #3b4252;
   --dn-color-surface: #343b49;
   --dn-color-surface-hover: #3b4252;
   --dn-color-surface-active: #434c5e;

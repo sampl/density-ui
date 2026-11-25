@@ -38,7 +38,7 @@
   gap: var(--dn-size-current-gap);
 }
 
-/* Card titles use a tighter line height than standard choice labels. */
+/* Center the indicator on the compact title line, including title-only cards. */
 [data-dn-choice-card][data-dn-choice-has-title]
   > :is(.dn-base-ui-checkbox-control, .dn-base-ui-radio-control) {
   margin-block-start: max(
@@ -64,10 +64,7 @@
 }
 
 [data-dn-choice-card][data-checked] {
-  background-image: linear-gradient(
-    var(--dn-color-surface-selected-translucent),
-    var(--dn-color-surface-selected-translucent)
-  );
+  background-color: var(--dn-color-item);
   outline-color: transparent;
 }
 
@@ -75,7 +72,7 @@
 [data-dn-choice-card][data-checked]::after {
   position: absolute;
   inset: 0;
-  border: 2px solid var(--dn-color-accent);
+  border: 1px solid var(--dn-color-accent);
   border-radius: inherit;
   pointer-events: none;
   content: "";

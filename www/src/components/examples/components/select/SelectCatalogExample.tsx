@@ -8,9 +8,9 @@ export default function SelectCatalogExample() {
       appearance="filled"
       emphasis="secondary"
       items={[
-        { value: "daily", label: "Daily" },
-        { value: "weekly", label: "Weekly" },
-        { value: "monthly", label: "Monthly" },
+        { value: "daily", title: "Daily" },
+        { value: "weekly", title: "Weekly" },
+        { value: "monthly", title: "Monthly" },
       ]}
     />
   );

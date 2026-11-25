@@ -1,5 +1,10 @@
 import type * as React from "react";
-import type { DensityDepth, DensityGap, DensitySize } from "../../core/index";
+import type {
+  DensityDepth,
+  DensityGap,
+  DensityOrientation,
+  DensitySize,
+} from "../../core/index";
 import "./choiceCard.css";
 import "./choiceText.css";
 
@@ -27,6 +32,7 @@ export type ChoiceCardsLayoutProps = {
   rows?: number;
   showIndicator?: boolean;
   size?: DensitySize;
+  textOrientation?: DensityOrientation;
 };
 
 export function choiceCardsStyle<State>(

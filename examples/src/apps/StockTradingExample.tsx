@@ -107,10 +107,15 @@ function MarketNews() {
       gap="none"
       rows={["fill"]}
     >
-      <View border="border" depth={1} padding={false}>
+      <View
+        border={["block-start", "block-end", "inline-start", "inline-end"]}
+        depth={1}
+        padding={false}
+      >
         <Table
           columns={marketNewsColumns}
           rows={marketNewsRows}
+          radius="none"
           size="sm"
           dividers
           hover
@@ -121,7 +126,7 @@ function MarketNews() {
         aria-label="Featured market news article"
         className="stock-trading-article"
         overflow="clip"
-        border="border"
+        border={["block-start", "block-end", "inline-start", "inline-end"]}
         depth={1}
       >
         <View padding={false} gap="xs" size="sm">

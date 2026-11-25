@@ -1,6 +1,6 @@
 ---
 title: Avatar
-description: Use Density's Base UI avatar wrapper for compact profile images and initials.
+description: Use Density's Base UI avatar wrapper for profile images, company logos, initials, and corner status content.
 ---
 
 import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
@@ -11,16 +11,22 @@ import AvatarColorExample from "@/components/examples/components/avatar/AvatarCo
 import AvatarExample from "@/components/examples/components/avatar/AvatarExample";
 import AvatarSizeExample from "@/components/examples/components/avatar/AvatarSizeExample";
 import AvatarFallbackExample from "@/components/examples/components/avatar/AvatarFallbackExample";
+import AvatarStartContentExample from "@/components/examples/components/avatar/AvatarStartContentExample";
+import AvatarEndContentExample from "@/components/examples/components/avatar/AvatarEndContentExample";
+import AvatarLogoExample from "@/components/examples/components/avatar/AvatarLogoExample";
 import avatarColorExampleCode from "@/components/examples/components/avatar/AvatarColorExample.tsx?raw";
 import avatarExampleCode from "@/components/examples/components/avatar/AvatarExample.tsx?raw";
 import avatarSizeExampleCode from "@/components/examples/components/avatar/AvatarSizeExample.tsx?raw";
 import avatarFallbackExampleCode from "@/components/examples/components/avatar/AvatarFallbackExample.tsx?raw";
+import avatarStartContentExampleCode from "@/components/examples/components/avatar/AvatarStartContentExample.tsx?raw";
+import avatarEndContentExampleCode from "@/components/examples/components/avatar/AvatarEndContentExample.tsx?raw";
+import avatarLogoExampleCode from "@/components/examples/components/avatar/AvatarLogoExample.tsx?raw";
 
 import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
 # Avatar
 
-The avatar wraps Base UI's avatar root, image, and fallback parts in one Density component for profile images and initials.
+The avatar wraps Base UI's avatar root, image, and fallback parts in one Density component for profile images, company logos, and initials.
 
 <DocsTabs>
 <Fragment slot="documentation">
@@ -56,6 +62,36 @@ Set `color` to a Density status color or named hue to draw a ring around the ava
   <AvatarFallbackExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={avatarFallbackExampleCode} />
+
+## Start content
+
+Pass `childrenStart` to place content in the upper left corner of the avatar wrapper. Corner content has a round, 2 px surround matching the parent depth or base app background.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
+  <AvatarStartContentExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={avatarStartContentExampleCode} />
+
+## End content
+
+Pass `childrenEnd` to place content in the lower right corner. Indicator dots and icon badges stay visible at the circular edge without changing the avatar's size. The surround follows nested depth surfaces, as shown in the recessed example. Give meaningful status content an accessible description; Indicator is decorative.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
+  <AvatarEndContentExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={avatarEndContentExampleCode} />
+
+## Company logos
+
+Use `src` for a company logo just as you would for a profile photo. These sample company marks have transparent backgrounds, so the avatar's theme item background shows through around each mark.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
+  <AvatarLogoExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={avatarLogoExampleCode} />
 
 </Fragment>
 <Fragment slot="api">

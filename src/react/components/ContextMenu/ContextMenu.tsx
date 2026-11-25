@@ -5,6 +5,7 @@ import type {
   DensityDepth,
   DensityPadding,
   DensitySize,
+  DensityOrientation,
 } from "../../../core/index";
 import { ListRow } from "../List/ListRow";
 import "./ContextMenu.css";
@@ -19,7 +20,8 @@ export type ContextMenuItem =
   | {
       type?: "item";
       id: string;
-      label: React.ReactNode;
+      title: React.ReactNode;
+      subtitle?: React.ReactNode;
       childrenStart?: React.ReactNode;
       childrenEnd?: React.ReactNode;
       color?: ContextMenuItemColor;
@@ -39,6 +41,7 @@ export type ContextMenuProps = React.ComponentPropsWithoutRef<
   size?: ContextMenuItemSize;
   depth?: ContextMenuPopupDepth;
   padding?: ContextMenuPadding;
+  textOrientation?: DensityOrientation;
 };
 
 export const ContextMenu = (props: ContextMenuProps) => {
@@ -48,6 +51,7 @@ export const ContextMenu = (props: ContextMenuProps) => {
     size,
     depth = 0,
     padding = true,
+    textOrientation = "vertical",
     ...rootProps
   } = props;
 
@@ -79,7 +83,9 @@ export const ContextMenu = (props: ContextMenuProps) => {
                   as={BaseContextMenu.Item}
                   key={item.id}
                   className="dn-base-ui-context-menu-item"
-                  title={item.label}
+                  title={item.title}
+                  subtitle={item.subtitle}
+                  textOrientation={textOrientation}
                   childrenStart={item.childrenStart}
                   childrenEnd={item.childrenEnd}
                   disabled={item.disabled}

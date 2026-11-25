@@ -9,6 +9,7 @@
 @import "./semantic-colors.css";
 @import "./internal.css";
 @import "./layout.css";
+@import "./title-pair.css";
 
 /* Behavior */
 @import "./reveal.css";

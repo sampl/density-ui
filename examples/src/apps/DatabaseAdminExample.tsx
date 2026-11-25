@@ -236,7 +236,7 @@ const customerFields = [
 
 function customerOptions(key: "plan" | "status") {
   return [...new Set(customerRows.map((row) => row[key]))].map((value) => ({
-    label: value,
+    title: value,
     value,
   }));
 }
@@ -260,7 +260,7 @@ const databaseViews = [
 function contextOptions(labels: string[], Icon: LucideIcon) {
   return labels.map((label) => ({
     value: label,
-    label,
+    title: label,
     childrenStart: <Icon aria-hidden="true" size={14} strokeWidth={1.75} />,
   }));
 }
@@ -486,7 +486,7 @@ export default function DatabaseAdminExample() {
               items={savedQueries.map(({ title, recent }) => ({
                 id: title,
                 kind: "action",
-                label: title,
+                title: title,
                 "aria-describedby": recent ? recentActivityId : undefined,
                 childrenStart: (
                   <Indicator
@@ -578,10 +578,10 @@ export default function DatabaseAdminExample() {
                               items={[
                                 {
                                   value: "customers",
-                                  label: "public.customers",
+                                  title: "public.customers",
                                 },
-                                { value: "orders", label: "public.orders" },
-                                { value: "products", label: "public.products" },
+                                { value: "orders", title: "public.orders" },
+                                { value: "products", title: "public.products" },
                               ]}
                               size="sm"
                             />
@@ -603,9 +603,9 @@ export default function DatabaseAdminExample() {
                                 appearance="filled"
                                 emphasis="secondary"
                                 items={[
-                                  { value: "status", label: "status" },
-                                  { value: "plan", label: "plan" },
-                                  { value: "created", label: "created" },
+                                  { value: "status", title: "status" },
+                                  { value: "plan", title: "plan" },
+                                  { value: "created", title: "created" },
                                 ]}
                                 size="sm"
                               />
@@ -627,9 +627,9 @@ export default function DatabaseAdminExample() {
                                 appearance="filled"
                                 emphasis="secondary"
                                 items={[
-                                  { value: "active", label: "active" },
-                                  { value: "paused", label: "paused" },
-                                  { value: "trial", label: "trial" },
+                                  { value: "active", title: "active" },
+                                  { value: "paused", title: "paused" },
+                                  { value: "trial", title: "trial" },
                                 ]}
                                 size="sm"
                               />

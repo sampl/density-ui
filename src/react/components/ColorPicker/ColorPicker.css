@@ -1,0 +1,33 @@
+.dn-base-ui-color-picker-swatch {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  box-sizing: border-box;
+  cursor: pointer;
+  flex: 0 0 auto;
+  height: calc(var(--dn-size-current-height) * 0.65);
+  padding: 0;
+  width: calc(var(--dn-size-current-height) * 0.65);
+}
+
+.dn-base-ui-color-picker-swatch::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.dn-base-ui-color-picker-swatch::-webkit-color-swatch {
+  border: 1px solid var(--dn-color-border);
+  border-radius: inherit;
+}
+
+.dn-base-ui-color-picker-swatch::-moz-color-swatch {
+  border: 1px solid var(--dn-color-border);
+  border-radius: inherit;
+}
+
+.dn-base-ui-color-picker-swatch:disabled {
+  cursor: not-allowed;
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-color-picker-swatch {
+  outline: 1px solid var(--dn-color-debug) !important;
+}

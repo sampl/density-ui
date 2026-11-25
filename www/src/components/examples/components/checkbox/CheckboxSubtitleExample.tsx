@@ -9,8 +9,7 @@ export default function CheckboxSubtitleExample() {
       checked={checked}
       onCheckedChange={setChecked}
       subtitle="Receive a summary of activity in your workspace."
-    >
-      Weekly updates
-    </Checkbox>
+      title={<>Weekly updates</>}
+    />
   );
 }

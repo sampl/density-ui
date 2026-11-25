@@ -2,8 +2,8 @@ import { Canvas, CanvasOverlay, Select, Zoom } from "density-ui/react";
 import { useId, useState } from "react";
 
 const layers = [
-  { value: "base", label: "Base layer" },
-  { value: "annotations", label: "Annotations" },
+  { value: "base", title: "Base layer" },
+  { value: "annotations", title: "Annotations" },
 ];
 
 export default function CanvasExample() {

@@ -1,4 +1,8 @@
-import { densityColors, type DensitySize } from "../../../core/index";
+import {
+  densityColors,
+  type DensityOrientation,
+  type DensitySize,
+} from "../../../core/index";
 import * as React from "react";
 import { getChartColor } from "../../charts/shared/chartColors";
 import type { ChartColor } from "../../charts/shared/chartTypes";
@@ -24,6 +28,7 @@ export type LegendProps = Omit<
   size?: LegendSize;
   legendStyle?: LegendStyle;
   orientation?: LegendOrientation;
+  textOrientation?: DensityOrientation;
 };
 
 const STEP_DOWN_SIZE: Record<DensitySize, DensitySize> = {
@@ -48,6 +53,7 @@ export const Legend = React.forwardRef<HTMLDivElement, LegendProps>(
       items,
       legendStyle = "swatch",
       orientation = "horizontal",
+      textOrientation = "vertical",
       size,
       ...legendProps
     },
@@ -81,13 +87,22 @@ export const Legend = React.forwardRef<HTMLDivElement, LegendProps>(
               indicatorStyle={legendStyle}
               size={size}
             />
-            <span className="dn-base-ui-legend-item-content">
-              <Text className="dn-base-ui-legend-item-title" size={titleSize}>
+            <span
+              className="dn-base-ui-legend-item-content"
+              data-dn-title-pair=""
+              data-dn-orientation={textOrientation}
+            >
+              <Text
+                className="dn-base-ui-legend-item-title"
+                data-dn-title-pair-title=""
+                size={titleSize}
+              >
                 {item.title}
               </Text>
               {item.subtitle != null ? (
                 <Text
                   className="dn-base-ui-legend-item-subtitle"
+                  data-dn-title-pair-subtitle=""
                   emphasis="secondary"
                   size={subtitleSize}
                 >

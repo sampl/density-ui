@@ -77,7 +77,7 @@ describe("DropdownMenu", () => {
     render(
       <DropdownMenu
         trigger={<Trigger>Actions</Trigger>}
-        items={[{ id: "rename", label: "Rename", onClick }]}
+        items={[{ id: "rename", title: "Rename", onClick }]}
       />,
     );
 
@@ -99,12 +99,12 @@ describe("DropdownMenu", () => {
         items={[
           {
             id: "disabled",
-            label: "Disabled",
+            title: "Disabled",
             disabled: true,
             onClick: disabledAction,
           },
-          { id: "rename", label: "Rename" },
-          { id: "delete", label: "Delete" },
+          { id: "rename", title: "Rename" },
+          { id: "delete", title: "Delete" },
         ]}
       />,
     );
@@ -136,7 +136,7 @@ describe("DropdownMenu", () => {
             onOpenChange(nextOpen, details);
           }}
           trigger={<button type="button">Actions</button>}
-          items={[{ id: "rename", label: "Rename" }]}
+          items={[{ id: "rename", title: "Rename" }]}
         />
       );
     }
@@ -170,7 +170,7 @@ describe("DropdownMenu", () => {
         items={[
           {
             id: "delete",
-            label: "Delete",
+            title: "Delete",
             childrenStart: <svg data-testid="leading-icon" />,
             childrenEnd: <span>Backspace</span>,
             color: "destructive",
@@ -217,7 +217,7 @@ describe("DropdownMenu", () => {
           {
             type: "link",
             id: "docs",
-            label: "Documentation",
+            title: "Documentation",
             href: "#docs",
             target: "_blank",
             rel: "noreferrer",
@@ -249,9 +249,9 @@ describe("DropdownMenu", () => {
           {
             type: "submenu",
             id: "share",
-            label: "Share",
+            title: "Share",
             childrenEnd: <span>More</span>,
-            items: [{ id: "copy", label: "Copy link", onClick }],
+            items: [{ id: "copy", title: "Copy link", onClick }],
           },
         ]}
       />,
@@ -277,10 +277,10 @@ describe("DropdownMenu", () => {
       <DropdownMenu
         trigger={<button type="button">Actions</button>}
         items={[
-          { id: "rename", label: "Rename" },
+          { id: "rename", title: "Rename" },
           {
             id: "settings",
-            label: <span>Preferences</span>,
+            title: <span>Preferences</span>,
             textValue: "Settings",
             childrenStart: <span>Icon</span>,
           },
@@ -307,13 +307,13 @@ describe("DropdownMenu", () => {
           {
             type: "submenu",
             id: "share",
-            label: "Share",
+            title: "Share",
             items: [
               {
                 type: "submenu",
                 id: "export",
-                label: "Export",
-                items: [{ id: "download", label: "Download" }],
+                title: "Export",
+                items: [{ id: "download", title: "Download" }],
               },
             ],
           },

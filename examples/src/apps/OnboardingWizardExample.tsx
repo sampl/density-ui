@@ -156,7 +156,7 @@ export default function OnboardingWizardExample() {
                     : status === "complete"
                       ? "secondary"
                       : "primary",
-                label: <Text title={status === "current"}>{title}</Text>,
+                title: <Text title={status === "current"}>{title}</Text>,
                 childrenStart: (
                   <Indicator
                     className={`onboarding-wizard-dot-${status}`}

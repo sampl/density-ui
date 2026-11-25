@@ -37,7 +37,7 @@ const themeItems = (["light", "dark"] as const).map((colorMode) => ({
   label: colorMode === "light" ? "Light" : "Dark",
   items: densityThemes
     .filter((theme) => theme.colorMode === colorMode)
-    .map(({ id, name }) => ({ value: id, label: name })),
+    .map(({ id, name }) => ({ value: id, title: name })),
 }));
 
 function getComponentIdFromHash() {
@@ -186,7 +186,7 @@ export function Gallery() {
         label: "Components",
         items: alphabetizedBuiltComponents.map((component) => ({
           id: component.id,
-          label: component.name,
+          title: component.name,
           keywords: [component.id, component.category],
           onSelect: () => {
             window.location.hash = component.id;
@@ -268,9 +268,11 @@ export function Gallery() {
               setTheme(nextTheme);
             }}
           />
-          <Checkbox checked={isDebugMode} onCheckedChange={setIsDebugMode}>
-            Debug
-          </Checkbox>
+          <Checkbox
+            checked={isDebugMode}
+            onCheckedChange={setIsDebugMode}
+            title={<>Debug</>}
+          />
         </View>
       </View>
       <View
@@ -307,7 +309,7 @@ export function Gallery() {
               size="sm"
               items={alphabetizedBuiltComponents.map((component) => ({
                 id: component.id,
-                label: component.name,
+                title: component.name,
                 kind: "link",
                 href: `#${component.id}`,
                 active: component.id === activeComponentId,

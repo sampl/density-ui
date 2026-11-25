@@ -3,6 +3,7 @@ import type {
   DensityColor,
   DensityGap,
   DensitySize,
+  DensityOrientation,
 } from "../../../core/index";
 import { ListRow, type ListRowProps } from "./ListRow";
 import "./List.css";
@@ -26,7 +27,7 @@ type ListEntryPresentation = Pick<
 
 type ListEntryContent = ListEntryPresentation & {
   id: string;
-  label: React.ReactNode;
+  title: React.ReactNode;
   color?: DensityColor;
   "data-selected"?: "";
 };
@@ -59,6 +60,7 @@ export type ListProps = Omit<
   ordered?: boolean;
   gap?: DensityGap;
   size?: DensitySize;
+  textOrientation?: DensityOrientation;
 };
 
 const isPrimaryEntry = (
@@ -74,6 +76,7 @@ export function List({
   ordered = false,
   gap,
   size,
+  textOrientation = "vertical",
   className,
   ...props
 }: ListProps) {
@@ -179,7 +182,8 @@ export function List({
     >
       {items.map((item) => {
         const rowProps = {
-          title: item.label,
+          title: item.title,
+          textOrientation,
           subtitle: item.subtitle,
           childrenStart: item.childrenStart,
           childrenEnd: item.childrenEnd,

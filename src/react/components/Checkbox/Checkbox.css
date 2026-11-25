@@ -20,7 +20,7 @@
   width: calc(var(--dn-size-current-font) * 1.08);
   min-width: calc(var(--dn-size-current-font) * 1.08);
   height: calc(var(--dn-size-current-font) * 1.08);
-  background: var(--dn-color-surface-hover);
+  background: var(--dn-color-item);
   color: transparent;
   line-height: 1;
   transition:

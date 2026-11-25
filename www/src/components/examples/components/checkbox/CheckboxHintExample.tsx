@@ -10,8 +10,7 @@ export default function CheckboxHintExample() {
       onCheckedChange={setChecked}
       label="Field label"
       hint="A short field hint"
-    >
-      Control label
-    </Checkbox>
+      title={<>Control label</>}
+    />
   );
 }

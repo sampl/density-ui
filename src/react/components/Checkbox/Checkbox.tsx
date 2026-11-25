@@ -1,6 +1,10 @@
 import * as React from "react";
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
-import type { DensityEmphasis, DensitySize } from "../../../core/index";
+import type {
+  DensityEmphasis,
+  DensityOrientation,
+  DensitySize,
+} from "../../../core/index";
 import { Checkmark } from "./Checkmark";
 import { Field, type FieldOrientation } from "../Field/Field";
 import "./Checkbox.css";
@@ -9,11 +13,14 @@ import "../../shared/choiceText.css";
 export type CheckboxEmphasis = DensityEmphasis;
 export type CheckboxSize = DensitySize;
 
-export type CheckboxProps = React.ComponentPropsWithoutRef<
-  typeof BaseCheckbox.Root
+export type CheckboxProps = Omit<
+  React.ComponentPropsWithoutRef<typeof BaseCheckbox.Root>,
+  "children" | "title"
 > & {
+  title?: React.ReactNode;
   label?: React.ReactNode;
   subtitle?: React.ReactNode;
+  textOrientation?: DensityOrientation;
   hint?: React.ReactNode;
   errorMessage?: React.ReactNode;
   fieldOrientation?: FieldOrientation;
@@ -26,8 +33,9 @@ export const Checkbox = React.forwardRef<
   CheckboxProps
 >((props, ref) => {
   const {
-    children,
+    title,
     subtitle,
+    textOrientation = "vertical",
     label,
     hint,
     errorMessage,
@@ -64,13 +72,22 @@ export const Checkbox = React.forwardRef<
           )}
         </BaseCheckbox.Indicator>
       </span>
-      {subtitle != null ? (
-        <span className="dn-base-ui-checkbox-label dn-base-ui-choice-text">
-          <span>{children}</span>
-          <span className="dn-base-ui-choice-subtitle">{subtitle}</span>
+      {title != null || subtitle != null ? (
+        <span
+          className="dn-base-ui-checkbox-label dn-base-ui-choice-text"
+          data-dn-title-pair=""
+          data-dn-orientation={textOrientation}
+        >
+          <span data-dn-title-pair-title="">{title}</span>
+          {subtitle != null ? (
+            <span
+              className="dn-base-ui-choice-subtitle"
+              data-dn-title-pair-subtitle=""
+            >
+              {subtitle}
+            </span>
+          ) : null}
         </span>
-      ) : children ? (
-        <span className="dn-base-ui-checkbox-label">{children}</span>
       ) : null}
     </BaseCheckbox.Root>
   );

@@ -273,7 +273,7 @@ export default function AiChatAppExample() {
               items={actionRows.map(({ label, icon: ActionIcon }) => ({
                 id: label,
                 kind: "action",
-                label,
+                title: label,
                 childrenStart: (
                   <ActionIcon aria-hidden="true" size={16} strokeWidth={1.75} />
                 ),
@@ -297,7 +297,7 @@ export default function AiChatAppExample() {
                     {
                       id: `folder-${folder.title}`,
                       kind: "action",
-                      label: folder.title,
+                      title: folder.title,
                       emphasis: "secondary",
                       size: "xs",
                       childrenStart: (
@@ -311,7 +311,7 @@ export default function AiChatAppExample() {
                     ...folder.chats.map((chat) => ({
                       id: chat,
                       kind: "action" as const,
-                      label: chat,
+                      title: chat,
                       childrenStart: (
                         <span
                           aria-hidden="true"
@@ -338,7 +338,7 @@ export default function AiChatAppExample() {
                 {
                   id: "profile",
                   kind: "action",
-                  label: "Karl Lagerfeld",
+                  title: "Karl Lagerfeld",
                   childrenStart: (
                     <Settings aria-hidden="true" size={16} strokeWidth={1.75} />
                   ),
@@ -558,7 +558,7 @@ export default function AiChatAppExample() {
                       items={[
                         {
                           value: "local",
-                          label: "Local",
+                          title: "Local",
                           childrenStart: (
                             <Laptop
                               aria-hidden="true"
@@ -569,7 +569,7 @@ export default function AiChatAppExample() {
                         },
                         {
                           value: "cloud",
-                          label: "Cloud",
+                          title: "Cloud",
                           childrenStart: (
                             <Cloud
                               aria-hidden="true"
@@ -595,7 +595,7 @@ export default function AiChatAppExample() {
                       items={[
                         {
                           value: "main",
-                          label: "main",
+                          title: "main",
                           childrenStart: (
                             <GitBranch
                               aria-hidden="true"
@@ -606,7 +606,7 @@ export default function AiChatAppExample() {
                         },
                         {
                           value: "alpha",
-                          label: "alpha-launch",
+                          title: "alpha-launch",
                           childrenStart: (
                             <GitBranch
                               aria-hidden="true"
@@ -617,7 +617,7 @@ export default function AiChatAppExample() {
                         },
                         {
                           value: "docs",
-                          label: "docs-refresh",
+                          title: "docs-refresh",
                           childrenStart: (
                             <GitBranch
                               aria-hidden="true"
@@ -643,15 +643,15 @@ export default function AiChatAppExample() {
                       items={[
                         {
                           value: "claude-sonnet-5-5",
-                          label: "Claude Sonnet 5.5",
+                          title: "Claude Sonnet 5.5",
                         },
                         {
                           value: "claude-opus-5-5",
-                          label: "Claude Opus 5.5",
+                          title: "Claude Opus 5.5",
                         },
-                        { value: "gpt-6-astra", label: "GPT-6 Astra" },
-                        { value: "gpt-6-1-sol", label: "GPT-6.1 Sol" },
-                        { value: "gemini-4-argon", label: "Gemini 4 Argon" },
+                        { value: "gpt-6-astra", title: "GPT-6 Astra" },
+                        { value: "gpt-6-1-sol", title: "GPT-6.1 Sol" },
+                        { value: "gemini-4-argon", title: "Gemini 4 Argon" },
                       ]}
                     />
                   </View>

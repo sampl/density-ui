@@ -21,7 +21,7 @@ const themeItems = (["light", "dark"] as const).map((colorMode) => ({
   label: colorMode === "light" ? "Light" : "Dark",
   items: densityThemes
     .filter((theme) => theme.colorMode === colorMode)
-    .map(({ id, name }) => ({ value: id, label: name })),
+    .map(({ id, name }) => ({ value: id, title: name })),
 }));
 
 const exampleGroups = [
@@ -31,7 +31,7 @@ const exampleGroups = [
       .filter((example) => !example.secret)
       .map((example) => ({
         value: example.id,
-        label: example.title,
+        title: example.title,
       })),
   },
   {
@@ -40,7 +40,7 @@ const exampleGroups = [
       .filter((example) => example.secret)
       .map((example) => ({
         value: example.id,
-        label: example.title,
+        title: example.title,
       })),
   },
 ];
@@ -192,9 +192,11 @@ export default function ExampleBrowser() {
               );
             }}
           />
-          <Checkbox checked={isDebugMode} onCheckedChange={setIsDebugMode}>
-            Debug
-          </Checkbox>
+          <Checkbox
+            checked={isDebugMode}
+            onCheckedChange={setIsDebugMode}
+            title={<>Debug</>}
+          />
         </View>
       </View>
       <div className="example-workspace">
@@ -212,7 +214,7 @@ export default function ExampleBrowser() {
                   onActiveIdChange={selectExample}
                   items={group.items.map((item) => ({
                     id: item.value,
-                    label: item.label,
+                    label: item.title,
                   }))}
                 />
               </View>

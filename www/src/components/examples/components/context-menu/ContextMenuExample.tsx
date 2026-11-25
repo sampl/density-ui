@@ -6,10 +6,10 @@ export default function ContextMenuExample() {
     <ContextMenu
       trigger={<ContextMenuExampleTarget />}
       items={[
-        { id: "open", label: "Open details" },
-        { id: "duplicate", label: "Duplicate row" },
+        { id: "open", title: "Open details" },
+        { id: "duplicate", title: "Duplicate row" },
         { id: "separator", type: "separator" },
-        { id: "archive", label: "Archive" },
+        { id: "archive", title: "Archive" },
       ]}
     />
   );

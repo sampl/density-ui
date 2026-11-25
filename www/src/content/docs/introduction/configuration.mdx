@@ -62,6 +62,8 @@ Each appearance defines five hue inputs, `--dn-color-red`, `--dn-color-yellow`, 
 
 When updating an existing theme, remove authored palette state values and categorical chart colors. Set `--dn-color-modal-backdrop` to a color with opacity below 100%. Dialog, AlertDialog, Drawer, and Command use this color. A mix of the theme text color and transparency lets the backdrop follow changes to that appearance’s text color.
 
+Every palette also requires `--dn-color-item`, a neutral fill for avatars, neutral badges, keyboard shortcuts, and default indicators. Choose a fill that distinguishes these objects from the base app background and keeps the theme text readable at 4.5:1 contrast. Container surfaces and popup fills keep using their existing surface colors. Avatar corner surrounds follow the parent depth.
+
 For example, a parent can give primary buttons one color while a nested part of the interface uses its own primary-button color:
 
 <CodeBlock

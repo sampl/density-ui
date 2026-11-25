@@ -101,9 +101,9 @@ Set `color` on a scalar reading to a shared Density color or a chart palette col
 
 ## Emphasis
 
-Set `emphasis` to `primary`, `secondary`, or `tertiary` to set the meter’s visual weight.
+Set `emphasis` to `primary`, `secondary`, or `tertiary` to choose the matching foreground color for an uncolored scalar fill. The track uses the theme’s item fill, matching Progress, Slider, and Spinner.
 
-Emphasis follows Density scopes unless set explicitly.
+Emphasis follows Density scopes unless set explicitly and defaults to primary without a scope. Explicit scalar colors and stacked item colors retain their meanings.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterLinearEmphasisExample client:load />

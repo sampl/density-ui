@@ -186,8 +186,64 @@ describe("ListRow", () => {
         screen.getByText(`${size} subtitle`).hasAttribute("data-dn-size"),
       ).toBe(false);
     }
-    expect(listItemStyles).toMatch(
-      /\.dn-base-ui-list-item-subtitle\s*\{[^}]*font-size:\s*var\(--dn-size-step-down-font\);[^}]*line-height:\s*var\(--dn-size-step-down-line\);/s,
+    for (const size of sizes) {
+      expect(
+        screen
+          .getByText(`${size} subtitle`)
+          .hasAttribute("data-dn-title-pair-subtitle"),
+      ).toBe(true);
+    }
+  });
+
+  it("keeps compact typography limited to paired labels", () => {
+    render(<ListRow title="Single-line row" />);
+    expect(
+      screen
+        .getByRole("button", { name: "Single-line row" })
+        .classList.contains("dn-base-ui-list-item-has-subtitle"),
+    ).toBe(false);
+    const rootRule = listItemStyles
+      .split(".dn-base-ui-list-item {")[1]
+      .split("}")[0];
+    expect(rootRule).toContain("min-height: var(--dn-size-current-height)");
+    expect(rootRule).toContain("line-height: var(--dn-size-current-line)");
+    const titleRule = listItemStyles
+      .split(".dn-base-ui-list-item-title {")[1]
+      .split("}")[0];
+    expect(titleRule).not.toContain("line-height");
+  });
+
+  it("uses Core title-pair anatomy while retaining vertical row geometry", () => {
+    render(<ListRow title="Title" subtitle="Subtitle" />);
+    const pair = screen.getByText("Title").parentElement;
+    expect(pair?.hasAttribute("data-dn-title-pair")).toBe(true);
+    expect(pair?.getAttribute("data-dn-orientation")).toBe("vertical");
+    expect(
+      screen.getByText("Title").hasAttribute("data-dn-title-pair-title"),
+    ).toBe(true);
+    expect(listItemStyles).toContain(
+      "var(--dn-size-current-font) + var(--dn-size-step-down-font)",
+    );
+    expect(listItemStyles).toContain(
+      "var(--dn-size-current-title-line) + 1px + 2px",
+    );
+  });
+
+  it("does not reserve two-line height for horizontal pairs", () => {
+    render(
+      <ListRow
+        title="Title"
+        subtitle="Subtitle"
+        textOrientation="horizontal"
+      />,
+    );
+    expect(
+      screen
+        .getByRole("button")
+        .classList.contains("dn-base-ui-list-item-text-horizontal"),
+    ).toBe(true);
+    expect(listItemStyles).toContain(
+      ":not(.dn-base-ui-list-item-text-horizontal)",
     );
   });
 
@@ -257,7 +313,7 @@ describe("ListRow", () => {
       /\.dn-base-ui-list-item\s*\{[^}]*min-width:\s*0;/s,
     );
     expect(listItemStyles).toMatch(
-      /\.dn-base-ui-list-item-content\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\);/s,
+      /\.dn-base-ui-list-item-content\s*\{[^}]*flex:\s*1;[^}]*min-width:\s*0;/s,
     );
     expect(listItemStyles).toMatch(
       /\.dn-base-ui-list-item-title,\s*\.dn-base-ui-list-item-subtitle\s*\{[^}]*overflow:\s*hidden;[^}]*text-overflow:\s*ellipsis;[^}]*white-space:\s*nowrap;/s,

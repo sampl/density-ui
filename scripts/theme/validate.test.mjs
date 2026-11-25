@@ -13,7 +13,9 @@ const values = () =>
         : name === "--dn-color-modal-backdrop"
           ? "rgb(0 0 0 / 22%)"
           : valueType === "color"
-            ? name.endsWith("background") || name.includes("depth-")
+            ? name.endsWith("background") ||
+              name.includes("depth-") ||
+              name === "--dn-color-item"
               ? "white"
               : "black"
             : valueType === "number"
@@ -56,6 +58,26 @@ describe("theme validation", () => {
     expect(report.findings).toEqual([]);
     expect(report.valid).toBe(true);
     expect(report.themes).toEqual([{ id: "test" }]);
+  });
+
+  it("requires a valid, readable item background", () => {
+    const tokens = values();
+    const name = "--dn-color-item";
+    delete tokens[name];
+    expect(validateTheme(theme(tokens)).findings).toContainEqual(
+      expect.objectContaining({ code: "missing-variable", variables: [name] }),
+    );
+    tokens[name] = "1px";
+    expect(validateTheme(theme(tokens)).findings).toContainEqual(
+      expect.objectContaining({ code: "invalid-value", variables: [name] }),
+    );
+    tokens[name] = "black";
+    expect(validateTheme(theme(tokens)).findings).toContainEqual(
+      expect.objectContaining({
+        code: "contrast-failure",
+        variables: ["--dn-color-text", name],
+      }),
+    );
   });
 
   it.each(["red", "yellow", "green", "blue", "purple"])(

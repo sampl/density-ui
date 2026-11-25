@@ -6,8 +6,8 @@ export default function RadioErrorExample() {
       errorMessage="Choose a theme."
       hint="Applied to this workspace."
       items={[
-        { value: "light", label: "Light" },
-        { value: "dark", label: "Dark" },
+        { value: "light", title: "Light" },
+        { value: "dark", title: "Dark" },
       ]}
       label="Theme"
     />

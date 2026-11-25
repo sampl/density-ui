@@ -1,6 +1,6 @@
 ---
 title: Alert
-description: Neutral, one-row status feedback with optional slots and controlled dismissal.
+description: Status feedback with a title, optional subtitle, slots, and controlled dismissal.
 ---
 
 import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
@@ -20,10 +20,13 @@ import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
 # Alert
 
-Neutral, one-row feedback with optional slots and controlled dismissal.
+Feedback with a required `title`, optional `subtitle`, optional slots, and controlled dismissal.
 
 <DocsTabs>
 <Fragment slot="documentation">
+
+Title and optional subtitle form a compact vertical pair. Set `textOrientation="horizontal"` for a baseline-aligned pair; this is separate from collection layout and content slots.
+
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <AlertDefaultExample client:load />
 </InteractiveExampleWrapper>
@@ -47,7 +50,7 @@ Use a status color for feedback about an outcome, or a named hue for consistent 
 
 ## Dismiss control
 
-Set `dismissable` to place a Close control at the far end of the alert. Handle `onOpenChange` to remove the alert from its owner.
+Set `dismissable` to place a Close control at the far end of the alert. The alert reserves space so its content and trailing actions stay clear of the control. Handle `onOpenChange` to remove the alert from its owner.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <AlertDismissableExample client:load />

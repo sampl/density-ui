@@ -51,6 +51,7 @@ const colorTokenGroups = {
   debug: "debug",
   focus: "focus",
   "focus-shadow": "focus",
+  item: "item",
   "mac-traffic-close": "os-specific",
   "mac-traffic-close-border": "os-specific",
   "mac-traffic-minimize": "os-specific",
@@ -164,7 +165,9 @@ const colorVariables = [
       description:
         name === "modal-backdrop"
           ? "Configures the translucent modal backdrop color."
-          : toDescription(`--dn-color-${name}`, "Configures the"),
+          : name === "item"
+            ? "Configures the neutral fill for contained items within a surface."
+            : toDescription(`--dn-color-${name}`, "Configures the"),
       owner: "src/theme/themes/*.css",
       visibility: "public",
       fallbackTo: generalColorFallbacks[name],
@@ -312,6 +315,12 @@ const contrastPair = (foreground, background, minimum, description) =>
   });
 
 export const densityThemeContrastPairs = Object.freeze([
+  contrastPair(
+    "--dn-color-text",
+    "--dn-color-item",
+    4.5,
+    "Text must remain readable on contained item backgrounds.",
+  ),
   ...densityDepths.flatMap((depth) => {
     const background = `--dn-color-depth-${depth}`;
     return [

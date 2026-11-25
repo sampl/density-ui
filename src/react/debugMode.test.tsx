@@ -84,12 +84,12 @@ test("debug mode highlights supporting menu text and separators", async () => {
       {
         id: "files",
         label: "Files",
-        items: [{ id: "open", label: "Open file", onSelect: () => {} }],
+        items: [{ id: "open", title: "Open file", onSelect: () => {} }],
       },
       {
         id: "folders",
         label: "Folders",
-        items: [{ id: "new", label: "New folder", onSelect: () => {} }],
+        items: [{ id: "new", title: "New folder", onSelect: () => {} }],
       },
     ];
     const renderCommand = (query: string) => (
@@ -125,7 +125,7 @@ test("debug mode highlights supporting menu text and separators", async () => {
       <ContextMenu
         trigger={<button type="button">Open menu</button>}
         items={[
-          { id: "rename", label: "Rename" },
+          { id: "rename", title: "Rename" },
           { id: "separator", type: "separator" },
         ]}
       />,
@@ -242,7 +242,7 @@ test("debug mode overrides stepped foregrounds inside component scopes", () => {
       <Select
         emphasis="secondary"
         hint="Choose a density"
-        items={[{ value: "compact", label: "Compact" }]}
+        items={[{ value: "compact", title: "Compact" }]}
         value="compact"
       />,
     );
@@ -291,9 +291,7 @@ test("debug mode highlights inherited avatars, heading subtitles, and checkbox b
       <>
         <Avatar alt="Mira Chen" fallback="MC" />
         <Heading title="Workspace goals" subtitle="Select all that apply" />
-        <Checkbox checked readOnly>
-          Manage projects
-        </Checkbox>
+        <Checkbox checked readOnly title={<>Manage projects</>} />
       </>,
     );
 

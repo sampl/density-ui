@@ -21,7 +21,7 @@ test("the text wordmark uses the locally hosted DINish Black face", () => {
     "utf8",
   );
   expect(logo).toMatch(
-    /\.logo-word\s*\{[^}]*font-family: var\(--font-family-heading\);[^}]*font-weight: 900;/,
+    /\.logo-word\s*\{[^}]*font-family: DINish, var\(--font-family-body\);[^}]*font-weight: 900;/,
   );
   expect(styles).toMatch(
     /@font-face\s*\{[^}]*font-family: DINish;[^}]*dinish\/normal-900\.woff2[^}]*font-weight: 900;/,

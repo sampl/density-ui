@@ -14,12 +14,12 @@ export default function RadioGroupSubtitleExample() {
       items={[
         {
           value: "email",
-          label: "Email",
+          title: "Email",
           subtitle: "Receive a summary of activity in your workspace.",
         },
         {
           value: "push",
-          label: "Push",
+          title: "Push",
           subtitle: "See updates on your device as they happen.",
         },
       ]}

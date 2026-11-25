@@ -6,7 +6,7 @@ export default function BadgeHoverVisibilityExample() {
       items={[
         {
           id: "release",
-          label: "Release notes",
+          title: "Release notes",
           childrenEnd: <Badge hoverVisibility="hover">New</Badge>,
         },
       ]}

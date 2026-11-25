@@ -17,7 +17,7 @@ type Edge = keyof Dimensions | "corner";
 const maximumSize = 16384;
 const defaultScale = 66;
 const scaleItems = [25, 33, 50, 66, 75, 90, 100, 110, 125, 150, 175, 200].map(
-  (scale) => ({ value: String(scale), label: `${scale}%` }),
+  (scale) => ({ value: String(scale), title: `${scale}%` }),
 );
 const edges = ["width", "height", "corner"] as const;
 const arrowOffsets: Record<string, Partial<Dimensions>> = {

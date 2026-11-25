@@ -4,6 +4,7 @@ import type {
   DensityColor,
   DensityEmphasis,
   DensityPadding,
+  DensityRadius,
   DensityRowPadding,
   DensitySize,
 } from "../../../core/index";
@@ -18,6 +19,7 @@ import "./Table.css";
 export type TableSize = DensitySize;
 export type TableEmphasis = DensityEmphasis;
 export type TablePadding = DensityPadding;
+export type TableRadius = Exclude<DensityRadius, "full">;
 export type TableCellPadding = DensityRowPadding;
 export type TableScrollbarVisibility = ScrollAreaScrollbarVisibility;
 
@@ -55,6 +57,7 @@ export type TableProps = {
   zebra?: boolean;
   hover?: boolean;
   border?: DensityBorder;
+  radius?: TableRadius;
   scroll?: boolean;
   scrollbarVisibility?: TableScrollbarVisibility;
   className?: string;
@@ -78,6 +81,7 @@ export function Table({
   zebra = false,
   hover = false,
   border = "none",
+  radius = border === "none" ? "none" : "sm",
   scroll = true,
   scrollbarVisibility = "hover",
   className,
@@ -150,7 +154,7 @@ export function Table({
       className={wrapperClassNames.join(" ")}
       data-dn-border={border}
       data-dn-padding={padding ? undefined : "false"}
-      data-dn-radius="sm"
+      data-dn-radius={radius}
       data-dn-table-scroll={scroll ? undefined : "false"}
       style={style}
     >

@@ -18,7 +18,7 @@ import {
 } from "density-ui/react";
 import { AlignCenter, AlignLeft, AlignRight, FileText } from "lucide-react";
 
-const selectListItems = [{ label: "select list", value: "select-list" }];
+const selectListItems = [{ title: "select list", value: "select-list" }];
 
 export default function ComponentLibraryDepthExample() {
   return (
@@ -48,16 +48,16 @@ export default function ComponentLibraryDepthExample() {
         aria-label="checkbox group"
         defaultValue={["checkbox-group"]}
         items={[
-          { label: "checkbox group", value: "checkbox-group" },
-          { label: "second option", value: "second-option" },
+          { title: "checkbox group", value: "checkbox-group" },
+          { title: "second option", value: "second-option" },
         ]}
       />
       <RadioGroup
         aria-label="radio group"
         defaultValue="radio-group"
         items={[
-          { label: "radio group", value: "radio-group" },
-          { label: "second option", value: "second-option" },
+          { title: "radio group", value: "radio-group" },
+          { title: "second option", value: "second-option" },
         ]}
       />
       <View
@@ -73,7 +73,7 @@ export default function ComponentLibraryDepthExample() {
         items={[
           {
             id: "example",
-            label: "list item",
+            title: "list item",
             subtitle: "subtitle",
             childrenStart: <FileText aria-hidden="true" size={16} />,
           },

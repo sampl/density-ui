@@ -6,7 +6,7 @@ export default function ViewHoverVisibilityExample() {
       items={[
         {
           id: "release",
-          label: "Release notes",
+          title: "Release notes",
           childrenEnd: (
             <View hoverVisibility="hover" padding={false}>
               <Text>View details</Text>

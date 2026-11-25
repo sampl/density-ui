@@ -18,27 +18,24 @@ export default function CheckboxEmphasisExample() {
         checked={checkedEmphases.primary}
         onCheckedChange={(checked) => updateCheckedEmphasis("primary", checked)}
         emphasis="primary"
-      >
-        Primary
-      </Checkbox>
+        title={<>Primary</>}
+      />
       <Checkbox
         checked={checkedEmphases.secondary}
         onCheckedChange={(checked) =>
           updateCheckedEmphasis("secondary", checked)
         }
         emphasis="secondary"
-      >
-        Secondary
-      </Checkbox>
+        title={<>Secondary</>}
+      />
       <Checkbox
         checked={checkedEmphases.tertiary}
         onCheckedChange={(checked) =>
           updateCheckedEmphasis("tertiary", checked)
         }
         emphasis="tertiary"
-      >
-        Tertiary
-      </Checkbox>
+        title={<>Tertiary</>}
+      />
     </View>
   );
 }

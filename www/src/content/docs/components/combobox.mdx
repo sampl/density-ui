@@ -34,6 +34,10 @@ Combobox composes Base UI's combobox primitives with Density attributes on input
 
 <DocsTabs>
 <Fragment slot="documentation">
+## Text orientation
+
+Items take a `title` and optional `subtitle`. Text pairs use a compact vertical stack by default. Set `textOrientation="horizontal"` to align the title and subtitle on their baselines. This changes popup items only; the input continues to use the selected title.
+
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ComboboxExample client:load />
 </InteractiveExampleWrapper>

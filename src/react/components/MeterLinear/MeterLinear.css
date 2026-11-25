@@ -21,8 +21,11 @@
 }
 
 :where(.dn-base-ui-meter-track, .dn-base-ui-meter-ring) {
-  /* Meter fills convey a reading; subtle control surfaces lack enough contrast. */
-  color: var(--dn-color-text-current, var(--dn-color-text));
+  /* Readings share the emphasis foreground; authored category colors still win. */
+  color: var(
+    --dn-color-current-foreground,
+    var(--dn-color-text-current, var(--dn-color-text))
+  );
 }
 
 .dn-base-ui-meter-body,
@@ -49,7 +52,7 @@
   position: relative;
   flex: 1 1 0;
   min-inline-size: 0;
-  background: var(--dn-color-surface-active);
+  background: var(--dn-color-item);
   overflow: hidden;
 }
 
@@ -67,7 +70,7 @@
   inset-block-end: 0;
   inline-size: min(1px, 50%);
   block-size: 100%;
-  background: var(--dn-color-surface-active);
+  background: var(--dn-color-item);
 }
 
 .dn-base-ui-meter[data-dn-meter-orientation="vertical"] {
@@ -126,7 +129,7 @@
 }
 
 .dn-base-ui-meter-ring-track {
-  stroke: var(--dn-color-surface-active);
+  stroke: var(--dn-color-item);
 }
 
 .dn-base-ui-meter-ring-fill {

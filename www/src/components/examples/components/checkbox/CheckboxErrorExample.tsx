@@ -11,8 +11,7 @@ export default function CheckboxErrorExample() {
       errorMessage="Accept the terms to continue."
       hint="Required before creating the project."
       label="Terms"
-    >
-      I accept the terms.
-    </Checkbox>
+      title={<>I accept the terms.</>}
+    />
   );
 }

@@ -1,0 +1,43 @@
+---
+title: DatePicker
+description: Select a calendar date with the browser’s native date input.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import DatePickerExample from "@/components/examples/components/date-picker/DatePickerExample";
+import exampleCode from "@/components/examples/components/date-picker/DatePickerExample.tsx?raw";
+import DatePickerAppearanceExample from "@/components/examples/components/date-picker/DatePickerAppearanceExample";
+import appearanceCode from "@/components/examples/components/date-picker/DatePickerAppearanceExample.tsx?raw";
+
+# DatePicker
+
+DatePicker uses the browser’s calendar and localized date display. The controlled value is a `YYYY-MM-DD` string; clearing the field reports an empty string. No time zone conversion occurs.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
+  <DatePickerExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={exampleCode} />
+
+Set `min` and `max` to date strings to bound the selection. The browser owns calendar presentation, keyboard editing, and validation.
+
+## Appearance and fields
+
+DatePicker shares [Input’s appearance and emphasis](/docs/components/input/#appearance-and-emphasis), shared Density sizes, and `childrenStart` and `childrenEnd` add-ons. Use `label`, `hint`, `errorMessage`, and `fieldOrientation` for the same field treatment as Input. Native `required`, `disabled`, `readOnly`, and form association remain available.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
+  <DatePickerAppearanceExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={appearanceCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="DatePicker" />
+</Fragment>
+</DocsTabs>

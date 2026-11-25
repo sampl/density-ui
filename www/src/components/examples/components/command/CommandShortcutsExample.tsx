@@ -8,13 +8,13 @@ const commandGroups = [
     items: [
       {
         id: "new-report",
-        label: "New report",
+        title: "New report",
         shortcut: "⌘ N",
         onSelect: () => {},
       },
       {
         id: "open-settings",
-        label: "Open settings",
+        title: "Open settings",
         shortcut: "⌘ ,",
         onSelect: () => {},
       },

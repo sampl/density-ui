@@ -9,8 +9,8 @@ import {
 } from "density-ui/react";
 
 const layers = [
-  { value: "streets", label: "Streets" },
-  { value: "transit", label: "Transit" },
+  { value: "streets", title: "Streets" },
+  { value: "transit", title: "Transit" },
 ];
 
 export default function CanvasOverlayCompositionExample() {

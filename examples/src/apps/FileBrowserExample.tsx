@@ -998,12 +998,12 @@ export default function FileBrowserExample() {
                   if (typeof value === "string") setTypeFilter(value);
                 }}
                 items={[
-                  { value: "all", label: "Any type" },
-                  { value: "folders", label: "Folders" },
-                  { value: "documents", label: "Documents" },
-                  { value: "spreadsheets", label: "Spreadsheets" },
-                  { value: "images", label: "Images" },
-                  { value: "pdf", label: "PDFs" },
+                  { value: "all", title: "Any type" },
+                  { value: "folders", title: "Folders" },
+                  { value: "documents", title: "Documents" },
+                  { value: "spreadsheets", title: "Spreadsheets" },
+                  { value: "images", title: "Images" },
+                  { value: "pdf", title: "PDFs" },
                 ]}
               />
               <Select
@@ -1015,10 +1015,10 @@ export default function FileBrowserExample() {
                   if (typeof value === "string") setSharingFilter(value);
                 }}
                 items={[
-                  { value: "all", label: "Any sharing" },
-                  { value: "private", label: "Private" },
-                  { value: "workspace", label: "Workspace" },
-                  { value: "external", label: "Shared externally" },
+                  { value: "all", title: "Any sharing" },
+                  { value: "private", title: "Private" },
+                  { value: "workspace", title: "Workspace" },
+                  { value: "external", title: "Shared externally" },
                 ]}
               />
               <Select
@@ -1030,10 +1030,10 @@ export default function FileBrowserExample() {
                   if (typeof value === "string") setDateFilter(value);
                 }}
                 items={[
-                  { value: "all", label: "Any time" },
-                  { value: "week", label: "Past 7 days" },
-                  { value: "month", label: "Past 30 days" },
-                  { value: "year", label: "Past year" },
+                  { value: "all", title: "Any time" },
+                  { value: "week", title: "Past 7 days" },
+                  { value: "month", title: "Past 30 days" },
+                  { value: "year", title: "Past year" },
                 ]}
               />
             </View>

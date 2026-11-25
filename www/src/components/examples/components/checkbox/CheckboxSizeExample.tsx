@@ -13,58 +13,50 @@ export default function CheckboxSizeExample() {
         checked={checkedSizes["2xs"]}
         onCheckedChange={(checked) => updateCheckedSize("2xs", checked)}
         size="2xs"
-      >
-        2xs
-      </Checkbox>
+        title={<>2xs</>}
+      />
       <Checkbox
         checked={checkedSizes.xs}
         onCheckedChange={(checked) => updateCheckedSize("xs", checked)}
         size="xs"
-      >
-        xs
-      </Checkbox>
+        title={<>xs</>}
+      />
       <Checkbox
         checked={checkedSizes.sm}
         onCheckedChange={(checked) => updateCheckedSize("sm", checked)}
         size="sm"
-      >
-        sm
-      </Checkbox>
+        title={<>sm</>}
+      />
       <Checkbox
         checked={checkedSizes.md}
         onCheckedChange={(checked) => updateCheckedSize("md", checked)}
         size="md"
-      >
-        md
-      </Checkbox>
+        title={<>md</>}
+      />
       <Checkbox
         checked={checkedSizes.lg}
         onCheckedChange={(checked) => updateCheckedSize("lg", checked)}
         size="lg"
-      >
-        lg
-      </Checkbox>
+        title={<>lg</>}
+      />
       <Checkbox
         checked={checkedSizes.xl}
         onCheckedChange={(checked) => updateCheckedSize("xl", checked)}
         size="xl"
-      >
-        xl
-      </Checkbox>
+        title={<>xl</>}
+      />
       <Checkbox
         checked={checkedSizes["2xl"]}
         onCheckedChange={(checked) => updateCheckedSize("2xl", checked)}
         size="2xl"
-      >
-        2xl
-      </Checkbox>
+        title={<>2xl</>}
+      />
       <Checkbox
         checked={checkedSizes["3xl"]}
         onCheckedChange={(checked) => updateCheckedSize("3xl", checked)}
         size="3xl"
-      >
-        3xl
-      </Checkbox>
+        title={<>3xl</>}
+      />
     </View>
   );
 }

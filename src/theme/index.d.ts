@@ -25,6 +25,7 @@ export type DensityThemeVariableName =
   | "--dn-color-debug"
   | "--dn-color-focus"
   | "--dn-color-focus-shadow"
+  | "--dn-color-item"
   | "--dn-color-mac-traffic-close"
   | "--dn-color-mac-traffic-close-border"
   | "--dn-color-mac-traffic-minimize"

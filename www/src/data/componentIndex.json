@@ -1211,8 +1211,8 @@
     "id": "color-picker",
     "name": "ColorPicker",
     "category": "Forms",
-    "status": "planned",
-    "densityDocsUrl": null,
+    "status": "built",
+    "densityDocsUrl": "/docs/components/color-picker/",
     "external": {
       "shadcn": null,
       "baseUi": null,
@@ -1256,8 +1256,8 @@
     "id": "date-picker",
     "name": "DatePicker",
     "category": "Forms",
-    "status": "planned",
-    "densityDocsUrl": null,
+    "status": "built",
+    "densityDocsUrl": "/docs/components/date-picker/",
     "external": {
       "shadcn": "https://ui.shadcn.com/docs/components/date-picker",
       "baseUi": null,
@@ -1752,8 +1752,8 @@
     "id": "time-picker",
     "name": "TimePicker",
     "category": "Forms",
-    "status": "planned",
-    "densityDocsUrl": null,
+    "status": "built",
+    "densityDocsUrl": "/docs/components/time-picker/",
     "external": {
       "shadcn": null,
       "baseUi": null,

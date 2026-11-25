@@ -167,6 +167,7 @@
   /* Map tokens inherit the palette defaults. */
 
   /* Surface and foreground tokens */
+  --dn-color-item: #f3f4f6;
   --dn-color-surface: #ffffff;
   --dn-color-surface-hover: #f9fafb;
   --dn-color-surface-active: #f3f4f6;

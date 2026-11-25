@@ -27,25 +27,18 @@
   overflow: hidden;
   width: 100%;
   height: max(0.125rem, calc(var(--dn-size-current-height) * 0.12));
-  background: var(--dn-color-surface-active);
+  background: var(--dn-color-item);
 }
 
 .dn-base-ui-progress-indicator {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--dn-color-border-strong);
+  background: var(
+    --dn-color-current-foreground,
+    var(--dn-color-text-current, var(--dn-color-text))
+  );
   transition: width 160ms ease;
-}
-
-.dn-base-ui-progress[data-dn-emphasis="primary"]
-  .dn-base-ui-progress-indicator {
-  background: var(--dn-color-clickable-primary-normal-background);
-}
-
-.dn-base-ui-progress[data-dn-emphasis="secondary"]
-  .dn-base-ui-progress-indicator {
-  background: var(--dn-color-clickable-secondary-normal-background);
 }
 
 :where([data-dn-debug-mode]) .dn-base-ui-progress-label,

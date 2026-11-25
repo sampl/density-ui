@@ -102,12 +102,12 @@ function DocumentToolbar({
               }
               size="sm"
               items={[
-                { value: "normal", label: "Normal" },
-                { value: "heading-1", label: "Heading 1" },
-                { value: "heading-2", label: "Heading 2" },
-                { value: "heading-3", label: "Heading 3" },
-                { value: "quote", label: "Quote" },
-                { value: "small-text", label: "Small text" },
+                { value: "normal", title: "Normal" },
+                { value: "heading-1", title: "Heading 1" },
+                { value: "heading-2", title: "Heading 2" },
+                { value: "heading-3", title: "Heading 3" },
+                { value: "quote", title: "Quote" },
+                { value: "small-text", title: "Small text" },
               ]}
             />
             <Select
@@ -118,7 +118,7 @@ function DocumentToolbar({
               }
               size="sm"
               items={["Arial", "Georgia", "Times New Roman", "Courier New"].map(
-                (font) => ({ value: font, label: font }),
+                (font) => ({ value: font, title: font }),
               )}
             />
             <Select
@@ -130,7 +130,7 @@ function DocumentToolbar({
               size="sm"
               items={[
                 8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, 72,
-              ].map((size) => ({ value: String(size), label: String(size) }))}
+              ].map((size) => ({ value: String(size), title: String(size) }))}
             />
             <Separator orientation="vertical" padding="none" />
             <View
@@ -334,17 +334,17 @@ function DocumentToolbar({
           items={[
             {
               value: "editing",
-              label: "Editing",
+              title: "Editing",
               childrenStart: <Pencil size={14} aria-hidden="true" />,
             },
             {
               value: "suggesting",
-              label: "Suggesting",
+              title: "Suggesting",
               childrenStart: <MessageSquare size={14} aria-hidden="true" />,
             },
             {
               value: "viewing",
-              label: "Viewing",
+              title: "Viewing",
               childrenStart: <Eye size={14} aria-hidden="true" />,
             },
           ]}

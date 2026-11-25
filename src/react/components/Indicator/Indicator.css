@@ -1,5 +1,5 @@
 .dn-base-ui-indicator {
-  color: var(--dn-color-current-foreground, currentColor);
+  color: var(--dn-color-current-foreground, var(--dn-color-item));
   display: inline-block;
   flex: 0 0 auto;
   width: calc(var(--dn-size-current-gap) * 0.8);

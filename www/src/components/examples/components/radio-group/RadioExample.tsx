@@ -13,8 +13,8 @@ export default function RadioExample() {
       value={density}
       onValueChange={updateDensity}
       items={[
-        { value: "compact", label: "Compact" },
-        { value: "comfortable", label: "Comfortable" },
+        { value: "compact", title: "Compact" },
+        { value: "comfortable", title: "Comfortable" },
       ]}
     />
   );

@@ -4,6 +4,7 @@ import type {
   DensityAppearance,
   DensityEmphasis,
   DensitySize,
+  DensityOrientation,
 } from "../../../core/index";
 import { Field, type FieldOrientation } from "../Field/Field";
 import { ListRow } from "../List/ListRow";
@@ -15,7 +16,8 @@ export type ComboboxInputSize = DensitySize;
 
 export type ComboboxItem = {
   value: string;
-  label: React.ReactNode;
+  title: React.ReactNode;
+  subtitle?: React.ReactNode;
   disabled?: boolean;
 };
 
@@ -77,6 +79,17 @@ export type ComboboxProps = React.ComponentPropsWithoutRef<
   appearance?: DensityAppearance;
   emphasis?: ComboboxInputEmphasis;
   size?: ComboboxInputSize;
+  textOrientation?: DensityOrientation;
+};
+
+const getTitleText = (value: React.ReactNode): string => {
+  if (typeof value === "string" || typeof value === "number")
+    return String(value);
+  if (Array.isArray(value)) return value.map(getTitleText).join(" ");
+  if (React.isValidElement<{ children?: React.ReactNode }>(value)) {
+    return getTitleText(value.props.children);
+  }
+  return "";
 };
 
 export const Combobox = (props: ComboboxProps) => {
@@ -91,6 +104,7 @@ export const Combobox = (props: ComboboxProps) => {
     appearance,
     emphasis,
     size,
+    textOrientation = "vertical",
     id,
     "aria-describedby": ariaDescribedBy,
     "aria-labelledby": ariaLabelledBy,
@@ -110,7 +124,17 @@ export const Combobox = (props: ComboboxProps) => {
   );
 
   return (
-    <BaseCombobox.Root items={items} {...rootProps}>
+    <BaseCombobox.Root
+      items={items}
+      itemToStringLabel={(item) =>
+        typeof item === "object" && item !== null && "title" in item
+          ? getTitleText(item.title as React.ReactNode)
+          : typeof item === "string"
+            ? item
+            : ""
+      }
+      {...rootProps}
+    >
       {label != null || hint != null || errorMessage != null ? (
         <Field
           label={label}
@@ -148,7 +172,9 @@ export const Combobox = (props: ComboboxProps) => {
                       as="div"
                       active={state.selected}
                       className="dn-base-ui-combobox-item"
-                      title={item.label}
+                      title={item.title}
+                      subtitle={item.subtitle}
+                      textOrientation={textOrientation}
                       size={size}
                     />
                   )}

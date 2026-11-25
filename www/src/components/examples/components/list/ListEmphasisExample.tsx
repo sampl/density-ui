@@ -5,9 +5,9 @@ export default function ListEmphasisExample() {
     <List
       gap="sm"
       items={[
-        { id: "primary", label: "Primary", emphasis: "primary" },
-        { id: "secondary", label: "Secondary", emphasis: "secondary" },
-        { id: "tertiary", label: "Tertiary", emphasis: "tertiary" },
+        { id: "primary", title: "Primary", emphasis: "primary" },
+        { id: "secondary", title: "Secondary", emphasis: "secondary" },
+        { id: "tertiary", title: "Tertiary", emphasis: "tertiary" },
       ]}
     />
   );

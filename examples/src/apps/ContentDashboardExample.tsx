@@ -272,7 +272,7 @@ export default function ContentDashboardExample() {
               items={articles.map((article, index) => ({
                 id: article.title,
                 kind: "action",
-                label: article.title,
+                title: article.title,
                 subtitle: `${article.status} · ${article.owner} · Updated ${article.time}`,
                 depth: index === 0 ? 1 : undefined,
               }))}

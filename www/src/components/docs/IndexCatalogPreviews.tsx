@@ -57,21 +57,26 @@ function AccordionPreview() {
 
 function AlertPreview() {
   return (
-    <Alert dismissable>
-      {/* Reserve space for the absolutely positioned close button. */}
-      <div
-        style={{
-          paddingInlineEnd:
-            "calc(var(--dn-size-current-height) + var(--dn-size-current-gap))",
-        }}
-      >
-        <Heading
-          padding={false}
-          title="Changes saved"
-          subtitle="Your workspace is up to date."
-        />
-      </div>
-    </Alert>
+    <Alert
+      dismissable
+      title={
+        <>
+          {/* Reserve space for the absolutely positioned close button. */}
+          <div
+            style={{
+              paddingInlineEnd:
+                "calc(var(--dn-size-current-height) + var(--dn-size-current-gap))",
+            }}
+          >
+            <Heading
+              padding={false}
+              title="Changes saved"
+              subtitle="Your workspace is up to date."
+            />
+          </div>
+        </>
+      }
+    />
   );
 }
 
@@ -118,8 +123,8 @@ function CanvasOverlayPreview() {
             aria-label="Canvas layer"
             defaultValue="base"
             items={[
-              { value: "base", label: "Base layer" },
-              { value: "annotations", label: "Annotations" },
+              { value: "base", title: "Base layer" },
+              { value: "annotations", title: "Annotations" },
             ]}
             size="sm"
           />
@@ -166,10 +171,10 @@ function CheckboxGroupPreview() {
       aria-label="Project phases"
       defaultValue={["research", "design"]}
       items={[
-        { value: "research", label: "Research" },
-        { value: "design", label: "Design" },
-        { value: "build", label: "Build" },
-        { value: "launch", label: "Launch" },
+        { value: "research", title: "Research" },
+        { value: "design", title: "Design" },
+        { value: "build", title: "Build" },
+        { value: "launch", title: "Launch" },
       ]}
     />
   );
@@ -242,12 +247,12 @@ function ListPreview() {
       items={[
         {
           id: "release",
-          label: "Release notes",
+          title: "Release notes",
           childrenStart: <FileText aria-hidden="true" size={16} />,
         },
         {
           id: "roadmap",
-          label: "Project roadmap",
+          title: "Project roadmap",
           childrenStart: <FileText aria-hidden="true" size={16} />,
         },
       ]}

@@ -389,7 +389,7 @@ describe("built-in supporting indicators", () => {
     (props) => {
       const { rerender } = render(
         <Select
-          items={[{ value: "one", label: "One" }]}
+          items={[{ value: "one", title: "One" }]}
           value="one"
           {...props}
         />,
@@ -404,7 +404,7 @@ describe("built-in supporting indicators", () => {
       expect(declaration(caret, "height")).toBe("0.75rem");
       rerender(
         <Select
-          items={[{ value: "one", label: "One" }]}
+          items={[{ value: "one", title: "One" }]}
           value="one"
           icon={<svg data-testid="custom" width="24" height="24" />}
           {...props}

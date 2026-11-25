@@ -13,9 +13,8 @@ export default function CheckboxFieldOrientationExample() {
         label="Vertical field"
         hint="The label stacks above the control."
         fieldOrientation="vertical"
-      >
-        Control label
-      </Checkbox>
+        title={<>Control label</>}
+      />
       <Separator />
       <Checkbox
         checked={horizontalChecked}
@@ -23,9 +22,8 @@ export default function CheckboxFieldOrientationExample() {
         label="Horizontal field"
         hint="The label sits beside the control."
         fieldOrientation="horizontal"
-      >
-        Control label
-      </Checkbox>
+        title={<>Control label</>}
+      />
     </View>
   );
 }

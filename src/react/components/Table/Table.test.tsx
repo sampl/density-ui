@@ -13,6 +13,47 @@ const rows = [
 ];
 
 describe("Table", () => {
+  it("excludes fully rounded corners from its radius options", () => {
+    expectTypeOf<TableProps["radius"]>().toEqualTypeOf<
+      | "none"
+      | "2xs"
+      | "xs"
+      | "sm"
+      | "md"
+      | "lg"
+      | "xl"
+      | "2xl"
+      | "3xl"
+      | undefined
+    >();
+  });
+
+  it("preserves explicit radius overrides with or without a border", () => {
+    const { rerender } = render(
+      <Table columns={columns} rows={rows} border="border" radius="none" />,
+    );
+    const wrapper = screen
+      .getByRole("table")
+      .closest(".dn-base-ui-table-wrapper")!;
+    expect(wrapper.getAttribute("data-dn-radius")).toBe("none");
+
+    rerender(<Table columns={columns} rows={rows} radius="lg" />);
+    expect(wrapper.getAttribute("data-dn-radius")).toBe("lg");
+  });
+
+  it.each(["none", "lg"] as const)(
+    "applies the requested %s corner radius to its scroll wrapper",
+    (radius) => {
+      render(<Table columns={columns} rows={rows} radius={radius} />);
+
+      const wrapper = screen
+        .getByRole("table")
+        .closest(".dn-base-ui-table-wrapper");
+      expect(wrapper?.getAttribute("data-dn-radius")).toBe(radius);
+      expect(wrapper?.querySelector(".dn-base-ui-scroll-area")).toBeTruthy();
+    },
+  );
+
   it("colors table text and existing rules and outlines in debug mode", () => {
     const style = document.createElement("style");
     style.textContent = readFileSync(
@@ -439,7 +480,7 @@ describe("Table", () => {
     expect(table.hasAttribute("data-dn-row-hover")).toBe(false);
     expect(table.hasAttribute("data-dn-depth")).toBe(false);
     expect(wrapper.getAttribute("data-dn-border")).toBe("none");
-    expect(wrapper.getAttribute("data-dn-radius")).toBe("sm");
+    expect(wrapper.getAttribute("data-dn-radius")).toBe("none");
 
     rerender(
       <Table
@@ -460,6 +501,7 @@ describe("Table", () => {
     expect(toggledTable.getAttribute("data-dn-zebra")).toBe("");
     expect(toggledTable.getAttribute("data-dn-row-hover")).toBe("");
     expect(toggledWrapper.getAttribute("data-dn-border")).toBe("border");
+    expect(toggledWrapper.getAttribute("data-dn-radius")).toBe("sm");
   });
 
   it("uses the containing surface's adjacent depth for zebra rows", () => {

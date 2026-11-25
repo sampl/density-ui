@@ -27,9 +27,18 @@
   position: absolute;
   z-index: 0;
   inset-inline-start: calc((var(--dn-size-current-gap) * 0.5) - 0.5px);
-  inset-block-start: calc(var(--dn-size-current-line) * 0.5);
+  inset-block-start: calc(
+    calc(var(--dn-size-current-font) * var(--dn-size-current-title-line)) * 0.5
+  );
   inset-block-end: calc(
-    -1 * (var(--dn-size-current-gap) + var(--dn-size-current-line) * 0.5)
+    -1 *
+      (
+        var(--dn-size-current-gap) +
+          calc(
+            var(--dn-size-current-font) * var(--dn-size-current-title-line)
+          ) *
+          0.5
+      )
   );
   width: 1px;
   background: var(--dn-color-border-translucent);
@@ -39,14 +48,25 @@
 .dn-base-ui-timeline--show-hairline
   .dn-base-ui-timeline-item[data-dn-color]:not(:last-child)::before {
   inset-block-start: calc(
-    (var(--dn-size-current-gap) + var(--dn-size-current-line)) * 0.5
+    (
+        var(--dn-size-current-gap) +
+          calc(var(--dn-size-current-font) * var(--dn-size-current-title-line))
+      ) *
+      0.5
   );
 }
 
 .dn-base-ui-timeline--show-hairline
   .dn-base-ui-timeline-item:has(+ [data-dn-color])::before {
   inset-block-end: calc(
-    -1 * (var(--dn-size-current-gap) * 1.5 + var(--dn-size-current-line) * 0.5)
+    -1 *
+      (
+        var(--dn-size-current-gap) * 1.5 +
+          calc(
+            var(--dn-size-current-font) * var(--dn-size-current-title-line)
+          ) *
+          0.5
+      )
   );
 }
 
@@ -58,7 +78,9 @@
 
 .dn-base-ui-timeline-marker {
   align-self: start;
-  block-size: var(--dn-size-current-line);
+  block-size: calc(
+    var(--dn-size-current-font) * var(--dn-size-current-title-line)
+  );
   color: var(--dn-color-text-secondary);
   display: inline-grid;
   min-width: var(--dn-size-current-gap);
@@ -74,7 +96,6 @@
 .dn-base-ui-timeline-content {
   align-content: start;
   display: grid;
-  gap: calc(var(--dn-size-current-gap) * 0.25);
   min-width: 0;
 }
 
@@ -87,11 +108,8 @@
 }
 
 .dn-base-ui-timeline-title,
-.dn-base-ui-timeline-detail,
+.dn-base-ui-timeline-subtitle,
 .dn-base-ui-timeline-meta {
-  font-family: var(--dn-font-family);
-  font-size: var(--dn-size-current-font);
-  line-height: var(--dn-size-current-line);
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -120,4 +138,15 @@
   .dn-base-ui-timeline--show-hairline
   .dn-base-ui-timeline-item:not(:last-child)::before {
   background: var(--dn-color-debug);
+}
+
+.dn-base-ui-timeline-text {
+  min-width: 0;
+}
+
+.dn-base-ui-timeline-meta {
+  flex: 0 0 auto;
+  font-family: var(--dn-font-family);
+  font-size: var(--dn-size-current-font);
+  line-height: var(--dn-size-current-title-line);
 }

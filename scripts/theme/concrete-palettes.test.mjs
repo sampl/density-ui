@@ -7,6 +7,7 @@ import { validateTheme } from "../../src/theme/validate.mjs";
 
 // Token fingerprints captured before splitting the existing palettes. Native
 // color-scheme and selector changes must not silently change authored values.
+// The later item token is validated separately without changing that baseline.
 const originalPalettes = {
   "density-modern-light":
     "4f4dd60c99d68a9eacc63bf05e004980ff93e904f652a3e1f253dec481bcb35d",
@@ -63,7 +64,7 @@ it.each(Object.entries(originalPalettes))(
     const tokens = new Map();
     const parsed = postcss.parse(css);
     parsed.walkDecls(({ prop, value }) => {
-      if (prop.startsWith("--"))
+      if (prop.startsWith("--") && prop !== "--dn-color-item")
         tokens.set(prop, value.replace(/\s+/g, " ").trim());
     });
     const actual = createHash("sha256")

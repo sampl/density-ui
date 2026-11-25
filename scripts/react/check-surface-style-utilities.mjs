@@ -12,6 +12,10 @@ const allowedDeclarations = new Set([
   "components/KeyboardShortcut/KeyboardShortcut.css:border",
   "components/ButtonGroup/ButtonGroup.css:border-radius",
   "components/Checkbox/Checkbox.css:box-shadow",
+  // Native color controls reset browser chrome; swatch pseudo-elements cannot receive utilities.
+  "components/ColorPicker/ColorPicker.css:border",
+  // Native swatches inherit the input's shared radius through their pseudo-elements.
+  "components/ColorPicker/ColorPicker.css:border-radius",
   // Content resets native hr borders so its background hairline stays consistent.
   "components/Content/Content.css:border",
   // Content owns rounded code-block anatomy for arbitrary nested prose markup.

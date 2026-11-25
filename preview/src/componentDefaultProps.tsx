@@ -21,9 +21,9 @@ export const cameraPreviewDefaultProps = {
 };
 
 export const selectionItems = [
-  { value: "first", label: "First" },
-  { value: "second", label: "Second" },
-  { value: "disabled", label: "Disabled", disabled: true },
+  { value: "first", title: "First" },
+  { value: "second", title: "Second" },
+  { value: "disabled", title: "Disabled", disabled: true },
 ];
 
 const scrollAreaActivity = [
@@ -42,9 +42,9 @@ const scrollAreaActivity = [
 ];
 
 const chatModels = [
-  { value: "balanced", label: "Balanced" },
-  { value: "fast", label: "Fast" },
-  { value: "reasoning", label: "Reasoning" },
+  { value: "balanced", title: "Balanced" },
+  { value: "fast", title: "Fast" },
+  { value: "reasoning", title: "Reasoning" },
 ];
 
 function ChatModelPicker() {
@@ -206,10 +206,7 @@ export default function getComponentDefaultProps(
     case "radio-cards":
       return {
         "aria-label": "Options",
-        items: selectionItems.map(({ label, ...item }) => ({
-          ...item,
-          title: label,
-        })),
+        items: selectionItems,
         value: "first",
         onValueChange: onChange,
       };
@@ -250,14 +247,11 @@ export default function getComponentDefaultProps(
         time: "10:42 AM",
       };
     case "checkbox":
-      return { checked: true, onCheckedChange: onChange, children: "Enabled" };
+      return { checked: true, onCheckedChange: onChange, title: "Enabled" };
     case "checkbox-cards":
       return {
         "aria-label": "Options",
-        items: selectionItems.map(({ label, ...item }) => ({
-          ...item,
-          title: label,
-        })),
+        items: selectionItems,
         value: ["first"],
         onValueChange: onChange,
       };
@@ -302,29 +296,29 @@ export default function getComponentDefaultProps(
       return {
         trigger: getOverlayPreviewTrigger(id),
         items: [
-          { id: "rename", label: "Rename" },
+          { id: "rename", title: "Rename" },
           {
             type: "link",
             id: "docs",
-            label: "Documentation",
+            title: "Documentation",
             href: "#dropdown-menu",
           },
           {
             type: "submenu",
             id: "share",
-            label: "Share",
-            items: [{ id: "copy", label: "Copy link" }],
+            title: "Share",
+            items: [{ id: "copy", title: "Copy link" }],
           },
           { type: "separator", id: "separator" },
-          { id: "archive", label: "Archive", disabled: true },
+          { id: "archive", title: "Archive", disabled: true },
           { type: "separator", id: "destructive" },
-          { id: "delete", label: "Delete", color: "destructive" },
+          { id: "delete", title: "Delete", color: "destructive" },
         ],
       };
     case "context-menu":
       return {
         trigger: getOverlayPreviewTrigger(id),
-        items: [{ id: "rename", label: "Rename" }],
+        items: [{ id: "rename", title: "Rename" }],
       };
     case "field":
       return {
@@ -342,6 +336,8 @@ export default function getComponentDefaultProps(
           </>
         ),
       };
+    case "alert":
+      return { title: "Your session expires soon." };
     case "heading":
       return {
         title: "Component heading",
@@ -351,6 +347,19 @@ export default function getComponentDefaultProps(
       if (variantProps.fieldOrientation)
         return { value: "Value", label: "Project name", readOnly: true };
       return { value: "Value", "aria-label": "Input" };
+    case "date-picker":
+    case "time-picker":
+    case "color-picker": {
+      const label =
+        id === "date-picker"
+          ? "Delivery date"
+          : id === "time-picker"
+            ? "Start time"
+            : "Brand color";
+      return variantProps.fieldOrientation
+        ? { label }
+        : { "aria-label": label };
+    }
     case "number-input":
       return {
         min: 0,
@@ -364,17 +373,17 @@ export default function getComponentDefaultProps(
       return {
         "aria-label": "Project files",
         items: [
-          { id: "brief", kind: "action", label: "Project brief" },
+          { id: "brief", kind: "action", title: "Project brief" },
           {
             id: "archive",
             kind: "action",
-            label: "Archived notes",
+            title: "Archived notes",
             disabled: true,
           },
           {
             id: "spec",
             kind: "action",
-            label: "Design specification",
+            title: "Design specification",
             subtitle: "Last edited today",
           },
         ],

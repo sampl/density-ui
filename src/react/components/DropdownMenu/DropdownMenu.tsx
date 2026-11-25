@@ -5,6 +5,7 @@ import type {
   DensityDepth,
   DensityPadding,
   DensitySize,
+  DensityOrientation,
 } from "../../../core/index";
 import { ChevronRight } from "../../shared/icons/ChevronRight";
 import { ListRow } from "../List/ListRow";
@@ -18,7 +19,8 @@ export type DropdownMenuPadding = DensityPadding;
 
 type DropdownMenuRowContent = {
   id: string;
-  label: React.ReactNode;
+  title: React.ReactNode;
+  subtitle?: React.ReactNode;
   textValue?: string;
   childrenStart?: React.ReactNode;
   childrenEnd?: React.ReactNode;
@@ -53,6 +55,7 @@ type DropdownMenuPresentation = {
   size?: DropdownMenuItemSize;
   depth?: DropdownMenuPopupDepth;
   padding?: DropdownMenuPadding;
+  textOrientation?: DensityOrientation;
 };
 
 export type DropdownMenuProps = Omit<
@@ -71,6 +74,7 @@ const DropdownMenuRow = ({
   size,
   depth,
   padding,
+  textOrientation,
 }: DropdownMenuPresentation & { item: DropdownMenuItem }) => {
   if (item.type === "separator") {
     return (
@@ -82,7 +86,9 @@ const DropdownMenuRow = ({
     <ListRow
       as={item.type === "link" ? "a" : "div"}
       className="dn-base-ui-dropdown-menu-item"
-      title={item.label}
+      title={item.title}
+      subtitle={item.subtitle}
+      textOrientation={textOrientation}
       childrenStart={item.childrenStart}
       childrenEnd={
         item.type === "submenu" ? (
@@ -114,6 +120,7 @@ const DropdownMenuRow = ({
           size={size}
           depth={depth}
           padding={padding}
+          textOrientation={textOrientation}
           side="inline-end"
           align="start"
         />
@@ -149,6 +156,7 @@ const DropdownMenuContent = ({
   size,
   depth,
   padding,
+  textOrientation,
   ...position
 }: DropdownMenuPresentation &
   DropdownMenuPosition & { items: DropdownMenuItem[] }) => (
@@ -172,6 +180,7 @@ const DropdownMenuContent = ({
             size={size}
             depth={depth}
             padding={padding}
+            textOrientation={textOrientation}
           />
         ))}
       </BaseMenu.Popup>
@@ -185,6 +194,7 @@ export const DropdownMenu = ({
   size,
   depth = 0,
   padding = true,
+  textOrientation = "vertical",
   side = "bottom",
   align = "start",
   sideOffset = 0,
@@ -198,6 +208,7 @@ export const DropdownMenu = ({
       size={size}
       depth={depth}
       padding={padding}
+      textOrientation={textOrientation}
       side={side}
       align={align}
       sideOffset={sideOffset}

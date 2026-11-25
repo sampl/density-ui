@@ -17,9 +17,13 @@
 .dn-base-ui-spinner-indicator {
   width: calc(var(--dn-size-current-font) * 1.2);
   height: calc(var(--dn-size-current-font) * 1.2);
-  border: max(0.125rem, calc(var(--dn-size-current-font) * 0.12)) solid
-    var(--dn-color-border);
-  border-top-color: var(--dn-color-accent);
+  border-width: max(0.125rem, calc(var(--dn-size-current-font) * 0.12));
+  border-style: solid;
+  border-color: var(--dn-color-item);
+  border-top-color: var(
+    --dn-color-current-foreground,
+    var(--dn-color-text-current, var(--dn-color-text))
+  );
   border-radius: 50%;
   animation: dn-base-ui-spinner-spin 720ms linear infinite;
 }
@@ -34,10 +38,6 @@
 
 .dn-base-ui-spinner[data-dn-emphasis="tertiary"] {
   color: var(--dn-color-text-tertiary);
-}
-
-.dn-base-ui-spinner[data-dn-emphasis] .dn-base-ui-spinner-indicator {
-  border-top-color: currentColor;
 }
 
 .dn-base-ui-spinner[data-dn-emphasis] .dn-base-ui-spinner-label {

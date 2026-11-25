@@ -19,6 +19,7 @@ const minimumRenderedWidth = 720;
   <div class="theme-showcase">
     <div class="theme-showcase-heading">
       <MarketingHeading heading={heading} centered />
+      {Astro.slots.has("action") && <div class="theme-showcase-action"><slot name="action" /></div>}
     </div>
     <div class="theme-showcase-layout">
       <div
@@ -50,7 +51,6 @@ const minimumRenderedWidth = 720;
           </InteractiveExampleWrapper>
         </ComparisonSlider>
       </div>
-      {Astro.slots.has("action") && <div class="theme-showcase-action"><slot name="action" /></div>}
     </div>
   </div>
 </Section>
@@ -65,6 +65,7 @@ const minimumRenderedWidth = 720;
   .theme-showcase-heading {
     display: grid;
     justify-items: center;
+    gap: 16px;
   }
 
   .theme-showcase-layout {

@@ -45,7 +45,7 @@ Choose one option from a set of cards. Set each item’s `title` and optional `s
 
 ## Subtitle
 
-Set `subtitle` on a built-in item to add supporting text below its title. Subtitles wrap and use a smaller size and lower contrast, following List row styling.
+Set `subtitle` on a built-in item to add supporting text below its title. Text uses a compact vertical pair by default. Set `textOrientation="horizontal"` on the cards to align titles and subtitles side by side on their baseline. Subtitles wrap at a smaller size and lower contrast. Custom content keeps its own layout.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <RadioCardsSubtitleExample client:load />
@@ -90,7 +90,7 @@ Spacing follows the current size by default. Set a gap explicitly or use `none` 
 
 ## Depth
 
-Depth changes the base surface of every card. Omit it to use the current theme surface. Selected, hovered, and pressed cards retain visible state styling.
+Depth changes the surface of unselected cards. Omit it to use the current theme surface. Selected cards use the theme's item fill and accent perimeter at every depth. Hover strengthens the unselected border, and keyboard focus keeps its separate ring.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <RadioCardsDepthExample client:load />

@@ -22,17 +22,20 @@ import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
 # Timeline
 
-Timeline renders an ordered list of activity items with a compact marker, title, optional detail, and optional metadata.
+Timeline renders an ordered list of activity items with a compact marker, title, optional subtitle, and optional metadata.
 
 <DocsTabs>
 <Fragment slot="documentation">
+
+Title and optional subtitle form a compact vertical pair. Set `textOrientation="horizontal"` for a baseline-aligned pair; this is separate from collection layout and content slots.
+
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TimelineExample client:load />
 </InteractiveExampleWrapper>
 
 <CodeBlock code={timelineExampleCode} />
 
-`TimelineItem` accepts `id`, `title`, optional `detail`, optional `meta`, optional `color`, and optional start or end slots.
+`TimelineItem` accepts `id`, `title`, optional `subtitle`, optional `meta`, optional `color`, and optional start or end slots.
 
 ## Color
 

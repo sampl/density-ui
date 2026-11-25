@@ -35,6 +35,8 @@ Slider composes Base UI's slider primitives with Density size attributes on the 
 
 Set `showFill={false}` to show a uniform rail with a thumb.
 
+The rail uses the theme’s item fill. The thumb and active fill share the same foreground color, matching Progress, meters, and Spinner. They follow primary, secondary, or tertiary emphasis from the surrounding scope unless set explicitly, defaulting to primary without a scope. Focus and disabled treatments remain separate.
+
 <DocsTabs>
 <Fragment slot="documentation">
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>

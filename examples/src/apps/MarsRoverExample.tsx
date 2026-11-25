@@ -290,10 +290,10 @@ function TopographicMap() {
 const obstacleAvoidanceOptions = [
   {
     value: "enabled",
-    label: "Enabled",
+    title: "Enabled",
     childrenStart: <Indicator color="success" size="2xs" />,
   },
-  { value: "disabled", label: "Disabled" },
+  { value: "disabled", title: "Disabled" },
 ];
 
 const driveReadings = [
@@ -422,9 +422,9 @@ function ArmControls() {
             value="travel"
             readOnly
             items={[
-              { value: "travel", label: "Travel / stowed" },
-              { value: "survey", label: "Surface survey" },
-              { value: "sample", label: "Sample collection" },
+              { value: "travel", title: "Travel / stowed" },
+              { value: "survey", title: "Surface survey" },
+              { value: "sample", title: "Sample collection" },
             ]}
           />
         }
@@ -522,7 +522,7 @@ function RoutePlan() {
             items={routeStops.map((stop) => ({
               id: stop.id,
               title: stop.title,
-              detail: stop.detail,
+              subtitle: stop.detail,
               childrenStart: stop.complete ? (
                 <Check size={13} />
               ) : (

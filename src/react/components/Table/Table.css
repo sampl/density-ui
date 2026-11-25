@@ -77,7 +77,7 @@
   background: var(--dn-color-depth-adjacent);
 }
 .dn-base-ui-table[data-dn-row-hover] tbody tr:hover {
-  background: var(--dn-color-surface-hover);
+  background: var(--dn-color-surface-hover-translucent);
 }
 .dn-base-ui-table tbody tr[data-dn-row-interactive] {
   cursor: pointer;

@@ -222,6 +222,12 @@
   },
   "Avatar": {
     "props": {
+      "childrenStart": {
+        "description": "Content anchored at the physical upper-left corner of the avatar wrapper."
+      },
+      "childrenEnd": {
+        "description": "Content anchored at the physical lower-right corner of the avatar wrapper, such as a status dot or icon."
+      },
       "color": {
         "description": "Uses the Density color’s foreground for the ring around the image or fallback initials.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
@@ -315,7 +321,7 @@
         "description": "Sets the size of both buttons."
       },
       "slider": {
-        "description": "Shows a vertical slider between the zoom buttons."
+        "description": "Shows a vertical slider with a uniform rail and no active fill between the zoom buttons."
       },
       "sliderProps": {
         "description": "Configures the slider range, value, and changes when the slider is shown."
@@ -428,7 +434,15 @@
   },
   "CheckboxGroup": {
     "props": {
-      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
+      "textOrientation": {
+        "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+        "defaultValue": "\"vertical\"",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+      },
+      "items": {
+        "description": "Items use title and optional subtitle for their text pair."
+      }
     },
     "requirements": { "props": { "size": ["renderedAs"] } },
     "relatedComponents": [
@@ -451,7 +465,18 @@
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
-      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
+      "textOrientation": {
+        "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+        "defaultValue": "\"vertical\"",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+      },
+      "title": {
+        "description": "Main text in the compact title pair. Field labels and surrounding content slots remain separate."
+      },
+      "subtitle": {
+        "description": "Optional supporting text paired with the title."
+      }
     },
     "requirements": {
       "props": { "emphasis": ["renderedAs"], "size": ["renderedAs"] }
@@ -510,7 +535,15 @@
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
-      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
+      "textOrientation": {
+        "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+        "defaultValue": "\"vertical\"",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+      },
+      "items": {
+        "description": "Items use title and optional subtitle for their text pair. Supporting text appears only in popup items, not the trigger or input."
+      }
     },
     "requirements": {
       "props": {
@@ -544,7 +577,15 @@
       "padding": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       },
-      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
+      "textOrientation": {
+        "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+        "defaultValue": "\"vertical\"",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+      },
+      "items": {
+        "description": "Items use title and optional subtitle for their text pair. Supporting text appears only in popup items, not the trigger or input."
+      }
     },
     "requirements": {
       "props": {
@@ -597,7 +638,15 @@
       "padding": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       },
-      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
+      "textOrientation": {
+        "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+        "defaultValue": "\"vertical\"",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+      },
+      "items": {
+        "description": "Items use title and optional subtitle for their text pair. Supporting text appears only in popup items, not the trigger or input."
+      }
     },
     "requirements": {
       "props": {
@@ -623,7 +672,7 @@
         "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
       },
       "items": {
-        "description": "Action, link, and submenu rows support childrenStart for leading content and childrenEnd for trailing content."
+        "description": "Action, link, and submenu rows support childrenStart for leading content and childrenEnd for trailing content. Items use title and optional subtitle for their text pair. Supporting text appears only in popup items, not the trigger or input."
       },
       "padding": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
@@ -631,6 +680,11 @@
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
       "trigger": {
         "description": "Caller-owned trigger. Place a leading icon before the label in a Density Button trigger's children."
+      },
+      "textOrientation": {
+        "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+        "defaultValue": "\"vertical\"",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
       }
     },
     "requirements": {
@@ -697,7 +751,12 @@
           "name": "data-dn-legend-orientation"
         }
       },
-      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
+      "textOrientation": {
+        "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+        "defaultValue": "\"vertical\"",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+      }
     },
     "requirements": {
       "props": { "orientation": ["renderedAs"], "size": ["renderedAs"] }
@@ -909,14 +968,19 @@
   "List": {
     "props": {
       "items": {
-        "description": "Rows with stable IDs. Rows can display content, run an action, or link to another location."
+        "description": "Rows with stable IDs. Rows can display content, run an action, or link to another location. Items use title and optional subtitle for their text pair."
       },
       "ordered": {
         "defaultValue": "false",
         "description": "Renders an ordered list to convey that item order is meaningful."
       },
       "gap": { "renderedAs": { "kind": "attribute", "name": "data-dn-gap" } },
-      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
+      "textOrientation": {
+        "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+        "defaultValue": "\"vertical\"",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+      }
     },
     "requirements": {
       "props": {
@@ -1257,7 +1321,7 @@
         "description": "Optional leading content before the selected value in the trigger."
       },
       "items": {
-        "description": "Flat or grouped options. Set an item's childrenStart to show decorative content before its label in the popup and selected value."
+        "description": "Flat or grouped options. Set an item's childrenStart to show decorative content before its label in the popup and selected value. Items use title and optional subtitle for their text pair. Supporting text appears only in popup items, not the trigger or input."
       },
       "showChevron": {
         "description": "Shows the trailing disclosure indicator, including a custom icon. Defaults to true; false removes its space."
@@ -1265,7 +1329,12 @@
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
-      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
+      "textOrientation": {
+        "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+        "defaultValue": "\"vertical\"",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+      }
     },
     "requirements": {
       "props": {
@@ -1328,6 +1397,9 @@
   },
   "Slider": {
     "props": {
+      "showFill": {
+        "description": "Shows the active range fill by default. Set false to keep only the rail and thumb."
+      },
       "emphasis": {
         "description": "Sets thumb and fill presentation. Omit or use primary for the accent, secondary for the secondary control background, or tertiary for the strong border color. The neutral rail remains unchanged.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
@@ -1447,6 +1519,10 @@
   },
   "Table": {
     "props": {
+      "radius": {
+        "description": "Applies none or a shared corner size from 2xs through 3xl. Defaults to small with a border and none without a border. Fully rounded corners are not supported.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
+      },
       "cellPadding": {
         "description": "Scales header and body-cell insets with the table size; defaults to medium. Individual cells can remain flush.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-cell-padding" }
@@ -1590,7 +1666,15 @@
   },
   "Timeline": {
     "props": {
-      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
+      "textOrientation": {
+        "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+        "defaultValue": "\"vertical\"",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+      },
+      "items": {
+        "description": "Ordered events with id, title, optional subtitle, metadata, color, and start or end slots. Subtitles truncate on one line; metadata remains separate from the title pair."
+      }
     },
     "requirements": { "props": { "size": ["renderedAs"] } },
     "relatedComponents": [
@@ -1954,7 +2038,7 @@
   "CheckboxCards": {
     "props": {
       "items": {
-        "description": "Cards with unique values and either a built-in title with optional subtitle or custom content, plus optional disabled states and accessible names. Custom content owns its layout and styling. Keep independently interactive controls outside cards."
+        "description": "Cards with unique values and either a built-in title with optional subtitle or custom content, plus optional disabled states and accessible names. Custom content owns its layout and styling. Keep independently interactive controls outside cards. Items use title and optional subtitle for their text pair."
       },
       "showIndicator": {
         "description": "Shows the decorative checkbox or radio indicator. Defaults to false. Selection and keyboard focus remain visible on the card."
@@ -1982,6 +2066,11 @@
           "kind": "attribute",
           "name": "data-dn-gap"
         }
+      },
+      "textOrientation": {
+        "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+        "defaultValue": "\"vertical\"",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
       }
     },
     "passthrough": {
@@ -2001,7 +2090,7 @@
   "RadioCards": {
     "props": {
       "items": {
-        "description": "Cards with unique values and either a built-in title with optional subtitle or custom content, plus optional disabled states and accessible names. Custom content owns its layout and styling. Keep independently interactive controls outside cards."
+        "description": "Cards with unique values and either a built-in title with optional subtitle or custom content, plus optional disabled states and accessible names. Custom content owns its layout and styling. Keep independently interactive controls outside cards. Items use title and optional subtitle for their text pair."
       },
       "showIndicator": {
         "description": "Shows the decorative checkbox or radio indicator. Defaults to false. Selection and keyboard focus remain visible on the card."
@@ -2029,6 +2118,11 @@
           "kind": "attribute",
           "name": "data-dn-gap"
         }
+      },
+      "textOrientation": {
+        "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+        "defaultValue": "\"vertical\"",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
       }
     },
     "passthrough": {
@@ -2055,7 +2149,20 @@
         "component": "AlertDialog",
         "description": "Requests a decision in a modal instead of showing inline feedback."
       }
-    ]
+    ],
+    "props": {
+      "textOrientation": {
+        "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+        "defaultValue": "\"vertical\"",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+      },
+      "title": {
+        "description": "Main text in the compact title pair. Field labels and surrounding content slots remain separate."
+      },
+      "subtitle": {
+        "description": "Optional supporting text paired with the title."
+      }
+    }
   },
   "AreaChart": {
     "props": {
@@ -2140,7 +2247,14 @@
         "component": "Content",
         "description": "Provides typography and spacing for an entire prose section."
       }
-    ]
+    ],
+    "props": {
+      "textOrientation": {
+        "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+        "defaultValue": "\"vertical\"",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+      }
+    }
   },
   "Heatmap": {
     "props": {
@@ -2235,7 +2349,17 @@
         "component": "Select",
         "description": "Keeps options in a popup instead of showing them all at once."
       }
-    ]
+    ],
+    "props": {
+      "textOrientation": {
+        "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+        "defaultValue": "\"vertical\"",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+      },
+      "items": {
+        "description": "Items use title and optional subtitle for their text pair."
+      }
+    }
   },
   "ScatterPlot": {
     "relatedComponents": [
@@ -2271,7 +2395,14 @@
         "component": "AlertDialog",
         "description": "Requires a modal decision instead of showing status feedback."
       }
-    ]
+    ],
+    "props": {
+      "textOrientation": {
+        "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+        "defaultValue": "\"vertical\"",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+      }
+    }
   },
   "ErrorState": {
     "props": {
@@ -2521,6 +2652,120 @@
       {
         "component": "MapScale",
         "description": "Shows a compact ground-distance scale bar for maps rather than document coordinates."
+      }
+    ]
+  },
+  "DatePicker": {
+    "props": {
+      "value": {
+        "description": "Controlled calendar date as YYYY-MM-DD, or an empty string when cleared. No time zone conversion occurs."
+      },
+      "onValueChange": {
+        "description": "Reports the next controlled value when the user edits the field."
+      },
+      "appearance": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+      },
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "size": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+      },
+      "childrenStart": {
+        "description": "Optional content beside the start of the editable field."
+      },
+      "childrenEnd": {
+        "description": "Optional content beside the end of the editable field."
+      }
+    },
+    "passthrough": {
+      "description": "Native input props are forwarded to the editable input. The component owns its input type and controlled change handling."
+    },
+    "relatedComponents": [
+      {
+        "component": "Input",
+        "description": "Single-line free text entry."
+      },
+      {
+        "component": "NumberInput",
+        "description": "Numeric editing and keyboard stepping."
+      }
+    ]
+  },
+  "TimePicker": {
+    "props": {
+      "value": {
+        "description": "Controlled 24-hour time as HH:mm, with seconds when enabled by step, or an empty string when cleared. No date or time zone is attached."
+      },
+      "onValueChange": {
+        "description": "Reports the next controlled value when the user edits the field."
+      },
+      "appearance": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+      },
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "size": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+      },
+      "childrenStart": {
+        "description": "Optional content beside the start of the editable field."
+      },
+      "childrenEnd": {
+        "description": "Optional content beside the end of the editable field."
+      }
+    },
+    "passthrough": {
+      "description": "Native input props are forwarded to the editable input. The component owns its input type and controlled change handling."
+    },
+    "relatedComponents": [
+      {
+        "component": "Input",
+        "description": "Single-line free text entry."
+      },
+      {
+        "component": "NumberInput",
+        "description": "Numeric editing and keyboard stepping."
+      }
+    ]
+  },
+  "ColorPicker": {
+    "props": {
+      "value": {
+        "description": "Controlled opaque hex color. Accepts three-digit or six-digit hex and reports lowercase six-digit hex. Invalid text stays as a draft until blur restores the last valid color."
+      },
+      "onValueChange": {
+        "description": "Reports a normalized lowercase six-digit hex value after valid hex entry or native swatch selection."
+      },
+      "appearance": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+      },
+      "emphasis": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+      },
+      "size": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+      },
+      "childrenStart": {
+        "description": "Optional content beside the start of the editable field."
+      },
+      "childrenEnd": {
+        "description": "Optional content beside the end of the editable field."
+      }
+    },
+    "passthrough": {
+      "description": "Native input props are forwarded to the editable input. The component owns its input type and controlled change handling."
+    },
+    "relatedComponents": [
+      {
+        "component": "Input",
+        "description": "Single-line free text entry."
+      },
+      {
+        "component": "NumberInput",
+        "description": "Numeric editing and keyboard stepping."
       }
     ]
   }

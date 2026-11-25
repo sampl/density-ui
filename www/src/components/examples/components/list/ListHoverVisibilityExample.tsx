@@ -7,7 +7,7 @@ export default function ListHoverVisibilityExample() {
       items={[
         {
           id: "release",
-          label: "Release notes",
+          title: "Release notes",
           childrenEnd: (
             <>
               <Badge hoverVisibility="not-hover">New</Badge>
@@ -24,7 +24,7 @@ export default function ListHoverVisibilityExample() {
         },
         {
           id: "roadmap",
-          label: "Project roadmap",
+          title: "Project roadmap",
           childrenEnd: (
             <>
               <Badge hoverVisibility="not-hover">Updated</Badge>

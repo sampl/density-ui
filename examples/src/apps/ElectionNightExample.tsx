@@ -935,7 +935,7 @@ function News() {
                 {item.title}
               </Text>
             ),
-            detail: item.description,
+            subtitle: item.description,
             meta: item.time,
           }))}
         />
@@ -1077,7 +1077,7 @@ function ElectionMasthead() {
                 .filter(({ overflow }) => overflow)
                 .map(({ id, label }) => ({
                   id,
-                  label,
+                  title: label,
                   type: "link",
                   href: `#${id}`,
                 }))}

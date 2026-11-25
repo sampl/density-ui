@@ -4,8 +4,8 @@ import { Select, View } from "density-ui/react";
 export default function SelectChevronExample() {
   const [value, setValue] = useState<string | null>("weekly");
   const items = [
-    { value: "daily", label: "Daily" },
-    { value: "weekly", label: "Weekly" },
+    { value: "daily", title: "Daily" },
+    { value: "weekly", title: "Weekly" },
   ];
   const updateValue = (nextValue: unknown) => {
     if (typeof nextValue === "string" || nextValue === null) {

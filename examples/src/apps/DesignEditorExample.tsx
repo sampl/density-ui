@@ -548,7 +548,7 @@ export default function DesignEditorExample() {
                   return {
                     id: page,
                     kind: "action",
-                    label: page,
+                    title: page,
                     active: current,
                     "aria-current": current ? "page" : undefined,
                     childrenStart: (
@@ -616,7 +616,7 @@ export default function DesignEditorExample() {
               <List
                 items={assets.map((asset) => ({
                   id: asset,
-                  label: asset,
+                  title: asset,
                   childrenStart: <Image size={14} aria-hidden="true" />,
                 }))}
               />
@@ -741,9 +741,9 @@ export default function DesignEditorExample() {
                     appearance="ghost"
                     emphasis="primary"
                     items={[
-                      { value: "75", label: "75%" },
-                      { value: "100", label: "100%" },
-                      { value: "fit", label: "Fit canvas" },
+                      { value: "75", title: "75%" },
+                      { value: "100", title: "100%" },
+                      { value: "fit", title: "Fit canvas" },
                     ]}
                   />
                 </CanvasOverlay>
@@ -973,9 +973,9 @@ export default function DesignEditorExample() {
                   value="png"
                   readOnly
                   items={[
-                    { value: "png", label: "PNG" },
-                    { value: "jpg", label: "JPG" },
-                    { value: "svg", label: "SVG" },
+                    { value: "png", title: "PNG" },
+                    { value: "jpg", title: "JPG" },
+                    { value: "svg", title: "SVG" },
                   ]}
                 />
                 <Text hidden id={`${exportLabelId}-scale-${scale}`}>
@@ -986,9 +986,9 @@ export default function DesignEditorExample() {
                   value={String(scale)}
                   readOnly
                   items={[
-                    { value: "1", label: "1x" },
-                    { value: "2", label: "2x" },
-                    { value: "3", label: "3x" },
+                    { value: "1", title: "1x" },
+                    { value: "2", title: "2x" },
+                    { value: "3", title: "3x" },
                   ]}
                 />
                 <Close

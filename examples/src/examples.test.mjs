@@ -1198,7 +1198,7 @@ test("map explorer presents nine unnumbered places with status badges", () => {
       .slice(0, 4)
       .map(
         (place) =>
-          place.querySelector(".dn-base-ui-timeline-detail").textContent,
+          place.querySelector(".dn-base-ui-timeline-subtitle").textContent,
       ),
     [
       "Coffee & breakfast · 4.9 · Opens at 7 am",

@@ -27,7 +27,7 @@ describe("Progress", () => {
 it("uses a visible neutral track", () => {
   expect(
     readFileSync("./src/react/components/Progress/Progress.css", "utf8"),
-  ).toContain("background: var(--dn-color-surface-active)");
+  ).toContain("background: var(--dn-color-item)");
 });
 
 it("uses a narrow track at smaller sizes", () => {

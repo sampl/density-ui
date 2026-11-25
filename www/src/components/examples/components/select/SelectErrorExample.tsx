@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Select } from "density-ui/react";
 
 const items = [
-  { value: "daily", label: "Daily" },
-  { value: "weekly", label: "Weekly" },
+  { value: "daily", title: "Daily" },
+  { value: "weekly", title: "Weekly" },
 ];
 
 export default function SelectErrorExample() {

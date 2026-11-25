@@ -3,7 +3,10 @@ export function initializeComparisonSlider(slider: HTMLElement) {
   if (!range) return;
 
   const updatePosition = () => {
-    slider.style.setProperty("--comparison-position", `${range.value}%`);
+    slider.style.setProperty(
+      "--comparison-requested-position",
+      `${range.value}%`,
+    );
   };
 
   range.addEventListener("input", updatePosition);

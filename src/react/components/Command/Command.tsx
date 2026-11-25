@@ -6,6 +6,7 @@ import type {
   DensityDepth,
   DensityPadding,
   DensitySize,
+  DensityOrientation,
 } from "../../../core/index";
 import "../Dialog/Dialog.css";
 import { ListRow } from "../List/ListRow";
@@ -19,7 +20,8 @@ export type CommandPadding = DensityPadding;
 
 export type CommandItem = {
   id: string;
-  label: React.ReactNode;
+  title: React.ReactNode;
+  subtitle?: React.ReactNode;
   keywords?: string[];
   childrenStart?: React.ReactNode;
   childrenEnd?: React.ReactNode;
@@ -50,6 +52,7 @@ export type CommandProps = {
   depth?: CommandDepth;
   padding?: CommandPadding;
   backdrop?: boolean;
+  textOrientation?: DensityOrientation;
 };
 
 const getSearchText = (value: React.ReactNode): string => {
@@ -75,7 +78,7 @@ const includesSearchQuery = (item: CommandItem, searchQuery: string) => {
     return true;
   }
 
-  const searchValue = [getSearchText(item.label), ...(item.keywords ?? [])]
+  const searchValue = [getSearchText(item.title), ...(item.keywords ?? [])]
     .join(" ")
     .toLocaleLowerCase();
 
@@ -97,6 +100,7 @@ export const Command = (props: CommandProps) => {
     depth = 0,
     padding = true,
     backdrop = true,
+    textOrientation = "vertical",
   } = props;
   const filteredGroups = items
     .map((group) => ({
@@ -168,7 +172,9 @@ export const Command = (props: CommandProps) => {
                         key={item.id}
                         className="dn-base-ui-command-item"
                         value={item}
-                        title={item.label}
+                        title={item.title}
+                        subtitle={item.subtitle}
+                        textOrientation={textOrientation}
                         childrenStart={
                           item.childrenStart !== undefined
                             ? item.childrenStart

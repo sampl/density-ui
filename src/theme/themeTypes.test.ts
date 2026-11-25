@@ -26,6 +26,11 @@ it("includes signed depth colors in the public theme contract", () => {
   expect(depth).not.toBe(removed);
 });
 
+it("requires the contained item background in the public theme contract", () => {
+  const item: DensityRequiredThemeVariableName = "--dn-color-item";
+  expect(item).toBe("--dn-color-item");
+});
+
 it("exposes palette hue inputs and excludes derived palette values", () => {
   const blue: DensityThemeVariableName = "--dn-color-blue";
   const purple: DensityThemeVariableName = "--dn-color-purple";

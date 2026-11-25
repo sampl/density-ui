@@ -150,7 +150,7 @@ export default function MapExplorerExample() {
           items={savedPlaces.map(([name, category, detail, status, color]) => ({
             id: name,
             title: name,
-            detail: `${category} · ${detail}`,
+            subtitle: `${category} · ${detail}`,
             childrenEnd: (
               <Badge color={color} emphasis="secondary" size="xs">
                 {status}
@@ -211,8 +211,8 @@ export default function MapExplorerExample() {
                 value="streets"
                 readOnly
                 items={[
-                  { value: "streets", label: "Street map" },
-                  { value: "satellite", label: "Satellite" },
+                  { value: "streets", title: "Street map" },
+                  { value: "satellite", title: "Satellite" },
                 ]}
               />
             </CanvasOverlay>
@@ -266,7 +266,7 @@ export default function MapExplorerExample() {
                 appearance="ghost"
                 emphasis="primary"
                 slider
-                sliderProps={{ showFill: false, value: 50 }}
+                sliderProps={{ value: 50 }}
               />
             </CanvasOverlay>
             <CanvasOverlay

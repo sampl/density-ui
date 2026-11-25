@@ -2,8 +2,8 @@ import { ContextMenu, View } from "density-ui/react";
 import { ContextMenuExampleTarget } from "./ContextMenuExampleTarget";
 
 const items = [
-  { id: "open", label: "Open" },
-  { id: "archive", label: "Archive" },
+  { id: "open", title: "Open" },
+  { id: "archive", title: "Archive" },
 ];
 
 export default function ContextMenuSizeExample() {

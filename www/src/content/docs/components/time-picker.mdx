@@ -1,0 +1,43 @@
+---
+title: TimePicker
+description: Select a time with the browser’s native time input.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import TimePickerExample from "@/components/examples/components/time-picker/TimePickerExample";
+import exampleCode from "@/components/examples/components/time-picker/TimePickerExample.tsx?raw";
+import TimePickerAppearanceExample from "@/components/examples/components/time-picker/TimePickerAppearanceExample";
+import appearanceCode from "@/components/examples/components/time-picker/TimePickerAppearanceExample.tsx?raw";
+
+# TimePicker
+
+TimePicker uses the browser’s time chooser and localized display. The controlled value is a 24-hour `HH:mm` string; clearing the field reports an empty string. Values have no date or time zone.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
+  <TimePickerExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={exampleCode} />
+
+Set `min` and `max` to time strings and `step` to seconds. This example uses 15-minute steps. Use `step={1}` for seconds; the browser controls how those segments appear.
+
+## Appearance and fields
+
+TimePicker shares [Input’s appearance and emphasis](/docs/components/input/#appearance-and-emphasis), shared Density sizes, and `childrenStart` and `childrenEnd` add-ons. Use `label`, `hint`, `errorMessage`, and `fieldOrientation` for the same field treatment as Input. Native `required`, `disabled`, `readOnly`, and form association remain available.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
+  <TimePickerAppearanceExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={appearanceCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="TimePicker" />
+</Fragment>
+</DocsTabs>

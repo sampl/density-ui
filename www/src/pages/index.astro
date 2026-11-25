@@ -28,7 +28,7 @@ const homepageExamples = examples
 >
   <main>
     <Section as="div" width="wide">
-      <Hero heading="The AI-native design system for data-heavy UI" waitlistFirst />
+      <Hero heading="Build data-heavy UI—without the AI slop" waitlistFirst />
       <div class="homepage-showcase">
         <TryMeArrow label="see it in action" />
         <div
@@ -111,6 +111,11 @@ const homepageExamples = examples
 
   main > :global(.homepage-feature) {
     overflow-x: clip;
+  }
+
+  main > :global(.homepage-feature .www-heading-display),
+  main :global(.marketing-heading-centered) {
+    font-size: var(--text-size-heading-lg);
   }
 
   main > :global(.homepage-feature-metrics .feature-image) {

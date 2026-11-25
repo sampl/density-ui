@@ -233,6 +233,17 @@ test("market news shows recent headlines without controls and a fixed featured a
   const newsRegion = screen.getByRole("region", { name: "Market news" });
   const news = within(newsRegion);
   const table = news.getByRole("table");
+  expect(
+    table.closest(".dn-base-ui-table-wrapper")?.getAttribute("data-dn-radius"),
+  ).toBe("none");
+  for (const panel of [
+    table.closest(".dn-base-ui-table-wrapper")?.parentElement,
+    news.getByRole("article"),
+  ]) {
+    expect(panel?.getAttribute("data-dn-border")).toBe(
+      "block-start block-end inline-start inline-end",
+    );
+  }
   expect(table.hasAttribute("data-dn-row-hover")).toBe(true);
   const viewport = table.closest(".dn-base-ui-scroll-area-viewport");
   expect(viewport?.closest(".dn-base-ui-scroll-area-both")).toBeTruthy();

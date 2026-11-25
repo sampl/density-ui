@@ -2,6 +2,7 @@ import { type ReactNode } from "react";
 import type {
   DensityColor,
   DensityDepth,
+  DensityOrientation,
   DensitySize,
 } from "../../../core/index";
 import { Close } from "../Close/Close";
@@ -14,6 +15,7 @@ export type ToastDepth = DensityDepth;
 export type ToastProps = {
   title: ReactNode;
   subtitle?: ReactNode;
+  textOrientation?: DensityOrientation;
   childrenStart?: ReactNode;
   childrenEnd?: ReactNode;
   color?: ToastColor;
@@ -27,6 +29,7 @@ export type ToastProps = {
 export function Toast({
   title,
   subtitle,
+  textOrientation = "vertical",
   childrenStart,
   childrenEnd,
   color,
@@ -51,12 +54,25 @@ export function Toast({
       {childrenStart && (
         <div className="dn-base-ui-toast__start">{childrenStart}</div>
       )}
-      <div className="dn-base-ui-toast__content">
-        <div className="dn-base-ui-toast__title" data-dn-text-title>
+      <div
+        className="dn-base-ui-toast__content"
+        data-dn-title-pair=""
+        data-dn-orientation={textOrientation}
+      >
+        <div
+          className="dn-base-ui-toast__title"
+          data-dn-text-title
+          data-dn-title-pair-title=""
+        >
           {title}
         </div>
-        {subtitle && (
-          <div className="dn-base-ui-toast__subtitle">{subtitle}</div>
+        {subtitle != null && (
+          <div
+            className="dn-base-ui-toast__subtitle"
+            data-dn-title-pair-subtitle=""
+          >
+            {subtitle}
+          </div>
         )}
       </div>
       {childrenEnd && (

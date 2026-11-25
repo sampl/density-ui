@@ -8,12 +8,12 @@ export default function ListEndContentExample() {
       items={[
         {
           id: "release",
-          label: "Release notes",
+          title: "Release notes",
           childrenEnd: <MoreHorizontal aria-hidden="true" size={16} />,
         },
         {
           id: "roadmap",
-          label: "Project roadmap",
+          title: "Project roadmap",
           childrenEnd: <MoreHorizontal aria-hidden="true" size={16} />,
         },
       ]}

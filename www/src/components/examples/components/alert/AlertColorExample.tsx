@@ -32,9 +32,12 @@ export default function AlertColorExample() {
         >
           <span data-dn-size="xs">{color}</span>
           {emphases.map((emphasis) => (
-            <Alert color={color} emphasis={emphasis} key={emphasis}>
-              Status
-            </Alert>
+            <Alert
+              color={color}
+              emphasis={emphasis}
+              key={emphasis}
+              title={<>Status</>}
+            />
           ))}
         </View>
       ))}

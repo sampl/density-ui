@@ -12,6 +12,9 @@ import {
   Tabs,
   type TabsProps,
   NumberInput,
+  DatePicker,
+  TimePicker,
+  ColorPicker,
   RadioCards,
   type CheckboxCardsProps,
   type RadioCardsProps,
@@ -20,6 +23,7 @@ import {
   View,
   Zoom,
   type NumberInputProps,
+  type DatePickerProps,
 } from "density-ui/react";
 import getComponentDefaultProps, {
   cameraPreviewDefaultProps,
@@ -74,6 +78,7 @@ export function ComponentPreview({ id }: { id: string }) {
         const isHoverVisibility = variant.label === "hoverVisibility";
         const hasFramedTextInstances =
           id === "number-input" ||
+          ["date-picker", "time-picker", "color-picker"].includes(id) ||
           (id === "input" && variant.label === "Add-ons");
         const instanceWidth =
           variant.label === "subtitle"
@@ -156,15 +161,19 @@ export function ComponentPreview({ id }: { id: string }) {
                   key={value.label}
                   padding={false}
                   style={
-                    instanceWidth
-                      ? { minWidth: 0, width: `min(100%, ${instanceWidth})` }
-                      : hasFadeInstances
-                        ? fadePreviewStyle
-                        : hasWideInstances
-                          ? { flex: "1 1 100%", minWidth: 0 }
-                          : isButtonColorMatrix
-                            ? { minWidth: 0, width: "auto" }
-                            : { minWidth: "max-content", width: "auto" }
+                    ["date-picker", "time-picker", "color-picker"].includes(
+                      id,
+                    ) && value.props.fieldOrientation === "horizontal"
+                      ? { minWidth: 0, width: "min(100%, 22rem)" }
+                      : instanceWidth
+                        ? { minWidth: 0, width: `min(100%, ${instanceWidth})` }
+                        : hasFadeInstances
+                          ? fadePreviewStyle
+                          : hasWideInstances
+                            ? { flex: "1 1 100%", minWidth: 0 }
+                            : isButtonColorMatrix
+                              ? { minWidth: 0, width: "auto" }
+                              : { minWidth: "max-content", width: "auto" }
                   }
                 >
                   <Text
@@ -183,6 +192,14 @@ export function ComponentPreview({ id }: { id: string }) {
                     <TabsPreview {...value.props} />
                   ) : id === "zoom" && value.props.slider === true ? (
                     <ZoomSliderPreview {...value.props} />
+                  ) : id === "date-picker" ||
+                    id === "time-picker" ||
+                    id === "color-picker" ? (
+                    <PickerPreview
+                      id={id}
+                      {...getComponentDefaultProps(id, value.props)}
+                      {...value.props}
+                    />
                   ) : id === "number-input" ? (
                     <NumberInputPreview
                       {...getComponentDefaultProps(id, value.props)}
@@ -328,6 +345,31 @@ function TabsPreview(props: Record<string, unknown>) {
   return <Tabs {...tabsProps} value={value} onValueChange={setValue} />;
 }
 
+function PickerPreview({
+  id,
+  initialValue,
+  ...props
+}: Omit<DatePickerProps, "value" | "onValueChange"> & {
+  id: "date-picker" | "time-picker" | "color-picker";
+  initialValue?: string;
+}) {
+  const [value, setValue] = React.useState(
+    initialValue ??
+      (id === "date-picker"
+        ? "2026-11-25"
+        : id === "time-picker"
+          ? "09:30"
+          : "#336699"),
+  );
+  const Picker =
+    id === "date-picker"
+      ? DatePicker
+      : id === "time-picker"
+        ? TimePicker
+        : ColorPicker;
+  return <Picker {...props} value={value} onValueChange={setValue} />;
+}
+
 function NumberInputPreview({
   initialValue = 24.5,
   ...props
@@ -344,9 +386,8 @@ function ChoiceCardPreview({
 }: { radio: boolean } & Partial<CheckboxCardsProps & RadioCardsProps>) {
   const [checkedValues, setCheckedValues] = React.useState(["first"]);
   const [radioValue, setRadioValue] = React.useState<unknown>("first");
-  const items = selectionItems.map(({ label, ...item }) => ({
+  const items = selectionItems.map((item) => ({
     ...item,
-    title: label,
     subtitle: "Workspace option",
   }));
 
@@ -453,34 +494,36 @@ function CommandPreviewFixture({
       {...props}
       depth={depth}
       inputValue={inputValue}
-      items={[
-        {
-          id: "actions",
-          label: "Actions",
-          items: [
-            {
-              id: "open",
-              label: "Open project",
-              childrenStart: <span aria-hidden="true">↗</span>,
-              childrenEnd: "⌘O",
-              onSelect: () => {},
-            },
-            { id: "settings", label: "Settings", onSelect: () => {} },
-            {
-              id: "delete",
-              label: "Delete",
-              color: "destructive",
-              onSelect: () => {},
-            },
-            {
-              id: "unavailable",
-              label: "Unavailable",
-              disabled: true,
-              onSelect: () => {},
-            },
-          ],
-        },
-      ]}
+      items={
+        props.items ?? [
+          {
+            id: "actions",
+            label: "Actions",
+            items: [
+              {
+                id: "open",
+                title: "Open project",
+                childrenStart: <span aria-hidden="true">↗</span>,
+                childrenEnd: "⌘O",
+                onSelect: () => {},
+              },
+              { id: "settings", title: "Settings", onSelect: () => {} },
+              {
+                id: "delete",
+                title: "Delete",
+                color: "destructive",
+                onSelect: () => {},
+              },
+              {
+                id: "unavailable",
+                title: "Unavailable",
+                disabled: true,
+                onSelect: () => {},
+              },
+            ],
+          },
+        ]
+      }
       onInputValueChange={setInputValue}
       onOpenChange={setOpen}
       open={open}

@@ -19,11 +19,8 @@
 
 .dn-base-ui-heading-title {
   color: inherit;
-  font-family: var(--dn-font-family);
-  font-size: var(--dn-size-current-font);
-  line-height: var(--dn-size-current-line);
   font-weight: 500;
-  margin: 0 0 0.125rem;
+  margin: 0;
 }
 
 .dn-base-ui-heading-title > :where(h1, h2, h3, h4, h5, h6),
@@ -36,9 +33,7 @@
 
 .dn-base-ui-heading-subtitle {
   color: var(--dn-color-text-step-down);
-  font-size: var(--dn-size-step-down-font);
-  line-height: var(--dn-size-step-down-line);
-  margin: 0 0 0.125rem;
+  margin: 0;
 }
 
 :where([data-dn-debug-mode]) .dn-base-ui-heading-subtitle {

@@ -11,8 +11,8 @@ export default function SelectPlaceholderExample() {
   return (
     <Select
       items={[
-        { value: "daily", label: "Daily" },
-        { value: "weekly", label: "Weekly" },
+        { value: "daily", title: "Daily" },
+        { value: "weekly", title: "Weekly" },
       ]}
       onValueChange={updateValue}
       placeholder="Choose cadence"

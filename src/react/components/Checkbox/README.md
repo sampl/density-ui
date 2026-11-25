@@ -6,10 +6,10 @@ Independent multi-select choices.
 
 ## Implementation details
 
-- Optional subtitles wrap below the main text and use the same smaller, lower-contrast styling as List subtitles. The entire text remains clickable.
+- Titles and optional subtitles use the Core title pair. Text stacks vertically by default with compact line heights and a 1px gap; `textOrientation="horizontal"` aligns it side by side on the baseline. Supporting text wraps at a smaller size and lower contrast. The entire text remains clickable.
 
-- Checkbox uses private control anatomy styles; its low-contrast filled control keeps a stable size while the selected checkmark can overflow it, and keyboard focus adds a focus ring.
+- Checkbox uses private control anatomy styles; its control uses the theme item fill in unchecked, checked, and indeterminate states, keeps a stable size, and allows the selected checkmark to overflow it, and keyboard focus adds a focus ring.
 - Visual debug mode outlines the checkbox box and colors its checkmark and inline label red.
-- `label` is the outer field label, and `children` is inline clickable control text.
+- `title` is inline clickable control text; `label` remains the separate outer field label. Icon-only checkboxes can omit the title and supply an accessible name.
 
 - Indeterminate checkboxes expose the mixed state and show a dash for partial selections.

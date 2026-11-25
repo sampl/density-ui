@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Combobox } from "density-ui/react";
 
 const projects = [
-  { value: "Apollo", label: "Apollo" },
-  { value: "Beacon", label: "Beacon" },
-  { value: "Nimbus", label: "Nimbus" },
+  { value: "Apollo", title: "Apollo" },
+  { value: "Beacon", title: "Beacon" },
+  { value: "Nimbus", title: "Nimbus" },
 ];
 
 export default function ComboboxExample() {

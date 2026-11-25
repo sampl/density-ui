@@ -52,6 +52,21 @@ const formExamples: Record<
     hint: "Use a short, recognizable name.",
     error: "A project with this name already exists.",
   },
+  "date-picker": {
+    label: "Delivery date",
+    hint: "Choose a calendar date.",
+    error: "Choose a date in November.",
+  },
+  "time-picker": {
+    label: "Start time",
+    hint: "Choose a local time.",
+    error: "Choose a time during office hours.",
+  },
+  "color-picker": {
+    label: "Brand color",
+    hint: "Choose a swatch or enter a hex color.",
+    error: "Enter a valid hex color.",
+  },
   "number-input": {
     label: "Width",
     hint: "Enter a width in pixels.",
@@ -125,9 +140,12 @@ function DismissalExample({
 
   if (kind === "alert")
     return (
-      <Alert dismissable open={open} onOpenChange={setOpen}>
-        Your session expires soon.
-      </Alert>
+      <Alert
+        dismissable
+        open={open}
+        onOpenChange={setOpen}
+        title={<>Your session expires soon.</>}
+      />
     );
   if (kind === "toast")
     return (
@@ -372,6 +390,23 @@ export function getComponentPreviewScenarios(
           showValue: true,
         }),
       );
+      break;
+    case "date-picker":
+    case "time-picker":
+    case "color-picker":
+      rows.push({
+        label: "Editable selection",
+        values: [
+          {
+            label: "With add-ons",
+            props: {
+              childrenStart: "Value",
+              childrenEnd: id === "color-picker" ? "Hex" : "Local",
+            },
+          },
+        ],
+        demonstrates: ["value", "onValueChange"],
+      });
       break;
     case "number-input":
       rows.push({

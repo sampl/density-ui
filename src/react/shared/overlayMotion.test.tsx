@@ -31,12 +31,12 @@ describe("overlay motion", () => {
   it.each([
     [
       "Select",
-      <Select open items={[{ value: "one", label: "One" }]} />,
+      <Select open items={[{ value: "one", title: "One" }]} />,
       ".dn-base-ui-select-popup",
     ],
     [
       "Combobox",
-      <Combobox open items={[{ value: "one", label: "One" }]} />,
+      <Combobox open items={[{ value: "one", title: "One" }]} />,
       ".dn-base-ui-combobox-popup",
     ],
     [
@@ -109,8 +109,8 @@ describe("overlay motion", () => {
       <Combobox
         open
         items={[
-          { value: "apple", label: "Apple" },
-          { value: "banana", label: "Banana" },
+          { value: "apple", title: "Apple" },
+          { value: "banana", title: "Banana" },
         ]}
       />,
     );
@@ -273,8 +273,8 @@ describe("overlay motion", () => {
           {
             type: "submenu",
             id: "more",
-            label: "More",
-            items: [{ id: "copy", label: "Copy" }],
+            title: "More",
+            items: [{ id: "copy", title: "Copy" }],
           },
         ]}
       />,

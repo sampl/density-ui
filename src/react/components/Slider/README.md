@@ -8,7 +8,8 @@ Choosing a numeric value from a range.
 
 - Slider uses private control anatomy styles, with a visible full-span rail and centered thumb.
 - Set `showFill={false}` to hide the active fill while keeping the rail and thumb visible.
-- Omit emphasis or choose primary to keep the accent thumb and fill. Secondary uses the secondary control background; tertiary uses the strong border color. The neutral rail, visible focus ring, and disabled colors stay consistent across tiers.
+- Slider shares its color recipe with Progress, meters, and Spinner: an item-colored rail and matching foreground colors for the thumb and fill.
+- Emphasis follows the surrounding scope unless set explicitly and defaults to primary without a scope. Secondary and tertiary use their matching foreground tiers. Focus and disabled treatments stay consistent across tiers.
 - It defaults to a horizontal rail.
 - Set `orientation="vertical"` to render a tall, narrow control that fills its available height.
 - Give the slider or its containing layout a definite height when using the vertical orientation.

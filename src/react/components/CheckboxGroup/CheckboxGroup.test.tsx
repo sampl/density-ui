@@ -11,7 +11,7 @@ import {
 } from "../../index";
 import { densityItems } from "../../test/componentFixtures";
 
-const densityCardItems = densityItems.map(({ label, ...item }) => ({
+const densityChoiceItems = densityItems.map(({ label, ...item }) => ({
   ...item,
   title: label,
 }));
@@ -31,11 +31,13 @@ describe("CheckboxGroup", () => {
     try {
       render(
         <>
-          <Checkbox label="Horizontal field" fieldOrientation="horizontal">
-            Control label
-          </Checkbox>
-          <CheckboxCards items={densityCardItems} value={["compact"]} />
-          <RadioCards items={densityCardItems} value="compact" />
+          <Checkbox
+            label="Horizontal field"
+            fieldOrientation="horizontal"
+            title="Control label"
+          />
+          <CheckboxCards items={densityChoiceItems} value={["compact"]} />
+          <RadioCards items={densityChoiceItems} value="compact" />
         </>,
       );
 
@@ -76,7 +78,7 @@ describe("CheckboxGroup", () => {
       <CheckboxGroup
         aria-label="Selectable phases"
         size="lg"
-        items={densityItems}
+        items={densityChoiceItems}
         value={["compact"]}
       />,
     );
@@ -100,7 +102,7 @@ describe("CheckboxGroup", () => {
     render(
       <CheckboxCards
         aria-label="Selectable phases"
-        items={densityCardItems}
+        items={densityChoiceItems}
         value={["disabled"]}
         onValueChange={onValueChange}
       />,
@@ -131,10 +133,10 @@ describe("CheckboxGroup", () => {
       <>
         <CheckboxGroup aria-label="Selectable phases">
           <div>
-            <Checkbox value="compact">Compact</Checkbox>
+            <Checkbox value="compact" title="Compact" />
           </div>
         </CheckboxGroup>
-        <Checkbox>Independent</Checkbox>
+        <Checkbox title="Independent" />
       </>,
     );
 

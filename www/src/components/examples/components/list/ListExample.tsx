@@ -8,19 +8,19 @@ export default function ListExample() {
         {
           id: "button",
           kind: "link",
-          label: "Button",
+          title: "Button",
           href: "/docs/components/button/",
         },
         {
           id: "select",
           kind: "link",
-          label: "Select",
+          title: "Select",
           href: "/docs/components/select/",
         },
         {
           id: "tree",
           kind: "link",
-          label: "Tree",
+          title: "Tree",
           href: "/docs/components/tree/",
         },
       ]}

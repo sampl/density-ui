@@ -2,8 +2,8 @@ import { useState, type ComponentProps } from "react";
 import { Select, View } from "density-ui/react";
 
 const items = [
-  { value: "daily", label: "Daily" },
-  { value: "weekly", label: "Weekly" },
+  { value: "daily", title: "Daily" },
+  { value: "weekly", title: "Weekly" },
 ];
 
 function SizeSelect({ size }: { size: ComponentProps<typeof Select>["size"] }) {

@@ -30,6 +30,10 @@ DropdownMenu, ContextMenu, and Command share compact row styling and `childrenSt
 
 <DocsTabs>
 <Fragment slot="documentation">
+## Text orientation
+
+Items take a `title` and optional `subtitle`. Text pairs use a compact vertical stack by default. Set `textOrientation="horizontal"` to align the title and subtitle on their baselines. Caller-owned triggers and group headings keep their existing presentation.
+
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ContextMenuExample client:load />
 </InteractiveExampleWrapper>

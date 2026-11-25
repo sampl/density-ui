@@ -1,6 +1,6 @@
 import { Button, DropdownMenu, View } from "density-ui/react";
 
-const items = [{ id: "open", label: "Open details" }];
+const items = [{ id: "open", title: "Open details" }];
 
 export default function DropdownMenuOffsetsExample() {
   return (

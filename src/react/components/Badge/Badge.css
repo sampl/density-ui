@@ -1,6 +1,6 @@
 .dn-base-ui-badge {
   align-items: center;
-  background: var(--dn-color-surface-hover);
+  background: var(--dn-color-item);
   border: 1px solid transparent;
   box-sizing: border-box;
   color: var(--dn-color-text-secondary);
@@ -51,7 +51,7 @@
     in srgb,
     var(--dn-color-clickable-primary-normal-background)
       var(--dn-emphasis-primary-strength, 0%),
-    var(--dn-color-surface-hover)
+    var(--dn-color-item)
   );
   color: color-mix(
     in srgb,

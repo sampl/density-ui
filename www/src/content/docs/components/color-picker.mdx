@@ -1,0 +1,43 @@
+---
+title: ColorPicker
+description: Choose a color from a native swatch picker or adjoining hex text field.
+---
+
+import ComponentApiTable from "../../../components/docs/ComponentApiTable.astro";
+import DocsTabs from "../../../components/docs/DocsTabs.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ColorPickerExample from "@/components/examples/components/color-picker/ColorPickerExample";
+import exampleCode from "@/components/examples/components/color-picker/ColorPickerExample.tsx?raw";
+import ColorPickerAppearanceExample from "@/components/examples/components/color-picker/ColorPickerAppearanceExample";
+import appearanceCode from "@/components/examples/components/color-picker/ColorPickerAppearanceExample.tsx?raw";
+
+# ColorPicker
+
+ColorPicker combines the browser’s color chooser with a hex text field. Accept three-digit hex such as `#abc` or six-digit hex such as `#aabbcc`; `onValueChange` reports lowercase six-digit hex.
+
+<DocsTabs>
+<Fragment slot="documentation">
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
+  <ColorPickerExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={exampleCode} />
+
+Incomplete or invalid text stays editable without changing the selected color. On blur, the field restores the last valid color and normalizes valid text. Named colors, RGB functions, and alpha values are unsupported. The form submits one canonical hex value.
+
+## Appearance and fields
+
+ColorPicker shares [Input’s appearance and emphasis](/docs/components/input/#appearance-and-emphasis), shared Density sizes, and `childrenStart` and `childrenEnd` add-ons. Use `label`, `hint`, `errorMessage`, and `fieldOrientation` for the same field treatment as Input. Native `required`, `disabled`, `readOnly`, and form association remain available.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
+  <ColorPickerAppearanceExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={appearanceCode} />
+
+</Fragment>
+<Fragment slot="api">
+  <ComponentApiTable component="ColorPicker" />
+</Fragment>
+</DocsTabs>

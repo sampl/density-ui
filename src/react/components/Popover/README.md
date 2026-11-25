@@ -12,3 +12,9 @@ Anchored overlay content.
 - Set `depth` to choose a Density surface from `-2` to `2` for the popup and its arrow.
 - Visual debug mode colors the popup outline and text red.
 - Set `dismissable` to add a Close x without changing its existing close action.
+
+## TODO
+
+### Maybe
+
+- Expose `textOrientation` for the embedded Heading title and subtitle, keeping vertical text as the default.

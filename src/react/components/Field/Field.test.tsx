@@ -484,9 +484,11 @@ describe("field labels and hints", () => {
           value="compact"
           onValueChange={() => {}}
         />
-        <Checkbox label="Archive setting" checked={false}>
-          Include archived projects
-        </Checkbox>
+        <Checkbox
+          label="Archive setting"
+          checked={false}
+          title={<>Include archived projects</>}
+        />
         <RadioGroup
           label="Default density"
           items={densityItems}

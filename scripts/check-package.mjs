@@ -126,6 +126,19 @@ export async function checkPackage(directory = ".") {
     !react.includes("component-api"),
     "Metadata must not be imported by components",
   );
+  const coreCss = await readFile(path.join(directory, "dist/core.css"), "utf8");
+  const reactCss = await readFile(
+    path.join(directory, "dist/react.css"),
+    "utf8",
+  );
+  assert(
+    coreCss.includes(":where([data-dn-title-pair])"),
+    "Title pairs must ship in Core CSS",
+  );
+  assert(
+    !reactCss.includes(":where([data-dn-title-pair])"),
+    "React CSS must not duplicate the Core title-pair primitive",
+  );
   const core = await readFile(
     path.join(directory, "dist/core/index.js"),
     "utf8",

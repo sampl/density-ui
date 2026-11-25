@@ -15,6 +15,10 @@
   cursor: pointer;
 }
 
+html:not([data-site-color-mode="dark"]) .docs-search-palette__trigger {
+  background: var(--surface-muted);
+}
+
 .docs-search-palette__trigger svg {
   flex: none;
 }

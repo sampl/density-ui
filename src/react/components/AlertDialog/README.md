@@ -15,3 +15,9 @@ Modal confirmation dialogs for consequential actions.
 - Visual debug mode colors the popup outline and text red.
 - Set `dismissable` to add a Close x.
 - `actions` use the shared `FormAction` model. Set `color` to `destructive`, `warning`, or `success` when needed.
+
+## TODO
+
+### Maybe
+
+- Expose `textOrientation` for the embedded Heading title and subtitle, keeping vertical text as the default.

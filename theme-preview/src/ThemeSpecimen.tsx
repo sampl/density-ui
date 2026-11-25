@@ -141,9 +141,8 @@ export function ThemeSpecimen(
                 checked={notifications}
                 onCheckedChange={setNotifications}
                 subtitle="Get a summary when something changes."
-              >
-                Weekly updates
-              </Checkbox>
+                title={<>Weekly updates</>}
+              />
               <Separator />
               <View orientation="horizontal" gap="sm" wrap padding={false}>
                 <Button emphasis="primary">Save changes</Button>
@@ -190,9 +189,18 @@ export function ThemeSpecimen(
             />
 
             <View className="theme-specimen-pane" gap="sm" padding={false}>
-              <Alert color="success">All services are running normally.</Alert>
-              <Alert color="warning">Your next review is due tomorrow.</Alert>
-              <Alert color="destructive">One connection needs attention.</Alert>
+              <Alert
+                color="success"
+                title={<>All services are running normally.</>}
+              />
+              <Alert
+                color="warning"
+                title={<>Your next review is due tomorrow.</>}
+              />
+              <Alert
+                color="destructive"
+                title={<>One connection needs attention.</>}
+              />
             </View>
             <ResizeRail
               orientation="horizontal"

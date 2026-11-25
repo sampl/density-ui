@@ -41,6 +41,7 @@ export const RadioCards = React.forwardRef<
     gap,
     rows = 1,
     showIndicator = false,
+    textOrientation = "vertical",
     disabled,
     readOnly,
     required,
@@ -112,17 +113,24 @@ export const RadioCards = React.forwardRef<
             ) : null}
             {hasCustomContent ? (
               <div className="dn-base-ui-choice-card-content">{content}</div>
-            ) : subtitle != null ? (
-              <div className="dn-base-ui-choice-card-content dn-base-ui-choice-text">
-                <Text as="div" title>
+            ) : (
+              <div
+                className="dn-base-ui-choice-card-content dn-base-ui-choice-text"
+                data-dn-title-pair=""
+                data-dn-orientation={textOrientation}
+              >
+                <Text as="div" title data-dn-title-pair-title="">
                   {title}
                 </Text>
-                <div className="dn-base-ui-choice-subtitle">{subtitle}</div>
+                {subtitle != null ? (
+                  <div
+                    className="dn-base-ui-choice-subtitle"
+                    data-dn-title-pair-subtitle=""
+                  >
+                    {subtitle}
+                  </div>
+                ) : null}
               </div>
-            ) : (
-              <Text as="div" title className="dn-base-ui-choice-card-content">
-                {title}
-              </Text>
             )}
           </BaseRadio.Root>
         );

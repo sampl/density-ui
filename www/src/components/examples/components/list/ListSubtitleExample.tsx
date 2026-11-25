@@ -7,12 +7,12 @@ export default function ListSubtitleExample() {
       items={[
         {
           id: "release",
-          label: "Release notes",
+          title: "Release notes",
           subtitle: "Edited 12 minutes ago",
         },
         {
           id: "roadmap",
-          label: "Project roadmap",
+          title: "Project roadmap",
           subtitle: "Edited yesterday",
         },
       ]}

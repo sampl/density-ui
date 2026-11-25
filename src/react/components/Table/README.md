@@ -17,8 +17,10 @@ Structured tabular data.
 - Both tables support `onRowClick` for row activation. It makes native body rows focusable so Enter, Space, and clicks on ordinary row content invoke the callback. Nested controls, portaled actions, and DataTable selection keep their own interaction.
 - Use `onRowHover` to receive the row when the pointer enters and `undefined` when it leaves. Keyboard focus is independent. DataTable supplies the original record for both callbacks.
 - `dividers`, `zebra`, and `hover` are opt-in; zebra rows use a distinct theme fill chosen for their containing surface.
+- Row hover uses the shared translucent surface overlay, matching default List rows and Accordion headings while keeping the surrounding surface visible underneath.
 - Use the optional active-row callback to mark the item currently being viewed. The native row exposes its current state to assistive technology and uses a theme fill that stays visible through hover and zebra striping. Explicit semantic row and cell colors keep their priority.
 - `border` defaults to `"none"` and accepts `"border"` for the shared layout-safe outline.
+- `radius` defaults to `"sm"` with a border and `"none"` without a border. It accepts `"none"` and the shared `2xs`–`3xl` corner sizes; fully rounded corners are not supported. An explicit radius overrides the border-dependent default.
 - Visual debug mode colors table text and existing rules and outlines red.
 
 ## Data tables

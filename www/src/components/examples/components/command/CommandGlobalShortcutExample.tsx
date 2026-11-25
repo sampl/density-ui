@@ -4,7 +4,7 @@ import { Button, Command } from "density-ui/react";
 const commandGroups = [
   {
     id: "actions",
-    items: [{ id: "search", label: "Search", onSelect: () => {} }],
+    items: [{ id: "search", title: "Search", onSelect: () => {} }],
   },
 ];
 

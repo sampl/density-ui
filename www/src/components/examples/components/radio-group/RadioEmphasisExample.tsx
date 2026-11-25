@@ -1,6 +1,6 @@
 import { RadioGroup, View } from "density-ui/react";
 
-const items = [{ value: "on", label: "Enabled" }];
+const items = [{ value: "on", title: "Enabled" }];
 
 export default function RadioEmphasisExample() {
   return (

@@ -4,6 +4,7 @@ import type {
   DensityAppearance,
   DensityEmphasis,
   DensitySize,
+  DensityOrientation,
 } from "../../../core/index";
 import { Field, type FieldOrientation } from "../Field/Field";
 import { ChevronRight } from "../../shared/icons/ChevronRight";
@@ -18,7 +19,8 @@ export type SelectButtonSize = DensitySize;
 
 export type SelectItem = {
   value: string;
-  label: React.ReactNode;
+  title: React.ReactNode;
+  subtitle?: React.ReactNode;
   childrenStart?: React.ReactNode;
   disabled?: boolean;
 };
@@ -48,6 +50,7 @@ export type SelectProps = Omit<
   appearance?: DensityAppearance;
   emphasis?: SelectButtonEmphasis;
   size?: SelectButtonSize;
+  textOrientation?: DensityOrientation;
 };
 
 const defaultSelectIcon = (
@@ -87,6 +90,7 @@ export const Select = (props: SelectProps) => {
     appearance,
     emphasis,
     size,
+    textOrientation = "vertical",
     id,
     "aria-describedby": ariaDescribedBy,
     "aria-label": ariaLabel,
@@ -98,11 +102,12 @@ export const Select = (props: SelectProps) => {
     "items" in item ? item.items : [item],
   );
   const { itemToStringLabel, isItemEqualToValue = Object.is } = rootProps;
-  const valueItems = leafItems.map((item) =>
-    item.childrenStart == null || itemToStringLabel
-      ? item
-      : { ...item, label: renderSelectedLabel(item.label, item.childrenStart) },
-  );
+  const valueItems = leafItems.map((item) => ({
+    ...item,
+    label: itemToStringLabel
+      ? item.title
+      : renderSelectedLabel(item.title, item.childrenStart),
+  }));
   const valueContent =
     itemToStringLabel &&
     leafItems.some((item) => item.childrenStart != null) ? (
@@ -155,9 +160,11 @@ export const Select = (props: SelectProps) => {
           childrenStart={renderItemStart(item.childrenStart)}
           title={
             <BaseSelect.ItemText className="dn-base-ui-select-text">
-              {item.label}
+              {item.title}
             </BaseSelect.ItemText>
           }
+          subtitle={item.subtitle}
+          textOrientation={textOrientation}
           size={size}
         />
       )}
@@ -166,6 +173,7 @@ export const Select = (props: SelectProps) => {
   const trigger = (
     <ListRow
       as={BaseSelect.Trigger}
+      titlePair={false}
       id={id}
       aria-describedby={ariaDescribedBy}
       aria-label={ariaLabel}

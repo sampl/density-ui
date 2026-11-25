@@ -108,8 +108,10 @@ describe("Heading", () => {
     );
 
     expect(headingStyles).not.toContain("font: inherit");
-    expect(headingStyles).toMatch(
-      /\.dn-base-ui-heading-subtitle\s*\{[^}]*font-size: var\(--dn-size-step-down-font\);[^}]*line-height: var\(--dn-size-step-down-line\);/s,
+    const pairStyles = readFileSync("src/core/styles/title-pair.css", "utf8");
+    expect(pairStyles).toContain("font-size: var(--dn-size-step-down-font)");
+    expect(pairStyles).toContain(
+      "line-height: var(--dn-size-current-title-line)",
     );
     expect(headingStyles).toContain("font-weight: 500");
     expect(headingStyles).toContain(

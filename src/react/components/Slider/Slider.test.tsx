@@ -43,13 +43,12 @@ it.each([
       "./src/react/components/Slider/Slider.css",
       "utf8",
     )
-      .replaceAll("var(--dn-color-accent)", "rgb(10, 20, 30)")
-      .replaceAll(
-        "var(--dn-color-clickable-secondary-normal-background)",
-        "rgb(40, 50, 60)",
+      .replace(
+        /var\(\s*--dn-color-current-foreground,\s*var\(--dn-color-text-current,\s*var\(--dn-color-text\)\)\s*\)/g,
+        color,
       )
       .replaceAll("var(--dn-color-border-strong)", "rgb(70, 80, 90)")
-      .replaceAll("var(--dn-color-surface-active)", "rgb(100, 110, 120)")
+      .replaceAll("var(--dn-color-item)", "rgb(100, 110, 120)")
       .replaceAll("var(--dn-color-focus)", "rgb(130, 140, 150)")
       .replaceAll("var(--dn-color-focus-shadow)", "rgb(160, 170, 180)")
       .replaceAll("var(--dn-color-debug)", "rgb(190, 200, 210)")
@@ -151,26 +150,29 @@ describe("Slider", () => {
     ).toBe("vertical");
   });
 
-  it("keeps the rail, thumb, and value when the fill is hidden", () => {
-    render(
-      <Slider
-        label="Zoom"
-        orientation="vertical"
-        showFill={false}
-        emphasis="tertiary"
-        value={50}
-        onValueChange={() => {}}
-      />,
-    );
+  it.each(["horizontal", "vertical"] as const)(
+    "keeps the %s rail, thumb, and value when the fill is hidden",
+    (orientation) => {
+      render(
+        <Slider
+          label="Zoom"
+          orientation={orientation}
+          showFill={false}
+          emphasis="tertiary"
+          value={50}
+          onValueChange={() => {}}
+        />,
+      );
 
-    const slider = screen.getByRole("slider", { name: "Zoom" });
-    const root = slider.closest(".dn-base-ui-slider");
+      const slider = screen.getByRole("slider", { name: "Zoom" });
+      const root = slider.closest(".dn-base-ui-slider");
 
-    expect(slider.getAttribute("value")).toBe("50");
-    expect(root?.querySelector(".dn-base-ui-slider-track")).toBeTruthy();
-    expect(root?.querySelector(".dn-base-ui-slider-thumb")).toBeTruthy();
-    expect(root?.querySelector(".dn-base-ui-slider-indicator")).toBeNull();
-  });
+      expect(slider.getAttribute("value")).toBe("50");
+      expect(root?.querySelector(".dn-base-ui-slider-track")).toBeTruthy();
+      expect(root?.querySelector(".dn-base-ui-slider-thumb")).toBeTruthy();
+      expect(root?.querySelector(".dn-base-ui-slider-indicator")).toBeNull();
+    },
+  );
 });
 
 it("keeps the thumb visible above a contrasting rail", () => {
@@ -182,7 +184,7 @@ it("keeps the thumb visible above a contrasting rail", () => {
   expect(sliderStyles).toMatch(
     /\.dn-base-ui-slider-track\s*\{[^}]*overflow:\s*visible/s,
   );
-  expect(sliderStyles).toContain("background: var(--dn-color-surface-active)");
+  expect(sliderStyles).toContain("background: var(--dn-color-item)");
 });
 
 it("uses tall, narrow rail geometry for vertical sliders", () => {

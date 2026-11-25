@@ -4,6 +4,8 @@ Controlled status feedback and a fixed layout primitive for stacking toast items
 
 ## Implementation details
 
+- Title and optional subtitle use the shared Core title pair. `textOrientation` defaults to `vertical`; set it to `horizontal` for baseline-aligned text. Collection layout, slots, and interactive behavior remain separate.
+
 - Neutral Toasts retain primary title text and secondary subtitle text. Status Toasts use the same semantic foreground for both. Subtitles keep their smaller typography.
 
 - Title and subtitle fill the space between optional leading and trailing slots. Omitting a leading icon leaves no empty slot or extra gap, and trailing actions stay aligned to the edge.

@@ -28,7 +28,7 @@ import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
 # Checkbox
 
-Checkbox renders Base UI's checkbox root and indicator from one component.
+Checkbox renders Base UI's checkbox root and indicator from one component. The box uses the theme's item fill in every state, with an accent checkmark or dash for selected and partial selections. Grouped and card checkboxes share this styling.
 
 <DocsTabs>
 <Fragment slot="documentation">
@@ -39,6 +39,8 @@ Checkbox renders Base UI's checkbox root and indicator from one component.
 <CodeBlock code={checkboxExampleCode} />
 
 ## Subtitle
+
+Use `title` for clickable control text and `subtitle` for optional supporting text. The pair stacks vertically by default with compact line heights and a 1px gap. Set `textOrientation="horizontal"` to align the text side by side on its baseline. The separate `label` prop still describes the outer field.
 
 Pass `subtitle` below the main checkbox text. Subtitles wrap and use a smaller size and lower contrast, following List row styling.
 

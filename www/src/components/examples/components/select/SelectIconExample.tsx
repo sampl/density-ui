@@ -12,8 +12,8 @@ export default function SelectIconExample() {
     <Select
       icon="↓"
       items={[
-        { value: "daily", label: "Daily" },
-        { value: "weekly", label: "Weekly" },
+        { value: "daily", title: "Daily" },
+        { value: "weekly", title: "Weekly" },
       ]}
       onValueChange={updateValue}
       value={value}

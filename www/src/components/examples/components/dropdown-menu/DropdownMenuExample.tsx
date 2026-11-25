@@ -9,8 +9,8 @@ export default function DropdownMenuExample() {
       open={open}
       onOpenChange={setOpen}
       items={[
-        { id: "open", label: "Open details" },
-        { id: "duplicate", label: "Duplicate" },
+        { id: "open", title: "Open details" },
+        { id: "duplicate", title: "Duplicate" },
       ]}
     />
   );

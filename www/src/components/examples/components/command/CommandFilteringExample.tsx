@@ -5,8 +5,8 @@ const commandGroups = [
   {
     id: "workspace",
     items: [
-      { id: "projects", label: "Projects", onSelect: () => {} },
-      { id: "team", label: "Team", keywords: ["people"], onSelect: () => {} },
+      { id: "projects", title: "Projects", onSelect: () => {} },
+      { id: "team", title: "Team", keywords: ["people"], onSelect: () => {} },
     ],
   },
 ];

@@ -51,6 +51,7 @@ It is not the internal component-preview dashboard.
 - **Blog** (`/blog/`) contains draft and published long-form posts about dense user-interface design. The primary navigation links to Blog before Pricing.
 - **Installation** (`/docs/introduction/installation/`) walks users through downloading a verified GitHub Actions artifact, installing it, and checking their setup.
 - **Configuration** (`/docs/introduction/configuration/`) explains scoped Density CSS property customization, links to the complete theme reference, and covers explicit built-in theme loading and complete-theme validation.
+- Configuration documents the required neutral item fill for avatars, neutral badges, keyboard shortcuts, and default indicators, separately from container surfaces and depth.
 - Interactive documentation examples use one palette picker, grouped Light then Dark, with all 16 palettes. Acid has one dark palette and Redmond 95 has one light palette. Documentation previews start in Modern dark unless they supply an explicit palette. Each preview keeps its selection independently.
 - **Advanced** (`/docs/advanced/`, Beta) shows how to build custom components with the attribute API and documents Density CSS attributes for color, depth, border, radius, shadow, emphasis, size, typography, clickable and typable field states, and contextual reveal behavior.
 - **Components** (`/docs/components/`) lists built components alphabetically by display name, with compact, non-interactive previews that fit on mobile. The component index supplies membership, names, categories, aliases, and routes for the public catalog, as well as membership and names for the internal preview. Component docs provide card descriptions. The catalog uses the table-of-contents space for three cards per row on wide desktop screens.
@@ -77,6 +78,8 @@ It is not the internal component-preview dashboard.
 - List documents static rows, actions, links, keyboard navigation, and separate controls that can reveal on focus. The former ListItem docs URL redirects to List.
 - Badge docs compare leading, trailing, both, and no icons in one example, with a separate accessible icon-only example. The internal preview also shows these patterns. Slot icons scale with the badge; a single slot without main content becomes circular unless dismissal is enabled.
 - Avatar docs compare shared Density ring colors at a size that shows the gap between the avatar and the ring.
+- Avatar docs also show upper-left and lower-right corner content, including status dots and icons, plus company logo images.
+- DatePicker and TimePicker document native browser selection with controlled date and time strings, bounds, and shared field styling. ColorPicker documents native swatch selection, adjoining hex entry, normalization, and unfinished text drafts. Each picker compares appearance and emphasis.
 - Checkbox, CheckboxGroup, RadioGroup, CheckboxCards, and RadioCards document wrapping subtitles below the main option text with smaller, lower-contrast styling.
 - CheckboxCards and RadioCards document built-in titles and subtitles, custom content, optional indicators, row counts, gap, depth, size, and field wrappers. Their default indicators are hidden; the standard CheckboxGroup and RadioGroup pages link to these separate card components.
 - Card examples use mutually exclusive built-in title/subtitle and custom content modes. Custom content includes icons and supplies its own layout and text styling so it is visibly distinct from the built-in treatment. CheckboxCards custom content places large icons above the text.
@@ -115,7 +118,7 @@ It is not the internal component-preview dashboard.
 - Docs examples and individual example pages include a debug toggle and one grouped palette picker; the debug control turns Density CSS diagnostics on for the page, while theme selection affects only its preview.
 - Full-app example detail pages include an Inspect toggle that starts off. The circular loupe follows the pointer and shows a separately rendered, enlarged view of the example in its original state.
 - Cards, detail pages, and standard full-app embeds open in each example’s default palette. Election night opens in Density Modern Light and Trading terminal opens in Density Modern Dark. Website appearance settings leave the previews in their own themes. Detail page controls override the preview for the current visit.
-- The homepage theme slider shows the same IDE in Density Modern Dark on the left and Acid Dark on the right. It starts halfway across the frame and can be scrubbed with a pointer, touch, or keyboard. Both layers stay inert during comparison.
+- The homepage theme slider shows the same IDE in Density Modern Dark on the left and Acid Dark on the right. It starts halfway across the frame and can be scrubbed with a pointer, touch, or keyboard. The reveal, divider, and scrubber stop together 26px from either edge, keeping the scrubber and its focus ring inside the frame. Both layers stay inert during comparison.
 - The hero terminal and comparison scale down to a 720px rendered width. At narrower sizes the left edge stays visible and the right edge is clipped. Other example previews continue to fit their containers.
 - The theme gallery previews any public example and opens with Trading terminal by default. Theme and example selections are shareable in the URL. Hovering over a theme previews it temporarily. Clicking a theme selects it.
 - A caption below the preview opens the displayed theme's CSS source on GitHub in a new tab.
@@ -164,6 +167,7 @@ Indicators provide decorative dot or swatch markers for compact status UI. Legen
 
 - Component examples should keep default form controls minimal, use clear interaction targets for context menus, and separate alternative orientations or variations vertically.
 - Progress demos use partial determinate values with a single indeterminate example; depth surfaces provide both background and readable default text color.
+- Progress, Slider, both meters, and Spinner share item-colored tracks and foreground emphasis for active fills, arcs, and slider thumbs. Emphasis follows its surrounding scope and defaults to primary; explicit meter colors remain intact.
 - MeterLinear and MeterRadial document measurements separately from task Progress. Examples cover horizontal and vertical bars, equal blocks, rings and partial arcs, optional value text, and overflow. Radial examples use Stat for custom numeric center content and a vertical Legend for stacked quantities. Scalar color examples use the theme’s chart palette. Stacked sections have small visual gaps. Partial arcs use a sweep angle and a symmetric bottom opening. Callers connect legends as accessible descriptions; neither meter generates a legend.
 - Chart demos use deterministic generated data, with generators kept beside their examples so the data remains reproducible.
 - Heatmap documentation uses a seven-row study grid for the default, color, and size examples and one row for the spark example. Both use fourteen columns.
@@ -229,7 +233,7 @@ Keep the React SSR guardrails in `astro.config.mjs`:
 - `src/styles/tokens.css` owns site variables, `src/styles/reset.css` owns minimal browser-wide defaults, and `src/styles/classes.css` owns reusable website classes.
 - Reusable global classes use the `www-` prefix.
 - Bare element typography should stay out of global CSS; use explicit heading, body, or local scoped classes instead.
-- Website headings use locally hosted DINish. Body text uses the Inter and system font stack. The heading and body families use separate tokens. [DINish v4.007](https://github.com/playbeing/dinish/releases/tag/v4.007)
+- Website headings and body text use the Inter and system font stack through separate tokens. Only the logo uses locally hosted [DINish v4.007](https://github.com/playbeing/dinish/releases/tag/v4.007).
 - Article typography uses native CSS `@scope`, ending at shared preview boundaries. Browsers must support `@scope`; there is no legacy fallback.
 
 Visual inspiration:

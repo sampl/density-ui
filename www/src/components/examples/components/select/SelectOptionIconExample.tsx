@@ -11,10 +11,10 @@ export default function SelectOptionIconExample() {
       items={[
         {
           value: "folder",
-          label: "Folder",
+          title: "Folder",
           childrenStart: <Folder size={16} />,
         },
-        { value: "file", label: "File", childrenStart: <File size={16} /> },
+        { value: "file", title: "File", childrenStart: <File size={16} /> },
       ]}
       value={value}
       onValueChange={(nextValue) => {

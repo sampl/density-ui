@@ -34,8 +34,14 @@ const { label } = Astro.props;
 
 <style>
   .comparison-slider {
-    --comparison-position: 50%;
     --comparison-handle-radius: 22px;
+    --comparison-edge-inset: calc(var(--comparison-handle-radius) + 4px);
+    /* Keep the reveal and divider attached to the handle, including at the edges. */
+    --comparison-position: clamp(
+      var(--comparison-edge-inset),
+      var(--comparison-requested-position, 50%),
+      calc(100% - var(--comparison-edge-inset))
+    );
     --comparison-outline: var(--text);
     position: relative;
     isolation: isolate;
@@ -70,11 +76,8 @@ const { label } = Astro.props;
   .comparison-handle {
     position: absolute;
     top: 50%;
-    left: clamp(
-      var(--comparison-handle-radius),
-      var(--comparison-position),
-      100% - var(--comparison-handle-radius)
-    );
+    left: var(--comparison-position);
+    box-sizing: border-box;
     display: grid;
     place-items: center;
     width: calc(2 * var(--comparison-handle-radius));

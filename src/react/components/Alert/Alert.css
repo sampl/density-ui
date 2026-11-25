@@ -15,9 +15,17 @@
 }
 
 .dn-base-ui-alert[data-dn-color] {
+  --dn-color-text-step-down: var(--dn-color-current-surface-foreground);
   background: var(--dn-color-current-surface-background);
   color: var(--dn-color-current-surface-foreground);
   outline: 1px solid var(--dn-color-current-surface-border);
+}
+
+.dn-base-ui-alert:has(> .dn-base-ui-alert__dismiss) {
+  /* Reserve a control target and gap so both content slots clear Close. */
+  padding-right: calc(
+    var(--dn-size-current-height) + var(--dn-size-current-gap)
+  );
 }
 
 :where([data-dn-debug-mode]) .dn-base-ui-alert {

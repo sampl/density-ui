@@ -6,6 +6,8 @@ Section, panel, and chart headings.
 
 ## Implementation details
 
+- Title and optional subtitle use the shared Core title pair. `textOrientation` defaults to `vertical`; set it to `horizontal` for baseline-aligned text. Collection layout, slots, and interactive behavior remain separate.
+
 - Subtitle text is one neutral contrast step below the title: primary to secondary, secondary to tertiary, and tertiary stays tertiary. Explicit emphasis establishes a new context; omitted emphasis inherits the nearest context.
 - Standalone SVG icons that follow the text color use the same contrast step as the subtitle in either slot.
 - Visual debug mode colors subtitle text with the debug foreground.

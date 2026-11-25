@@ -6,10 +6,10 @@ export default function ContextMenuColorExample() {
     <ContextMenu
       trigger={<ContextMenuExampleTarget />}
       items={[
-        { id: "approve", label: "Approve", color: "success" },
-        { id: "flag", label: "Flag for review", color: "warning" },
+        { id: "approve", title: "Approve", color: "success" },
+        { id: "flag", title: "Flag for review", color: "warning" },
         { id: "separator", type: "separator" },
-        { id: "delete", label: "Delete", color: "destructive" },
+        { id: "delete", title: "Delete", color: "destructive" },
       ]}
     />
   );

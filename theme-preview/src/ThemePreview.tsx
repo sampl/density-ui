@@ -23,7 +23,7 @@ const themeOptions = (["light", "dark"] as const).map((colorMode) => ({
   label: colorMode === "light" ? "Light" : "Dark",
   items: densityThemes
     .filter((theme) => theme.colorMode === colorMode)
-    .map(({ id, name }) => ({ value: id, label: name })),
+    .map(({ id, name }) => ({ value: id, title: name })),
 }));
 
 const minimumSidebarWidth = 160;
@@ -202,9 +202,11 @@ export function ThemePreview() {
                 setSelectedTheme(selected);
               }}
             />
-            <Checkbox checked={isDebugMode} onCheckedChange={setIsDebugMode}>
-              Debug
-            </Checkbox>
+            <Checkbox
+              checked={isDebugMode}
+              onCheckedChange={setIsDebugMode}
+              title={<>Debug</>}
+            />
           </View>
         </View>
       </header>

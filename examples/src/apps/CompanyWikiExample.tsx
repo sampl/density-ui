@@ -48,7 +48,7 @@ const principlesEmoji = "🧭";
 const directoryEmoji = "📇";
 const roadmapEmoji = "🗺️";
 const incidentEmoji = "🚨";
-const handbookOptions = [{ value: "company", label: "Acme" }];
+const handbookOptions = [{ value: "company", title: "Acme" }];
 
 function wikiIcon(emoji: string) {
   return (
@@ -266,22 +266,22 @@ export default function CompanyWikiExample() {
                   items={[
                     {
                       id: "principles",
-                      label: "Operating principles",
+                      title: "Operating principles",
                       childrenStart: wikiIcon(principlesEmoji),
                     },
                     {
                       id: "directory",
-                      label: "Team directory",
+                      title: "Team directory",
                       childrenStart: wikiIcon(directoryEmoji),
                     },
                     {
                       id: "roadmap",
-                      label: "Product roadmap",
+                      title: "Product roadmap",
                       childrenStart: wikiIcon(roadmapEmoji),
                     },
                     {
                       id: "incident-response",
-                      label: "Incident response",
+                      title: "Incident response",
                       childrenStart: wikiIcon(incidentEmoji),
                     },
                   ]}

@@ -4,7 +4,7 @@ import { GitBranch, Mic, Plus } from "lucide-react";
 const branchItems = [
   {
     value: "main",
-    label: (
+    title: (
       <span
         style={{ alignItems: "center", display: "inline-flex", gap: "0.25rem" }}
       >
@@ -15,7 +15,7 @@ const branchItems = [
   },
   {
     value: "alpha",
-    label: (
+    title: (
       <span
         style={{ alignItems: "center", display: "inline-flex", gap: "0.25rem" }}
       >
@@ -26,7 +26,7 @@ const branchItems = [
   },
   {
     value: "docs",
-    label: (
+    title: (
       <span
         style={{ alignItems: "center", display: "inline-flex", gap: "0.25rem" }}
       >
@@ -69,9 +69,9 @@ export default function ChatInputExample() {
               aria-label="Model"
               defaultValue="sonnet"
               items={[
-                { value: "sonnet", label: "Sonnet" },
-                { value: "opus", label: "Opus" },
-                { value: "haiku", label: "Haiku" },
+                { value: "sonnet", title: "Sonnet" },
+                { value: "opus", title: "Opus" },
+                { value: "haiku", title: "Haiku" },
               ]}
               size="sm"
             />

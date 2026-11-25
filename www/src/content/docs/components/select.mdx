@@ -36,6 +36,10 @@ Select renders Base UI's select primitives from one `items` prop and uses the sh
 
 <DocsTabs>
 <Fragment slot="documentation">
+## Text orientation
+
+Items take a `title` and optional `subtitle`. Text pairs use a compact vertical stack by default. Set `textOrientation="horizontal"` to align the title and subtitle on their baselines. This changes popup items only; the closed Select shows only the selected title.
+
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <SelectExample client:load />
 </InteractiveExampleWrapper>
@@ -71,7 +75,7 @@ Select renders Base UI's select primitives from one `items` prop and uses the sh
 
 ## Option icons
 
-Set `childrenStart` on an item to show a decorative icon before its label in the popup and in the selected value. Use the label for the option’s name. Use the Select’s own `childrenStart` for an icon that stays in the trigger as the value changes.
+Set `childrenStart` on an item to show a decorative icon before its title in the popup and in the selected value. Use the title for the option’s name. Use the Select’s own `childrenStart` for an icon that stays in the trigger as the value changes.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <SelectOptionIconExample client:load />

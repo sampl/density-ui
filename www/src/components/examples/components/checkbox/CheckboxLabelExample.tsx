@@ -9,8 +9,7 @@ export default function CheckboxLabelExample() {
       checked={checked}
       onCheckedChange={setChecked}
       label="Field label"
-    >
-      Control label
-    </Checkbox>
+      title={<>Control label</>}
+    />
   );
 }

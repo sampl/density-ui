@@ -411,9 +411,9 @@ function TransitMap() {
                 readOnly
                 size="xs"
                 items={[
-                  { value: "subway", label: "Subway" },
-                  { value: "bus", label: "Buses", disabled: true },
-                  { value: "ferry", label: "Ferries", disabled: true },
+                  { value: "subway", title: "Subway" },
+                  { value: "bus", title: "Buses", disabled: true },
+                  { value: "ferry", title: "Ferries", disabled: true },
                 ]}
               />
             </View>

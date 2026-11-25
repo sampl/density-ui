@@ -32,7 +32,7 @@ test("theme catalog owns only unique public appearance values with editor metada
   );
   assert.equal(
     densityThemeVariables.filter(({ fallbackTo }) => !fallbackTo).length,
-    172,
+    173,
   );
   assert.ok(Object.isFrozen(densityThemeVariables));
   for (const variable of densityThemeVariables) {
@@ -69,6 +69,7 @@ test("general colors have explicit subgroups", () => {
     "depth-stripe-0": "depth",
     debug: "debug",
     "focus-shadow": "focus",
+    item: "item",
     "map-location": "map",
     "mac-traffic-close-border": "os-specific",
     "modal-backdrop": "surface",
@@ -240,7 +241,7 @@ test("contrast relationships use known colors and explicitly cover the baseline"
     new Set(densityThemeContrastPairs.map(({ id }) => id)).size,
     densityThemeContrastPairs.length,
   );
-  assert.equal(densityThemeContrastPairs.length, 26);
+  assert.equal(densityThemeContrastPairs.length, 27);
   for (const pair of densityThemeContrastPairs) {
     assert.ok(Object.isFrozen(pair));
     assert.ok(colors.has(pair.foreground));
@@ -260,6 +261,14 @@ test("contrast relationships use known colors and explicitly cover the baseline"
   assert.ok(
     !densityThemeContrastPairs.some(({ foreground }) =>
       foreground.includes("disabled"),
+    ),
+  );
+  assert.ok(
+    densityThemeContrastPairs.some(
+      ({ foreground, background, minimum }) =>
+        foreground === "--dn-color-text" &&
+        background === "--dn-color-item" &&
+        minimum === 4.5,
     ),
   );
 });
@@ -285,6 +294,11 @@ test.each(densityThemes.map(({ id, colorMode }) => [id, colorMode]))(
       const alias = readDepthColorReference(value);
       return alias ? resolveColor(alias) : convert.colorToRgb(value);
     };
+    assert.notDeepEqual(
+      resolveColor("--dn-color-item"),
+      resolveColor("--dn-color-depth-0"),
+      "Contained items must remain distinct from the base app background",
+    );
     const depthColors = new Set(
       [...stripeFallbacks.keys()].map((depth) =>
         resolveColor(`--dn-color-depth-${depth}`).join(),

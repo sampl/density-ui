@@ -6,7 +6,7 @@ export default function TextHoverVisibilityExample() {
       items={[
         {
           id: "release",
-          label: "Release notes",
+          title: "Release notes",
           childrenEnd: <Text hoverVisibility="hover">Edited just now</Text>,
         },
       ]}

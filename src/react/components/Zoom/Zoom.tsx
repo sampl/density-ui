@@ -15,7 +15,7 @@ export type ZoomProps = Omit<
   slider?: boolean;
   sliderProps?: Omit<
     SliderProps,
-    "children" | "orientation" | "label" | "hint" | "errorMessage"
+    "children" | "orientation" | "label" | "hint" | "errorMessage" | "showFill"
   >;
   onZoomIn?: () => void;
   onZoomOut?: () => void;
@@ -89,6 +89,7 @@ export const Zoom = forwardRef<HTMLDivElement, ZoomProps>(function Zoom(
         <Slider
           {...sliderProps}
           orientation="vertical"
+          showFill={false}
           aria-labelledby={customSliderLabelId ?? sliderLabelId}
         />
       )}

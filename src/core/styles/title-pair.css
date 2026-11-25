@@ -1,0 +1,28 @@
+/* Text pairs share compact rhythm while consumers own semantics and overflow. */
+:where([data-dn-title-pair]) {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+:where([data-dn-title-pair][data-dn-orientation="horizontal"]) {
+  align-items: baseline;
+  flex-direction: row;
+  gap: var(--dn-size-current-gap);
+}
+
+:where([data-dn-title-pair] > [data-dn-title-pair-title]),
+:where([data-dn-title-pair] > [data-dn-title-pair-subtitle]) {
+  font-family: var(--dn-font-family);
+  line-height: var(--dn-size-current-title-line);
+  margin: 0;
+}
+
+:where([data-dn-title-pair] > [data-dn-title-pair-title]) {
+  font-size: var(--dn-size-current-font);
+}
+
+:where([data-dn-title-pair] > [data-dn-title-pair-subtitle]) {
+  color: var(--dn-color-text-step-down);
+  font-size: var(--dn-size-step-down-font);
+}

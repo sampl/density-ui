@@ -25,17 +25,20 @@
 
 .dn-base-ui-avatar {
   align-items: center;
-  background: var(--dn-color-depth-1);
+  background: var(--dn-color-item);
   box-sizing: border-box;
   color: var(--dn-color-text);
   display: inline-grid;
   flex: 0 0 auto;
   font-size: calc(var(--dn-size-current-font) * 0.85);
   font-weight: 500;
+  /* Intrinsic image dimensions must not enlarge the wrapper's visible tracks. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   height: var(--dn-size-current-height);
   justify-content: center;
   line-height: 1;
-  overflow: hidden;
+  overflow: visible;
+  position: relative;
   text-transform: uppercase;
   user-select: none;
   vertical-align: middle;
@@ -44,7 +47,6 @@
 
 .dn-base-ui-avatar[data-dn-avatar-ring] {
   background-clip: content-box;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   /* stylelint-disable-next-line density/no-rogue-tokens -- Private inherited spacing. */
   padding: var(--dn-avatar-ring-gap, 0px);
 }
@@ -56,12 +58,43 @@
   width: 100%;
 }
 
+/* Clip identity content independently so corner content can cross the circle. */
+.dn-base-ui-avatar-image,
+.dn-base-ui-avatar-fallback {
+  overflow: hidden;
+}
+
 .dn-base-ui-avatar-fallback {
   align-items: center;
+  background: var(--dn-color-item);
   display: inline-grid;
   height: 100%;
   justify-content: center;
   width: 100%;
+}
+
+.dn-base-ui-avatar-start,
+.dn-base-ui-avatar-end {
+  align-items: center;
+  /* Separate corner content with the surrounding depth, not the identity fill. */
+  background: var(--dn-color-depth-current, var(--dn-color-depth-0));
+  display: inline-flex;
+  justify-content: center;
+  margin: -2px;
+  padding: 2px;
+  position: absolute;
+  text-transform: none;
+  z-index: 1;
+}
+
+.dn-base-ui-avatar-start {
+  left: 0;
+  top: 0;
+}
+
+.dn-base-ui-avatar-end {
+  bottom: 0;
+  right: 0;
 }
 
 :where([data-dn-debug-mode]) .dn-base-ui-avatar {

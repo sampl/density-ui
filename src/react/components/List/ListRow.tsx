@@ -6,6 +6,7 @@ import type {
   DensityPadding,
   DensityRadius,
   DensitySize,
+  DensityOrientation,
 } from "../../../core/index";
 import "../../shared/icons/supporting-icons.css";
 import "./ListRow.css";
@@ -18,6 +19,8 @@ import "./ListRow.css";
 type ListRowOwnProps = {
   title: React.ReactNode;
   subtitle?: React.ReactNode;
+  textOrientation?: DensityOrientation;
+  titlePair?: boolean;
   childrenStart?: React.ReactNode;
   childrenEnd?: React.ReactNode;
   active?: boolean;
@@ -41,6 +44,8 @@ export const ListRow = React.forwardRef<HTMLElement, ListRowProps>(
       as,
       title,
       subtitle,
+      textOrientation = "vertical",
+      titlePair = true,
       childrenStart,
       childrenEnd,
       active = false,
@@ -69,6 +74,9 @@ export const ListRow = React.forwardRef<HTMLElement, ListRowProps>(
     if (subtitle != null) {
       listRowClassNames.push("dn-base-ui-list-item-has-subtitle");
     }
+    if (textOrientation === "horizontal") {
+      listRowClassNames.push("dn-base-ui-list-item-text-horizontal");
+    }
     if (className) {
       listRowClassNames.push(className);
     }
@@ -94,10 +102,24 @@ export const ListRow = React.forwardRef<HTMLElement, ListRowProps>(
             {childrenStart}
           </span>
         ) : null}
-        <span className="dn-base-ui-list-item-content">
-          <span className="dn-base-ui-list-item-title">{title}</span>
+        <span
+          className="dn-base-ui-list-item-content"
+          data-dn-title-pair={titlePair ? "" : undefined}
+          data-dn-orientation={titlePair ? textOrientation : undefined}
+        >
+          <span
+            className="dn-base-ui-list-item-title"
+            data-dn-title-pair-title={titlePair ? "" : undefined}
+          >
+            {title}
+          </span>
           {subtitle != null ? (
-            <span className="dn-base-ui-list-item-subtitle">{subtitle}</span>
+            <span
+              className="dn-base-ui-list-item-subtitle"
+              data-dn-title-pair-subtitle={titlePair ? "" : undefined}
+            >
+              {subtitle}
+            </span>
           ) : null}
         </span>
         {childrenEnd != null ? (

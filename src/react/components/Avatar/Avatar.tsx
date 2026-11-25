@@ -10,6 +10,8 @@ export type AvatarProps = Omit<
   "children" | "color"
 > & {
   alt: string;
+  childrenStart?: React.ReactNode;
+  childrenEnd?: React.ReactNode;
   color?: DensityColor;
   delay?: number;
   fallback: string;
@@ -23,6 +25,8 @@ export const Avatar = React.forwardRef<
 >((props, ref) => {
   const {
     alt,
+    childrenStart,
+    childrenEnd,
     className,
     color,
     delay = 0,
@@ -62,13 +66,27 @@ export const Avatar = React.forwardRef<
         <BaseAvatar.Image
           alt={alt}
           className="dn-base-ui-avatar-image"
-          data-dn-radius={color == null ? undefined : "full"}
+          data-dn-radius="full"
           src={src}
         />
       ) : null}
-      <BaseAvatar.Fallback className="dn-base-ui-avatar-fallback" delay={delay}>
+      <BaseAvatar.Fallback
+        className="dn-base-ui-avatar-fallback"
+        data-dn-radius="full"
+        delay={delay}
+      >
         {fallback}
       </BaseAvatar.Fallback>
+      {childrenStart != null ? (
+        <span className="dn-base-ui-avatar-start" data-dn-radius="full">
+          {childrenStart}
+        </span>
+      ) : null}
+      {childrenEnd != null ? (
+        <span className="dn-base-ui-avatar-end" data-dn-radius="full">
+          {childrenEnd}
+        </span>
+      ) : null}
     </BaseAvatar.Root>
   );
 });

@@ -6,7 +6,7 @@ export default function ButtonHoverVisibilityExample() {
       items={[
         {
           id: "release",
-          label: "Release notes",
+          title: "Release notes",
           childrenEnd: (
             <Button hoverVisibility="hover" size="sm" type="button">
               View

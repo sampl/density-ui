@@ -88,12 +88,7 @@ describe("Zoom", () => {
   });
 
   it("puts the labeled, configured vertical slider between the buttons", () => {
-    render(
-      <Zoom
-        slider
-        sliderProps={{ min: 10, max: 50, value: 30, showFill: false }}
-      />,
-    );
+    render(<Zoom slider sliderProps={{ min: 10, max: 50, value: 30 }} />);
 
     const zoomIn = screen.getByRole("button", { name: "Zoom in" });
     const zoomOut = screen.getByRole("button", { name: "Zoom out" });
@@ -107,5 +102,13 @@ describe("Zoom", () => {
     expect(
       sliderRoot?.querySelector(".dn-base-ui-slider-indicator"),
     ).toBeNull();
+  });
+
+  it("keeps its slider fill hidden when slider props request it", () => {
+    const sliderProps = { value: 50, showFill: true };
+    const { container } = render(<Zoom slider sliderProps={sliderProps} />);
+
+    expect(screen.getByRole("slider", { name: "Zoom" })).toBeTruthy();
+    expect(container.querySelector(".dn-base-ui-slider-indicator")).toBeNull();
   });
 });

@@ -89,7 +89,7 @@ function SettingsCategories() {
               return {
                 id: itemName,
                 kind: "action",
-                label: itemName,
+                title: itemName,
                 "aria-current": selected ? "page" : undefined,
                 "data-selected": selected ? "" : undefined,
                 emphasis: "secondary",
@@ -271,7 +271,7 @@ function SettingsContent() {
                 emphasis="secondary"
                 value="en"
                 readOnly
-                items={[{ value: "en", label: "English (United States)" }]}
+                items={[{ value: "en", title: "English (United States)" }]}
               />
             </Field>
             <Separator padding="sm" />
@@ -289,7 +289,7 @@ function SettingsContent() {
                 items={[
                   {
                     value: "america-new-york",
-                    label: "New York (Eastern Time)",
+                    title: "New York (Eastern Time)",
                   },
                 ]}
               />

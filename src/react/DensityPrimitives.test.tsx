@@ -56,7 +56,7 @@ describe("Density primitives", () => {
           {
             id: "build",
             title: "Build completed",
-            detail: "Types passed",
+            subtitle: "Types passed",
             meta: "10:24",
           },
         ]}

@@ -13,8 +13,8 @@ const toolbarSizes = [
 ] as const;
 
 const viewOptions = [
-  { label: "Table", value: "table" },
-  { label: "Board", value: "board" },
+  { title: "Table", value: "table" },
+  { title: "Board", value: "board" },
 ];
 
 export default function InheritedSizeScopeExample() {

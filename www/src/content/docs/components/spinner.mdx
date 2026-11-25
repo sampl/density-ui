@@ -20,6 +20,10 @@ import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
 Spinner provides a native Density loading indicator for places where Base UI does not provide a primitive.
 
+The ring track uses the theme’s item fill. Its active arc uses the matching primary, secondary, or tertiary foreground color, sharing the same recipe as Progress, Slider, and meters. Emphasis follows the surrounding scope unless set explicitly and defaults to primary without a scope.
+
+The optional label remains secondary by default; explicit emphasis applies its foreground tier to the label too.
+
 <DocsTabs>
 <Fragment slot="documentation">
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>

@@ -307,6 +307,7 @@ test("records Close and RadioGroup Density props as local public props", () => {
       "items",
       "label",
       "size",
+      "textOrientation",
     ],
   );
 });

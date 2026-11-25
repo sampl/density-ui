@@ -1,7 +1,11 @@
 import * as React from "react";
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
-import type { DensityEmphasis, DensitySize } from "../../../core/index";
+import type {
+  DensityEmphasis,
+  DensityOrientation,
+  DensitySize,
+} from "../../../core/index";
 import { Field, type FieldOrientation } from "../Field/Field";
 import "./RadioGroup.css";
 import "../../shared/choiceText.css";
@@ -12,7 +16,7 @@ export type RadioSize = DensitySize;
 
 export type RadioItem = {
   value: string;
-  label: React.ReactNode;
+  title: React.ReactNode;
   subtitle?: React.ReactNode;
   disabled?: boolean;
 };
@@ -27,6 +31,7 @@ export type RadioGroupProps = React.ComponentPropsWithoutRef<
   fieldOrientation?: FieldOrientation;
   emphasis?: RadioEmphasis;
   size?: RadioSize;
+  textOrientation?: DensityOrientation;
 };
 
 export const RadioGroup = React.forwardRef<
@@ -41,6 +46,7 @@ export const RadioGroup = React.forwardRef<
     fieldOrientation,
     emphasis,
     size,
+    textOrientation = "vertical",
     className,
     ...groupProps
   } = props;
@@ -76,16 +82,21 @@ export const RadioGroup = React.forwardRef<
               data-dn-radius="full"
             />
           </span>
-          {item.subtitle != null ? (
-            <span className="dn-base-ui-radio-label dn-base-ui-choice-text">
-              <span>{item.label}</span>
-              <span className="dn-base-ui-choice-subtitle">
+          <span
+            className="dn-base-ui-radio-label dn-base-ui-choice-text"
+            data-dn-title-pair=""
+            data-dn-orientation={textOrientation}
+          >
+            <span data-dn-title-pair-title="">{item.title}</span>
+            {item.subtitle != null ? (
+              <span
+                className="dn-base-ui-choice-subtitle"
+                data-dn-title-pair-subtitle=""
+              >
                 {item.subtitle}
               </span>
-            </span>
-          ) : (
-            <span className="dn-base-ui-radio-label">{item.label}</span>
-          )}
+            ) : null}
+          </span>
         </BaseRadio.Root>
       ))}
     </BaseRadioGroup>

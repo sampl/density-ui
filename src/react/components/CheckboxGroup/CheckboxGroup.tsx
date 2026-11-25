@@ -1,6 +1,6 @@
 import * as React from "react";
 import { CheckboxGroup as BaseCheckboxGroup } from "@base-ui/react/checkbox-group";
-import type { DensitySize } from "../../../core/index";
+import type { DensityOrientation, DensitySize } from "../../../core/index";
 import { Checkbox } from "../Checkbox/Checkbox";
 import type { CheckboxProps } from "../Checkbox/Checkbox";
 import { Field, type FieldOrientation } from "../Field/Field";
@@ -8,7 +8,7 @@ import "./CheckboxGroup.css";
 
 export type CheckboxGroupItem = {
   value: string;
-  label: React.ReactNode;
+  title: React.ReactNode;
   subtitle?: React.ReactNode;
   disabled?: boolean;
 };
@@ -22,15 +22,18 @@ export type CheckboxGroupProps = React.ComponentPropsWithoutRef<
   fieldOrientation?: FieldOrientation;
   items?: CheckboxGroupItem[];
   size?: DensitySize;
+  textOrientation?: DensityOrientation;
   checkboxProps?: Omit<
     CheckboxProps,
     | "value"
+    | "title"
     | "subtitle"
     | "children"
     | "label"
     | "hint"
     | "errorMessage"
     | "fieldOrientation"
+    | "textOrientation"
   >;
 };
 
@@ -47,6 +50,7 @@ export const CheckboxGroup = React.forwardRef<
     items,
     checkboxProps,
     size,
+    textOrientation = "vertical",
     className,
     ...groupProps
   } = props;
@@ -68,11 +72,11 @@ export const CheckboxGroup = React.forwardRef<
             value={item.value}
             disabled={item.disabled}
             {...checkboxProps}
+            title={item.title}
             subtitle={item.subtitle}
+            textOrientation={textOrientation}
             size={checkboxProps?.["size"] ?? size}
-          >
-            {item.label}
-          </Checkbox>
+          />
         ))}
     </BaseCheckboxGroup>
   );

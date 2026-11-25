@@ -21,7 +21,7 @@ import DocsTabs from "../../../components/docs/DocsTabs.astro";
 # Progress
 
 Progress composes Base UI progress primitives with Density size and emphasis attributes.
-Secondary retains the neutral filled track, while outline leaves its track transparent and draws a border.
+Its track uses the theme’s item fill, while the active fill follows foreground emphasis, matching Slider, meters, and Spinner.
 Use [MeterLinear](/docs/components/meter-linear/) or [MeterRadial](/docs/components/meter-radial/) for measurements such as battery level or storage usage; Progress represents task completion.
 
 <DocsTabs>
@@ -40,7 +40,7 @@ Use [MeterLinear](/docs/components/meter-linear/) or [MeterRadial](/docs/compone
 <CodeBlock code={progressValueExampleCode} />
 ## Emphasis
 
-Set `emphasis` to `primary`, `secondary`, or `tertiary` to set the progress bar’s visual weight.
+Set `emphasis` to `primary`, `secondary`, or `tertiary` to choose the matching foreground color for the active fill. Emphasis follows the surrounding scope unless set explicitly and defaults to primary without a scope. The item-colored track stays the same across tiers.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ProgressEmphasisExample client:load />

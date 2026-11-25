@@ -13,41 +13,41 @@ export default function DropdownMenuItemsExample() {
       items={[
         {
           id: "duplicate",
-          label: "Duplicate",
+          title: "Duplicate",
           childrenStart: <Copy aria-hidden="true" />,
           childrenEnd: "⌘D",
         },
         {
           id: "docs",
           type: "link",
-          label: "Documentation",
+          title: "Documentation",
           href: "/docs/components/dropdown-menu/",
         },
         {
           id: "share",
           type: "submenu",
-          label: "Share",
+          title: "Share",
           childrenEnd: "Team",
           items: [
-            { id: "copy", label: "Copy link" },
+            { id: "copy", title: "Copy link" },
             {
               id: "export",
               type: "submenu",
-              label: "Export",
-              items: [{ id: "pdf", label: "Save as PDF" }],
+              title: "Export",
+              items: [{ id: "pdf", title: "Save as PDF" }],
             },
           ],
         },
         { id: "separator", type: "separator" },
-        { id: "archive", label: "Archive", disabled: true },
+        { id: "archive", title: "Archive", disabled: true },
         {
           id: "delete",
-          label: "Delete",
+          title: "Delete",
           color: "destructive",
           childrenStart: <Trash aria-hidden="true" />,
         },
-        { id: "warning", label: "Review changes", color: "warning" },
-        { id: "success", label: "Approve", color: "success" },
+        { id: "warning", title: "Review changes", color: "warning" },
+        { id: "success", title: "Approve", color: "success" },
       ]}
     />
   );

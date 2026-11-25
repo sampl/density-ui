@@ -14,7 +14,7 @@
   padding: 0.075em 0.45em;
   border: 1px solid var(--dn-color-border);
   border-block-end-width: 2px;
-  background: var(--dn-color-surface-hover);
+  background: var(--dn-color-item);
 }
 
 :where([data-dn-debug-mode]) .dn-base-ui-keyboard-shortcut {

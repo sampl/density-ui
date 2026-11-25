@@ -22,14 +22,12 @@
 }
 
 .dn-base-ui-legend-item-content {
-  align-items: baseline;
-  display: flex;
-  gap: var(--dn-size-current-gap);
   min-width: 0;
 }
 
 .dn-base-ui-legend-item-title,
 .dn-base-ui-legend-item-subtitle {
+  line-height: var(--dn-size-current-title-line);
   min-width: 0;
 }
 

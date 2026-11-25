@@ -72,7 +72,6 @@
     {
       "name": "Alert",
       "props": [
-        { "name": "children", "required": true, "type": "ReactNode" },
         { "name": "childrenEnd", "required": false, "type": "ReactNode" },
         { "name": "childrenStart", "required": false, "type": "ReactNode" },
         {
@@ -120,6 +119,27 @@
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+        },
+        {
+          "name": "subtitle",
+          "required": false,
+          "type": "ReactNode",
+          "description": "Optional supporting text paired with the title."
+        },
+        {
+          "name": "textOrientation",
+          "required": false,
+          "type": "\"horizontal\" | \"vertical\"",
+          "values": ["horizontal", "vertical"],
+          "defaultValue": "\"vertical\"",
+          "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+        },
+        {
+          "name": "title",
+          "required": true,
+          "type": "ReactNode",
+          "description": "Main text in the compact title pair. Field labels and surrounding content slots remain separate."
         }
       ],
       "relatedComponents": [
@@ -328,6 +348,18 @@
       "name": "Avatar",
       "props": [
         { "name": "alt", "required": true, "type": "string" },
+        {
+          "name": "childrenEnd",
+          "required": false,
+          "type": "React.ReactNode",
+          "description": "Content anchored at the physical lower-right corner of the avatar wrapper, such as a status dot or icon."
+        },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "React.ReactNode",
+          "description": "Content anchored at the physical upper-left corner of the avatar wrapper."
+        },
         {
           "name": "color",
           "required": false,
@@ -1069,7 +1101,7 @@
           "name": "fieldOrientation",
           "required": false,
           "type": "FieldOrientation",
-          "values": ["vertical", "horizontal"]
+          "values": ["horizontal", "vertical"]
         },
         { "name": "hint", "required": false, "type": "React.ReactNode" },
         { "name": "label", "required": false, "type": "React.ReactNode" },
@@ -1080,7 +1112,27 @@
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
-        { "name": "subtitle", "required": false, "type": "React.ReactNode" }
+        {
+          "name": "subtitle",
+          "required": false,
+          "type": "React.ReactNode",
+          "description": "Optional supporting text paired with the title."
+        },
+        {
+          "name": "textOrientation",
+          "required": false,
+          "type": "\"horizontal\" | \"vertical\"",
+          "values": ["horizontal", "vertical"],
+          "defaultValue": "\"vertical\"",
+          "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "React.ReactNode",
+          "description": "Main text in the compact title pair. Field labels and surrounding content slots remain separate."
+        }
       ],
       "passthrough": { "sources": ["native"] },
       "relatedComponents": [
@@ -1118,7 +1170,7 @@
           "name": "fieldOrientation",
           "required": false,
           "type": "FieldOrientation",
-          "values": ["vertical", "horizontal"]
+          "values": ["horizontal", "vertical"]
         },
         { "name": "form", "required": false, "type": "string" },
         {
@@ -1134,7 +1186,7 @@
           "name": "items",
           "required": true,
           "type": "CheckboxCardsItem[]",
-          "description": "Cards with unique values and either a built-in title with optional subtitle or custom content, plus optional disabled states and accessible names. Custom content owns its layout and styling. Keep independently interactive controls outside cards."
+          "description": "Cards with unique values and either a built-in title with optional subtitle or custom content, plus optional disabled states and accessible names. Custom content owns its layout and styling. Keep independently interactive controls outside cards. Items use title and optional subtitle for their text pair."
         },
         { "name": "label", "required": false, "type": "React.ReactNode" },
         { "name": "name", "required": false, "type": "string" },
@@ -1172,6 +1224,15 @@
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "description": "Sets the inherited size of the group, including card spacing and content. Omit to inherit the surrounding size.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "textOrientation",
+          "required": false,
+          "type": "\"horizontal\" | \"vertical\"",
+          "values": ["horizontal", "vertical"],
+          "defaultValue": "\"vertical\"",
+          "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         }
       ],
       "passthrough": {
@@ -1195,7 +1256,7 @@
         {
           "name": "checkboxProps",
           "required": false,
-          "type": "Omit<CheckboxProps, \"children\" | \"subtitle\" | \"label\" | \"value\" | \"hint\" | \"errorMessage\" | \"fieldOrientation\">"
+          "type": "Omit<CheckboxProps, \"title\" | \"children\" | \"subtitle\" | \"label\" | \"value\" | \"hint\" | \"errorMessage\" | \"fieldOrientation\" | \"textOrientation\">"
         },
         {
           "name": "errorMessage",
@@ -1206,10 +1267,15 @@
           "name": "fieldOrientation",
           "required": false,
           "type": "FieldOrientation",
-          "values": ["vertical", "horizontal"]
+          "values": ["horizontal", "vertical"]
         },
         { "name": "hint", "required": false, "type": "React.ReactNode" },
-        { "name": "items", "required": false, "type": "CheckboxGroupItem[]" },
+        {
+          "name": "items",
+          "required": false,
+          "type": "CheckboxGroupItem[]",
+          "description": "Items use title and optional subtitle for their text pair."
+        },
         { "name": "label", "required": false, "type": "React.ReactNode" },
         {
           "name": "size",
@@ -1217,6 +1283,15 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "textOrientation",
+          "required": false,
+          "type": "\"horizontal\" | \"vertical\"",
+          "values": ["horizontal", "vertical"],
+          "defaultValue": "\"vertical\"",
+          "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         }
       ],
       "passthrough": { "sources": ["native"] },
@@ -1304,6 +1379,80 @@
       ]
     },
     {
+      "name": "ColorPicker",
+      "props": [
+        {
+          "name": "appearance",
+          "required": false,
+          "type": "\"filled\" | \"outline\" | \"ghost\"",
+          "values": ["filled", "outline", "ghost"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+        },
+        {
+          "name": "childrenEnd",
+          "required": false,
+          "type": "React.ReactNode",
+          "description": "Optional content beside the end of the editable field."
+        },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "React.ReactNode",
+          "description": "Optional content beside the start of the editable field."
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "errorMessage",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "fieldOrientation",
+          "required": false,
+          "type": "import(\"density-ui/react\").FieldOrientation",
+          "values": ["horizontal", "vertical"]
+        },
+        { "name": "hint", "required": false, "type": "React.ReactNode" },
+        { "name": "label", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "onValueChange",
+          "required": true,
+          "type": "(value: string) => void",
+          "description": "Reports a normalized lowercase six-digit hex value after valid hex entry or native swatch selection."
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "value",
+          "required": true,
+          "type": "string",
+          "description": "Controlled opaque hex color. Accepts three-digit or six-digit hex and reports lowercase six-digit hex. Invalid text stays as a draft until blur restores the last valid color."
+        }
+      ],
+      "passthrough": {
+        "sources": ["native"],
+        "description": "Native input props are forwarded to the editable input. The component owns its input type and controlled change handling."
+      },
+      "relatedComponents": [
+        { "component": "Input", "description": "Single-line free text entry." },
+        {
+          "component": "NumberInput",
+          "description": "Numeric editing and keyboard stepping."
+        }
+      ]
+    },
+    {
       "name": "Combobox",
       "props": [
         {
@@ -1335,7 +1484,7 @@
           "name": "fieldOrientation",
           "required": false,
           "type": "FieldOrientation",
-          "values": ["vertical", "horizontal"]
+          "values": ["horizontal", "vertical"]
         },
         { "name": "hint", "required": false, "type": "React.ReactNode" },
         {
@@ -1348,7 +1497,7 @@
           "name": "items",
           "required": true,
           "type": "(readonly any[] | readonly import(\"@base-ui/react/internals/resolveValueLabel\").Group<any>[] | import(\"@base-ui/react/index\").ComboboxItemCollection<unknown, unknown>) & ComboboxItem[]",
-          "description": "The items to be displayed in the list.\nCan be a flat array of items, an array of groups with items, or a collection created by\nthe `createItems()` function, which derives each item's selection value and label.\nNullish entries are not supported: remove them from the data before passing it."
+          "description": "Items use title and optional subtitle for their text pair. Supporting text appears only in popup items, not the trigger or input."
         },
         { "name": "label", "required": false, "type": "React.ReactNode" },
         { "name": "placeholder", "required": false, "type": "string" },
@@ -1358,6 +1507,15 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "textOrientation",
+          "required": false,
+          "type": "\"horizontal\" | \"vertical\"",
+          "values": ["horizontal", "vertical"],
+          "defaultValue": "\"vertical\"",
+          "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         }
       ],
       "passthrough": { "sources": ["native"] },
@@ -1402,7 +1560,12 @@
           "defaultValue": "\"No results found.\""
         },
         { "name": "inputValue", "required": true, "type": "string" },
-        { "name": "items", "required": true, "type": "CommandGroup[]" },
+        {
+          "name": "items",
+          "required": true,
+          "type": "CommandGroup[]",
+          "description": "Items use title and optional subtitle for their text pair. Supporting text appears only in popup items, not the trigger or input."
+        },
         {
           "name": "onInputValueChange",
           "required": true,
@@ -1439,6 +1602,15 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "textOrientation",
+          "required": false,
+          "type": "\"horizontal\" | \"vertical\"",
+          "values": ["horizontal", "vertical"],
+          "defaultValue": "\"vertical\"",
+          "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         },
         {
           "name": "title",
@@ -1513,7 +1685,12 @@
           "defaultValue": "0",
           "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
-        { "name": "items", "required": true, "type": "ContextMenuItem[]" },
+        {
+          "name": "items",
+          "required": true,
+          "type": "ContextMenuItem[]",
+          "description": "Items use title and optional subtitle for their text pair. Supporting text appears only in popup items, not the trigger or input."
+        },
         {
           "name": "padding",
           "required": false,
@@ -1528,6 +1705,15 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "textOrientation",
+          "required": false,
+          "type": "\"horizontal\" | \"vertical\"",
+          "values": ["horizontal", "vertical"],
+          "defaultValue": "\"vertical\"",
+          "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         },
         {
           "name": "trigger",
@@ -1700,6 +1886,12 @@
           "defaultValue": "\"auto\"",
           "description": "Auto shows pagination when rows need more than one page. Use always to show controls for a single nonempty page or never to display all rows. Nested tables count visible expanded rows, so a branch can span pages."
         },
+        {
+          "name": "radius",
+          "required": false,
+          "type": "import(\"density-ui/react\").TableRadius",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"]
+        },
         { "name": "rows", "required": true, "type": "T[]" },
         {
           "name": "scroll",
@@ -1751,6 +1943,80 @@
         {
           "component": "EmptyState",
           "description": "Provides the standalone empty presentation used for empty datasets."
+        }
+      ]
+    },
+    {
+      "name": "DatePicker",
+      "props": [
+        {
+          "name": "appearance",
+          "required": false,
+          "type": "\"filled\" | \"outline\" | \"ghost\"",
+          "values": ["filled", "outline", "ghost"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+        },
+        {
+          "name": "childrenEnd",
+          "required": false,
+          "type": "React.ReactNode",
+          "description": "Optional content beside the end of the editable field."
+        },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "React.ReactNode",
+          "description": "Optional content beside the start of the editable field."
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "errorMessage",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "fieldOrientation",
+          "required": false,
+          "type": "import(\"density-ui/react\").FieldOrientation",
+          "values": ["horizontal", "vertical"]
+        },
+        { "name": "hint", "required": false, "type": "React.ReactNode" },
+        { "name": "label", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "onValueChange",
+          "required": true,
+          "type": "(value: string) => void",
+          "description": "Reports the next controlled value when the user edits the field."
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "value",
+          "required": true,
+          "type": "string",
+          "description": "Controlled calendar date as YYYY-MM-DD, or an empty string when cleared. No time zone conversion occurs."
+        }
+      ],
+      "passthrough": {
+        "sources": ["native"],
+        "description": "Native input props are forwarded to the editable input. The component owns its input type and controlled change handling."
+      },
+      "relatedComponents": [
+        { "component": "Input", "description": "Single-line free text entry." },
+        {
+          "component": "NumberInput",
+          "description": "Numeric editing and keyboard stepping."
         }
       ]
     },
@@ -1911,7 +2177,7 @@
           "name": "items",
           "required": true,
           "type": "DropdownMenuItem[]",
-          "description": "Action, link, and submenu rows support childrenStart for leading content and childrenEnd for trailing content."
+          "description": "Action, link, and submenu rows support childrenStart for leading content and childrenEnd for trailing content. Items use title and optional subtitle for their text pair. Supporting text appears only in popup items, not the trigger or input."
         },
         {
           "name": "padding",
@@ -1927,6 +2193,15 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "textOrientation",
+          "required": false,
+          "type": "\"horizontal\" | \"vertical\"",
+          "values": ["horizontal", "vertical"],
+          "defaultValue": "\"vertical\"",
+          "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         },
         {
           "name": "trigger",
@@ -2149,7 +2424,7 @@
           "name": "orientation",
           "required": false,
           "type": "FieldOrientation",
-          "values": ["vertical", "horizontal"],
+          "values": ["horizontal", "vertical"],
           "defaultValue": "\"vertical\""
         },
         {
@@ -2212,6 +2487,15 @@
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
         },
         { "name": "subtitle", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "textOrientation",
+          "required": false,
+          "type": "\"horizontal\" | \"vertical\"",
+          "values": ["horizontal", "vertical"],
+          "defaultValue": "\"vertical\"",
+          "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+        },
         { "name": "title", "required": false, "type": "React.ReactNode" }
       ],
       "relatedComponents": [
@@ -2551,7 +2835,7 @@
           "name": "fieldOrientation",
           "required": false,
           "type": "FieldOrientation",
-          "values": ["vertical", "horizontal"]
+          "values": ["horizontal", "vertical"]
         },
         { "name": "hint", "required": false, "type": "React.ReactNode" },
         { "name": "label", "required": false, "type": "React.ReactNode" },
@@ -2633,7 +2917,7 @@
           "name": "orientation",
           "required": false,
           "type": "LegendOrientation",
-          "values": ["vertical", "horizontal"],
+          "values": ["horizontal", "vertical"],
           "defaultValue": "\"horizontal\"",
           "renderedAs": {
             "kind": "attribute",
@@ -2646,6 +2930,15 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "textOrientation",
+          "required": false,
+          "type": "\"horizontal\" | \"vertical\"",
+          "values": ["horizontal", "vertical"],
+          "defaultValue": "\"vertical\"",
+          "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         }
       ],
       "passthrough": { "sources": ["native"] },
@@ -2799,7 +3092,7 @@
           "name": "items",
           "required": true,
           "type": "readonly ListEntry[]",
-          "description": "Rows with stable IDs. Rows can display content, run an action, or link to another location."
+          "description": "Rows with stable IDs. Rows can display content, run an action, or link to another location. Items use title and optional subtitle for their text pair."
         },
         {
           "name": "ordered",
@@ -2815,6 +3108,15 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "textOrientation",
+          "required": false,
+          "type": "\"horizontal\" | \"vertical\"",
+          "values": ["horizontal", "vertical"],
+          "defaultValue": "\"vertical\"",
+          "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         }
       ],
       "passthrough": { "sources": ["native"] },
@@ -3100,7 +3402,7 @@
           "name": "orientation",
           "required": false,
           "type": "MeterLinearOrientation",
-          "values": ["vertical", "horizontal"],
+          "values": ["horizontal", "vertical"],
           "defaultValue": "\"horizontal\"",
           "description": "Horizontal fill follows text direction. Vertical fill rises from the bottom and needs a caller-provided height."
         },
@@ -3317,7 +3619,7 @@
           "name": "orientation",
           "required": false,
           "type": "NavigationOrientation",
-          "values": ["vertical", "horizontal"],
+          "values": ["horizontal", "vertical"],
           "defaultValue": "\"horizontal\"",
           "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         },
@@ -3398,7 +3700,7 @@
           "name": "fieldOrientation",
           "required": false,
           "type": "FieldOrientation",
-          "values": ["vertical", "horizontal"]
+          "values": ["horizontal", "vertical"]
         },
         { "name": "form", "required": false, "type": "string" },
         { "name": "hint", "required": false, "type": "React.ReactNode" },
@@ -3736,7 +4038,7 @@
           "name": "fieldOrientation",
           "required": false,
           "type": "FieldOrientation",
-          "values": ["vertical", "horizontal"]
+          "values": ["horizontal", "vertical"]
         },
         {
           "name": "gap",
@@ -3751,7 +4053,7 @@
           "name": "items",
           "required": true,
           "type": "RadioCardsItem[]",
-          "description": "Cards with unique values and either a built-in title with optional subtitle or custom content, plus optional disabled states and accessible names. Custom content owns its layout and styling. Keep independently interactive controls outside cards."
+          "description": "Cards with unique values and either a built-in title with optional subtitle or custom content, plus optional disabled states and accessible names. Custom content owns its layout and styling. Keep independently interactive controls outside cards. Items use title and optional subtitle for their text pair."
         },
         { "name": "label", "required": false, "type": "React.ReactNode" },
         {
@@ -3776,6 +4078,15 @@
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "description": "Sets the inherited size of the group, including card spacing and content. Omit to inherit the surrounding size.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "textOrientation",
+          "required": false,
+          "type": "\"horizontal\" | \"vertical\"",
+          "values": ["horizontal", "vertical"],
+          "defaultValue": "\"vertical\"",
+          "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         }
       ],
       "passthrough": {
@@ -3811,16 +4122,30 @@
           "name": "fieldOrientation",
           "required": false,
           "type": "FieldOrientation",
-          "values": ["vertical", "horizontal"]
+          "values": ["horizontal", "vertical"]
         },
         { "name": "hint", "required": false, "type": "React.ReactNode" },
-        { "name": "items", "required": true, "type": "RadioItem[]" },
+        {
+          "name": "items",
+          "required": true,
+          "type": "RadioItem[]",
+          "description": "Items use title and optional subtitle for their text pair."
+        },
         { "name": "label", "required": false, "type": "React.ReactNode" },
         {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+        },
+        {
+          "name": "textOrientation",
+          "required": false,
+          "type": "\"horizontal\" | \"vertical\"",
+          "values": ["horizontal", "vertical"],
+          "defaultValue": "\"vertical\"",
+          "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         }
       ],
       "passthrough": { "sources": ["native"] },
@@ -3846,7 +4171,7 @@
           "name": "orientation",
           "required": false,
           "type": "ResizeRailOrientation",
-          "values": ["vertical", "horizontal"],
+          "values": ["horizontal", "vertical"],
           "description": "The visible rail direction. Vertical rails separate side-by-side panels.",
           "defaultValue": "\"vertical\"",
           "renderedAs": {
@@ -3914,8 +4239,8 @@
         {
           "name": "orientation",
           "required": false,
-          "type": "\"vertical\" | \"horizontal\"",
-          "values": ["vertical", "horizontal"],
+          "type": "\"horizontal\" | \"vertical\"",
+          "values": ["horizontal", "vertical"],
           "defaultValue": "\"horizontal\""
         },
         {
@@ -4062,7 +4387,7 @@
           "name": "orientation",
           "required": false,
           "type": "ScrollAreaOrientation",
-          "values": ["vertical", "horizontal", "both"],
+          "values": ["horizontal", "vertical", "both"],
           "defaultValue": "\"vertical\""
         },
         {
@@ -4139,7 +4464,7 @@
           "name": "fieldOrientation",
           "required": false,
           "type": "FieldOrientation",
-          "values": ["vertical", "horizontal"]
+          "values": ["horizontal", "vertical"]
         },
         { "name": "hint", "required": false, "type": "React.ReactNode" },
         {
@@ -4158,7 +4483,7 @@
           "name": "items",
           "required": true,
           "type": "SelectItem[] | SelectGroup[]",
-          "description": "Flat or grouped options. Set an item's childrenStart to show decorative content before its label in the popup and selected value."
+          "description": "Flat or grouped options. Set an item's childrenStart to show decorative content before its label in the popup and selected value. Items use title and optional subtitle for their text pair. Supporting text appears only in popup items, not the trigger or input."
         },
         { "name": "label", "required": false, "type": "React.ReactNode" },
         { "name": "placeholder", "required": false, "type": "React.ReactNode" },
@@ -4176,6 +4501,15 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "textOrientation",
+          "required": false,
+          "type": "\"horizontal\" | \"vertical\"",
+          "values": ["horizontal", "vertical"],
+          "defaultValue": "\"vertical\"",
+          "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         }
       ],
       "passthrough": { "sources": ["native"] },
@@ -4198,7 +4532,7 @@
           "name": "orientation",
           "required": false,
           "type": "SeparatorOrientation",
-          "values": ["vertical", "horizontal"],
+          "values": ["horizontal", "vertical"],
           "defaultValue": "\"horizontal\"",
           "renderedAs": { "kind": "attribute", "name": "aria-orientation" }
         },
@@ -4272,7 +4606,7 @@
           "name": "fieldOrientation",
           "required": false,
           "type": "FieldOrientation",
-          "values": ["vertical", "horizontal"]
+          "values": ["horizontal", "vertical"]
         },
         { "name": "hint", "required": false, "type": "React.ReactNode" },
         { "name": "label", "required": false, "type": "React.ReactNode" },
@@ -4301,7 +4635,8 @@
           "required": false,
           "type": "boolean",
           "values": ["false", "true"],
-          "defaultValue": "true"
+          "defaultValue": "true",
+          "description": "Shows the active range fill by default. Set false to keep only the rail and thumb."
         },
         {
           "name": "showValue",
@@ -4347,7 +4682,7 @@
           "name": "orientation",
           "required": false,
           "type": "SpinnerOrientation",
-          "values": ["vertical", "horizontal"],
+          "values": ["horizontal", "vertical"],
           "defaultValue": "\"horizontal\"",
           "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         },
@@ -4426,7 +4761,7 @@
           "name": "orientation",
           "required": false,
           "type": "StatOrientation",
-          "values": ["vertical", "horizontal"],
+          "values": ["horizontal", "vertical"],
           "defaultValue": "\"horizontal\"",
           "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         },
@@ -4478,7 +4813,7 @@
           "name": "fieldOrientation",
           "required": false,
           "type": "FieldOrientation",
-          "values": ["vertical", "horizontal"]
+          "values": ["horizontal", "vertical"]
         },
         { "name": "hint", "required": false, "type": "React.ReactNode" },
         { "name": "label", "required": false, "type": "React.ReactNode" },
@@ -4603,6 +4938,15 @@
           "defaultValue": "false",
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
+        {
+          "name": "radius",
+          "required": false,
+          "type": "TableRadius",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
+          "defaultValue": "border === \"none\" ? \"none\" : \"sm\"",
+          "description": "Applies none or a shared corner size from 2xs through 3xl. Defaults to small with a border and none without a border. Fully rounded corners are not supported.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
+        },
         { "name": "rows", "required": true, "type": "TableRow[]" },
         {
           "name": "scroll",
@@ -4714,8 +5058,8 @@
         {
           "name": "orientation",
           "required": false,
-          "type": "\"vertical\" | \"horizontal\"",
-          "values": ["vertical", "horizontal"],
+          "type": "\"horizontal\" | \"vertical\"",
+          "values": ["horizontal", "vertical"],
           "defaultValue": "\"horizontal\"",
           "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         },
@@ -4890,7 +5234,7 @@
           "name": "fieldOrientation",
           "required": false,
           "type": "FieldOrientation",
-          "values": ["vertical", "horizontal"]
+          "values": ["horizontal", "vertical"]
         },
         { "name": "hint", "required": false, "type": "React.ReactNode" },
         { "name": "label", "required": false, "type": "React.ReactNode" },
@@ -4917,7 +5261,12 @@
     {
       "name": "Timeline",
       "props": [
-        { "name": "items", "required": true, "type": "TimelineItem[]" },
+        {
+          "name": "items",
+          "required": true,
+          "type": "TimelineItem[]",
+          "description": "Ordered events with id, title, optional subtitle, metadata, color, and start or end slots. Subtitles truncate on one line; metadata remains separate from the title pair."
+        },
         {
           "name": "showHairline",
           "required": false,
@@ -4931,6 +5280,15 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "textOrientation",
+          "required": false,
+          "type": "\"horizontal\" | \"vertical\"",
+          "values": ["horizontal", "vertical"],
+          "defaultValue": "\"vertical\"",
+          "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         }
       ],
       "passthrough": { "sources": ["native"] },
@@ -4942,6 +5300,80 @@
         {
           "component": "Table",
           "description": "Aligns event details into columns instead of a chronological stream."
+        }
+      ]
+    },
+    {
+      "name": "TimePicker",
+      "props": [
+        {
+          "name": "appearance",
+          "required": false,
+          "type": "\"filled\" | \"outline\" | \"ghost\"",
+          "values": ["filled", "outline", "ghost"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
+        },
+        {
+          "name": "childrenEnd",
+          "required": false,
+          "type": "React.ReactNode",
+          "description": "Optional content beside the end of the editable field."
+        },
+        {
+          "name": "childrenStart",
+          "required": false,
+          "type": "React.ReactNode",
+          "description": "Optional content beside the start of the editable field."
+        },
+        {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+          "values": ["primary", "secondary", "tertiary"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
+        },
+        {
+          "name": "errorMessage",
+          "required": false,
+          "type": "React.ReactNode"
+        },
+        {
+          "name": "fieldOrientation",
+          "required": false,
+          "type": "import(\"density-ui/react\").FieldOrientation",
+          "values": ["horizontal", "vertical"]
+        },
+        { "name": "hint", "required": false, "type": "React.ReactNode" },
+        { "name": "label", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "onValueChange",
+          "required": true,
+          "type": "(value: string) => void",
+          "description": "Reports the next controlled value when the user edits the field."
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
+          "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "value",
+          "required": true,
+          "type": "string",
+          "description": "Controlled 24-hour time as HH:mm, with seconds when enabled by step, or an empty string when cleared. No date or time zone is attached."
+        }
+      ],
+      "passthrough": {
+        "sources": ["native"],
+        "description": "Native input props are forwarded to the editable input. The component owns its input type and controlled change handling."
+      },
+      "relatedComponents": [
+        { "component": "Input", "description": "Single-line free text entry." },
+        {
+          "component": "NumberInput",
+          "description": "Numeric editing and keyboard stepping."
         }
       ]
     },
@@ -4998,6 +5430,15 @@
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
         },
         { "name": "subtitle", "required": false, "type": "ReactNode" },
+        {
+          "name": "textOrientation",
+          "required": false,
+          "type": "\"horizontal\" | \"vertical\"",
+          "values": ["horizontal", "vertical"],
+          "defaultValue": "\"vertical\"",
+          "description": "Arranges the title and optional subtitle vertically by default, or horizontally on a shared baseline. This does not change collection layout or trigger content.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+        },
         { "name": "title", "required": true, "type": "ReactNode" }
       ],
       "relatedComponents": [
@@ -5386,8 +5827,8 @@
         {
           "name": "orientation",
           "required": false,
-          "type": "\"vertical\" | \"horizontal\"",
-          "values": ["vertical", "horizontal"],
+          "type": "\"horizontal\" | \"vertical\"",
+          "values": ["horizontal", "vertical"],
           "defaultValue": "\"vertical\"",
           "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
         },
@@ -5696,12 +6137,12 @@
           "type": "boolean",
           "values": ["false", "true"],
           "defaultValue": "false",
-          "description": "Shows a vertical slider between the zoom buttons."
+          "description": "Shows a vertical slider with a uniform rail and no active fill between the zoom buttons."
         },
         {
           "name": "sliderProps",
           "required": false,
-          "type": "Omit<SliderProps, \"children\" | \"label\" | \"orientation\" | \"hint\" | \"errorMessage\">",
+          "type": "Omit<SliderProps, \"children\" | \"label\" | \"orientation\" | \"hint\" | \"errorMessage\" | \"showFill\">",
           "description": "Configures the slider range, value, and changes when the slider is shown."
         },
         {
@@ -5854,6 +6295,24 @@
     {
       "code": "function-or-object-prop",
       "component": "NumberInput",
+      "prop": "onValueChange",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "ColorPicker",
+      "prop": "onValueChange",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "DatePicker",
+      "prop": "onValueChange",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "TimePicker",
       "prop": "onValueChange",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     },

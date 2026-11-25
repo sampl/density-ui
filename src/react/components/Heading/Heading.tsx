@@ -2,6 +2,7 @@ import * as React from "react";
 import type {
   DensityEmphasis,
   DensityPadding,
+  DensityOrientation,
   DensitySize,
 } from "../../../core/index";
 import "./Heading.css";
@@ -9,6 +10,7 @@ import "./Heading.css";
 export type HeadingProps = {
   title?: React.ReactNode;
   subtitle?: React.ReactNode;
+  textOrientation?: DensityOrientation;
   childrenStart?: React.ReactNode;
   childrenEnd?: React.ReactNode;
   emphasis?: DensityEmphasis;
@@ -19,6 +21,7 @@ export type HeadingProps = {
 export function Heading({
   title,
   subtitle,
+  textOrientation = "vertical",
   childrenStart,
   childrenEnd,
   emphasis,
@@ -44,12 +47,23 @@ export function Heading({
       {childrenStart != null ? (
         <div className="dn-base-ui-heading-start">{childrenStart}</div>
       ) : null}
-      <div className="dn-base-ui-heading-content">
+      <div
+        className="dn-base-ui-heading-content"
+        data-dn-title-pair=""
+        data-dn-orientation={textOrientation}
+      >
         {title != null ? (
-          <div className="dn-base-ui-heading-title">{title}</div>
+          <div className="dn-base-ui-heading-title" data-dn-title-pair-title="">
+            {title}
+          </div>
         ) : null}
         {subtitle != null ? (
-          <div className="dn-base-ui-heading-subtitle">{subtitle}</div>
+          <div
+            className="dn-base-ui-heading-subtitle"
+            data-dn-title-pair-subtitle=""
+          >
+            {subtitle}
+          </div>
         ) : null}
       </div>
       {childrenEnd != null ? (

@@ -11,7 +11,7 @@ function mountSlider(value = "50") {
 
   return {
     get position() {
-      return slider.style.getPropertyValue("--comparison-position");
+      return slider.style.getPropertyValue("--comparison-requested-position");
     },
     scrub(value: string) {
       range.value = value;
@@ -20,7 +20,7 @@ function mountSlider(value = "50") {
   };
 }
 
-test("starts halfway and updates the divider through both endpoints", () => {
+test("starts halfway and requests both endpoints for the shared bounded position", () => {
   const slider = mountSlider();
   expect(slider.position).toBe("50%");
 

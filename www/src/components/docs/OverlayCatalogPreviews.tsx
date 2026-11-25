@@ -141,16 +141,16 @@ function DropdownMenuPreview({
         items={[
           {
             id: "duplicate",
-            label: "Duplicate",
+            title: "Duplicate",
             childrenStart: <FileText aria-hidden="true" size={14} />,
             childrenEnd: "⌘D",
           },
           {
             id: "share",
-            label: "Share",
+            title: "Share",
             childrenEnd: placement === "popover" ? "›" : undefined,
           },
-          { id: "delete", label: "Delete", color: "destructive" },
+          { id: "delete", title: "Delete", color: "destructive" },
         ]}
       />
     </OverlaySurface>
@@ -201,17 +201,17 @@ export function CommandCatalogPreview() {
         items={[
           {
             id: "projects",
-            label: "Projects",
+            title: "Projects",
             childrenStart: <FileText aria-hidden="true" size={14} />,
           },
           {
             id: "team",
-            label: "Team",
+            title: "Team",
             childrenStart: <Users aria-hidden="true" size={14} />,
           },
           {
             id: "settings",
-            label: "Settings",
+            title: "Settings",
             childrenStart: <Settings aria-hidden="true" size={14} />,
           },
         ]}

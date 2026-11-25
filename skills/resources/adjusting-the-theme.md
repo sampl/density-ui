@@ -19,4 +19,6 @@ Enabled ghost, outline, and secondary clickable foregrounds default to `--dn-col
 
 Define all five depth fills, from `--dn-color-depth--2` through `--dn-color-depth-2`, with depth 0 as the base. Validate primary, secondary, and tertiary text and focus on every fill. When depths share a fill, set an optional stripe alias to keep alternating rows distinct. For example, `--dn-color-depth-stripe-0` can reference `var(--dn-color-depth-1)`.
 
+Define `--dn-color-item` as a neutral fill for compact objects within a surface, including avatars, neutral badges, keyboard shortcuts, and default indicators. Keep it distinct from depth 0 and verify `--dn-color-text` has at least 4.5:1 contrast on it. Containers and popups retain their surface fills; Avatar corner surrounds match the parent depth.
+
 Each theme defines one complete palette under an exact `data-dn-theme` selector and may set literal `color-scheme: light` or `dark` for native controls. `densityThemes` exposes `id`, `name`, and one descriptive `colorMode`. The checker accepts `--theme <id>`, `--json`, and `--fail-on error|warning|none`; reports identify concrete themes without a mode filter.

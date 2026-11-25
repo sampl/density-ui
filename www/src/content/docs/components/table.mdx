@@ -98,7 +98,7 @@ Set `onRowClick` to activate a row by clicking ordinary row content or pressing 
 
 ## Hover
 
-`hover` highlights a row's background as the pointer moves over it. Hover over the table below to see it.
+`hover` highlights a row's background as the pointer moves over it. The shared `--dn-color-surface-hover-translucent` overlay matches default List rows and Accordion headings while keeping the containing surface visible underneath. Hover over the table below to see it.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TableHoverExample client:load />
@@ -109,6 +109,8 @@ Set `onRowClick` to activate a row by clicking ordinary row content or pressing 
 ## Border
 
 Set `border="border"` to draw the standard layout-safe outline around the table. Set `border="none"` or omit it for no outline.
+
+`radius` defaults to `"sm"` with a border and `"none"` without a border. Choose `"none"` or a corner size from `"2xs"` through `"3xl"` to override that default. Fully rounded corners are not supported.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TableBorderExample client:load />

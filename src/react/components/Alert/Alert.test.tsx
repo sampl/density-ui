@@ -4,6 +4,41 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { Alert, setDensityDebugMode } from "../../index";
 
 describe("Alert", () => {
+  it("reserves dismiss control space for content and trailing actions only while dismissable", () => {
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "src/react/components/Alert/Alert.css",
+      "utf8",
+    );
+    document.head.append(style);
+
+    try {
+      const { rerender } = render(
+        <Alert childrenEnd={<button>Retry</button>} title={<>Message</>} />,
+      );
+      const alert = screen.getByRole("status");
+      const normalPadding = getComputedStyle(alert).paddingRight;
+
+      rerender(
+        <Alert
+          dismissable
+          childrenEnd={<button>Retry</button>}
+          title={<>Message</>}
+        />,
+      );
+      expect(getComputedStyle(alert).paddingRight.replace(/\s/g, "")).toBe(
+        "calc(var(--dn-size-current-height)+var(--dn-size-current-gap))",
+      );
+      expect(screen.getByRole("button", { name: "Retry" })).toBeTruthy();
+      expect(screen.getByRole("button", { name: "Close" })).toBeTruthy();
+
+      rerender(<Alert title={<>Message</>} />);
+      expect(getComputedStyle(alert).paddingRight).toBe(normalPadding);
+    } finally {
+      style.remove();
+    }
+  });
+
   it("colors neutral and status alert content and outlines in debug mode", () => {
     const style = document.createElement("style");
     style.textContent = readFileSync(
@@ -15,8 +50,8 @@ describe("Alert", () => {
     try {
       render(
         <>
-          <Alert>Neutral message</Alert>
-          <Alert color="warning">Status message</Alert>
+          <Alert title={<>Neutral message</>} />
+          <Alert color="warning" title={<>Status message</>} />
         </>,
       );
 
@@ -69,9 +104,8 @@ describe("Alert", () => {
             leading ? <span aria-hidden="true">!</span> : undefined
           }
           childrenEnd={<button onClick={onRetry}>Retry</button>}
-        >
-          Connection interrupted
-        </Alert>,
+          title={<>Connection interrupted</>}
+        />,
       );
 
       expect(screen.getByRole("status").textContent).toContain(
@@ -90,9 +124,8 @@ describe("Alert", () => {
         childrenStart="Start"
         dismissable
         onOpenChange={onOpenChange}
-      >
-        Message
-      </Alert>,
+        title={<>Message</>}
+      />,
     );
 
     expect(screen.getByRole("status").textContent).toContain("StartMessageEnd");
@@ -105,7 +138,7 @@ describe("Alert", () => {
       "./src/react/components/Alert/Alert.css",
       "utf8",
     );
-    render(<Alert dismissable>Message</Alert>);
+    render(<Alert dismissable title={<>Message</>} />);
 
     expect(
       screen
@@ -118,7 +151,7 @@ describe("Alert", () => {
   });
 
   it("does not render when closed", () => {
-    render(<Alert open={false}>Message</Alert>);
+    render(<Alert open={false} title={<>Message</>} />);
     expect(screen.queryByRole("status")).toBeNull();
   });
 
@@ -129,7 +162,7 @@ describe("Alert", () => {
     );
     render(
       <div data-dn-size="lg">
-        <Alert>Message</Alert>
+        <Alert title={<>Message</>} />
       </div>,
     );
 
@@ -145,7 +178,7 @@ describe("Alert", () => {
   it("keeps its built-in padding when an ancestor removes padding", () => {
     render(
       <div data-dn-padding="false">
-        <Alert>Message</Alert>
+        <Alert title={<>Message</>} />
       </div>,
     );
 
@@ -157,7 +190,7 @@ describe("Alert", () => {
   it("allows an explicit alert size to override its parent size scope", () => {
     render(
       <div data-dn-size="xs">
-        <Alert size="lg">Message</Alert>
+        <Alert size="lg" title={<>Message</>} />
       </div>,
     );
 
@@ -165,11 +198,7 @@ describe("Alert", () => {
   });
 
   it("renders a semantic status color and emphasis", () => {
-    render(
-      <Alert color="success" emphasis="primary">
-        Saved
-      </Alert>,
-    );
+    render(<Alert color="success" emphasis="primary" title={<>Saved</>} />);
 
     const alert = screen.getByRole("status");
     expect(alert.getAttribute("data-dn-color")).toBe("success");
@@ -191,7 +220,7 @@ describe("Alert", () => {
   it("inherits emphasis unless an alert sets it explicitly", () => {
     const { rerender } = render(
       <div data-dn-emphasis="primary">
-        <Alert>Message</Alert>
+        <Alert title={<>Message</>} />
       </div>,
     );
 
@@ -201,7 +230,7 @@ describe("Alert", () => {
 
     rerender(
       <div data-dn-emphasis="primary">
-        <Alert emphasis="secondary">Message</Alert>
+        <Alert emphasis="secondary" title={<>Message</>} />
       </div>,
     );
 

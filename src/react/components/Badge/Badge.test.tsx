@@ -4,6 +4,34 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { Badge } from "../../index";
 
 describe("Badge", () => {
+  it.each([
+    ["light", "#f3f4f6", "rgb(243, 244, 246)"],
+    ["dark", "#343a41", "rgb(52, 58, 65)"],
+  ])("uses the %s theme's neutral item fill", (_, fill, expected) => {
+    const style = document.createElement("style");
+    // Resolve theme and emphasis inputs; JSDOM retains the resulting color mix.
+    style.textContent = readFileSync(
+      "src/react/components/Badge/Badge.css",
+      "utf8",
+    )
+      .replaceAll("var(--dn-color-item)", fill)
+      .replaceAll(
+        "var(--dn-color-clickable-primary-normal-background)",
+        "#000000",
+      )
+      .replaceAll("var(--dn-emphasis-primary-strength, 0%)", "0%");
+    document.head.append(style);
+
+    try {
+      render(<Badge>Preview</Badge>);
+      expect(
+        getComputedStyle(screen.getByText("Preview")).backgroundColor,
+      ).toBe(`color-mix(in srgb, rgb(0, 0, 0) 0%, ${expected})`);
+    } finally {
+      style.remove();
+    }
+  });
+
   it("exports the public component", () => expect(Badge).toBeDefined());
 
   it("renders slots around its existing children and before dismissal", () => {

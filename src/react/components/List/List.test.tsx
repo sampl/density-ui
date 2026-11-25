@@ -11,8 +11,8 @@ describe("List", () => {
         ordered
         aria-label="Steps"
         items={[
-          { id: "details", label: "Details", "aria-current": "step" },
-          { id: "confirm", label: "Confirm", subtitle: "Final step" },
+          { id: "details", title: "Details", "aria-current": "step" },
+          { id: "confirm", title: "Confirm", subtitle: "Final step" },
         ]}
       />,
     );
@@ -35,27 +35,27 @@ describe("List", () => {
             {
               id: "first",
               kind: "action",
-              label: "First",
+              title: "First",
               onClick,
               active: true,
               color: "destructive",
               "data-selected": "",
             },
-            { id: "static", label: "Static" },
+            { id: "static", title: "Static" },
             {
               id: "disabled",
               kind: "action",
-              label: "Disabled",
+              title: "Disabled",
               disabled: true,
             },
             {
               id: "disabled-link",
               kind: "link",
-              label: "Disabled link",
+              title: "Disabled link",
               href: "#disabled",
               disabled: true,
             },
-            { id: "last", kind: "link", label: "Last", href: "#last" },
+            { id: "last", kind: "link", title: "Last", href: "#last" },
           ]}
         />
         <button>After</button>
@@ -106,15 +106,15 @@ describe("List", () => {
           {
             id: "first",
             kind: "action",
-            label: "First",
+            title: "First",
             auxiliaryContent: <input aria-label="Rename first" />,
           },
           {
             id: "passive",
-            label: "Passive",
+            title: "Passive",
             childrenEnd: <Button hoverVisibility="hover">More options</Button>,
           },
-          { id: "last", kind: "action", label: "Last" },
+          { id: "last", kind: "action", title: "Last" },
         ]}
       />,
     );
@@ -135,9 +135,9 @@ describe("List", () => {
 
   it("recovers focus after removal and disablement", async () => {
     const user = userEvent.setup();
-    const first = { id: "first", kind: "action", label: "First" } as const;
-    const second = { id: "second", kind: "action", label: "Second" } as const;
-    const last = { id: "last", kind: "action", label: "Last" } as const;
+    const first = { id: "first", kind: "action", title: "First" } as const;
+    const second = { id: "second", kind: "action", title: "Second" } as const;
+    const last = { id: "last", kind: "action", title: "Last" } as const;
     const { rerender } = render(<List items={[first, second, last]} />);
 
     await user.tab();
@@ -160,8 +160,8 @@ describe("List", () => {
 
   it("does not steal focus when rows change after leaving the list", async () => {
     const user = userEvent.setup();
-    const first = { id: "first", kind: "action", label: "First" } as const;
-    const last = { id: "last", kind: "action", label: "Last" } as const;
+    const first = { id: "first", kind: "action", title: "First" } as const;
+    const last = { id: "last", kind: "action", title: "Last" } as const;
     const withOutside = (items: ListEntry[]) => (
       <>
         <List items={items} />
@@ -182,8 +182,8 @@ describe("List", () => {
   });
 
   it("retains the same Tab stop when item order changes", () => {
-    const first = { id: "first", kind: "action", label: "First" } as const;
-    const last = { id: "last", kind: "action", label: "Last" } as const;
+    const first = { id: "first", kind: "action", title: "First" } as const;
+    const last = { id: "last", kind: "action", title: "Last" } as const;
     const { rerender } = render(<List items={[first, last]} />);
     const lastButton = screen.getByRole("button", { name: "Last" });
 

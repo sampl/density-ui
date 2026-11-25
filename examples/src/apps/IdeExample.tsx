@@ -839,7 +839,7 @@ export default function IdeExample() {
                                 size="sm"
                                 items={changes.map(({ file }) => ({
                                   id: file,
-                                  label: file,
+                                  title: file,
                                   childrenStart: (
                                     <ExampleFileIcon name={file} />
                                   ),
@@ -876,7 +876,7 @@ export default function IdeExample() {
                           items={commitHistory.map((commit) => ({
                             id: commit.hash,
                             title: commit.title,
-                            detail: `${commit.hash} · ${commit.date}`,
+                            subtitle: `${commit.hash} · ${commit.date}`,
                           }))}
                         />
                       </View>
@@ -1400,9 +1400,9 @@ export default function IdeExample() {
                         emphasis="tertiary"
                         size="sm"
                         items={[
-                          { value: "sonnet", label: "Sonnet" },
-                          { value: "opus", label: "Opus" },
-                          { value: "haiku", label: "Haiku" },
+                          { value: "sonnet", title: "Sonnet" },
+                          { value: "opus", title: "Opus" },
+                          { value: "haiku", title: "Haiku" },
                         ]}
                       />
                     </View>

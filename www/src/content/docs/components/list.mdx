@@ -28,10 +28,14 @@ import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
 # List
 
-Pass an `items` array with a stable `id` and a `label` for each row. Use `kind: "link"` with an `href` for native links, `kind: "action"` with an `onClick` for buttons, and omit `kind` for static content. Set `ordered` when item order is meaningful.
+Pass an `items` array with a stable `id` and a `title` for each row. Use `kind: "link"` with an `href` for native links, `kind: "action"` with an `onClick` for buttons, and omit `kind` for static content. Set `ordered` when item order is meaningful.
 
 <DocsTabs>
 <Fragment slot="documentation">
+## Text orientation
+
+Items take a `title` and optional `subtitle`. Text pairs use a compact vertical stack by default. Set `textOrientation="horizontal"` to align the title and subtitle on their baselines. Titles and subtitles retain single-line truncation when space is limited.
+
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ListExample client:load />
 </InteractiveExampleWrapper>

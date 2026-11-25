@@ -12,18 +12,18 @@ const commandItems: CommandGroup[] = [
     items: [
       {
         id: "search",
-        label: "Search docs",
+        title: "Search docs",
         keywords: ["find"],
         onSelect: vi.fn(),
       },
-      { id: "settings", label: "Settings", disabled: true, onSelect: vi.fn() },
+      { id: "settings", title: "Settings", disabled: true, onSelect: vi.fn() },
     ],
   },
   {
     id: "actions",
     label: "Actions",
     items: [
-      { id: "new", label: "Create project", shortcut: "⌘N", onSelect: vi.fn() },
+      { id: "new", title: "Create project", shortcut: "⌘N", onSelect: vi.fn() },
     ],
   },
 ];
@@ -131,7 +131,7 @@ describe("Command", () => {
             items: [
               {
                 id: "slots",
-                label: "Slots",
+                title: "Slots",
                 childrenStart: "Start slot",
                 childrenEnd: "End slot",
                 icon: "Old icon",
@@ -140,14 +140,14 @@ describe("Command", () => {
               },
               {
                 id: "aliases",
-                label: "Aliases",
+                title: "Aliases",
                 icon: "Alias icon",
                 shortcut: "Alias shortcut",
                 onSelect: vi.fn(),
               },
               {
                 id: "suppressed",
-                label: "Suppressed",
+                title: "Suppressed",
                 childrenStart: null,
                 childrenEnd: null,
                 icon: "Hidden icon",
@@ -245,7 +245,7 @@ describe("Command", () => {
           items={[
             {
               id: "actions",
-              items: [{ id: "new", label: "Create project", onSelect }],
+              items: [{ id: "new", title: "Create project", onSelect }],
             },
           ]}
           open
@@ -291,7 +291,7 @@ describe("Command", () => {
           {
             id: "actions",
             items: [
-              { id: "disabled", label: "Disabled", disabled: true, onSelect },
+              { id: "disabled", title: "Disabled", disabled: true, onSelect },
             ],
           },
         ]}

@@ -5,15 +5,15 @@ import { ContextMenuExampleTarget } from "./ContextMenuExampleTarget";
 const items: ContextMenuItem[] = [
   {
     id: "open",
-    label: "Open",
+    title: "Open",
     childrenStart: <Copy aria-hidden="true" />,
     childrenEnd: "⌘O",
   },
   { id: "separator", type: "separator" as const },
-  { id: "archive", label: "Archive", disabled: true },
+  { id: "archive", title: "Archive", disabled: true },
   {
     id: "delete",
-    label: "Delete",
+    title: "Delete",
     color: "destructive",
     childrenStart: <Trash aria-hidden="true" />,
   },

@@ -3,7 +3,12 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Combobox } from "../../index";
-import { densityItems } from "../../test/componentFixtures";
+import { densityItems as fixtureDensityItems } from "../../test/componentFixtures";
+
+const densityItems = fixtureDensityItems.map(({ label, ...item }) => ({
+  ...item,
+  title: label,
+}));
 
 describe("Combobox", () => {
   it("renders without a manual dropdown button", () => {
@@ -85,7 +90,7 @@ describe("Combobox", () => {
     await user.click(comfortableOption);
 
     expect(onValueChange).toHaveBeenCalledWith(
-      { label: "Comfortable", value: "comfortable" },
+      { title: "Comfortable", value: "comfortable" },
       expect.objectContaining({ reason: "item-press" }),
     );
 

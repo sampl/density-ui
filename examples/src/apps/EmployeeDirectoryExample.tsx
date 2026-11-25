@@ -1019,14 +1019,14 @@ export default function EmployeeDirectoryExample() {
             items={[
               {
                 id: "remove",
-                label: "Remove employee",
+                title: "Remove employee",
                 color: "destructive",
               },
               ...(employee.status === "Invited"
                 ? [
                     {
                       id: "resend",
-                      label: "Resend invite",
+                      title: "Resend invite",
                       onClick: () => resend(employee),
                     },
                   ]

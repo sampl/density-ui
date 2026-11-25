@@ -2,10 +2,10 @@ import { useState } from "react";
 import { CheckboxGroup, View } from "density-ui/react";
 
 const phaseItems = [
-  { value: "research", label: "Research" },
-  { value: "design", label: "Design" },
-  { value: "build", label: "Build" },
-  { value: "launch", label: "Launch", disabled: true },
+  { value: "research", title: "Research" },
+  { value: "design", title: "Design" },
+  { value: "build", title: "Build" },
+  { value: "launch", title: "Launch", disabled: true },
 ];
 
 export default function CheckboxGroupExample() {

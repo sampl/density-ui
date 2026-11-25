@@ -1,8 +1,8 @@
 import { CheckboxGroup } from "density-ui/react";
 
 const items = [
-  { value: "one", label: "One" },
-  { value: "two", label: "Two" },
+  { value: "one", title: "One" },
+  { value: "two", title: "Two" },
 ];
 
 export default function CheckboxGroupHintExample() {

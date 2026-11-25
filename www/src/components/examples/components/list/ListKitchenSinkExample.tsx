@@ -8,14 +8,14 @@ export default function ListKitchenSinkExample() {
       items={[
         {
           id: "release",
-          label: "Release notes",
+          title: "Release notes",
           subtitle: "Edited 12 minutes ago",
           childrenStart: <FileText aria-hidden="true" size={16} />,
           childrenEnd: <MoreHorizontal aria-hidden="true" size={16} />,
         },
         {
           id: "roadmap",
-          label: "Project roadmap",
+          title: "Project roadmap",
           subtitle: "Edited yesterday",
           childrenStart: <FileText aria-hidden="true" size={16} />,
           childrenEnd: <MoreHorizontal aria-hidden="true" size={16} />,
