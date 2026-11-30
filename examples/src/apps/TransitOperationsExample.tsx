@@ -499,9 +499,7 @@ function TransitMap() {
               cy={station.y}
               r={station.routes.length > 2 ? 3.8 : 2.6}
             >
-              <title>
-                {station.name} · {station.routes.join(" ")}
-              </title>
+              <title>{`${station.name} · ${station.routes.join(" ")}`}</title>
             </circle>
           ))}
         </g>
@@ -545,9 +543,7 @@ function TransitMap() {
                 transform={`translate(${x} ${y})`}
                 className={`transit-vehicle transit-line-${routeFamily(vehicle.route)}`}
               >
-                <title>
-                  {vehicle.id} · {vehicle.status} · {vehicle.delay} min delay
-                </title>
+                <title>{`${vehicle.id} · ${vehicle.status} · ${vehicle.delay} min delay`}</title>
                 <circle r="11" className="transit-vehicle-marker" />
                 <text x="0" y="4" textAnchor="middle" fill="white">
                   {vehicle.route}

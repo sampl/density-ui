@@ -745,18 +745,6 @@ export default function IdeExample() {
                   {
                     id: "files",
                     label: "Files",
-                    childrenEnd: (
-                      <Button
-                        type="button"
-                        aria-label="New file"
-                        appearance="ghost"
-                        emphasis="primary"
-                        size="xs"
-                        square
-                      >
-                        <Plus aria-hidden="true" size={12} strokeWidth={1.75} />
-                      </Button>
-                    ),
                     chevronPosition: "end",
                     scroll: true,
                     content: (
@@ -766,6 +754,28 @@ export default function IdeExample() {
                         padding={false}
                         gap="none"
                       >
+                        <View
+                          role="group"
+                          aria-label="Files actions"
+                          orientation="horizontal"
+                          justify="end"
+                          padding={false}
+                        >
+                          <Button
+                            type="button"
+                            aria-label="New file"
+                            appearance="ghost"
+                            emphasis="primary"
+                            size="xs"
+                            square
+                          >
+                            <Plus
+                              aria-hidden="true"
+                              size={12}
+                              strokeWidth={1.75}
+                            />
+                          </Button>
+                        </View>
                         <Tree
                           size="sm"
                           aria-label="Files"
@@ -784,22 +794,6 @@ export default function IdeExample() {
                   {
                     id: "staged",
                     label: "Changes",
-                    childrenEnd: (
-                      <Button
-                        type="button"
-                        aria-label="Refresh changes"
-                        appearance="ghost"
-                        emphasis="primary"
-                        size="xs"
-                        square
-                      >
-                        <RefreshCw
-                          aria-hidden="true"
-                          size={12}
-                          strokeWidth={1.75}
-                        />
-                      </Button>
-                    ),
                     chevronPosition: "end",
                     scroll: true,
                     content: (
@@ -809,6 +803,28 @@ export default function IdeExample() {
                         padding={false}
                         gap="none"
                       >
+                        <View
+                          role="group"
+                          aria-label="Changes actions"
+                          orientation="horizontal"
+                          justify="end"
+                          padding={false}
+                        >
+                          <Button
+                            type="button"
+                            aria-label="Refresh changes"
+                            appearance="ghost"
+                            emphasis="primary"
+                            size="xs"
+                            square
+                          >
+                            <RefreshCw
+                              aria-hidden="true"
+                              size={12}
+                              strokeWidth={1.75}
+                            />
+                          </Button>
+                        </View>
                         <View layout="grid" gap="xs" padding={false}>
                           {[
                             {

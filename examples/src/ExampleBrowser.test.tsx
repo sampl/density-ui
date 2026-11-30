@@ -3,7 +3,8 @@
 import "../../src/react/test/setup";
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { getDensityThemePickerThemes } from "density-ui/theme";
 import ExampleBrowser from "./ExampleBrowser";
 import DesignEditorExample from "./apps/DesignEditorExample";
 
@@ -37,6 +38,57 @@ beforeEach(() => {
   window.history.replaceState(null, "", "/");
 });
 
+afterEach(() => {
+  // cspell:ignore unstub
+  vi.unstubAllGlobals();
+});
+
+test("online DAW keeps its draft default while offering only public themes", async () => {
+  vi.stubGlobal(
+    "location",
+    new URL("https://densityui.com/?example=digital-audio-workstation"),
+  );
+  const user = userEvent.setup();
+  render(<ExampleBrowser />);
+  const theme = screen.getByRole("combobox", { name: "Theme" });
+  expect(getPreviewAppearance("Audio workstation (DAW)").dataset.dnTheme).toBe(
+    "density-sculpted-dark",
+  );
+  expect(theme.textContent).toBe("[DRAFT] Sculpted dark");
+  await user.click(theme);
+  for (const name of [
+    "[DRAFT] Studio light",
+    "[DRAFT] Studio dark",
+    "[DRAFT] Sculpted dark",
+  ])
+    expect(screen.queryByRole("option", { name })).toBeNull();
+  expect(getPreviewAppearance("Audio workstation (DAW)").dataset.dnTheme).toBe(
+    "density-sculpted-dark",
+  );
+  await user.keyboard("{Escape}");
+  expect(getPreviewAppearance("Audio workstation (DAW)").dataset.dnTheme).toBe(
+    "density-sculpted-dark",
+  );
+  await user.click(theme);
+  await user.click(screen.getByRole("option", { name: "Density Modern dark" }));
+  expect(getPreviewAppearance("Audio workstation (DAW)").dataset.dnTheme).toBe(
+    "density-modern-dark",
+  );
+});
+
+test("localhost example pickers offer draft themes", async () => {
+  vi.stubGlobal("location", new URL("http://localhost:5174/"));
+  const user = userEvent.setup();
+  render(<ExampleBrowser />);
+  await user.click(screen.getByRole("combobox", { name: "Theme" }));
+  for (const name of [
+    "[DRAFT] Studio light",
+    "[DRAFT] Studio dark",
+    "[DRAFT] Sculpted dark",
+  ])
+    expect(screen.getByRole("option", { name })).toBeTruthy();
+});
+
 test.each([
   ["employee-directory", "Employee directory"],
   ["company-wiki", "Company wiki"],
@@ -58,7 +110,6 @@ test.each([
 
 test.each([
   ["election-night", "Election night", "light"],
-  ["stock-trading-tool", "Trading terminal", "dark"],
   ["code-editor-ide", "Code editor (IDE)", "dark"],
   ["employee-directory", "Employee directory", "light"],
   ["company-wiki", "Company wiki", "light"],
@@ -78,6 +129,57 @@ test.each([
     `Density Modern ${mode}`,
   );
 });
+
+test.each([
+  [
+    "stock-trading-tool",
+    "Trading terminal",
+    "density-modern-dark",
+    "Density Modern dark",
+  ],
+  [
+    "digital-audio-workstation",
+    "Audio workstation (DAW)",
+    "density-sculpted-dark",
+    "[DRAFT] Sculpted dark",
+  ],
+])(
+  "%s uses its default theme on initial load and return",
+  async (id, title, defaultTheme, themeName) => {
+    const user = userEvent.setup();
+    window.history.replaceState(null, "", `/?example=${id}`);
+    const { unmount } = render(<ExampleBrowser />);
+    const theme = () => getPreviewAppearance(title).dataset.dnTheme;
+
+    expect(theme()).toBe(defaultTheme);
+    expect(screen.getByRole("combobox", { name: "Theme" }).textContent).toBe(
+      themeName,
+    );
+    await chooseOption(
+      user,
+      screen.getByRole("combobox", { name: "Theme" }),
+      "[DRAFT] Studio light",
+    );
+    expect(theme()).toBe("density-studio-light");
+    act(() => window.dispatchEvent(new PopStateEvent("popstate")));
+    expect(theme()).toBe("density-studio-light");
+
+    await chooseOption(
+      user,
+      screen.getByRole("combobox", { name: "Example" }),
+      "Company wiki",
+    );
+    await chooseOption(
+      user,
+      screen.getByRole("combobox", { name: "Example" }),
+      title,
+    );
+    expect(theme()).toBe(defaultTheme);
+    unmount();
+    render(<ExampleBrowser />);
+    expect(theme()).toBe(defaultTheme);
+  },
+);
 
 test("sidebar and picker preserve the URL and selection across reloads and history", async () => {
   const user = userEvent.setup();
@@ -285,8 +387,16 @@ test("grouped palette controls scope the preview and keep debug independent", as
   await user.click(theme);
   const light = await screen.findByRole("group", { name: "Light" });
   const dark = screen.getByRole("group", { name: "Dark" });
-  expect(within(light).getAllByRole("option")).toHaveLength(8);
-  expect(within(dark).getAllByRole("option")).toHaveLength(8);
+  expect(within(light).getAllByRole("option")).toHaveLength(
+    getDensityThemePickerThemes(location.hostname).filter(
+      ({ colorMode }) => colorMode === "light",
+    ).length,
+  );
+  expect(within(dark).getAllByRole("option")).toHaveLength(
+    getDensityThemePickerThemes(location.hostname).filter(
+      ({ colorMode }) => colorMode === "dark",
+    ).length,
+  );
   await user.click(
     within(light).getByRole("option", { name: "Density Modern light" }),
   );

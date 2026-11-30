@@ -6,6 +6,18 @@ import userEvent from "@testing-library/user-event";
 import { Button } from "../Button/Button";
 import { DropdownMenu } from "./DropdownMenu";
 
+// JSDOM cannot serialize a background shorthand alongside a var() image.
+// Inspect the authored matching background and the independently computed image.
+const backgroundDeclaration = (style: HTMLStyleElement, element: Element) =>
+  Array.from(style.sheet!.cssRules)
+    .filter(
+      (rule): rule is CSSStyleRule =>
+        rule instanceof CSSStyleRule && element.matches(rule.selectorText),
+    )
+    .map((rule) => rule.style.getPropertyValue("background"))
+    .filter(Boolean)
+    .at(-1);
+
 describe("DropdownMenu", () => {
   it.each([
     ["DropdownMenu", "dn-base-ui-dropdown-menu-popup"],
@@ -26,18 +38,24 @@ describe("DropdownMenu", () => {
       const { container, rerender } = render(
         <div className={className} data-dn-depth="0" />,
       );
-      expect(getComputedStyle(container.firstElementChild!).background).toBe(
+      expect(backgroundDeclaration(style, container.firstElementChild!)).toBe(
         "var(--dn-color-depth-current)",
       );
+      expect(
+        getComputedStyle(container.firstElementChild!).backgroundImage,
+      ).toBe("var(--dn-effect-background-image, none)");
       expect(
         getComputedStyle(container.firstElementChild!).getPropertyValue(
           "--dn-color-depth-current",
         ),
       ).toBe("var(--dn-color-depth-0)");
       rerender(<div className={className} data-dn-depth="-2" />);
-      expect(getComputedStyle(container.firstElementChild!).background).toBe(
+      expect(backgroundDeclaration(style, container.firstElementChild!)).toBe(
         "var(--dn-color-depth-current)",
       );
+      expect(
+        getComputedStyle(container.firstElementChild!).backgroundImage,
+      ).toBe("var(--dn-effect-background-image, none)");
       expect(
         getComputedStyle(container.firstElementChild!).getPropertyValue(
           "--dn-color-depth-current",

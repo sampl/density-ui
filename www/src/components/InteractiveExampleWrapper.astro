@@ -7,7 +7,7 @@ import {
   Palette,
   ZoomIn,
 } from "lucide-react";
-import { densityThemes } from "density-ui/theme";
+import { densityThemes, getDensityThemePickerThemes } from "density-ui/theme";
 
 interface Props {
   minimumContentWidth?: number;
@@ -43,6 +43,9 @@ const {
   frame,
 } = Astro.props;
 const themeId = theme ?? "density-modern-dark";
+const pickerThemes = getDensityThemePickerThemes("");
+const currentTheme = densityThemes.find((entry) => entry.id === themeId);
+const hiddenCurrentTheme = !pickerThemes.some((entry) => entry.id === themeId);
 const hasMinimumContentWidth = typeof minimumContentWidth === "number";
 const isThumbnail = presentation === "thumbnail";
 const isCatalog = presentation === "catalog";
@@ -85,9 +88,12 @@ const isCatalog = presentation === "catalog";
               data-dn-theme-picker
               aria-label="Select theme"
             >
+              {hiddenCurrentTheme && (
+                <option value={themeId} selected hidden disabled data-current-theme>{currentTheme?.name ?? themeId}</option>
+              )}
               {(["light", "dark"] as const).map((colorMode) => (
                 <optgroup label={colorMode === "light" ? "Light" : "Dark"}>
-                  {densityThemes.filter((entry) => entry.colorMode === colorMode).map((entry) => (
+                  {pickerThemes.filter((entry) => entry.colorMode === colorMode).map((entry) => (
                     <option value={entry.id} selected={entry.id === themeId}>{entry.name}</option>
                   ))}
                 </optgroup>

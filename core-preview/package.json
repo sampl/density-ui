@@ -1,0 +1,20 @@
+{
+  "name": "density-core-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --dir .. build:package && pnpm dev:app",
+    "dev:app": "vite --host",
+    "build": "pnpm --dir .. build:package && pnpm build:app",
+    "build:app": "pnpm ts && vite build",
+    "ts": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint src && stylelint \"src/**/*.css\"",
+    "check": "pnpm ts && pnpm lint"
+  },
+  "dependencies": {
+    "density-ui": "workspace:*",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  }
+}

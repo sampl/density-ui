@@ -11,6 +11,7 @@ Selectable sections and document navigation.
 - The selected block tab receives Tabs' depth, which defaults to `0`, so it can join the matching surface without giving inactive tabs a surface.
 - Well tabs share a rounded track at the requested depth, defaulting to recessed depth -1 so the track stays visible on a base surface. Explicit depth values take priority. The track hugs its tabs rather than filling the available width. The selected tab uses the same selected fill as button tabs, with a subtle shadow and no border. Inactive tabs remain transparent and borderless.
 - The well highlight slides and resizes smoothly between selections, includes dismiss controls, and follows horizontal, vertical, scrolling, and right-to-left layouts. Reduced motion disables the transition.
+- Dimensional themes apply depth effects to the well track. A filled selected highlight paints its selected control effects once on the moving indicator; tab labels and underline tabs do not add duplicate shadows.
 - Tab close buttons use ghost appearance and secondary emphasis. Set `appearance` and `emphasis` for the selected tab independently.
 - Tab labels align to the start in every style and follow the writing direction. Plain text uses the theme's title weight.
 - Set `radius` to change the rounding on each tab's surface, including the shared surface around a dismissable label and its Close control.

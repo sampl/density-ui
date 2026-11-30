@@ -16,7 +16,6 @@
   padding: calc(
     var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor)
   );
-  background: var(--dn-color-surface);
   color: var(--dn-color-text);
   font-family: var(--dn-font-family);
   position: relative;
@@ -48,4 +47,13 @@
   top: var(--dn-size-current-gap);
   right: var(--dn-size-current-gap);
   z-index: 1;
+}
+
+/* Explicit depth owns the complete background, including its gradient. */
+.dn-base-ui-popover-popup:not([data-dn-depth]) {
+  background-color: var(--dn-color-surface);
+}
+
+.dn-base-ui-popover-popup[data-dn-depth] > .dn-base-ui-popover-arrow {
+  fill: var(--dn-color-depth-current);
 }

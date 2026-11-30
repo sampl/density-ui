@@ -97,6 +97,7 @@ ignorePaths:
   - src/react/component-api/generated/component-api.json
   - preview/dist/**
   - theme-preview/dist/**
+  - core-preview/dist/**
   - examples/dist/**
   - www/.astro/**
   - www/dist/**

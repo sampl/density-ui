@@ -3,7 +3,6 @@
   padding: calc(
     var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor)
   );
-  background: var(--dn-color-surface);
   color: var(--dn-color-text);
   font-family: var(--dn-font-family);
   position: relative;
@@ -35,4 +34,13 @@
 
 .dn-base-ui-preview-card-arrow {
   fill: var(--dn-color-surface);
+}
+
+/* Explicit depth owns the complete background, including its gradient. */
+.dn-base-ui-preview-card-popup:not([data-dn-depth]) {
+  background-color: var(--dn-color-surface);
+}
+
+.dn-base-ui-preview-card-popup[data-dn-depth] > .dn-base-ui-preview-card-arrow {
+  fill: var(--dn-color-depth-current);
 }

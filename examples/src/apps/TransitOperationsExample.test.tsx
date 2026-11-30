@@ -1,12 +1,14 @@
 // @vitest-environment jsdom
 // cspell:ignore NYCT
 import "../../../src/react/test/setup";
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { expect, test } from "vitest";
+import { renderToString } from "react-dom/server";
+import { hydrateRoot, type Root } from "react-dom/client";
+import { expect, test, vi } from "vitest";
 import TransitOperationsExample from "./TransitOperationsExample";
 import { readFileSync } from "node:fs";
-import { transitRoutes } from "../data/transitGeometry";
+import { transitRoutes, transitStations } from "../data/transitGeometry";
 import {
   getExampleById,
   getPublicExampleById,
@@ -16,6 +18,46 @@ import {
 if (!Element.prototype.getAnimations) {
   Element.prototype.getAnimations = () => [];
 }
+
+test("the server-rendered transit map hydrates with its original accessible labels", async () => {
+  const container = document.createElement("div");
+  container.innerHTML = renderToString(<TransitOperationsExample />);
+  document.body.append(container);
+  const firstStation = container.querySelector(".transit-stations circle");
+  const onRecoverableError = vi.fn();
+  let root: Root | undefined;
+  try {
+    await act(async () => {
+      root = hydrateRoot(container, <TransitOperationsExample />, {
+        onRecoverableError,
+      });
+    });
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(container.querySelector(".transit-stations circle")).toBe(
+      firstStation,
+    );
+    expect(
+      Array.from(
+        container.querySelectorAll(".transit-stations title"),
+        (title) => title.textContent,
+      ),
+    ).toEqual(
+      transitStations.map(
+        (station) => `${station.name} · ${station.routes.join(" ")}`,
+      ),
+    );
+    const trains = container.querySelector(
+      '[aria-label="15 illustrative train positions"]',
+    );
+    expect(trains?.querySelector("title")?.textContent).toBe(
+      "A-071 · Signal hold · 4 min delay",
+    );
+    expect(trains?.querySelectorAll("title")).toHaveLength(15);
+  } finally {
+    await act(async () => root?.unmount());
+    container.remove();
+  }
+});
 
 test("the public transit example shows the same trains in the table and map", () => {
   const example = getExampleById("transit-operations");

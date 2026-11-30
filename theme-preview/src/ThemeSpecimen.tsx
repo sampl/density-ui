@@ -19,6 +19,7 @@ import {
   Text,
   View,
 } from "density-ui/react";
+import { ThemeEffectsSpecimen } from "./ThemeEffectsSpecimen";
 
 const requests = [
   { x: "Mon", y: 38 },
@@ -42,12 +43,14 @@ const services = [
   { id: "events", name: "Event processor", requests: 690, status: "Healthy" },
 ];
 
-export function ThemeSpecimen(
-  props: Pick<ComponentPropsWithRef<typeof Window>, "ref"> & {
-    "data-dn-theme"?: string;
-    "data-dn-debug-mode"?: string;
-  },
-) {
+export function ThemeSpecimen({
+  effectValues,
+  ...props
+}: Pick<ComponentPropsWithRef<typeof Window>, "ref"> & {
+  "data-dn-theme"?: string;
+  "data-dn-debug-mode"?: string;
+  effectValues?: Readonly<Record<string, string>>;
+}) {
   // Preserve native field and checkbox feedback without adding product workflows.
   const [project, setProject] = useState("Northstar workspace");
   const [owner, setOwner] = useState("Sam Pierce Lolla");
@@ -60,6 +63,7 @@ export function ThemeSpecimen(
       {...props}
       osControls="mac"
       depth={0}
+      data-dn-shadow="lg"
       className="theme-specimen"
       border="border"
       padding={false}
@@ -82,6 +86,7 @@ export function ThemeSpecimen(
               </View>
             ))}
           </div>
+          <ThemeEffectsSpecimen values={effectValues} />
         </View>
         <ResizeRail orientation="horizontal" className="theme-specimen-rail" />
 
@@ -238,6 +243,7 @@ export function ThemeSpecimen(
               border="none"
               className="theme-specimen-pane"
               depth={-1}
+              data-dn-shadow="sm"
               gap="lg"
             >
               <LineChart

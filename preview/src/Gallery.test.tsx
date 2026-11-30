@@ -10,6 +10,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Skeleton, type HeatmapDatum } from "density-ui/react";
 import { componentApiMetadata } from "density-ui/react/component-api";
+import { densityThemes } from "density-ui/theme";
 import { Gallery } from "./Gallery";
 import { alphabetizedBuiltComponents, builtComponents } from "./componentIndex";
 import { registeredComponentIds } from "./componentPreviewRegistry";
@@ -2203,8 +2204,12 @@ describe("Gallery", () => {
     await user.click(theme);
     const light = await screen.findByRole("group", { name: "Light" });
     const dark = screen.getByRole("group", { name: "Dark" });
-    expect(within(light).getAllByRole("option")).toHaveLength(8);
-    expect(within(dark).getAllByRole("option")).toHaveLength(8);
+    expect(within(light).getAllByRole("option")).toHaveLength(
+      densityThemes.filter(({ colorMode }) => colorMode === "light").length,
+    );
+    expect(within(dark).getAllByRole("option")).toHaveLength(
+      densityThemes.filter(({ colorMode }) => colorMode === "dark").length,
+    );
     expect(within(light).getAllByRole("option")[0].textContent).toBe(
       "Density Modern light",
     );
@@ -2360,4 +2365,55 @@ it("uses useful employee details in the DataTable gallery sample", () => {
     .closest("tr")!;
   expect(within(grace).getByRole("cell", { name: "Platform" })).toBeTruthy();
   expect(within(grace).getByRole("cell", { name: "New York" })).toBeTruthy();
+});
+
+describe("draft theme picker visibility", () => {
+  it.each([
+    ["localhost", true],
+    ["127.0.0.1", true],
+    ["[::1]", true],
+    ["densityui.com", false],
+  ] as const)("filters the picker at %s", async (hostname, local) => {
+    const user = userEvent.setup();
+    render(<Gallery hostname={hostname} />);
+    const theme = screen.getByRole("combobox", { name: "Theme" });
+    expect(theme.textContent).toBe("Density Modern light");
+    await user.click(theme);
+    await screen.findByRole("option", { name: "Density Modern light" });
+    for (const name of [
+      "[DRAFT] Studio light",
+      "[DRAFT] Studio dark",
+      "[DRAFT] Sculpted dark",
+    ])
+      expect(screen.queryByRole("option", { name }) !== null).toBe(local);
+  });
+
+  it("keeps an explicitly selected draft rendered and labeled when options become public-only", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<Gallery hostname="localhost" />);
+    const picker = screen.getByRole("combobox", { name: "Theme" });
+    await user.click(picker);
+    await user.click(
+      await screen.findByRole("option", { name: "[DRAFT] Sculpted dark" }),
+    );
+    rerender(<Gallery hostname="densityui.com" />);
+    expect(screen.getByRole("combobox", { name: "Theme" }).textContent).toBe(
+      "[DRAFT] Sculpted dark",
+    );
+    expect(screen.getByLabelText("Component preview").dataset.dnTheme).toBe(
+      "density-sculpted-dark",
+    );
+    await user.click(screen.getByRole("combobox", { name: "Theme" }));
+    await screen.findByRole("option", { name: "Density Modern light" });
+    expect(
+      screen.queryByRole("option", { name: "[DRAFT] Sculpted dark" }),
+    ).toBeNull();
+    await user.keyboard("{Home}{Enter}");
+    expect(screen.getByRole("combobox", { name: "Theme" }).textContent).toBe(
+      "Density Modern light",
+    );
+    expect(screen.getByLabelText("Component preview").dataset.dnTheme).toBe(
+      "density-modern-light",
+    );
+  });
 });

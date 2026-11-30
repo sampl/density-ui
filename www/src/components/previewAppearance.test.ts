@@ -1,18 +1,23 @@
 // @vitest-environment jsdom
-import { expect, test } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import {
   initializePreviewAppearance,
   setPreviewTheme,
 } from "./previewAppearance";
 
-function previewFixture() {
+afterEach(() => {
+  // cspell:ignore unstub
+  vi.unstubAllGlobals();
+});
+
+function previewFixture(themeId = "density-modern-dark") {
   const shell = document.createElement("div");
   shell.innerHTML = `
     <select data-dn-theme-picker>
       <optgroup label="Light"><option value="density-modern-light">Density Modern light</option><option value="density-redmond-95">Redmond 95</option></optgroup>
       <optgroup label="Dark"><option value="density-modern-dark">Density Modern dark</option></optgroup>
     </select>
-    <div data-dn-theme-preview data-dn-theme="density-modern-dark"></div>`;
+    <div data-dn-theme-preview data-dn-theme="${themeId}"></div>`;
   initializePreviewAppearance(shell);
   return {
     preview: shell.querySelector<HTMLElement>("[data-dn-theme-preview]")!,
@@ -47,3 +52,24 @@ test("external palette switches synchronize the picker", () => {
   expect(preview.dataset.dnTheme).toBe("density-modern-light");
   expect(theme.value).toBe("density-modern-light");
 });
+
+test.each(["https://densityui.com/", "http://localhost:7210/"])(
+  "%s retains a marked draft default until a published theme is selected",
+  (url) => {
+    vi.stubGlobal("location", new URL(url));
+    const { preview, theme } = previewFixture("density-sculpted-dark");
+    expect(preview.dataset.dnTheme).toBe("density-sculpted-dark");
+    expect(theme.selectedOptions[0].textContent).toBe("[DRAFT] Sculpted dark");
+    expect(theme.selectedOptions[0].hidden).toBe(true);
+    expect(theme.selectedOptions[0].disabled).toBe(true);
+    expect(
+      theme.querySelector(
+        'option[value="density-sculpted-dark"]:not([hidden])',
+      ),
+    ).toBeNull();
+    theme.value = "density-modern-light";
+    theme.dispatchEvent(new Event("change"));
+    expect(preview.dataset.dnTheme).toBe("density-modern-light");
+    expect(theme.querySelector("[data-current-theme]")).toBeNull();
+  },
+);

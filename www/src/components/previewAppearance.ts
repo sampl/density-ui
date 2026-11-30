@@ -11,9 +11,13 @@ export function initializePreviewAppearance(shell: HTMLElement) {
     "[data-dn-theme-picker]",
   );
   if (!preview || !select) return;
+  const selectTheme = initializeNativeThemePicker(
+    select,
+    preview.dataset.dnTheme ?? select.value,
+  );
 
   const update = () => {
-    select.value = preview.dataset.dnTheme ?? select.value;
+    selectTheme(preview.dataset.dnTheme ?? select.value);
   };
   preview.addEventListener(themeChangeEvent, update);
   select.addEventListener("change", () => {
@@ -21,3 +25,4 @@ export function initializePreviewAppearance(shell: HTMLElement) {
   });
   update();
 }
+import { initializeNativeThemePicker } from "./themePickerVisibility";

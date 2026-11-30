@@ -1,0 +1,94 @@
+html,
+body,
+#root {
+  height: 100%;
+  overflow: clip;
+}
+
+body {
+  margin: 0;
+}
+
+.core-preview {
+  /* Anchor navigation must scroll the catalog, never its viewport chrome. */
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--dn-color-surface);
+  color: var(--dn-color-text);
+  font-family: var(--dn-font-family);
+}
+
+.core-preview-toolbar {
+  flex: none;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--dn-color-border);
+}
+
+.core-preview-controls {
+  margin-inline-start: auto;
+}
+
+.core-preview-workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.core-preview-sidebar {
+  flex: 0 0 auto;
+  width: 14rem;
+  max-width: min(60%, 25rem);
+  min-width: 0;
+  overflow: auto;
+  padding: 0.5rem;
+  scrollbar-gutter: stable;
+}
+
+.core-preview-sidebar-rail {
+  touch-action: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.core-preview-sidebar-rail::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: -4px;
+  content: "";
+}
+
+.core-preview-sidebar-rail:focus-visible::before {
+  outline: 1px solid var(--dn-color-focus);
+  outline-offset: -1px;
+}
+
+.core-preview-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.core-preview-nav ul ul {
+  padding-inline-start: 0.75rem;
+}
+
+.core-preview-nav a {
+  display: block;
+  padding: 0.375rem 0.5rem;
+  border-radius: var(--dn-radius-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.core-preview-main {
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}

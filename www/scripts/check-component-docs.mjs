@@ -215,6 +215,7 @@ const representativeApiContracts = [
       "items",
       "label",
       "size",
+      "textOrientation",
     ],
     passthroughSources: ["native"],
   },

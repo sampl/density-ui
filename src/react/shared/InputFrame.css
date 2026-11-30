@@ -83,3 +83,37 @@
   color: var(--dn-color-debug) !important;
   opacity: 1;
 }
+
+/* The frame paints field effects once, using the editable child's state. */
+.dn-base-ui-input-frame:not(
+    [data-dn-appearance="outline"],
+    [data-dn-appearance="ghost"]
+  ):has(> input:focus-visible) {
+  --dn-effect-background-image: var(--dn-background-image-typable-focus, none);
+  --dn-effect-shadow-edge: var(
+    --dn-shadow-typable-focus-edge,
+    0 0 0 0 transparent
+  );
+  --dn-effect-shadow-elevation: var(
+    --dn-shadow-typable-focus-elevation,
+    0 0 0 0 transparent
+  );
+}
+
+.dn-base-ui-input-frame:not(
+    [data-dn-appearance="outline"],
+    [data-dn-appearance="ghost"]
+  ):has(> input:disabled) {
+  --dn-effect-background-image: var(
+    --dn-background-image-typable-disabled,
+    none
+  );
+  --dn-effect-shadow-edge: var(
+    --dn-shadow-typable-disabled-edge,
+    0 0 0 0 transparent
+  );
+  --dn-effect-shadow-elevation: var(
+    --dn-shadow-typable-disabled-elevation,
+    0 0 0 0 transparent
+  );
+}

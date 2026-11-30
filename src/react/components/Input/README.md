@@ -9,6 +9,7 @@ Single-line text entry.
 - Choose appearance separately from emphasis.
 
 - Input applies `data-dn-typable` for coordinated text-entry states.
+- Dimensional themes can give filled fields inset shading and gradients. Focused and disabled fields use their matching theme effects; fields with add-ons paint the effect once on the surrounding frame. Outline and ghost fields retain their existing treatment.
 - When emphasis is omitted, Input inherits ancestor emphasis or falls back to primary styling.
 - Dark primary and secondary have the same filled background without a visible border. Light primary has a light background and border; secondary has a subtle background without a visible border.
 - Keyboard focus fades in a one-pixel flush outline from transparent while preserving the resting border, so the field does not gain a double focus perimeter.

@@ -1,0 +1,337 @@
+/* Paint effects locally: recipe aliases must never capture an ancestor's surface. */
+:where(
+  [data-dn-depth],
+  [data-dn-clickable]:not([data-dn-typable]),
+  [data-dn-typable]:not([data-dn-clickable]),
+  [data-dn-shadow]
+) {
+  --dn-effect-background-image: none;
+  --dn-effect-shadow-edge: 0 0 0 0 transparent;
+  --dn-effect-shadow-elevation: 0 0 0 0 transparent;
+  box-shadow: var(--dn-effect-shadow-edge), var(--dn-effect-shadow-elevation);
+}
+
+/* Explicit depth wins over a control recipe on the same element. */
+
+:where([data-dn-depth="-2"]) {
+  --dn-effect-background-image: var(--dn-background-image-depth--2, none);
+  --dn-effect-shadow-edge: var(--dn-shadow-depth--2-edge, 0 0 0 0 transparent);
+  --dn-effect-shadow-elevation: var(
+    --dn-shadow-depth--2-elevation,
+    0 0 0 0 transparent
+  );
+}
+
+:where([data-dn-depth="-1"]) {
+  --dn-effect-background-image: var(--dn-background-image-depth--1, none);
+  --dn-effect-shadow-edge: var(--dn-shadow-depth--1-edge, 0 0 0 0 transparent);
+  --dn-effect-shadow-elevation: var(
+    --dn-shadow-depth--1-elevation,
+    0 0 0 0 transparent
+  );
+}
+
+:where([data-dn-depth="0"]) {
+  --dn-effect-background-image: var(--dn-background-image-depth-0, none);
+  --dn-effect-shadow-edge: var(--dn-shadow-depth-0-edge, 0 0 0 0 transparent);
+  --dn-effect-shadow-elevation: var(
+    --dn-shadow-depth-0-elevation,
+    0 0 0 0 transparent
+  );
+}
+
+:where([data-dn-depth="1"]) {
+  --dn-effect-background-image: var(--dn-background-image-depth-1, none);
+  --dn-effect-shadow-edge: var(--dn-shadow-depth-1-edge, 0 0 0 0 transparent);
+  --dn-effect-shadow-elevation: var(
+    --dn-shadow-depth-1-elevation,
+    0 0 0 0 transparent
+  );
+}
+
+:where([data-dn-depth="2"]) {
+  --dn-effect-background-image: var(--dn-background-image-depth-2, none);
+  --dn-effect-shadow-edge: var(--dn-shadow-depth-2-edge, 0 0 0 0 transparent);
+  --dn-effect-shadow-elevation: var(
+    --dn-shadow-depth-2-elevation,
+    0 0 0 0 transparent
+  );
+}
+
+/* Filled controls share decoration across emphasis and semantic colors. */
+
+:where(
+  [data-dn-clickable]:not(
+    [data-dn-typable],
+    [data-dn-depth],
+    [data-dn-appearance="outline"],
+    [data-dn-appearance="ghost"]
+  )
+) {
+  --dn-effect-background-image: var(
+    --dn-background-image-clickable-normal,
+    none
+  );
+  --dn-effect-shadow-edge: var(
+    --dn-shadow-clickable-normal-edge,
+    0 0 0 0 transparent
+  );
+  --dn-effect-shadow-elevation: var(
+    --dn-shadow-clickable-normal-elevation,
+    0 0 0 0 transparent
+  );
+}
+
+:where(
+  [data-dn-clickable]:not(
+      [data-dn-typable],
+      [data-dn-depth],
+      [data-dn-appearance="outline"],
+      [data-dn-appearance="ghost"]
+    ):not(:disabled):not([data-disabled]):hover
+) {
+  --dn-effect-background-image: var(
+    --dn-background-image-clickable-hover,
+    none
+  );
+  --dn-effect-shadow-edge: var(
+    --dn-shadow-clickable-hover-edge,
+    0 0 0 0 transparent
+  );
+  --dn-effect-shadow-elevation: var(
+    --dn-shadow-clickable-hover-elevation,
+    0 0 0 0 transparent
+  );
+}
+
+:where(
+  [data-dn-clickable]:not(
+      [data-dn-typable],
+      [data-dn-depth],
+      [data-dn-appearance="outline"],
+      [data-dn-appearance="ghost"]
+    ):not(:disabled):not([data-disabled]):focus-visible
+) {
+  --dn-effect-background-image: var(
+    --dn-background-image-clickable-focus,
+    none
+  );
+  --dn-effect-shadow-edge: var(
+    --dn-shadow-clickable-focus-edge,
+    0 0 0 0 transparent
+  );
+  --dn-effect-shadow-elevation: var(
+    --dn-shadow-clickable-focus-elevation,
+    0 0 0 0 transparent
+  );
+}
+
+:where(
+  [data-dn-clickable]:not(
+      [data-dn-typable],
+      [data-dn-depth],
+      [data-dn-appearance="outline"],
+      [data-dn-appearance="ghost"]
+    ):not(:disabled):not([data-disabled]):active,
+  [data-dn-clickable]:not(
+      [data-dn-typable],
+      [data-dn-depth],
+      [data-dn-appearance="outline"],
+      [data-dn-appearance="ghost"]
+    )[data-pressed]
+) {
+  --dn-effect-background-image: var(
+    --dn-background-image-clickable-active,
+    none
+  );
+  --dn-effect-shadow-edge: var(
+    --dn-shadow-clickable-active-edge,
+    0 0 0 0 transparent
+  );
+  --dn-effect-shadow-elevation: var(
+    --dn-shadow-clickable-active-elevation,
+    0 0 0 0 transparent
+  );
+}
+
+:where(
+  [data-dn-clickable]:not(
+      [data-dn-typable],
+      [data-dn-depth],
+      [data-dn-appearance="outline"],
+      [data-dn-appearance="ghost"]
+    )[data-selected]
+) {
+  --dn-effect-background-image: var(
+    --dn-background-image-clickable-selected,
+    none
+  );
+  --dn-effect-shadow-edge: var(
+    --dn-shadow-clickable-selected-edge,
+    0 0 0 0 transparent
+  );
+  --dn-effect-shadow-elevation: var(
+    --dn-shadow-clickable-selected-elevation,
+    0 0 0 0 transparent
+  );
+}
+
+:where(
+  [data-dn-clickable]:not(
+      [data-dn-typable],
+      [data-dn-depth],
+      [data-dn-appearance="outline"],
+      [data-dn-appearance="ghost"]
+    )[data-selected]:not(:disabled):not([data-disabled]):active,
+  [data-dn-clickable]:not(
+      [data-dn-typable],
+      [data-dn-depth],
+      [data-dn-appearance="outline"],
+      [data-dn-appearance="ghost"]
+    )[data-selected][data-pressed]
+) {
+  --dn-effect-background-image: var(
+    --dn-background-image-clickable-selected-active,
+    none
+  );
+  --dn-effect-shadow-edge: var(
+    --dn-shadow-clickable-selected-active-edge,
+    0 0 0 0 transparent
+  );
+  --dn-effect-shadow-elevation: var(
+    --dn-shadow-clickable-selected-active-elevation,
+    0 0 0 0 transparent
+  );
+}
+
+:where(
+  [data-dn-clickable]:not(
+      [data-dn-typable],
+      [data-dn-depth],
+      [data-dn-appearance="outline"],
+      [data-dn-appearance="ghost"]
+    ):disabled,
+  [data-dn-clickable]:not(
+      [data-dn-typable],
+      [data-dn-depth],
+      [data-dn-appearance="outline"],
+      [data-dn-appearance="ghost"]
+    )[data-disabled]
+) {
+  --dn-effect-background-image: var(
+    --dn-background-image-clickable-disabled,
+    none
+  );
+  --dn-effect-shadow-edge: var(
+    --dn-shadow-clickable-disabled-edge,
+    0 0 0 0 transparent
+  );
+  --dn-effect-shadow-elevation: var(
+    --dn-shadow-clickable-disabled-elevation,
+    0 0 0 0 transparent
+  );
+}
+
+:where(
+  [data-dn-typable]:not(
+    [data-dn-clickable],
+    [data-dn-depth],
+    [data-dn-appearance="outline"],
+    [data-dn-appearance="ghost"]
+  )
+) {
+  --dn-effect-background-image: var(--dn-background-image-typable-normal, none);
+  --dn-effect-shadow-edge: var(
+    --dn-shadow-typable-normal-edge,
+    0 0 0 0 transparent
+  );
+  --dn-effect-shadow-elevation: var(
+    --dn-shadow-typable-normal-elevation,
+    0 0 0 0 transparent
+  );
+}
+
+:where(
+  [data-dn-typable]:not(
+      [data-dn-clickable],
+      [data-dn-depth],
+      [data-dn-appearance="outline"],
+      [data-dn-appearance="ghost"]
+    ):focus-visible
+) {
+  --dn-effect-background-image: var(--dn-background-image-typable-focus, none);
+  --dn-effect-shadow-edge: var(
+    --dn-shadow-typable-focus-edge,
+    0 0 0 0 transparent
+  );
+  --dn-effect-shadow-elevation: var(
+    --dn-shadow-typable-focus-elevation,
+    0 0 0 0 transparent
+  );
+}
+
+:where(
+  [data-dn-typable]:not(
+      [data-dn-clickable],
+      [data-dn-depth],
+      [data-dn-appearance="outline"],
+      [data-dn-appearance="ghost"]
+    ):disabled,
+  [data-dn-typable]:not(
+      [data-dn-clickable],
+      [data-dn-depth],
+      [data-dn-appearance="outline"],
+      [data-dn-appearance="ghost"]
+    )[data-disabled]
+) {
+  --dn-effect-background-image: var(
+    --dn-background-image-typable-disabled,
+    none
+  );
+  --dn-effect-shadow-edge: var(
+    --dn-shadow-typable-disabled-edge,
+    0 0 0 0 transparent
+  );
+  --dn-effect-shadow-elevation: var(
+    --dn-shadow-typable-disabled-elevation,
+    0 0 0 0 transparent
+  );
+}
+
+/* Explicit shadow sizes replace outer elevation while keeping the surface edges. */
+
+:where([data-dn-shadow="2xs"]) {
+  --dn-effect-shadow-elevation: var(--dn-shadow-2xs);
+}
+
+:where([data-dn-shadow="xs"]) {
+  --dn-effect-shadow-elevation: var(--dn-shadow-xs);
+}
+
+:where([data-dn-shadow="sm"]) {
+  --dn-effect-shadow-elevation: var(--dn-shadow-sm);
+}
+
+:where([data-dn-shadow="md"]) {
+  --dn-effect-shadow-elevation: var(--dn-shadow-md);
+}
+
+:where([data-dn-shadow="lg"]) {
+  --dn-effect-shadow-elevation: var(--dn-shadow-lg);
+}
+
+:where([data-dn-shadow="xl"]) {
+  --dn-effect-shadow-elevation: var(--dn-shadow-xl);
+}
+
+:where([data-dn-shadow="2xl"]) {
+  --dn-effect-shadow-elevation: var(--dn-shadow-2xl);
+}
+
+:where([data-dn-shadow="3xl"]) {
+  --dn-effect-shadow-elevation: var(--dn-shadow-3xl);
+}
+
+:where([data-dn-shadow="none"]) {
+  box-shadow: none;
+}

@@ -31,7 +31,10 @@ test("theme catalog owns only unique public appearance values with editor metada
     densityThemeVariables.length,
   );
   assert.equal(
-    densityThemeVariables.filter(({ fallbackTo }) => !fallbackTo).length,
+    densityThemeVariables.filter(
+      ({ fallbackTo, initialValue }) =>
+        !fallbackTo && initialValue === undefined,
+    ).length,
     173,
   );
   assert.ok(Object.isFrozen(densityThemeVariables));
@@ -42,9 +45,15 @@ test("theme catalog owns only unique public appearance values with editor metada
     assert.ok(Object.isFrozen(variable.categoryPath));
     assert.ok(Object.isFrozen(variable));
     assert.ok(
-      ["color", "length", "number", "font-family", "shadow"].includes(
-        variable.valueType,
-      ),
+      [
+        "color",
+        "length",
+        "number",
+        "font-family",
+        "shadow",
+        "background-image",
+        "shadow-list",
+      ].includes(variable.valueType),
     );
   }
   assert.equal(
@@ -134,7 +143,9 @@ test("derived palette colors are separate from theme appearance inputs", () => {
 });
 
 test("optional theme colors fall back to required colors without cycles", () => {
-  const optional = densityThemeVariables.filter(({ fallbackTo }) => fallbackTo);
+  const optional = densityThemeVariables.filter(
+    ({ fallbackTo, valueType }) => fallbackTo && valueType === "color",
+  );
   const fallbacks = new Map(
     optional.map(({ name, fallbackTo }) => [name, fallbackTo]),
   );
@@ -321,7 +332,7 @@ test.each(densityThemes.map(({ id, colorMode }) => [id, colorMode]))(
 );
 
 test("built-in theme metadata and generated declarations stay consistent", async () => {
-  assert.equal(densityThemes.length, 16);
+  assert.equal(densityThemes.length, 19);
   const actual = await readFile(
     new URL("../../src/theme/index.d.ts", import.meta.url),
     "utf8",

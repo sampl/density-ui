@@ -132,3 +132,4 @@ await declarations("dist");
 run("node", ["scripts/check-package.mjs"]);
 run("pnpm", ["--dir", "preview", "ts"]);
 run("pnpm", ["--dir", "theme-preview", "ts"]);
+run("pnpm", ["--dir", "core-preview", "ts"]);

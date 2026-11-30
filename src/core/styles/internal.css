@@ -844,6 +844,7 @@
   --dn-color-text-current: var(--dn-color-text);
   --dn-color-text-step-down: var(--dn-color-text-secondary);
   background: var(--dn-color-depth-current);
+  background-image: var(--dn-effect-background-image, none);
   color: var(--dn-color-text);
 }
 
@@ -954,42 +955,6 @@
 
 :where([data-dn-radius="full"]) {
   border-radius: var(--dn-radius-full);
-}
-
-:where([data-dn-shadow="none"]) {
-  box-shadow: none;
-}
-
-:where([data-dn-shadow="2xs"]) {
-  box-shadow: var(--dn-shadow-2xs);
-}
-
-:where([data-dn-shadow="xs"]) {
-  box-shadow: var(--dn-shadow-xs);
-}
-
-:where([data-dn-shadow="sm"]) {
-  box-shadow: var(--dn-shadow-sm);
-}
-
-:where([data-dn-shadow="md"]) {
-  box-shadow: var(--dn-shadow-md);
-}
-
-:where([data-dn-shadow="lg"]) {
-  box-shadow: var(--dn-shadow-lg);
-}
-
-:where([data-dn-shadow="xl"]) {
-  box-shadow: var(--dn-shadow-xl);
-}
-
-:where([data-dn-shadow="2xl"]) {
-  box-shadow: var(--dn-shadow-2xl);
-}
-
-:where([data-dn-shadow="3xl"]) {
-  box-shadow: var(--dn-shadow-3xl);
 }
 
 /* Gap attributes set spacing and expose the same value for component spacing. */

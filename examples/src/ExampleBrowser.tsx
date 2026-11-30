@@ -8,7 +8,7 @@ import {
   Text,
   View,
 } from "density-ui/react";
-import { densityThemes } from "density-ui/theme";
+import { densityThemes, getDensityThemePickerThemes } from "density-ui/theme";
 import { allExamples, type Example } from "./examples";
 import { ExamplePreviewFrame } from "./ExamplePreviewFrame";
 
@@ -16,13 +16,6 @@ type PreviewSelection = {
   example: Example;
   themeId: string;
 };
-
-const themeItems = (["light", "dark"] as const).map((colorMode) => ({
-  label: colorMode === "light" ? "Light" : "Dark",
-  items: densityThemes
-    .filter((theme) => theme.colorMode === colorMode)
-    .map(({ id, name }) => ({ value: id, title: name })),
-}));
 
 const exampleGroups = [
   {
@@ -63,6 +56,15 @@ function getPreviewSelection(
 }
 
 export default function ExampleBrowser() {
+  const pickerThemes = getDensityThemePickerThemes(
+    typeof location === "undefined" ? "" : location.hostname,
+  );
+  const themeItems = (["light", "dark"] as const).map((colorMode) => ({
+    label: colorMode === "light" ? "Light" : "Dark",
+    items: pickerThemes
+      .filter((theme) => theme.colorMode === colorMode)
+      .map(({ id, name }) => ({ value: id, title: name })),
+  }));
   const [selection, setSelection] = useState(() =>
     getPreviewSelection(getExampleFromUrl()),
   );
@@ -128,6 +130,11 @@ export default function ExampleBrowser() {
   const { example: selectedExample, themeId } = selection;
   const selectedTheme =
     densityThemes.find((theme) => theme.id === themeId) ?? densityThemes[0];
+  const pickerThemeId = pickerThemes.some(
+    (theme) => theme.id === selectedTheme.id,
+  )
+    ? selectedTheme.id
+    : null;
   const SelectedExample = selectedExample.component;
 
   return (
@@ -179,7 +186,11 @@ export default function ExampleBrowser() {
           <Select
             aria-label="Theme"
             items={themeItems}
-            value={selectedTheme.id}
+            value={pickerThemeId}
+            placeholder={selectedTheme.name}
+            itemToStringLabel={(id) =>
+              densityThemes.find((theme) => theme.id === id)?.name ?? String(id)
+            }
             onValueChange={(id) => {
               const theme = densityThemes.find((entry) => entry.id === id);
               if (!theme) return;

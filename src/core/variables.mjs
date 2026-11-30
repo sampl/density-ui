@@ -49,6 +49,15 @@ const internalSizeVariables = internalSizeTokenNames.map((name) =>
 );
 
 const internalTokenVariables = [
+  ...["background-image", "shadow-edge", "shadow-elevation"].map((channel) =>
+    createVariable({
+      name: `--dn-effect-${channel}`,
+      category: "Surface effect aliases",
+      description: `Internal local ${channel.replaceAll("-", " ")} for the current surface or control state.`,
+      owner: "src/core/styles/effects.css",
+      visibility: "internal",
+    }),
+  ),
   createVariable({
     name: "--dn-reveal-transition",
     category: "Interaction aliases",

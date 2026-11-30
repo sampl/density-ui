@@ -151,7 +151,6 @@ body {
   max-width: 74rem;
   margin-inline: auto;
   overflow: hidden;
-  box-shadow: var(--dn-shadow-lg);
   border-radius: var(--dn-radius-lg);
 }
 
@@ -169,6 +168,35 @@ body {
 .theme-depth-strip > * {
   min-width: 0;
   border-radius: var(--dn-radius-sm);
+}
+
+.theme-effect-inventory {
+  color: var(--dn-color-text-secondary);
+  font-size: var(--dn-size-xs-font);
+  line-height: var(--dn-size-xs-line);
+}
+
+.theme-effect-inventory summary {
+  cursor: pointer;
+}
+
+.theme-effect-inventory dl {
+  display: grid;
+  gap: 0.5rem;
+  margin-block: 0.5rem 0;
+}
+
+.theme-effect-inventory dt,
+.theme-effect-inventory dd {
+  font-family: var(--dn-font-family-mono);
+  font-size: var(--dn-size-2xs-font);
+  line-height: var(--dn-size-2xs-line);
+  overflow-wrap: anywhere;
+}
+
+.theme-effect-inventory dd {
+  color: var(--dn-color-text-tertiary);
+  margin-inline: 0;
 }
 
 .theme-specimen-columns {
@@ -205,10 +233,6 @@ body {
 .theme-specimen-data-table {
   height: 18rem;
   min-width: 0;
-}
-
-.theme-specimen-summary > .theme-specimen-pane:first-child {
-  box-shadow: var(--dn-shadow-sm);
 }
 
 .theme-workspace-map {

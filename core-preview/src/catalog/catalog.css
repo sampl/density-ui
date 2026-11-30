@@ -1,0 +1,179 @@
+.core-catalog {
+  padding: 1.25rem;
+  min-height: 100%;
+  font-family: var(--dn-font-family);
+}
+
+.core-catalog-section {
+  scroll-margin-top: 1rem;
+  margin-block-end: 2.5rem;
+}
+
+.core-catalog-section + .core-catalog-section {
+  border-block-start: 1px solid var(--dn-color-border);
+  padding-block-start: 2rem;
+}
+
+.core-catalog-section > h1 {
+  margin: 0 0 1rem;
+  font-weight: 500;
+}
+
+.core-catalog-section > h2 {
+  margin: 0 0 0.5rem;
+  font-weight: 500;
+}
+
+.core-matrix-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block-end: 1.25rem;
+}
+
+.core-matrix {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: max-content;
+}
+
+.core-matrix[data-catalog-matrix="typable"] {
+  table-layout: fixed;
+  min-width: 36rem;
+}
+
+.core-matrix th,
+.core-fixture-label {
+  font-family: var(--dn-font-family-mono);
+  font-size: var(--dn-size-xs-font);
+  font-weight: 400;
+  text-align: start;
+}
+
+.core-matrix th,
+.core-matrix td {
+  padding: 0.375rem;
+  border-block-end: 1px solid var(--dn-color-border);
+}
+
+.core-matrix td {
+  min-width: 12rem;
+}
+
+.core-fixture-control {
+  font: inherit;
+  height: var(--dn-size-current-height);
+  padding: 0 calc(var(--dn-size-current-height) * 0.25);
+  border-radius: var(--dn-radius-sm);
+  max-width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.core-matrix .core-fixture-control {
+  max-width: none;
+}
+
+input.core-fixture-control {
+  width: 100%;
+}
+
+.core-fixture-size-pair > input {
+  width: 12ch;
+  flex-shrink: 0;
+}
+
+.core-fixture-size-pair > button {
+  flex-shrink: 0;
+}
+
+textarea.core-fixture-control {
+  height: auto;
+  padding-block: 0.375rem;
+}
+
+.core-catalog-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-block-end: 1.25rem;
+  align-items: flex-start;
+}
+
+#typography > .core-catalog-row:not(:last-child) {
+  padding-block-end: 1.25rem;
+  border-block-end: 1px solid var(--dn-color-border);
+}
+
+.core-fixture {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.core-fixture-label {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 32rem;
+}
+
+.core-fixture-sample:not([data-dn-layout]) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.core-fixture-surface {
+  padding: 1rem;
+  min-width: 5rem;
+  min-height: 4rem;
+}
+
+.core-fixture-surface-backing {
+  padding: 0.5rem;
+}
+
+.core-fixture-layout {
+  width: 16rem;
+  min-height: 6rem;
+}
+
+.core-fixture-layout[data-dn-layout="grid"] {
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.core-fixture-block {
+  padding: 0.5rem;
+  text-align: center;
+}
+
+.core-fixture-align > :nth-child(2) {
+  font-size: var(--dn-size-xl-font);
+  padding-block: 1rem;
+}
+
+.core-fixture-wrap {
+  width: 12rem;
+  overflow-x: auto;
+}
+
+.core-fixture-wrap > * {
+  min-width: 5rem;
+  flex-shrink: 0;
+}
+
+.core-fixture-flex {
+  width: 24rem;
+  max-width: 100%;
+}
+
+.core-fixture-flex[data-dn-orientation="vertical"] {
+  height: 12rem;
+}
+
+.core-fixture-flex-item {
+  padding: 0.5rem;
+  /* Clip retains the automatic flex minimum; Core must remove it for fill/grow. */
+  overflow: clip;
+}

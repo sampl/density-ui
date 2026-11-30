@@ -1,6 +1,8 @@
-import { densityThemes } from "density-ui/theme";
+import { getDensityThemePickerThemes } from "density-ui/theme";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import "./ThemePicker.css";
+
+const pickerThemes = getDensityThemePickerThemes("");
 
 interface Props {
   selectedThemeId: string;
@@ -61,7 +63,7 @@ export default function ThemePicker({
           <span className="theme-picker__group-label">
             {colorMode === "light" ? "Light" : "Dark"}
           </span>
-          {densityThemes
+          {pickerThemes
             .filter((theme) => theme.colorMode === colorMode)
             .map(({ id, name }) => {
               const endHover = () => {

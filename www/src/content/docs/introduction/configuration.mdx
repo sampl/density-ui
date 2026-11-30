@@ -10,7 +10,7 @@ import CodeBlock from "@/components/CodeBlock.astro";
 
 ## Built-in themes
 
-Density includes 16 standalone palettes across Density Modern, Acid, One Dark, Solarized, Gruvbox, Dracula, Catppuccin, Nord, and Redmond 95. Import `density-ui/core.css` first, followed by `density-ui/themes.css` for all palettes. Modern light is the default. Select a complete palette with `data-dn-theme`, such as `density-modern-light` or `density-modern-dark`. Acid is dark-only and keeps `density-acid-dark`. Redmond 95 keeps the ID `density-redmond-95` and supplies a light palette.
+Density includes 19 standalone palettes across Density Modern, Acid, One Dark, Solarized, Gruvbox, Dracula, Catppuccin, Nord, Redmond 95, Studio, and Sculpted. Import `density-ui/core.css` first, followed by `density-ui/themes.css` for all palettes. Modern light is the default. Select a complete palette with `data-dn-theme`, such as `density-modern-light` or `density-modern-dark`. Acid is dark-only and keeps `density-acid-dark`. Redmond 95 keeps the ID `density-redmond-95` and supplies a light palette.
 
 For one palette, import its stylesheet instead of the aggregate. Load both stylesheets before rendering when the application can switch between them:
 
@@ -87,6 +87,35 @@ For example, a parent can give primary buttons one color while a nested part of 
 lang="css"
 />
 
+## Dimensional surfaces
+
+Studio light and dark use gray surfaces with restrained gradients and crisp edges.
+Sculpted dark uses a stronger molded finish. Select `density-studio-light`,
+`density-studio-dark`, or `density-sculpted-dark` to try them. Their standalone
+stylesheets use the matching theme IDs. These three palettes are marked
+`[DRAFT]`. Internal development pickers offer them on localhost or loopback
+addresses. Website pickers omit drafts on every host, including localhost.
+Explicit theme IDs and authored defaults still work.
+
+Depth selects the surface color, optional gradient, edge shadows, and outer
+elevation together. Negative depths look inset; positive depths look raised.
+Depth remains absolute from −2 to 2 and does not change layout dimensions. An
+omitted depth leaves a wrapper transparent. Filled buttons and fields use shared
+state effects; outline and ghost controls retain their existing treatments.
+
+Custom themes can supply `--dn-background-image-depth-{depth}`,
+`--dn-shadow-depth-{depth}-edge`, and `--dn-shadow-depth-{depth}-elevation`.
+Filled control recipes replace `depth-{depth}` with `clickable-{state}` or
+`typable-{state}`. Inspect the theme catalog for the available states and fallback
+relationships. These variables are optional and reset at theme boundaries, so
+existing themes do not need effect declarations.
+
+Keep gradients separate from solid color tokens. Background images default to
+`none`; composable shadow lists use `0 0 0 0 transparent` for no visible shadow.
+Use the same transparent-zero value for an unused size shadow when combining it
+with edge layers. An explicit `data-dn-shadow` replaces outer elevation and keeps
+surface edges; `data-dn-shadow="none"` clears all shadows.
+
 ## Validate a complete theme
 
 Use `density-ui/theme` for the typed theme catalog, descriptions, value kinds,
@@ -100,4 +129,6 @@ findings for the same checks. The CLI fails error findings by default; use
 
 Validation checks declared Density color relationships without rendering components.
 Unsupported CSS scopes, unresolved values, and missing transparency context are
-reported explicitly. Partial overrides and rendered accessibility require separate checks.
+reported explicitly. Effect values receive syntax checks, but solid color checks do
+not certify contrast over gradients. Review the rendered depths and control states
+in the browser. Partial overrides and rendered accessibility require separate checks.

@@ -3,6 +3,7 @@
 [data-dn-clickable]:not([data-dn-typable]) {
   appearance: none;
   background: var(--dn-clickable-background);
+  background-image: var(--dn-effect-background-image, none);
   border: 1px solid var(--dn-clickable-border);
   box-sizing: border-box;
   color: var(--dn-clickable-foreground);

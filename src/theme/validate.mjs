@@ -2,7 +2,10 @@ import postcss from "postcss";
 import { convert, utils } from "@asamuzakjp/css-color";
 import { lexer } from "css-tree";
 import { densityThemeVariables, densityThemeContrastPairs } from "./index.mjs";
-import { densityScopedColorDefaults } from "./defaults.mjs";
+import {
+  densityScopedColorDefaults,
+  densityScopedEffectDefaults,
+} from "./defaults.mjs";
 import { contrastRatio } from "./contrast.mjs";
 import {
   densityDerivedPaletteVariableNames,
@@ -283,14 +286,23 @@ export const validateTheme = (source, options = {}) => {
     const details = { theme: id };
     // Core supplies scoped defaults even when the theme omits them.
     const effectiveDeclarations = new Map(declarations);
-    for (const { name, fallbackTo } of densityScopedColorDefaults) {
+    for (const { name, fallbackTo, initialValue } of [
+      ...densityScopedColorDefaults,
+      ...densityScopedEffectDefaults,
+    ]) {
       if (!declarations.has(name)) {
-        effectiveDeclarations.set(name, { value: `var(${fallbackTo})` });
+        effectiveDeclarations.set(name, {
+          value: fallbackTo ? `var(${fallbackTo})` : initialValue,
+        });
       }
     }
     const resolve = resolveReferences(effectiveDeclarations);
     const colors = new Map();
     const omittedOverrides = new Map();
+    const layeredShadows = densityScopedEffectDefaults.some(
+      ({ name, valueType }) =>
+        valueType === "shadow-list" && declarations.has(name),
+    );
     for (const variable of densityThemeVariables) {
       const name = variable.name;
       const declaration = declarations.get(name);
@@ -300,6 +312,11 @@ export const validateTheme = (source, options = {}) => {
         location: locationOf(declaration?.node, options.from),
       };
       if (!declaration) {
+        if (
+          variable.valueType === "background-image" ||
+          variable.valueType === "shadow-list"
+        )
+          continue;
         if (variable.fallbackTo)
           omittedOverrides.set(name, variable.fallbackTo);
         else add("missing-variable", `Missing ${name}.`, diagnostic);
@@ -331,9 +348,16 @@ export const validateTheme = (source, options = {}) => {
         const match =
           variable.valueType === "font-family"
             ? lexer.matchProperty("font-family", value)
-            : variable.valueType === "shadow"
+            : variable.valueType === "shadow" ||
+                variable.valueType === "shadow-list"
               ? lexer.matchProperty("box-shadow", value)
-              : lexer.matchType(variable.valueType, value);
+              : variable.valueType === "background-image"
+                ? lexer.matchProperty("background-image", value)
+                : lexer.matchType(variable.valueType, value);
+        const invalidNone =
+          /^none$/i.test(value.trim()) &&
+          (variable.valueType === "shadow-list" ||
+            (variable.valueType === "shadow" && layeredShadows));
         const property = name.startsWith("--dn-radius-")
           ? "border-top-left-radius"
           : /-font$/.test(name)
@@ -343,11 +367,14 @@ export const validateTheme = (source, options = {}) => {
               : null;
         if (
           match.error ||
+          invalidNone ||
           (property && lexer.matchProperty(property, value).error)
         )
           add(
             "invalid-value",
-            `Invalid ${variable.valueType} for ${name}: ${value}.`,
+            invalidNone
+              ? `Use a transparent zero shadow (0 0 0 0 transparent) for ${name}; none cannot compose with surface shadows.`
+              : `Invalid ${variable.valueType} for ${name}: ${value}.`,
             diagnostic,
           );
         continue;

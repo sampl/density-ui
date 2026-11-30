@@ -50,3 +50,18 @@ it("allows optional color overrides in a complete theme value map", () => {
   expect(inherited[override]).toBeUndefined();
   expect(explicit[override]).toBe("red");
 });
+
+it("keeps surface finishes optional for existing complete palettes", () => {
+  const image: DensityOptionalThemeVariableName =
+    "--dn-background-image-depth--1";
+  const edge: DensityOptionalThemeVariableName =
+    "--dn-shadow-clickable-active-edge";
+  const required = {} as Record<DensityRequiredThemeVariableName, string>;
+  const values: DensityThemeValues = {
+    ...required,
+    [image]: "none",
+    [edge]: "0 0 0 0 transparent",
+  };
+  expect(values[image]).toBe("none");
+  expect(values[edge]).toContain("transparent");
+});

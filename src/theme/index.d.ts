@@ -211,7 +211,52 @@ export type DensityThemeVariableName =
   | "--dn-shadow-2xl"
   | "--dn-shadow-3xl"
   | "--dn-radius-control"
-  | "--dn-padding-factor";
+  | "--dn-padding-factor"
+  | "--dn-background-image-depth--2"
+  | "--dn-shadow-depth--2-edge"
+  | "--dn-shadow-depth--2-elevation"
+  | "--dn-background-image-depth--1"
+  | "--dn-shadow-depth--1-edge"
+  | "--dn-shadow-depth--1-elevation"
+  | "--dn-background-image-depth-0"
+  | "--dn-shadow-depth-0-edge"
+  | "--dn-shadow-depth-0-elevation"
+  | "--dn-background-image-depth-1"
+  | "--dn-shadow-depth-1-edge"
+  | "--dn-shadow-depth-1-elevation"
+  | "--dn-background-image-depth-2"
+  | "--dn-shadow-depth-2-edge"
+  | "--dn-shadow-depth-2-elevation"
+  | "--dn-background-image-clickable-normal"
+  | "--dn-shadow-clickable-normal-edge"
+  | "--dn-shadow-clickable-normal-elevation"
+  | "--dn-background-image-clickable-hover"
+  | "--dn-shadow-clickable-hover-edge"
+  | "--dn-shadow-clickable-hover-elevation"
+  | "--dn-background-image-clickable-active"
+  | "--dn-shadow-clickable-active-edge"
+  | "--dn-shadow-clickable-active-elevation"
+  | "--dn-background-image-clickable-focus"
+  | "--dn-shadow-clickable-focus-edge"
+  | "--dn-shadow-clickable-focus-elevation"
+  | "--dn-background-image-clickable-disabled"
+  | "--dn-shadow-clickable-disabled-edge"
+  | "--dn-shadow-clickable-disabled-elevation"
+  | "--dn-background-image-clickable-selected"
+  | "--dn-shadow-clickable-selected-edge"
+  | "--dn-shadow-clickable-selected-elevation"
+  | "--dn-background-image-clickable-selected-active"
+  | "--dn-shadow-clickable-selected-active-edge"
+  | "--dn-shadow-clickable-selected-active-elevation"
+  | "--dn-background-image-typable-normal"
+  | "--dn-shadow-typable-normal-edge"
+  | "--dn-shadow-typable-normal-elevation"
+  | "--dn-background-image-typable-focus"
+  | "--dn-shadow-typable-focus-edge"
+  | "--dn-shadow-typable-focus-elevation"
+  | "--dn-background-image-typable-disabled"
+  | "--dn-shadow-typable-disabled-edge"
+  | "--dn-shadow-typable-disabled-elevation";
 
 export type DensityOptionalThemeVariableName =
   | "--dn-color-destructive"
@@ -252,7 +297,52 @@ export type DensityOptionalThemeVariableName =
   | "--dn-color-clickable-ghost-active-foreground"
   | "--dn-color-clickable-ghost-focus-foreground"
   | "--dn-color-clickable-ghost-selected-foreground"
-  | "--dn-color-clickable-ghost-selected-active-foreground";
+  | "--dn-color-clickable-ghost-selected-active-foreground"
+  | "--dn-background-image-depth--2"
+  | "--dn-shadow-depth--2-edge"
+  | "--dn-shadow-depth--2-elevation"
+  | "--dn-background-image-depth--1"
+  | "--dn-shadow-depth--1-edge"
+  | "--dn-shadow-depth--1-elevation"
+  | "--dn-background-image-depth-0"
+  | "--dn-shadow-depth-0-edge"
+  | "--dn-shadow-depth-0-elevation"
+  | "--dn-background-image-depth-1"
+  | "--dn-shadow-depth-1-edge"
+  | "--dn-shadow-depth-1-elevation"
+  | "--dn-background-image-depth-2"
+  | "--dn-shadow-depth-2-edge"
+  | "--dn-shadow-depth-2-elevation"
+  | "--dn-background-image-clickable-normal"
+  | "--dn-shadow-clickable-normal-edge"
+  | "--dn-shadow-clickable-normal-elevation"
+  | "--dn-background-image-clickable-hover"
+  | "--dn-shadow-clickable-hover-edge"
+  | "--dn-shadow-clickable-hover-elevation"
+  | "--dn-background-image-clickable-active"
+  | "--dn-shadow-clickable-active-edge"
+  | "--dn-shadow-clickable-active-elevation"
+  | "--dn-background-image-clickable-focus"
+  | "--dn-shadow-clickable-focus-edge"
+  | "--dn-shadow-clickable-focus-elevation"
+  | "--dn-background-image-clickable-disabled"
+  | "--dn-shadow-clickable-disabled-edge"
+  | "--dn-shadow-clickable-disabled-elevation"
+  | "--dn-background-image-clickable-selected"
+  | "--dn-shadow-clickable-selected-edge"
+  | "--dn-shadow-clickable-selected-elevation"
+  | "--dn-background-image-clickable-selected-active"
+  | "--dn-shadow-clickable-selected-active-edge"
+  | "--dn-shadow-clickable-selected-active-elevation"
+  | "--dn-background-image-typable-normal"
+  | "--dn-shadow-typable-normal-edge"
+  | "--dn-shadow-typable-normal-elevation"
+  | "--dn-background-image-typable-focus"
+  | "--dn-shadow-typable-focus-edge"
+  | "--dn-shadow-typable-focus-elevation"
+  | "--dn-background-image-typable-disabled"
+  | "--dn-shadow-typable-disabled-edge"
+  | "--dn-shadow-typable-disabled-elevation";
 
 export type DensityRequiredThemeVariableName = Exclude<
   DensityThemeVariableName,
@@ -282,7 +372,13 @@ export type DensityGeneratedThemeVariableName =
   | "--dn-color-chart-series-5";
 
 export type DensityThemeValueType =
-  "color" | "length" | "font-family" | "shadow" | "number";
+  | "color"
+  | "length"
+  | "font-family"
+  | "shadow"
+  | "number"
+  | "background-image"
+  | "shadow-list";
 
 // Values remain CSS text; the validator checks their syntax and relationships.
 export type DensityThemeValues = Readonly<
@@ -302,6 +398,7 @@ interface DensityThemeVariableMetadata {
 export interface DensityThemeVariable extends DensityThemeVariableMetadata {
   readonly name: DensityThemeVariableName;
   readonly fallbackTo?: DensityThemeVariableName;
+  readonly initialValue?: string;
 }
 
 export interface DensityGeneratedThemeVariable extends DensityThemeVariableMetadata {
@@ -324,6 +421,7 @@ export interface DensityTheme {
   readonly id: string;
   readonly name: string;
   readonly colorMode: DensityThemeColorMode;
+  readonly draft?: boolean;
 }
 
 export const densityThemeVariables: readonly DensityThemeVariable[];
@@ -332,3 +430,6 @@ export const densityGeneratedThemeVariables: readonly DensityGeneratedThemeVaria
 export const densityDerivedPaletteVariableNames: readonly DensityGeneratedThemeVariableName[];
 export const densityThemeContrastPairs: readonly DensityThemeContrastPair[];
 export const densityThemes: readonly DensityTheme[];
+export function getDensityThemePickerThemes(
+  hostname: string,
+): readonly DensityTheme[];

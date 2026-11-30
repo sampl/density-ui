@@ -39,6 +39,8 @@ Make sure the API surface for the CSS core is small and focused.
 
 Run `pnpm ts:library`, `pnpm check:component-api`, `pnpm exec eslint src/react scripts/react`, `pnpm exec stylelint "src/react/**/*.css"`, and `pnpm exec vitest run src/react scripts/react`. Report type and component API errors, ESLint and Stylelint warnings and errors, and failed tests.
 
+Check overall consistency across comparable public component APIs, including prop names, types, defaults, and callback conventions. Use the same names for the same concepts; for example, equivalent title pairs should consistently use `title` and `subtitle` rather than `title` and `description`. Preserve intentional semantic differences and ask me when the distinction is unclear. Report inconsistencies and proposed changes before making fixes.
+
 Identify styles that should live in Density Core (CSS) instead of being defined in the component CSS.
 
 When you find a candidate for using core styles instead:

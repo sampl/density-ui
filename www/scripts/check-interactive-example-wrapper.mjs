@@ -47,7 +47,7 @@ expectMatch(
 );
 expectMatch(
   wrapper,
-  /import \{ densityThemes \} from "density-ui\/theme"/,
+  /import \{ densityThemes, getDensityThemePickerThemes \} from "density-ui\/theme"/,
   "imports the public Density theme metadata",
 );
 expectMatch(
@@ -57,7 +57,7 @@ expectMatch(
 );
 expectMatch(
   wrapper,
-  /allowThemePicker && \([\s\S]*data-dn-theme-picker[\s\S]*optgroup[\s\S]*densityThemes\.filter/,
+  /const pickerThemes = getDensityThemePickerThemes\(""\);[\s\S]*allowThemePicker && \([\s\S]*data-dn-theme-picker[\s\S]*optgroup[\s\S]*pickerThemes\.filter/,
   "renders a theme picker from the exported theme list only when requested",
 );
 expectMatch(

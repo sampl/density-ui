@@ -19,6 +19,14 @@ Enabled ghost, outline, and secondary clickable foregrounds default to `--dn-col
 
 Define all five depth fills, from `--dn-color-depth--2` through `--dn-color-depth-2`, with depth 0 as the base. Validate primary, secondary, and tertiary text and focus on every fill. When depths share a fill, set an optional stripe alias to keep alternating rows distinct. For example, `--dn-color-depth-stripe-0` can reference `var(--dn-color-depth-1)`.
 
+For dimensional surfaces, add optional `--dn-background-image-depth-{depth}`, `--dn-shadow-depth-{depth}-edge`, and `--dn-shadow-depth-{depth}-elevation` values. Keep the solid depth color as the backing fill. Negative depths can use inset shadows and lower highlights; positive depths can use raised edges and outer shadows. Studio light/dark provide restrained examples, and Sculpted dark uses stronger effects.
+
+Filled control effects use the same background-image, edge, and elevation channels with `clickable-{state}` or `typable-{state}` in place of `depth-{depth}`. These recipes share the existing emphasis and semantic colors. Outline and ghost controls stay undecorated. Inspect the catalog's state fallback relationships instead of duplicating every state.
+
+Effect variables have neutral defaults and reset at theme boundaries. Background images default to `none`. Composable shadow lists use `0 0 0 0 transparent` instead of `none`, so edge and elevation layers remain valid when combined. Use the same transparent-zero value for an unused size shadow that combines with edge layers; existing size shadows may retain `none` in flat themes. An explicit `data-dn-shadow` replaces outer elevation while retaining edges; `data-dn-shadow="none"` clears all shadows. Keep gradients separate from color tokens used by color mixing and contrast checks.
+
+The complete-theme checker validates effect value syntax and solid color relationships. It does not certify text or focus contrast over gradients. Review the rendered depths and normal, hover, pressed, selected, focus, and disabled controls in the browser, including a nested flat palette. The theme preview includes an expandable inventory of resolved surface effect values.
+
 Define `--dn-color-item` as a neutral fill for compact objects within a surface, including avatars, neutral badges, keyboard shortcuts, and default indicators. Keep it distinct from depth 0 and verify `--dn-color-text` has at least 4.5:1 contrast on it. Containers and popups retain their surface fills; Avatar corner surrounds match the parent depth.
 
 Each theme defines one complete palette under an exact `data-dn-theme` selector and may set literal `color-scheme: light` or `dark` for native controls. `densityThemes` exposes `id`, `name`, and one descriptive `colorMode`. The checker accepts `--theme <id>`, `--json`, and `--fail-on error|warning|none`; reports identify concrete themes without a mode filter.

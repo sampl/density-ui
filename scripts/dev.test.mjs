@@ -173,13 +173,14 @@ test("shutdown during startup never announces readiness", async () => {
   assert.deepEqual(events, ["stop", "build", "dispose"]);
 });
 
-test("the four preview URLs have stable, distinct ports", () => {
+test("the five preview URLs have stable, distinct ports", () => {
   assert.deepEqual(
     previews.map(({ directory, port }) => [directory, port]),
     [
       ["preview", 5173],
       ["examples", 5174],
       ["theme-preview", 5175],
+      ["core-preview", 5176],
       ["www", 7210],
     ],
   );

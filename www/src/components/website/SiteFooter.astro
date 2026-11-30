@@ -4,9 +4,10 @@ import Section from "@/components/website/Section.astro";
 import SiteThemeToggle from "@/components/website/SiteThemeToggle";
 import { examples } from "@/examples";
 import { themeHref } from "@/utils/themeGallery";
-import { densityThemes } from "density-ui/theme";
+import { getDensityThemePickerThemes } from "density-ui/theme";
 
 const currentYear = new Date().getFullYear();
+const pickerThemes = getDensityThemePickerThemes("");
 ---
 
 <footer class="site-footer">
@@ -48,7 +49,7 @@ const currentYear = new Date().getFullYear();
       <nav class="footer-nav-column footer-catalog" aria-label="Themes">
         <h2 class="www-heading-2 www-eyebrow">Themes</h2>
         <div class="footer-catalog-links">
-          {densityThemes.map((theme) => (
+          {pickerThemes.map((theme) => (
             <a data-theme-gallery-link={theme.id} href={themeHref(theme.id)}>
               {theme.name}
             </a>

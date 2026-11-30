@@ -17,7 +17,7 @@ const palettes = await Promise.all(
     return source(target);
   }),
 );
-assert.equal(ids.length, 16);
+assert.equal(ids.length, 19);
 const browser = await chromium.launch({ headless: true });
 try {
   const page = await browser.newPage();

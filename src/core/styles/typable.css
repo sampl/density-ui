@@ -16,6 +16,7 @@
   );
   appearance: none;
   background: var(--dn-typable-background);
+  background-image: var(--dn-effect-background-image, none);
   border: 1px solid var(--dn-typable-border);
   box-sizing: border-box;
   color: var(--dn-typable-foreground);

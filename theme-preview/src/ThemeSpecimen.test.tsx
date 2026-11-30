@@ -53,3 +53,47 @@ describe("Theme specimen DataTable", () => {
     ).toBe("Northstar workspace");
   });
 });
+
+describe("Theme specimen surface effects", () => {
+  it("places an inset well and transparent wrapper inside a raised surface", () => {
+    render(<ThemeSpecimen />);
+    const effects = screen.getByRole("region", { name: "Surface effects" });
+    const raised = within(effects).getByRole("group", {
+      name: "Raised surround",
+    });
+    const inset = within(raised).getByRole("group", { name: "Inset well" });
+    const transparent = within(inset).getByRole("group", {
+      name: "Transparent wrapper",
+    });
+    expect(raised.getAttribute("data-dn-depth")).toBe("1");
+    expect(inset.getAttribute("data-dn-depth")).toBe("-2");
+    expect(transparent.hasAttribute("data-dn-depth")).toBe(false);
+    const flat = within(raised).getByRole("group", {
+      name: "Flat nested theme",
+    });
+    expect(flat.getAttribute("data-dn-theme")).toBe("density-modern-dark");
+    expect(flat.getAttribute("data-dn-depth")).toBe("0");
+  });
+
+  it("keeps selected and field feedback interactive without changing disabled controls", () => {
+    render(<ThemeSpecimen />);
+    const effects = within(
+      screen.getByRole("region", { name: "Surface effects" }),
+    );
+    const toggle = effects.getByRole("button", { name: "Toggle preview" });
+    expect(toggle.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute("aria-pressed")).toBe("false");
+    const field = effects.getByRole<HTMLInputElement>("textbox", {
+      name: "Order price",
+    });
+    fireEvent.change(field, { target: { value: "6022.00" } });
+    expect(field.value).toBe("6022.00");
+    expect(effects.getByText("USD")).toBeTruthy();
+    expect(
+      effects
+        .getByRole("button", { name: "Disabled action" })
+        .hasAttribute("disabled"),
+    ).toBe(true);
+  });
+});

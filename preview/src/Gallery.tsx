@@ -21,7 +21,7 @@ import {
   Text,
   View,
 } from "density-ui/react";
-import { densityThemes } from "density-ui/theme";
+import { densityThemes, getDensityThemePickerThemes } from "density-ui/theme";
 import { alphabetizedBuiltComponents, builtComponents } from "./componentIndex";
 import { ComponentPreview } from "./ComponentPreview";
 import { Search } from "./Search";
@@ -33,13 +33,6 @@ const maximumSidebarWidth = 400;
 const maximumSidebarFraction = 0.6;
 const sidebarResizeStep = 16;
 
-const themeItems = (["light", "dark"] as const).map((colorMode) => ({
-  label: colorMode === "light" ? "Light" : "Dark",
-  items: densityThemes
-    .filter((theme) => theme.colorMode === colorMode)
-    .map(({ id, name }) => ({ value: id, title: name })),
-}));
-
 function getComponentIdFromHash() {
   const hash = window.location.hash.replace(/^#\/?/, "");
   const componentId = hash === "list-item" ? "list" : hash;
@@ -48,7 +41,16 @@ function getComponentIdFromHash() {
     : alphabetizedBuiltComponents[0]?.id;
 }
 
-export function Gallery() {
+export function Gallery({
+  hostname = window.location.hostname,
+}: { hostname?: string } = {}) {
+  const pickerThemes = getDensityThemePickerThemes(hostname);
+  const themeItems = (["light", "dark"] as const).map((colorMode) => ({
+    label: colorMode === "light" ? "Light" : "Dark",
+    items: pickerThemes
+      .filter((theme) => theme.colorMode === colorMode)
+      .map(({ id, name }) => ({ value: id, title: name })),
+  }));
   const sidebarId = useId();
   const galleryPanes = useRef<HTMLDivElement>(null);
   const sidebar = useRef<HTMLDivElement>(null);
@@ -256,10 +258,21 @@ export function Gallery() {
           gap="none"
           wrap
         >
+          {/* A host-policy change must not reconcile away the rendered theme. */}
           <Select
+            key={hostname}
             aria-label="Theme"
             items={themeItems}
-            value={theme.id}
+            itemToStringLabel={(value) =>
+              densityThemes.find(({ id }) => id === value)?.name ??
+              String(value ?? "")
+            }
+            placeholder={theme.name}
+            value={
+              pickerThemes.some((entry) => entry.id === theme.id)
+                ? theme.id
+                : null
+            }
             onValueChange={(nextValue) => {
               const nextTheme = densityThemes.find(
                 ({ id }) => id === nextValue,

@@ -15,14 +15,20 @@ test("the footer links to every public example and theme in its catalog order", 
   )?.[0];
 
   expect(footer).toContain('import { examples } from "@/examples";');
-  expect(footer).toContain('import { densityThemes } from "density-ui/theme";');
+  expect(footer).toContain(
+    'import { getDensityThemePickerThemes } from "density-ui/theme";',
+  );
+  expect(footer).toContain(
+    'const pickerThemes = getDensityThemePickerThemes("");',
+  );
+  expect(footer).not.toContain("initializeThemeLinks");
   expect(examplesNav).toMatch(
     /examples\.map\(\(example\) => \(\s*<a href=\{`\/examples\/\$\{example\.id\}\/`\}>\{example\.title\}<\/a>/,
   );
   expect(examplesNav).toContain(
     '<a class="footer-all-link" href="/examples/">See all examples</a>',
   );
-  expect(themesNav).toContain("densityThemes.map((theme)");
+  expect(themesNav).toContain("pickerThemes.map((theme)");
   expect(themesNav).toMatch(
     /<a data-theme-gallery-link=\{theme\.id\} href=\{themeHref\(theme\.id\)\}>\s*\{theme\.name\}\s*<\/a>/,
   );

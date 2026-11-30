@@ -227,6 +227,7 @@ export const Tabs = React.forwardRef<
         );
       })}
       <BaseTabs.Indicator
+        data-selected={tabStyle === "well" ? "" : undefined}
         data-dn-clickable={tabStyle === "well" ? "" : undefined}
         data-dn-appearance={tabStyle === "well" ? appearance : undefined}
         data-dn-radius={tabStyle === "well" ? tabRadius : undefined}

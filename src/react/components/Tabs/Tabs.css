@@ -281,6 +281,14 @@
   color: var(--dn-color-text-secondary);
 }
 
+/* The moving well indicator owns decoration, not the labels above it. */
+.dn-base-ui-tabs-list[data-dn-tabs-style="well"] > .dn-base-ui-tabs-item,
+.dn-base-ui-tabs-tab[data-dn-tabs-style="well"],
+.dn-base-ui-tabs-tab[data-dn-tabs-style="underline"] {
+  --dn-effect-shadow-edge: 0 0 0 0 transparent;
+  --dn-effect-shadow-elevation: 0 0 0 0 transparent;
+}
+
 .dn-base-ui-tabs-tab[data-dn-tabs-style="well"][aria-selected="true"] {
   color: var(--dn-color-text);
 }
@@ -311,7 +319,8 @@
   top: var(--active-tab-top);
   width: var(--active-tab-width);
   height: var(--active-tab-height);
-  background: var(--dn-clickable-selected-background);
+  background-color: var(--dn-clickable-selected-background);
+  background-image: var(--dn-effect-background-image, none);
   border: 0;
   transition:
     left 180ms ease-out,

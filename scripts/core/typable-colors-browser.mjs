@@ -1,0 +1,200 @@
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { build } from "vite";
+import { chromium } from "playwright";
+import {
+  densityAppearances,
+  densityColors,
+  densityEmphases,
+  densityHues,
+} from "../../dist/core/index.js";
+import { densityThemes } from "../../src/theme/index.mjs";
+
+// Build public value exports first; install Playwright Chromium separately.
+// Compile current authored CSS in memory so shared dist and previews stay intact.
+async function stylesheet(entry) {
+  const result = await build({
+    configFile: false,
+    logLevel: "error",
+    build: {
+      write: false,
+      emptyOutDir: false,
+      cssCodeSplit: false,
+      minify: false,
+      rollupOptions: {
+        input: fileURLToPath(new URL(`../${entry}`, import.meta.url)),
+      },
+    },
+  });
+  const assets = (Array.isArray(result) ? result : [result])
+    .flatMap(({ output }) => output)
+    .filter(
+      (output) => output.type === "asset" && output.fileName.endsWith(".css"),
+    );
+  assert.equal(assets.length, 1, `${entry} must emit one stylesheet`);
+  return String(assets[0].source);
+}
+
+assert.ok(densityHues.every((hue) => densityColors.includes(hue)));
+const css = await Promise.all(
+  ["core-css-entry.mjs", "themes-css-entry.mjs"].map(stylesheet),
+);
+const browser = await chromium.launch({ headless: true });
+try {
+  const page = await browser.newPage();
+  await page.setContent(
+    `<style>${css.join("\n")} input, textarea { transition: none !important; }</style>`,
+  );
+  const report = await page.evaluate(
+    ({ themes, colors, emphases, appearances }) => {
+      const properties = [
+        "appearance",
+        "color",
+        "background-color",
+        "background-image",
+        "background-size",
+        "background-position",
+        "box-shadow",
+        "opacity",
+        "outline-color",
+        "outline-style",
+        "outline-width",
+        "outline-offset",
+        ...["top", "right", "bottom", "left"].flatMap((edge) =>
+          ["color", "style", "width"].map((part) => `border-${edge}-${part}`),
+        ),
+      ];
+      const failures = [];
+      let checks = 0;
+      function snapshot(field) {
+        const style = getComputedStyle(field);
+        return {
+          ...Object.fromEntries(
+            properties.map((name) => [name, style.getPropertyValue(name)]),
+          ),
+          "placeholder-color": getComputedStyle(field, "::placeholder").color,
+        };
+      }
+      for (const theme of themes) {
+        for (const emphasis of [null, ...emphases]) {
+          for (const appearance of [null, ...appearances]) {
+            for (const tag of ["input", "textarea"]) {
+              for (const state of [
+                "normal",
+                "focus-visible",
+                "disabled",
+                "data-disabled",
+              ]) {
+                for (const placement of ["direct", "inherited"]) {
+                  const scope = document.createElement("div");
+                  scope.setAttribute("data-dn-theme", theme);
+                  const field = document.createElement(tag);
+                  field.setAttribute("data-dn-typable", "");
+                  field.setAttribute("aria-label", "Typable color probe");
+                  field.placeholder = "Placeholder";
+                  if (emphasis)
+                    field.setAttribute("data-dn-emphasis", emphasis);
+                  if (appearance)
+                    field.setAttribute("data-dn-appearance", appearance);
+                  field.disabled = state === "disabled";
+                  if (state === "data-disabled")
+                    field.setAttribute("data-disabled", "");
+                  scope.append(field);
+                  document.body.replaceChildren(scope);
+                  if (state === "focus-visible") field.focus();
+                  const context = {
+                    theme,
+                    emphasis,
+                    appearance,
+                    tag,
+                    state,
+                    placement,
+                  };
+                  if (
+                    state === "focus-visible" &&
+                    !field.matches(":focus-visible")
+                  ) {
+                    failures.push({
+                      ...context,
+                      error: "Focus-visible state was not exercised",
+                    });
+                    return { checks, failures };
+                  }
+                  const baseline = snapshot(field);
+                  if (
+                    baseline.appearance !== "none" ||
+                    (state === "focus-visible" &&
+                      baseline["outline-width"] !== "1px") ||
+                    (["disabled", "data-disabled"].includes(state) &&
+                      baseline.opacity !== "0.7")
+                  ) {
+                    failures.push({
+                      ...context,
+                      error: "Core field state styles were not applied",
+                      baseline,
+                    });
+                    return { checks, failures };
+                  }
+                  const target = placement === "direct" ? field : scope;
+                  const hueAliases = new Map();
+                  for (const color of colors) {
+                    target.setAttribute("data-dn-color", color);
+                    hueAliases.set(
+                      color,
+                      getComputedStyle(target).getPropertyValue(
+                        "--dn-color-current-hue",
+                      ),
+                    );
+                    const actual = snapshot(field);
+                    const difference = Object.keys(baseline).find(
+                      (property) => baseline[property] !== actual[property],
+                    );
+                    checks++;
+                    if (difference) {
+                      failures.push({
+                        ...context,
+                        color,
+                        property: difference,
+                        expected: baseline[difference],
+                        actual: actual[difference],
+                      });
+                      return { checks, failures };
+                    }
+                  }
+                  // A missing color stylesheet would otherwise make equality vacuous.
+                  if (
+                    !hueAliases.get("red") ||
+                    hueAliases.get("red") === hueAliases.get("blue")
+                  ) {
+                    failures.push({
+                      ...context,
+                      error: "Named hue contexts were not applied",
+                    });
+                    return { checks, failures };
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      return { checks, failures };
+    },
+    {
+      themes: densityThemes.map(({ id }) => id),
+      colors: [...densityColors],
+      emphases: [...densityEmphases],
+      appearances: [...densityAppearances],
+    },
+  );
+  assert.deepEqual(
+    report.failures,
+    [],
+    "Typable color context must preserve each field's state styling",
+  );
+  console.log(
+    `Passed ${report.checks} typable color-independence checks across ${densityThemes.length} themes, direct/inherited colors, emphasis/appearance defaults and values, input/textarea elements, focus, and disabled states.`,
+  );
+} finally {
+  await browser.close();
+}

@@ -148,7 +148,7 @@ describe("Tabs", () => {
       expect(indicator.hasAttribute("data-dn-border")).toBe(false);
       expect(indicator.getAttribute("data-dn-shadow")).toBe("xs");
       expect(indicator.getAttribute("data-dn-emphasis")).toBe("primary");
-      expect(getComputedStyle(indicator).background).toBe(
+      expect(getComputedStyle(indicator).backgroundColor).toBe(
         "var(--dn-clickable-selected-background)",
       );
     } finally {

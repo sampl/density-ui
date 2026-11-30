@@ -6,26 +6,31 @@ import { contrastRatio } from "../../src/theme/contrast.mjs";
 
 const values = () =>
   Object.fromEntries(
-    densityThemeVariables.map(({ name, valueType }) => [
-      name,
-      name.startsWith("--dn-color-depth-stripe-")
-        ? "initial"
-        : name === "--dn-color-modal-backdrop"
-          ? "rgb(0 0 0 / 22%)"
-          : valueType === "color"
-            ? name.endsWith("background") ||
-              name.includes("depth-") ||
-              name === "--dn-color-item"
-              ? "white"
-              : "black"
-            : valueType === "number"
-              ? "1"
-              : valueType === "length"
-                ? "1rem"
-                : valueType === "shadow"
-                  ? "none"
-                  : "sans-serif",
-    ]),
+    densityThemeVariables
+      .filter(
+        ({ valueType }) =>
+          valueType !== "background-image" && valueType !== "shadow-list",
+      )
+      .map(({ name, valueType }) => [
+        name,
+        name.startsWith("--dn-color-depth-stripe-")
+          ? "initial"
+          : name === "--dn-color-modal-backdrop"
+            ? "rgb(0 0 0 / 22%)"
+            : valueType === "color"
+              ? name.endsWith("background") ||
+                name.includes("depth-") ||
+                name === "--dn-color-item"
+                ? "white"
+                : "black"
+              : valueType === "number"
+                ? "1"
+                : valueType === "length"
+                  ? "1rem"
+                  : valueType === "shadow"
+                    ? "none"
+                    : "sans-serif",
+      ]),
   );
 const declarations = (tokens) =>
   Object.entries(tokens)
@@ -343,7 +348,9 @@ describe("theme validation", () => {
   it("merges repeated rules for the same concrete palette", () => {
     const shared = {};
     const colors = {};
-    for (const variable of densityThemeVariables)
+    for (const variable of densityThemeVariables.filter(
+      ({ name }) => name in values(),
+    ))
       (variable.valueType === "color" ? colors : shared)[variable.name] =
         values()[variable.name];
     const report = validateTheme(

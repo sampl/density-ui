@@ -52,5 +52,76 @@
     --dn-color-clickable-ghost-focus-foreground: var(--dn-color-text);
     --dn-color-clickable-ghost-selected-foreground: var(--dn-color-text);
     --dn-color-clickable-ghost-selected-active-foreground: var(--dn-color-text);
+    --dn-background-image-depth--2: none;
+    --dn-shadow-depth--2-edge: 0 0 0 0 transparent;
+    --dn-shadow-depth--2-elevation: 0 0 0 0 transparent;
+    --dn-background-image-depth--1: none;
+    --dn-shadow-depth--1-edge: 0 0 0 0 transparent;
+    --dn-shadow-depth--1-elevation: 0 0 0 0 transparent;
+    --dn-background-image-depth-0: none;
+    --dn-shadow-depth-0-edge: 0 0 0 0 transparent;
+    --dn-shadow-depth-0-elevation: 0 0 0 0 transparent;
+    --dn-background-image-depth-1: none;
+    --dn-shadow-depth-1-edge: 0 0 0 0 transparent;
+    --dn-shadow-depth-1-elevation: 0 0 0 0 transparent;
+    --dn-background-image-depth-2: none;
+    --dn-shadow-depth-2-edge: 0 0 0 0 transparent;
+    --dn-shadow-depth-2-elevation: 0 0 0 0 transparent;
+    --dn-background-image-clickable-normal: none;
+    --dn-shadow-clickable-normal-edge: 0 0 0 0 transparent;
+    --dn-shadow-clickable-normal-elevation: 0 0 0 0 transparent;
+    --dn-background-image-clickable-hover: var(
+      --dn-background-image-clickable-normal
+    );
+    --dn-shadow-clickable-hover-edge: var(--dn-shadow-clickable-normal-edge);
+    --dn-shadow-clickable-hover-elevation: var(
+      --dn-shadow-clickable-normal-elevation
+    );
+    --dn-background-image-clickable-active: var(
+      --dn-background-image-clickable-normal
+    );
+    --dn-shadow-clickable-active-edge: var(--dn-shadow-clickable-normal-edge);
+    --dn-shadow-clickable-active-elevation: var(
+      --dn-shadow-clickable-normal-elevation
+    );
+    --dn-background-image-clickable-focus: var(
+      --dn-background-image-clickable-normal
+    );
+    --dn-shadow-clickable-focus-edge: var(--dn-shadow-clickable-normal-edge);
+    --dn-shadow-clickable-focus-elevation: var(
+      --dn-shadow-clickable-normal-elevation
+    );
+    --dn-background-image-clickable-disabled: none;
+    --dn-shadow-clickable-disabled-edge: 0 0 0 0 transparent;
+    --dn-shadow-clickable-disabled-elevation: 0 0 0 0 transparent;
+    --dn-background-image-clickable-selected: var(
+      --dn-background-image-clickable-active
+    );
+    --dn-shadow-clickable-selected-edge: var(--dn-shadow-clickable-active-edge);
+    --dn-shadow-clickable-selected-elevation: var(
+      --dn-shadow-clickable-active-elevation
+    );
+    --dn-background-image-clickable-selected-active: var(
+      --dn-background-image-clickable-selected
+    );
+    --dn-shadow-clickable-selected-active-edge: var(
+      --dn-shadow-clickable-selected-edge
+    );
+    --dn-shadow-clickable-selected-active-elevation: var(
+      --dn-shadow-clickable-selected-elevation
+    );
+    --dn-background-image-typable-normal: none;
+    --dn-shadow-typable-normal-edge: 0 0 0 0 transparent;
+    --dn-shadow-typable-normal-elevation: 0 0 0 0 transparent;
+    --dn-background-image-typable-focus: var(
+      --dn-background-image-typable-normal
+    );
+    --dn-shadow-typable-focus-edge: var(--dn-shadow-typable-normal-edge);
+    --dn-shadow-typable-focus-elevation: var(
+      --dn-shadow-typable-normal-elevation
+    );
+    --dn-background-image-typable-disabled: none;
+    --dn-shadow-typable-disabled-edge: 0 0 0 0 transparent;
+    --dn-shadow-typable-disabled-elevation: 0 0 0 0 transparent;
   }
 }

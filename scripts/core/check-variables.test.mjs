@@ -380,10 +380,14 @@ test("size-aware components consume inherited typography, height, and padding", 
 });
 
 test("surface utilities expose every public border, radius, and shadow value", async () => {
-  const [contract, internal, theme] = await Promise.all([
+  const [contract, internal, effects, theme] = await Promise.all([
     readFile(new URL("../../src/core/index.ts", import.meta.url), "utf8"),
     readFile(
       new URL("../../src/core/styles/internal.css", import.meta.url),
+      "utf8",
+    ),
+    readFile(
+      new URL("../../src/core/styles/effects.css", import.meta.url),
       "utf8",
     ),
     modernStyles(),
@@ -424,7 +428,7 @@ test("surface utilities expose every public border, radius, and shadow value", a
       assert.match(theme, new RegExp(`--dn-radius-${value}:`));
   }
   for (const value of shadowValues) {
-    assert.match(internal, new RegExp(`data-dn-shadow="${value}"`));
+    assert.match(effects, new RegExp(`data-dn-shadow="${value}"`));
     if (value !== "none")
       assert.match(theme, new RegExp(`--dn-shadow-${value}:`));
   }

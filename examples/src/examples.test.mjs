@@ -36,7 +36,6 @@ test("public examples showcase a variety of palettes and both appearances", () =
 
 test.each([
   ["election-night", "light"],
-  ["stock-trading-tool", "dark"],
   ["code-editor-ide", "dark"],
   ["employee-directory", "light"],
   ["company-wiki", "light"],
@@ -50,6 +49,13 @@ test.each([
     examplesModule.getExampleById(id)?.defaultTheme,
     `density-modern-${colorMode}`,
   );
+});
+
+test.each([
+  ["stock-trading-tool", "density-modern-dark"],
+  ["digital-audio-workstation", "density-sculpted-dark"],
+])("%s defaults to %s", (id, defaultTheme) => {
+  assert.equal(examplesModule.getExampleById(id)?.defaultTheme, defaultTheme);
 });
 
 test.each([
@@ -1615,8 +1621,14 @@ test("trading places the news table and featured article together below the char
 
   assert.equal(chart.nextElementSibling, news);
   assert.equal(list.nextElementSibling, article);
-  assert.equal(list.getAttribute("data-dn-border"), "border");
-  assert.equal(article.getAttribute("data-dn-border"), "border");
+  assert.equal(
+    list.getAttribute("data-dn-border"),
+    "block-start block-end inline-start inline-end",
+  );
+  assert.equal(
+    article.getAttribute("data-dn-border"),
+    "block-start block-end inline-start inline-end",
+  );
   assert.equal(list.querySelectorAll("tbody tr").length, 8);
   assert.equal(article.querySelector("h2").textContent, headline.textContent);
   assert.equal(document.querySelector('[aria-label="Positions"]'), null);

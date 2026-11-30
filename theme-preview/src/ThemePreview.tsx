@@ -14,17 +14,11 @@ import {
   Text,
   View,
 } from "density-ui/react";
-import { densityThemes } from "density-ui/theme";
+import { densityThemes, getDensityThemePickerThemes } from "density-ui/theme";
 import omittedOverrides from "virtual:density-theme-color-declarations";
 import { ThemeColorTree, themeColors } from "./ThemeColorTree";
+import { themeEffects } from "./ThemeEffectsSpecimen";
 import { ThemeSpecimen } from "./ThemeSpecimen";
-
-const themeOptions = (["light", "dark"] as const).map((colorMode) => ({
-  label: colorMode === "light" ? "Light" : "Dark",
-  items: densityThemes
-    .filter((theme) => theme.colorMode === colorMode)
-    .map(({ id, name }) => ({ value: id, title: name })),
-}));
 
 const minimumSidebarWidth = 160;
 const maximumSidebarWidth = 560;
@@ -40,7 +34,16 @@ function measureSidebar(rail: HTMLDivElement) {
   };
 }
 
-export function ThemePreview() {
+export function ThemePreview({
+  hostname = window.location.hostname,
+}: { hostname?: string } = {}) {
+  const pickerThemes = getDensityThemePickerThemes(hostname);
+  const themeOptions = (["light", "dark"] as const).map((colorMode) => ({
+    label: colorMode === "light" ? "Light" : "Dark",
+    items: pickerThemes
+      .filter((theme) => theme.colorMode === colorMode)
+      .map(({ id, name }) => ({ value: id, title: name })),
+  }));
   const [selectedTheme, setSelectedTheme] = useState(densityThemes[0]);
   const [isDebugMode, setIsDebugMode] = useState(false);
   const [systemDark, setSystemDark] = useState(
@@ -113,7 +116,7 @@ export function ThemePreview() {
     const style = window.getComputedStyle(specimen.current);
     setValues(
       Object.fromEntries(
-        themeColors.map(({ name }) => [
+        [...themeColors, ...themeEffects].map(({ name }) => [
           name,
           style.getPropertyValue(name).trim(),
         ]),
@@ -190,10 +193,19 @@ export function ThemePreview() {
             gap="none"
             wrap
           >
+            {/* A host-policy change must not reconcile away the rendered theme. */}
             <Select
+              key={hostname}
               aria-label="Theme"
               items={themeOptions}
-              value={theme}
+              itemToStringLabel={(value) =>
+                densityThemes.find(({ id }) => id === value)?.name ??
+                String(value ?? "")
+              }
+              placeholder={selectedTheme.name}
+              value={
+                pickerThemes.some((entry) => entry.id === theme) ? theme : null
+              }
               onValueChange={(value) => {
                 const selected = densityThemes.find(
                   (entry) => entry.id === value,
@@ -295,6 +307,7 @@ export function ThemePreview() {
         >
           <ThemeSpecimen
             ref={specimen}
+            effectValues={values}
             data-dn-theme={theme}
             data-dn-debug-mode={isDebugMode ? "" : undefined}
           />

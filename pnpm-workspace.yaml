@@ -5,3 +5,4 @@ packages:
   - evals/scaffold/v1
   - preview
   - theme-preview
+  - core-preview

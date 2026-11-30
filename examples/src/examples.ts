@@ -99,7 +99,7 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "digital-audio-workstation",
-    defaultTheme: "density-dracula-dark",
+    defaultTheme: "density-sculpted-dark",
     secret: true,
     title: "Audio workstation (DAW)",
     summary:

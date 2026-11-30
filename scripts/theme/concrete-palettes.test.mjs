@@ -43,9 +43,14 @@ const originalPalettes = {
     "a19cc5d752bce03f3a1f5851fcca0b756dbaf84d726938ae3d1f88407c7ec22a",
 };
 
-it("exposes exactly the 16 retained palettes with one descriptive color mode", () => {
+it("exposes retained and dimensional palettes with one descriptive color mode", () => {
   expect(densityThemes.map(({ id }) => id).sort()).toEqual(
-    Object.keys(originalPalettes).sort(),
+    [
+      ...Object.keys(originalPalettes),
+      "density-studio-light",
+      "density-studio-dark",
+      "density-sculpted-dark",
+    ].sort(),
   );
   for (const theme of densityThemes) {
     expect(["light", "dark"]).toContain(theme.colorMode);
@@ -120,8 +125,8 @@ it("removes Acid light while retaining the original Acid dark identity and expor
   ).rejects.toMatchObject({ code: "ENOENT" });
   expect(
     densityThemes.filter(({ colorMode }) => colorMode === "light"),
-  ).toHaveLength(8);
+  ).toHaveLength(9);
   expect(
     densityThemes.filter(({ colorMode }) => colorMode === "dark"),
-  ).toHaveLength(8);
+  ).toHaveLength(10);
 });

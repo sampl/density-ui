@@ -115,6 +115,8 @@ const createVariable = ({
   owner,
   visibility,
   fallbackTo,
+  initialValue,
+  valueType,
 }) =>
   Object.freeze({
     name,
@@ -124,15 +126,18 @@ const createVariable = ({
     owner,
     visibility,
     ...(fallbackTo && { fallbackTo }),
-    valueType: name.startsWith("--dn-color-")
-      ? "color"
-      : name.startsWith("--dn-font-family")
-        ? "font-family"
-        : name.startsWith("--dn-shadow-")
-          ? "shadow"
-          : name === "--dn-padding-factor"
-            ? "number"
-            : "length",
+    ...(initialValue !== undefined && { initialValue }),
+    valueType:
+      valueType ??
+      (name.startsWith("--dn-color-")
+        ? "color"
+        : name.startsWith("--dn-font-family")
+          ? "font-family"
+          : name.startsWith("--dn-shadow-")
+            ? "shadow"
+            : name === "--dn-padding-factor"
+              ? "number"
+              : "length"),
   });
 
 const colorVariables = [
@@ -294,9 +299,48 @@ const themeFoundationVariables = [
   }),
 ];
 
+const effectStateFallbacks = {
+  hover: "normal",
+  focus: "normal",
+  active: "normal",
+  selected: "active",
+  "selected-active": "selected",
+};
+
+// Color stays independently usable for mixing and contrast; images and shadow
+// lists describe the physical finish shared by all filled emphasis levels.
+const effectVariables = [
+  ...densityDepths.map((depth) => ["depth", String(depth)]),
+  ...clickableStates.map((state) => ["clickable", state]),
+  ...typableStates.map((state) => ["typable", state]),
+].flatMap(([kind, state]) => {
+  const fallbackState =
+    kind === "depth" ? undefined : effectStateFallbacks[state];
+  const channels = [
+    ["background-image", "", "background-image", "none"],
+    ["shadow", "-edge", "shadow-list", "0 0 0 0 transparent"],
+    ["shadow", "-elevation", "shadow-list", "0 0 0 0 transparent"],
+  ];
+  return channels.map(([prefix, suffix, valueType, neutral]) =>
+    createVariable({
+      name: `--dn-${prefix}-${kind}-${state}${suffix}`,
+      category: "Effects",
+      categoryPath: ["effects", kind, state],
+      description: `Configures the ${prefix === "shadow" ? `${suffix.slice(1)} shadow` : "background image"} for ${kind} ${state}.`,
+      owner: "src/theme/themes/*.css",
+      visibility: "public",
+      valueType,
+      ...(fallbackState
+        ? { fallbackTo: `--dn-${prefix}-${kind}-${fallbackState}${suffix}` }
+        : { initialValue: neutral }),
+    }),
+  );
+});
+
 export const densityThemeVariables = Object.freeze([
   ...colorVariables,
   ...themeFoundationVariables,
+  ...effectVariables,
 ]);
 
 export const densityThemeVariableNames = Object.freeze(
@@ -435,5 +479,41 @@ export const densityThemes = Object.freeze(
       name: "Redmond 95",
       colorMode: "light",
     },
+    {
+      id: "density-studio-light",
+      name: "[DRAFT] Studio light",
+      colorMode: "light",
+      draft: true,
+    },
+    {
+      id: "density-studio-dark",
+      name: "[DRAFT] Studio dark",
+      colorMode: "dark",
+      draft: true,
+    },
+    {
+      id: "density-sculpted-dark",
+      name: "[DRAFT] Sculpted dark",
+      colorMode: "dark",
+      draft: true,
+    },
   ].map((theme) => Object.freeze(theme)),
 );
+
+const publishedThemes = Object.freeze(
+  densityThemes.filter(({ draft }) => !draft),
+);
+const localThemePickerHosts = new Set([
+  "localhost",
+  "localhost.",
+  "127.0.0.1",
+  "::1",
+  "[::1]",
+]);
+
+// Visibility only affects picker choices; explicit defaults still resolve from
+// the complete catalog, including a draft theme used by a published example.
+export const getDensityThemePickerThemes = (hostname) =>
+  localThemePickerHosts.has(hostname.toLowerCase())
+    ? densityThemes
+    : publishedThemes;

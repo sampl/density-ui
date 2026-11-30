@@ -8,7 +8,9 @@ For a React primitive, switch to the [React component guidance](finding-and-usin
 
 Use `density-ui/core` for exported contract arrays and types, `density-ui/theme` for theme IDs, palette metadata, and their validation relationships. Prefer existing `data-dn-*` values from that contract rather than ad hoc styling. For example, `data-dn-size="sm"` scopes size and `data-dn-theme="density-acid-dark"` selects Acid dark. Each theme ID selects one complete palette; applications map their own System, Light, or Dark preferences to concrete IDs. `core.css` contains mechanics and primitives; theme values load separately.
 
-Depth selects a themed surface. Use 0 for the base, negative values for inset surfaces, and positive values for raised surfaces, within the range −2 to 2. Pass numeric React props such as `depth={-1}`, or use a DOM attribute such as `data-dn-depth="-1"`. Depth is absolute within the theme. Each nested surface selects its own level.
+Depth selects a themed surface, including its optional gradient and shadow layers. Use 0 for the base, negative values for inset surfaces, and positive values for raised surfaces, within the range −2 to 2. Pass numeric React props such as `depth={-1}`, or use a DOM attribute such as `data-dn-depth="-1"`. Depth is absolute within the theme and does not change layout dimensions. Each nested surface selects its own level; omission leaves a wrapper transparent. Studio light/dark and Sculpted dark demonstrate dimensional depth, while existing flat palettes keep their appearance.
+
+Use `data-dn-shadow` to select an explicit outer elevation while keeping the theme's edge shadows. `data-dn-shadow="none"` clears all shadows. Themes author composable shadow layers with a transparent zero shadow as their neutral value; see the [theme guidance](adjusting-the-theme.md) before customizing these values.
 
 Use `data-dn-border="border"` for a layout-neutral outline or `data-dn-border="none"` to clear it. Use logical edges such as `data-dn-border="block-end inline-start"` for one-pixel borders that participate in layout.
 

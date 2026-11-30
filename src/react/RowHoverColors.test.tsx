@@ -17,7 +17,12 @@ const hoverStyles = [
   .replaceAll(":hover", "[data-test-hover]");
 
 function hoverColor(element: Element): string {
-  let value = getComputedStyle(element).background;
+  const computed = getComputedStyle(element);
+  // JSDOM cannot serialize a background shorthand with an unresolved image.
+  // Clickable rows paint their state color through this shared alias.
+  let value = element.hasAttribute("data-dn-clickable")
+    ? computed.getPropertyValue("--dn-clickable-background").trim()
+    : computed.background;
   // JSDOM leaves custom properties unresolved. Follow their actual aliases.
   while (value.startsWith("var(")) {
     const expression = value.slice(4, -1);

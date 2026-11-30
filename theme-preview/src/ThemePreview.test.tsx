@@ -11,6 +11,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   densityDerivedPaletteVariableNames,
   densityThemeVariables,
+  densityThemes,
 } from "density-ui/theme";
 import { ThemeColorTree } from "./ThemeColorTree";
 import { ThemePreview } from "./ThemePreview";
@@ -96,8 +97,12 @@ describe("Theme preview", () => {
     await user.click(theme);
     const light = await screen.findByRole("group", { name: "Light" });
     const dark = screen.getByRole("group", { name: "Dark" });
-    expect(within(light).getAllByRole("option")).toHaveLength(8);
-    expect(within(dark).getAllByRole("option")).toHaveLength(8);
+    expect(within(light).getAllByRole("option")).toHaveLength(
+      densityThemes.filter(({ colorMode }) => colorMode === "light").length,
+    );
+    expect(within(dark).getAllByRole("option")).toHaveLength(
+      densityThemes.filter(({ colorMode }) => colorMode === "dark").length,
+    );
     await user.click(
       within(dark).getByRole("option", { name: "Density Modern dark" }),
     );
@@ -121,6 +126,26 @@ describe("Theme preview", () => {
     await user.click(debug);
     expect(debug.getAttribute("aria-checked")).toBe("false");
     expect(specimen().hasAttribute("data-dn-debug-mode")).toBe(false);
+  });
+
+  it.each([
+    ["[DRAFT] Studio light", "density-studio-light"],
+    ["[DRAFT] Studio dark", "density-studio-dark"],
+    ["[DRAFT] Sculpted dark", "density-sculpted-dark"],
+  ])("selects %s for the surface specimen", async (name, id) => {
+    const user = userEvent.setup();
+    render(<ThemePreview />);
+    await chooseOption(
+      user,
+      screen.getByRole("combobox", { name: "Theme" }),
+      name,
+    );
+    expect(specimen().dataset.dnTheme).toBe(id);
+    expect(
+      screen
+        .getByRole("region", { name: "Surface effects" })
+        .closest(".theme-specimen"),
+    ).toBe(specimen());
   });
 
   it("follows live OS changes in the shell and retains the specimen palette", async () => {
@@ -586,5 +611,52 @@ describe("Theme preview", () => {
       expect(rail.getAttribute("aria-hidden")).toBe("true");
       expect(rail.hasAttribute("tabindex")).toBe(false);
     }
+  });
+});
+
+describe("draft theme picker visibility", () => {
+  it.each([
+    ["localhost", true],
+    ["127.0.0.1", true],
+    ["[::1]", true],
+    ["densityui.com", false],
+  ] as const)("filters the picker at %s", async (hostname, local) => {
+    const user = userEvent.setup();
+    render(<ThemePreview hostname={hostname} />);
+    const theme = screen.getByRole("combobox", { name: "Theme" });
+    expect(theme.textContent).toBe("Density Modern light");
+    await user.click(theme);
+    await screen.findByRole("option", { name: "Density Modern light" });
+    for (const name of [
+      "[DRAFT] Studio light",
+      "[DRAFT] Studio dark",
+      "[DRAFT] Sculpted dark",
+    ])
+      expect(screen.queryByRole("option", { name }) !== null).toBe(local);
+  });
+
+  it("keeps an explicitly selected draft rendered and labeled when options become public-only", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<ThemePreview hostname="localhost" />);
+    const picker = screen.getByRole("combobox", { name: "Theme" });
+    await user.click(picker);
+    await user.click(
+      await screen.findByRole("option", { name: "[DRAFT] Sculpted dark" }),
+    );
+    rerender(<ThemePreview hostname="densityui.com" />);
+    expect(screen.getByRole("combobox", { name: "Theme" }).textContent).toBe(
+      "[DRAFT] Sculpted dark",
+    );
+    expect(specimen().dataset.dnTheme).toBe("density-sculpted-dark");
+    await user.click(screen.getByRole("combobox", { name: "Theme" }));
+    await screen.findByRole("option", { name: "Density Modern light" });
+    expect(
+      screen.queryByRole("option", { name: "[DRAFT] Sculpted dark" }),
+    ).toBeNull();
+    await user.keyboard("{Home}{Enter}");
+    expect(screen.getByRole("combobox", { name: "Theme" }).textContent).toBe(
+      "Density Modern light",
+    );
+    expect(specimen().dataset.dnTheme).toBe("density-modern-light");
   });
 });

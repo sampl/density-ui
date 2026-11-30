@@ -11,6 +11,7 @@ export const previews = [
   { name: "Components", directory: "preview", port: 5173 },
   { name: "Examples", directory: "examples", port: 5174 },
   { name: "Themes", directory: "theme-preview", port: 5175 },
+  { name: "Core", directory: "core-preview", port: 5176 },
   { name: "Website", directory: "www", port: 7210 },
 ];
 

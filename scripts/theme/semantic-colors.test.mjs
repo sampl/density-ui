@@ -17,7 +17,9 @@ it("declares color defaults at theme boundaries below authored styles", async ()
     expect(parent.parent.params).toBe("density-theme-defaults");
     defaults.set(prop, value.replace(/\s/g, ""));
   });
-  expect(defaults).toEqual(
+  expect(
+    new Map([...defaults].filter(([name]) => name.startsWith("--dn-color-"))),
+  ).toEqual(
     new Map([
       ["--dn-color-destructive", "var(--dn-color-red)"],
       ["--dn-color-warning", "var(--dn-color-yellow)"],
@@ -45,6 +47,19 @@ it("declares color defaults at theme boundaries below authored styles", async ()
         ]),
       ),
     ]),
+  );
+  expect(defaults.get("--dn-background-image-depth-0")).toBe("none");
+  expect(defaults.get("--dn-shadow-depth-0-edge")).toBe("0000transparent");
+  expect(defaults.get("--dn-shadow-depth-0-elevation")).toBe("0000transparent");
+  expect(defaults.get("--dn-background-image-clickable-hover")).toBe(
+    "var(--dn-background-image-clickable-normal)",
+  );
+  expect(defaults.get("--dn-background-image-clickable-disabled")).toBe("none");
+  expect(defaults.get("--dn-shadow-clickable-selected-edge")).toBe(
+    "var(--dn-shadow-clickable-active-edge)",
+  );
+  expect(defaults.get("--dn-background-image-typable-focus")).toBe(
+    "var(--dn-background-image-typable-normal)",
   );
   expect(await source("src/core/styles/index.css")).toContain(
     '@import "./semantic-colors.css";',

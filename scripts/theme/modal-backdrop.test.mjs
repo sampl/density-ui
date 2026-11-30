@@ -18,7 +18,13 @@ it.each(densityThemes)("defines the backdrop for each $id palette", (theme) => {
     );
   });
   expect(values).toEqual([
-    theme.id === "density-modern-dark" ? "rgb(0 0 0 / 55%)" : fallback,
+    theme.id === "density-modern-dark"
+      ? "rgb(0 0 0 / 55%)"
+      : theme.id === "density-studio-light"
+        ? "rgb(0 0 0 / 40%)"
+        : ["density-studio-dark", "density-sculpted-dark"].includes(theme.id)
+          ? "rgb(0 0 0 / 64%)"
+          : fallback,
   ]);
 });
 

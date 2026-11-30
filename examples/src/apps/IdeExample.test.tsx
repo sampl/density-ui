@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
 import "../../../src/react/test/setup";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, expect, test } from "vitest";
+import { renderToString } from "react-dom/server";
+import { hydrateRoot, type Root } from "react-dom/client";
+import { afterEach, expect, test, vi } from "vitest";
 import IdeExample from "./IdeExample";
 
 // jsdom has no Web Animations API; ScrollArea queries active animations.
@@ -14,6 +16,35 @@ Object.defineProperty(HTMLElement.prototype, "getAnimations", {
 afterEach(() =>
   localStorage.removeItem("density-ui:example-pane-sizes:v1:code-editor-ide"),
 );
+
+test("sidebar actions stay outside disclosure buttons", () => {
+  render(<IdeExample />);
+  for (const name of ["New file", "Refresh changes"]) {
+    const action = screen.getByRole("button", { name });
+    expect(action.parentElement?.closest("button")).toBeNull();
+    expect(action.closest(".dn-base-ui-accordion-panel")).toBeTruthy();
+  }
+});
+
+test("the server-rendered IDE hydrates without repairing invalid sidebar markup", async () => {
+  const container = document.createElement("div");
+  container.innerHTML = renderToString(<IdeExample />);
+  document.body.append(container);
+  const onRecoverableError = vi.fn();
+  let root: Root | undefined;
+  try {
+    await act(async () => {
+      root = hydrateRoot(container, <IdeExample />, { onRecoverableError });
+    });
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(container.querySelectorAll('[aria-label="New file"]')).toHaveLength(
+      1,
+    );
+  } finally {
+    await act(async () => root?.unmount());
+    container.remove();
+  }
+});
 
 test("paints the IDE shell and chrome on the same base surface", () => {
   render(<IdeExample />);
