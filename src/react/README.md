@@ -187,6 +187,17 @@ Form controls:
 
 - Add a drag-to-adjust scrub area to NumberInput, such as dragging its unit indicator to change the value.
 
+Shared behavior:
+
+- Standardize dismissal and visibility APIs across overlays and persistent components after product use establishes the right controlled-state contract.
+- Allow passing Base UI props as `base-ui-select-props`, etc.
+- More mobile support.
+- Support uncontrolled UI after the controlled APIs are stable.
+- Mirror the controlled-only linting rule in TypeScript after the public API shape settles.
+
 ### Maybe
 
 - Expose `textOrientation` on CameraPreview for its embedded Heading title and subtitle, keeping vertical text as the default.
+- Icons on Toolbars, for example, should inherit the text color of the parent. Is this a Density thing or a Lucide thing?
+- Investigate a trigger-slot API for overlays, including trigger-free anchoring for Popover and PreviewCard.
+- Reconsider custom render props after the simpler component APIs stabilize.

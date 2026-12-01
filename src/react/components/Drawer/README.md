@@ -22,6 +22,12 @@ Responsive side or bottom-sheet panels.
 
 ## TODO
 
+### Later
+
+- Restore Drawer depth only when its popup surface visibly respects it.
+
 ### Maybe
 
 - Expose `textOrientation` for the embedded Heading title and subtitle, keeping vertical text as the default.
+- Allow drawer dragging from anywhere in the drawer?
+- Add configurable Drawer sides after the responsive right-side desktop and bottom-sheet mobile behavior has been validated in product use?

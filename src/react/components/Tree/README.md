@@ -20,3 +20,15 @@ Controlled nested hierarchical navigation and selection.
 - Optional `childrenStart` and `childrenEnd` content keeps embedded controls from activating the row.
 - Standalone SVG icons that follow the text color use the same lower contrast as the chevron in either slot.
 - Consumers such as the IDE own file and folder icon choices.
+
+## TODO
+
+### Later
+
+- Add an indent prop for tree padding.
+- Support Tree gaps and child hairlines simultaneously.
+
+### Maybe
+
+- Standardize Accordion and Tree interaction presentations with Navigation, List, and Button.
+- Consider making Tree chevrons opt-in by default.

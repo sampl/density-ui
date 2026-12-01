@@ -18,3 +18,9 @@ Expandable, controlled sections for dense layouts.
 - `padding` controls both header and panel insets with `none`, `sm`, `md`, or `lg`. It defaults to `md`; item padding overrides both areas for that item. Nested components keep their own padding.
 - When set, `size` establishes one typography scope on the accordion root. Both headers and raw expanded content inherit it; the expanded content renders in a `View` at depth `-1` with the Accordion’s chosen padding and transitions smoothly when opening and closing. Use item `padding="none"` for flush sidebar compositions, without changing nested controls.
 - Set `fill` when an Accordion fills a height-constrained parent, then set `scroll` on items whose expanded content should fill its available space and scroll independently.
+
+## TODO
+
+### Maybe
+
+- Standardize Accordion and Tree interaction presentations with Navigation, List, and Button.

@@ -13,3 +13,10 @@ Chat conversation turns.
 - The timestamp and actions share a footer that reserves its space and appears when the message is hovered or contains focus. Tab reaches footer controls in their normal order, and devices without hover show the footer continuously.
 
 - User bubble insets follow the inherited size, local padding, and theme padding factor. Padding defaults to `"md"`. Medium size with normal padding retains 8px vertically and 12px horizontally at a 16px root font size. Set `padding="none"` to remove the bubble inset without changing descendant controls. Filled user bubbles use Density's small corner radius even when padding is disabled; agent messages remain unpadded and unfilled, and footer metadata stays outside the bubble.
+
+## TODO
+
+### Later
+
+- Chat messages should use one level of depth lower for user messages than their depth prop, unless the depth prop is 0, in which case use 1. Use a utility for finding this and extract it to its own file.
+- Find places where we find a size relative to another size, such as List subtitle size, and extract that logic to the same utility file.

@@ -15,3 +15,9 @@ Brief contextual descriptions for controls.
 - Visual debug mode colors the popup outline and text red.
 
 - Padding accepts `none`, `sm`, `md`, and `lg`, defaults to `md`, and scales relative to size. It controls this component’s inset; nested components keep their own padding.
+
+## TODO
+
+### Later
+
+- Restore Tooltip depth only when its popup surface visibly respects it.

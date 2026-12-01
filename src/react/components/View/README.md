@@ -38,3 +38,9 @@ Generic flex or grid layout.
 - Revisit how a single-column grid should let its track shrink below the content width. Today an explicit column count of one opts into that behavior.
 - Decide how View should expose ScrollArea's optional edge fades and their surface depth when scrolling is enabled.
 - Support explicit alignment of grid content.
+- Add keyboard navigation and responsive behavior to toolbar layouts when a real caller establishes the required interaction contract.
+
+### Maybe
+
+- Consider `children`, `childrenStart`, and `childrenEnd` slots for View, and using the shared pattern in toolbar layouts and List. Consider more global and centered toolbar slot behavior after View’s slot contract is defined.
+- Reconsider whether to restore the former Panel’s higher-level `title`, `childrenStart`, and `childrenEnd` slots after real layout use establishes their shared anatomy.

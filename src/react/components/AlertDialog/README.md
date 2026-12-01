@@ -20,6 +20,10 @@ Modal confirmation dialogs for consequential actions.
 
 ## TODO
 
+### Later
+
+- Restore AlertDialog depth only when its popup surface visibly respects it.
+
 ### Maybe
 
 - Expose `textOrientation` for the embedded Heading title and subtitle, keeping vertical text as the default.

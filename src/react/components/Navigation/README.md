@@ -15,3 +15,13 @@ App and page navigation menus.
 - Its `tabStyle` defaults to `button` and accepts the shared `physical-tab` and `underline-tabs` presentations.
 
 - Padding defaults to `"md"` and controls each navigation item's local inset without changing nested controls.
+
+## TODO
+
+### Later
+
+- Add advanced vertical Navigation patterns for nested, collapsible, or richer sidebar menus.
+
+### Maybe
+
+- Standardize Accordion and Tree interaction presentations with Navigation, List, and Button.

@@ -25,7 +25,7 @@ const socialLinks = [
 
 <footer class="site-footer">
   <Marquee items={componentLinks} label="Density components" />
-  <Section as="div" width="wide" padding="footer" class="footer-main">
+  <Section as="div" padding="footer" class="footer-main">
     <div class="footer-brand">
       <div class="footer-brand-copy">
         <Logo className="footer-mark" tone="text" />
@@ -129,20 +129,23 @@ const socialLinks = [
     font-size: var(--text-size-sm);
     line-height: 1.5;
   }
-  /* Six equal columns that wrap to fewer on narrow screens. */
+  /* Keep all six stacks evenly distributed across one, two, or three rows. */
   .footer-link-columns {
-    --footer-column-width: 7rem;
     --footer-column-gap: clamp(20px, 3vw, 40px);
     display: grid;
-    grid-template-columns: repeat(
-      auto-fill,
-      minmax(
-        min(100%, max(var(--footer-column-width), calc((100% - 5 * var(--footer-column-gap)) / 6 - 1px))),
-        1fr
-      )
-    );
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     column-gap: var(--footer-column-gap);
     row-gap: clamp(24px, 4vw, 40px);
+  }
+  @media (max-width: 900px) {
+    .footer-link-columns {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 420px) {
+    .footer-link-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   .footer-nav-column {
     display: flex;

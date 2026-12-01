@@ -13,3 +13,9 @@ Hover or focus previews of related content.
 - Set `dismissable` to add a Close x and handle dismissal with `onDismiss`.
 
 - Padding accepts `none`, `sm`, `md`, and `lg`, defaults to `md`, and scales relative to size. It controls this component’s inset; nested components keep their own padding.
+
+## TODO
+
+### Later
+
+- Define a controlled, trigger-free PreviewCard anchoring contract, then remove its trigger props without losing accessible positioning.

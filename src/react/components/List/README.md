@@ -20,3 +20,13 @@
 - Paired titles and subtitles use compact line heights with a one-pixel gap. Single-line rows keep their normal typography and minimum height.
 - Titles and subtitles truncate when space is limited. Optional leading slots take space only when populated, and trailing content stays aligned to the edge.
 - Select, Combobox, Command, ContextMenu, and DropdownMenu share the private row renderer and keep their own Base UI focus and activation behavior.
+
+## TODO
+
+### Later
+
+- Extract relative subtitle sizing into the shared utility for relative sizes and ChatMessage depth.
+
+### Maybe
+
+- Consider a utility that handles `children`, `childrenStart`, and `childrenEnd` props, shared with View and toolbar layouts. List rows may just combine this utility with a button presentation.

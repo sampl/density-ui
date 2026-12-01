@@ -46,3 +46,4 @@ Structured tabular data.
 - Add column and cell emphasis to Table and DataTable so callers can set text hierarchy without wrapping each cell’s content.
 - Support variable-height rows in automatic page fitting.
 - Add a prop to customize DataTable pagination emphasis.
+- Add row-highlighting parity with List’s emphasis-driven hover for selection states in Table and DataTable, coordinating shared row-highlighting styling with Core.

@@ -65,7 +65,7 @@
 - It highlights the current section on desktop and mobile, including when viewing a detail page.
 
 - The footer puts the wordmark and tagline at the start of its top row and the appearance controls at the end.
-- Docs, Product, Components, Examples, Themes, and Connect follow as six equal columns that wrap on narrow screens.
+- The footer fills the screen width with side padding. Docs, Product, Components, Examples, Themes, and Connect follow as six equal columns, becoming two rows of three at 900px and three rows of two at 420px.
 - Components, Examples, and Themes each list their first five entries, then a "See all components…", "See all examples…", or "See all themes…" link.
 - Connect links to GitHub, LinkedIn, and Twitter in new tabs.
 - Footer navigation headings and links to full catalogs use tertiary text (`--subtle`).

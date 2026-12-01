@@ -20,6 +20,10 @@ General-purpose modal dialogs.
 
 ## TODO
 
+### Later
+
+- Restore Dialog depth only when its popup surface visibly respects it.
+
 ### Maybe
 
 - Expose `textOrientation` for the embedded Heading title and subtitle, keeping vertical text as the default.

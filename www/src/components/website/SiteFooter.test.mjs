@@ -39,13 +39,22 @@ test("Examples and Themes list their first entries, then link to the full catalo
   );
 });
 
-test("Docs, Product, Components, Examples, Themes, and Connect share one row of equal columns", () => {
+test("footer stacks fill the padded width and wrap into balanced rows", () => {
   expect(footer).not.toContain("footer-catalog");
   expect(
     footer.match(/<nav class="footer-nav-column" aria-label=/g),
   ).toHaveLength(6);
+  expect(footer).toContain(
+    '<Section as="div" padding="footer" class="footer-main">',
+  );
   expect(footer).toMatch(
-    /\.footer-link-columns\s*\{[^}]*--footer-column-width: 7rem;[^}]*grid-template-columns: repeat\(\s*auto-fill,[\s\S]*?\/ 6 - 1px\)\)/,
+    /\.footer-link-columns\s*\{[^}]*grid-template-columns: repeat\(6, minmax\(0, 1fr\)\);/,
+  );
+  expect(footer).toMatch(
+    /@media \(max-width: 900px\)\s*\{\s*\.footer-link-columns\s*\{\s*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/,
+  );
+  expect(footer).toMatch(
+    /@media \(max-width: 420px\)\s*\{\s*\.footer-link-columns\s*\{\s*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/,
   );
 });
 

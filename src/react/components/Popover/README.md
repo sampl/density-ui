@@ -17,6 +17,10 @@ Anchored overlay content.
 
 ## TODO
 
+### Later
+
+- Define a controlled, trigger-free Popover anchoring contract, then remove its trigger props without losing accessible positioning.
+
 ### Maybe
 
 - Expose `textOrientation` for the embedded Heading title and subtitle, keeping vertical text as the default.
