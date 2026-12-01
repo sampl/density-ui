@@ -65,7 +65,7 @@
     "dist",
     "skills",
     "README.md",
-    "THIRD_PARTY_NOTICES.md"
+    "src/theme/THIRD_PARTY_NOTICES.md"
   ],
   "sideEffects": [
     "**/*.css"
@@ -137,7 +137,6 @@
       "import": "./dist/theme/validate.js"
     },
     "./themes.css": "./dist/themes.css",
-    "./all.css": "./dist/all.css",
     "./themes/density-modern-light.css": "./dist/themes/density-modern-light.css",
     "./themes/density-modern-dark.css": "./dist/themes/density-modern-dark.css",
     "./themes/density-acid-dark.css": "./dist/themes/density-acid-dark.css",

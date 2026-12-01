@@ -2,33 +2,33 @@
 import type { DensityTheme } from "density-ui/theme";
 import type { ComponentType } from "react";
 
-import TransitOperationsExample from "./apps/TransitOperationsExample";
+import TransitOperationsExample from "./apps/transit-operations/TransitOperationsExample";
 
-import AgriculturePlantingExample from "./apps/AgriculturePlantingExample";
-import AiChatAppExample from "./apps/AiChatAppExample";
-import CompanyWikiExample from "./apps/CompanyWikiExample";
-import ContentDashboardExample from "./apps/ContentDashboardExample";
-import DawExample from "./apps/DawExample";
-import DatabaseAdminExample from "./apps/DatabaseAdminExample";
-import ElectionNightExample from "./apps/ElectionNightExample";
-import IdeExample from "./apps/IdeExample";
-import EmployeeDirectoryExample from "./apps/EmployeeDirectoryExample";
-import KanbanBoardExample from "./apps/KanbanBoardExample";
-import HomeAutomationExample from "./apps/HomeAutomationExample";
-import MetricsDashboardExample from "./apps/MetricsDashboardExample";
-import MarsRoverExample from "./apps/MarsRoverExample";
-import OnboardingWizardExample from "./apps/OnboardingWizardExample";
-import ProtoLangExample from "./apps/ProtoLangExample";
-import SaasLoginExample from "./apps/SaasLoginExample";
-import StockTradingExample from "./apps/StockTradingExample";
-import SettingsPageExample from "./apps/SettingsPageExample";
-import VideoEditorExample from "./apps/VideoEditorExample";
+import AgriculturePlantingExample from "./apps/agriculture-planting/AgriculturePlantingExample";
+import AiChatAppExample from "./apps/ai-chat-app/AiChatAppExample";
+import CompanyWikiExample from "./apps/company-wiki/CompanyWikiExample";
+import ContentDashboardExample from "./apps/content-dashboard-cms/ContentDashboardExample";
+import DawExample from "./apps/digital-audio-workstation/DawExample";
+import DatabaseAdminExample from "./apps/database-administration/DatabaseAdminExample";
+import ElectionNightExample from "./apps/election-night/ElectionNightExample";
+import IdeExample from "./apps/code-editor-ide/IdeExample";
+import EmployeeDirectoryExample from "./apps/employee-directory/EmployeeDirectoryExample";
+import KanbanBoardExample from "./apps/kanban-board/KanbanBoardExample";
+import HomeAutomationExample from "./apps/home-automation/HomeAutomationExample";
+import MetricsDashboardExample from "./apps/metrics-dashboard/MetricsDashboardExample";
+import MarsRoverExample from "./apps/mars-rover/MarsRoverExample";
+import OnboardingWizardExample from "./apps/onboarding-wizard/OnboardingWizardExample";
+import ProtoLangExample from "./apps/protolang/ProtoLangExample";
+import SaasLoginExample from "./apps/saas-login/SaasLoginExample";
+import StockTradingExample from "./apps/stock-trading-tool/StockTradingExample";
+import SettingsPageExample from "./apps/settings-page/SettingsPageExample";
+import VideoEditorExample from "./apps/video-editor/VideoEditorExample";
 
-import MapExplorerExample from "./apps/MapExplorerExample";
-import DesignEditorExample from "./apps/DesignEditorExample";
-import WebBrowserExample from "./apps/WebBrowserExample";
-import DocumentEditorExample from "./apps/DocumentEditorExample";
-import FileBrowserExample from "./apps/FileBrowserExample";
+import MapExplorerExample from "./apps/map-explorer/MapExplorerExample";
+import DesignEditorExample from "./apps/design-editor/DesignEditorExample";
+import WebBrowserExample from "./apps/web-browser/WebBrowserExample";
+import DocumentEditorExample from "./apps/document-editor/DocumentEditorExample";
+import FileBrowserExample from "./apps/file-browser/FileBrowserExample";
 
 export type ExampleId =
   | "employee-directory"

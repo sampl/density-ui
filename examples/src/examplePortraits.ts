@@ -1,4 +1,4 @@
-import dogPortrait from "./assets/home-automation/dog.webp?url";
+import dogPortrait from "./apps/home-automation/assets/dog.webp?url";
 
 // Fixed photo sources keep fictional people consistent between thumbnails and profiles.
 // cspell:ignore Aiony Haust Koletić wocintechchat Soroush Sedghi Shali Okon Jurica Sixt Starnes Sanfilippo Morshedlou Luginsland Borojevic Joecalih Zoran Willian Souza Spoelma Palmari Balentine Annika

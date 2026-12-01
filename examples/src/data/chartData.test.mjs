@@ -10,8 +10,8 @@ const dataPath = (fileName) =>
 const primaryFiles = [
   "aster-labs-price-series.json",
   "aster-labs-volume-series.json",
-  "requests-series.json",
-  "p95-latency-series.json",
+  "../apps/metrics-dashboard/data/requests-series.json",
+  "../apps/metrics-dashboard/data/p95-latency-series.json",
 ];
 
 async function readJson(fileName) {
@@ -39,8 +39,8 @@ test("primary example charts commit at least 200 deterministic data points", asy
 
 test("every watch list ticker has valid sparkline data", async () => {
   const [watchList, tickerSparklines] = await Promise.all([
-    readJson("stock-watch-list.json"),
-    readJson("ticker-sparklines.json"),
+    readJson("../apps/stock-trading-tool/data/stock-watch-list.json"),
+    readJson("../apps/stock-trading-tool/data/ticker-sparklines.json"),
   ]);
   const watchListSymbols = watchList.map(({ symbol }) => symbol);
   assert.deepEqual(

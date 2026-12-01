@@ -6,7 +6,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { getDensityThemePickerThemes } from "density-ui/theme";
 import ExampleBrowser from "./ExampleBrowser";
-import DesignEditorExample from "./apps/DesignEditorExample";
+import DesignEditorExample from "./apps/design-editor/DesignEditorExample";
 
 vi.mock("./examples", async (importOriginal) => {
   const examples = await importOriginal<typeof import("./examples")>();

@@ -1,0 +1,19 @@
+# Home automation
+
+<!-- cspell:ignore NAIP USGS Orthoimagery Petar Milošević singulation downforce Trolove Geograph ProtoLang -->
+
+- [Package guidance](../../../README.md).
+- A 16:9 smart home overview with sidebar categories, hourly indoor and outdoor climate and energy trends, and 16 favorite lights with fixed switch states.
+- The dashboard scrolls inside View while the sidebar and status bar stay in place.
+- On narrow previews, the navigation wraps above the dashboard.
+- Rooms centers the full floor plan and simulated occupants with space around the house.
+- The dotted canvas uses the same surface color as Now playing and Weather.
+- The zoom buttons are illustrative.
+- Now playing gives the photographic album cover available height while keeping the fixed playback and volume controls beside it.
+- Weather anchors the temperature forecast and hourly precipitation bars at the bottom of the card.
+- The status bar starts with the system status badge and ends with gray CPU, memory, and network sparklines.
+
+<!-- cspell:ignore Aiony Haust Jurica Koletić -->
+
+- Floor plan human portraits use the shared portrait catalog.
+- The separately bundled [dog portrait](https://unsplash.com/photos/golden-retriever-x5oPmHmY3kQ) is by Victor G on Unsplash.

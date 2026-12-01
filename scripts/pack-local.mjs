@@ -27,7 +27,7 @@ export async function inspectArchive(archive) {
     const files = run("tar", ["-tzf", archive]).split("\n");
     for (const file of files) {
       if (
-        !/^package\/(dist\/|skills\/|package.json$|README.md$|THIRD_PARTY_NOTICES.md$)/.test(
+        !/^package\/(dist\/|skills\/|package.json$|README.md$|src\/theme\/THIRD_PARTY_NOTICES.md$)/.test(
           file,
         )
       )

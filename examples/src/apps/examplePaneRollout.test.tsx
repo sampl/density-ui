@@ -3,12 +3,12 @@ import "../../../src/react/test/setup";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
-import DawExample from "./DawExample";
-import KanbanBoardExample from "./KanbanBoardExample";
-import MapExplorerExample from "./MapExplorerExample";
-import MarsRoverExample from "./MarsRoverExample";
-import TransitOperationsExample from "./TransitOperationsExample";
-import VideoEditorExample from "./VideoEditorExample";
+import DawExample from "./digital-audio-workstation/DawExample";
+import KanbanBoardExample from "./kanban-board/KanbanBoardExample";
+import MapExplorerExample from "./map-explorer/MapExplorerExample";
+import MarsRoverExample from "./mars-rover/MarsRoverExample";
+import TransitOperationsExample from "./transit-operations/TransitOperationsExample";
+import VideoEditorExample from "./video-editor/VideoEditorExample";
 
 test.each([
   [

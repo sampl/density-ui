@@ -1,25 +1,25 @@
-export { default as DocumentEditorExample } from "./apps/DocumentEditorExample";
-export { default as FileBrowserExample } from "./apps/FileBrowserExample";
-export { default as EmployeeDirectoryExample } from "./apps/EmployeeDirectoryExample";
-export { default as TransitOperationsExample } from "./apps/TransitOperationsExample";
-export { default as AgriculturePlantingExample } from "./apps/AgriculturePlantingExample";
-export { default as MarsRoverExample } from "./apps/MarsRoverExample";
-export { default as MapExplorerExample } from "./apps/MapExplorerExample";
-export { default as DesignEditorExample } from "./apps/DesignEditorExample";
-export { default as AiChatAppExample } from "./apps/AiChatAppExample";
-export { default as CompanyWikiExample } from "./apps/CompanyWikiExample";
-export { default as ContentDashboardExample } from "./apps/ContentDashboardExample";
-export { default as DawExample } from "./apps/DawExample";
-export { default as DatabaseAdminExample } from "./apps/DatabaseAdminExample";
-export { default as ElectionNightExample } from "./apps/ElectionNightExample";
-export { default as IdeExample } from "./apps/IdeExample";
-export { default as KanbanBoardExample } from "./apps/KanbanBoardExample";
-export { default as HomeAutomationExample } from "./apps/HomeAutomationExample";
-export { default as MetricsDashboardExample } from "./apps/MetricsDashboardExample";
-export { default as SettingsPageExample } from "./apps/SettingsPageExample";
-export { default as StockTradingExample } from "./apps/StockTradingExample";
-export { default as VideoEditorExample } from "./apps/VideoEditorExample";
-export { default as WebBrowserExample } from "./apps/WebBrowserExample";
+export { default as DocumentEditorExample } from "./apps/document-editor/DocumentEditorExample";
+export { default as FileBrowserExample } from "./apps/file-browser/FileBrowserExample";
+export { default as EmployeeDirectoryExample } from "./apps/employee-directory/EmployeeDirectoryExample";
+export { default as TransitOperationsExample } from "./apps/transit-operations/TransitOperationsExample";
+export { default as AgriculturePlantingExample } from "./apps/agriculture-planting/AgriculturePlantingExample";
+export { default as MarsRoverExample } from "./apps/mars-rover/MarsRoverExample";
+export { default as MapExplorerExample } from "./apps/map-explorer/MapExplorerExample";
+export { default as DesignEditorExample } from "./apps/design-editor/DesignEditorExample";
+export { default as AiChatAppExample } from "./apps/ai-chat-app/AiChatAppExample";
+export { default as CompanyWikiExample } from "./apps/company-wiki/CompanyWikiExample";
+export { default as ContentDashboardExample } from "./apps/content-dashboard-cms/ContentDashboardExample";
+export { default as DawExample } from "./apps/digital-audio-workstation/DawExample";
+export { default as DatabaseAdminExample } from "./apps/database-administration/DatabaseAdminExample";
+export { default as ElectionNightExample } from "./apps/election-night/ElectionNightExample";
+export { default as IdeExample } from "./apps/code-editor-ide/IdeExample";
+export { default as KanbanBoardExample } from "./apps/kanban-board/KanbanBoardExample";
+export { default as HomeAutomationExample } from "./apps/home-automation/HomeAutomationExample";
+export { default as MetricsDashboardExample } from "./apps/metrics-dashboard/MetricsDashboardExample";
+export { default as SettingsPageExample } from "./apps/settings-page/SettingsPageExample";
+export { default as StockTradingExample } from "./apps/stock-trading-tool/StockTradingExample";
+export { default as VideoEditorExample } from "./apps/video-editor/VideoEditorExample";
+export { default as WebBrowserExample } from "./apps/web-browser/WebBrowserExample";
 
 export {
   allExamples,

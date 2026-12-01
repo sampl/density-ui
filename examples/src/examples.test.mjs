@@ -10,11 +10,11 @@ import { test } from "vitest";
 import ts from "typescript";
 import * as examplesModule from "./examples";
 import ExampleBrowser from "./ExampleBrowser";
-import StockTradingExample from "./apps/StockTradingExample";
-import MetricsDashboardExample from "./apps/MetricsDashboardExample";
-import ContentDashboardExample from "./apps/ContentDashboardExample";
-import DawExample from "./apps/DawExample";
-import IdeExample from "./apps/IdeExample";
+import StockTradingExample from "./apps/stock-trading-tool/StockTradingExample";
+import MetricsDashboardExample from "./apps/metrics-dashboard/MetricsDashboardExample";
+import ContentDashboardExample from "./apps/content-dashboard-cms/ContentDashboardExample";
+import DawExample from "./apps/digital-audio-workstation/DawExample";
+import IdeExample from "./apps/code-editor-ide/IdeExample";
 
 test.each(examplesModule.allExamples)(
   "$id defaults to a concrete built-in palette",
@@ -384,24 +384,24 @@ test("home automation shows climate, fixed light states, and simulated room pres
 
 test("all examples author Density presentation through React props", () => {
   for (const fileName of [
-    "MapExplorerExample.tsx",
-    "AgriculturePlantingExample.tsx",
-    "DesignEditorExample.tsx",
-    "WebBrowserExample.tsx",
-    "AiChatAppExample.tsx",
-    "IdeExample.tsx",
-    "MetricsDashboardExample.tsx",
-    "HomeAutomationExample.tsx",
-    "StockTradingExample.tsx",
-    "DawExample.tsx",
-    "CompanyWikiExample.tsx",
-    "VideoEditorExample.tsx",
-    "ContentDashboardExample.tsx",
-    "DatabaseAdminExample.tsx",
-    "SettingsPageExample.tsx",
-    "OnboardingWizardExample.tsx",
-    "SaasLoginExample.tsx",
-    "KanbanBoardExample.tsx",
+    "map-explorer/MapExplorerExample.tsx",
+    "agriculture-planting/AgriculturePlantingExample.tsx",
+    "design-editor/DesignEditorExample.tsx",
+    "web-browser/WebBrowserExample.tsx",
+    "ai-chat-app/AiChatAppExample.tsx",
+    "code-editor-ide/IdeExample.tsx",
+    "metrics-dashboard/MetricsDashboardExample.tsx",
+    "home-automation/HomeAutomationExample.tsx",
+    "stock-trading-tool/StockTradingExample.tsx",
+    "digital-audio-workstation/DawExample.tsx",
+    "company-wiki/CompanyWikiExample.tsx",
+    "video-editor/VideoEditorExample.tsx",
+    "content-dashboard-cms/ContentDashboardExample.tsx",
+    "database-administration/DatabaseAdminExample.tsx",
+    "settings-page/SettingsPageExample.tsx",
+    "onboarding-wizard/OnboardingWizardExample.tsx",
+    "saas-login/SaasLoginExample.tsx",
+    "kanban-board/KanbanBoardExample.tsx",
   ]) {
     const source = ts.createSourceFile(
       fileName,
@@ -1697,27 +1697,28 @@ test("all status content inherits tertiary emphasis", () => {
   for (const { component: Example, examplePath, statusAriaLabel } of [
     {
       component: StockTradingExample,
-      examplePath: "/src/apps/StockTradingExample.tsx",
+      examplePath: "/src/apps/stock-trading-tool/StockTradingExample.tsx",
       statusAriaLabel: "Trading status",
     },
     {
       component: MetricsDashboardExample,
-      examplePath: "/src/apps/MetricsDashboardExample.tsx",
+      examplePath: "/src/apps/metrics-dashboard/MetricsDashboardExample.tsx",
       statusAriaLabel: "Metrics dashboard status",
     },
     {
       component: ContentDashboardExample,
-      examplePath: "/src/apps/ContentDashboardExample.tsx",
+      examplePath:
+        "/src/apps/content-dashboard-cms/ContentDashboardExample.tsx",
       statusAriaLabel: "Content dashboard status",
     },
     {
       component: DawExample,
-      examplePath: "/src/apps/DawExample.tsx",
+      examplePath: "/src/apps/digital-audio-workstation/DawExample.tsx",
       statusAriaLabel: "DAW status",
     },
     {
       component: IdeExample,
-      examplePath: "/src/apps/IdeExample.tsx",
+      examplePath: "/src/apps/code-editor-ide/IdeExample.tsx",
       statusAriaLabel: "IDE status",
     },
   ]) {

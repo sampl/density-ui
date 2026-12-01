@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { dirname } from "node:path";
 
 import {
   createRandom,
@@ -9,12 +10,14 @@ import {
   toCartesianSeries,
 } from "../src/data/chartDataGenerator.mjs";
 
-const dataDirectory = fileURLToPath(new URL("../src/data", import.meta.url));
 const PRIMARY_POINT_COUNT = 240;
 
 const watchList = JSON.parse(
   await readFile(
-    new URL("../src/data/stock-watch-list.json", import.meta.url),
+    new URL(
+      "../src/apps/stock-trading-tool/data/stock-watch-list.json",
+      import.meta.url,
+    ),
     "utf8",
   ),
 );
@@ -137,18 +140,18 @@ const scientificChartData = {
 const outputs = {
   "aster-labs-price-series.json": priceSeries,
   "aster-labs-volume-series.json": volumeSeries,
-  "requests-series.json": requestsSeries,
-  "p95-latency-series.json": latencySeries,
-  "ticker-sparklines.json": tickerSparklines,
+  "../apps/metrics-dashboard/data/requests-series.json": requestsSeries,
+  "../apps/metrics-dashboard/data/p95-latency-series.json": latencySeries,
+  "../apps/stock-trading-tool/data/ticker-sparklines.json": tickerSparklines,
   "scientific-chart-data.json": scientificChartData,
 };
 
-await mkdir(dataDirectory, { recursive: true });
 await Promise.all(
-  Object.entries(outputs).map(([fileName, data]) =>
-    writeFile(
-      fileURLToPath(new URL(`../src/data/${fileName}`, import.meta.url)),
-      `${JSON.stringify(data, null, 2)}\n`,
-    ),
-  ),
+  Object.entries(outputs).map(async ([fileName, data]) => {
+    const outputPath = fileURLToPath(
+      new URL(`../src/data/${fileName}`, import.meta.url),
+    );
+    await mkdir(dirname(outputPath), { recursive: true });
+    await writeFile(outputPath, `${JSON.stringify(data, null, 2)}\n`);
+  }),
 );

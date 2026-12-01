@@ -1,0 +1,222 @@
+// @vitest-environment jsdom
+import "../../../../src/react/test/setup";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { readFileSync } from "node:fs";
+import { expect, test } from "vitest";
+import DatabaseAdminExample from "./DatabaseAdminExample";
+
+if (!Element.prototype.getAnimations) {
+  Element.prototype.getAnimations = () => [];
+}
+
+test("the context breadcrumb shows rich selectors with fixed sample values", async () => {
+  const user = userEvent.setup();
+  render(<DatabaseAdminExample />);
+  const trail = screen.getByRole("navigation", { name: "Database context" });
+  const breadcrumb = within(trail);
+  const selectors = breadcrumb.getAllByRole("combobox");
+  expect(selectors.map((selector) => selector.textContent)).toEqual([
+    "Northstar",
+    "northstar_prod",
+    "Production",
+  ]);
+  expect(breadcrumb.getAllByRole("listitem")).toHaveLength(3);
+  expect(
+    trail.querySelectorAll("svg.dn-base-ui-breadcrumb__separator"),
+  ).toHaveLength(2);
+  expect(breadcrumb.queryByText("/")).toBeNull();
+  for (const selector of selectors) {
+    expect(selector.querySelector(".dn-base-ui-select-icon")).toBeNull();
+  }
+  const header = screen.getByRole("banner");
+  expect(
+    within(header).getByRole("img", { name: "Sam Pierce Lolla" }),
+  ).toBeTruthy();
+
+  const environment = breadcrumb.getByRole("combobox", { name: "Environment" });
+  environment.focus();
+  await user.keyboard("{Enter}");
+  expect(
+    await screen.findByRole("option", { name: "Production" }),
+  ).toBeTruthy();
+  await user.click(screen.getByRole("option", { name: "Staging" }));
+  expect(environment.textContent).toBe("Production");
+  expect(screen.getByRole("cell", { name: "Maya Chen" })).toBeTruthy();
+  expect(screen.getAllByText("northstar_prod")).toHaveLength(1);
+});
+
+test("the database rail displays its view shortcuts in order", () => {
+  render(<DatabaseAdminExample />);
+  const rail = within(
+    screen.getByRole("navigation", { name: "Database views" }),
+  );
+  expect(rail.getAllByRole("button").map((button) => button.ariaLabel)).toEqual(
+    [
+      "Database",
+      "Schemas",
+      "Search",
+      "Console",
+      "Debug panel",
+      "File storage",
+      "Connections",
+      "Network",
+      "Settings",
+    ],
+  );
+});
+
+test("query clauses use raised surfaces with stronger outlines", () => {
+  const stylesheet = document.createElement("style");
+  stylesheet.textContent = readFileSync(
+    "src/apps/database-administration/database-admin.css",
+    "utf8",
+  );
+  document.head.append(stylesheet);
+  try {
+    render(<DatabaseAdminExample />);
+    const builder = within(
+      screen.getByRole("tabpanel", { name: "Query builder" }),
+    );
+    for (const clause of builder.getAllByText(/^(SELECT|FROM|WHERE|AND)$/)) {
+      const row = clause.parentElement!;
+      expect(row.getAttribute("data-dn-depth")).toBe("1");
+      expect(getComputedStyle(row).border).toBe(
+        "1px solid var(--dn-color-border-strong)",
+      );
+    }
+  } finally {
+    stylesheet.remove();
+  }
+});
+
+test("the source table selector changes its preview value without changing the customer results", async () => {
+  const user = userEvent.setup();
+  render(<DatabaseAdminExample />);
+  const sourceTable = screen.getByRole("combobox", { name: "Source table" });
+  expect(sourceTable.textContent).toBe("public.customers");
+
+  sourceTable.focus();
+  await user.keyboard("{Enter}");
+  await user.click(
+    await screen.findByRole("option", { name: "public.orders" }),
+  );
+
+  expect(sourceTable.textContent).toBe("public.orders");
+  expect(screen.getByRole("cell", { name: "Maya Chen" })).toBeTruthy();
+});
+
+test("customer results keep pagination outside the table-owned viewport", () => {
+  render(<DatabaseAdminExample />);
+  const rail = screen.getByRole("separator", { name: "Resize query results" });
+  const results = document.getElementById(rail.getAttribute("aria-controls")!)!;
+  const table = within(results).getByRole("table");
+  const viewport = table.closest(".dn-base-ui-scroll-area-viewport");
+
+  expect(viewport?.closest(".dn-base-ui-scroll-area-both")).toBeTruthy();
+  expect(
+    results.querySelectorAll(".dn-base-ui-scroll-area-viewport"),
+  ).toHaveLength(1);
+  expect(
+    viewport?.contains(
+      within(results).getByRole("heading", { name: "Customers" }),
+    ),
+  ).toBe(false);
+  expect(
+    viewport?.contains(
+      within(results).getByRole("group", { name: "Results pagination" }),
+    ),
+  ).toBe(false);
+});
+
+test("the results divider resizes its panel and restores the saved size on remount", async () => {
+  const storageKey = "density-ui:example-pane-sizes:v1:database-administration";
+  const user = userEvent.setup();
+  const { unmount } = render(<DatabaseAdminExample />);
+  const rail = screen.getByRole("separator", { name: "Resize query results" });
+  const results = rail.nextElementSibling as HTMLElement;
+  const query = rail.previousElementSibling as HTMLElement;
+  const workspace = screen.getByRole("main");
+  expect(rail.getAttribute("aria-controls")).toBe(results.id);
+  expect(rail.getAttribute("aria-orientation")).toBe("horizontal");
+  Object.defineProperty(query, "offsetHeight", { value: 320 });
+  Object.defineProperty(results, "offsetHeight", { value: 224 });
+
+  try {
+    rail.focus();
+    await user.keyboard("{ArrowUp}");
+    expect(workspace.style.gridTemplateRows).toContain("240px");
+    expect(rail.getAttribute("aria-valuenow")).toBe("40");
+
+    unmount();
+    render(<DatabaseAdminExample />);
+    expect(screen.getByRole("main").style.gridTemplateRows).toContain("240px");
+  } finally {
+    localStorage.removeItem(storageKey);
+  }
+});
+
+test("the schema and row details rails restore independent widths", () => {
+  const storageKey = "density-ui:example-pane-sizes:v1:database-administration";
+  const { unmount } = render(<DatabaseAdminExample />);
+  const schema = screen.getByRole("separator", {
+    name: "Resize database schema",
+  });
+  const details = screen.getByRole("separator", { name: "Resize row details" });
+  try {
+    for (const [rail, controlled, before, after, key, expected] of [
+      [schema, schema.previousElementSibling, 240, 600, "ArrowRight", "256px"],
+      [details, details.nextElementSibling, 600, 272, "ArrowLeft", "288px"],
+    ] as const) {
+      expect(rail.getAttribute("aria-controls")).toBe(controlled?.id);
+      Object.defineProperty(rail.previousElementSibling, "offsetWidth", {
+        value: before,
+        configurable: true,
+      });
+      Object.defineProperty(rail.nextElementSibling, "offsetWidth", {
+        value: after,
+        configurable: true,
+      });
+      fireEvent.keyDown(rail, { key });
+      expect(rail.parentElement?.style.gridTemplateColumns).toContain(expected);
+    }
+    unmount();
+    render(<DatabaseAdminExample />);
+    const restored = screen.getByRole("separator", {
+      name: "Resize database schema",
+    });
+    expect(restored.parentElement?.style.gridTemplateColumns).toContain(
+      "256px",
+    );
+    expect(restored.parentElement?.style.gridTemplateColumns).toContain(
+      "288px",
+    );
+  } finally {
+    localStorage.removeItem(storageKey);
+  }
+});
+
+test("the row editor saves changes to the customer table and cancels drafts", async () => {
+  const user = userEvent.setup();
+  render(<DatabaseAdminExample />);
+  const inspector = within(
+    screen.getByRole("complementary", { name: "Row details" }),
+  );
+  const name = inspector.getByLabelText<HTMLInputElement>("Name");
+  expect(name.value).toBe("Maya Chen");
+  expect(inspector.getByLabelText<HTMLInputElement>("Created").value).toBe(
+    "May 14, 2026",
+  );
+
+  await user.clear(name);
+  await user.type(name, "Maya Lin");
+  expect(screen.getByRole("cell", { name: "Maya Chen" })).toBeTruthy();
+  await user.click(inspector.getByRole("button", { name: "Save" }));
+  expect(screen.getByRole("cell", { name: "Maya Lin" })).toBeTruthy();
+
+  await user.clear(name);
+  await user.type(name, "Unsaved name");
+  await user.click(inspector.getByRole("button", { name: "Cancel" }));
+  expect(name.value).toBe("Maya Lin");
+  expect(screen.getByRole("cell", { name: "Maya Lin" })).toBeTruthy();
+});

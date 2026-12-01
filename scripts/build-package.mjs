@@ -49,7 +49,7 @@ await build({
   },
 });
 // Build each global CSS entry independently to keep themes and reset out of React CSS.
-for (const name of ["core", "themes", "all"]) {
+for (const name of ["core", "themes"]) {
   const temporary = `dist/.${name}-css`;
   await build({
     configFile: false,

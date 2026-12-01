@@ -84,9 +84,15 @@ test("packed package provides lint plugins, theme stylesheets, and third-party n
     execFileSync("tar", ["-xzf", archivePath], { cwd: temporaryDirectory });
     assert.deepEqual(
       await readFile(
-        path.join(temporaryDirectory, "package", "THIRD_PARTY_NOTICES.md"),
+        path.join(
+          temporaryDirectory,
+          "package",
+          "src/theme/THIRD_PARTY_NOTICES.md",
+        ),
       ),
-      await readFile(path.join(packageDirectory, "THIRD_PARTY_NOTICES.md")),
+      await readFile(
+        path.join(packageDirectory, "src/theme/THIRD_PARTY_NOTICES.md"),
+      ),
     );
     await mkdir(consumerNodeModulesDirectory, { recursive: true });
     for (const dependency of [

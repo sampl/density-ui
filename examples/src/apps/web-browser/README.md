@@ -1,0 +1,11 @@
+# Web browser
+
+<!-- cspell:ignore NAIP USGS Orthoimagery Petar Milošević singulation downforce Trolove Geograph ProtoLang -->
+
+- [Package guidance](../../../README.md).
+- A static macOS browser window with rounded tabs, a close button on the active tab, a new-tab button beside the tabs, a profile avatar at the right edge, navigation controls, a centered address bar with a width limit, and a right-aligned group for Pin, Plugins, Meter, and the browser menu.
+- At narrow widths, the address bar sits on its own row.
+- The inset new tab page centers its heading, search field, and favorites vertically as a group.
+- Favorites show GitHub, Gmail, AP News, and NYC 311 with their official favicons.
+- The icons share the Add shortcut tile surface, and the GitHub mark follows the theme foreground.
+- Recent pages are temporarily hidden, with their implementation and sample data retained as comments.

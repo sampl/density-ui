@@ -1,0 +1,131 @@
+// @vitest-environment jsdom
+import "../../../../src/react/test/setup";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { expect, test } from "vitest";
+import CompanyWikiExample from "./CompanyWikiExample";
+
+test("the wiki presents a selected article in its nested page tree", () => {
+  render(<CompanyWikiExample />);
+
+  const sidebar = within(
+    screen.getByRole("complementary", { name: "Wiki sidebar" }),
+  );
+  const scrollViewport = ".dn-base-ui-scroll-area-viewport";
+  const header = sidebar.getByRole("group", { name: "Wiki sidebar header" });
+  expect(
+    within(header).getByRole("combobox", { name: "Wiki workspace" }),
+  ).toBeTruthy();
+  expect(
+    within(header).getByRole("searchbox", { name: "Search wiki" }),
+  ).toBeTruthy();
+  expect(header.closest(scrollViewport)).toBeNull();
+  const favoritesGroup = sidebar.getByRole("group", { name: "Favorites" });
+  const favorites = within(favoritesGroup);
+  expect(favorites.getByText("Operating principles")).toBeTruthy();
+  expect(favorites.getByText("Team directory")).toBeTruthy();
+  expect(favorites.getAllByRole("listitem")).toHaveLength(4);
+  const calendar = sidebar.getByRole("button", { name: "Calendar" });
+  const help = sidebar.getByRole("button", { name: "Help" });
+  const sidebarToggle = sidebar.getByRole("button", { name: "Toggle sidebar" });
+  const notifications = sidebar.getByRole("button", {
+    name: "Notifications, unread",
+  });
+  expect(calendar.nextElementSibling).toBe(help);
+  expect(sidebarToggle.nextElementSibling).toBe(notifications);
+  for (const button of [calendar, help, sidebarToggle, notifications]) {
+    expect(button.getAttribute("data-dn-emphasis")).toBe("tertiary");
+    expect(button.getAttribute("data-dn-appearance")).toBe("ghost");
+  }
+  expect(sidebar.getByRole("button", { name: "Settings" })).toBeTruthy();
+  expect(sidebar.queryByRole("button", { name: "Chat" })).toBeNull();
+  const footer = sidebar.getByRole("group", { name: "Wiki sidebar footer" });
+  expect(within(footer).getByRole("img", { name: "Mira Chen" })).toBeTruthy();
+  expect(within(footer).queryByText("Mira Chen")).toBeNull();
+  expect(footer.contains(calendar)).toBe(true);
+  expect(footer.closest(scrollViewport)).toBeNull();
+  const tree = sidebar.getByRole("treegrid", { name: "Wiki pages" });
+  const body = tree.closest(scrollViewport);
+  expect(body).toBeTruthy();
+  expect(favoritesGroup.closest(scrollViewport)).toBe(body);
+  const pageRows = within(tree).getAllByRole("row");
+  expect(pageRows).toHaveLength(28);
+  for (const row of pageRows) {
+    expect(
+      row
+        .querySelector(".dn-base-ui-tree-row")
+        ?.getAttribute("data-dn-row-padding"),
+    ).toBe("lg");
+    expect(
+      row
+        .querySelector(".dn-base-ui-tree-row")
+        ?.getAttribute("data-dn-emphasis"),
+    ).toBe("secondary");
+  }
+  for (const name of ["Company", "People", "Engineering"]) {
+    expect(
+      within(tree).getByRole("row", { name }).getAttribute("aria-expanded"),
+    ).toBe("true");
+  }
+
+  const page = within(tree).getByRole("row", {
+    name: "New hire onboarding",
+  });
+  expect(page.getAttribute("aria-level")).toBe("3");
+  expect(page.getAttribute("aria-selected")).toBe("true");
+  const article = screen.getByRole("article");
+  expect(
+    within(article).getByText("Jordan Lee · People Operations"),
+  ).toBeTruthy();
+  const intro = within(article).getByText(/^Welcome to Aster!/);
+  expect(intro.previousElementSibling?.textContent).toContain("Jordan Lee");
+  expect(
+    within(article).getByRole("heading", {
+      name: "New hire onboarding",
+      level: 1,
+    }),
+  ).toBeTruthy();
+  expect(
+    within(article).getByRole("heading", { name: "Your first day", level: 2 }),
+  ).toBeTruthy();
+});
+
+test("the sidebar shows the shared mark and the selected company", async () => {
+  const user = userEvent.setup();
+  render(<CompanyWikiExample />);
+
+  const picker = screen.getByRole("combobox", { name: "Wiki workspace" });
+  expect(within(picker).getByText("Acme")).toBeTruthy();
+  expect(picker.querySelector('svg[aria-hidden="true"] path')).toBeTruthy();
+  await user.click(picker);
+
+  const options = within(await screen.findByRole("listbox")).getAllByRole(
+    "option",
+  );
+  expect(options).toHaveLength(1);
+  expect(options[0].textContent).toBe("Acme");
+  expect(options[0].getAttribute("aria-selected")).toBe("true");
+});
+
+test("the page toolbar pairs the breadcrumb with page actions", () => {
+  render(<CompanyWikiExample />);
+
+  const toolbar = screen.getByRole("group", { name: "Page toolbar" });
+  const breadcrumb = within(toolbar).getByRole("navigation", {
+    name: "Breadcrumb",
+  });
+  expect(
+    within(breadcrumb)
+      .getByText("New hire onboarding")
+      .getAttribute("aria-current"),
+  ).toBe("page");
+  expect(within(toolbar).getByText("Edited 1h ago")).toBeTruthy();
+  for (const name of [
+    "Edit",
+    "Share",
+    "Add to favorites",
+    "More page actions",
+  ]) {
+    expect(within(toolbar).getByRole("button", { name })).toBeTruthy();
+  }
+});

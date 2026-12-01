@@ -41,7 +41,7 @@ Use explicit entrypoints; there is no root component barrel.
 - `density-ui/theme`: concrete theme IDs, palette metadata, exact variable types, and declared contrast relationships.
 - `density-ui/themes/density-{theme}.css`: standalone palettes for `modern`, `one-dark`, `solarized`, `gruvbox`, `dracula`, `catppuccin`, `nord`, and `studio`, each with `-light` and `-dark` suffixes; `density-acid-dark.css` supplies Acid dark, `density-redmond-95.css` supplies Redmond 95 light, and `density-sculpted-dark.css` supplies Sculpted dark.
 - `density-ui/theme/validate`: non-rendering CSS theme validation; `density-theme-check` exposes the same checks as a CLI.
-- `density-ui/core.css`, `density-ui/themes.css`, and `density-ui/all.css`: Core mechanics, all theme definitions, or their convenience combination. React CSS is separate.
+- `density-ui/core.css` and `density-ui/themes.css`: Core mechanics and all theme definitions. Import both in that order. React CSS is separate.
 - `density-ui/eslint/core` and `density-ui/eslint/react`: optional ESLint plugins.
 - `density-ui/stylelint`: optional Stylelint plugin.
 
@@ -90,6 +90,8 @@ Each delivery uses a new package version and filename. Copy the new archive into
 The package is ESM only. Verified integrations include framework-neutral core, TypeScript React 18.2 and 19.3 with Vite 7, and this repository's Astro documentation. Vite 2.9 cannot resolve private imports in the tested current Base UI dependency graph. Next.js App Router, RSC, CommonJS, and universal SSR are not verified. Consult the installed peer ranges and versioned release report before claiming support for another environment.
 
 ## Migrating older checkouts
+
+- Replace `density-ui/all.css` with `density-ui/core.css` followed by `density-ui/themes.css`.
 
 - Add the required `--dn-color-item` fill to custom themes. Choose a neutral color that distinguishes contained items from the base app background and supports the theme text at 4.5:1 contrast.
 
@@ -240,7 +242,7 @@ pnpm test:package
 
 - `build:package` cleans the generated distribution, checks metadata freshness, builds ESM with Vite 7, emits declarations with TypeScript, prepares separate stylesheets and tooling assets, and checks exports and preview types. Component-local source CSS is extracted into the React stylesheet; compiled JavaScript must not load private CSS files. Preserve core CSS order and zero-specificity selectors, custom properties, and overlay styles when changing extraction.
 - Keep framework boundaries intact: core stays React-free at runtime, browser entrypoints avoid Node-only imports, and ordinary component imports exclude metadata and lint initialization. CSS is side-effectful; preserve JavaScript tree shaking when adding initialization.
-- Allowlist compiled output, the consumer README and skill, and required third-party notices. Exclude supporting projects, source, tests, fixtures, internal docs, maintainer scripts, caches, machine paths, and source maps. Density remains unlicensed and ships the upstream copyright notices and MIT terms for the included normalize CSS and adapted editor palettes in [Third-party notices](THIRD_PARTY_NOTICES.md). Include the applicable notices when distributing the theme CSS separately.
+- Allowlist compiled output, the consumer README and skill, and required third-party notices. Exclude supporting projects, source, tests, fixtures, internal docs, maintainer scripts, caches, machine paths, and source maps. Density remains unlicensed and ships the upstream copyright notices and MIT terms for the included normalize CSS and adapted editor palettes in [Third-party notices](src/theme/THIRD_PARTY_NOTICES.md). Include the applicable notices when distributing the theme CSS separately.
 - `pack:local` performs one canonical build and inspects the actual versioned archive. It refuses to overwrite an existing filename. Keep the root package private; local packing requires no registry publication or install-time build.
 - Archives and adjacent release/verification records live under ignored `artifacts/packages/`. Each delivery records its version, source commit and working-tree state, checksum, validation results, dependency graph, and representative JS/CSS sizes. The archive bytes, rather than the build folder alone, are the delivered contract.
 - Before delivering a new version, run `pnpm validate`, `pnpm build:apps`, and `pnpm pack:local`, then install Chromium with `pnpm exec playwright install chromium` and run `pnpm test:package`. An existing immutable archive can be retested without repacking; bump the version before creating a replacement snapshot.
@@ -263,7 +265,7 @@ Core:
 - Add a small-padding option to Button and let Close and InfoHover inherit that shared option.
 - Explore a brand treatment for buttons and consider whether a brand or accent color option should work across appearances.
 - Consider selecting clickable colors directly from theme tokens for each appearance, emphasis, and state instead of using color mixes to switch recipes. Keep the tertiary fallback to secondary for filled and outline, and consider a dedicated secondary outline border token.
-- Revisit shared hover content using the user goals, constraints, and separate agent suggestions in [Hover content exploration](HOVER_CONTENT_NOTES.md).
+- Revisit shared hover content using the user goals, constraints, and separate agent suggestions in [Hover content exploration](plans/HOVER_CONTENT_NOTES.md).
 
 Form controls:
 

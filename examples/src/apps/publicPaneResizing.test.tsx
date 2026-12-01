@@ -2,12 +2,12 @@
 import "../../../src/react/test/setup";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
-import AiChatAppExample from "./AiChatAppExample";
-import CompanyWikiExample from "./CompanyWikiExample";
-import ContentDashboardExample from "./ContentDashboardExample";
-import DesignEditorExample from "./DesignEditorExample";
-import EmployeeDirectoryExample from "./EmployeeDirectoryExample";
-import StockTradingExample from "./StockTradingExample";
+import AiChatAppExample from "./ai-chat-app/AiChatAppExample";
+import CompanyWikiExample from "./company-wiki/CompanyWikiExample";
+import ContentDashboardExample from "./content-dashboard-cms/ContentDashboardExample";
+import DesignEditorExample from "./design-editor/DesignEditorExample";
+import EmployeeDirectoryExample from "./employee-directory/EmployeeDirectoryExample";
+import StockTradingExample from "./stock-trading-tool/StockTradingExample";
 
 // jsdom has no Web Animations API; ScrollArea queries active animations.
 Object.defineProperty(HTMLElement.prototype, "getAnimations", {
