@@ -1034,6 +1034,29 @@ describe("Gallery", () => {
     expect(example.getByText("Viewing Grace Hopper. 2 selected.")).toBeTruthy();
   });
 
+  it("expands and collapses nested DataTable rows", async () => {
+    window.location.hash = "#data-table";
+    const user = userEvent.setup();
+    render(<Gallery />);
+    const example = within(screen.getByLabelText("Nested rows"));
+
+    expect(
+      example.queryByRole("row", { name: /Design specification/ }),
+    ).toBeNull();
+    await user.click(
+      example.getByRole("button", { name: "Expand row projects" }),
+    );
+    expect(
+      example.getByRole("row", { name: /Design specification/ }),
+    ).toBeTruthy();
+    await user.click(
+      example.getByRole("button", { name: "Collapse row projects" }),
+    );
+    expect(
+      example.queryByRole("row", { name: /Design specification/ }),
+    ).toBeNull();
+  });
+
   it("shows separate pointer hover and keyboard activation for Table rows", async () => {
     window.location.hash = "#table";
     const user = userEvent.setup();

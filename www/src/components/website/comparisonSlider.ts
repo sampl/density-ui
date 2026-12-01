@@ -23,7 +23,9 @@ export function initializeComparisonSlider(slider: HTMLElement) {
   slider.addEventListener("pointermove", (event) => {
     if (event.pointerType === "touch") return;
     const bounds = slider.getBoundingClientRect();
-    range.value = String(pointerPercent(event.clientX, bounds.left, bounds.width));
+    range.value = String(
+      pointerPercent(event.clientX, bounds.left, bounds.width),
+    );
     updatePosition();
   });
 

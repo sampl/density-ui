@@ -14,6 +14,7 @@ It is not the internal component-preview dashboard.
 - Uses Astro site
 
 - Website-only UI pieces such as CTA blocks, breadcrumbs, and example cards live in `src/components/website`.
+
 ### Visual system
 
 - The site follows the Density UI marketing design: a near-black page (`#0a0a0a`) in dark mode and an almost-white page in light mode, hairline borders, square corners, and full-bleed section backgrounds. All colors are CSS variables in `src/styles/tokens.css`; dark mode overrides them under `html[data-site-color-mode="dark"]`.
@@ -33,7 +34,7 @@ It is not the internal component-preview dashboard.
   - An animated pixel-tile version (a React SVG that builds the all-caps Density name from reusable 10×10 pixel glyph data, replaying a randomized tile appearance on hover or keyboard focus) that lives in `PixelLogo.tsx`.
 
 - The site header stays at the top while scrolling on every screen size, over a gradient whose blur also fades out progressively, so there is no hard edge. The wordmark sits at the start, primary links in the middle (one shared pill background slides behind the hovered or focused link and rests on the current section, fading out on pages outside the nav sections; it jumps instead of sliding with reduced motion), and an icon-only search button, a GitHub link to `sampl/density-ui`, and a primary "Join the waitlist" button to Contact at the end. Other sticky elements offset themselves by `--site-header-height`.
-- The search button opens the documentation search palette. Its tooltip shows the Command-K shortcut on Mac and Ctrl-K elsewhere. The palette fades and scales in and out.
+- The search button opens the documentation search palette. Its tooltip shows the Command-K shortcut on Mac and Ctrl-K elsewhere. The palette uses Density elevation and fades and scales in and out.
 - Below 960px the primary links move into the hamburger menu beside search and GitHub; below 480px the header hides the waitlist button. The menu uses large, left-aligned primary website links and generous tap targets.
 - The primary navigation links to Docs, Examples, Themes, Blog, and Pricing in that order. It highlights the current section on desktop and mobile, including when viewing a detail page.
 

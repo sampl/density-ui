@@ -16,10 +16,22 @@ export function initializeNavIndicator(nav: HTMLElement) {
       indicator.removeAttribute("data-visible");
       return;
     }
-    indicator.style.setProperty("--site-nav-indicator-x", `${link.offsetLeft}px`);
-    indicator.style.setProperty("--site-nav-indicator-y", `${link.offsetTop}px`);
-    indicator.style.setProperty("--site-nav-indicator-width", `${link.offsetWidth}px`);
-    indicator.style.setProperty("--site-nav-indicator-height", `${link.offsetHeight}px`);
+    indicator.style.setProperty(
+      "--site-nav-indicator-x",
+      `${link.offsetLeft}px`,
+    );
+    indicator.style.setProperty(
+      "--site-nav-indicator-y",
+      `${link.offsetTop}px`,
+    );
+    indicator.style.setProperty(
+      "--site-nav-indicator-width",
+      `${link.offsetWidth}px`,
+    );
+    indicator.style.setProperty(
+      "--site-nav-indicator-height",
+      `${link.offsetHeight}px`,
+    );
     indicator.setAttribute("data-visible", "");
   };
 

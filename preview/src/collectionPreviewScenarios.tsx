@@ -54,6 +54,42 @@ function DataTableInteraction() {
   );
 }
 
+type ProjectRow = { id: string; name: string; children?: ProjectRow[] };
+
+const projectRows: ProjectRow[] = [
+  {
+    id: "projects",
+    name: "Projects",
+    children: [
+      { id: "design", name: "Design specification" },
+      { id: "prototype", name: "Interactive prototype" },
+    ],
+  },
+  { id: "roadmap", name: "Roadmap" },
+];
+
+function NestedDataTable() {
+  const [expandedRowIds, setExpandedRowIds] = useState<string[]>([]);
+
+  return (
+    <DataTable
+      aria-label="Project files"
+      rows={projectRows}
+      columns={[
+        { id: "id", header: "ID", accessor: (row) => row.id },
+        { id: "name", header: "Name", accessor: (row) => row.name },
+      ]}
+      getRowId={(row) => row.id}
+      getSubRows={(row) => row.children}
+      expandedRowIds={expandedRowIds}
+      onExpandedRowIdsChange={setExpandedRowIds}
+      expansionColumnId="name"
+      pagination="never"
+      scroll={false}
+    />
+  );
+}
+
 function NavigationInteraction() {
   const { items } = getComponentDefaultProps("navigation") as Pick<
     NavigationProps,
@@ -182,6 +218,17 @@ export function getCollectionPreviewScenarios(
           ],
           values: [],
           content: <DataTableInteraction />,
+        },
+        {
+          label: "Nested rows",
+          demonstrates: [
+            "getSubRows",
+            "expandedRowIds",
+            "onExpandedRowIdsChange",
+            "expansionColumnId",
+          ],
+          values: [],
+          content: <NestedDataTable />,
         },
         {
           label: "Loading announcement",

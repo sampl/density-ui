@@ -29,6 +29,7 @@ const [
   comingSoonBadge,
   comingSoonPill,
   docsSidebar,
+  docsLayout,
   sideNavLayout,
   homepage,
   pagination,
@@ -56,6 +57,7 @@ const [
   readPackageFile("src/components/docs/ComingSoonBadge.astro"),
   readPackageFile("src/components/website/ComingSoonPill.tsx"),
   readPackageFile("src/components/docs/DocsSidebar.astro"),
+  readPackageFile("src/layouts/DocsLayout.astro"),
   readPackageFile("src/layouts/SideNavLayout.astro"),
   readPackageFile("src/pages/index.astro"),
   readPackageFile("src/components/docs/DocsPagination.astro"),
@@ -183,9 +185,9 @@ expectMatch(
   "desktop docs navigation marks the advanced group as beta",
 );
 expectMatch(
-  docsMobileNav,
-  /item\.badge[\s\S]*ComingSoonPill label=\{item\.badge\}/,
-  "mobile docs navigation renders beta labels",
+  docsLayout,
+  /<DocsMobileNav currentPageTitle=\{entry\.data\.title\} client:load>\s*<DocsSidebar currentDoc=\{entry\} groups=\{navigationGroups\} \/>\s*<\/DocsMobileNav>/,
+  "mobile docs navigation uses the shared sidebar with its badges",
 );
 expectMatch(
   advancedIndex,
@@ -212,8 +214,8 @@ expectMatch(
 );
 expectMatch(
   docsMobileNav,
-  /item\.isComingSoon[\s\S]*<ComingSoonPill \/>/,
-  "mobile docs navigation marks coming-soon entries with a compact badge",
+  /<Dialog\.Popup[\s\S]*<nav[\s\S]*className="docs-mobile-nav__sidebar"[\s\S]*>\s*\{children\}\s*<\/nav>/,
+  "mobile docs navigation renders the supplied sidebar inside its drawer",
 );
 expectMatch(
   docsSearchPalette,
@@ -282,8 +284,8 @@ expectMatch(
 );
 expectMatch(
   sideNavLayout,
-  /docs-mobile-nav__link[\s\S]*display: flex;[\s\S]*flex-direction: column;/,
-  "mobile documentation links use flex layout",
+  /:global\(:is\(\.side-nav-sidebar, \.docs-mobile-nav__sidebar\)\) :global\(\.side-nav-child-link\)\s*\{[^}]*display: flex;[^}]*align-items: center;[^}]*justify-content: flex-start;[^}]*gap: 4px;/,
+  "mobile and desktop documentation links share inline badge layout",
 );
 
 for (const [title, source] of [

@@ -45,7 +45,8 @@ export default function SiteThemeToggle() {
           aria-pressed={preference === value}
           title={label}
           onClick={() => {
-            if (preference !== value) window.densitySiteTheme?.setPreference(value);
+            if (preference !== value)
+              window.densitySiteTheme?.setPreference(value);
           }}
         >
           <Icon aria-hidden="true" size={16} strokeWidth={1.75} />

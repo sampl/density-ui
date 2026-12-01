@@ -5,7 +5,9 @@ const WHOLE_NUMBER = /^\d{1,3}(,\d{3})*$|^\d+$/;
 /** Parses "1,407" or "85"; other values (such as "11px" or "⌘K") don't animate. */
 export function parseStatValue(value: string): number | undefined {
   const trimmed = value.trim();
-  return WHOLE_NUMBER.test(trimmed) ? Number(trimmed.replaceAll(",", "")) : undefined;
+  return WHOLE_NUMBER.test(trimmed)
+    ? Number(trimmed.replaceAll(",", ""))
+    : undefined;
 }
 
 /** Formats like the source value: with thousands separators only if it had them. */
@@ -32,13 +34,13 @@ export function animateStats(stats: HTMLElement) {
     return;
   }
 
-  const counters = [...stats.querySelectorAll<HTMLElement>("[data-stat-value]")].flatMap(
-    (element) => {
-      const template = element.dataset.statValue ?? "";
-      const target = parseStatValue(template);
-      return target === undefined ? [] : [{ element, template, target }];
-    },
-  );
+  const counters = [
+    ...stats.querySelectorAll<HTMLElement>("[data-stat-value]"),
+  ].flatMap((element) => {
+    const template = element.dataset.statValue ?? "";
+    const target = parseStatValue(template);
+    return target === undefined ? [] : [{ element, template, target }];
+  });
   if (!counters.length) return;
 
   for (const { element, template, target } of counters) {

@@ -41,7 +41,9 @@ test("Examples and Themes list their first entries, then link to the full catalo
 
 test("Docs, Product, Components, Examples, Themes, and Connect share one row of equal columns", () => {
   expect(footer).not.toContain("footer-catalog");
-  expect(footer.match(/<nav class="footer-nav-column" aria-label=/g)).toHaveLength(6);
+  expect(
+    footer.match(/<nav class="footer-nav-column" aria-label=/g),
+  ).toHaveLength(6);
   expect(footer).toMatch(
     /\.footer-link-columns\s*\{[^}]*--footer-column-width: 7rem;[^}]*grid-template-columns: repeat\(\s*auto-fill,[\s\S]*?\/ 6 - 1px\)\)/,
   );
@@ -61,7 +63,9 @@ test("Components lists its first entries and Connect opens social profiles in ne
   ]) {
     expect(footer).toContain(`href: "${href}"`);
   }
-  expect(footer).toContain('<a href={href} target="_blank" rel="noopener noreferrer">');
+  expect(footer).toContain(
+    '<a href={href} target="_blank" rel="noopener noreferrer">',
+  );
 });
 
 test("footer navigation uses the text tiers for labels, links and interaction", () => {
@@ -83,6 +87,11 @@ test("the footer starts with a marquee linking to every built component", () => 
   expect(footer).toMatch(
     /<footer class="site-footer">\s*<Marquee items=\{componentLinks\} label="Density components" \/>/,
   );
-  const marquee = readFileSync(new URL("./Marquee.astro", import.meta.url), "utf8");
-  expect(marquee).toContain('{href ? <a href={href} tabindex="-1">{text}</a> : text}');
+  const marquee = readFileSync(
+    new URL("./Marquee.astro", import.meta.url),
+    "utf8",
+  );
+  expect(marquee).toContain(
+    '{href ? <a href={href} tabindex="-1">{text}</a> : text}',
+  );
 });

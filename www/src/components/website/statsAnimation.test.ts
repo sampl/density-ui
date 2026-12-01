@@ -1,5 +1,9 @@
 import { expect, test } from "vitest";
-import { formatStatValue, parseStatValue, statStartValue } from "./statsAnimation";
+import {
+  formatStatValue,
+  parseStatValue,
+  statStartValue,
+} from "./statsAnimation";
 
 test("only whole-number stats animate", () => {
   expect(parseStatValue("85")).toBe(85);

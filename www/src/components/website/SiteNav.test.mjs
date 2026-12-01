@@ -36,7 +36,12 @@ test("one indicator slides behind nav links instead of per-link hover background
   expect(header).toContain(
     '<span class="site-nav-indicator" aria-hidden="true" data-site-nav-indicator></span>',
   );
-  expect(header).toContain('import { initializeNavIndicator } from "./navIndicator";');
-  const button = readFileSync(new URL("./SiteNavButton.astro", import.meta.url), "utf8");
+  expect(header).toContain(
+    'import { initializeNavIndicator } from "./navIndicator";',
+  );
+  const button = readFileSync(
+    new URL("./SiteNavButton.astro", import.meta.url),
+    "utf8",
+  );
   expect(button).not.toMatch(/\.site-nav-button[^{]*\{[^}]*background/);
 });

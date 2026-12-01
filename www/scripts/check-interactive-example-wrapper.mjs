@@ -221,13 +221,13 @@ expectNoMatch(
 );
 expectMatch(
   homepage,
-  /<TryMeArrow label="see it in action" \/>\s*<div\s+class="homepage-example"/,
-  "places the lowercase callout above the homepage demo",
+  /<TryMeArrow label="see it in action" targetId="homepage-example" \/>\s*<div\s+id="homepage-example"\s+class="homepage-example"/,
+  "links the lowercase callout to the homepage demo below it",
 );
 expectMatch(
   homepage,
-  /const showcaseId = "stock-trading-tool";[\s\S]*examples\s*\.filter\(\(example\) => example\.id !== showcaseId\)\s*\.slice\(0, 12\)[\s\S]*homepageExamples\.map\(\(example\) => <CardLink example=\{example\} \/>/,
-  "keeps the stock trading preview out of the twelve homepage example cards",
+  /const exampleLinks = examples\.map\(\(example\) => \(\{\s*title: example\.title,\s*description: example\.summary,\s*href: `\/examples\/\$\{example\.id\}\/`,\s*\}\)\);[\s\S]*<LinkGrid items=\{exampleLinks\} \/>/,
+  "links every public example with its summary on the homepage",
 );
 expectMatch(
   cardLink,

@@ -36,6 +36,7 @@ words:
   - Vite
   - Wiegel
   - Winamp
+  - Zhang
   - autosize
   - borderless
   - callout
@@ -60,6 +61,8 @@ words:
   - macOS
   - navigations
   - networkidle
+  - noopener
+  - noreferrer
   - nums
   - nvim
   - packability

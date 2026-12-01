@@ -58,7 +58,6 @@
   border-radius: 0;
   background: var(--popover-background);
   color: var(--text);
-  box-shadow: 0 24px 60px rgb(0 0 0 / 40%);
 }
 
 html[data-site-color-mode="dark"] .docs-search-palette__popup {
