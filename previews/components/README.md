@@ -1,0 +1,53 @@
+# Density component preview
+
+- [Density UI](../../README.md).
+
+- The gallery includes flat and grouped Select options, including icons that follow the selected option, plus paired leading-icon examples for Accordion, Heading, Alert, Toast, List, and Select that retain their trailing content.
+- The gallery sidebar uses List with native links.
+- Arrow keys move focus between components, and activating a link opens its preview.
+- Sample actions stay fixed; fields and checkboxes keep normal interaction feedback.
+- Tabs gallery examples keep selection interactive so the well highlight can slide between tabs.
+- The well defaults to depth `-1` and honors an explicit depth.
+- The Overflow example shows default scrolling in bounded horizontal and vertical tab lists.
+- Navigation, Tabs, and Tree show leading icons in a dedicated comparison, with the same trailing icon in both examples.
+- Tree also compares wiki rows with visible and hidden chevrons to show how the leading space changes.
+- Other variants use plain items.
+- Badge compares text, leading and trailing icons, and icon-only content.
+- The colored icon row shows filled, outline, and ghost success badges alongside filled gray and red badges.
+- The icon-only row shows circular badges across the full size scale.
+- Table gallery examples contain three columns and four body rows.
+- DataTable gallery samples add employee department, location, app count, and invitation status.
+- Switch examples omit visible labels except for one comparison with and without text; every switch retains an accessible name.
+- FormActions gallery examples compose primary and secondary buttons, emphasis and status variations, disabled and working actions, and wrapping in a narrow space.
+- ResizeRail gallery examples place each rail between bounded adjacent panels so both orientations remain visible in context; the rail remains a decorative affordance.
+- Separator gallery examples place each divider between two loading placeholders, arranged along the axis the divider separates.
+- ScrollArea gallery examples have a bounded viewport and content that overflows along the demonstrated axes, including horizontal and both-axis scrolling.
+- The View gallery uses visible container boundaries and multiple children to show layout differences.
+- Overflow examples extend past the boundary on the demonstrated axes, and sizing comparisons use matching parent dimensions.
+- CheckboxCards and RadioCards provide separate selectable-card collections with built-in titles and subtitles or custom content, optional indicators, shared size and depth, and a row count.
+- Cards fill across before continuing down.
+- Their gallery pages show interactive selection, disabled options, and icon-based custom layouts.
+- Input, Textarea, ChatInput, Combobox, Field, and Command gallery pages compare prefilled text, placeholder text, and empty entry.
+- PreviewCard, Popover, Tooltip, DropdownMenu, Dialog, Drawer, and Command gallery examples use Density buttons as triggers.
+- ChatInput gallery examples include a model picker in the footer's leading slot.
+- Input and NumberInput gallery examples show content at the start and end of the field.
+- NumberInput supports numeric editing and arrow-key adjustments, with optional display units alongside the value.
+- The gallery toolbar includes a Debug checkbox and a search field that opens the component command menu on click or Enter.
+- Cmd/Ctrl+K also opens the menu.
+- Each gallery page retains its category/component breadcrumb and accessible heading, with a generously spaced separator above the previews.
+- The Breadcrumb gallery compares chevron and slash separators.
+- Dialog, AlertDialog, and Drawer previews use skeletons for sample content.
+- The Fade gallery compares fade sizes, Tooltip demonstrates hover delay, and Marquee shows spacing between separate items and across repeats.
+- Variant headings and value captions use monospace.
+- Compact variant headings occupy a fixed left column beside their examples on desktop and stack above them on mobile.
+- Prop variant captions mark known literal defaults from component metadata with an asterisk.
+- Unknown, inherited, and computed defaults remain unmarked.
+- The gallery checks example coverage against Density-owned props extracted from the public TypeScript types.
+- Finite values use generated rows.
+- Authored examples show content slots, layout, validation messages, interactive callbacks, and the difference between internal and surrounding-container scrolling in DataTable.
+- The DataTable gallery includes nested project rows with controlled expand/collapse and disclosure controls in the name column.
+- Avatar gallery examples compare no initials, one initial, several initials, and a local photo source.
+- Window examples have a useful width that shrinks to their container.
+- The gallery exposes Command backdrop, Spinner emphasis, and Tooltip radius options.
+- Rebuild the package before checking visual debug mode in the gallery.
+- Toggle it on and off for the default without explicit size or emphasis and for supported variants, including disabled states and portalled content.

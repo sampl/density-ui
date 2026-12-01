@@ -1,13 +1,18 @@
 # Density website
 
-The user-facing marketing website and documentation for Density, a design system for data-dense user interfaces.
+- [Density UI](../README.md).
 
-It is not the internal component-preview dashboard.
+- The user-facing marketing website and documentation for Density, a design system for data-dense user interfaces.
+
+- It is not the internal component-preview dashboard.
 
 ## Local preview
 
-- Run `pnpm start` from this package to preview the site at `http://localhost:7210`. Its dev/build commands prepare the compiled root Density package first; restart a standalone preview after library changes. The website consumes public package exports rather than a library source alias.
-- Run `pnpm dev` from the repository root to start the website and all internal module previews together, with automatic shared-package rebuilds. See `../README.md` for URLs and rebuild behavior.
+- Run `pnpm start` from this package to preview the site at `http://localhost:7210`.
+- Its dev/build commands prepare the compiled root Density package first; restart a standalone preview after library changes.
+- The website consumes public package exports rather than a library source alias.
+- Run `pnpm dev` from the repository root to start the website and all internal module previews together, with automatic shared-package rebuilds.
+- See `../README.md` for URLs and rebuild behavior.
 
 ## Site structure
 
@@ -17,127 +22,247 @@ It is not the internal component-preview dashboard.
 
 ### Visual system
 
-- The site follows the Density UI marketing design: a near-black page (`#0a0a0a`) in dark mode and an almost-white page in light mode, hairline borders, square corners, and full-bleed section backgrounds. All colors are CSS variables in `src/styles/tokens.css`; dark mode overrides them under `html[data-site-color-mode="dark"]`.
-- Inter is the body and heading face, loaded from Google Fonts in `SiteLayout`. Marketing mono text (eyebrows and captions via `.www-eyebrow` and `.www-caption`, the marquee, stats values, and the Alpha label) uses Departure Mono through `--font-mono-display`, bundled locally from `src/assets/fonts/departure-mono` with its OFL license. It is a pixel font, so those sizes stay at multiples of 11px. Code blocks and docs code keep JetBrains Mono (`--font-mono`), also from Google Fonts.
-- Display headings (`.www-heading-display`, and the hero via `.www-heading-gradient`) use tight tracking and a subtle top-to-bottom gradient fill: white to light gray in dark mode, near-black to dark gray in light mode. Page and section headings stay solid.
-- Buttons are square. `.www-button` is the primary action (white in dark mode, black in light mode), `.www-button-secondary` is gray, and `.www-button-tertiary` is outlined on the page background. `.www-button-small` and `.www-button-large` set the 36px and 46px heights. Adjacent buttons in `.www-actions` join with no gap.
-- `Section` takes a `background`: `plain`, `lighter`, `black`, `dots`, `brushed`, `glow`, `grid` (fades out toward the bottom), or `rules`. `rules` draws the former inset vertical rules and full-width horizontal rules and should be used sparingly; `showRules` is equivalent. Sections have no background or rules by default. The deprecated `surface="gray"` maps to `lighter`.
-- A full call to action uses a centered heading, paragraph, and joined primary and tertiary buttons on the glow background. A minor call to action uses a smaller heading and keeps the compact layout used on the examples index.
-- `FeatureBlock` owns its full-bleed section. Its `layout` places the heading above, at the start, at the end, or centered over its content. Content is either a `Showcase` (a live `example` or a screenshot `image`) or any slotted content, such as the featured component grid or install block.
-- `Showcase` frames a live example or image. `tilt` (`flat`, `subtle`, `strong`) leans it toward the copy with an extruded edge; tilted examples are inert and tilted images load eagerly. `bleed="side"` runs it past the screen edge away from the copy, and `fade="edge"` fades it toward that edge. Both flatten into the content width below 900px.
-- Other marketing blocks: `LinkGrid` (hairline grid of linked cells, each with a title, optional caption tag, and optional description), `FeaturedComponentGrid` (a LinkGrid of built components with category tags and doc descriptions from the component index), `InstallBlock` (copyable code pane beside numbered steps and an optional command; not used on any page yet), `Stats` (large monospaced values with their labels underneath, such as "85 Components"; whole-number values count up from about half the first time the stats scroll into view, unless reduced motion is on, while assistive technology reads only the final value), `Testimonials` (quote cards), and `Marquee` (a scrolling mono strip with a transparent background, so it takes on whatever it sits on, that pauses on hover and becomes a hand-scrolled strip with reduced motion). Testimonials and FeaturedComponentGrid are not used on any page yet.
+- The site follows the Density UI marketing design: a near-black page (`#0a0a0a`) in dark mode and an almost-white page in light mode, hairline borders, square corners, and full-bleed section backgrounds.
+- All colors are CSS variables in `src/styles/tokens.css`; dark mode overrides them under `html[data-site-color-mode="dark"]`.
+- Inter is the body and heading face, loaded from Google Fonts in `SiteLayout`.
+- Marketing mono text (eyebrows and captions via `.www-eyebrow` and `.www-caption`, the marquee, stats values, and the Alpha label) uses Departure Mono through `--font-mono-display`, bundled locally from `src/assets/fonts/departure-mono` with its OFL license.
+- It is a pixel font, so those sizes stay at multiples of 11px.
+- Code blocks and docs code keep JetBrains Mono (`--font-mono`), also from Google Fonts.
+- Display headings (`.www-heading-display`, and the hero via `.www-heading-gradient`) use tight tracking and a subtle top-to-bottom gradient fill: white to light gray in dark mode, near-black to dark gray in light mode.
+- Page and section headings stay solid.
+- Buttons are square. `.www-button` is the primary action (white in dark mode, black in light mode), `.www-button-secondary` is gray, and `.www-button-tertiary` is outlined on the page background. `.www-button-small` and `.www-button-large` set the 36px and 46px heights.
+- Adjacent buttons in `.www-actions` join with no gap.
+- `Section` takes a `background`: `plain`, `lighter`, `black`, `dots`, `brushed`, `glow`, `grid` (fades out toward the bottom), or `rules`. `rules` draws the former inset vertical rules and full-width horizontal rules and should be used sparingly; `showRules` is equivalent.
+- Sections have no background or rules by default.
+- The deprecated `surface="gray"` maps to `lighter`.
+- A full call to action uses a centered heading, paragraph, and joined primary and tertiary buttons on the glow background.
+- A minor call to action uses a smaller heading and keeps the compact layout used on the examples index.
+- `FeatureBlock` owns its full-bleed section.
+- Its `layout` places the heading above, at the start, at the end, or centered over its content.
+- Content is either a `Showcase` (a live `example` or a screenshot `image`) or any slotted content, such as the featured component grid or install block.
+- `Showcase` frames a live example or image. `tilt` (`flat`, `subtle`, `strong`) leans it toward the copy with an extruded edge; tilted examples are inert and tilted images load eagerly. `bleed="side"` runs it past the screen edge away from the copy, and `fade="edge"` fades it toward that edge.
+- Both flatten into the content width below 900px.
+- Other marketing blocks: `LinkGrid` (hairline grid of linked cells, each with a title, optional caption tag, and optional description), `FeaturedComponentGrid` (a LinkGrid of built components with category tags and doc descriptions from the component index), `InstallBlock` (copyable code pane beside numbered steps and an optional command; not used on any page yet), `Stats` (large monospaced values with their labels underneath, such as "85 Components"; whole-number values count up from about half the first time the stats scroll into view, unless reduced motion is on, while assistive technology reads only the final value), `Testimonials` (quote cards), and `Marquee` (a scrolling mono strip with a transparent background, so it takes on whatever it sits on, that pauses on hover and becomes a hand-scrolled strip with reduced motion).
+- Testimonials and FeaturedComponentGrid are not used on any page yet.
 
-- The navigation and footer use the same DINish Black wordmark, outlined as SVG paths in `logo-wordmark.svg`, with a plain mono Alpha label. The header wordmark is slightly smaller.
+- The navigation and footer use the same DINish Black wordmark, outlined as SVG paths in `logo-wordmark.svg`, with a plain mono Alpha label.
+- The header wordmark is slightly smaller.
 - Three other renderings are available via the `LOGO_VARIANT` const flag in `Logo.astro`:
   - The same wordmark as live DINish text.
   - A static SVG mark.
   - An animated pixel-tile version (a React SVG that builds the all-caps Density name from reusable 10×10 pixel glyph data, replaying a randomized tile appearance on hover or keyboard focus) that lives in `PixelLogo.tsx`.
 
-- The site header stays at the top while scrolling on every screen size, over a gradient whose blur also fades out progressively, so there is no hard edge. The wordmark sits at the start, primary links in the middle (one shared pill background slides behind the hovered or focused link and rests on the current section, fading out on pages outside the nav sections; it jumps instead of sliding with reduced motion), and an icon-only search button, a GitHub link to `sampl/density-ui`, and a primary "Join the waitlist" button to Contact at the end. Other sticky elements offset themselves by `--site-header-height`.
-- The search button opens the documentation search palette. Its tooltip shows the Command-K shortcut on Mac and Ctrl-K elsewhere. The palette uses Density elevation and fades and scales in and out.
-- Below 960px the primary links move into the hamburger menu beside search and GitHub; below 480px the header hides the waitlist button. The menu uses large, left-aligned primary website links and generous tap targets.
-- The primary navigation links to Docs, Examples, Themes, Blog, and Pricing in that order. It highlights the current section on desktop and mobile, including when viewing a detail page.
+- The site header stays at the top while scrolling on every screen size, over a gradient whose blur also fades out progressively, so there is no hard edge.
+- The wordmark sits at the start, primary links in the middle (one shared pill background slides behind the hovered or focused link and rests on the current section, fading out on pages outside the nav sections; it jumps instead of sliding with reduced motion), and an icon-only search button, a GitHub link to `sampl/density-ui`, and a primary "Join the waitlist" button to Contact at the end.
+- Other sticky elements offset themselves by `--site-header-height`.
+- The search button opens the documentation search palette.
+- Its tooltip shows the Command-K shortcut on Mac and Ctrl-K elsewhere.
+- The palette uses Density elevation and fades and scales in and out.
+- Below 960px the primary links move into the hamburger menu beside search and GitHub; below 480px the header hides the waitlist button.
+- The menu uses large, left-aligned primary website links and generous tap targets.
+- The primary navigation links to Docs, Examples, Themes, Blog, and Pricing in that order.
+- It highlights the current section on desktop and mobile, including when viewing a detail page.
 
-- The footer puts the wordmark and tagline at the start of its top row and the appearance controls at the end. Docs, Product, Components, Examples, Themes, and Connect follow as six equal columns that wrap on narrow screens. Components, Examples, and Themes each list their first five entries, then a "See all components…", "See all examples…", or "See all themes…" link. Connect links to GitHub, LinkedIn, and Twitter in new tabs.
-- Footer navigation headings and links to full catalogs use tertiary text (`--subtle`). Item links use secondary text (`--muted`). All navigation links use primary text on hover or keyboard focus.
-- The footer starts with a marquee linking every built component name to its docs page, with a middle dot between items, and ends with a centered copyright line in the body font. The marquee pauses on hover or keyboard focus; its duplicate copy is hidden from assistive technology and the tab order.
-- The appearance picker is a website-only control (plain buttons, not a Density component) with monitor, moon, and sun icons for System, Dark, and Light. The choices are joined square buttons; the selected one uses the primary button style. The site defaults to Dark until a visitor picks another option. System follows changes to the device appearance. The browser remembers the choice across pages and reloads. An early bootstrap maps the preference to Modern light or dark on the site shell before its children render; body-level portals retain the library default.
+- The footer puts the wordmark and tagline at the start of its top row and the appearance controls at the end.
+- Docs, Product, Components, Examples, Themes, and Connect follow as six equal columns that wrap on narrow screens.
+- Components, Examples, and Themes each list their first five entries, then a "See all components…", "See all examples…", or "See all themes…" link.
+- Connect links to GitHub, LinkedIn, and Twitter in new tabs.
+- Footer navigation headings and links to full catalogs use tertiary text (`--subtle`).
+- Item links use secondary text (`--muted`).
+- All navigation links use primary text on hover or keyboard focus.
+- The footer starts with a marquee linking every built component name to its docs page, with a middle dot between items, and ends with a centered copyright line in the body font.
+- The marquee pauses on hover or keyboard focus; its duplicate copy is hidden from assistive technology and the tab order.
+- The appearance picker is a website-only control (plain buttons, not a Density component) with monitor, moon, and sun icons for System, Dark, and Light.
+- The choices are joined square buttons; the selected one uses the primary button style.
+- The site defaults to Dark until a visitor picks another option.
+- System follows changes to the device appearance.
+- The browser remembers the choice across pages and reloads.
+- An early bootstrap maps the preference to Modern light or dark on the site shell before its children render; body-level portals retain the library default.
 
 - This package overrides the repo root `@/*` alias so Astro, TypeScript, and IDEs resolve imports from `www/src`.
 
 ## Pages
 
-- **Homepage** (`/`) opens with the Hero on the grid background (a centered, upright "see it in action" link with a straight down arrow that bobs on hover scrolls to the example below): the headline on the left, the introduction, joined actions, and "Works with" with the agent logos centered under the actions on the right, and a live Trading terminal with an always-on loupe. Two feature blocks (dots, then plain) alternate copy and app screenshots that bleed off the screen edge and fade toward it. The design editor screenshot uses its dark theme in both website appearances. A Components section (lighter, hidden for now in a comment in `index.astro`) with a "Browse components ↗" link shows build-time stats: built components, published themes, color tokens in the theme catalog, and test cases counted across the repository's test files (`src/utils/repoStats.ts`). The theme comparison (dots) with its subtext and Explore all themes link, a link grid of every public example with its summary and a "See all examples ↗" link, an install section (lighter, hidden for now in a comment in `index.astro`) whose "Install Density" button links to Contact, and the closing call to action (glow) follow.
-- **Website components** (`/components/`) shows working previews of Astro components used by the website, including every section background, button variant, and size, the wordmark, marketing sections with each FeatureBlock layout and Showcase tilt, bleed, and fade option, the newer marketing blocks, shared typography, and docs controls. Open it by direct URL. The site omits it from navigation and the sitemap and asks search engines to skip indexing it.
+- **Homepage** (`/`) opens with the Hero on the grid background (a centered, upright "see it in action" link with a straight down arrow that bobs on hover scrolls to the example below): the headline on the left, the introduction, joined actions, and "Works with" with the agent logos centered under the actions on the right, and a live Trading terminal with an always-on loupe.
+- Two feature blocks (dots, then plain) alternate copy and app screenshots that bleed off the screen edge and fade toward it.
+- The design editor screenshot uses its dark theme in both website appearances.
+- A Components section (lighter, hidden for now in a comment in `index.astro`) with a "Browse components ↗" link shows build-time stats: built components, published themes, color tokens in the theme catalog, and test cases counted across the repository's test files (`src/utils/repoStats.ts`).
+- The theme comparison (dots) with its subtext and Explore all themes link, a link grid of every public example with its summary and a "See all examples ↗" link, an install section (lighter, hidden for now in a comment in `index.astro`) whose "Install Density" button links to Contact, and the closing call to action (glow) follow.
+- **Website components** (`/components/`) shows working previews of Astro components used by the website, including every section background, button variant, and size, the wordmark, marketing sections with each FeatureBlock layout and Showcase tilt, bleed, and fade option, the newer marketing blocks, shared typography, and docs controls.
+- Open it by direct URL.
+- The site omits it from navigation and the sitemap and asks search engines to skip indexing it.
 - **Contact** (`/contact/`) is the contact page.
-- **Pricing** (`/pricing/`) has Open source, Pro, and Enterprise tiers kept in sync with the Density presentations, an FAQ section, and the closing call to action (Join the waitlist, See examples). The FAQ is built with `FaqAccordion` (`src/components/website/FaqAccordion.tsx`), a marketing-styled accordion built directly on `@base-ui/react` rather than the `density-ui/react` package's dense-UI `Accordion`.
+- **Pricing** (`/pricing/`) has Open source, Pro, and Enterprise tiers kept in sync with the Density presentations, an FAQ section, and the closing call to action (Join the waitlist, See examples).
+- The FAQ is built with `FaqAccordion` (`src/components/website/FaqAccordion.tsx`), a marketing-styled accordion built directly on `@base-ui/react` rather than the `density-ui/react` package's dense-UI `Accordion`.
   - Open source comes first. Each tier uses a row with the name and description, features, and action in three columns. These sections stack on small screens.
   - Pro and Enterprise summarize the features they inherit before listing their additions. Both use the primary action style.
-- **Examples** (`/examples/`) lists compact IDE, trading terminal, AI chat, metrics dashboard, and Kanban board patterns. The index uses large application demos without debug or light/dark toggles.
-- **Themes** (`/themes/`) opens on Density Modern light. The theme list shows dark themes, then light themes, as one unlabeled list of pill-shaped options with no gaps; an option shows a background and border only when selected or hovered. The theme picker sits beside the preview on wide screens and scrolls horizontally above it on mobile. The footer opens the gallery with the linked theme selected. Previous theme URLs redirect to the gallery and preserve their chosen example.
-- **Documentation** (`/docs/`) has Introduction, Tools, Components, and Advanced navigation, including a mobile current-page button that opens a side drawer with the same sidebar content (no filter; search lives in the site header) and a Cmd/Ctrl-K title-and-summary search palette from the shared header. Docs pages use link cards with optional embedded media, subtitles, body text, and icons for component previews and introduction links; previous/next navigation uses compact chevron links.
+- **Examples** (`/examples/`) lists compact IDE, trading terminal, AI chat, metrics dashboard, and Kanban board patterns.
+- The index uses large application demos without debug or light/dark toggles.
+- **Themes** (`/themes/`) opens on Density Modern light.
+- The theme list shows dark themes, then light themes, as one unlabeled list of pill-shaped options with no gaps; an option shows a background and border only when selected or hovered.
+- The theme picker sits beside the preview on wide screens and scrolls horizontally above it on mobile.
+- The footer opens the gallery with the linked theme selected.
+- Previous theme URLs redirect to the gallery and preserve their chosen example.
+- **Documentation** (`/docs/`) has Introduction, Tools, Components, and Advanced navigation, including a mobile current-page button that opens a side drawer with the same sidebar content (no filter; search lives in the site header) and a Cmd/Ctrl-K title-and-summary search palette from the shared header.
+- Docs pages use link cards with optional embedded media, subtitles, body text, and icons for component previews and introduction links; previous/next navigation uses compact chevron links.
 - **Introduction** (`/docs/`) is a short documentation landing page with links to What's in the box, Key concepts, Installation, and Configuration, in that order.
 - **What's in the box** (`/docs/introduction/whats-in-the-box/`) explains the component library, AI tooling, advanced Density core, and full app examples, with a link to the examples gallery and an embedded Trading terminal.
-- **Key concepts** (`/docs/introduction/key-concepts/`) introduces visual hierarchy and covers emphasis and depth together under Visual emphasis. It then shows size, clipping, color, data visualization, visual debug mode, property inheritance, and other common props.
-- **Blog** (`/blog/`) contains draft and published long-form posts about dense user-interface design. The primary navigation links to Blog before Pricing. Every post requires an `image` (a local screenshot in `src/assets`) and `imageAlt` in its frontmatter; the index shows each post with that screenshot above its date, title, subtitle, and Read post link. The index labels itself with a small "Blog" heading only.
+- **Key concepts** (`/docs/introduction/key-concepts/`) introduces visual hierarchy and covers emphasis and depth together under Visual emphasis.
+- It then shows size, clipping, color, data visualization, visual debug mode, property inheritance, and other common props.
+- **Blog** (`/blog/`) contains draft and published long-form posts about dense user-interface design.
+- The primary navigation links to Blog before Pricing.
+- Every post requires an `image` (a local screenshot in `src/assets`) and `imageAlt` in its frontmatter; the index shows each post with that screenshot above its date, title, subtitle, and Read post link.
+- The index labels itself with a small "Blog" heading only.
 - **Installation** (`/docs/introduction/installation/`) walks users through downloading a verified GitHub Actions artifact, installing it, and checking their setup.
 - **Configuration** (`/docs/introduction/configuration/`) explains scoped Density CSS property customization, links to the complete theme reference, and covers explicit built-in theme loading and complete-theme validation.
 - Configuration documents the required neutral item fill for avatars, neutral badges, keyboard shortcuts, and default indicators, separately from container surfaces and depth.
-- Interactive documentation examples use one palette picker, grouped Light then Dark, with 16 published palettes on every host, including localhost. Studio light/dark and Sculpted dark are marked [DRAFT]. Drafts stay available as explicit defaults and direct theme URLs, but website pickers and footer links always omit them. An explicit draft default retains its marked name without becoming a selectable choice. Documentation previews start in Modern dark unless they supply an explicit palette. Each preview keeps its selection independently.
+- Interactive documentation examples use one palette picker, grouped Light then Dark, with 16 published palettes on every host, including localhost.
+- Studio light/dark and Sculpted dark are marked [DRAFT].
+- Drafts stay available as explicit defaults and direct theme URLs, but website pickers and footer links always omit them.
+- An explicit draft default retains its marked name without becoming a selectable choice.
+- Documentation previews start in Modern dark unless they supply an explicit palette.
+- Each preview keeps its selection independently.
 - **Advanced** (`/docs/advanced/`, Beta) shows how to build custom components with the attribute API and documents Density CSS attributes for color, depth, border, radius, shadow, emphasis, size, typography, clickable and typable field states, and contextual reveal behavior.
-- **Components** (`/docs/components/`) lists built components alphabetically by display name, with compact, non-interactive previews that fit on mobile. The component index supplies membership, names, categories, aliases, and routes for the public catalog, as well as membership and names for the internal preview. Component docs provide card descriptions. The catalog uses the table-of-contents space for three cards per row on wide desktop screens.
-- **Tools** (`/docs/tools/`) lists [Agents.md](/docs/tools/agents/), [Code review](/docs/tools/code-review/), [Coverage](/docs/tools/coverage/), [Linting](/docs/tools/code-checks/), [llms.txt](/docs/tools/llms-txt/), [MCP server](/docs/tools/mcp-server/), [Skills](/docs/tools/agent-skills/), and [Visual debug mode](/docs/tools/debugger/) in alphabetical order. Coverage and MCP server titles and navigation entries carry a coming soon badge.
+- **Components** (`/docs/components/`) lists built components alphabetically by display name, with compact, non-interactive previews that fit on mobile.
+- The component index supplies membership, names, categories, aliases, and routes for the public catalog, as well as membership and names for the internal preview.
+- Component docs provide card descriptions.
+- The catalog uses the table-of-contents space for three cards per row on wide desktop screens.
+- **Tools** (`/docs/tools/`) lists [Agents.md](/docs/tools/agents/), [Code review](/docs/tools/code-review/), [Coverage](/docs/tools/coverage/), [Linting](/docs/tools/code-checks/), [llms.txt](/docs/tools/llms-txt/), [MCP server](/docs/tools/mcp-server/), [Skills](/docs/tools/agent-skills/), and [Visual debug mode](/docs/tools/debugger/) in alphabetical order.
+- Coverage and MCP server titles and navigation entries carry a coming soon badge.
 - **Agents.md** and **Code review** provide copyable instructions for using the Density skill during UI edits and running its QA flow during review.
-- **Skills** (`/docs/tools/agent-skills/`) documents direct installation from GitHub and the bundled copy. Installation and Skills show a shared neutral private-beta alert below the page title, with a link to Contact.
+- **Skills** (`/docs/tools/agent-skills/`) documents direct installation from GitHub and the bundled copy.
+- Installation and Skills show a shared neutral private-beta alert below the page title, with a link to Contact.
 
 ## Examples and previews
 
-- The Components index uses compact, inert previews sized for its cards. Individual component pages use their own examples and Related previews.
-- The Key concepts color demo compares the default, five named hues, and three status aliases in one table. Each row uses the same color for its swatch, avatar ring, badge, text, and chart.
-- The Key concepts clipping table uses the same long label to compare wrapping, a hard edge, ellipsis, horizontal scrolling with a fade, and clipping with a fade. A second clipped preview uses a three-dot Read more button to reveal the full label.
-- Table and DataTable document row activation and pointer hover. DataTable also documents controlled selection, raw-value sorting, automatic and explicit page sizing, internal and surrounding-container scrolling, semantic colors, custom row actions, and loading, empty, and error states. View documents explicit loading, empty, and error props; ErrorState and EmptyState are also standalone components with caller-owned actions.
+- The Components index uses compact, inert previews sized for its cards.
+- Individual component pages use their own examples and Related previews.
+- The Key concepts color demo compares the default, five named hues, and three status aliases in one table.
+- Each row uses the same color for its swatch, avatar ring, badge, text, and chart.
+- The Key concepts clipping table uses the same long label to compare wrapping, a hard edge, ellipsis, horizontal scrolling with a fade, and clipping with a fade.
+- A second clipped preview uses a three-dot Read more button to reveal the full label.
+- Table and DataTable document row activation and pointer hover.
+- DataTable also documents controlled selection, raw-value sorting, automatic and explicit page sizing, internal and surrounding-container scrolling, semantic colors, custom row actions, and loading, empty, and error states.
+- View documents explicit loading, empty, and error props; ErrorState and EmptyState are also standalone components with caller-owned actions.
 
-- Button compares all nine appearance and emphasis combinations and explains when tertiary uses secondary styling. The internal Button preview also repeats the table for disabled and selected buttons. The Button docs also compare selected and unselected states in each combination using ToggleGroup. Toggle compares the shared appearances and emphasis tiers.
+- Button compares all nine appearance and emphasis combinations and explains when tertiary uses secondary styling.
+- The internal Button preview also repeats the table for disabled and selected buttons.
+- The Button docs also compare selected and unselected states in each combination using ToggleGroup.
+- Toggle compares the shared appearances and emphasis tiers.
 - Button and Select document `showChevron` with visible and hidden examples; their defaults are `false` and `true`, respectively.
 - Breadcrumb documents text emphasis and decorative leading icons.
 
-- Window documentation compares macOS and Windows controls, controlled maximize/restore, header content, body padding, border, and depth. OS controls belong to Window rather than a standalone component.
+- Window documentation compares macOS and Windows controls, controlled maximize/restore, header content, body padding, border, and depth.
+- OS controls belong to Window rather than a standalone component.
 
 - Example components live in `src/components/examples`, split into `styles` for raw Density CSS style demos and `components` for `density-ui/react` component docs.
 - Component demos live in a kebab-case folder named for their documented component, while reusable chart data lives in `components/charts`.
-- DropdownMenu documents actions, native links, nested menus, trigger and item icons, semantic colors, and placement. Its rows share visual conventions and slot names with ContextMenu and Command.
-- List documents static rows, actions, links, keyboard navigation, and separate controls that can reveal on focus. The former ListItem docs URL redirects to List.
-- Badge docs compare leading, trailing, both, and no icons in one example, with a separate accessible icon-only example. The internal preview also shows these patterns. Slot icons scale with the badge; a single slot without main content becomes circular unless dismissal is enabled.
+- DropdownMenu documents actions, native links, nested menus, trigger and item icons, semantic colors, and placement.
+- Its rows share visual conventions and slot names with ContextMenu and Command.
+- List documents static rows, actions, links, keyboard navigation, and separate controls that can reveal on focus.
+- The former ListItem docs URL redirects to List.
+- Badge docs compare leading, trailing, both, and no icons in one example, with a separate accessible icon-only example.
+- The internal preview also shows these patterns.
+- Slot icons scale with the badge; a single slot without main content becomes circular unless dismissal is enabled.
 - Avatar docs compare shared Density ring colors at a size that shows the gap between the avatar and the ring.
 - Avatar docs also show upper-left and lower-right corner content, including status dots and icons, plus company logo images.
-- DatePicker and TimePicker document native browser selection with controlled date and time strings, bounds, and shared field styling. ColorPicker documents native swatch selection, adjoining hex entry, normalization, and unfinished text drafts. Each picker compares appearance and emphasis.
+- DatePicker and TimePicker document native browser selection with controlled date and time strings, bounds, and shared field styling.
+- ColorPicker documents native swatch selection, adjoining hex entry, normalization, and unfinished text drafts.
+- Each picker compares appearance and emphasis.
 - Checkbox, CheckboxGroup, RadioGroup, CheckboxCards, and RadioCards document wrapping subtitles below the main option text with smaller, lower-contrast styling.
-- CheckboxCards and RadioCards document built-in titles and subtitles, custom content, optional indicators, row counts, gap, depth, size, and field wrappers. Their default indicators are hidden; the standard CheckboxGroup and RadioGroup pages link to these separate card components.
-- Card examples use mutually exclusive built-in title/subtitle and custom content modes. Custom content includes icons and supplies its own layout and text styling so it is visibly distinct from the built-in treatment. CheckboxCards custom content places large icons above the text.
-- Marquee documents continuous horizontal motion, speed in pixels per second, hover and focus pausing, and stationary horizontal scrolling for reduced motion. The internal preview compares slow, fast, and stopped speeds.
-- ScrollArea orientation examples show optional short surface fades at overflowing edges. Each fade disappears at its endpoint, and its depth matches the surrounding preview surface.
+- CheckboxCards and RadioCards document built-in titles and subtitles, custom content, optional indicators, row counts, gap, depth, size, and field wrappers.
+- Their default indicators are hidden; the standard CheckboxGroup and RadioGroup pages link to these separate card components.
+- Card examples use mutually exclusive built-in title/subtitle and custom content modes.
+- Custom content includes icons and supplies its own layout and text styling so it is visibly distinct from the built-in treatment.
+- CheckboxCards custom content places large icons above the text.
+- Marquee documents continuous horizontal motion, speed in pixels per second, hover and focus pausing, and stationary horizontal scrolling for reduced motion.
+- The internal preview compares slow, fast, and stopped speeds.
+- ScrollArea orientation examples show optional short surface fades at overflowing edges.
+- Each fade disappears at its endpoint, and its depth matches the surrounding preview surface.
 - Zoom documents the joined button pair, an optional vertical slider, and independently disabled buttons at the zoom limits.
-- Canvas opens with a layer selector at the upper left and grouped zoom controls at the lower right of a dotted surface. Its overlay demo shows a button at all nine positions.
-- CameraPreview documents inline captions, opt-in hover zoom, and caption slots for caller-owned status or actions. It appears in the component catalog and the internal preview.
-- Examples use `View` for layout and surfaces. View docs cover equal grid columns, mixed tracks for centered bars, edge-aligned groups, automatic width, themed surfaces, scrolling, and a composed Close control.
-- Key concepts uses focused examples of visual hierarchy, data visualization, inherited size and emphasis, semantic color, and five signed depth levels. The visual debug mode example shows a heading and a test button. The property inheritance section compares the same Text, Button, and Toggle in three labeled emphasis scopes and lists example values for each property. The Other common props table links to component docs for rounding, spacing, borders, orientation, and start and end content.
+- Canvas opens with a layer selector at the upper left and grouped zoom controls at the lower right of a dotted surface.
+- Its overlay demo shows a button at all nine positions.
+- CameraPreview documents inline captions, opt-in hover zoom, and caption slots for caller-owned status or actions.
+- It appears in the component catalog and the internal preview.
+- Examples use `View` for layout and surfaces.
+- View docs cover equal grid columns, mixed tracks for centered bars, edge-aligned groups, automatic width, themed surfaces, scrolling, and a composed Close control.
+- Key concepts uses focused examples of visual hierarchy, data visualization, inherited size and emphasis, semantic color, and five signed depth levels.
+- The visual debug mode example shows a heading and a test button.
+- The property inheritance section compares the same Text, Button, and Toggle in three labeled emphasis scopes and lists example values for each property.
+- The Other common props table links to component docs for rounding, spacing, borders, orientation, and start and end content.
 - What's in the box keeps the component example, mixed component group, and custom CSS composition example, and embeds the responsive Trading terminal with debug and theme controls.
 - Full app examples live in the sibling `examples` package and are imported by the site.
-- The homepage, examples index, and More examples lists use the same responsive spacing between cards. The examples index shows up to two cards per row and stacks them on narrow screens. Set `EXAMPLES_PER_ROW` in `src/pages/examples.astro` to `3` to fit an extra card on wide screens.
+- The homepage, examples index, and More examples lists use the same responsive spacing between cards.
+- The examples index shows up to two cards per row and stacks them on narrow screens.
+- Set `EXAMPLES_PER_ROW` in `src/pages/examples.astro` to `3` to fit an extra card on wide screens.
 
 - `www` is the public documentation surface.
 - For an internal, exhaustive preview while changing `density-ui/react`, run `pnpm --dir previews/components dev` from the root; its Vite source is isolated in `previews/components/`.
-- It provides a dedicated page for every built component, lists them alphabetically, and shows their representative finite variations. Open the Command palette from the preview header search button or with Cmd/Ctrl-K to jump between components.
+- It provides a dedicated page for every built component, lists them alphabetically, and shows their representative finite variations.
+- Open the Command palette from the preview header search button or with Cmd/Ctrl-K to jump between components.
 - Accordion, Heading, Alert, Toast, and List slot examples show the same trailing content with and without leading icons, in both the gallery and copyable documentation examples.
 - `examples` and the `density-ui/react` preview are internal development dashboards, not public destinations.
 
-- Full app examples can be marked as secret in the examples registry. Public examples include the document editor, file browser, design editor, web browser, database administration, content dashboard, home automation, company wiki, employee directory, Planting console, Mars rover, Transit operations, and Election night.
+- Full app examples can be marked as secret in the examples registry.
+- Public examples include the document editor, file browser, design editor, web browser, database administration, content dashboard, home automation, company wiki, employee directory, Planting console, Mars rover, Transit operations, and Election night.
 - Secret examples stay out of public navigation, the carousel, the examples index, and generated detail routes and appear in the internal examples browser’s Secret group.
 
 - Full app examples use the public `density-ui/react` chart, timeline, content, badge, and text components so their data displays, activity streams, rich text previews, and status labels share the same responsive, accessible, theme-aware behavior as component documentation.
-- Use `Text` for app UI text, `Stat` for numeric values, and `Content` for long-form copy. Text and Stat offer opt-in animation with replay controls in their component docs; standalone animation components are not part of the catalog. Animation replay buttons fit their labels, with a large gap separating them from the animated content.
+- Use `Text` for app UI text, `Stat` for numeric values, and `Content` for long-form copy.
+- Text and Stat offer opt-in animation with replay controls in their component docs; standalone animation components are not part of the catalog.
+- Animation replay buttons fit their labels, with a large gap separating them from the animated content.
 
 - Shared example previews can optionally set a minimum content width.
-- Demos with a minimum content width scale down uniformly below it. Pointer interactions are controlled per preview.
-- Full-app detail pages use a 16:9 frame and scale the complete app to fit on narrow screens, using the same minimum layout width as the homepage and cards. The Trading terminal docs embed grows with its content.
-- On example detail pages, the toolbar, interactive app, and caption sit directly on the page background, with no surface or borders around them. The title, example, and More examples sections have no borders. Spacing around the headings sits within their sections, and content aligns through all three sections.
-- Full-app example cards round the preview and place the title below it on the page background. Hovering anywhere on the card lifts the title slightly and reveals the dark Preview overlay in both website modes. The overlay also appears when its link receives keyboard focus. With reduced motion enabled, the overlay appears instantly and the title stays in place.
+- Demos with a minimum content width scale down uniformly below it.
+- Pointer interactions are controlled per preview.
+- Full-app detail pages use a 16:9 frame and scale the complete app to fit on narrow screens, using the same minimum layout width as the homepage and cards.
+- The Trading terminal docs embed grows with its content.
+- On example detail pages, the toolbar, interactive app, and caption sit directly on the page background, with no surface or borders around them.
+- The title, example, and More examples sections have no borders.
+- Spacing around the headings sits within their sections, and content aligns through all three sections.
+- Full-app example cards round the preview and place the title below it on the page background.
+- Hovering anywhere on the card lifts the title slightly and reveals the dark Preview overlay in both website modes.
+- The overlay also appears when its link receives keyboard focus.
+- With reduced motion enabled, the overlay appears instantly and the title stays in place.
 - Component docs use a full-width, generously padded neutral `data-dn-depth="0"` surface without an extra layout surface around each component.
 - The component catalog uses the same surface in a compact centered layout.
 - Non-doc previews opt out with `showSurface={false}`.
-- The homepage showcase and example cards own their 16:9 frames. Every full-app showcase fills its virtual frame before scaling, so the site can size and clip the display independently.
+- The homepage showcase and example cards own their 16:9 frames.
+- Every full-app showcase fills its virtual frame before scaling, so the site can size and clip the display independently.
 - Docs examples and individual example pages include a debug toggle and one grouped palette picker; the debug control turns Density CSS diagnostics on for the page, while theme selection affects only its preview.
-- Full-app example detail pages include an Inspect toggle that starts off. The circular loupe follows the pointer and shows a separately rendered, enlarged view of the example in its original state.
-- Cards, detail pages, and standard full-app embeds open in each example’s default palette. Election night opens in Density Modern light and Trading terminal opens in Density Modern dark. Website appearance settings leave the previews in their own themes. Detail page controls override the preview for the current visit.
-- The homepage theme slider shows the same IDE in Density Modern Dark on the left and Acid Dark on the right. It starts halfway across the frame. Hovering with a mouse or pen moves the divider directly; touch drags the scrubber, and the keyboard steps it. The reveal, divider, and scrubber stop together 26px from either edge, keeping the scrubber and its focus ring inside the frame. Both layers stay inert during comparison.
-- The hero terminal and comparison scale down to a 720px rendered width. At narrower sizes the left edge stays visible and the right edge is clipped. Other example previews continue to fit their containers.
-- The theme gallery previews any public example and opens with Trading terminal by default. Theme and example selections are shareable in the URL. Hovering over a theme previews it temporarily. Clicking a theme selects it.
+- Full-app example detail pages include an Inspect toggle that starts off.
+- The circular loupe follows the pointer and shows a separately rendered, enlarged view of the example in its original state.
+- Cards, detail pages, and standard full-app embeds open in each example’s default palette.
+- Election night opens in Density Modern light and Trading terminal opens in Density Modern dark.
+- Website appearance settings leave the previews in their own themes.
+- Detail page controls override the preview for the current visit.
+- The homepage theme slider shows the same IDE in Density Modern Dark on the left and Acid Dark on the right.
+- It starts halfway across the frame.
+- Hovering with a mouse or pen moves the divider directly; touch drags the scrubber, and the keyboard steps it.
+- The reveal, divider, and scrubber stop together 26px from either edge, keeping the scrubber and its focus ring inside the frame.
+- Both layers stay inert during comparison.
+- The hero terminal and comparison scale down to a 720px rendered width.
+- At narrower sizes the left edge stays visible and the right edge is clipped.
+- Other example previews continue to fit their containers.
+- The theme gallery previews any public example and opens with Trading terminal by default.
+- Theme and example selections are shareable in the URL.
+- Hovering over a theme previews it temporarily.
+- Clicking a theme selects it.
 - A caption below the preview opens the displayed theme's CSS source on GitHub in a new tab.
-- Gallery selections use concrete palette IDs in the URL, with Modern light as the default. Hovering temporarily previews another palette; selecting it commits the URL.
-- The theme gallery’s hover loupe magnifies the selected example in its current theme and appearance. Preview controls remain interactive.
-- Preview toolbar controls share a consistent height, with space before the demo. Each control shows its tooltip immediately on hover or keyboard focus. Debug remains a separate toggle. The native theme picker shows a palette icon and an inset chevron. Individual example pages have a primary “Copy code” link with a copy icon in the toolbar. It currently opens Contact.
-- Individual example pages show comparable product names as plain text below the caption, prefixed with “Compare to:”. The names come from the shared example descriptions and render in the initial HTML; cards omit this line.
-- The Planting console detail page identifies its generated stills and credits the rear camera photo with source and license links. The Mars rover detail page credits its five archived images and links to their sources.
+- Gallery selections use concrete palette IDs in the URL, with Modern light as the default.
+- Hovering temporarily previews another palette; selecting it commits the URL.
+- The theme gallery’s hover loupe magnifies the selected example in its current theme and appearance.
+- Preview controls remain interactive.
+- Preview toolbar controls share a consistent height, with space before the demo.
+- Each control shows its tooltip immediately on hover or keyboard focus.
+- Debug remains a separate toggle.
+- The native theme picker shows a palette icon and an inset chevron.
+- Individual example pages have a primary “Copy code” link with a copy icon in the toolbar.
+- It currently opens Contact.
+- Individual example pages show comparable product names as plain text below the caption, prefixed with “Compare to:”.
+- The names come from the shared example descriptions and render in the initial HTML; cards omit this line.
+- The Planting console detail page identifies its generated stills and credits the rear camera photo with source and license links.
+- The Mars rover detail page credits its five archived images and links to their sources.
 - Component docs examples keep their natural size.
 - Preview content can shrink to its mobile container; wide tables scroll within the example instead of widening the page.
 - Shared previews form a boundary for article styling: headings, links, lists, and tables inside a preview keep Density presentation while theme and size contexts still inherit.
@@ -146,8 +271,11 @@ It is not the internal component-preview dashboard.
 
 - Individual component pages put the page title and summary above Docs/API tabs, followed by a Related tab when useful relationships exist.
 - Docs is the default panel and contains all examples and h2 sections; API contains only the props table without a heading.
-- Component API tabs render generated `density-ui/react/component-api` metadata through `ComponentApiTable`. Metadata stays behind this separate public entrypoint so ordinary component imports do not load documentation assets.
-- See also closes each component's Docs tab with linked comparison bullets from packaged component metadata. The Related tab shows the same components in authored order using the catalog's non-interactive preview cards and relationship descriptions. Both are hidden when no useful relationships exist.
+- Component API tabs render generated `density-ui/react/component-api` metadata through `ComponentApiTable`.
+- Metadata stays behind this separate public entrypoint so ordinary component imports do not load documentation assets.
+- See also closes each component's Docs tab with linked comparison bullets from packaged component metadata.
+- The Related tab shows the same components in authored order using the catalog's non-interactive preview cards and relationship descriptions.
+- Both are hidden when no useful relationships exist.
 - Relationships are authored separately in each direction and link only to components with documentation pages; the website resolves their routes without duplicating the copy.
 - The page table of contents lists Docs h2s only.
 
@@ -164,24 +292,37 @@ It is not the internal component-preview dashboard.
 
 - Input-like component examples use local React state and the public controlled APIs so every demo remains interactive and easy to copy.
 
-- InfoHover and Close use fixed low trigger padding. InfoHover docs use its built-in circled information trigger. Tooltip mode opens on hover or focus; popover mode opens on activation. Other overlay docs use an explicit consumer-owned React element trigger in every example.
-- Ruler docs use focused examples for orientation, scale, offset, cursor tracking, and all five depth surfaces. The internal gallery keeps the composed document canvas example.
+- InfoHover and Close use fixed low trigger padding.
+- InfoHover docs use its built-in circled information trigger.
+- Tooltip mode opens on hover or focus; popover mode opens on activation.
+- Other overlay docs use an explicit consumer-owned React element trigger in every example.
+- Ruler docs use focused examples for orientation, scale, offset, cursor tracking, and all five depth surfaces.
+- The internal gallery keeps the composed document canvas example.
 - KeyboardShortcut docs cover individual keys and full shortcuts in one box, Mac and Windows modifiers, automatic platform detection, size, and emphasis.
 - Triggers may be styled locally; Density overlay components never demonstrate or imply generated trigger markup.
 
 - A custom trigger component must forward its ref and every received prop to its interactive DOM root, because Base UI supplies accessibility and interaction props through render composition.
 - Use a literal DOM element when forwarding is not required.
 
-Component documentation and catalog display names use the exported PascalCase identifier, never a spaced or humanized title.
+- Component documentation and catalog display names use the exported PascalCase identifier, never a spaced or humanized title.
 
-Indicators provide decorative dot or swatch markers for compact status UI. Legends use those markers with concise series labels and optional secondary values for charts.
+- Indicators provide decorative dot or swatch markers for compact status UI.
+- Legends use those markers with concise series labels and optional secondary values for charts.
 
 - Component examples should keep default form controls minimal, use clear interaction targets for context menus, and separate alternative orientations or variations vertically.
 - Progress demos use partial determinate values with a single indeterminate example; depth surfaces provide both background and readable default text color.
-- Progress, Slider, both meters, and Spinner share item-colored tracks and foreground emphasis for active fills, arcs, and slider thumbs. Emphasis follows its surrounding scope and defaults to primary; explicit meter colors remain intact.
-- MeterLinear and MeterRadial document measurements separately from task Progress. Examples cover horizontal and vertical bars, equal blocks, rings and partial arcs, optional value text, and overflow. Radial examples use Stat for custom numeric center content and a vertical Legend for stacked quantities. Scalar color examples use the theme’s chart palette. Stacked sections have small visual gaps. Partial arcs use a sweep angle and a symmetric bottom opening. Callers connect legends as accessible descriptions; neither meter generates a legend.
+- Progress, Slider, both meters, and Spinner share item-colored tracks and foreground emphasis for active fills, arcs, and slider thumbs.
+- Emphasis follows its surrounding scope and defaults to primary; explicit meter colors remain intact.
+- MeterLinear and MeterRadial document measurements separately from task Progress.
+- Examples cover horizontal and vertical bars, equal blocks, rings and partial arcs, optional value text, and overflow.
+- Radial examples use Stat for custom numeric center content and a vertical Legend for stacked quantities.
+- Scalar color examples use the theme’s chart palette.
+- Stacked sections have small visual gaps.
+- Partial arcs use a sweep angle and a symmetric bottom opening.
+- Callers connect legends as accessible descriptions; neither meter generates a legend.
 - Chart demos use deterministic generated data, with generators kept beside their examples so the data remains reproducible.
-- Heatmap documentation uses a seven-row study grid for the default, color, and size examples and one row for the spark example. Both use fourteen columns.
+- Heatmap documentation uses a seven-row study grid for the default, color, and size examples and one row for the spark example.
+- Both use fourteen columns.
 
 - Style and View docs describe Density size and emphasis scopes: ancestor `data-dn-size` and `data-dn-emphasis` values apply to size-aware components and clickable or typable descendants in the same light DOM, while explicit child attributes override the scope.
 - Ghost controls use a local appearance and inherit emphasis unless they set their own tier.
@@ -193,7 +334,8 @@ Indicators provide decorative dot or swatch markers for compact status UI. Legen
 ## Documentation navigation
 
 - The docs use an Astro content collection in `src/content/docs`.
-- The website build generates `dist/llms.txt` and a Markdown reference beside each published component page. From the repo root, run `pnpm --dir www build`, then `pnpm --dir www exec astro preview` and open `/llms.txt` on the preview server.
+- The website build generates `dist/llms.txt` and a Markdown reference beside each published component page.
+- From the repo root, run `pnpm --dir www build`, then `pnpm --dir www exec astro preview` and open `/llms.txt` on the preview server.
 - Docs pages render through a catch-all route with a persistent side nav for Introduction, Tools, Components, Advanced, and their child pages.
 - Former Foundations URLs redirect to Key concepts and its Size, Color, and Visual emphasis sections using static HTML redirects.
 - Docs may mark an entry as `comingSoon` to show a compact "Soon" badge in navigation and the full "Coming soon" badge beside a docs-page title.
@@ -215,8 +357,10 @@ Indicators provide decorative dot or swatch markers for compact status UI. Legen
 ## Blog
 
 - The blog index and posts use the same framed section as other public pages, with a narrower reading column inside.
-- Blog posts are Astro content-collection MDX entries. Their table of contents is visible on desktop and hidden on mobile.
-- Set `draft: true` to keep a post out of the index and generated post pages. Published posts show metadata, author, and the shared docs table of contents.
+- Blog posts are Astro content-collection MDX entries.
+- Their table of contents is visible on desktop and hidden on mobile.
+- Set `draft: true` to keep a post out of the index and generated post pages.
+- Published posts show metadata, author, and the shared docs table of contents.
 - The footer’s Product section links to the blog index and Contact.
 - Consulting links on blog and example pages open the Product Design for Startups services page in a new tab.
 
@@ -233,7 +377,8 @@ Keep the React SSR guardrails in `astro.config.mjs`:
 
 - If invalid hook calls return, check `pnpm why react --filter density-website` and React version resolution before adding more packages to `ssr.noExternal`.
 
-- The standalone Density UI repository owns this site. Configure Cloudflare Pages to build it from the `www` workspace root.
+- The standalone Density UI repository owns this site.
+- Configure Cloudflare Pages to build it from the `www` workspace root.
 
 ## Style
 
@@ -244,8 +389,10 @@ Keep the React SSR guardrails in `astro.config.mjs`:
 - `src/styles/tokens.css` owns site variables, `src/styles/reset.css` owns minimal browser-wide defaults, and `src/styles/classes.css` owns reusable website classes.
 - Reusable global classes use the `www-` prefix.
 - Bare element typography should stay out of global CSS; use explicit heading, body, or local scoped classes instead.
-- Website headings and body text use the Inter and system font stack through separate tokens. Only the logo uses locally hosted [DINish v4.007](https://github.com/playbeing/dinish/releases/tag/v4.007).
-- Article typography uses native CSS `@scope`, ending at shared preview boundaries. Browsers must support `@scope`; there is no legacy fallback.
+- Website headings and body text use the Inter and system font stack through separate tokens.
+- Only the logo uses locally hosted [DINish v4.007](https://github.com/playbeing/dinish/releases/tag/v4.007).
+- Article typography uses native CSS `@scope`, ending at shared preview boundaries.
+- Browsers must support `@scope`; there is no legacy fallback.
 
 Visual inspiration:
 
@@ -253,15 +400,24 @@ Visual inspiration:
 
 ## Linting
 
-CheckboxCards and RadioCards examples reject statically visible interactive item content as a lint error. Review custom component internals and imported or dynamic content separately.
+- CheckboxCards and RadioCards examples reject statically visible interactive item content as a lint error.
+- Review custom component internals and imported or dynamic content separately.
 
-Example code linting rejects hard-coded colors and font sizes so demos keep using Density tokens. Component demos also reject named custom style-object definitions; use `View`, component props, and composable Density attributes for supported layout and presentation. Literal local style props remain available for specialized geometry that Density does not model. Style demos and other website code can still use local site styling.
+- Example code linting rejects hard-coded colors and font sizes so demos keep using Density tokens.
+- Component demos also reject named custom style-object definitions; use `View`, component props, and composable Density attributes for supported layout and presentation.
+- Literal local style props remain available for specialized geometry that Density does not model.
+- Style demos and other website code can still use local site styling.
 
 ## Tests and checks
 
 - `pnpm test` runs the website's data, documentation-search, pixel-logo, and lint-configuration tests with Vitest.
 - `pnpm check` separately validates component documentation, interactive example wrappers, legacy Density attributes, and website interactions.
 - With the website running at its local preview URL, run `node scripts/check-theme-first-paint.mjs` from this package to check early browser frames, delayed hydration, saved and system preferences, blocked storage, and independent preview palettes.
+
+## Repository development
+
+- The public website includes a theme gallery that previews each built-in theme with any public app example.
+- Cloudflare publishes the documentation website on merges to `main`; GitHub Actions does not manage that deployment.
 
 ## TODO
 

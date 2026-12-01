@@ -1,0 +1,39 @@
+# Density Core
+
+- [Density UI](../../README.md).
+
+- Native links inside a Density theme or depth scope inherit the surrounding text color and keep their browser underline and focus indicator.
+- Custom link styles can override the inherited color.
+- Core owns shared attributes, scoped aliases, layout, and interaction styling; Theme supplies appearance values and React supplies component anatomy.
+- Core's exported row-padding values belong to component geometry and are not a shared Core CSS attribute.
+- Combining clickable and typable attributes is currently unsupported: both primitives exclude that combination.
+- Keyboard focus uses a one-pixel outline with no offset across shared clickable controls, fields, and selectable cards.
+- Fields preserve their resting border under focus and fade their focus outline in from transparent.
+- Density Modern dark mode uses its tertiary neutral for a subtler focus color; applications can override the theme focus color token.
+- Text-entry controls use primary emphasis when no emphasis scope is present; ancestor emphasis still applies unless the control overrides it.
+- Emphasis scopes set primary, secondary, or tertiary prominence.
+- Clickable and text-entry controls choose their appearance locally.
+- Both default to filled, with secondary emphasis for clickables and primary emphasis for text entry when no scope supplies a tier.
+- In dark mode, primary and secondary text-entry controls share a filled surface without a visible border.
+- In light mode, primary has a light surface and border; secondary has a subtle fill without a visible border.
+- Keyboard focus retains a visible indicator.
+- Core owns the shared attribute contract and internal aliases and stays framework-independent and icon-free.
+- Theme owns the configurable appearance contract.
+- Component anatomy CSS stays local until multiple consumers justify a durable shared attribute.
+- Core title pairs share compact title and subtitle line heights with a one-pixel vertical gap. `data-dn-title-pair` identifies the wrapper, direct `data-dn-title-pair-title` and `data-dn-title-pair-subtitle` children identify the text, and `data-dn-orientation="horizontal"` switches to baseline alignment with a size-aware gap.
+- The utility works on semantic elements without React; components retain wrapping, truncation, weight, interaction, and row geometry.
+- Core reveal targets fade in and out on hover.
+- Hidden targets that collapse release their space when the fade finishes.
+- Keyboard focus reveals content immediately, and reduced motion uses instant changes.
+
+## TODO
+
+### Later
+
+Core:
+
+- Add a small-padding option to Button and let Close and InfoHover inherit that shared option.
+- Explore a brand treatment for buttons and consider whether a brand or accent color option should work across appearances.
+- Consider selecting clickable colors directly from theme tokens for each appearance, emphasis, and state instead of using color mixes to switch recipes.
+- Keep the tertiary fallback to secondary for filled and outline, and consider a dedicated secondary outline border token.
+- Revisit shared hover content using the user goals, constraints, and separate agent suggestions in [Hover content exploration](../../plans/HOVER_CONTENT_NOTES.md).
