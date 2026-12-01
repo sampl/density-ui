@@ -15,6 +15,7 @@ import ExampleCanvas from "@/components/website/ExampleCanvas.astro";
 import ExampleRenderer from "@/components/website/ExampleRenderer.astro";
 import FeatureBlock from "@/components/website/FeatureBlock.astro";
 import FeaturedComponentGrid from "@/components/website/FeaturedComponentGrid.astro";
+import FeaturedCTA from "@/components/website/FeaturedCTA.astro";
 import InstallBlock from "@/components/website/InstallBlock.astro";
 import Logo from "@/components/website/Logo.astro";
 import Marquee from "@/components/website/Marquee.astro";
@@ -27,6 +28,7 @@ import LinkCardGrid from "@/components/website/LinkCardGrid.astro";
 import MarketingHeading from "@/components/website/MarketingHeading.astro";
 import MinorCTA from "@/components/website/MinorCTA.astro";
 import PricingFaq from "@/components/website/PricingFaq.astro";
+import PricingFeatures from "@/components/website/PricingFeatures.astro";
 import PricingTierList from "@/components/website/PricingTierList.astro";
 import Section from "@/components/website/Section.astro";
 import ThemeShowcase from "@/components/website/ThemeShowcase.astro";
@@ -197,6 +199,19 @@ const sampleInstallSteps = [
       <div class="catalog-demo">
         <h3 class="www-eyebrow">Pricing tier list</h3>
         <PricingTierList />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Pricing features</h3>
+        <PricingFeatures />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Featured CTA</h3>
+        <FeaturedCTA
+          heading="Get hands-on design support from the creator of Density UI"
+          subtext="Are you setting your team up with AI? Looking for expert help? I’ll enable your whole team to use AI design for less than the cost of a full-time designer."
+          actionLabel="Learn more"
+          actionHref="https://productdesignforstartups.com"
+        />
       </div>
       <div class="catalog-demo">
         <h3 class="www-eyebrow">FAQ accordion</h3>

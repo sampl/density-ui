@@ -8,6 +8,16 @@ interface Props {
 function createFaqItems(showComparisonLink: boolean): FaqAccordionItem[] {
   return [
     {
+      id: "commercial-license",
+      question: "Are there any restrictions on the commercial license?",
+      answer: (
+        <p>
+          The commercial license has no restrictions except that you cannot
+          resell Density as a design system.
+        </p>
+      ),
+    },
+    {
       id: "vibe-code",
       question: "Why not just vibe code our UI?",
       answer: (
@@ -31,7 +41,7 @@ function createFaqItems(showComparisonLink: boolean): FaqAccordionItem[] {
     },
     {
       id: "design-kit",
-      question: "Why not use shadcn/ui or another design kit?",
+      question: "Why use Density instead of a free design kit?",
       answer: (
         <>
           <p>

@@ -1,0 +1,106 @@
+---
+import { Image } from "astro:assets";
+import designEditorDark from "@/assets/design-editor-dark.png";
+
+interface Props {
+  heading: string;
+  subtext: string;
+  actionLabel: string;
+  actionHref: string;
+}
+
+const { heading, subtext, actionLabel, actionHref } = Astro.props;
+---
+
+<section class="featured-cta">
+  <Image
+    src={designEditorDark}
+    alt=""
+    class="featured-cta-background"
+    loading="lazy"
+  />
+  <div class="featured-cta-copy">
+    <p class="featured-cta-eyebrow www-eyebrow">Custom support</p>
+    <h2 class="www-heading-display">{heading}</h2>
+    <p class="featured-cta-subtext www-body">{subtext}</p>
+    <a class="www-button www-button-large" href={actionHref}>{actionLabel}</a>
+  </div>
+</section>
+
+<style>
+  .featured-cta {
+    /* This dark image card keeps an inverse palette in either site appearance. */
+    --featured-cta-background: #0a0a0a;
+    --text: #ffffff;
+    --muted: #d4d4d4;
+    --button-primary-background: var(--text);
+    --button-primary-text: var(--featured-cta-background);
+    --button-primary-hover: #dcdcdc;
+    --accent: var(--text);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-inline: auto;
+    border: 1px solid color-mix(in srgb, var(--text) 30%, var(--featured-cta-background));
+    padding: clamp(24px, 5vw, 48px);
+    background: var(--featured-cta-background);
+    color: var(--text);
+  }
+
+  .featured-cta-background {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: center;
+    /* cspell:ignore grayscale */
+    filter: grayscale(0.9) brightness(0.65);
+    pointer-events: none;
+  }
+
+  .featured-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--featured-cta-background) 90%, transparent),
+      color-mix(in srgb, var(--featured-cta-background) 45%, transparent)
+    );
+    pointer-events: none;
+  }
+
+  .featured-cta-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .featured-cta-eyebrow {
+    margin: 0 0 20px;
+    color: var(--muted);
+  }
+
+  .featured-cta h2 {
+    max-inline-size: 600px;
+    margin: 0;
+    background: none;
+    color: var(--text);
+    font-size: clamp(28px, 3vw, 36px);
+    line-height: 1.15;
+  }
+
+  .featured-cta-subtext {
+    max-inline-size: 560px;
+    margin: 20px 0 0;
+    font-size: var(--text-size-lg);
+  }
+
+  .featured-cta .www-button {
+    margin-block-start: 32px;
+  }
+</style>

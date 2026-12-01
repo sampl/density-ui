@@ -37,6 +37,7 @@
 - The deprecated `surface="gray"` maps to `lighter`.
 - A full call to action uses a centered heading, paragraph, and joined primary and tertiary buttons on the glow background.
 - A minor call to action uses a smaller heading and keeps the compact layout used on the examples index.
+- A featured call to action is a bordered card that fills its content area, with a "Custom support" eyebrow, left-aligned heading, subtitle, and primary action. A Density design editor screenshot with muted colors and a dark overlay forms its background; the card stays dark in both site appearances.
 - `FeatureBlock` owns its full-bleed section.
 - Its `layout` places the heading above, at the start, at the end, or centered over its content.
 - Content is either a `Showcase` (a live `example` or a screenshot `image`) or any slotted content, such as the featured component grid or install block.
@@ -92,10 +93,15 @@
 - Open it by direct URL.
 - The site omits it from navigation and the sitemap and asks search engines to skip indexing it.
 - **Contact** (`/contact/`) is the contact page.
-- **Pricing** (`/pricing/`) has Open source, Pro, and Enterprise tiers kept in sync with the Density presentations, an FAQ section, and the closing call to action (Join the waitlist, See examples).
+- **Pricing** (`/pricing/`) uses the standard wide content sections for its centered heading, Open source, Pro, and Enterprise tiers, shared features, featured call to action for hands-on design support from Density's creator, FAQ, and closing call to action (Join the waitlist, See examples). The FAQ and call-to-action copy keep narrower reading widths.
+- Open source comes first, then Pro and Enterprise. The tier cards use three columns on large screens, two on intermediate screens, and stack on mobile. Each card presents its name and description above its price and action; buttons align across each desktop row.
+- Open source is Free and links to installation docs through "Install now". Pro is $199/year per seat, with 199 larger than the currency and billing text and the dollar sign aligned at the top, and links to Contact through "Get Pro".
+- Open source permits non-commercial, open source projects; Pro includes a commercial license and uses the primary action style.
+- Enterprise is for larger teams who need custom implementations and/or 10+ seats. It shows "Custom" in the same large price style as "Free" and links to Contact through a secondary "Contact" button.
+- An "All plans include..." block below the tiers lists 80+ React components, 20+ example apps, Density core CSS, code linting, agent skills, and debug tools with their icons. Its custom label sits to the left of the feature grid on wide screens and centers above it on smaller screens. Feature text and icons use secondary color. It has its own website component preview.
+- The featured call to action follows the shared features and links to Product Design for Startups with "Learn more".
+- The pricing FAQ explains that the commercial license has no restrictions except reselling Density as a design system.
 - The FAQ is built with `FaqAccordion` (`src/components/website/FaqAccordion.tsx`), a marketing-styled accordion built directly on `@base-ui/react` rather than the `density-ui/react` package's dense-UI `Accordion`.
-  - Open source comes first. Each tier uses a row with the name and description, features, and action in three columns. These sections stack on small screens.
-  - Pro and Enterprise summarize the features they inherit before listing their additions. Both use the primary action style.
 - **Examples** (`/examples/`) lists compact IDE, trading terminal, AI chat, metrics dashboard, and Kanban board patterns.
 - The index uses large application demos without debug or light/dark toggles.
 - **Themes** (`/themes/`) opens on Density Modern light.
@@ -420,6 +426,10 @@ Visual inspiration:
 - Cloudflare publishes the documentation website on merges to `main`; GitHub Actions does not manage that deployment.
 
 ## TODO
+
+### Later
+
+- Replace the featured call to action's Density screenshot with a screenshot of a YouTube video playing, with muted colors, once the video is selected.
 
 ### Website component catalog omissions
 

@@ -6,48 +6,72 @@ const pricing = readFileSync(
   "utf8",
 );
 
-test("Open source is the first tier and each tier presents its summary, features, and action in reading order", () => {
+test("Open source is the first tier and each tier presents its summary before its price and action", () => {
   expect(pricing).toMatch(/const tiers = \[\s*\{\s*id: "open-source"/);
   expect(pricing).toMatch(
-    /<article[^>]*>\s*<header>\s*<h2[^>]*>\{tier\.name\}<\/h2>\s*<p[^>]*>\{tier\.description\}<\/p>\s*<\/header>\s*<ul[^>]*>[\s\S]*?<\/ul>\s*<a[\s\S]*?href="\/contact\/"[\s\S]*?\{tier\.cta\}/,
+    /<article[^>]*>\s*<header>\s*<h2[^>]*>\{tier\.name\}<\/h2>\s*<p[^>]*>\{tier\.description\}<\/p>\s*<\/header>\s*<div class="tier-action">[\s\S]*?<p class="tier-price">[\s\S]*?<\/p>[\s\S]*?<a[\s\S]*?href=\{tier\.href\}[\s\S]*?\{tier\.cta\}/,
   );
 });
 
-test("each tier stacks on small screens and has three columns on wider screens", () => {
+test("three tier cards adapt from one to two to three columns", () => {
   expect(pricing).toMatch(
-    /\.pricing-tier \{[^}]*grid-template-columns: minmax\(0, 1fr\);/,
+    /\.pricing-tiers \{[^}]*grid-template-columns: minmax\(0, 1fr\);/,
   );
   expect(pricing).toMatch(
-    /@media \(min-width: \d+px\) \{\s*\.pricing-tier \{[^}]*grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\) minmax\(0, 14rem\);/,
+    /@media \(min-width: 760px\) \{\s*\.pricing-tiers \{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/,
   );
+  expect(pricing).toMatch(
+    /@media \(min-width: 1100px\) \{\s*\.pricing-tiers \{[^}]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/,
+  );
+  expect(pricing).toMatch(
+    /\.pricing-tier \{[^}]*display: flex;[^}]*flex-direction: column;/,
+  );
+  expect(pricing).toMatch(/\.tier-action \{[^}]*margin-block-start: auto;/);
 });
 
-test("paid tiers summarize inherited features before listing their additions", () => {
-  const featuresFor = (id) => {
-    const tier = pricing.match(
-      new RegExp(`id: "${id}"[\\s\\S]*?features: \\[([^\\]]*)\\]`),
-    );
-    return Array.from(tier[1].matchAll(/"([^"]+)"/g), ([, feature]) => feature);
-  };
-
+test("tier descriptions explain licensing without repeated feature lists", () => {
   expect(pricing).toMatch(/id: "pro",\s*name: "Pro"/);
-  expect(featuresFor("pro")).toEqual([
-    "Everything in open source",
-    "Commercial use",
-  ]);
-  expect(featuresFor("enterprise")).toEqual([
-    "Everything in commercial",
-    "Full UX design",
-    "Custom components",
-    "Custom navigation",
-    "On-site training",
-    "Pairing with engineers",
-  ]);
+  expect(pricing).toContain(
+    "Density is free for non-commercial, open source projects. Not for commercial use.",
+  );
+  expect(pricing).toContain(
+    "For startups ready to scale a complex UI with agents. Includes a commercial license.",
+  );
+  expect(pricing).not.toContain("features:");
+  expect(pricing).not.toContain("<ul");
   expect(pricing).not.toMatch(/>\s*Plus\s*</);
 });
 
-test("the paid tiers use the primary action style", () => {
+test("only Pro uses the primary action style", () => {
   expect(pricing).toMatch(
-    /"www-button",\s*tier\.id === "open-source" && "www-button-secondary"/,
+    /"www-button",\s*tier\.id !== "pro" && "www-button-secondary"/,
+  );
+});
+
+test("Enterprise displays Custom above its secondary Contact action", () => {
+  expect(pricing).toMatch(
+    /id: "enterprise",\s*name: "Enterprise",\s*description:\s*"For larger teams who need custom implementations and\/or 10\+ seats\.",\s*cta: "Contact",\s*href: "\/contact\/",\s*price: "Custom"/,
+  );
+  expect(pricing).toContain("tier.price !== null && (");
+  expect(
+    Array.from(pricing.matchAll(/id: "([^"]+)"/g), ([, id]) => id),
+  ).toEqual(["open-source", "pro", "enterprise"]);
+});
+
+test("Free links to installation and annual per-seat Pro access links to Contact", () => {
+  expect(pricing).toMatch(
+    /id: "open-source",[\s\S]*?cta: "Install now",\s*href: "\/docs\/introduction\/installation\/",\s*price: "Free"/,
+  );
+  expect(pricing).toMatch(
+    /id: "pro",[\s\S]*?cta: "Get Pro",\s*href: "\/contact\/",\s*price: "199",\s*currency: "\$",\s*billing: "\/year per seat"/,
+  );
+  expect(pricing).toContain('class="tier-price-amount"');
+  expect(pricing).toContain('class="tier-price-currency"');
+  expect(pricing).toContain('class="tier-price-billing"');
+});
+
+test("the dollar sign aligns at the top of the price", () => {
+  expect(pricing).toMatch(
+    /\.tier-price-currency \{[^}]*align-self: flex-start;/,
   );
 });

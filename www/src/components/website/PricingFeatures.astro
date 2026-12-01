@@ -1,0 +1,89 @@
+---
+import {
+  AppWindow,
+  Atom,
+  Bot,
+  Bug,
+  ListChecks,
+  Palette,
+} from "lucide-react";
+
+const features = [
+  { label: "80+ React components", icon: Atom },
+  { label: "20+ example apps", icon: AppWindow },
+  { label: "Density core CSS", icon: Palette },
+  { label: "Code linting", icon: ListChecks },
+  { label: "Agent skills", icon: Bot },
+  { label: "Debug tools", icon: Bug },
+];
+---
+
+<section class="pricing-features">
+  <h2 class="pricing-features-heading">All plans include...</h2>
+  <ul class="feature-list">
+    {
+      features.map(({ label, icon: Icon }) => (
+        <li>
+          <Icon aria-hidden="true" />
+          <span>{label}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .pricing-features {
+    display: grid;
+    gap: 24px;
+    margin-block-start: 40px;
+  }
+
+  .pricing-features-heading {
+    margin: 0;
+    color: var(--text);
+    font-size: var(--text-size-body);
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .feature-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 16px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .feature-list li {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    align-items: start;
+    gap: 10px;
+    color: var(--muted);
+    font-size: var(--text-size-md);
+    line-height: 1.6;
+  }
+
+  .feature-list li :global(svg) {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    color: var(--muted);
+    stroke-width: 1.8;
+  }
+
+  @media (min-width: 900px) {
+    .pricing-features {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      align-items: start;
+      gap: 32px;
+    }
+
+    .pricing-features-heading {
+      text-align: left;
+    }
+  }
+</style>

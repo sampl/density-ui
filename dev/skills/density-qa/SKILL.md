@@ -50,6 +50,8 @@ When you find a candidate for using core styles instead:
 
 Please make sure the component preview has at least one example for all density-specific props.
 
+Ask me about this before starting: I may want to go line-by-line for each component in other open source design libraries and compare each component to my equivalent component in Density. Please confirm the library I want to compare it to with me. If there are any missing parts or styles in Density that appear in the other library, please queue them up in a plan to add them to Density. If you’re unsure if something should be migrated, please ask me.
+
 ### Examples
 
 Run `pnpm --dir examples ts`, `pnpm --dir examples test`, `pnpm --dir examples exec eslint . --format json`, and `pnpm --dir examples exec stylelint "src/**/*.css" --formatter json`. Report type errors, failed tests, lint warnings and errors, and separate counts for CSS blocks (`examples/no-custom-styles`), raw-style reports (`examples/no-raw-styles`), and distinct examples affected by either rule.

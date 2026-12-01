@@ -1,7 +1,9 @@
 ---
 import CTA from "@/components/website/CTA.astro";
+import FeaturedCTA from "@/components/website/FeaturedCTA.astro";
 import MarketingHeading from "@/components/website/MarketingHeading.astro";
 import PricingFaq from "@/components/website/PricingFaq.astro";
+import PricingFeatures from "@/components/website/PricingFeatures.astro";
 import Section from "@/components/website/Section.astro";
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import PricingTierList from "@/components/website/PricingTierList.astro";
@@ -9,14 +11,27 @@ import PricingTierList from "@/components/website/PricingTierList.astro";
 
 <SiteLayout
   title="Pricing"
-  description="Pricing tiers for Density design system access and enterprise support."
+  description="Free open source access, Pro pricing, and hands-on design support for Density UI."
 >
   <main>
     <Section as="div" width="wide">
       <p class="pricing-eyebrow www-eyebrow">Pricing</p>
-      <MarketingHeading heading="Simple pricing for every team" level={1} />
+      <MarketingHeading heading="Simple pricing for every team" level={1} centered />
 
       <PricingTierList />
+      <PricingFeatures />
+    </Section>
+
+    <Section as="div" width="wide" padding="compact">
+      <FeaturedCTA
+        heading="Get hands-on design support from the creator of Density UI"
+        subtext="Are you setting your team up with AI? Looking for expert help? I’ll enable your whole team to use AI design for less than the cost of a full-time designer."
+        actionLabel="Learn more"
+        actionHref="https://productdesignforstartups.com"
+      />
+    </Section>
+
+    <Section as="div" width="wide">
       <PricingFaq hideHeading />
     </Section>
 
@@ -33,5 +48,6 @@ import PricingTierList from "@/components/website/PricingTierList.astro";
 <style>
   .pricing-eyebrow {
     margin: 0 0 1rem;
+    text-align: center;
   }
 </style>
