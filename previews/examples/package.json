@@ -1,0 +1,23 @@
+{
+  "name": "density-examples-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "pnpm dev",
+    "dev": "pnpm --dir ../.. build:package && pnpm dev:app",
+    "dev:app": "vite --host",
+    "build": "pnpm --dir ../.. build:package && pnpm build:app",
+    "build:app": "pnpm ts && vite build",
+    "preview": "vite preview --host",
+    "ts": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint src",
+    "check": "pnpm ts && pnpm lint"
+  },
+  "dependencies": {
+    "density-examples": "workspace:*",
+    "density-ui": "workspace:*",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  }
+}

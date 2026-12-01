@@ -9,7 +9,7 @@ import {
   View,
 } from "density-ui/react";
 import { densityThemes, getDensityThemePickerThemes } from "density-ui/theme";
-import { allExamples, type Example } from "./examples";
+import { allExamples, type Example } from "density-examples";
 import { ExamplePreviewFrame } from "./ExamplePreviewFrame";
 
 type PreviewSelection = {

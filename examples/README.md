@@ -11,7 +11,7 @@
 
 ## Local preview
 
-- Run `pnpm start` from this package to browse every example at `http://localhost:5174`. The dev and build commands prepare the compiled root Density package first; restart standalone previews after library changes rather than adding source aliases.
+- Run `pnpm --dir previews/examples dev` from the repository root to browse every example at `http://localhost:5174`. The preview dev and build commands prepare the compiled root Density package first; restart standalone previews after library changes rather than adding source aliases.
 - Run `pnpm dev` from the repository root to start all module previews together, with automatic shared-package rebuilds. See `../README.md` for URLs and rebuild behavior.
 - This internal development dashboard is for checking complete product examples only, not individual component changes or styles.
 - At widths of 1300px and above, choose an example from the sidebar. Below 1300px, the example picker is the first toolbar control. Both controls share the selected example and group examples under the same Public and Secret headings.
@@ -23,7 +23,7 @@
 
 ## Architecture
 
-- Each example has its own folder in `src/apps/` containing its component, styles, app-specific helpers, tests, assets, and README. Shared helpers and styles stay directly in `src/apps/`; shared assets stay in `src/assets/`. The local preview browser and frame, preview styles, and shared catalog live in `src/`.
+- Each example has its own folder in `src/apps/` containing its component, styles, app-specific helpers, tests, assets, and README. Shared helpers and styles stay directly in `src/apps/`; shared assets stay in `src/assets/`. The shared catalog lives in `src/`. The development browser, frame, styles, and their tests live in `../previews/examples/` and consume this package through its public exports.
 - The website theme gallery loads app components through a dedicated public entry point. When an example becomes public, include it there so it can render in the gallery.
 - Build full app examples as static UI showcases. Prioritize visual fidelity and illustrate workflows with realistic sample data and fixed application state. Preview browser controls can manage their own state.
 - Keep normal Density component interaction feedback, including built-in animations. Show controls such as toggles with fixed controlled values. Use local state when the example demonstrates a complete interaction such as saving or canceling a row edit. Keep changes in the current preview session.
@@ -108,7 +108,7 @@
 - Density lint checks flag literal colors and font sizes in inline styles and example stylesheets. Stylesheets can use local custom properties for runtime values. Base UI warns about uncontrolled interactive props. Regression tests prevent authored Density CSS attributes in the examples while allowing components to emit them internally.
 
 - Examples also add warning-only checks that keep these full product surfaces from recreating the design system:
-  - Avoid custom style objects, raw JSX style props, direct DOM style writes, and custom CSS blocks. The checks cover example entry files and helpers in JavaScript and TypeScript, including JSX and TSX, and their stylesheets. The development browser, frame, and tests are outside these example-specific checks.
+  - Avoid custom style objects, raw JSX style props, direct DOM style writes, and custom CSS blocks. The checks cover example entry files and helpers in JavaScript and TypeScript, including JSX and TSX, and their stylesheets. The development browser and frame live in the separate preview package; tests are outside these example-specific checks.
   - Use `View` instead of layout HTML elements (`div`, `section`, `main`, `header`, `footer`, `article`, `aside`, and `nav`).
 - Start with a public Density API. If a reusable need has no equivalent, discuss a component or presentation option with the project owner. The shared resize helper owns example pane sizing and persistence. Any raw styling it needs follows the same exception rules.
 - Suppress only explicitly approved exceptions. Scope the lint comment to the reported line and explain the example-specific need in your own words.

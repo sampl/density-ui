@@ -20,11 +20,6 @@
     }
   },
   "scripts": {
-    "start": "pnpm dev",
-    "dev": "pnpm --dir .. build:package && pnpm dev:app",
-    "dev:app": "vite --host",
-    "build": "pnpm --dir .. build:package && pnpm build:app",
-    "preview": "vite preview --host",
     "generate:chart-data": "node scripts/generate-chart-data.mjs",
     "test": "vitest run",
     "check": "pnpm ts && pnpm lint",
@@ -32,8 +27,7 @@
     "lint": "eslint . && stylelint \"src/**/*.css\"",
     "spellcheck": "cspell --config ../cspell.config.yaml . --no-progress",
     "format": "prettier --ignore-path ../.prettierignore --ignore-unknown --write .",
-    "format:check": "prettier --ignore-path ../.prettierignore --ignore-unknown --check .",
-    "build:app": "tsc --noEmit && vite build"
+    "format:check": "prettier --ignore-path ../.prettierignore --ignore-unknown --check ."
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
@@ -50,7 +44,6 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@types/three": "^0.187.0",
-    "@vitejs/plugin-react": "^4.5.2",
     "cspell": "^7.3.7",
     "eslint": "^9.39.2",
     "react": "^19.2.4",

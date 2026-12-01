@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
 // cspell:ignore ProtoLang
-import "../../src/react/test/setup";
+import "../../../src/react/test/setup";
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { getDensityThemePickerThemes } from "density-ui/theme";
 import ExampleBrowser from "./ExampleBrowser";
-import DesignEditorExample from "./apps/design-editor/DesignEditorExample";
+import { DesignEditorExample } from "density-examples";
 
-vi.mock("./examples", async (importOriginal) => {
-  const examples = await importOriginal<typeof import("./examples")>();
+vi.mock("density-examples", async (importOriginal) => {
+  const examples = await importOriginal<typeof import("density-examples")>();
   return {
     ...examples,
     allExamples: examples.allExamples.map((example) => ({

@@ -178,7 +178,7 @@ test("the five preview URLs have stable, distinct ports", () => {
     previews.map(({ directory, port }) => [directory, port]),
     [
       ["previews/components", 5173],
-      ["examples", 5174],
+      ["previews/examples", 5174],
       ["previews/theme", 5175],
       ["previews/core", 5176],
       ["www", 7210],

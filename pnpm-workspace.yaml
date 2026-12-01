@@ -6,3 +6,4 @@ packages:
   - previews/components
   - previews/theme
   - previews/core
+  - previews/examples

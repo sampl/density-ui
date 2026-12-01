@@ -9,7 +9,7 @@ import { createPreviewSession } from "./dev-session.mjs";
 
 export const previews = [
   { name: "Components", directory: "previews/components", port: 5173 },
-  { name: "Examples", directory: "examples", port: 5174 },
+  { name: "Examples", directory: "previews/examples", port: 5174 },
   { name: "Themes", directory: "previews/theme", port: 5175 },
   { name: "Core", directory: "previews/core", port: 5176 },
   { name: "Website", directory: "www", port: 7210 },

@@ -117,27 +117,6 @@ test("requires a reason and line scope for custom style suppressions", async () 
   );
 });
 
-test("does not apply example layout rules to the development browser", async () => {
-  const messages = await lintExampleCode(
-    `
-      const styles = { shell: { display: "grid" } };
-      export function DevelopmentBrowser() {
-        return <main style={styles.shell}><aside /></main>;
-      }
-    `,
-    "src/dev.tsx",
-  );
-
-  assert.equal(
-    messages.some(
-      (message) =>
-        message.ruleId === "examples/no-raw-styles" ||
-        message.ruleId === "examples/no-layout-html-elements",
-    ),
-    false,
-  );
-});
-
 test("warns when Base UI components use uncontrolled props", async () => {
   const messages = await lintExampleCode(`
     interface Props {

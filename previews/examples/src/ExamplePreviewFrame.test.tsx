@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
-import "../../src/react/test/setup";
+import "../../../src/react/test/setup";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import ExampleBrowser from "./ExampleBrowser";
 
-vi.mock("./examples", () => ({
+vi.mock("density-examples", () => ({
   allExamples: [
     {
       id: "code-editor-ide",

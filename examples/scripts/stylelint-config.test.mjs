@@ -29,13 +29,6 @@ test("warns once per example style block, including nested rules and font faces"
   assert(customStyles.every(({ severity }) => severity === "warning"));
 });
 
-test("keeps development browser styling outside the custom style rule", async () => {
-  assert.deepEqual(
-    await lintExampleCss(".preview { color: #fff; }", "src/dev.css"),
-    [],
-  );
-});
-
 test("reports literal colors and font sizes alongside custom style warnings", async () => {
   const warnings = await lintExampleCss(`
     .app {

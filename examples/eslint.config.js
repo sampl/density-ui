@@ -33,12 +33,7 @@ export default tseslint.config(
   },
   {
     files: ["src/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
-    ignores: [
-      "**/*.{test,spec}.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
-      "src/dev.tsx",
-      "src/ExampleBrowser.tsx",
-      "src/ExamplePreviewFrame.tsx",
-    ],
+    ignores: ["**/*.{test,spec}.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
     languageOptions: {
       parser: tseslint.parser,
       parserOptions: { ecmaFeatures: { jsx: true } },

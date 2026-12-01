@@ -101,7 +101,7 @@ ignorePaths:
   - previews/components/dist/**
   - previews/theme/dist/**
   - previews/core/dist/**
-  - examples/dist/**
+  - previews/examples/dist/**
   - www/.astro/**
   - www/dist/**
   - evals/artifacts/**
