@@ -55,6 +55,7 @@
 
 - The site header stays at the top while scrolling on every screen size, over a gradient whose blur also fades out progressively, so there is no hard edge.
 - The wordmark sits at the start, primary links in the middle (one shared pill background slides behind the hovered or focused link and rests on the current section, fading out on pages outside the nav sections; it jumps instead of sliding with reduced motion), and an icon-only search button, a GitHub link to `sampl/density-ui`, and a primary "Join the waitlist" button to Contact at the end.
+- The header GitHub icon, footer GitHub link, and theme CSS source caption are commented out until launch.
 - Other sticky elements offset themselves by `--site-header-height`.
 - The search button opens the documentation search palette.
 - Its tooltip shows the Command-K shortcut on Mac and Ctrl-K elsewhere.

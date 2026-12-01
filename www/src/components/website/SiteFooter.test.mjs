@@ -66,7 +66,6 @@ test("Components lists its first entries and Connect opens social profiles in ne
     '<a class="footer-all-link" href="/docs/components/">See all components…</a>',
   );
   for (const href of [
-    "https://github.com/sampl/density-ui",
     "https://www.linkedin.com/in/sampiercelolla/",
     "https://twitter.com/sampleite",
   ]) {
@@ -75,6 +74,13 @@ test("Components lists its first entries and Connect opens social profiles in ne
   expect(footer).toContain(
     '<a href={href} target="_blank" rel="noopener noreferrer">',
   );
+});
+
+test("the GitHub social link stays commented out until launch", () => {
+  expect(footer).toContain(
+    '// { label: "GitHub", href: "https://github.com/sampl/density-ui" },',
+  );
+  expect(footer.replace(/\/\/[^\n]*/g, "")).not.toContain('label: "GitHub"');
 });
 
 test("footer navigation uses the text tiers for labels, links and interaction", () => {

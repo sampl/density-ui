@@ -144,7 +144,7 @@ test("theme selection updates the same preview and retains the example URL", () 
   expect(screen.getByText("Chat preview")).toBe(example);
 });
 
-test("the caption links to the displayed theme", () => {
+test("the theme source caption stays hidden until launch", () => {
   window.history.replaceState(null, "", "/themes/?theme=density-acid-dark");
   render(
     <ThemeGallerySelection>
@@ -152,32 +152,14 @@ test("the caption links to the displayed theme", () => {
     </ThemeGallerySelection>,
   );
 
-  const acidSource = screen.getByRole("link", {
-    name: "View Acid dark CSS on GitHub",
-  });
-  expect(acidSource.closest("figcaption")).not.toBeNull();
-  expect(acidSource.getAttribute("href")).toMatch(/\/density-acid-dark\.css$/);
-  expect(acidSource.getAttribute("target")).toBe("_blank");
-  expect(acidSource.getAttribute("rel")).toBe("noopener noreferrer");
+  expect(screen.queryByRole("link", { name: /CSS on GitHub/ })).toBeNull();
 
   const nord = screen.getByRole("button", { name: "Nord light" });
   fireEvent(nord, new MouseEvent("pointerover", { bubbles: true }));
-  expect(
-    screen
-      .getByRole("link", { name: "View Nord light CSS on GitHub" })
-      .getAttribute("href"),
-  ).toMatch(/\/density-nord-light\.css$/);
+  expect(screen.queryByRole("link", { name: /CSS on GitHub/ })).toBeNull();
   fireEvent(nord, new MouseEvent("pointerout", { bubbles: true }));
-  expect(
-    screen.getByRole("link", { name: "View Acid dark CSS on GitHub" }),
-  ).toBe(acidSource);
-  expect(window.location.search).toBe("?theme=density-acid-dark");
 
   fireEvent.click(screen.getByRole("button", { name: "Redmond 95" }));
-  expect(
-    screen
-      .getByRole("link", { name: "View Redmond 95 CSS on GitHub" })
-      .getAttribute("href"),
-  ).toMatch(/\/density-redmond-95\.css$/);
+  expect(screen.queryByRole("link", { name: /CSS on GitHub/ })).toBeNull();
   expect(window.location.search).toBe("?theme=density-redmond-95");
 });

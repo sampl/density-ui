@@ -6,13 +6,12 @@ const header = readFileSync(
   "utf8",
 );
 
-test("search, GitHub, and the primary action share the header actions with the mobile toggle", () => {
+const visibleHeader = header.replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
+
+test("search and the primary action share the header actions with the mobile toggle", () => {
   expect(header.match(/<DocsSearchPalette\b/g)).toHaveLength(1);
-  expect(header).toMatch(
-    /class="site-header-actions">\s*<DocsSearchPalette\b[^>]*>[\s\S]*?href=\{githubHref\}[\s\S]*?href=\{primaryActionHref\}[\s\S]*?<MobileSiteNav\b/,
-  );
-  expect(header).toMatch(
-    /const githubHref = "https:\/\/github\.com\/sampl\/density-ui";/,
+  expect(visibleHeader).toMatch(
+    /class="site-header-actions">\s*<DocsSearchPalette\b[^>]*>[\s\S]*?href=\{primaryActionHref\}[\s\S]*?<MobileSiteNav\b/,
   );
   expect(header).toMatch(/const primaryActionHref = "\/contact\/";/);
   expect(header).toMatch(
@@ -26,9 +25,10 @@ test("the primary navigation links to Blog before Pricing", () => {
   );
 });
 
-test("the GitHub link opens in a new tab", () => {
-  expect(header).toMatch(
-    /href=\{githubHref\}\s*target="_blank"\s*rel="noopener noreferrer"/,
+test("the GitHub icon stays hidden until launch", () => {
+  expect(visibleHeader).not.toContain('aria-label="Density on GitHub');
+  expect(header).toContain(
+    'aria-label="Density on GitHub (opens in a new tab)"',
   );
 });
 

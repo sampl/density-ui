@@ -1,5 +1,7 @@
-import { useCallback, useRef, useState, type ReactNode } from "react";
-import { getThemeGalleryTheme, themeSourceHref } from "@/utils/themeGallery";
+import { useCallback, useRef, type ReactNode } from "react";
+// Hidden until launch.
+// import { useState } from "react";
+// import { getThemeGalleryTheme, themeSourceHref } from "@/utils/themeGallery";
 import {
   selectThemeGalleryTheme,
   useThemeGalleryTheme,
@@ -13,9 +15,9 @@ export default function ThemeGallerySelection({
   children: ReactNode;
 }) {
   const themeId = useThemeGalleryTheme();
-  const [displayedTheme, setDisplayedTheme] = useState(() =>
-    getThemeGalleryTheme(themeId),
-  );
+  // const [displayedTheme, setDisplayedTheme] = useState(() =>
+  //   getThemeGalleryTheme(themeId),
+  // );
   const previewRef = useRef<HTMLElement>(null);
 
   const previewTheme = useCallback((id: string) => {
@@ -25,7 +27,7 @@ export default function ThemeGallerySelection({
     if (!preview) return;
 
     setPreviewTheme(preview, id);
-    setDisplayedTheme(getThemeGalleryTheme(id));
+    // setDisplayedTheme(getThemeGalleryTheme(id));
   }, []);
 
   return (
@@ -37,6 +39,7 @@ export default function ThemeGallerySelection({
       />
       <figure className="theme-gallery-preview" id="preview" ref={previewRef}>
         {children}
+        {/* Hidden until launch.
         <figcaption className="theme-gallery-source">
           <a
             href={themeSourceHref(displayedTheme.id)}
@@ -46,6 +49,7 @@ export default function ThemeGallerySelection({
             View {displayedTheme.name} CSS on GitHub
           </a>
         </figcaption>
+        */}
       </figure>
     </div>
   );
