@@ -12,7 +12,7 @@ export default function SliderOrientationExample() {
     <View
       align="stretch"
       orientation="horizontal"
-      padding={false}
+      padding="none"
       style={{ height: "12rem" }}
     >
       <Slider

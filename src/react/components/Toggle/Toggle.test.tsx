@@ -26,84 +26,66 @@ describe("Toggle", () => {
     },
   );
 
-  it("uses size-aware square geometry without changing corners or selection", () => {
-    const sheet = document.createElement("style");
-    sheet.textContent = readFileSync(
-      "src/react/components/Toggle/Toggle.css",
-      "utf8",
-    );
-    document.head.append(sheet);
-    try {
-      const { rerender } = render(
-        <Toggle
-          aria-label="Bold"
-          pressed
-          square
-          size="sm"
-          onPressedChange={() => {}}
-        >
-          <svg width="16" height="16" />
-        </Toggle>,
+  it.each([undefined, "none", "sm", "md", "lg"] as const)(
+    "matches normal and square heights with %s padding",
+    (padding) => {
+      const sheet = document.createElement("style");
+      sheet.textContent = readFileSync(
+        "src/react/components/Toggle/Toggle.css",
+        "utf8",
       );
-      const toggle = screen.getByRole("button", { name: "Bold" });
-      expect(toggle.style.aspectRatio).toBe("1 / 1");
-      expect(toggle.style.width).toBe("var(--dn-size-current-height)");
-      expect(toggle.style.padding).toBe("0px");
-      expect(toggle.getAttribute("data-dn-size")).toBe("sm");
-      expect(toggle.getAttribute("data-dn-radius")).toBe("sm");
-      expect(toggle.getAttribute("aria-pressed")).toBe("true");
-      expect(getComputedStyle(toggle).alignSelf).toBe("center");
-      expect(getComputedStyle(toggle).flexShrink).toBe("0");
-      rerender(
-        <Toggle
-          aria-label="Bold"
-          pressed
-          square
-          size="lg"
-          onPressedChange={() => {}}
-        >
-          <svg width="16" height="16" />
-        </Toggle>,
-      );
-      expect(toggle.getAttribute("data-dn-size")).toBe("lg");
-      expect(toggle.style.width).toBe("var(--dn-size-current-height)");
-      expect(toggle.hasAttribute("square")).toBe(false);
-    } finally {
-      sheet.remove();
-    }
-  });
+      document.head.append(sheet);
+      try {
+        render(
+          <>
+            <Toggle padding={padding} pressed onPressedChange={() => {}}>
+              Normal
+            </Toggle>
+            <Toggle
+              padding={padding}
+              square
+              aria-label="Bold"
+              pressed
+              onPressedChange={() => {}}
+            >
+              <svg width="16" height="16" />
+            </Toggle>
+          </>,
+        );
+        const normal = screen.getByRole("button", { name: "Normal" });
+        const square = screen.getByRole("button", { name: "Bold" });
+        expect(getComputedStyle(square).height).toBe(
+          getComputedStyle(normal).height,
+        );
+        expect(getComputedStyle(square).width).toBe(
+          getComputedStyle(normal).height,
+        );
+        expect(square.getAttribute("data-dn-padding")).toBe(padding ?? "md");
+        expect(square.getAttribute("aria-pressed")).toBe("true");
+        expect(square.querySelector("svg")?.getAttribute("width")).toBe("16");
+        expect(getComputedStyle(square).flexShrink).toBe("0");
+      } finally {
+        sheet.remove();
+      }
+    },
+  );
 
-  it("fits unpadded square content and preserves caller height overrides", () => {
-    const { rerender } = render(
+  it("preserves caller height callbacks", () => {
+    render(
       <Toggle
-        aria-label="Custom format"
-        pressed={false}
         square
-        padding={false}
-        onPressedChange={() => {}}
-      >
-        <svg width="24" height="16" />
-      </Toggle>,
-    );
-    const toggle = screen.getByRole("button", { name: "Custom format" });
-    expect(toggle.style.width).toBe("max-content");
-    expect(toggle.style.height).toBe("auto");
-    expect(toggle.querySelector("svg")?.getAttribute("width")).toBe("24");
-    rerender(
-      <Toggle
+        padding="none"
         aria-label="Custom format"
         pressed
-        square
-        padding={false}
         onPressedChange={() => {}}
         style={(state) => ({ height: 30, opacity: state.pressed ? 0.5 : 1 })}
       >
         <svg width="24" height="16" />
       </Toggle>,
     );
+    const toggle = screen.getByRole("button", { name: "Custom format" });
     expect(toggle.style.height).toBe("30px");
     expect(toggle.style.opacity).toBe("0.5");
-    expect(toggle.style.width).toBe("max-content");
   });
 
   it("renders size as a Density presentation attribute", () => {

@@ -15,7 +15,7 @@ Controlled nested hierarchical navigation and selection.
 - Visible chevrons use size-aware alignment at their selected control edge.
 - Set `emphasis` to change foreground strength across all rows. Rows default to primary emphasis, stay transparent unless an item supplies `depth`, use surface-hover on hover, and retain the translucent surface-selected overlay when selected.
 - Nested groups indent their children, and `showChildHairline` adds a hairline beside each group. Debug mode highlights the hairlines in red.
-- `rowPadding` controls each row's inner inset and defaults to `"md"`; `"none"`, `"xs"`, `"sm"`, `"md"`, `"lg"`, and `"xl"` share Table's cell-padding scale, separate from outer component padding. Insets follow component size and the theme padding factor; indentation and child guides follow the chosen inset.
+- `padding` controls row insets with `none`, `sm`, `md`, or `lg`. It defaults to `md` and scales with each row’s size and the theme padding factor. Hierarchy indentation stays independent; child guides remain aligned with the inset.
 - `rowStyle` overrides the built-in row styles, and an item's `style` takes precedence over `rowStyle`.
 - Optional `childrenStart` and `childrenEnd` content keeps embedded controls from activating the row.
 - Standalone SVG icons that follow the text color use the same lower contrast as the chevron in either slot.

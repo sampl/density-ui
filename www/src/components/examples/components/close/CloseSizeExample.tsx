@@ -2,7 +2,7 @@ import { Close, View } from "density-ui/react";
 
 export default function CloseSizeExample() {
   return (
-    <View orientation="horizontal" padding={false} wrap>
+    <View orientation="horizontal" padding="none" wrap>
       <Close size="2xs" />
       <Close size="xs" />
       <Close size="sm" />

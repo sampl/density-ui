@@ -9,7 +9,7 @@ const requestsByRoute = [
 
 export default function BarChartExample() {
   return (
-    <View align="start" gap="md" padding={false} style={{ minHeight: "18rem" }}>
+    <View align="start" gap="md" padding="none" style={{ minHeight: "18rem" }}>
       <BarChart
         aria-label="Requests by route"
         color="chart-3"

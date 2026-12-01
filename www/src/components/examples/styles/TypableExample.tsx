@@ -6,7 +6,7 @@ export default function TypableExample() {
   const [value, setValue] = useState("");
 
   return (
-    <View align="start" padding={false}>
+    <View align="start" padding="none">
       <label>
         Project name
         <input

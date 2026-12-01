@@ -2,7 +2,7 @@ import { Content, View } from "density-ui/react";
 
 export default function ContentExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <Content size="sm">
         <h1>Release notes</h1>
         <h2>Typography</h2>

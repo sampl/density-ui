@@ -2,7 +2,7 @@ import { MapCompass, View } from "density-ui/react";
 
 export default function MapCompassSizeExample() {
   return (
-    <View align="center" orientation="horizontal" padding={false} wrap>
+    <View align="center" orientation="horizontal" padding="none" wrap>
       <MapCompass angle={45} size="2xs" />
       <MapCompass angle={45} size="xs" />
       <MapCompass angle={45} size="sm" />

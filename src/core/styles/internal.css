@@ -1113,3 +1113,30 @@
 :where([data-dn-font-family="mono"]) {
   font-family: var(--dn-font-family-mono);
 }
+
+/* A zero-specificity fallback also lets explicit padding work on the document root. */
+:where(:root) {
+  --dn-padding-scale: 1;
+}
+
+/* Native layout anatomy starts locally; explicit padding values override it. */
+:where([data-dn-layout]) {
+  --dn-padding-scale: 0;
+}
+
+/* Padding changes local insets without changing inherited size or typography. */
+:where([data-dn-padding="none"]) {
+  --dn-padding-scale: 0;
+}
+
+:where([data-dn-padding="sm"]) {
+  --dn-padding-scale: 0.75;
+}
+
+:where([data-dn-padding="md"]) {
+  --dn-padding-scale: 1;
+}
+
+:where([data-dn-padding="lg"]) {
+  --dn-padding-scale: 1.5;
+}

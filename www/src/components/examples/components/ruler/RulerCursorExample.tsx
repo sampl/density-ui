@@ -4,7 +4,7 @@ import { Ruler, Text, View } from "density-ui/react";
 export default function RulerCursorExample() {
   const [cursor, setCursor] = useState<number | null>(80);
   return (
-    <View padding={false}>
+    <View padding="none">
       <Ruler
         length={240}
         unitsPerPixel={1}

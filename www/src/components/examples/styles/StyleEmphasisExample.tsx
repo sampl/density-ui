@@ -11,14 +11,14 @@ const treatments = [
 
 export default function StyleEmphasisExample() {
   return (
-    <View align="stretch" gap="md" padding={false}>
+    <View align="stretch" gap="md" padding="none">
       {treatments.map(({ appearance, emphasis }) => (
         <View
           key={`${emphasis} ${appearance}`}
           align="center"
           gap="md"
           layout="grid"
-          padding={false}
+          padding="none"
           style={{
             gridTemplateColumns: "7rem minmax(0, 1fr) auto",
           }}

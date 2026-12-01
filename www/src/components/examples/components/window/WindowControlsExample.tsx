@@ -5,12 +5,17 @@ export default function WindowControlsExample() {
   const [maximized, setMaximized] = useState(false);
 
   return (
-    <View padding={false} gap="lg">
+    <View padding="none" gap="lg">
       <Window
         osControls="mac"
         depth={1}
         header={
-          <View align="center" border="none" orientation="horizontal">
+          <View
+            padding="md"
+            align="center"
+            border="none"
+            orientation="horizontal"
+          >
             <Text>Project workspace</Text>
           </View>
         }
@@ -23,7 +28,7 @@ export default function WindowControlsExample() {
         border="none"
         depth={2}
         header={
-          <View gap="xs" style={{ minHeight: "5rem" }}>
+          <View padding="md" gap="xs" style={{ minHeight: "5rem" }}>
             <Text>Gray controls</Text>
             <Text emphasis="secondary">The header grows with its content.</Text>
           </View>
@@ -37,7 +42,7 @@ export default function WindowControlsExample() {
         maximized={maximized}
         onMaximize={() => setMaximized((value) => !value)}
         header={
-          <View gap="xs" style={{ minHeight: "5rem" }}>
+          <View padding="md" gap="xs" style={{ minHeight: "5rem" }}>
             <Text>Windows workspace</Text>
             <Text emphasis="secondary">Try maximize and restore.</Text>
           </View>

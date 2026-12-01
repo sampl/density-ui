@@ -10,7 +10,7 @@ import {
   densityFontFamilies,
   densityGaps,
   densityJustifications,
-  densityLayoutPaddings,
+  densityPaddings,
   densityLayouts,
   densityOrientations,
   densityRadii,
@@ -523,7 +523,7 @@ function layouts(parent: HTMLElement) {
   );
   row(
     parent,
-    [undefined, "false", ...densityLayoutPaddings].map((padding) =>
+    [undefined, ...densityPaddings].map((padding) =>
       fixture(
         `data-dn-padding=${padding === undefined ? "unset" : `"${padding}"`}`,
         blocks(),

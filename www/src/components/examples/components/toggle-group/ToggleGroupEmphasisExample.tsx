@@ -24,7 +24,7 @@ function EmphasisToggleGroup({
 
 export default function ToggleGroupEmphasisExample() {
   return (
-    <View>
+    <View padding="md">
       <EmphasisToggleGroup appearance="filled" emphasis="primary" />
       <EmphasisToggleGroup appearance="filled" emphasis="secondary" />
       <EmphasisToggleGroup appearance="outline" emphasis="primary" />

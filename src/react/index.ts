@@ -33,7 +33,7 @@ export type {
   AccordionChevronPosition,
   AccordionHeaderDepth,
   AccordionPanelDepth,
-  AccordionPanelPadding,
+  AccordionPadding,
   AccordionProps,
   AccordionTriggerSize,
 } from "./components/Accordion/Accordion";
@@ -344,7 +344,7 @@ export type {
 export { Separator } from "./components/Separator/Separator";
 export type {
   SeparatorOrientation,
-  SeparatorPadding,
+  SeparatorGap,
   SeparatorProps,
 } from "./components/Separator/Separator";
 export { Select } from "./components/Select/Select";
@@ -415,7 +415,7 @@ export type {
   TreeItem,
   TreeProps,
   TreeRowDepth,
-  TreeRowPadding,
+  TreePadding,
   TreeRowSize,
 } from "./components/Tree/Tree";
 export { Stat } from "./components/Stat/Stat";
@@ -428,7 +428,6 @@ export type {
 export { Table } from "./components/Table/Table";
 export type {
   TableColumn,
-  TableCellPadding,
   TableEmphasis,
   TableProps,
   TableRow,

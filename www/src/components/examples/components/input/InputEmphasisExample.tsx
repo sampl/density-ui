@@ -11,7 +11,7 @@ export default function InputEmphasisExample() {
   };
 
   return (
-    <View>
+    <View padding="md">
       <Input
         value={inputValues.primary ?? ""}
         onChange={(event) => updateInputValue("primary", event.target.value)}

@@ -70,12 +70,11 @@
   max-width: 100%;
   line-height: var(--dn-size-current-line);
   padding: 0
-    calc(var(--dn-size-current-height) * 0.3125 * var(--dn-padding-factor));
+    calc(
+      var(--dn-size-current-height) * 0.3125 * var(--dn-padding-factor) *
+        var(--dn-padding-scale)
+    );
   text-align: left;
-}
-
-.dn-base-ui-accordion-header[data-dn-padding="false"] {
-  padding-inline: 0;
 }
 
 .dn-base-ui-accordion-header-content {

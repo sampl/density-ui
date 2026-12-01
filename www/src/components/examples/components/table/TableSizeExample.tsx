@@ -14,7 +14,7 @@ const rows = [
 
 export default function TableSizeExample() {
   return (
-    <View>
+    <View padding="md">
       <Table size="sm" columns={columns} rows={rows} />
       <Table size="md" columns={columns} rows={rows} />
       <Table size="lg" columns={columns} rows={rows} />

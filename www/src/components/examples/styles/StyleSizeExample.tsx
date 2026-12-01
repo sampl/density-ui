@@ -11,14 +11,14 @@ export default function StyleSizeExample() {
   };
 
   return (
-    <View align="stretch" gap="md" padding={false}>
+    <View align="stretch" gap="md" padding="none">
       {sizeValues.map((size) => (
         <View
           key={size}
           align="center"
           gap="md"
           layout="grid"
-          padding={false}
+          padding="none"
           style={{ gridTemplateColumns: "3rem minmax(0, 1fr) auto" }}
         >
           <Text size="xs">{size}</Text>

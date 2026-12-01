@@ -13,7 +13,7 @@ export default function CheckboxEmphasisExample() {
   };
 
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <Checkbox
         checked={checkedEmphases.primary}
         onCheckedChange={(checked) => updateCheckedEmphasis("primary", checked)}

@@ -32,6 +32,9 @@ import checkboxCardsErrorExampleCode from "@/components/examples/components/chec
 import CheckboxCardsFieldOrientationExample from "@/components/examples/components/checkbox-cards/CheckboxCardsFieldOrientationExample";
 import checkboxCardsFieldOrientationExampleCode from "@/components/examples/components/checkbox-cards/CheckboxCardsFieldOrientationExample.tsx?raw";
 
+import CheckboxCardsPaddingExample from "@/components/examples/components/checkbox-cards/CheckboxCardsPaddingExample";
+import checkboxCardsPaddingExampleCode from "@/components/examples/components/checkbox-cards/CheckboxCardsPaddingExample.tsx?raw";
+
 # CheckboxCards
 
 Choose any number of options from a set of cards. Set each item’s `title` and optional `subtitle` for built-in text styling, or `content` for a custom layout. These modes are mutually exclusive. Custom content owns its layout and typography. Keep independently interactive controls outside the selectable card.
@@ -141,6 +144,15 @@ Arrange the group label above or beside the cards.
   <CheckboxCardsFieldOrientationExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={checkboxCardsFieldOrientationExampleCode} />
+
+## Padding
+
+Choose `none`, `sm`, `md`, or `lg` for local card padding. The default is `md`. Padding scales with size without changing text or nested component padding.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
+  <CheckboxCardsPaddingExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={checkboxCardsPaddingExampleCode} />
 
 </Fragment>
 <Fragment slot="api">

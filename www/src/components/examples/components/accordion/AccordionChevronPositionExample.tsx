@@ -11,7 +11,12 @@ export default function AccordionChevronPositionExample() {
   ]);
 
   return (
-    <View align="start" gap="md" style={{ width: "min(100%, 32rem)" }}>
+    <View
+      padding="md"
+      align="start"
+      gap="md"
+      style={{ width: "min(100%, 32rem)" }}
+    >
       <Accordion
         value={noChevronItems}
         onValueChange={setNoChevronItems}

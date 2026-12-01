@@ -6,7 +6,7 @@ export default function TextAnimateExample() {
   const [animationKey, setAnimationKey] = useState(0);
 
   return (
-    <View align="start" gap="3xl">
+    <View padding="md" align="start" gap="3xl">
       <Text animationKey={animationKey} animate>
         I found three relevant results, each with current information, clear
         summaries of the key findings, and links to the original sources. You

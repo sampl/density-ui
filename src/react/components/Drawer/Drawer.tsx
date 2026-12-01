@@ -46,7 +46,7 @@ export const Drawer = (props: DrawerProps) => {
     dismissable = false,
     emphasis,
     size,
-    padding = true,
+    padding = "md",
     ...rootProps
   } = props;
 
@@ -69,7 +69,7 @@ export const Drawer = (props: DrawerProps) => {
           <BaseDrawer.Popup
             className="dn-base-ui-drawer-popup dn-overlay-motion dn-overlay-motion-drawer"
             data-dn-emphasis={emphasis}
-            data-dn-padding={padding ? undefined : "false"}
+            data-dn-padding={padding}
             data-dn-radius="sm"
             data-dn-shadow="md"
             data-dn-size={size}
@@ -96,6 +96,7 @@ export const Drawer = (props: DrawerProps) => {
               data-base-ui-swipe-ignore=""
             >
               <Heading
+                className="dn-base-ui-drawer-heading"
                 title={
                   title != null ? (
                     <BaseDrawer.Title>{title}</BaseDrawer.Title>
@@ -109,7 +110,7 @@ export const Drawer = (props: DrawerProps) => {
                 childrenStart={childrenStart}
                 childrenEnd={childrenEnd}
                 emphasis={emphasis}
-                padding={false}
+
                 size={size}
               />
               {children}

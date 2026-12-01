@@ -62,7 +62,6 @@ export const InfoHover = React.forwardRef<HTMLButtonElement, InfoHoverProps>(
         appearance="ghost"
         radius="full"
         square
-        padding={false}
         size={size}
         emphasis={emphasis}
         disabled={disabled}

@@ -12,7 +12,7 @@ export default function CheckboxGroupExample() {
   const [phases, setPhases] = useState(["research", "design"]);
 
   return (
-    <View align="start" gap="md" padding={false} style={{ maxWidth: "32rem" }}>
+    <View align="start" gap="md" padding="none" style={{ maxWidth: "32rem" }}>
       <CheckboxGroup
         value={phases}
         onValueChange={setPhases}

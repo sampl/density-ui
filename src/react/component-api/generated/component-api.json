@@ -26,14 +26,14 @@
           "defaultValue": "0",
           "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
-        {
-          "name": "headerPadding",
-          "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true"
-        },
         { "name": "items", "required": true, "type": "AccordionItem[]" },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\""
+        },
         {
           "name": "panelDepth",
           "required": false,
@@ -41,13 +41,6 @@
           "values": ["0", "2", "-2", "1", "-1"],
           "defaultValue": "-1",
           "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
-        },
-        {
-          "name": "panelPadding",
-          "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true"
         },
         {
           "name": "size",
@@ -113,6 +106,13 @@
           "type": "boolean",
           "values": ["false", "true"],
           "defaultValue": "true"
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\""
         },
         {
           "name": "size",
@@ -191,9 +191,10 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\"",
+          "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
@@ -282,8 +283,8 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
           "description": "Outer spacing around the frame; does not affect plotted mark geometry."
         },
         {
@@ -527,8 +528,8 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
           "description": "Outer spacing around the frame; does not affect plotted mark geometry."
         },
         {
@@ -665,10 +666,10 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true",
-          "description": "Uses the standard padded control footprint by default. False removes the inset and fixed minimum height; square buttons shrink to an icon-sized target.",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\"",
+          "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
@@ -722,11 +723,8 @@
           "type": "boolean",
           "values": ["false", "true"],
           "defaultValue": "false",
-          "description": "Makes the button square. Padded buttons use the current Density control height; unpadded buttons use a compact icon-sized footprint.",
-          "renderedAs": {
-            "kind": "style",
-            "name": "aspect-ratio, padding, width"
-          }
+          "description": "Matches square width to the shared text-button height at every padding value without resizing its icon.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-button-square" }
         },
         {
           "name": "working",
@@ -925,10 +923,10 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "false",
-          "description": "Adds the standard Density inset when true. Defaults to false.",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\"",
+          "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
@@ -1060,9 +1058,10 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\"",
+          "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
@@ -1190,6 +1189,13 @@
         },
         { "name": "label", "required": false, "type": "React.ReactNode" },
         { "name": "name", "required": false, "type": "string" },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\""
+        },
         {
           "name": "readOnly",
           "required": false,
@@ -1585,9 +1591,10 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\"",
+          "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
@@ -1694,9 +1701,10 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\"",
+          "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
@@ -1742,13 +1750,6 @@
           "type": "\"none\" | \"border\"",
           "values": ["none", "border"],
           "defaultValue": "\"none\""
-        },
-        {
-          "name": "cellPadding",
-          "required": false,
-          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\"",
-          "values": ["xs", "sm", "md", "lg", "xl", "none"],
-          "defaultValue": "\"md\""
         },
         { "name": "className", "required": false, "type": "string" },
         {
@@ -1868,9 +1869,9 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "false"
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\""
         },
         {
           "name": "pageSize",
@@ -2058,9 +2059,9 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true"
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\""
         },
         {
           "name": "size",
@@ -2130,9 +2131,10 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\"",
+          "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
@@ -2182,9 +2184,10 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\"",
+          "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
@@ -2467,6 +2470,7 @@
           "required": false,
           "type": "React.ReactNode"
         },
+        { "name": "className", "required": false, "type": "string" },
         {
           "name": "emphasis",
           "required": false,
@@ -2476,9 +2480,9 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true"
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\""
         },
         {
           "name": "size",
@@ -2564,8 +2568,8 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
           "description": "Outer spacing around the frame; does not affect plotted mark geometry."
         },
         {
@@ -2656,8 +2660,8 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
           "description": "Outer spacing around the frame; does not affect plotted mark geometry."
         },
         {
@@ -2766,9 +2770,9 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "description": "Controls the tooltip or popover content inset. Trigger padding is fixed."
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding."
         },
         {
           "name": "popover",
@@ -3012,8 +3016,8 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
           "description": "Outer spacing around the frame; does not affect plotted mark geometry."
         },
         {
@@ -3101,6 +3105,13 @@
           "values": ["false", "true"],
           "defaultValue": "false",
           "description": "Renders an ordered list to convey that item order is meaningful."
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\""
         },
         {
           "name": "size",
@@ -3626,9 +3637,9 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true"
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\""
         },
         {
           "name": "size",
@@ -3828,8 +3839,8 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
           "description": "Outer spacing around the frame; does not affect plotted mark geometry."
         },
         {
@@ -3888,9 +3899,9 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
@@ -3951,9 +3962,10 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\"",
+          "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         { "name": "subtitle", "required": false, "type": "React.ReactNode" },
@@ -4056,6 +4068,13 @@
           "description": "Cards with unique values and either a built-in title with optional subtitle or custom content, plus optional disabled states and accessible names. Custom content owns its layout and styling. Keep independently interactive controls outside cards. Items use title and optional subtitle for their text pair."
         },
         { "name": "label", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "padding",
+          "required": false,
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\""
+        },
         {
           "name": "rows",
           "required": false,
@@ -4325,8 +4344,8 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
           "description": "Outer spacing around the frame; does not affect plotted mark geometry."
         },
         {
@@ -4529,23 +4548,20 @@
       "name": "Separator",
       "props": [
         {
+          "name": "gap",
+          "required": false,
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
+          "defaultValue": "\"none\"",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-separator-gap" }
+        },
+        {
           "name": "orientation",
           "required": false,
           "type": "SeparatorOrientation",
           "values": ["horizontal", "vertical"],
           "defaultValue": "\"horizontal\"",
           "renderedAs": { "kind": "attribute", "name": "aria-orientation" }
-        },
-        {
-          "name": "padding",
-          "required": false,
-          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"none\"",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "none"],
-          "defaultValue": "\"none\"",
-          "renderedAs": {
-            "kind": "attribute",
-            "name": "data-dn-separator-padding"
-          }
         }
       ],
       "passthrough": { "sources": ["native"] },
@@ -4868,15 +4884,6 @@
           "defaultValue": "\"none\"",
           "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
         },
-        {
-          "name": "cellPadding",
-          "required": false,
-          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\"",
-          "values": ["xs", "sm", "md", "lg", "xl", "none"],
-          "defaultValue": "\"md\"",
-          "description": "Scales header and body-cell insets with the table size; defaults to medium. Individual cells can remain flush.",
-          "renderedAs": { "kind": "attribute", "name": "data-dn-cell-padding" }
-        },
         { "name": "className", "required": false, "type": "string" },
         {
           "name": "columns",
@@ -4933,9 +4940,10 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "false",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\"",
+          "description": "Controls local size-relative cell insets and pagination, defaulting to md. Border adds the matching outer inset; borderless tables stay flush outside. Cell overrides use the same scale.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
@@ -5066,9 +5074,10 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\"",
+          "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
@@ -5424,6 +5433,13 @@
           "defaultValue": "true"
         },
         {
+          "name": "padding",
+          "required": false,
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\""
+        },
+        {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
@@ -5473,9 +5489,9 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true"
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\""
         },
         {
           "name": "size",
@@ -5490,11 +5506,8 @@
           "type": "boolean",
           "values": ["false", "true"],
           "defaultValue": "false",
-          "description": "Makes the toggle square. Padded toggles use the current Density control height; unpadded toggles fit their content without changing corner radius.",
-          "renderedAs": {
-            "kind": "style",
-            "name": "aspect-ratio, padding, width"
-          }
+          "description": "Matches square width to the shared ordinary-toggle height at every padding value without resizing its icon.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-toggle-square" }
         }
       ],
       "passthrough": { "sources": ["base-ui"] },
@@ -5577,9 +5590,10 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\"",
+          "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
@@ -5659,13 +5673,13 @@
           "type": "(selectedId: string | undefined) => void"
         },
         {
-          "name": "rowPadding",
+          "name": "padding",
           "required": false,
-          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\"",
-          "values": ["xs", "sm", "md", "lg", "xl", "none"],
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
           "defaultValue": "\"md\"",
-          "description": "Scales row insets with the tree size; defaults to medium.",
-          "renderedAs": { "kind": "attribute", "name": "data-dn-row-padding" }
+          "description": "Controls local size-relative row insets, defaulting to md; item padding overrides use the same scale.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
           "name": "rowStyle",
@@ -5865,10 +5879,10 @@
         {
           "name": "padding",
           "required": false,
-          "type": "ViewPadding",
-          "values": ["false", "true", "sm", "md", "lg"],
-          "defaultValue": "true",
-          "description": "Uses a size- and theme-derived inset by default. Set false to remove it, or sm, md, or lg for fixed insets of 0.5rem, 0.75rem, or 1rem.",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"none\"",
+          "description": "Controls local size- and theme-derived insets, defaulting to none. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {
@@ -6052,9 +6066,10 @@
         {
           "name": "padding",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
-          "defaultValue": "true",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+          "values": ["sm", "md", "lg", "none"],
+          "defaultValue": "\"md\"",
+          "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
         },
         {

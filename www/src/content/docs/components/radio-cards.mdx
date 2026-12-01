@@ -32,6 +32,9 @@ import radioCardsErrorExampleCode from "@/components/examples/components/radio-c
 import RadioCardsFieldOrientationExample from "@/components/examples/components/radio-cards/RadioCardsFieldOrientationExample";
 import radioCardsFieldOrientationExampleCode from "@/components/examples/components/radio-cards/RadioCardsFieldOrientationExample.tsx?raw";
 
+import RadioCardsPaddingExample from "@/components/examples/components/radio-cards/RadioCardsPaddingExample";
+import radioCardsPaddingExampleCode from "@/components/examples/components/radio-cards/RadioCardsPaddingExample.tsx?raw";
+
 # RadioCards
 
 Choose one option from a set of cards. Set each item’s `title` and optional `subtitle` for built-in text styling, or `content` for a custom layout. These modes are mutually exclusive. Custom content owns its layout and typography. Keep independently interactive controls outside the selectable card.
@@ -141,6 +144,15 @@ Arrange the group label above or beside the cards.
   <RadioCardsFieldOrientationExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={radioCardsFieldOrientationExampleCode} />
+
+## Padding
+
+Choose `none`, `sm`, `md`, or `lg` for local card padding. The default is `md`. Padding scales with size without changing text or nested component padding.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
+  <RadioCardsPaddingExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={radioCardsPaddingExampleCode} />
 
 </Fragment>
 <Fragment slot="api">

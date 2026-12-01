@@ -27,7 +27,7 @@ export const CanvasOverlay = forwardRef<HTMLDivElement, CanvasOverlayProps>(
   function CanvasOverlay(
     {
       className,
-      padding = false,
+      padding = "md",
       position = defaultCanvasOverlayPosition,
       surface = "solid",
       ...props
@@ -49,7 +49,7 @@ export const CanvasOverlay = forwardRef<HTMLDivElement, CanvasOverlayProps>(
         data-dn-depth={hasSurface ? 0 : undefined}
         data-dn-layout="flex"
         data-dn-orientation="vertical"
-        data-dn-padding={padding ? undefined : "false"}
+        data-dn-padding={padding}
         data-dn-radius={hasSurface ? "sm" : undefined}
         data-dn-shadow={hasSurface ? "sm" : undefined}
       />

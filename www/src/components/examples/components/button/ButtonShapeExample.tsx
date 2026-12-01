@@ -2,7 +2,7 @@ import { Button, View } from "density-ui/react";
 
 export default function ButtonShapeExample() {
   return (
-    <View orientation="horizontal" padding={false} wrap>
+    <View orientation="horizontal" padding="none" wrap>
       <Button type="button">Default</Button>
       <Button type="button" radius="full">
         Pill

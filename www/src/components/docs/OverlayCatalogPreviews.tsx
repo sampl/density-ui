@@ -64,7 +64,7 @@ function AlertDialogPreview({
 }) {
   return (
     <OverlaySurface size="md">
-      <Heading padding={false} title="Delete report?" />
+      <Heading padding="none" title="Delete report?" />
       {showSkeleton && <DialogSkeleton />}
       <FormActions>
         <Button appearance="ghost" emphasis="primary">
@@ -89,7 +89,7 @@ export function AlertDialogIndexCatalogPreview() {
 export function DialogCatalogPreview() {
   return (
     <OverlaySurface>
-      <Heading padding={false} title="Edit workspace" />
+      <Heading padding="none" title="Edit workspace" />
       <DialogSkeleton />
       <FormActions>
         <Button appearance="ghost" emphasis="primary">
@@ -106,7 +106,7 @@ export function DrawerCatalogPreview() {
     <OverlaySurface placement="drawer">
       <div className="catalog-overlay-drawer-handle" />
       <Heading
-        padding={false}
+        padding="none"
         title="Filters"
         subtitle="Narrow down results."
         childrenEnd={<Close appearance="ghost" emphasis="primary" />}
@@ -121,7 +121,7 @@ export function PopoverCatalogPreview() {
   return (
     <OverlaySurface placement="popover" target="Show metrics">
       <Heading
-        padding={false}
+        padding="none"
         title="Sprint health"
         subtitle="Review time is down 18%."
       />
@@ -180,7 +180,7 @@ export function PreviewCardCatalogPreview() {
   return (
     <OverlaySurface placement="popover" target="Preview Density">
       <Heading
-        padding={false}
+        padding="none"
         title="Density"
         subtitle="A design system for data-dense interfaces."
       />

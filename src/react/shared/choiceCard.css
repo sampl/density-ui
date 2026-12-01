@@ -19,7 +19,10 @@
   min-width: 0;
   box-sizing: border-box;
   position: relative;
-  padding: calc(var(--dn-size-current-gap) * 1.5 * var(--dn-padding-factor));
+  padding: calc(
+    var(--dn-size-current-gap) * 1.5 * var(--dn-padding-factor) *
+      var(--dn-padding-scale)
+  );
   color: var(--dn-color-text);
   font-family: var(--dn-font-family);
   text-align: start;

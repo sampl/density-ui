@@ -58,7 +58,7 @@ Use `showChildHairline` to display a subtle guide beside each nested row.
 
 ## Row padding
 
-`rowPadding` controls the inset inside every row and defaults to `"md"`. Choose `"none"`, `"xs"`, `"sm"`, `"md"`, `"lg"`, or `"xl"`. It shares Table's cell-padding scale, independently of outer component padding. Insets scale with the tree's size and the theme's padding factor; nested indentation and child guides follow the chosen inset.
+`padding` controls every row inset with `"none"`, `"sm"`, `"md"`, or `"lg"`. The default is `"md"`. Insets scale with size and the theme padding factor; hierarchy indentation remains independent.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TreeRowPaddingExample client:load />
@@ -68,7 +68,7 @@ Use `showChildHairline` to display a subtle guide beside each nested row.
 
 ## Row style
 
-Use `rowStyle` for custom row styles. A row's item `style` takes precedence over `rowStyle`, and both can override `rowPadding`.
+Use `rowStyle` for custom row styles. A row's item `style` takes precedence over `rowStyle`, and both can override `padding`.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TreeRowStyleExample client:load />

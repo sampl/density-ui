@@ -9,8 +9,9 @@ const treatments = [
 
 export default function ButtonColorExample() {
   return (
-    <View align="stretch" gap="md">
+    <View padding="md" align="stretch" gap="md">
       <View
+        padding="md"
         align="center"
         gap="md"
         layout="grid"
@@ -25,6 +26,7 @@ export default function ButtonColorExample() {
       </View>
       {densityColors.map((color) => (
         <View
+          padding="md"
           key={color}
           align="center"
           gap="md"

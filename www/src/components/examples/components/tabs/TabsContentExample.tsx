@@ -12,7 +12,7 @@ export default function TabsContentExample() {
           id: "foo",
           label: "Foo",
           content: (
-            <View align="start" gap="2xs" padding={false}>
+            <View align="start" gap="2xs" padding="none">
               <Skeleton style={{ width: "100%" }} />
               <Skeleton style={{ width: "84%" }} />
               <Skeleton style={{ width: "92%" }} />
@@ -25,7 +25,7 @@ export default function TabsContentExample() {
           id: "bar",
           label: "Bar",
           content: (
-            <View align="start" gap="2xs" padding={false}>
+            <View align="start" gap="2xs" padding="none">
               <Skeleton style={{ width: "100%" }} />
               <Skeleton style={{ width: "84%" }} />
               <Skeleton style={{ width: "92%" }} />
@@ -38,7 +38,7 @@ export default function TabsContentExample() {
           id: "baz",
           label: "Baz",
           content: (
-            <View align="start" gap="2xs" padding={false}>
+            <View align="start" gap="2xs" padding="none">
               <Skeleton style={{ width: "100%" }} />
               <Skeleton style={{ width: "84%" }} />
               <Skeleton style={{ width: "92%" }} />

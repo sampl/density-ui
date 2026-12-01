@@ -3,7 +3,7 @@ import ZoomExample from "./ZoomExample";
 
 export default function ZoomAppearanceExample() {
   return (
-    <View gap="md" orientation="horizontal" padding={false} wrap>
+    <View gap="md" orientation="horizontal" padding="none" wrap>
       <ZoomExample appearance="filled" emphasis="primary" />
       <ZoomExample appearance="outline" emphasis="secondary" />
       <ZoomExample appearance="ghost" emphasis="tertiary" />

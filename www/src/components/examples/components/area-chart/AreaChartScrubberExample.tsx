@@ -3,7 +3,7 @@ import { asterLabsPriceSeries } from "../charts/asterLabsPriceSeries";
 
 export default function AreaChartScrubberExample() {
   return (
-    <View gap="md">
+    <View padding="md" gap="md">
       <AreaChart
         aria-label="Full price chart without a scrubber"
         data={asterLabsPriceSeries}

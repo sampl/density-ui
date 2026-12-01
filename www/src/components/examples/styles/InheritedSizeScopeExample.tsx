@@ -19,9 +19,10 @@ const viewOptions = [
 
 export default function InheritedSizeScopeExample() {
   return (
-    <View align="stretch" gap="md" padding={false}>
+    <View align="stretch" gap="md" padding="none">
       {toolbarSizes.map((size) => (
         <View
+          padding="md"
           key={size}
           align="center"
           aria-label={`${size} toolbar`}
@@ -34,7 +35,7 @@ export default function InheritedSizeScopeExample() {
         >
           <View
             orientation="horizontal"
-            padding={false}
+            padding="none"
             style={{ justifySelf: "start", minWidth: 0 }}
             width="auto"
           >
@@ -52,7 +53,7 @@ export default function InheritedSizeScopeExample() {
           </Text>
           <View
             orientation="horizontal"
-            padding={false}
+            padding="none"
             style={{ justifySelf: "end", minWidth: 0 }}
             width="auto"
           >

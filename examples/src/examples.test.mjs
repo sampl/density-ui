@@ -679,7 +679,7 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
 
   for (const [index, column] of columns.entries()) {
     assert.equal(column.getAttribute("data-dn-depth"), "-1");
-    assert.equal(column.getAttribute("data-dn-padding"), "false");
+    assert.equal(column.getAttribute("data-dn-padding"), "none");
     assert.equal(column.querySelector(":scope > [role='separator']"), null);
     assert.equal(column.querySelectorAll(".dn-base-ui-indicator").length, 1);
     const cards = Array.from(column.querySelectorAll('[role="article"]'));
@@ -867,7 +867,7 @@ test("IDE accordion sections render without panel padding", () => {
 
   assert.equal(panels.length, 3);
   for (const [, panel] of panels) {
-    assert.match(panel, /data-dn-padding="false"/);
+    assert.match(panel, /data-dn-padding="none"/);
   }
 });
 
@@ -1084,7 +1084,7 @@ test("map explorer positions its floating controls around the map", () => {
   );
   const toolOverlay = tools.closest(".dn-base-ui-canvas-overlay");
   assert.equal(toolOverlay.dataset.position, "bottom");
-  assert.equal(toolOverlay.hasAttribute("data-dn-padding"), false);
+  assert.equal(toolOverlay.getAttribute("data-dn-padding"), "md");
   assert.equal(tools.dataset.dnSize, "xl");
   assert.deepEqual(
     Array.from(tools.querySelectorAll("button"), (button) =>
@@ -1139,7 +1139,7 @@ test("map explorer positions its floating controls around the map", () => {
   assert.equal(location.nextElementSibling, zoom);
   assert.equal(zoom.nextElementSibling, viewControl);
   assert.equal(stack.lastElementChild, viewControl);
-  assert.equal(viewControl.dataset.dnPadding, "false");
+  assert.equal(viewControl.dataset.dnPadding, "none");
   const buttonDot = locationButton.querySelector(
     '[aria-hidden="true"] .dn-base-ui-map-location-dot',
   );
@@ -1365,7 +1365,7 @@ test("design editor groups its controls around a single landscape frame", () => 
 
   const sidebar = document.querySelector('[aria-label="Layers sidebar"]');
   assert.match(sidebar.textContent, /Website illustrations/);
-  assert.equal(sidebar.getAttribute("data-dn-padding"), "false");
+  assert.equal(sidebar.getAttribute("data-dn-padding"), "none");
   assert.equal(sidebar.getAttribute("data-dn-gap"), "none");
   const pages = sidebar.querySelector('[aria-label="Pages"]');
   const layers = sidebar.querySelector('[aria-label="Layers"]');
@@ -1539,7 +1539,7 @@ test("design editor groups its controls around a single landscape frame", () => 
   }
 
   const tools = document.querySelector('[data-position="bottom"]');
-  assert.equal(tools.hasAttribute("data-dn-padding"), false);
+  assert.equal(tools.getAttribute("data-dn-padding"), "md");
   assert.equal(tools.firstElementChild.dataset.dnGap, "xs");
   assert.equal(tools.querySelectorAll('button svg[width="20"]').length, 7);
 });
@@ -1557,7 +1557,7 @@ test("trading combines watch list data in a single table", () => {
   );
   assert.equal(watchList.getAttribute("data-dn-border"), "border");
   assert.ok(tableContent.querySelector("table"));
-  assert.equal(tableContent.getAttribute("data-dn-padding"), null);
+  assert.equal(tableContent.getAttribute("data-dn-padding"), "md");
   assert.deepEqual(
     Array.from(
       watchList.querySelectorAll("th"),

@@ -165,7 +165,7 @@ function ProfileAttributes({
           </Text>
         ),
         actions: (
-          <View orientation="horizontal" padding={false} gap="xs">
+          <View orientation="horizontal" padding="none" gap="xs">
             <ProfileCopyButton
               label={label}
               value={
@@ -937,14 +937,14 @@ export default function EmployeeDirectoryExample() {
       header: "Employee",
       accessor: (employee) => employee.name,
       cell: (employee) => (
-        <View orientation="horizontal" padding={false} gap="sm" align="center">
+        <View orientation="horizontal" padding="none" gap="sm" align="center">
           <Avatar
             alt={employee.name}
             src={portraitsByEmployeeId.get(employee.id)?.src}
             fallback={initials(employee.name)}
             size="sm"
           />
-          <View padding={false} gap="none">
+          <View padding="none" gap="none">
             <Text size="sm">{employee.name}</Text>
             <Text emphasis="secondary" size="sm">
               {employee.title}
@@ -994,7 +994,7 @@ export default function EmployeeDirectoryExample() {
       header: <Text className="employee-directory-sr-only">Actions</Text>,
       sortable: false,
       cell: (employee) => (
-        <View orientation="horizontal" padding={false} gap="sm" justify="end">
+        <View orientation="horizontal" padding="none" gap="sm" justify="end">
           {employee.status === "Invited" && (
             <Button
               size="sm"
@@ -1051,10 +1051,11 @@ export default function EmployeeDirectoryExample() {
       className="example-app-root employee-directory"
       layout="grid"
       depth={0}
-      padding={false}
+      padding="none"
       gap="none"
     >
       <View
+        padding="md"
         className="employee-directory-top-bar"
         aria-label="Directory toolbar"
         orientation="horizontal"
@@ -1068,7 +1069,7 @@ export default function EmployeeDirectoryExample() {
           orientation="horizontal"
           align="center"
           gap="xs"
-          padding={false}
+          padding="none"
         >
           <Text title>Employee directory</Text>
           <InfoHover
@@ -1083,7 +1084,7 @@ export default function EmployeeDirectoryExample() {
           orientation="horizontal"
           align="center"
           gap="md"
-          padding={false}
+          padding="none"
         >
           <Button
             aria-label="Notifications"
@@ -1102,6 +1103,7 @@ export default function EmployeeDirectoryExample() {
         </View>
       </View>
       <View
+        padding="md"
         role="navigation"
         aria-label="Workspace navigation"
         size="sm"
@@ -1111,7 +1113,7 @@ export default function EmployeeDirectoryExample() {
         border="inline-end"
         gap="xl"
       >
-        <View orientation="vertical" align="center" gap="none" padding={false}>
+        <View orientation="vertical" align="center" gap="none" padding="none">
           <Button
             aria-label="Employees"
             title="Employees"
@@ -1197,6 +1199,7 @@ export default function EmployeeDirectoryExample() {
         </Button>
       </View>
       <View
+        padding="md"
         // eslint-disable-next-line examples/no-raw-styles -- Apply the saved profile width while retaining the narrow layout's stacked panels.
         style={
           {
@@ -1209,13 +1212,13 @@ export default function EmployeeDirectoryExample() {
         depth={0}
         gap="none"
       >
-        <View rows={["auto", "fill"]} layout="grid" padding={false} gap="lg">
+        <View rows={["auto", "fill"]} layout="grid" padding="none" gap="lg">
           <View
             columns={["fill", "fill"]}
             flex="fixed"
             className="employee-directory-list-toolbar"
             aria-label="Employee list controls"
-            padding={false}
+            padding="none"
             layout="grid"
             orientation="horizontal"
             align="center"
@@ -1234,7 +1237,7 @@ export default function EmployeeDirectoryExample() {
                 <View
                   className="employee-directory-bulk"
                   orientation="horizontal"
-                  padding={false}
+                  padding="none"
                   gap="sm"
                   align="center"
                   aria-label="Selected employees"
@@ -1278,7 +1281,7 @@ export default function EmployeeDirectoryExample() {
           <DataTable
             rows={rows}
             columns={columns}
-            cellPadding="sm"
+            padding="sm"
             getRowId={(employee) => employee.id}
             isRowActive={(employee) => employee.id === profile.id}
             selectedRowIds={selectedRowIds}
@@ -1313,18 +1316,18 @@ export default function EmployeeDirectoryExample() {
           overflow="hidden"
           className="employee-directory-profile"
           depth={1}
-          padding={false}
+          padding="none"
           gap="none"
         >
           <ScrollArea className="employee-directory-profile-scroll">
             <View
               className="employee-directory-profile-content"
-              padding={false}
+              padding="none"
               gap="3xl"
             >
               <View
                 className="employee-directory-profile-identity"
-                padding={false}
+                padding="none"
                 orientation="horizontal"
                 align="center"
                 gap="3xl"
@@ -1336,7 +1339,7 @@ export default function EmployeeDirectoryExample() {
                   fallback={initials(profile.name)}
                   size="lg"
                 />
-                <View padding={false} gap="xs" align="start">
+                <View padding="none" gap="xs" align="start">
                   <Text as="h2" title size="lg">
                     {profile.name}
                   </Text>
@@ -1378,7 +1381,7 @@ export default function EmployeeDirectoryExample() {
           border="none"
           depth={0}
           className="employee-directory-toast"
-          padding={false}
+          padding="none"
         >
           <Toast
             title={announcement}

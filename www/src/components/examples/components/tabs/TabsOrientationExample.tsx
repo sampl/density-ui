@@ -6,7 +6,7 @@ const items = [
     id: "foo",
     label: "Foo",
     content: (
-      <View align="start" gap="2xs" padding={false}>
+      <View align="start" gap="2xs" padding="none">
         <Skeleton style={{ width: "100%" }} />
         <Skeleton style={{ width: "84%" }} />
         <Skeleton style={{ width: "92%" }} />
@@ -19,7 +19,7 @@ const items = [
     id: "bar",
     label: "Bar",
     content: (
-      <View align="start" gap="2xs" padding={false}>
+      <View align="start" gap="2xs" padding="none">
         <Skeleton style={{ width: "100%" }} />
         <Skeleton style={{ width: "84%" }} />
         <Skeleton style={{ width: "92%" }} />
@@ -32,7 +32,7 @@ const items = [
     id: "baz",
     label: "Baz",
     content: (
-      <View align="start" gap="2xs" padding={false}>
+      <View align="start" gap="2xs" padding="none">
         <Skeleton style={{ width: "100%" }} />
         <Skeleton style={{ width: "84%" }} />
         <Skeleton style={{ width: "92%" }} />
@@ -53,7 +53,7 @@ function OrientationTabs(
 
 export default function TabsOrientationExample() {
   return (
-    <View align="stretch" gap="md" padding={false}>
+    <View align="stretch" gap="md" padding="none">
       <OrientationTabs items={items} orientation="horizontal" />
       <Separator orientation="horizontal" />
       <OrientationTabs items={items} orientation="vertical" />

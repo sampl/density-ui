@@ -2,14 +2,17 @@ import { Skeleton, View } from "density-ui/react";
 
 export default function ViewPaddingExample() {
   return (
-    <View>
-      <View border="border" padding={false}>
+    <View padding="md">
+      <View padding="none" border="border">
         <Skeleton />
       </View>
-      <View border="border">
+      <View padding="sm" border="border">
         <Skeleton />
       </View>
-      <View border="border" padding="lg">
+      <View padding="md" border="border">
+        <Skeleton />
+      </View>
+      <View padding="lg" border="border">
         <Skeleton />
       </View>
     </View>

@@ -127,7 +127,7 @@ function QueryRow({ label, children }: { label: string; children: ReactNode }) {
       layout="grid"
       align="center"
       gap="md"
-      padding={false}
+      padding="none"
       className="database-admin-query-line"
     >
       <GripVertical aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -289,6 +289,7 @@ function DatabaseContextBar() {
     // eslint-disable-next-line examples/no-layout-html-elements -- The breadcrumb bar is the example's native banner.
     <header className="database-admin-top-bar">
       <View
+        padding="md"
         orientation="horizontal"
         align="center"
         justify="between"
@@ -377,11 +378,11 @@ export default function DatabaseAdminExample() {
       depth={0}
       border="border"
       gap="none"
-      padding={false}
+      padding="none"
     >
       <View
         aria-label="Database views"
-        padding={true}
+        padding="md"
         role="navigation"
         size="sm"
         overflow="auto"
@@ -392,7 +393,7 @@ export default function DatabaseAdminExample() {
         border="none"
         gap="xl"
       >
-        <View orientation="vertical" align="center" gap="none" padding={false}>
+        <View orientation="vertical" align="center" gap="none" padding="none">
           {databaseViews.map(({ label, icon: Icon, selected }) => (
             <Button
               aria-label={label}
@@ -422,7 +423,7 @@ export default function DatabaseAdminExample() {
       <DatabaseContextBar />
       <View
         layout="grid"
-        padding={false}
+        padding="none"
         gap="none"
         overflowX="auto"
         className="database-admin-workspace"
@@ -448,7 +449,7 @@ export default function DatabaseAdminExample() {
           id={schemaId}
           border="none"
           depth={-1}
-          padding={false}
+          padding="none"
           role="complementary"
           rows={["fill", "auto"]}
           overflow="hidden"
@@ -468,6 +469,7 @@ export default function DatabaseAdminExample() {
             />
           </ScrollArea>
           <View
+            padding="md"
             depth={0}
             aria-label="Saved queries"
             border="border"
@@ -526,19 +528,19 @@ export default function DatabaseAdminExample() {
           <View
             depth={0}
             border="border"
-            padding={true}
+            padding="md"
             overflowX="hidden"
             overflowY="auto"
             className="database-admin-query-panel"
           >
             <View
               layout="grid"
-              padding={false}
+              padding="none"
               gap="none"
               rows={["auto", "fill"]}
               height="full"
             >
-              <View padding={false}>
+              <View padding="none">
                 <Tabs
                   aria-label="Query mode"
                   value="build-query"
@@ -551,11 +553,11 @@ export default function DatabaseAdminExample() {
                         <View
                           layout="grid"
                           gap="xs"
-                          padding={false}
+                          padding="none"
                           className="database-admin-query-body"
                         >
                           <QueryRow label="SELECT">
-                            <View orientation="horizontal" padding={false}>
+                            <View orientation="horizontal" padding="none">
                               <Button
                                 emphasis="secondary"
                                 size="sm"
@@ -591,7 +593,7 @@ export default function DatabaseAdminExample() {
                               align="center"
                               gap="xs"
                               orientation="horizontal"
-                              padding={false}
+                              padding="none"
                             >
                               <Select
                                 aria-label="Filter column"
@@ -638,7 +640,7 @@ export default function DatabaseAdminExample() {
                           <View
                             aria-label="AND conditions"
                             gap="none"
-                            padding={false}
+                            padding="none"
                             role="group"
                             className="database-admin-condition-group"
                           >
@@ -652,7 +654,7 @@ export default function DatabaseAdminExample() {
                             ].map(({ field, operator, value }) => (
                               <View
                                 key={field}
-                                padding={false}
+                                padding="none"
                                 className="database-admin-condition-item"
                               >
                                 <span
@@ -668,7 +670,7 @@ export default function DatabaseAdminExample() {
                                     align="center"
                                     gap="xs"
                                     orientation="horizontal"
-                                    padding={false}
+                                    padding="none"
                                   >
                                     <Button
                                       emphasis="secondary"
@@ -731,7 +733,7 @@ export default function DatabaseAdminExample() {
             id={resultsId}
             depth={0}
             border="border"
-            padding={true}
+            padding="md"
             overflow="hidden"
             className="database-admin-table-panel"
           >
@@ -739,7 +741,7 @@ export default function DatabaseAdminExample() {
               align="center"
               justify="between"
               orientation="horizontal"
-              padding={false}
+              padding="none"
               border="block-end"
               flex="fixed"
               className="database-admin-panel-title"
@@ -763,7 +765,7 @@ export default function DatabaseAdminExample() {
               aria-label="Results pagination"
               orientation="horizontal"
               role="group"
-              padding={false}
+              padding="none"
               flex="fixed"
               className="database-admin-pagination"
               width="auto"
@@ -797,6 +799,7 @@ export default function DatabaseAdminExample() {
           className="database-admin-record-inspector"
         >
           <View
+            padding="md"
             layout="grid"
             border="none"
             depth={0}
@@ -822,7 +825,7 @@ export default function DatabaseAdminExample() {
               className="database-admin-properties"
             >
               <ScrollArea>
-                <View gap="sm">
+                <View padding="md" gap="sm">
                   {customerFields.map(({ key, label }) =>
                     key === "plan" || key === "status" ? (
                       <Select

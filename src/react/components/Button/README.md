@@ -18,5 +18,5 @@ Actions, commands, and selectable controls.
 - Set `appearance` to `filled`, `outline`, or `ghost` and choose primary, secondary, or tertiary emphasis. The nearest emphasis scope applies when the button omits emphasis. Without a scope, explicit appearances use secondary emphasis.
 - Secondary outline softens the resting border while keeping the primary outline foreground. Tertiary uses the secondary recipe for filled and outline buttons.
 - `radius` defaults to `"sm"`; use `"full"` for pill and circular controls.
-- `padding` defaults to `true`. Set it to `false` to remove insets and the fixed control height. Unpadded square buttons fit their actual icon, avatar, or spinner without resizing it; padded squares use the standard size-based target. Square buttons retain their footprint in mixed-size flex rows and stretched button groups. Explicit height and alignment styles still apply.
+- Padding is local and defaults to `"md"`; `none`, `sm`, `md`, and `lg` scale only insets. Text and square buttons share the same height at every padding value; square width equals that height. Normal padding preserves the standard size target, and icons retain their own dimensions. Oversized custom content must fit the chosen target. Explicit height and alignment styles still apply.
 - Ghost appearance offers all three emphasis tiers, from primary to tertiary.

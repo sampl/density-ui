@@ -210,7 +210,11 @@ test("one status column distinguishes invitations from HR setup without offering
 test("50 employees paginate, retain all-row selection, and sort raw start dates", async () => {
   const user = userEvent.setup();
   render(<EmployeeDirectoryExample />);
-  expect(employeeTable().getAttribute("data-dn-cell-padding")).toBe("sm");
+  expect(
+    employeeTable()
+      .closest(".dn-base-ui-table-wrapper")
+      ?.getAttribute("data-dn-padding"),
+  ).toBe("sm");
   expect(screen.getByText("Page 1 of 2")).toBeTruthy();
   expect(
     within(employeeTable()).getByRole("columnheader", { name: "Manager" }),

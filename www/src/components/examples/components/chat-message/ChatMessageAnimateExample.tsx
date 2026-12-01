@@ -6,7 +6,7 @@ export default function ChatMessageAnimateExample() {
   const [animationKey, setAnimationKey] = useState(0);
 
   return (
-    <View align="start" gap="3xl">
+    <View padding="md" align="start" gap="3xl">
       <ChatMessage animationKey={animationKey} animate author="agent">
         I found three relevant results, each with current information.
       </ChatMessage>

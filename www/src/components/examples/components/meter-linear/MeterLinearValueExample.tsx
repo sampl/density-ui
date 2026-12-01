@@ -2,7 +2,7 @@ import { MeterLinear, View } from "density-ui/react";
 
 export default function MeterLinearValueExample() {
   return (
-    <View gap="xl" style={{ width: "100%" }}>
+    <View padding="md" gap="xl" style={{ width: "100%" }}>
       <MeterLinear aria-label="Value hidden" value={64} />
       <MeterLinear aria-label="Value shown" value={64} showValue />
       <MeterLinear

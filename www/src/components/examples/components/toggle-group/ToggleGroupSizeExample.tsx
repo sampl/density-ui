@@ -24,7 +24,7 @@ function SizeToggleGroup({
 
 export default function ToggleGroupSizeExample() {
   return (
-    <View>
+    <View padding="md">
       <SizeToggleGroup size="2xs" />
       <SizeToggleGroup size="xs" />
       <SizeToggleGroup size="sm" />

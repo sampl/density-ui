@@ -882,7 +882,7 @@ function BoardFilters() {
         align="center"
         gap="xs"
         wrap
-        padding={false}
+        padding="none"
       >
         {filters.map(({ label, options }) => (
           <Select
@@ -906,7 +906,7 @@ function BoardFilters() {
         justify="end"
         wrap
         gap="xs"
-        padding={false}
+        padding="none"
       >
         <Badge emphasis="secondary">
           <CalendarDays aria-hidden="true" />
@@ -962,17 +962,17 @@ function WorkspaceSidebar({ id }: { id: string }) {
       aria-label="Project workspace"
       className="kanban-sidebar"
       gap="sm"
-      padding={false}
+      padding="none"
     >
-      <View orientation="horizontal" align="center" size="md">
+      <View padding="md" orientation="horizontal" align="center" size="md">
         <StudioMark label="Relay" />
       </View>
       <ScrollArea className="kanban-sidebar-scroll">
-        <View gap="3xl">
+        <View padding="md" gap="3xl">
           {sidebarGroups.map(({ name, items }) => (
             <View
               key={name}
-              padding={false}
+              padding="none"
               gap="sm"
               role="group"
               aria-label={name}
@@ -985,7 +985,7 @@ function WorkspaceSidebar({ id }: { id: string }) {
           ))}
         </View>
       </ScrollArea>
-      <View role="group" aria-label="Sidebar footer" gap="none">
+      <View padding="md" role="group" aria-label="Sidebar footer" gap="none">
         <SidebarItems items={sidebarFooterItems} emphasis="tertiary" />
       </View>
     </View>
@@ -1000,6 +1000,7 @@ function IssueCard({ issue }: { issue: Issue }) {
 
   return (
     <View
+      padding="md"
       radius="sm"
       className="kanban-card"
       role="article"
@@ -1007,18 +1008,18 @@ function IssueCard({ issue }: { issue: Issue }) {
       depth={1}
       gap="lg"
     >
-      <View gap="sm" padding={false}>
+      <View gap="sm" padding="none">
         <View
           orientation="horizontal"
           align="center"
           justify="between"
-          padding={false}
+          padding="none"
         >
           <View
             orientation="horizontal"
             align="center"
             gap="2xs"
-            padding={false}
+            padding="none"
           >
             <Stat size="xs" emphasis="secondary" value={issueId} monospace />
             {issue.priority === "High" && (
@@ -1046,14 +1047,14 @@ function IssueCard({ issue }: { issue: Issue }) {
         align="center"
         justify="end"
         gap="2xs"
-        padding={false}
+        padding="none"
       >
         <View
           className="kanban-card-meta"
           orientation="horizontal"
           align="center"
           gap="2xs"
-          padding={false}
+          padding="none"
         >
           <Text size="xs" emphasis="tertiary">
             {issue.points} pts
@@ -1095,9 +1096,9 @@ function BoardColumn({ column, cards }: { column: Column; cards: Issue[] }) {
       className="kanban-column"
       depth={-1}
       gap="none"
-      padding={false}
+      padding="none"
     >
-      <View orientation="horizontal" align="center">
+      <View padding="md" orientation="horizontal" align="center">
         <Indicator size="sm" color={column.color} />
         <Text as="h2" title id={titleId}>
           {column.name}
@@ -1107,13 +1108,14 @@ function BoardColumn({ column, cards }: { column: Column; cards: Issue[] }) {
         </Badge>
       </View>
       <ScrollArea className="kanban-column-scroll">
-        <View gap="sm">
+        <View padding="md" gap="sm">
           {cards.map((card) => (
             <IssueCard key={`${card.project}-${card.number}`} issue={card} />
           ))}
         </View>
       </ScrollArea>
       <View
+        padding="md"
         role="group"
         aria-label="Column totals"
         orientation="horizontal"
@@ -1152,7 +1154,7 @@ export default function KanbanBoardExample() {
       border="border"
       gap="none"
       orientation="horizontal"
-      padding={false}
+      padding="none"
       size="sm"
     >
       <WorkspaceSidebar id={sidebarId} />
@@ -1172,7 +1174,7 @@ export default function KanbanBoardExample() {
         className="kanban-main"
         depth={0}
         gap="none"
-        padding={false}
+        padding="none"
       >
         <View
           className="kanban-intro"
@@ -1199,7 +1201,7 @@ export default function KanbanBoardExample() {
             align="center"
             gap="xs"
             wrap
-            padding={false}
+            padding="none"
           >
             <Button emphasis="secondary">
               <Share2 aria-hidden="true" />
@@ -1214,7 +1216,7 @@ export default function KanbanBoardExample() {
             </Button>
           </View>
         </View>
-        <View depth={-1} flex="fill" gap="none" padding={false}>
+        <View depth={-1} flex="fill" gap="none" padding="none">
           <BoardFilters />
           <ScrollArea orientation="horizontal" className="kanban-board-scroll">
             <View

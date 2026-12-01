@@ -2,7 +2,7 @@ import { MeterLinear, View } from "density-ui/react";
 
 export default function MeterLinearSizeExample() {
   return (
-    <View gap="xl" style={{ width: "100%" }}>
+    <View padding="md" gap="xl" style={{ width: "100%" }}>
       <MeterLinear label="2xs" size="2xs" value={64} />
       <MeterLinear label="xs" size="xs" value={64} />
       <MeterLinear label="sm" size="sm" value={64} />

@@ -156,7 +156,7 @@ export default function PlantingTractor3D() {
   );
   return (
     <View
-      padding={false}
+      padding="none"
       className="planting-tractor-3d"
       role="img"
       aria-label="3D tractor, top-down view"

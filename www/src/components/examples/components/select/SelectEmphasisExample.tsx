@@ -30,7 +30,7 @@ function EmphasisSelect({
 
 export default function SelectEmphasisExample() {
   return (
-    <View orientation="horizontal" padding={false} wrap>
+    <View orientation="horizontal" padding="none" wrap>
       <EmphasisSelect appearance="filled" emphasis="primary" />
       <EmphasisSelect appearance="filled" emphasis="secondary" />
       <EmphasisSelect appearance="outline" emphasis="primary" />

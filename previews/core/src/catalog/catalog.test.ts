@@ -14,7 +14,7 @@ import {
   densityGaps,
   densityHoverVisibilities,
   densityJustifications,
-  densityLayoutPaddings,
+  densityPaddings,
   densityLayouts,
   densityOrientations,
   densityRadii,
@@ -156,7 +156,7 @@ describe("native Core catalog", () => {
       ["justify", densityJustifications],
       ["align", densityAlignments],
       ["gap", densityGaps],
-      ["padding", ["false", ...densityLayoutPaddings]],
+      ["padding", densityPaddings],
       ["reveal-target", densityHoverVisibilities],
     ] as const;
     for (const [attribute, values] of groups) {

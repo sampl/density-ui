@@ -7,7 +7,7 @@ export default function PreviewCardExample() {
       title="Density"
       subtitle="A quiet, durable interface system for focused product work."
     >
-      <View padding={false} style={{ marginTop: "0.5rem", width: "16rem" }}>
+      <View padding="none" style={{ marginTop: "0.5rem", width: "16rem" }}>
         <Skeleton style={{ width: "5rem" }} />
         <Skeleton style={{ width: "100%" }} />
       </View>

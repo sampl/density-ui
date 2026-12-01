@@ -3,7 +3,7 @@ import { asterLabsPriceSeries } from "../charts/asterLabsPriceSeries";
 
 export default function AreaChartExample() {
   return (
-    <View align="start" gap="md" padding={false} style={{ minHeight: "18rem" }}>
+    <View align="start" gap="md" padding="none" style={{ minHeight: "18rem" }}>
       <AreaChart
         aria-label="Aster Labs intraday price"
         color="chart-2"

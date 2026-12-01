@@ -5,14 +5,12 @@ import type {
   DensityEmphasis,
   DensityPadding,
   DensityRadius,
-  DensityRowPadding,
   DensitySize,
 } from "../../../core/index";
 import {
   ScrollArea,
   type ScrollAreaScrollbarVisibility,
 } from "../ScrollArea/ScrollArea";
-import { getRowPaddingStyle } from "../../shared/rowPadding";
 import { getTableRowInteractionProps } from "./tableRowInteractions";
 import "./Table.css";
 
@@ -20,7 +18,6 @@ export type TableSize = DensitySize;
 export type TableEmphasis = DensityEmphasis;
 export type TablePadding = DensityPadding;
 export type TableRadius = Exclude<DensityRadius, "full">;
-export type TableCellPadding = DensityRowPadding;
 export type TableScrollbarVisibility = ScrollAreaScrollbarVisibility;
 
 export type TableColumn = {
@@ -33,7 +30,6 @@ export type TableCellItem = {
   content: React.ReactNode;
   color?: DensityColor;
   padding?: TablePadding;
-  cellPadding?: TablePadding;
 };
 
 export type TableCell = React.ReactNode | TableCellItem;
@@ -52,7 +48,6 @@ export type TableProps = {
   size?: TableSize;
   emphasis?: TableEmphasis;
   padding?: TablePadding;
-  cellPadding?: TableCellPadding;
   dividers?: boolean;
   zebra?: boolean;
   hover?: boolean;
@@ -75,8 +70,7 @@ export function Table({
   isRowActive,
   size,
   emphasis,
-  padding = false,
-  cellPadding = "md",
+  padding = "md",
   dividers = false,
   zebra = false,
   hover = false,
@@ -103,8 +97,6 @@ export function Table({
       data-dn-dividers={dividers ? "" : undefined}
       data-dn-zebra={zebra ? "" : undefined}
       data-dn-row-hover={hover || onRowClick ? "" : undefined}
-      data-dn-cell-padding={cellPadding}
-      style={getRowPaddingStyle(cellPadding)}
     >
       <thead>
         <tr>
@@ -135,9 +127,7 @@ export function Table({
                   key={column.key}
                   scope={column.rowHeader ? "row" : undefined}
                   data-dn-color={cellItem.color}
-                  data-dn-padding={
-                    cellItem.padding === false ? "false" : undefined
-                  }
+                  data-dn-padding={cellItem.padding ?? padding}
                 >
                   {cellItem.content}
                 </Cell>
@@ -153,7 +143,8 @@ export function Table({
     <div
       className={wrapperClassNames.join(" ")}
       data-dn-border={border}
-      data-dn-padding={padding ? undefined : "false"}
+      data-dn-padding={padding}
+      data-dn-size={size}
       data-dn-radius={radius}
       data-dn-table-scroll={scroll ? undefined : "false"}
       style={style}

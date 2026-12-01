@@ -36,6 +36,7 @@ export const RadioCards = React.forwardRef<
     hint,
     errorMessage,
     fieldOrientation,
+    padding = "md",
     size,
     depth,
     gap,
@@ -66,6 +67,7 @@ export const RadioCards = React.forwardRef<
           .filter(Boolean)
           .join(" ")
       }
+      data-dn-padding={padding}
       data-dn-size={size}
       data-dn-gap={gap}
       style={choiceCardsStyle(items.length, rows, style)}

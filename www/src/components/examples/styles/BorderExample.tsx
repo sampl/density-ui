@@ -2,7 +2,7 @@ import { View } from "density-ui/react";
 
 export default function BorderExample() {
   return (
-    <View align="start" gap="sm" padding={false}>
+    <View align="start" gap="sm" padding="none">
       <div data-dn-border="none" data-dn-depth="1" style={{ padding: "12px" }}>
         none
       </div>

@@ -21,8 +21,8 @@ describe("Close", () => {
     const close = screen.getByRole("button", { name: "Close" });
     expect(close.getAttribute("data-dn-appearance")).toBe("outline");
     expect(close.getAttribute("data-dn-size")).toBe("sm");
-    expect(close.style.aspectRatio).toBe("1 / 1");
-    expect(close.style.width).toBe("max-content");
+    expect(close.hasAttribute("data-dn-button-square")).toBe(true);
+    expect(close.classList.contains("dn-base-ui-close")).toBe(true);
     expect(close.getAttribute("data-dn-radius")).toBe("full");
     expect(close.querySelector("svg")).toBeTruthy();
 
@@ -46,9 +46,11 @@ describe("Close", () => {
       );
 
       ["Default close", "Small close", "Large close"].forEach((name) => {
-        expect(screen.getByRole("button", { name }).style.width).toBe(
-          "max-content",
-        );
+        expect(
+          screen
+            .getByRole("button", { name })
+            .classList.contains("dn-base-ui-close"),
+        ).toBe(true);
       });
       expect(
         screen.getByRole("button", { name: "Small close" }).dataset.dnSize,
@@ -73,7 +75,7 @@ describe("Close", () => {
       const legacyProps = { padding: true, "aria-label": "Dismiss" };
       render(<Close {...legacyProps} style={{ height: 30 }} />);
       const close = screen.getByRole("button", { name: "Dismiss" });
-      expect(close.getAttribute("data-dn-padding")).toBe("false");
+      expect(close.getAttribute("data-dn-padding")).toBe("md");
       expect(close.style.height).toBe("30px");
       const content = close.querySelector(".dn-icon-button-content")!;
       expect(content).toBeTruthy();

@@ -162,7 +162,7 @@ export function ThemeColorTree({
       aria-label="Theme color inventory"
       items={roots}
       expandedIds={expandedIds}
-      rowPadding="sm"
+      padding="sm"
       showChildHairline
       onExpandedIdsChange={(ids) => {
         // Preserve the browsing state while searching.

@@ -25,7 +25,7 @@ function EmphasisSwitch({
 
 export default function SwitchEmphasisExample() {
   return (
-    <View>
+    <View padding="md">
       <EmphasisSwitch emphasis="primary">Primary</EmphasisSwitch>
       <EmphasisSwitch emphasis="secondary">Secondary</EmphasisSwitch>
       <EmphasisSwitch appearance="outline" emphasis="primary">

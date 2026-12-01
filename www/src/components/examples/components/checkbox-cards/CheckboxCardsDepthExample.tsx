@@ -10,7 +10,7 @@ const items = [
 export default function CheckboxCardsDepthExample() {
   const [value, setValue] = useState(["research"]);
   return (
-    <View gap="lg" padding={false}>
+    <View gap="lg" padding="none">
       <Text>-2</Text>
       <CheckboxCards
         aria-label="Project phases"

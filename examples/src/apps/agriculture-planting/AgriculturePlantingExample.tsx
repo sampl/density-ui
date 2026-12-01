@@ -246,8 +246,9 @@ function CameraExpandButton({ label }: { label: string }) {
 
 function PlantingReadings() {
   return (
-    <View padding={false} gap="none">
+    <View padding="none" gap="none">
       <View
+        padding="md"
         depth={0}
         role="group"
         aria-label="Field progress"
@@ -255,7 +256,7 @@ function PlantingReadings() {
         gap="lg"
       >
         <View
-          padding={false}
+          padding="none"
           orientation="horizontal"
           align="center"
           justify="between"
@@ -274,13 +275,14 @@ function PlantingReadings() {
         </Text>
       </View>
       <View
+        padding="md"
         depth={0}
         role="group"
         aria-label="Spacing consistency"
         border="border"
         gap="lg"
       >
-        <Heading padding={false} title={<h3>Spacing consistency</h3>} />
+        <Heading padding="none" title={<h3>Spacing consistency</h3>} />
         <Stat
           label="Mean seed spacing"
           value="6.5"
@@ -295,21 +297,22 @@ function PlantingReadings() {
           height={105}
           showXAxisLabels={false}
           size="xs"
-          padding={false}
+          padding="none"
         />
         <Text size="sm" emphasis="secondary">
           50 recent samples · Active rows only
         </Text>
       </View>
       <View
+        padding="md"
         depth={0}
         role="group"
         aria-label="Placement quality"
         border="border"
         gap="lg"
       >
-        <Heading padding={false} title={<h3>Placement quality</h3>} />
-        <View layout="grid" columns={3} padding={false} gap="sm">
+        <Heading padding="none" title={<h3>Placement quality</h3>} />
+        <View layout="grid" columns={3} padding="none" gap="sm">
           <Stat
             label="Singulation"
             value="99.4"
@@ -335,13 +338,13 @@ function PlantingReadings() {
             monospace
           />
         </View>
-        <View padding={false} orientation="horizontal" justify="between">
+        <View padding="none" orientation="horizontal" justify="between">
           <Text size="sm" emphasis="secondary">
             Planting depth
           </Text>
           <Text size="sm">2.0 in</Text>
         </View>
-        <View padding={false} orientation="horizontal" justify="between">
+        <View padding="none" orientation="horizontal" justify="between">
           <Text size="sm" emphasis="secondary">
             Row spacing
           </Text>
@@ -349,14 +352,15 @@ function PlantingReadings() {
         </View>
       </View>
       <View
+        padding="md"
         depth={0}
         role="group"
         aria-label="Ground contact"
         border="border"
         gap="lg"
       >
-        <Heading padding={false} title={<h3>Ground contact</h3>} />
-        <View layout="grid" columns={2} padding={false} gap="sm">
+        <Heading padding="none" title={<h3>Ground contact</h3>} />
+        <View layout="grid" columns={2} padding="none" gap="sm">
           <Stat
             label="Applied downforce"
             value="120"
@@ -374,8 +378,8 @@ function PlantingReadings() {
             monospace
           />
         </View>
-        <View padding={false} gap="sm">
-          <View padding={false} orientation="horizontal" justify="between">
+        <View padding="none" gap="sm">
+          <View padding="none" orientation="horizontal" justify="between">
             <Text size="sm" emphasis="secondary">
               Gauge-wheel contact
             </Text>
@@ -394,14 +398,15 @@ function PlantingReadings() {
         </View>
       </View>
       <View
+        padding="md"
         depth={0}
         role="group"
         aria-label="Seed system"
         border="border"
         gap="lg"
       >
-        <Heading padding={false} title={<h3>Seed system</h3>} />
-        <View layout="grid" columns={2} padding={false} gap="sm">
+        <Heading padding="none" title={<h3>Seed system</h3>} />
+        <View layout="grid" columns={2} padding="none" gap="sm">
           <Stat
             label="Vacuum"
             value="16.5"
@@ -430,15 +435,16 @@ function PlantingReadings() {
 function PlantingPrescription() {
   return (
     <View
+      padding="md"
       depth={0}
       role="group"
       aria-label="Planting prescription"
       border="border"
       gap="lg"
     >
-      <View padding={false} gap="sm">
-        <Heading padding={false} title={<h2>Planting prescription</h2>} />
-        <View padding={false} orientation="horizontal">
+      <View padding="none" gap="sm">
+        <Heading padding="none" title={<h2>Planting prescription</h2>} />
+        <View padding="none" orientation="horizontal">
           <Button
             size="sm"
             emphasis="secondary"
@@ -449,9 +455,9 @@ function PlantingPrescription() {
           </Button>
         </View>
       </View>
-      <View padding={false} gap="xs">
+      <View padding="none" gap="xs">
         <View
-          padding={false}
+          padding="none"
           orientation="horizontal"
           align="center"
           justify="between"
@@ -466,7 +472,7 @@ function PlantingPrescription() {
         </Text>
       </View>
       <View
-        padding={false}
+        padding="none"
         orientation="horizontal"
         justify="between"
         align="center"
@@ -476,8 +482,8 @@ function PlantingPrescription() {
           Active
         </Badge>
       </View>
-      <View padding={false} gap="sm">
-        <View layout="grid" columns={2} padding={false}>
+      <View padding="none" gap="sm">
+        <View layout="grid" columns={2} padding="none">
           <Stat
             label="Prescribed"
             value="32,000"
@@ -497,7 +503,7 @@ function PlantingPrescription() {
           seeds/ac · Actual across all 16 rows
         </Text>
       </View>
-      <View role="group" aria-label="Zone population rates" padding={false}>
+      <View role="group" aria-label="Zone population rates" padding="none">
         <Table
           size="sm"
           dividers
@@ -540,7 +546,7 @@ function PlantingSidebar() {
       role="complementary"
       aria-label="Planting readings and settings"
       size="lg"
-      padding={false}
+      padding="none"
       gap="none"
       className="planting-readings"
     >
@@ -550,7 +556,7 @@ function PlantingSidebar() {
         onValueChange={setActiveTab}
         tabStyle="button"
         size="xl"
-        padding
+        padding="md"
         gap="none"
         className="planting-readings-tabs"
         items={[
@@ -559,7 +565,7 @@ function PlantingSidebar() {
             label: "Planting",
             content: (
               <View
-                padding={false}
+                padding="none"
                 scroll
                 scrollbarVisibility="always"
                 className="planting-readings-panel"
@@ -573,7 +579,7 @@ function PlantingSidebar() {
             label: "Rx",
             content: (
               <View
-                padding={false}
+                padding="none"
                 scroll
                 scrollbarVisibility="always"
                 className="planting-readings-panel"
@@ -596,13 +602,14 @@ export default function AgriculturePlantingExample() {
       aria-label="Planting console example"
       border="border"
       depth={0}
-      padding={false}
+      padding="none"
       gap="none"
       size="lg"
       overflow="auto"
       className="example-app-root planting-shell"
     >
       <View
+        padding="md"
         border="block-end"
         depth={0}
         role="group"
@@ -613,7 +620,7 @@ export default function AgriculturePlantingExample() {
         size="xl"
         className="planting-header"
       >
-        <View orientation="horizontal" align="center" padding={false} gap="lg">
+        <View orientation="horizontal" align="center" padding="none" gap="lg">
           <Button
             square
             size="xl"
@@ -622,11 +629,11 @@ export default function AgriculturePlantingExample() {
           >
             <ArrowLeft size={24} />
           </Button>
-          <View padding={false} gap="xs">
+          <View padding="none" gap="xs">
             <View
               orientation="horizontal"
               align="baseline"
-              padding={false}
+              padding="none"
               gap="xl"
             >
               <Text size="xl" title>
@@ -645,7 +652,7 @@ export default function AgriculturePlantingExample() {
           orientation="horizontal"
           align="center"
           justify="end"
-          padding={false}
+          padding="none"
           width="auto"
         >
           <Badge
@@ -673,7 +680,7 @@ export default function AgriculturePlantingExample() {
         layout="grid"
         border="none"
         depth={0}
-        padding={false}
+        padding="none"
         gap="2xs"
         rows={["fill"]}
         className="planting-workspace"
@@ -682,7 +689,7 @@ export default function AgriculturePlantingExample() {
           layout="grid"
           border="none"
           depth={0}
-          padding={false}
+          padding="none"
           gap="2xs"
           className="planting-map-column"
         >
@@ -692,9 +699,9 @@ export default function AgriculturePlantingExample() {
             className="planting-canvas"
             overlays={
               <>
-                <CanvasOverlay position="top-left" padding>
+                <CanvasOverlay position="top-left" padding="md">
                   <View
-                    padding={false}
+                    padding="none"
                     orientation="horizontal"
                     align="center"
                     gap="lg"
@@ -704,7 +711,7 @@ export default function AgriculturePlantingExample() {
                       aria-hidden="true"
                       transform={`rotate(${passHeading})`}
                     />
-                    <View padding={false} gap="xs">
+                    <View padding="none" gap="xs">
                       <Text title size="lg">
                         Pass 09 / 16
                       </Text>
@@ -715,13 +722,13 @@ export default function AgriculturePlantingExample() {
                     </View>
                   </View>
                 </CanvasOverlay>
-                <CanvasOverlay position="top-right" padding>
+                <CanvasOverlay position="top-right" padding="md">
                   <Tabs
                     aria-label="Field map layers"
                     value="planting"
                     tabStyle="button"
                     size="lg"
-                    padding={false}
+                    padding="none"
                     items={[
                       { id: "planting", label: "Planting" },
                       { id: "texture", label: "Texture" },
@@ -733,7 +740,7 @@ export default function AgriculturePlantingExample() {
                 <CanvasOverlay position="top-right" surface="transparent">
                   <MapCompass angle={passHeading} size="xl" />
                 </CanvasOverlay>
-                <CanvasOverlay position="bottom-left" padding>
+                <CanvasOverlay position="bottom-left" padding="md">
                   <Stat
                     label="Ground speed"
                     value="5.2"
@@ -743,7 +750,7 @@ export default function AgriculturePlantingExample() {
                     monospace
                   />
                 </CanvasOverlay>
-                <CanvasOverlay position="bottom-left" padding>
+                <CanvasOverlay position="bottom-left" padding="md">
                   <Button
                     aria-pressed={autoSteerEngaged}
                     selected={autoSteerEngaged}
@@ -766,8 +773,8 @@ export default function AgriculturePlantingExample() {
                 <CanvasOverlay position="bottom" surface="transparent">
                   <MapScale metersPerPixel={0.65} units="imperial" size="lg" />
                 </CanvasOverlay>
-                <CanvasOverlay position="bottom-right" padding>
-                  <View padding={false} gap="sm">
+                <CanvasOverlay position="bottom-right" padding="md">
+                  <View padding="none" gap="sm">
                     <Zoom size="xl" emphasis="secondary" />
                     <Button
                       square
@@ -795,7 +802,7 @@ export default function AgriculturePlantingExample() {
           <View
             border="none"
             depth={0}
-            padding={false}
+            padding="none"
             gap="xl"
             layout="grid"
             columns={3}
@@ -839,6 +846,7 @@ export default function AgriculturePlantingExample() {
         <PlantingSidebar />
       </View>
       <View
+        padding="md"
         border="none"
         depth={0}
         aria-label="Planter row health"
@@ -852,7 +860,7 @@ export default function AgriculturePlantingExample() {
           aria-label="16 planter rows"
           layout="grid"
           columns={16}
-          padding={false}
+          padding="none"
           gap="xl"
         >
           {rowUnits.map((row) => (
@@ -864,7 +872,7 @@ export default function AgriculturePlantingExample() {
               depth={1}
               align="center"
               gap="sm"
-              padding={false}
+              padding="none"
               radius="sm"
               className={`planting-row ${row === 7 ? "planting-row-blocked" : ""}`}
             >

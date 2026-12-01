@@ -297,7 +297,7 @@ const themeFoundationVariables = [
     category: "Sizing and typography",
     categoryPath: ["sizing-and-typography"],
     description:
-      "Scales normal component padding without changing control height.",
+      "Scales component padding without changing typography or content size.",
     owner: "src/theme/themes/*.css",
     visibility: "public",
   }),

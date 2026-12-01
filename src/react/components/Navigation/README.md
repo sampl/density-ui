@@ -13,3 +13,5 @@ App and page navigation menus.
 - Standalone SVG icons that follow the text color use one lower neutral contrast step in either slot. Disabled icons share the control foreground.
 - Items with `href` keep normal anchor behavior while still notifying `onActiveIdChange`; items without `href` render buttons.
 - Its `tabStyle` defaults to `button` and accepts the shared `physical-tab` and `underline-tabs` presentations.
+
+- Padding defaults to `"md"` and controls each navigation item's local inset without changing nested controls.

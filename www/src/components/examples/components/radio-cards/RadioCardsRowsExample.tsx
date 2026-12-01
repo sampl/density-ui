@@ -13,7 +13,7 @@ const items = [
 export default function RadioCardsRowsExample() {
   const [value, setValue] = useState("research");
   return (
-    <View gap="lg" padding={false}>
+    <View gap="lg" padding="none">
       <Text>1</Text>
       <RadioCards
         aria-label="Project phases"

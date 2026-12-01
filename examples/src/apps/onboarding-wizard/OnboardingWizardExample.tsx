@@ -86,7 +86,7 @@ export default function OnboardingWizardExample() {
       overflow="auto"
       depth={0}
       border="border"
-      padding={false}
+      padding="none"
       gap="none"
     >
       <View
@@ -95,14 +95,14 @@ export default function OnboardingWizardExample() {
         orientation="horizontal"
         align="center"
         justify="between"
-        padding={false}
+        padding="none"
       >
         <View
           className="onboarding-wizard-cluster"
           orientation="horizontal"
           align="center"
           gap="sm"
-          padding={false}
+          padding="none"
         >
           <Layers aria-hidden="true" size={24} strokeWidth={1.75} />
           <Text size="xl" title>
@@ -122,7 +122,7 @@ export default function OnboardingWizardExample() {
         className="onboarding-wizard-stage"
         align="center"
         justify="center"
-        padding={false}
+        padding="none"
       >
         <View
           layout="grid"
@@ -130,7 +130,7 @@ export default function OnboardingWizardExample() {
           className="onboarding-wizard-panel"
           depth={1}
           border="border"
-          padding={false}
+          padding="none"
           gap="none"
           aria-labelledby={titleId}
           role="form"
@@ -138,7 +138,7 @@ export default function OnboardingWizardExample() {
           <View
             className="onboarding-wizard-sidebar"
             border="inline-end"
-            padding={false}
+            padding="none"
           >
             <List
               ordered
@@ -149,7 +149,7 @@ export default function OnboardingWizardExample() {
                 "aria-current": status === "current" ? "step" : undefined,
                 "aria-label": `${title}, ${status}`,
                 className: "onboarding-wizard-step",
-                padding: false,
+                padding: "none",
                 emphasis:
                   status === "upcoming"
                     ? "tertiary"
@@ -168,19 +168,19 @@ export default function OnboardingWizardExample() {
             />
           </View>
 
-          <View gap="none" padding={false}>
+          <View gap="none" padding="none">
             <View
               className="onboarding-wizard-content"
               gap="2xl"
-              padding={false}
+              padding="none"
             >
-              <View gap="sm" padding={false}>
+              <View gap="sm" padding="none">
                 <Text size="sm" emphasis="secondary">
                   Step 3 of 5
                 </Text>
                 <Heading
                   size="2xl"
-                  padding={false}
+                  padding="none"
                   title={
                     <Text as="h1" id={titleId} title>
                       How will you use your workspace?
@@ -209,7 +209,7 @@ export default function OnboardingWizardExample() {
                         layout="grid"
                         columns={1}
                         align="start"
-                        padding={false}
+                        padding="none"
                       >
                         <Icon
                           aria-hidden="true"
@@ -240,7 +240,7 @@ export default function OnboardingWizardExample() {
               orientation="horizontal"
               justify="between"
               align="center"
-              padding={false}
+              padding="none"
             >
               <Button emphasis="secondary" size="xl" type="button">
                 <ArrowLeft aria-hidden="true" size={16} />

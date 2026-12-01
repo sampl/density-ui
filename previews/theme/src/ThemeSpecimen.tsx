@@ -66,13 +66,19 @@ export function ThemeSpecimen({
       data-dn-shadow="lg"
       className="theme-specimen"
       border="border"
-      padding={false}
+      padding="none"
     >
-      <View className="theme-specimen-body" padding={false} gap="none">
-        <View className="theme-specimen-pane" padding={false}>
+      <View className="theme-specimen-body" padding="none" gap="none">
+        <View className="theme-specimen-pane" padding="none">
           <div className="theme-depth-strip" aria-label="Depth surfaces">
             {densityDepths.map((depth) => (
-              <View depth={depth} border="border" padding key={depth} gap="xs">
+              <View
+                depth={depth}
+                border="border"
+                padding="md"
+                key={depth}
+                gap="xs"
+              >
                 <Text title size="xs">
                   Depth {depth}
                 </Text>
@@ -93,11 +99,12 @@ export function ThemeSpecimen({
         <div className="theme-specimen-columns">
           <View
             gap="none"
-            padding={false}
+            padding="none"
             role="region"
             aria-label="Project details"
           >
             <View
+              padding="md"
               border="none"
               className="theme-specimen-pane"
               depth={-1}
@@ -149,7 +156,7 @@ export function ThemeSpecimen({
                 title={<>Weekly updates</>}
               />
               <Separator />
-              <View orientation="horizontal" gap="sm" wrap padding={false}>
+              <View orientation="horizontal" gap="sm" wrap padding="none">
                 <Button emphasis="primary">Save changes</Button>
                 <Button emphasis="secondary">Cancel</Button>
                 <Button
@@ -165,7 +172,7 @@ export function ThemeSpecimen({
                 </Button>
                 <Button disabled>Unavailable</Button>
               </View>
-              <View orientation="horizontal" gap="sm" wrap padding={false}>
+              <View orientation="horizontal" gap="sm" wrap padding="none">
                 <Button color="success" emphasis="primary">
                   Approve
                 </Button>
@@ -193,7 +200,7 @@ export function ThemeSpecimen({
               className="theme-specimen-rail"
             />
 
-            <View className="theme-specimen-pane" gap="sm" padding={false}>
+            <View className="theme-specimen-pane" gap="sm" padding="none">
               <Alert
                 color="success"
                 title={<>All services are running normally.</>}
@@ -212,8 +219,13 @@ export function ThemeSpecimen({
               className="theme-specimen-rail"
             />
 
-            <View border="none" className="theme-specimen-pane" depth={1}>
-              <View gap="xs" padding={false}>
+            <View
+              padding="md"
+              border="none"
+              className="theme-specimen-pane"
+              depth={1}
+            >
+              <View gap="xs" padding="none">
                 <Text emphasis="secondary" size="xs">
                   New York · Last seen just now
                 </Text>
@@ -234,12 +246,13 @@ export function ThemeSpecimen({
 
           <View
             gap="none"
-            padding={false}
+            padding="none"
             className="theme-specimen-summary"
             role="region"
             aria-label="Activity and map"
           >
             <View
+              padding="md"
               border="none"
               className="theme-specimen-pane"
               depth={-1}
@@ -250,7 +263,7 @@ export function ThemeSpecimen({
                 aria-label="Requests by day"
                 data={requests}
                 height={190}
-                padding={false}
+                padding="none"
               />
               <Legend
                 size="sm"
@@ -270,7 +283,7 @@ export function ThemeSpecimen({
               className="theme-specimen-rail"
             />
 
-            <View className="theme-specimen-pane" padding={false}>
+            <View className="theme-specimen-pane" padding="none">
               <Canvas
                 className="theme-workspace-map"
                 role="region"
@@ -285,7 +298,7 @@ export function ThemeSpecimen({
                   className="theme-map-location"
                   align="center"
                   justify="center"
-                  padding={false}
+                  padding="none"
                 >
                   <MapLocationDot accuracyRadius={18} />
                 </View>
@@ -295,9 +308,9 @@ export function ThemeSpecimen({
               orientation="horizontal"
               className="theme-specimen-rail"
             />
-            <View className="theme-specimen-pane" padding={false}>
+            <View className="theme-specimen-pane" padding="none">
               <Text title>Workspace services</Text>
-              <View className="theme-specimen-data-table" padding={false}>
+              <View className="theme-specimen-data-table" padding="none">
                 <DataTable
                   rows={services}
                   columns={[

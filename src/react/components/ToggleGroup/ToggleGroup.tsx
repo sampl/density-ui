@@ -54,11 +54,7 @@ export const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
         data-dn-emphasis={emphasis}
         orientation={orientation}
         render={
-          <View
-            orientation={orientation}
-            padding={false}
-            style={{ width: "fit-content" }}
-          />
+          <View orientation={orientation} style={{ width: "fit-content" }} />
         }
         {...groupProps}
       >

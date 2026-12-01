@@ -127,3 +127,10 @@
   outline: 1px solid var(--dn-color-focus);
   outline-offset: -1px;
 }
+
+/* The shell stays flush while the body and header content own their local insets. */
+.dn-base-ui-window,
+.dn-base-ui-window-header,
+.dn-base-ui-window-header-content {
+  padding: 0;
+}

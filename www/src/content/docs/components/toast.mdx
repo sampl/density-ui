@@ -28,6 +28,9 @@ import toastChildrenEndExampleCode from "@/components/examples/components/toast/
 
 import DocsTabs from "../../../components/docs/DocsTabs.astro";
 
+import ToastPaddingExample from "@/components/examples/components/toast/ToastPaddingExample";
+import toastPaddingExampleCode from "@/components/examples/components/toast/ToastPaddingExample.tsx?raw";
+
 # Toast
 
 Controlled status feedback. Applications own visibility and removal.
@@ -99,6 +102,15 @@ Set `color` to `destructive`, `warning`, or `success` for semantic toast feedbac
   <ToastDepthExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={toastDepthExampleCode} />
+
+## Padding
+
+Choose `none`, `sm`, `md`, or `lg` for local content padding. The default is `md`. Padding scales with size without changing text or nested component padding.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
+  <ToastPaddingExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={toastPaddingExampleCode} />
 
 </Fragment>
 <Fragment slot="api">

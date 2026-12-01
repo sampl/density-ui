@@ -1,0 +1,4 @@
+/* A flush action row preserves its surrounding padding scope for the controls. */
+.dn-base-ui-form-actions {
+  padding: 0;
+}

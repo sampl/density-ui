@@ -4,7 +4,7 @@ import { Pagination, Text, View } from "density-ui/react";
 export default function PaginationArrowStyleExample() {
   const [page, setPage] = useState(2);
   return (
-    <View>
+    <View padding="md">
       <Text>Previous and next</Text>
       <Pagination
         onPageChange={setPage}

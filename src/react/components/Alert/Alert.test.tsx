@@ -4,6 +4,15 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { Alert, setDensityDebugMode } from "../../index";
 
 describe("Alert", () => {
+  it.each(["none", "sm", "md", "lg"] as const)(
+    "sets a local %s padding scope",
+    (padding) => {
+      render(<Alert title="Padding feedback" padding={padding} />);
+      expect(screen.getByRole("status").getAttribute("data-dn-padding")).toBe(
+        padding,
+      );
+    },
+  );
   it("reserves dismiss control space for content and trailing actions only while dismissable", () => {
     const style = document.createElement("style");
     style.textContent = readFileSync(
@@ -26,6 +35,18 @@ describe("Alert", () => {
           title={<>Message</>}
         />,
       );
+      expect(getComputedStyle(alert).paddingRight.replace(/\s/g, "")).toBe(
+        "calc(var(--dn-size-current-height)+var(--dn-size-current-gap))",
+      );
+      rerender(
+        <Alert
+          dismissable
+          padding="none"
+          childrenEnd={<button>Retry</button>}
+          title="Message"
+        />,
+      );
+      expect(alert.getAttribute("data-dn-padding")).toBe("none");
       expect(getComputedStyle(alert).paddingRight.replace(/\s/g, "")).toBe(
         "calc(var(--dn-size-current-height)+var(--dn-size-current-gap))",
       );
@@ -169,22 +190,22 @@ describe("Alert", () => {
     const alert = screen.getByRole("status");
 
     expect(alert.hasAttribute("data-dn-size")).toBe(false);
-    expect(alert.getAttribute("data-dn-padding")).toBeNull();
+    expect(alert.getAttribute("data-dn-padding")).toBe("md");
     expect(alertStyles).toMatch(
       /\.dn-base-ui-alert\s*\{[^}]*font-family: var\(--dn-font-family\);[^}]*font-size: var\(--dn-size-current-font\);[^}]*line-height: var\(--dn-size-current-line\);/s,
     );
   });
 
-  it("keeps its built-in padding when an ancestor removes padding", () => {
+  it("keeps normal local padding inside a flush ancestor", () => {
     render(
-      <div data-dn-padding="false">
+      <div data-dn-padding="none">
         <Alert title={<>Message</>} />
       </div>,
     );
 
-    expect(
-      screen.getByRole("status").getAttribute("data-dn-padding"),
-    ).toBeNull();
+    expect(screen.getByRole("status").getAttribute("data-dn-padding")).toBe(
+      "md",
+    );
   });
 
   it("allows an explicit alert size to override its parent size scope", () => {

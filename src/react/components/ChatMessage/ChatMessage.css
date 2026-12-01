@@ -29,3 +29,16 @@
   .dn-base-ui-chat-message-footer {
   justify-content: flex-end;
 }
+
+.dn-base-ui-chat-message[data-dn-author="user"]
+  > .dn-base-ui-chat-message-bubble {
+  background: var(--dn-color-depth-1);
+  padding: calc(
+      var(--dn-size-current-height) * 2 / 7 * var(--dn-padding-factor) *
+        var(--dn-padding-scale)
+    )
+    calc(
+      var(--dn-size-current-height) * 3 / 7 * var(--dn-padding-factor) *
+        var(--dn-padding-scale)
+    );
+}

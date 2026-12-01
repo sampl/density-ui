@@ -11,7 +11,7 @@ export default function SliderShowValueExample() {
   };
 
   return (
-    <View>
+    <View padding="md">
       <Slider
         aria-label="Hidden value"
         onValueChange={updateHiddenValue}

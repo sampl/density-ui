@@ -10,12 +10,12 @@ const northstarLogo = `data:image/svg+xml,${encodeURIComponent(
 
 export default function AvatarLogoExample() {
   return (
-    <View align="center" gap="lg" orientation="horizontal" padding={false} wrap>
-      <View align="center" gap="xs" padding={false}>
+    <View align="center" gap="lg" orientation="horizontal" padding="none" wrap>
+      <View align="center" gap="xs" padding="none">
         <Avatar alt="Orbit logo" fallback="O" src={orbitLogo} size="3xl" />
         <Text>Orbit</Text>
       </View>
-      <View align="center" gap="xs" padding={false}>
+      <View align="center" gap="xs" padding="none">
         <Avatar
           alt="Northstar logo"
           fallback="N"

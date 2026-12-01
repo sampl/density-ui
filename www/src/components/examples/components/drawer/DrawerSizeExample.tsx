@@ -2,7 +2,7 @@ import { Button, Drawer, Skeleton, View } from "density-ui/react";
 
 export default function DrawerSizeExample() {
   return (
-    <View align="center" gap="md" orientation="horizontal" padding={false} wrap>
+    <View align="center" gap="md" orientation="horizontal" padding="none" wrap>
       <Drawer
         trigger={<Button type="button">2xs</Button>}
         size="2xs"

@@ -8,7 +8,7 @@ const items = [
 
 export default function BreadcrumbEmphasisExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <Breadcrumb items={items} emphasis="primary" />
       <Breadcrumb items={items} emphasis="secondary" />
       <Breadcrumb items={items} emphasis="secondary" />

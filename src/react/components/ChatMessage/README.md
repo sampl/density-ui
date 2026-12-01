@@ -12,4 +12,4 @@ Chat conversation turns.
 
 - The timestamp and actions share a footer that reserves its space and appears when the message is hovered or contains focus. Tab reaches footer controls in their normal order, and devices without hover show the footer continuously.
 
-- User bubbles default to 8px of vertical padding and 12px of horizontal padding at a 16px root font size, scaled by the theme padding factor independently of message size. Set `padding={false}` to remove it. Filled user bubbles use Density's small corner radius even when padding is disabled; agent messages remain unpadded and unfilled, and footer metadata stays outside the bubble.
+- User bubble insets follow the inherited size, local padding, and theme padding factor. Padding defaults to `"md"`. Medium size with normal padding retains 8px vertically and 12px horizontally at a 16px root font size. Set `padding="none"` to remove the bubble inset without changing descendant controls. Filled user bubbles use Density's small corner radius even when padding is disabled; agent messages remain unpadded and unfilled, and footer metadata stays outside the bubble.

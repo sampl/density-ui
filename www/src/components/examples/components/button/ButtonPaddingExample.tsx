@@ -15,39 +15,75 @@ const buttonIcon = (
 
 export default function ButtonPaddingExample() {
   return (
-    <View orientation="horizontal" align="start" gap="lg" wrap>
-      <View align="start" width="auto" padding={false}>
-        <Text>No padding</Text>
-        <Button appearance="outline" padding={false}>
+    <View padding="md" orientation="horizontal" align="start" gap="lg" wrap>
+      <View align="start" width="auto" padding="none">
+        <Text>None</Text>
+        <Button appearance="outline" padding="none">
           Save
         </Button>
-        <Button appearance="outline" padding={false}>
+        <Button appearance="outline" padding="none">
           {buttonIcon}
           Add item
         </Button>
         <Button
           appearance="outline"
           square
-          padding={false}
-          aria-label="Add without padding"
+          padding="none"
+          aria-label="Add with none padding"
         >
           {buttonIcon}
         </Button>
       </View>
-      <View align="start" width="auto" padding={false}>
-        <Text>With padding</Text>
-        <Button appearance="outline" padding>
+      <View align="start" width="auto" padding="none">
+        <Text>Small</Text>
+        <Button appearance="outline" padding="sm">
           Save
         </Button>
-        <Button appearance="outline" padding>
+        <Button appearance="outline" padding="sm">
           {buttonIcon}
           Add item
         </Button>
         <Button
           appearance="outline"
           square
-          padding
-          aria-label="Add with padding"
+          padding="sm"
+          aria-label="Add with small padding"
+        >
+          {buttonIcon}
+        </Button>
+      </View>
+      <View align="start" width="auto" padding="none">
+        <Text>Medium</Text>
+        <Button appearance="outline" padding="md">
+          Save
+        </Button>
+        <Button appearance="outline" padding="md">
+          {buttonIcon}
+          Add item
+        </Button>
+        <Button
+          appearance="outline"
+          square
+          padding="md"
+          aria-label="Add with medium padding"
+        >
+          {buttonIcon}
+        </Button>
+      </View>
+      <View align="start" width="auto" padding="none">
+        <Text>Large</Text>
+        <Button appearance="outline" padding="lg">
+          Save
+        </Button>
+        <Button appearance="outline" padding="lg">
+          {buttonIcon}
+          Add item
+        </Button>
+        <Button
+          appearance="outline"
+          square
+          padding="lg"
+          aria-label="Add with large padding"
         >
           {buttonIcon}
         </Button>

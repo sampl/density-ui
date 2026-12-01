@@ -182,7 +182,7 @@ describe("DropdownMenu", () => {
         }
         size="lg"
         depth={2}
-        padding={false}
+        padding="none"
         side="top"
         align="end"
         items={[
@@ -205,7 +205,7 @@ describe("DropdownMenu", () => {
     const menu = await screen.findByRole("menu");
     expect(menu.getAttribute("data-dn-size")).toBe("lg");
     expect(menu.getAttribute("data-dn-depth")).toBe("2");
-    expect(menu.getAttribute("data-dn-padding")).toBe("false");
+    expect(menu.getAttribute("data-dn-padding")).toBe("none");
     expect(menu.getAttribute("data-side")).toBe("top");
     expect(menu.getAttribute("data-align")).toBe("end");
     const row = screen.getByRole("menuitem", { name: "Delete Backspace" });
@@ -262,7 +262,7 @@ describe("DropdownMenu", () => {
         trigger={<button type="button">Actions</button>}
         size="sm"
         depth={-1}
-        padding={false}
+        padding="none"
         items={[
           {
             type: "submenu",
@@ -282,7 +282,7 @@ describe("DropdownMenu", () => {
     const submenu = child.closest('[role="menu"]')!;
     expect(submenu.getAttribute("data-dn-size")).toBe("sm");
     expect(submenu.getAttribute("data-dn-depth")).toBe("-1");
-    expect(submenu.getAttribute("data-dn-padding")).toBe("false");
+    expect(submenu.getAttribute("data-dn-padding")).toBe("none");
     expect(screen.getByText("More")).toBeTruthy();
     await user.keyboard("{Enter}");
     expect(onClick).toHaveBeenCalledTimes(1);

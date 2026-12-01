@@ -2,7 +2,7 @@ import { Ruler, View } from "density-ui/react";
 
 export default function RulerSizeExample() {
   return (
-    <View padding={false} gap="lg">
+    <View padding="none" gap="lg">
       <Ruler length={240} unitsPerPixel={1} size="2xs" />
       <Ruler length={240} unitsPerPixel={1} size="xs" />
       <Ruler length={240} unitsPerPixel={1} size="sm" />

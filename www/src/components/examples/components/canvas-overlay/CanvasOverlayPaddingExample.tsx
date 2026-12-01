@@ -6,20 +6,40 @@ export default function CanvasOverlayPaddingExample() {
       style={{ background: "var(--dn-color-depth--1)", blockSize: 176 }}
       overlays={
         <>
-          <CanvasOverlay position="top-left" padding>
+          <CanvasOverlay position="top-left" padding="none">
             <ButtonGroup>
               <Button appearance="ghost" emphasis="primary">
-                Select
+                None
               </Button>
               <Button appearance="ghost" emphasis="primary">
                 Pan
               </Button>
             </ButtonGroup>
           </CanvasOverlay>
-          <CanvasOverlay position="bottom-left" padding={false}>
+          <CanvasOverlay position="top-right" padding="sm">
             <ButtonGroup>
               <Button appearance="ghost" emphasis="primary">
-                Select
+                Small
+              </Button>
+              <Button appearance="ghost" emphasis="primary">
+                Pan
+              </Button>
+            </ButtonGroup>
+          </CanvasOverlay>
+          <CanvasOverlay position="bottom-left" padding="md">
+            <ButtonGroup>
+              <Button appearance="ghost" emphasis="primary">
+                Medium
+              </Button>
+              <Button appearance="ghost" emphasis="primary">
+                Pan
+              </Button>
+            </ButtonGroup>
+          </CanvasOverlay>
+          <CanvasOverlay position="bottom-right" padding="lg">
+            <ButtonGroup>
+              <Button appearance="ghost" emphasis="primary">
+                Large
               </Button>
               <Button appearance="ghost" emphasis="primary">
                 Pan

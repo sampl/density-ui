@@ -5,20 +5,36 @@
   font-size: var(--dn-size-current-font);
   font-weight: 400;
   gap: var(--dn-size-current-gap);
-  height: var(--dn-size-current-height);
+  height: calc(
+    var(--dn-size-current-line) + 2px +
+      max(
+        0px,
+        var(--dn-size-current-height) - var(--dn-size-current-line) - 2px
+      ) *
+      var(--dn-padding-factor) * var(--dn-padding-scale)
+  );
   justify-content: center;
   line-height: var(--dn-size-current-line);
   padding: 0
-    calc(var(--dn-size-current-height) * 0.3125 * var(--dn-padding-factor));
+    calc(
+      var(--dn-size-current-height) * 0.3125 * var(--dn-padding-factor) *
+        var(--dn-padding-scale)
+    );
   text-decoration: none;
   white-space: nowrap;
 }
 
-.dn-base-ui-toggle[data-dn-padding="false"] {
-  padding: 0;
-}
-
-.dn-base-ui-toggle[data-dn-toggle-square] {
+.dn-base-ui-toggle:where([data-dn-toggle-square]) {
   align-self: center;
   flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  width: calc(
+    var(--dn-size-current-line) + 2px +
+      max(
+        0px,
+        var(--dn-size-current-height) - var(--dn-size-current-line) - 2px
+      ) *
+      var(--dn-padding-factor) * var(--dn-padding-scale)
+  );
 }

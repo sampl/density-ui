@@ -2,7 +2,7 @@ import { View } from "density-ui/react";
 
 export default function NumberTypographyExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <span data-dn-emphasis="primary">Primary 123,456.78</span>
       <span data-dn-emphasis="secondary">Secondary 123,456.78</span>
       <span data-dn-emphasis="tertiary">Tertiary 123,456.78</span>

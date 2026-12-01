@@ -4,7 +4,7 @@ const items = [{ id: "open", title: "Open details" }];
 
 export default function DropdownMenuSizeExample() {
   return (
-    <View orientation="horizontal" wrap>
+    <View padding="md" orientation="horizontal" wrap>
       <DropdownMenu trigger={<Button>2xs</Button>} items={items} size="2xs" />
       <DropdownMenu trigger={<Button>xs</Button>} items={items} size="xs" />
       <DropdownMenu trigger={<Button>sm</Button>} items={items} size="sm" />

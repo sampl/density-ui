@@ -9,7 +9,7 @@ const incidentSources = [
 
 export default function PieChartSparkExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <PieChart
         aria-label="Incident source share"
         data={incidentSources}

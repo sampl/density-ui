@@ -7,7 +7,7 @@ const items = [
 
 export default function CheckboxGroupSizeExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <CheckboxGroup items={items} size="2xs" />
       <Separator />
       <CheckboxGroup items={items} size="xs" />

@@ -9,11 +9,11 @@ const people = [
 
 export default function AvatarColorExample() {
   return (
-    <View gap="lg" orientation="horizontal" padding={false} wrap>
+    <View gap="lg" orientation="horizontal" padding="none" wrap>
       {densityColors.map((color, index) => {
         const person = people[index % people.length];
         return (
-          <View key={color} align="center" gap="xs" padding={false}>
+          <View key={color} align="center" gap="xs" padding="none">
             <Avatar
               alt={person.name}
               fallback={person.initials}

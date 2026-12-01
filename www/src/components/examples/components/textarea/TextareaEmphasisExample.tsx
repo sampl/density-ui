@@ -13,7 +13,7 @@ export default function TextareaEmphasisExample() {
   };
 
   return (
-    <View>
+    <View padding="md">
       <Textarea
         value={textareaValues.primary ?? ""}
         onChange={(event) => updateTextareaValue("primary", event.target.value)}

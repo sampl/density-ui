@@ -14,7 +14,7 @@ export default function SelectChevronExample() {
   };
 
   return (
-    <View orientation="horizontal" wrap>
+    <View padding="md" orientation="horizontal" wrap>
       <Select
         aria-label="With chevron"
         items={items}

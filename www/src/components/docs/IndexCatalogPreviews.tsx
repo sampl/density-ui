@@ -69,7 +69,7 @@ function AlertPreview() {
             }}
           >
             <Heading
-              padding={false}
+              padding="none"
               title="Changes saved"
               subtitle="Your workspace is up to date."
             />
@@ -103,7 +103,7 @@ function CameraPreviewExample() {
 
 function CanvasPreview({ overlays }: { overlays?: ReactNode }) {
   return (
-    <View depth={0} style={{ inlineSize: "min(100%, 12rem)" }}>
+    <View padding="md" depth={0} style={{ inlineSize: "min(100%, 12rem)" }}>
       <Canvas
         background="dots"
         depth={-1}
@@ -118,7 +118,7 @@ function CanvasOverlayPreview() {
   return (
     <CanvasPreview
       overlays={
-        <CanvasOverlay position="top-left" padding>
+        <CanvasOverlay position="top-left" padding="md">
           <Select
             aria-label="Canvas layer"
             defaultValue="base"
@@ -136,7 +136,7 @@ function CanvasOverlayPreview() {
 
 function ChatMessagePreview() {
   return (
-    <View padding={false} style={{ inlineSize: "min(100%, 13rem)" }}>
+    <View padding="none" style={{ inlineSize: "min(100%, 13rem)" }}>
       <ChatMessage author="agent" size="sm">
         The report is ready.
       </ChatMessage>
@@ -208,7 +208,7 @@ function DataTablePreview() {
       getRowId={getRowId}
       selectedRowIds={selectedRowIds}
       onSelectedRowIdsChange={setSelectedRowIds}
-      cellPadding="sm"
+      padding="sm"
       pagination="never"
       scroll={false}
       size="sm"

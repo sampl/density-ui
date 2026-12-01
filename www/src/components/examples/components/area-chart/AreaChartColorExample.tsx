@@ -7,7 +7,7 @@ export default function AreaChartColorExample() {
     <View
       gap="3xl"
       layout="grid"
-      padding={false}
+      padding="none"
       style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}
     >
       {chartColorExamples.map(({ color, label }) => (

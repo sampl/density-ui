@@ -10,7 +10,7 @@ const items = [
 export default function RadioCardsIndicatorExample() {
   const [value, setValue] = useState("research");
   return (
-    <View gap="lg" padding={false}>
+    <View gap="lg" padding="none">
       <Text>Hidden</Text>
       <RadioCards
         aria-label="Project phases"

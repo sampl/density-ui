@@ -4,7 +4,7 @@ const items = [{ value: "on", title: "Enabled" }];
 
 export default function RadioEmphasisExample() {
   return (
-    <View>
+    <View padding="md">
       <RadioGroup
         aria-label="Primary radio"
         emphasis="primary"

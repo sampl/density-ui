@@ -28,7 +28,8 @@
   flex-direction: column;
   height: 100%;
   padding: calc(
-    var(--dn-size-current-height) * 0.375 * var(--dn-padding-factor)
+    var(--dn-size-current-height) * 0.375 * var(--dn-padding-factor) *
+      var(--dn-padding-scale)
   );
   background: var(--dn-color-surface);
   color: var(--dn-color-text);
@@ -41,10 +42,6 @@
 .dn-base-ui-drawer-popup[data-starting-style],
 .dn-base-ui-drawer-popup[data-ending-style] {
   transform: translateX(100%);
-}
-
-.dn-base-ui-drawer-popup[data-dn-padding="false"] {
-  padding: 0;
 }
 
 :where([data-dn-debug-mode]) .dn-base-ui-drawer-popup {
@@ -118,4 +115,9 @@
     background: var(--dn-color-border-strong);
     touch-action: pan-x;
   }
+}
+
+/* The popup owns its inset; the heading preserves the padding scope. */
+.dn-base-ui-drawer-heading {
+  padding: 0;
 }

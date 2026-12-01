@@ -110,8 +110,9 @@ export function Search() {
 - Replace Window’s `dismissable`/`onDismiss` with `osControls` and `onClose`.
 - Window owns OS controls, accepts header content, and applies padding only around its body.
 
-- Replace Table's boolean `cellPadding` with the shared padding scale: `"none"` replaces `false`, and `"md"` replaces `true`.
-- Tree's new `rowPadding` uses the same scale, defaulting to `"md"`; row and cell insets scale with the component size.
+- Replace boolean padding with `"none"`, `"sm"`, `"md"`, or `"lg"`. Padding is local to each component: View defaults to `"none"`, and padded components default to `"md"`. Parent padding does not change descendant components.
+- Replace Table/DataTable `cellPadding`, Tree `rowPadding`, and Accordion `headerPadding`/`panelPadding` with one `padding` prop. Item and cell overrides use the same name and scale. Table padding controls cells and pagination; an outer inset is added only with a border.
+- Replace Separator `padding` with `gap`; it continues to control margins around the hairline.
 - Replace Table's `getRowProps` with `onRowClick` for row activation or `onRowHover` for pointer entry and exit.
 - Place other attributes and handlers on content inside a cell.
 - DataTable supports the same row callbacks.

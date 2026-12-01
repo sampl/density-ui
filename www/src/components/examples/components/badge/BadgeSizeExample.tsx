@@ -2,7 +2,7 @@ import { Badge, View } from "density-ui/react";
 
 export default function BadgeSizeExample() {
   return (
-    <View align="center" gap="md" orientation="horizontal" padding={false} wrap>
+    <View align="center" gap="md" orientation="horizontal" padding="none" wrap>
       <Badge size="2xs">2xs</Badge>
       <Badge size="xs">xs</Badge>
       <Badge size="sm">sm</Badge>

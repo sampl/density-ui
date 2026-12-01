@@ -329,13 +329,14 @@ export default function MetricsDashboardExample() {
       columns={1}
       depth={0}
       border="border"
-      padding={false}
+      padding="none"
       gap="none"
       aria-label="Metrics dashboard example"
     >
       {/* eslint-disable-next-line examples/no-layout-html-elements -- Keep the dashboard controls inside the native page header. */}
       <header>
         <View
+          padding="md"
           aria-label="Dashboard toolbar"
           depth={0}
           size="sm"
@@ -354,7 +355,7 @@ export default function MetricsDashboardExample() {
             layout="grid"
             align="center"
             gap="md"
-            padding={false}
+            padding="none"
             width="auto"
             className="metrics-dashboard-controls"
           >
@@ -411,15 +412,15 @@ export default function MetricsDashboardExample() {
         <View
           role="main"
           layout="grid"
-          padding={false}
+          padding="none"
           gap="none"
           className="metrics-dashboard-main"
           rows={["auto", "fill", "auto"]}
         >
-          <View depth={0} border="border" padding={true}>
+          <View depth={0} border="border" padding="md">
             <View
               layout="grid"
-              padding={false}
+              padding="none"
               gap="none"
               className="metrics-dashboard-metric-grid"
             >
@@ -428,7 +429,7 @@ export default function MetricsDashboardExample() {
                   border="none"
                   depth={0}
                   key={metric.label}
-                  padding={true}
+                  padding="md"
                   gap="xs"
                 >
                   <Stat
@@ -445,7 +446,7 @@ export default function MetricsDashboardExample() {
           </View>
           <View
             layout="grid"
-            padding={false}
+            padding="none"
             gap="none"
             className="metrics-dashboard-chart-grid"
             rows={["auto", "fill"]}
@@ -455,13 +456,13 @@ export default function MetricsDashboardExample() {
               depth={1}
               scroll
               orientation="vertical"
-              padding={true}
+              padding="md"
               className="metrics-dashboard-left-column-panel"
               aria-label="Metrics charts and service health"
             >
               <View
                 layout="grid"
-                padding={false}
+                padding="none"
                 className="metrics-dashboard-left-column-content"
               >
                 <AreaChart
@@ -530,12 +531,13 @@ export default function MetricsDashboardExample() {
               </View>
             </View>
             <View
+              padding="md"
               border="border"
               depth={1}
               className="metrics-dashboard-resource-metrics-card"
               aria-label="Network and disk metrics"
             >
-              <View align="center" gap="xs" padding={false}>
+              <View align="center" gap="xs" padding="none">
                 <MeterRadial
                   aria-label="Network utilization"
                   value={620}
@@ -550,7 +552,7 @@ export default function MetricsDashboardExample() {
                 </MeterRadial>
               </View>
               <Separator />
-              <View gap="xs" padding={false}>
+              <View gap="xs" padding="none">
                 <MeterLinear
                   label="Disk storage"
                   items={diskStorage}
@@ -573,6 +575,7 @@ export default function MetricsDashboardExample() {
               </View>
             </View>
             <View
+              padding="md"
               border="border"
               depth={1}
               scroll
@@ -600,11 +603,11 @@ export default function MetricsDashboardExample() {
           </View>
         </View>
       </ScrollArea>
-      <View depth={0} padding={false} border="border" emphasis="tertiary">
+      <View depth={0} padding="none" border="border" emphasis="tertiary">
         <View
           aria-label="Metrics dashboard status"
           size="sm"
-          padding={true}
+          padding="md"
           orientation="horizontal"
           align="center"
           justify="between"
@@ -616,7 +619,7 @@ export default function MetricsDashboardExample() {
             align="center"
             gap="xs"
             orientation="horizontal"
-            padding={false}
+            padding="none"
           >
             <CircleCheck aria-hidden="true" size={14} strokeWidth={1.75} />
             <Text size="xs">Live</Text>
@@ -628,7 +631,7 @@ export default function MetricsDashboardExample() {
             align="center"
             gap="xs"
             orientation="horizontal"
-            padding={false}
+            padding="none"
           >
             <TriangleAlert aria-hidden="true" size={14} strokeWidth={1.75} />
             <Text size="xs">2 incidents watched</Text>

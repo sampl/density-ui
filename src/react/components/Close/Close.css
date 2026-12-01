@@ -20,3 +20,12 @@
   ):not(:disabled):not([data-disabled]):is(:hover, :focus-visible) {
   opacity: 1;
 }
+
+/* Close keeps its fixed low target without resetting descendant padding scopes. */
+.dn-base-ui-button.dn-base-ui-close {
+  aspect-ratio: 1 / 1;
+  width: max-content;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+}

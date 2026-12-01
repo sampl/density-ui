@@ -14,9 +14,9 @@ export default function CheckboxCardsContentExample() {
         {
           value: "research",
           content: (
-            <View align="start" gap="sm" padding={false}>
+            <View align="start" gap="sm" padding="none">
               <Search aria-hidden="true" size={32} />
-              <View gap="xs" padding={false}>
+              <View gap="xs" padding="none">
                 <Text title>Research</Text>
                 <Text size="sm" emphasis="secondary">
                   Understand the problem
@@ -28,9 +28,9 @@ export default function CheckboxCardsContentExample() {
         {
           value: "design",
           content: (
-            <View align="start" gap="sm" padding={false}>
+            <View align="start" gap="sm" padding="none">
               <Pencil aria-hidden="true" size={32} />
-              <View gap="xs" padding={false}>
+              <View gap="xs" padding="none">
                 <Text title>Design</Text>
                 <Text size="sm" emphasis="secondary">
                   Explore a solution

@@ -6,7 +6,7 @@ export default function LineChartColorExample() {
     <View
       gap="xl"
       layout="grid"
-      padding={false}
+      padding="none"
       style={{
         gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
         width: "100%",

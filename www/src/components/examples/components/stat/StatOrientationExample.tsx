@@ -1,7 +1,7 @@
 import { Stat, View } from "density-ui/react";
 export default function StatOrientationExample() {
   return (
-    <View orientation="horizontal" padding={false}>
+    <View orientation="horizontal" padding="none">
       <Stat label="Horizontal" orientation="horizontal" value="42" />
       <Stat label="Vertical" orientation="vertical" value="42" />
     </View>

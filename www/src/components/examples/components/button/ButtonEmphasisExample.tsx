@@ -10,7 +10,7 @@ export default function ButtonEmphasisExample({
   const state = { disabled, selected };
 
   return (
-    <View gap="md" padding={false}>
+    <View gap="md" padding="none">
       <Table
         dividers
         columns={[

@@ -7,12 +7,22 @@ export default function ResizeRailCatalogExample() {
         align="stretch"
         gap="none"
         orientation="horizontal"
-        padding={false}
+        padding="none"
         style={{ height: "10rem" }}
       >
-        <View depth={0} border="border" style={{ flex: "1 1 0" }} />
+        <View
+          padding="md"
+          depth={0}
+          border="border"
+          style={{ flex: "1 1 0" }}
+        />
         <ResizeRail />
-        <View depth={0} border="border" style={{ flex: "1 1 0" }} />
+        <View
+          padding="md"
+          depth={0}
+          border="border"
+          style={{ flex: "1 1 0" }}
+        />
       </View>
     </div>
   );

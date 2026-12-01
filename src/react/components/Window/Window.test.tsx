@@ -25,7 +25,7 @@ describe("Window", () => {
     expect(root.style.width).toBe("320px");
     expect(root.getAttribute("data-dn-depth")).toBe("0");
     expect(root.getAttribute("data-dn-border")).toBe("border");
-    expect(root.getAttribute("data-dn-padding")).toBe("false");
+    expect(root.getAttribute("data-dn-padding")).toBe("md");
     expect(screen.queryByRole("button")).toBeNull();
     expect(root.querySelector(".dn-base-ui-window-header")).toBeNull();
   });
@@ -43,20 +43,23 @@ describe("Window", () => {
     expect(body.getAttribute("data-dn-layout")).toBe("flex");
     expect(body.getAttribute("data-dn-depth")).toBeNull();
     expect(body.getAttribute("data-dn-border")).toBeNull();
-    expect(body.getAttribute("data-dn-padding")).toBeNull();
+    expect(body.getAttribute("data-dn-padding")).toBe("md");
     rerender(
-      <Window padding={false}>
+      <Window padding="none">
         <span>Body</span>
       </Window>,
     );
     expect(
-      screen.getByText("Body").parentElement!.getAttribute("data-dn-padding"),
-    ).toBe("false");
+      screen
+        .getByText("Body")
+        .closest(".dn-base-ui-window")
+        ?.getAttribute("data-dn-padding"),
+    ).toBe("none");
   });
 
   it("renders independent arbitrary header content without operating-system controls", () => {
     render(
-      <Window header={<button>Search</button>} padding={false}>
+      <Window header={<button>Search</button>} padding="none">
         Body
       </Window>,
     );

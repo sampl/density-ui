@@ -19,7 +19,7 @@ export default function SelectFieldOrientationExample() {
   };
 
   return (
-    <View>
+    <View padding="md">
       <Select
         fieldOrientation="vertical"
         label="Vertical"

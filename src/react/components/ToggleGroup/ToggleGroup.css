@@ -1,5 +1,6 @@
 .dn-base-ui-toggle-group {
   align-items: stretch;
+  padding: 0;
   display: inline-flex;
   gap: 1px;
 }

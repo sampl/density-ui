@@ -89,12 +89,13 @@ export default function DawExample() {
       depth={0}
       border="border"
       gap="3xl"
-      padding={false}
+      padding="none"
 
       aria-label="Audio workstation DAW example"
     >
-      <View border="none" depth={0}>
+      <View padding="md" border="none" depth={0}>
         <View
+          padding="md"
           aria-label="DAW toolbar"
           size="lg"
           orientation="horizontal"
@@ -104,6 +105,7 @@ export default function DawExample() {
           gap="xl"
         >
           <View
+            padding="md"
             className="example-bar-group"
             aria-label="Transport controls"
             border="none"
@@ -130,7 +132,7 @@ export default function DawExample() {
               );
             })}
           </View>
-          <View className="example-bar-group" padding={false}>
+          <View className="example-bar-group" padding="none">
             <Input
               aria-label="Tempo"
               value={tempo}
@@ -143,7 +145,7 @@ export default function DawExample() {
       <View
         layout="grid"
         gap="none"
-        padding={false}
+        padding="none"
         overflow="auto"
         className="daw-grid"
         // eslint-disable-next-line examples/no-raw-styles -- Size both resizable audio panes without shrinking the timeline below its minimum.
@@ -155,7 +157,7 @@ export default function DawExample() {
           id={trackListId}
           layout="grid"
           gap="xl"
-          padding={false}
+          padding="none"
           className="daw-track-list"
         >
           {tracks.map((track) => (
@@ -169,11 +171,11 @@ export default function DawExample() {
               className="daw-track-row"
               depth={1}
             >
-              <View layout="grid" gap="2xs" padding={false}>
+              <View layout="grid" gap="2xs" padding="none">
                 <strong>{track.name}</strong>
                 <span>{track.armed ? "Armed" : "Ready"}</span>
               </View>
-              <View gap="2xs" padding={false} orientation="horizontal">
+              <View gap="2xs" padding="none" orientation="horizontal">
                 <Button
                   type="button"
                   size="2xs"
@@ -205,11 +207,11 @@ export default function DawExample() {
           otherMinRem={16}
           onResize={(size) => setPaneSize("tracks", size)}
         />
-        <View layout="grid" gap="xl" padding={false} className="daw-timeline">
+        <View layout="grid" gap="xl" padding="none" className="daw-timeline">
           {tracks.map((track, index) => (
             <View
               key={track.name}
-              padding={false}
+              padding="none"
               gap="none"
               className="daw-clip-lane"
               depth={-1}
@@ -238,7 +240,7 @@ export default function DawExample() {
           id={mixerId}
           layout="grid"
           gap="xl"
-          padding={false}
+          padding="none"
           className="daw-mixer"
         >
           {tracks.map((track) => (
@@ -246,7 +248,7 @@ export default function DawExample() {
               key={track.name}
               layout="grid"
               gap="md"
-              padding={false}
+              padding="none"
               className="daw-channel"
               depth={0}
             >
@@ -254,7 +256,7 @@ export default function DawExample() {
               <View
                 orientation="horizontal"
                 align="end"
-                padding={false}
+                padding="none"
                 gap="none"
                 className="daw-meter"
                 depth={-1}
@@ -277,7 +279,7 @@ export default function DawExample() {
         layout="grid"
         border="border"
         depth={0}
-        padding={true}
+        padding="md"
         gap="xl"
         className="daw-effects-panel"
         aria-label="Effects chain"
@@ -285,7 +287,7 @@ export default function DawExample() {
         <View
           layout="grid"
           gap="xs"
-          padding={false}
+          padding="none"
           className="daw-effects-header"
         >
           <Text as="strong" size="xs">
@@ -295,13 +297,13 @@ export default function DawExample() {
             Chain active
           </Text>
         </View>
-        <View layout="grid" columns={4} gap="xs" padding={false}>
+        <View layout="grid" columns={4} gap="xs" padding="none">
           {effects.map((effect) => (
             <View
               key={effect.name}
               border="border"
               depth={1}
-              padding={true}
+              padding="md"
               size="2xs"
             >
               <Text as="strong" size="2xs">
@@ -314,8 +316,9 @@ export default function DawExample() {
           ))}
         </View>
       </View>
-      <View depth={0} padding={false} border="border" emphasis="tertiary">
+      <View depth={0} padding="none" border="border" emphasis="tertiary">
         <View
+          padding="md"
           aria-label="DAW status"
           className="example-centered-bar"
           size="sm"
@@ -329,7 +332,7 @@ export default function DawExample() {
             orientation="horizontal"
             align="center"
             width="auto"
-            padding={false}
+            padding="none"
             gap="none"
           >
             <View
@@ -337,7 +340,7 @@ export default function DawExample() {
               orientation="horizontal"
               align="center"
               gap="xl"
-              padding={false}
+              padding="none"
               width="auto"
               className="daw-status-bar-cluster"
             >
@@ -352,7 +355,7 @@ export default function DawExample() {
             orientation="horizontal"
             align="center"
             width="auto"
-            padding={false}
+            padding="none"
             gap="none"
           >
             <Stat size="sm" label="CPU" value="18" unit="%" />
@@ -361,7 +364,7 @@ export default function DawExample() {
             orientation="horizontal"
             align="center"
             width="auto"
-            padding={false}
+            padding="none"
             gap="none"
           >
             <Stat size="sm" label="Autosaved" value="10:42" />

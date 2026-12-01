@@ -2,7 +2,7 @@ import { Button, AlertDialog, View } from "density-ui/react";
 
 export default function AlertDialogSizeExample() {
   return (
-    <View align="center" gap="md" orientation="horizontal" padding={false} wrap>
+    <View align="center" gap="md" orientation="horizontal" padding="none" wrap>
       <AlertDialog
         trigger={<Button type="button">2xs</Button>}
         size="2xs"

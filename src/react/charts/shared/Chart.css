@@ -11,10 +11,11 @@
 }
 .dn-base-ui-chart {
   padding: calc(
-    var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor)
+    var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor) *
+      var(--dn-padding-scale)
   );
 }
-.dn-base-ui-chart[data-dn-padding="false"] {
+.dn-base-ui-chart[data-dn-chart-spark] {
   padding: 0;
 }
 .dn-base-ui-chart-svg {

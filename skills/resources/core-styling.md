@@ -16,7 +16,7 @@ Use `data-dn-border="border"` for a layout-neutral outline or `data-dn-border="n
 
 Set `data-dn-flex="fill"` on a flex item to grow and shrink from a zero basis, or `data-dn-flex="grow"` to start from its automatic flex basis. A direct Density flex parent removes the main-axis minimum for either value. Use `data-dn-flex="fixed"` to keep the automatic flex basis without growing or shrinking.
 
-On a Density layout, use `data-dn-padding="sm"` for 0.5rem, `"md"` for 0.75rem, or `"lg"` for 1rem. Set `data-dn-padding="false"` to remove the inset. Omit the attribute for size- and theme-derived padding.
+Use `data-dn-padding="none"`, `"sm"`, `"md"`, or `"lg"` to select 0, 0.75, 1, or 1.5 times each component’s size- and theme-derived inset. Padding controls the component’s own inset; nested React components keep their own local values. React components expose the same values through `padding`: View defaults to `"none"`, while components that normally own padding default to `"md"`. Use explicit `padding="md"` for a normally padded View surface. Size continues to inherit through DOM ancestry.
 
 Use `data-dn-title-pair` on a wrapper with direct `data-dn-title-pair-title` and optional `data-dn-title-pair-subtitle` children. Pairs stack vertically with compact line heights and a one-pixel gap by default. Add `data-dn-orientation="horizontal"` for baseline alignment with a size-aware gap. The title uses the current font size; the subtitle defaults to a smaller, lower-contrast font. Keep semantic elements, text weight, wrapping or truncation, and interactive behavior with the consuming component. React components expose this arrangement as `textOrientation`, separately from collection orientation and field layout.
 

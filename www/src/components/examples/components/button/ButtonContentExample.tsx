@@ -3,7 +3,7 @@ import { Download } from "lucide-react";
 
 export default function ButtonContentExample() {
   return (
-    <View align="center" orientation="horizontal" padding={false} wrap>
+    <View align="center" orientation="horizontal" padding="none" wrap>
       <Button type="button">
         <Download aria-hidden="true" size={16} strokeWidth={1.75} />
         Download report

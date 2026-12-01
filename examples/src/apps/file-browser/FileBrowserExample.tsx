@@ -408,7 +408,7 @@ const columns: DataTableColumn<WorkspaceFile>[] = [
     cell: (file) => (
       <View
         orientation="horizontal"
-        padding={false}
+        padding="none"
         gap="sm"
         align="center"
         width="auto"
@@ -473,7 +473,7 @@ function FileDetails({
     >
       <View
         orientation="horizontal"
-        padding={false}
+        padding="none"
         align="center"
         justify="between"
       >
@@ -482,7 +482,7 @@ function FileDetails({
         </Text>
         <View
           orientation="horizontal"
-          padding={false}
+          padding="none"
           width="auto"
           align="center"
           gap="sm"
@@ -501,11 +501,11 @@ function FileDetails({
           </Button>
         </View>
       </View>
-      <View padding={false} gap="2xl">
+      <View padding="none" gap="2xl">
         <View
           className="file-browser-document-preview"
           flex="fixed"
-          padding={false}
+          padding="none"
         >
           <Canvas
             role="img"
@@ -518,7 +518,7 @@ function FileDetails({
                 className="file-browser-document-sheet"
                 depth={2}
                 flex="fixed"
-                padding={false}
+                padding="none"
               />
             </View>
           </Canvas>
@@ -528,8 +528,8 @@ function FileDetails({
           Download
         </Button>
       </View>
-      <Separator padding="md" />
-      <View padding={false} gap="md">
+      <Separator gap="md" />
+      <View padding="none" gap="md">
         <Text title size="sm">
           File information
         </Text>
@@ -606,7 +606,7 @@ export default function FileBrowserExample() {
       aria-label="File browser example"
       data-file-icon-license={exampleFileIconLicense}
       depth={0}
-      padding={false}
+      padding="none"
       gap="none"
       height="full"
       overflow="hidden"
@@ -627,7 +627,7 @@ export default function FileBrowserExample() {
         <View
           orientation="horizontal"
           align="center"
-          padding={false}
+          padding="none"
           gap="sm"
           width="auto"
         >
@@ -639,7 +639,7 @@ export default function FileBrowserExample() {
 
         <View
           orientation="horizontal"
-          padding={false}
+          padding="none"
           width="auto"
           flex="fixed"
           align="center"
@@ -673,7 +673,7 @@ export default function FileBrowserExample() {
         </View>
         <View
           orientation="horizontal"
-          padding={false}
+          padding="none"
           align="center"
           justify="end"
           gap="sm"
@@ -699,7 +699,7 @@ export default function FileBrowserExample() {
       </View>
       <View
         orientation="horizontal"
-        padding={false}
+        padding="none"
         gap="none"
         flex="fill"
         overflow="hidden"
@@ -722,15 +722,15 @@ export default function FileBrowserExample() {
           gap="xl"
           overflow="hidden"
         >
-          <View padding={false} flex="fixed">
+          <View padding="none" flex="fixed">
             <Button appearance="filled" emphasis="primary" size="lg">
               <Plus size={20} />
               New
             </Button>
           </View>
-          <View flex="fill" padding={false} gap="lg" overflow="hidden">
-            <View flex="fill" padding={false} gap="none" overflow="auto">
-              <View flex="fixed" padding={false} gap="lg">
+          <View flex="fill" padding="none" gap="lg" overflow="hidden">
+            <View flex="fill" padding="none" gap="none" overflow="auto">
+              <View flex="fixed" padding="none" gap="lg">
                 <Navigation
                   aria-label="Workspace navigation"
                   orientation="vertical"
@@ -853,7 +853,7 @@ export default function FileBrowserExample() {
                 />
               </View>
             </View>
-            <View padding={false} gap="sm" flex="fixed">
+            <View padding="none" gap="sm" flex="fixed">
               <Text size="sm" emphasis="secondary">
                 Storage
               </Text>
@@ -875,7 +875,7 @@ export default function FileBrowserExample() {
         />
         <View
           orientation="horizontal"
-          padding={false}
+          padding="none"
           gap="none"
           flex="fill"
           overflow="hidden"
@@ -883,7 +883,7 @@ export default function FileBrowserExample() {
           <View
             role="main"
             aria-label="Workspace files"
-            padding={false}
+            padding="none"
             gap="none"
             flex="fill"
             overflow="hidden"
@@ -934,7 +934,7 @@ export default function FileBrowserExample() {
               <View
                 aria-label="File view controls"
                 orientation="horizontal"
-                padding={false}
+                padding="none"
                 width="auto"
                 align="center"
                 gap="3xl"
@@ -1057,7 +1057,7 @@ export default function FileBrowserExample() {
               isRowActive={(file) => file.id === activeFile.id}
               pagination="never"
               size="sm"
-              cellPadding="sm"
+              padding="sm"
               hover
               emptyState={{
                 title: "No files found",

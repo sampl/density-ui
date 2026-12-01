@@ -87,7 +87,7 @@ function ElectoralCount({
       className="election-count"
       role="group"
       aria-label="Called electoral votes"
-      padding={false}
+      padding="none"
       gap="sm"
     >
       <View
@@ -95,14 +95,14 @@ function ElectoralCount({
         className="election-count-header"
         layout="grid"
         align="center"
-        padding={false}
+        padding="none"
         gap="md"
       >
         {parties.map((party) => (
           <View
             key={party}
             className={`election-candidate-name ${party}`}
-            padding={false}
+            padding="none"
             gap="none"
             align={party === "democratic" ? "start" : "end"}
           >
@@ -122,7 +122,7 @@ function ElectoralCount({
         <View
           className="election-uncalled"
           align="center"
-          padding={false}
+          padding="none"
           gap="none"
         >
           <Text size="xs" emphasis="secondary">
@@ -171,7 +171,7 @@ function ElectoralCount({
         aria-label="Popular vote"
         orientation="horizontal"
         justify="between"
-        padding={false}
+        padding="none"
         gap="sm"
       >
         {parties.map((party) => {
@@ -250,6 +250,7 @@ function StateCard({
 
   return (
     <View
+      padding="md"
       className="election-state-card"
       ref={cardRef}
       id={id}
@@ -264,7 +265,7 @@ function StateCard({
         justify="between"
         align="center"
         orientation="horizontal"
-        padding={false}
+        padding="none"
       >
         <Text as="h3" className="election-editorial" size="2xl">
           {state.name}
@@ -279,7 +280,7 @@ function StateCard({
       <Table
         className="election-state-table"
         size="xs"
-        cellPadding="sm"
+        padding="sm"
         dividers
         columns={columns}
         rows={[
@@ -458,7 +459,7 @@ function ResultsMap({ states }: { states: StateResult[] }) {
     <View
       role="region"
       aria-label="State-by-state results"
-      padding={false}
+      padding="none"
       gap="none"
     >
       <Canvas
@@ -468,7 +469,7 @@ function ResultsMap({ states }: { states: StateResult[] }) {
         depth={0}
         overlays={
           <>
-            <CanvasOverlay position="bottom-right" padding={false}>
+            <CanvasOverlay position="bottom-right" padding="none">
               <Zoom
                 aria-label="Map zoom"
                 emphasis="secondary"
@@ -479,7 +480,7 @@ function ResultsMap({ states }: { states: StateResult[] }) {
                 onZoomOut={() => adjustZoom(-1)}
               />
             </CanvasOverlay>
-            <CanvasOverlay position="top-right" padding={false}>
+            <CanvasOverlay position="top-right" padding="none">
               <Button
                 aria-label="Expand map"
                 title="Expand map"
@@ -608,7 +609,7 @@ const StatePollingTrend = memo(function StatePollingTrend({
       aria-label={`${state.name} synthetic polling trend, Ward margin in percentage points`}
       className="election-polling-trend"
       data={getPollingHistory(state.code)}
-      padding={false}
+      padding="none"
       size="2xs"
       spark
       scrubber
@@ -697,12 +698,12 @@ function AllStatesPanel({ states }: { states: StateResult[] }) {
       aria-label="All states"
       overflow="visible"
       className="election-all-states-panel"
-      padding={false}
+      padding="none"
       gap="none"
     >
       <View
         className="election-panel-heading"
-        padding={false}
+        padding="none"
         orientation="horizontal"
         justify="end"
         align="center"
@@ -754,7 +755,7 @@ function AllStatesPanel({ states }: { states: StateResult[] }) {
                   appearance="ghost"
                   emphasis="primary"
                   size="xs"
-                  padding={false}
+                  padding="none"
                   className="election-state-name"
                   data-state-code={state.code}
                   aria-details={activeCode === state.code ? cardId : undefined}
@@ -806,7 +807,7 @@ function AllStatesPanel({ states }: { states: StateResult[] }) {
                 align="center"
                 justify="end"
                 gap="xs"
-                padding={false}
+                padding="none"
               >
                 <Progress
                   className="election-reporting-bar"
@@ -849,7 +850,7 @@ function Forecast() {
       aria-label="Chance of winning"
       depth={1}
       border="border"
-      padding={false}
+      padding="none"
       gap="none"
     >
       <View
@@ -868,7 +869,7 @@ function Forecast() {
           orientation="horizontal"
           justify="between"
           align="center"
-          padding={false}
+          padding="none"
         >
           {parties.map((party) => (
             <CandidateAvatar key={party} party={party} />
@@ -878,7 +879,7 @@ function Forecast() {
           orientation="horizontal"
           justify="between"
           align="center"
-          padding={false}
+          padding="none"
         >
           <Text size="xs" className="democratic">
             Ward <strong>{chance}%</strong>
@@ -909,7 +910,7 @@ function News() {
     <View
       role="region"
       aria-label="Election desk updates"
-      padding={false}
+      padding="none"
       gap="none"
     >
       <Separator />
@@ -918,13 +919,13 @@ function News() {
         orientation="horizontal"
         align="center"
         justify="between"
-        padding={false}
+        padding="none"
       >
         <Text as="h2" className="election-editorial" size="2xl">
           From the election desk
         </Text>
       </View>
-      <View emphasis="secondary">
+      <View padding="md" emphasis="secondary">
         <Timeline
           role="list"
           size="lg"
@@ -999,6 +1000,7 @@ function NewsSectionPreviews() {
     .filter(({ headline }) => headline)
     .map(({ id, label, headline }) => (
       <View
+        padding="md"
         key={id}
         id={id}
         className="election-section-preview"
@@ -1031,7 +1033,7 @@ function ElectionMasthead() {
         aria-label="The Daily Ledger"
         border="block-end"
         className="example-centered-bar election-masthead election-news-toolbar"
-        padding={false}
+        padding="none"
         layout="grid"
         orientation="horizontal"
         align="center"
@@ -1041,7 +1043,7 @@ function ElectionMasthead() {
           orientation="horizontal"
           align="center"
           width="auto"
-          padding={false}
+          padding="none"
           gap="none"
         >
           <Text className="election-wordmark" size="3xl">
@@ -1052,7 +1054,7 @@ function ElectionMasthead() {
           orientation="horizontal"
           align="center"
           width="auto"
-          padding={false}
+          padding="none"
           gap="none"
         >
           <View
@@ -1062,7 +1064,7 @@ function ElectionMasthead() {
             orientation="horizontal"
             align="center"
             gap="lg"
-            padding={false}
+            padding="none"
           >
             {newsCategories
               .filter(({ overflow }) => !overflow)
@@ -1086,7 +1088,7 @@ function ElectionMasthead() {
                   size="sm"
                   appearance="ghost"
                   emphasis="secondary"
-                  padding={false}
+                  padding="none"
                 >
                   More <ChevronDown size={13} aria-hidden="true" />
                 </Button>
@@ -1098,7 +1100,7 @@ function ElectionMasthead() {
           orientation="horizontal"
           align="center"
           width="auto"
-          padding={false}
+          padding="none"
           gap="none"
         >
           <Dialog
@@ -1123,6 +1125,7 @@ function ElectionMasthead() {
         </View>
       </View>
       <View
+        padding="md"
         role="group"
         aria-label="Election 2028"
         border="block-end"
@@ -1138,7 +1141,7 @@ function ElectionMasthead() {
           orientation="horizontal"
           align="center"
           width="auto"
-          padding={false}
+          padding="none"
           gap="none"
         >
           <Text size="sm" className="election-kicker">
@@ -1149,7 +1152,7 @@ function ElectionMasthead() {
           orientation="horizontal"
           align="center"
           width="auto"
-          padding={false}
+          padding="none"
           gap="none"
         >
           <Tabs
@@ -1159,7 +1162,7 @@ function ElectionMasthead() {
             tabStyle="underline"
             size="lg"
             gap="xs"
-            padding={false}
+            padding="none"
             scrollable
           />
         </View>
@@ -1177,19 +1180,19 @@ export default function ElectionNightExample() {
       className="example-app-root election-app"
       depth={0}
       scroll
-      padding={false}
+      padding="none"
       gap="none"
       role="region"
       aria-label="Election Night"
     >
-      <View className="election-layout" padding={false} gap="none">
+      <View className="election-layout" padding="none" gap="none">
         <ElectionMasthead />
         <View
           className="election-title-row"
           orientation="horizontal"
           align="center"
           wrap
-          padding={false}
+          padding="none"
           gap="3xl"
         >
           <Text
@@ -1218,15 +1221,15 @@ export default function ElectionNightExample() {
         <ElectoralCount totals={totals} />
         <View
           className="election-workspace"
-          padding={false}
+          padding="none"
           layout="grid"
           align="start"
         >
-          <View className="election-main-column" padding={false}>
+          <View className="election-main-column" padding="none">
             <ResultsMap states={states} />
             <News />
           </View>
-          <View className="election-side-column" padding={false}>
+          <View className="election-side-column" padding="none">
             <Forecast />
             <AllStatesPanel states={states} />
           </View>

@@ -3,7 +3,7 @@ import { chartColorExamples } from "../charts/chartExampleData";
 
 export default function MeterRadialColorExample() {
   return (
-    <View orientation="horizontal" wrap gap="xl">
+    <View padding="md" orientation="horizontal" wrap gap="xl">
       {chartColorExamples.map(({ color, label }) => (
         <MeterRadial label={label} color={color} key={color} value={64} />
       ))}

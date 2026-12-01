@@ -2,7 +2,7 @@ import { Text, View } from "density-ui/react";
 
 export default function TextSizeExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <Text size="2xs">2xs text</Text>
       <Text size="xs">xs text</Text>
       <Text size="sm">sm text</Text>

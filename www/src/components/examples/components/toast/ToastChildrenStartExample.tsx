@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 
 export default function ToastChildrenStartExample() {
   return (
-    <View gap="md" padding={false}>
+    <View gap="md" padding="none">
       <Toast title="File uploaded" childrenEnd={<Button>View</Button>} />
       <Toast
         childrenStart={<Check aria-hidden="true" size={16} />}

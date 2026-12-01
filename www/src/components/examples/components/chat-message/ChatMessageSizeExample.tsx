@@ -2,7 +2,7 @@ import { ChatMessage, View } from "density-ui/react";
 
 export default function ChatMessageSizeExample() {
   return (
-    <View>
+    <View padding="md">
       <ChatMessage author="agent" size="sm">
         Small message
       </ChatMessage>

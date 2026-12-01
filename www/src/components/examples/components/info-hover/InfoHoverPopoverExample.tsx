@@ -9,7 +9,7 @@ export default function InfoHoverPopoverExample() {
       title="Retention"
       subtitle="Keep the versions you need."
       popover={
-        <View padding={false}>
+        <View padding="none">
           <Text>Review the documentation for more information.</Text>
           <Button
             nativeButton={false}

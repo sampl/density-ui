@@ -46,7 +46,7 @@ export const Dialog = (props: DialogProps) => {
     dismissable = false,
     emphasis,
     size,
-    padding = true,
+    padding = "md",
     ...rootProps
   } = props;
 
@@ -68,7 +68,7 @@ export const Dialog = (props: DialogProps) => {
         <BaseDialog.Popup
           className="dn-base-ui-dialog-popup dn-overlay-motion dn-overlay-motion-modal"
           data-dn-emphasis={emphasis}
-          data-dn-padding={padding ? undefined : "false"}
+          data-dn-padding={padding}
           data-dn-radius="sm"
           data-dn-shadow="md"
           data-dn-size={size}
@@ -86,6 +86,7 @@ export const Dialog = (props: DialogProps) => {
             />
           ) : null}
           <Heading
+            className="dn-base-ui-dialog-heading"
             title={
               title != null ? (
                 <BaseDialog.Title>{title}</BaseDialog.Title>
@@ -99,7 +100,7 @@ export const Dialog = (props: DialogProps) => {
             childrenStart={childrenStart}
             childrenEnd={childrenEnd}
             emphasis={emphasis}
-            padding={false}
+
             size={size}
           />
           {children}

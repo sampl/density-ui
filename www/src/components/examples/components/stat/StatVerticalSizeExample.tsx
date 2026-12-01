@@ -2,7 +2,7 @@ import { Stat, View } from "density-ui/react";
 
 export default function StatVerticalSizeExample() {
   return (
-    <View>
+    <View padding="md">
       <Stat label="Requests" orientation="vertical" size="2xs" value="128" />
       <Stat label="Requests" orientation="vertical" size="xs" value="128" />
       <Stat label="Requests" orientation="vertical" size="sm" value="128" />

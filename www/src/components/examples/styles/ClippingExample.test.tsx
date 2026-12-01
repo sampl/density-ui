@@ -17,7 +17,9 @@ test("the clipping table has one live example for each strategy", () => {
 
   const table = screen.getByRole("table", { name: "Clipping strategies" });
   expect(table.hasAttribute("data-dn-dividers")).toBe(false);
-  expect(table.getAttribute("data-dn-cell-padding")).toBe("lg");
+  expect(
+    table.closest(".dn-base-ui-table-wrapper")?.getAttribute("data-dn-padding"),
+  ).toBe("lg");
   expect(
     within(table)
       .getAllByRole("columnheader")

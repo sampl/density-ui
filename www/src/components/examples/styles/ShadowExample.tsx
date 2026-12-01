@@ -2,14 +2,8 @@ import { View } from "density-ui/react";
 
 export default function ShadowExample() {
   return (
-    <View border="none" depth={-2}>
-      <View
-        align="start"
-        gap="xl"
-        orientation="horizontal"
-        padding={false}
-        wrap
-      >
+    <View padding="md" border="none" depth={-2}>
+      <View align="start" gap="xl" orientation="horizontal" padding="none" wrap>
         <div
           data-dn-depth="1"
           data-dn-radius="sm"

@@ -243,7 +243,7 @@ function ClimateCard({
       padding="lg"
       gap="sm"
     >
-      <View orientation="horizontal" align="center" padding={false} gap="xs">
+      <View orientation="horizontal" align="center" padding="none" gap="xs">
         <Icon aria-hidden size={16} />
         <Text title>{label}</Text>
       </View>
@@ -278,7 +278,7 @@ function EnergyCard() {
       padding="lg"
       gap="sm"
     >
-      <View orientation="horizontal" align="center" padding={false} gap="xs">
+      <View orientation="horizontal" align="center" padding="none" gap="xs">
         <Zap aria-hidden size={16} />
         <Text title>Energy usage</Text>
       </View>
@@ -316,7 +316,7 @@ function MediaCard() {
         flex="fill"
         orientation="horizontal"
         align="stretch"
-        padding={false}
+        padding="none"
       >
         <img
           className="home-automation-album"
@@ -330,9 +330,9 @@ function MediaCard() {
           orientation="vertical"
           justify="between"
           gap="sm"
-          padding={false}
+          padding="none"
         >
-          <View orientation="vertical" gap="none" padding={false}>
+          <View orientation="vertical" gap="none" padding="none">
             <Text title>Afterglow</Text>
             <Text size="xs" emphasis="secondary">
               Night Signal
@@ -343,15 +343,10 @@ function MediaCard() {
             orientation="horizontal"
             align="center"
             gap="sm"
-            padding={false}
+            padding="none"
             wrap
           >
-            <View
-              width="auto"
-              orientation="horizontal"
-              gap="xs"
-              padding={false}
-            >
+            <View width="auto" orientation="horizontal" gap="xs" padding="none">
               <Button
                 aria-label="Previous track"
                 size="xl"
@@ -379,7 +374,7 @@ function MediaCard() {
               orientation="horizontal"
               align="center"
               gap="xs"
-              padding={false}
+              padding="none"
             >
               <Volume2 aria-hidden="true" size={16} />
               <span id={volumeLabelId} hidden>
@@ -400,7 +395,7 @@ function MediaCard() {
 
 function Weather() {
   return (
-    <View orientation="vertical" gap="sm" padding={false}>
+    <View orientation="vertical" gap="sm" padding="none">
       <Text as="h2" title>
         Weather
       </Text>
@@ -415,7 +410,7 @@ function Weather() {
         padding="lg"
         gap="md"
       >
-        <View orientation="horizontal" align="center" gap="sm" padding={false}>
+        <View orientation="horizontal" align="center" gap="sm" padding="none">
           <CloudSun aria-hidden size={24} />
           <Stat
             value={String(outdoorTemperature.samples.at(-1))}
@@ -430,16 +425,16 @@ function Weather() {
           className="home-automation-forecasts"
           orientation="vertical"
           gap="lg"
-          padding={false}
+          padding="none"
         >
           {weatherForecast.map(
             ({ chart, label, chartLabel, unit, color, samples }) => (
-              <View key={label} orientation="vertical" gap="xs" padding={false}>
+              <View key={label} orientation="vertical" gap="xs" padding="none">
                 <View
                   orientation="horizontal"
                   align="center"
                   justify="between"
-                  padding={false}
+                  padding="none"
                 >
                   <Text size="xs">{label}</Text>
                   <Text size="xs" emphasis="secondary">
@@ -455,7 +450,7 @@ function Weather() {
                       value,
                     }))}
                     color={color}
-                    padding={false}
+                    padding="none"
                     spark
                   />
                 ) : (
@@ -467,7 +462,7 @@ function Weather() {
                       y,
                     }))}
                     color={color}
-                    padding={false}
+                    padding="none"
                     spark
                   />
                 )}
@@ -486,7 +481,7 @@ function FloorPlan() {
       className="home-automation-floor-section"
       orientation="vertical"
       gap="sm"
-      padding={false}
+      padding="none"
     >
       <Text as="h2" title>
         Rooms
@@ -511,8 +506,8 @@ function FloorPlan() {
           </CanvasOverlay>
         }
       >
-        <View className="home-automation-floor-viewport" padding={false}>
-          <View className="home-automation-floor" padding={false}>
+        <View className="home-automation-floor-viewport" padding="none">
+          <View className="home-automation-floor" padding="none">
             <svg
               className="home-automation-floor-drawing"
               viewBox="0 0 320 172"
@@ -543,7 +538,7 @@ function FloorPlan() {
                     justify="center"
                     orientation="horizontal"
                     gap="xs"
-                    padding={false}
+                    padding="none"
                   >
                     {[person, pet].map(
                       (occupant) =>
@@ -580,13 +575,13 @@ export default function HomeAutomationExample() {
       depth={0}
       border="border"
       gap="none"
-      padding={false}
+      padding="none"
     >
       <View
         className="home-automation-workspace"
         layout="grid"
         rows={["fill"]}
-        padding={false}
+        padding="none"
         gap="none"
       >
         <View
@@ -606,9 +601,13 @@ export default function HomeAutomationExample() {
           />
         </View>
 
-        <View scroll padding={false} depth={1}>
-          <View border="none" className="home-automation-dashboard">
-            <View orientation="vertical" gap="sm" padding={false}>
+        <View scroll padding="none" depth={1}>
+          <View
+            padding="md"
+            border="none"
+            className="home-automation-dashboard"
+          >
+            <View orientation="vertical" gap="sm" padding="none">
               <Text as="h2" title>
                 Stats
               </Text>
@@ -616,7 +615,7 @@ export default function HomeAutomationExample() {
                 columns={["fill", "fill", "fill", "fill"]}
                 className="home-automation-monitoring"
                 layout="grid"
-                padding={false}
+                padding="none"
               >
                 {climate.map((reading) => (
                   <ClimateCard key={reading.label} reading={reading} />
@@ -629,10 +628,10 @@ export default function HomeAutomationExample() {
             <View
               className="home-automation-overview"
               layout="grid"
-              padding={false}
+              padding="none"
             >
               <FloorPlan />
-              <View orientation="vertical" gap="sm" padding={false}>
+              <View orientation="vertical" gap="sm" padding="none">
                 <Text as="h2" title>
                   Now playing
                 </Text>
@@ -641,7 +640,7 @@ export default function HomeAutomationExample() {
               <Weather />
             </View>
 
-            <View orientation="vertical" gap="sm" padding={false}>
+            <View orientation="vertical" gap="sm" padding="none">
               <Text as="h2" title>
                 Lights
               </Text>
@@ -649,7 +648,7 @@ export default function HomeAutomationExample() {
                 columns={["fill", "fill", "fill", "fill"]}
                 className="home-automation-lights"
                 layout="grid"
-                padding={false}
+                padding="none"
               >
                 {lights.map(({ name, room, on, icon: Icon }) => (
                   <View
@@ -664,7 +663,7 @@ export default function HomeAutomationExample() {
                       orientation="horizontal"
                       align="center"
                       justify="between"
-                      padding={false}
+                      padding="none"
                     >
                       <Icon
                         aria-hidden
@@ -678,7 +677,7 @@ export default function HomeAutomationExample() {
                         readOnly
                       />
                     </View>
-                    <View orientation="vertical" gap="none" padding={false}>
+                    <View orientation="vertical" gap="none" padding="none">
                       <Text title>{name}</Text>
                       <Text size="xs" emphasis="secondary">
                         {room} · {on ? "On" : "Off"}
@@ -695,11 +694,12 @@ export default function HomeAutomationExample() {
       <View
         depth={0}
         className="home-automation-status-bar"
-        padding={false}
+        padding="none"
         border="border"
         emphasis="tertiary"
       >
         <View
+          padding="md"
           className="home-automation-status-layout"
           layout="grid"
           role="group"
@@ -711,7 +711,7 @@ export default function HomeAutomationExample() {
           <View
             className="home-automation-status-start"
             orientation="horizontal"
-            padding={false}
+            padding="none"
           >
             <Badge color="success" emphasis="secondary" size="xs">
               <Indicator color="success" size="xs" />
@@ -724,7 +724,7 @@ export default function HomeAutomationExample() {
             align="center"
             justify="end"
             gap="xl"
-            padding={false}
+            padding="none"
             wrap
           >
             {systemMetrics.map(({ label, unit, samples }) => (
@@ -734,7 +734,7 @@ export default function HomeAutomationExample() {
                 orientation="horizontal"
                 align="center"
                 gap="xs"
-                padding={false}
+                padding="none"
               >
                 <Text size="xs">
                   {label} {samples.at(-1)}
@@ -745,7 +745,7 @@ export default function HomeAutomationExample() {
                   aria-label={`${label} usage over the last nine minutes`}
                   data={samples.map((y, minute) => ({ x: minute, y }))}
                   color="neutral"
-                  padding={false}
+                  padding="none"
                   spark
                 />
               </View>

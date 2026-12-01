@@ -1,5 +1,10 @@
 .dn-base-ui-info-hover {
   flex: none;
+  width: max-content;
+  height: auto;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
   vertical-align: middle;
 }
 

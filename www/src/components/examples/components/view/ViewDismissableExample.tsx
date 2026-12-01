@@ -2,7 +2,12 @@ import { Close, Skeleton, View } from "density-ui/react";
 
 export default function ViewDismissableExample() {
   return (
-    <View aria-label="Dismissable project summary" border="border" depth={1}>
+    <View
+      padding="md"
+      aria-label="Dismissable project summary"
+      border="border"
+      depth={1}
+    >
       <Close
         appearance="ghost"
         emphasis="primary"

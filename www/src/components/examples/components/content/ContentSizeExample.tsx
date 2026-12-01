@@ -2,7 +2,7 @@ import { Content, Skeleton, View } from "density-ui/react";
 
 export default function ContentSizeExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <Content size="2xs">
         <h3>2xs content</h3>
         <p>The smallest prose scale.</p>

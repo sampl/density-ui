@@ -18,7 +18,7 @@ export default function ComboboxEmphasisExample() {
   };
 
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <Combobox
         value={selectedItems.primary ?? items[0]}
         onValueChange={(item) => updateSelectedItem("primary", item)}

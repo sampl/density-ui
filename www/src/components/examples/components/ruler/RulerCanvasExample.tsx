@@ -7,8 +7,8 @@ export default function RulerCanvasExample() {
   const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
 
   return (
-    <View padding={false} gap="lg">
-      <View orientation="horizontal" padding={false} wrap align="end">
+    <View padding="none" gap="lg">
+      <View orientation="horizontal" padding="none" wrap align="end">
         <NumberInput
           label="Units per pixel"
           value={unitsPerPixel}
@@ -24,15 +24,15 @@ export default function RulerCanvasExample() {
         />
       </View>
       <Text>Move over the document to see its coordinates on both rulers.</Text>
-      <View overflowX="auto" padding={false} depth={-1}>
+      <View overflowX="auto" padding="none" depth={-1}>
         <View
           orientation="horizontal"
           gap="none"
-          padding={false}
+          padding="none"
           width="auto"
           align="start"
         >
-          <View width="auto" gap="none" padding={false}>
+          <View width="auto" gap="none" padding="none">
             <div
               aria-hidden="true"
               style={{ height: "var(--dn-size-current-height)" }}
@@ -51,7 +51,7 @@ export default function RulerCanvasExample() {
               }
             />
           </View>
-          <View width="auto" gap="none" padding={false}>
+          <View width="auto" gap="none" padding="none">
             <Ruler
               length={360}
               unitsPerPixel={unitsPerPixel}

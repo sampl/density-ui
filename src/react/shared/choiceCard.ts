@@ -3,6 +3,7 @@ import type {
   DensityDepth,
   DensityGap,
   DensityOrientation,
+  DensityPadding,
   DensitySize,
 } from "../../core/index";
 import "./choiceCard.css";
@@ -27,6 +28,7 @@ export type ChoiceCardItem = Pick<
   );
 
 export type ChoiceCardsLayoutProps = {
+  padding?: DensityPadding;
   depth?: DensityDepth;
   gap?: DensityGap;
   rows?: number;

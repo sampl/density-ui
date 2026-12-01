@@ -59,7 +59,7 @@ describe("Dialog", () => {
     const dialog = await screen.findByRole("dialog", {
       name: "Edit project",
     });
-    expect(dialog.getAttribute("data-dn-padding")).toBeNull();
+    expect(dialog.getAttribute("data-dn-padding")).toBe("md");
     expect(dialog.getAttribute("data-dn-depth")).toBeNull();
     expect(dialog.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(dialog.getAttribute("data-dn-size")).toBe("lg");
@@ -87,7 +87,7 @@ describe("Dialog", () => {
     const title = screen.getByText("Edit project");
     const description = screen.getByText("Change project settings");
     const heading = title.closest(".dn-base-ui-heading");
-    expect(heading?.getAttribute("data-dn-padding")).toBe("false");
+    expect(heading?.getAttribute("data-dn-padding")).toBe("md");
     expect(heading?.getAttribute("data-dn-emphasis")).toBe("secondary");
     expect(heading?.getAttribute("data-dn-size")).toBe("lg");
     expect(heading?.contains(description)).toBe(true);
@@ -109,7 +109,7 @@ describe("Dialog", () => {
       <Dialog
         trigger={<button type="button">Open flush dialog</button>}
         title="Flush dialog"
-        padding={false}
+        padding="none"
       >
         Flush content
       </Dialog>,
@@ -121,7 +121,7 @@ describe("Dialog", () => {
       (
         await screen.findByRole("dialog", { name: "Flush dialog" })
       ).getAttribute("data-dn-padding"),
-    ).toBe("false");
+    ).toBe("none");
   });
 
   it("renders a controlled dialog without a trigger", async () => {

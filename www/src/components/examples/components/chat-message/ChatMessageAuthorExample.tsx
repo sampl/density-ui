@@ -3,7 +3,7 @@ import { Copy, RefreshCw } from "lucide-react";
 
 export default function ChatMessageAuthorExample() {
   return (
-    <View gap="3xl" padding={false}>
+    <View gap="3xl" padding="none">
       <ChatMessage
         actions={
           <>

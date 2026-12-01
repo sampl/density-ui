@@ -1,7 +1,12 @@
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
-import { setDensityDebugMode, Table, type TableProps } from "../../index";
+import {
+  Button,
+  setDensityDebugMode,
+  Table,
+  type TableProps,
+} from "../../index";
 
 const columns = [
   { key: "name", header: "Name" },
@@ -166,7 +171,11 @@ describe("Table", () => {
         columns={[{ ...columns[0], rowHeader: true }, columns[1]]}
         rows={[
           {
-            name: { content: "Ada Lovelace", color: "warning", padding: false },
+            name: {
+              content: "Ada Lovelace",
+              color: "warning",
+              padding: "none",
+            },
             role: "Engineer",
           },
         ]}
@@ -177,7 +186,7 @@ describe("Table", () => {
     expect(header.tagName).toBe("TH");
     expect(header.getAttribute("scope")).toBe("row");
     expect(header.getAttribute("data-dn-color")).toBe("warning");
-    expect(header.getAttribute("data-dn-padding")).toBe("false");
+    expect(header.getAttribute("data-dn-padding")).toBe("none");
     expect(
       screen.getByRole("columnheader", { name: "Name" }).getAttribute("scope"),
     ).toBe("col");
@@ -320,143 +329,96 @@ describe("Table", () => {
     },
   );
 
-  it("defaults outer padding off and cell padding to md", () => {
+  it("defaults its own wrapper and body cells to normal padding", () => {
     render(<Table columns={columns} rows={rows} />);
-
     const table = screen.getByRole("table");
-    const wrapper = table.closest(".dn-base-ui-table-wrapper") as HTMLElement;
-
-    expect(wrapper.getAttribute("data-dn-padding")).toBe("false");
-    expect(table.getAttribute("data-dn-cell-padding")).toBe("md");
-    expect(table.style.getPropertyValue("--dn-row-padding-scale")).toBe("1");
-    for (const header of screen.getAllByRole("columnheader")) {
-      expect(header.getAttribute("data-dn-padding")).toBeNull();
-    }
+    expect(
+      table
+        .closest(".dn-base-ui-table-wrapper")
+        ?.getAttribute("data-dn-padding"),
+    ).toBe("md");
     for (const cell of screen.getAllByRole("cell")) {
-      expect(cell.getAttribute("data-dn-padding")).toBeNull();
+      expect(cell.getAttribute("data-dn-padding")).toBe("md");
     }
   });
 
-  it.each([
-    ["none", "0"],
-    ["xs", "0.5"],
-    ["sm", "0.75"],
-    ["md", "1"],
-    ["lg", "1.5"],
-    ["xl", "2"],
-  ] as const)(
-    "applies %s cell padding independently of outer padding",
-    (cellPadding, scale) => {
+  it.each(["none", "sm", "md", "lg"] as const)(
+    "applies %s padding for wrapper and cells",
+    (padding) => {
       render(
         <Table
           columns={columns}
           rows={rows}
-          cellPadding={cellPadding}
-          padding
+          padding={padding}
+          size="lg"
+          border="border"
         />,
       );
-
-      const table = screen.getByRole("table");
-      expect(table.getAttribute("data-dn-cell-padding")).toBe(cellPadding);
-      expect(table.style.getPropertyValue("--dn-row-padding-scale")).toBe(
-        scale,
-      );
-      expect(
-        table
-          .closest(".dn-base-ui-table-wrapper")
-          ?.getAttribute("data-dn-padding"),
-      ).toBeNull();
+      const wrapper = screen
+        .getByRole("table")
+        .closest(".dn-base-ui-table-wrapper");
+      expect(wrapper?.getAttribute("data-dn-padding")).toBe(padding);
+      expect(wrapper?.getAttribute("data-dn-size")).toBe("lg");
       expect(
         screen
-          .getAllByRole("columnheader")
-          .every((header) => !header.hasAttribute("data-dn-padding")),
-      ).toBe(true);
+          .getAllByRole("cell", { name: "Engineer" })[0]
+          .getAttribute("data-dn-padding"),
+      ).toBe(padding);
     },
   );
 
-  it("limits cell padding to the inner spacing scale", () => {
-    expectTypeOf<TableProps["cellPadding"]>().toEqualTypeOf<
-      "none" | "xs" | "sm" | "md" | "lg" | "xl" | undefined
-    >();
-  });
-
   it.each(["none", "lg"] as const)(
-    "preserves local flush overrides with %s table padding",
-    (cellPadding) => {
+    "keeps nested controls at their own default with %s table padding",
+    (padding) => {
       render(
         <Table
           columns={columns}
-          rows={[
-            {
-              name: { content: "Ada Lovelace", padding: false },
-              role: { content: "Engineer", padding: true },
-            },
-          ]}
-          cellPadding={cellPadding}
+          padding={padding}
+          rows={[{ name: <Button>Inspect</Button>, role: "Engineer" }]}
         />,
       );
-
       expect(
         screen
-          .getByRole("cell", { name: "Ada Lovelace" })
+          .getByRole("cell", { name: "Inspect" })
           .getAttribute("data-dn-padding"),
-      ).toBe("false");
+      ).toBe(padding);
       expect(
         screen
-          .getByRole("cell", { name: "Engineer" })
-          .hasAttribute("data-dn-padding"),
-      ).toBe(false);
-      expect(
-        screen.getByRole("table").getAttribute("data-dn-cell-padding"),
-      ).toBe(cellPadding);
+          .getByRole("button", { name: "Inspect" })
+          .getAttribute("data-dn-padding"),
+      ).toBe("md");
     },
   );
 
-  it("supports independently padded body cell descriptors alongside legacy cells", () => {
+  it("limits padding to the shared four-value scale", () => {
+    expectTypeOf<TableProps["padding"]>().toEqualTypeOf<
+      "none" | "sm" | "md" | "lg" | undefined
+    >();
+  });
+
+  it("allows individual cells to override the table padding", () => {
     render(
       <Table
         columns={columns}
-        padding
+        padding="lg"
         rows={[
           {
-            name: { content: "Ada Lovelace", padding: false },
-            role: "Engineer",
+            name: { content: "Ada Lovelace", padding: "none" },
+            role: { content: "Engineer", padding: "md" },
           },
         ]}
       />,
     );
-
-    const table = screen.getByRole("table");
-    const wrapper = table.closest(".dn-base-ui-table-wrapper") as HTMLElement;
-
-    expect(wrapper.getAttribute("data-dn-padding")).toBeNull();
     expect(
       screen
         .getByRole("cell", { name: "Ada Lovelace" })
         .getAttribute("data-dn-padding"),
-    ).toBe("false");
+    ).toBe("none");
     expect(
       screen
         .getByRole("cell", { name: "Engineer" })
         .getAttribute("data-dn-padding"),
-    ).toBeNull();
-  });
-
-  it.each([true, false] as const)("renders %s cell padding", (padding) => {
-    render(
-      <Table
-        columns={columns}
-        rows={[
-          { name: { content: "Ada Lovelace", padding }, role: "Engineer" },
-        ]}
-      />,
-    );
-
-    expect(
-      screen
-        .getByRole("cell", { name: "Ada Lovelace" })
-        .getAttribute("data-dn-padding"),
-    ).toBe(padding ? null : "false");
+    ).toBe("md");
   });
 
   it("keeps React element cells distinct from cell descriptors", () => {
@@ -522,11 +484,37 @@ describe("Table", () => {
     );
 
     expect(tableStyles).toMatch(
-      /\.dn-base-ui-table-wrapper\s*\{[^}]*padding:\s*calc\(\s*var\(--dn-size-current-height\) \* 0\.25 \* var\(--dn-padding-factor\)\s*\);/s,
+      /\.dn-base-ui-table-wrapper\s*\{[^}]*padding:\s*calc\(\s*var\(--dn-size-current-height\) \* 0\.25 \* var\(--dn-padding-factor\) \*\s*var\(--dn-padding-scale\)\s*\);/s,
     );
     expect(tableStyles).toMatch(
-      /\.dn-base-ui-table :is\(th, td\)\s*\{[^}]*padding:\s*calc\(\s*var\(--dn-size-current-height\) \* 0\.125 \* var\(--dn-padding-factor\) \*\s*var\(--dn-row-padding-scale\)/s,
+      /\.dn-base-ui-table :is\(th, td\)\s*\{[^}]*padding:\s*calc\(\s*var\(--dn-size-current-height\) \* 0\.125 \* var\(--dn-padding-factor\) \*\s*var\(--dn-padding-scale\)/s,
     );
+  });
+
+  it("removes only outer inset when borderless without resetting the cell scale", () => {
+    const style = document.createElement("style");
+    style.textContent = readFileSync(
+      "src/react/components/Table/Table.css",
+      "utf8",
+    );
+    document.head.append(style);
+    try {
+      const { rerender } = render(
+        <Table columns={columns} rows={rows} padding="lg" />,
+      );
+      const wrapper = screen
+        .getByRole("table")
+        .closest<HTMLElement>(".dn-base-ui-table-wrapper")!;
+      expect(getComputedStyle(wrapper).padding).toBe("0px");
+      expect(wrapper.getAttribute("data-dn-padding")).toBe("lg");
+      expect(wrapper.style.getPropertyValue("--dn-padding-scale")).toBe("");
+      rerender(
+        <Table columns={columns} rows={rows} padding="lg" border="border" />,
+      );
+      expect(getComputedStyle(wrapper).padding).not.toBe("0px");
+    } finally {
+      style.remove();
+    }
   });
 
   it("uses a single two-axis viewport for native headers and body rows", () => {

@@ -9,6 +9,8 @@
 
 .dn-base-ui-dialog-popup.dn-base-ui-command-popup {
   display: grid;
+  /* Search and result rows own the inset, so the popup adds no second layer. */
+  padding: 0;
   gap: var(--dn-layout-gap);
   width: min(36rem, calc(100vw - 2rem));
   max-height: min(32rem, calc(80vh - 1rem));
@@ -33,8 +35,14 @@
 .dn-base-ui-command-input {
   width: 100%;
   min-height: var(--dn-size-current-height);
-  padding: calc(var(--dn-size-current-height) * 0.1875)
-    calc(var(--dn-size-current-height) * 0.25);
+  padding-block: calc(
+    var(--dn-size-current-height) * 0.1875 * var(--dn-padding-factor) *
+      var(--dn-padding-scale)
+  );
+  padding-inline: calc(
+    var(--dn-size-current-height) * 0.3125 * var(--dn-padding-factor) *
+      var(--dn-padding-scale)
+  );
   font-family: var(--dn-font-family);
   font-size: var(--dn-size-current-font);
   line-height: var(--dn-size-current-line);
@@ -69,7 +77,11 @@
 }
 
 .dn-base-ui-command-group-label {
-  padding-inline: calc(var(--dn-size-current-height) * 0.3125);
+  /* Match the search and rows, including their layout border. */
+  padding-inline: calc(
+    1px + var(--dn-size-current-height) * 0.3125 * var(--dn-padding-factor) *
+      var(--dn-padding-scale)
+  );
   color: var(--dn-color-text-secondary);
   font-size: var(--dn-size-step-down-font);
   line-height: var(--dn-size-step-down-line);

@@ -13,7 +13,7 @@ export default function BarChartAnimateExample() {
   const [animationKey, setAnimationKey] = useState(0);
 
   return (
-    <View align="start" gap="3xl">
+    <View padding="md" align="start" gap="3xl">
       <BarChart
         key={animationKey}
         animate

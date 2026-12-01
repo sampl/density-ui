@@ -6,7 +6,7 @@ export default function TextareaFieldOrientationExample() {
   const [horizontalValue, setHorizontalValue] = useState("");
 
   return (
-    <View gap="lg">
+    <View padding="md" gap="lg">
       <Textarea
         value={verticalValue}
         onChange={(event) => {

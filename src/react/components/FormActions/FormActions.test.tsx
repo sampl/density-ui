@@ -5,7 +5,9 @@ import { Button, FormActions } from "../../index";
 
 beforeAll(() => {
   const style = document.createElement("style");
-  style.textContent = readFileSync("src/core/styles/layout.css", "utf8");
+  style.textContent =
+    readFileSync("src/core/styles/layout.css", "utf8") +
+    readFileSync("src/react/components/FormActions/FormActions.css", "utf8");
   document.head.append(style);
 });
 

@@ -5,9 +5,9 @@ export default function CheckboxCardsSubtitleExample() {
   const [value, setValue] = useState(["email"]);
 
   return (
-    <View gap="lg" padding={false}>
+    <View gap="lg" padding="none">
       {(["vertical", "horizontal"] as const).map((textOrientation) => (
-        <View key={textOrientation} gap="xs" padding={false}>
+        <View key={textOrientation} gap="xs" padding="none">
           <Text title>
             {textOrientation === "vertical" ? "Vertical" : "Horizontal"}
           </Text>

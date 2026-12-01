@@ -54,7 +54,7 @@ describe("ContextMenu", () => {
     fireEvent.contextMenu(trigger);
 
     const menu = await screen.findByRole("menu");
-    expect(menu.getAttribute("data-dn-padding")).toBeNull();
+    expect(menu.getAttribute("data-dn-padding")).toBe("md");
 
     const rename = screen.getByRole("menuitem", { name: "Rename" });
     expect(rename.classList.contains("dn-base-ui-list-item")).toBe(true);

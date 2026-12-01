@@ -24,7 +24,7 @@ function InteractiveTreeSizeExample({ size }: { size: TreeRowSize }) {
 
 export default function TreeSizeExample() {
   return (
-    <View>
+    <View padding="md">
       <InteractiveTreeSizeExample size="2xs" />
       <InteractiveTreeSizeExample size="xs" />
       <InteractiveTreeSizeExample size="sm" />

@@ -8,7 +8,7 @@ const items = [
 
 export default function ContextMenuDepthExample() {
   return (
-    <View align="center" gap="md" orientation="horizontal" padding={false} wrap>
+    <View align="center" gap="md" orientation="horizontal" padding="none" wrap>
       <ContextMenu
         trigger={<ContextMenuExampleTarget />}
         items={items}

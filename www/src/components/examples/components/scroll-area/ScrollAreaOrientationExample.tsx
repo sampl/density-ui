@@ -2,14 +2,14 @@ import { ScrollArea, Separator, Skeleton, View } from "density-ui/react";
 
 export default function ScrollAreaOrientationExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <ScrollArea
         orientation="vertical"
         showFades
         fadeDepth={0}
         style={{ height: 72, width: "100%" }}
       >
-        <View padding={false} style={{ minWidth: "28rem" }}>
+        <View padding="none" style={{ minWidth: "28rem" }}>
           <Skeleton style={{ width: "100%" }} />
           <Skeleton style={{ width: "80%" }} />
           <Skeleton style={{ width: "90%" }} />
@@ -23,7 +23,7 @@ export default function ScrollAreaOrientationExample() {
         fadeDepth={0}
         style={{ width: "100%" }}
       >
-        <View padding={false} style={{ minWidth: "28rem" }}>
+        <View padding="none" style={{ minWidth: "28rem" }}>
           <Skeleton style={{ width: "200%" }} />
           <Skeleton style={{ width: "180%" }} />
           <Skeleton style={{ width: "190%" }} />
@@ -37,7 +37,7 @@ export default function ScrollAreaOrientationExample() {
         fadeDepth={0}
         style={{ height: 72, width: "100%" }}
       >
-        <View padding={false} style={{ minWidth: "28rem" }}>
+        <View padding="none" style={{ minWidth: "28rem" }}>
           <Skeleton style={{ width: "200%" }} />
           <Skeleton style={{ width: "180%" }} />
           <Skeleton style={{ width: "190%" }} />

@@ -2,7 +2,7 @@ import { Close, View } from "density-ui/react";
 
 export default function CloseAppearanceExample() {
   return (
-    <View gap="sm" orientation="horizontal" padding={false} wrap>
+    <View gap="sm" orientation="horizontal" padding="none" wrap>
       <Close
         appearance="filled"
         emphasis="primary"

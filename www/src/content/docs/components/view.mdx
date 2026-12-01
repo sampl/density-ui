@@ -140,7 +140,7 @@ Set the primary flex direction or grid auto-flow direction.
 
 ## Padding
 
-View uses size- and theme-derived padding by default. Set `padding={false}` to make that View flush without changing descendant padding. Use `padding="sm"` for 0.5rem, `"md"` for 0.75rem, or `"lg"` for 1rem on every side. A CSS class or inline style can override the padding.
+View accepts `padding="none"`, `"sm"`, `"md"`, or `"lg"` and defaults to `"none"`. Padding affects only the View’s own inset. It scales with size and the theme padding factor without changing typography, gaps, or descendant components. Use `"md"` for the normal size-derived inset.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ViewPaddingExample client:load />

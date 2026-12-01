@@ -9,10 +9,12 @@
   max-width: 100%;
   min-width: 24rem;
   padding-block: calc(
-    var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor)
+    var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor) *
+      var(--dn-padding-scale)
   );
   padding-inline: calc(
-    var(--dn-size-current-height) * 0.5 * var(--dn-padding-factor)
+    var(--dn-size-current-height) * 0.5 * var(--dn-padding-factor) *
+      var(--dn-padding-scale)
   );
   position: relative;
 }

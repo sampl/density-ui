@@ -5,7 +5,7 @@ import { activityCells } from "./heatmap/HeatmapExample";
 
 export default function DataVisualizationExample() {
   return (
-    <View align="stretch" gap="lg" padding={false}>
+    <View align="stretch" gap="lg" padding="none">
       <AreaChart
         aria-label="Complex data series"
         color="chart-2"

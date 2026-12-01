@@ -103,22 +103,7 @@
 
 :where([data-dn-layout]) {
   padding: calc(
-    var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor)
+    var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor) *
+      var(--dn-padding-scale)
   );
-}
-
-:where([data-dn-layout][data-dn-padding="false"]) {
-  padding: 0;
-}
-
-:where([data-dn-layout][data-dn-padding="sm"]) {
-  padding: 0.5rem;
-}
-
-:where([data-dn-layout][data-dn-padding="md"]) {
-  padding: 0.75rem;
-}
-
-:where([data-dn-layout][data-dn-padding="lg"]) {
-  padding: 1rem;
 }

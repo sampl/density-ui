@@ -5,17 +5,18 @@ export default function ViewScrollExample() {
   const [scroll, setScroll] = useState(false);
 
   return (
-    <View>
+    <View padding="md">
       <Switch checked={scroll} onCheckedChange={setScroll}>
         Scroll
       </Switch>
       <View
+        padding="md"
         depth={0}
         border="border"
         scroll={scroll}
         style={{ height: "10rem", overflow: "hidden" }}
       >
-        <View>
+        <View padding="md">
           <Skeleton style={{ width: "100%" }} />
           <Skeleton style={{ width: "80%" }} />
           <Skeleton style={{ width: "90%" }} />

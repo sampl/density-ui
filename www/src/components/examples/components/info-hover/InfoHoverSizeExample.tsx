@@ -2,7 +2,7 @@ import { InfoHover, View } from "density-ui/react";
 
 export default function InfoHoverSizeExample() {
   return (
-    <View orientation="horizontal" align="center">
+    <View padding="md" orientation="horizontal" align="center">
       <InfoHover size="2xs" tooltip="Extra extra small" />
       <InfoHover size="xs" tooltip="Extra small" />
       <InfoHover size="sm" tooltip="Small" />

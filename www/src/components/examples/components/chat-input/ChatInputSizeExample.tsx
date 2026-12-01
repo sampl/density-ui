@@ -2,7 +2,7 @@ import { ChatInput, View } from "density-ui/react";
 
 export default function ChatInputSizeExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <ChatInput aria-label="2xs composer" size="2xs" placeholder="2xs" />
       <ChatInput aria-label="xs composer" size="xs" placeholder="xs" />
       <ChatInput aria-label="Small composer" size="sm" placeholder="Small" />

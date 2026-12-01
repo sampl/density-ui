@@ -36,7 +36,7 @@ describe("ChatMessage", () => {
   });
 
   it.each(["sm", "md"] as const)(
-    "applies the same default user padding at %s size",
+    "uses local normal padding without overriding the %s size scope",
     (size) => {
       render(
         <>
@@ -64,14 +64,13 @@ describe("ChatMessage", () => {
       expect(userMessage?.getAttribute("data-dn-author")).toBe("user");
       expect(userMessage?.getAttribute("data-dn-size")).toBe(size);
       expect(userBubble?.getAttribute("data-dn-padding")).toBeNull();
-      expect(userBubble?.style.padding).toBe(
-        "calc(0.5rem * var(--dn-padding-factor)) calc(0.75rem * var(--dn-padding-factor))",
-      );
+      expect(userBubble?.style.padding).toBe("");
+      expect(userMessage?.getAttribute("data-dn-padding")).toBe("md");
       expect(userMessage?.style.marginLeft).toBe("auto");
     },
   );
 
-  it.each([true, false])(
+  it.each(["md", "none"] as const)(
     "rounds only filled user bubbles when padding is %s",
     (padding) => {
       render(
@@ -199,31 +198,23 @@ describe("ChatMessage", () => {
     expect(message?.style.lineHeight).toBe("");
   });
 
-  it("supports boolean padding on user bubbles", () => {
-    render(
-      <>
-        {[true, false].map((padding) => (
-          <ChatMessage key={String(padding)} author="user" padding={padding}>
-            {String(padding)} user reply
-          </ChatMessage>
-        ))}
-      </>,
-    );
-
-    for (const padding of [true, false]) {
-      const userBubble = screen
-        .getByText(`${String(padding)} user reply`)
-        .closest<HTMLElement>(".dn-base-ui-chat-message-bubble");
-      expect(userBubble?.getAttribute("data-dn-padding")).toBe(
-        padding ? null : "false",
+  it.each(["none", "sm", "md", "lg"] as const)(
+    "uses %s local padding",
+    (padding) => {
+      render(
+        <ChatMessage author="user" padding={padding}>
+          User reply
+        </ChatMessage>,
       );
-      expect(userBubble?.style.padding).toBe(
-        padding
-          ? "calc(0.5rem * var(--dn-padding-factor)) calc(0.75rem * var(--dn-padding-factor))"
-          : "0px",
-      );
-    }
-  });
+      const message = screen.getByText("User reply").closest("article");
+      expect(message?.getAttribute("data-dn-padding")).toBe(padding);
+      expect(
+        message
+          ?.querySelector(".dn-base-ui-chat-message-bubble")
+          ?.hasAttribute("data-dn-padding"),
+      ).toBe(false);
+    },
+  );
 
   it("renders optional time and actions underneath message content", () => {
     render(

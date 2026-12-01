@@ -5,7 +5,7 @@ export default function FieldControlAlignExample() {
   const [emailNotifications, setEmailNotifications] = useState(true);
 
   return (
-    <View gap="xl" padding={false}>
+    <View gap="xl" padding="none">
       <Field
         label="Email notifications"
         hint="Get important workspace updates."

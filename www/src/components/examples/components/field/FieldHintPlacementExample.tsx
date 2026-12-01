@@ -2,7 +2,7 @@ import { Field, Skeleton, View } from "density-ui/react";
 
 export default function FieldHintPlacementExample() {
   return (
-    <View gap="xl" padding={false}>
+    <View gap="xl" padding="none">
       <Field
         label="Workspace name"
         hint="Shown to everyone in your workspace."

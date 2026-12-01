@@ -4,7 +4,7 @@ export default function MapMarkerExample() {
   return (
     <View
       depth={-1}
-      padding={false}
+      padding="none"
       style={{ position: "relative", width: "100%", minHeight: "5rem" }}
     >
       <MapMarker

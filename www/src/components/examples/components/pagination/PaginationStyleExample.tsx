@@ -4,7 +4,7 @@ import { Pagination, Text, View } from "density-ui/react";
 export default function PaginationStyleExample() {
   const [page, setPage] = useState(5);
   return (
-    <View>
+    <View padding="md">
       <Text>Text label</Text>
       <Pagination
         onPageChange={setPage}

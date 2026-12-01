@@ -72,7 +72,7 @@ export function ComponentPreview({ id }: { id: string }) {
   const variants = getComponentPreviewVariantRows(id);
 
   return (
-    <View gap="lg" padding={false}>
+    <View gap="lg" padding="none">
       {variants.map((variant, index) => {
         const isButtonColorMatrix =
           id === "button" && variant.label === "color";
@@ -108,7 +108,7 @@ export function ComponentPreview({ id }: { id: string }) {
             data-gallery-variant=""
             gap="sm"
             key={variant.label}
-            padding={false}
+            padding="none"
           >
             {index > 0 ? <Separator /> : null}
             <Text
@@ -144,7 +144,7 @@ export function ComponentPreview({ id }: { id: string }) {
               gap="lg"
               layout={isButtonColorMatrix ? "grid" : "flex"}
               orientation={isButtonColorMatrix ? undefined : "horizontal"}
-              padding={false}
+              padding="none"
               role={isHoverVisibility ? "group" : undefined}
               style={
                 isButtonColorMatrix
@@ -161,7 +161,7 @@ export function ComponentPreview({ id }: { id: string }) {
                 <View
                   gap="xs"
                   key={value.label}
-                  padding={false}
+                  padding="none"
                   style={
                     ["date-picker", "time-picker", "color-picker"].includes(
                       id,
@@ -444,7 +444,7 @@ function SeparatorPreviewFixture({
       orientation={vertical ? "horizontal" : "vertical"}
       align="stretch"
       gap="xs"
-      padding={false}
+      padding="none"
       style={{ width: "8rem" }}
     >
       <Skeleton style={skeletonStyle} />
@@ -468,10 +468,11 @@ function ResizeRailPreviewFixture({
       orientation={horizontal ? "vertical" : "horizontal"}
       align="stretch"
       gap="none"
-      padding={false}
+      padding="none"
       style={{ height: "10rem", width: "18rem", maxWidth: "100%" }}
     >
       <View
+        padding="md"
         border="none"
         depth={-1}
         style={{ flex: "1 1 0", minWidth: 0, minHeight: 0 }}
@@ -480,6 +481,7 @@ function ResizeRailPreviewFixture({
       </View>
       {children}
       <View
+        padding="md"
         border="none"
         depth={1}
         style={{ flex: "1 1 0", minWidth: 0, minHeight: 0 }}

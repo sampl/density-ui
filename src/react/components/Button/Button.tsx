@@ -54,7 +54,7 @@ export const Button = React.forwardRef<
     "aria-busy": ariaBusy,
     radius = "sm",
     square = false,
-    padding = true,
+    padding = "md",
     hoverVisibility = "always",
     style,
     className,
@@ -62,24 +62,6 @@ export const Button = React.forwardRef<
     nativeButton = true,
     ...buttonProps
   } = props;
-
-  const shapeStyle: React.CSSProperties = {
-    ...(square
-      ? {
-          aspectRatio: "1 / 1",
-          padding: 0,
-          width: padding ? "var(--dn-size-current-height)" : "max-content",
-        }
-      : null),
-  };
-  // Let unpadded squares fit the actual icon, avatar, or working spinner.
-  const unpaddedHeight: React.CSSProperties =
-    square && !padding ? { height: "auto" } : {};
-  const buttonStyle: ButtonProps["style"] = square
-    ? typeof style === "function"
-      ? (state) => ({ ...unpaddedHeight, ...style(state), ...shapeStyle })
-      : { ...unpaddedHeight, ...style, ...shapeStyle }
-    : style;
 
   return (
     <BaseButton
@@ -91,14 +73,14 @@ export const Button = React.forwardRef<
       data-dn-clickable=""
       data-dn-radius={radius}
       data-dn-size={size}
-      data-dn-padding={padding ? undefined : "false"}
+      data-dn-padding={padding}
       data-dn-button-square={square ? "" : undefined}
       data-selected={selected ? "" : undefined}
       data-dn-reveal-target={
         hoverVisibility === "always" ? undefined : hoverVisibility
       }
       nativeButton={nativeButton}
-      style={buttonStyle}
+      style={style}
       type={nativeButton ? (type ?? "button") : type}
       {...buttonProps}
       disabled={disabled || working}

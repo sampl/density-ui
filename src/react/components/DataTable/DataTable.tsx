@@ -10,7 +10,6 @@ import {
 import type { DensityColor } from "../../../core/index";
 import type { TableProps } from "../Table/Table";
 import { getTableRowInteractionProps } from "../Table/tableRowInteractions";
-import { getRowPaddingStyle } from "../../shared/rowPadding";
 import { Button } from "../Button/Button";
 import { Checkbox } from "../Checkbox/Checkbox";
 import { Pagination } from "../Pagination/Pagination";
@@ -85,8 +84,7 @@ export function DataTable<T>({
   error,
   size,
   emphasis,
-  padding = false,
-  cellPadding = "md",
+  padding = "md",
   dividers = true,
   zebra = false,
   hover = false,
@@ -217,7 +215,8 @@ export function DataTable<T>({
     sortedRows.length,
     columns,
     size,
-    cellPadding,
+    padding,
+    border,
     loading,
     error,
     scroll,
@@ -239,8 +238,6 @@ export function DataTable<T>({
         data-dn-dividers={dividers && !loading ? "" : undefined}
         data-dn-zebra={zebra ? "" : undefined}
         data-dn-row-hover={hover || onRowClick ? "" : undefined}
-        data-dn-cell-padding={cellPadding}
-        style={getRowPaddingStyle(cellPadding)}
       >
         <thead>
           <tr>
@@ -303,6 +300,7 @@ export function DataTable<T>({
                 >
                   {instance.getCanSort() ? (
                     <Button
+                      padding={padding}
                       appearance="ghost"
                       emphasis="secondary"
                       radius="none"
@@ -452,7 +450,7 @@ export function DataTable<T>({
         .filter(Boolean)
         .join(" ")}
       data-dn-border={border}
-      data-dn-padding={padding ? undefined : "false"}
+      data-dn-padding={padding}
       data-dn-radius="sm"
       data-dn-size={size}
       data-dn-table-scroll={scroll ? undefined : "false"}

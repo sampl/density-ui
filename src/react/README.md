@@ -44,6 +44,7 @@
 - Reduced motion and immediate transitions are instant.
 - Filtering an open popup does not replay its entry.
 - React exposes single-component APIs with controlled interactive state, data-driven collection items, and explicit overlay triggers.
+- Padding is local to each component: none, sm, md, and lg scale size- and theme-derived insets by 0, 0.75, 1, and 1.5. View defaults to none; padded components default to md. Parent padding does not change descendant components.
 - Keep compound Base UI parts private.
 - InfoHover owns a circled information trigger: brief tooltips open on hover or focus; rich popovers open on activation.
 - Other overlays retain explicit caller-owned triggers.
@@ -85,7 +86,7 @@
 - It defaults to a dotted surface at depth `-1` and also supports grid and plain backgrounds.
 - Canvas stacks overlays that share an anchor, keeping each overlay's own surface and padding.
 - CanvasOverlay anchors controls above the scene with a solid, frosted, or transparent surface.
-- Overlays fit flush around their contents by default and can opt into padding.
+- CanvasOverlay defaults to md padding; use `padding="none"` for a flush overlay.
 - Zoom groups plus and minus vertically, with an optional slider and independent disabled states.
 - Its slider keeps a uniform rail without an active fill.
 - The caller owns the zoom level and can place the control in CanvasOverlay.
@@ -177,6 +178,10 @@
 ## TODO
 
 ### Later
+
+Layout:
+
+- Explore an explicit inherited `componentPadding` scope separately from each component's local padding.
 
 Form controls:
 

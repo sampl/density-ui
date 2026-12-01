@@ -23,7 +23,7 @@ function RadiusSlider({
 
 export default function SliderRadiusExample() {
   return (
-    <View>
+    <View padding="md">
       <RadiusSlider radius="none" />
       <RadiusSlider radius="2xs" />
       <RadiusSlider radius="xs" />

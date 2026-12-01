@@ -22,7 +22,7 @@ const selectListItems = [{ title: "select list", value: "select-list" }];
 
 export default function ComponentLibraryDepthExample() {
   return (
-    <View align="start" gap="md" orientation="horizontal" padding={false} wrap>
+    <View align="start" gap="md" orientation="horizontal" padding="none" wrap>
       <Avatar alt="avatar" fallback="AB" />
       <Badge>Badge</Badge>
       <Breadcrumb
@@ -63,7 +63,7 @@ export default function ComponentLibraryDepthExample() {
       <View
         gap="md"
         orientation="horizontal"
-        padding={false}
+        padding="none"
         style={{ flex: "1 1 24rem", width: "auto" }}
       >
         <Input aria-label="input" placeholder="input" />

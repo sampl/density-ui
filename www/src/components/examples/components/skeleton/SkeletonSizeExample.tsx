@@ -2,7 +2,7 @@ import { Skeleton, View } from "density-ui/react";
 
 export default function SkeletonSizeExample() {
   return (
-    <View>
+    <View padding="md">
       <Skeleton size="2xs" style={{ width: "6rem" }} />
       <Skeleton size="xs" style={{ width: "6rem" }} />
       <Skeleton size="sm" style={{ width: "6rem" }} />

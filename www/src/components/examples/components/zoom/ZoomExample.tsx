@@ -13,7 +13,7 @@ export default function ZoomExample({
   const [value, setValue] = useState(50);
 
   return (
-    <View orientation="horizontal" align="center" padding={false} gap="sm">
+    <View orientation="horizontal" align="center" padding="none" gap="sm">
       <Zoom
         appearance={appearance}
         emphasis={emphasis}

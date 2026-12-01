@@ -5,7 +5,7 @@ export default function SwitchFieldOrientationExample() {
   const [horizontalEnabled, setHorizontalEnabled] = useState(true);
 
   return (
-    <View>
+    <View padding="md">
       <Switch
         checked={verticalEnabled}
         fieldOrientation="vertical"

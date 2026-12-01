@@ -125,7 +125,7 @@ describe("ToggleGroup", () => {
     expect(group.classList.contains("custom-group")).toBe(true);
     expect(group.getAttribute("data-dn-layout")).toBe("flex");
     expect(group.getAttribute("data-dn-orientation")).toBe("vertical");
-    expect(group.getAttribute("data-dn-padding")).toBe("false");
+    expect(group.getAttribute("data-dn-padding")).toBe("none");
     expect(group.getAttribute("data-dn-size")).toBe("xs");
     expect(group.getAttribute("data-dn-appearance")).toBe("outline");
     expect(group.style.gap).toBe("");

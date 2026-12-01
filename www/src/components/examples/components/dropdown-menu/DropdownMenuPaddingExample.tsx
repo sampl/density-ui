@@ -4,16 +4,26 @@ const items = [{ id: "open", title: "Open details" }];
 
 export default function DropdownMenuPaddingExample() {
   return (
-    <View orientation="horizontal" wrap>
+    <View padding="md" orientation="horizontal" wrap>
       <DropdownMenu
-        trigger={<Button>No padding</Button>}
+        trigger={<Button>None padding</Button>}
         items={items}
-        padding={false}
+        padding="none"
       />
       <DropdownMenu
-        trigger={<Button>With padding</Button>}
+        trigger={<Button>Small padding</Button>}
         items={items}
-        padding
+        padding="sm"
+      />
+      <DropdownMenu
+        trigger={<Button>Medium padding</Button>}
+        items={items}
+        padding="md"
+      />
+      <DropdownMenu
+        trigger={<Button>Large padding</Button>}
+        items={items}
+        padding="lg"
       />
     </View>
   );

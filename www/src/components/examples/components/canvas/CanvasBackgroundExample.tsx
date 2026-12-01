@@ -2,7 +2,7 @@ import { Canvas, View } from "density-ui/react";
 
 export default function CanvasBackgroundExample() {
   return (
-    <View orientation="horizontal" padding={false} wrap>
+    <View orientation="horizontal" padding="none" wrap>
       <Canvas
         role="img"
         aria-label="Plain background"

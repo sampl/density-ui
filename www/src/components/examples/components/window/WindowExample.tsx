@@ -2,12 +2,12 @@ import { Skeleton, View, Window } from "density-ui/react";
 
 export default function WindowExample() {
   return (
-    <View padding={false} style={{ maxWidth: "34rem" }}>
+    <View padding="none" style={{ maxWidth: "34rem" }}>
       <Window style={{ aspectRatio: "16 / 10" }}>
         <View
           gap="lg"
           layout="grid"
-          padding={false}
+          padding="none"
           style={{ flex: 1, gridTemplateRows: "auto 1fr auto" }}
         >
           <Skeleton style={{ width: "35%" }} />

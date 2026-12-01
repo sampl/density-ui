@@ -2,7 +2,7 @@ import { MeterRadial, View } from "density-ui/react";
 
 export default function MeterRadialSizeExample() {
   return (
-    <View gap="xl" orientation="horizontal" wrap>
+    <View padding="md" gap="xl" orientation="horizontal" wrap>
       <MeterRadial label="2xs" size="2xs" value={64} />
       <MeterRadial label="xs" size="xs" value={64} />
       <MeterRadial label="sm" size="sm" value={64} />

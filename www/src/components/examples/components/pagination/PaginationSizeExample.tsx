@@ -16,7 +16,7 @@ export default function PaginationSizeExample() {
   const [pagesBySize, setPagesBySize] = useState<Record<string, number>>({});
 
   return (
-    <View>
+    <View padding="md">
       {paginationSizes.map((size) => (
         <Pagination
           key={size}

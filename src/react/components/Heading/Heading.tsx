@@ -8,6 +8,7 @@ import type {
 import "./Heading.css";
 
 export type HeadingProps = {
+  className?: string;
   title?: React.ReactNode;
   subtitle?: React.ReactNode;
   textOrientation?: DensityOrientation;
@@ -19,13 +20,14 @@ export type HeadingProps = {
 };
 
 export function Heading({
+  className,
   title,
   subtitle,
   textOrientation = "vertical",
   childrenStart,
   childrenEnd,
   emphasis,
-  padding = true,
+  padding = "md",
   size,
 }: HeadingProps) {
   if (
@@ -39,12 +41,12 @@ export function Heading({
 
   return (
     <div
-      className="dn-base-ui-heading"
+      className={["dn-base-ui-heading", className].filter(Boolean).join(" ")}
       data-dn-layout="flex"
       data-dn-orientation="horizontal"
       data-dn-align="start"
       data-dn-emphasis={emphasis}
-      data-dn-padding={padding ? undefined : "false"}
+      data-dn-padding={padding}
       data-dn-size={size}
     >
       {childrenStart != null ? (

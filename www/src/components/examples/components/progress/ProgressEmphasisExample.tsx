@@ -1,7 +1,7 @@
 import { Progress, View } from "density-ui/react";
 export default function ProgressEmphasisExample() {
   return (
-    <View gap="xl" layout="grid" padding={false} style={{ width: "100%" }}>
+    <View gap="xl" layout="grid" padding="none" style={{ width: "100%" }}>
       <Progress emphasis="primary" label="Primary" value={64} />
       <Progress emphasis="secondary" label="Secondary" value={64} />
       <Progress emphasis="tertiary" label="Tertiary" value={64} />

@@ -18,7 +18,7 @@ export default function ComboboxSizeExample() {
   };
 
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <Combobox
         value={selectedItems["2xs"] ?? items[0]}
         onValueChange={(item) => updateSelectedItem("2xs", item)}

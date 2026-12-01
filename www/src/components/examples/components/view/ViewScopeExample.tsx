@@ -2,9 +2,9 @@ import { Button, Heading, Skeleton, View } from "density-ui/react";
 
 export default function ViewScopeExample() {
   return (
-    <View border="border" depth={0} emphasis="primary" size="lg">
+    <View padding="md" border="border" depth={0} emphasis="primary" size="lg">
       <Heading
-        padding={false}
+        padding="none"
         title={<code>emphasis="primary", size="lg"</code>}
       />
       <Button type="button">Inherited lg primary button</Button>

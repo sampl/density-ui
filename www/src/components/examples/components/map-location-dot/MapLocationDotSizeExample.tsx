@@ -2,7 +2,7 @@ import { MapLocationDot, View } from "density-ui/react";
 
 export default function MapLocationDotSizeExample() {
   return (
-    <View align="center" orientation="horizontal" padding={false} wrap>
+    <View align="center" orientation="horizontal" padding="none" wrap>
       <MapLocationDot size="2xs" />
       <MapLocationDot size="xs" />
       <MapLocationDot size="sm" />

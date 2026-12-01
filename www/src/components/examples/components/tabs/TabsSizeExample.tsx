@@ -17,7 +17,7 @@ function SizeTabs(
 
 export default function TabsSizeExample() {
   return (
-    <View align="stretch" gap="md" padding={false}>
+    <View align="stretch" gap="md" padding="none">
       <SizeTabs items={items} size="2xs" />
       <SizeTabs items={items} size="xs" />
       <SizeTabs items={items} size="sm" />

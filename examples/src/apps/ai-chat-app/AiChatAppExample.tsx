@@ -234,7 +234,7 @@ export default function AiChatAppExample() {
       depth={0}
       border="border"
       gap="none"
-      padding={false}
+      padding="none"
       // eslint-disable-next-line examples/no-raw-styles -- Apply saved chat and notebook widths while both panes keep their minimum sizes.
       style={{
         gridTemplateColumns: exampleWorkspaceColumns(
@@ -252,6 +252,7 @@ export default function AiChatAppExample() {
         className="ai-chat-sidebar"
       >
         <View
+          padding="md"
           aria-label="Chat navigation"
           depth={-1}
           layout="grid"
@@ -262,6 +263,7 @@ export default function AiChatAppExample() {
           className="ai-chat-sidebar-content"
         >
           <View
+            padding="md"
             border="none"
             role="group"
             aria-label="Chat sidebar header"
@@ -285,10 +287,10 @@ export default function AiChatAppExample() {
             border="none"
             scroll
             depth={-1}
-            padding={true}
+            padding="md"
             className="ai-chat-sidebar-navigation"
           >
-            <View gap="xl" padding={false}>
+            <View gap="xl" padding="none">
               {chatFolders.map((folder) => (
                 <List
                   key={folder.title}
@@ -330,7 +332,7 @@ export default function AiChatAppExample() {
             aria-label="Chat sidebar footer"
             depth={-1}
             gap="md"
-            padding={false}
+            padding="none"
           >
             <Separator />
             <List
@@ -360,13 +362,14 @@ export default function AiChatAppExample() {
       <View
         role="main"
         layout="grid"
-        padding={false}
+        padding="none"
         gap="none"
         rows={["auto", "fill"]}
         className="ai-chat-panel"
       >
-        <View border="none" depth={0} padding={false}>
+        <View border="none" depth={0} padding="none">
           <View
+            padding="md"
             aria-label="Chat header"
             size="sm"
             orientation="horizontal"
@@ -376,6 +379,7 @@ export default function AiChatAppExample() {
             gap="xl"
           >
             <View
+              padding="md"
               className="example-bar-group"
               border="none"
               depth={0}
@@ -405,6 +409,7 @@ export default function AiChatAppExample() {
               </Button>
             </View>
             <View
+              padding="md"
               className="example-bar-group"
               border="none"
               depth={0}
@@ -444,14 +449,14 @@ export default function AiChatAppExample() {
           className="ai-chat-body"
           width="auto"
           height="full"
-          padding={false}
+          padding="none"
           gap="none"
         >
           <View
             border="none"
             depth={0}
             scroll
-            padding={false}
+            padding="none"
             scrollAnchor="bottom"
             showReturnToBottom
             height="full"
@@ -499,7 +504,7 @@ export default function AiChatAppExample() {
                       </>
                     ) : undefined
                   }
-                  padding={message.author === "user" ? true : undefined}
+                  padding={message.author === "user" ? "md" : undefined}
                 >
                   {message.text}
                 </ChatMessage>
@@ -531,7 +536,7 @@ export default function AiChatAppExample() {
                     gap="xs"
                     orientation="horizontal"
                     wrap
-                    padding={false}
+                    padding="none"
                   >
                     <Button
                       type="button"
@@ -661,7 +666,7 @@ export default function AiChatAppExample() {
                     align="center"
                     gap="xs"
                     orientation="horizontal"
-                    padding={false}
+                    padding="none"
                   >
                     <Button
                       type="button"
@@ -701,7 +706,7 @@ export default function AiChatAppExample() {
           border="none"
           depth={-1}
           orientation="vertical"
-          padding={false}
+          padding="none"
           height="full"
           className="ai-chat-notebook-panel"
         >
@@ -711,7 +716,7 @@ export default function AiChatAppExample() {
             align="center"
             gap="xs"
             depth={-1}
-            padding={false}
+            padding="none"
           >
             <Tabs
               listProps={{ "aria-label": "Document tabs" }}
@@ -722,7 +727,7 @@ export default function AiChatAppExample() {
               equalWidth={{ maxWidth: "11rem" }}
               gap="xs"
               size="md"
-              padding={false}
+              padding="none"
             />
             <Button
               aria-label="New tab"
@@ -734,7 +739,7 @@ export default function AiChatAppExample() {
               <Plus aria-hidden="true" size={16} />
             </Button>
           </View>
-          <View border="none" depth={0} scroll padding={false} flex="grow">
+          <View border="none" depth={0} scroll padding="none" flex="grow">
             <Content
               as="article"
               size="sm"

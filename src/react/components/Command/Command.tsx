@@ -98,7 +98,7 @@ export const Command = (props: CommandProps) => {
     emptyLabel = "No results found.",
     size,
     depth = 0,
-    padding = true,
+    padding = "md",
     backdrop = true,
     textOrientation = "vertical",
   } = props;
@@ -123,7 +123,7 @@ export const Command = (props: CommandProps) => {
           className="dn-base-ui-dialog-popup dn-base-ui-command-popup dn-overlay-motion dn-overlay-motion-modal"
           data-dn-depth={depth}
           data-dn-gap="3xl"
-          data-dn-padding={padding ? undefined : "false"}
+          data-dn-padding={padding}
           data-dn-radius="sm"
           data-dn-shadow="3xl"
           data-dn-size={size}
@@ -169,6 +169,7 @@ export const Command = (props: CommandProps) => {
                     {group.items.map((item) => (
                       <ListRow
                         as={BaseCombobox.Item}
+                        padding={padding}
                         key={item.id}
                         className="dn-base-ui-command-item"
                         value={item}

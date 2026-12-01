@@ -3,7 +3,7 @@ import { Info } from "lucide-react";
 
 export default function AlertSlotsExample() {
   return (
-    <View gap="md" padding={false}>
+    <View gap="md" padding="none">
       <Alert
         childrenEnd={<Button>Details</Button>}
         title={<>Your profile needs attention</>}

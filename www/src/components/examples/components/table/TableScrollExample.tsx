@@ -66,8 +66,8 @@ const rows = [
 
 export default function TableScrollExample() {
   return (
-    <View align="start" gap="md" padding={false}>
-      <View align="start" gap="xs" padding={false}>
+    <View align="start" gap="md" padding="none">
+      <View align="start" gap="xs" padding="none">
         <Text as="div" emphasis="secondary" size="sm">
           Default scrollbar (visible on hover)
         </Text>
@@ -75,7 +75,7 @@ export default function TableScrollExample() {
           <Table columns={columns} rows={rows} style={{ maxHeight: "7rem" }} />
         </div>
       </View>
-      <View align="start" gap="xs" padding={false}>
+      <View align="start" gap="xs" padding="none">
         <Text as="div" emphasis="secondary" size="sm">
           Always-visible scrollbar
         </Text>

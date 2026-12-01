@@ -45,7 +45,7 @@ export const PopoverOverlay = (
     closeLabel,
     dismissable = false,
     size,
-    padding = true,
+    padding = "md",
     depth,
     ...rootProps
   } = props;
@@ -68,7 +68,8 @@ export const PopoverOverlay = (
             aria-label={popupLabel}
             className="dn-base-ui-popover-popup dn-overlay-motion dn-overlay-motion-anchored"
             data-dn-depth={depth}
-            data-dn-padding={padding ? undefined : "false"}
+            data-dn-padding={padding}
+            data-dn-size={size}
             data-dn-radius="sm"
             data-dn-shadow="md"
           >
@@ -86,6 +87,7 @@ export const PopoverOverlay = (
               />
             ) : null}
             <Heading
+              className="dn-base-ui-popover-heading"
               title={
                 title != null ? (
                   <BasePopover.Title>{title}</BasePopover.Title>
@@ -96,7 +98,7 @@ export const PopoverOverlay = (
                   <BasePopover.Description>{subtitle}</BasePopover.Description>
                 ) : null
               }
-              padding={false}
+
               size={size}
             />
             {children}

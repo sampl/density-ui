@@ -2,6 +2,7 @@ import * as React from "react";
 import type {
   DensityColor,
   DensityGap,
+  DensityPadding,
   DensitySize,
   DensityOrientation,
 } from "../../../core/index";
@@ -59,6 +60,7 @@ export type ListProps = Omit<
   items: readonly ListEntry[];
   ordered?: boolean;
   gap?: DensityGap;
+  padding?: DensityPadding;
   size?: DensitySize;
   textOrientation?: DensityOrientation;
 };
@@ -75,6 +77,7 @@ export function List({
   items,
   ordered = false,
   gap,
+  padding = "md",
   size,
   textOrientation = "vertical",
   className,
@@ -178,6 +181,7 @@ export function List({
       {...props}
       className={className ? `dn-base-ui-list ${className}` : "dn-base-ui-list"}
       data-dn-gap={gap}
+      data-dn-padding={padding}
       data-dn-size={size}
     >
       {items.map((item) => {
@@ -188,7 +192,7 @@ export function List({
           childrenStart: item.childrenStart,
           childrenEnd: item.childrenEnd,
           active: item.active,
-          padding: item.padding,
+          padding: item.padding ?? padding,
           size: item.size,
           emphasis: item.emphasis,
           depth: item.depth,

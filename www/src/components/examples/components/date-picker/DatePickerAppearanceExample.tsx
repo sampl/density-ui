@@ -19,7 +19,7 @@ function Picker({
 
 export default function DatePickerAppearanceExample() {
   return (
-    <View gap="sm" padding={false}>
+    <View gap="sm" padding="none">
       <Picker appearance="filled" emphasis="primary" />
       <Picker appearance="outline" emphasis="secondary" />
       <Picker appearance="ghost" emphasis="tertiary" />

@@ -24,7 +24,7 @@ function StyledTabs({ tabStyle }: { tabStyle: TabsTabStyle }) {
 
 export default function TabsTabStyleExample() {
   return (
-    <View align="stretch" gap="md" padding={false}>
+    <View align="stretch" gap="md" padding="none">
       <StyledTabs tabStyle="button" />
       <StyledTabs tabStyle="block" />
       <StyledTabs tabStyle="underline" />

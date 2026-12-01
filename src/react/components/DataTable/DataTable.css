@@ -40,7 +40,7 @@
   /* stylelint-disable density/no-rogue-tokens */
   height: calc(
     var(--dn-size-current-height) * 1.25 + var(--dn-size-current-height) *
-      0.25 * var(--dn-padding-factor) * var(--dn-row-padding-scale)
+      0.25 * var(--dn-padding-factor) * var(--dn-padding-scale)
   );
   /* stylelint-enable density/no-rogue-tokens */
 }
@@ -101,15 +101,15 @@
   /* stylelint-disable density/no-rogue-tokens */
   min-height: calc(
     var(--dn-size-current-height) + var(--dn-size-current-height) * 0.25 *
-      var(--dn-padding-factor) * var(--dn-row-padding-scale)
+      var(--dn-padding-factor) * var(--dn-padding-scale)
   );
   padding: calc(
       var(--dn-size-current-height) * 0.125 * var(--dn-padding-factor) *
-        var(--dn-row-padding-scale)
+        var(--dn-padding-scale)
     )
     calc(
       var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor) *
-        var(--dn-row-padding-scale)
+        var(--dn-padding-scale)
     );
   /* stylelint-enable density/no-rogue-tokens */
   font: inherit;
@@ -121,7 +121,7 @@
 
 .dn-base-ui-data-table-pagination {
   flex: 0 0 auto;
-  padding: var(--dn-size-current-gap);
+  padding: calc(var(--dn-size-current-gap) * var(--dn-padding-scale));
 }
 
 .dn-base-ui-data-table-pagination > .dn-base-ui-pagination {

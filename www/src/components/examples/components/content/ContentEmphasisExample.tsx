@@ -2,7 +2,7 @@ import { Content, Skeleton, View } from "density-ui/react";
 
 export default function ContentEmphasisExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <Content emphasis="primary">
         <h3>Primary content</h3>
         <p>Primary emphasis keeps the main message readable.</p>

@@ -8,7 +8,7 @@ const items = [
 
 export default function BreadcrumbSizeExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <Breadcrumb items={items} size="2xs" />
       <Breadcrumb items={items} size="xs" />
       <Breadcrumb items={items} size="sm" />

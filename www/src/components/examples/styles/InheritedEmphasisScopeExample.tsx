@@ -6,16 +6,13 @@ function EmphasisScope({ emphasis }: { emphasis: DensityEmphasis }) {
   const [pressed, setPressed] = useState(false);
 
   return (
-    <View border="border" emphasis={emphasis} gap="sm">
-      <Heading
-        padding={false}
-        title={<code>{`emphasis="${emphasis}"`}</code>}
-      />
+    <View padding="md" border="border" emphasis={emphasis} gap="sm">
+      <Heading padding="none" title={<code>{`emphasis="${emphasis}"`}</code>} />
       <View
         align="center"
         gap="sm"
         orientation="horizontal"
-        padding={false}
+        padding="none"
         wrap
       >
         <Text>Text</Text>
@@ -36,7 +33,7 @@ function EmphasisScope({ emphasis }: { emphasis: DensityEmphasis }) {
 
 export default function InheritedEmphasisScopeExample() {
   return (
-    <View gap="md" padding={false}>
+    <View gap="md" padding="none">
       <EmphasisScope emphasis="primary" />
       <EmphasisScope emphasis="secondary" />
       <EmphasisScope emphasis="tertiary" />

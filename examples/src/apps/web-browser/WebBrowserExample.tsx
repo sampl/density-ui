@@ -125,7 +125,7 @@ export default function WebBrowserExample() {
     <Window
       aria-label="Web browser example"
       role="region"
-      padding={false}
+      padding="none"
       className="example-app-root web-browser"
       depth={0}
       osControls="mac"
@@ -135,7 +135,7 @@ export default function WebBrowserExample() {
           orientation="horizontal"
           align="center"
           gap="xs"
-          padding={false}
+          padding="none"
         >
           <Tabs
             className="web-browser-tabs"
@@ -147,7 +147,7 @@ export default function WebBrowserExample() {
             equalWidth={{ maxWidth: "11rem" }}
             gap="xs"
             size="md"
-            padding={false}
+            padding="none"
           />
           <Button
             aria-label="New tab"
@@ -163,7 +163,7 @@ export default function WebBrowserExample() {
             className="web-browser-profile"
             appearance="ghost"
             emphasis="secondary"
-            padding={false}
+            padding="none"
             radius="full"
             size="md"
             square
@@ -187,14 +187,14 @@ export default function WebBrowserExample() {
         align="center"
         gap="xs"
         size="md"
-        padding={false}
+        padding="none"
       >
         <View
           className="web-browser-navigation-start"
           orientation="horizontal"
           align="center"
           gap="xs"
-          padding={false}
+          padding="none"
         >
           <Button
             aria-label="Back"
@@ -236,7 +236,7 @@ export default function WebBrowserExample() {
           className="web-browser-address"
           orientation="horizontal"
           align="center"
-          padding={false}
+          padding="none"
         >
           <Globe aria-hidden="true" size={15} />
           <Input
@@ -263,7 +263,7 @@ export default function WebBrowserExample() {
           orientation="horizontal"
           align="center"
           gap="xs"
-          padding={false}
+          padding="none"
         >
           <Button
             aria-label="Pin"
@@ -308,10 +308,10 @@ export default function WebBrowserExample() {
         align="center"
         justify="center"
         depth={-1}
-        padding={false}
+        padding="none"
       >
-        <View className="web-browser-content" padding={false}>
-          <View className="web-browser-search-section" gap="lg" padding={false}>
+        <View className="web-browser-content" padding="none">
+          <View className="web-browser-search-section" gap="lg" padding="none">
             <Heading
               size="3xl"
               title={<h1>What are you looking for today?</h1>}
@@ -320,7 +320,7 @@ export default function WebBrowserExample() {
               className="web-browser-search"
               orientation="horizontal"
               align="center"
-              padding={false}
+              padding="none"
             >
               <Search aria-hidden="true" size={19} />
               <Input
@@ -341,7 +341,7 @@ export default function WebBrowserExample() {
             className="web-browser-favorites"
             columns={["fill", "fill", "fill", "fill", "fill"]}
             layout="grid"
-            padding={false}
+            padding="none"
             gap="sm"
           >
             {favorites.map(({ title, icon }) => (
@@ -358,12 +358,12 @@ export default function WebBrowserExample() {
           </View>
 
           {/* Recent pages are temporarily hidden.
-          <View aria-label="Recent pages" role="group" padding={false} gap="sm">
+          <View aria-label="Recent pages" role="group" padding="none" gap="sm">
             <View
               orientation="horizontal"
               align="center"
               justify="between"
-              padding={false}
+              padding="none"
             >
               <Text as="h2" title>
                 Recent pages
@@ -373,7 +373,7 @@ export default function WebBrowserExample() {
                 History
               </Button>
             </View>
-            <View padding={false} depth={0}>
+            <View padding="none" depth={0}>
               <List
                 className="web-browser-recent-pages"
                 gap="xs"

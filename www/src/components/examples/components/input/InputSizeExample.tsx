@@ -8,7 +8,7 @@ export default function InputSizeExample() {
   };
 
   return (
-    <View>
+    <View padding="md">
       <Input
         value={inputValues["2xs"] ?? ""}
         onChange={(event) => updateInputValue("2xs", event.target.value)}

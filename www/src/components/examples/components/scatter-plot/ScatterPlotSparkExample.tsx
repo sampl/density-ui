@@ -3,7 +3,7 @@ import { releaseRisk } from "../charts/chartExampleData";
 
 export default function ScatterPlotSparkExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <ScatterPlot
         aria-label="Release risk by area"
         color="chart-1"

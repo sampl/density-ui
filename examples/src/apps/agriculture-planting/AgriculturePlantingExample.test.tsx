@@ -221,7 +221,7 @@ test("Rx opens the prescription panel and keeps the product, zone, and rates tog
   render(<AgriculturePlantingExample />);
   const tablist = screen.getByRole("tablist", { name: "Planting sidebar" });
   expect(tablist.getAttribute("data-dn-tabs-style")).toBe("button");
-  expect(tablist.hasAttribute("data-dn-padding")).toBe(false);
+  expect(tablist.getAttribute("data-dn-padding")).toBe("md");
   const tabs = within(tablist);
   const planting = tabs.getByRole("tab", { name: "Planting" });
   const rx = tabs.getByRole("tab", { name: "Rx" });
@@ -326,14 +326,14 @@ test("planting readings stack bordered panels flush with spacing consistency sec
       .getByRole("tablist", { name: "Planting sidebar" })
       .closest(".dn-base-ui-scroll-area-horizontal"),
   ).not.toBeNull();
-  expect(stack?.getAttribute("data-dn-padding")).toBe("false");
+  expect(stack?.getAttribute("data-dn-padding")).toBe("none");
   expect(stack?.getAttribute("data-dn-gap")).toBe("none");
   for (const title of titles) {
     const panel = sidebar.getByRole("group", { name: title.textContent! });
     expect(panel.contains(title)).toBe(true);
     expect(panel.parentElement).toBe(stack);
     expect(panel.getAttribute("data-dn-border")).toBe("border");
-    expect(panel.getAttribute("data-dn-padding")).not.toBe("false");
+    expect(panel.getAttribute("data-dn-padding")).toBe("md");
   }
   const spacing = within(
     sidebar.getByRole("group", { name: "Spacing consistency" }),

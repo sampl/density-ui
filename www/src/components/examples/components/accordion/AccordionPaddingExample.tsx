@@ -5,17 +5,31 @@ export default function AccordionPaddingExample() {
   const [unpaddedItems, setUnpaddedItems] = useState(["unpadded"]);
   const [paddedItems, setPaddedItems] = useState(["padded"]);
 
+  const [smallItems, setSmallItems] = useState(["small"]);
+  const [largeItems, setLargeItems] = useState(["large"]);
+
   return (
-    <View align="start" gap="md" padding={false} style={{ maxWidth: "500px" }}>
+    <View align="start" gap="md" padding="none" style={{ maxWidth: "500px" }}>
       <Accordion
         value={unpaddedItems}
         onValueChange={setUnpaddedItems}
-        headerPadding={false}
-        panelPadding={false}
+        padding="none"
         items={[
           {
             id: "unpadded",
-            label: "No padding",
+            label: "None padding",
+            content: <Skeleton style={{ width: "70%" }} />,
+          },
+        ]}
+      />
+      <Accordion
+        value={smallItems}
+        onValueChange={setSmallItems}
+        padding="sm"
+        items={[
+          {
+            id: "small",
+            label: "Small padding",
             content: <Skeleton style={{ width: "70%" }} />,
           },
         ]}
@@ -23,12 +37,23 @@ export default function AccordionPaddingExample() {
       <Accordion
         value={paddedItems}
         onValueChange={setPaddedItems}
-        headerPadding
-        panelPadding
+        padding="md"
         items={[
           {
             id: "padded",
-            label: "Default padding",
+            label: "Medium padding",
+            content: <Skeleton style={{ width: "70%" }} />,
+          },
+        ]}
+      />
+      <Accordion
+        value={largeItems}
+        onValueChange={setLargeItems}
+        padding="lg"
+        items={[
+          {
+            id: "large",
+            label: "Large padding",
             content: <Skeleton style={{ width: "70%" }} />,
           },
         ]}

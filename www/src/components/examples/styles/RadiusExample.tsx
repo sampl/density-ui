@@ -2,7 +2,7 @@ import { View } from "density-ui/react";
 
 export default function RadiusExample() {
   return (
-    <View align="start" gap="sm" orientation="horizontal" padding={false} wrap>
+    <View align="start" gap="sm" orientation="horizontal" padding="none" wrap>
       <div data-dn-radius="none" data-dn-depth="1" style={{ padding: "12px" }}>
         none
       </div>

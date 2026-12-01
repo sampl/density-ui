@@ -215,7 +215,7 @@ it("refits from measured row geometry when cell padding changes without changing
       rows={rows}
       columns={columns}
       getRowId={getRowId}
-      cellPadding="md"
+      padding="md"
     />,
   );
   expect(screen.getAllByRole("row")).toHaveLength(5);
@@ -225,7 +225,7 @@ it("refits from measured row geometry when cell padding changes without changing
       rows={rows}
       columns={columns}
       getRowId={getRowId}
-      cellPadding="lg"
+      padding="lg"
     />,
   );
   expect(screen.getAllByRole("row")).toHaveLength(4);
@@ -236,8 +236,26 @@ it("refits from measured row geometry when cell padding changes without changing
       rows={rows}
       columns={columns}
       getRowId={getRowId}
-      cellPadding="xs"
+      padding="sm"
     />,
   );
   expect(screen.getAllByRole("row")).toHaveLength(7);
 });
+
+it.each(["none", "lg"] as const)(
+  "keeps default table padding local inside a %s parent",
+  (padding) => {
+    render(
+      <div data-dn-padding={padding}>
+        <DataTable rows={rows} columns={columns} getRowId={getRowId} />
+      </div>,
+    );
+    const wrapper = screen.getByRole("table").closest(".dn-base-ui-data-table");
+    expect(wrapper?.getAttribute("data-dn-padding")).toBe("md");
+    expect(
+      screen
+        .getByRole("button", { name: "Name" })
+        .getAttribute("data-dn-padding"),
+    ).toBe("md");
+  },
+);

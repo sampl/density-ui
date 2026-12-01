@@ -13,7 +13,7 @@ function SizeToggle({ size }: { size: ComponentProps<typeof Toggle>["size"] }) {
 
 export default function ToggleSizeExample() {
   return (
-    <View align="center" orientation="horizontal" padding={false} wrap>
+    <View align="center" orientation="horizontal" padding="none" wrap>
       <SizeToggle size="2xs" />
       <SizeToggle size="xs" />
       <SizeToggle size="sm" />

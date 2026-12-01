@@ -5,9 +5,9 @@ import { columns, getRowId, rows } from "./data";
 export default function DataTableExample() {
   const [selectedRowIds, setSelectedRowIds] = useState<string[]>([]);
   return (
-    <View padding={false}>
+    <View padding="none">
       <Text>{selectedRowIds.length} selected</Text>
-      <View padding={false} style={{ height: "18rem" }}>
+      <View padding="none" style={{ height: "18rem" }}>
         <DataTable
           rows={rows}
           columns={columns}

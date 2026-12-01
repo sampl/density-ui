@@ -34,7 +34,7 @@ Accordion renders Base UI's accordion primitives from one `items` prop. It fills
 
 <CodeBlock code={accordionExampleCode} />
 
-Set `headerPadding` and `panelPadding` to `false` to remove their named insets. Omit them or pass `true` to use the size-derived default; an item's `panelPadding` overrides the Accordion value.
+Set `padding` to `"none"`, `"sm"`, `"md"`, or `"lg"` to control both header and panel insets. The default is `"md"`; item `padding` overrides both areas for that item.
 Each item may set `chevronPosition` to `start`, `end`, or `none`; it defaults to `none`.
 
 ## Bounded scrolling

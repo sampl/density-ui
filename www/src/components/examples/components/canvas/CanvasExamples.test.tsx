@@ -21,7 +21,7 @@ describe("Canvas documentation examples", () => {
     expect(html).not.toContain("dn-base-ui-map-compass");
   });
 
-  it("shows a flush button at each overlay anchor", () => {
+  it("shows a button at each overlay anchor with local padding", () => {
     const html = renderToStaticMarkup(<CanvasLayersExample />);
 
     const buttons = [
@@ -41,7 +41,7 @@ describe("Canvas documentation examples", () => {
         new RegExp(`<div[^>]*data-position="${position}"[^>]*>.*?</div>`),
       )?.[0];
 
-      expect(overlay).toContain('data-dn-padding="false"');
+      expect(overlay).toContain('data-dn-padding="md"');
       expect(overlay).toMatch(new RegExp(`<button[^>]*>${label}</button>`));
     }
   });

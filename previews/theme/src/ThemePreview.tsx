@@ -135,6 +135,7 @@ export function ThemePreview({
       <header className="theme-preview-header">
         {/* Let the toolbar slots wrap to separate rows when they no longer fit side by side. */}
         <View
+          padding="md"
           className="theme-preview-toolbar"
           role="toolbar"
           aria-label="Theme preview controls"
@@ -150,7 +151,7 @@ export function ThemePreview({
             orientation="horizontal"
             align="center"
             width="auto"
-            padding={false}
+            padding="none"
             gap="none"
             wrap
           >
@@ -189,7 +190,7 @@ export function ThemePreview({
             align="center"
             justify="end"
             width="auto"
-            padding={false}
+            padding="none"
             gap="none"
             wrap
           >

@@ -2,7 +2,7 @@ import { Spinner, View } from "density-ui/react";
 
 export default function SpinnerSizeExample() {
   return (
-    <View align="center" gap="xl" orientation="horizontal" padding={false} wrap>
+    <View align="center" gap="xl" orientation="horizontal" padding="none" wrap>
       <Spinner label="2xs" size="2xs" />
       <Spinner label="xs" size="xs" />
       <Spinner label="sm" size="sm" />

@@ -4,7 +4,7 @@ import { Legend, MeterLinear, View } from "density-ui/react";
 export default function MeterLinearItemsExample() {
   const breakdownId = useId();
   return (
-    <View gap="lg" style={{ width: "100%" }}>
+    <View padding="md" gap="lg" style={{ width: "100%" }}>
       <MeterLinear
         label="Storage used"
         aria-describedby={breakdownId}

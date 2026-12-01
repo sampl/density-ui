@@ -6,7 +6,7 @@ const buildDurations = [
 
 export default function HistogramSparkExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <Histogram
         aria-label="Build duration distribution"
         color="neutral"

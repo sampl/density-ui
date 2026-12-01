@@ -1,7 +1,7 @@
 import { Button, Popover, Skeleton, View } from "density-ui/react";
 export default function PopoverSizeExample() {
   return (
-    <View gap="md" orientation="horizontal" padding={false} wrap>
+    <View gap="md" orientation="horizontal" padding="none" wrap>
       <Popover
         size="2xs"
         trigger={<Button type="button">2xs</Button>}

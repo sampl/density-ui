@@ -736,7 +736,7 @@ describe("charts", () => {
     expect(verticalGridlines.length).toBeGreaterThan(0);
   });
 
-  it("renders a padding attribute on the chart frame without changing plotted mark geometry", () => {
+  it("renders an explicit padding scope without changing plotted mark geometry", () => {
     const plain = render(<BarChart aria-label="Bar" data={valueData} />);
     const plainBars = Array.from(
       plain.container.querySelectorAll('[data-dn-chart-mark="bar"]'),
@@ -744,7 +744,7 @@ describe("charts", () => {
     plain.unmount();
 
     const padded = render(
-      <BarChart aria-label="Bar" data={valueData} padding />,
+      <BarChart aria-label="Bar" data={valueData} padding="lg" />,
     );
     const paddedBars = Array.from(
       padded.container.querySelectorAll('[data-dn-chart-mark="bar"]'),
@@ -754,7 +754,7 @@ describe("charts", () => {
       padded.container
         .querySelector(".dn-base-ui-chart")
         ?.getAttribute("data-dn-padding"),
-    ).toBeNull();
+    ).toBe("lg");
     expect(paddedBars).toEqual(plainBars);
   });
 
@@ -765,7 +765,7 @@ describe("charts", () => {
     );
 
     expect(chartCss).toMatch(
-      /\.dn-base-ui-chart\s*\{[^}]*padding:\s*calc\(\s*var\(--dn-size-current-height\) \* 0\.25 \* var\(--dn-padding-factor\)\s*\);/s,
+      /\.dn-base-ui-chart\s*\{[^}]*padding:\s*calc\(\s*var\(--dn-size-current-height\) \* 0\.25 \* var\(--dn-padding-factor\)\s*\*\s*var\(--dn-padding-scale\)\s*\);/s,
     );
   });
 
@@ -883,14 +883,14 @@ describe("charts", () => {
 
   it("fills the spark frame without outer padding", () => {
     const { container } = render(
-      <PieChart aria-label="Pie" data={valueData} padding spark />,
+      <PieChart aria-label="Pie" data={valueData} padding="lg" spark />,
     );
 
     expect(
       container
         .querySelector(".dn-base-ui-chart")
         ?.getAttribute("data-dn-padding"),
-    ).toBeNull();
+    ).toBe("lg");
     expect(container.querySelector("svg")?.getAttribute("height")).toBe("16");
     expect(
       container.querySelector('[data-dn-chart-mark="pie"]')?.getAttribute("d"),

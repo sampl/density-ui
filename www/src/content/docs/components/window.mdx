@@ -44,7 +44,7 @@ Standalone MacTrafficLights and Window’s former `dismissable`/`onDismiss` prop
 
 ## Body padding and surfaces
 
-`padding` controls the inset around the body only and defaults to true. Children choose their own backgrounds and render over the Window’s `depth`. Set `border` to `"border"` or `"none"` for the outer shell; its default depth is `0`.
+`padding` controls the body inset with `"none"`, `"sm"`, `"md"`, or `"lg"` and defaults to `"md"`. The shell and header remain flush; body insets follow size and the theme padding factor. Descendant components keep their own padding. Children choose their own backgrounds and render over the Window’s `depth`. Set `border` to `"border"` or `"none"` for the outer shell; its default depth is `0`.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <WindowPaddingExample client:load />

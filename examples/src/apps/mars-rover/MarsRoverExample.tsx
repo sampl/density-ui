@@ -132,7 +132,7 @@ function TopographicMap() {
       background={null}
       overlays={
         <>
-          <CanvasOverlay position="top-left" surface="translucent" padding>
+          <CanvasOverlay position="top-left" surface="translucent" padding="md">
             <Stat
               size="xs"
               fontFamily="mono"
@@ -142,7 +142,7 @@ function TopographicMap() {
           <CanvasOverlay
             position="top-left"
             surface="translucent"
-            padding
+            padding="md"
             role="group"
             aria-label="Route legend"
           >
@@ -155,7 +155,7 @@ function TopographicMap() {
                 orientation="horizontal"
                 align="center"
                 gap="xs"
-                padding={false}
+                padding="none"
               >
                 <svg width="28" height="8" aria-hidden="true">
                   <path d="M0 4H28" className={className} />
@@ -167,10 +167,18 @@ function TopographicMap() {
           <CanvasOverlay position="top-right" surface="transparent">
             <MapCompass angle={72} size="sm" label="Traverse map compass" />
           </CanvasOverlay>
-          <CanvasOverlay position="bottom-left" surface="translucent" padding>
+          <CanvasOverlay
+            position="bottom-left"
+            surface="translucent"
+            padding="md"
+          >
             <MapScale metersPerPixel={0.5} maxWidth={80} size="xs" />
           </CanvasOverlay>
-          <CanvasOverlay position="bottom-right" surface="translucent" padding>
+          <CanvasOverlay
+            position="bottom-right"
+            surface="translucent"
+            padding="md"
+          >
             <Stat size="xs" fontFamily="mono" value="18.44° N / 77.45° E" />
           </CanvasOverlay>
         </>
@@ -269,7 +277,7 @@ function TopographicMap() {
           <View
             border="none"
             depth={0}
-            padding={false}
+            padding="none"
             aria-label="Rover map position"
             align="center"
             justify="center"
@@ -311,7 +319,7 @@ function DriveControls() {
       role="group"
       aria-label="Drive controls"
       gap="sm"
-      padding={false}
+      padding="none"
       size="xs"
       className="mars-drive-controls"
     >
@@ -325,11 +333,11 @@ function DriveControls() {
         ]}
         size="xs"
       />
-      <View orientation="horizontal" padding justify="center">
+      <View orientation="horizontal" padding="md" justify="center">
         <View
           border="none"
           align="center"
-          padding={false}
+          padding="none"
           gap="xs"
           size="lg"
           flex="fixed"
@@ -403,6 +411,7 @@ function DriveControls() {
 function ArmControls() {
   return (
     <View
+      padding="md"
       border="none"
       role="group"
       aria-label="Robotic arm controls"
@@ -411,7 +420,7 @@ function ArmControls() {
       className="mars-control-section"
     >
       <Heading
-        padding={false}
+        padding="none"
         title="Robotic arm"
         childrenStart={<Settings2 size={15} />}
         childrenEnd={
@@ -430,21 +439,21 @@ function ArmControls() {
         }
       />
       <MarsRoverArm3D />
-      <View layout="grid" columns={3} padding={false} gap="xs">
+      <View layout="grid" columns={3} padding="none" gap="xs">
         <Reading label="Shoulder" value="−18.0°" />
         <Reading label="Elbow" value="42.6°" />
         <Reading label="Wrist" value="90.0°" />
       </View>
       <Separator />
-      <View orientation="horizontal" padding={false} justify="between">
+      <View orientation="horizontal" padding="none" justify="between">
         <Text emphasis="secondary">Tool selected</Text>
         <Text>Rotary corer</Text>
       </View>
-      <View orientation="horizontal" padding={false} justify="between">
+      <View orientation="horizontal" padding="none" justify="between">
         <Text emphasis="secondary">Sample tube</Text>
         <Stat fontFamily="mono" value="24 / 43 · Empty" />
       </View>
-      <View orientation="horizontal" padding={false} justify="between">
+      <View orientation="horizontal" padding="none" justify="between">
         <Text emphasis="secondary">Contact force</Text>
         <Stat fontFamily="mono" value="0.0 N" />
       </View>
@@ -472,13 +481,13 @@ function RoutePlan() {
       depth={0}
       role="group"
       aria-label="Route and collection plan"
-      padding={false}
+      padding="none"
       gap="none"
       className="mars-route-plan"
     >
-      <View border="none" depth={0} gap="sm">
+      <View padding="md" border="none" depth={0} gap="sm">
         <Heading
-          padding={false}
+          padding="none"
           title="Sol 1,248 plan"
           subtitle="Delta front campaign"
           childrenEnd={
@@ -492,12 +501,12 @@ function RoutePlan() {
             </Button>
           }
         />
-        <View orientation="horizontal" padding={false} justify="between">
+        <View orientation="horizontal" padding="none" justify="between">
           <Text emphasis="secondary">Traverse progress</Text>
           <Stat fontFamily="mono" value="218 / 340 m" />
         </View>
         <Progress aria-label="Traverse progress" value={64} />
-        <View orientation="horizontal" padding={false} gap="xs">
+        <View orientation="horizontal" padding="none" gap="xs">
           <Badge size="xs" emphasis="secondary">
             6 waypoints
           </Badge>
@@ -512,7 +521,7 @@ function RoutePlan() {
         aria-label="Route tasks"
         scrollbarVisibility="always"
       >
-        <View border="none" depth={0} gap="sm">
+        <View padding="md" border="none" depth={0} gap="sm">
           <Text emphasis="secondary" size="xs" fontFamily="mono">
             ROUTE / COLLECTION TASKS
           </Text>
@@ -549,10 +558,11 @@ function SciencePayload() {
       role="region"
       aria-label="Science payload"
       className="mars-science-payload"
-      padding={false}
+      padding="none"
       gap="none"
     >
       <View
+        padding="md"
         border="none"
         depth={0}
         gap="sm"
@@ -560,13 +570,13 @@ function SciencePayload() {
         className="mars-payload-content"
       >
         <Heading
-          padding={false}
+          padding="none"
           title={
             <View
               orientation="horizontal"
               align="center"
               gap="xs"
-              padding={false}
+              padding="none"
               width="auto"
             >
               <Text>Science payload</Text>
@@ -585,8 +595,8 @@ function SciencePayload() {
           aria-label="Science payload readings"
           scrollbarVisibility="always"
         >
-          <View border="none" depth={0} padding={false} gap="sm">
-            <View orientation="horizontal" padding={false} justify="between">
+          <View border="none" depth={0} padding="none" gap="sm">
+            <View orientation="horizontal" padding="none" justify="between">
               <Text emphasis="secondary">Samples sealed</Text>
               <Stat fontFamily="mono" value="23 / 43" />
             </View>
@@ -600,7 +610,7 @@ function SciencePayload() {
             <Text size="xs" emphasis="tertiary">
               Next: sedimentary rock core at site alpha.
             </Text>
-            <View orientation="horizontal" padding={false} justify="between">
+            <View orientation="horizontal" padding="none" justify="between">
               <Text emphasis="secondary">Mastcam-Z</Text>
               <Badge
                 color="success"
@@ -611,7 +621,7 @@ function SciencePayload() {
                 Ready
               </Badge>
             </View>
-            <View orientation="horizontal" padding={false} justify="between">
+            <View orientation="horizontal" padding="none" justify="between">
               <Text emphasis="secondary">Ground radar</Text>
               <Badge
                 color="success"
@@ -639,13 +649,14 @@ export default function MarsRoverExample() {
       aria-label="Mars rover example"
       border="border"
       depth={0}
-      padding={false}
+      padding="none"
       gap="none"
       size="sm"
       className="example-app-root mars-shell"
       overflow="auto"
     >
       <View
+        padding="md"
         orientation="horizontal"
         wrap
         align="center"
@@ -655,10 +666,10 @@ export default function MarsRoverExample() {
         className="mars-topbar"
         overflowX="auto"
       >
-        <View orientation="horizontal" align="center" padding={false} gap="sm">
+        <View orientation="horizontal" align="center" padding="none" gap="sm">
           <img src={nasaLogo} alt="NASA" className="mars-nasa-logo" />
           <Heading
-            padding={false}
+            padding="none"
             title="PERSEVERANCE"
             subtitle="Surface operations / Jezero crater"
           />
@@ -667,7 +678,7 @@ export default function MarsRoverExample() {
         <View
           orientation="horizontal"
           align="center"
-          padding={false}
+          padding="none"
           className="mars-topbar-status"
         >
           <Stat size="xs" fontFamily="mono" value="SOL 1,248 · 10:42:18 LMST" />
@@ -683,7 +694,7 @@ export default function MarsRoverExample() {
       <View
         border="none"
         depth={0}
-        padding={false}
+        padding="none"
         gap="none"
         className="mars-workspace"
         rows={["fill"]}
@@ -700,7 +711,7 @@ export default function MarsRoverExample() {
         <View
           border="none"
           depth={0}
-          padding={false}
+          padding="none"
           gap="none"
           scroll
           scrollbarVisibility="always"
@@ -716,11 +727,11 @@ export default function MarsRoverExample() {
                 <CanvasOverlay
                   position="top-left"
                   surface="translucent"
-                  padding
+                  padding="md"
                 >
                   <View
                     orientation="horizontal"
-                    padding={false}
+                    padding="none"
                     gap="xs"
                     align="center"
                   >
@@ -733,14 +744,14 @@ export default function MarsRoverExample() {
                 <CanvasOverlay
                   position="top-right"
                   surface="translucent"
-                  padding
+                  padding="md"
                 >
-                  <View padding={false} gap="xs">
+                  <View padding="none" gap="xs">
                     <View
                       orientation="horizontal"
                       align="center"
                       gap="xs"
-                      padding={false}
+                      padding="none"
                       width="auto"
                     >
                       <Stat
@@ -765,11 +776,11 @@ export default function MarsRoverExample() {
                 <CanvasOverlay
                   position="bottom-right"
                   surface="translucent"
-                  padding
+                  padding="md"
                 >
                   <View
                     orientation="horizontal"
-                    padding={false}
+                    padding="none"
                     gap="lg"
                     align="baseline"
                   >
@@ -796,7 +807,7 @@ export default function MarsRoverExample() {
                 <CanvasOverlay
                   position="bottom-left"
                   surface="translucent"
-                  padding
+                  padding="md"
                 >
                   <DriveControls />
                 </CanvasOverlay>
@@ -828,7 +839,7 @@ export default function MarsRoverExample() {
             depth={0}
             layout="grid"
             columns={3}
-            padding={false}
+            padding="none"
             gap="none"
             role="group"
             aria-label="Rover camera views"
@@ -894,7 +905,7 @@ export default function MarsRoverExample() {
           id={sidebarId}
           aria-label="Mission plan, rover controls and health"
           size="xs"
-          padding={false}
+          padding="none"
           gap="none"
           className="mars-right-sidebar"
           overflow="auto"
@@ -905,15 +916,15 @@ export default function MarsRoverExample() {
           <Separator />
           <SciencePayload />
           <Separator />
-          <View border="none" depth={0} gap="sm">
+          <View padding="md" border="none" depth={0} gap="sm">
             <Heading
-              padding={false}
+              padding="none"
               title={
                 <View
                   orientation="horizontal"
                   align="center"
                   gap="xs"
-                  padding={false}
+                  padding="none"
                   width="auto"
                 >
                   <Text>Power &amp; thermal</Text>
@@ -927,7 +938,7 @@ export default function MarsRoverExample() {
               }
               childrenStart={<BatteryCharging size={15} />}
             />
-            <View orientation="horizontal" padding={false} justify="between">
+            <View orientation="horizontal" padding="none" justify="between">
               <Text emphasis="secondary">Battery</Text>
               <Stat fontFamily="mono" value="84% · 28.6 V" />
             </View>
@@ -937,11 +948,11 @@ export default function MarsRoverExample() {
               segments={20}
               size="xs"
             />
-            <View orientation="horizontal" padding={false} justify="between">
+            <View orientation="horizontal" padding="none" justify="between">
               <Text emphasis="secondary">MMRTG output</Text>
               <Stat fontFamily="mono" value="108 W" />
             </View>
-            <View orientation="horizontal" padding={false} justify="between">
+            <View orientation="horizontal" padding="none" justify="between">
               <Text emphasis="secondary">Electronics / ambient</Text>
               <Stat fontFamily="mono" value="+21 / −63 °C" />
             </View>
@@ -951,13 +962,14 @@ export default function MarsRoverExample() {
       <View
         border="block-start"
         depth={0}
-        padding={false}
+        padding="none"
         emphasis="tertiary"
         flex="fixed"
         className="mars-footer"
         overflowX="auto"
       >
         <View
+          padding="md"
           role="group"
           aria-label="Mars rover status"
           size="xs"
@@ -970,7 +982,7 @@ export default function MarsRoverExample() {
           <View
             orientation="horizontal"
             align="center"
-            padding={false}
+            padding="none"
             gap="sm"
             flex="fixed"
             width="auto"
@@ -978,7 +990,7 @@ export default function MarsRoverExample() {
             <View
               orientation="horizontal"
               align="center"
-              padding={false}
+              padding="none"
               gap="xs"
               flex="fixed"
               width="auto"
@@ -989,7 +1001,7 @@ export default function MarsRoverExample() {
             <View
               orientation="horizontal"
               align="center"
-              padding={false}
+              padding="none"
               gap="xs"
               flex="fixed"
               width="auto"
@@ -1000,7 +1012,7 @@ export default function MarsRoverExample() {
             <View
               orientation="horizontal"
               align="center"
-              padding={false}
+              padding="none"
               gap="xs"
               flex="fixed"
               width="auto"
@@ -1012,7 +1024,7 @@ export default function MarsRoverExample() {
           <View
             orientation="horizontal"
             align="center"
-            padding={false}
+            padding="none"
             gap="xs"
             flex="fixed"
             width="auto"

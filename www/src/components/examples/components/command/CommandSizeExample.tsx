@@ -13,7 +13,7 @@ export default function CommandSizeExample() {
   const [inputValue, setInputValue] = useState("");
 
   return (
-    <View align="center" gap="md" orientation="horizontal" padding={false} wrap>
+    <View align="center" gap="md" orientation="horizontal" padding="none" wrap>
       <Command
         items={commandGroups}
         open={open}

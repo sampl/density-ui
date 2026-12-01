@@ -4,7 +4,7 @@ const items = [{ value: "on", title: "Enabled" }];
 
 export default function RadioFieldOrientationExample() {
   return (
-    <View>
+    <View padding="md">
       <RadioGroup
         fieldOrientation="vertical"
         label="Vertical"

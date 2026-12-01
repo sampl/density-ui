@@ -30,7 +30,7 @@ function DataTableInteraction() {
   const [hoveredEmployee, setHoveredEmployee] = useState<Employee>();
 
   return (
-    <View padding={false} gap="sm">
+    <View padding="none" gap="sm">
       <Text size="sm">
         Viewing {activeEmployee.name}. {selectedRowIds.length} selected.
       </Text>
@@ -128,7 +128,7 @@ function TableRowDetails() {
   const [hoveredRow, setHoveredRow] = useState<TableRow>();
 
   return (
-    <View padding={false} gap="sm">
+    <View padding="none" gap="sm">
       <Text size="sm">Viewing {getProjectName(activeRow)}.</Text>
       <Text size="sm">
         {hoveredRow

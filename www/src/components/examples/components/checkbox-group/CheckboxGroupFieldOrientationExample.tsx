@@ -7,7 +7,7 @@ const items = [
 
 export default function CheckboxGroupFieldOrientationExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <CheckboxGroup
         items={items}
         label="Vertical field"

@@ -5,6 +5,15 @@ import { describe, expect, it, vi } from "vitest";
 import { Toast } from "../../index";
 
 describe("Toast", () => {
+  it.each(["none", "sm", "md", "lg"] as const)(
+    "sets a local %s padding scope",
+    (padding) => {
+      render(<Toast title="Padding feedback" padding={padding} />);
+      expect(screen.getByRole("status").getAttribute("data-dn-padding")).toBe(
+        padding,
+      );
+    },
+  );
   it("uses step-down color for standalone slot icons", () => {
     const styles = readFileSync(
       "./src/react/components/Toast/Toast.css",
@@ -115,9 +124,9 @@ describe("Toast", () => {
     );
     expect(screen.getByRole("status").getAttribute("data-dn-depth")).toBe("2");
     expect(screen.getByRole("status").getAttribute("data-dn-size")).toBe("lg");
-    expect(
-      screen.getByRole("status").getAttribute("data-dn-padding"),
-    ).toBeNull();
+    expect(screen.getByRole("status").getAttribute("data-dn-padding")).toBe(
+      "md",
+    );
   });
 
   it("uses raised depth 1 by default", () => {

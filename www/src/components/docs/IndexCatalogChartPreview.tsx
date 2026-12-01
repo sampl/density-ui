@@ -27,7 +27,7 @@ const buildDurations = [
   Array.from({ length: count }, () => 18 + index * 2),
 );
 
-const sparkProps = { spark: true, padding: false } as const;
+const sparkProps = { spark: true, padding: "none" } as const;
 
 const chartPreviews = {
   "area-chart": (

@@ -394,10 +394,14 @@ function TransitMap() {
       background={null}
       overlays={
         <>
-          <CanvasOverlay position="top-right" surface="translucent" padding>
+          <CanvasOverlay
+            position="top-right"
+            surface="translucent"
+            padding="md"
+          >
             <View
               orientation="horizontal"
-              padding={false}
+              padding="none"
               align="center"
               gap="xs"
             >
@@ -419,7 +423,7 @@ function TransitMap() {
             </View>
           </CanvasOverlay>
           <CanvasOverlay position="bottom-right" surface="translucent">
-            <View padding={false} gap="none">
+            <View padding="none" gap="none">
               <Zoom appearance="ghost" emphasis="secondary" />
               <Button
                 square
@@ -607,7 +611,7 @@ export default function TransitOperationsExample() {
       aria-label="Transit operations example"
       border="border"
       depth={0}
-      padding={false}
+      padding="none"
       gap="none"
       size="sm"
       className="example-app-root transit-shell"
@@ -617,10 +621,11 @@ export default function TransitOperationsExample() {
         <View
           className="transit-header-row"
           layout="grid"
-          padding={false}
+          padding="none"
           gap="none"
         >
           <View
+            padding="md"
             className="transit-title-toolbar"
             orientation="horizontal"
             align="center"
@@ -634,11 +639,12 @@ export default function TransitOperationsExample() {
             className="transit-summary"
             layout="grid"
             columns={5}
-            padding={false}
+            padding="none"
             gap="none"
           >
             {citywideMetrics.map((metric, index) => (
               <View
+                padding="md"
                 border={index === 0 ? "none" : "inline-start"}
                 depth={0}
                 key={metric.label}
@@ -669,14 +675,14 @@ export default function TransitOperationsExample() {
           } as CSSProperties
         }
         layout="grid"
-        padding={false}
+        padding="none"
         gap="none"
       >
         <View
           className="transit-map-band"
           rows={["fill"]}
           layout="grid"
-          padding={false}
+          padding="none"
           gap="none"
         >
           <TransitMap />
@@ -695,14 +701,15 @@ export default function TransitOperationsExample() {
             depth={0}
             className="transit-sidebar"
             aria-label="Service alerts"
-            padding={false}
+            padding="none"
             gap="none"
           >
             <ScrollArea orientation="both" className="transit-sidebar-scroll">
-              <View border="none" depth={0} gap="sm">
-                <Heading title="Service alerts" padding={false} />
+              <View padding="md" border="none" depth={0} gap="sm">
+                <Heading title="Service alerts" padding="none" />
                 {alerts.map((alert) => (
                   <View
+                    padding="md"
                     border="none"
                     key={alert.id}
                     depth={1}
@@ -711,11 +718,11 @@ export default function TransitOperationsExample() {
                   >
                     <View
                       orientation="horizontal"
-                      padding={false}
+                      padding="none"
                       align="center"
                       justify="between"
                     >
-                      <View orientation="horizontal" padding={false} gap="xs">
+                      <View orientation="horizontal" padding="none" gap="xs">
                         {alert.routes.map((route) => (
                           <RouteBadge key={route} route={route} />
                         ))}
@@ -759,7 +766,7 @@ export default function TransitOperationsExample() {
           id={trainsId}
           border="none"
           depth={0}
-          padding={false}
+          padding="none"
           gap="none"
           aria-label="Train status table"
         >
@@ -786,7 +793,7 @@ export default function TransitOperationsExample() {
               vehicle: (
                 <View
                   orientation="horizontal"
-                  padding={false}
+                  padding="none"
                   gap="xs"
                   align="center"
                 >
@@ -837,7 +844,7 @@ export default function TransitOperationsExample() {
               load: (
                 <View
                   orientation="horizontal"
-                  padding={false}
+                  padding="none"
                   align="center"
                   gap="sm"
                 >
@@ -856,8 +863,9 @@ export default function TransitOperationsExample() {
         </View>
       </View>
       <ScrollArea orientation="horizontal" className="transit-footer">
-        <View emphasis="tertiary" padding={false}>
+        <View emphasis="tertiary" padding="none">
           <View
+            padding="md"
             size="xs"
             aria-label="Transit showcase status"
             className="transit-status-bar"
@@ -870,7 +878,7 @@ export default function TransitOperationsExample() {
             <View
               className="example-bar-group"
               orientation="horizontal"
-              padding={false}
+              padding="none"
               gap="sm"
               align="center"
             >
@@ -881,7 +889,7 @@ export default function TransitOperationsExample() {
             <View
               className="example-bar-group"
               orientation="horizontal"
-              padding={false}
+              padding="none"
               gap="sm"
               align="center"
             >

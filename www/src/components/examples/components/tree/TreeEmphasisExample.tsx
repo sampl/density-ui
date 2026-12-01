@@ -26,7 +26,7 @@ function EmphasizedTree({ emphasis }: Pick<TreeProps, "emphasis">) {
 
 export default function TreeEmphasisExample() {
   return (
-    <View>
+    <View padding="md">
       <EmphasizedTree emphasis="primary" />
       <EmphasizedTree emphasis="secondary" />
       <EmphasizedTree emphasis="tertiary" />

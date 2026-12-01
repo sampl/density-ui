@@ -5,8 +5,8 @@ import { PreviewCard } from "../../index";
 
 describe("PreviewCard", () => {
   it.each([
-    [undefined, null],
-    [false, "false"],
+    [undefined, "md"],
+    ["none", "none"],
   ] as const)(
     "applies %s padding to its popup",
     async (padding, expectedPadding) => {
@@ -38,7 +38,7 @@ describe("PreviewCard", () => {
           .getByText("Project details")
           .closest(".dn-base-ui-heading")
           ?.getAttribute("data-dn-padding"),
-      ).toBe("false");
+      ).toBe("md");
       expect(
         screen
           .getByText("Last updated today")

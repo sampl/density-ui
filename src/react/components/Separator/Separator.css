@@ -15,28 +15,28 @@
   width: 1px;
   height: auto;
 }
-.dn-base-ui-separator[data-dn-separator-padding="2xs"] {
+.dn-base-ui-separator[data-dn-separator-gap="2xs"] {
   margin: 0.125rem;
 }
-.dn-base-ui-separator[data-dn-separator-padding="xs"] {
+.dn-base-ui-separator[data-dn-separator-gap="xs"] {
   margin: 0.25rem;
 }
-.dn-base-ui-separator[data-dn-separator-padding="sm"] {
+.dn-base-ui-separator[data-dn-separator-gap="sm"] {
   margin: 0.5rem;
 }
-.dn-base-ui-separator[data-dn-separator-padding="md"] {
+.dn-base-ui-separator[data-dn-separator-gap="md"] {
   margin: 0.75rem;
 }
-.dn-base-ui-separator[data-dn-separator-padding="lg"] {
+.dn-base-ui-separator[data-dn-separator-gap="lg"] {
   margin: 1rem;
 }
-.dn-base-ui-separator[data-dn-separator-padding="xl"] {
+.dn-base-ui-separator[data-dn-separator-gap="xl"] {
   margin: 1.5rem;
 }
-.dn-base-ui-separator[data-dn-separator-padding="2xl"] {
+.dn-base-ui-separator[data-dn-separator-gap="2xl"] {
   margin: 2rem;
 }
-.dn-base-ui-separator[data-dn-separator-padding="3xl"] {
+.dn-base-ui-separator[data-dn-separator-gap="3xl"] {
   margin: 3rem;
 }
 .dn-base-ui-separator[aria-orientation="horizontal"] {

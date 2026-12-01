@@ -2,7 +2,7 @@ import { Avatar, View } from "density-ui/react";
 
 export default function AvatarExample() {
   return (
-    <View orientation="horizontal" padding={false} wrap>
+    <View orientation="horizontal" padding="none" wrap>
       <Avatar alt="Maya Chen" fallback="MC" />
       <Avatar
         alt="Jordan Lee"

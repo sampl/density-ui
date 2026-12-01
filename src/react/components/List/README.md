@@ -7,6 +7,8 @@
 
 ## Behavior
 
+- `padding` controls row insets with `none`, `sm`, `md`, or `lg`. It defaults to `md` and scales with row size and the theme padding factor. Individual items may override the same padding scale.
+
 - Each item takes a title and optional subtitle. Text pairs default to a compact vertical stack; `textOrientation="horizontal"` aligns their baselines. Text orientation does not change the list layout or its keyboard behavior.
 
 - Supply a stable ID and title for every item. Links keep their native destinations and actions use native buttons. Current and active states come from the caller.

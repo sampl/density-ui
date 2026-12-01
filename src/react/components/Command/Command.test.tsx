@@ -29,6 +29,38 @@ const commandItems: CommandGroup[] = [
 ];
 
 describe("Command", () => {
+  it.each(["none", "sm", "md", "lg"] as const)(
+    "keeps a single padding budget for %s search and results",
+    async (padding) => {
+      const style = document.createElement("style");
+      style.textContent =
+        readFileSync("src/react/components/Dialog/Dialog.css", "utf8") +
+        readFileSync("src/react/components/Command/Command.css", "utf8");
+      document.head.append(style);
+      try {
+        render(
+          <Command
+            items={commandItems}
+            open
+            onOpenChange={() => {}}
+            inputValue=""
+            onInputValueChange={() => {}}
+            padding={padding}
+          />,
+        );
+        const popup = await screen.findByRole("dialog");
+        expect(getComputedStyle(popup).padding).toBe("0px");
+        expect(popup.getAttribute("data-dn-padding")).toBe(padding);
+        expect(
+          screen
+            .getByRole("option", { name: "Search docs" })
+            .getAttribute("data-dn-padding"),
+        ).toBe(padding);
+      } finally {
+        style.remove();
+      }
+    },
+  );
   it("shows a viewport backdrop by default and can hide it", async () => {
     const props = {
       items: commandItems,

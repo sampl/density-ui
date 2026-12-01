@@ -8,7 +8,7 @@ export default function CheckboxSizeExample() {
   };
 
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <Checkbox
         checked={checkedSizes["2xs"]}
         onCheckedChange={(checked) => updateCheckedSize("2xs", checked)}

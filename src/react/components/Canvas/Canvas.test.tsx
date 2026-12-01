@@ -60,7 +60,7 @@ describe("Canvas", () => {
       <Canvas
         overlays={
           <>
-            <CanvasOverlay position="bottom-right" padding>
+            <CanvasOverlay position="bottom-right" padding="lg">
               Orbit
             </CanvasOverlay>
             <CanvasOverlay position="bottom">Scale</CanvasOverlay>
@@ -82,7 +82,7 @@ describe("Canvas", () => {
     expect(stack?.firstElementChild).toBe(orbit);
     expect(stack?.lastElementChild).toBe(compass);
     expect(scale.parentElement?.parentElement).toBe(stack?.parentElement);
-    expect(orbit.hasAttribute("data-dn-padding")).toBe(false);
+    expect(orbit.getAttribute("data-dn-padding")).toBe("lg");
     expect(compass.getAttribute("data-surface")).toBe("transparent");
   });
 

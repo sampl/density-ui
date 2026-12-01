@@ -2,7 +2,7 @@ import { View } from "density-ui/react";
 
 export default function ButtonGroupExample() {
   return (
-    <View align="start" padding={false}>
+    <View align="start" padding="none">
       <div aria-label="Text alignment">
         <button type="button" data-dn-clickable data-dn-emphasis="primary">
           Left

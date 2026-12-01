@@ -20,10 +20,10 @@ export default function RadioCardsContentExample() {
               orientation="horizontal"
               align="start"
               gap="sm"
-              padding={false}
+              padding="none"
             >
               <Search aria-hidden="true" size={16} />
-              <View gap="xs" padding={false}>
+              <View gap="xs" padding="none">
                 <Text title>Research</Text>
                 <Text size="sm" emphasis="secondary">
                   Understand the problem
@@ -39,10 +39,10 @@ export default function RadioCardsContentExample() {
               orientation="horizontal"
               align="start"
               gap="sm"
-              padding={false}
+              padding="none"
             >
               <Pencil aria-hidden="true" size={16} />
-              <View gap="xs" padding={false}>
+              <View gap="xs" padding="none">
                 <Text title>Design</Text>
                 <Text size="sm" emphasis="secondary">
                   Explore a solution

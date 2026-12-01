@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Command, View } from "density-ui/react";
+import { Button, Command, View, type CommandProps } from "density-ui/react";
 
 const commandGroups = [
   {
@@ -9,7 +9,7 @@ const commandGroups = [
 ];
 
 type CommandPaddingPreviewProps = {
-  padding: boolean;
+  padding: CommandProps["padding"];
   triggerLabel: string;
 };
 
@@ -35,9 +35,11 @@ function CommandPaddingPreview({
 
 export default function CommandPaddingExample() {
   return (
-    <View align="center" gap="md" orientation="horizontal" padding={false} wrap>
-      <CommandPaddingPreview padding={false} triggerLabel="None" />
-      <CommandPaddingPreview padding triggerLabel="Padding enabled" />
+    <View align="center" gap="md" orientation="horizontal" padding="none" wrap>
+      <CommandPaddingPreview padding="none" triggerLabel="None" />
+      <CommandPaddingPreview padding="sm" triggerLabel="Small" />
+      <CommandPaddingPreview padding="md" triggerLabel="Medium" />
+      <CommandPaddingPreview padding="lg" triggerLabel="Large" />
     </View>
   );
 }

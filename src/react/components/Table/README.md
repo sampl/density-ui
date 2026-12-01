@@ -9,10 +9,9 @@ Structured tabular data.
 - Table renders `columns` and `rows` data as a native table, and is `size`-aware with header text one step down from body text. Its own ScrollArea scrolls overflowing columns horizontally and rows vertically when the table's height is constrained. The header stays visible vertically and follows the same horizontal scroll as the rows. Constrain the table itself or its flex or grid allocation to use the sticky header instead of relying on an ancestor scroll area.
 - Set `scroll={false}` when a surrounding container should scroll the whole table. The table uses normal header positioning and participates in the surrounding scroll with its rows.
 - Optional `emphasis` accepts primary, secondary, and tertiary for body text and icons; omit it to preserve inherited presentation. Headers keep their secondary text, and cell content can override its own emphasis.
-- `padding` controls only the outer wrapper and defaults to `false`.
-- `cellPadding` controls header and body-cell insets with `none`, `xs`, `sm`, `md`, `lg`, or `xl`, defaulting to `md`. Its size-aware scale matches Tree row padding and stays separate from outer padding.
+- `padding` accepts `none`, `sm`, `md`, or `lg` and defaults to `md`. It scales size-derived cell insets and, with a border, the outer inset. Borderless tables have no outer inset. DataTable pagination uses the same scale.
 - Column headers, row headers, and data cells align their content to the top by default.
-- Rows keep accepting React nodes; `{ content, padding: false }` makes an individual body cell flush. A cell with `padding: true` or no override uses the table’s chosen inset.
+- Rows keep accepting React nodes; cell descriptors may override `padding` with the same four values. Omitted cell padding uses the table’s inset. Nested components retain their own padding defaults.
 - Name the native table with `aria-label` or link it to a visible heading with `aria-labelledby`. Set `rowHeader` on a column to render its body cells as native row headers while keeping body-cell typography.
 - Both tables support `onRowClick` for row activation. It makes native body rows focusable so Enter, Space, and clicks on ordinary row content invoke the callback. Nested controls, portaled actions, and DataTable selection keep their own interaction.
 - Use `onRowHover` to receive the row when the pointer enters and `undefined` when it leaves. Keyboard focus is independent. DataTable supplies the original record for both callbacks.

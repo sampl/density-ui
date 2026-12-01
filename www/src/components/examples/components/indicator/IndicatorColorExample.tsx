@@ -3,16 +3,16 @@ import { Indicator, View } from "density-ui/react";
 
 export default function IndicatorColorExample() {
   return (
-    <View gap="sm" padding={false}>
-      <View align="center" gap="sm" orientation="horizontal" padding={false}>
+    <View gap="sm" padding="none">
+      <View align="center" gap="sm" orientation="horizontal" padding="none">
         <Indicator color="destructive" />
         Failed
       </View>
-      <View align="center" gap="sm" orientation="horizontal" padding={false}>
+      <View align="center" gap="sm" orientation="horizontal" padding="none">
         <Indicator color="warning" />
         Delayed
       </View>
-      <View align="center" gap="sm" orientation="horizontal" padding={false}>
+      <View align="center" gap="sm" orientation="horizontal" padding="none">
         <Indicator color="success" />
         Healthy
       </View>
@@ -22,7 +22,7 @@ export default function IndicatorColorExample() {
           align="center"
           gap="sm"
           orientation="horizontal"
-          padding={false}
+          padding="none"
         >
           <Indicator color={color} />
           {color[0].toUpperCase() + color.slice(1)}

@@ -659,3 +659,35 @@ it("reports pointer hover for original records after sorting without enabling ro
   fireEvent.mouseLeave(grace);
   expect(onRowHover.mock.calls).toEqual([[rows[1]], [undefined]]);
 });
+
+it("shares its padding with sortable headers and pagination", () => {
+  const { container } = render(
+    <DataTable
+      rows={[{ id: "1", name: "Ada" }]}
+      columns={[{ id: "name", header: "Name", accessor: (row) => row.name }]}
+      getRowId={(row) => row.id}
+      padding="lg"
+      pagination="always"
+      border="border"
+    />,
+  );
+  const wrapper = container.querySelector(".dn-base-ui-data-table")!;
+  expect(wrapper.getAttribute("data-dn-padding")).toBe("lg");
+  expect(
+    container
+      .querySelector(".dn-base-ui-data-table-sort")
+      ?.getAttribute("data-dn-padding"),
+  ).toBe("lg");
+  expect(
+    container
+      .querySelector(".dn-base-ui-data-table-pagination")
+      ?.hasAttribute("data-dn-padding"),
+  ).toBe(false);
+  const styles = readFileSync(
+    "src/react/components/DataTable/DataTable.css",
+    "utf8",
+  );
+  expect(styles).toMatch(
+    /\.dn-base-ui-data-table-pagination\s*\{[^}]*padding:[^;]*--dn-padding-scale/s,
+  );
+});

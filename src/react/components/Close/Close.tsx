@@ -45,7 +45,7 @@ export const Close = React.forwardRef<
       radius={radius}
       square
       {...buttonProps}
-      padding={false}
+      padding={undefined}
       color={undefined}
     >
       <span className="dn-icon-button-content" aria-hidden="true">

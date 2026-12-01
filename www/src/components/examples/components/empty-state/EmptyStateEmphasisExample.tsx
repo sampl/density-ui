@@ -2,7 +2,7 @@ import { EmptyState, View } from "density-ui/react";
 
 export default function EmptyStateEmphasisExample() {
   return (
-    <View padding={false}>
+    <View padding="none">
       <EmptyState
         emphasis="primary"
         title="Primary"

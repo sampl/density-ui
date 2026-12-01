@@ -16,6 +16,8 @@
 - Controlled values, disabled selections, field labels, hints, errors, native form submission, and read-only state follow the checkbox group behavior. Item form settings can override shared defaults. Shared disabled and read-only states apply to every card.
 - Debug mode colors card content, indicators, and outlines red.
 
+- Padding accepts `none`, `sm`, `md`, and `lg`, defaults to `md`, and scales relative to size. It controls this component’s inset; nested components keep their own padding.
+
 ## TODO
 
 ### Later

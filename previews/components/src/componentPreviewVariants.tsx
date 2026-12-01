@@ -483,7 +483,7 @@ export function getComponentPreviewVariantRows(
             label: "Rich popover",
             props: {
               popover: (
-                <View padding={false} gap="md">
+                <View padding="none" gap="md">
                   <Text>More information about this setting</Text>
                   <Button
                     nativeButton={false}
@@ -914,7 +914,7 @@ export function getComponentPreviewVariantRows(
           props: {
             osControls,
             header: (
-              <View>
+              <View padding="md">
                 <Text>Workspace</Text>
               </View>
             ),
@@ -942,7 +942,7 @@ export function getComponentPreviewVariantRows(
           props: {
             osControls,
             header: (
-              <View style={{ minHeight: "5rem" }}>
+              <View padding="md" style={{ minHeight: "5rem" }}>
                 <Text>Workspace</Text>
                 <Text emphasis="secondary">Header content</Text>
               </View>
@@ -1381,7 +1381,7 @@ export function getComponentPreviewVariantRows(
                     }
                     align="start"
                     gap="sm"
-                    padding={false}
+                    padding="none"
                   >
                     {id === "checkbox-cards"
                       ? React.cloneElement(folderIcon, {
@@ -1389,7 +1389,7 @@ export function getComponentPreviewVariantRows(
                           height: 32,
                         })
                       : folderIcon}
-                    <View gap="xs" padding={false}>
+                    <View gap="xs" padding="none">
                       <Text title>{item.title}</Text>
                       <Text size="sm" emphasis="secondary">
                         Custom workspace content

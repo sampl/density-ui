@@ -106,7 +106,7 @@ export default function SaasLoginExample() {
       overflow="auto"
       border="border"
       depth={0}
-      padding={false}
+      padding="none"
       gap="none"
     >
       <View
@@ -114,14 +114,14 @@ export default function SaasLoginExample() {
         columns={["fill", "fill"]}
         layout="grid"
         gap="none"
-        padding={false}
+        padding="none"
       >
         <View
           className="saas-login-auth"
           depth={0}
           gap="2xl"
           justify="between"
-          padding={false}
+          padding="none"
         >
           <StudioMark label="Northstar" />
 
@@ -129,7 +129,7 @@ export default function SaasLoginExample() {
             role="form"
             aria-labelledby={loginHeadingId}
             className="saas-login-form"
-            padding={false}
+            padding="none"
           >
             <Heading
               title={
@@ -138,11 +138,11 @@ export default function SaasLoginExample() {
                 </Text>
               }
               size="3xl"
-              padding={false}
+              padding="none"
             />
 
-            <View className="saas-login-credentials" gap="md" padding={false}>
-              <View gap="xl" padding={false}>
+            <View className="saas-login-credentials" gap="md" padding="none">
+              <View gap="xl" padding="none">
                 <Input
                   label="Email"
                   type="email"
@@ -177,7 +177,7 @@ export default function SaasLoginExample() {
               orientation="horizontal"
               align="center"
               gap="sm"
-              padding={false}
+              padding="none"
             >
               <Separator />
               <Text size="sm" emphasis="tertiary" wrap={false}>
@@ -186,8 +186,8 @@ export default function SaasLoginExample() {
               <Separator />
             </View>
 
-            <View gap="sm" padding={false}>
-              <View layout="grid" columns={2} gap="sm" padding={false}>
+            <View gap="sm" padding="none">
+              <View layout="grid" columns={2} gap="sm" padding="none">
                 {providers.map(({ name, icon }) => (
                   <Button
                     key={name}
@@ -227,7 +227,7 @@ export default function SaasLoginExample() {
               justify="between"
               gap="xs"
               wrap
-              padding={false}
+              padding="none"
             >
               <PreviewLink>Create account</PreviewLink>
               <PreviewLink>Forgot password?</PreviewLink>
@@ -242,14 +242,14 @@ export default function SaasLoginExample() {
             emphasis="tertiary"
             align="center"
             gap="sm"
-            padding={false}
+            padding="none"
           >
             <Text size="sm">© 2026 Northstar</Text>
             <View
               orientation="horizontal"
               align="center"
               gap="md"
-              padding={false}
+              padding="none"
             >
               <PreviewLink>Privacy</PreviewLink>
               <PreviewLink>Terms</PreviewLink>
@@ -265,9 +265,9 @@ export default function SaasLoginExample() {
           depth={-1}
           align="center"
           justify="center"
-          padding={false}
+          padding="none"
         >
-          <View className="saas-login-overview" padding={false}>
+          <View className="saas-login-overview" padding="none">
             <Heading
               title={
                 <Text as="h2" id={overviewHeadingId} title>
@@ -275,20 +275,20 @@ export default function SaasLoginExample() {
                 </Text>
               }
               size="3xl"
-              padding={false}
+              padding="none"
             />
             <AreaChart
               aria-label="Active workspaces over 12 days in June"
               data={workspaceActivity}
               height={160}
               yDomain="data"
-              padding={false}
+              padding="none"
             />
             <View
               layout="grid"
               columns={["max-content"]}
               justify="center"
-              padding={false}
+              padding="none"
             >
               <Pagination
                 page={1}

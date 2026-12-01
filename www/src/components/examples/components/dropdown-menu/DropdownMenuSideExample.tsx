@@ -4,7 +4,7 @@ const items = [{ id: "open", title: "Open details" }];
 
 export default function DropdownMenuSideExample() {
   return (
-    <View orientation="horizontal" wrap>
+    <View padding="md" orientation="horizontal" wrap>
       <DropdownMenu trigger={<Button>top</Button>} items={items} side="top" />
       <DropdownMenu
         trigger={<Button>bottom</Button>}

@@ -10,3 +10,5 @@ Controlled status feedback and a fixed layout primitive for stacking toast items
 
 - Title and subtitle fill the space between optional leading and trailing slots. Omitting a leading icon leaves no empty slot or extra gap, and trailing actions stay aligned to the edge.
 - Standalone SVG icons that follow the text color use the subtitle's contrast in either slot, including the semantic foreground in a status Toast.
+
+- Padding accepts `none`, `sm`, `md`, and `lg`, defaults to `md`, and scales relative to size. It controls this component’s inset; nested components keep their own padding.

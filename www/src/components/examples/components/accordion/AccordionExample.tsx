@@ -5,7 +5,7 @@ export default function AccordionExample() {
   const [expandedItems, setExpandedItems] = useState(["overview"]);
 
   return (
-    <View align="start" gap="md" padding={false} style={{ maxWidth: "500px" }}>
+    <View align="start" gap="md" padding="none" style={{ maxWidth: "500px" }}>
       <Accordion
         value={expandedItems}
         onValueChange={setExpandedItems}

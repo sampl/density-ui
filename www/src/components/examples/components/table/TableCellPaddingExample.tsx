@@ -8,19 +8,15 @@ const rows = [{ service: "api-gateway", status: "Healthy" }];
 
 export default function TableCellPaddingExample() {
   return (
-    <View>
+    <View padding="md">
       <Text>None</Text>
-      <Table cellPadding="none" columns={columns} rows={rows} />
-      <Text>Extra small</Text>
-      <Table cellPadding="xs" columns={columns} rows={rows} />
+      <Table padding="none" columns={columns} rows={rows} />
       <Text>Small</Text>
-      <Table cellPadding="sm" columns={columns} rows={rows} />
+      <Table padding="sm" columns={columns} rows={rows} />
       <Text>Medium</Text>
-      <Table cellPadding="md" columns={columns} rows={rows} />
+      <Table padding="md" columns={columns} rows={rows} />
       <Text>Large</Text>
-      <Table cellPadding="lg" columns={columns} rows={rows} />
-      <Text>Extra large</Text>
-      <Table cellPadding="xl" columns={columns} rows={rows} />
+      <Table padding="lg" columns={columns} rows={rows} />
     </View>
   );
 }

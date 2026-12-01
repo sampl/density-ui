@@ -5,16 +5,16 @@ export default function MeterLinearOrientationExample() {
     <View
       orientation="horizontal"
       gap="none"
-      padding={false}
+      padding="none"
       style={{ height: 180 }}
     >
       <View
         align="center"
         justify="center"
-        padding={false}
+        padding="none"
         style={{ flex: 1, minWidth: 0 }}
       >
-        <View>
+        <View padding="md">
           <MeterLinear
             aria-label="Horizontal"
             orientation="horizontal"
@@ -25,7 +25,7 @@ export default function MeterLinearOrientationExample() {
       <View
         align="center"
         justify="center"
-        padding={false}
+        padding="none"
         style={{ flex: 1, minWidth: 0 }}
       >
         <MeterLinear

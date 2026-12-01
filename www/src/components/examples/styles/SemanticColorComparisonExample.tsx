@@ -38,7 +38,7 @@ export default function SemanticColorComparisonExample() {
               align="center"
               gap="sm"
               orientation="horizontal"
-              padding={false}
+              padding="none"
             >
               <Indicator color={color} indicatorStyle="swatch" />
               <Text>{label}</Text>
@@ -66,7 +66,7 @@ export default function SemanticColorComparisonExample() {
               color={color}
               data={sparklineData}
               spark
-              padding={false}
+              padding="none"
               style={sparklineStyle}
             />
           ),

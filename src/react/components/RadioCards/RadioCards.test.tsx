@@ -5,6 +5,24 @@ import userEvent from "@testing-library/user-event";
 import { RadioCards } from "./RadioCards";
 
 describe("RadioCards", () => {
+  it.each(["none", "sm", "md", "lg"] as const)(
+    "scopes card padding to %s",
+    (padding) => {
+      render(
+        <RadioCards
+          items={[{ value: "one", title: "One" }]}
+          padding={padding}
+        />,
+      );
+      const card = screen.getByRole("radio");
+      expect(
+        card
+          .closest(".dn-base-ui-choice-cards")
+          ?.getAttribute("data-dn-padding"),
+      ).toBe(padding);
+      expect(card.hasAttribute("data-dn-padding")).toBe(false);
+    },
+  );
   it.each(["disabled", "readOnly"] as const)(
     "keeps shared %s state when an item sets false",
     async (state) => {

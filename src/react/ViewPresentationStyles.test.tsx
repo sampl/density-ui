@@ -94,16 +94,19 @@ describe("View presentation styles", () => {
     expect(matchedDeclarations(view, "flex")).toEqual(["0 0 auto"]);
   });
 
-  it.each([
-    ["sm", "0.5rem"],
-    ["md", "0.75rem"],
-    ["lg", "1rem"],
-  ])("maps %s padding to %s only on layouts", (preset, amount) => {
-    const view = document.createElement("div");
-    view.setAttribute("data-dn-padding", preset);
-    expect(matchedDeclarations(view, "padding")).toEqual([]);
-
-    view.setAttribute("data-dn-layout", "flex");
-    expect(matchedDeclarations(view, "padding").at(-1)).toBe(amount);
-  });
+  it.each(["none", "sm", "md", "lg"])(
+    "consumes inherited %s padding only on layouts",
+    (preset) => {
+      const view = document.createElement("div");
+      view.setAttribute("data-dn-padding", preset);
+      expect(matchedDeclarations(view, "padding")).toEqual([]);
+      view.setAttribute("data-dn-layout", "flex");
+      expect(matchedDeclarations(view, "padding").at(-1)).toContain(
+        "var(--dn-padding-scale)",
+      );
+      expect(matchedDeclarations(view, "padding").at(-1)).toContain(
+        "var(--dn-size-current-height)",
+      );
+    },
+  );
 });

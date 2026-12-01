@@ -23,7 +23,7 @@ test("sidebar actions and settings stay outside the scrolling chat groups", () =
   expect(newChat.closest(scrollViewport)).toBeNull();
   expect(navigation.getAttribute("data-dn-gap")).toBe("none");
   expect(
-    header.getByRole("separator").getAttribute("data-dn-separator-padding"),
+    header.getByRole("separator").getAttribute("data-dn-separator-gap"),
   ).toBe("none");
 
   const work = sidebar.getByRole("button", { name: "Work" });

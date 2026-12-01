@@ -69,6 +69,7 @@ export function CorePreview({
   return (
     <div className="core-preview" data-dn-theme={shellTheme}>
       <View
+        padding="md"
         className="core-preview-toolbar"
         role="toolbar"
         aria-label="Core preview controls"
@@ -87,7 +88,7 @@ export function CorePreview({
           orientation="horizontal"
           align="center"
           width="auto"
-          padding={false}
+          padding="none"
           gap="sm"
           wrap
         >

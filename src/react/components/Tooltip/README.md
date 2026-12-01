@@ -13,3 +13,5 @@ Brief contextual descriptions for controls.
 - `radius` defaults to `"sm"` and accepts the shared Density radius values.
 - Tooltip text uses the surrounding size scope's one-step-down typography.
 - Visual debug mode colors the popup outline and text red.
+
+- Padding accepts `none`, `sm`, `md`, and `lg`, defaults to `md`, and scales relative to size. It controls this component’s inset; nested components keep their own padding.

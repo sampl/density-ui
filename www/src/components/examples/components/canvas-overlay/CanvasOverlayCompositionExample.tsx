@@ -21,10 +21,10 @@ export default function CanvasOverlayCompositionExample() {
     <Canvas
       style={{ background: "var(--dn-color-depth--1)", blockSize: 176 }}
       overlays={
-        <CanvasOverlay position="top-right" padding>
-          <View padding={false}>
+        <CanvasOverlay position="top-right" padding="md">
+          <View padding="none">
             <Text id={labelId}>Layers</Text>
-            <View align="center" orientation="horizontal" padding={false}>
+            <View align="center" orientation="horizontal" padding="none">
               <Select
                 aria-labelledby={labelId}
                 items={layers}

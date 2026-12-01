@@ -2,7 +2,7 @@ import { Button, View } from "density-ui/react";
 
 export default function ButtonSizeExample() {
   return (
-    <View orientation="horizontal" padding={false} wrap>
+    <View orientation="horizontal" padding="none" wrap>
       <Button type="button" size="2xs">
         2xs
       </Button>

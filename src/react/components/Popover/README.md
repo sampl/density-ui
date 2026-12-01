@@ -13,6 +13,8 @@ Anchored overlay content.
 - Visual debug mode colors the popup outline and text red.
 - Set `dismissable` to add a Close x without changing its existing close action.
 
+- Padding accepts `none`, `sm`, `md`, and `lg`, defaults to `md`, and scales relative to size. It controls this component’s inset; nested components keep their own padding.
+
 ## TODO
 
 ### Maybe

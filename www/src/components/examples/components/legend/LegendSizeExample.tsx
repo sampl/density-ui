@@ -2,7 +2,7 @@ import { Legend, View } from "density-ui/react";
 
 export default function LegendSizeExample() {
   return (
-    <View align="start">
+    <View padding="md" align="start">
       <Legend items={[{ color: "success", title: "2X-Small" }]} size="2xs" />
       <Legend items={[{ color: "success", title: "X-Small" }]} size="xs" />
       <Legend items={[{ color: "success", title: "Small" }]} size="sm" />

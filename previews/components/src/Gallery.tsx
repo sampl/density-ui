@@ -204,6 +204,7 @@ export function Gallery({
       {/* Keep the Theme and Debug controls aligned with Examples Preview and Theme Preview. */}
       {/* Let the toolbar slots wrap to separate rows when they no longer fit side by side. */}
       <View
+        padding="md"
         className="gallery-toolbar"
         role="toolbar"
         aria-label="Component preview controls"
@@ -219,7 +220,7 @@ export function Gallery({
           orientation="horizontal"
           align="center"
           width="auto"
-          padding={false}
+          padding="none"
           gap="none"
         >
           <Text as="h2" size="md" title>
@@ -254,7 +255,7 @@ export function Gallery({
           align="center"
           justify="end"
           width="auto"
-          padding={false}
+          padding="none"
           gap="none"
           wrap
         >
@@ -293,7 +294,7 @@ export function Gallery({
         aria-label="Component gallery"
         gap="none"
         orientation="horizontal"
-        padding={false}
+        padding="none"
         style={{ alignItems: "stretch", minHeight: 0 }}
       >
         <View
@@ -303,7 +304,7 @@ export function Gallery({
           aria-label="Components"
           depth={-1}
           gap="sm"
-          padding
+          padding="md"
           scroll
           scrollbarVisibility="always"
           style={{
@@ -328,7 +329,7 @@ export function Gallery({
                 active: component.id === activeComponentId,
                 "aria-current":
                   component.id === activeComponentId ? "page" : undefined,
-                padding: true,
+                padding: "md",
               }))}
             />
           </nav>
@@ -382,7 +383,7 @@ export function Gallery({
           border="none"
           depth={0}
           aria-label="Component preview"
-          padding
+          padding="md"
           scroll
           style={{ flex: "1 1 0", height: "100%", minWidth: 0 }}
         >
@@ -408,7 +409,7 @@ export function Gallery({
                   { label: activeComponent.name },
                 ]}
               />
-              <Separator padding="lg" />
+              <Separator gap="lg" />
               {/* Portalled component previews inherit the appearance of this pane. */}
               <BaseDialog.Root modal={false}>
                 <BaseDialog.Portal container={previewContainer} keepMounted>

@@ -4,7 +4,7 @@ import { InfoHover, Text, View } from "density-ui/react";
 export default function InfoHoverExample() {
   const [open, setOpen] = useState(false);
   return (
-    <View orientation="horizontal" align="center">
+    <View padding="md" orientation="horizontal" align="center">
       <Text>Storage used</Text>
       <InfoHover
         tooltip="Includes uploaded files and previous versions."

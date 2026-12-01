@@ -2,7 +2,7 @@ import { KeyboardShortcut, View } from "density-ui/react";
 
 export default function KeyboardShortcutSizeExample() {
   return (
-    <View align="start" gap="lg">
+    <View padding="md" align="start" gap="lg">
       <KeyboardShortcut keys={["mod", "K"]} size="2xs" />
       <KeyboardShortcut keys={["mod", "K"]} size="xs" />
       <KeyboardShortcut keys={["mod", "K"]} size="sm" />

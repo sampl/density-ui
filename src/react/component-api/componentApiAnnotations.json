@@ -2,8 +2,7 @@
   "Button": {
     "props": {
       "padding": {
-        "description": "Uses the standard padded control footprint by default. False removes the inset and fixed minimum height; square buttons shrink to an icon-sized target.",
-        "defaultValue": "true",
+        "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
         "renderedAs": {
           "kind": "attribute",
           "name": "data-dn-padding"
@@ -41,10 +40,10 @@
         "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
       },
       "square": {
-        "description": "Makes the button square. Padded buttons use the current Density control height; unpadded buttons use a compact icon-sized footprint.",
+        "description": "Matches square width to the shared text-button height at every padding value without resizing its icon.",
         "renderedAs": {
-          "kind": "style",
-          "name": "aspect-ratio, padding, width"
+          "kind": "attribute",
+          "name": "data-dn-button-square"
         }
       },
       "working": {
@@ -149,7 +148,7 @@
   "CanvasOverlay": {
     "props": {
       "padding": {
-        "description": "Adds the standard Density inset when true. Defaults to false.",
+        "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       },
       "position": {
@@ -203,6 +202,7 @@
     "props": {
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
       "padding": {
+        "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       }
     },
@@ -414,6 +414,7 @@
         "renderedAs": { "kind": "attribute", "name": "data-dn-author" }
       },
       "padding": {
+        "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
@@ -575,6 +576,7 @@
         "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
       },
       "padding": {
+        "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
@@ -636,6 +638,7 @@
         "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
       },
       "padding": {
+        "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
@@ -675,6 +678,7 @@
         "description": "Action, link, and submenu rows support childrenStart for leading content and childrenEnd for trailing content. Items use title and optional subtitle for their text pair. Supporting text appears only in popup items, not the trigger or input."
       },
       "padding": {
+        "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } },
@@ -860,6 +864,7 @@
   "Drawer": {
     "props": {
       "padding": {
+        "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
@@ -1082,7 +1087,7 @@
         "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
       },
       "padding": {
-        "defaultValue": "true",
+        "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       },
       "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
@@ -1115,6 +1120,7 @@
         "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
       },
       "padding": {
+        "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       }
     },
@@ -1362,15 +1368,15 @@
       "orientation": {
         "renderedAs": { "kind": "attribute", "name": "aria-orientation" }
       },
-      "padding": {
+      "gap": {
         "renderedAs": {
           "kind": "attribute",
-          "name": "data-dn-separator-padding"
+          "name": "data-dn-separator-gap"
         }
       }
     },
     "requirements": {
-      "props": { "orientation": ["renderedAs"], "padding": ["renderedAs"] }
+      "props": { "orientation": ["renderedAs"], "gap": ["renderedAs"] }
     },
     "relatedComponents": [
       {
@@ -1523,10 +1529,6 @@
         "description": "Applies none or a shared corner size from 2xs through 3xl. Defaults to small with a border and none without a border. Fully rounded corners are not supported.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
       },
-      "cellPadding": {
-        "description": "Scales header and body-cell insets with the table size; defaults to medium. Individual cells can remain flush.",
-        "renderedAs": { "kind": "attribute", "name": "data-dn-cell-padding" }
-      },
       "columns": {
         "description": "Defines the column header and row key. Set rowHeader to render native row headers for that column's body cells."
       },
@@ -1552,6 +1554,7 @@
         "description": "Reports the row when the pointer enters and undefined when it leaves. Keyboard focus is independent."
       },
       "padding": {
+        "description": "Controls local size-relative cell insets and pagination, defaulting to md. Border adds the matching outer inset; borderless tables stay flush outside. Cell overrides use the same scale.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       },
       "scroll": {
@@ -1605,6 +1608,7 @@
         "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
       },
       "padding": {
+        "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       },
       "radius": {
@@ -1723,10 +1727,10 @@
   "Toggle": {
     "props": {
       "square": {
-        "description": "Makes the toggle square. Padded toggles use the current Density control height; unpadded toggles fit their content without changing corner radius.",
+        "description": "Matches square width to the shared ordinary-toggle height at every padding value without resizing its icon.",
         "renderedAs": {
-          "kind": "style",
-          "name": "aspect-ratio, padding, width"
+          "kind": "attribute",
+          "name": "data-dn-toggle-square"
         }
       },
       "appearance": {
@@ -1767,6 +1771,7 @@
         "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
       },
       "padding": {
+        "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       }
     },
@@ -1792,9 +1797,9 @@
         "description": "Sets row emphasis; defaults to primary.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
-      "rowPadding": {
-        "description": "Scales row insets with the tree size; defaults to medium.",
-        "renderedAs": { "kind": "attribute", "name": "data-dn-row-padding" }
+      "padding": {
+        "description": "Controls local size-relative row insets, defaulting to md; item padding overrides use the same scale.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       },
       "expandedIds": {
         "renderedAs": { "kind": "attribute", "name": "data-expanded" }
@@ -1877,7 +1882,7 @@
         "renderedAs": { "kind": "attribute", "name": "data-dn-view-overflow-y" }
       },
       "padding": {
-        "description": "Uses a size- and theme-derived inset by default. Set false to remove it, or sm, md, or lg for fixed insets of 0.5rem, 0.75rem, or 1rem.",
+        "description": "Controls local size- and theme-derived insets, defaulting to none. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       },
       "radius": {
@@ -1986,6 +1991,7 @@
         "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
       },
       "padding": {
+        "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       }
     },
@@ -2575,7 +2581,7 @@
   "InfoHover": {
     "props": {
       "padding": {
-        "description": "Controls the tooltip or popover content inset. Trigger padding is fixed."
+        "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding."
       },
       "hoverDelay": {
         "description": "Delay in milliseconds before the tooltip opens on hover. Defaults to 0 for immediate information.",

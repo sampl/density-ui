@@ -1,4 +1,5 @@
 import * as React from "react";
+import "./FormActions.css";
 import type {
   DensityAppearance,
   DensityColor,
@@ -23,7 +24,6 @@ export const FormActions = React.forwardRef<HTMLDivElement, FormActionsProps>(
       data-dn-orientation="horizontal"
       data-dn-wrap=""
       data-dn-justify="end"
-      data-dn-padding="false"
       className={["dn-base-ui-form-actions", className]
         .filter(Boolean)
         .join(" ")}

@@ -8,8 +8,8 @@ Generic flex or grid layout.
 
 - View fills the available width by default. Set `width="auto"` to use the surrounding layout's automatic width instead.
 - Set `height="full"` to fill a parent with a definite height. The parent and surrounding layout still determine any minimum height, and caller CSS can override the height.
-- It defaults to vertical flex, with padding and gaps based on the current Density size. An explicit size sets the scope for size-aware descendants.
-- Use `padding={false}` to remove the View's inset. Use `"sm"` for 0.5rem, `"md"` for 0.75rem, or `"lg"` for 1rem on every side. Omit padding or set it to `true` to keep the size- and theme-derived inset. Caller CSS can override the padding.
+- It defaults to unpadded vertical flex, with gaps based on the current Density size. An explicit size sets the scope for size-aware descendants.
+- Padding is local and defaults to `"none"`. `"none"`, `"sm"`, `"md"`, and `"lg"` multiply size- and theme-derived insets by 0, 0.75, 1, and 1.5. A View's padding does not change padding on its children. Caller CSS can override the local inset.
 - Set orientation, alignment, and justification to arrange children. Gap accepts `none` or a Density size. Wrapping applies to flex layouts.
 - Set `flex="fill"` on a child View to grow and shrink from a zero basis. Use `flex="grow"` to start from its automatic flex basis. A direct Density flex parent lets either child shrink below its content size along the parent's main axis.
 - Set `flex="fixed"` on a child View to keep its automatic flex basis without growing or shrinking. Use `width="auto"` as well when a child in a horizontal row should size to its content.

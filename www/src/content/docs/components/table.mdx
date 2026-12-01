@@ -48,7 +48,7 @@ Set `onRowClick` to activate a row by clicking ordinary row content or pressing 
 
 ## Padding
 
-`padding` adds a size-derived inset around the scroll area and defaults to `false`. A row cell can be `{ content, padding: false }` to remove that cell’s inset; `true` or no override uses the table’s chosen cell padding. Plain React node cell values remain supported.
+`padding` controls cell insets, pagination in DataTable, and outer insets when bordered. Choose `"none"`, `"sm"`, `"md"`, or `"lg"`; the default is `"md"`. Insets scale with component size and the theme padding factor. Borderless tables keep their outer inset at zero.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TablePaddingExample client:load />
@@ -56,9 +56,9 @@ Set `onRowClick` to activate a row by clicking ordinary row content or pressing 
 
 <CodeBlock code={tablePaddingExampleCode} />
 
-## Cell padding
+## Padding scale
 
-`cellPadding` controls the header and body cell inset with `"none"`, `"xs"`, `"sm"`, `"md"`, `"lg"`, or `"xl"`, defaulting to `"md"`. It scales with component size and the theme padding factor, using the same inner-padding scale as Tree’s `rowPadding`. It is independent of outer `padding`.
+The same padding scale adjusts every cell. A cell descriptor may override it with `{ content, padding: "none" }` or any other shared padding value. Omitted cell padding uses the table’s value; plain React node cell values remain supported.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TableCellPaddingExample client:load />

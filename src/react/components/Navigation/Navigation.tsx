@@ -76,7 +76,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
       orientation = "horizontal",
       depth: densityDepth = 0,
       size: densitySize,
-      padding = true,
+      padding = "md",
       variant = "button",
       gap,
       className,
@@ -107,7 +107,7 @@ export const Navigation = React.forwardRef<HTMLElement, NavigationProps>(
             "data-dn-navigation-variant": variant,
             "data-dn-radius": "sm",
             "data-dn-size": densitySize,
-            "data-dn-padding": padding ? undefined : "false",
+            "data-dn-padding": padding,
             className: getItemControlClassName(item),
           };
 

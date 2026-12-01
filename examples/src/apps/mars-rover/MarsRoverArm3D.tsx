@@ -164,7 +164,7 @@ class ArmRenderBoundary extends Component<
 export default function MarsRoverArm3D() {
   return (
     <View
-      padding={false}
+      padding="none"
       align="center"
       justify="center"
       depth={-1}

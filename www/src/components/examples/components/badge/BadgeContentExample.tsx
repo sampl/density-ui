@@ -3,7 +3,7 @@ import { ArrowRight, Check } from "lucide-react";
 
 export default function BadgeContentExample() {
   return (
-    <View align="center" orientation="horizontal" padding={false} wrap>
+    <View align="center" orientation="horizontal" padding="none" wrap>
       <Badge childrenStart={<Check aria-hidden="true" strokeWidth={1.75} />}>
         Leading icon
       </Badge>

@@ -4,7 +4,7 @@ import { Legend, MeterRadial, Stat, View } from "density-ui/react";
 export default function MeterRadialItemsExample() {
   const breakdownId = useId();
   return (
-    <View gap="lg" style={{ width: "100%" }}>
+    <View padding="md" gap="lg" style={{ width: "100%" }}>
       <MeterRadial
         aria-label="Storage used"
         aria-describedby={breakdownId}

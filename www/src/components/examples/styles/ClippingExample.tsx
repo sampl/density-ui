@@ -17,7 +17,7 @@ function FadedLabel({
     <View
       id={id}
       flex="fill"
-      padding={false}
+      padding="none"
       style={{ position: "relative", overflow: "clip" }}
     >
       <Text as="div" wrap={expanded}>
@@ -43,7 +43,7 @@ export default function ClippingExample() {
     <Table
       aria-label="Clipping strategies"
       className="clipping-example-table"
-      cellPadding="lg"
+      padding="lg"
       scroll={false}
       columns={[
         { key: "strategy", header: "Strategy", rowHeader: true },
@@ -53,7 +53,7 @@ export default function ClippingExample() {
         {
           strategy: "Wrap",
           example: (
-            <View border depth={-1} style={exampleWidth}>
+            <View padding="md" border depth={-1} style={exampleWidth}>
               <Text as="div" wrap>
                 {label}
               </Text>
@@ -63,7 +63,7 @@ export default function ClippingExample() {
         {
           strategy: "Hard edge",
           example: (
-            <View border depth={-1} style={exampleWidth}>
+            <View padding="md" border depth={-1} style={exampleWidth}>
               <Text as="div" wrap={false} style={{ overflow: "clip" }}>
                 {label}
               </Text>
@@ -73,7 +73,7 @@ export default function ClippingExample() {
         {
           strategy: "Ellipsis",
           example: (
-            <View border depth={-1} style={exampleWidth}>
+            <View padding="md" border depth={-1} style={exampleWidth}>
               <Text
                 as="div"
                 wrap={false}
@@ -88,6 +88,7 @@ export default function ClippingExample() {
           strategy: "Scroll with a fade",
           example: (
             <View
+              padding="md"
               role="region"
               aria-label="Scroll with a fade"
               border
@@ -110,6 +111,7 @@ export default function ClippingExample() {
           strategy: "Clip with a fade",
           example: (
             <View
+              padding="md"
               role="region"
               aria-label="Clip with a fade"
               orientation="horizontal"
@@ -125,6 +127,7 @@ export default function ClippingExample() {
           strategy: "Clip with a fade and disclosure",
           example: (
             <View
+              padding="md"
               role="region"
               aria-label="Clip with a fade and disclosure"
               orientation="horizontal"

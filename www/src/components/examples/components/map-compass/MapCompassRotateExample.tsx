@@ -6,7 +6,7 @@ export default function MapCompassRotateExample() {
   const [angle, setAngle] = useState(45);
 
   return (
-    <View align="center" orientation="horizontal" padding={false}>
+    <View align="center" orientation="horizontal" padding="none">
       <MapCompass angle={angle} label="Map bearing" onRotate={setAngle} />
       <ArrowLeft aria-hidden="true" size={16} />
       <Text>Drag me</Text>

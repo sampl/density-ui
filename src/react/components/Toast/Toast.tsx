@@ -3,6 +3,7 @@ import type {
   DensityColor,
   DensityDepth,
   DensityOrientation,
+  DensityPadding,
   DensitySize,
 } from "../../../core/index";
 import { Close } from "../Close/Close";
@@ -22,6 +23,7 @@ export type ToastProps = {
   dismissable?: boolean;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  padding?: DensityPadding;
   size?: ToastSize;
   depth?: ToastDepth;
 };
@@ -36,6 +38,7 @@ export function Toast({
   dismissable = false,
   open = true,
   onOpenChange,
+  padding = "md",
   size,
   depth = 1,
 }: ToastProps) {
@@ -48,6 +51,7 @@ export function Toast({
       data-dn-depth={depth}
       data-dn-radius="sm"
       data-dn-shadow="md"
+      data-dn-padding={padding}
       data-dn-size={size}
       role="status"
     >

@@ -26,7 +26,7 @@ function SizeNavigation({
 
 export default function NavigationSizeExample() {
   return (
-    <View align="start" gap="lg" layout="grid" padding={false}>
+    <View align="start" gap="lg" layout="grid" padding="none">
       <SizeNavigation size="2xs" />
       <SizeNavigation size="xs" />
       <SizeNavigation size="sm" />

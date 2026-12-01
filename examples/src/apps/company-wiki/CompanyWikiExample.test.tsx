@@ -52,9 +52,7 @@ test("the wiki presents a selected article in its nested page tree", () => {
   expect(pageRows).toHaveLength(28);
   for (const row of pageRows) {
     expect(
-      row
-        .querySelector(".dn-base-ui-tree-row")
-        ?.getAttribute("data-dn-row-padding"),
+      row.closest(".dn-base-ui-tree")?.getAttribute("data-dn-padding"),
     ).toBe("lg");
     expect(
       row

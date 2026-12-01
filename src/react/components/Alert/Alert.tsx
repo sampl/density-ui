@@ -3,6 +3,7 @@ import type {
   DensityColor,
   DensityEmphasis,
   DensityOrientation,
+  DensityPadding,
   DensitySize,
 } from "../../../core/index";
 import { Close } from "../Close/Close";
@@ -17,6 +18,7 @@ export type AlertProps = {
   color?: DensityColor;
   emphasis?: DensityEmphasis;
   dismissable?: boolean;
+  padding?: DensityPadding;
   size?: DensitySize;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -31,6 +33,7 @@ export function Alert({
   color,
   emphasis,
   dismissable = false,
+  padding = "md",
   size,
   open = true,
   onOpenChange,
@@ -43,6 +46,7 @@ export function Alert({
       data-dn-color={color}
       data-dn-semantic-surface=""
       data-dn-emphasis={emphasis}
+      data-dn-padding={padding}
       data-dn-size={size}
       role="status"
     >

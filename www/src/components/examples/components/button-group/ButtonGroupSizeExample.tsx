@@ -2,7 +2,7 @@ import { Button, ButtonGroup, View } from "density-ui/react";
 
 export default function ButtonGroupSizeExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <ButtonGroup size="2xs">
         <Button>2xs</Button>
         <Button>Group</Button>

@@ -4,19 +4,19 @@ import type { DensityGap } from "../../../core/index";
 import "./Separator.css";
 
 export type SeparatorOrientation = "horizontal" | "vertical";
-export type SeparatorPadding = DensityGap;
+export type SeparatorGap = DensityGap;
 
 export type SeparatorProps = Omit<
   React.ComponentPropsWithoutRef<typeof BaseSeparator>,
   "orientation"
 > & {
   orientation?: SeparatorOrientation;
-  padding?: SeparatorPadding;
+  gap?: SeparatorGap;
 };
 
 export const Separator = React.forwardRef<HTMLDivElement, SeparatorProps>(
   function Separator(
-    { orientation = "horizontal", padding = "none", className, ...props },
+    { orientation = "horizontal", gap = "none", className, ...props },
     ref,
   ) {
     return (
@@ -28,7 +28,7 @@ export const Separator = React.forwardRef<HTMLDivElement, SeparatorProps>(
             : "dn-base-ui-separator"
         }
         orientation={orientation}
-        data-dn-separator-padding={padding}
+        data-dn-separator-gap={gap}
         {...props}
       />
     );

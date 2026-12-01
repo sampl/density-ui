@@ -1,7 +1,7 @@
 import { Stat, View } from "density-ui/react";
 export default function StatSizeExample() {
   return (
-    <View>
+    <View padding="md">
       <Stat label="2xs" value="128" size="2xs" />
       <Stat label="xs" value="128" size="xs" />
       <Stat label="sm" value="128" size="sm" />

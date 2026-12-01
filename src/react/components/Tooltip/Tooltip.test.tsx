@@ -169,7 +169,7 @@ describe("Tooltip", () => {
       (await screen.findByText("More information"))
         .closest(".dn-base-ui-tooltip-popup")
         ?.getAttribute("data-dn-padding"),
-    ).toBeNull();
+    ).toBe("md");
     expect(
       (await screen.findByText("More information"))
         .closest(".dn-base-ui-tooltip-popup")

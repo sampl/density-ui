@@ -2,7 +2,7 @@ import { MapScale, View } from "density-ui/react";
 
 export default function MapScaleSizeExample() {
   return (
-    <View align="start" gap="lg" orientation="horizontal" padding={false} wrap>
+    <View align="start" gap="lg" orientation="horizontal" padding="none" wrap>
       <MapScale metersPerPixel={2} size="2xs" />
       <MapScale metersPerPixel={2} size="xs" />
       <MapScale metersPerPixel={2} size="sm" />

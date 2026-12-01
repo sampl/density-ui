@@ -47,17 +47,17 @@ describe("Separator", () => {
     const separator = screen.getByRole("separator");
     expect(separator.classList.contains("dn-base-ui-separator")).toBe(true);
     expect(separator.getAttribute("aria-orientation")).toBe("horizontal");
-    expect(separator.getAttribute("data-dn-separator-padding")).toBe("none");
+    expect(separator.getAttribute("data-dn-separator-gap")).toBe("none");
   });
 
   it.each(["none", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"] as const)(
     "supports %s spacing around the separator",
-    (padding) => {
-      render(<Separator padding={padding} />);
+    (gap) => {
+      render(<Separator gap={gap} />);
 
       expect(
-        screen.getByRole("separator").getAttribute("data-dn-separator-padding"),
-      ).toBe(padding);
+        screen.getByRole("separator").getAttribute("data-dn-separator-gap"),
+      ).toBe(gap);
     },
   );
 
@@ -74,7 +74,7 @@ describe("Separator", () => {
       /\[aria-orientation="vertical"\]\s*\{\s*margin-block:\s*0;/s,
     );
     expect(separatorStyles).toMatch(
-      /\[data-dn-separator-padding="lg"\]\s*\{\s*margin:\s*1rem;/s,
+      /\[data-dn-separator-gap="lg"\]\s*\{\s*margin:\s*1rem;/s,
     );
   });
 

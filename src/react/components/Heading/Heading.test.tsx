@@ -75,7 +75,7 @@ describe("Heading", () => {
       container
         .querySelector(".dn-base-ui-heading")
         ?.getAttribute("data-dn-padding"),
-    ).toBeNull();
+    ).toBe("md");
   });
 
   it("fills its available width and keeps its main and end content separated", () => {
@@ -93,14 +93,13 @@ describe("Heading", () => {
   });
 
   it("uses explicit padding when provided", () => {
-    const { container } = render(<Heading padding={false} title="Flush" />);
+    const { container } = render(<Heading padding="none" title="Flush" />);
 
     expect(
       container
         .querySelector(".dn-base-ui-heading")
         ?.getAttribute("data-dn-padding"),
-    ).toBe("false");
-    expect(getComputedStyle(container.firstElementChild!).padding).toBe("0px");
+    ).toBe("none");
   });
 
   it.each(densitySizes)("renders explicit %s size", (size) => {

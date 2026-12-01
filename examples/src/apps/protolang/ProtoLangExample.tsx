@@ -286,7 +286,7 @@ function PanelTitle({ title, detail }: { title: string; detail?: ReactNode }) {
       align="center"
       orientation="horizontal"
       justify="between"
-      padding={false}
+      padding="none"
       className="protolang-panel-title"
     >
       <Text as="h2" title size="sm">
@@ -300,6 +300,7 @@ function PanelTitle({ title, detail }: { title: string; detail?: ReactNode }) {
 function StudyHistory() {
   return (
     <View
+      padding="md"
       role="region"
       aria-label="Study history"
       radius="sm"
@@ -313,14 +314,14 @@ function StudyHistory() {
         data={studyHistory}
         height={120}
         maxValue={4}
-        padding={false}
+        padding="none"
         size="sm"
       />
       <View
         className="protolang-study-months"
         orientation="horizontal"
         justify="between"
-        padding={false}
+        padding="none"
       >
         <Text size="2xs" emphasis="tertiary">
           Aug
@@ -353,6 +354,7 @@ function VocabularyPanel({
 
   return (
     <View
+      padding="md"
       role="region"
       aria-label="Recent vocabulary"
       radius="sm"
@@ -393,12 +395,12 @@ function VocabularyPanel({
             ),
             mastery: <Stat value={score} unit="%" size="xs" monospace />,
             trend: (
-              <View padding={false} className="protolang-spark">
+              <View padding="none" className="protolang-spark">
                 <LineChart
                   aria-label={`${word} mastery trend`}
                   color={trend[0] > score ? "negative" : "chart-3"}
                   data={trend.map((y, x) => ({ x, y }))}
-                  padding={false}
+                  padding="none"
                   spark
                   yDomain="data"
                 />
@@ -430,6 +432,7 @@ function VocabularyPanel({
 function SkillsPanel() {
   return (
     <View
+      padding="md"
       role="region"
       aria-label="Skill balance"
       radius="sm"
@@ -463,6 +466,7 @@ function SkillsPanel() {
 function TensesPanel() {
   return (
     <View
+      padding="md"
       role="region"
       aria-label="Verb tenses"
       radius="sm"
@@ -477,7 +481,7 @@ function TensesPanel() {
           className="protolang-tense-row"
           layout="grid"
           align="center"
-          padding={false}
+          padding="none"
           gap="xs"
         >
           <Text lang="it" size="xs" emphasis="secondary">
@@ -516,6 +520,7 @@ function QuickReview({
 
   return (
     <View
+      padding="md"
       ref={reviewRef}
       tabIndex={-1}
       role="region"
@@ -534,6 +539,7 @@ function QuickReview({
         }
       />
       <View
+        padding="md"
         depth={-1}
         radius="sm"
         className="protolang-review-card"
@@ -567,7 +573,7 @@ function QuickReview({
       </View>
       {word ? (
         revealed ? (
-          <View layout="grid" columns={2} gap="xs" padding={false}>
+          <View layout="grid" columns={2} gap="xs" padding="none">
             <Button
               size="sm"
               appearance="outline"
@@ -637,6 +643,7 @@ function QuickChat() {
 
   return (
     <View
+      padding="md"
       role="region"
       aria-label="Practice chat"
       radius="sm"
@@ -665,6 +672,7 @@ function QuickChat() {
       >
         {turn && (
           <View
+            padding="md"
             depth={-1}
             gap="xs"
             aria-live="polite"
@@ -679,7 +687,7 @@ function QuickChat() {
           </View>
         )}
         {voicePreview && (
-          <View role="status" depth={-1} gap="xs">
+          <View padding="md" role="status" depth={-1} gap="xs">
             <Text size="xs" emphasis="secondary">
               Voice chat preview
             </Text>
@@ -721,7 +729,7 @@ function QuickChat() {
             </>
           }
           childrenEnd={
-            <View orientation="horizontal" gap="xs" padding={false}>
+            <View orientation="horizontal" gap="xs" padding="none">
               <Button
                 type="button"
                 aria-label="Preview voice chat"
@@ -771,11 +779,11 @@ function ResourceLink({
       rel="noreferrer"
       className="protolang-link"
     >
-      <View orientation="horizontal" gap="sm" align="center" padding={false}>
+      <View orientation="horizontal" gap="sm" align="center" padding="none">
         {"logo" in resource && (
           <img className="protolang-resource-logo" src={resource.logo} alt="" />
         )}
-        <View gap="none" padding={false}>
+        <View gap="none" padding="none">
           <Text size="xs" title>
             {resource.label}
           </Text>
@@ -805,7 +813,7 @@ function TextChatPractice() {
       }}
     >
       {reply && (
-        <View depth={-1} gap="xs" aria-live="polite">
+        <View padding="md" depth={-1} gap="xs" aria-live="polite">
           <Text lang="it" size="xs" emphasis="secondary">
             {reply}
           </Text>
@@ -821,7 +829,7 @@ function TextChatPractice() {
         className="protolang-chat-input"
         orientation="horizontal"
         gap="xs"
-        padding={false}
+        padding="none"
       >
         <Input
           size="sm"
@@ -857,6 +865,7 @@ function ActivityPanel({
 
   return (
     <View
+      padding="md"
       role="region"
       aria-label={entry.title}
       radius="sm"
@@ -892,7 +901,7 @@ function ActivityPanel({
       </Text>
       {activity === "text" && <TextChatPractice />}
       {showSample ? (
-        <View depth={-1} gap="xs" aria-live="polite">
+        <View padding="md" depth={-1} gap="xs" aria-live="polite">
           <Text lang="it" size="sm" title>
             {entry.sample}
           </Text>
@@ -947,9 +956,10 @@ export default function ProtoLangExample() {
       className="example-app-root protolang"
       aria-label="ProtoLang workspace"
       depth={0}
-      padding={false}
+      padding="none"
       header={
         <View
+          padding="md"
           role="banner"
           aria-label="ProtoLang header"
           className="protolang-titlebar"
@@ -965,7 +975,7 @@ export default function ProtoLangExample() {
             orientation="horizontal"
             align="center"
             justify="end"
-            padding={false}
+            padding="none"
             gap="sm"
             wrap
           >
@@ -974,7 +984,7 @@ export default function ProtoLangExample() {
               className="protolang-toolbar-pair"
               orientation="horizontal"
               align="center"
-              padding={false}
+              padding="none"
               gap="xs"
             >
               <Flame className="protolang-flame" aria-hidden="true" size={14} />
@@ -994,7 +1004,7 @@ export default function ProtoLangExample() {
               className="protolang-toolbar-pair"
               orientation="horizontal"
               align="center"
-              padding={false}
+              padding="none"
               gap="xs"
             >
               <Button
@@ -1035,10 +1045,11 @@ export default function ProtoLangExample() {
         className="protolang-workspace"
         rows={["fill"]}
         layout="grid"
-        padding={false}
+        padding="none"
         gap="none"
       >
         <View
+          padding="md"
           role="navigation"
           aria-label="Study tools"
           border="inline-end"
@@ -1074,7 +1085,7 @@ export default function ProtoLangExample() {
           <View
             border="block-start"
             className="protolang-sidebar-footer"
-            padding={false}
+            padding="none"
             gap="xs"
           >
             <Text
@@ -1104,11 +1115,11 @@ export default function ProtoLangExample() {
           role="main"
           aria-label="Study content"
           depth={-1}
-          padding={false}
+          padding="none"
           gap="none"
           scroll
         >
-          <View className="protolang-content" gap="md">
+          <View padding="md" className="protolang-content" gap="md">
             <View
               className="protolang-intro"
               columns={["fill", "auto"]}
@@ -1116,10 +1127,10 @@ export default function ProtoLangExample() {
               aria-label="Study overview"
               layout="grid"
               align="center"
-              padding={false}
+              padding="none"
               gap="md"
             >
-              <View gap="xs" padding={false}>
+              <View gap="xs" padding="none">
                 <Text as="h1" title size="xl" lang="it">
                   Ciao, Alex!
                 </Text>
@@ -1141,19 +1152,20 @@ export default function ProtoLangExample() {
               className="protolang-columns"
               layout="grid"
               align="start"
-              padding={false}
+              padding="none"
               gap="sm"
             >
-              <View className="protolang-column" padding={false} gap="sm">
+              <View className="protolang-column" padding="none" gap="sm">
                 <View
                   className="protolang-top-grid"
                   columns={["fill", "fill"]}
                   layout="grid"
-                  padding={false}
+                  padding="none"
                   gap="sm"
                 >
                   <StudyHistory />
                   <View
+                    padding="md"
                     role="region"
                     aria-label="Language progress"
                     radius="sm"
@@ -1173,8 +1185,8 @@ export default function ProtoLangExample() {
                         </Badge>
                       }
                     />
-                    <View layout="grid" columns={2} padding={false} gap="sm">
-                      <View padding={false} gap="xs">
+                    <View layout="grid" columns={2} padding="none" gap="sm">
+                      <View padding="none" gap="xs">
                         <Stat
                           label="Language rating"
                           value={languageRating}
@@ -1186,7 +1198,7 @@ export default function ProtoLangExample() {
                           ↗ 36 this month
                         </Text>
                       </View>
-                      <View padding={false} gap="xs">
+                      <View padding="none" gap="xs">
                         <Stat
                           label="Words learned"
                           value="842"
@@ -1199,12 +1211,12 @@ export default function ProtoLangExample() {
                         </Text>
                       </View>
                     </View>
-                    <View className="protolang-rating-trend" padding={false}>
+                    <View className="protolang-rating-trend" padding="none">
                       <LineChart
                         aria-label="Language rating over the last month"
                         color="chart-3"
                         data={ratingHistory.map((y, x) => ({ x, y }))}
-                        padding={false}
+                        padding="none"
                         spark
                         yDomain="data"
                       />
@@ -1216,15 +1228,15 @@ export default function ProtoLangExample() {
                   className="protolang-bottom-grid"
                   columns={["fill", "fill"]}
                   layout="grid"
-                  padding={false}
+                  padding="none"
                   gap="sm"
                 >
                   <SkillsPanel />
                   <TensesPanel />
                 </View>
               </View>
-              <View className="protolang-column" padding={false} gap="sm">
-                <View className="protolang-stage" padding={false} gap="sm">
+              <View className="protolang-column" padding="none" gap="sm">
+                <View className="protolang-stage" padding="none" gap="sm">
                   <QuickReview
                     reviewRef={quickReview}
                     queue={queue}
@@ -1235,7 +1247,7 @@ export default function ProtoLangExample() {
                   />
                   <QuickChat />
                   {activity && (
-                    <View ref={stage} padding={false}>
+                    <View ref={stage} padding="none">
                       <ActivityPanel
                         key={activity}
                         activity={activity}
@@ -1245,6 +1257,7 @@ export default function ProtoLangExample() {
                   )}
                 </View>
                 <View
+                  padding="md"
                   role="region"
                   aria-label="Practice queue"
                   radius="sm"
@@ -1289,6 +1302,7 @@ export default function ProtoLangExample() {
                   </Button>
                 </View>
                 <View
+                  padding="md"
                   role="region"
                   aria-label="Library"
                   radius="sm"
@@ -1301,6 +1315,7 @@ export default function ProtoLangExample() {
                   <ResourceLink resource={links.news} />
                 </View>
                 <View
+                  padding="md"
                   role="region"
                   aria-label="Media"
                   radius="sm"
@@ -1323,7 +1338,7 @@ export default function ProtoLangExample() {
         orientation="horizontal"
         align="center"
         justify="between"
-        padding={false}
+        padding="none"
         gap="md"
       >
         <Text size="2xs" emphasis="tertiary">

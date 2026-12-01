@@ -5,7 +5,7 @@ export default function HistogramEmphasisExample() {
     <View
       gap="xl"
       layout="grid"
-      padding={false}
+      padding="none"
       style={{
         gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
         width: "100%",

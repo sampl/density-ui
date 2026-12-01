@@ -15,7 +15,7 @@
 - Badge compares text, leading and trailing icons, and icon-only content.
 - The colored icon row shows filled, outline, and ghost success badges alongside filled gray and red badges.
 - The icon-only row shows circular badges across the full size scale.
-- Table gallery examples contain three columns and four body rows.
+- Table gallery examples contain three columns and four body rows. Padding comparisons apply each value uniformly across cells.
 - DataTable gallery samples add employee department, location, app count, and invitation status.
 - Switch examples omit visible labels except for one comparison with and without text; every switch retains an accessible name.
 - FormActions gallery examples compose primary and secondary buttons, emphasis and status variations, disabled and working actions, and wrapping in a narrow space.

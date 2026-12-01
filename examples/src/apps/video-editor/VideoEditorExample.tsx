@@ -161,13 +161,14 @@ export default function VideoEditorExample() {
       border="border"
       depth={0}
       gap="md"
-      padding={true}
+      padding="md"
       aria-label="Video editor example"
       className="example-app-root"
       overflow="auto"
     >
-      <View border="none" depth={0}>
+      <View padding="md" border="none" depth={0}>
         <View
+          padding="md"
           aria-label="Video editor toolbar"
           size="lg"
           orientation="horizontal"
@@ -176,7 +177,7 @@ export default function VideoEditorExample() {
           border="none"
           gap="xl"
         >
-          <View className="example-bar-group" padding={false}>
+          <View className="example-bar-group" padding="none">
             <Input
               aria-label="Project name"
               value={projectName}
@@ -198,7 +199,7 @@ export default function VideoEditorExample() {
           className="video-editor-workspace"
           layout="grid"
           gap="sm"
-          padding={false}
+          padding="none"
           align="stretch"
           // eslint-disable-next-line examples/no-raw-styles -- Pass the saved media pane width to the responsive editor grid.
           style={
@@ -215,7 +216,7 @@ export default function VideoEditorExample() {
             aria-label="Media types"
             role="complementary"
             depth={-1}
-            padding={false}
+            padding="none"
           >
             <ToggleGroup
               aria-label="Media types"
@@ -262,27 +263,27 @@ export default function VideoEditorExample() {
             aria-label="Media browser"
             role="complementary"
             depth={-1}
-            padding={true}
+            padding="md"
             gap="sm"
           >
-            <View border="none" depth={0} orientation="horizontal">
+            <View padding="md" border="none" depth={0} orientation="horizontal">
               <Text as="strong" size="xs">
                 Project media
               </Text>
               <Stat size="xs" label="Assets" value="24" />
             </View>
-            <View orientation="horizontal" gap="sm" padding={false} wrap>
+            <View orientation="horizontal" gap="sm" padding="none" wrap>
               {mediaItems.map((item, index) => (
                 <Button key={item.name} type="button">
                   <View
                     depth={swatchDepth(index)}
-                    padding={true}
+                    padding="md"
                     aria-hidden="true"
                   />
                   <View
                     orientation="horizontal"
                     justify="between"
-                    padding={false}
+                    padding="none"
                     gap="xs"
                   >
                     <Text size="2xs">{item.name}</Text>
@@ -301,13 +302,13 @@ export default function VideoEditorExample() {
             otherMinRem={18}
             onResize={(size) => setPaneSize("media", size)}
           />
-          <View orientation="vertical" gap="sm" padding={false}>
+          <View orientation="vertical" gap="sm" padding="none">
             {/* View has no grow/flex-fill prop (confirmed against
             View.tsx/layout.css — no equivalent exists), so this frame sizes
             to its padding and content instead of filling the remaining
             column height the way the original grid-row layout did. Left as
             an honest gap rather than reaching for a raw style. */}
-            <View depth={-1} justify="center" align="center" padding={true}>
+            <View depth={-1} justify="center" align="center" padding="md">
               <video
                 muted
                 playsInline
@@ -337,16 +338,16 @@ export default function VideoEditorExample() {
           </View>
         </View>
       </ScrollArea>
-      <View orientation="vertical" gap="xs" padding={false}>
+      <View orientation="vertical" gap="xs" padding="none">
         {timelineRows.map((row) => (
           <View
             key={row.name}
             orientation="horizontal"
             depth={-1}
             align="center"
-            padding={false}
+            padding="none"
           >
-            <View padding={true} align="center" justify="center">
+            <View padding="md" align="center" justify="center">
               <Text emphasis="secondary" size="2xs">
                 {row.name}
               </Text>
@@ -366,7 +367,7 @@ export default function VideoEditorExample() {
             <View
               gap="xs"
               orientation="horizontal"
-              padding={true}
+              padding="md"
               align="stretch"
             >
               {row.segments.map((segment) => (
@@ -374,7 +375,7 @@ export default function VideoEditorExample() {
                   border="none"
                   depth={0}
                   key={`${row.name}-${segment.label}`}
-                  padding={true}
+                  padding="md"
                   // eslint-disable-next-line examples/no-raw-styles -- proportional track-segment width and per-clip color have no Density prop or data-dn-* attribute; see the core styling contract
                   style={{
                     flex: `${segment.widthWeight} 1 0%`,

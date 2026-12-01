@@ -19,7 +19,7 @@ function SizeSlider({ size }: { size: ComponentProps<typeof Slider>["size"] }) {
 
 export default function SliderSizeExample() {
   return (
-    <View>
+    <View padding="md">
       <SizeSlider size="2xs" />
       <SizeSlider size="xs" />
       <SizeSlider size="sm" />

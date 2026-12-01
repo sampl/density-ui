@@ -13,6 +13,7 @@ Searchable command palettes for quick actions.
 - Command is a controlled dialog overlay that accepts an optional consumer-owned trigger, so it also supports application-level keyboard shortcuts without generated trigger markup.
 - The popup stays anchored near the upper viewport while its result list scrolls within a bottom-aware height limit.
 - The search input uses filled primary styling with a `3xl` gap before the results.
+- The popup adds no outer padding. Search text, group headings, and result content share one horizontal inset at every padding value, avoiding a second padding layer around the results.
 - It filters grouped action items by title and keywords, uses the shared list row layout with Base UI combobox semantics, and closes before running an enabled action.
 - Group labels and shortcuts are display-only; command actions remain one keyboard-navigable control per row.
 - Debug mode highlights group labels, group dividers, and the empty results message in red.
@@ -20,3 +21,5 @@ Searchable command palettes for quick actions.
 - Explicit start/end slots take precedence over the existing icon/shortcut aliases; explicit null hides an alias.
 - Command, DropdownMenu, and ContextMenu keep matching row anatomy, slot APIs, semantic colors, sizing, and pointer/keyboard highlights through Density styling; their overlay behavior remains separate.
 - See `../DropdownMenu/README.md` for trigger-opened menus and `../ContextMenu/README.md` for contextual actions. See `../../../../README.md` for package guidance.
+
+- Padding accepts `none`, `sm`, `md`, and `lg`, defaults to `md`, and scales relative to size. It controls this component’s inset; nested components keep their own padding.

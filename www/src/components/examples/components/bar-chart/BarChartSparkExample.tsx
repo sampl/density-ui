@@ -3,7 +3,7 @@ import { requestsByPriority } from "../charts/chartExampleData";
 
 export default function BarChartSparkExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <BarChart
         aria-label="Requests by priority"
         color="chart-3"

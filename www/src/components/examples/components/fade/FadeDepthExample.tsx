@@ -9,6 +9,7 @@ function FadePreview({
 }) {
   return (
     <View
+      padding="md"
       depth={depth}
       style={{
         alignItems: "center",
@@ -31,7 +32,7 @@ function FadePreview({
 
 export default function FadeDepthExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <FadePreview depth={-2} />
       <FadePreview depth={-1} />
       <FadePreview depth={0} />

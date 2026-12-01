@@ -8,7 +8,7 @@ export default function ViewHoverVisibilityExample() {
           id: "release",
           title: "Release notes",
           childrenEnd: (
-            <View hoverVisibility="hover" padding={false}>
+            <View hoverVisibility="hover" padding="none">
               <Text>View details</Text>
             </View>
           ),

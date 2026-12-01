@@ -3,7 +3,7 @@ import { Star } from "lucide-react";
 
 export default function AvatarStartContentExample() {
   return (
-    <View align="center" orientation="horizontal" padding={false} wrap>
+    <View align="center" orientation="horizontal" padding="none" wrap>
       <Avatar
         alt="Maya Chen, team lead"
         fallback="MC"

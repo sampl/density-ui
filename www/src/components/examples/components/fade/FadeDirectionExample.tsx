@@ -30,7 +30,7 @@ function FadePreview({
 
 export default function FadeDirectionExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <FadePreview direction="fade-out-top" />
       <FadePreview direction="fade-out-right" />
       <FadePreview direction="fade-out-bottom" />

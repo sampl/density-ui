@@ -44,7 +44,7 @@ Density CSS attributes are shared CSS APIs for color, depth, border, radius, sha
 
 Core provides the normalize reset, shared attribute mechanics, inherited context, layout, and interaction styling. Theme supplies appearance values; components supply anatomy and geometry such as control height, padding, and icon placement. Core-only pages load `density-ui/core.css` followed by `density-ui/themes.css` or a chosen standalone theme, without React styles.
 
-Core covers sizes, typography, depth, emphasis, semantic colors, borders, radii, shadows, flex/grid layout, orientation, wrapping, alignment, justification, gaps, padding, inheritance, reveal, and debug styles. Row-padding values exported by Core's contract are implemented by components rather than a shared Core CSS attribute.
+Core covers sizes, typography, depth, emphasis, semantic colors, borders, radii, shadows, flex/grid layout, orientation, wrapping, alignment, justification, gaps, padding, inheritance, reveal, and debug styles. The shared `data-dn-padding` attribute selects `none`, `sm`, `md`, or `lg`; components use that scale for their own size-derived insets. Padding stays local to each component.
 
 Known gaps: combining clickable and typable attributes currently matches neither primitive; use one per element.
 

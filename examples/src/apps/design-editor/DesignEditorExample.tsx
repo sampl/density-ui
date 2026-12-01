@@ -323,7 +323,7 @@ function SectionHeader({
       orientation="horizontal"
       align="center"
       justify="between"
-      padding={false}
+      padding="none"
     >
       <Text title>{title}</Text>
       <ButtonGroup aria-label={`${title} actions`} size="sm">
@@ -356,7 +356,7 @@ function PaintRow({
       className="design-example-paint-row"
       orientation="horizontal"
       align="center"
-      padding={false}
+      padding="none"
       size="sm"
     >
       <Button
@@ -468,7 +468,7 @@ export default function DesignEditorExample() {
       aria-label="Design editor example"
       border="border"
       depth={0}
-      padding={false}
+      padding="none"
       gap="none"
       overflow="auto"
       className="example-app-root design-example-shell"
@@ -476,7 +476,7 @@ export default function DesignEditorExample() {
       <View
         layout="grid"
         className="design-example-workspace"
-        padding={false}
+        padding="none"
         gap="none"
         // eslint-disable-next-line examples/no-raw-styles -- Apply the saved layers width to the responsive workspace grid.
         style={
@@ -496,18 +496,18 @@ export default function DesignEditorExample() {
           overflow="auto"
           depth={0}
           gap="none"
-          padding={false}
+          padding="none"
         >
-          <View border="none" depth={0}>
+          <View padding="md" border="none" depth={0}>
             <View
               columns={["auto", "fill", "auto"]}
               layout="grid"
               align="center"
               gap="sm"
-              padding={false}
+              padding="none"
             >
               <StudioMark label="Studio" />
-              <View padding={false} align="start" gap="xs">
+              <View padding="none" align="start" gap="xs">
                 <Text title>Website illustrations</Text>
                 <Text emphasis="secondary" size="sm">
                   Design team · Draft
@@ -525,6 +525,7 @@ export default function DesignEditorExample() {
           </View>
           <Separator />
           <View
+            padding="md"
             border="none"
             depth={0}
             role="group"
@@ -568,6 +569,7 @@ export default function DesignEditorExample() {
           </View>
           <Separator />
           <View
+            padding="md"
             border="none"
             depth={0}
             role="group"
@@ -598,13 +600,14 @@ export default function DesignEditorExample() {
                   "sky",
                 ]}
                 selectedId="desktop"
-                rowPadding="lg"
+                padding="lg"
                 size="sm"
               />
             </ScrollArea>
           </View>
           <Separator />
           <View
+            padding="md"
             border="none"
             depth={0}
             role="group"
@@ -637,11 +640,11 @@ export default function DesignEditorExample() {
           layout="grid"
           columns={["auto", "fill"]}
           rows={["auto", "fill"]}
-          padding={false}
+          padding="none"
           gap="none"
           overflow="hidden"
         >
-          <View padding={false} depth={-1} />
+          <View padding="none" depth={-1} />
           <Ruler
             label="Horizontal design ruler"
             length={rulers.width}
@@ -668,10 +671,14 @@ export default function DesignEditorExample() {
             background="dots"
             overlays={
               <>
-                <CanvasOverlay position="bottom" padding surface="translucent">
+                <CanvasOverlay
+                  position="bottom"
+                  padding="md"
+                  surface="translucent"
+                >
                   <View
                     orientation="horizontal"
-                    padding={false}
+                    padding="none"
                     gap="xs"
                     justify="center"
                     wrap
@@ -733,7 +740,7 @@ export default function DesignEditorExample() {
                     </Button>
                   </View>
                 </CanvasOverlay>
-                <CanvasOverlay position="top-right" padding={false}>
+                <CanvasOverlay position="top-right" padding="none">
                   <Select
                     aria-label="Canvas zoom"
                     value="75"
@@ -750,18 +757,14 @@ export default function DesignEditorExample() {
               </>
             }
           >
-            <View
-              className="design-example-frame-wrap"
-              padding={false}
-              gap="sm"
-            >
+            <View className="design-example-frame-wrap" padding="none" gap="sm">
               <Text size="sm" emphasis="secondary">
                 Desktop · 1440 × 1024
               </Text>
               <View
                 ref={frameRef}
                 className="design-example-frame"
-                padding={false}
+                padding="none"
                 gap="none"
                 border="border"
                 depth={1}
@@ -788,14 +791,14 @@ export default function DesignEditorExample() {
           overflow="auto"
           depth={0}
           gap="none"
-          padding={false}
+          padding="none"
         >
-          <View border="none" depth={0} gap="lg">
+          <View padding="md" border="none" depth={0} gap="lg">
             <View
               orientation="horizontal"
               align="center"
               justify="between"
-              padding={false}
+              padding="none"
             >
               <Button
                 square
@@ -809,7 +812,7 @@ export default function DesignEditorExample() {
                 orientation="horizontal"
                 align="center"
                 justify="end"
-                padding={false}
+                padding="none"
                 gap="xs"
                 size="sm"
               >
@@ -828,13 +831,13 @@ export default function DesignEditorExample() {
                 />
               </View>
             </View>
-            <View orientation="horizontal" padding={false}>
+            <View orientation="horizontal" padding="none">
               <Button emphasis="secondary">Design</Button>
               <Button appearance="ghost" emphasis="secondary">
                 Prototype
               </Button>
             </View>
-            <View padding={false} gap="sm">
+            <View padding="none" gap="sm">
               <Text title>Desktop</Text>
               <Text emphasis="secondary" size="sm">
                 Frame
@@ -842,9 +845,15 @@ export default function DesignEditorExample() {
             </View>
           </View>
           <Separator />
-          <View border="none" depth={0} role="group" aria-label="Position">
+          <View
+            padding="md"
+            border="none"
+            depth={0}
+            role="group"
+            aria-label="Position"
+          >
             <Text title>Position</Text>
-            <View layout="grid" columns={2} padding={false}>
+            <View layout="grid" columns={2} padding="none">
               <Field label="X" orientation="horizontal" size="sm">
                 <NumberInput
                   size="sm"
@@ -866,9 +875,15 @@ export default function DesignEditorExample() {
             </View>
           </View>
           <Separator />
-          <View border="none" depth={0} role="group" aria-label="Layout">
+          <View
+            padding="md"
+            border="none"
+            depth={0}
+            role="group"
+            aria-label="Layout"
+          >
             <Text title>Layout</Text>
-            <View layout="grid" columns={2} padding={false}>
+            <View layout="grid" columns={2} padding="none">
               <Field label="W" orientation="horizontal" size="sm">
                 <NumberInput
                   size="sm"
@@ -912,7 +927,13 @@ export default function DesignEditorExample() {
             />
           </View>
           <Separator />
-          <View border="none" depth={0} role="group" aria-label="Appearance">
+          <View
+            padding="md"
+            border="none"
+            depth={0}
+            role="group"
+            aria-label="Appearance"
+          >
             <Text title>Appearance</Text>
             <Field label="Opacity" orientation="horizontal" size="sm">
               <NumberInput
@@ -927,12 +948,24 @@ export default function DesignEditorExample() {
             </Field>
           </View>
           <Separator />
-          <View border="none" depth={0} role="group" aria-label="Fill">
+          <View
+            padding="md"
+            border="none"
+            depth={0}
+            role="group"
+            aria-label="Fill"
+          >
             <SectionHeader title="Fill" addLabel="Add fill" />
             <PaintRow kind="Fill" color="#B6C6D3" />
           </View>
           <Separator />
-          <View border="none" depth={0} role="group" aria-label="Stroke">
+          <View
+            padding="md"
+            border="none"
+            depth={0}
+            role="group"
+            aria-label="Stroke"
+          >
             <SectionHeader title="Stroke" addLabel="Add stroke" />
             <PaintRow kind="Stroke" color="#293E50">
               <NumberInput
@@ -947,14 +980,26 @@ export default function DesignEditorExample() {
             </PaintRow>
           </View>
           <Separator />
-          <View border="none" depth={0} role="group" aria-label="Effects">
+          <View
+            padding="md"
+            border="none"
+            depth={0}
+            role="group"
+            aria-label="Effects"
+          >
             <SectionHeader title="Effects" addLabel="Add effect" />
             <Text emphasis="tertiary" size="sm">
               No effects
             </Text>
           </View>
           <Separator />
-          <View border="none" depth={0} role="group" aria-label="Export">
+          <View
+            padding="md"
+            border="none"
+            depth={0}
+            role="group"
+            aria-label="Export"
+          >
             <Text title>Export</Text>
             {[1, 2].map((scale) => (
               <View
@@ -962,7 +1007,7 @@ export default function DesignEditorExample() {
                 columns={["fill", "fill", "auto"]}
                 layout="grid"
                 align="center"
-                padding={false}
+                padding="none"
                 size="sm"
               >
                 <Text hidden id={`${exportLabelId}-format-${scale}`}>

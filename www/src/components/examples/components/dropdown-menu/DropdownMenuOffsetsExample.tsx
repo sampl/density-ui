@@ -4,7 +4,7 @@ const items = [{ id: "open", title: "Open details" }];
 
 export default function DropdownMenuOffsetsExample() {
   return (
-    <View orientation="horizontal" wrap>
+    <View padding="md" orientation="horizontal" wrap>
       <DropdownMenu
         trigger={<Button>Side offset</Button>}
         items={items}

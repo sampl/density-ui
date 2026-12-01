@@ -11,9 +11,8 @@ import { ChevronRight } from "../../shared/icons/ChevronRight";
 import { View } from "../View/View";
 
 export type AccordionHeaderDepth = DensityDepth;
-export type AccordionHeaderPadding = DensityPadding;
+export type AccordionPadding = DensityPadding;
 export type AccordionPanelDepth = DensityDepth;
-export type AccordionPanelPadding = DensityPadding;
 export type AccordionTriggerSize = DensitySize;
 export type AccordionChevronPosition = "start" | "end" | "none";
 
@@ -25,7 +24,7 @@ export type AccordionItem = {
   childrenEnd?: React.ReactNode;
   chevronPosition?: AccordionChevronPosition;
   depth?: AccordionHeaderDepth;
-  panelPadding?: AccordionPanelPadding;
+  padding?: AccordionPadding;
   scroll?: boolean;
   disabled?: boolean;
 };
@@ -33,9 +32,8 @@ export type AccordionItem = {
 export type AccordionProps = Omit<BaseAccordionRootProps, "children"> & {
   items: AccordionItem[];
   headerDepth?: AccordionHeaderDepth;
-  headerPadding?: AccordionHeaderPadding;
   panelDepth?: AccordionPanelDepth;
-  panelPadding?: AccordionPanelPadding;
+  padding?: AccordionPadding;
   border?: boolean;
   fill?: boolean;
   size?: AccordionTriggerSize;
@@ -48,9 +46,8 @@ export const Accordion = React.forwardRef<
   const {
     items,
     headerDepth = 0,
-    headerPadding = true,
     panelDepth = -1,
-    panelPadding = true,
+    padding = "md",
     border = true,
     fill = false,
     size,
@@ -62,6 +59,7 @@ export const Accordion = React.forwardRef<
     <BaseAccordion.Root
       ref={ref}
       data-dn-size={size}
+      data-dn-padding={padding}
       className={(state) =>
         [
           "dn-base-ui-accordion",
@@ -87,6 +85,7 @@ export const Accordion = React.forwardRef<
             key={item.id}
             value={item.id}
             disabled={item.disabled}
+            data-dn-padding={item.padding ?? padding}
             className={[
               "dn-base-ui-accordion-item",
               item.scroll ? "dn-base-ui-accordion-item--scroll" : null,
@@ -97,12 +96,12 @@ export const Accordion = React.forwardRef<
             <BaseAccordion.Header>
               <BaseAccordion.Trigger
                 className="dn-base-ui-accordion-header"
+                data-dn-padding={item.padding ?? padding}
                 data-dn-depth={item.depth ?? headerDepth}
                 data-dn-border={border ? "border" : "none"}
                 data-dn-clickable=""
                 data-dn-appearance="ghost"
                 data-dn-emphasis="primary"
-                data-dn-padding={headerPadding ? undefined : "false"}
                 data-dn-radius="none"
               >
                 {chevronPosition === "start" || item.childrenStart != null ? (
@@ -130,7 +129,7 @@ export const Accordion = React.forwardRef<
             >
               <View
                 depth={panelDepth}
-                padding={item.panelPadding ?? panelPadding}
+                padding={item.padding ?? padding}
                 scroll={item.scroll}
                 border="none"
               >

@@ -2,7 +2,7 @@ import { Button, ButtonGroup, View } from "density-ui/react";
 
 export default function ButtonGroupColorExample() {
   return (
-    <View padding={false}>
+    <View padding="none">
       <ButtonGroup aria-label="Publish actions" color="success">
         <Button type="button">Preview</Button>
         <Button type="button">Publish</Button>

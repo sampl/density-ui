@@ -84,6 +84,7 @@ const DropdownMenuRow = ({
 
   const row = (
     <ListRow
+      padding={padding}
       as={item.type === "link" ? "a" : "div"}
       className="dn-base-ui-dropdown-menu-item"
       title={item.title}
@@ -169,7 +170,7 @@ const DropdownMenuContent = ({
         className="dn-base-ui-dropdown-menu-popup dn-overlay-motion dn-overlay-motion-anchored"
         data-dn-size={size}
         data-dn-depth={depth}
-        data-dn-padding={padding ? undefined : "false"}
+        data-dn-padding={padding}
         data-dn-radius="sm"
         data-dn-shadow="md"
       >
@@ -193,7 +194,7 @@ export const DropdownMenu = ({
   items,
   size,
   depth = 0,
-  padding = true,
+  padding = "md",
   textOrientation = "vertical",
   side = "bottom",
   align = "start",

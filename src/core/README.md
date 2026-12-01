@@ -6,7 +6,7 @@
 - Custom link styles can override the inherited color.
 - Core owns shared attributes, scoped aliases, layout, and interaction styling; Theme supplies appearance values and React supplies component anatomy.
 - Inline-style linting accepts color tokens, including named hues, and checks literal colors in color, border, shadow, and other color-bearing properties and token fallbacks.
-- Core's exported row-padding values belong to component geometry and are not a shared Core CSS attribute.
+- Padding is local through `data-dn-padding`: none, sm, md, and lg multiply component-owned insets by 0, 0.75, 1, and 1.5. Native layouts default to no padding; explicit values affect their own anatomy without changing descendant components.
 - Combining clickable and typable attributes is currently unsupported: both primitives exclude that combination.
 - Keyboard focus uses a one-pixel outline with no offset across shared clickable controls, fields, and selectable cards.
 - Fields preserve their resting border under focus and fade their focus outline in from transparent.
@@ -33,7 +33,7 @@
 
 Core:
 
-- Add a small-padding option to Button and let Close and InfoHover inherit that shared option.
+- Let Close and InfoHover use the shared small-padding option when it matches their fixed low target.
 - Explore a brand treatment for buttons and consider whether a brand or accent color option should work across appearances.
 - Consider selecting clickable colors directly from theme tokens for each appearance, emphasis, and state instead of using color mixes to switch recipes.
 - Keep the tertiary fallback to secondary for filled and outline, and consider a dedicated secondary outline border token.

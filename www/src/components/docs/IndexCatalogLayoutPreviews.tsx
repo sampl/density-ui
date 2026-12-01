@@ -32,7 +32,7 @@ export function HeatmapIndexCatalogPreview() {
       aria-label="Study activity over fourteen weeks"
       data={activityCells}
       height={84}
-      padding={false}
+      padding="none"
       style={{ width: "min(12rem, 100%)" }}
     />
   );
@@ -110,7 +110,7 @@ export function ScrollAreaIndexCatalogPreview() {
     >
       <View
         gap="xs"
-        padding={false}
+        padding="none"
         size="xs"
         style={{ paddingInlineEnd: "0.75rem" }}
       >
@@ -153,7 +153,7 @@ function TimelineIndexCatalogPreview() {
 
 function ViewIndexCatalogPreview() {
   return (
-    <View border="border" style={{ width: "min(10rem, 100%)" }}>
+    <View padding="md" border="border" style={{ width: "min(10rem, 100%)" }}>
       <Skeleton />
     </View>
   );

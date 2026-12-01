@@ -2,7 +2,7 @@ import { Legend, Separator, View } from "density-ui/react";
 
 export default function LegendOrientationExample() {
   return (
-    <View>
+    <View padding="md">
       <Legend
         items={[
           { color: "success", title: "Revenue" },

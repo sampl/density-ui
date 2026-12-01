@@ -21,6 +21,8 @@
 - Keep row geometry, slot APIs, semantic colors, keyboard highlighting, and Density CSS attributes consistent with ContextMenu and Command. Their menu behavior remains independently implemented.
 - Debug mode highlights separators and submenu chevrons in red.
 
+- Padding accepts `none`, `sm`, `md`, and `lg`, defaults to `md`, and scales relative to size. It controls this component’s inset; nested components keep their own padding.
+
 ## TODO
 
 ### Later

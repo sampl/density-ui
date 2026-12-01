@@ -124,7 +124,7 @@ Inside a reveal host such as a List row, set `hoverVisibility="hover"` to show a
 
 ## Padding
 
-Button uses the standard control footprint by default. Set `padding={false}` to remove the content inset and fixed minimum height. Square buttons shrink to their icon-sized footprint; `padding` restores the standard square target. The icon and text sizes stay the same.
+Button accepts `padding="none"`, `"sm"`, `"md"`, or `"lg"`. It defaults to `"md"` and affects only that Button. Padding scales the size-derived whitespace without changing icons, typography, or gaps. Square buttons retain the same height as ordinary buttons with matching props and use that height for their width. `"md"` uses normal padding; `"none"` removes the optional inset.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ButtonPaddingExample client:load />
@@ -134,7 +134,7 @@ Button uses the standard control footprint by default. Set `padding={false}` to 
 
 ## Size
 
-Button sizes use the shared Density control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, and `3xl`. A padded button and input with the same size have the same height.
+Button sizes use the shared Density control scale: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, and `3xl`. A button with normal `"md"` padding and an input with the same size have the same height.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ButtonSizeExample client:load />

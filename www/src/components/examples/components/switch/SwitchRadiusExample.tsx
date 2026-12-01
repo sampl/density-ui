@@ -17,7 +17,7 @@ function RadiusSwitch({
 
 export default function SwitchRadiusExample() {
   return (
-    <View>
+    <View padding="md">
       <RadiusSwitch radius="none" />
       <RadiusSwitch radius="2xs" />
       <RadiusSwitch radius="xs" />

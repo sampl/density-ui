@@ -25,7 +25,7 @@ function ExampleToggle({
 
 export default function ToggleEmphasisExample() {
   return (
-    <View gap="sm" orientation="horizontal" padding={false} wrap>
+    <View gap="sm" orientation="horizontal" padding="none" wrap>
       <ExampleToggle appearance="filled" emphasis="primary">
         Primary filled
       </ExampleToggle>

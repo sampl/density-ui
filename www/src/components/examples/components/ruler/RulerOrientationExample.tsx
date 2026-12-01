@@ -2,7 +2,7 @@ import { Ruler, View } from "density-ui/react";
 
 export default function RulerOrientationExample() {
   return (
-    <View padding={false} gap="lg" align="start">
+    <View padding="none" gap="lg" align="start">
       <Ruler
         length={240}
         unitsPerPixel={1}

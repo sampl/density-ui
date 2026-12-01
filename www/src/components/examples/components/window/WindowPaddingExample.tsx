@@ -10,10 +10,16 @@ export default function WindowPaddingExample() {
         width: "100%",
       }}
     >
-      <Window padding={false} style={{ aspectRatio: "3 / 2" }}>
+      <Window padding="none" style={{ aspectRatio: "3 / 2" }}>
         <Skeleton style={{ flex: 1 }} />
       </Window>
-      <Window style={{ aspectRatio: "3 / 2" }}>
+      <Window padding="sm" style={{ aspectRatio: "3 / 2" }}>
+        <Skeleton style={{ flex: 1 }} />
+      </Window>
+      <Window padding="md" style={{ aspectRatio: "3 / 2" }}>
+        <Skeleton style={{ flex: 1 }} />
+      </Window>
+      <Window padding="lg" style={{ aspectRatio: "3 / 2" }}>
         <Skeleton style={{ flex: 1 }} />
       </Window>
     </div>

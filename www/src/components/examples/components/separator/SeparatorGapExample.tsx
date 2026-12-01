@@ -1,87 +1,87 @@
 import { Separator, Skeleton, View } from "density-ui/react";
 
-export default function SeparatorPaddingExample() {
+export default function SeparatorGapExample() {
   return (
-    <View gap="xl" padding={false}>
+    <View gap="xl" padding="none">
       <View
         gap="none"
-        padding={false}
+        padding="none"
         style={{ width: "12rem", maxWidth: "100%" }}
       >
         <Skeleton />
-        <Separator padding="none" />
+        <Separator gap="none" />
         <Skeleton />
       </View>
       <View
         gap="none"
-        padding={false}
+        padding="none"
         style={{ width: "12rem", maxWidth: "100%" }}
       >
         <Skeleton />
-        <Separator padding="2xs" />
+        <Separator gap="2xs" />
         <Skeleton />
       </View>
       <View
         gap="none"
-        padding={false}
+        padding="none"
         style={{ width: "12rem", maxWidth: "100%" }}
       >
         <Skeleton />
-        <Separator padding="xs" />
+        <Separator gap="xs" />
         <Skeleton />
       </View>
       <View
         gap="none"
-        padding={false}
+        padding="none"
         style={{ width: "12rem", maxWidth: "100%" }}
       >
         <Skeleton />
-        <Separator padding="sm" />
+        <Separator gap="sm" />
         <Skeleton />
       </View>
       <View
         gap="none"
-        padding={false}
+        padding="none"
         style={{ width: "12rem", maxWidth: "100%" }}
       >
         <Skeleton />
-        <Separator padding="md" />
+        <Separator gap="md" />
         <Skeleton />
       </View>
       <View
         gap="none"
-        padding={false}
+        padding="none"
         style={{ width: "12rem", maxWidth: "100%" }}
       >
         <Skeleton />
-        <Separator padding="lg" />
+        <Separator gap="lg" />
         <Skeleton />
       </View>
       <View
         gap="none"
-        padding={false}
+        padding="none"
         style={{ width: "12rem", maxWidth: "100%" }}
       >
         <Skeleton />
-        <Separator padding="xl" />
+        <Separator gap="xl" />
         <Skeleton />
       </View>
       <View
         gap="none"
-        padding={false}
+        padding="none"
         style={{ width: "12rem", maxWidth: "100%" }}
       >
         <Skeleton />
-        <Separator padding="2xl" />
+        <Separator gap="2xl" />
         <Skeleton />
       </View>
       <View
         gap="none"
-        padding={false}
+        padding="none"
         style={{ width: "12rem", maxWidth: "100%" }}
       >
         <Skeleton />
-        <Separator padding="3xl" />
+        <Separator gap="3xl" />
         <Skeleton />
       </View>
     </View>

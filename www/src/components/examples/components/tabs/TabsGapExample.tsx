@@ -17,7 +17,7 @@ function GapTabs(
 
 export default function TabsGapExample() {
   return (
-    <View align="stretch" gap="md" padding={false}>
+    <View align="stretch" gap="md" padding="none">
       <GapTabs gap="none" items={items} />
       <GapTabs gap="2xs" items={items} />
       <GapTabs gap="xs" items={items} />

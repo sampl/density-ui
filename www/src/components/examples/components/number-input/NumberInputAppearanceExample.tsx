@@ -21,7 +21,7 @@ function WidthInput({
 
 export default function NumberInputAppearanceExample() {
   return (
-    <View gap="sm" padding={false}>
+    <View gap="sm" padding="none">
       <WidthInput appearance="filled" emphasis="primary" />
       <WidthInput appearance="outline" emphasis="secondary" />
       <WidthInput appearance="ghost" emphasis="tertiary" />

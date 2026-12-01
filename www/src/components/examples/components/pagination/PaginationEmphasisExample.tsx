@@ -16,7 +16,7 @@ export default function PaginationEmphasisExample() {
   >({});
 
   return (
-    <View>
+    <View padding="md">
       {treatments.map(({ appearance, emphasis }) => (
         <Pagination
           key={`${emphasis} ${appearance}`}

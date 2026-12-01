@@ -524,6 +524,7 @@ export default function IdeExample() {
       depth={0}
       header={
         <View
+          padding="md"
           aria-label="IDE toolbar"
           className="example-centered-bar"
           depth={0}
@@ -538,7 +539,7 @@ export default function IdeExample() {
             orientation="horizontal"
             align="center"
             width="auto"
-            padding={false}
+            padding="none"
             gap="none"
           >
             <Button
@@ -554,7 +555,7 @@ export default function IdeExample() {
             orientation="horizontal"
             align="center"
             width="auto"
-            padding={false}
+            padding="none"
             gap="none"
           >
             <View
@@ -562,7 +563,7 @@ export default function IdeExample() {
               orientation="horizontal"
               align="center"
               gap="xs"
-              padding={false}
+              padding="none"
               className="ide-toolbar-search"
             >
               <ButtonGroup aria-label="Search result navigation" size="sm">
@@ -598,7 +599,7 @@ export default function IdeExample() {
             orientation="horizontal"
             align="center"
             width="auto"
-            padding={false}
+            padding="none"
             gap="none"
           >
             <Button
@@ -625,21 +626,21 @@ export default function IdeExample() {
         </View>
       }
       border="border"
-      padding={false}
+      padding="none"
       className="example-app-root"
       aria-label="IDE command example"
       data-file-icon-license={exampleFileIconLicense}
     >
       <View
         layout="grid"
-        padding={false}
+        padding="none"
         gap="none"
         rows={["fill", "auto"]}
         flex="grow"
       >
         <View
           layout="grid"
-          padding={false}
+          padding="none"
           gap="none"
           overflowX="auto"
           // eslint-disable-next-line examples/no-raw-styles -- Apply the saved files and agent pane widths to the constrained workspace grid.
@@ -663,7 +664,7 @@ export default function IdeExample() {
           <View
             role="navigation"
             aria-label="Workspace views"
-            padding={true}
+            padding="md"
             size="sm"
             className="ide-global-navigation"
             orientation="vertical"
@@ -676,7 +677,7 @@ export default function IdeExample() {
               orientation="vertical"
               align="center"
               gap="none"
-              padding={false}
+              padding="none"
             >
               {activityItems.map((item) => {
                 const isActive = item.id === "files";
@@ -702,7 +703,7 @@ export default function IdeExample() {
             <View
               layout="grid"
               gap="md"
-              padding={false}
+              padding="none"
               className="ide-global-nav-footer"
             >
               <Button
@@ -726,11 +727,11 @@ export default function IdeExample() {
             aria-label="Project files"
             role="complementary"
             depth={0}
-            padding={false}
+            padding="none"
           >
             <View
               layout="grid"
-              padding={false}
+              padding="none"
               gap="none"
               rows={["fill"]}
               flex="grow"
@@ -738,7 +739,7 @@ export default function IdeExample() {
               <Accordion
                 value={openSidebarPanels}
                 onValueChange={setOpenSidebarPanels}
-                panelPadding={false}
+                padding="none"
                 fill
                 size="sm"
                 items={[
@@ -751,7 +752,7 @@ export default function IdeExample() {
                       <View
                         className="ide-accordion-panel"
                         width="auto"
-                        padding={false}
+                        padding="none"
                         gap="none"
                       >
                         <View
@@ -759,7 +760,7 @@ export default function IdeExample() {
                           aria-label="Files actions"
                           orientation="horizontal"
                           justify="end"
-                          padding={false}
+                          padding="none"
                         >
                           <Button
                             type="button"
@@ -800,7 +801,7 @@ export default function IdeExample() {
                       <View
                         className="ide-accordion-panel"
                         width="auto"
-                        padding={false}
+                        padding="none"
                         gap="none"
                       >
                         <View
@@ -808,7 +809,7 @@ export default function IdeExample() {
                           aria-label="Changes actions"
                           orientation="horizontal"
                           justify="end"
-                          padding={false}
+                          padding="none"
                         >
                           <Button
                             type="button"
@@ -825,7 +826,7 @@ export default function IdeExample() {
                             />
                           </Button>
                         </View>
-                        <View layout="grid" gap="xs" padding={false}>
+                        <View layout="grid" gap="xs" padding="none">
                           {[
                             {
                               label: "Staged",
@@ -883,7 +884,7 @@ export default function IdeExample() {
                       <View
                         className="ide-accordion-panel"
                         width="auto"
-                        padding={false}
+                        padding="none"
                         gap="none"
                       >
                         <Timeline
@@ -913,7 +914,7 @@ export default function IdeExample() {
           />
           <View
             layout="grid"
-            padding={false}
+            padding="none"
             gap="none"
             className={
               terminalHeight === undefined
@@ -931,14 +932,14 @@ export default function IdeExample() {
           >
             <View
               layout="grid"
-              padding={false}
+              padding="none"
               gap="none"
               rows={["auto", "auto", "fill"]}
             >
               <View
                 layout="grid"
                 align="center"
-                padding={false}
+                padding="none"
                 gap="none"
                 border="block-end"
                 columns={["fill", "auto"]}
@@ -946,7 +947,7 @@ export default function IdeExample() {
                 <Tabs
                   tabStyle="block"
                   aria-label="Open buffers"
-                  padding={false}
+                  padding="none"
                   value={editorTabs[0].id}
                   items={editorTabs}
                 />
@@ -954,7 +955,7 @@ export default function IdeExample() {
                   align="center"
                   gap="2xs"
                   orientation="horizontal"
-                  padding={false}
+                  padding="none"
                   flex="fixed"
                   className="ide-tab-actions"
                   aria-label="Editor actions"
@@ -1009,7 +1010,7 @@ export default function IdeExample() {
                   </Button>
                 </View>
               </View>
-              <View size="sm" padding depth={-2}>
+              <View size="sm" padding="md" depth={-2}>
                 <Breadcrumb
                   emphasis="tertiary"
                   items={[
@@ -1027,7 +1028,7 @@ export default function IdeExample() {
                 depth={-2}
                 gap="none"
                 overflow="hidden"
-                padding={false}
+                padding="none"
               >
                 <ScrollArea
                   orientation="both"
@@ -1132,7 +1133,7 @@ export default function IdeExample() {
               id={terminalId}
               role="region"
               layout="grid"
-              padding={false}
+              padding="none"
               gap="none"
               rows={["auto", "fill"]}
               overflow="hidden"
@@ -1143,7 +1144,7 @@ export default function IdeExample() {
                 layout="grid"
                 align="center"
                 gap="xl"
-                padding={false}
+                padding="none"
                 border="block-end"
                 columns={["fill", "auto"]}
                 className="ide-terminal-toolbar"
@@ -1164,7 +1165,7 @@ export default function IdeExample() {
                   align="center"
                   gap="2xs"
                   orientation="horizontal"
-                  padding={false}
+                  padding="none"
                   flex="fixed"
                 >
                   <Button
@@ -1229,7 +1230,7 @@ export default function IdeExample() {
                 depth={-2}
                 gap="none"
                 overflow="hidden"
-                padding={false}
+                padding="none"
               >
                 <ScrollArea orientation="both" className="ide-scroll-area">
                   <Text as="pre" size="xs" className="ide-terminal">
@@ -1288,11 +1289,11 @@ export default function IdeExample() {
             aria-label="Agent chat"
             role="complementary"
             depth={0}
-            padding={false}
+            padding="none"
           >
             <View
               layout="grid"
-              padding={false}
+              padding="none"
               gap="none"
               rows={["auto", "fill", "auto"]}
               flex="grow"
@@ -1302,7 +1303,7 @@ export default function IdeExample() {
                 align="center"
                 justify="between"
                 gap="sm"
-                padding={true}
+                padding="md"
                 border="block-end"
               >
                 <Text emphasis="secondary" size="xs">
@@ -1311,7 +1312,7 @@ export default function IdeExample() {
                 <View
                   align="center"
                   orientation="horizontal"
-                  padding={false}
+                  padding="none"
                   width="auto"
                   flex="fixed"
                   aria-label="Agent actions"
@@ -1331,14 +1332,14 @@ export default function IdeExample() {
               <View
                 border="none"
                 depth={0}
-                padding={false}
+                padding="none"
                 gap="3xl"
                 scroll
                 scrollAnchor="bottom"
                 showReturnToBottom
                 overflow="auto"
               >
-                <View gap="3xl" padding={true}>
+                <View gap="3xl" padding="md">
                   {agentMessages.map((message) => (
                     <ChatMessage
                       key={`${message.author}-${message.text}`}
@@ -1403,7 +1404,7 @@ export default function IdeExample() {
                       align="center"
                       gap="xs"
                       orientation="horizontal"
-                      padding={false}
+                      padding="none"
                       wrap
                     >
                       <Select
@@ -1428,8 +1429,9 @@ export default function IdeExample() {
             </View>
           </View>
         </View>
-        <View depth={0} padding={false} border="border" emphasis="tertiary">
+        <View depth={0} padding="none" border="border" emphasis="tertiary">
           <View
+            padding="md"
             aria-label="IDE status"
             className="example-centered-bar"
             size="sm"
@@ -1443,7 +1445,7 @@ export default function IdeExample() {
               orientation="horizontal"
               align="center"
               width="auto"
-              padding={false}
+              padding="none"
               gap="none"
             >
               <View
@@ -1452,7 +1454,7 @@ export default function IdeExample() {
                 orientation="horizontal"
                 align="center"
                 gap="xl"
-                padding={false}
+                padding="none"
               >
                 <View
                   layout="flex"
@@ -1460,7 +1462,7 @@ export default function IdeExample() {
                   orientation="horizontal"
                   align="center"
                   gap="md"
-                  padding={false}
+                  padding="none"
                 >
                   <GitBranch aria-hidden="true" size={14} strokeWidth={1.75} />
                   <Text size="xs">main</Text>
@@ -1471,7 +1473,7 @@ export default function IdeExample() {
                   orientation="horizontal"
                   align="center"
                   gap="md"
-                  padding={false}
+                  padding="none"
                 >
                   <Check aria-hidden="true" size={14} strokeWidth={1.75} />
                   <Text size="xs">Formatting</Text>
@@ -1482,7 +1484,7 @@ export default function IdeExample() {
               orientation="horizontal"
               align="center"
               width="auto"
-              padding={false}
+              padding="none"
               gap="none"
             >
               <View
@@ -1493,7 +1495,7 @@ export default function IdeExample() {
                 orientation="horizontal"
                 align="center"
                 gap="xl"
-                padding={false}
+                padding="none"
               >
                 <View
                   layout="flex"
@@ -1501,7 +1503,7 @@ export default function IdeExample() {
                   orientation="horizontal"
                   align="center"
                   gap="md"
-                  padding={false}
+                  padding="none"
                 >
                   <CircleX aria-hidden="true" size={14} strokeWidth={1.75} />
                   <Text size="xs">0</Text>
@@ -1512,7 +1514,7 @@ export default function IdeExample() {
                   orientation="horizontal"
                   align="center"
                   gap="md"
-                  padding={false}
+                  padding="none"
                 >
                   <TriangleAlert
                     aria-hidden="true"
@@ -1527,7 +1529,7 @@ export default function IdeExample() {
               orientation="horizontal"
               align="center"
               width="auto"
-              padding={false}
+              padding="none"
               gap="none"
             >
               <View
@@ -1536,7 +1538,7 @@ export default function IdeExample() {
                 orientation="horizontal"
                 align="center"
                 gap="xl"
-                padding={false}
+                padding="none"
               >
                 <View
                   layout="flex"
@@ -1544,7 +1546,7 @@ export default function IdeExample() {
                   orientation="horizontal"
                   align="center"
                   gap="md"
-                  padding={false}
+                  padding="none"
                 >
                   <UserRound aria-hidden="true" size={14} strokeWidth={1.75} />
                   <Text size="xs">Live collab</Text>
@@ -1555,7 +1557,7 @@ export default function IdeExample() {
                   orientation="horizontal"
                   align="center"
                   gap="md"
-                  padding={false}
+                  padding="none"
                 >
                   <Database aria-hidden="true" size={14} strokeWidth={1.75} />
                   <Text size="xs">Connect</Text>

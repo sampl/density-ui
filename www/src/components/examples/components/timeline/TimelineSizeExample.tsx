@@ -4,7 +4,7 @@ const items = [{ id: "ready", title: "Ready" }];
 
 export default function TimelineSizeExample() {
   return (
-    <View>
+    <View padding="md">
       <Timeline aria-label="2xs timeline" items={items} size="2xs" />
       <Timeline aria-label="xs timeline" items={items} size="xs" />
       <Timeline aria-label="sm timeline" items={items} size="sm" />

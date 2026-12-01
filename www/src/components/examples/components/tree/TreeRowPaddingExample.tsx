@@ -1,18 +1,18 @@
-import { Tree, type TreeRowPadding, View } from "density-ui/react";
+import { Tree, type TreePadding, View } from "density-ui/react";
 import { useState } from "react";
 
 const items = [
   { id: "pages", label: "Pages", children: [{ id: "guide", label: "Guide" }] },
 ];
 
-function PaddedTree({ rowPadding }: { rowPadding: TreeRowPadding }) {
+function PaddedTree({ padding }: { padding: TreePadding }) {
   const [expandedIds, setExpandedIds] = useState(["pages"]);
   const [selectedId, setSelectedId] = useState<string>();
 
   return (
     <Tree
-      aria-label={`${rowPadding} row padding`}
-      rowPadding={rowPadding}
+      aria-label={`${padding} row padding`}
+      padding={padding}
       items={items}
       expandedIds={expandedIds}
       onExpandedIdsChange={setExpandedIds}
@@ -25,13 +25,11 @@ function PaddedTree({ rowPadding }: { rowPadding: TreeRowPadding }) {
 
 export default function TreeRowPaddingExample() {
   return (
-    <View>
-      <PaddedTree rowPadding="none" />
-      <PaddedTree rowPadding="xs" />
-      <PaddedTree rowPadding="sm" />
-      <PaddedTree rowPadding="md" />
-      <PaddedTree rowPadding="lg" />
-      <PaddedTree rowPadding="xl" />
+    <View padding="md">
+      <PaddedTree padding="none" />
+      <PaddedTree padding="sm" />
+      <PaddedTree padding="md" />
+      <PaddedTree padding="lg" />
     </View>
   );
 }

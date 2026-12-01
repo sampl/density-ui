@@ -5,6 +5,28 @@ import { Button } from "../Button/Button";
 import { List, type ListEntry } from "./List";
 
 describe("List", () => {
+  it("sets row padding and preserves individual overrides", () => {
+    const { rerender } = render(
+      <List
+        padding="lg"
+        items={[
+          { id: "default", title: "Default" },
+          { id: "flush", title: "Flush", padding: "none" },
+          { id: "normal", title: "Normal", padding: "md" },
+        ]}
+      />,
+    );
+    expect(screen.getByRole("list").getAttribute("data-dn-padding")).toBe("lg");
+    const rows = screen.getAllByRole("listitem");
+    expect(rows.map((row) => row.getAttribute("data-dn-padding"))).toEqual([
+      "lg",
+      "none",
+      "md",
+    ]);
+    rerender(<List items={[{ id: "default", title: "Default" }]} />);
+    expect(screen.getByRole("list").getAttribute("data-dn-padding")).toBe("md");
+  });
+
   it("renders ordered list semantics and preserves caller-owned current state", () => {
     render(
       <List

@@ -17,8 +17,9 @@ export function ThemeEffectsSpecimen({
   const [price, setPrice] = useState("6021.25");
 
   return (
-    <View role="region" aria-label="Surface effects" padding={false} gap="sm">
+    <View role="region" aria-label="Surface effects" padding="none" gap="sm">
       <View
+        padding="md"
         role="group"
         aria-label="Raised surround"
         depth={1}
@@ -28,17 +29,23 @@ export function ThemeEffectsSpecimen({
         <Text title size="xs">
           Raised surround
         </Text>
-        <View role="group" aria-label="Inset well" depth={-2} radius="sm">
+        <View
+          padding="md"
+          role="group"
+          aria-label="Inset well"
+          depth={-2}
+          radius="sm"
+        >
           <View
             role="group"
             aria-label="Transparent wrapper"
-            padding={false}
+            padding="none"
             gap="sm"
           >
             <Text size="xs" emphasis="secondary">
               Inset well
             </Text>
-            <View orientation="horizontal" padding={false} gap="sm" wrap>
+            <View orientation="horizontal" padding="none" gap="sm" wrap>
               <Button emphasis="secondary">Preview action</Button>
               <Button
                 emphasis="secondary"
@@ -61,6 +68,7 @@ export function ThemeEffectsSpecimen({
           </View>
         </View>
         <View
+          padding="md"
           role="group"
           aria-label="Flat nested theme"
           data-dn-theme="density-modern-dark"

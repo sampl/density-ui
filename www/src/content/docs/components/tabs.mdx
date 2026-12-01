@@ -114,7 +114,7 @@ Use `button` for independent controls, `block` for tabs that include block-like 
 
 ## Padding
 
-`padding` controls the outer tab-list wrapper. It defaults to `true`; set it to `false` for a flush tab list. Individual tabs keep their own built-in hit-area padding.
+`padding` controls the tab-list inset with `"none"`, `"sm"`, `"md"`, or `"lg"` and defaults to `"md"`. Insets scale with size and the theme padding factor. Descendant components keep their own padding.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TabsPaddingExample client:load />

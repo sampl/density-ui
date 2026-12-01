@@ -142,6 +142,7 @@ export default function ExampleBrowser() {
       {/* Keep the toolbar aligned with Component Preview and Theme Preview when changing the controls. */}
       {/* Let the toolbar slots wrap to separate rows when they no longer fit side by side. */}
       <View
+        padding="md"
         aria-label="Example controls"
         className="example-top-bar"
         role="toolbar"
@@ -156,7 +157,7 @@ export default function ExampleBrowser() {
           orientation="horizontal"
           align="center"
           width="auto"
-          padding={false}
+          padding="none"
           gap="none"
           wrap
         >
@@ -179,7 +180,7 @@ export default function ExampleBrowser() {
           orientation="horizontal"
           align="center"
           width="auto"
-          padding={false}
+          padding="none"
           gap="none"
           wrap
         >
@@ -212,9 +213,9 @@ export default function ExampleBrowser() {
       </View>
       <div className="example-workspace">
         <aside aria-label="Examples" className="example-sidebar">
-          <View padding={false} gap="xl">
+          <View padding="none" gap="xl">
             {exampleGroups.map((group, index) => (
-              <View key={index} padding={false}>
+              <View key={index} padding="none">
                 <Text as="h2" id={`example-group-${index}`} title>
                   {group.label}
                 </Text>

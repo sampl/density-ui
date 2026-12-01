@@ -246,7 +246,11 @@ test("the map reveals state vote counts and precincts on hover and keyboard focu
   fireEvent.mouseEnter(pennsylvania);
   const details = screen.getByRole("region", { name: "Pennsylvania results" });
   const voteTable = within(details).getByRole("table");
-  expect(voteTable.getAttribute("data-dn-cell-padding")).toBe("sm");
+  expect(
+    voteTable
+      .closest(".dn-base-ui-table-wrapper")
+      ?.getAttribute("data-dn-padding"),
+  ).toBe("sm");
   expect(voteTable.hasAttribute("data-dn-dividers")).toBe(true);
   expect(voteTable.querySelector(".dn-base-ui-avatar")).toBeNull();
   expect(document.querySelectorAll(".election-portrait")).toHaveLength(2);
@@ -377,7 +381,7 @@ test("the map has a static expand control styled like the zoom controls", () => 
   expect(expandOverlay?.getAttribute("data-position")).toBe("top-right");
   expect(zoomOverlay?.getAttribute("data-position")).toBe("bottom-right");
   for (const overlay of [expandOverlay, zoomOverlay]) {
-    expect(overlay?.getAttribute("data-dn-padding")).toBe("false");
+    expect(overlay?.getAttribute("data-dn-padding")).toBe("none");
   }
   for (const button of within(zoomGroup).getAllByRole("button")) {
     for (const prop of ["appearance", "emphasis", "radius", "size"]) {

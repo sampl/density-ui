@@ -49,7 +49,7 @@ export const ListRow = React.forwardRef<HTMLElement, ListRowProps>(
       childrenStart,
       childrenEnd,
       active = false,
-      padding = true,
+      padding = "md",
       size,
       emphasis,
       depth,
@@ -92,7 +92,7 @@ export const ListRow = React.forwardRef<HTMLElement, ListRowProps>(
         data-dn-depth={resolvedDepth}
         data-dn-clickable={listRowDataProps["data-dn-clickable"] ?? ""}
         data-dn-radius={listRowDataProps["data-dn-radius"] ?? "sm"}
-        data-dn-padding={padding ? undefined : "false"}
+        data-dn-padding={padding}
         data-dn-size={size}
         data-dn-active={active ? "" : undefined}
         data-dn-reveal=""

@@ -419,7 +419,7 @@ describe("Select", () => {
     render(<Select items={densityItems} size="lg" value="compact" />);
 
     const trigger = screen.getByRole("combobox");
-    expect(trigger.hasAttribute("data-dn-padding")).toBe(false);
+    expect(trigger.getAttribute("data-dn-padding")).toBe("md");
 
     await user.click(trigger);
     const popup = (

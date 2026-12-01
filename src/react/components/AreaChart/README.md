@@ -11,3 +11,5 @@ Trend charts with filled areas.
 - Set `animate` to draw its trend line from start to end; it defaults to `false`. The scrubber follows the tip of the line as it draws.
 - On plot hover, the scrubber dot snaps to the data point nearest the pointer horizontally. It rests on the last point otherwise. It scales with the chart and defaults on for full charts and off for sparklines. Set `scrubber` to override either default.
 - Tooltips show the same nearest point on plot hover or the focused point on keyboard focus. Set `tooltip={false}` to hide them independently of the scrubber.
+
+- Padding accepts `none`, `sm`, `md`, and `lg`, defaults to `md`, and scales relative to size. It controls this component’s inset; nested components keep their own padding.

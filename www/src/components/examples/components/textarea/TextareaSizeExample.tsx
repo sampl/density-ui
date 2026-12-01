@@ -10,7 +10,7 @@ export default function TextareaSizeExample() {
   };
 
   return (
-    <View>
+    <View padding="md">
       <Textarea
         value={textareaValues["2xs"] ?? ""}
         onChange={(event) => updateTextareaValue("2xs", event.target.value)}

@@ -80,17 +80,12 @@ function DocumentToolbar({
         fadeDepth={0}
         scrollbarVisibility="none"
       >
-        <View
-          layout="grid"
-          columns={["max-content"]}
-          padding={false}
-          gap="none"
-        >
+        <View layout="grid" columns={["max-content"]} padding="none" gap="none">
           <View
             orientation="horizontal"
             flex="fixed"
             width="auto"
-            padding={false}
+            padding="none"
             gap="sm"
             align="center"
           >
@@ -132,14 +127,14 @@ function DocumentToolbar({
                 8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, 72,
               ].map((size) => ({ value: String(size), title: String(size) }))}
             />
-            <Separator orientation="vertical" padding="none" />
+            <Separator orientation="vertical" gap="none" />
             <View
               role="group"
               aria-label="Text formatting"
               orientation="horizontal"
               width="auto"
               flex="fixed"
-              padding={false}
+              padding="none"
               gap="2xs"
             >
               <Toggle
@@ -182,7 +177,7 @@ function DocumentToolbar({
                 <Underline size={16} aria-hidden="true" />
               </Toggle>
             </View>
-            <Separator orientation="vertical" padding="none" />
+            <Separator orientation="vertical" gap="none" />
             <Button aria-label="Cut" appearance="ghost" size="sm" square>
               <Scissors size={16} aria-hidden="true" />
             </Button>
@@ -192,14 +187,14 @@ function DocumentToolbar({
             <Button aria-label="Paste" appearance="ghost" size="sm" square>
               <Clipboard size={16} aria-hidden="true" />
             </Button>
-            <Separator orientation="vertical" padding="none" />
+            <Separator orientation="vertical" gap="none" />
             <View
               role="group"
               aria-label="Paragraph alignment"
               orientation="horizontal"
               width="auto"
               flex="fixed"
-              padding={false}
+              padding="none"
               gap="2xs"
             >
               <Toggle
@@ -233,7 +228,7 @@ function DocumentToolbar({
                 <AlignRight size={16} aria-hidden="true" />
               </Toggle>
             </View>
-            <Separator orientation="vertical" padding="none" />
+            <Separator orientation="vertical" gap="none" />
             <Button
               aria-label="Bulleted list"
               appearance="ghost"
@@ -250,14 +245,14 @@ function DocumentToolbar({
             >
               <ListOrdered size={16} aria-hidden="true" />
             </Button>
-            <Separator orientation="vertical" padding="none" />
+            <Separator orientation="vertical" gap="none" />
             <Button aria-label="Undo" appearance="ghost" size="sm" square>
               <Undo2 size={16} aria-hidden="true" />
             </Button>
             <Button aria-label="Redo" appearance="ghost" size="sm" square>
               <Redo2 size={16} aria-hidden="true" />
             </Button>
-            <Separator orientation="vertical" padding="none" />
+            <Separator orientation="vertical" gap="none" />
             <Button
               aria-label="Insert image"
               appearance="ghost"
@@ -274,7 +269,7 @@ function DocumentToolbar({
             >
               <Table2 size={16} aria-hidden="true" />
             </Button>
-            <Separator orientation="vertical" padding="none" />
+            <Separator orientation="vertical" gap="none" />
             <Button
               aria-label="Highlight color"
               appearance="ghost"
@@ -283,7 +278,7 @@ function DocumentToolbar({
             >
               <Highlighter size={16} aria-hidden="true" />
             </Button>
-            <Separator orientation="vertical" padding="none" />
+            <Separator orientation="vertical" gap="none" />
             <Button
               aria-label="Insert link"
               appearance="ghost"
@@ -303,7 +298,7 @@ function DocumentToolbar({
             <Button aria-label="Print" appearance="ghost" size="sm" square>
               <Printer size={16} aria-hidden="true" />
             </Button>
-            <Separator orientation="vertical" padding="none" />
+            <Separator orientation="vertical" gap="none" />
             <Button
               aria-label="Clear formatting"
               appearance="ghost"
@@ -319,7 +314,7 @@ function DocumentToolbar({
         orientation="horizontal"
         align="center"
         width="auto"
-        padding={false}
+        padding="none"
         gap="sm"
       >
         <Select
@@ -360,7 +355,7 @@ function DocumentComments() {
       role="complementary"
       aria-label="Document annotations"
       flex="fixed"
-      padding={false}
+      padding="none"
       gap="3xl"
       // eslint-disable-next-line examples/no-raw-styles -- Keep annotation threads readable beside the document because View has no length-based width prop.
       style={{ width: "18rem" }}
@@ -374,7 +369,7 @@ function DocumentComments() {
         padding="md"
         gap="md"
       >
-        <View orientation="horizontal" align="center" padding={false} gap="sm">
+        <View orientation="horizontal" align="center" padding="none" gap="sm">
           <Avatar
             alt=""
             aria-hidden="true"
@@ -385,7 +380,7 @@ function DocumentComments() {
           <View
             orientation="horizontal"
             align="center"
-            padding={false}
+            padding="none"
             gap="sm"
             wrap
           >
@@ -398,7 +393,7 @@ function DocumentComments() {
           </View>
         </View>
         {/* A zero-height spacer doubles only the gap below the author header. */}
-        <View aria-hidden="true" padding={false} flex="fixed" />
+        <View aria-hidden="true" padding="none" flex="fixed" />
         <Content as="div" size="2xs" className="document-editor-comment-quote">
           <blockquote>
             <Text size="sm" emphasis="tertiary">
@@ -406,24 +401,24 @@ function DocumentComments() {
             </Text>
           </blockquote>
         </Content>
-        <View padding={false} gap="none">
+        <View padding="none" gap="none">
           <Text size="sm">
             Could we include the support team in the first round of interviews?
           </Text>
           <View aria-hidden="true" padding="sm" flex="fixed" />
-          <View orientation="horizontal" padding={false} gap="none">
+          <View orientation="horizontal" padding="none" gap="none">
             <View aria-hidden="true" width="auto" flex="fixed" padding="sm" />
             <View
               role="group"
               aria-label="Reply from Mira Chen"
               flex="fill"
-              padding={false}
+              padding="none"
               gap="md"
             >
               <View
                 orientation="horizontal"
                 align="center"
-                padding={false}
+                padding="none"
                 gap="sm"
               >
                 <Avatar
@@ -436,7 +431,7 @@ function DocumentComments() {
                 <View
                   orientation="horizontal"
                   align="center"
-                  padding={false}
+                  padding="none"
                   gap="sm"
                   wrap
                 >
@@ -448,7 +443,7 @@ function DocumentComments() {
                   </Text>
                 </View>
               </View>
-              <View aria-hidden="true" padding={false} flex="fixed" />
+              <View aria-hidden="true" padding="none" flex="fixed" />
               <Text size="sm">
                 Yes. I have added two support sessions to the research plan.
               </Text>
@@ -468,7 +463,7 @@ function DocumentComments() {
         padding="md"
         gap="md"
       >
-        <View orientation="horizontal" align="center" padding={false} gap="sm">
+        <View orientation="horizontal" align="center" padding="none" gap="sm">
           <Avatar
             alt=""
             aria-hidden="true"
@@ -479,7 +474,7 @@ function DocumentComments() {
           <View
             orientation="horizontal"
             align="center"
-            padding={false}
+            padding="none"
             gap="sm"
             wrap
           >
@@ -491,7 +486,7 @@ function DocumentComments() {
             </Text>
           </View>
         </View>
-        <View aria-hidden="true" padding={false} flex="fixed" />
+        <View aria-hidden="true" padding="none" flex="fixed" />
         <Content as="div" size="2xs" className="document-editor-comment-quote">
           <blockquote>
             <Text size="sm" emphasis="tertiary">
@@ -544,21 +539,16 @@ export default function DocumentEditorExample() {
       className="example-app-root"
       depth={0}
       border="border"
-      padding={false}
+      padding="none"
       osControls="windows"
       header={
-        <View
-          orientation="horizontal"
-          align="center"
-          padding={false}
-          gap="none"
-        >
+        <View orientation="horizontal" align="center" padding="none" gap="none">
           <View
             orientation="horizontal"
             align="center"
             justify="center"
             flex="fill"
-            padding={false}
+            padding="none"
             gap="sm"
           >
             <Button
@@ -574,7 +564,7 @@ export default function DocumentEditorExample() {
       }
     >
       <DocumentToolbar mode={mode} onModeChange={setMode} />
-      <View orientation="horizontal" flex="fill" padding={false} gap="none">
+      <View orientation="horizontal" flex="fill" padding="none" gap="none">
         <View
           role="main"
           aria-label="Document canvas"
@@ -582,12 +572,12 @@ export default function DocumentEditorExample() {
           layout="grid"
           columns={["auto", "fill"]}
           rows={["auto", "fill"]}
-          padding={false}
+          padding="none"
           gap="none"
         >
           <View
             depth={-1}
-            padding={false}
+            padding="none"
             border={["block-end", "inline-end"]}
           />
           <Ruler
@@ -616,7 +606,7 @@ export default function DocumentEditorExample() {
             depth={-2}
             flex="fill"
             scroll
-            padding={false}
+            padding="none"
             gap="none"
           >
             <View
@@ -624,15 +614,15 @@ export default function DocumentEditorExample() {
               columns={["fill", "max-content", "fill"]}
               align="start"
               gap="none"
-              padding={false}
+              padding="none"
               // eslint-disable-next-line examples/no-raw-styles -- Give the paper and annotations a three-rem surround because View padding props stop at one rem.
               style={{ padding: "calc(var(--dn-size-current-gap) * 8)" }}
             >
-              <View aria-hidden="true" padding={false} />
+              <View aria-hidden="true" padding="none" />
               <View
                 orientation="horizontal"
                 width="auto"
-                padding={false}
+                padding="none"
                 gap="none"
                 align="start"
               >
@@ -641,7 +631,7 @@ export default function DocumentEditorExample() {
                   flex="fixed"
                   depth={1}
                   border="border"
-                  padding={false}
+                  padding="none"
                   gap="lg"
                   // eslint-disable-next-line examples/no-raw-styles -- Give the paper more than twice its former inset because View padding props stop at one rem.
                   style={{
@@ -734,7 +724,7 @@ export default function DocumentEditorExample() {
                 />
                 <DocumentComments />
               </View>
-              <View aria-hidden="true" padding={false} />
+              <View aria-hidden="true" padding="none" />
             </View>
           </View>
         </View>
@@ -759,7 +749,7 @@ export default function DocumentEditorExample() {
           orientation="horizontal"
           align="center"
           width="auto"
-          padding={false}
+          padding="none"
           gap="sm"
         >
           <Text size="xs" emphasis="tertiary">

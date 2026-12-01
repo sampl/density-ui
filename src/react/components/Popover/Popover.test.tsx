@@ -5,6 +5,18 @@ import userEvent from "@testing-library/user-event";
 import { Button, Popover, PreviewCard, setDensityDebugMode } from "../../index";
 
 describe("Popover", () => {
+  it("scopes popup padding geometry to its explicit size", () => {
+    render(
+      <Popover open size="lg" padding="sm" trigger={<button>Details</button>}>
+        Sized content
+      </Popover>,
+    );
+    const popup = screen
+      .getByText("Sized content")
+      .closest(".dn-base-ui-popover-popup");
+    expect(popup?.getAttribute("data-dn-size")).toBe("lg");
+    expect(popup?.getAttribute("data-dn-padding")).toBe("sm");
+  });
   it("opens with keyboard activation on a Density Button trigger", async () => {
     const user = userEvent.setup();
     const consoleError = vi
@@ -105,8 +117,8 @@ describe("Popover", () => {
   );
 
   it.each([
-    [undefined, null],
-    [false, "false"],
+    [undefined, "md"],
+    ["none", "none"],
   ] as const)(
     "applies %s padding to its popup",
     async (padding, expectedPadding) => {
@@ -157,7 +169,7 @@ describe("Popover", () => {
           .getByText("Project details")
           .closest(".dn-base-ui-heading")
           ?.getAttribute("data-dn-padding"),
-      ).toBe("false");
+      ).toBe("md");
       expect(
         screen
           .getByText("Last updated today")

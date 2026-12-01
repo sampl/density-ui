@@ -3,7 +3,7 @@ import { Check, Moon, Star } from "lucide-react";
 
 export default function AvatarEndContentExample() {
   return (
-    <View align="center" gap="lg" orientation="horizontal" padding={false} wrap>
+    <View align="center" gap="lg" orientation="horizontal" padding="none" wrap>
       <Avatar
         alt="Maya Chen"
         role="img"

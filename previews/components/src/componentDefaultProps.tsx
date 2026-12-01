@@ -117,7 +117,7 @@ export default function getComponentDefaultProps(
     case "canvas":
       return {
         overlays: (
-          <CanvasOverlay position="top-left" padding>
+          <CanvasOverlay position="top-left" padding="md">
             <Skeleton style={{ width: 72 }} />
           </CanvasOverlay>
         ),
@@ -427,7 +427,7 @@ export default function getComponentDefaultProps(
         children: (
           <View
             gap="sm"
-            padding
+            padding="md"
             style={{
               minWidth:
                 variantProps.orientation === "horizontal" ||
@@ -558,7 +558,7 @@ export default function getComponentDefaultProps(
         ],
         rows: [
           {
-            name: { content: "Alpha", padding: "lg" },
+            name: "Alpha",
             value: "24",
             status: "Active",
           },
@@ -655,7 +655,7 @@ export default function getComponentDefaultProps(
           scrollAnchor: "bottom",
           style: { height: "10rem", overflow: "hidden" },
           children: (
-            <View gap="sm" padding={false}>
+            <View gap="sm" padding="none">
               {scrollAreaActivity.map((activity) => (
                 <span key={activity}>{activity}</span>
               ))}

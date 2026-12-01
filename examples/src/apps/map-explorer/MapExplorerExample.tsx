@@ -99,7 +99,7 @@ export default function MapExplorerExample() {
       aria-label="Map explorer example"
       border="border"
       depth={0}
-      padding={false}
+      padding="none"
       gap="none"
       layout="grid"
       className="example-app-root map-example-shell"
@@ -115,6 +115,7 @@ export default function MapExplorerExample() {
       }
     >
       <View
+        padding="md"
         border="none"
         role="complementary"
         id={sidebarId}
@@ -127,13 +128,13 @@ export default function MapExplorerExample() {
           orientation="horizontal"
           align="center"
           justify="between"
-          padding={false}
+          padding="none"
         >
           <Tabs
             aria-label="Places"
             value="saved"
             tabStyle="underline"
-            padding={false}
+            padding="none"
             items={[
               { id: "saved", label: "Saved" },
               { id: "recent", label: "Recent" },
@@ -173,10 +174,10 @@ export default function MapExplorerExample() {
         className="map-example-canvas"
         overlays={
           <>
-            <CanvasOverlay position="top-right" padding={false}>
+            <CanvasOverlay position="top-right" padding="none">
               <View
                 orientation="horizontal"
-                padding={false}
+                padding="none"
                 align="center"
                 gap="none"
               >
@@ -216,7 +217,7 @@ export default function MapExplorerExample() {
                 ]}
               />
             </CanvasOverlay>
-            <CanvasOverlay position="bottom" surface="translucent" padding>
+            <CanvasOverlay position="bottom" surface="translucent" padding="md">
               <ButtonGroup aria-label="Map tools" size="xl">
                 <Button
                   square
@@ -272,7 +273,7 @@ export default function MapExplorerExample() {
             <CanvasOverlay
               position="bottom-right"
               surface="translucent"
-              padding={false}
+              padding="none"
             >
               <Button
                 appearance="ghost"

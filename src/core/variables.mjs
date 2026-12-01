@@ -49,6 +49,14 @@ const internalSizeVariables = internalSizeTokenNames.map((name) =>
 );
 
 const internalTokenVariables = [
+  createVariable({
+    name: "--dn-padding-scale",
+    category: "Padding aliases",
+    description:
+      "Internal multiplier for local component insets, independent of size.",
+    owner: "src/core/styles/internal.css",
+    visibility: "internal",
+  }),
   ...["background-image", "shadow-edge", "shadow-elevation"].map((channel) =>
     createVariable({
       name: `--dn-effect-${channel}`,

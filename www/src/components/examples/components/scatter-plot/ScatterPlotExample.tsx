@@ -3,7 +3,7 @@ import { exoplanetTransitObservations } from "../charts/scientificChartData";
 
 export default function ScatterPlotExample() {
   return (
-    <View align="start" gap="md" padding={false} style={{ minHeight: "18rem" }}>
+    <View align="start" gap="md" padding="none" style={{ minHeight: "18rem" }}>
       <ScatterPlot
         aria-label="Exoplanet transit brightness observations"
         color="chart-1"

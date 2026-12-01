@@ -40,7 +40,7 @@ export const Window = React.forwardRef<HTMLDivElement, WindowProps>(
       children,
       border = "border",
       depth = 0,
-      padding = true,
+      padding = "md",
       header,
       osControls = "none",
       trafficLightsColor = "color",
@@ -80,7 +80,7 @@ export const Window = React.forwardRef<HTMLDivElement, WindowProps>(
         className={["dn-base-ui-window", className].filter(Boolean).join(" ")}
         border={border}
         depth={depth}
-        padding={false}
+        padding={padding}
         gap="none"
         data-dn-radius="sm"
         data-dn-shadow="md"
@@ -92,15 +92,10 @@ export const Window = React.forwardRef<HTMLDivElement, WindowProps>(
             className="dn-base-ui-window-header"
             orientation="horizontal"
             align="center"
-            padding={false}
             gap="none"
           >
             {osControls === "mac" ? controls : null}
-            <View
-              className="dn-base-ui-window-header-content"
-              padding={false}
-              gap="none"
-            >
+            <View className="dn-base-ui-window-header-content" gap="none">
               {header}
             </View>
             {osControls === "windows" ? controls : null}

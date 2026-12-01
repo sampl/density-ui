@@ -14,7 +14,7 @@ export default function FieldSizeInheritanceExample() {
   const [notifications, setNotifications] = useState(true);
   const [name, setName] = useState("Aster Studio");
   return (
-    <View gap="xl" padding={false}>
+    <View gap="xl" padding="none">
       <Field label="Language (sm)" size="sm" orientation="horizontal">
         <Select
           items={languages}

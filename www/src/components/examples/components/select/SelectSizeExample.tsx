@@ -26,7 +26,7 @@ function SizeSelect({ size }: { size: ComponentProps<typeof Select>["size"] }) {
 
 export default function SelectSizeExample() {
   return (
-    <View align="center" orientation="horizontal" padding={false} wrap>
+    <View align="center" orientation="horizontal" padding="none" wrap>
       <SizeSelect size="2xs" />
       <SizeSelect size="xs" />
       <SizeSelect size="sm" />

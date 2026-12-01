@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { densityDepths, densityGaps, densityRadii } from "../../../core/index";
-import { View } from "../../index";
+import { Button, View } from "../../index";
 
 function attachViewStyles(callerStyles = "") {
   const sheet = document.createElement("style");
@@ -17,7 +17,7 @@ describe("View", () => {
     const view = container.firstElementChild as HTMLElement;
     expect(view.getAttribute("data-dn-layout")).toBe("flex");
     expect(view.getAttribute("data-dn-orientation")).toBe("vertical");
-    expect(view.getAttribute("data-dn-padding")).toBeNull();
+    expect(view.getAttribute("data-dn-padding")).toBe("none");
     expect(view.hasAttribute("data-dn-gap")).toBe(false);
     expect(view.hasAttribute("data-dn-border")).toBe(false);
     expect(view.hasAttribute("data-dn-radius")).toBe(false);
@@ -305,12 +305,39 @@ describe("View", () => {
     expect(view.style.gridTemplateColumns).toBe("1fr auto");
   });
 
-  it.each([true, false] as const)("renders %s padding", (padding) => {
-    const { container } = render(<View padding={padding} />);
-    expect(container.firstElementChild?.getAttribute("data-dn-padding")).toBe(
-      padding ? null : "false",
-    );
-  });
+  it.each(["none", "sm", "md", "lg"] as const)(
+    "keeps child defaults local inside a %s View",
+    (padding) => {
+      const { getByTestId } = render(
+        <View padding={padding}>
+          <View data-testid="child-view" />
+          <Button data-testid="child-button">Action</Button>
+          <Button data-testid="override" padding="sm">
+            Compact
+          </Button>
+        </View>,
+      );
+      expect(getByTestId("child-view").getAttribute("data-dn-padding")).toBe(
+        "none",
+      );
+      expect(getByTestId("child-button").getAttribute("data-dn-padding")).toBe(
+        "md",
+      );
+      expect(getByTestId("override").getAttribute("data-dn-padding")).toBe(
+        "sm",
+      );
+    },
+  );
+
+  it.each(["none", "sm", "md", "lg"] as const)(
+    "renders %s padding",
+    (padding) => {
+      const { container } = render(<View padding={padding} />);
+      expect(container.firstElementChild?.getAttribute("data-dn-padding")).toBe(
+        padding,
+      );
+    },
+  );
 
   it.each(["sm", "md", "lg"] as const)(
     "applies the %s padding preset without changing the size scope",

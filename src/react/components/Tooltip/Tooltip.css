@@ -11,12 +11,9 @@
   line-height: var(--dn-size-step-down-line);
   max-width: 20rem;
   padding: calc(
-    var(--dn-size-current-height) * 0.1875 * var(--dn-padding-factor)
+    var(--dn-size-current-height) * 0.1875 * var(--dn-padding-factor) *
+      var(--dn-padding-scale)
   );
-}
-
-.dn-base-ui-tooltip-popup[data-dn-padding="false"] {
-  padding: 0;
 }
 
 :where([data-dn-debug-mode]) .dn-base-ui-tooltip-popup {

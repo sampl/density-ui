@@ -2,7 +2,7 @@ import { Avatar, View } from "density-ui/react";
 
 export default function AvatarSizeExample() {
   return (
-    <View orientation="horizontal" padding={false} wrap>
+    <View orientation="horizontal" padding="none" wrap>
       <Avatar alt="2xs avatar" fallback="2" size="2xs" />
       <Avatar alt="extra small avatar" fallback="xs" size="xs" />
       <Avatar alt="small avatar" fallback="s" size="sm" />

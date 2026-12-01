@@ -53,24 +53,9 @@ export const densitySizes = [
 ] as const;
 export type DensitySize = (typeof densitySizes)[number];
 
-/**
- * Padding is a local component switch. Size determines the normal inset; a
- * false value removes only the receiving component's inset.
- */
-export type DensityPadding = boolean;
-
-export const densityLayoutPaddings = ["sm", "md", "lg"] as const;
-export type DensityLayoutPadding = (typeof densityLayoutPaddings)[number];
-
-export const densityRowPaddings = [
-  "none",
-  "xs",
-  "sm",
-  "md",
-  "lg",
-  "xl",
-] as const;
-export type DensityRowPadding = (typeof densityRowPaddings)[number];
+// Padding is local to each component; size and theme determine its normal inset.
+export const densityPaddings = ["none", "sm", "md", "lg"] as const;
+export type DensityPadding = (typeof densityPaddings)[number];
 
 export const densityGaps = ["none", ...densitySizes] as const;
 export type DensityGap = (typeof densityGaps)[number];

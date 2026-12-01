@@ -4,7 +4,7 @@ import { Field, Input, View } from "density-ui/react";
 export default function FieldSizeExample() {
   const [name, setName] = useState("Aster Studio");
   return (
-    <View gap="xl" padding={false}>
+    <View gap="xl" padding="none">
       <Field label="Workspace name (2xs)" hint="Shown to your team." size="2xs">
         <Input value={name} onChange={(event) => setName(event.target.value)} />
       </Field>

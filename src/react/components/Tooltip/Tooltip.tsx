@@ -22,7 +22,7 @@ export const Tooltip = (props: TooltipProps) => {
     trigger,
     content,
     hoverDelay,
-    padding = true,
+    padding = "md",
     radius = "sm",
     open,
     onOpenChange,
@@ -66,7 +66,7 @@ export const Tooltip = (props: TooltipProps) => {
               id={popupId}
               role="tooltip"
               className="dn-base-ui-tooltip-popup dn-overlay-motion dn-overlay-motion-anchored"
-              data-dn-padding={padding ? undefined : "false"}
+              data-dn-padding={padding}
               data-dn-radius={radius}
             >
               <BaseTooltip.Arrow className="dn-base-ui-tooltip-arrow" />

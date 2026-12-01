@@ -210,7 +210,7 @@ function ZoomLabelsExample() {
   const [zoom, setZoom] = useState(100);
 
   return (
-    <View align="center" orientation="horizontal" padding={false}>
+    <View align="center" orientation="horizontal" padding="none">
       <Zoom
         zoomInLabel="Magnify map"
         zoomOutLabel="Shrink map"
@@ -471,7 +471,7 @@ export function getComponentPreviewScenarios(
         "Test",
         "Ship",
       ].map((label) => (
-        <View key={label} depth={-1}>
+        <View padding="md" key={label} depth={-1}>
           <Text>{label}</Text>
         </View>
       ));
@@ -522,7 +522,7 @@ export function getComponentPreviewScenarios(
             props: {
               ...sizingFrame,
               children: (
-                <View width={width} depth={-1}>
+                <View padding="md" width={width} depth={-1}>
                   <Text>Project summary</Text>
                 </View>
               ),
@@ -538,7 +538,7 @@ export function getComponentPreviewScenarios(
               ...sizingFrame,
               style: { ...sizingFrame.style, height: "6rem" },
               children: (
-                <View height={height} depth={-1}>
+                <View padding="md" height={height} depth={-1}>
                   <Text>Project summary</Text>
                 </View>
               ),
@@ -570,7 +570,7 @@ export function getComponentPreviewScenarios(
       rows.push(
         interactiveExample(
           "Interactive window controls",
-          <View align="start" gap="sm" padding={false}>
+          <View align="start" gap="sm" padding="none">
             <WindowControlsExample os="mac" />
             <WindowControlsExample os="windows" />
           </View>,

@@ -6,7 +6,7 @@ export default function CheckboxFieldOrientationExample() {
   const [horizontalChecked, setHorizontalChecked] = useState(false);
 
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <Checkbox
         checked={verticalChecked}
         onCheckedChange={setVerticalChecked}

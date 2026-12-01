@@ -2,7 +2,7 @@ import { Marquee, Text, View } from "density-ui/react";
 
 export default function MarqueeSpeedExample() {
   return (
-    <View>
+    <View padding="md">
       <Marquee speed={20} aria-label="Slow ticker">
         <Text>Market updates at 20 pixels per second</Text>
       </Marquee>

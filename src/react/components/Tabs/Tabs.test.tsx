@@ -455,7 +455,7 @@ describe("Tabs", () => {
     ).toBe("SettingsClose");
   });
 
-  it("uses padding only for the tab-list wrapper", () => {
+  it("applies local padding to tab-list and tab anatomy", () => {
     const { rerender } = render(
       <Tabs
         aria-label="Project sections"
@@ -466,7 +466,7 @@ describe("Tabs", () => {
     );
 
     const tabList = screen.getByRole("tablist");
-    expect(tabList.hasAttribute("data-dn-padding")).toBe(false);
+    expect(tabList.getAttribute("data-dn-padding")).toBe("md");
     expect(tabList.classList.contains("dn-base-ui-tabs-list")).toBe(true);
     expect((tabList as HTMLElement).style.padding).toBe("");
     expect(
@@ -482,14 +482,14 @@ describe("Tabs", () => {
       <Tabs
         aria-label="Project sections"
         items={items}
-        padding={false}
+        padding="none"
         tabStyle="block"
         value="overview"
       />,
     );
 
     expect(screen.getByRole("tablist").getAttribute("data-dn-padding")).toBe(
-      "false",
+      "none",
     );
     expect(
       screen

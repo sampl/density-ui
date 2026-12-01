@@ -17,7 +17,7 @@ function EmphasisTabs(
 
 export default function TabsEmphasisExample() {
   return (
-    <View align="stretch" gap="md" padding={false}>
+    <View align="stretch" gap="md" padding="none">
       <EmphasisTabs appearance="filled" emphasis="primary" items={items} />
       <EmphasisTabs appearance="filled" emphasis="secondary" items={items} />
       <EmphasisTabs appearance="outline" emphasis="primary" items={items} />

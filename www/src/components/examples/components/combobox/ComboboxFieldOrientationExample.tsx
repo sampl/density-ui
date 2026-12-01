@@ -11,7 +11,7 @@ export default function ComboboxFieldOrientationExample() {
   const [horizontalItem, setHorizontalItem] = useState(items[0]);
 
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <Combobox
         value={verticalItem}
         onValueChange={(item) =>

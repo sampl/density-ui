@@ -95,7 +95,7 @@ export const Tabs = React.forwardRef<
     depth,
     gap,
     orientation = "horizontal",
-    padding = true,
+    padding = "md",
     radius,
     scrollable = true,
     size,
@@ -129,7 +129,7 @@ export const Tabs = React.forwardRef<
       data-dn-depth={tabStyle === "well" ? resolvedDepth : undefined}
       data-dn-radius={tabStyle === "well" ? "md" : undefined}
       data-dn-orientation={orientation}
-      data-dn-padding={padding ? undefined : "false"}
+      data-dn-padding={padding}
       data-dn-tabs-equal-width={shareWidth ? "" : undefined}
       data-dn-tabs-style={tabStyle}
       data-dn-size={size}
@@ -262,6 +262,7 @@ export const Tabs = React.forwardRef<
       orientation={orientation}
       {...rootProps}
       data-dn-gap={hasContent ? gap : undefined}
+      data-dn-padding={padding}
     >
       {scrollable ? (
         <ScrollArea

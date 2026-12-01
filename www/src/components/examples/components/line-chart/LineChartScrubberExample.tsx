@@ -3,7 +3,7 @@ import { asterLabsPriceSeries } from "../charts/asterLabsPriceSeries";
 
 export default function LineChartScrubberExample() {
   return (
-    <View gap="md">
+    <View padding="md" gap="md">
       <LineChart
         aria-label="Full price chart without a scrubber"
         data={asterLabsPriceSeries}

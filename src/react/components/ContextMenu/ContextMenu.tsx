@@ -50,7 +50,7 @@ export const ContextMenu = (props: ContextMenuProps) => {
     items,
     size,
     depth = 0,
-    padding = true,
+    padding = "md",
     textOrientation = "vertical",
     ...rootProps
   } = props;
@@ -63,7 +63,7 @@ export const ContextMenu = (props: ContextMenuProps) => {
           <BaseContextMenu.Popup
             className="dn-base-ui-context-menu-popup dn-overlay-motion dn-overlay-motion-anchored"
             data-dn-depth={depth}
-            data-dn-padding={padding ? undefined : "false"}
+            data-dn-padding={padding}
             data-dn-size={size}
             data-dn-radius="sm"
             data-dn-shadow="md"
@@ -81,6 +81,7 @@ export const ContextMenu = (props: ContextMenuProps) => {
               return (
                 <ListRow
                   as={BaseContextMenu.Item}
+                  padding={padding}
                   key={item.id}
                   className="dn-base-ui-context-menu-item"
                   title={item.title}

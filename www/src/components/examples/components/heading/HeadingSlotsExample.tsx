@@ -3,7 +3,7 @@ import { ChartLine } from "lucide-react";
 
 export default function HeadingSlotsExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <Heading
         title="Weekly visitors"
         subtitle="Compared with the previous seven days"

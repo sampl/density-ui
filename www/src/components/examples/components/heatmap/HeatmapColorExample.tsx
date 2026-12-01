@@ -3,7 +3,7 @@ import { activityCells, coloredActivityCells } from "./HeatmapExample";
 
 export default function HeatmapColorExample() {
   return (
-    <View gap="md" padding={false}>
+    <View gap="md" padding="none">
       <Heatmap
         aria-label="Study activity in the default color"
         data={activityCells}

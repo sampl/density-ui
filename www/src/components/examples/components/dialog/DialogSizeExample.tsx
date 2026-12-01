@@ -2,7 +2,7 @@ import { Button, Dialog, Skeleton, View } from "density-ui/react";
 
 export default function DialogSizeExample() {
   return (
-    <View align="center" gap="md" orientation="horizontal" padding={false} wrap>
+    <View align="center" gap="md" orientation="horizontal" padding="none" wrap>
       <Dialog
         trigger={<Button type="button">2xs</Button>}
         size="2xs"

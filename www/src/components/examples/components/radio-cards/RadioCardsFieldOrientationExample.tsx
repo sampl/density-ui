@@ -10,7 +10,7 @@ const items = [
 export default function RadioCardsFieldOrientationExample() {
   const [value, setValue] = useState("research");
   return (
-    <View gap="lg" padding={false}>
+    <View gap="lg" padding="none">
       <Text>vertical</Text>
       <RadioCards
         aria-label="Project phases"

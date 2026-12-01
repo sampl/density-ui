@@ -169,11 +169,12 @@ export default function ContentDashboardExample() {
       depth={0}
       border="border"
       gap="none"
-      padding={false}
+      padding="none"
     >
       {/* eslint-disable-next-line examples/no-layout-html-elements -- Keep the content toolbar inside the dashboard's native page header. */}
       <header>
         <View
+          padding="md"
           aria-label="Content toolbar"
           role="group"
           depth={0}
@@ -194,7 +195,7 @@ export default function ContentDashboardExample() {
             align="center"
             gap="sm"
             orientation="horizontal"
-            padding={false}
+            padding="none"
           >
             <Button type="button" size="sm" emphasis="secondary">
               <Download aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -209,7 +210,7 @@ export default function ContentDashboardExample() {
       </header>
       <View
         layout="grid"
-        padding={false}
+        padding="none"
         gap="none"
         className="content-dashboard-workspace"
         // eslint-disable-next-line examples/no-raw-styles -- Apply both saved pane widths without changing the editor's minimum track.
@@ -226,18 +227,18 @@ export default function ContentDashboardExample() {
           role="complementary"
           depth={0}
           gap="none"
-          padding={false}
+          padding="none"
         >
           {/* eslint-disable-next-line examples/no-layout-html-elements -- The article controls form the native header of the sidebar. */}
           <header className="content-dashboard-article-sidebar-header">
-            <View layout="grid" gap="xl" padding={false}>
+            <View layout="grid" gap="xl" padding="none">
               <View
                 align="center"
                 gap="sm"
                 orientation="horizontal"
-                padding={false}
+                padding="none"
               >
-                <View border="none" padding={false} flex="fill">
+                <View border="none" padding="none" flex="fill">
                   <Input
                     aria-label="Search articles"
                     emphasis="secondary"
@@ -260,6 +261,7 @@ export default function ContentDashboardExample() {
             </View>
           </header>
           <View
+            padding="md"
             layout="grid"
             border="none"
             depth={0}
@@ -298,7 +300,7 @@ export default function ContentDashboardExample() {
             <View
               layout="grid"
               gap="xl"
-              padding={false}
+              padding="none"
               width="auto"
               columns={["auto", "auto", "auto"]}
             >
@@ -316,7 +318,7 @@ export default function ContentDashboardExample() {
                 orientation="vertical"
                 size="sm"
                 gap="3xl"
-                padding={false}
+                padding="none"
               >
                 {fields.map((field) => (
                   <Input
@@ -379,7 +381,7 @@ export default function ContentDashboardExample() {
           aria-label="Article preview"
           role="complementary"
           depth={1}
-          padding={false}
+          padding="none"
         >
           {/* eslint-disable-next-line examples/no-layout-html-elements -- Keep the preview title in its native section header. */}
           <header className="content-dashboard-preview-header">
@@ -402,7 +404,7 @@ export default function ContentDashboardExample() {
                 align="center"
                 gap="sm"
                 orientation="horizontal"
-                padding={false}
+                padding="none"
               >
                 <Avatar
                   alt="Mira Chen"
@@ -445,8 +447,9 @@ export default function ContentDashboardExample() {
           </ScrollArea>
         </View>
       </View>
-      <View depth={0} padding={false} border="border" emphasis="tertiary">
+      <View depth={0} padding="none" border="border" emphasis="tertiary">
         <View
+          padding="md"
           aria-label="Content dashboard status"
           className="example-centered-bar"
           size="sm"
@@ -460,7 +463,7 @@ export default function ContentDashboardExample() {
             orientation="horizontal"
             align="center"
             width="auto"
-            padding={false}
+            padding="none"
             gap="none"
           >
             <Text size="xs">Connected</Text>
@@ -469,7 +472,7 @@ export default function ContentDashboardExample() {
             orientation="horizontal"
             align="center"
             width="auto"
-            padding={false}
+            padding="none"
             gap="none"
           >
             <Text size="xs">4 unpublished edits</Text>
@@ -482,7 +485,7 @@ export default function ContentDashboardExample() {
             orientation="horizontal"
             align="center"
             width="auto"
-            padding={false}
+            padding="none"
             gap="none"
           >
             <Text size="xs">Production preview ready</Text>

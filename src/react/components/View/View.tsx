@@ -10,7 +10,6 @@ import type {
   DensityHoverVisibility,
   DensityJustification,
   DensityLayout,
-  DensityLayoutPadding,
   DensityOrientation,
   DensityPadding,
   DensityRadius,
@@ -41,7 +40,7 @@ export type ViewJustify = DensityJustification;
 export type ViewLayout = DensityLayout;
 export type ViewOrientation = DensityOrientation;
 export type ViewOverflow = "visible" | "hidden" | "clip" | "auto" | "scroll";
-export type ViewPadding = DensityPadding | DensityLayoutPadding;
+export type ViewPadding = DensityPadding;
 export type ViewRadius = DensityRadius;
 export type ViewSize = DensitySize;
 export type ViewHoverVisibility = DensityHoverVisibility;
@@ -121,7 +120,7 @@ export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
     overflow,
     overflowX,
     overflowY,
-    padding = true,
+    padding = "none",
     radius,
     rows,
     scroll = false,
@@ -183,7 +182,7 @@ export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
       data-dn-justify={justify}
       data-dn-layout={layout}
       data-dn-orientation={orientation}
-      data-dn-padding={padding === true ? undefined : String(padding)}
+      data-dn-padding={padding}
       data-dn-radius={radius}
       data-dn-size={size}
       data-dn-view-grid-columns={

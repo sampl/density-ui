@@ -69,16 +69,10 @@ function SettingsCategories() {
       role="navigation"
       aria-label="Settings categories"
       gap="3xl"
-      padding={false}
+      padding="none"
     >
       {categoryGroups.map(({ name, items }) => (
-        <View
-          key={name}
-          role="group"
-          aria-label={name}
-          gap="sm"
-          padding={false}
-        >
+        <View key={name} role="group" aria-label={name} gap="sm" padding="none">
           <Text size="xs" title emphasis="tertiary">
             {name}
           </Text>
@@ -115,12 +109,12 @@ export default function SettingsPageExample() {
       depth={0}
       border="border"
       gap="none"
-      padding={false}
+      padding="none"
     >
       <View
         className="settings-example-backdrop"
         aria-hidden="true"
-        padding={false}
+        padding="none"
       />
       <View
         radius="sm"
@@ -131,7 +125,7 @@ export default function SettingsPageExample() {
         aria-label="Settings"
         layout="grid"
         gap="none"
-        padding={false}
+        padding="none"
       >
         <Close
           className="settings-example-dialog-close"
@@ -156,9 +150,10 @@ function SettingsContent() {
       depth={0}
       border="border"
       gap="none"
-      padding={false}
+      padding="none"
     >
       <View
+        padding="md"
         border="none"
         aria-label="Settings sidebar"
         role="complementary"
@@ -167,7 +162,7 @@ function SettingsContent() {
         gap="xl"
         scroll
       >
-        <View gap="3xl" padding={false}>
+        <View gap="3xl" padding="none">
           <Input
             aria-label="Search settings"
             type="search"
@@ -181,6 +176,7 @@ function SettingsContent() {
         </View>
       </View>
       <View
+        padding="md"
         border="none"
         role="main"
         aria-label="General settings"
@@ -189,8 +185,9 @@ function SettingsContent() {
         gap="xl"
         scroll
       >
-        <View className="settings-example-groups" padding={false}>
+        <View className="settings-example-groups" padding="none">
           <View
+            padding="md"
             depth={1}
             gap="xs"
             radius="sm"
@@ -206,7 +203,7 @@ function SettingsContent() {
             >
               <Input emphasis="secondary" value="Mira Chen" readOnly />
             </Field>
-            <Separator padding="sm" />
+            <Separator gap="sm" />
             <Field
               orientation="horizontal"
               hintPlacement="label"
@@ -222,6 +219,7 @@ function SettingsContent() {
             </Field>
           </View>
           <View
+            padding="md"
             depth={1}
             gap="xs"
             radius="sm"
@@ -237,7 +235,7 @@ function SettingsContent() {
             >
               <Input emphasis="secondary" value="Aster Studio" readOnly />
             </Field>
-            <Separator padding="sm" />
+            <Separator gap="sm" />
             <Field
               orientation="horizontal"
               hintPlacement="label"
@@ -253,6 +251,7 @@ function SettingsContent() {
             </Field>
           </View>
           <View
+            padding="md"
             depth={1}
             gap="xs"
             radius="sm"
@@ -274,7 +273,7 @@ function SettingsContent() {
                 items={[{ value: "en", title: "English (United States)" }]}
               />
             </Field>
-            <Separator padding="sm" />
+            <Separator gap="sm" />
             <Field
               orientation="horizontal"
               hintPlacement="label"
@@ -294,7 +293,7 @@ function SettingsContent() {
                 ]}
               />
             </Field>
-            <Separator padding="sm" />
+            <Separator gap="sm" />
             <Field
               orientation="horizontal"
               hintPlacement="label"
@@ -304,7 +303,7 @@ function SettingsContent() {
             >
               <Switch checked readOnly />
             </Field>
-            <Separator padding="sm" />
+            <Separator gap="sm" />
             <Field
               orientation="horizontal"
               hintPlacement="label"

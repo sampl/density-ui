@@ -5,7 +5,7 @@ export default function SeparatorOrientationExample() {
     <View
       align="stretch"
       orientation="horizontal"
-      padding={false}
+      padding="none"
       style={{ height: "3rem" }}
     >
       <Skeleton style={{ width: "6rem", height: "100%" }} />

@@ -56,7 +56,7 @@ Set `animate` on an agent message with string content to reveal comma-separated 
 
 ## Padding
 
-Padding applies only to user bubbles. User messages use size-derived padding by default; use `padding={false}` for a flush bubble. Agent messages remain without padding.
+Padding changes user-bubble insets with `"none"`, `"sm"`, `"md"`, or `"lg"`. It defaults to `"md"`. Insets scale with size and the theme padding factor; medium size with normal padding retains 8px vertically and 12px horizontally at a 16px root font size. Padding affects the bubble only; descendant components keep their own padding. Agent messages remain flush.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ChatMessagePaddingExample client:load />

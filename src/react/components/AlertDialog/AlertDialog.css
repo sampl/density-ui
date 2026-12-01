@@ -16,7 +16,8 @@
 .dn-base-ui-alert-dialog-popup {
   box-sizing: border-box;
   padding: calc(
-    var(--dn-size-current-height) * 0.375 * var(--dn-padding-factor)
+    var(--dn-size-current-height) * 0.375 * var(--dn-padding-factor) *
+      var(--dn-padding-scale)
   );
   background: var(--dn-color-surface);
   color: var(--dn-color-text);
@@ -30,10 +31,6 @@
   max-height: calc(100vh - 2rem);
   overflow: auto;
   transform: translate(-50%, -50%);
-}
-
-.dn-base-ui-alert-dialog-popup[data-dn-padding="false"] {
-  padding: 0;
 }
 
 :where([data-dn-debug-mode]) .dn-base-ui-alert-dialog-popup {
@@ -54,4 +51,9 @@
   top: var(--dn-size-current-gap);
   right: var(--dn-size-current-gap);
   z-index: 1;
+}
+
+/* The popup owns its inset; the heading preserves the padding scope. */
+.dn-base-ui-alert-dialog-heading {
+  padding: 0;
 }

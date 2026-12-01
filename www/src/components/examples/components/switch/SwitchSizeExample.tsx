@@ -13,7 +13,7 @@ function SizeSwitch({ size }: { size: ComponentProps<typeof Switch>["size"] }) {
 
 export default function SwitchSizeExample() {
   return (
-    <View>
+    <View padding="md">
       <SizeSwitch size="2xs" />
       <SizeSwitch size="xs" />
       <SizeSwitch size="sm" />

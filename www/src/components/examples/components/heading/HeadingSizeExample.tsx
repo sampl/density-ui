@@ -4,7 +4,7 @@ export default function HeadingSizeExample() {
   return (
     <View
       layout="grid"
-      padding={false}
+      padding="none"
       style={{ gap: "var(--dn-size-current-gap)", width: "100%" }}
     >
       <Heading size="2xs" title="2xs" subtitle="Smallest heading" />

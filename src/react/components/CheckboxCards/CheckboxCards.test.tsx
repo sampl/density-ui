@@ -5,6 +5,24 @@ import userEvent from "@testing-library/user-event";
 import { CheckboxCards } from "./CheckboxCards";
 
 describe("CheckboxCards", () => {
+  it.each(["none", "sm", "md", "lg"] as const)(
+    "scopes card padding to %s",
+    (padding) => {
+      render(
+        <CheckboxCards
+          items={[{ value: "one", title: "One" }]}
+          padding={padding}
+        />,
+      );
+      const card = screen.getByRole("checkbox");
+      expect(
+        card
+          .closest(".dn-base-ui-choice-cards")
+          ?.getAttribute("data-dn-padding"),
+      ).toBe(padding);
+      expect(card.hasAttribute("data-dn-padding")).toBe(false);
+    },
+  );
   it("selects rich content without an indicator and preserves disabled selections", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();

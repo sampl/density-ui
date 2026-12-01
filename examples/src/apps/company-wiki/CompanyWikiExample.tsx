@@ -153,7 +153,7 @@ export default function CompanyWikiExample() {
       depth={0}
       border="border"
       gap="none"
-      padding={false}
+      padding="none"
     >
       <View
         // eslint-disable-next-line examples/no-raw-styles -- Pass the saved sidebar width to the responsive workspace grid.
@@ -169,7 +169,7 @@ export default function CompanyWikiExample() {
         className="company-wiki-workspace"
         layout="grid"
         gap="none"
-        padding={false}
+        padding="none"
       >
         <View
           border="none"
@@ -179,9 +179,10 @@ export default function CompanyWikiExample() {
           className="company-wiki-sidebar"
           depth={-1}
           gap="none"
-          padding={false}
+          padding="none"
         >
           <View
+            padding="md"
             border="none"
             role="group"
             aria-label="Wiki sidebar header"
@@ -194,7 +195,7 @@ export default function CompanyWikiExample() {
               align="center"
               justify="between"
               gap="sm"
-              padding={false}
+              padding="none"
             >
               <span id={workspaceLabelId} hidden>
                 Wiki workspace
@@ -212,7 +213,7 @@ export default function CompanyWikiExample() {
                 flex="fixed"
                 gap="none"
                 orientation="horizontal"
-                padding={false}
+                padding="none"
                 width="auto"
               >
                 <Button
@@ -250,14 +251,9 @@ export default function CompanyWikiExample() {
               readOnly
             />
           </View>
-          <View border="none" flex="grow" depth={-1} padding={false} scroll>
-            <View gap="lg">
-              <View
-                role="group"
-                aria-label="Favorites"
-                gap="sm"
-                padding={false}
-              >
+          <View border="none" flex="grow" depth={-1} padding="none" scroll>
+            <View padding="md" gap="lg">
+              <View role="group" aria-label="Favorites" gap="sm" padding="none">
                 <Text size="xs" title emphasis="secondary">
                   Favorites
                 </Text>
@@ -288,7 +284,7 @@ export default function CompanyWikiExample() {
                 />
               </View>
               <Separator className="company-wiki-favorites-divider" />
-              <View gap="sm" padding={false}>
+              <View gap="sm" padding="none">
                 <Text size="xs" title emphasis="secondary">
                   Pages
                 </Text>
@@ -297,7 +293,7 @@ export default function CompanyWikiExample() {
                   items={wikiPages}
                   expandedIds={expandedPages}
                   selectedId={onboardingId}
-                  rowPadding="lg"
+                  padding="lg"
                   emphasis="secondary"
                 />
               </View>
@@ -310,10 +306,15 @@ export default function CompanyWikiExample() {
             flex="fixed"
             depth={-1}
             gap="none"
-            padding={false}
+            padding="none"
           >
             <Separator />
-            <View orientation="horizontal" align="center" justify="between">
+            <View
+              padding="md"
+              orientation="horizontal"
+              align="center"
+              justify="between"
+            >
               <Avatar
                 role="img"
                 aria-label="Mira Chen"
@@ -326,7 +327,7 @@ export default function CompanyWikiExample() {
                 flex="fixed"
                 gap="none"
                 orientation="horizontal"
-                padding={false}
+                padding="none"
                 width="auto"
               >
                 <Button
@@ -366,8 +367,9 @@ export default function CompanyWikiExample() {
           otherMinRem={23}
           onResize={(width) => setPaneSize("sidebar", width)}
         />
-        <View role="main" gap="none" padding={false}>
+        <View role="main" gap="none" padding="none">
           <View
+            padding="md"
             role="group"
             aria-label="Page toolbar"
             flex="fixed"
@@ -391,7 +393,7 @@ export default function CompanyWikiExample() {
               orientation="horizontal"
               align="center"
               gap="md"
-              padding={false}
+              padding="none"
             >
               <Text
                 className="company-wiki-edit-status"
@@ -435,12 +437,7 @@ export default function CompanyWikiExample() {
                 🙌
               </span>
               <h1>{onboardingTitle}</h1>
-              <View
-                orientation="horizontal"
-                align="center"
-                padding={false}
-                wrap
-              >
+              <View orientation="horizontal" align="center" padding="none" wrap>
                 <Avatar
                   aria-hidden="true"
                   alt=""

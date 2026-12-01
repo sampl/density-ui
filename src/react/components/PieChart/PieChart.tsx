@@ -16,16 +16,10 @@ export type PieChartProps = Omit<ValueChartProps, "color">;
 export function PieChart({ data, spark = false, ...props }: PieChartProps) {
   const densitySize = props["size"];
   const emphasis = props.emphasis;
-  const padding = spark ? undefined : props.padding;
   const { tooltip, hideTooltip, showTooltip } = useChartTooltip();
   if (data.length === 0)
     return (
-      <ChartFrame
-        {...props}
-        emptyMessage="No data available."
-        padding={padding}
-        spark={spark}
-      />
+      <ChartFrame {...props} emptyMessage="No data available." spark={spark} />
     );
   if (
     !data.every((datum) => Number.isFinite(datum.value) && datum.value >= 0) ||
@@ -35,14 +29,12 @@ export function PieChart({ data, spark = false, ...props }: PieChartProps) {
       <ChartFrame
         {...props}
         emptyMessage="Chart data is invalid."
-        padding={padding}
         spark={spark}
       />
     );
   return (
     <ChartFrame
       {...props}
-      padding={padding}
       renderChart={({ height, width }) => {
         const radius = Math.max(0, Math.min(width, height) / 2);
         const slices = pie<(typeof data)[number]>()

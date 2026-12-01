@@ -2,12 +2,12 @@ import { Indicator, View } from "density-ui/react";
 
 export default function IndicatorSizeExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <View
         align="center"
         gap="md"
         orientation="horizontal"
-        padding={false}
+        padding="none"
         wrap
       >
         <Indicator size="2xs" />
@@ -17,7 +17,7 @@ export default function IndicatorSizeExample() {
         align="center"
         gap="md"
         orientation="horizontal"
-        padding={false}
+        padding="none"
         wrap
       >
         <Indicator size="xs" />
@@ -27,7 +27,7 @@ export default function IndicatorSizeExample() {
         align="center"
         gap="md"
         orientation="horizontal"
-        padding={false}
+        padding="none"
         wrap
       >
         <Indicator size="sm" />
@@ -37,7 +37,7 @@ export default function IndicatorSizeExample() {
         align="center"
         gap="md"
         orientation="horizontal"
-        padding={false}
+        padding="none"
         wrap
       >
         <Indicator size="md" />
@@ -47,7 +47,7 @@ export default function IndicatorSizeExample() {
         align="center"
         gap="md"
         orientation="horizontal"
-        padding={false}
+        padding="none"
         wrap
       >
         <Indicator size="lg" />
@@ -57,7 +57,7 @@ export default function IndicatorSizeExample() {
         align="center"
         gap="md"
         orientation="horizontal"
-        padding={false}
+        padding="none"
         wrap
       >
         <Indicator size="xl" />
@@ -67,7 +67,7 @@ export default function IndicatorSizeExample() {
         align="center"
         gap="md"
         orientation="horizontal"
-        padding={false}
+        padding="none"
         wrap
       >
         <Indicator size="2xl" />
@@ -77,7 +77,7 @@ export default function IndicatorSizeExample() {
         align="center"
         gap="md"
         orientation="horizontal"
-        padding={false}
+        padding="none"
         wrap
       >
         <Indicator size="3xl" />

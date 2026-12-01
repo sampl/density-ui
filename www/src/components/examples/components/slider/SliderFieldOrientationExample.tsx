@@ -11,7 +11,7 @@ export default function SliderFieldOrientationExample() {
   };
 
   return (
-    <View>
+    <View padding="md">
       <Slider
         fieldOrientation="vertical"
         label="Vertical"

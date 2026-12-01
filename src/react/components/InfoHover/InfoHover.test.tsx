@@ -30,27 +30,25 @@ describe("InfoHover", () => {
         mode === "tooltip"
           ? { tooltip: "Help text" }
           : { popover: "Help text" };
-      const { rerender } = render(<InfoHover {...content} open padding />);
+      const { rerender } = render(<InfoHover {...content} open padding="lg" />);
       const trigger = screen.getByRole("button", { name: "More information" });
-      expect(trigger.getAttribute("data-dn-padding")).toBe("false");
+      expect(trigger.getAttribute("data-dn-padding")).toBe("md");
       expect(trigger.querySelector(".dn-icon-button-content svg")).toBeTruthy();
       let popup = (await screen.findByText("Help text")).closest(
         `.dn-base-ui-${mode}-popup`,
       )!;
-      expect(popup.hasAttribute("data-dn-padding")).toBe(false);
+      expect(popup.getAttribute("data-dn-padding")).toBe("lg");
       const legacyProps = {
         triggerPadding: true,
         "aria-label": "More information",
       };
-      rerender(
-        <InfoHover {...content} {...legacyProps} open padding={false} />,
-      );
-      expect(trigger.getAttribute("data-dn-padding")).toBe("false");
-      expect(trigger.style.width).toBe("max-content");
+      rerender(<InfoHover {...content} {...legacyProps} open padding="none" />);
+      expect(trigger.getAttribute("data-dn-padding")).toBe("md");
+      expect(trigger.classList.contains("dn-base-ui-info-hover")).toBe(true);
       popup = (await screen.findByText("Help text")).closest(
         `.dn-base-ui-${mode}-popup`,
       )!;
-      expect(popup.getAttribute("data-dn-padding")).toBe("false");
+      expect(popup.getAttribute("data-dn-padding")).toBe("none");
     },
   );
 

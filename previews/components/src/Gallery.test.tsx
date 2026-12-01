@@ -21,6 +21,31 @@ import {
 import getComponentDefaultProps from "./componentDefaultProps";
 
 describe("Gallery", () => {
+  it("keeps Table padding examples uniform across body cells", () => {
+    window.location.hash = "#table";
+    render(<Gallery />);
+    const tables = within(screen.getByLabelText("padding")).getAllByRole(
+      "table",
+    );
+    expect(
+      tables
+        .map((table) =>
+          table
+            .closest(".dn-base-ui-table-wrapper")
+            ?.getAttribute("data-dn-padding"),
+        )
+        .sort(),
+    ).toEqual(["lg", "md", "none", "sm"]);
+    for (const table of tables) {
+      const padding = table
+        .closest(".dn-base-ui-table-wrapper")
+        ?.getAttribute("data-dn-padding");
+      for (const cell of within(table).getAllByRole("cell")) {
+        expect(cell.getAttribute("data-dn-padding")).toBe(padding);
+      }
+    }
+  });
+
   it("keeps the ordinary Textarea specimen editable without controlled-field warnings", async () => {
     window.location.hash = "#textarea";
     const user = userEvent.setup();
@@ -266,7 +291,7 @@ describe("Gallery", () => {
         .values.filter((value) => value.isDefault)
         .map((value) => value.label);
 
-    expect(defaultValues("table", "cellPadding")).toEqual(["md"]);
+    expect(defaultValues("table", "padding")).toEqual(["md"]);
     expect(defaultValues("window", "osControls")).toEqual(["none"]);
     expect(defaultValues("map-scale", "maxWidth")).toEqual(["120 px"]);
     expect(defaultValues("list", "ordered")).toEqual(["false"]);
@@ -276,7 +301,7 @@ describe("Gallery", () => {
     window.location.hash = "#table";
     render(<Gallery />);
     expect(
-      within(screen.getByLabelText("cellPadding")).getByText("md*"),
+      within(screen.getByLabelText("padding")).getByText("md*"),
     ).toBeTruthy();
     expect(screen.queryByText("* Default value where available.")).toBeNull();
   });
@@ -740,7 +765,7 @@ describe("Gallery", () => {
     expect(
       container
         .querySelector("article > [role=separator]")
-        ?.getAttribute("data-dn-separator-padding"),
+        ?.getAttribute("data-dn-separator-gap"),
     ).toBe("lg");
   });
 

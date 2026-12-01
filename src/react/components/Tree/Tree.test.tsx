@@ -145,7 +145,7 @@ describe("Tree", () => {
     ).toBe("primary");
   });
 
-  it("defaults every row to medium inner padding", () => {
+  it("defaults every row to normal padding", () => {
     render(
       <Tree
         aria-label="Padded files"
@@ -159,30 +159,25 @@ describe("Tree", () => {
         ]}
       />,
     );
-
+    expect(screen.getByRole("treegrid").getAttribute("data-dn-padding")).toBe(
+      "md",
+    );
     for (const row of screen.getAllByRole("row")) {
-      const content = row.querySelector<HTMLElement>(".dn-base-ui-tree-row")!;
-      expect(content.getAttribute("data-dn-row-padding")).toBe("md");
-      expect(content.style.getPropertyValue("--dn-row-padding-scale")).toBe(
-        "1",
-      );
+      expect(
+        row
+          .querySelector(".dn-base-ui-tree-row")
+          ?.getAttribute("data-dn-padding"),
+      ).toBe("md");
     }
   });
 
-  it.each([
-    ["none", "0"],
-    ["xs", "0.5"],
-    ["sm", "0.75"],
-    ["md", "1"],
-    ["lg", "1.5"],
-    ["xl", "2"],
-  ] as const)(
-    "applies %s inner padding to nested rows",
-    (rowPadding, scale) => {
+  it.each(["none", "sm", "md", "lg"] as const)(
+    "applies %s padding to tree rows",
+    (padding) => {
       render(
         <Tree
           aria-label="Padded files"
-          rowPadding={rowPadding}
+          padding={padding}
           expandedIds={["src"]}
           items={[
             {
@@ -193,27 +188,26 @@ describe("Tree", () => {
           ]}
         />,
       );
-
-      for (const row of screen.getAllByRole("row")) {
-        const content = row.querySelector<HTMLElement>(".dn-base-ui-tree-row")!;
-        expect(content.getAttribute("data-dn-row-padding")).toBe(rowPadding);
-        expect(content.style.getPropertyValue("--dn-row-padding-scale")).toBe(
-          scale,
-        );
-      }
-      expect(screen.getByRole("treegrid").hasAttribute("rowPadding")).toBe(
-        false,
+      expect(screen.getByRole("treegrid").getAttribute("data-dn-padding")).toBe(
+        padding,
       );
+      for (const row of screen.getAllByRole("row")) {
+        expect(
+          row
+            .querySelector(".dn-base-ui-tree-row")
+            ?.getAttribute("data-dn-padding"),
+        ).toBe(padding);
+      }
     },
   );
 
   it("sizes row insets and nested guides from the shared padding scale", () => {
     const styles = readFileSync("./src/react/components/Tree/Tree.css", "utf8");
     expect(styles).toMatch(
-      /--dn-tree-row-padding-block:\s*calc\([^;]*0\.125[^;]*--dn-row-padding-scale/s,
+      /--dn-tree-row-padding-block:\s*calc\([^;]*0\.125[^;]*--dn-padding-scale/s,
     );
     expect(styles).toMatch(
-      /--dn-tree-row-padding-inline:\s*calc\([^;]*0\.25[^;]*--dn-row-padding-scale/s,
+      /--dn-tree-row-padding-inline:\s*calc\([^;]*0\.25[^;]*--dn-padding-scale/s,
     );
     expect(styles).toContain("padding-block: var(--dn-tree-row-padding-block)");
     expect(styles).toContain(
@@ -444,7 +438,7 @@ describe("Tree", () => {
     render(
       <Tree
         aria-label="Styled files"
-        rowPadding="xl"
+        padding="lg"
         rowStyle={{ paddingBlock: "0.25rem", paddingInline: "0.25rem" }}
         items={[
           {

@@ -2,7 +2,7 @@ import { ChatInput, View } from "density-ui/react";
 
 export default function ChatInputEmphasisExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <ChatInput
         aria-label="Primary composer"
         emphasis="primary"

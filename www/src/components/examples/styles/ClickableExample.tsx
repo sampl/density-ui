@@ -6,7 +6,7 @@ export default function ClickableExample() {
   const [isSelected, setIsSelected] = useState(false);
 
   return (
-    <View align="start" padding={false}>
+    <View align="start" padding="none">
       <button
         type="button"
         aria-pressed={isSelected}

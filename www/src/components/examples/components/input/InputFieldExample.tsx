@@ -6,7 +6,7 @@ export default function InputFieldExample() {
   const [horizontalValue, setHorizontalValue] = useState("");
 
   return (
-    <View>
+    <View padding="md">
       <Input
         value={verticalValue}
         onChange={(event) => {

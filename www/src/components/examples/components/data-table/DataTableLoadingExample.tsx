@@ -3,7 +3,7 @@ import { columns, getRowId, rows } from "./data";
 
 export default function DataTableLoadingExample() {
   return (
-    <View padding={false} style={{ height: "16rem" }}>
+    <View padding="none" style={{ height: "16rem" }}>
       <DataTable
         rows={rows}
         columns={columns}

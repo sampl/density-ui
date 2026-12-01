@@ -17,3 +17,5 @@ Right-click and long-press action menus.
 - Items support leading and trailing presentation content and inherit the menu size. Keep slots display-only so each action remains one keyboard-navigable control.
 - ContextMenu, DropdownMenu, and Command keep matching row anatomy, slot APIs, semantic colors, sizing, and pointer/keyboard highlights through Density styling; their overlay behavior remains separate.
 - See `../DropdownMenu/README.md` for trigger-opened menus and `../Command/README.md` for searchable actions. See `../../../../README.md` for package guidance.
+
+- Padding accepts `none`, `sm`, `md`, and `lg`, defaults to `md`, and scales relative to size. It controls this component’s inset; nested components keep their own padding.

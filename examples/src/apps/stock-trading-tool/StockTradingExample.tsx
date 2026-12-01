@@ -35,7 +35,7 @@ const tickerItems = watchList.map(({ symbol, price, change }) => (
     align="center"
     flex="fixed"
     orientation="horizontal"
-    padding={false}
+    padding="none"
     width="auto"
   >
     <Text size="sm">{symbol}</Text>
@@ -103,14 +103,14 @@ function MarketNews() {
       aria-label="Market news"
       layout="grid"
       columns={2}
-      padding={false}
+      padding="none"
       gap="none"
       rows={["fill"]}
     >
       <View
         border={["block-start", "block-end", "inline-start", "inline-end"]}
         depth={1}
-        padding={false}
+        padding="none"
       >
         <Table
           columns={marketNewsColumns}
@@ -122,6 +122,7 @@ function MarketNews() {
         />
       </View>
       <View
+        padding="md"
         role="article"
         aria-label="Featured market news article"
         className="stock-trading-article"
@@ -129,7 +130,7 @@ function MarketNews() {
         border={["block-start", "block-end", "inline-start", "inline-end"]}
         depth={1}
       >
-        <View padding={false} gap="xs" size="sm">
+        <View padding="none" gap="xs" size="sm">
           <Text as="h2" title>
             {featuredArticle.headline}
           </Text>
@@ -210,12 +211,12 @@ export default function StockTradingExample() {
           />
         ),
         trend: (
-          <View className="stock-trading-sparkline" padding={false}>
+          <View className="stock-trading-sparkline" padding="none">
             <LineChart
               aria-label={`${symbol} intraday trend`}
               color={isGain ? "positive" : "negative"}
               data={sparkline}
-              padding={false}
+              padding="none"
               spark
               yDomain="data"
             />
@@ -238,7 +239,7 @@ export default function StockTradingExample() {
       role="region"
       layout="grid"
       columns={1}
-      padding={false}
+      padding="none"
       gap="none"
       className="example-app-root stock-trading"
       rows={["auto", "auto", "fill", "auto"]}
@@ -246,7 +247,7 @@ export default function StockTradingExample() {
       aria-label="Trading terminal example"
       depth={0}
     >
-      <View border="border" depth={0} padding={false}>
+      <View border="border" depth={0} padding="none">
         <Marquee
           aria-label="Stock ticker"
           className="stock-trading-ticker"
@@ -259,6 +260,7 @@ export default function StockTradingExample() {
       {/* eslint-disable-next-line examples/no-layout-html-elements -- Keep the ticker and toolbar inside the native page header. */}
       <header>
         <View
+          padding="md"
           aria-label="Trading toolbar"
           className="stock-trading-toolbar"
           depth={0}
@@ -279,7 +281,7 @@ export default function StockTradingExample() {
             orientation="horizontal"
             align="center"
             gap="md"
-            padding={false}
+            padding="none"
           >
             <Button
               type="button"
@@ -305,7 +307,7 @@ export default function StockTradingExample() {
       </header>
       <View
         layout="grid"
-        padding={false}
+        padding="none"
         gap="none"
         // eslint-disable-next-line examples/no-raw-styles -- Pass the saved watch list width to the responsive workspace grid.
         style={
@@ -323,7 +325,7 @@ export default function StockTradingExample() {
           aria-label="Watch list"
           border="border"
           depth={1}
-          padding={false}
+          padding="none"
           role="complementary"
         >
           <Table
@@ -336,7 +338,7 @@ export default function StockTradingExample() {
             size="sm"
             dividers
             hover
-            padding
+            padding="md"
           />
         </View>
         <ExampleResizeRail
@@ -352,11 +354,12 @@ export default function StockTradingExample() {
           role="main"
           depth={-1}
           layout="grid"
-          padding={false}
+          padding="none"
           gap="none"
           className="stock-trading-main"
         >
           <View
+            padding="md"
             gap="none"
             className="stock-trading-chart-card"
             overflow="clip"
@@ -366,7 +369,7 @@ export default function StockTradingExample() {
           >
             <View
               layout="grid"
-              padding={false}
+              padding="none"
               rows={["auto", "fill"]}
               flex="grow"
             >
@@ -376,7 +379,7 @@ export default function StockTradingExample() {
                 align="start"
                 justify="between"
                 gap="3xl"
-                padding={false}
+                padding="none"
                 className="stock-trading-chart-header"
               >
                 <View
@@ -384,13 +387,13 @@ export default function StockTradingExample() {
                   orientation="horizontal"
                   align="center"
                   gap="md"
-                  padding={false}
+                  padding="none"
                   wrap
                 >
                   <View
                     className="stock-trading-company-identity"
                     gap="2xs"
-                    padding={false}
+                    padding="none"
                   >
                     <Text size="lg" title>
                       {asterLabs.name}
@@ -416,7 +419,7 @@ export default function StockTradingExample() {
                     </Button>
                   </ButtonGroup>
                 </View>
-                <View align="end" gap="2xs" padding={false} width="auto">
+                <View align="end" gap="2xs" padding="none" width="auto">
                   <Stat
                     color="success"
                     monospace
@@ -435,10 +438,10 @@ export default function StockTradingExample() {
               <View
                 layout="grid"
                 gap="xl"
-                padding={false}
+                padding="none"
                 className="stock-trading-chart-stack"
               >
-                <View ref={pricePlot.ref} padding={false}>
+                <View ref={pricePlot.ref} padding="none">
                   <AreaChart
                     aria-label="Aster Labs intraday price"
                     color="positive"
@@ -447,18 +450,18 @@ export default function StockTradingExample() {
                     size="xs"
                     emphasis="secondary"
                     height={pricePlot.height}
-                    padding={false}
+                    padding="none"
                     yDomain="data"
                   />
                 </View>
-                <View ref={volumePlot.ref} padding={false}>
+                <View ref={volumePlot.ref} padding="none">
                   <BarChart
                     aria-label="Aster Labs intraday volume"
                     color="chart-2"
                     data={volumeSeries}
                     animate
                     height={volumePlot.height}
-                    padding={false}
+                    padding="none"
                     showXAxisLabels={false}
                     size="xs"
                     emphasis="secondary"
@@ -471,8 +474,9 @@ export default function StockTradingExample() {
           <MarketNews />
         </View>
       </View>
-      <View depth={0} padding={false} border="border" emphasis="tertiary">
+      <View depth={0} padding="none" border="border" emphasis="tertiary">
         <View
+          padding="md"
           aria-label="Trading status"
           className="example-centered-bar stock-trading-toolbar"
           size="sm"
@@ -486,7 +490,7 @@ export default function StockTradingExample() {
             orientation="horizontal"
             align="center"
             width="auto"
-            padding={false}
+            padding="none"
             gap="none"
           >
             <Text size="xs">Connected</Text>
@@ -500,7 +504,7 @@ export default function StockTradingExample() {
             orientation="horizontal"
             align="center"
             width="auto"
-            padding={false}
+            padding="none"
             gap="none"
           >
             <Stat
@@ -516,7 +520,7 @@ export default function StockTradingExample() {
             orientation="horizontal"
             align="center"
             width="auto"
-            padding={false}
+            padding="none"
             gap="none"
           >
             <Stat monospace size="sm" label="Risk usage" value="31" unit="%" />

@@ -7,7 +7,7 @@ export default function AreaChartAnimateExample() {
   const [animationKey, setAnimationKey] = useState(0);
 
   return (
-    <View align="start" gap="3xl">
+    <View padding="md" align="start" gap="3xl">
       <AreaChart
         key={animationKey}
         animate

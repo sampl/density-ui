@@ -9,7 +9,7 @@ export default function AccordionDepthExample() {
   const [depthFiveItems, setDepthFiveItems] = useState(["5"]);
 
   return (
-    <View align="start" gap="md" padding={false} style={{ maxWidth: "500px" }}>
+    <View align="start" gap="md" padding="none" style={{ maxWidth: "500px" }}>
       <Accordion
         value={depthOneItems}
         onValueChange={setDepthOneItems}

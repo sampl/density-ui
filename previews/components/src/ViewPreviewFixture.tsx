@@ -52,16 +52,16 @@ function OverflowFixture({
   }
 
   return (
-    <View gap="xs" padding={false} style={{ maxWidth: "22rem" }}>
+    <View gap="xs" padding="none" style={{ maxWidth: "22rem" }}>
       <View
         columns={canUserScroll ? 2 : 1}
         gap="sm"
         layout="grid"
-        padding={false}
+        padding="none"
       >
         <View
           gap="xs"
-          padding={false}
+          padding="none"
           style={{
             minHeight: mode === "visible" && vertical ? "6rem" : undefined,
           }}
@@ -72,7 +72,7 @@ function OverflowFixture({
             aria-label="Native overflow sample"
             border="border"
             depth={-1}
-            padding={false}
+            padding="none"
             ref={viewport}
             role="group"
             style={{
@@ -103,7 +103,7 @@ function OverflowFixture({
           </View>
         </View>
         {canUserScroll ? (
-          <View gap="xs" padding={false}>
+          <View gap="xs" padding="none">
             <Text size="xs">Fitting content</Text>
             <View
               {...props}
@@ -121,7 +121,7 @@ function OverflowFixture({
         {overflowNotes[mode]}
       </Text>
       {mode === "hidden" || mode === "clip" ? (
-        <View align="start" padding={false}>
+        <View align="start" padding="none">
           <Button onClick={scrollToEnd} size="sm">
             Scroll to end
           </Button>
@@ -142,6 +142,7 @@ export function ViewPreviewFixture({
     case "align":
       return (
         <View
+          padding="md"
           {...props}
           aria-label="Cross-axis alignment sample"
           border="border"
@@ -161,6 +162,7 @@ export function ViewPreviewFixture({
     case "flex":
       return (
         <View
+          padding="md"
           aria-label="Flex sizing sample"
           border="border"
           gap="sm"
@@ -185,6 +187,7 @@ export function ViewPreviewFixture({
     case "justify":
       return (
         <View
+          padding="md"
           {...props}
           border="border"
           orientation="horizontal"
@@ -196,6 +199,7 @@ export function ViewPreviewFixture({
     case "layout":
       return (
         <View
+          padding="md"
           {...props}
           border="border"
           columns={2}
@@ -209,14 +213,21 @@ export function ViewPreviewFixture({
       );
     case "orientation":
       return (
-        <View {...props} border="border" gap="xs" style={{ maxWidth: "18rem" }}>
+        <View
+          padding="md"
+          {...props}
+          border="border"
+          gap="xs"
+          style={{ maxWidth: "18rem" }}
+        >
           {tiles(["A", "B", "C"])}
         </View>
       );
     case "wrap":
       return (
-        <View padding={false} style={{ maxWidth: "19rem", overflowX: "auto" }}>
+        <View padding="none" style={{ maxWidth: "19rem", overflowX: "auto" }}>
           <View
+            padding="md"
             {...props}
             border="border"
             gap="xs"
@@ -237,7 +248,12 @@ export function ViewPreviewFixture({
     }
     case "padding":
       return (
-        <View {...props} border="border" style={{ maxWidth: "16rem" }}>
+        <View
+          padding="md"
+          {...props}
+          border="border"
+          style={{ maxWidth: "16rem" }}
+        >
           <View depth={1} padding="sm">
             <Text>Content edge</Text>
           </View>
@@ -246,6 +262,7 @@ export function ViewPreviewFixture({
     case "radius":
       return (
         <View
+          padding="md"
           {...props}
           align="center"
           border="border"
@@ -260,6 +277,7 @@ export function ViewPreviewFixture({
     case "size":
       return (
         <View
+          padding="md"
           {...props}
           align="start"
           border="border"
@@ -273,7 +291,7 @@ export function ViewPreviewFixture({
       return (
         <View
           border="border"
-          padding={false}
+          padding="none"
           style={{ maxWidth: "16rem", minHeight: "2.75rem" }}
         >
           <View {...props} padding="sm">
@@ -283,7 +301,12 @@ export function ViewPreviewFixture({
       );
     case "depth":
       return (
-        <View {...props} border="border" style={{ maxWidth: "16rem" }}>
+        <View
+          padding="md"
+          {...props}
+          border="border"
+          style={{ maxWidth: "16rem" }}
+        >
           <Text>Project details</Text>
         </View>
       );
@@ -291,6 +314,7 @@ export function ViewPreviewFixture({
     case "loading":
       return (
         <View
+          padding="md"
           {...props}
           border="border"
           style={{ maxWidth: "22rem", minHeight: "5rem" }}
@@ -312,10 +336,10 @@ export function ViewPreviewFixture({
               Hover or focus the scroll area to show the scrollbar.
             </Text>
           ) : null}
-          <View {...props} />
+          <View padding="md" {...props} />
         </>
       );
     default:
-      return <View {...props} />;
+      return <View padding="md" {...props} />;
   }
 }

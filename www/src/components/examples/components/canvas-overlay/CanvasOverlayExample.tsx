@@ -9,7 +9,7 @@ export default function CanvasOverlayExample() {
         maxInlineSize: 240,
       }}
       overlays={
-        <CanvasOverlay position="top-left" padding>
+        <CanvasOverlay position="top-left" padding="md">
           <Skeleton style={{ width: 72 }} />
         </CanvasOverlay>
       }

@@ -8,17 +8,16 @@ import {
 import type {
   DensityDepth,
   DensityEmphasis,
-  DensityRowPadding,
+  DensityPadding,
   DensitySize,
 } from "../../../core/index";
 import "../../shared/icons/supporting-icons.css";
 import "./Tree.css";
 import { ChevronRight } from "../../shared/icons/ChevronRight";
-import { getRowPaddingStyle } from "../../shared/rowPadding";
 
 export type TreeRowSize = DensitySize;
 export type TreeRowDepth = DensityDepth;
-export type TreeRowPadding = DensityRowPadding;
+export type TreePadding = DensityPadding;
 export type TreeEmphasis = DensityEmphasis;
 export type TreeChevronPosition = "start" | "end" | "none";
 
@@ -44,7 +43,7 @@ export type TreeProps = {
   onSelectedIdChange?: (selectedId: string | undefined) => void;
   onExpandedIdsChange?: (expandedIds: string[]) => void;
   rowStyle?: React.CSSProperties;
-  rowPadding?: TreeRowPadding;
+  padding?: TreePadding;
   emphasis?: TreeEmphasis;
   showChildHairline?: boolean;
   size?: TreeRowSize;
@@ -53,12 +52,10 @@ export type TreeProps = {
 };
 
 function getTreeRowStyle(
-  rowPadding: TreeRowPadding,
   rowStyle: React.CSSProperties | undefined,
   itemStyle: React.CSSProperties | undefined,
 ) {
   return {
-    ...getRowPaddingStyle(rowPadding),
     ...rowStyle,
     ...itemStyle,
   } satisfies React.CSSProperties;
@@ -78,7 +75,7 @@ function TreeRows(props: {
   expandedIds: string[];
   onExpandedIdsChange?: (expandedIds: string[]) => void;
   rowStyle?: React.CSSProperties;
-  rowPadding: TreeRowPadding;
+  padding: TreePadding;
   emphasis: TreeEmphasis;
   showChildHairline?: boolean;
   size?: TreeRowSize;
@@ -90,7 +87,7 @@ function TreeRows(props: {
     expandedIds,
     onExpandedIdsChange,
     rowStyle,
-    rowPadding,
+    padding,
     emphasis,
     showChildHairline,
     size,
@@ -139,11 +136,11 @@ function TreeRows(props: {
             data-dn-size={size}
             data-dn-depth={item.depth}
             data-dn-tree-row=""
-            data-dn-row-padding={rowPadding}
+            data-dn-padding={padding}
             onClick={(event) => {
               if (!isInteractiveTarget(event.target)) toggleExpansion();
             }}
-            style={getTreeRowStyle(rowPadding, rowStyle, item.style)}
+            style={getTreeRowStyle(rowStyle, item.style)}
           >
             {showChildHairline && railLevels.length > 0 ? (
               <span className="dn-base-ui-tree-rails" aria-hidden="true">
@@ -215,7 +212,7 @@ function TreeRows(props: {
             expandedIds={expandedIds}
             onExpandedIdsChange={onExpandedIdsChange}
             rowStyle={rowStyle}
-            rowPadding={rowPadding}
+            padding={padding}
             emphasis={emphasis}
             showChildHairline={showChildHairline}
             size={size}
@@ -237,7 +234,7 @@ export const Tree = React.forwardRef<HTMLDivElement, TreeProps>(
       onSelectedIdChange,
       onExpandedIdsChange,
       rowStyle,
-      rowPadding = "md",
+      padding = "md",
       emphasis = "primary",
       showChildHairline,
       size,
@@ -252,6 +249,7 @@ export const Tree = React.forwardRef<HTMLDivElement, TreeProps>(
     return (
       <AriaTree
         ref={ref}
+        data-dn-padding={padding}
         {...treeProps}
         className={[
           "dn-base-ui-tree",
@@ -281,7 +279,7 @@ export const Tree = React.forwardRef<HTMLDivElement, TreeProps>(
           expandedIds={expandedIds}
           onExpandedIdsChange={onExpandedIdsChange}
           rowStyle={rowStyle}
-          rowPadding={rowPadding}
+          padding={padding}
           emphasis={emphasis}
           showChildHairline={showChildHairline}
           size={size}

@@ -3,7 +3,7 @@ import { activityCells } from "./HeatmapExample";
 
 export default function HeatmapSizeExample() {
   return (
-    <View gap="md" padding={false}>
+    <View gap="md" padding="none">
       <Heatmap
         aria-label="Study activity with small squares"
         data={activityCells}

@@ -369,7 +369,10 @@ test("size-aware components consume inherited typography, height, and padding", 
     assert.match(source, /var\(--dn-size-current-line\)/);
   }
 
-  assert.match(button, /height: var\(--dn-size-current-height\)/);
+  assert.match(
+    button,
+    /height:\s*calc\([^;]*--dn-size-current-height[^;]*--dn-padding-scale/s,
+  );
   assert.match(
     button,
     /padding:\s*0\s+calc\(\s*var\(--dn-size-current-height\)/,
@@ -636,4 +639,40 @@ test("interaction primitives reject contradictory behavior attributes", async ()
 
   assert.match(clickable, /\[data-dn-clickable\]:not\(\[data-dn-typable\]\)/);
   assert.match(typable, /\[data-dn-typable\]:not\(\[data-dn-clickable\]\)/);
+});
+
+test("padding uses a local scale independent of the size scope", async () => {
+  const mechanics = await readFile(
+    new URL("../../src/core/styles/internal.css", import.meta.url),
+    "utf8",
+  );
+  const layout = await readFile(
+    new URL("../../src/core/styles/layout.css", import.meta.url),
+    "utf8",
+  );
+  assert.match(mechanics, /:where\(:root\)\s*\{[^}]*--dn-padding-scale:\s*1;/s);
+  assert.match(
+    mechanics,
+    /:where\(\[data-dn-layout\]\)\s*\{[^}]*--dn-padding-scale:\s*0;/s,
+  );
+  for (const [name, scale] of [
+    ["none", 0],
+    ["sm", 0.75],
+    ["md", 1],
+    ["lg", 1.5],
+  ]) {
+    const scope = mechanics.match(
+      new RegExp(
+        `:where\\(\\[data-dn-padding="${name}"\\]\\)\\s*\\{([^}]+)\\}`,
+      ),
+    );
+    assert.ok(scope, name);
+    assert.match(scope[1], new RegExp(`--dn-padding-scale:\\s*${scale};`));
+    assert.doesNotMatch(scope[1], /--dn-size-|font-size|line-height|gap:/);
+  }
+  assert.match(
+    layout,
+    /padding:\s*calc\([^;]*var\(--dn-size-current-height\)[^;]*var\(--dn-padding-factor\)[^;]*var\(--dn-padding-scale\)/s,
+  );
+  assert.doesNotMatch(layout, /padding:\s*(?:0\.5|0\.75|1)rem/);
 });

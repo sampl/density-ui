@@ -17,9 +17,11 @@ function PaddingTabs(
 
 export default function TabsPaddingExample() {
   return (
-    <View align="stretch" gap="md" padding={false}>
-      <PaddingTabs items={items} padding={false} />
-      <PaddingTabs items={items} />
+    <View align="stretch" gap="md" padding="none">
+      <PaddingTabs padding="none" items={items} />
+      <PaddingTabs padding="sm" items={items} />
+      <PaddingTabs padding="md" items={items} />
+      <PaddingTabs padding="lg" items={items} />
     </View>
   );
 }

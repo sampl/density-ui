@@ -3,7 +3,7 @@ import { Accordion, Skeleton, View } from "density-ui/react";
 
 function ScrollingPanelContent() {
   return (
-    <View gap="md" padding={false}>
+    <View gap="md" padding="none">
       <Skeleton />
       <Skeleton style={{ width: "80%" }} />
       <Skeleton style={{ width: "90%" }} />
@@ -22,7 +22,7 @@ export default function AccordionScrollExample() {
     <View
       align="start"
       gap="md"
-      padding={false}
+      padding="none"
       style={{ height: "16rem", maxWidth: "500px" }}
     >
       <Accordion

@@ -8,13 +8,27 @@ const items = [
 
 export default function ContextMenuPaddingExample() {
   return (
-    <View align="center" gap="md" orientation="horizontal" padding={false} wrap>
+    <View align="center" gap="md" orientation="horizontal" padding="none" wrap>
       <ContextMenu
+        padding="none"
         trigger={<ContextMenuExampleTarget />}
         items={items}
-        padding={false}
       />
-      <ContextMenu trigger={<ContextMenuExampleTarget />} items={items} />
+      <ContextMenu
+        padding="sm"
+        trigger={<ContextMenuExampleTarget />}
+        items={items}
+      />
+      <ContextMenu
+        padding="md"
+        trigger={<ContextMenuExampleTarget />}
+        items={items}
+      />
+      <ContextMenu
+        padding="lg"
+        trigger={<ContextMenuExampleTarget />}
+        items={items}
+      />
     </View>
   );
 }

@@ -2,7 +2,7 @@ import { Button, ButtonGroup, View } from "density-ui/react";
 
 export default function ButtonGroupEmphasisExample() {
   return (
-    <View align="start" gap="md" padding={false}>
+    <View align="start" gap="md" padding="none">
       <ButtonGroup aria-label="Primary text alignment">
         <Button emphasis="primary">Left</Button>
         <Button emphasis="primary">Center</Button>
